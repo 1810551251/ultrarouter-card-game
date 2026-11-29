@@ -206,14 +206,14 @@ test("new world rules disclose mutually exclusive 18 percent fragments and the o
 });
 
 function setupExchange(context) {
-  const dom = new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal"></div></body>', {runScripts:"dangerously"});
+  const dom = new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal-box"></div></body>', {runScripts:"dangerously"});
   context.after(() => dom.window.close());
   const w = dom.window, now = Date.parse("2026-11-30T23:59:59+08:00");
   const save = {token:5,daily:{token_exchanged:98},mats:{},market:{next:now+500,slot:now-1000,bought:{}}};
   const calls = [], pending = [];
   const store = {sessionEpoch:3,ready:()=>true,serverNow:()=>now,profile:{market:{offers:[],packs:{},refresh_price:45},token_exchange:{enabled:true,quota_per_token:500000,max_count:1000000000,daily_limit:100,used:98,remaining:2,resets_at:now+1000}},
     mutate:async(action,fields)=>{calls.push([action,structuredClone(fields)]);return new Promise(resolve=>pending.push(resolve));}};
-  Object.assign(w,{SAVE:save,Store:store,SITE_ACCOUNT:{quota:50000000},esc:value=>String(value),quotaToE:value=>String(value/500000),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},closeModal:()=>{w.document.querySelector('#modal').innerHTML="";},showModal:html=>{w.document.querySelector('#modal').innerHTML=html;}});
+  Object.assign(w,{SAVE:save,Store:store,SITE_ACCOUNT:{quota:50000000},esc:value=>String(value),quotaToE:value=>String(value/500000),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},closeModal:()=>{w.document.querySelector('#modal-box').innerHTML="";},showModal:html=>{w.document.querySelector('#modal-box').innerHTML=html;}});
   w.eval(read("js/market.js")+";window.exchangeTest={paintShop,tokenExchangeMax,exchangeTokens,confirmTokenExchange,updateTokenExchange};");
   w.exchangeTest.paintShop();
   return {w,save,store,calls,pending,now,api:w.exchangeTest,document:w.document};
@@ -225,7 +225,7 @@ test("balance exchange exposes the daily remaining amount, confirms cost, and wa
  const input=document.getElementById('token-exchange-count'),button=document.getElementById('token-exchange-submit');
  for(const invalid of ['0','3','1.5']) {input.value=invalid;assert.equal(api.updateTokenExchange(),false);assert.equal(button.disabled,true)}
  input.value='2';api.updateTokenExchange();button.click();
- assert.match(document.querySelector('#modal').textContent,/扣除 2 E/);
+ assert.match(document.querySelector('#modal-box').textContent,/扣除 2 E/);
  const confirm=document.querySelector('[data-exchange-confirm]');confirm.click();confirm.click();
  assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['token_exchange',{count:2}]]);
  assert.equal(save.token,5);assert.equal(save.daily.token_exchanged,98);assert.equal(confirm.disabled,true);

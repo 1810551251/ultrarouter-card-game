@@ -16,7 +16,7 @@ function fixture(t) {
     openGameMarket:shop=>{calls.push(["shop",shop]);w.document.body.dataset.page="page-shop";},
     openVoyage:(port,id)=>calls.push(["voyage",port,id]),pickChapter:id=>calls.push(["chapter",id]),
     selectDrawPool:id=>calls.push(["pool",id]),toast:()=>{},renderTopbar:()=>{},cultivationRules:()=>({artifacts:{}})});
-  w.eval(read("js/workshop.js"));
+  w.eval(read("js/workshop.js") + ";window.navigationWorkshop={get:()=>workshopView,set:value=>{workshopView=value;}};");
   return {w,doc:w.document,calls};
 }
 test("material shortage chooser uses current configured sources and clicking a shop opens that shop",t=>{
@@ -115,4 +115,23 @@ test("material links select a later campaign chapter and nightmare rift before o
   assert.equal(voyage.chapter,1);assert.equal(voyage.mode,"story");assert.deepEqual(calls.at(-1),["voyage","story","s_boss"]);
   w.followMaterialSource("weapon_core","stage:rift_n");
   assert.equal(voyage.rift,1);assert.deepEqual(calls.at(-1),["voyage","rifts","rift_n"]);
+});
+
+test("compact portrait switcher lists owned heroes and preserves the selected training panel",t=>{
+  const {w,doc,calls}=fixture(t);
+  w.GIRLS=[{id:"c01",name:"先行者",rarity:"SR",img:"first.webp"},{id:"c02",name:"守望者",rarity:"SSR",img:"second.webp"},{id:"c03",name:"未拥有",rarity:"SSR",img:"third.webp"}];
+  w.SAVE.girls={c01:{star:2,level:15},c02:{star:5,level:22},c03:{star:0,shards:4}};
+  const initial={epoch:1,id:"c01",tab:"training",trainingPanel:"skills",effortMaterial:"effort_advanced"};
+  w.navigationWorkshop.set(initial);
+  w.paintWorkshop=()=>calls.push(["paint",w.navigationWorkshop.get().id]);
+  doc.querySelector("#modal-box").innerHTML=w.workshopHeader(initial,w.GIRLS[0],w.SAVE.girls.c01);
+  assert.equal(doc.querySelectorAll(".ws-head select").length,0);
+  assert.equal(doc.querySelectorAll("[data-workshop-hero]").length,2);
+  assert.equal(doc.querySelector(".ws-character-picker").open,false);
+  doc.querySelector('[data-workshop-hero="c02"]').click();
+  assert.equal(w.navigationWorkshop.get().id,"c02");assert.equal(w.navigationWorkshop.get().trainingPanel,"skills");
+  assert.equal(w.navigationWorkshop.get().effortMaterial,"effort_advanced");
+  w.cycleWorkshopHero(1);assert.equal(w.navigationWorkshop.get().id,"c01");
+  w.switchWorkshopHero("c03");assert.equal(w.navigationWorkshop.get().id,"c01");
+  assert.deepEqual(calls,[["paint","c02"],["paint","c01"]]);
 });

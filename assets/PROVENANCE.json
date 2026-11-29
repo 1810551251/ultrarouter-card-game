@@ -670,23 +670,127 @@
     "author": "OpenAI Codex, original procedural SVG contributions requested by the project maintainer",
     "created": "2026-11-29",
     "license": "AGPL-3.0-only",
-    "method": "Original self-contained SVG paths; no external assets.",
+    "method": "Original self-contained SVG paths captured in Chromium and converted to lossless WebP; no external assets.",
     "assets": [
       {
-        "path": "assets/illustrations/festival-harbor.svg",
-        "sha256": "79c6c5c7bffcd1e6aa84f17df3a4369861a1146136cb47b2fd2eb8c81306974f"
+        "source": "assets/illustrations/festival-harbor.svg",
+        "output": "assets/illustrations/festival-harbor.webp",
+        "width": 1200,
+        "height": 500,
+        "source_sha256": "79c6c5c7bffcd1e6aa84f17df3a4369861a1146136cb47b2fd2eb8c81306974f",
+        "sha256": "117c67de2ee2cd3aa3fa160a691659945fbbad163ed9e92cbd437630f5d953d9"
       },
       {
-        "path": "assets/illustrations/guild-hall.svg",
-        "sha256": "b99c64296a8c5f7724f87d798e07b3e5b90de4ac38ff0bd2cbb7be63dd4fc3e5"
+        "source": "assets/illustrations/guild-hall.svg",
+        "output": "assets/illustrations/guild-hall.webp",
+        "width": 1200,
+        "height": 500,
+        "source_sha256": "b99c64296a8c5f7724f87d798e07b3e5b90de4ac38ff0bd2cbb7be63dd4fc3e5",
+        "sha256": "aae892ea2b39ace929d51cce6307f42d8117370e06c14df0392512de1508b3aa"
       },
       {
-        "path": "assets/illustrations/guild-raid.svg",
-        "sha256": "9d0feb4170e7c3bc4bcf4e5313c19f735d2fb136b67e332a1558cfbb7cdc3ea4"
+        "source": "assets/illustrations/guild-raid.svg",
+        "output": "assets/illustrations/guild-raid.webp",
+        "width": 1200,
+        "height": 500,
+        "source_sha256": "9d0feb4170e7c3bc4bcf4e5313c19f735d2fb136b67e332a1558cfbb7cdc3ea4",
+        "sha256": "954f7376d3dcb63a3fd824e21f3994113a39cc874a6645cc5f0d645e8df5ddcc"
       },
       {
-        "path": "assets/illustrations/resource-voyage.svg",
-        "sha256": "955c8fdf4aff16310851c650cc5fc9b2e3070c66fe8ebac5dd6af9f30fc6101c"
+        "source": "assets/illustrations/resource-voyage.svg",
+        "output": "assets/illustrations/resource-voyage.webp",
+        "width": 1200,
+        "height": 500,
+        "source_sha256": "955c8fdf4aff16310851c650cc5fc9b2e3070c66fe8ebac5dd6af9f30fc6101c",
+        "sha256": "2d043b45ba1f6ed311720edeca5d111ac202b63e6a77d62fc1b011bfb3ec4eab"
+      }
+    ]
+  },
+  "harbor_pictograms": {
+    "author": "OpenAI Codex, original procedural SVG contributions requested by the project maintainer",
+    "created": "2026-11-29",
+    "license": "AGPL-3.0-only",
+    "method": "Original self-contained SVG captured in Chromium and converted to 96 by 96 lossless WebP.",
+    "assets": [
+      {
+        "source": "assets/originals/icons/growth.svg",
+        "output": "assets/ui/harbor-growth.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "16f1df329a66da53fdd6733a2b9b1dd5c272452161db1c1f7124c158c081aff3",
+        "sha256": "39850f58cc65cfb53e63b7de6514a501d3004d235e24b58997b93ba80c1f0f51"
+      },
+      {
+        "source": "assets/originals/icons/gear.svg",
+        "output": "assets/ui/harbor-gear.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "2ceb58ff66bb77c9b3b3116b7b1e35611375f2ec694cd4a7470cd2dc64f1aab0",
+        "sha256": "bae10b29e8192b396a2593bd787260a0a4fe5a0ec9e729c839eb29678696f331"
+      },
+      {
+        "source": "assets/originals/icons/pact.svg",
+        "output": "assets/ui/harbor-pact.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "94db2fb40efb645aa96d7fc1ef0f924b8a040507bb51313698d49f05db53b281",
+        "sha256": "abfdf558768e89f92475472f97caa7f27cf61bbb37002b1dc7c27fac4c19dc9e"
+      },
+      {
+        "source": "assets/originals/icons/quest.svg",
+        "output": "assets/ui/harbor-quest.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "dceb0df985c7219543c0905976c8620be7dbccaa730a16a16d852b31236ee378",
+        "sha256": "25b13750a870b8c667a17f9c91ae163173ac85c3149daba2289a7609e5f8950d"
+      },
+      {
+        "source": "assets/originals/icons/guild.svg",
+        "output": "assets/ui/harbor-guild.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "6a7aadf10a2c03ccae49e37802edce30e2469e0499c1f9e238817148561ded9e",
+        "sha256": "a83e8ee0a2e7a7bafbdfd45d8f3c852aa44b9d7de24846b0025825b9ed83c44f"
+      },
+      {
+        "source": "assets/originals/icons/festival.svg",
+        "output": "assets/ui/harbor-festival.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "38d6009ab0e4237d72257fae53801bd6d0b182f79fd651e1778d6c59b7d6c90b",
+        "sha256": "8c4321585825ac5c0d50b73007be95446c850815f984b99690fd231674e88674"
+      },
+      {
+        "source": "assets/originals/icons/coin.svg",
+        "output": "assets/ui/harbor-coin.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "93d92a716e4892b8d9b5eebcb59f5f3dec2f140c644b77f679daed7b95ee69b0",
+        "sha256": "ba364a7a61969c0093d120a4d9abafe0ac234eab66b1d5ee3a36f785efa6ff65"
+      },
+      {
+        "source": "assets/originals/icons/effort.svg",
+        "output": "assets/ui/harbor-effort.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "02082357d7c534193dc7b8d481a501032a5d06f5bba7f0ba0ce7a5645cf17158",
+        "sha256": "3904f2f662ed8d6583981d20ed188e8d7ea7128ab94ecba8c6c12669378ef4cb"
+      },
+      {
+        "source": "assets/originals/icons/gem.svg",
+        "output": "assets/ui/harbor-gem.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "be74eed420b9bfabfea8a2d05672b920b533b28b43bd59c6d2bcfb8e398039aa",
+        "sha256": "b85dbcfd6b53360f63bba1517507b9ea91fc885c03c3d2e5643727a6f8ce6c6c"
+      },
+      {
+        "source": "assets/originals/icons/chip.svg",
+        "output": "assets/ui/harbor-chip.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "17a4ab8a3688a42cca1d5fb3d417bf8d2098ff9a2022b58f5a65c83bf7e57511",
+        "sha256": "a4596f0fb09bb342e4d8d8f2a51b5333b57d0f4c3596f98fb43f5a40291689bc"
       }
     ]
   }

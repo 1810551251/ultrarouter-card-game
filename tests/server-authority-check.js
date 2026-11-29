@@ -118,6 +118,7 @@ function harness(t, { signedIn = true, responder, url = "https://example.test/ga
       closeModal, retryGameAction, onSiteSessionEvent, battleEnd, syncSiteAccount,
       get save(){return SAVE;}, setSave(s){SAVE=s;}, get battle(){return BAT;},
       get running(){return battleRunning;},
+      get account(){return SITE_ACCOUNT;},
       setSleep(fn){sleep=fn;}, setStrike(fn){playStrike=fn; if (window.BattleMotion) window.BattleMotion = { ...window.BattleMotion, beginBattleAction: fn };},
       battleControl(...args){return battleControl(...args);},
       stopPlayback(){playServerBattle=async()=>{};} };
@@ -870,15 +871,15 @@ test("a confirmed token exchange updates wallet and daily counters only from the
   await until(() => h.count(ep.profile) > 0 && !h.game.Store.connecting);
   const wait = deferred();
   h.respond((call,fallback) => call.path === ep.action ? wait.promise : fallback(call));
-  const before = h.game.save.token, wallet = h.w.eval("SITE_ACCOUNT.quota");
+  const before = h.game.save.token, wallet = h.game.account.quota;
   const pending = h.game.Store.mutate("token_exchange",{count:1});
   await until(() => h.count(ep.action) === 1);
-  assert.equal(h.game.save.token,before);assert.equal(h.w.eval("SITE_ACCOUNT.quota"),wallet);
+  assert.equal(h.game.save.token,before);assert.equal(h.game.account.quota,wallet);
   assertIntentOnly(h.calls.find(call=>call.path===ep.action),["action","count","request_id"]);
   const save=copy(h.game.save);save.token=before+1;save.daily.token_exchanged=1;
   wait.resolve(ok({save,revision:h.database.revision+1,exchange:{count:1,cost_quota:500000,wallet_quota:wallet-500000,daily_used:1,daily_remaining:99}}));
   await pending;
   assert.equal(h.game.save.token,before+1);assert.equal(h.game.save.daily.token_exchanged,1);
-  assert.equal(h.w.eval("SITE_ACCOUNT.quota"),wallet-500000);assert.equal(h.game.Store.profile.quota,wallet-500000);
+  assert.equal(h.game.account.quota,wallet-500000);assert.equal(h.game.Store.profile.quota,wallet-500000);
   assertPrivateStorage(h);
 });

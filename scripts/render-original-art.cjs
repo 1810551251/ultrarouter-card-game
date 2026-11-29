@@ -17,7 +17,10 @@ async function main() {
   try {
     const page = await browser.newPage({deviceScaleFactor:1});
     await page.route('**/*', route => route.abort());
+    const selection = process.argv[2];
+    let rendered = 0;
     for (const [i, entry] of manifest.assets.entries()) {
+      if (selection && !entry.source.includes('/'+selection+'/')) continue;
       const source = path.resolve(root, entry.source), output = path.resolve(root, entry.output);
       if (!source.startsWith(root + path.sep) || !output.startsWith(root + path.sep)) throw Error('Unscoped artwork path');
       const markup = fs.readFileSync(source, 'utf8');
@@ -30,8 +33,9 @@ async function main() {
       const result = spawnSync(python, ['-c', 'from PIL import Image; import sys; Image.open(sys.argv[1]).save(sys.argv[2], "WEBP", lossless=True, method=4)',png,output], {encoding:'utf8',windowsHide:true});
       if (result.status !== 0) throw Error('WebP conversion failed: '+result.stderr);
       fs.unlinkSync(png);
+      rendered++;
     }
-    console.log('Rendered '+manifest.assets.length+' original SVG assets.');
+    console.log('Rendered '+rendered+' original SVG assets.');
   } finally {
     await browser.close();
     if (fs.readdirSync(temp).length === 0) fs.rmdirSync(temp);

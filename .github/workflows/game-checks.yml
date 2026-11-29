@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      review_baseline:
+        description: Optional 40-character commit SHA for the actual source snapshot to upgrade
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -32,15 +37,29 @@ jobs:
   consolidated-database:
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    env:
+      GACHA_REVIEW_BASELINE: ${{ inputs.review_baseline || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Fetch and verify an optional immutable review baseline
+        run: |
+          python3 - <<'PY'
+          import os,re
+          value=os.environ.get('GACHA_REVIEW_BASELINE','')
+          if value and not re.fullmatch(r'[0-9a-f]{40}',value):
+              raise SystemExit('review_baseline must be a lowercase 40-character Git commit SHA')
+          PY
+          if [ -n "$GACHA_REVIEW_BASELINE" ]; then
+            git fetch --no-tags origin "$GACHA_REVIEW_BASELINE"
+            git cat-file -e "$GACHA_REVIEW_BASELINE^{commit}"
+          fi
       - name: Run combat, real three-engine databases and same-database upgrades
         run: |
           mkdir "$RUNNER_TEMP/game-evidence"
-          sh scripts/build-half-cpu.sh --run --rm -e GOMAXPROCS=1 \
+          sh scripts/build-half-cpu.sh --run --rm -e GOMAXPROCS=1 -e GACHA_REVIEW_BASELINE \
             -v "$PWD:/src:ro" -v "$RUNNER_TEMP/game-evidence:/out" \
             ubuntu:24.04 sh /src/docs/pr-six-unit-guilds/harness/run.sh
       - uses: actions/upload-artifact@v4

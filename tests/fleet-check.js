@@ -41,7 +41,8 @@ test("directory shows safe public entries, pages by cursor, and posts only the j
   const { window, document, reads, calls, click } = setup(context);
   await window.renderFleet();
   assert.deepEqual(reads, [["directory", 0]]);
-  assert.equal(document.querySelector("#fleet-body img"), null);
+  assert.equal(document.querySelector('#fleet-body img[src="x"]'), null);
+  assert.ok(document.querySelector('#fleet-body img[src="assets/illustrations/guild-hall.webp"]').hasAttribute("alt"));
   assert.ok(document.getElementById("fleet-pane").textContent.includes("<img src=x>"));
   await click('[data-fleet-act="next"]');
   assert.deepEqual(reads.at(-1), ["directory", 12]);

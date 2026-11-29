@@ -729,7 +729,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return validateGachaVoyageIntent(intent)
 	case "voyage_sweep":
 		return validateGachaSweepIntent(intent)
-	case "shop_refresh", "use_stamina_pack":
+	case "shop", "shop_refresh", "use_stamina_pack":
 		return validateGachaMarketIntent(intent)
 	case "captain_task", "captain_supply", "captain_chest":
 		return validateGachaCaptainIntent(intent)
@@ -1007,11 +1007,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaSkillAction(state, intent, result, now); err != nil {
 				return err
 			}
-		case "shop":
-			if err := buyGachaShopItem(state, *intent.ItemID, now); err != nil {
-				return err
-			}
-		case "shop_refresh", "use_stamina_pack":
+		case "shop", "shop_refresh", "use_stamina_pack":
 			if err := applyGachaMarketIntent(state, intent, result, now); err != nil {
 				return err
 			}

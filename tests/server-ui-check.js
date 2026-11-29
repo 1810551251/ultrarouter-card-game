@@ -237,7 +237,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(w.document.getElementById("modal-box").textContent.includes("30 代币"), "shop confirmation shows the server price");
   await w.buyShopItem("gold"); await tick();
   const purchase = server.calls.filter(c => c.body?.action === "shop").at(-1).body;
-  check(Object.keys(purchase).sort().join() === "action,item_id,request_id", "shop sends item intent without price, reward or save claims");
+  check(Object.keys(purchase).sort().join() === "action,choice,item_id,request_id", "shop sends item intent without price, reward or save claims");
   check(G.save.token === 70 && G.save.market.bought.gold === 1, "shop uses returned personal shelf stock");
   server.save.market.bought = {};
   server.revision++;

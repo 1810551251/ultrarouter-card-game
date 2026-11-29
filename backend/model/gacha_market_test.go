@@ -64,6 +64,37 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 			}
 		}
 	})
+	t.Run("purchase_quote_rejects_previous_stock_window_without_charging", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, local)
+		state.Token = 300
+		seedGachaState(t, user.Id, state)
+		period := strconv.FormatInt(state.Market.Slot, 10)
+		purchase := intent("shop", "gold")
+		purchase.Choice = &period
+		first, err := model.ApplyGachaAction(user.Id, purchase, local)
+		require.NoError(t, err)
+		next := time.UnixMilli(first.Save.Market.Next)
+		replay, err := model.ApplyGachaAction(user.Id, purchase, next)
+		require.NoError(t, err)
+		require.Equal(t, first, replay)
+		purchase.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(user.Id, purchase, next)
+		require.ErrorIs(t, err, model.ErrGachaShopLimit)
+		after := gachaState(t, user.Id, next)
+		require.Equal(t, first.Save.Token, after.Token)
+		require.Equal(t, first.Save.Gold, after.Gold)
+		require.Empty(t, after.Market.Bought)
+		current := strconv.FormatInt(after.Market.Slot, 10)
+		purchase.Choice = &current
+		accepted, err := model.ApplyGachaAction(user.Id, purchase, next)
+		require.NoError(t, err)
+		require.Equal(t, first.Save.Token-30, accepted.Save.Token)
+		for _, invalid := range []string{"0", "-1", "1.5", "01000", "not-a-window"} {
+			purchase.Choice = &invalid
+			require.ErrorIs(t, model.ValidateGachaAction(purchase), model.ErrGachaIntent)
+		}
+	})
 	t.Run("personal_currencies_packs_and_paid_restock", func(t *testing.T) {
 		user, other := gachaUser(t), gachaUser(t)
 		state := gachaState(t, user.Id, local)

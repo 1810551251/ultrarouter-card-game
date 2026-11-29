@@ -69,6 +69,7 @@ SCOPED_FILES = {
     },
     'tests': {
         'tests/navigation-check.js',
+        'tests/market-check.js',
         'tests/server-ui-check.js', 'tests/server-authority-check.js',
         'tests/detail-contrast-check.js', 'tests/cultivation-check.js',
         'tests/refinement-check.js', 'tests/training-check.js',
@@ -116,7 +117,7 @@ def release_files():
         if allowed is not None and relative.as_posix() not in allowed:
             raise RuntimeError('File is not card-game source: '+relative.as_posix())
         if relative.parts[0] == 'assets' and path.suffix.lower() != '.webp':
-            original = re.fullmatch(r'assets/originals/(?:world|xs039)/[a-z0-9_@-]+\.svg', relative.as_posix())
+            original = re.fullmatch(r'assets/originals/(?:world|icons)/[a-z0-9_@-]+\.svg', relative.as_posix())
             illustration = relative.as_posix() in {
                 'assets/illustrations/guild-hall.svg', 'assets/illustrations/guild-raid.svg',
                 'assets/illustrations/festival-harbor.svg', 'assets/illustrations/resource-voyage.svg',

@@ -244,6 +244,90 @@
       "output": "assets/world/title_shenshou.webp",
       "width": 660,
       "height": 210
+    },
+    {
+      "source": "assets/originals/icons/growth.svg",
+      "output": "assets/ui/harbor-growth.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/originals/icons/gear.svg",
+      "output": "assets/ui/harbor-gear.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/originals/icons/pact.svg",
+      "output": "assets/ui/harbor-pact.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/originals/icons/quest.svg",
+      "output": "assets/ui/harbor-quest.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/originals/icons/guild.svg",
+      "output": "assets/ui/harbor-guild.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/originals/icons/festival.svg",
+      "output": "assets/ui/harbor-festival.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/originals/icons/coin.svg",
+      "output": "assets/ui/harbor-coin.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/originals/icons/effort.svg",
+      "output": "assets/ui/harbor-effort.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/originals/icons/gem.svg",
+      "output": "assets/ui/harbor-gem.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/originals/icons/chip.svg",
+      "output": "assets/ui/harbor-chip.webp",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "source": "assets/illustrations/festival-harbor.svg",
+      "output": "assets/illustrations/festival-harbor.webp",
+      "width": 1200,
+      "height": 500
+    },
+    {
+      "source": "assets/illustrations/guild-hall.svg",
+      "output": "assets/illustrations/guild-hall.webp",
+      "width": 1200,
+      "height": 500
+    },
+    {
+      "source": "assets/illustrations/guild-raid.svg",
+      "output": "assets/illustrations/guild-raid.webp",
+      "width": 1200,
+      "height": 500
+    },
+    {
+      "source": "assets/illustrations/resource-voyage.svg",
+      "output": "assets/illustrations/resource-voyage.webp",
+      "width": 1200,
+      "height": 500
     }
   ]
 }

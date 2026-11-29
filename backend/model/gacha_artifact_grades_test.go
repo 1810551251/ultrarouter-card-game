@@ -122,7 +122,9 @@ func TestGachaArtifactQualitiesStaySeparatedAcrossAllLevelsAndFrozenV8(t *testin
 	}
 	state := battleTestState([]string{"c01"}, 40, 3)
 	own := state.Girls["c01"]
+	own.Sockets = 1
 	own.Gems, own.Chips = []string{"ruby~red!120.12"}, []string{"edge_1~red!120.12"}
+	require.True(t, validGachaArtifactCard(own), "frozen fixture must satisfy the same equipment slot rules as a real saved account")
 	oldJSON, err := common.Marshal(gachaFrozenRoster{state, 8})
 	require.NoError(t, err)
 	frozen, err := thawGachaRoster(GachaDocument(oldJSON))

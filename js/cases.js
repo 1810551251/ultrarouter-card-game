@@ -73,7 +73,7 @@ function renderCases() {
   if (casesScreen.epoch !== Store.sessionEpoch) casesScreen = {epoch:Store.sessionEpoch,id:SAVE.squad.find(id => SAVE.girls[id]?.star) || ""};
   if (!SAVE.girls[casesScreen.id]?.star) casesScreen.id="";
   const girl = GIRLS.find(card => card.id === casesScreen.id), own=SAVE.girls[casesScreen.id];
-  host.innerHTML = `<figure class="activity-illustration"><img src="assets/illustrations/resource-voyage.svg" alt="夜色下的调查航路与灯塔"><figcaption>线索、抉择与结案 · 常驻调查玩法</figcaption></figure><p class="activity-intro">调查获得证物，供夜巡定相与遗物封存使用。调查本身不会直接增加卡牌属性。</p>${!SAVE.casebook.active ? `<label class="case-leader-picker">派遣领队<select onchange="selectCaseLeader(this.value)"><option value="">独立调查</option>${GIRLS.filter(card=>SAVE.girls[card.id]?.star).map(card => `<option value="${card.id}" ${card.id===casesScreen.id ? "selected" : ""}>${esc(card.name)}</option>`).join("")}</select></label>` : ""}${casesWorkshopPanel(girl,own)}`;
+  host.innerHTML = `<figure class="activity-illustration"><img src="assets/illustrations/resource-voyage.webp" alt="夜色下的调查航路与灯塔"><figcaption>线索、抉择与结案 · 常驻调查玩法</figcaption></figure><p class="activity-intro">调查获得证物，供夜巡定相与遗物封存使用。调查本身不会直接增加卡牌属性。</p>${!SAVE.casebook.active ? `<label class="case-leader-picker">派遣领队<select onchange="selectCaseLeader(this.value)"><option value="">独立调查</option>${GIRLS.filter(card=>SAVE.girls[card.id]?.star).map(card => `<option value="${card.id}" ${card.id===casesScreen.id ? "selected" : ""}>${esc(card.name)}</option>`).join("")}</select></label>` : ""}${casesWorkshopPanel(girl,own)}`;
 }
 function selectCaseLeader(id) {
   if (!Store.ready() || SAVE.casebook?.active || id && !SAVE.girls[id]?.star) return;

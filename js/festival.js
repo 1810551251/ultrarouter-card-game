@@ -7,7 +7,7 @@ function festivalDateCurrent() {
 }
 
 function festivalPrizes(reward) {
-  return Object.entries(reward).map(([id, count]) => `${esc(Store.profile.items?.items?.[id]?.name || id)} ×${count}`).join(" · ");
+  return Object.entries(reward).map(([id, count]) => `<span class="festival-prize">${typeof atelierIcon === "function" && typeof atelierItem === "function" && atelierItem(id) ? atelierIcon(id) : `<img src="assets/ui/harbor-${id === "gold" || id === "token" ? "coin" : id.includes("gem") ? "gem" : id.includes("chip") ? "chip" : "growth"}.webp" alt="">`}<span>${esc(Store.profile.items?.items?.[id]?.name || id)}<b>×${count}</b></span></span>`).join("");
 }
 
 function renderFestivalToday() {
@@ -21,7 +21,7 @@ function renderPermanentActivities() {
   const options = typeof workshopRules === "function" && workshopRules() ? workshopTabKeys() : [];
   const places = [["dispatch", "密务厅", "七张委托桌"], ["vigil", "夜巡仪轨", "守夜人的誓约"]].filter(([key]) => options.includes(key));
   if (Store.profile?.cases) places.unshift(["cases","异闻调查","取证 · 抉择 · 结案"]);
-  host.innerHTML = places.length ? `<section class="fest-permanent"><h3>常驻去处</h3><div>${places.map(([key, name, note]) => `<button type="button" class="harbor-route" data-desk="${key}"><b>${name}</b><small>${note}</small></button>`).join("")}</div></section>` : "";
+  host.innerHTML = places.length ? `<section class="fest-permanent"><h3>常驻去处</h3><div>${places.map(([key, name, note]) => `<button type="button" class="harbor-route" data-desk="${key}"><img class="harbor-route-icon" src="assets/ui/harbor-${key === "cases" ? "quest" : key === "dispatch" ? "guild" : "pact"}.webp" alt=""><span><b>${name}</b><small>${note}</small></span></button>`).join("")}</div></section>` : "";
   host.onclick = event => {
     const target = event.target.closest("[data-desk]");
     if (!target || !Store.ready() || !places.some(([key]) => key === target.dataset.desk)) return;
@@ -58,7 +58,7 @@ function festivalDraft(form, event) {
 function festivalEventCard(event, log, live) {
   const stamped = log.stamps[event.id], used = log.tries[event.id] || 0;
   const state = stamped ? "已集章" : !live ? "轮值预告" : used >= 3 ? "今日已收场" : `剩余 ${3 - used} 次`;
-  return `<article class="fest-event"><img class="festival-event-art" src="assets/illustrations/${event.kind === "cargo" || event.kind === "tide" ? "resource-voyage" : "festival-harbor"}.svg" alt="" loading="lazy"><header><div><small>${esc(festivalKinds[event.kind])}</small><h3>${esc(event.name)}</h3></div><strong>${state}</strong></header><p>${esc(event.story)}</p><div class="fest-pay">${festivalPrizes(event.reward)}</div>${live && !stamped && used < 3 ? `<form data-fest-id="${esc(event.id)}"><fieldset><legend>${festivalKinds[event.kind]}</legend>${festivalFields(event)}<div class="fest-launch"><output aria-live="polite"></output><button class="harbor-link" type="submit" disabled>提交方案</button></div></fieldset></form>` : ""}</article>`;
+  return `<article class="fest-event"><img class="festival-event-art" src="assets/illustrations/${event.kind === "cargo" || event.kind === "tide" ? "resource-voyage" : "festival-harbor"}.svg" alt="" loading="lazy"><header><div><small>${esc(festivalKinds[event.kind])}</small><h3>${esc(event.name)}</h3></div><strong>${state}</strong></header><details class="activity-details"><summary>委托缘由</summary><p>${esc(event.story)}</p></details><div class="fest-pay">${festivalPrizes(event.reward)}</div>${live && !stamped && used < 3 ? `<form data-fest-id="${esc(event.id)}"><fieldset><legend>${festivalKinds[event.kind]}</legend>${festivalFields(event)}<div class="fest-launch"><output aria-live="polite"></output><button class="harbor-link" type="submit" disabled>提交方案</button></div></fieldset></form>` : ""}</article>`;
 }
 
 async function refreshFestival() {
@@ -114,7 +114,7 @@ function renderFestival() {
     rewards:Object.entries(reward).map(([id,count]) => ({name:Store.profile.items?.items?.[id]?.name || id, count})),
     attributes:{"data-album":threshold}
   })).join("");
-  body.innerHTML = `<figure class="activity-illustration"><img src="assets/illustrations/festival-harbor.svg" alt="星霜港活动码头与庆典灯火"><figcaption>港口航务 · 每一天都有新的委托</figcaption></figure><div class="fest-date"><strong>${esc(log.week)} 航务日历</strong><span>北京时间 · 每日两场</span><button class="harbor-link" type="button" onclick="refreshFestival()">同步</button></div><nav class="fest-week" aria-label="活动星期">${festivalDays.map((label, index) => `<button type="button" data-day="${index}" aria-pressed="${view.day === index}">${label}<small>${index === log.day ? "今日" : index < log.day ? "已结束" : "预告"}</small></button>`).join("")}</nav><div class="fest-events">${events.map(event => festivalEventCard(event, log, live)).join("")}</div><p role="status" class="fest-notice">${esc(view.note)}</p><section class="fest-album"><h3>航务集章册 <small>${stamps} / 14</small></h3><div class="reward-chest-grid" tabindex="0" role="group" aria-label="航章宝箱奖励">${album}</div></section>`;
+  body.innerHTML = `<figure class="activity-illustration"><img src="assets/illustrations/festival-harbor.webp" alt="星霜港活动码头与庆典灯火"><figcaption>港口航务 · 每一天都有新的委托</figcaption></figure><div class="fest-date"><strong>${esc(log.week)} 航务日历</strong><span>北京时间 · 每日两场</span><button class="harbor-link" type="button" onclick="refreshFestival()">同步</button></div><nav class="fest-week" aria-label="活动星期">${festivalDays.map((label, index) => `<button type="button" data-day="${index}" aria-pressed="${view.day === index}">${label}<small>${index === log.day ? "今日" : index < log.day ? "已结束" : "预告"}</small></button>`).join("")}</nav><div class="fest-events">${events.map(event => festivalEventCard(event, log, live)).join("")}</div><p role="status" class="fest-notice">${esc(view.note)}</p><section class="fest-album"><h3>航务集章册 <small>${stamps} / 14</small></h3><div class="reward-chest-grid" tabindex="0" role="group" aria-label="航章宝箱奖励">${album}</div></section>`;
   body.querySelectorAll("[data-day]").forEach(button => button.onclick = () => { view.day = Number(button.dataset.day); view.note = ""; renderFestival(); body.querySelector(`[data-day="${view.day}"]`).focus(); });
   body.querySelectorAll("[data-album]").forEach(button => button.onclick = () => submitFestival("festival_album", {item_id:log.week, count:Number(button.dataset.album)}));
   body.querySelectorAll("form[data-fest-id]").forEach(form => {

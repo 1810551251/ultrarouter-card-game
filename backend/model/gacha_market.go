@@ -208,7 +208,14 @@ func validateGachaMarketIntent(intent GachaActionIntent) error {
 	if intent.Action == "use_stamina_pack" && intent.Choice == nil && gachaMarket.Packs[*intent.ItemID] > 0 {
 		return nil
 	}
-	if intent.Action == "shop_refresh" && (gachaShopCurrency(*intent.ItemID) != "" || *intent.ItemID == "guild") && intent.Choice != nil {
+	if intent.Action == "shop" && gachaShopItem(*intent.ItemID) == nil {
+		return ErrGachaIntent
+	}
+	// Old clients remain valid; new clients pin the displayed stock window.
+	if intent.Action == "shop" && intent.Choice == nil {
+		return nil
+	}
+	if (intent.Action == "shop" || intent.Action == "shop_refresh" && (gachaShopCurrency(*intent.ItemID) != "" || *intent.ItemID == "guild")) && intent.Choice != nil {
 		slot, err := strconv.ParseInt(*intent.Choice, 10, 64)
 		if err == nil && slot > 0 && strconv.FormatInt(slot, 10) == *intent.Choice {
 			return nil
@@ -219,6 +226,12 @@ func validateGachaMarketIntent(intent GachaActionIntent) error {
 
 func applyGachaMarketIntent(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult, now time.Time) error {
 	id := *intent.ItemID
+	if intent.Choice != nil && *intent.Choice != strconv.FormatInt(state.Market.Slot, 10) {
+		return ErrGachaShopLimit
+	}
+	if intent.Action == "shop" {
+		return buyGachaShopItem(state, id, now)
+	}
 	if intent.Action == "use_stamina_pack" {
 		amount := gachaMarket.Packs[id]
 		if amount <= 0 || state.Mats[id] < 1 {
