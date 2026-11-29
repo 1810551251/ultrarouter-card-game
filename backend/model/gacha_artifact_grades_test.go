@@ -66,7 +66,7 @@ func TestGachaArtifactGradeCombatProcsAndFrozenV7(t *testing.T) {
 	frozen, err := thawGachaRoster(GachaDocument(previous))
 	require.NoError(t, err)
 	old, current := unit(frozen, "enemy"), unit(state, "enemy")
-	assert.Equal(t, old.Atk, current.Atk)
+	assert.Greater(t, current.Atk, old.Atk)
 	assert.InDelta(t, .04, old.skillBoost, 1e-9)
 	assert.InDelta(t, .09, current.skillBoost, 1e-9)
 	own.Gems = []string{"ruby~red!110.12", "ruby~gold!110.12", "ruby~white"}
@@ -95,7 +95,53 @@ func TestGachaArtifactGradeCombatProcsAndFrozenV7(t *testing.T) {
 	first := unit(state, "ally")
 	own.Gems = []string{"wind~red!120.1"}
 	last := unit(state, "ally")
-	assert.Equal(t, first.MaxHP+2, last.MaxHP)
+	assert.Equal(t, first.MaxHP+16, last.MaxHP)
 	state.GemInventory = map[string]int{"wind~red!120.12": 100}
 	assert.Equal(t, last.GachaBattleUnit, unit(state, "ally").GachaBattleUnit)
+}
+
+func TestGachaArtifactQualitiesStaySeparatedAcrossAllLevelsAndFrozenV8(t *testing.T) {
+	for _, base := range []string{"ruby", "jade", "wind", "sapphire", "amethyst", "edge_1", "tempo_6", "aegis_3"} {
+		for level := 1; level <= 120; level++ {
+			previous := -100
+			for _, quality := range gachaArtifactGrades.Qualities {
+				item, ok := gachaArtifactTemplate(base)
+				require.True(t, ok)
+				item.Quality, item.Level = quality.ID, level
+				own := &GachaOwnedGirl{Gems: []string{item.id()}}
+				if item.Chip {
+					own.Gems = nil
+					own.Chips = []string{item.id()}
+				}
+				flat, _ := gachaEquippedArtifactGrades(own)
+				value := flat.HP + flat.Atk + flat.Def + flat.Spd + flat.CR + flat.CD
+				assert.Greater(t, value, previous, "%s level %d quality %s", base, level, quality.ID)
+				previous = value
+			}
+		}
+	}
+	state := battleTestState([]string{"c01"}, 40, 3)
+	own := state.Girls["c01"]
+	own.Sockets = 1
+	own.Gems, own.Chips = []string{"ruby~red!120.12"}, []string{"edge_1~red!120.12"}
+	require.True(t, validGachaArtifactCard(own), "frozen fixture must satisfy the same equipment slot rules as a real saved account")
+	oldJSON, err := common.Marshal(gachaFrozenRoster{state, 8})
+	require.NoError(t, err)
+	frozen, err := thawGachaRoster(GachaDocument(oldJSON))
+	require.NoError(t, err)
+	old, err := gachaSquadUnits(frozen, "enemy", "a")
+	require.NoError(t, err)
+	current, err := gachaSquadUnits(state, "enemy", "a")
+	require.NoError(t, err)
+	assert.Greater(t, current[0].Atk, old[0].Atk)
+	assert.Greater(t, current[0].MaxHP, old[0].MaxHP)
+	newJSON, err := freezeGachaRoster(state)
+	require.NoError(t, err)
+	newFrozen, err := thawGachaRoster(GachaDocument(newJSON))
+	require.NoError(t, err)
+	reloaded, err := gachaSquadUnits(newFrozen, "enemy", "a")
+	require.NoError(t, err)
+	assert.Equal(t, current[0].GachaBattleUnit, reloaded[0].GachaBattleUnit)
+	assert.Equal(t, own.Gems, frozen.Girls["c01"].Gems)
+	assert.Equal(t, own.Chips, frozen.Girls["c01"].Chips)
 }

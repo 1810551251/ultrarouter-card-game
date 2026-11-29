@@ -14,6 +14,97 @@ import (
 )
 
 func runGachaWorldMatrix(t *testing.T) {
+	t.Run("world_new_edition_single_hero_and_doubled_prizes_persist", func(t *testing.T) {
+		now := time.Date(2030, 1, 7, 0, 0, 0, 0, time.FixedZone("Beijing", 8*3600))
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		state.Mats["limited_ticket"] = 10
+		seedGachaState(t, user.Id, state)
+		view, err := model.GetGachaWorld(user.Id, now)
+		require.NoError(t, err)
+		require.Equal(t, 2, view.Edition)
+		require.Equal(t, "xs039", view.Hero)
+		require.Equal(t, []string{"xs039"}, view.Rotation)
+		require.Equal(t, 18, view.ShardPercent)
+		require.Equal(t, 80, view.Tiers[0].Shards)
+		require.Equal(t, []model.GachaWorldCardOdds{{Rarity: "SSR", BasisPoints: 10}, {Rarity: "SR", BasisPoints: 1190}, {Rarity: "R", BasisPoints: 7000}}, view.CardOdds)
+		count := 10
+		draw := model.GachaActionIntent{Action: "world_pull", ItemID: &view.SeasonKey, Count: &count, RequestID: uuid.NewString()}
+		result, err := model.ApplyGachaAction(user.Id, draw, now)
+		require.NoError(t, err)
+		require.Len(t, result.Drops, 10)
+		view, err = model.GetGachaWorld(user.Id, now)
+		require.NoError(t, err)
+		require.Equal(t, 2, view.Me.Edition)
+		require.Equal(t, 10, view.Me.Points)
+		before := 0
+		if own := result.Save.Girls["xs039"]; own != nil {
+			before = own.Shards
+			require.Zero(t, own.Star)
+		}
+		count = 8
+		claim := model.GachaActionIntent{Action: "world_chest", ItemID: &view.SeasonKey, Count: &count, RequestID: uuid.NewString()}
+		chest, err := model.ApplyGachaAction(user.Id, claim, now)
+		require.NoError(t, err)
+		require.Equal(t, before+6, chest.Save.Girls["xs039"].Shards)
+		require.Equal(t, 2, chest.Save.Mats["limited_ticket"])
+		replay, err := model.ApplyGachaAction(user.Id, claim, now)
+		require.NoError(t, err)
+		require.Equal(t, chest, replay)
+		next := now.AddDate(0, 0, 7)
+		rolled, err := model.GetGachaWorld(user.Id, next)
+		require.NoError(t, err)
+		require.Equal(t, "xs039", rolled.Hero)
+		require.Len(t, rolled.Unclaimed, 1)
+		require.Equal(t, 80, rolled.Unclaimed[0].PrizeShards)
+		rank := model.GachaActionIntent{Action: "world_rank", ItemID: &view.SeasonKey, RequestID: uuid.NewString()}
+		paid, err := model.ApplyGachaAction(user.Id, rank, next)
+		require.NoError(t, err)
+		require.Equal(t, before+6+80, paid.Save.Girls["xs039"].Shards)
+		require.Zero(t, paid.Save.Girls["xs039"].Star)
+		replay, err = model.ApplyGachaAction(user.Id, rank, next)
+		require.NoError(t, err)
+		require.Equal(t, paid, replay)
+	})
+
+	t.Run("xs039_synthesis_persists_five_stars_and_immutable_battle", func(t *testing.T) {
+		now := time.Date(2026, 11, 30, 10, 0, 0, 0, time.FixedZone("Beijing", 8*3600))
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		state.Girls["xs039"] = &model.GachaOwnedGirl{Shards: 80}
+		seedGachaState(t, user.Id, state)
+		id := "xs039"
+		intent := model.GachaActionIntent{Action: "shard_unlock", GirlID: &id, RequestID: uuid.NewString()}
+		first, err := model.ApplyGachaAction(user.Id, intent, now)
+		require.NoError(t, err)
+		require.Equal(t, 5, first.Save.Girls[id].Star)
+		require.Zero(t, first.Save.Girls[id].Shards)
+		replay, err := model.ApplyGachaAction(user.Id, intent, now)
+		require.NoError(t, err)
+		require.Equal(t, first, replay)
+		intent.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(user.Id, intent, now)
+		require.Error(t, err)
+		require.Equal(t, 5, gachaState(t, user.Id, now).Girls[id].Star)
+		team := []string{id}
+		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "squad", Squad: &team, RequestID: uuid.NewString()}, now)
+		require.NoError(t, err)
+		run, err := model.StartGachaRun(user.Id, "s1", uuid.NewString(), now)
+		require.NoError(t, err)
+		require.NotNil(t, run.Result.Allies[0].Joinery)
+		profile, err := model.GetGachaProfile(user.Id, now.Add(time.Second))
+		require.NoError(t, err)
+		require.NotNil(t, profile.ActiveRun)
+		require.Equal(t, run.Result, profile.ActiveRun.Result, "database reload must retain pulses, positions and every event")
+		require.Equal(t, team, profile.Save.Squad, "battle swaps cannot edit account formation")
+		doneAt := time.UnixMilli(run.ReadyAt).Add(time.Second)
+		finished, err := model.FinishGachaRun(user.Id, run.ID, false, doneAt)
+		require.NoError(t, err)
+		again, err := model.FinishGachaRun(user.Id, run.ID, false, doneAt)
+		require.NoError(t, err)
+		require.Equal(t, finished, again)
+		require.Equal(t, 5, gachaState(t, user.Id, doneAt).Girls[id].Star)
+	})
 	t.Run("world_ticket_replay_week_close_top20_and_permanent_prizes", func(t *testing.T) {
 		zone := time.FixedZone("Beijing", 8*3600)
 		monday := time.Date(2028, 1, 3, 0, 0, 0, 0, zone)
@@ -34,7 +125,7 @@ func runGachaWorldMatrix(t *testing.T) {
 		require.Empty(t, view.Board)
 		require.Equal(t, monday.Format("2006-01-02"), view.SeasonKey)
 		pinned := view.GachaWorldSeason
-		pinned.Hero = "c03"
+		pinned.Hero, pinned.Edition = "c03", 1
 		if pinned.Hero == view.Hero {
 			pinned.Hero = "c15"
 		}

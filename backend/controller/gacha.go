@@ -67,7 +67,7 @@ func writeGachaError(c *gin.Context, err error) {
 	case errors.Is(err, model.ErrGachaStage):
 		status, code, message = http.StatusBadRequest, "GACHA_STAGE_UNKNOWN", "关卡不存在"
 	case errors.Is(err, model.ErrGachaTeam):
-		status, code, message = http.StatusBadRequest, "GACHA_TEAM_INVALID", "请先上阵已拥有的少女，队伍最多四人且不能重复"
+		status, code, message = http.StatusBadRequest, "GACHA_TEAM_INVALID", "请先上阵已拥有的少女，队伍最多六人且不能重复"
 	case errors.Is(err, model.ErrGachaLocked):
 		status, code, message = http.StatusConflict, "GACHA_STAGE_LOCKED", "尚未满足关卡的前置通关或船长等级条件"
 	case errors.Is(err, model.ErrGachaVoyageLimit):
@@ -86,6 +86,10 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_EXPERIENCE_REQUIRED", "等级需要真实经验，金币不能直升；请完成经验训练或挑战副本"
 	case errors.Is(err, model.ErrGachaCaptainClaim):
 		status, code, message = http.StatusConflict, "GACHA_CAPTAIN_CLAIM", "这份奖励不在可领取状态，请同步船长日志查看今日进度和补给时段"
+	case errors.Is(err, model.ErrGachaArtifactFree):
+		status, code, message = http.StatusConflict, "GACHA_ARTIFACT_FREE", "今日免费次数已用或已换日，请同步召唤池；本次没有扣券或代币"
+	case errors.Is(err, model.ErrGachaArtifactFreeFirst):
+		status, code, message = http.StatusConflict, "GACHA_ARTIFACT_FREE_FIRST", "本池今日首抽为免费单抽，请先领取。本次未抽取，也未扣除券或代币"
 	case errors.Is(err, model.ErrGachaMailUnavailable):
 		status, code, message = http.StatusConflict, "GACHA_MAIL_UNAVAILABLE", "附件已领取或邮件已更新，请同步邮箱"
 	case errors.Is(err, model.ErrGachaMailboxFull):
@@ -107,15 +111,21 @@ func writeGachaError(c *gin.Context, err error) {
 	case errors.Is(err, model.ErrGachaCultivationLocked):
 		status, code, message = http.StatusConflict, "GACHA_CULTIVATION_LOCKED", "尚未满足培养条件、已达上限或铭刻未改变，本次不消耗材料"
 	case errors.Is(err, model.ErrGachaDualTeam):
-		status, code, message = http.StatusConflict, "GACHA_DUAL_TEAM_REQUIRED", "请保存八名不同角色的两支队伍；双队试炼要求每名角色至少40级3星"
+		status, code, message = http.StatusConflict, "GACHA_DUAL_TEAM_REQUIRED", "请保存两支角色不重复的队伍，每队4至6人；双队试炼要求每名角色至少40级3星"
 	case errors.Is(err, model.ErrGachaProgressionAdmin):
 		status, code, message = http.StatusForbidden, "GACHA_PROGRESSION_ADMIN", "只有管理员可以修改成长配置"
 	case errors.Is(err, model.ErrGachaConfigVersion):
 		status, code, message = http.StatusConflict, "GACHA_CONFIG_VERSION", "配置版本已更新，请同步成长页面后重新提交新版本"
 	case errors.Is(err, model.ErrGachaShopLimit):
-		status, code, message = http.StatusConflict, "GACHA_SHOP_LIMIT", "商品已售罄、库存已刷新或本店无需补货；请同步商店后重试"
+		status, code, message = http.StatusConflict, "GACHA_SHOP_LIMIT", "个人库存已售罄，或货架已更新／无需刷新；北京时间9、14、21点补满"
 	case errors.Is(err, model.ErrGachaArtifactFree), errors.Is(err, model.ErrGachaArtifactFreeFirst):
 		status, code, message = http.StatusConflict, "GACHA_DRAW_PAYMENT", "请同步召唤池：每日先免费单抽一次，之后使用本池券或代币"
+	case errors.Is(err, model.ErrGachaWalletFunds):
+		status, code, message = http.StatusConflict, "GACHA_WALLET_FUNDS", "站点可用余额不足，请减少兑换数量"
+	case errors.Is(err, model.ErrGachaExchangeUnavailable):
+		status, code, message = http.StatusConflict, "GACHA_EXCHANGE_UNAVAILABLE", "余额兑换暂不可用，请稍后重试"
+	case errors.Is(err, model.ErrGachaExchangeLimit):
+		status, code, message = http.StatusConflict, "GACHA_EXCHANGE_LIMIT", "每日最多兑换获得100代币，北京时间零点重置；请同步后查看剩余额度"
 	case errors.Is(err, model.ErrGachaCapacity):
 		status, code, message = http.StatusConflict, "GACHA_CAPACITY", "资源或灵印背包达到上限，请先使用或分解"
 	case errors.Is(err, model.ErrGachaSigil):

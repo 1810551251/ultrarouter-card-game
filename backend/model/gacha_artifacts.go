@@ -115,11 +115,11 @@ func validateGachaArtifactIntent(intent GachaActionIntent) error {
 		}
 		return validateGachaRefinementIntent(intent)
 	case "draw_gems", "draw_chips":
-		if intent.GirlID != nil || intent.Enabled != nil || intent.Materials != nil || intent.Count == nil || (*intent.Count != 1 && *intent.Count != 10) {
+		if intent.GirlID != nil || intent.Enabled != nil || intent.Count == nil || (*intent.Count != 1 && *intent.Count != 10) {
 			return ErrGachaIntent
 		}
 		if intent.Choice != nil && *intent.Choice == "free" {
-			if intent.ItemID == nil || *intent.Count != 1 {
+			if *intent.Count != 1 || intent.ItemID == nil {
 				return ErrGachaIntent
 			}
 			if _, err := gachaCalendarDay(*intent.ItemID); err != nil {
@@ -256,25 +256,31 @@ func drawGachaArtifacts(state *GachaGameState, intent GachaActionIntent, result 
 		pool = slices.Sorted(maps.Keys(gachaGemSpecs))
 	}
 	payment := GachaArtifactPayment{Resource: ticket, Amount: count}
-	used := state.Daily.ArtifactFree[ticket]
+	freeUsed := state.Daily.ArtifactFree[ticket]
 	switch {
 	case intent.Choice != nil && *intent.Choice == "free":
-		if used || *intent.ItemID != state.Daily.Date {
+		if *intent.ItemID != state.Daily.Date || freeUsed {
 			return ErrGachaArtifactFree
 		}
 		payment.Resource, payment.Amount = "free", 0
-	case !used:
+	case !freeUsed:
 		if intent.Choice != nil || count != 1 {
 			return ErrGachaArtifactFreeFirst
 		}
 		payment.Resource, payment.Amount = "free", 0
 	case intent.Choice != nil && *intent.Choice == "token":
-		payment.Resource, payment.Amount = "token", gachaCultivation.Artifacts.DrawToken*count
+		price := gachaCultivation.Artifacts.DrawToken
+		if price < 1 || price > gachaMaxResource/count {
+			return ErrGachaRunState
+		}
+		payment.Resource, payment.Amount = "token", price*count
 		if state.Token < payment.Amount {
 			return ErrGachaFunds
 		}
-	case state.Mats[ticket] < count:
-		return ErrGachaFunds
+	default:
+		if state.Mats[ticket] < count {
+			return ErrGachaFunds
+		}
 	}
 	counts := map[string]int{}
 	for range count {

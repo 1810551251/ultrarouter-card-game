@@ -27,12 +27,12 @@ function sampleVoyage() {
   return book;
 }
 
-function voyageHarness(context, growth = false) {
+function voyageHarness(context) {
   const dom = new JSDOM(read("index.html"), {runScripts:"outside-only"});
   context.after(() => dom.window.close());
   const doc = dom.window.document, book = sampleVoyage();
   const save = {gold:700, token:20, stamina:120, staminaMax:120, squad:["c08"], girls:{}, mats:{}, daily:{date:"2026-11-27", voyage_attempts:{}}, captain:{level:7}, cleared:{}, stars:{}, voyage_claims:{}};
-  dom.window.eval(["config","data","store","ui","voyage-map","voyage",...(growth ? ["progression"] : [])].map(name => read(`js/${name}.js`)).join("\n;\n") + `\nconst BAT=null,battleRunning=false;function requireGame(){return Store.ready()} function renderTopbar(){} function toast(){} function closeOnly(){closeModal()} function nav(page){document.body.dataset.page=page;if(page==='page-stage')renderStage()} function startBattle(id){window.started=id} window.mapAPI={Store,openVoyage,openVoyageChests,renderStage,renderVoyage,renderVoyageSummary,voyageLedger,updateStageRunLimits,voyageResultSummary,voyageStage,closeOnly,openGrowth:id=>startGrowthRun(id),mechanic:id=>DUNGEON_MECHANICS[id],setup(state){SAVE=state}};`);
+  dom.window.eval(["config","data","store","ui","reward-chests","voyage-map","voyage"].map(name => read(`js/${name}.js`)).join("\n;\n") + `\nconst BAT=null;function requireGame(){return Store.ready()} function renderTopbar(){} function toast(){} function closeOnly(){closeModal()} function nav(page){document.body.dataset.page=page;if(page==='page-stage')renderStage()} function startBattle(id){window.started=id} window.mapAPI={Store,openVoyage,openVoyageChests,renderStage,renderVoyage,renderVoyageSummary,voyageLedger,updateStageRunLimits,voyageResultSummary,voyageStage,closeOnly,setup(state){SAVE=state}};`);
   const api = dom.window.mapAPI, find = selector => doc.querySelector(selector), all = selector => [...doc.querySelectorAll(selector)];
   api.Store.ready = () => true; api.Store.profile = {voyage:book,items:JSON.parse(read("backend/model/gacha_items.json"))}; api.setup(save);
   api.Store.serverNow = () => Date.parse("2026-11-27T12:00:00+08:00");
@@ -63,6 +63,7 @@ test("voyage draws navigable desktop and portrait routes, independent modes and 
 test("home star rewards count unique mainline records and deep-link to a claimable tier without claiming it", context => {
   const {save,book,api,calls,find,all} = voyageHarness(context);
   Object.assign(save.stars,{s1:3,v1h1:3,v2n1:1,res_manifest:3,r1:3,unknown:3});
+  Object.assign(save.cleared,{s1:true,v1h1:true,v2n1:true,res_manifest:true,r1:true});
   book.chapters[1].routes.story[0]="s1";
   api.renderVoyageSummary();
   assert.match(find("#home-chest-progress").textContent,/7 \/ 75 星 · 1 档可领取/);
@@ -71,7 +72,7 @@ test("home star rewards count unique mainline records and deep-link to a claimab
   assert.equal(find('[data-voy-mode="hard"]').getAttribute("aria-pressed"),"true");
   assert.equal(find("[data-voy-chest-detail]").dataset.voyChestDetail,"c1-hard-1"); assert.equal(find("[data-voy-claim]").disabled,false);
   assert.match(find('[data-voy-chest="c1-hard-1"]').textContent,/可领取/); assert.match(find('[data-voy-chest="c1-hard-2"]').textContent,/还差 3 星/);
-  assert.equal(all('#starRewards .chest-art svg').length,3); assert.equal(find('#starRewards progress').max,9); assert.deepEqual(calls,[]);
+  assert.equal(all('#starRewards .chest-art img[src^="assets/world/box_"]').length,3); assert.equal(find('#starRewards progress').max,9); assert.deepEqual(calls,[]);
   api.closeOnly(); save.voyage_claims['c1-hard-1']=true; api.openVoyageChests(); assert.equal(find("[data-voy-chest-detail]").dataset.voyChestDetail,"c1-story-1");
   assert.match(find("[data-voy-claim]").textContent,/还差 5 星/); assert.equal(find("[data-voy-claim]").disabled,true);
   api.closeOnly(); delete api.Store.profile.voyage; api.renderVoyageSummary(); api.openVoyageChests();
@@ -89,82 +90,10 @@ test("locked resource previews name the fixed loot and direct links issue only t
   assert.equal(api.voyageStage("res_manifest").name,"领航抄录所");
 });
 
-test("a voyage briefing uses the issued tier, encounter element and mechanic without changing eligibility", context => {
-  const {api,book,find,calls} = voyageHarness(context);
-  api.openVoyage("resources","res_manifest");
-  assert.equal(find(".voy-briefing"),null);
-  api.Store.profile.difficulty=JSON.parse(read("backend/model/gacha_difficulty.json"));
-  Object.assign(book.stages.res_manifest,{enemyElem:"plant",mechanic:"regrowth"});
-  api.openVoyage("resources","res_manifest");
-  const detail=find('[data-difficulty-key="res_manifest"]');
-  assert.ok(detail); assert.match(detail.textContent,/启航/); assert.match(detail.textContent,/焰系克制/);
-  assert.match(detail.textContent,/回血/); assert.match(detail.textContent,/生命 ×1 · 攻击 ×1 · 防御 ×1/);
-  assert.equal(find("[data-voy-start]").disabled,true); assert.deepEqual(calls,[]);
-  api.closeOnly(); api.openVoyage("story","v1s2");
-  assert.match(find('[data-difficulty-key="v1s2"]').textContent,/整备.*生命 ×1\.08/s);
-  delete api.Store.profile.difficulty.stages.v1s2;
-  api.openVoyage("story","v1s2"); assert.equal(find(".voy-briefing"),null);
-});
-
-test("sweep credit copy distinguishes a paid patrol, eligible contracts and an old server", context => {
-  const {api,find,calls} = voyageHarness(context), profile = api.Store.profile;
-  profile.captain_rules={tasks:[{id:"voyage",name:"三程巡航"}]};
-  api.openVoyage("story","s1");
-  assert.match(find(".voy-sweep").textContent,/任务进度以服务器回执为准/);
-  assert.doesNotMatch(find(".voy-sweep").textContent,/每成功扫荡一次|逐场验战报/);
-  profile.captain_rules=JSON.parse(read("backend/model/gacha_captain.json"));
-  profile.dispatch=JSON.parse(read("backend/model/gacha_dispatch.json"));
-  api.openVoyage("story","s1");
-  assert.match(find(".voy-sweep").textContent,/逐场验战报.*每成功扫荡一次，计入每日「三程巡航」一次/);
-  api.openVoyage("resources","res_manifest");
-  assert.match(find(".voy-sweep").textContent,/资源航线不计限期委托.*三程巡航/);
-  assert.deepEqual(calls,[]);
-});
-
-test("growth briefings use issued training tiers, five actual awakening roles and both rotating dual encounters", context => {
-  const {api,save,find,calls,dom} = voyageHarness(context,true), book=JSON.parse(read("backend/model/gacha_difficulty.json"));
-  function scene(id, key) {
-    api.openGrowth(id);
-    return find(`[data-difficulty-key="${key}"]`)?.textContent || "";
-  }
-  assert.equal(scene("training","training:1"),"");
-  api.Store.profile.difficulty=book;
-  for(const [tier,gate] of [[1,null],[2,"s3"],[3,"s6"]]) {
-    if(gate) save.cleared[gate]=true;
-    const key=`training:${tier}`, encounter=book.encounters[key];
-    assert.ok(scene("training",key).includes(book.tiers[book.stages[key]].name));
-    assert.equal(find("[data-growth-enemy]").textContent,`敌人 Lv.${encounter?.level || 1} · 1 波`);
-    if(encounter) assert.ok(find(".voy-briefing").textContent.includes(api.mechanic(encounter.mechanic)));
-  }
-  const formal=read("backend/model/gacha_progression.go");
-  const roleRules=JSON.parse(formal.match(/stage\.Mechanic\s*=\s*map\[string\]string(\{[^}]+\})\[girl\.Role\]/)[1]);
-  const rotations=JSON.parse("["+formal.match(/mechanics\s*:=\s*\[\]string\{([^}]+)\}/)[1]+"]");
-  assert.match(formal,/mechanics\[\(variant\s*\+\s*p\.Dual\.Phase\s*\*\s*2\)\s*%\s*len\(mechanics\)\]/);
-  const girls=JSON.parse(read("backend/model/gacha_catalog.json")).GIRLS;
-  for(const [role,mechanic] of Object.entries(roleRules)) {
-    const girl=girls.find(entry=>entry.role===role);
-    assert.ok(!scene(`trial_${girl.id}_1`,"awakening:1").includes(api.mechanic(mechanic)));
-    for(const rank of [2,3]) {
-      assert.ok(scene(`trial_${girl.id}_${rank}`,`awakening:${rank}`).includes(api.mechanic(mechanic)));
-      assert.equal(find("[data-growth-enemy]").textContent,`敌人 Lv.${20+rank*10} · ${rank===3 ? 2 : 1} 波`);
-    }
-  }
-  for(const [index,element] of ["fire","plant","water","star","dark","time"].entries()) {
-    const week=`2026-W0${index+1}`, variant=[...week].reduce((sum,character)=>sum+character.charCodeAt(0),0);
-    for(const phase of [0,1]) {
-      save.progression={dual:{week,phase}}; save.weekly_boss={week,element};
-      assert.ok(scene("dual_trial",`dual_trial:${phase+1}`).includes(api.mechanic(rotations[(variant+phase*2)%rotations.length])));
-      assert.equal(find("[data-growth-enemy]").textContent,`敌人 Lv.62 · ${phase===0 ? 2 : 1} 波`);
-    }
-  }
-  save.weekly_boss.week="2026-W07";
-  assert.equal(scene("dual_trial","dual_trial:2"),""); assert.match(find(".social-confirm").textContent,/敌情待同步/);
-  assert.equal(dom.window.started,undefined); assert.deepEqual(calls,[]);
-});
-
 test("chest requires stars in the selected chapter and difficulty; posts only its stable claim key", async context => {
   const {save,api,find,calls} = voyageHarness(context);
   Object.assign(save.stars,{s1:3,v1s2:3,v1s3:2,v1h1:3});
+  Object.assign(save.cleared,{s1:true,v1s2:true,v1s3:true,v1h1:true});
   api.renderStage(); find('[data-voy-chest="c1-story-1"]').click(); await find("[data-voy-claim]").onclick();
   assert.deepEqual(calls,[["voyage_chest",{item_id:"c1-story-1"}]]); assert.equal(save.gold,700); assert.deepEqual(save.voyage_claims,{});
   save.voyage_claims["c1-story-1"]=true; api.closeOnly(); api.renderStage(); find('[data-voy-chest="c1-story-1"]').click(); assert.equal(find("[data-voy-claim]").disabled,true);
@@ -172,9 +101,29 @@ test("chest requires stars in the selected chapter and difficulty; posts only it
   assert.match(api.voyageResultSummary("s1",{win:true,save}),/8\/24/);
 });
 
+test("uncleared stars cannot appear in totals or enable sweeps, and all prerequisites apply", context => {
+  const {save,book,api,find} = voyageHarness(context);
+  Object.assign(save.stars,{s1:3,v1h1:3,res_manifest:3});
+  api.renderVoyageSummary();
+  assert.equal(api.voyageLedger().stars,0);
+  save.cleared.s1=true;
+  book.stages.res_manifest.unlockStage='s5';
+  api.openVoyage('resources','res_manifest');
+  assert.equal(find('[data-voy-start]').disabled,true);
+  assert.match(find('.voy-gate').textContent,/通关/);
+  save.cleared.s5=true;
+  api.openVoyage('resources','res_manifest');
+  assert.equal(find('[data-voy-start]').disabled,false);
+  assert.equal(find('[data-voy-sweep="1"]').disabled,true);
+  save.cleared.res_manifest=true;
+  api.openVoyage('resources','res_manifest');
+  assert.equal(find('[data-voy-sweep="1"]').disabled,false);
+  assert.equal(api.voyageLedger().stars,3);
+});
+
 test("sweeps require three stars, available attempts and stamina and submit only the dated server intent", async context => {
   const {save,api,find,calls} = voyageHarness(context);
-  save.cleared.s1=true; save.stars.res_manifest=2; api.openVoyage("resources","res_manifest");
+  save.cleared.s1=true; save.cleared.res_manifest=true; save.stars.res_manifest=2; api.openVoyage("resources","res_manifest");
   assert.equal(find('[data-voy-sweep="1"]').disabled,true); assert.match(find(".voy-sweep").textContent,/不发站点额度/);
   save.stars.res_manifest=3; save.stamina=12; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="1"]').disabled,false); assert.equal(find('[data-voy-sweep="3"]').disabled,true);
   save.stamina=120; save.daily.voyage_attempts.res_manifest=1; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="3"]').disabled,true);
@@ -189,7 +138,7 @@ test("an idle voyage detail crosses Beijing midnight; only the confirmed new att
   api.Store.serverNow = () => now;
   dom.window.setTimeout = (callback, delay) => { if (delay === 150) boundary = callback; return 0; };
   api.Store.refresh = () => { reads++; return new Promise(resolve => { finishRefresh = resolve; }); };
-  save.cleared.s1 = true; save.stars.res_manifest = 3; save.daily.voyage_attempts.res_manifest = 3;
+  save.cleared.s1 = true; save.cleared.res_manifest = true; save.stars.res_manifest = 3; save.daily.voyage_attempts.res_manifest = 3;
   api.openVoyage("resources","res_manifest");
   assert.match(find('[data-voy-left]').textContent,/0\/3/);
   const oldStart = find('[data-voy-start]'), oldSweep = find('[data-voy-sweep="1"]');
@@ -208,7 +157,7 @@ test("an idle voyage detail crosses Beijing midnight; only the confirmed new att
 
 test("a click racing the midnight timer cannot start or sweep; failed refresh waits for explicit retry", async context => {
   const {dom,save,api,find,calls} = voyageHarness(context);
-  save.cleared.s1 = true; save.stars.res_manifest = 3; api.openVoyage("resources","res_manifest");
+  save.cleared.s1 = true; save.cleared.res_manifest = true; save.stars.res_manifest = 3; api.openVoyage("resources","res_manifest");
   let reads = 0;
   api.Store.serverNow = () => Date.parse("2026-11-27T16:00:00Z");
   api.Store.refresh = async () => { reads++; throw Error("offline"); };

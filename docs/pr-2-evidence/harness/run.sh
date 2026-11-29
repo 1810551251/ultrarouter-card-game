@@ -1,5 +1,10 @@
 #!/bin/sh
 set -eu
+# The historical extractor below targets the pre-PR10 test names and wallet
+# fixture. Use the maintained full matrix when validating a combined tree.
+if [ -f /src/docs/pr-six-unit-guilds/harness/run.sh ]; then
+    exec sh /src/docs/pr-six-unit-guilds/harness/run.sh
+fi
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -qy --no-install-recommends ca-certificates curl gcc libc6-dev git mysql-server postgresql python3

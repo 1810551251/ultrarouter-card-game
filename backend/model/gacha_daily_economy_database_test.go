@@ -19,7 +19,7 @@ func runGachaDailyEconomyMatrix(t *testing.T, clock time.Time) {
 		}
 		return intent
 	}
-	t.Run("daily_real_gear_and_skill_actions_to_chest_and_mail", func(t *testing.T) {
+	t.Run("daily_real_gear_and_skill_actions_to_direct_task_and_chest_rewards", func(t *testing.T) {
 		owner, other := gachaUser(t), gachaUser(t)
 		profile, err := model.GetGachaProfile(owner.Id, now)
 		require.NoError(t, err)
@@ -55,26 +55,30 @@ func runGachaDailyEconomyMatrix(t *testing.T, clock time.Time) {
 			out, err := model.ApplyGachaAction(owner.Id, test.intent, now)
 			require.NoError(t, err)
 			require.Equal(t, 5, out.Save.Daily.CaptainLog.Progress[test.task])
-			require.True(t, out.Save.Daily.CaptainLog.Claimed[test.task], "task reward sent automatically once")
+			require.False(t, out.Save.Daily.CaptainLog.Claimed[test.task], "completing the task must still require an explicit claim")
 			replay, err := model.ApplyGachaAction(owner.Id, test.intent, now)
 			require.NoError(t, err)
 			require.Equal(t, out.Revision, replay.Revision)
+			claim := command("captain_task", out.Save.Daily.Date+":"+test.task)
+			claimed, err := model.ApplyGachaAction(owner.Id, claim, now)
+			require.NoError(t, err)
+			require.True(t, claimed.Save.Daily.CaptainLog.Claimed[test.task])
+			require.Greater(t, claimed.Save.Gold, out.Save.Gold)
+			require.Len(t, claimed.Save.Mailbox.Messages, len(out.Save.Mailbox.Messages))
+			again, err := model.ApplyGachaAction(owner.Id, claim, now)
+			require.NoError(t, err)
+			require.Equal(t, claimed, again)
 		}
 		before := gachaState(t, owner.Id, now)
 		out, err := model.ApplyGachaAction(owner.Id, chest, now)
 		require.NoError(t, err)
 		require.True(t, out.Save.Daily.CaptainLog.Chests["25"])
-		require.Equal(t, before.Mats["stamina_pack_30"], out.Save.Mats["stamina_pack_30"])
-		require.Equal(t, before.Token, out.Save.Token)
-		letterID := "daily:" + before.Daily.Date + ":chest-25"
-		var matches int
+		chestRules := profile.CaptainRules.Chests[0]
+		require.Equal(t, before.Mats["stamina_pack_30"]+chestRules.Resources["stamina_pack_30"], out.Save.Mats["stamina_pack_30"])
+		require.Equal(t, before.Token+chestRules.Resources["token"], out.Save.Token)
 		for _, letter := range out.Save.Mailbox.Messages {
-			if letter.ID == letterID {
-				matches++
-				require.Equal(t, map[string]int{"stamina_pack_30": 1, "token": 5}, letter.Resources)
-			}
+			require.NotEqual(t, "daily:"+before.Daily.Date+":chest-25", letter.ID)
 		}
-		require.Equal(t, 1, matches)
 		retry, err := model.ApplyGachaAction(owner.Id, chest, now)
 		require.NoError(t, err)
 		require.Equal(t, out.Revision, retry.Revision)
@@ -84,18 +88,14 @@ func runGachaDailyEconomyMatrix(t *testing.T, clock time.Time) {
 		tomorrow := now.AddDate(0, 0, 1)
 		_, err = model.ApplyGachaAction(owner.Id, chest, tomorrow)
 		require.ErrorIs(t, err, model.ErrGachaCaptainClaim)
-		mail := command("mail_claim", letterID)
-		_, err = model.ApplyGachaAction(other.Id, mail, tomorrow)
-		require.ErrorIs(t, err, model.ErrGachaMailUnavailable)
-		paid, err := model.ApplyGachaAction(owner.Id, mail, tomorrow)
-		require.NoError(t, err)
-		require.Equal(t, before.Mats["stamina_pack_30"]+1, paid.Save.Mats["stamina_pack_30"])
-		require.Equal(t, before.Token+5, paid.Save.Token)
-		require.Empty(t, paid.Save.Daily.CaptainLog.Chests)
-		require.Zero(t, paid.Save.Daily.CaptainLog.Progress["skill"])
-		mail.RequestID = uuid.NewString()
-		_, err = model.ApplyGachaAction(owner.Id, mail, tomorrow)
-		require.ErrorIs(t, err, model.ErrGachaMailUnavailable)
+		otherState := gachaState(t, other.Id, tomorrow)
+		require.Zero(t, otherState.Mats["stamina_pack_30"])
+		fresh := gachaState(t, owner.Id, tomorrow)
+		require.Equal(t, out.Save.Mats["stamina_pack_30"], fresh.Mats["stamina_pack_30"])
+		require.Equal(t, out.Save.Token, fresh.Token)
+		require.Empty(t, fresh.Daily.CaptainLog.Chests)
+		require.Zero(t, fresh.Daily.CaptainLog.Progress["skill"])
+
 	})
 	t.Run("daily_two_free_pools_explicit_prices_replay_and_midnight", func(t *testing.T) {
 		owner, other := gachaUser(t), gachaUser(t)

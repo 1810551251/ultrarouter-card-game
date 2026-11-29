@@ -38,14 +38,6 @@ var gachaCarry = func() GachaCarryRules {
 	if err := common.Unmarshal(gachaCarryJSON, &rules); err != nil {
 		panic(err)
 	}
-	if len(rules.LevelXP) == 0 || rules.LevelXP[0] != 0 {
-		panic("invalid carry levels")
-	}
-	for index, threshold := range rules.LevelXP {
-		if index > 0 && threshold <= rules.LevelXP[index-1] {
-			panic("invalid carry levels")
-		}
-	}
 	return rules
 }()
 
@@ -117,10 +109,10 @@ func validateGachaCarryIntent(intent GachaActionIntent) error {
 	}
 	switch intent.Action {
 	case "carry_enhance":
-		if intent.GirlID != nil && gachaGirl(*intent.GirlID) != nil && intent.ItemID != nil && gachaCarry.Stones[*intent.ItemID] > 0 {
-			return nil
+		if intent.GirlID == nil || gachaGirl(*intent.GirlID) == nil || intent.ItemID == nil || gachaCarry.Stones[*intent.ItemID] <= 0 {
+			return ErrGachaIntent
 		}
-		return ErrGachaIntent
+		return nil
 	case "carry_craft":
 		if intent.GirlID != nil || intent.ItemID == nil {
 			return ErrGachaIntent
@@ -176,7 +168,7 @@ func applyGachaCarryAction(state *GachaGameState, intent GachaActionIntent, resu
 		}
 		state.Mats[stone]--
 		own.CarryXP = min(maximum, own.CarryXP+gachaCarry.Stones[stone])
-		result.Drops = append(result.Drops, fmt.Sprintf("%s · Lv.%d / 累计经验 %d", gachaItems.Items[own.Carry].Name, gachaCarryLevel(own.CarryXP), own.CarryXP))
+		result.Drops = append(result.Drops, fmt.Sprintf("%s · 等级 %d / 经验 %d", gachaItems.Items[own.Carry].Name, gachaCarryLevel(own.CarryXP), own.CarryXP))
 		return nil
 	}
 	next := ""

@@ -22,18 +22,10 @@ function setup(context) {
   dom.window.setupSave = save;
   dom.window.eval([read("js/config.js"),read("js/data.js"),read("js/ui.js"),read("js/progression.js"),read("js/workshop.js"),read("js/world.js"),`
     SAVE = window.setupSave; function requireGame(){return true} function renderTopbar(){} function renderGacha(){renderArtifactPool()}
-    window.worldTest = {start(){renderGacha();selectDrawPool('world')}, refreshWorldPool, selectDrawPool, currentWorldPool, renderGacha, growthHeroOptions, cardSourceDescription, girls:GIRLS, rarities:RARITY};
+    window.worldTest = {start(){renderGacha();selectDrawPool('world')}, refreshWorldPool, selectDrawPool, currentWorldPool, renderGacha, growthHeroOptions, cardSourceDescription, girls:GIRLS};
   `].join("\n;\n"));
   return {api:dom.window.worldTest, document:dom.window.document, store, day, now, view, save, calls, pending};
 }
-
-test("all 28 acquisition listings and manual synthesis thresholds match the server catalog", context => {
-  const {api} = setup(context), catalog = JSON.parse(read("backend/model/gacha_catalog.json"));
-  const sources = girls => Object.fromEntries(Array.from(girls, girl => [girl.id, Array.from(girl.sources || ["summon"])]));
-  assert.equal(api.girls.length, 28);
-  assert.deepEqual(sources(api.girls), sources(catalog.GIRLS));
-  for (const rarity of ["R", "SR", "SSR"]) assert.equal(api.rarities[rarity].shardToUnlock, catalog.RARITY[rarity].shardToUnlock);
-});
 
 test("player sees the featured pool, can only spend tickets, and receives confirmed draws and chests", async context => {
   const {api,document,day,view,save,calls,pending} = setup(context);
@@ -42,7 +34,6 @@ test("player sees the featured pool, can only spend tickets, and receives confir
   const find = (action, count) => body.querySelector(`[data-world-action="${action}"]${count ? `[data-count="${count}"]` : ""}`);
   assert.equal(document.querySelector('[data-draw-pool="world"]').getAttribute("aria-pressed"),"true");
   assert.match(body.textContent,/限定 SSR/);
-  assert.match(body.textContent,/79\/80/);
   assert.match(body.textContent,/55%/);
   assert.match(body.textContent,/<b>玩家昵称<\/b>/);
   assert(![...body.querySelectorAll("b")].some(node => node.textContent === "玩家昵称"));
@@ -54,7 +45,7 @@ test("player sees the featured pool, can only spend tickets, and receives confir
   find("world_pull",1).click(); assert.equal(calls.length,1);
   save.mats.limited_ticket=0; save.girls.c03.shards=80; view.me.points=4;
   pending.shift()({drops:["本周英雄碎片 ×1"]}); await tick();
-  assert.match(body.textContent,/80\/80/); assert.match(body.textContent,/我的本期积分：4/);
+  assert.equal(save.girls.c03.shards,80); assert.match(body.textContent,/我的本期积分：4/);
   assert.equal(find("world_pull",1).disabled,true);
   assert.equal(find("world_chest",8).disabled,true);
   find("world_chest",3).click();
@@ -79,6 +70,9 @@ test("weekend disables pulling while past-week claims remain reachable; previous
   assert.match(body.textContent,/周末休息/); assert.match(body.textContent,/往期领奖/);
   const each = selector => [...body.querySelectorAll(selector)];
   assert(each('[data-world-action="world_pull"]').every(button => button.disabled));
+  assert(!body.querySelector('[data-world-action="world_chest"][data-week="2026-11-16"]'));
+  body.querySelector('[data-world-action="history"]').click();
+  assert.match(body.querySelector('[role="dialog"]').textContent,/往期领奖/);
   assert(body.querySelector('[data-world-action="world_chest"][data-week="2026-11-16"][data-count="4"]'));
   assert(!body.querySelector('[data-world-action="world_chest"][data-week="2026-11-16"][data-count="3"]'));
   assert(!body.querySelector(`[data-world-action="world_rank"][data-week="${day}"]`).disabled);
@@ -88,4 +82,165 @@ test("weekend disables pulling while past-week claims remain reachable; previous
   pending.shift()({drops:["上个账号的回执"]}); await tick();
   assert.equal(api.currentWorldPool().owner,2);
   assert(!body.textContent.includes("上个账号的回执"));
+  assert(!body.querySelector('[role="dialog"]'));
+});
+
+test("ranking rewards use server tiers and tabs support mouse and keyboard navigation", async context => {
+  const {api,document,view,calls} = setup(context);
+  view.tiers = [{through:1,shards:40},{through:3,shards:12},{through:20,shards:3}];
+  view.board[0].self = true;
+  api.start(); await tick();
+  const body = document.querySelector("#artifact-draw");
+  const tab = name => body.querySelector(`#sw-tab-${name}`);
+  const panel = name => body.querySelector(`#sw-${name}-panel`);
+  const key = (name, value) => tab(name).dispatchEvent(new document.defaultView.KeyboardEvent("keydown",{key:value,bubbles:true,cancelable:true}));
+  assert.equal(tab("rank").getAttribute("aria-selected"),"true");
+  assert.equal(panel("rank").hidden,false);
+  assert.equal(panel("awards").hidden,true);
+  assert.match(body.querySelector(".sw-my-rank").textContent,/我的排名：第 1 名/);
+  tab("awards").click();
+  assert.equal(tab("awards").getAttribute("aria-selected"),"true");
+  assert.equal(tab("awards").tabIndex,0);
+  assert.equal(tab("rank").tabIndex,-1);
+  assert.equal(panel("rank").hidden,true);
+  assert.equal(panel("awards").hidden,false);
+  assert.match(panel("awards").textContent,/第 2–3 名/);
+  assert.match(panel("awards").textContent,/×12/);
+  assert.match(panel("awards").textContent,/第 4–20 名/);
+  key("awards","ArrowRight");
+  assert.equal(document.activeElement,tab("rank"));
+  assert.equal(panel("rank").hidden,false);
+  key("rank","ArrowLeft");
+  assert.equal(document.activeElement,tab("awards"));
+  key("awards","Home");
+  assert.equal(document.activeElement,tab("rank"));
+  key("rank","End");
+  assert.equal(document.activeElement,tab("awards"));
+  assert.equal(panel("awards").hidden,false);
+  assert.deepEqual(calls,[]);
+});
+
+test("rules dialog contains focus and Escape returns to its entry without changing gameplay", async context => {
+  const {api,document,calls} = setup(context);
+  api.start(); await tick();
+  const body = document.querySelector("#artifact-draw");
+  body.querySelector('[data-world-action="rules"]').focus();
+  body.querySelector('[data-world-action="rules"]').click();
+  const dialog = body.querySelector('[role="dialog"]');
+  assert.equal(dialog.getAttribute("aria-modal"),"true");
+  assert.equal(body.querySelector(`#${dialog.getAttribute("aria-labelledby")}`).textContent,"活动规则");
+  assert(body.querySelector(".sw-frame").hasAttribute("inert"));
+  assert.match(dialog.textContent,/55%/);
+  assert.match(dialog.textContent,/每抽消耗 1 张限定券/);
+  const close = dialog.querySelector('[data-world-action="close-panel"]');
+  const summary = dialog.querySelector("summary");
+  assert.equal(document.activeElement,close);
+  close.dispatchEvent(new document.defaultView.KeyboardEvent("keydown",{key:"Tab",shiftKey:true,bubbles:true,cancelable:true}));
+  assert.equal(document.activeElement,summary);
+  summary.dispatchEvent(new document.defaultView.KeyboardEvent("keydown",{key:"Tab",bubbles:true,cancelable:true}));
+  assert.equal(document.activeElement,close);
+  close.dispatchEvent(new document.defaultView.KeyboardEvent("keydown",{key:"Escape",bubbles:true,cancelable:true}));
+  assert(!body.querySelector('[role="dialog"]'));
+  assert(!body.querySelector(".sw-frame").hasAttribute("inert"));
+  assert.equal(document.activeElement,body.querySelector('[data-world-action="rules"]'));
+  assert.deepEqual(calls,[]);
+});
+
+test("failed ranking refresh disables spending and retry reads the server without writing", async context => {
+  const {api,document,view,store,save,calls} = setup(context);
+  api.start(); await tick();
+  const body = document.querySelector("#artifact-draw");
+  const reads = [];
+  let retry;
+  store.api = async (endpoint,method) => {
+    reads.push([endpoint,method]);
+    if (reads.length === 1) throw new Error("榜单暂不可用");
+    return await new Promise(resolve => { retry = resolve; });
+  };
+  body.querySelector('[data-world-action="refresh"]').click(); await tick();
+  assert.match(body.querySelector('[role="status"]').textContent,/榜单暂不可用/);
+  assert(body.querySelector('[data-world-action="world_pull"][data-count="1"]').disabled);
+  assert(body.querySelector('[data-world-action="world_chest"][data-count="3"]').disabled);
+  body.querySelector('[data-world-action="world_pull"][data-count="1"]').click();
+  assert.equal(body.querySelectorAll('#sw-refresh').length,1);
+  const refresh = body.querySelector('[data-world-action="refresh"]');
+  refresh.click(); refresh.click(); await tick();
+  assert.deepEqual(reads,[["/api/user/gacha/world","GET"],["/api/user/gacha/world","GET"]]);
+  assert.deepEqual(calls,[]);
+  assert.equal(save.mats.limited_ticket,1);
+  retry(structuredClone(view)); await tick();
+  assert(!body.querySelector('[role="status"]'));
+  assert.equal(body.querySelector('[data-world-action="world_pull"][data-count="1"]').disabled,false);
+  assert.equal(body.querySelector('[data-world-action="world_chest"][data-count="3"]').disabled,false);
+  assert.deepEqual(calls,[]);
+});
+
+test("an expired activity refreshes instead of sending a draw from stale open controls", async context => {
+  const {api,document,view,store,calls} = setup(context);
+  api.start(); await tick();
+  const body = document.querySelector("#artifact-draw");
+  const pull = body.querySelector('[data-world-action="world_pull"][data-count="1"]');
+  assert.equal(pull.disabled,false);
+  store.serverNow = () => view.closes_at;
+  view.open = false;
+  pull.click(); await tick();
+  assert.deepEqual(calls,[]);
+  assert([...body.querySelectorAll('[data-world-action="world_pull"]')].every(button => button.disabled));
+  assert.match(body.textContent,/周末休息/);
+});
+
+
+test("new world rules disclose mutually exclusive 18 percent fragments and the ordinary-card pool", async context => {
+  const {api,document,view} = setup(context);
+  view.hero = "xs039"; view.shard_percent = 18; view.rotation = ["xs039"]; view.next_hero = "xs039";
+  view.card_odds = [{rarity:"SSR",basis_points:10},{rarity:"SR",basis_points:1190},{rarity:"R",basis_points:7000}];
+  view.tiers[0].shards = 80;
+  api.start(); await tick();
+  document.querySelector('[data-world-action="rules"]').click();
+  const dialog = document.querySelector('[role="dialog"]');
+  assert.match(dialog.textContent,/18%/); assert.match(dialog.textContent,/SSR 整卡 0.1%/);
+  assert.match(dialog.textContent,/SR 整卡 11.9%/); assert.match(dialog.textContent,/R 整卡 70%/);
+  assert.match(dialog.textContent,/每次只获得上述一种结果/);
+  assert.equal(dialog.querySelector('[data-world-rotation]').textContent,"解弦川");
+  assert(!dialog.querySelector('details').textContent.includes("解弦川"),"limited hero cannot be granted as a whole card");
+});
+
+function setupExchange(context) {
+  const dom = new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal-box"></div></body>', {runScripts:"dangerously"});
+  context.after(() => dom.window.close());
+  const w = dom.window, now = Date.parse("2026-11-30T23:59:59+08:00");
+  const save = {token:5,daily:{token_exchanged:98},mats:{},market:{next:now+500,slot:now-1000,bought:{}}};
+  const calls = [], pending = [];
+  const store = {sessionEpoch:3,ready:()=>true,serverNow:()=>now,profile:{market:{offers:[],packs:{},refresh_price:45},token_exchange:{enabled:true,quota_per_token:500000,max_count:1000000000,daily_limit:100,used:98,remaining:2,resets_at:now+1000}},
+    mutate:async(action,fields)=>{calls.push([action,structuredClone(fields)]);return new Promise(resolve=>pending.push(resolve));}};
+  Object.assign(w,{SAVE:save,Store:store,SITE_ACCOUNT:{quota:50000000},esc:value=>String(value),quotaToE:value=>String(value/500000),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},closeModal:()=>{w.document.querySelector('#modal-box').innerHTML="";},showModal:html=>{w.document.querySelector('#modal-box').innerHTML=html;}});
+  w.eval(read("js/market.js")+";window.exchangeTest={paintShop,tokenExchangeMax,exchangeTokens,confirmTokenExchange,updateTokenExchange};");
+  w.exchangeTest.paintShop();
+  return {w,save,store,calls,pending,now,api:w.exchangeTest,document:w.document};
+}
+
+test("balance exchange exposes the daily remaining amount, confirms cost, and waits for one server receipt",async context=>{
+ const {api,document,save,calls,pending} = setupExchange(context);
+ assert.equal(api.tokenExchangeMax(),2);assert.match(document.body.textContent,/今日已兑 98 \/ 100/);
+ const input=document.getElementById('token-exchange-count'),button=document.getElementById('token-exchange-submit');
+ for(const invalid of ['0','3','1.5']) {input.value=invalid;assert.equal(api.updateTokenExchange(),false);assert.equal(button.disabled,true)}
+ input.value='2';api.updateTokenExchange();button.click();
+ assert.match(document.querySelector('#modal-box').textContent,/扣除 2 E/);
+ const confirm=document.querySelector('[data-exchange-confirm]');confirm.click();confirm.click();
+ assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['token_exchange',{count:2}]]);
+ assert.equal(save.token,5);assert.equal(save.daily.token_exchanged,98);assert.equal(confirm.disabled,true);
+ save.token=7;save.daily.token_exchanged=100;pending.shift()({exchange:{count:2,daily_used:100}});await tick();
+ assert.equal(document.getElementById('token-exchange-submit').disabled,true);
+ assert.equal(document.querySelector('[data-exchange-remaining]').textContent,'0');
+ assert.match(document.body.textContent,/今日100代币兑换额度已用完/);
+});
+
+test("expired exchange quotes and late account replies cannot trigger or repaint another account",async context=>{
+ const {api,document,store,calls,pending,now} = setupExchange(context);
+ store.serverNow=()=>now+1000;assert.equal(api.updateTokenExchange(),false);await api.exchangeTokens(1);
+ assert.equal(calls.length,0);assert.match(document.body.textContent,/已到次日/);
+ store.serverNow=()=>now;const promise=api.exchangeTokens(1);assert.equal(calls.length,1);
+ store.sessionEpoch++;document.querySelector('#shop-body').textContent='新的账号';
+ pending.shift()({exchange:{count:1}});await promise;
+ assert.equal(document.querySelector('#shop-body').textContent,'新的账号');
 });

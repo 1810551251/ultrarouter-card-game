@@ -72,13 +72,17 @@ var gachaCaptainRules = func() GachaCaptainRules {
 	if err := common.Unmarshal(gachaCaptainRulesJSON, &rules); err != nil {
 		panic(err)
 	}
-	seen := map[string]bool{}
+	if rules.XPBase <= 0 || rules.XPStep <= 0 || len(rules.Tasks) != 9 || len(rules.Chests) == 0 || len(rules.Supplies) != 3 {
+		panic("invalid captain rules")
+	}
 	points, last := 0, 0
+	seen := map[string]bool{}
 	for _, task := range rules.Tasks {
-		if task.ID == "" || seen[task.ID] || task.Target < 1 || task.Points < 1 || task.XP < 1 || task.Gold < 1 {
+		if task.ID == "" || seen[task.ID] || task.Target <= 0 || task.Points <= 0 || task.XP < 1 || task.Gold < 1 {
 			panic("invalid captain task")
 		}
-		seen[task.ID], points = true, points+task.Points
+		points += task.Points
+		seen[task.ID] = true
 	}
 	for _, chest := range rules.Chests {
 		if chest.Points <= last || chest.ID != strconv.Itoa(chest.Points) || len(chest.Resources) == 0 {
@@ -86,13 +90,13 @@ var gachaCaptainRules = func() GachaCaptainRules {
 		}
 		for _, amount := range chest.Resources {
 			if amount < 1 || amount > gachaMaxResource {
-				panic("invalid captain chest attachment")
+				panic("invalid captain chest resource")
 			}
 		}
 		last = chest.Points
 	}
-	if last != points || points != 100 || len(rules.Tasks) != 9 || len(rules.Supplies) != 3 || rules.XPBase < 1 || rules.XPStep < 1 {
-		panic("invalid captain rules")
+	if last != points {
+		panic("invalid captain point total")
 	}
 	return rules
 }()
@@ -124,6 +128,25 @@ func gachaCaptainSupply(id string) *GachaCaptainSupply {
 		}
 	}
 	return nil
+}
+
+func gachaCaptainChest(id string) *GachaCaptainChest {
+	for index := range gachaCaptainRules.Chests {
+		if gachaCaptainRules.Chests[index].ID == id {
+			return &gachaCaptainRules.Chests[index]
+		}
+	}
+	return nil
+}
+
+func gachaCaptainPoints(log *GachaCaptainDay) int {
+	points := 0
+	for _, task := range gachaCaptainRules.Tasks {
+		if log.Progress[task.ID] >= task.Target {
+			points += task.Points
+		}
+	}
+	return points
 }
 
 func syncGachaCaptain(state *GachaGameState) error {
@@ -169,25 +192,6 @@ func syncGachaCaptain(state *GachaGameState) error {
 		}
 	}
 	return nil
-}
-
-func gachaCaptainChest(id string) *GachaCaptainChest {
-	for index := range gachaCaptainRules.Chests {
-		if gachaCaptainRules.Chests[index].ID == id {
-			return &gachaCaptainRules.Chests[index]
-		}
-	}
-	return nil
-}
-
-func gachaCaptainPoints(log *GachaCaptainDay) int {
-	points := 0
-	for _, task := range gachaCaptainRules.Tasks {
-		if log.Progress[task.ID] >= task.Target {
-			points += task.Points
-		}
-	}
-	return points
 }
 
 func migrateGachaCaptainDay(tx *gorm.DB, userID int, state *GachaGameState, now time.Time) error {
@@ -346,7 +350,7 @@ func recordGachaCaptainAction(state *GachaGameState, action string) {
 	switch action {
 	case "wish":
 		advanceGachaCaptainTask(state, "wish")
-	case "card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "gear_upgrade", "gear_auto", "gear_star", "weapon_upgrade", "skill_point", "skill_auto":
+	case "card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "gear_upgrade", "gear_auto", "gear_star", "weapon_upgrade", "carry_enhance", "skill_point", "skill_auto":
 		advanceGachaCaptainTask(state, "outfit")
 	}
 }
@@ -376,15 +380,13 @@ func applyGachaCaptainClaim(state *GachaGameState, intent GachaActionIntent, res
 		if chest == nil || log.Chests[id] || gachaCaptainPoints(log) < chest.Points {
 			return ErrGachaCaptainClaim
 		}
-		title := fmt.Sprintf("每日积分宝箱 · %d 分", chest.Points)
-		if err := sendGachaMail(state, "daily:"+day+":chest-"+id, title, "任务积分已达标，请领取本箱附件。", chest.Resources, 0, now); err != nil {
+		if err := grantGachaDirectResources(state, chest.Resources, result, now); err != nil {
 			return err
 		}
 		if log.Chests == nil {
 			log.Chests = map[string]bool{}
 		}
 		log.Chests[id] = true
-		result.Drops = append(result.Drops, title+"已发送至邮箱")
 		return nil
 	}
 	if intent.Action == "captain_supply" {
@@ -393,23 +395,27 @@ func applyGachaCaptainClaim(state *GachaGameState, intent GachaActionIntent, res
 		if supply == nil || hour < supply.Start || hour >= supply.End || log.Supplies[id] {
 			return ErrGachaCaptainClaim
 		}
-		if err := sendGachaMail(state, "meal:"+day+":"+id, supply.Name, "本时段补给已寄达，领取附件增加体力，超过自然恢复上限的部分保留。", map[string]int{"stamina": supply.Stamina}, 0, now); err != nil {
-			return err
+		if state.Stamina > gachaMaxResource-supply.Stamina {
+			return ErrGachaCapacity
+		}
+		state.Stamina += supply.Stamina
+		if state.Stamina >= state.StaminaMax {
+			state.StaminaTs = now.UnixMilli()
 		}
 		log.Supplies[id] = true
-		result.Drops = append(result.Drops, supply.Name+"已发送至邮箱")
+		result.Drops = append(result.Drops, fmt.Sprintf("%s · 体力 +%d", supply.Name, supply.Stamina))
 		return nil
 	}
 	task := gachaCaptainTask(id)
 	if task == nil || log.Claimed[id] || log.Progress[id] < task.Target {
 		return ErrGachaCaptainClaim
 	}
-	if err := deliverGachaDailyMail(state, now); err != nil {
-		return err
+	if state.Gold > gachaMaxResource-task.Gold {
+		return ErrGachaCapacity
 	}
-	if !log.Claimed[id] {
-		return ErrGachaMailboxFull
-	}
-	result.Drops = append(result.Drops, task.Name+"奖励已发送至邮箱")
+	state.Gold += task.Gold
+	grantGachaCaptainXP(state, task.XP, &result.Drops)
+	log.Claimed[id] = true
+	result.Drops = append(result.Drops, fmt.Sprintf("%s · 金币 +%d", task.Name, task.Gold))
 	return nil
 }

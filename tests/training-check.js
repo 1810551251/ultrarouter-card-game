@@ -11,8 +11,8 @@ function setup(context) {
   const dom = new JSDOM(read("index.html"),{runScripts:"outside-only"});
   context.after(() => dom.window.close());
   const source = ["config","store","data","ui","progression","atelier","training","experience","workshop","battle"].map(name => read(`js/${name}.js`));
-  dom.window.eval(source.join("\n;\n") + `\nfunction requireGame(){return Store.ready()}\nwindow.trainingTest={Store,openWorkshop,selectTrainingPanel,selectEffortStat,trainingQuote,trainingSkillQuote,updateTrainingClock,actTraining,renderSquad,atelierGrowthDossier,finalStats,paintWorkshop,cardLevelCost,openUpgradePicker,confirmUpgradeFeed,setup(state){SAVE=state}};`);
-  const view = dom.window.trainingTest, state = {girls:{c01:{star:2,level:30,training:{plus:1}},c08:{star:1,level:30}},squad:["c01"],gold:1000,mats:{training_ink:20,break_seal:3},daily:{}};
+  dom.window.eval(source.join("\n;\n") + `\nfunction requireGame(){return Store.ready()}\nwindow.trainingTest={Store,openWorkshop,selectTrainingPanel,selectEffortStat,selectEffortMaterial,trainingBaseSkill,trainingSkillValues,trainingQuote,trainingSkillQuote,updateTrainingClock,actTraining,renderSquad,atelierGrowthDossier,finalStats,paintWorkshop,cardLevelCost,openUpgradePicker,confirmUpgradeFeed,setup(state){SAVE=state}};`);
+  const view = dom.window.trainingTest, state = {girls:{c01:{star:2,level:30,training:{plus:1}},c08:{star:1,level:30}},squad:["c01"],gold:1000,mats:{training_ink:20,effort_stone:20,effort_advanced:4,break_seal:3},daily:{}};
   view.Store.profile = {training:config("training"),cultivation:config("cultivation"),equipment:config("equipment"),items:config("items")};
   view.Store.ready = () => true;
   state.skill_pool = {points:4,tick_at:100000};
@@ -31,12 +31,11 @@ test("all grades finish their own + tiers before crossing; card frames distingui
   assert.equal(view.trainingQuote("c01").canBreak,true);
   own.level = 9;
   assert.equal(view.trainingQuote("c01").canBreak,false);
-  own.training = {grade:1,plus:2}; own.star=1; own.level=20; state.mats.training_ink=42; state.gold=3379;
+  own.training = {grade:1,plus:2}; own.star=1; own.level=20; state.mats.training_ink=42;
   view.paintWorkshop(); assert.match(document.querySelector('[data-break-cost]').textContent,/42 \/ 43 还差 1/);
   assert.equal(view.trainingQuote('c01').canBreak,false);
   state.mats.training_ink++; assert.equal(view.trainingQuote('c01').canBreak,false);
-  assert.match(document.querySelector('[data-break-cost]').textContent,/金币3379 \/ 3380 还差 1/);
-  state.gold++; assert.equal(view.trainingQuote('c01').canBreak,true);
+  state.gold = view.trainingQuote('c01').breakGold; assert.equal(view.trainingQuote('c01').canBreak,true);
   own.level = 60; own.star = 12;
   let previous = 0;
   for (const [index,grade] of view.Store.profile.training.grades.entries()) {
@@ -72,15 +71,15 @@ test("effort carries floors, exposes its selected stat, and refuses an incomplet
   view.openWorkshop("c01","training"); view.selectTrainingPanel("effort");
   assert.equal(document.querySelectorAll("[data-effort-stat]").length,5);
   assert.equal(document.querySelector('[data-effort-route]'),null);
-  assert.match(document.querySelector("[data-effort-budget]").textContent,/至少 8 个游戏日/);
+  assert.match(document.querySelector("[data-effort-budget]").textContent,/每日训练不限次数/);
   await view.actTraining("effort_promote"); await view.actTraining("effort_train");
   assert.deepEqual(calls,[]);
   view.selectEffortStat("res"); await view.actTraining("effort_train");
-  assert.deepEqual(calls,[["effort_train",{girl_id:"c01",choice:"res"}]]);
+  assert.deepEqual(calls,[["effort_train",{girl_id:"c01",choice:"res",item_id:"effort_stone"}]]);
   assert.equal(card.effort.res,150); assert.equal(state.mats.training_ink,20);
   assert.equal(view.trainingQuote("c01","res").batch,1);
   await view.actTraining("effort_train_max"); assert.equal(calls.at(-1)[0],"effort_train_max");
-  state.daily.effort_spent={c01:10}; assert.equal(view.trainingQuote("c01","res").canTrain,false);
+  state.daily.effort_spent={c01:10}; assert.equal(view.trainingQuote("c01","res").canTrain,true);
   card.effort.res = 160; view.paintWorkshop();
   assert.equal(document.querySelector('[data-training-action="effort_train"]').disabled,true);
   assert.equal(document.querySelector('[data-training-action="effort_promote"]').disabled,false);
@@ -93,12 +92,20 @@ test("effort carries floors, exposes its selected stat, and refuses an incomplet
   view.selectTrainingPanel('effort');
   assert.equal(document.querySelector('[data-effort-stat="res"] progress').value,0);
   assert.match(document.querySelector('[data-effort-stat="res"]').textContent,/160\/400/);
-  state.daily.effort_spent = {}; state.gold = 464; view.paintWorkshop();
-  assert.equal(view.trainingQuote('c01','res').effortGold,155);
-  assert.match(document.querySelector('[data-training-action="effort_train_max"]').textContent,/2 次 · 310 金币/);
-  state.gold=154; view.paintWorkshop();
-  assert.equal(document.querySelector('[data-training-action="effort_train"]').disabled,true);
-  assert.equal(document.querySelector('[data-training-action="effort_train_max"]').disabled,true);
+});
+
+test("effort stones can fund training but not a breakthrough", context => {
+  const {view,state,document} = setup(context);
+  state.mats.training_ink = 0;
+  state.mats.effort_stone = 3;
+  const quote = view.trainingQuote("c01","atk");
+  assert.equal(quote.canTrain, true);
+  assert.equal(quote.canBreak, false);
+  assert.equal(quote.batch, 3);
+  view.openWorkshop("c01","training"); view.selectTrainingPanel("effort");
+  assert.match(document.querySelector("[data-effort-budget]").parentElement.textContent,/普通努力值 · 持有 3/);
+  state.gold = 0;
+  assert.equal(view.trainingQuote("c01","atk").canTrain, false);
 });
 
 test("selected books quote a real multi-level gain, clamp at 150 and submit only material counts", async context => {
@@ -142,15 +149,16 @@ test("book preview and submit stop at the current captain level without spending
 
 test("skills use only confirmed shared points and gold; single, automatic and purchase intents are distinct", async context => {
   const {view,state,document} = setup(context), calls = [];
+  const {upgrade_gold_base:base,upgrade_gold_step:step} = view.Store.profile.training.skill_pool;
   view.Store.mutate = async (action,fields) => { calls.push([action,JSON.parse(JSON.stringify(fields))]); return null; };
   view.openWorkshop("c01","training"); view.selectTrainingPanel("skills");
   assert.equal(document.querySelectorAll("[data-skill-line]").length,3);
   assert.equal(document.querySelector("[data-skill-points]").textContent,"4/20");
   assert.equal(view.trainingSkillQuote("c01","normal").count,4);
-  assert.equal(view.trainingSkillQuote("c01","normal").cost,224);
+  assert.equal(view.trainingSkillQuote("c01","normal").cost,4*base+6*step);
   await view.actTraining("skill_point","invented"); await view.actTraining("skill_buy",-1); await view.actTraining("skill_buy",17);
   state.gold = 29; await view.actTraining("skill_point","normal"); await view.actTraining("skill_buy",1); assert.deepEqual(calls,[]);
-  state.gold = 100; assert.equal(view.trainingSkillQuote("c01","normal").count,2);
+  state.gold = 2*base+step; assert.equal(view.trainingSkillQuote("c01","normal").count,2);
   await view.actTraining("skill_point","normal"); await view.actTraining("skill_auto","normal");
   state.gold = 600; await view.actTraining("skill_buy",5);
   assert.deepEqual(calls,[["skill_point",{girl_id:"c01",choice:"normal"}],["skill_auto",{girl_id:"c01",choice:"normal"}],["skill_buy",{count:5}]]);
@@ -160,9 +168,7 @@ test("skills use only confirmed shared points and gold; single, automatic and pu
   assert.equal(normal.querySelector('[data-skill-learned]').textContent,"12"); assert.equal(normal.querySelector('[data-skill-effective]').textContent,"0");
   assert.equal(normal.querySelector('[data-skill-up]').disabled,true);
   state.girls.c01.level = 7; assert.equal(view.trainingSkillQuote("c01","normal").effective,7);
-  state.girls.c01.level = 13; state.gold = 701;
-  assert.equal(view.trainingSkillQuote("c01","normal").count,0);
-  state.gold++; assert.equal(view.trainingSkillQuote("c01","normal").count,1);
+  state.girls.c01.level = 13; assert.equal(view.trainingSkillQuote("c01","normal").count,1);
   state.skill_pool.points = 0; view.openWorkshop("c08","training"); view.selectTrainingPanel("skills");
   assert.equal(document.querySelectorAll("[data-skill-auto]:disabled").length,3);
   await view.actTraining("skill_auto","rage"); assert.equal(calls.length,3);
@@ -173,18 +179,6 @@ test("skills use only confirmed shared points and gold; single, automatic and pu
   resolve({drops:["old training receipt"]}); await pending;
   assert.doesNotMatch(document.body.textContent,/old training receipt/);
   assert.equal(document.querySelector('[data-training-action="card_breakthrough"]').disabled,false);
-});
-
-test("older hosts retain linear skill quotes and do not advertise absent training gold charges", context => {
-  const {view,state,document} = setup(context), rules = view.Store.profile.training;
-  delete rules.skill_pool.upgrade_gold_quadratic;
-  for (const field of ["base","step","quadratic"]) {delete rules.break_cost["gold_"+field]; delete rules["effort_gold_"+field];}
-  assert.equal(view.trainingSkillQuote("c01","normal").cost,168);
-  state.gold=0; view.openWorkshop("c01","training");
-  const quote = view.trainingQuote("c01","hp");
-  assert.equal(quote.breakGold,0); assert.equal(quote.canBreak,true);
-  assert.equal(quote.effortGold,0); assert.equal(quote.batch,10);
-  assert.doesNotMatch(document.querySelector('[data-break-cost]').textContent,/金币/);
 });
 
 test("the display requests server regeneration at 20 seconds and never awards a point from a browser timer", async context => {
@@ -201,4 +195,56 @@ test("the display requests server regeneration at 20 seconds and never awards a 
   state.skill_pool = {points:1,tick_at:time}; finish({save:state}); await pending;
   assert.equal(document.querySelector('[data-skill-points]').textContent,"1/20");
   assert.equal(document.querySelector('[data-skill-up="normal"]').disabled,false);
+});
+
+
+test("ordinary and advanced effort consume explicit materials, ignore old quota, and never spend ink", async context => {
+  const {view,state,document} = setup(context), calls = [];
+  state.daily.effort_spent = {c01:10}; state.gold = 10000;
+  state.mats.effort_stone = 0; state.mats.training_ink = 9999;
+  assert.equal(view.trainingQuote("c01","hp").canTrain,false);
+  state.mats.effort_stone = 100;
+  assert.equal(view.trainingQuote("c01","hp").batch,16);
+  view.openWorkshop("c01","training"); view.selectTrainingPanel("effort"); view.selectEffortMaterial("effort_advanced");
+  assert.match(document.querySelector('[data-effort-material="effort_advanced"]').textContent,/每次 \+50.*315 金币/);
+  assert.equal(document.querySelector('[data-effort-material="effort_advanced"]').getAttribute('aria-pressed'),'true');
+  const quote = view.trainingQuote("c01","hp","effort_advanced");
+  assert.equal(quote.gain,50); assert.equal(quote.batch,4);
+  view.Store.mutate = async (action,fields) => {calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;};
+  await view.actTraining("effort_train_max");
+  assert.deepEqual(calls,[["effort_train_max",{girl_id:"c01",choice:"hp",item_id:"effort_advanced"}]]);
+  assert.equal(state.mats.effort_advanced,4); assert.equal(state.mats.training_ink,9999);
+});
+
+test("skill descriptions and exact next-rank coefficients remain visible, including awakened skills and fixed joinery effects", context => {
+  const {view,state,document} = setup(context);
+  view.openWorkshop("c01","training"); view.selectTrainingPanel("skills");
+  assert.match(document.querySelector('[data-skill-line="normal"] [data-skill-description]').textContent,/对单体造成100%攻击伤害/);
+  assert.match(document.querySelector('[data-skill-comparison="normal"]').textContent,/100%100.5%/);
+  state.girls.c01.awakening = 1; state.girls.c01.branch = "focus";
+  view.paintWorkshop();
+  assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/256%257.28%/);
+  state.girls.xs039 = {star:5,level:30,training:{skills:{rage:4,passive:3}}};
+  view.openWorkshop("xs039","training"); view.selectTrainingPanel("skills");
+  assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/163.2%164%.*153%153.75%.*必杀施放回怒01/);
+  assert.match(document.querySelector('[data-skill-comparison="passive"]').textContent,/普攻额外回怒01.*2526/);
+  assert.match(document.querySelector('.tr-fixed-skill').textContent,/必杀穿刺210%.*保持固定/);
+  assert.match(document.querySelector('[data-skill-line="rage"] [data-skill-description]').textContent,/消耗1亮榫点/);
+});
+
+
+test("awakened support previews show healing and shields without unused damage coefficients", context => {
+  const {view} = setup(context), rules = view.Store.profile.training.skill_pool;
+  const girl = {id:"fixture",role:"support",skills:{skill:{target:"enemy",mult:2,healMult:1.5,shieldMult:1},normal:{mult:1}}};
+  for (const [branch,target] of [["guard","team"],["mirror","team"],["purify","team"],["renew","ally"],["rally","team"]]) {
+    const own = {awakening:3,branch}, base = view.trainingBaseSkill(girl,own);
+    assert.equal(base.target,target);
+    const rows = view.trainingSkillValues(girl,own,"rage",1,rules);
+    assert.equal(rows.some(([label])=>label==="伤害倍率"),false,branch);
+    assert.ok(rows.some(([label])=>label==="护盾倍率" || label==="治疗倍率"),branch);
+  }
+  for (const branch of ["focus","sweep","suppress"]) {
+    const rows = view.trainingSkillValues(girl,{awakening:3,branch},"rage",1,rules);
+    assert.ok(rows.some(([label])=>label==="伤害倍率"),branch);
+  }
 });

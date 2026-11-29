@@ -101,7 +101,7 @@ func validateGachaBuildState(state *GachaGameState) error {
 		}
 	}
 	for id, spent := range state.Daily.EffortSpent {
-		if !gachaCardOwned(state.Girls[id]) || spent < 0 || spent > gachaTraining.EffortDaily {
+		if !gachaCardOwned(state.Girls[id]) || spent < 0 || spent > 10 {
 			return ErrGachaRunState
 		}
 	}

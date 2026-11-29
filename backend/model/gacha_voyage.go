@@ -3,7 +3,6 @@ package model
 import (
 	"errors"
 	"fmt"
-	"math"
 	"slices"
 )
 
@@ -84,6 +83,15 @@ func buildGachaVoyage() GachaVoyageCatalog {
 				id := fmt.Sprintf("v%d%s%d", number, []string{"s", "h", "n"}[tier], node+1)
 				level := base.EnemyLv + 2*node + tier*12
 				point := &GachaVoyagePoint{GachaStage: GachaStage{ID: id, Name: name, Img: base.Img, Cost: base.Cost + tier*2, EnemyLv: level, Waves: 1 + tier, EnemyCount: 2 + index/2, StarRound: 6 + tier*2, Exp: base.Exp + 10*node + 45*tier, HasBoss: node == len(names)-1, EnemyElem: region.element}, Kind: mode, Description: "沿航标穿过" + region.landmark + "，夺回本段航道。", CaptainMin: []int{0, 8, 15}[tier], Prize: []GachaVoyagePrize{{"gold", 90 + 45*number + 60*tier}, {[]string{"training_ink", "gear_rivet", "break_seal"}[tier], number + 1}}}
+				if tier == 2 {
+					point.Prize = append(point.Prize, GachaVoyagePrize{"effort_advanced", 1})
+				} else {
+					amount := 2
+					if tier == 1 || point.HasBoss {
+						amount = 4
+					}
+					point.Prize = append(point.Prize, GachaVoyagePrize{"effort_stone", amount})
+				}
 				if tier > 0 || point.HasBoss {
 					point.Mechanic = region.mechanic
 				}
@@ -114,20 +122,19 @@ func buildGachaVoyage() GachaVoyageCatalog {
 	}
 	resources := []struct {
 		id, name, gate, elem, mechanic, description string
-		cost, level, waves, enemies                 int
+		level, waves, enemies                       int
 		prize                                       []GachaVoyagePrize
 	}{
-		{"res_manifest", "领航抄录所", "s1", "plant", "", "夺回漂流航志，为新伙伴备齐经验书。", 6, 12, 1, 2, []GachaVoyagePrize{{"field_notes", 2}, {"training_manual", 1}}},
-		{"res_forge", "浮船锻造厂", "s5", "fire", "fury", "趁炉心过热前击退守卫，拖回强化与升星工料。", 8, 22, 2, 2, []GachaVoyagePrize{{"gear_plate", 6}, {"gear_thread", 6}, {"gear_rivet", 3}}},
-		{"res_ink", "潮墨档案库", "s2", "water", "barrier", "破开水幕，取回训练卷宗与晋阶印章。", 9, 30, 1, 3, []GachaVoyagePrize{{"training_ink", 5}, {"break_seal", 1}}},
-		{"res_caravan", "星砂护商线", "s4", "time", "silence", "在静默潮带护送商队归港，回收钱箱与行旅凭证。", 10, 38, 2, 3, []GachaVoyagePrize{{"gold", 1200}, {"route_badge", 3}}},
-		{"res_mine", "深海星锻井", "s3", "dark", "venom", "深入侵蚀矿层，打捞洗练剂、星锻矿与觉醒核心。", 12, 48, 2, 2, []GachaVoyagePrize{{"forge_ore", 7}, {"weapon_core", 1}, {"iv_solvent", 1}}},
-		{"res_salvage", "棱镜打捞湾", "s6", "star", "reflection", "避开反射屏障，从沉船保险舱取出宝芯凭券。", 14, 60, 2, 3, []GachaVoyagePrize{{"gem_ticket", 1}, {"chip_ticket", 1}}},
+		{"res_manifest", "领航抄录所", "s1", "plant", "", "夺回漂流航志，为新伙伴备齐经验书。", 12, 1, 2, []GachaVoyagePrize{{"field_notes", 2}, {"training_manual", 1}}},
+		{"res_forge", "浮船锻造厂", "s5", "fire", "fury", "趁炉心过热前击退守卫，拖回强化与升星工料。", 22, 2, 2, []GachaVoyagePrize{{"gear_plate", 6}, {"gear_thread", 6}, {"gear_rivet", 3}}},
+		{"res_ink", "潮墨档案库", "s2", "water", "barrier", "破开水幕，取回训练卷宗与晋阶印章。", 30, 1, 3, []GachaVoyagePrize{{"training_ink", 5}, {"break_seal", 1}, {"effort_stone", 5}, {"effort_advanced", 1}}},
+		{"res_caravan", "星砂护商线", "s4", "time", "silence", "在静默潮带护送商队归港，回收钱箱与行旅凭证。", 38, 2, 3, []GachaVoyagePrize{{"gold", gachaCatalog.ActivityPayouts.CaravanGold}, {"route_badge", 3}}},
+		{"res_mine", "深海星锻井", "s3", "dark", "venom", "深入侵蚀矿层，打捞洗练剂与觉醒核心。", 48, 2, 2, []GachaVoyagePrize{{"forge_ore", 7}, {"weapon_core", 1}, {"iv_solvent", 1}}},
+		{"res_salvage", "棱镜打捞湾", "s6", "star", "reflection", "避开反射屏障，从沉船保险舱取出宝芯凭券。", 60, 2, 3, []GachaVoyagePrize{{"gem_ticket", 1}, {"chip_ticket", 1}}},
 	}
 	for index, supply := range resources {
-		supply.prize = append(supply.prize, GachaVoyagePrize{"token", supply.cost})
 		supply.prize = append(supply.prize, GachaVoyagePrize{"dungeon_coin", gachaMarket.DungeonCoins[index]})
-		point := &GachaVoyagePoint{GachaStage: GachaStage{ID: supply.id, Name: supply.name, Img: gachaCatalog.Stages[index].Img, Cost: supply.cost, EnemyLv: supply.level, Waves: supply.waves, EnemyCount: supply.enemies, StarRound: 6 + supply.waves, Exp: supply.level * 3, EnemyElem: supply.elem, Mechanic: supply.mechanic, HasBoss: index >= 4}, Kind: "resources", Description: supply.description, Requires: []string{supply.gate}, DailyLimit: 3, Prize: supply.prize}
+		point := &GachaVoyagePoint{GachaStage: GachaStage{ID: supply.id, Name: supply.name, Img: gachaCatalog.Stages[index].Img, Cost: gachaMarket.DungeonStamina[index], EnemyLv: supply.level, Waves: supply.waves, EnemyCount: supply.enemies, StarRound: 6 + supply.waves, Exp: supply.level * 3, EnemyElem: supply.elem, Mechanic: supply.mechanic, HasBoss: index >= 4}, Kind: "resources", Description: supply.description, Requires: []string{supply.gate}, DailyLimit: 3, Prize: supply.prize}
 		book.Stages[supply.id] = point
 		book.Resources = append(book.Resources, supply.id)
 	}
@@ -142,6 +149,9 @@ func checkGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint) error
 		return nil
 	}
 	if point.CaptainMin > 0 && gachaCaptainLevel(state) < point.CaptainMin {
+		return ErrGachaLocked
+	}
+	if point.UnlockStage != "" && !state.Cleared[point.UnlockStage] {
 		return ErrGachaLocked
 	}
 	for _, previous := range point.Requires {
@@ -159,6 +169,15 @@ func checkGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint) error
 }
 
 func migrateGachaVoyage(state *GachaGameState) {
+	// A star record is meaningful only after a confirmed clear. Never turn a
+	// stray star value into a clear or use it to unlock stages and chests.
+	for id, stars := range state.Stars {
+		if !state.Cleared[id] || stars <= 0 {
+			delete(state.Stars, id)
+		} else if stars > gachaMaxStars {
+			state.Stars[id] = gachaMaxStars
+		}
+	}
 	if state.VoyageEdition != 0 {
 		return
 	}
@@ -179,11 +198,6 @@ func grantGachaVoyagePrize(state *GachaGameState, prizes []GachaVoyagePrize) ([]
 		current := state.Mats[prize.Item]
 		if prize.Item == "gold" {
 			current = state.Gold
-		} else if prize.Item == "token" {
-			current = state.Token
-			if state.Daily.TokenGained < 0 || state.Daily.TokenGained > math.MaxInt-prize.Amount {
-				return nil, ErrGachaCapacity
-			}
 		} else if gachaItems.Items[prize.Item].Name == "" {
 			return nil, ErrGachaRunState
 		}
@@ -196,10 +210,6 @@ func grantGachaVoyagePrize(state *GachaGameState, prizes []GachaVoyagePrize) ([]
 		name := "金币"
 		if prize.Item == "gold" {
 			state.Gold += prize.Amount
-		} else if prize.Item == "token" {
-			state.Token += prize.Amount
-			state.Daily.TokenGained += prize.Amount
-			name = "代币"
 		} else {
 			state.Mats[prize.Item] += prize.Amount
 			name = gachaItems.Items[prize.Item].Name
@@ -239,7 +249,9 @@ func claimGachaVoyageChest(state *GachaGameState, id string, result *GachaAction
 	}
 	stars := 0
 	for _, point := range route {
-		stars += min(gachaMaxStars, max(0, state.Stars[point]))
+		if state.Cleared[point] {
+			stars += min(gachaMaxStars, max(0, state.Stars[point]))
+		}
 	}
 	if state.VoyageClaims[id] || stars < chest.Stars {
 		return ErrGachaVoyageChest
@@ -273,13 +285,10 @@ func awardGachaVoyageMilestones(state *GachaGameState, point *GachaVoyagePoint, 
 }
 
 func settleGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint, snapshot *GachaRunSnapshot, report *GachaBattleReport, result *GachaFinishResult) error {
-	prizes := point.Prize
-	if point.Kind == "resources" && snapshot.RulesVersion < gachaUncappedTokenVersion {
-		prizes = slices.DeleteFunc(slices.Clone(prizes), func(prize GachaVoyagePrize) bool {
-			return prize.Item == "token" || prize.Item == "dungeon_coin" || prize.Item == "iv_solvent"
-		})
+	if !result.Win || !report.Win {
+		return nil
 	}
-	drops, err := grantGachaVoyagePrize(state, prizes)
+	drops, err := grantGachaVoyagePrize(state, point.Prize)
 	if err != nil {
 		return err
 	}
@@ -292,5 +301,6 @@ func settleGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint, snap
 	state.Cleared[point.ID] = true
 	state.Stars[point.ID] = max(report.Stars, state.Stars[point.ID])
 	settleGachaVigil(state, &point.GachaStage, snapshot, report, result)
+	// Dispatch is settled once by FinishGachaRun, including losses and abandonment.
 	return nil
 }

@@ -188,6 +188,8 @@ function updateGrowthRest(startTimer = false) {
   else if (startTimer && growthRestTimer === null) growthRestTimer = setInterval(() => updateGrowthRest(false), 1000);
 }
 
+function growthMaterialSources(costs) { return typeof cultivationCostSources === "function" ? cultivationCostSources(costs) : ""; }
+
 function growthAwakeningMarkup(id) {
   const own = SAVE.girls[id], girl = GIRLS.find(g => g.id === id);
   if (!own || !girl) return "";
@@ -202,7 +204,7 @@ function growthAwakeningMarkup(id) {
     <div class="growth-exp"><span>等级经验 ${own.level >= cardLevelLimit() ? `已达当前卡级上限 Lv.${cardLevelLimit()}` : `${own.exp || 0}/${cardLevelCost(own.level)}`}</span><div class="mode-progress"><div style="width:${own.level >= cardLevelLimit() ? 100 : Math.min(100,(own.exp || 0)/cardLevelCost(own.level)*100)}%"></div></div></div>
     <p class="mode-note">${full ? "路线可以低成本改选；接着培养第二支队伍。" : `觉醒${rank}消耗${cost}契约印，当前${p.marks}。${passed ? "专属试炼已通过。" : "需要先通过对应试炼。"}`}</p>
     <div class="growth-branches">${branches.map(b => `<div class="growth-branch ${b.id === own.branch ? "selected" : ""}"><b>${esc(b.name)}</b><p>${esc(b.description)}</p><button type="button" class="gbtn gbtn-sm" onclick="confirmGrowthBranch('${id}','${b.id}')" ${own.awakening ? b.id === own.branch || SAVE.gold < 250 ? "disabled" : "" : !eligible ? "disabled" : ""}><span>${own.awakening ? b.id === own.branch ? "当前路线" : "改选 · 250金币" : "选择路线并觉醒"}</span></button></div>`).join("")}</div>
-    <div class="growth-actions"><button type="button" data-growth-run class="gbtn gbtn-sm" onclick="startGrowthRun('trial_${id}_${rank}')" ${!ready || battleRunning ? "disabled" : ""}><span>${passed ? "练习专属试炼" : `挑战${rank}阶专属试炼`}</span><span class="sub">免费重试 · 练习不重复产出</span></button>${own.awakening && !full ? `<button type="button" class="gbtn gbtn-sm gbtn-primary" onclick="confirmGrowthAwakening('${id}')" ${eligible ? "" : "disabled"}><span>觉醒${rank}阶 · ${cost}契约印</span></button>` : ""}<button type="button" class="gbtn gbtn-sm" onclick="openGirl('${id}')"><span>查看装备与升星</span></button></div></article>`;
+    <div class="growth-actions"><button type="button" data-growth-run class="gbtn gbtn-sm" onclick="startGrowthRun('trial_${id}_${rank}')" ${!ready || battleRunning ? "disabled" : ""}><span>${passed ? "练习专属试炼" : `挑战${rank}阶专属试炼`}</span><span class="sub">免费重试 · 练习不重复产出</span></button>${own.awakening && !full ? `<button type="button" class="gbtn gbtn-sm gbtn-primary" onclick="confirmGrowthAwakening('${id}')" ${eligible ? "" : "disabled"}><span>觉醒${rank}阶 · ${cost}契约印</span></button>` : ""}<button type="button" class="gbtn gbtn-sm" onclick="openGirl('${id}')"><span>查看装备与升星</span></button></div>${growthMaterialSources({contract_mark:full ? 0 : cost,gold:own.awakening ? 250 : 0})}</article>`;
 }
 
 function growthMainlineMarkup() {
@@ -216,28 +218,31 @@ function growthMainlineMarkup() {
 function growthDualMarkup() {
   const p = SAVE.progression, dual = p.dual;
   const owned = GIRLS.filter(g => (SAVE.girls[g.id]?.star || 0) > 0).map(g => g.id);
-  const selected = [...SAVE.squad, ...(p.reserve_squad || [])];
-  for (const id of owned) if (selected.length < 8 && !selected.includes(id)) selected.push(id);
+  const selected = [[...SAVE.squad], [...(p.reserve_squad || [])]];
+  for (const team of selected) for (const id of owned) if (team.length < 4 && !selected.flat().includes(id)) team.push(id);
   const locked = dual.squads?.length === 2;
-  return `<article class="mode-card growth-dual" id="growth-dual"><div class="mode-card-head"><div><p class="social-kicker">八名不同角色 · 每周机制轮换</p><h3>双队契约试炼</h3></div><span class="growth-badge">${dual.cleared ? `本周完成 · ${dual.best_rounds}回合` : `已完成${dual.phase || 0}/2战`}</span></div><p class="mode-note">一队清场，一队应对首领机制。每名角色至少40级3星；两战各消耗14体力，失败可重试。开局锁定八名角色，之后改常用队伍不会替换已锁定名单。</p>
-    <div class="growth-team-editor">${[0, 1].map(team => `<fieldset><legend>第${team + 1}队</legend>${[0, 1, 2, 3].map(slot => `<label>位置${slot + 1}<select id="growth-team-${team * 4 + slot}" onchange="updateGrowthTeams()"><option value="">请选择角色</option>${growthHeroOptions(selected[team * 4 + slot], true)}</select></label>`).join("")}</fieldset>`).join("")}</div>
+  return `<article class="mode-card growth-dual" id="growth-dual"><div class="mode-card-head"><div><p class="social-kicker">每队 4–6 人 · 每周机制轮换</p><h3>双队契约试炼</h3></div><span class="growth-badge">${dual.cleared ? `本周完成 · ${dual.best_rounds}回合` : `已完成${dual.phase || 0}/2战`}</span></div><p class="mode-note">一队清场，一队应对首领机制。每名角色至少40级3星；两战各消耗14体力，失败可重试。保存时两队人数相同、角色不重复，未选位置按顺序补齐。开局锁定名单，之后改常用队伍不会替换已锁定名单。</p>
+    <div class="growth-team-editor">${[0, 1].map(team => `<fieldset><legend>第${team + 1}队 · 最多6人</legend>${Array.from({ length: 6 }, (_, slot) => `<label>${slot < 3 ? "前排" : "后排"}${slot + 1}<select id="growth-team-${team * 6 + slot}" onchange="updateGrowthTeams()"><option value="">${slot < 4 ? "请选择角色" : "可选角色"}</option>${growthHeroOptions(selected[team][slot], true)}</select></label>`).join("")}</fieldset>`).join("")}</div>
     <p id="growth-team-warning" class="growth-team-warning" role="status"></p><div class="growth-actions"><button type="button" class="gbtn gbtn-sm" id="growth-team-save" onclick="saveGrowthTeams()"><span>保存两支常用队伍</span></button><button type="button" data-growth-run class="gbtn gbtn-sm gbtn-primary" id="growth-dual-start" onclick="startGrowthRun('dual_trial')" ${dual.cleared || !SAVE.cleared.s6 || SAVE.stamina < 14 ? "disabled" : ""}><span>${dual.cleared ? "本周试炼已完成" : `挑战第${(dual.phase || 0) + 1}战 · 14体力`}</span></button></div>
-    ${locked ? `<div class="growth-locked"><b>本周锁定名单</b>${dual.squads.map((team, i) => `<p>第${i + 1}队：${team.map(id => esc(GIRLS.find(g => g.id === id)?.name || id)).join("、")}</p>`).join("")}</div>` : ""}</article>`;
+    ${!dual.cleared ? growthMaterialSources({stamina:14}) : ""}${locked ? `<div class="growth-locked"><b>本周锁定名单</b>${dual.squads.map((team, i) => `<p>第${i + 1}队：${team.map(id => esc(GIRLS.find(g => g.id === id)?.name || id)).join("、")}</p>`).join("")}</div>` : ""}</article>`;
 }
 
+function growthTeamSelection() {
+  return [0, 1].map(team => Array.from({ length: 6 }, (_, slot) => document.getElementById("growth-team-" + (team * 6 + slot))?.value || "").filter(Boolean));
+}
 function updateGrowthTeams(updateRest = true) {
-  const values = Array.from({ length: 8 }, (_, i) => document.getElementById("growth-team-" + i)?.value || "");
+  const teams = growthTeamSelection(), values = teams.flat();
   const warning = document.getElementById("growth-team-warning"), save = document.getElementById("growth-team-save"), start = document.getElementById("growth-dual-start");
   if (!warning || !save || !start) return;
-  const distinct = values.every(Boolean) && new Set(values).size === 8;
+  const distinct = teams[0].length >= 4 && teams[0].length === teams[1].length && new Set(values).size === values.length;
   save.disabled = !distinct;
   const saved = [...SAVE.squad, ...(SAVE.progression.reserve_squad || [])];
-  const qualified = saved.length === 8 && new Set(saved).size === 8 && saved.every(id => SAVE.girls[id]?.level >= 40 && SAVE.girls[id]?.star >= 3);
+  const qualified = SAVE.squad.length >= 4 && SAVE.squad.length <= 6 && (SAVE.progression.reserve_squad || []).length >= 4 && (SAVE.progression.reserve_squad || []).length <= 6 && new Set(saved).size === saved.length && saved.every(id => SAVE.girls[id]?.level >= 40 && SAVE.girls[id]?.star >= 3);
   const locked = SAVE.progression.dual.squads?.length === 2;
-  const same = values.every((id, i) => id === saved[i]);
+  const same = teams[0].length === SAVE.squad.length && values.length === saved.length && values.every((id, i) => id === saved[i]);
   start.disabled = Boolean(battleRunning || SAVE.progression.dual.cleared || !SAVE.cleared.s6 || SAVE.stamina < 14 || !locked && (!qualified || !same));
   start.dataset.baseBlocked = start.disabled ? "1" : "0";
-  warning.textContent = !distinct ? "需要选择八名不同角色，不能两队重复使用。" : !same && !locked ? "先保存当前两队，再开启试炼。" : !qualified && !locked ? "已保存的八名角色都需要至少40级3星。" : locked ? "本周试炼继续使用已锁定名单。" : "两队已保存，满足要求后可以出战。";
+  warning.textContent = locked ? "本周试炼继续使用已锁定名单。" : !same && !distinct ? "保存时每队选择相同人数（4–6人），不能重复角色。" : !same ? "先保存当前两队，再开启试炼。" : !qualified ? "已保存的两队都需要4–6人，每名角色至少40级3星。" : "两队已保存，可以出战。";
   if (updateRest) updateGrowthRest(false);
 }
 
@@ -284,6 +289,7 @@ async function unlockShardGirl(id) {
   if (document.body.dataset.page === "page-squad") renderSquad();
   if (document.body.dataset.page === "page-bag") renderBag();
   if (document.body.dataset.page === "page-gacha") renderGacha();
+  if (document.body.dataset.page === "page-codex" && typeof renderCodex === "function") { renderCodex(); return; }
   openGirl(id);
 }
 
@@ -300,7 +306,7 @@ function confirmGrowthBranch(id, choice) {
   if (!own || !branch) return;
   const action = own.awakening ? "awakening_branch" : "awakening";
   const cost = own.awakening ? "250金币，觉醒阶级保留" : `${Store.profile.progression.rules.awakening_costs[0]}契约印`;
-  showModal(`<h3>${esc(branch.name)}</h3><div class="social-confirm"><p>${esc(branch.description)}</p><p>本次消耗${esc(cost)}。两条路线互斥，之后可以改选。</p></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="growthMutate('${action}',{girl_id:'${id}',choice:'${choice}'})"><span>确认路线</span></button></div>`);
+  showModal(`<h3>${esc(branch.name)}</h3><div class="social-confirm"><p>${esc(branch.description)}</p><p>本次消耗${esc(cost)}。两条路线互斥，之后可以改选。</p></div>${growthMaterialSources(own.awakening ? {gold:250} : {contract_mark:Store.profile.progression.rules.awakening_costs[0]})}<div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="growthMutate('${action}',{girl_id:'${id}',choice:'${choice}'})"><span>确认路线</span></button></div>`);
 }
 
 function confirmGrowthAwakening(id) {
@@ -308,38 +314,7 @@ function confirmGrowthAwakening(id) {
   const own = SAVE.girls[id];
   if (!own || !own.awakening || own.awakening >= 3) return;
   const rank = own.awakening + 1, cost = Store.profile.progression.rules.awakening_costs[rank - 1];
-  showModal(`<h3>觉醒${rank}阶？</h3><div class="social-confirm"><p>消耗${cost}契约印，永久强化当前专属路线。角色等级、星级与装备不回退。</p></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="growthMutate('awakening',{girl_id:'${id}'})"><span>确认觉醒</span></button></div>`);
-}
-
-function growthRunBriefing(id) {
-  const book = Store.profile?.difficulty;
-  if (!book) return "";
-  const scene = {waves:1}, trial = /^trial_(c\d+)_(\d)$/.exec(id);
-  let key, level;
-  if (trial) {
-    const girl = GIRLS.find(candidate => candidate.id === trial[1]), rank = Number(trial[2]);
-    if (!girl) return "";
-    key = `awakening:${rank}`;
-    level = 20 + rank * 10;
-    scene.enemyElem = girl.elem;
-    scene.waves = GACHA_RUN_MODES[id].waves;
-    if (rank >= 2) scene.mechanic = {tank:"reflection",heal:"venom",support:"silence",sdps:"barrier",adps:"regrowth"}[girl.role];
-  } else if (id === "dual_trial") {
-    const dual = SAVE.progression?.dual, weekly = SAVE.weekly_boss;
-    if (![0,1].includes(dual?.phase) || !/^\d{4}-W\d{2}$/.test(dual.week) || weekly?.week !== dual.week) return '<p role="status">本周双队敌情待同步，请刷新后查看。</p>';
-    const cycle = ["barrier","regrowth","reflection","silence","venom","fury"];
-    const variant = Array.from(dual.week).reduce((sum, character) => sum + character.charCodeAt(0), 0);
-    key = `dual_trial:${dual.phase + 1}`;
-    level = 62;
-    scene.waves = dual.phase === 0 ? 2 : 1;
-    scene.enemyElem = weekly.element;
-    scene.mechanic = cycle[(variant + dual.phase * 2) % cycle.length];
-  } else if (id === "training") {
-    key = `training:${SAVE.cleared.s6 ? 3 : SAVE.cleared.s3 ? 2 : 1}`;
-    level = book.encounters?.[key]?.level || 1;
-  } else return "";
-  const detail = dungeonBriefing(key,scene);
-  return detail ? `<p data-growth-enemy>敌人 Lv.${esc(level)} · ${scene.waves} 波</p>${detail}` : "";
+  showModal(`<h3>觉醒${rank}阶？</h3><div class="social-confirm"><p>消耗${cost}契约印，永久强化当前专属路线。角色等级、星级与装备不回退。</p></div>${growthMaterialSources({contract_mark:cost})}<div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="growthMutate('awakening',{girl_id:'${id}'})"><span>确认觉醒</span></button></div>`);
 }
 
 function startGrowthRun(id) {
@@ -348,12 +323,12 @@ function startGrowthRun(id) {
   const mode = GACHA_RUN_MODES[id];
   if (!mode?.progression) return;
   const note = id === "training" ? "出战角色获得固定真实经验，使用最早的积攒训练机会；失败不消耗资格，不产出E或金币。" : id === "dual_trial" ? "按本周锁定队伍出战，每战14体力。两战完成获得金币、灵印粉尘和本周记录，不产出额外契约印。" : "角色达到等级和星级要求后可挑战。首次通过解锁对应觉醒资格；练习不重复计委托，也不发资源。";
-  showModal(`<h3>${esc(mode.name)}</h3><div class="social-confirm"><p>${esc(note)}</p>${growthRunBriefing(id)}<p>只有服务端确认结算才会记录胜负与奖励。</p></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="closeModal();startBattle('${id}')"><span>确认挑战</span></button></div>`);
+  showModal(`<h3>${esc(mode.name)}</h3><div class="social-confirm"><p>${esc(note)}</p><p>胜负与奖励由服务端保存，即使关页面也会结算。</p></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="closeModal();startBattle('${id}')"><span>确认挑战</span></button></div>`);
 }
 
 async function saveGrowthTeams() {
-  const squad = Array.from({ length: 8 }, (_, i) => document.getElementById("growth-team-" + i)?.value || "");
-  if (!squad.every(Boolean) || new Set(squad).size !== 8) return toast("两支队伍必须使用八名不同角色");
+  const teams = growthTeamSelection(), squad = teams.flat();
+  if (teams[0].length < 4 || teams[0].length !== teams[1].length || new Set(squad).size !== squad.length) return toast("每队选择相同人数（4–6人），两队不可重复角色");
   await growthMutate("teams_save", { squad });
 }
 
@@ -367,7 +342,7 @@ function openSigilRefine(id) {
   const sigil = SAVE.sigils[id];
   if (!sigil) return;
   const keys = Object.keys(sigil.affixes).sort();
-  showModal(`<h3>灵印定向培养</h3><div class="social-confirm"><p>消耗一次周定向机会、500金币与10灵印粉尘。只替换选中的一条属性，保留家族和另一条属性，保证该类型的中档数值；不会降低已更好的同类型属性。</p><label class="growth-select">要替换的属性<select id="refine-slot">${keys.map((key, i) => `<option value="${i + 1}">${SIGIL_STATS[key].name} ${sigil.affixes[key]}${SIGIL_STATS[key].unit}</option>`).join("")}</select></label><label class="growth-select">目标类型<select id="refine-type">${Object.entries(SIGIL_STATS).map(([key, value]) => `<option value="${key}">${value.name}</option>`).join("")}</select></label></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="confirmSigilRefine('${id}')" ${growthBudget().refinement < 1 || SAVE.gold < 500 || (SAVE.mats.sigil_dust || 0) < 10 ? "disabled" : ""}><span>确认定向 · ${growthBudget().refinement}次剩余</span></button></div>`);
+  showModal(`<h3>灵印定向培养</h3><div class="social-confirm"><p>消耗一次周定向机会、500金币与10灵印粉尘。只替换选中的一条属性，保留家族和另一条属性，保证该类型的中档数值；不会降低已更好的同类型属性。</p><label class="growth-select">要替换的属性<select id="refine-slot">${keys.map((key, i) => `<option value="${i + 1}">${SIGIL_STATS[key].name} ${sigil.affixes[key]}${SIGIL_STATS[key].unit}</option>`).join("")}</select></label><label class="growth-select">目标类型<select id="refine-type">${Object.entries(SIGIL_STATS).map(([key, value]) => `<option value="${key}">${value.name}</option>`).join("")}</select></label></div>${growthMaterialSources({gold:500,sigil_dust:10})}<div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="confirmSigilRefine('${id}')" ${growthBudget().refinement < 1 || SAVE.gold < 500 || (SAVE.mats.sigil_dust || 0) < 10 ? "disabled" : ""}><span>确认定向 · ${growthBudget().refinement}次剩余</span></button></div>`);
 }
 
 async function confirmSigilRefine(id) {

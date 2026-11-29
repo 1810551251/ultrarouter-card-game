@@ -117,8 +117,8 @@ var gachaCultivation = func() GachaCultivationRules {
 		panic(err)
 	}
 	individual := rules.Individual
-	if rules.Artifacts.DrawToken < 1 || rules.Artifacts.DrawToken > gachaMaxResource/10 || individual.Gold < 1 || individual.Solvent < 1 || len(individual.Stats) != 6 || len(individual.LockTokens) != len(individual.Stats) || individual.LockTokens[0] != 0 {
-		panic("invalid cultivation prices")
+	if individual.Gold < 1 || individual.Solvent < 1 || len(individual.Stats) != 6 || len(individual.LockTokens) != len(individual.Stats) || individual.LockTokens[0] != 0 {
+		panic("invalid individual value prices")
 	}
 	for index := 1; index < len(individual.LockTokens); index++ {
 		if individual.LockTokens[index] <= individual.LockTokens[index-1] || individual.LockTokens[index] > gachaMaxResource {
@@ -156,7 +156,7 @@ func applyGachaIndividualAction(state *GachaGameState, own *GachaOwnedGirl, inte
 		return nil
 	}
 	locked := bits.OnesCount(uint(own.IVLocks))
-	if locked >= len(rules.LockTokens) {
+	if locked >= len(rules.Stats) || locked >= len(rules.LockTokens) {
 		return ErrGachaCultivationLocked
 	}
 	tokens := rules.LockTokens[locked]
@@ -245,6 +245,8 @@ func thawGachaRoster(document GachaDocument) (*GachaGameState, error) {
 		roster.previousMastery = true
 	case 7:
 		roster.previousTraining = true
+	case 8:
+		roster.previousArtifactGrowth = true
 	case gachaPowerVersion:
 	default:
 		return nil, ErrGachaRunState

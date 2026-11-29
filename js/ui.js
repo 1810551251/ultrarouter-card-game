@@ -11,6 +11,8 @@ function esc(value) {
 /* ---------- 页面路由 ---------- */
 function nav(pageId) {
   if (!requireGame()) return;
+  if (typeof closeGameDirectory === "function") closeGameDirectory();
+  if (pageId !== "page-codex" && typeof closeCodexDialogs === "function") closeCodexDialogs(false);
   if (typeof discardArtifactReturn === "function") discardArtifactReturn();
   stopArenaPolling();
   if (typeof stopGrowthRestTimer === "function") stopGrowthRestTimer();
@@ -26,12 +28,13 @@ function nav(pageId) {
   document.body.classList.toggle("in-battle", pageId === "page-battle");  // 横屏战斗全屏态
   document.body.dataset.page = pageId;                                    // 供样式按页面微调
   const R = { "page-home": renderHome, "page-gacha": renderGacha,
-              "page-squad": renderSquad, "page-stage": renderStage,
+              "page-squad": renderSquad, "page-codex": typeof renderCodex === "function" ? renderCodex : null, "page-stage": renderStage,
               "page-modes": renderModes, "page-growth": typeof renderGrowth === "function" ? renderGrowth : null,
               "page-bag": renderBag, "page-shop": renderShop, "page-arena": renderArena,
               "page-captain": typeof renderCaptain === "function" ? renderCaptain : null,
               "page-festival": typeof renderFestival === "function" ? renderFestival : null,
               "page-fleet": typeof renderFleet === "function" ? renderFleet : null,
+              "page-cases": typeof renderCases === "function" ? renderCases : null,
               "page-mail": typeof renderHarborMail === "function" ? renderHarborMail : null }[pageId];
   if (R) R();
   if (pageId === "page-modes") refreshModes();
@@ -107,7 +110,14 @@ async function retryGameAction() {
   else if (result.queue) { await refreshArenaQueue(); }
   if (result.queue) { await Store.refresh(); renderTopbar(); }
   if (result.arena) showArenaResult(result.arena);
-  if (result.ladder) showArenaResult(result.ladder);
+  if (result.ladder) {
+    lastArenaResult = result.ladder; lastArenaEpoch = Store.sessionEpoch;
+    watchArenaResult();
+  }
+  if (result.guild_battle?.report && !battleRunning) {
+    const receipt = result.guild_battle;
+    resumeBattle({id:"guild-retry-"+Date.now(),stage:"guild_raid",guild_battle:receipt,result:receipt.report,ready_at:Store.serverNow()+receipt.report.duration_ms});
+  }
   toast("原操作已由数据库确认");
 }
 
@@ -130,7 +140,7 @@ function renderHome() {
   const pityLeft = GACHA.pitySSR - (SAVE.pity % GACHA.pitySSR);
   const owned = Object.values(SAVE.girls).filter(g => g.star > 0).length;
   document.getElementById("home-info").innerHTML = `
-    <div class="info-card"><div class="k">今日战斗获得代币</div><div class="v">${SAVE.daily.tokenGained || 0}</div></div>
+    <div class="info-card"><div class="k">今日战斗代币（无日上限）</div><div class="v">${SAVE.daily.tokenGained || 0}</div></div>
     <div class="info-card"><div class="k">SSR 保底</div><div class="v">还差 ${pityLeft} 抽</div></div>
     <div class="info-card"><div class="k">已解锁少女</div><div class="v">${owned}/${GIRLS.length}</div></div>
     <div class="info-card"><div class="k">双倍卡</div>
@@ -389,7 +399,7 @@ function squadBondLabels(ids) {
   const labels = [];
   Object.entries(elems).filter(([, n]) => n >= 2).forEach(([id, n]) => labels.push(`${ELEM[id].name}系${n}人 · 攻击 +6%`));
   Object.entries(roles).filter(([, n]) => n >= 3).forEach(([role, n]) => labels.push(`${{tank:"守护",sdps:"单攻",adps:"群攻",heal:"治疗",support:"辅助"}[role] || role}${n}人 · 生命 +7%`));
-  if (selected.length === 4 && new Set(selected.map(g => g.elem)).size === 4) labels.push("四象协奏 · 防御 +5%");
+  if (new Set(selected.map(g => g.elem)).size >= 4) labels.push("四象协奏 · 防御 +5%");
   return labels.length ? labels : ["编队两名同元素少女触发元素共鸣；三名同定位触发职能协奏"];
 }
 
@@ -417,30 +427,45 @@ function collectionAlbumMarkup() {
     return `<button type="button" class="collection-partner" onclick="${typeof openWorkshop === "function" && workshopRules() ? `openWorkshop('${id}','bonds')` : `openGirl('${id}')`}"><img src="${girl.img}" alt="" loading="lazy"><span><b>${esc(girl.name)}</b><small>羁绊 ${bonds.filter(bond => bond.percent).length}/${bonds.length}</small></span></button>`;
   }).join("")}</div></details>`;
 }
+const SQUAD_LIMIT = 6;
+let squadSelectedId = null;
+let squadSelectionEpoch = null;
+let squadMutation = null;
+let squadDrag = null;
+let squadClickBlockedUntil = 0;
 function renderSquad() {
   if (!requireGame()) return;
+  cancelSquadDrag();
+  if (squadSelectionEpoch !== Store.sessionEpoch) { squadSelectedId = null; squadSelectionEpoch = Store.sessionEpoch; }
+  if (!SAVE.squad.includes(squadSelectedId)) squadSelectedId = null;
   const slots = document.getElementById("squad-slots");
   let power = 0;
   const agg = { hp: 0, atk: 0, def: 0, spd: 0 };
-  slots.innerHTML = [0, 1, 2, 3].map(i => {
+  slots.innerHTML = Array.from({ length: SQUAD_LIMIT }, (_, i) => {
+    const rank = i < 3 ? "前排" : "后排";
     const id = SAVE.squad[i];
-    if (!id) return `<div class="team-slot empty" onclick="toast('从下方列表点角标补位')">
+    if (!id) return `<button type="button" class="team-slot empty" data-squad-slot="${i}" onclick="selectSquadSlot(${i})" aria-label="${rank}空位 ${i + 1}，将已选队员移至队尾">
         <img class="slot-add" src="assets/ui/slot-add.webp" alt="">
-        <span class="slot-lb">空位 ${i + 1}</span></div>`;
+        <span class="slot-lb">${rank} ${i + 1}</span></button>`;
     const g = GIRLS.find(x => x.id === id);
     const own = SAVE.girls[id];
     power += powerOf(id);
     const s = finalStats(id, true);
     agg.hp += s.hp; agg.atk += s.atk; agg.def += s.def; agg.spd += s.spd;
-    return `<div class="team-slot filled r-${g.rarity}" ${typeof trainingFrame === "function" ? trainingFrame(own) : ""} onclick="unslot(${i})" title="点击移出队伍">
-      <span class="ts-idx">${i + 1}</span>
-      <span class="ts-x">×</span>
-      <img src="${g.img}" loading="lazy" alt="">
+    return `<div class="team-slot filled r-${g.rarity} ${squadSelectedId === id ? "slot-selected" : ""}" data-squad-slot="${i}" ${typeof trainingFrame === "function" ? trainingFrame(own) : ""}>
+      <button type="button" class="squad-pick" draggable="true" data-squad-id="${id}" onclick="selectSquadSlot(${i})" aria-pressed="${squadSelectedId === id}" aria-label="${rank}${i + 1} ${esc(g.name)}，拖动或点击换位">
+      <span class="ts-idx">${rank} ${i + 1}</span>
+      <img src="${g.img}" loading="lazy" draggable="false" alt="">
       <div class="tn-name">${g.name}</div>
-      <div class="tn-sub">Lv${own.level} · ${own.star}星 ${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}</div>
+      <div class="tn-sub"><span>Lv${own.level} · ${own.star}星</span>${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}</div>
+      </button><button type="button" class="ts-x" onclick="unslot(${i})" aria-label="移出${esc(g.name)}">×</button>
     </div>`;
   }).join("");
-  document.getElementById("team-count").textContent = SAVE.squad.length + "/4";
+  bindSquadDrag(slots);
+  setSquadBusy(squadMutation?.epoch === Store.sessionEpoch);
+  document.getElementById("team-count").textContent = SAVE.squad.length + "/" + SQUAD_LIMIT;
+  const selection = document.getElementById("squad-selection");
+  if (selection) selection.textContent = squadSelectedId ? "已选中「" + GIRLS.find(g => g.id === squadSelectedId).name + "」，再点队友交换，点空位移至队尾；再点自身取消。" : "拖动队员交换站位，也可依次点击两位队员；拖到空位会移至队尾。";
   document.getElementById("team-power").textContent = "队伍战力 " + (Number.isSafeInteger(SAVE.power) ? SAVE.power : power).toLocaleString();
   const n = SAVE.squad.length || 1;
   document.getElementById("team-stats").innerHTML = `
@@ -450,9 +475,9 @@ function renderSquad() {
     <span>均速 <b>${Math.round(agg.spd / n)}</b></span>
     <div class="bond-line"><b>上阵羁绊</b>${squadBondLabels(SAVE.squad).map(x => `<span>${esc(x)}</span>`).join("")}</div>${collectionAlbumMarkup()}`;
 
-  // 列表：图鉴全量展示（未获得置灰），在队优先，其次已拥有、稀有度、等级
+  // 编队只列出已获得的整卡；未获得英雄与碎片进度在独立图鉴中查看。
   const order = { SSR: 0, SR: 1, R: 2 };
-  const ids = GIRLS.map(g => g.id).sort((a, b) => {
+  const ids = GIRLS.filter(g => SAVE.girls[g.id]?.star > 0).map(g => g.id).sort((a, b) => {
     const ia = SAVE.squad.indexOf(a), ib = SAVE.squad.indexOf(b);
     const ina = ia >= 0, inb = ib >= 0;
     if (ina !== inb) return ina ? -1 : 1;
@@ -464,16 +489,11 @@ function renderSquad() {
       || (SAVE.girls[b] ? SAVE.girls[b].level : 0) - (SAVE.girls[a] ? SAVE.girls[a].level : 0);
   });
   document.getElementById("owned-title").textContent =
-    "图鉴 " + Object.values(SAVE.girls).filter(g => g.star > 0).length + "/" + GIRLS.length +
+    "已拥有 " + ids.length + "/" + GIRLS.length +
     " · 在队 " + SAVE.squad.length + " 位";
   document.getElementById("owned-list").innerHTML = ids.map(id => {
     const g = GIRLS.find(x => x.id === id);
     const own = SAVE.girls[id];
-    if (!own || own.star <= 0) return `<div class="card r-${g.rarity} card-locked" data-id="${id}" title="尚未获得">
-      <img src="${g.img}" loading="lazy">
-      <span class="shard-n">${own?.shards > 0 ? "碎片 " + own.shards : ""}</span>
-      <div class="name">${g.name}<i>${(own?.shards || 0) >= RARITY[g.rarity].shardToUnlock ? "可合成召唤" : "未获得"}</i></div>
-    </div>`;
     const slot = SAVE.squad.indexOf(id);          // -1 = 未上阵
     const inSquad = slot >= 0;
     return `<div class="card r-${g.rarity} ${inSquad ? "in-team" : ""}" data-id="${id}" ${typeof trainingFrame === "function" ? trainingFrame(own) : ""} data-prestige-card="${own.star >= 12 ? "crown" : own.star >= 9 ? "crimson" : own.star >= 6 ? "gold" : ""}">
@@ -484,7 +504,7 @@ function renderSquad() {
       <div class="name">${g.name} ${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}<i>Lv${own.level} · ${own.star}星${own.talent ? ` · ${TALENTS[own.talent]?.name || "天赋"}` : ""}</i></div>
       <span class="quick-toggle" title="${inSquad ? "移出队伍" : "加入队伍"}">${inSquad ? "−" : "+"}</span>
     </div>`;
-  }).join("");
+  }).join("") || '<p class="squad-empty">尚未获得伙伴，可前往图鉴查看获取途径。</p>';
 
   // 事件委托：点角标快速上下阵，点卡片打开详情
   document.querySelectorAll("#owned-list .card").forEach(card => {
@@ -494,23 +514,163 @@ function renderSquad() {
     });
   });
 }
+function setSquadBusy(busy) {
+  const slots = document.getElementById("squad-slots");
+  if (!slots) return;
+  slots.setAttribute("aria-busy", String(busy));
+  slots.querySelectorAll("button").forEach(button => { button.disabled = busy; });
+}
+async function persistSquad(squad, epoch = Store.sessionEpoch) {
+  if (!requireGame() || epoch !== Store.sessionEpoch || squadMutation?.epoch === epoch) return false;
+  if (squad.length > SQUAD_LIMIT || new Set(squad).size !== squad.length || squad.some(id => !SAVE.girls[id]?.star)) return false;
+  if (squad.join(",") === SAVE.squad.join(",")) return false;
+  const mutation = squadMutation = {epoch};
+  setSquadBusy(true);
+  try {
+    const result = await Store.mutate("squad", {squad});
+    if (!result || epoch !== Store.sessionEpoch || !Store.ready()) return false;
+    squadSelectedId = null;
+    renderSquad(); renderTopbar();
+    return true;
+  } finally {
+    if (squadMutation === mutation) { squadMutation = null; setSquadBusy(false); }
+  }
+}
+async function moveSquadCard(id, target, epoch = Store.sessionEpoch, original = SAVE.squad.join(",")) {
+  if (!requireGame() || epoch !== Store.sessionEpoch || original !== SAVE.squad.join(",") || !Number.isInteger(target) || target < 0 || target >= SQUAD_LIMIT) return;
+  const squad = [...SAVE.squad], from = squad.indexOf(id);
+  if (from < 0 || from === target) return;
+  if (target < squad.length) [squad[from], squad[target]] = [squad[target], squad[from]];
+  else { squad.splice(from, 1); squad.push(id); }
+  await persistSquad(squad, epoch);
+}
+function cancelSquadDrag() {
+  const drag = squadDrag;
+  squadDrag = null;
+  if (drag?.active) squadClickBlockedUntil = performance.now() + 400;
+  drag?.ghost?.remove();
+  document.querySelectorAll("#squad-slots .slot-dragging, #squad-slots .slot-drop-target").forEach(slot => slot.classList.remove("slot-dragging", "slot-drop-target"));
+  if (drag?.pointerId != null) {
+    try { if (drag.button.hasPointerCapture?.(drag.pointerId)) drag.button.releasePointerCapture(drag.pointerId); } catch (_) {}
+  }
+}
+function validSquadDrag() {
+  return squadDrag && Store.ready() && squadDrag.epoch === Store.sessionEpoch && squadDrag.original === SAVE.squad.join(",") && document.body.dataset.page === "page-squad" && squadMutation?.epoch !== Store.sessionEpoch;
+}
+function squadDropTarget(element) {
+  const slot = element?.closest?.("#squad-slots [data-squad-slot]");
+  return slot && Number.isInteger(Number(slot.dataset.squadSlot)) ? slot : null;
+}
+function markSquadDrop(slot) {
+  document.querySelectorAll("#squad-slots .slot-drop-target").forEach(item => item.classList.remove("slot-drop-target"));
+  if (slot && slot !== squadDrag?.button.parentElement) slot.classList.add("slot-drop-target");
+}
+function bindSquadDrag(slots) {
+  if (slots.dataset.dragBound) return;
+  slots.dataset.dragBound = "true";
+  const start = (button, kind, event) => {
+    if (!button || button.disabled || !Store.ready() || squadMutation?.epoch === Store.sessionEpoch || !SAVE.squad.includes(button.dataset.squadId)) return false;
+    cancelSquadDrag();
+    squadDrag = {kind, button, id:button.dataset.squadId, epoch:Store.sessionEpoch, original:SAVE.squad.join(","), active:kind === "native", x:event.clientX, y:event.clientY};
+    return true;
+  };
+  slots.addEventListener("click", event => {
+    if (performance.now() >= squadClickBlockedUntil) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+  }, true);
+  slots.addEventListener("dragstart", event => {
+    if (!start(event.target.closest(".squad-pick"), "native", event)) { event.preventDefault(); return; }
+    squadDrag.button.parentElement.classList.add("slot-dragging");
+    if (event.dataTransfer) { event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", squadDrag.id); }
+  });
+  slots.addEventListener("dragover", event => {
+    if (!validSquadDrag() || squadDrag.kind !== "native") return;
+    const target = squadDropTarget(event.target);
+    if (!target) return;
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+    markSquadDrop(target);
+  });
+  slots.addEventListener("dragleave", event => { if (!slots.contains(event.relatedTarget)) markSquadDrop(null); });
+  slots.addEventListener("drop", event => {
+    if (!validSquadDrag() || squadDrag.kind !== "native") { cancelSquadDrag(); return; }
+    event.preventDefault();
+    const drag = squadDrag, target = squadDropTarget(event.target);
+    cancelSquadDrag();
+    if (target) void moveSquadCard(drag.id, Number(target.dataset.squadSlot), drag.epoch, drag.original);
+  });
+  slots.addEventListener("dragend", cancelSquadDrag);
+  slots.addEventListener("pointerdown", event => {
+    if (!["touch", "pen"].includes(event.pointerType) || event.isPrimary === false || event.button !== 0) return;
+    if (!start(event.target.closest(".squad-pick"), "pointer", event)) return;
+    squadDrag.pointerId = event.pointerId;
+    try { squadDrag.button.setPointerCapture?.(event.pointerId); } catch (_) {}
+  });
+  document.addEventListener("pointermove", event => {
+    if (squadDrag?.kind !== "pointer" || squadDrag.pointerId !== event.pointerId) return;
+    if (!validSquadDrag()) { cancelSquadDrag(); return; }
+    const drag = squadDrag;
+    if (!drag.active && Math.hypot(event.clientX-drag.x, event.clientY-drag.y) < 8) return;
+    if (!drag.active) {
+      drag.active = true;
+      const source = drag.button.parentElement, rect = source.getBoundingClientRect();
+      drag.offsetX = drag.x-rect.left; drag.offsetY = drag.y-rect.top;
+      drag.ghost = source.cloneNode(true);
+      drag.ghost.classList.add("squad-drag-ghost");
+      drag.ghost.setAttribute("aria-hidden", "true");
+      drag.ghost.querySelectorAll("button").forEach(button => { button.disabled = true; button.removeAttribute("onclick"); button.draggable = false; });
+      drag.ghost.style.width = rect.width + "px"; drag.ghost.style.height = rect.height + "px";
+      document.body.append(drag.ghost);
+      source.classList.add("slot-dragging");
+    }
+    event.preventDefault();
+    drag.ghost.style.left = (event.clientX-drag.offsetX) + "px";
+    drag.ghost.style.top = (event.clientY-drag.offsetY) + "px";
+    markSquadDrop(squadDropTarget(document.elementFromPoint(event.clientX,event.clientY)));
+  }, {passive:false});
+  document.addEventListener("pointerup", event => {
+    if (squadDrag?.kind !== "pointer" || squadDrag.pointerId !== event.pointerId) return;
+    const drag = squadDrag, valid = validSquadDrag();
+    const target = valid && drag.active ? squadDropTarget(document.elementFromPoint(event.clientX,event.clientY)) : null;
+    if (drag.active) event.preventDefault();
+    cancelSquadDrag();
+    if (target) void moveSquadCard(drag.id, Number(target.dataset.squadSlot), drag.epoch, drag.original);
+  });
+  document.addEventListener("pointercancel", event => { if (squadDrag?.pointerId === event.pointerId) cancelSquadDrag(); });
+  slots.addEventListener("lostpointercapture", event => { if (squadDrag?.pointerId === event.pointerId) cancelSquadDrag(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") cancelSquadDrag(); });
+  window.addEventListener("blur", cancelSquadDrag);
+}
 async function toggleSquad(id) {
   if (!requireGame()) return;
   if (!SAVE.girls[id] || SAVE.girls[id].star <= 0) return toast("该少女尚未解锁");
   let squad;
   if (SAVE.squad.includes(id)) squad = SAVE.squad.filter(x => x !== id);
   else {
-    if (SAVE.squad.length >= 4) return toast("最多上阵 4 人，先移出一名");
+    if (SAVE.squad.length >= SQUAD_LIMIT) return toast("最多上阵 6 人，先移出一名");
     squad = [...SAVE.squad, id];
   }
-  if (!await Store.mutate("squad", { squad })) return;
+  await persistSquad(squad);
+}
+async function selectSquadSlot(index) {
+  if (!requireGame() || squadMutation?.epoch === Store.sessionEpoch || !Number.isInteger(index) || index < 0 || index >= SQUAD_LIMIT) return;
+  if (squadSelectionEpoch !== Store.sessionEpoch) { squadSelectedId = null; squadSelectionEpoch = Store.sessionEpoch; }
+  const id = SAVE.squad[index];
+  if (!id) {
+    if (squadSelectedId) return moveSquadCard(squadSelectedId, index);
+    return toast("从下方已拥有伙伴点 + 上阵，或拖动队员到这里移至队尾");
+  }
+  if (!squadSelectedId || !SAVE.squad.includes(squadSelectedId)) squadSelectedId = id;
+  else if (squadSelectedId === id) squadSelectedId = null;
+  else {
+    return moveSquadCard(squadSelectedId, index);
+  }
   renderSquad(); renderTopbar();
 }
 async function unslot(i) {
   if (!requireGame()) return;
   const squad = SAVE.squad.filter((_, index) => index !== i);
-  if (!await Store.mutate("squad", { squad })) return;
-  renderSquad(); renderTopbar();
+  await persistSquad(squad);
 }
 
 function shardReserve(g, own) {
@@ -814,6 +974,8 @@ function refreshCultivationViews(id) {
     }
   }
   if (page === "page-squad") renderSquad();
+  if (page === "page-codex" && typeof renderCodex === "function") renderCodex();
+  if (page === "page-captain" && typeof renderCaptain === "function") renderCaptain();
   if (page === "page-home") renderGrowthSummary();
   renderTopbar();
   if (document.querySelector("#modal-mask:not(.hidden) [data-cultivation-card]")?.dataset.cultivationCard === id) {
@@ -861,6 +1023,7 @@ function openGirl(id) {
   const g = GIRLS.find(x => x.id === id);
   if (!g) return;
   const own = SAVE.girls[id];
+  if (!(own?.star > 0) && typeof openCodex === "function") return openCodex(id);
   if (own?.star && typeof openWorkshop === "function" && workshopRules()) return openWorkshop(id);
   const s = finalStats(id);
   const el = ELEM[g.elem], rar = RARITY[g.rarity];
@@ -987,7 +1150,7 @@ const LOCK_SVG = `<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2
 /* ---------- 副本页：章节 / 关卡节点 / 详情 ---------- */
 let stageView = { ch: 0, sel: null };
 
-const stageStars = id => (SAVE.stars && SAVE.stars[id]) || 0;
+const stageStars = id => SAVE.cleared?.[id] ? Math.max(0, Math.min(3, Number(SAVE.stars?.[id]) || 0)) : 0;
 const stageLocked = s => !!(s.unlockStage && !SAVE.cleared[s.unlockStage]);
 
 function pickChapter(i) { if (!requireGame()) return; stageView.ch = i; stageView.sel = null; renderStage(); }
@@ -1083,19 +1246,6 @@ function renderStage() {
   updateStageRunLimits();
 }
 
-function dungeonBriefing(key, stage = {}) {
-  const book = Store.profile?.difficulty;
-  if (!book || !Object.hasOwn(book.stages || {},key)) return "";
-  const tier = book.tiers?.[book.stages[key]], encounter = book.encounters?.[key] || {};
-  if (!tier || ![tier.hp,tier.atk,tier.def].every(value => Number.isSafeInteger(value) && value > 0)) return "";
-  const element = stage.enemyElem || encounter.element, mechanic = stage.mechanic || encounter.mechanic;
-  const counters = {fire:"水",water:"木",plant:"焰",star:"时",dark:"星",time:"暗"};
-  const tactics = {fury:"优先爆发或先手控场，不要拖长回合。",barrier:"集中输出击穿护盾，利用补盾前的空档。",regrowth:"用侵蚀压制敌方回血，再集火收尾。",reflection:"准备护盾或治疗，避免主攻手被反伤击倒。",venom:"侵蚀会削弱治疗，考虑护盾和尽快减员。",silence:"封怒会打断怒技节奏，可换普攻或反击角色。"};
-  const tactic = tactics[mechanic] || (stage.waves > 1 ? "多波连续出战，给主攻手留一个续航位置。" : "先稳住生存，再按目标数量选择单攻或群攻。");
-  const advantage = Object.hasOwn(counters,element) ? `敌人为${ELEM[element].name}系，可用${counters[element]}系克制。` : "";
-  return `<section class="voy-briefing" data-difficulty-key="${esc(key)}" aria-label="敌情与备战"><strong>敌情 · ${esc(tier.name)}</strong><p>${esc(advantage)}${esc(mechanic && DUNGEON_MECHANICS[mechanic] ? DUNGEON_MECHANICS[mechanic]+"。" : "")}${esc(tactic)}</p><small>相对本关基础：生命 ×${tier.hp/100} · 攻击 ×${tier.atk/100} · 防御 ×${tier.def/100}。难度固定，不随你的战力上涨。</small></section>`;
-}
-
 function legacyStageDetailHTML(s, inVoyage = false) {
   const locked = stageLocked(s);
   const prev = s.unlockStage ? STAGES.find(x => x.id === s.unlockStage) : null;
@@ -1110,11 +1260,10 @@ function legacyStageDetailHTML(s, inVoyage = false) {
       <div class="sd-title">${s.name}<span class="type-chip">${s.type}</span>
         ${best ? `<span class="sd-best">最佳 ${starsHTML(best, 12)}</span>` : ""}</div>
       <div class="sd-desc">${locked ? "需先通关「" + prev.name + "」" : s.desc}</div>
-      ${inVoyage ? "" : dungeonBriefing(s.id,s)}
       <div class="sd-meta">
         <span>敌人 Lv${s.enemyLv}</span>
         <span>${s.waves} 波</span>
-        <span>代币 ${reward?.token_min ?? s.tokenRange[0]}–${reward?.token_max ?? s.tokenRange[1]}</span>
+        <span>代币 ${s.tokenRange[0]}-${s.tokenRange[1]}</span>
         <span>金币 ${s.gold[0]}-${s.gold[1]}</span>
         ${quotaReward ? `<span>通关余额 ${(reward.quota_min / SITE.quotaPerE).toFixed(2)}～${(reward.quota_max / SITE.quotaPerE).toFixed(2)} E</span>` : s.relicTier ? '<span>灵印材料本 · 不发放站点额度</span>' : ""}
         <span class="mat"><i style="--c:${MATS[s.matKey].color}"></i>${MATS[s.matKey].name} ${s.mat[0]}-${s.mat[1]}</span>
@@ -1150,7 +1299,7 @@ function renderModes() {
   const bondLabels = squadBondLabels(SAVE.squad);
   body.innerHTML = `<div class="mode-grid">
     <article class="mode-card expedition-card"><div class="mode-card-head"><div><p class="social-kicker">每周 10 层 · 路线增益</p><h3>星穹远征</h3></div><span>${expedition.week || weekly.week || "本周"}</span></div>
-      <p class="mode-note">当前第 ${Math.min(expedition.floor,10)} / 10 层 · 本周最高 ${expedition.best || 0} 层 · 消耗 ${12 + Math.min(expedition.floor,10)} 体力。胜利奖励仅限游戏内资源。</p>
+      <p class="mode-note">当前第 ${Math.min(expedition.floor,10)} / 10 层 · 本周最高 ${expedition.best || 0} 层 · 消耗 ${12 + Math.min(expedition.floor,10)} 体力。${Store.profile?.market ? `逐层胜利可领远征币（本层 ${Store.profile.market.expedition_base + Store.profile.market.expedition_per_floor * Math.min(expedition.floor,10)}）。<button class="social-refresh" onclick="openGameMarket('expedition')">远征商店 ›</button>` : "胜利奖励仅限游戏内资源。"}</p>
       <div class="route-choices" role="group" aria-label="远征路线">${Object.entries(routeNames).map(([key,name]) => `<button type="button" class="route-choice ${expedition.route === key ? "selected" : ""}" aria-pressed="${expedition.route === key}" onclick="chooseExpeditionRoute('${key}')"><b>${name}</b><small>${routeEffects[key]}</small></button>`).join("")}</div>
       <button type="button" class="gbtn gbtn-primary mode-start" onclick="startModeRun('expedition')" ${expeditionDone || !expedition.route || stamina < 12 + Math.min(expedition.floor,10) ? "disabled" : ""}><span>${expeditionDone ? "本周已通关" : !expedition.route ? "先选择本层路线" : stamina < 12 + Math.min(expedition.floor,10) ? "体力不足" : `挑战第 ${expedition.floor} 层`}</span><span class="sub">${expeditionDone ? "下周重置" : expedition.route ? routeEffects[expedition.route] : "胜利后推进一层，失败可重试"}</span></button></article>
     <article class="mode-card weekly-card"><div class="mode-card-head"><div><p class="social-kicker">每周 3 次 · 元素轮换</p><h3>星蚀巨像</h3></div><span class="boss-element" style="--element:${elem?.color || "#999"}">${elem?.name || "元素"}系</span></div>
@@ -1159,7 +1308,7 @@ function renderModes() {
       <button type="button" class="gbtn gbtn-primary mode-start" onclick="startModeRun('weekly_boss')" ${weekly.cleared || (weekly.attempts || 0) >= 3 || stamina < 20 ? "disabled" : ""}><span>${weekly.cleared ? "本周首领已击败" : (weekly.attempts || 0) >= 3 ? "本周次数用完" : stamina < 20 ? "体力不足" : `挑战首领 · ${3 - (weekly.attempts || 0)} 次剩余`}</span><span class="sub">每次消耗 20 体力</span></button></article>
     ${guildMarkup}
     <article class="mode-card bond-card"><div class="mode-card-head"><div><p class="social-kicker">组合编队 · 实战生效</p><h3>队伍羁绊</h3></div><button class="gbtn gbtn-sm" onclick="nav('page-squad')"><span>调整阵容</span></button></div><div class="guild-members">${bondLabels.map(x => `<span>${esc(x)}</span>`).join("")}</div><p class="mode-note">同元素共鸣、相同定位协奏和四种元素齐备会分别强化属性；效果进入战斗与战力计算。</p></article>
-  </div><p class="mode-help">每周一北京时间零点刷新远征与首领。战斗获得的代币不设每日总量上限，站点余额不能兑换代币。</p><button type="button" class="gbtn gbtn-sm" onclick="refreshModes()"><span>刷新玩法与公会</span></button>`;
+  </div><p class="mode-help">每周一北京时间零点刷新远征与首领。远征与普通副本的战斗代币按实际奖励到账，不设每日上限。</p><button type="button" class="gbtn gbtn-sm" onclick="refreshModes()"><span>刷新玩法与公会</span></button>`;
 }
 
 async function startModeRun(id) {
@@ -1169,9 +1318,7 @@ async function startModeRun(id) {
   if (!mode) return;
   const cost = id === "expedition" ? 12 + expedition.floor : 20;
   const note = id === "expedition" ? `挑战第 ${expedition.floor} 层。失败保留当前层数，消耗本次体力。` : "首领 Lv42，每周最多挑战三次，撤退也计一次。请先调整元素和阵容。";
-  const weekly = SAVE.weekly_boss || {}, isWeekly = id === "weekly_boss";
-  const briefing = dungeonBriefing(isWeekly ? id : `expedition:${expedition.floor}`,{enemyElem:isWeekly || expedition.floor % 5 === 0 ? weekly.element : "",mechanic:isWeekly ? weekly.mechanic : ""});
-  showModal(`<h3>${mode.name}</h3><div class="social-confirm"><p>${esc(note)}</p>${briefing}<p>本次消耗 ${cost} 体力。</p></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="closeModal();startBattle('${id}')"><span>确认挑战</span></button></div>`);
+  showModal(`<h3>${mode.name}</h3><div class="social-confirm"><p>${esc(note)}</p><p>本次消耗 ${cost} 体力。</p></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="closeModal();startBattle('${id}')"><span>确认挑战</span></button></div>`);
 }
 async function chooseExpeditionRoute(route) {
   if (!requireGame() || !["assault", "bastion", "fortune"].includes(route)) return;
@@ -1197,7 +1344,7 @@ function bagCultivationMarkup(includeStock = true) {
   const rules = cultivationRules();
   if (!rules) return "";
   const targets = GIRLS.filter(girl => SAVE.girls[girl.id]?.star > 0 && SAVE.girls[girl.id].level < cardLevelLimit());
-  return `<section class="bag-cultivation"><h3>${includeStock ? "培养道具" : "研读手记"}</h3>${includeStock ? `<div class="cultivation-stock">${Object.entries(CULTIVATION_ITEMS).map(([key, item]) => `<div><small>${item.use}</small><b>${item.name} <strong>×${SAVE.mats[key] || 0}</strong></b><span>${item.from}</span></div>`).join("")}</div>` : ""}
+  return `<section class="bag-cultivation"><h3>${includeStock ? "培养奇物" : "研读手记"}</h3>${includeStock ? `<div class="cultivation-stock">${Object.entries(CULTIVATION_ITEMS).map(([key, item]) => `<div><small>${item.use}</small><b>${item.name} <strong>×${SAVE.mats[key] || 0}</strong></b><span>${item.from}</span></div>`).join("")}</div>` : ""}
     <div class="manual-choice"><label class="growth-select">历练手记 · 研读角色<select id="manual-target" onchange="updateManualTarget()"><option value="">${targets.length ? "选择角色" : "没有未满级角色"}</option>${targets.map(girl => `<option value="${girl.id}">${esc(girl.name)} · Lv${SAVE.girls[girl.id].level}</option>`).join("")}</select></label><button type="button" class="gbtn gbtn-sm" data-cultivation-action="use_manual" id="bag-use-manual" onclick="cultivateGirl('use_manual',document.getElementById('manual-target').value)" disabled><span>消耗 1 份</span><span class="sub">经验 +${rules.manual_xp}</span></button></div></section>`;
 }
 
@@ -1239,7 +1386,7 @@ function renderBag() {
       <div class="bag-side">
         <div class="side-row"><span>双倍卡</span><b>x${SAVE.multi}</b></div>
         <div class="side-row"><span>代币余额</span><b>${SAVE.token}</b></div>
-        <button class="gbtn gbtn-sm gbtn-primary" onclick="nav('page-shop')"><span>代币商店</span><span class="sub">兑换金币、体力与材料</span></button>
+        <button class="gbtn gbtn-sm gbtn-primary" onclick="nav('page-shop')"><span>补给商店</span><span class="sub">竞技场、副本与远征物资</span></button>
         <button class="gbtn gbtn-sm gbtn-gold" onclick="openWarehouse()">
           <span>我的仓库</span><span class="sub">站点折扣卡在这里用</span>
         </button>
@@ -1291,8 +1438,7 @@ async function loadSocial(page, render) {
 
 function renderShop() {
   if (!requireGame()) return;
-  if (typeof loadGameMarket === "function") loadGameMarket();
-  else document.getElementById("shop-body").textContent = "商店资源尚未加载，请刷新页面。";
+  return loadGameMarket();
 }
 
 let arenaQueue = null;

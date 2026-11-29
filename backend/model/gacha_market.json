@@ -1,9 +1,11 @@
 {
-  "refresh_price":180,
-  "dungeon_coins":[6,7,8,9,10,12],
-  "expedition_base":12,"expedition_per_floor":3,
-  "challenge_win":16,"challenge_loss":10,
-  "ladder_rewards":[
+  "refresh_price": 45,
+  "dungeon_coins": [6, 7, 8, 9, 10, 12],
+  "dungeon_stamina": [6, 8, 9, 10, 12, 14],
+  "guild": {"checkin":20,"sortie":45,"training":30,"arena":35,"contribution":35,"raid":50,"raid_xp":60,"raid_ink":8,"raid_clear_multiplier":2,"token_price":80,"token_amount":40,"token_limit":3},
+  "expedition_base": 12, "expedition_per_floor": 3,
+  "challenge_win": 16, "challenge_loss": 10,
+  "ladder_rewards": [
     {"max_rank":1,"token":300,"arena_coin":100,"limited_ticket":5,"materials":{"mat_r":120,"mat_sr":60,"mat_ssr":20}},
     {"max_rank":3,"token":240,"arena_coin":85,"limited_ticket":4,"materials":{"mat_r":100,"mat_sr":50,"mat_ssr":15}},
     {"max_rank":10,"token":180,"arena_coin":70,"limited_ticket":3,"materials":{"mat_r":80,"mat_sr":40,"mat_ssr":12}},
@@ -11,10 +13,10 @@
     {"max_rank":100,"token":80,"arena_coin":40,"limited_ticket":1,"materials":{"mat_r":40,"mat_sr":20,"mat_ssr":5}},
     {"max_rank":0,"token":50,"arena_coin":30,"limited_ticket":1,"materials":{"mat_r":30,"mat_sr":15,"mat_ssr":3}}
   ],
-  "packs":{"stamina_pack_30":30,"stamina_pack_60":60,"stamina_pack_120":120},
-  "offers":[
-    {"id":"gold","shop":"token","resource":"gold","amount":150,"price":30,"limit":2},
-    {"id":"stamina_supply","shop":"token","resource":"stamina","amount":30,"price":36,"limit":6},
+  "packs": {"stamina_pack_30": 30, "stamina_pack_60": 60, "stamina_pack_120": 120},
+  "offers": [
+    {"id":"gold","shop":"token","resource":"gold","amount":600,"price":30,"limit":2},
+    {"id":"stamina_supply","shop":"token","resource":"stamina","amount":30,"price":60,"limit":1},
     {"id":"mat_r","shop":"token","resource":"mat_r","amount":20,"price":15,"limit":2},
     {"id":"mat_sr","shop":"token","resource":"mat_sr","amount":10,"price":25,"limit":2},
     {"id":"mat_ssr","shop":"token","resource":"mat_ssr","amount":5,"price":40,"limit":1},
@@ -29,6 +31,7 @@
     {"id":"arena_stone_purple","shop":"arena","resource":"carry_stone_purple","amount":1,"price":78,"limit":1},
     {"id":"arena_book","shop":"arena","resource":"field_notes","amount":2,"price":18,"limit":2},
     {"id":"arena_effort","shop":"arena","resource":"effort_stone","amount":5,"price":18,"limit":2},
+    {"id":"arena_effort_advanced","shop":"arena","resource":"effort_advanced","amount":2,"price":32,"limit":2},
     {"id":"arena_wash","shop":"arena","resource":"iv_solvent","amount":2,"price":24,"limit":2},
     {"id":"dungeon_book","shop":"dungeon","resource":"expedition_atlas","amount":1,"price":25,"limit":2},
     {"id":"dungeon_wash","shop":"dungeon","resource":"iv_solvent","amount":2,"price":18,"limit":2},

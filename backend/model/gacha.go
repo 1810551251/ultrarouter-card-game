@@ -140,6 +140,8 @@ type GachaDailyView struct {
 }
 
 type GachaProfile struct {
+	TokenExchange  GachaTokenExchangeRules         `json:"token_exchange"`
+	Market         *GachaMarketRules               `json:"market"`
 	CaptainRules   *GachaCaptainRules              `json:"captain_rules"`
 	Voyage         *GachaVoyageCatalog             `json:"voyage"`
 	Difficulty     *GachaDifficultyCatalog         `json:"difficulty"`
@@ -166,7 +168,6 @@ type GachaProfile struct {
 	ArtifactGrades *GachaArtifactGradeRules        `json:"artifact_grades"`
 	Items          *GachaItemAtlas                 `json:"items"`
 	Carry          *GachaCarryRules                `json:"carry"`
-	Market         *GachaMarketRules               `json:"market"`
 }
 
 type GachaRunRules struct {
@@ -308,6 +309,7 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 		for _, girl := range gachaCatalog.Girls {
 			profile.Progression.Branches[girl.ID] = GachaAwakeningBranches(girl.ID)
 		}
+		profile.TokenExchange = gachaTokenExchangeRules(state, now)
 		profile.Quota = user.Quota
 		profile.Today = gachaDailyView(dailyPointer(&daily))
 		profile.RunRules = GachaRunRules{BurstLimit: gachaBurstRunLimit, BurstWindowSec: int(gachaBurstRunWindow / time.Second), RestSeconds: int(gachaBurstRestDuration / time.Second), RelicDailyLimit: gachaRelicDailyLimit, SigilCapacity: gachaSigilCapacity}
@@ -317,7 +319,7 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 		}
 		for index := range gachaCatalog.Stages {
 			stage := &gachaCatalog.Stages[index]
-			view, payout := profile.StageRewards[stage.ID], gachaBattleTokenRange(stage)
+			view, payout := profile.StageRewards[stage.ID], stage.TokenRange
 			view.TokenMin, view.TokenMax = payout[0], payout[1]
 			profile.StageRewards[stage.ID] = view
 		}

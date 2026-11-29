@@ -12,6 +12,6 @@
     "vow":{"name":"守望誓约","tiers":[{"count":2,"stat":"shield","value":4},{"count":3,"stat":"counter","value":18}]}
   },
   "drops": {"campaign":1,"campaign_boss":2,"rift":3,"nightmare":4},
-  "level_xp":[0,30,90,180,300,450,660,930,1260,1650],
-  "stones":{"carry_stone_green":30,"carry_stone_blue":90,"carry_stone_purple":240}
+  "level_xp": [0,40,100,180,300,460,660,920,1240,1640],
+  "stones": {"carry_stone_green":20,"carry_stone_blue":60,"carry_stone_purple":160}
 }

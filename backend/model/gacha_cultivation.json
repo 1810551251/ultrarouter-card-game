@@ -127,7 +127,7 @@
     "max_value": 31,
     "gold": 160,
     "solvent": 1,
-    "lock_tokens": [0,12,64,195,335,560],
+    "lock_tokens": [0, 12, 64, 210, 335, 560],
     "stats": [
       {"stat":"hp","step":5}, {"stat":"atk","step":5}, {"stat":"def","step":5},
       {"stat":"spd","step":8}, {"stat":"cr","step":8}, {"stat":"cd","step":4}
@@ -156,6 +156,7 @@
     }
   },
   "weapons": {
+    "xs039": {"name": "三枚骨亮榫", "stat": "atk"},
     "c01": {"name": "流火灯轮", "stat": "atk"},
     "c02": {"name": "穗光铃", "stat": "hp"},
     "c03": {"name": "探潮罗盘", "stat": "def"},

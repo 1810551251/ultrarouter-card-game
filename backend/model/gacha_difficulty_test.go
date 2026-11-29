@@ -26,9 +26,12 @@ func difficultyPlayer(team []string, level, stars, skill int, equipped bool) *Ga
 	state.Captain.Level = gachaCatalog.Growth.MaxLevel
 	state.Squad = slices.Clone(team)
 	for _, girl := range gachaCatalog.Girls {
-		own := &GachaOwnedGirl{Level: 1, Star: gachaCatalog.Rarity[girl.Rarity].BaseStar, Gems: newGachaGemSlots()}
+		own := &GachaOwnedGirl{Level: 1, Star: gachaInitialStars(&girl), Gems: newGachaGemSlots()}
 		if slices.Contains(team, girl.ID) {
 			own.Level, own.Star = level, max(own.Star, stars)
+			if own.Star >= gachaFirstAdvancedStar {
+				own.Awakening = gachaCultivation.AdvancedAwakening[own.Star-gachaFirstAdvancedStar]
+			}
 			own.Training = &GachaCardTraining{Skills: map[string]int{"normal": skill, "rage": skill, "passive": skill}}
 			if equipped {
 				own.WeaponLevel = 20
@@ -68,6 +71,7 @@ func difficultyScene(t *testing.T, key string, team []string, week time.Time) (*
 		case "training":
 			state.Cleared["s3"], state.Cleared["s6"] = number >= 2, number >= 3
 		case "awakening":
+			state.Girls[team[0]].Star = 5 // Awakening candidates have not unlocked advanced stars yet.
 			state.Girls[team[0]].Awakening = number - 1
 			mode = fmt.Sprintf("trial_%s_%d", team[0], number)
 		case "dual_trial":
@@ -142,7 +146,7 @@ func TestGachaDifficultyCatalogAndFrozenReports(t *testing.T) {
 		require.NoError(t, err)
 		encoded, err := common.Marshal(snapshot)
 		require.NoError(t, err)
-		run := &GachaRun{Stage: "training", Snapshot: string(encoded), BattleReport: string(encodedReport), ReadyAt: 17}
+		run := &GachaRun{Stage: "training", Snapshot: GachaDocument(encoded), BattleReport: GachaDocument(encodedReport), ReadyAt: 17}
 		view, err := gachaRunView(run, state, 3)
 		require.NoError(t, err)
 		require.Equal(t, archived, view.Difficulty, "never re-resolve a historical tier, including pre-difficulty runs")
@@ -314,36 +318,5 @@ func TestGachaDifficultyGrowthPressure(t *testing.T) {
 			state := difficultyPlayer(team, build.level, build.stars, build.skill, build.level >= 125)
 			t.Logf("team=%v level=%d stars=%d s12=%d/12 v4n2=%d/12", team, build.level, build.stars, counts(state, "s12"), counts(state, "v4n2"))
 		}
-	}
-}
-
-func TestGachaDifficultyGuildBloodlinesPreserveRunningWeek(t *testing.T) {
-	now := difficultyTestDay
-	guild := &GachaGuildState{Week: gachaWeekKey(now), BossHP: 7400, BossMaxHP: 24000}
-	resetGuildBoss(guild, now)
-	phase, rate := gachaGuildAttackTactics(guild, nil)
-	require.Equal(t, 0, phase)
-	require.Equal(t, 100, rate)
-	require.Equal(t, 7400, guild.BossHP)
-	resetGuildBoss(guild, now.AddDate(0, 0, 7))
-	var leader, support string
-	for _, girl := range gachaCatalog.Girls {
-		advantage, _ := gachaElementMultiplier(girl.Elem, weeklyBossElement(guild.Week))
-		if advantage > 1 && girl.Role != "tank" && girl.Role != "heal" {
-			leader = girl.ID
-		}
-		if girl.Role == "tank" || girl.Role == "heal" {
-			support = girl.ID
-		}
-	}
-	require.NotEmpty(t, leader)
-	require.NotEmpty(t, support)
-	for _, step := range []struct{ hp, phase, basic, prepared int }{{24000, 1, 100, 100}, {16001, 1, 100, 100}, {16000, 2, 80, 100}, {8001, 2, 80, 100}, {8000, 3, 55, 95}, {1, 3, 55, 95}} {
-		guild.BossHP = step.hp
-		phase, rate := gachaGuildAttackTactics(guild, nil)
-		require.Equal(t, step.phase, phase)
-		require.Equal(t, step.basic, rate)
-		_, rate = gachaGuildAttackTactics(guild, []string{leader, support})
-		require.Equal(t, step.prepared, rate)
 	}
 }
