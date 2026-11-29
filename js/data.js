@@ -1311,6 +1311,12 @@ const GIRLS = [
             254
           ]
         }
+      },
+      "provenance": {
+        "author": "project maintainer",
+        "tool": "GPT Image 2.6 (maintainer-reported)",
+        "confirmedAt": "2026-11-29",
+        "permission": "Public redistribution, modification and commercial use explicitly permitted by the maintainer; see ASSETS.md."
       }
     },
     "atlas": {
@@ -2856,8 +2862,9 @@ function artifactProgressKey({base,quality,standard,level,rank}) {
 function artifactGradeStats(identity, spec) {
   const grades = Store.profile.artifact_grades, family = grades.families[identity.family], growth = grades.growth;
   const early = Math.min(identity.level-1,growth.early_steps), late = identity.level-1-early;
-  const value = family.base[identity.grade]+(Math.floor(early/spec.every)+Math.floor(late/(growth.late_every*spec.every)))*spec.step;
-  return {baseValue:family.base[identity.grade],value,extraHp:late*growth.late_hp};
+  const percent = growth.quality_percent?.[identity.grade] || 100;
+  const value = family.base[identity.grade]+Math.floor((Math.floor(early/spec.every)+Math.floor(late/(growth.late_every*spec.every)))*spec.step*percent/100);
+  return {baseValue:family.base[identity.grade],value,extraHp:Math.floor(late*growth.late_hp*percent/100)};
 }
 
 function artifactGradeEffects(item) {

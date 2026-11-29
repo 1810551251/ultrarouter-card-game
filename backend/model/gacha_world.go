@@ -82,7 +82,8 @@ func grantGachaSourceShards(state *GachaGameState, girl *GachaGirl, source strin
 
 func grantGachaWholeCard(state *GachaGameState, girl *GachaGirl, source string) (GachaPullResult, error) {
 	var pull GachaPullResult
-	if !slices.Contains([]string{"summon", "starter", "world"}, source) || !gachaCardHasSource(girl, source) || source == "world" && girl.Rarity != "R" {
+	standardWorld := source == "world_standard" && gachaCardHasSource(girl, "summon")
+	if !standardWorld && (!slices.Contains([]string{"summon", "starter", "world"}, source) || !gachaCardHasSource(girl, source) || source == "world" && girl.Rarity != "R") {
 		return pull, ErrGachaCardSource
 	}
 	own := state.Girls[girl.ID]
@@ -96,7 +97,7 @@ func grantGachaWholeCard(state *GachaGameState, girl *GachaGirl, source string) 
 		return pull, nil
 	}
 	pull.Dup = true
-	if source == "world" {
+	if source == "world" || standardWorld {
 		if own.Copies >= gachaMaxResource {
 			return pull, ErrGachaCapacity
 		}
@@ -112,10 +113,10 @@ func grantGachaWholeCard(state *GachaGameState, girl *GachaGirl, source string) 
 
 func recycleGachaWholeCopy(state *GachaGameState, id string, result *GachaActionResult) error {
 	girl, own := gachaGirl(id), state.Girls[id]
-	if !gachaCardOwned(own) || own.Copies <= 0 || girl == nil || girl.Rarity != "R" {
+	if !gachaCardOwned(own) || own.Copies <= 0 || girl == nil || !gachaCardHasSource(girl, "summon") {
 		return ErrGachaFunds
 	}
-	if err := grantGachaSourceShards(state, girl, "world", girl.DupGain); err != nil {
+	if err := grantGachaSourceShards(state, girl, "summon", girl.DupGain); err != nil {
 		return err
 	}
 	own.Copies--
@@ -159,10 +160,16 @@ type GachaWorldTier struct {
 	Shards  int `json:"shards"`
 }
 
+type GachaWorldCardOdds struct {
+	Rarity      string `json:"rarity"`
+	BasisPoints int    `json:"basis_points"`
+}
+
 type gachaWorldRules struct {
-	ShardPercent int               `json:"shard_percent"`
-	Chests       []GachaWorldChest `json:"chests"`
-	Tiers        []GachaWorldTier  `json:"tiers"`
+	Cards        []GachaWorldCardOdds `json:"cards,omitempty"`
+	ShardPercent int                  `json:"shard_percent"`
+	Chests       []GachaWorldChest    `json:"chests"`
+	Tiers        []GachaWorldTier     `json:"tiers"`
 }
 
 type gachaWorldRulebook struct {
@@ -172,8 +179,9 @@ type gachaWorldRulebook struct {
 }
 
 type GachaWorldRotation struct {
-	Starts string   `json:"starts"`
-	Heroes []string `json:"heroes"`
+	Edition int      `json:"edition,omitempty"`
+	Starts  string   `json:"starts"`
+	Heroes  []string `json:"heroes"`
 }
 
 //go:embed gacha_world.json
@@ -190,9 +198,30 @@ var gachaWorldBook = func() gachaWorldRulebook {
 	if !validGachaWorldRotations(book.Rotations) {
 		panic("invalid world rotation pool")
 	}
+	for _, rotation := range book.Rotations {
+		if rotation.Edition != 0 {
+			if _, exists := book.Editions[rotation.Edition]; !exists {
+				panic("missing rotation edition")
+			}
+		}
+	}
 	for edition, rules := range book.Editions {
 		if edition < 1 || rules.ShardPercent < 1 || rules.ShardPercent > 99 || len(rules.Chests) == 0 || len(rules.Chests) > 24 || len(rules.Tiers) == 0 {
 			panic("invalid world rules")
+		}
+		if len(rules.Cards) > 0 {
+			total := rules.ShardPercent * 100
+			seen := map[string]bool{}
+			for _, card := range rules.Cards {
+				if card.BasisPoints <= 0 || card.BasisPoints > 10000 || seen[card.Rarity] || !slices.Contains([]string{"SSR", "SR", "R"}, card.Rarity) {
+					panic("invalid world card odds")
+				}
+				seen[card.Rarity] = true
+				total += card.BasisPoints
+			}
+			if total != 10000 {
+				panic("world outcomes must total 100 percent")
+			}
 		}
 		lastPoints, lastRank, lastShards := 0, 0, gachaMaxResource
 		for _, chest := range rules.Chests {
@@ -252,7 +281,11 @@ func gachaWorldSchedule(now time.Time) GachaWorldSeason {
 	heroes := rotation.Heroes
 	week := (monday.Unix() - start.Unix()) / (7 * 86400)
 	cycle := int64(len(heroes))
-	return GachaWorldSeason{SeasonKey: gachaDay(monday), Hero: heroes[(week%cycle+cycle)%cycle], Edition: gachaWorldBook.Edition, ClosesAt: monday.AddDate(0, 0, 5).UnixMilli()}
+	edition := rotation.Edition
+	if edition == 0 {
+		edition = gachaWorldBook.Edition
+	}
+	return GachaWorldSeason{SeasonKey: gachaDay(monday), Hero: heroes[(week%cycle+cycle)%cycle], Edition: edition, ClosesAt: monday.AddDate(0, 0, 5).UnixMilli()}
 }
 
 func validGachaWorldRotations(rotations []GachaWorldRotation) bool {
@@ -344,22 +377,34 @@ func (rules gachaWorldRules) roll(state *GachaGameState, hero *GachaGirl, count 
 		return ErrGachaWorldTickets
 	}
 	for range count {
-		roll, err := random(100)
+		roll, err := random(10000)
 		if err != nil {
 			return err
 		}
-		if roll < rules.ShardPercent {
+		if roll < rules.ShardPercent*100 {
 			if err := grantGachaSourceShards(state, hero, "world", 1); err != nil {
 				return err
 			}
 			receipt.Drops = append(receipt.Drops, hero.Name+"碎片 ×1")
 			continue
 		}
-		girl, err := pickGachaSourceGirl("R", "world", "", random)
+		rarity, source, grantSource := "R", "world", "world"
+		if len(rules.Cards) > 0 {
+			threshold := rules.ShardPercent * 100
+			source, grantSource = "summon", "world_standard"
+			for _, card := range rules.Cards {
+				threshold += card.BasisPoints
+				if roll < threshold {
+					rarity = card.Rarity
+					break
+				}
+			}
+		}
+		girl, err := pickGachaSourceGirl(rarity, source, "", random)
 		if err != nil {
 			return err
 		}
-		outcome, err := grantGachaWholeCard(state, girl, "world")
+		outcome, err := grantGachaWholeCard(state, girl, grantSource)
 		if err != nil {
 			return err
 		}
@@ -537,6 +582,7 @@ type GachaWorldStanding struct {
 }
 
 type GachaWorldView struct {
+	CardOdds []GachaWorldCardOdds `json:"card_odds,omitempty"`
 	GachaWorldSeason
 	Rotation      []string             `json:"rotation"`
 	NextHero      string               `json:"next_hero"`
@@ -599,7 +645,7 @@ func GetGachaWorld(userID int, now time.Time) (*GachaWorldView, error) {
 		if !ok {
 			return ErrGachaRunState
 		}
-		view.ShardPercent, view.Chests, view.Tiers = rules.ShardPercent, rules.Chests, rules.Tiers
+		view.ShardPercent, view.Chests, view.Tiers, view.CardOdds = rules.ShardPercent, rules.Chests, rules.Tiers, rules.Cards
 		view.Open = !view.Settled && now.UnixMilli() < view.ClosesAt
 		err = tx.Where("season_key = ? AND user_id = ?", season.SeasonKey, userID).Take(&view.Me).Error
 		if errors.Is(err, gorm.ErrRecordNotFound) {

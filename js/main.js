@@ -11,6 +11,7 @@ function boot() {
 function lockGame(message) {
   if (typeof closeCodexDialogs === "function") closeCodexDialogs(false);
   if (typeof closeFleetOfficial === "function") closeFleetOfficial();
+  closeGameDirectory();
   document.getElementById("app").classList.add("hidden");
   document.getElementById("title-screen").classList.remove("hidden");
   document.getElementById("auth-status").textContent = message;
@@ -118,5 +119,23 @@ if (typeof BroadcastChannel !== "undefined") {
     try { onSiteSessionEvent(JSON.parse(event.newValue)); } catch (e) {}
   });
 }
+
+function closeGameDirectory(restoreFocus = false) {
+  const panel = document.getElementById("game-directory"), toggle = document.getElementById("directory-toggle");
+  if (!panel || !toggle) return;
+  panel.hidden = true; toggle.setAttribute("aria-expanded", "false");
+  if (restoreFocus) toggle.focus();
+}
+function toggleGameDirectory() {
+  if (!requireGame() || battleRunning) return;
+  const panel = document.getElementById("game-directory"), toggle = document.getElementById("directory-toggle");
+  if (!panel.hidden) return closeGameDirectory(true);
+  panel.querySelectorAll("details").forEach(node => { node.open = false; });
+  panel.hidden = false; toggle.setAttribute("aria-expanded", "true");
+  panel.querySelector("summary").focus();
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !document.getElementById("game-directory").hidden) closeGameDirectory(true);
+});
 
 boot();

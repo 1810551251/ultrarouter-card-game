@@ -1,4 +1,4 @@
-const WORKSHOP_TABS = { overview: "总览", upgrade:"升级", training:"研修", vigil:"夜巡仪轨", cases:"异闻调查", dispatch:"密务厅", weapon: "专武", carry:"携带", potential: "潜能", gems: "宝石", chips: "芯片", bonds: "羁绊", talent: "专精" };
+const WORKSHOP_TABS = { overview: "总览", upgrade:"升级", training:"研修", vigil:"夜巡仪轨", dispatch:"密务厅", weapon: "专武", carry:"携带", potential: "潜能", gems: "宝石", chips: "芯片", bonds: "羁绊", talent: "专精" };
 const WORKSHOP_STATS = { ...CULTIVATION_STATS, cr: "暴击", cd: "暴伤" };
 const WORKSHOP_COLORS = { edge: "#ab5452", aegis: "#38796a", tempo: "#496d9c" };
 const WORKSHOP_SIGNS = { ruby: "◆", jade: "❖", sapphire: "◈", wind: "✥", amethyst: "✦", edge: "⟁", aegis: "⬡", tempo: "ϟ" };
@@ -315,7 +315,6 @@ function paintWorkshop(focusSelector) {
   switch (view.tab) {
     case "upgrade": content = upgradeWorkshopSheet(view,girl,own); break;
     case "vigil": content = vigilWorkshopPanel(view.id,view.vigilChoice); break;
-    case "cases": content = casesWorkshopPanel(girl,own); break;
     case "dispatch": content = dispatchWorkshopPanel(view); break;
     case "training": content = trainingSheet(view,girl,own); break;
     case "carry": content = carryWorkshopPanel(view.id,view.carryChoice); break;
@@ -330,6 +329,7 @@ function paintWorkshop(focusSelector) {
     case "talent": content = `<div class="ws-paper ws-specialty">${awakeningDetailMarkup(view.id, own)}${talentMarkup(view.id, own, MAT_BY_RARITY[girl.rarity])}${sigilEquipmentMarkup(view.id, own)}</div>`; break;
     default: content = workshopOverview(girl, own) + `<section class="ws-paper"><h4>获取来源</h4><p>${esc(cardSourceDescription(girl))}</p>${own.copies > 0 ? `<button type="button" class="ws-command" onclick="recycleWorldCopy('${girl.id}')">留存整卡 ×${own.copies} · 分解 1 张为 ${girl.dupGain} 枚专属碎片</button>` : ""}</section>`;
   }
+  const openGroups = Array.from(document.querySelectorAll(".ws-tree details[open]")).map(node => node.dataset.workshopGroup);
   const previous = document.querySelector("#modal-mask:not(.hidden) .hero-workshop"), scroll = document.querySelector("#modal-box .mb-scroll");
   const offset = previous?.dataset.cultivationCard === view.id && previous.dataset.tab === view.tab ? scroll.scrollTop : 0;
   const active = document.activeElement;
@@ -340,11 +340,12 @@ function paintWorkshop(focusSelector) {
       if (value && /^[a-z0-9_@~.!-]+$/i.test(value)) { focusSelector = `[${attribute}="${value}"]`; break; }
     }
   }
-  showModal(`<h3>角色工坊</h3><div class="hero-workshop ws-frame" data-workshop-frame data-cultivation-card="${girl.id}" data-tab="${view.tab}"><div class="ws-head ws-switch"><label>切换角色<select onchange="openWorkshop(this.value,'${view.tab}','.ws-head select')">${growthHeroOptions(view.id,true)}</select></label></div>${workshopCardPanel(girl,own)}<section class="ws-work-pane" data-workshop-pane><nav class="ws-tabs" aria-label="培养分类">${workshopTabKeys().map(key => `<button type="button" data-workshop-tab="${key}" aria-pressed="${view.tab === key}" onclick="selectWorkshopTab('${key}')">${workshopTabName(key)}</button>`).join("")}</nav>${content}</section></div>`);
+  showModal(`<h3>角色工坊</h3><div class="hero-workshop ws-frame" data-workshop-frame data-cultivation-card="${girl.id}" data-tab="${view.tab}"><div class="ws-head ws-switch"><label>切换角色<select onchange="openWorkshop(this.value,'${view.tab}','.ws-head select')">${growthHeroOptions(view.id,true)}</select></label></div>${workshopCardPanel(girl,own)}<section class="ws-work-pane" data-workshop-pane>${workshopNavigation(view)}${content}${workshopMissingMaterials(view,girl,own)}</section></div>`);
   document.querySelector("#modal-box .mb-scroll").scrollTop = offset;
   const workshop = document.querySelector("#modal-box .hero-workshop");
+  openGroups.forEach(group => { const node = workshop.querySelector(`[data-workshop-group="${group}"]`); if (node) node.open = true; });
   const focus = focusSelector ? workshop.querySelector(focusSelector) : null;
-  (focus && !focus.disabled ? focus : workshop.querySelector('[data-workshop-tab][aria-pressed="true"]'))?.focus({ preventScroll:true });
+  (focus && !focus.disabled && !focus.closest("details:not([open])") ? focus : workshop.querySelector(".ws-tree summary"))?.focus({ preventScroll:true });
 }
 
 function workshopEntry(id) {
@@ -560,4 +561,138 @@ function renderWorkshopBag() {
   if (!SAVE.girls[workshopBag.hero]?.star) workshopBag.hero = SAVE.squad[0] || GIRLS.find(girl => SAVE.girls[girl.id]?.star)?.id;
   document.getElementById("bag-body").innerHTML = `<section class="ws-bag"><nav class="ws-tabs" aria-label="背包分类">${Object.entries(workshopBagTabs()).map(([key,label]) => `<button type="button" data-bag-tab="${key}" aria-pressed="${workshopBag.tab === key}" onclick="selectWorkshopBag('${key}')">${label}</button>`).join("")}</nav>${workshopBagBody()}</section>`;
   return true;
+}
+
+
+function workshopNavigation(view) {
+  const groups = { growth:["成长与研修",["overview","upgrade","training","potential"]], gear:["装备与配装",["weapon","gems","chips","carry"]], pact:["契约与专精",["vigil","bonds","talent","dispatch"]] };
+  const available = workshopTabKeys();
+  return `<nav class="ws-tree" aria-label="培养分类"><span class="ws-tree-current">当前 · ${esc(workshopTabName(view.tab))}</span>${Object.entries(groups).map(([id,[label,tabs]]) => `<details data-workshop-group="${id}"><summary>${label}${tabs.includes(view.tab) ? ` · ${esc(workshopTabName(view.tab))}` : ""}</summary><div>${tabs.filter(tab => available.includes(tab)).map(tab => `<button type="button" data-workshop-tab="${tab}" aria-pressed="${tab === view.tab}" onclick="selectWorkshopTab('${tab}')">${esc(workshopTabName(tab))}</button>`).join("")}</div></details>`).join("")}</nav>`;
+}
+
+function materialStock(id) {
+  if (id === "contract_mark") return SAVE.progression?.marks || 0;
+  if (id.startsWith("shards:")) return SAVE.girls?.[id.slice(7)]?.shards || 0;
+  if (["gold","token","stamina"].includes(id)) return SAVE[id] || 0;
+  if (Object.hasOwn(Store.profile?.cases?.evidence || {},id)) return SAVE.casebook?.evidence?.[id] || 0;
+  return SAVE.mats?.[id] || 0;
+}
+function materialName(id) {
+  if (id.startsWith("shards:")) return (GIRLS.find(girl => girl.id === id.slice(7))?.name || "角色") + "碎片";
+  return Store.profile?.items?.items?.[id]?.name || ({gold:"金币",token:"代币",stamina:"体力",contract_mark:"契约印"})[id] || MATS[id]?.name || id;
+}
+function materialSources(id) {
+  const profile = Store.profile || {}, sources = [], seen = new Set();
+  const add = (key,name,note,target,value="") => { if (!seen.has(key)) { seen.add(key); sources.push({key,name,note,target,value}); } };
+  for (const offer of profile.market?.offers || []) if (offer.resource === id) add("shop:"+offer.shop, ({token:"代币商店",arena:"竞技场商店",dungeon:"副本商店",expedition:"远征商店"})[offer.shop] || "补给商店", "兑换物资 · 本期库存与开放条件以商店为准", "shop", offer.shop);
+  for (const offer of profile.guild?.shop || []) if (offer.resource === id) add("guild:shop","公会商店",`公会 Lv.${offer.level} 解锁 · 公会币兑换`,"guild","shop");
+  for (const key of profile.voyage?.resources || []) {
+    const stage = profile.voyage.stages[key];
+    if (stage?.prize?.some(prize => prize.item === id && prize.amount > 0)) add("voyage:"+key,stage.name,"资源副本 · 通关或三星扫荡","voyage",key);
+  }
+  for (const [mode, label] of Object.entries({campaign:"普通主线",campaign_boss:"主线首领",rift:"普通裂隙",nightmare:"噩梦裂隙"})) {
+    const amount = (id === "route_badge" ? profile.carry?.drops?.[mode] || 0 : 0) + [profile.training,profile.training?.experience,profile.equipment].reduce((sum,rules) => sum + (rules?.drops?.[mode]?.[id] || 0),0);
+    if (amount) add("mode:"+mode,label,`胜利获得 ${amount} 份` ,"mode",mode);
+  }
+  if (typeof STAGES !== "undefined") for (const stage of STAGES) {
+    if (stage.matKey === id || id === "gold" && stage.gold?.[1] > 0 || id === "forge_ore" || ["weapon_core","training_manual"].includes(id) && stage.hasBoss) add("stage:"+stage.id,stage.name,"主线通关奖励 · 可查看解锁条件","stage",stage.id);
+  }
+  if (Object.hasOwn(profile.cases?.evidence || {},id)) add("cases","异闻调查","选取相应线索并安全结案，获得调查证物","page","page-cases");
+  if (profile.festival?.events?.some(event => event.reward?.[id] > 0) || Object.values(profile.festival?.album || {}).some(reward => reward[id] > 0)) add("festival","航务活动与集章册","参加对应日期活动或领取集章奖励","page","page-festival");
+  if (profile.guild?.raid_stages?.some(stage => stage.resources?.[id] > 0)) add("guild:raid","公会讨伐","参与讨伐后领取阶段首通奖励","guild","raid");
+  if (id === "contract_mark" && profile.progression) add("growth","成长委托","完成日常委托与周常委托后领取契约印","page","page-growth");
+  if (id === "token") { add("captain","每日任务与奖励","完成任务并领取积分宝箱","page","page-captain"); add("token","代币补给","站点余额兑换与每日额度见商店","shop","token"); }
+  if (id === "stamina") { add("stamina:daily","每日体力补给","查看定时补给与任务体力礼包","page","page-captain"); add("stamina:bag","背包体力礼包","使用已持有的体力礼包","bag","materials"); }
+  if (id === "sigil_dust") add("sigils","灵印回收","在背包分解未装备灵印取得粉尘","bag","sigils");
+  if (id === "gem_ticket" || id === "chip_ticket") add("ticket:ore","星锻矿兑换召唤券","召唤页查看兑换所需星锻矿","draw",id === "gem_ticket" ? "gems" : "chips");
+  if (id.startsWith("shards:")) {
+    const card = GIRLS.find(girl => girl.id === id.slice(7));
+    const paths = card && typeof cardSources === "function" ? cardSources(card) : [];
+    if (paths.includes("world")) add("world","强者世界","限定碎片与活动奖励","world",card.id);
+    if (paths.includes("summon")) add("summon","角色召唤","重复获得角色转换专属碎片","draw","heroes");
+    if (paths.includes("growth")) add("wish","成长定向许愿","选择角色并消耗当日许愿机会","page","page-growth");
+    if (!sources.length && card) add("codex","人物图鉴 · 获取说明","查看这位角色当前开放的获取方式","page","page-codex");
+  }
+  return sources;
+}
+function cultivationCostSources(costs) {
+  const missing = Object.entries(costs || {}).filter(([id,amount]) => /^[a-z0-9_:]+$/i.test(id) && amount > 0 && materialStock(id) < amount);
+  if (!missing.length) return "";
+  return `<section class="cultivation-sources" aria-label="材料获取"><h4>材料不足 · 获取途径</h4>${missing.map(([id,amount]) => `<button type="button" class="ws-link" data-material-source="${id}" onclick="openMaterialSources('${id}')"><span>${esc(materialName(id))} <small>${materialStock(id)} / ${amount}</small></span><b>去获取 ›</b></button>`).join("")}</section>`;
+}
+let materialReturn = null;
+function openMaterialSources(id) {
+  if (!requireGame()) return;
+  document.querySelectorAll("dialog[data-upgrade-picker]").forEach(dialog => { if (typeof dialog.close === "function") dialog.close(); dialog.remove(); });
+  const visible = document.querySelector("#modal-mask:not(.hidden) .hero-workshop");
+  materialReturn = {epoch:Store.sessionEpoch,page:document.body.dataset.page,workshop:visible ? currentWorkshop() : null};
+  const sources = materialSources(id);
+  if (sources.length === 1) return followMaterialSource(id,sources[0].key);
+  showModal(`<h3>${esc(materialName(id))} · 获取途径</h3><div class="material-source-list">${sources.map(source => `<button type="button" data-material-destination="${esc(source.key)}" onclick="followMaterialSource('${esc(id)}','${esc(source.key)}')"><b>${esc(source.name)}</b><span>${esc(source.note)}</span><i aria-hidden="true">›</i></button>`).join("") || `<p>${esc(Store.profile?.items?.items?.[id]?.source || "当前没有开放的获取途径。")}</p>`}</div><button type="button" class="ws-command" onclick="returnToMaterialWorkshop()">返回培养</button>`);
+}
+function returnToMaterialWorkshop() {
+  if (materialReturn?.epoch !== Store.sessionEpoch || !Store.ready()) return closeModal();
+  if (materialReturn.workshop && currentWorkshop() === materialReturn.workshop) paintWorkshop();
+  else { closeModal(); if (materialReturn.page) nav(materialReturn.page); }
+}
+function followMaterialSource(id,key) {
+  if (!requireGame()) return;
+  const source = materialSources(id).find(entry => entry.key === key);
+  if (!source) return;
+  document.querySelectorAll("dialog[data-upgrade-picker]").forEach(dialog => { dialog.close?.(); dialog.remove(); });
+  closeModal();
+  if (source.target === "shop") return openGameMarket(source.value);
+  if (source.target === "voyage") return openVoyage("resources",source.value);
+  if (source.target === "guild") { nav("page-fleet"); fleetScreen.tab = source.value; return fleetLoad(true); }
+  if (source.target === "world") { nav("page-gacha"); return selectDrawPool("world"); }
+  if (source.target === "draw") { nav("page-gacha"); return selectDrawPool(source.value); }
+  if (source.target === "bag") { nav("page-bag"); return selectWorkshopBag(source.value); }
+  if (source.target === "stage") {
+    if (Store.profile?.voyage && typeof openVoyage === "function") return openMaterialStage(source.value);
+    nav("page-stage"); const chapter = CHAPTERS.findIndex(entry => entry.stages.includes(source.value)); if (chapter >= 0) pickChapter(chapter); return pickStage(source.value);
+  }
+  if (source.target === "mode") {
+    if (Store.profile?.voyage && typeof openVoyage === "function") {
+      const v=voyageSession();
+      if (source.value === "rift" || source.value === "nightmare") { v.rift=source.value === "nightmare" ? 1 : 0; return openVoyage("rifts",CHAPTERS[4+v.rift]?.stages[0]); }
+      if (source.value === "campaign_boss") return openMaterialStage(STAGES.find(stage => stage.hasBoss)?.id);
+      v.chapter=0; v.mode="story"; return openVoyage("story");
+    }
+    nav("page-stage"); return pickChapter(source.value === "nightmare" ? 5 : source.value === "rift" ? 4 : 0);
+  }
+  nav(source.value);
+  if (id === "contract_mark") document.getElementById("growth-contracts")?.scrollIntoView({block:"start",behavior:"smooth"});
+}
+function openMaterialStage(id) {
+  const v=voyageSession(), chapters=Store.profile.voyage.chapters || [];
+  const rift=CHAPTERS.slice(4).findIndex(chapter => chapter.stages.includes(id));
+  if (rift >= 0) { v.rift=rift; return openVoyage("rifts",id); }
+  const index=chapters.findIndex(chapter => chapter.routes.story.includes(id));
+  if (index >= 0) { v.chapter=index; v.mode="story"; }
+  return openVoyage("story",id);
+}
+function workshopMissingMaterials(view,girl,own) {
+  const rules = cultivationRules(), costs = {}, mat = MAT_BY_RARITY[girl.rarity];
+  const merge = values => Object.entries(values || {}).forEach(([id,amount]) => { if (amount > 0) costs[id] = Math.max(costs[id] || 0,amount); });
+  if (view.tab === "overview") { const step = growthStarStep(girl,own); if (step) merge({[mat]:step.material,["shards:"+girl.id]:step.shards}); if (own.level < cardLevelLimit()) merge({training_manual:1}); }
+  if (view.tab === "upgrade" && own.level < cardLevelLimit()) merge(Object.fromEntries((upgradeRules()?.materials || []).map(item => [item.id,1])));
+  if (view.tab === "weapon") {
+    if (Store.profile.equipment) { const q = atelierGearQuote(girl.id,view.gear || "weapon"), e = Store.profile.equipment; merge({[q.slot.level_mat]:q.levelCost,[e.star_mat]:q.starCost,[e.star_mark_mat]:q.markCost}); }
+    else merge({forge_ore:rules.weapon_ore[own.weapon_level || 0]});
+    if (!Store.profile.equipment || (view.gear || "weapon") === "weapon") merge({weapon_core:rules.weapon_cores[own.weapon_awake || 0],forge_ore:(own.weapon_level || 0) >= rules.weapon_rune_level ? rules.weapon_rune_ore : 0});
+  }
+  if (["gems","chips"].includes(view.tab)) {
+    const info = workshopSlotInfo(view);
+    if (view.tab === "gems" && !info.open) merge({gold:info.cost.gold,[info.mat]:info.cost.mat});
+    if (info.equipped?.quality) { const prices = artifactPrices(view.tab,info.equipped.refine); merge(prices.level); merge(prices.rank); }
+    else if (info.equipped?.refine) { const r=Store.profile.equipment.refinement, level=info.equipped.refine.level; merge({[view.tab === "gems" ? r.gem_mat : r.chip_mat]:r.costs[level],forge_ore:r.ore_costs[level]}); }
+  }
+  if (view.tab === "potential") {
+    if (view.potentialMode === "individual") { const state = workshopIVState(own); merge({gold:state.rules.gold,iv_solvent:state.rules.solvent,token:state.tokens}); }
+    else if (view.slot-1 >= (own.potential || 0)) merge({[mat]:rules.potential_mats[view.slot-1]});
+  }
+  if (view.tab === "carry") { const q = carryQuote(girl.id,view.carryChoice); merge(q?.item.recipe); if (q?.own.carry === q?.id) merge(Object.fromEntries(Object.keys(Store.profile.carry.stones || {}).map(id => [id,1]))); }
+  if (view.tab === "vigil") { const q = vigilQuote(girl.id,view.vigilChoice,view.vigilAspect); if (q) { merge({break_seal:q.next?.seals}); merge(Object.fromEntries(q.ascent.map(row => [row.id,row.cost]))); if (q.rank >= 2 && q.selected?.id !== q.current?.id) { merge({break_seal:q.rules.refocus_seals}); merge(Object.fromEntries(q.convert.map(row => [row.id,row.cost]))); } if (q.strain > 0) merge({[q.rules.ground_evidence]:1}); } }
+  if (view.tab === "talent" && own.star >= 3) merge({gold:own.talent ? 1000 : 500,[mat]:own.talent ? 10 : 5});
+  return cultivationCostSources(costs);
 }

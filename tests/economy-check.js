@@ -35,9 +35,10 @@ test('week-long shard cohorts reflect chest refunds and a sharp top-20 cutoff wi
   const unranked = simulateWorld(24, 21), twentieth = simulateWorld(24, 20), winner = simulateWorld(45, 1);
   assert.equal(twentieth.meanShards - unranked.meanShards, twentieth.rankShards);
   assert.equal(unranked.rankShards, 0);
-  assert.equal(unranked.pulls, 26);
+  assert.equal(unranked.pulls, 28);
   assert.equal(unranked.summonPct, 0);
-  assert(winner.summonPct > 75 && winner.summonPct < 100, 'first place is an advantage, not an automatic full card');
+  assert.equal(winner.rankShards, 80);
+  assert.equal(winner.summonPct, 100, 'the first-place reward funds one manual synthesis');
   assert(winner.rankShards > twentieth.rankShards * 5);
 });
 

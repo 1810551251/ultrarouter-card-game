@@ -81,6 +81,12 @@
           254
         ]
       }
+    },
+    "provenance": {
+      "author": "project maintainer",
+      "tool": "GPT Image 2.6 (maintainer-reported)",
+      "confirmedAt": "2026-11-29",
+      "permission": "Public redistribution, modification and commercial use explicitly permitted by the maintainer; see ASSETS.md."
     }
   },
   "atlas": {

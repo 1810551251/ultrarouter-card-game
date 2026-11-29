@@ -1,6 +1,7 @@
 package model
 
 import (
+	"fmt"
 	"math/rand"
 	"strings"
 	"testing"
@@ -12,7 +13,7 @@ import (
 )
 
 func TestGachaWorldPullDistributionAndCurrency(t *testing.T) {
-	clock := time.Date(2026, 11, 23, 0, 0, 0, 0, gameZone)
+	clock := time.Date(2026, 11, 30, 0, 0, 0, 0, gameZone)
 	hero := gachaGirl(gachaWorldSchedule(clock).Hero)
 	random := rand.New(rand.NewSource(20261123))
 	roll := func(limit int) (int, error) { return random.Intn(limit), nil }
@@ -37,7 +38,7 @@ func TestGachaWorldPullDistributionAndCurrency(t *testing.T) {
 		require.Zero(t, state.Girls[hero.ID].Star, "even 80 shards must not auto-summon")
 		for id, owned := range state.Girls {
 			if id != hero.ID {
-				require.Equal(t, "R", gachaGirl(id).Rarity)
+				require.True(t, gachaCardHasSource(gachaGirl(id), "summon"))
 				require.Zero(t, owned.Shards, "whole duplicates stay whole")
 			}
 		}
@@ -47,8 +48,8 @@ func TestGachaWorldPullDistributionAndCurrency(t *testing.T) {
 		require.ErrorIs(t, rollGachaWorld(state, hero, 1, &GachaActionResult{}, roll), ErrGachaFunds)
 	}
 	require.Equal(t, 100000, shardTotal+cardsTotal)
-	assert.InDelta(t, 55000, shardTotal, 800)
-	t.Logf("1000 players/100000 draws: %d single featured fragments, %d R whole cards", shardTotal, cardsTotal)
+	assert.InDelta(t, 18000, shardTotal, 600)
+	t.Logf("1000 players/100000 draws: %d single featured fragments, %d standard whole cards", shardTotal, cardsTotal)
 }
 
 func TestGachaWorldCalendarSourcesAndManualSynthesis(t *testing.T) {
@@ -147,7 +148,7 @@ func TestGachaWorldWeeklyTicketPacing(t *testing.T) {
 	for _, scenario := range []struct {
 		arena, world, weeks int
 		minMean, maxMean    float64
-	}{{1, 1, 1, 80, 88}, {2, 2, 1, 55, 70}, {20, 20, 1, 20, 32}, {101, 21, 1, 10, 17}, {101, 21, 3, 35, 50}} {
+	}{{1, 1, 1, 143, 145}, {2, 2, 1, 89, 91}, {20, 20, 1, 30, 32}, {101, 21, 1, 23, 25}, {101, 21, 3, 63, 65}} {
 		tickets := (taskTickets + gachaLadderRewardTier(scenario.arena).Tickets) * 7 * scenario.weeks
 		draws, guaranteed := tickets, gachaWorldRankShards(scenario.world)
 		for _, chest := range gachaWorldChests {
@@ -164,4 +165,63 @@ func TestGachaWorldWeeklyTicketPacing(t *testing.T) {
 	require.Zero(t, gachaWorldRankShards(21))
 	require.Equal(t, 20, gachaWorldTiers[len(gachaWorldTiers)-1].Through)
 	require.Equal(t, 3, gachaWorldEarnedMask(8))
+}
+
+func TestGachaWorldEveryProbabilityBoundaryIsOneExclusiveOutcome(t *testing.T) {
+	now := time.Date(2026, 11, 30, 0, 0, 0, 0, gameZone)
+	for _, tc := range []struct {
+		roll   int
+		rarity string
+	}{{0, "shard"}, {1799, "shard"}, {1800, "SSR"}, {1809, "SSR"}, {1810, "SR"}, {2999, "SR"}, {3000, "R"}, {9999, "R"}} {
+		t.Run(fmt.Sprint(tc.roll), func(t *testing.T) {
+			state := newGachaState(now)
+			state.Mats["limited_ticket"] = 1
+			receipt := &GachaActionResult{}
+			first := true
+			random := func(limit int) (int, error) {
+				if first {
+					first = false
+					require.Equal(t, 10000, limit)
+					return tc.roll, nil
+				}
+				return 0, nil
+			}
+			require.NoError(t, rollGachaWorld(state, gachaGirl("xs039"), 1, receipt, random))
+			require.Len(t, receipt.Drops, 1)
+			require.Zero(t, state.Mats["limited_ticket"])
+			if tc.rarity == "shard" {
+				require.Equal(t, 1, state.Girls["xs039"].Shards)
+				require.Zero(t, state.Girls["xs039"].Star)
+				return
+			}
+			require.Nil(t, state.Girls["xs039"])
+			card, err := pickGachaSourceGirl(tc.rarity, "summon", "", func(int) (int, error) { return 0, nil })
+			require.NoError(t, err)
+			require.Contains(t, receipt.Drops[0], card.Name+"整卡 ×1")
+			require.True(t, gachaCardOwned(state.Girls[card.ID]))
+			require.Zero(t, state.Girls[card.ID].Shards)
+			state.Mats["limited_ticket"] = 1
+			first = true
+			require.NoError(t, rollGachaWorld(state, gachaGirl("xs039"), 1, &GachaActionResult{}, random))
+			require.GreaterOrEqual(t, state.Girls[card.ID].Copies, 1)
+			require.NoError(t, recycleGachaWholeCopy(state, card.ID, &GachaActionResult{}))
+			require.Equal(t, card.DupGain, state.Girls[card.ID].Shards)
+		})
+	}
+}
+func TestGachaWorldEditionTwoDoublesRewardsAndPreservesLegacy(t *testing.T) {
+	old, next := gachaWorldBook.Editions[1], gachaWorldBook.Editions[2]
+	require.Equal(t, 55, old.ShardPercent)
+	require.Equal(t, 18, next.ShardPercent)
+	require.Equal(t, 40, old.rankShards(1))
+	require.Equal(t, 80, next.rankShards(1))
+	for i, chest := range old.Chests {
+		require.Equal(t, chest.Points, next.Chests[i].Points)
+		require.Equal(t, 2*chest.Shards, next.Chests[i].Shards)
+		require.Equal(t, 2*chest.Tickets, next.Chests[i].Tickets)
+	}
+	start := time.Date(2026, 11, 30, 0, 0, 0, 0, gameZone)
+	require.Equal(t, 1, gachaWorldSchedule(start.AddDate(0, 0, -7)).Edition)
+	require.Equal(t, 2, gachaWorldSchedule(start).Edition)
+	require.Equal(t, []string{"xs039"}, gachaWorldRotationAt(start).Heroes)
 }

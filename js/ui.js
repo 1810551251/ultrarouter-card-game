@@ -11,6 +11,7 @@ function esc(value) {
 /* ---------- 页面路由 ---------- */
 function nav(pageId) {
   if (!requireGame()) return;
+  if (typeof closeGameDirectory === "function") closeGameDirectory();
   if (pageId !== "page-codex" && typeof closeCodexDialogs === "function") closeCodexDialogs(false);
   if (typeof discardArtifactReturn === "function") discardArtifactReturn();
   stopArenaPolling();
@@ -33,6 +34,7 @@ function nav(pageId) {
               "page-captain": typeof renderCaptain === "function" ? renderCaptain : null,
               "page-festival": typeof renderFestival === "function" ? renderFestival : null,
               "page-fleet": typeof renderFleet === "function" ? renderFleet : null,
+              "page-cases": typeof renderCases === "function" ? renderCases : null,
               "page-mail": typeof renderHarborMail === "function" ? renderHarborMail : null }[pageId];
   if (R) R();
   if (pageId === "page-modes") refreshModes();

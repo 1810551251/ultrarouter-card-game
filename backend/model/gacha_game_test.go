@@ -1083,22 +1083,154 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, 970, after.Token)
 			})
 
-			t.Run("retired_exchange_cannot_debit_wallet_or_grant_tokens", func(t *testing.T) {
+			t.Run("token_exchange_is_atomic_and_replay_safe", func(t *testing.T) {
 				user := gachaUser(t)
 				require.NoError(t, model.DB.Model(&user).Update("quota", 3*model.GachaArenaQuotaPerE+123).Error)
 				state := gachaState(t, user.Id, now)
+				state.Daily.TokenGained = 100
+				state.Daily.ShopBought = map[string]int{"gold": 20}
+				seedGachaState(t, user.Id, state)
 				count := 3
 				intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}
-				for range 2 {
-					_, err := model.ApplyGachaAction(user.Id, intent, now)
-					require.ErrorIs(t, err, model.ErrGachaIntent)
+				results, errs := make([]*model.GachaActionResult, 2), make([]error, 2)
+				var wg sync.WaitGroup
+				for i := range 2 {
+					wg.Go(func() { results[i], errs[i] = model.ApplyGachaAction(user.Id, intent, now) })
 				}
-				body := map[string]any{"request_id": intent.RequestID, "action": intent.Action, "count": count}
-				assert.Equal(t, http.StatusBadRequest, gachaRequest(t, user.Id, true, controller.ApplyGachaAction, body).Code)
-				assert.Equal(t, state.Token, gachaState(t, user.Id, now).Token)
+				wg.Wait()
+				for _, err := range errs {
+					require.NoError(t, err)
+				}
+				assert.Equal(t, results[0], results[1])
+				assert.Equal(t, &model.GachaTokenExchangeReceipt{Count: 3, CostQuota: 1500000, WalletQuota: 123, DailyUsed: 3, DailyRemaining: 97, Day: state.Daily.Date}, results[0].Exchange)
+				assert.Equal(t, 3, results[0].Save.Token)
+				assert.Equal(t, 3, results[0].Save.Daily.TokenExchanged)
+				assert.Equal(t, state.Daily.TokenGained, results[0].Save.Daily.TokenGained, "exchange does not consume dungeon earnings")
 				var wallet model.User
 				require.NoError(t, model.DB.First(&wallet, user.Id).Error)
-				assert.Equal(t, 3*model.GachaArenaQuotaPerE+123, wallet.Quota)
+				assert.Equal(t, 123, wallet.Quota)
+				count = 1
+				_, err := model.ApplyGachaAction(user.Id, intent, now)
+				assert.ErrorIs(t, err, model.ErrGachaReplay)
+				intent.RequestID = uuid.NewString()
+				_, err = model.ApplyGachaAction(user.Id, intent, now)
+				assert.ErrorIs(t, err, model.ErrGachaWalletFunds)
+				assert.Equal(t, 3, gachaState(t, user.Id, now).Token)
+			})
+
+			t.Run("token_exchange_rolls_back_if_receipt_cannot_commit", func(t *testing.T) {
+				user := gachaUser(t)
+				require.NoError(t, model.DB.Model(&user).Update("quota", 500000).Error)
+				gachaState(t, user.Id, now)
+				count := 1
+				intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}
+				injected := errors.New("isolated receipt write failure")
+				callback := "gacha_test_exchange_receipt"
+				require.NoError(t, model.DB.Callback().Create().Before("gorm:create").Register(callback, func(tx *gorm.DB) {
+					if tx.Statement.Table == "gacha_actions" {
+						tx.AddError(injected)
+					}
+				}))
+				_, err := model.ApplyGachaAction(user.Id, intent, now)
+				require.NoError(t, model.DB.Callback().Create().Remove(callback))
+				assert.ErrorIs(t, err, injected)
+				var wallet model.User
+				require.NoError(t, model.DB.First(&wallet, user.Id).Error)
+				assert.Equal(t, 500000, wallet.Quota)
+				assert.Zero(t, gachaState(t, user.Id, now).Token)
+				assert.Zero(t, gachaState(t, user.Id, now).Daily.TokenExchanged)
+				out, err := model.ApplyGachaAction(user.Id, intent, now)
+				require.NoError(t, err)
+				assert.Equal(t, 1, out.Save.Token)
+				assert.Zero(t, out.Exchange.WalletQuota)
+			})
+
+			t.Run("token_exchange_validates_amount_and_capacity_before_debit", func(t *testing.T) {
+				user := gachaUser(t)
+				for _, count := range []any{nil, 0, -1, 1.5, 101, 1_000_000_001, 1e30, "1"} {
+					body := map[string]any{"request_id": uuid.NewString(), "action": "token_exchange", "count": count}
+					assert.Equal(t, http.StatusBadRequest, gachaRequest(t, user.Id, true, controller.ApplyGachaAction, body).Code)
+				}
+				for _, extra := range []string{"price", "rate", "cost_quota", "wallet_quota", "token", "save", "item_id", "stake_e"} {
+					body := map[string]any{"request_id": uuid.NewString(), "action": "token_exchange", "count": 1, extra: 1}
+					assert.Equal(t, http.StatusBadRequest, gachaRequest(t, user.Id, true, controller.ApplyGachaAction, body).Code)
+				}
+				body := map[string]any{"request_id": uuid.NewString(), "action": "token_exchange", "count": 1}
+				assert.Equal(t, http.StatusForbidden, gachaRequest(t, user.Id, false, controller.ApplyGachaAction, body).Code)
+				require.NoError(t, model.DB.Model(&user).Update("quota", 500000).Error)
+				state := gachaState(t, user.Id, now)
+				state.Token = 1_000_000_000
+				seedGachaState(t, user.Id, state)
+				count := 1
+				_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}, now)
+				assert.ErrorIs(t, err, model.ErrGachaCapacity)
+				var wallet model.User
+				require.NoError(t, model.DB.First(&wallet, user.Id).Error)
+				assert.Equal(t, 500000, wallet.Quota)
+				previousBatch := common.BatchUpdateEnabled
+				common.BatchUpdateEnabled = true
+				t.Cleanup(func() { common.BatchUpdateEnabled = previousBatch })
+				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}, now)
+				assert.ErrorIs(t, err, model.ErrGachaExchangeUnavailable)
+			})
+
+			t.Run("token_exchange_competes_safely_with_wallet_spending", func(t *testing.T) {
+				for _, competitor := range []string{"exchange", "relay", "arena"} {
+					t.Run(competitor, func(t *testing.T) {
+						user := gachaUser(t)
+						require.NoError(t, model.DB.Model(&user).Update("quota", 500000).Error)
+						gachaState(t, user.Id, now)
+						count := 1
+						var firstErr, secondErr error
+						var reserved bool
+						var wg sync.WaitGroup
+						wg.Go(func() {
+							_, firstErr = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}, now)
+						})
+						wg.Go(func() {
+							if competitor == "relay" {
+								reserved, secondErr = model.TryReserveUserQuota(user.Id, 500000)
+								return
+							}
+							intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}
+							if competitor == "arena" {
+								intent.Action, intent.Count, intent.StakeE = "arena_join", nil, &count
+							}
+							_, secondErr = model.ApplyGachaAction(user.Id, intent, now)
+							reserved = secondErr == nil
+						})
+						wg.Wait()
+						if firstErr == nil {
+							assert.False(t, reserved)
+						} else {
+							assert.ErrorIs(t, firstErr, model.ErrGachaWalletFunds)
+							assert.True(t, reserved)
+						}
+						if competitor == "relay" {
+							require.NoError(t, secondErr)
+						} else if !reserved {
+							expected := model.ErrGachaWalletFunds
+							if competitor == "arena" {
+								expected = model.ErrGachaArenaFunds
+							}
+							assert.ErrorIs(t, secondErr, expected)
+						}
+						var wallet model.User
+						require.NoError(t, model.DB.First(&wallet, user.Id).Error)
+						assert.Zero(t, wallet.Quota)
+						expectedTokens := 0
+						if firstErr == nil || competitor == "exchange" {
+							expectedTokens = 1
+						}
+						assert.Equal(t, expectedTokens, gachaState(t, user.Id, now).Token)
+						if competitor == "arena" && reserved {
+							seat, err := model.GetGachaArenaQueue(user.Id, now)
+							require.NoError(t, err)
+							_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "arena_cancel", QueueID: &seat.ID}, now)
+							require.NoError(t, err)
+						}
+					})
+				}
 			})
 
 			t.Run("parallel_shop_purchases_cannot_overdraw_tokens", func(t *testing.T) {
@@ -2276,6 +2408,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 			runGachaLadderMatrix(t, now)
 			runGachaLadderEligibility(t)
 			runGachaContractClaims(t)
+			runGachaExchangeDailyMatrix(t)
 			runGachaWorldMatrix(t)
 			runGachaIssue6Matrix(t, now)
 			runGachaDailyEconomyMatrix(t, now)

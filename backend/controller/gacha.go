@@ -120,6 +120,12 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_SHOP_LIMIT", "个人库存已售罄，或货架已更新／无需刷新；北京时间9、14、21点补满"
 	case errors.Is(err, model.ErrGachaArtifactFree), errors.Is(err, model.ErrGachaArtifactFreeFirst):
 		status, code, message = http.StatusConflict, "GACHA_DRAW_PAYMENT", "请同步召唤池：每日先免费单抽一次，之后使用本池券或代币"
+	case errors.Is(err, model.ErrGachaWalletFunds):
+		status, code, message = http.StatusConflict, "GACHA_WALLET_FUNDS", "站点可用余额不足，请减少兑换数量"
+	case errors.Is(err, model.ErrGachaExchangeUnavailable):
+		status, code, message = http.StatusConflict, "GACHA_EXCHANGE_UNAVAILABLE", "余额兑换暂不可用，请稍后重试"
+	case errors.Is(err, model.ErrGachaExchangeLimit):
+		status, code, message = http.StatusConflict, "GACHA_EXCHANGE_LIMIT", "每日最多兑换获得100代币，北京时间零点重置；请同步后查看剩余额度"
 	case errors.Is(err, model.ErrGachaCapacity):
 		status, code, message = http.StatusConflict, "GACHA_CAPACITY", "资源或灵印背包达到上限，请先使用或分解"
 	case errors.Is(err, model.ErrGachaSigil):

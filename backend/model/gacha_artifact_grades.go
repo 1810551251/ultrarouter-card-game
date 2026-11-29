@@ -32,9 +32,10 @@ type GachaArtifactLevelCost struct {
 }
 
 type GachaArtifactGrowth struct {
-	EarlySteps int `json:"early_steps"`
-	LateEvery  int `json:"late_every"`
-	LateHP     int `json:"late_hp"`
+	QualityPercent []int `json:"quality_percent"`
+	EarlySteps     int   `json:"early_steps"`
+	LateEvery      int   `json:"late_every"`
+	LateHP         int   `json:"late_hp"`
 }
 
 type GachaArtifactGradeRules struct {
@@ -65,12 +66,12 @@ var gachaArtifactGrades = func() GachaArtifactGradeRules {
 		panic(err)
 	}
 	ids := []string{"white", "green", "blue", "purple", "gold", "orange", "red"}
-	if len(rules.Qualities) != len(ids) || rules.LevelMax != 120 || rules.RankMax != 12 || rules.GemDefault != "blue" || rules.ChipDefault != "purple" || rules.Growth.EarlySteps != 12 || rules.Growth.LateEvery < 1 || rules.Growth.LateHP < 1 || rules.LevelCost.Base < 1 || rules.LevelCost.Linear < 1 || rules.LevelCost.SquareDivisor < 1 || rules.LevelCost.OreBase < 1 || rules.LevelCost.OreEvery < 1 {
+	if len(rules.Qualities) != len(ids) || rules.LevelMax != 120 || rules.RankMax != 12 || rules.GemDefault != "blue" || rules.ChipDefault != "purple" || rules.Growth.EarlySteps != 12 || rules.Growth.LateEvery < 1 || rules.Growth.LateHP < 1 || len(rules.Growth.QualityPercent) != len(ids) || rules.LevelCost.Base < 1 || rules.LevelCost.Linear < 1 || rules.LevelCost.SquareDivisor < 1 || rules.LevelCost.OreBase < 1 || rules.LevelCost.OreEvery < 1 {
 		panic("invalid artifact progression")
 	}
 	total := 0
 	for index, quality := range rules.Qualities {
-		if quality.ID != ids[index] || quality.Weight <= 0 || quality.Name == "" {
+		if quality.ID != ids[index] || quality.Weight <= 0 || quality.Name == "" || rules.Growth.QualityPercent[index] < 100 || index > 0 && rules.Growth.QualityPercent[index] <= rules.Growth.QualityPercent[index-1] {
 			panic("invalid artifact quality")
 		}
 		total += quality.Weight
@@ -264,6 +265,10 @@ func advanceGachaArtifact(state *GachaGameState, intent GachaActionIntent, resul
 }
 
 func gachaEquippedArtifactGrades(own *GachaOwnedGirl) (GachaStats, []GachaRefinementEffect) {
+	return gachaEquippedArtifactGradesFor(own, true)
+}
+
+func gachaEquippedArtifactGradesFor(own *GachaOwnedGirl, qualityGrowth bool) (GachaStats, []GachaRefinementEffect) {
 	var flat GachaStats
 	strongest := map[string]GachaRefinementEffect{}
 	for _, slots := range [][]string{own.Gems, own.Chips} {
@@ -280,12 +285,16 @@ func gachaEquippedArtifactGrades(own *GachaOwnedGirl) (GachaStats, []GachaRefine
 			family, growth := gachaArtifactGrades.Families[item.Family], gachaArtifactGrades.Growth
 			early := min(item.Level-1, growth.EarlySteps)
 			late := item.Level - 1 - early
-			value := family.Base[grade] + (early/spec.Every+late/(growth.LateEvery*spec.Every))*spec.Step
+			percent := 100
+			if qualityGrowth {
+				percent = growth.QualityPercent[grade]
+			}
+			value := family.Base[grade] + (early/spec.Every+late/(growth.LateEvery*spec.Every))*spec.Step*percent/100
 			if item.Base == "wind" {
 				value -= 3
 			}
 			flat.addCultivationStat(spec.Stat, value)
-			flat.HP += late * growth.LateHP
+			flat.HP += late * growth.LateHP * percent / 100
 			keep := func(effect GachaRefinementEffect) {
 				id := item.Family + ":" + effect.Name
 				if effect.Value > strongest[id].Value {

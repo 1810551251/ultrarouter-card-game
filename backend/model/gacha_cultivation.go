@@ -245,6 +245,8 @@ func thawGachaRoster(document GachaDocument) (*GachaGameState, error) {
 		roster.previousMastery = true
 	case 7:
 		roster.previousTraining = true
+	case 8:
+		roster.previousArtifactGrowth = true
 	case gachaPowerVersion:
 	default:
 		return nil, ErrGachaRunState

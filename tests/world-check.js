@@ -188,3 +188,59 @@ test("an expired activity refreshes instead of sending a draw from stale open co
   assert([...body.querySelectorAll('[data-world-action="world_pull"]')].every(button => button.disabled));
   assert.match(body.textContent,/周末休息/);
 });
+
+
+test("new world rules disclose mutually exclusive 18 percent fragments and the ordinary-card pool", async context => {
+  const {api,document,view} = setup(context);
+  view.hero = "xs039"; view.shard_percent = 18; view.rotation = ["xs039"]; view.next_hero = "xs039";
+  view.card_odds = [{rarity:"SSR",basis_points:10},{rarity:"SR",basis_points:1190},{rarity:"R",basis_points:7000}];
+  view.tiers[0].shards = 80;
+  api.start(); await tick();
+  document.querySelector('[data-world-action="rules"]').click();
+  const dialog = document.querySelector('[role="dialog"]');
+  assert.match(dialog.textContent,/18%/); assert.match(dialog.textContent,/SSR 整卡 0.1%/);
+  assert.match(dialog.textContent,/SR 整卡 11.9%/); assert.match(dialog.textContent,/R 整卡 70%/);
+  assert.match(dialog.textContent,/每次只获得上述一种结果/);
+  assert.equal(dialog.querySelector('[data-world-rotation]').textContent,"解弦川");
+  assert(!dialog.querySelector('details').textContent.includes("解弦川"),"limited hero cannot be granted as a whole card");
+});
+
+function setupExchange(context) {
+  const dom = new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal"></div></body>', {runScripts:"dangerously"});
+  context.after(() => dom.window.close());
+  const w = dom.window, now = Date.parse("2026-11-30T23:59:59+08:00");
+  const save = {token:5,daily:{token_exchanged:98},mats:{},market:{next:now+500,slot:now-1000,bought:{}}};
+  const calls = [], pending = [];
+  const store = {sessionEpoch:3,ready:()=>true,serverNow:()=>now,profile:{market:{offers:[],packs:{},refresh_price:45},token_exchange:{enabled:true,quota_per_token:500000,max_count:1000000000,daily_limit:100,used:98,remaining:2,resets_at:now+1000}},
+    mutate:async(action,fields)=>{calls.push([action,structuredClone(fields)]);return new Promise(resolve=>pending.push(resolve));}};
+  Object.assign(w,{SAVE:save,Store:store,SITE_ACCOUNT:{quota:50000000},esc:value=>String(value),quotaToE:value=>String(value/500000),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},closeModal:()=>{w.document.querySelector('#modal').innerHTML="";},showModal:html=>{w.document.querySelector('#modal').innerHTML=html;}});
+  w.eval(read("js/market.js")+";window.exchangeTest={paintShop,tokenExchangeMax,exchangeTokens,confirmTokenExchange,updateTokenExchange};");
+  w.exchangeTest.paintShop();
+  return {w,save,store,calls,pending,now,api:w.exchangeTest,document:w.document};
+}
+
+test("balance exchange exposes the daily remaining amount, confirms cost, and waits for one server receipt",async context=>{
+ const {api,document,save,calls,pending} = setupExchange(context);
+ assert.equal(api.tokenExchangeMax(),2);assert.match(document.body.textContent,/今日已兑 98 \/ 100/);
+ const input=document.getElementById('token-exchange-count'),button=document.getElementById('token-exchange-submit');
+ for(const invalid of ['0','3','1.5']) {input.value=invalid;assert.equal(api.updateTokenExchange(),false);assert.equal(button.disabled,true)}
+ input.value='2';api.updateTokenExchange();button.click();
+ assert.match(document.querySelector('#modal').textContent,/扣除 2 E/);
+ const confirm=document.querySelector('[data-exchange-confirm]');confirm.click();confirm.click();
+ assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['token_exchange',{count:2}]]);
+ assert.equal(save.token,5);assert.equal(save.daily.token_exchanged,98);assert.equal(confirm.disabled,true);
+ save.token=7;save.daily.token_exchanged=100;pending.shift()({exchange:{count:2,daily_used:100}});await tick();
+ assert.equal(document.getElementById('token-exchange-submit').disabled,true);
+ assert.equal(document.querySelector('[data-exchange-remaining]').textContent,'0');
+ assert.match(document.body.textContent,/今日100代币兑换额度已用完/);
+});
+
+test("expired exchange quotes and late account replies cannot trigger or repaint another account",async context=>{
+ const {api,document,store,calls,pending,now} = setupExchange(context);
+ store.serverNow=()=>now+1000;assert.equal(api.updateTokenExchange(),false);await api.exchangeTokens(1);
+ assert.equal(calls.length,0);assert.match(document.body.textContent,/已到次日/);
+ store.serverNow=()=>now;const promise=api.exchangeTokens(1);assert.equal(calls.length,1);
+ store.sessionEpoch++;document.querySelector('#shop-body').textContent='新的账号';
+ pending.shift()({exchange:{count:1}});await promise;
+ assert.equal(document.querySelector('#shop-body').textContent,'新的账号');
+});

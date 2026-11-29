@@ -243,7 +243,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   server.revision++;
   G.nav("page-shop"); await tick();
   check(w.document.querySelector(".shop-gold .shop-stock").textContent.includes("2 / 2"), "reopening shop synchronizes replenished item stock");
-  check(!w.document.getElementById("token-exchange-submit") && !w.exchangeTokens, "the shop has no site balance exchange");
+  check(!w.document.getElementById("token-exchange-submit") && typeof w.exchangeTokens === "function", "exchange controls require server-provided rules");
   server.save.market.bought = {gold: 2}; server.save.mats.arena_coin = 64; server.revision++;
   G.nav("page-shop"); await tick();
   check(w.document.querySelector(".shop-gold button").disabled && !w.document.querySelector(".shop-mat_r button").disabled, "sold-out items do not block other personal stock");

@@ -198,10 +198,10 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		seedGachaState(t, user.Id, saved)
 		out, err := model.ApplyGachaAction(user.Id, train, local)
 		require.NoError(t, err)
-		assert.Equal(t, 3, out.Save.Daily.EffortSpent[hero])
+		assert.Empty(t, out.Save.Daily.EffortSpent)
 		assert.Zero(t, out.Save.Mats["effort_stone"])
-		assert.Equal(t, perSession, out.Save.Mats["training_ink"])
-		assert.Zero(t, out.Save.Gold)
+		assert.Equal(t, 2*perSession, out.Save.Mats["training_ink"])
+		assert.Equal(t, gold, out.Save.Gold)
 		saved = out.Save
 		saved.Mats["effort_stone"], saved.Mats["training_ink"], saved.Gold = 100, 0, 10000
 		saved.Girls[hero].Level = 40
@@ -210,4 +210,42 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		require.ErrorIs(t, err, model.ErrGachaFunds)
 		assert.Equal(t, 100, gachaState(t, user.Id, local).Mats["effort_stone"])
 	})
+	t.Run("unlimited_effort_two_materials_survive_reload_and_idempotent_retry", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, local)
+		hero, stat, material := "c01", "hp", "effort_advanced"
+		state.Mats["training_ink"], state.Mats["effort_stone"], state.Mats[material] = 77, 50, 4
+		state.Daily.EffortSpent = map[string]int{hero: 10}
+		state.Gold = 10000
+		seedGachaState(t, user.Id, state)
+		for range 2 {
+			read := gachaState(t, user.Id, local)
+			assert.Equal(t, 50, read.Mats["effort_stone"])
+			assert.Equal(t, 4, read.Mats[material])
+			assert.Equal(t, 77, read.Mats["training_ink"])
+		}
+		train := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "effort_train_max", GirlID: &hero, Choice: &stat, ItemID: &material}
+		out, err := model.ApplyGachaAction(user.Id, train, local)
+		require.NoError(t, err)
+		assert.Equal(t, 160, out.Save.Girls[hero].Training.Effort[stat])
+		assert.Equal(t, 8740, out.Save.Gold)
+		assert.Zero(t, out.Save.Mats[material])
+		assert.Equal(t, 50, out.Save.Mats["effort_stone"])
+		assert.Equal(t, 77, out.Save.Mats["training_ink"])
+		assert.Equal(t, 10, out.Save.Daily.EffortSpent[hero])
+		replay, err := model.ApplyGachaAction(user.Id, train, local)
+		require.NoError(t, err)
+		assert.Equal(t, out.Save.Gold, replay.Save.Gold)
+		assert.Equal(t, out.Save.Mats, replay.Save.Mats)
+		stat, material, train.RequestID = "atk", "effort_stone", uuid.NewString()
+		out, err = model.ApplyGachaAction(user.Id, train, local)
+		require.NoError(t, err)
+		assert.Equal(t, 160, out.Save.Girls[hero].Training.Effort[stat], "ordinary material trains sixteen times in one day")
+		assert.Equal(t, 34, out.Save.Mats[material])
+		assert.Equal(t, 7060, out.Save.Gold)
+		persisted := gachaState(t, user.Id, local)
+		assert.Equal(t, out.Save.Girls[hero].Training, persisted.Girls[hero].Training)
+		assert.Equal(t, out.Save.Mats, persisted.Mats)
+	})
+
 }

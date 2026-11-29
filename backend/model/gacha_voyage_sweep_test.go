@@ -68,7 +68,7 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 	require.NotNil(t, point)
 	assert.Equal(t, point.Prize, point.SweepPrize)
 	assert.Empty(t, profile.Voyage.Stages["v1n1"].SweepPrize)
-	assert.Equal(t, []model.GachaVoyagePrize{{Item: "forge_ore", Amount: 2}, {Item: "training_ink", Amount: 1}}, profile.Voyage.Stages["s1"].SweepPrize)
+	assert.Equal(t, []model.GachaVoyagePrize{{Item: "forge_ore", Amount: 2}, {Item: "training_ink", Amount: 1}, {Item: "effort_stone", Amount: 2}}, profile.Voyage.Stages["s1"].SweepPrize)
 	state := profile.Save
 	state.Captain.Level = 5
 	state.Cleared[stage], state.Stars[stage], state.MultiOn = true, 3, true

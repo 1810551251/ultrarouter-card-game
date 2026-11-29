@@ -1,0 +1,64 @@
+/* Collapsed navigation, material routes and illustrated activity spaces. */
+.game-directory[hidden] { display:none; }
+.game-directory { position:fixed; z-index:95; bottom:92px; left:50%; transform:translateX(-50%); width:min(620px,calc(100% - 24px)); max-height:calc(100dvh - 165px); overflow:auto; padding:20px; border:1px solid #b5a789; border-radius:20px; background:#f9f3e7; color:#243d46; box-shadow:0 18px 70px #132a3a55; }
+.game-directory > header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.game-directory h2 { margin:0; font-size:22px; }
+.game-directory > header button { min-height:40px; padding:6px 14px; border:1px solid #a5b2ab; border-radius:8px; color:#294f55; background:#fffaf0; }
+.game-tree details { margin:6px 0; border:1px solid #d6d5c7; border-radius:10px; background:#ffffff80; }
+.game-tree details details { margin:0 10px 8px 22px; border-left:2px solid #99b6ac; }
+.game-tree summary { min-height:44px; padding:12px; cursor:pointer; font-weight:750; }
+.game-tree button { display:block; width:calc(100% - 24px); margin:3px 12px 6px; padding:11px 14px; border:0; border-radius:7px; background:#e5eeE8; text-align:left; color:#243d46; font:inherit; min-height:44px; }
+.game-tree button:hover,.game-tree button:focus-visible { background:#c8e1d9; outline:2px solid #48796e; }
+#navbar .directory-toggle { display:flex; align-items:center; justify-content:center; gap:6px; border:0; border-radius:999px; background:#d4e4dc; color:#20463f; font-weight:700; min-width:64px; padding:9px 12px; cursor:pointer; }
+#navbar .directory-toggle[aria-expanded="true"] { background:#254a4d; color:#fff; }
+body.in-battle .game-directory { display:none; }
+.ws-tree { display:flex; flex-wrap:wrap; align-items:flex-start; gap:7px; margin-bottom:14px; padding:8px; background:#e8e6d8; border-radius:10px; }
+.ws-tree-current { width:100%; color:#3c615c; font-size:12px; padding:2px 5px; }
+.ws-tree > details { flex:1 1 130px; min-width:0; background:#fffaf0; border:1px solid #c5c9b9; border-radius:8px; }
+.ws-tree summary { padding:10px 8px; min-height:40px; cursor:pointer; font-size:13px; font-weight:700; }
+.ws-tree details > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:0 6px 7px; }
+.ws-tree button { min-width:0; min-height:38px; border:1px solid #d5d6c9; border-radius:6px; background:#f4f2e8; color:#334b4b; padding:5px; font:inherit; font-size:12px; }
+.ws-tree button[aria-pressed="true"] { background:#2f625b; color:#fff; }
+.cultivation-sources { margin:12px 0; border:1px solid #c8b897; background:#fff8e9; border-radius:10px; padding:12px; }
+.cultivation-sources h4 { margin:0 0 8px; font-size:14px; color:#6b5035; }
+.cultivation-sources > button { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:42px; padding:8px; text-align:left; border-bottom:1px dashed #ded4c0; }
+.cultivation-sources small { display:inline-block; font-size:12px; color:#665e4e; margin-left:8px; }
+.cultivation-sources b { white-space:nowrap; color:#286656; }
+.material-source-list { display:grid; gap:9px; margin:15px 0; }
+.material-source-list button { display:grid; grid-template-columns:1fr 20px; min-height:64px; gap:5px; border:1px solid #b7c6b8; background:#f5f9f1; padding:12px; border-radius:10px; text-align:left; color:#254541; }
+.material-source-list button span { grid-column:1; color:#576965; font-size:12px; line-height:1.5; }
+.material-source-list button i { grid-column:2; grid-row:1/3; align-self:center; font-size:24px; }
+.activity-illustration { position:relative; overflow:hidden; border:1px solid #597e7c; border-radius:16px; margin:0 0 18px; background:#102e42; }
+.activity-illustration img { display:block; width:100%; height:clamp(150px,24vw,280px); object-fit:cover; }
+.activity-illustration figcaption { position:absolute; bottom:0; left:0; right:0; color:#fff2cc; padding:30px 18px 14px; font-size:14px; letter-spacing:1px; background:linear-gradient(transparent,#102b3bd9); }
+.guild-hero-art { display:block; width:100%; height:160px; object-fit:cover; grid-column:1/-1; border-radius:10px; margin-bottom:10px; }
+.guild-hero { flex-wrap:wrap; }
+.festival-event-art { display:block; width:100%; height:115px; object-fit:cover; border-radius:10px; margin-bottom:12px; }
+.case-leader-picker { display:flex; align-items:center; gap:12px; margin:12px 0; font-weight:700; }
+.case-leader-picker select { max-width:100%; min-height:40px; border:1px solid #9db5aa; padding:6px 12px; border-radius:7px; background:#fffaf0; }
+.activity-intro { margin:10px 0; color:#415c5b; font-size:14px; line-height:1.7; }
+#page-cases { max-width:1100px; margin:auto; padding:24px 20px 100px; }
+.tr-skills .tr-skill-lines { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.tr-skills .tr-skill-lines > * { min-width:0; max-height:none; overflow:visible; }
+.tr-skills .tr-skill-description { display:block; white-space:pre-line; overflow:visible; text-overflow:clip; line-height:1.7; font-size:13px; color:#354a4d; max-height:none; }
+.tr-skills .tr-skill-comparison { width:100%; table-layout:fixed; border-collapse:collapse; margin:10px 0; font-size:12px; color:#304b4a; }
+.tr-skill-comparison th,.tr-skill-comparison td { padding:8px 6px; border:1px solid #c5cfc5; text-align:left; white-space:normal; overflow-wrap:anywhere; line-height:1.5; }
+.tr-skill-comparison th { background:#e3eee6; }
+.tr-skills .tr-fixed-skill { padding:10px; border:1px dashed #b1c4b9; border-radius:8px; line-height:1.6; white-space:normal; }
+.tr-effort-materials { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.tr-effort-materials button { flex:1 1 150px; border:1px solid #a1bdb2; border-radius:8px; padding:10px; background:#f7f8ee; color:#304e49; }
+.tr-effort-materials button[aria-pressed="true"] { background:#315e56; color:#fff; }
+@media(max-width:700px) {
+  #navbar .nav-btn[data-nav="page-captain"],#navbar .nav-btn[data-nav="page-fleet"],#navbar .nav-btn[data-nav="page-festival"] { display:none; }
+  #navbar .directory-toggle { min-width:0; flex:1; flex-direction:column; gap:3px; padding:7px 4px; font-size:11px; }
+  #navbar .directory-toggle > span:first-child { font-size:18px; line-height:18px; }
+  .game-directory { bottom:82px; padding:14px; max-height:calc(100dvh - 130px); }
+  .ws-tree { gap:5px; padding:6px; }
+  .ws-tree > details { flex-basis:100%; }
+  .ws-tree details > div { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .activity-illustration img { height:155px; }
+  .guild-hero-art { height:135px; }
+  .tr-skills .tr-skill-lines > * { display:block; width:100%; }
+  .tr-skills .tr-skill-description { font-size:13px; }
+  #page-cases { padding:16px 12px 100px; }
+}

@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="world.css?v=20261128-reference-ui">
 <link rel="stylesheet" href="codex.css?v=20261128-atlas-reference">
 <link rel="stylesheet" href="reward-chests.css?v=20261128-daily">
+<link rel="stylesheet" href="navigation.css?v=20261129">
 </head>
 <body>
 
@@ -280,10 +281,17 @@
       <div id="battle-log" hidden aria-hidden="true" role="log" aria-label="战斗记录" aria-live="off"><span class="bl-tag">战报</span><div class="bl-lines" tabindex="0" aria-label="战报历史，可滚动查看"></div></div>
     </section>
 
+    <section id="page-cases" class="page"><div class="harbor-heading"><div><p>星霜港调查局</p><h2>异闻调查</h2></div><button type="button" class="harbor-link" data-nav="page-festival">返回活动</button></div><div id="cases-body"></div></section>
   </main>
 
+  <aside id="game-directory" class="game-directory" hidden aria-labelledby="directory-title"><header><h2 id="directory-title">港口导览</h2><button type="button" onclick="closeGameDirectory(true)" aria-label="关闭功能导航">关闭</button></header><nav aria-label="全部游戏功能" class="game-tree">
+    <details><summary>伙伴与培养</summary><details><summary>伙伴档案</summary><button type="button" data-nav="page-squad">编队与卡牌培养</button><button type="button" data-nav="page-codex">人物图鉴</button></details><details><summary>成长资源</summary><button type="button" data-nav="page-growth">经验训练与觉醒</button><button type="button" data-nav="page-bag">背包与材料</button><button type="button" data-nav="page-gacha">角色、宝石与芯片召唤</button></details></details>
+    <details><summary>冒险与玩法</summary><details><summary>出航挑战</summary><button type="button" data-nav="page-stage">主线、资源航线与裂隙</button><button type="button" data-nav="page-modes">远征与每周首领</button><button type="button" data-nav="page-arena">竞技场</button></details><details><summary>港口活动</summary><button type="button" data-nav="page-festival">活动日历与强者世界</button><button type="button" data-nav="page-cases">异闻调查</button><button type="button" onclick="openActivityWorkshop('dispatch')">密务厅</button></details></details>
+    <details><summary>公会与补给</summary><details><summary>协作母港</summary><button type="button" data-nav="page-fleet">公会、讨伐与排行榜</button></details><details><summary>日常补给</summary><button type="button" data-nav="page-captain">每日任务与体力</button><button type="button" data-nav="page-shop">兑换商店</button><button type="button" data-nav="page-mail">邮箱</button></details></details>
+  </nav></aside>
   <!-- 底部导航（游戏 HUD） -->
   <nav id="navbar">
+    <button id="directory-toggle" type="button" class="directory-toggle" aria-controls="game-directory" aria-expanded="false" onclick="toggleGameDirectory()"><span aria-hidden="true">☰</span><span>菜单</span></button>
     <button class="nav-btn active" data-nav="page-home">
       <img class="nav-ic" src="assets/ui/ic-home.webp" alt=""><span>主页</span>
     </button>

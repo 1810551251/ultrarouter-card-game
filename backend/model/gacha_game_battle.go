@@ -391,7 +391,7 @@ func gachaSquadUnits(state *GachaGameState, side, prefix string) ([]*gachaCombat
 		if state.masteryEnabled() {
 			var flat GachaStats
 			if state.advancedMasteryEnabled() {
-				flat, refinementEffects = gachaEquippedArtifactGrades(own)
+				flat, refinementEffects = gachaEquippedArtifactGradesFor(own, !state.previousArtifactGrowth)
 			} else {
 				flat, refinementEffects = gachaEquippedRefinement(own)
 			}

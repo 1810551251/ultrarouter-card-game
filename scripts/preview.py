@@ -66,9 +66,13 @@ def preview_handler(root=ROOT):
                 self.send_error(404, 'Invalid game asset path.')
                 return
             allowed = relative in {'index.html', 'style.css', 'battle.css', 'battle-motion.css', 'battle-menu.css', 'arena-ladder.css', 'world.css', 'codex.css', 'reward-chests.css', 'mobile.css', 'harbor.css', 'voyage.css', 'voyage-map.css', 'voyage-screen.css', 'fleet.css', 'harbor-mail.css'} or (
+                relative == 'navigation.css'
+            ) or (
                 parts[0] == 'js' and relative.endswith('.js')
             ) or (
                 parts[0] == 'assets' and relative.endswith('.webp')
+            ) or (
+                relative in {'assets/illustrations/guild-hall.svg', 'assets/illustrations/guild-raid.svg', 'assets/illustrations/festival-harbor.svg', 'assets/illustrations/resource-voyage.svg'}
             ) or (
                 (len(parts) == 5 or len(parts) == 7 and parts[4] == 'fx') and parts[0] == 'content' and parts[1] in {'cards', 'enemies', 'bosses'} and parts[3] == 'assets' and relative.endswith('.webp')
             )

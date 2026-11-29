@@ -1,3 +1,4 @@
+let casesScreen = {epoch:-1,id:""}, casePending = null;
 const CASE_CHOICES = {survey:"取证",veil:"潜行",dare:"冒险"};
 const CASE_SIGNS = {ember:"✧",echo:"≋",key:"⌘"};
 
@@ -35,17 +36,18 @@ function casesWorkshopPanel(girl,own) {
     const file=rules.files[id], visited=opened.includes(id), endings=book.endings?.[id] || {};
     return `<article><small>案 ${String(index+1).padStart(2,"0")} · ${esc(rules.evidence[file.focus])}</small><h4>${esc(file.name)}</h4><p>${esc(file.intro)}</p>${Object.keys(endings).length ? `<small>${Object.entries(endings).map(([ending,count])=>`${esc(rules.endings[ending])} ×${count}`).join(" · ")}</small>` : ""}<button type="button" class="ws-command" data-case-open="${id}" onclick="caseWorkshopAction('open','${id}')" ${locked || visited ? "disabled" : ""}>${visited ? "今日已立案" : locked ? "今日名额已满" : "调阅立案"}</button></article>`;
   }).join("");
-  return `<section class="case-desk" data-cases-panel><header><small class="ws-kicker">夜巡值案 · ${esc(book.date)}</small><h4>异闻调查局</h4><p>今日立案 <b>${opened.length}/${rules.daily_limit}</b> · 证物入库 <b>${book.awarded || 0}/${rules.daily_budget}</b></p></header><div class="case-ledger">${caseAmounts(rules,book.evidence)}</div>${book.active ? caseActPanel(rules,book) : `<div class="case-leader"><label><input type="checkbox" data-case-leader checked> ${esc(girl.name)} 领队</label><small>${esc(leader || "无可用调查誓约")}</small></div><div class="case-files">${files}</div>`}${caseOutcomeText(rules,book.last)}</section>`;
+  return `<section class="case-desk" data-cases-panel><header><small class="ws-kicker">夜巡值案 · ${esc(book.date)}</small><h4>异闻调查局</h4><p>今日立案 <b>${opened.length}/${rules.daily_limit}</b> · 证物入库 <b>${book.awarded || 0}/${rules.daily_budget}</b></p></header><div class="case-ledger">${caseAmounts(rules,book.evidence)}</div>${book.active ? caseActPanel(rules,book) : `<div class="case-leader"><label><input type="checkbox" data-case-leader ${girl ? "checked" : "disabled"}> ${esc(girl?.name || "独立调查")} ${girl ? "领队" : "（不带领队）"}</label><small>${esc(leader || "无可用调查誓约")}</small></div><div class="case-files">${files}</div>`}${caseOutcomeText(rules,book.last)}</section>`;
 }
 
 async function caseWorkshopAction(kind,id) {
-  const view=currentWorkshop(), rules=Store.profile?.cases, book=SAVE?.casebook;
-  if (!view || view.tab!=="cases" || !rules || !book) return;
+  const standalone = typeof document.body !== "undefined" && document.body.dataset.page === "page-cases";
+  const view=standalone ? {...casesScreen,tab:"cases"} : currentWorkshop(), rules=Store.profile?.cases, book=SAVE?.casebook;
+  if (!view || view.tab!=="cases" || !rules || !book || casePending?.epoch === Store.sessionEpoch) return;
   const active=book.active, fields={};
   if (kind==="open") {
     if (active || !rules.order.includes(id) || book.opened?.includes(id) || (book.opened?.length || 0)>=rules.daily_limit) return;
     fields.item_id=id;
-    if (document.querySelector("[data-case-leader]")?.checked) fields.girl_id=view.id;
+    if (view.id && document.querySelector("[data-case-leader]")?.checked) fields.girl_id=view.id;
   } else {
     if (!active) return;
     const step=active.trail.length;
@@ -54,8 +56,26 @@ async function caseWorkshopAction(kind,id) {
     else return;
     fields.item_id=active.id;fields.choice=id;
   }
-  const epoch=Store.sessionEpoch, result=await Store.mutate(`case_${kind}`,fields);
+  const epoch=Store.sessionEpoch, request={epoch}; casePending=request;
+  let result;
+  try { result=await Store.mutate(`case_${kind}`,fields); }
+  finally { if (casePending === request) casePending=null; }
   if (!result || epoch!==Store.sessionEpoch || !Store.ready()) return;
-  refreshCultivationViews(view.id);
+  if (standalone) { if (document.body.dataset.page === "page-cases") renderCases(); renderTopbar(); }
+  else refreshCultivationViews(view.id);
   toast((result.drops || []).join(" · ") || "调查档案已更新");
+}
+
+function renderCases() {
+  const host = document.getElementById("cases-body");
+  if (!host || !requireGame()) return;
+  if (!Store.profile?.cases || !SAVE.casebook) { host.innerHTML = '<p class="fleet-empty">调查局尚未开放，请稍后同步资料。</p>'; return; }
+  if (casesScreen.epoch !== Store.sessionEpoch) casesScreen = {epoch:Store.sessionEpoch,id:SAVE.squad.find(id => SAVE.girls[id]?.star) || ""};
+  if (!SAVE.girls[casesScreen.id]?.star) casesScreen.id="";
+  const girl = GIRLS.find(card => card.id === casesScreen.id), own=SAVE.girls[casesScreen.id];
+  host.innerHTML = `<figure class="activity-illustration"><img src="assets/illustrations/resource-voyage.svg" alt="夜色下的调查航路与灯塔"><figcaption>线索、抉择与结案 · 常驻调查玩法</figcaption></figure><p class="activity-intro">调查获得证物，供夜巡定相与遗物封存使用。调查本身不会直接增加卡牌属性。</p>${!SAVE.casebook.active ? `<label class="case-leader-picker">派遣领队<select onchange="selectCaseLeader(this.value)"><option value="">独立调查</option>${GIRLS.filter(card=>SAVE.girls[card.id]?.star).map(card => `<option value="${card.id}" ${card.id===casesScreen.id ? "selected" : ""}>${esc(card.name)}</option>`).join("")}</select></label>` : ""}${casesWorkshopPanel(girl,own)}`;
+}
+function selectCaseLeader(id) {
+  if (!Store.ready() || SAVE.casebook?.active || id && !SAVE.girls[id]?.star) return;
+  casesScreen={epoch:Store.sessionEpoch,id}; renderCases();
 }

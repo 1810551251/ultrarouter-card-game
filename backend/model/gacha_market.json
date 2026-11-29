@@ -31,6 +31,7 @@
     {"id":"arena_stone_purple","shop":"arena","resource":"carry_stone_purple","amount":1,"price":78,"limit":1},
     {"id":"arena_book","shop":"arena","resource":"field_notes","amount":2,"price":18,"limit":2},
     {"id":"arena_effort","shop":"arena","resource":"effort_stone","amount":5,"price":18,"limit":2},
+    {"id":"arena_effort_advanced","shop":"arena","resource":"effort_advanced","amount":2,"price":32,"limit":2},
     {"id":"arena_wash","shop":"arena","resource":"iv_solvent","amount":2,"price":24,"limit":2},
     {"id":"dungeon_book","shop":"dungeon","resource":"expedition_atlas","amount":1,"price":25,"limit":2},
     {"id":"dungeon_wash","shop":"dungeon","resource":"iv_solvent","amount":2,"price":18,"limit":2},

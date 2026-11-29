@@ -77,13 +77,15 @@ test("permanent desks open a supported workshop for the current party without a 
   const dom = festivalHarness(), window = dom.window, doc = window.document;
   try {
     const permanent = doc.createElement("div"); permanent.id = "festival-permanent"; doc.body.append(permanent);
-    window.workshopRules = () => ({}); window.workshopTabKeys = () => ["cases", "dispatch"];
+    window.workshopRules = () => ({}); window.workshopTabKeys = () => ["dispatch"]; window.Store.profile.cases = {evidence:{}};
     window.SAVE.squad = ["c01"]; window.SAVE.girls = {c01:{star:2}};
     let opened; window.openWorkshop = (...args) => { opened = args; };
     window.renderFestival();
     assert.equal(permanent.querySelectorAll("button").length, 2);
     permanent.querySelector('[data-desk="dispatch"]').click();
-    assert.deepEqual(opened,["c01","dispatch"]); assert.equal(permanent.querySelector('[data-desk="vigil"]'),null);
+    assert.deepEqual(opened,["c01","dispatch"]);
+    permanent.querySelector('[data-desk="cases"]').click(); assert.equal(doc.body.dataset.page,"page-cases"); assert.deepEqual(opened,["c01","dispatch"]);
+    assert.equal(permanent.querySelector('[data-desk="vigil"]'),null);
   } finally { dom.window.close(); }
 });
 

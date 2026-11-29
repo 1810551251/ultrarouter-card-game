@@ -22,7 +22,7 @@ func gachaSweepPrizes(point *GachaVoyagePoint) []GachaVoyagePrize {
 		return slices.Clone(point.Prize)
 	}
 	if point.Kind == "story" {
-		return []GachaVoyagePrize{{"forge_ore", 2}, {"training_ink", 1}}
+		return []GachaVoyagePrize{{"forge_ore", 2}, {"training_ink", 1}, {"effort_stone", 2}}
 	}
 	return nil
 }

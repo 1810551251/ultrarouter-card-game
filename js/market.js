@@ -57,12 +57,14 @@ function paintShop() {
   const restock = items.some(item => shopRemaining(item) < item.limit);
   document.getElementById("shop-body").innerHTML = `<nav class="arena-filters" aria-label="补给商店">${Object.entries(GAME_MARKETS).map(([key,[name]]) => `<button type="button" class="social-refresh" aria-pressed="${key === marketTab}" onclick="openGameMarket('${key}')">${name}</button>`).join("")}</nav>
     <div class="social-wallet"><span>我的${currency} <b>${shopBalance(marketTab).toLocaleString()}</b></span><span>下一次免费补货：${esc(marketTime(SAVE.market.next))}</span><button type="button" class="social-refresh" onclick="confirmMarketRefresh('${marketTab}')" ${restock && SAVE.token >= rules.refresh_price ? "" : "disabled"}>${rules.refresh_price} 代币刷新本店</button></div>
+    ${marketTab === "token" ? tokenExchangeMarkup() : ""}
     <p class="social-note">${GAME_MARKETS[marketTab][2]} 库存独立，北京时间 09:00、14:00、21:00 免费补满。</p><div class="shop-grid">${items.map(item => {
       const reason = shopBlockReason(item), design = Store.profile.items?.items?.[item.resource];
       const detail = design?.use || { gold:"用于角色培养与招募", stamina:"直接恢复，不能超过自然恢复上限", multi:"主页开启后用于下一次普通副本" }[item.resource] || "培养补给";
       const icon = design && typeof atelierIcon === "function" ? atelierIcon(item.resource) : "◆";
       return `<article class="shop-item shop-${esc(item.resource)}"><span class="shop-mark" aria-hidden="true">${icon}</span><div><h3>${esc(shopItemName(item))} <b>×${item.amount}</b></h3><p>${esc(detail)}</p></div><div class="shop-stock">个人剩余 ${shopRemaining(item)} / ${item.limit}</div><button class="gbtn gbtn-sm gbtn-primary" onclick="confirmShopItem('${item.id}')" ${reason ? "disabled" : ""}><span>${reason || '兑换'}</span><span class="sub">${item.price} ${currency}</span></button></article>`;
     }).join("")}</div>${staminaPackShelf()}`;
+  updateTokenExchange();
 }
 function confirmShopItem(id) {
   if (!requireGame() || !/^[a-z0-9_]+$/.test(id)) return;
@@ -100,4 +102,60 @@ async function openStaminaPack(id, epoch) {
   if (document.body.dataset.page === "page-shop") paintShop();
   if (document.body.dataset.page === "page-bag") renderBag();
   toast((result.drops || []).join(" · "));
+}
+
+let tokenExchangePending = null;
+function tokenExchangeDailyRemaining() {
+  const rules = Store.profile?.token_exchange;
+  return rules ? Math.max(0, rules.daily_limit - (SAVE.daily?.token_exchanged || 0)) : 0;
+}
+function tokenExchangeMax() {
+  const rules = Store.profile?.token_exchange;
+  if (!rules?.enabled || !(rules.quota_per_token > 0) || Store.serverNow() >= rules.resets_at) return 0;
+  return Math.max(0, Math.min(tokenExchangeDailyRemaining(), Math.floor((SITE_ACCOUNT?.quota || 0) / rules.quota_per_token), rules.max_count - SAVE.token));
+}
+function tokenExchangeMarkup() {
+  const rules = Store.profile?.token_exchange;
+  if (!rules) return "";
+  const maximum = tokenExchangeMax(), used = SAVE.daily?.token_exchanged || 0;
+  return `<section class="token-exchange" aria-labelledby="token-exchange-title"><div><h3 id="token-exchange-title">站点余额兑换代币</h3><p>1 E = 1 代币 · 站点余额 <strong>${quotaToE(SITE_ACCOUNT?.quota || 0)} E</strong></p><p>今日已兑 ${used} / ${rules.daily_limit}，还可兑换 <strong data-exchange-remaining>${tokenExchangeDailyRemaining()}</strong> 代币 · 北京时间零点重置</p></div><div class="token-exchange-controls"><label for="token-exchange-count">兑换数量（整数）</label><input id="token-exchange-count" type="number" inputmode="numeric" min="1" max="${maximum}" step="1" value="${Math.max(1,Math.min(10,maximum))}" oninput="updateTokenExchange()" aria-describedby="token-exchange-cost" ${maximum ? "" : "disabled"}><p id="token-exchange-cost" aria-live="polite"></p><button id="token-exchange-submit" class="gbtn gbtn-sm gbtn-primary" onclick="confirmTokenExchange()"><span>兑换代币</span></button><button type="button" class="social-refresh" onclick="renderShop()">同步余额与额度</button></div></section>`;
+}
+function updateTokenExchange() {
+  const input = document.getElementById("token-exchange-count");
+  if (!input) return false;
+  const rules = Store.profile?.token_exchange, count = Number(input.value), maximum = tokenExchangeMax();
+  let message = "";
+  if (tokenExchangePending?.epoch === Store.sessionEpoch) message = "正在确认兑换…";
+  else if (!rules?.enabled) message = "余额兑换暂不可用";
+  else if (Store.serverNow() >= rules.resets_at) message = "已到次日，请同步额度";
+  else if (!tokenExchangeDailyRemaining()) message = "今日100代币兑换额度已用完";
+  else if (maximum < 1) message = "余额不足1 E或代币已达上限";
+  else if (!Number.isSafeInteger(count) || count < 1 || count > maximum) message = `请输入1–${maximum}的整数`;
+  document.getElementById("token-exchange-submit").disabled = Boolean(message);
+  document.getElementById("token-exchange-cost").textContent = message || `消耗 ${count} E，获得 ${count} 代币`;
+  return !message;
+}
+function confirmTokenExchange() {
+  if (!requireGame() || !updateTokenExchange()) return;
+  const count = Number(document.getElementById("token-exchange-count").value);
+  showModal(`<h3>确认兑换代币</h3><p>从站点余额扣除 <b>${count} E</b>，获得 <b>${count} 代币</b>。今日剩余额度 ${tokenExchangeDailyRemaining()} 代币。</p><p>代币不能换回站点余额。</p><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" data-exchange-confirm onclick="exchangeTokens(${count},${Store.sessionEpoch})"><span>确认兑换</span></button></div>`);
+}
+async function exchangeTokens(count, epoch = Store.sessionEpoch) {
+  if (!requireGame() || epoch !== Store.sessionEpoch || tokenExchangePending?.epoch === epoch || !Number.isSafeInteger(count) || count < 1 || count > tokenExchangeMax()) return;
+  const pending = {epoch}; tokenExchangePending = pending;
+  document.querySelectorAll('[data-exchange-confirm]').forEach(button => { button.disabled = true; });
+  updateTokenExchange();
+  try {
+    const result = await Store.mutate("token_exchange", {count});
+    if (!result || epoch !== Store.sessionEpoch || !Store.ready()) return;
+    closeModal(); renderTopbar();
+    if (document.body.dataset.page === "page-shop") paintShop();
+    toast(`兑换成功，获得 ${result.exchange.count} 代币`);
+  } finally {
+    if (tokenExchangePending === pending) tokenExchangePending = null;
+    if (epoch === Store.sessionEpoch) {
+      updateTokenExchange();
+      document.querySelectorAll('[data-exchange-confirm]').forEach(button => { button.disabled = false; });
+    }
+  }
 }

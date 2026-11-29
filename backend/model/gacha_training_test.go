@@ -97,12 +97,13 @@ func TestGachaTrainingGoldIsRequiredBeforeAnyMaterialOrProgressIsSpent(t *testin
 	require.NoError(t, applyGachaTrainingAction(state, intent, &GachaActionResult{}))
 	require.Zero(t, state.Gold)
 	require.Equal(t, 1, state.Girls["c01"].Training.Plus)
+	state.Mats["effort_stone"] = 30
 	state.Gold = 3*gachaTraining.EffortGoldBase - 1
 	require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train_max", "hp"), &GachaActionResult{}))
-	require.Equal(t, 2, state.Daily.EffortSpent["c01"])
+	require.Empty(t, state.Daily.EffortSpent)
 	require.Equal(t, gachaTraining.EffortGoldBase-1, state.Gold)
 	require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train", "hp"), &GachaActionResult{}), ErrGachaFunds)
-	require.Equal(t, 2, state.Daily.EffortSpent["c01"])
+	require.Empty(t, state.Daily.EffortSpent)
 }
 
 func TestGachaGreenToBlueNeedsCurrentLevelNotStars(t *testing.T) {
@@ -149,32 +150,22 @@ func TestGachaTrainingIntentAndEffortFloors(t *testing.T) {
 	}
 	state := battleTestState([]string{"c01"}, 40, 3)
 	own := state.Girls["c01"]
-	clock := time.Date(2026, 11, 1, 9, 0, 0, 0, time.UTC)
-	state.Mats["training_ink"], state.Mats["break_seal"], state.Gold = 80, 1, 80*gachaTraining.EffortGoldBase
-	for day := range 8 {
-		regenGachaState(state, clock.AddDate(0, 0, day))
-		for _, stat := range gachaTraining.EffortStats {
-			if own.Training != nil && own.Training.Effort[stat.ID] == 160 {
-				continue
-			}
-			if state.Daily.EffortSpent["c01"] == 10 {
-				break
-			}
-			require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_promote", ""), &GachaActionResult{}), ErrGachaCultivationLocked)
-			require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train_max", stat.ID), &GachaActionResult{}))
-		}
-		require.Equal(t, 10, state.Daily.EffortSpent["c01"])
-		require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train", "res"), &GachaActionResult{}), ErrGachaCultivationLocked)
+	state.Mats["training_ink"], state.Mats["effort_stone"], state.Mats["break_seal"], state.Gold = 17, 80, 1, 80*gachaTraining.EffortGoldBase
+	state.Daily.EffortSpent = map[string]int{"c01": 10}
+	for _, stat := range gachaTraining.EffortStats {
+		require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_promote", ""), &GachaActionResult{}), ErrGachaCultivationLocked)
+		require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train_max", stat.ID), &GachaActionResult{}))
 	}
+	require.Equal(t, 10, state.Daily.EffortSpent["c01"], "legacy daily counter is preserved, never enforced or incremented")
 	require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("effort_promote", ""), &GachaActionResult{}))
 	assert.Equal(t, 1, own.Training.Stage)
 	for _, stat := range gachaTraining.EffortStats {
 		assert.Equal(t, 160, own.Training.Effort[stat.ID])
 	}
-	assert.Zero(t, state.Mats["training_ink"])
+	assert.Equal(t, 17, state.Mats["training_ink"])
+	assert.Zero(t, state.Mats["effort_stone"])
 	assert.Zero(t, state.Mats["break_seal"])
 	assert.Zero(t, state.Gold)
-	regenGachaState(state, clock.AddDate(0, 0, 8))
 	require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train", "spd"), &GachaActionResult{}), ErrGachaFunds)
 	assert.Equal(t, 160, own.Training.Effort["spd"])
 }
@@ -272,4 +263,40 @@ func TestGachaSkillLevelZeroThroughMaximumAndRestoredCombat(t *testing.T) {
 	}
 	own.Training.Skills["normal"]++
 	assert.False(t, validGachaSkillRanks(own, true))
+}
+
+func TestGachaAdvancedEffortCostsClampAndFailureAtomicity(t *testing.T) {
+	state := battleTestState([]string{"c01"}, 40, 3)
+	own := state.Girls["c01"]
+	state.Daily.EffortSpent = map[string]int{"c01": 10}
+	state.Mats["effort_stone"], state.Mats["training_ink"], state.Mats["effort_advanced"] = 100, 100, 4
+	state.Gold = 12 * gachaTraining.EffortGoldBase
+	intent := trainingTestIntent("effort_train_max", "hp")
+	material := "effort_advanced"
+	intent.ItemID = &material
+	require.NoError(t, ValidateGachaAction(intent))
+	require.NoError(t, applyGachaTrainingAction(state, intent, &GachaActionResult{}))
+	assert.Equal(t, 160, own.Training.Effort["hp"])
+	assert.Zero(t, state.Gold)
+	assert.Zero(t, state.Mats[material])
+	assert.Equal(t, 100, state.Mats["effort_stone"])
+	assert.Equal(t, 100, state.Mats["training_ink"])
+	assert.Equal(t, 10, state.Daily.EffortSpent["c01"])
+	stat := "atk"
+	intent.Choice = &stat
+	intent.Action = "effort_train"
+	state.Gold = 10000
+	require.ErrorIs(t, applyGachaTrainingAction(state, intent, &GachaActionResult{}), ErrGachaFunds)
+	assert.Zero(t, own.Training.Effort["atk"])
+	assert.Equal(t, 10000, state.Gold)
+	material = "training_ink"
+	require.ErrorIs(t, ValidateGachaAction(intent), ErrGachaIntent)
+}
+
+func TestGachaEffortSourcesAwardBothMaterials(t *testing.T) {
+	for _, kind := range []string{"campaign", "campaign_boss", "rift", "nightmare"} {
+		assert.Positive(t, gachaTraining.Drops[kind]["effort_stone"])
+	}
+	assert.Equal(t, 1, gachaTraining.Drops["rift"]["effort_advanced"])
+	assert.Equal(t, 2, gachaTraining.Drops["nightmare"]["effort_advanced"])
 }

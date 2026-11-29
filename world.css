@@ -1,4 +1,4 @@
-/* Strong World: original activity layout and lossless reference UI sprites. */
+/* Strong World: original observatory / harbor SVG artwork, rendered to WebP. */
 #artifact-draw[data-draw-pool="world"] { padding:16px 24px 12px; flex:1 1 auto; overflow:auto; color:#57382b; }
 #page-gacha:has(#artifact-draw[data-draw-pool="world"]):not([hidden]) { padding-bottom:0; }
 .sw-frame { position:relative; isolation:isolate; width:100%; max-width:1280px; margin:14px auto 0; padding:0 20px 10px; border:3px solid #fff0cd; border-radius:26px; background:#ffedc1 url("assets/world/bg_picture.webp") center top / 100% auto no-repeat; box-shadow:0 4px 0 #bb7256,0 12px 28px #66391f25; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
@@ -7,7 +7,7 @@
 .sw-frame button:focus-visible,.sw-dialog button:focus-visible,.sw-dialog summary:focus-visible { outline:3px solid #255d81; outline-offset:3px; }
 .sw-header { height:68px; display:flex; align-items:center; gap:16px; padding:0 46px 0 6px; }
 .sw-title { position:absolute; width:240px; height:auto; top:-29px; left:50%; transform:translateX(-50%); filter:drop-shadow(0 3px 1px #66391f55); }
-.sw-season { font-size:12px; color:#354b57; font-weight:700; }
+.sw-season { font-size:12px; color:#fff0c9; font-weight:700; text-shadow:0 1px 2px #183447; }
 .sw-wallet { display:flex; align-items:center; gap:6px; margin-left:auto; padding:5px 12px; border:1px solid #f8dc9f; border-radius:18px; background:#fff6dbed; font-size:13px; color:#684b30; }
 .sw-wallet>span { display:grid; place-items:center; width:23px; height:19px; background:#a64c37; color:#ffe7a1; border:1px dashed #ffcc7a; font-size:12px; transform:rotate(-12deg); }
 .sw-wallet b { color:#a64229; }
@@ -17,7 +17,7 @@
 .sw-showcase { position:relative; height:500px; min-width:0; }
 .sw-icon-button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:0; border:0; background:none; color:#774329; font-size:13px; font-weight:800; }
 .sw-icon-button img { width:52px; height:52px; object-fit:contain; }
-.sw-rules-button { position:absolute; z-index:3; top:3px; left:12px; }
+.sw-rules-button { position:absolute; z-index:3; top:3px; left:12px; color:#fff0c9; text-shadow:0 1px 2px #183447; }
 .sw-rules-button img { width:40px; height:40px; }
 .sw-hero-caption { position:absolute; z-index:2; top:86px; right:2%; width:26%; text-align:center; color:#79412f; text-shadow:0 1px 0 #fff7db,1px 0 0 #fff7db; }
 .sw-hero-caption>span:first-child { display:inline-block; padding:1px 7px; border-radius:10px; background:#fff5d7cd; color:#9e542c; font-size:11px; font-weight:800; }
@@ -40,18 +40,18 @@
 .sw-draw-button:not(:disabled):active { transform:translateY(2px); }
 .sw-pull-note { min-height:21px; color:#763d2c; font-size:11px; font-weight:700; }
 .sw-board { min-width:0; display:flex; flex-direction:column; height:500px; padding:0 6px 0 0; }
-.sw-deadline { height:38px; display:flex; align-items:center; justify-content:center; gap:9px; color:#955330; font-size:13px; font-weight:800; text-shadow:0 1px 0 #fff; }
-.sw-deadline strong { color:#bc4c2c; font-size:17px; font-variant-numeric:tabular-nums; }
+.sw-deadline { height:38px; display:flex; align-items:center; justify-content:center; gap:9px; color:#fff0c9; font-size:13px; font-weight:800; text-shadow:0 1px 2px #183447; }
+.sw-deadline strong { color:#ffe5a4; font-size:17px; font-variant-numeric:tabular-nums; }
 .sw-gift { margin-left:auto; }
 .sw-gift img { width:42px; height:42px; }
 .sw-tabs { display:flex; padding-right:47px; gap:6px; margin-bottom:7px; }
 .sw-tabs button { flex:1; min-height:44px; border:0; background:url("assets/world/btn_2.webp") center / 100% 100% no-repeat; color:#c93748; font-size:20px; font-weight:900; letter-spacing:1px; }
 .sw-tabs button[aria-selected="true"] { color:#fff8e9; text-shadow:0 2px 0 #bd283d; background-image:url("assets/world/btn_1.webp"); }
-.sw-board-caption { display:flex; justify-content:space-between; align-items:center; min-height:30px; padding:3px 12px; border:2px solid #ed7a85; border-bottom:0; border-radius:15px 15px 0 0; background:#fff8e9; color:#947451; font-size:11px; }
+.sw-board-caption { display:flex; justify-content:space-between; align-items:center; min-height:30px; padding:3px 12px; border:2px solid #b8a16f; border-bottom:0; border-radius:15px 15px 0 0; background:#fff8e9; color:#6a583e; font-size:11px; }
 .sw-refresh { display:inline-flex; align-items:center; gap:3px; padding:2px 4px; border:0; background:none; color:#9b4b33; font-family:inherit; font-size:11px; font-weight:700; cursor:pointer; }
 .sw-refresh>span { font-size:22px; line-height:1; }
 .sw-refresh:disabled { opacity:.55; }
-.sw-board-scroll { flex:1; min-height:0; overflow:auto; border:2px solid #ed7a85; border-top:0; border-radius:0 0 15px 15px; background:#fffaf0ec; scrollbar-width:thin; scrollbar-color:#daaa86 #fff4de; overscroll-behavior:contain; }
+.sw-board-scroll { flex:1; min-height:0; overflow:auto; border:2px solid #b8a16f; border-top:0; border-radius:0 0 15px 15px; background:#fffaf0ec; scrollbar-width:thin; scrollbar-color:#a9b5a0 #fff4de; overscroll-behavior:contain; }
 .sw-board-scroll [hidden] { display:none; }
 .sw-ranking { padding:0 8px; margin:0; list-style:none; }
 .sw-rank-row { display:flex; align-items:center; min-height:76px; gap:10px; border-bottom:1px solid #e6ceaa; }

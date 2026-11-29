@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = {
-    'arena-ladder.css', 'world.css', 'codex.css', 'reward-chests.css',
+    'arena-ladder.css', 'world.css', 'codex.css', 'reward-chests.css', 'navigation.css',
     'index.html', 'style.css', 'battle.css', 'battle-motion.css', 'battle-menu.css', 'mobile.css', 'harbor.css', 'voyage.css', 'voyage-map.css', 'voyage-screen.css', 'fleet.css', 'harbor-mail.css', 'package.json', 'package-lock.json',
     '.gitignore', '.gitattributes',
     'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'ASSETS.md',
@@ -34,6 +34,8 @@ SCOPED_FILES = {
         'backend/model/gacha_formation_test.go',
         'backend/model/gacha_world.go', 'backend/model/gacha_world.json', 'backend/model/gacha_world_test.go', 'backend/model/gacha_world_database_test.go',
         'backend/model/gacha_market.go', 'backend/model/gacha_market.json', 'backend/model/gacha_market_test.go', 'backend/model/gacha_captain.json',
+        'backend/model/gacha_exchange.go',
+        'backend/model/gacha_exchange_database_test.go',
         'backend/model/gacha_cultivation.go', 'backend/model/gacha_cultivation.json',
         'backend/model/gacha_cultivation_test.go', 'backend/model/gacha_artifacts.go', 'backend/model/gacha_artifacts_test.go',
         'backend/model/gacha_items.go', 'backend/model/gacha_items.json',
@@ -63,8 +65,10 @@ SCOPED_FILES = {
         'scripts/audit-release.py', 'scripts/package-release.py',
         'scripts/build-half-cpu.sh', 'scripts/preview.py', 'scripts/sync-catalog.py',
         'scripts/simulate-economy.js',
+        'scripts/render-original-art.cjs',
     },
     'tests': {
+        'tests/navigation-check.js',
         'tests/server-ui-check.js', 'tests/server-authority-check.js',
         'tests/detail-contrast-check.js', 'tests/cultivation-check.js',
         'tests/refinement-check.js', 'tests/training-check.js',
@@ -111,8 +115,17 @@ def release_files():
         allowed = SCOPED_FILES.get(relative.parts[0])
         if allowed is not None and relative.as_posix() not in allowed:
             raise RuntimeError('File is not card-game source: '+relative.as_posix())
-        if relative.parts[0] == 'assets' and path.suffix.lower() != '.webp' and relative.as_posix() != 'assets/PROVENANCE.json':
-            raise RuntimeError('File is not card-game source: '+relative.as_posix())
+        if relative.parts[0] == 'assets' and path.suffix.lower() != '.webp':
+            original = re.fullmatch(r'assets/originals/(?:world|xs039)/[a-z0-9_@-]+\.svg', relative.as_posix())
+            illustration = relative.as_posix() in {
+                'assets/illustrations/guild-hall.svg', 'assets/illustrations/guild-raid.svg',
+                'assets/illustrations/festival-harbor.svg', 'assets/illustrations/resource-voyage.svg',
+            }
+            metadata = relative.as_posix() in {'assets/PROVENANCE.json', 'assets/originals/manifest.json'}
+            if not (original or illustration or metadata):
+                raise RuntimeError('File is not card-game source: '+relative.as_posix())
+            if path.suffix == '.svg' and re.search(r'<(?:script|image|foreignObject)\b|(?:href|src)\s*=|url\(\s*(?!#)', path.read_text(encoding='utf-8'), re.I):
+                raise RuntimeError('Original artwork must use self-contained SVG paths: '+relative.as_posix())
         if relative.parts[0] == 'content':
             unit_source = re.fullmatch(r'content/(cards|enemies|bosses)/[a-z][a-z0-9-]*/(card|enemy|boss)\.json', relative.as_posix())
             unit_art = re.fullmatch(r'content/(cards|enemies|bosses)/[a-z][a-z0-9-]*/assets/(?:fx/[a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*\.webp', relative.as_posix())
