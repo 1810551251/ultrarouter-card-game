@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,sys
-from baseline_compat import BASELINE as adapter_baseline, BEFORE as adapter_before, EXPECTED_MESSAGES
+from baseline_compat import BASELINE as adapter_baseline, TEST_FIXTURES, EXPECTED_BUILD_LINES, digest
 
 out=Path(sys.argv[1]) if len(sys.argv)>1 else Path('/out')
 revisions=json.loads((out/'review-revisions.json').read_text())
@@ -14,8 +14,13 @@ adapter_ok=bool(custom_baseline and revisions['baseline_sha']==adapter_baseline 
                 and adapter.get('baseline_sha')==adapter_baseline
                 and adapter.get('raw_baseline_passed') is False and adapter.get('raw_exit_code')==1
                 and adapter.get('adapter_applied') is True and adapter.get('production_files_unchanged') is True
-                and adapter.get('before_sha256')==adapter_before
-                and set(adapter.get('raw_failure_diagnostics',[]))==EXPECTED_MESSAGES)
+                and set(adapter.get('test_files',{}))==set(TEST_FIXTURES)
+                and all(adapter['test_files'][name].get('before_sha256')==fixture['before_sha256']
+                        and adapter['test_files'][name].get('replacements')==fixture['replacements']
+                        for name,fixture in TEST_FIXTURES.items())
+                and adapter.get('raw_test_sha256')==digest((out/'baseline-raw-tests.jsonl').read_bytes())
+                and adapter.get('raw_build_sha256')==digest((out/'baseline-raw-build.txt').read_bytes())
+                and adapter.get('raw_failure_diagnostics')==EXPECTED_BUILD_LINES)
 records=[]
 gate_ok=True
 for path in sorted(out.glob('*-tests.jsonl')):
