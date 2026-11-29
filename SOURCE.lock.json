@@ -117,12 +117,12 @@
     "backend/model/gacha_progression.go": "7c9dae33d877aff500f5eae7ee08fecdbd1edaba26ed6895a5a852c4b6db40bb",
     "backend/model/gacha_rooms.go": "094469f19fa03da471f84441a7d3df9cb9b0e167f688c20db93a89a215b16035",
     "backend/model/gacha_social.go": "dcfd1fe6355be2aa79a69f3b3c04aac5f260ba634e728e261985def38a477dbf",
-    "index.html": "45fd80a41e26e0340e1d9bc958cfd4172ba13a491f5c7cdbbb4ec4e8461bca44",
+    "index.html": "a749f673195c189ea4b70918d87af2b095de75fdc2283ec1651abfc917a98d23",
     "js/battle.js": "bc5eae5c9685a1c2b444401edb70bf67907f5d1e684b8b8219cf39617de7722d",
     "js/config.js": "01829cdb16f917a636ca0b8ff29d9759c01e7f24a80a20bdfc1e51809b1708a1",
     "js/data.js": "c72d8658bbcd24b44f97e656efe22e44c4c492eb48475f7635618ad6dea75e34",
     "js/main.js": "df91405cf6ab1e3670ce5bf61c89fe8ad432c997e1bcab6caa59fabf585cccbc",
-    "js/progression.js": "3bee47d977697ee4364d4e419679bcaf12b24b4f9fb5a72ed51564e3ac17bb1e",
+    "js/progression.js": "926304a65a561f3adf63bc8fdfa4c6f722fa3c9e127b80eaad73f67ec5fd782b",
     "js/store.js": "f89094a10ae91a87650b7f3c81ff7fb20c6f9652f3fcbd8612b526a5bb04e224",
     "js/ui.js": "165d7bd8ecf14da72c0b6abdae8ebbb509ad5128dded5960ae52ad2fdb62a00b",
     "LICENSE": "6f1e622c82a380075843bb084a7ec3b1f1d12a4a02526d75e78b0924a860aa75",
@@ -138,7 +138,11 @@
     "tests/server-authority-check.js": "cab3d00270e2269b8f484706ae0173b5d9ed429413db27cb9a7a2c9b8eb22388",
     "tests/server-ui-check.js": "e1bce7e8442a5b20ccc96bed948bd0684a9e351c4729a661ff756f2a287b272e",
     "tests/test_release_privacy.py": "b145201091f882b68b0d606e542e3663a183f99ed29fed2f5509d72dbeb261bc",
-    "THIRD-PARTY-LICENSES.md": "b8f50686e2ebbc7957dad65ed5288f99b2a26dcf91026a22e0a8ddd3e9c83495"
+    "THIRD-PARTY-LICENSES.md": "b8f50686e2ebbc7957dad65ed5288f99b2a26dcf91026a22e0a8ddd3e9c83495",
+    "js/workshop.js": "4cce7072854a8ae0a12cb2bb730a74f9c6f6fbe05b517613240e950426eb05d4",
+    "tests/cultivation-check.js": "75802a5129acdb501cbf1940e1010c58b513237acd8298714117c8fc0d184c2f",
+    "tests/squad-drag-check.js": "6d1fa2e88d3ca4804f1a766e18b5b8599966c9a61478fcacd7ba1663dc8a80f9",
+    "tests/battle-formation-check.js": "134f3003c8fda81607bd5daabf108b1f63698c814ad9014126be2b656ebd9215"
   },
   "packaging_changes": [
     {

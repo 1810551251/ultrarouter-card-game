@@ -236,7 +236,7 @@ function updateGrowthTeams(updateRest = true) {
   const saved = [...(SAVE.progression.trial_squad || []), ...(SAVE.progression.reserve_squad || [])];
   const qualified = (SAVE.progression.trial_squad || []).length >= 4 && (SAVE.progression.trial_squad || []).length <= 6 && (SAVE.progression.reserve_squad || []).length >= 4 && (SAVE.progression.reserve_squad || []).length <= 6 && new Set(saved).size === saved.length && saved.every(id => SAVE.girls[id]?.level >= 40 && SAVE.girls[id]?.star >= 3);
   const locked = SAVE.progression.dual.squads?.length === 2;
-  const same = teams[0].length === SAVE.squad.length && values.length === saved.length && values.every((id, i) => id === saved[i]);
+  const same = teams[0].length === (SAVE.progression.trial_squad || []).length && values.length === saved.length && values.every((id, i) => id === saved[i]);
   start.disabled = Boolean(battleRunning || SAVE.progression.dual.cleared || !SAVE.cleared.s6 || SAVE.stamina < 14 || !locked && (!qualified || !same));
   start.dataset.baseBlocked = start.disabled ? "1" : "0";
   warning.textContent = !SAVE.cleared.s6 ? "未解锁：需先通关主线第六关。" : SAVE.progression.dual.cleared ? "本周试炼已完成，等待下周刷新。" : SAVE.stamina < 14 ? "体力不足：每战需要14体力。" : locked ? "本周试炼继续使用已锁定名单。" : !same && !distinct ? "保存时每队选择相同人数（4–6人），不能重复角色。" : !same ? "先保存当前两队，再开启试炼。" : !qualified ? "已保存的两队都需要4–6人，每名角色至少40级3星。" : "两队已保存，可以出战。";

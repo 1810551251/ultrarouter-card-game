@@ -261,6 +261,13 @@ test("dual-team editor preserves 4/5/6 and mixed legacy squads and submits twelv
     assert.equal(h.document.getElementById("growth-team-save").disabled, first !== second, "new saves require equal team sizes");
     assert.match(h.document.getElementById("growth-team-warning").textContent, /已保存/);
   }
+  for (const normalSize of [1, 3, 4, 5, 6]) {
+    h.api.setSave({ ...state(6, 6), squad: twelve.slice(0, normalSize) });
+    h.api.mountDual();
+    assert.equal(h.document.getElementById("growth-dual-start").disabled, false, `normal squad size ${normalSize} must not block trial`);
+  }
+  h.api.setSave(state(6, 6));
+  h.api.mountDual();
   const before = clone(h.api.save);
   const saving = h.api.saveGrowthTeams();
   assert.equal(h.calls.length, 1);

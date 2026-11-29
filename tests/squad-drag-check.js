@@ -184,3 +184,31 @@ test("clicking a selected member and then an empty slot uses the same server-own
   h.accept(h.calls[0]); await pending;
   assert.equal(h.api.selected,null);
 });
+
+test("workshop uses six slots for button and mutation", async context => {
+  const h = harness(context,4), w = h.w;
+  w.CULTIVATION_STATS = {};
+  w.SQUAD_LIMIT = 6;
+  Object.defineProperty(w,"SAVE",{get:() => h.api.save});
+  w.eval(read("js/workshop.js") + `
+    currentWorkshop = () => ({id:"c21",tab:"overview"});
+    paintWorkshop = () => {}; refreshCultivationViews = () => {};
+    window.ws = {button:workshopSquadButton, action:workshopSquadAction};
+  `);
+  for (const count of [4,5]) {
+    h.api.setSave({...h.api.save,squad:ids.slice(0,count)});
+    assert.ok(!w.ws.button("c21").includes("disabled"));
+    const pending = w.ws.action();
+    const call = h.calls.at(-1);
+    assert.equal(call.fields.squad.length,count+1);
+    assert.equal(call.fields.squad.at(-1),"c21");
+    call.resolve(null); await pending;
+  }
+  h.api.setSave({...h.api.save,squad:ids.slice(0,6)});
+  assert.ok(w.ws.button("c21").includes("6/6"));
+  assert.ok(w.ws.button("c21").includes("disabled"));
+  const count = h.calls.length;
+  await w.ws.action();
+  assert.equal(h.calls.length,count);
+  assert.ok(!w.ws.button(ids[0]).includes("disabled"));
+});
