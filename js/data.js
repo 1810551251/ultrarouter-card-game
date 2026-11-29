@@ -25,374 +25,1127 @@ const ELEM = {
  * matBonus: 材料掉落加成（进入伤害公式的 (1 + 材料掉落加成) 与掉落数量）
  * skills: { normal普攻, skill怒气技能(满怒100释放) }
  */
+// BEGIN GENERATED GIRLS — run python scripts/sync-catalog.py
 const GIRLS = [
-  /* ===== R 卡 ===== */
   {
-    id: "c01", name: "灯里", rarity: "R", elem: "fire", role: "adps", atkType: "magic",
-    img: "assets/c01-dengli.webp",
-    base: { hp: 820, atk: 168, def: 62, spd: 102, cr: 5, cd: 150, ehr: 0, res: 10 },
-    matBonus: 0,
-    dupGain: 8,
-    skills: {
-      normal: { name: "火苗拍击", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "火焰乱舞", mult: 1.6, target: "allEnemies", desc: "对全体造成160%攻击伤害" },
+    "id": "c01",
+    "name": "灯里",
+    "rarity": "R",
+    "elem": "fire",
+    "role": "adps",
+    "atkType": "magic",
+    "img": "content/cards/c01/assets/portrait.webp",
+    "base": {
+      "hp": 820,
+      "atk": 168,
+      "def": 62,
+      "spd": 102,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 10
     },
-    desc: "喜欢念书的火系见习魔法师，怒气技为全体火焰。",
+    "matBonus": 0,
+    "dupGain": 8,
+    "skills": {
+      "normal": {
+        "name": "火苗拍击",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "火焰乱舞",
+        "mult": 1.6,
+        "target": "allEnemies",
+        "desc": "对全体造成160%攻击伤害"
+      }
+    },
+    "desc": "喜欢念书的火系见习魔法师，怒气技为全体火焰。",
+    "battleImg": "content/cards/c01/assets/portrait-cut.webp",
+    "fxColor": "#ff8a5c"
   },
   {
-    id: "c02", name: "小满", rarity: "R", elem: "plant", role: "support", atkType: "ranged",
-    img: "assets/c02-xiaoman.webp",
-    base: { hp: 900, atk: 120, def: 70, spd: 98, cr: 5, cd: 150, ehr: 0, res: 15 },
-    matBonus: 0.05,   // 材料+5%
-    dupGain: 8,
-    skills: {
-      normal: { name: "篮击", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "丰收祝福", mult: 0, target: "team", healMult: 0.8,
-                desc: "治疗全队（80%攻击），并提升本次副本材料掉落" },
+    "id": "c02",
+    "name": "小满",
+    "rarity": "R",
+    "elem": "plant",
+    "role": "support",
+    "atkType": "ranged",
+    "img": "content/cards/c02/assets/portrait.webp",
+    "base": {
+      "hp": 900,
+      "atk": 120,
+      "def": 70,
+      "spd": 98,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 15
     },
-    desc: "菜园少女，上阵时副本材料掉落+5%。",
+    "matBonus": 0.05,
+    "dupGain": 8,
+    "skills": {
+      "normal": {
+        "name": "篮击",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "丰收祝福",
+        "mult": 0,
+        "target": "team",
+        "healMult": 0.8,
+        "desc": "治疗全队（80%攻击），并提升本次副本材料掉落"
+      }
+    },
+    "desc": "菜园少女，上阵时副本材料掉落+5%。",
+    "battleImg": "content/cards/c02/assets/portrait-cut.webp",
+    "fxColor": "#9adf6e"
   },
   {
-    id: "c06", name: "铃羽", rarity: "R", elem: "plant", role: "sdps", atkType: "ranged",
-    img: "assets/c06-lingyu.webp",
-    base: { hp: 780, atk: 185, def: 55, spd: 108, cr: 8, cd: 150, ehr: 0, res: 10 },
-    matBonus: 0,
-    dupGain: 8,
-    skills: {
-      normal: { name: "疾风箭", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "贯穿之矢", mult: 3.2, target: "enemy", desc: "对单体造成320%攻击伤害" },
+    "id": "c06",
+    "name": "铃羽",
+    "rarity": "R",
+    "elem": "plant",
+    "role": "sdps",
+    "atkType": "ranged",
+    "img": "content/cards/c06/assets/portrait.webp",
+    "base": {
+      "hp": 780,
+      "atk": 185,
+      "def": 55,
+      "spd": 108,
+      "cr": 8,
+      "cd": 150,
+      "ehr": 0,
+      "res": 10
     },
-    desc: "草原弓手，怒气技对单体造成高额伤害。",
+    "matBonus": 0,
+    "dupGain": 8,
+    "skills": {
+      "normal": {
+        "name": "疾风箭",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "贯穿之矢",
+        "mult": 3.2,
+        "target": "enemy",
+        "desc": "对单体造成320%攻击伤害"
+      }
+    },
+    "desc": "草原弓手，怒气技对单体造成高额伤害。",
+    "battleImg": "content/cards/c06/assets/portrait-cut.webp",
+    "fxColor": "#a5e07a"
   },
   {
-    id: "c08", name: "小椛", rarity: "R", elem: "plant", role: "tank", atkType: "melee",
-    img: "assets/c08-xiaohua.webp",
-    base: { hp: 1450, atk: 105, def: 105, spd: 92, cr: 5, cd: 150, ehr: 0, res: 20 },
-    matBonus: 0,
-    dupGain: 8,
-    skills: {
-      normal: { name: "盾击", mult: 0.9, target: "enemy", desc: "对单体造成90%攻击伤害" },
-      skill:  { name: "樱花铁壁", mult: 0, target: "self",
-                shieldMult: 2.2, taunt: true,
-                desc: "获得相当于220%攻击的护盾并嘲讽全体敌人1回合" },
+    "id": "c08",
+    "name": "小椛",
+    "rarity": "R",
+    "elem": "plant",
+    "role": "tank",
+    "atkType": "melee",
+    "img": "content/cards/c08/assets/portrait.webp",
+    "base": {
+      "hp": 1450,
+      "atk": 105,
+      "def": 105,
+      "spd": 92,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 20
     },
-    desc: "举着樱花木盾的少女，队伍前排。",
+    "matBonus": 0,
+    "dupGain": 8,
+    "skills": {
+      "normal": {
+        "name": "盾击",
+        "mult": 0.9,
+        "target": "enemy",
+        "desc": "对单体造成90%攻击伤害"
+      },
+      "skill": {
+        "name": "樱花铁壁",
+        "mult": 0,
+        "target": "self",
+        "shieldMult": 2.2,
+        "taunt": true,
+        "desc": "获得相当于220%攻击的护盾并嘲讽全体敌人1回合"
+      }
+    },
+    "desc": "举着樱花木盾的少女，队伍前排。",
+    "battleImg": "content/cards/c08/assets/portrait-cut.webp",
+    "fxColor": "#ffb0c8"
   },
   {
-    id: "c12", name: "苺", rarity: "R", elem: "plant", role: "heal", atkType: "ranged",
-    img: "assets/c12-mei.webp",
-    base: { hp: 880, atk: 128, def: 60, spd: 100, cr: 5, cd: 150, ehr: 0, res: 15 },
-    matBonus: 0,
-    dupGain: 8,
-    skills: {
-      normal: { name: "草药投掷", mult: 0.9, target: "enemy", desc: "对单体造成90%攻击伤害" },
-      skill:  { name: "生命花束", mult: 0, target: "ally", healMult: 2.6,
-                desc: "治疗当前生命最低的队友（260%攻击）" },
+    "id": "c12",
+    "name": "苺",
+    "rarity": "R",
+    "elem": "plant",
+    "role": "heal",
+    "atkType": "ranged",
+    "img": "content/cards/c12/assets/portrait.webp",
+    "base": {
+      "hp": 880,
+      "atk": 128,
+      "def": 60,
+      "spd": 100,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 15
     },
-    desc: "庭院草药少女，单体急救。",
+    "matBonus": 0,
+    "dupGain": 8,
+    "skills": {
+      "normal": {
+        "name": "草药投掷",
+        "mult": 0.9,
+        "target": "enemy",
+        "desc": "对单体造成90%攻击伤害"
+      },
+      "skill": {
+        "name": "生命花束",
+        "mult": 0,
+        "target": "ally",
+        "healMult": 2.6,
+        "desc": "治疗当前生命最低的队友（260%攻击）"
+      }
+    },
+    "desc": "庭院草药少女，单体急救。",
+    "battleImg": "content/cards/c12/assets/portrait-cut.webp",
+    "fxColor": "#8ff0b6"
   },
   {
-    id: "c20", name: "暖弦", rarity: "R", elem: "plant", role: "support", atkType: "magic",
-    img: "assets/c20-nuanxian.webp",
-    base: { hp: 910, atk: 135, def: 65, spd: 105, cr: 5, cd: 150, ehr: 0, res: 15 },
-    matBonus: 0,
-    dupGain: 8,
-    skills: {
-      normal: { name: "拨弦轻响", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "风铃旅歌", mult: 0, target: "team", teamAtkUp: 12, buffTurns: 2,
-                desc: "全队攻击提升12%，持续2回合" },
+    "id": "c20",
+    "name": "暖弦",
+    "rarity": "R",
+    "elem": "plant",
+    "role": "support",
+    "atkType": "magic",
+    "img": "content/cards/c20/assets/portrait.webp",
+    "base": {
+      "hp": 910,
+      "atk": 135,
+      "def": 65,
+      "spd": 105,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 15
     },
-    desc: "风铃旅人，抱着旧琴走过集市与花田，用轻快的歌声鼓舞同伴。",
-  },
-
-  {
-    id: "c21", name: "柚芽", rarity: "R", elem: "plant", role: "support", atkType: "magic",
-    img: "assets/c21-youya.webp",
-    base: { hp: 920, atk: 140, def: 65, spd: 103, cr: 5, cd: 150, ehr: 0, res: 15 },
-    matBonus: 0, dupGain: 8,
-    skills: {
-      normal: { name: "药瓶轻投", mult: 0.9, target: "enemy", desc: "对单体造成90%攻击伤害" },
-      skill: { name: "晴叶调剂", mult: 0, target: "team", healMult: 1.0, teamAtkUp: 8, buffTurns: 2,
-               desc: "治疗全队（100%攻击），全队攻击提升8%（2回合）" },
+    "matBonus": 0,
+    "dupGain": 8,
+    "skills": {
+      "normal": {
+        "name": "拨弦轻响",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "风铃旅歌",
+        "mult": 0,
+        "target": "team",
+        "teamAtkUp": 12,
+        "buffTurns": 2,
+        "desc": "全队攻击提升12%，持续2回合"
+      }
     },
-    desc: "花房里的见习药剂师，将晨露与草叶调成清甜药剂，为同伴恢复精神。",
-  },
-  {
-    id: "c22", name: "榛果", rarity: "R", elem: "plant", role: "tank", atkType: "heavy",
-    img: "assets/c22-zhenguo.webp",
-    base: { hp: 1500, atk: 125, def: 98, spd: 89, cr: 5, cd: 150, ehr: 0, res: 20 },
-    matBonus: 0, dupGain: 8,
-    skills: {
-      normal: { name: "橡锤重敲", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill: { name: "坚果堡垒", mult: 0, target: "self", shieldMult: 2.4, taunt: true, selfDefUp: 15,
-               desc: "自身获得240%攻击的护盾，嘲讽全体敌人并提升15%防御1回合" },
-    },
-    desc: "扛着重锤的林间护卫，走得慢却站得稳，总把最危险的位置留给自己。",
-  },
-
-  /* ===== SR 卡 ===== */
-  {
-    id: "c11", name: "剑华", rarity: "SR", elem: "fire", role: "sdps", atkType: "melee",
-    img: "assets/c11-jianhua.webp",
-    base: { hp: 1150, atk: 265, def: 85, spd: 112, cr: 12, cd: 160, ehr: 0, res: 15 },
-    matBonus: 0,
-    dupGain: 15,
-    skills: {
-      normal: { name: "正拳", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "烈焰连击", mult: 4.2, target: "enemy", hits: 2,
-                desc: "对单体造成两段210%攻击伤害" },
-    },
-    desc: "拳法少女，单体爆发。",
+    "desc": "风铃旅人，抱着旧琴走过集市与花田，用轻快的歌声鼓舞同伴。",
+    "battleImg": "content/cards/c20/assets/portrait-cut.webp",
+    "fxColor": "#4fbf7f"
   },
   {
-    id: "c05", name: "霜音", rarity: "SR", elem: "water", role: "adps", atkType: "magic",
-    img: "assets/c05-shuangyin.webp",
-    base: { hp: 1080, atk: 240, def: 78, spd: 104, cr: 8, cd: 150, ehr: 20, res: 15 },
-    matBonus: 0,
-    dupGain: 15,
-    skills: {
-      normal: { name: "霜刃", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "凛冬低语", mult: 1.8, target: "allEnemies", slow: 25, slowTurns: 2,
-                desc: "对全体造成180%攻击伤害，并使目标速度降低25%，持续2回合" },
+    "id": "c21",
+    "name": "柚芽",
+    "rarity": "R",
+    "elem": "plant",
+    "role": "support",
+    "atkType": "magic",
+    "img": "content/cards/c21/assets/portrait.webp",
+    "base": {
+      "hp": 920,
+      "atk": 140,
+      "def": 65,
+      "spd": 103,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 15
     },
-    desc: "雪街的冰系少女，群体减速。",
+    "matBonus": 0,
+    "dupGain": 8,
+    "skills": {
+      "normal": {
+        "name": "药瓶轻投",
+        "mult": 0.9,
+        "target": "enemy",
+        "desc": "对单体造成90%攻击伤害"
+      },
+      "skill": {
+        "name": "晴叶调剂",
+        "mult": 0,
+        "target": "team",
+        "healMult": 1,
+        "teamAtkUp": 8,
+        "buffTurns": 2,
+        "desc": "治疗全队（100%攻击），全队攻击提升8%（2回合）"
+      }
+    },
+    "desc": "花房里的见习药剂师，将晨露与草叶调成清甜药剂，为同伴恢复精神。",
+    "battleImg": "content/cards/c21/assets/portrait-cut.webp",
+    "fxColor": "#4fbf7f"
   },
   {
-    id: "c13", name: "圣愈", rarity: "SR", elem: "water", role: "heal", atkType: "magic",
-    img: "assets/c13-shengyu.webp",
-    base: { hp: 1250, atk: 210, def: 90, spd: 98, cr: 5, cd: 150, ehr: 10, res: 25 },
-    matBonus: 0,
-    dupGain: 15,
-    skills: {
-      normal: { name: "圣光弹", mult: 0.9, target: "enemy", desc: "对单体造成90%攻击伤害" },
-      skill:  { name: "圣泉祷言", mult: 0, target: "team", healMult: 1.6,
-                desc: "治疗全队（160%攻击）并解除1个负面效果" },
+    "id": "c22",
+    "name": "榛果",
+    "rarity": "R",
+    "elem": "plant",
+    "role": "tank",
+    "atkType": "heavy",
+    "img": "content/cards/c22/assets/portrait.webp",
+    "base": {
+      "hp": 1500,
+      "atk": 125,
+      "def": 98,
+      "spd": 89,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 20
     },
-    desc: "教堂修女，群体治疗。",
+    "matBonus": 0,
+    "dupGain": 8,
+    "skills": {
+      "normal": {
+        "name": "橡锤重敲",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "坚果堡垒",
+        "mult": 0,
+        "target": "self",
+        "shieldMult": 2.4,
+        "taunt": true,
+        "selfDefUp": 15,
+        "desc": "自身获得240%攻击的护盾，嘲讽全体敌人并提升15%防御1回合"
+      }
+    },
+    "desc": "扛着重锤的林间护卫，走得慢却站得稳，总把最危险的位置留给自己。",
+    "battleImg": "content/cards/c22/assets/portrait-cut.webp",
+    "fxColor": "#4fbf7f"
   },
   {
-    id: "c10", name: "绯破", rarity: "SR", elem: "dark", role: "sdps", atkType: "melee",
-    img: "assets/c10-feipo.webp",
-    base: { hp: 1120, atk: 258, def: 82, spd: 110, cr: 10, cd: 155, ehr: 15, res: 12 },
-    matBonus: 0,
-    dupGain: 15,
-    skills: {
-      normal: { name: "居合", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "破甲太刀", mult: 3.0, target: "enemy", defBreak: 30, defBreakTurns: 3,
-                desc: "对单体造成300%攻击伤害，并使其防御降低30%，持续3回合" },
+    "id": "c11",
+    "name": "剑华",
+    "rarity": "SR",
+    "elem": "fire",
+    "role": "sdps",
+    "atkType": "melee",
+    "img": "content/cards/c11/assets/portrait.webp",
+    "base": {
+      "hp": 1150,
+      "atk": 265,
+      "def": 85,
+      "spd": 112,
+      "cr": 12,
+      "cd": 160,
+      "ehr": 0,
+      "res": 15
     },
-    desc: "雨夜刀客，破甲削减防御。",
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "正拳",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "烈焰连击",
+        "mult": 4.2,
+        "target": "enemy",
+        "hits": 2,
+        "desc": "对单体造成两段210%攻击伤害"
+      }
+    },
+    "desc": "拳法少女，单体爆发。",
+    "battleImg": "content/cards/c11/assets/portrait-cut.webp",
+    "fxColor": "#ff9c5c"
   },
   {
-    id: "c14", name: "缚锁", rarity: "SR", elem: "dark", role: "support", atkType: "ranged",
-    img: "assets/c14-fusuo.webp",
-    base: { hp: 1100, atk: 220, def: 84, spd: 106, cr: 6, cd: 150, ehr: 35, res: 15 },
-    matBonus: 0,
-    dupGain: 15,
-    skills: {
-      normal: { name: "锁镰", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "禁锢之链", mult: 1.2, target: "enemy", stunChance: 0.6, stunTurns: 1,
-                desc: "对单体造成120%攻击伤害，60%概率使其眩晕1回合（受效果命中影响）" },
+    "id": "c05",
+    "name": "霜音",
+    "rarity": "SR",
+    "elem": "water",
+    "role": "adps",
+    "atkType": "magic",
+    "img": "content/cards/c05/assets/portrait.webp",
+    "base": {
+      "hp": 1080,
+      "atk": 240,
+      "def": 78,
+      "spd": 104,
+      "cr": 8,
+      "cd": 150,
+      "ehr": 20,
+      "res": 15
     },
-    desc: "锁链使，控制敌方关键单位。",
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "霜刃",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "凛冬低语",
+        "mult": 1.8,
+        "target": "allEnemies",
+        "slow": 25,
+        "slowTurns": 2,
+        "desc": "对全体造成180%攻击伤害，并使目标速度降低25%，持续2回合"
+      }
+    },
+    "desc": "雪街的冰系少女，群体减速。",
+    "battleImg": "content/cards/c05/assets/portrait-cut.webp",
+    "fxColor": "#a8e0ff"
   },
   {
-    id: "c17", name: "澄汐", rarity: "SR", elem: "water", role: "heal", atkType: "magic",
-    img: "assets/c17-chengxi.webp",
-    base: { hp: 1200, atk: 205, def: 88, spd: 101, cr: 5, cd: 150, ehr: 0, res: 25 },
-    matBonus: 0,
-    dupGain: 15,
-    skills: {
-      normal: { name: "清波", mult: 0.9, target: "enemy", desc: "对单体造成90%攻击伤害" },
-      skill:  { name: "归港潮声", mult: 0, target: "team", healMult: 1.2, shieldMult: 0.8,
-                desc: "治疗全队（120%攻击），并给予相当于80%攻击的护盾" },
+    "id": "c13",
+    "name": "圣愈",
+    "rarity": "SR",
+    "elem": "water",
+    "role": "heal",
+    "atkType": "magic",
+    "img": "content/cards/c13/assets/portrait.webp",
+    "base": {
+      "hp": 1250,
+      "atk": 210,
+      "def": 90,
+      "spd": 98,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 10,
+      "res": 25
     },
-    desc: "潮泉守望者，将港湾的潮声收进瓷碗，为远行归来的伙伴疗伤。",
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "圣光弹",
+        "mult": 0.9,
+        "target": "enemy",
+        "desc": "对单体造成90%攻击伤害"
+      },
+      "skill": {
+        "name": "圣泉祷言",
+        "mult": 0,
+        "target": "team",
+        "healMult": 1.6,
+        "desc": "治疗全队（160%攻击）并解除1个负面效果"
+      }
+    },
+    "desc": "教堂修女，群体治疗。",
+    "battleImg": "content/cards/c13/assets/portrait-cut.webp",
+    "fxColor": "#8fd0ff"
   },
   {
-    id: "c18", name: "朱笺", rarity: "SR", elem: "dark", role: "support", atkType: "magic",
-    img: "assets/c18-zhujian.webp",
-    base: { hp: 1180, atk: 215, def: 94, spd: 103, cr: 5, cd: 150, ehr: 0, res: 25 },
-    matBonus: 0,
-    dupGain: 15,
-    skills: {
-      normal: { name: "飞符", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "四方镇印", mult: 0, target: "team", shieldMult: 1.6, teamAtkUp: 10, buffTurns: 2,
-                desc: "全队获得160%攻击的护盾，攻击提升10%（2回合）" },
+    "id": "c10",
+    "name": "绯破",
+    "rarity": "SR",
+    "elem": "dark",
+    "role": "sdps",
+    "atkType": "melee",
+    "img": "content/cards/c10/assets/portrait.webp",
+    "base": {
+      "hp": 1120,
+      "atk": 258,
+      "def": 82,
+      "spd": 110,
+      "cr": 10,
+      "cd": 155,
+      "ehr": 15,
+      "res": 12
     },
-    desc: "雨廊符师，寡言却细心。她把守护的约定，一枚一枚盖进朱红符印。",
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "居合",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "破甲太刀",
+        "mult": 3,
+        "target": "enemy",
+        "defBreak": 30,
+        "defBreakTurns": 3,
+        "desc": "对单体造成300%攻击伤害，并使其防御降低30%，持续3回合"
+      }
+    },
+    "desc": "雨夜刀客，破甲削减防御。",
+    "battleImg": "content/cards/c10/assets/portrait-cut.webp",
+    "fxColor": "#b06eff"
   },
   {
-    id: "c19", name: "岚翎", rarity: "SR", elem: "plant", role: "sdps", atkType: "melee",
-    img: "assets/c19-lanling.webp",
-    base: { hp: 1110, atk: 250, def: 78, spd: 116, cr: 12, cd: 155, ehr: 0, res: 15 },
-    matBonus: 0,
-    dupGain: 15,
-    skills: {
-      normal: { name: "掠风刺", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "穿林双燕", mult: 4.0, target: "enemy", hits: 2, ignoreDefPct: 10,
-                desc: "对单体造成两段200%攻击伤害，无视目标10%防御" },
+    "id": "c14",
+    "name": "缚锁",
+    "rarity": "SR",
+    "elem": "dark",
+    "role": "support",
+    "atkType": "ranged",
+    "img": "content/cards/c14/assets/portrait.webp",
+    "base": {
+      "hp": 1100,
+      "atk": 220,
+      "def": 84,
+      "spd": 106,
+      "cr": 6,
+      "cd": 150,
+      "ehr": 35,
+      "res": 15
     },
-    desc: "追风游哨，踏着溪石穿行山野，长枪与青色围巾总比报信的风先到。",
-  },
-
-  {
-    id: "c23", name: "夜萤", rarity: "SR", elem: "dark", role: "sdps", atkType: "melee",
-    img: "assets/c23-yeying.webp",
-    base: { hp: 1070, atk: 255, def: 75, spd: 119, cr: 16, cd: 160, ehr: 0, res: 15 },
-    matBonus: 0, dupGain: 15,
-    skills: {
-      normal: { name: "掠影刃", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill: { name: "双萤逐夜", mult: 4.3, target: "enemy", hits: 2,
-               desc: "对单体造成两段215%攻击伤害" },
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "锁镰",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "禁锢之链",
+        "mult": 1.2,
+        "target": "enemy",
+        "stunChance": 0.6,
+        "stunTurns": 1,
+        "desc": "对单体造成120%攻击伤害，60%概率使其眩晕1回合（受效果命中影响）"
+      }
     },
-    desc: "巡行夜巷的双刃斥候，以萤火为暗号，在敌人察觉前结束交锋。",
-  },
-  {
-    id: "c24", name: "雨棠", rarity: "SR", elem: "water", role: "tank", atkType: "melee",
-    img: "assets/c24-yutang.webp",
-    base: { hp: 1740, atk: 160, def: 130, spd: 96, cr: 5, cd: 150, ehr: 0, res: 25 },
-    matBonus: 0, dupGain: 15,
-    skills: {
-      normal: { name: "伞骨横击", mult: 0.9, target: "enemy", desc: "对单体造成90%攻击伤害" },
-      skill: { name: "听雨成垒", mult: 0, target: "team", shieldMult: 1.5, taunt: true, selfDefUp: 20,
-               desc: "全队获得150%攻击的护盾，自身嘲讽并提升20%防御1回合" },
-    },
-    desc: "雨街守伞人，撑开的伞面既能挡住骤雨，也能为伙伴隔开迎面而来的锋芒。",
-  },
-  {
-    id: "c25", name: "苏兰", rarity: "SR", elem: "plant", role: "support", atkType: "magic",
-    img: "assets/c25-sulan.webp",
-    base: { hp: 1160, atk: 215, def: 85, spd: 108, cr: 5, cd: 150, ehr: 30, res: 20 },
-    matBonus: 0, dupGain: 15,
-    skills: {
-      normal: { name: "兰香轻雾", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill: { name: "蚀甲幽香", mult: 2.4, target: "enemy", defBreak: 35, defBreakTurns: 2,
-               desc: "对单体造成240%攻击伤害，并使其防御降低35%，持续2回合" },
-    },
-    desc: "温室调香师，能从百种花香中辨出破绽，让幽微的香气渗入敌人的护甲。",
+    "desc": "锁链使，控制敌方关键单位。",
+    "battleImg": "content/cards/c14/assets/portrait-cut.webp",
+    "fxColor": "#9a7aff"
   },
   {
-    id: "c26", name: "铃绡", rarity: "SR", elem: "water", role: "support", atkType: "magic",
-    img: "assets/c26-lingxiao.webp",
-    base: { hp: 1160, atk: 200, def: 82, spd: 114, cr: 5, cd: 150, ehr: 0, res: 20 },
-    matBonus: 0, dupGain: 15,
-    skills: {
-      normal: { name: "绡带回旋", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill: { name: "流铃踏歌", mult: 0, target: "team", healMult: 0.7, teamAtkUp: 18, buffTurns: 2,
-               desc: "治疗全队（70%攻击），全队攻击提升18%（2回合）" },
+    "id": "c17",
+    "name": "澄汐",
+    "rarity": "SR",
+    "elem": "water",
+    "role": "heal",
+    "atkType": "magic",
+    "img": "content/cards/c17/assets/portrait.webp",
+    "base": {
+      "hp": 1200,
+      "atk": 205,
+      "def": 88,
+      "spd": 101,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 25
     },
-    desc: "水榭舞者，步摇与绡带随歌声轻摆，用清亮铃音唤回同伴的斗志。",
-  },
-
-  /* ===== SSR 卡 ===== */
-  {
-    id: "c04", name: "龙音", rarity: "SSR", elem: "fire", role: "sdps", atkType: "melee",
-    img: "assets/c04-longyin.webp",
-    base: { hp: 1500, atk: 380, def: 110, spd: 116, cr: 15, cd: 170, ehr: 0, res: 20 },
-    matBonus: 0,
-    dupGain: 25,
-    skills: {
-      normal: { name: "龙枪突刺", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "龙焰葬送", mult: 5.5, target: "enemy", ignoreDefPct: 20,
-                desc: "对单体造成550%攻击伤害，无视目标20%防御" },
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "清波",
+        "mult": 0.9,
+        "target": "enemy",
+        "desc": "对单体造成90%攻击伤害"
+      },
+      "skill": {
+        "name": "归港潮声",
+        "mult": 0,
+        "target": "team",
+        "healMult": 1.2,
+        "shieldMult": 0.8,
+        "desc": "治疗全队（120%攻击），并给予相当于80%攻击的护盾"
+      }
     },
-    desc: "龙角的枪之主人，单体主C。",
-  },
-  {
-    id: "c07", name: "星墙", rarity: "SSR", elem: "star", role: "tank", atkType: "heavy",
-    img: "assets/c07-xingqiang.webp",
-    base: { hp: 2100, atk: 180, def: 160, spd: 95, cr: 5, cd: 150, ehr: 0, res: 30 },
-    matBonus: 0,
-    dupGain: 25,
-    skills: {
-      normal: { name: "星陨冲撞", mult: 0.9, target: "enemy", desc: "对单体造成90%攻击伤害" },
-      skill:  { name: "星座壁垒", mult: 0, target: "team",
-                shieldMult: 1.8, taunt: true, selfDefUp: 30,
-                desc: "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合" },
-    },
-    desc: "背负星座之盾的守护者。",
-  },
-  {
-    id: "c09", name: "时雨", rarity: "SSR", elem: "time", role: "support", atkType: "magic",
-    img: "assets/c09-shiyu.webp",
-    base: { hp: 1300, atk: 260, def: 95, spd: 118, cr: 8, cd: 150, ehr: 20, res: 25 },
-    matBonus: 0,
-    dupGain: 25,
-    skills: {
-      normal: { name: "时之振子", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "回溯指针", mult: 0, target: "ally",
-                extraTurn: true, healMult: 1.0,
-                desc: "使攻击最高的队友立即再次行动，并恢复其（100%攻击）生命" },
-    },
-    desc: "持有怀表的时之少女，让队友再动。",
+    "desc": "潮泉守望者，将港湾的潮声收进瓷碗，为远行归来的伙伴疗伤。",
+    "battleImg": "content/cards/c17/assets/portrait-cut.webp",
+    "fxColor": "#4a7dff"
   },
   {
-    id: "c03", name: "寻宝女王", rarity: "SSR", elem: "water", role: "support", atkType: "ranged",
-    img: "assets/c03-queen.webp",
-    base: { hp: 1350, atk: 245, def: 100, spd: 112, cr: 10, cd: 155, ehr: 0, res: 20 },
-    matBonus: 0.15,   // 材料+15%
-    dupGain: 25,
-    skills: {
-      normal: { name: "提灯敲击", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "宝藏地图", mult: 0, target: "team",
-                teamAtkUp: 20, buffTurns: 2, goldBonus: 0.3,
-                desc: "全队攻击提升20%（2回合），本次副本金币掉落+30%" },
+    "id": "c18",
+    "name": "朱笺",
+    "rarity": "SR",
+    "elem": "dark",
+    "role": "support",
+    "atkType": "magic",
+    "img": "content/cards/c18/assets/portrait.webp",
+    "base": {
+      "hp": 1180,
+      "atk": 215,
+      "def": 94,
+      "spd": 103,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 25
     },
-    desc: "探险家女王，上阵时材料掉落+15%。",
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "飞符",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "四方镇印",
+        "mult": 0,
+        "target": "team",
+        "shieldMult": 1.6,
+        "teamAtkUp": 10,
+        "buffTurns": 2,
+        "desc": "全队获得160%攻击的护盾，攻击提升10%（2回合）"
+      }
+    },
+    "desc": "雨廊符师，寡言却细心。她把守护的约定，一枚一枚盖进朱红符印。",
+    "battleImg": "content/cards/c18/assets/portrait-cut.webp",
+    "fxColor": "#8a93a8"
   },
   {
-    id: "c15", name: "月璃", rarity: "SSR", elem: "dark", role: "adps", atkType: "magic",
-    img: "assets/c15-yueli.webp",
-    base: { hp: 1340, atk: 325, def: 96, spd: 111, cr: 10, cd: 165, ehr: 15, res: 25 },
-    matBonus: 0,
-    dupGain: 25,
-    skills: {
-      normal: { name: "月弧", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "胧月千灯", mult: 2.6, target: "allEnemies", slow: 20, slowTurns: 2,
-                desc: "对全体造成260%攻击伤害，并使目标速度降低20%，持续2回合" },
+    "id": "c19",
+    "name": "岚翎",
+    "rarity": "SR",
+    "elem": "plant",
+    "role": "sdps",
+    "atkType": "melee",
+    "img": "content/cards/c19/assets/portrait.webp",
+    "base": {
+      "hp": 1110,
+      "atk": 250,
+      "def": 78,
+      "spd": 116,
+      "cr": 12,
+      "cd": 155,
+      "ehr": 0,
+      "res": 15
     },
-    desc: "渡月伞姬，在河灯亮起时踏过古桥。伞影中的月色，能让追逐者忘记脚步。",
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "掠风刺",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "穿林双燕",
+        "mult": 4,
+        "target": "enemy",
+        "hits": 2,
+        "ignoreDefPct": 10,
+        "desc": "对单体造成两段200%攻击伤害，无视目标10%防御"
+      }
+    },
+    "desc": "追风游哨，踏着溪石穿行山野，长枪与青色围巾总比报信的风先到。",
+    "battleImg": "content/cards/c19/assets/portrait-cut.webp",
+    "fxColor": "#4fbf7f"
   },
   {
-    id: "c16", name: "织星", rarity: "SSR", elem: "star", role: "support", atkType: "magic",
-    img: "assets/c16-zhixing.webp",
-    base: { hp: 1380, atk: 255, def: 102, spd: 113, cr: 5, cd: 150, ehr: 0, res: 30 },
-    matBonus: 0,
-    dupGain: 25,
-    skills: {
-      normal: { name: "蝶线", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill:  { name: "天幕织梦", mult: 0, target: "team", shieldMult: 1.2, teamAtkUp: 25, buffTurns: 2,
-                desc: "全队获得120%攻击的护盾，攻击提升25%（2回合）" },
+    "id": "c23",
+    "name": "夜萤",
+    "rarity": "SR",
+    "elem": "dark",
+    "role": "sdps",
+    "atkType": "melee",
+    "img": "content/cards/c23/assets/portrait.webp",
+    "base": {
+      "hp": 1070,
+      "atk": 255,
+      "def": 75,
+      "spd": 119,
+      "cr": 16,
+      "cd": 160,
+      "ehr": 0,
+      "res": 15
     },
-    desc: "星蝶偶师，在旧观星台修补木偶。她牵动细线，让失落的星光重新照向同伴。",
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "掠影刃",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "双萤逐夜",
+        "mult": 4.3,
+        "target": "enemy",
+        "hits": 2,
+        "desc": "对单体造成两段215%攻击伤害"
+      }
+    },
+    "desc": "巡行夜巷的双刃斥候，以萤火为暗号，在敌人察觉前结束交锋。",
+    "battleImg": "content/cards/c23/assets/portrait-cut.webp",
+    "fxColor": "#8a93a8"
   },
   {
-    id: "c27", name: "雪翎", rarity: "SSR", elem: "star", role: "sdps", atkType: "ranged",
-    img: "assets/c27-xueling.webp",
-    base: { hp: 1360, atk: 350, def: 95, spd: 121, cr: 18, cd: 170, ehr: 0, res: 20 },
-    matBonus: 0, dupGain: 25,
-    skills: {
-      normal: { name: "白羽矢", mult: 1.0, target: "enemy", desc: "对单体造成100%攻击伤害" },
-      skill: { name: "破晓穿云", mult: 4.8, target: "enemy", ignoreDefPct: 30,
-               desc: "对单体造成480%攻击伤害，无视目标30%防御" },
+    "id": "c24",
+    "name": "雨棠",
+    "rarity": "SR",
+    "elem": "water",
+    "role": "tank",
+    "atkType": "melee",
+    "img": "content/cards/c24/assets/portrait.webp",
+    "base": {
+      "hp": 1740,
+      "atk": 160,
+      "def": 130,
+      "spd": 96,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 25
     },
-    desc: "立于雪岭高台的白羽弓手，将黎明收进弓弦，让穿云之箭直抵敌阵要害。",
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "伞骨横击",
+        "mult": 0.9,
+        "target": "enemy",
+        "desc": "对单体造成90%攻击伤害"
+      },
+      "skill": {
+        "name": "听雨成垒",
+        "mult": 0,
+        "target": "team",
+        "shieldMult": 1.5,
+        "taunt": true,
+        "selfDefUp": 20,
+        "desc": "全队获得150%攻击的护盾，自身嘲讽并提升20%防御1回合"
+      }
+    },
+    "desc": "雨街守伞人，撑开的伞面既能挡住骤雨，也能为伙伴隔开迎面而来的锋芒。",
+    "battleImg": "content/cards/c24/assets/portrait-cut.webp",
+    "fxColor": "#4a7dff"
   },
   {
-    id: "c28", name: "海璃", rarity: "SSR", elem: "water", role: "heal", atkType: "magic",
-    img: "assets/c28-haili.webp",
-    base: { hp: 1550, atk: 270, def: 108, spd: 103, cr: 5, cd: 150, ehr: 0, res: 35 },
-    matBonus: 0, dupGain: 25,
-    skills: {
-      normal: { name: "潮珠微光", mult: 0.9, target: "enemy", desc: "对单体造成90%攻击伤害" },
-      skill: { name: "沧海安魂", mult: 0, target: "team", healMult: 2.2, shieldMult: 0.6,
-               desc: "治疗全队（220%攻击），并给予相当于60%攻击的护盾" },
+    "id": "c25",
+    "name": "苏兰",
+    "rarity": "SR",
+    "elem": "plant",
+    "role": "support",
+    "atkType": "magic",
+    "img": "content/cards/c25/assets/portrait.webp",
+    "base": {
+      "hp": 1160,
+      "atk": 215,
+      "def": 85,
+      "spd": 108,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 30,
+      "res": 20
     },
-    desc: "聆听海潮的疗愈者，在夜色中吟唱归航的曲调，以温柔潮光守住全队的生命。",
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "兰香轻雾",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "蚀甲幽香",
+        "mult": 2.4,
+        "target": "enemy",
+        "defBreak": 35,
+        "defBreakTurns": 2,
+        "desc": "对单体造成240%攻击伤害，并使其防御降低35%，持续2回合"
+      }
+    },
+    "desc": "温室调香师，能从百种花香中辨出破绽，让幽微的香气渗入敌人的护甲。",
+    "battleImg": "content/cards/c25/assets/portrait-cut.webp",
+    "fxColor": "#4fbf7f"
   },
-
+  {
+    "id": "c26",
+    "name": "铃绡",
+    "rarity": "SR",
+    "elem": "water",
+    "role": "support",
+    "atkType": "magic",
+    "img": "content/cards/c26/assets/portrait.webp",
+    "base": {
+      "hp": 1160,
+      "atk": 200,
+      "def": 82,
+      "spd": 114,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 20
+    },
+    "matBonus": 0,
+    "dupGain": 15,
+    "skills": {
+      "normal": {
+        "name": "绡带回旋",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "流铃踏歌",
+        "mult": 0,
+        "target": "team",
+        "healMult": 0.7,
+        "teamAtkUp": 18,
+        "buffTurns": 2,
+        "desc": "治疗全队（70%攻击），全队攻击提升18%（2回合）"
+      }
+    },
+    "desc": "水榭舞者，步摇与绡带随歌声轻摆，用清亮铃音唤回同伴的斗志。",
+    "battleImg": "content/cards/c26/assets/portrait-cut.webp",
+    "fxColor": "#4a7dff"
+  },
+  {
+    "id": "c04",
+    "name": "龙音",
+    "rarity": "SSR",
+    "elem": "fire",
+    "role": "sdps",
+    "atkType": "melee",
+    "img": "content/cards/c04/assets/portrait.webp",
+    "base": {
+      "hp": 1500,
+      "atk": 380,
+      "def": 110,
+      "spd": 116,
+      "cr": 15,
+      "cd": 170,
+      "ehr": 0,
+      "res": 20
+    },
+    "matBonus": 0,
+    "dupGain": 25,
+    "skills": {
+      "normal": {
+        "name": "龙枪突刺",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "龙焰葬送",
+        "mult": 5.5,
+        "target": "enemy",
+        "ignoreDefPct": 20,
+        "desc": "对单体造成550%攻击伤害，无视目标20%防御"
+      }
+    },
+    "desc": "龙角的枪之主人，单体主C。",
+    "battleImg": "content/cards/c04/assets/portrait-cut.webp",
+    "fxColor": "#ff6e5e"
+  },
+  {
+    "id": "c07",
+    "name": "星墙",
+    "rarity": "SSR",
+    "elem": "star",
+    "role": "tank",
+    "atkType": "heavy",
+    "img": "content/cards/c07/assets/portrait.webp",
+    "base": {
+      "hp": 2100,
+      "atk": 180,
+      "def": 160,
+      "spd": 95,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 30
+    },
+    "matBonus": 0,
+    "dupGain": 25,
+    "skills": {
+      "normal": {
+        "name": "星陨冲撞",
+        "mult": 0.9,
+        "target": "enemy",
+        "desc": "对单体造成90%攻击伤害"
+      },
+      "skill": {
+        "name": "星座壁垒",
+        "mult": 0,
+        "target": "team",
+        "shieldMult": 1.8,
+        "taunt": true,
+        "selfDefUp": 30,
+        "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+      }
+    },
+    "desc": "背负星座之盾的守护者。",
+    "battleImg": "content/cards/c07/assets/portrait-cut.webp",
+    "fxColor": "#ffe27a"
+  },
+  {
+    "id": "c09",
+    "name": "时雨",
+    "rarity": "SSR",
+    "elem": "time",
+    "role": "support",
+    "atkType": "magic",
+    "img": "content/cards/c09/assets/portrait.webp",
+    "base": {
+      "hp": 1300,
+      "atk": 260,
+      "def": 95,
+      "spd": 118,
+      "cr": 8,
+      "cd": 150,
+      "ehr": 20,
+      "res": 25
+    },
+    "matBonus": 0,
+    "dupGain": 25,
+    "skills": {
+      "normal": {
+        "name": "时之振子",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "回溯指针",
+        "mult": 0,
+        "target": "ally",
+        "extraTurn": true,
+        "healMult": 1,
+        "desc": "使攻击最高的队友立即再次行动，并恢复其（100%攻击）生命"
+      }
+    },
+    "desc": "持有怀表的时之少女，让队友再动。",
+    "battleImg": "content/cards/c09/assets/portrait-cut.webp",
+    "fxColor": "#c9a2ff"
+  },
+  {
+    "id": "c03",
+    "name": "寻宝女王",
+    "rarity": "SSR",
+    "elem": "water",
+    "role": "support",
+    "atkType": "ranged",
+    "img": "content/cards/c03/assets/portrait.webp",
+    "base": {
+      "hp": 1350,
+      "atk": 245,
+      "def": 100,
+      "spd": 112,
+      "cr": 10,
+      "cd": 155,
+      "ehr": 0,
+      "res": 20
+    },
+    "matBonus": 0.15,
+    "dupGain": 25,
+    "skills": {
+      "normal": {
+        "name": "提灯敲击",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "宝藏地图",
+        "mult": 0,
+        "target": "team",
+        "teamAtkUp": 20,
+        "buffTurns": 2,
+        "goldBonus": 0.3,
+        "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+      }
+    },
+    "desc": "探险家女王，上阵时材料掉落+15%。",
+    "battleImg": "content/cards/c03/assets/portrait-cut.webp",
+    "fxColor": "#6ec6ff"
+  },
+  {
+    "id": "c15",
+    "name": "月璃",
+    "rarity": "SSR",
+    "elem": "dark",
+    "role": "adps",
+    "atkType": "magic",
+    "img": "content/cards/c15/assets/portrait.webp",
+    "base": {
+      "hp": 1340,
+      "atk": 325,
+      "def": 96,
+      "spd": 111,
+      "cr": 10,
+      "cd": 165,
+      "ehr": 15,
+      "res": 25
+    },
+    "matBonus": 0,
+    "dupGain": 25,
+    "skills": {
+      "normal": {
+        "name": "月弧",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "胧月千灯",
+        "mult": 2.6,
+        "target": "allEnemies",
+        "slow": 20,
+        "slowTurns": 2,
+        "desc": "对全体造成260%攻击伤害，并使目标速度降低20%，持续2回合"
+      }
+    },
+    "desc": "渡月伞姬，在河灯亮起时踏过古桥。伞影中的月色，能让追逐者忘记脚步。",
+    "battleImg": "content/cards/c15/assets/portrait-cut.webp",
+    "fxColor": "#8a93a8"
+  },
+  {
+    "id": "c16",
+    "name": "织星",
+    "rarity": "SSR",
+    "elem": "star",
+    "role": "support",
+    "atkType": "magic",
+    "img": "content/cards/c16/assets/portrait.webp",
+    "base": {
+      "hp": 1380,
+      "atk": 255,
+      "def": 102,
+      "spd": 113,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 30
+    },
+    "matBonus": 0,
+    "dupGain": 25,
+    "skills": {
+      "normal": {
+        "name": "蝶线",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "天幕织梦",
+        "mult": 0,
+        "target": "team",
+        "shieldMult": 1.2,
+        "teamAtkUp": 25,
+        "buffTurns": 2,
+        "desc": "全队获得120%攻击的护盾，攻击提升25%（2回合）"
+      }
+    },
+    "desc": "星蝶偶师，在旧观星台修补木偶。她牵动细线，让失落的星光重新照向同伴。",
+    "battleImg": "content/cards/c16/assets/portrait-cut.webp",
+    "fxColor": "#9a6bff"
+  },
+  {
+    "id": "c27",
+    "name": "雪翎",
+    "rarity": "SSR",
+    "elem": "star",
+    "role": "sdps",
+    "atkType": "ranged",
+    "img": "content/cards/c27/assets/portrait.webp",
+    "base": {
+      "hp": 1360,
+      "atk": 350,
+      "def": 95,
+      "spd": 121,
+      "cr": 18,
+      "cd": 170,
+      "ehr": 0,
+      "res": 20
+    },
+    "matBonus": 0,
+    "dupGain": 25,
+    "skills": {
+      "normal": {
+        "name": "白羽矢",
+        "mult": 1,
+        "target": "enemy",
+        "desc": "对单体造成100%攻击伤害"
+      },
+      "skill": {
+        "name": "破晓穿云",
+        "mult": 4.8,
+        "target": "enemy",
+        "ignoreDefPct": 30,
+        "desc": "对单体造成480%攻击伤害，无视目标30%防御"
+      }
+    },
+    "desc": "立于雪岭高台的白羽弓手，将黎明收进弓弦，让穿云之箭直抵敌阵要害。",
+    "battleImg": "content/cards/c27/assets/portrait-cut.webp",
+    "fxColor": "#9a6bff"
+  },
+  {
+    "id": "c28",
+    "name": "海璃",
+    "rarity": "SSR",
+    "elem": "water",
+    "role": "heal",
+    "atkType": "magic",
+    "img": "content/cards/c28/assets/portrait.webp",
+    "base": {
+      "hp": 1550,
+      "atk": 270,
+      "def": 108,
+      "spd": 103,
+      "cr": 5,
+      "cd": 150,
+      "ehr": 0,
+      "res": 35
+    },
+    "matBonus": 0,
+    "dupGain": 25,
+    "skills": {
+      "normal": {
+        "name": "潮珠微光",
+        "mult": 0.9,
+        "target": "enemy",
+        "desc": "对单体造成90%攻击伤害"
+      },
+      "skill": {
+        "name": "沧海安魂",
+        "mult": 0,
+        "target": "team",
+        "healMult": 2.2,
+        "shieldMult": 0.6,
+        "desc": "治疗全队（220%攻击），并给予相当于60%攻击的护盾"
+      }
+    },
+    "desc": "聆听海潮的疗愈者，在夜色中吟唱归航的曲调，以温柔潮光守住全队的生命。",
+    "battleImg": "content/cards/c28/assets/portrait-cut.webp",
+    "fxColor": "#4a7dff"
+  }
 ];
+// END GENERATED GIRLS
 
 /* ---------- 突破材料 ----------
  * 三档材料按关卡产出，升星时与碎片一起消耗（按少女稀有度对应档位）。
@@ -401,11 +1154,22 @@ const MATS = {
   mat_r:   { name: "微光结晶", color: "#93a6c2", from: "林中圣所 · 溪谷哨站 · 夜潮栈道", use: "R 升星" },
   mat_sr:  { name: "元素结晶", color: "#5c8bff", from: "冰晶殿堂 · 天空遗迹 · 潮汐神殿 · 逐星长阶", use: "SR 升星" },
   mat_ssr: { name: "星屑",     color: "#ffcf6e", from: "熔岩要塞 · 深渊回廊 · 月影王庭 · 观星禁域 · 星穹圣座", use: "SSR 升星" },
-  shard_dust: { name: "共鸣尘", color: "#bd82e8", from: "分解多余少女碎片", use: "可按 1:1 补足任意少女升星碎片" },
+  shard_dust: { name: "共鸣尘", color: "#bd82e8", from: "旧版库存", use: "历史材料，用途以当前服务器规则为准" },
 };
 const MAT_BY_RARITY = { R: "mat_r", SR: "mat_sr", SSR: "mat_ssr" };
 /* 升到下一星所需材料数（按稀有度分档） */
 const MAT_STAR_COST = { R: 20, SR: 30, SSR: 50 };
+
+const CULTIVATION_ITEMS = {
+  forge_ore: { name: "星锻矿", from: "主线、裂隙通关", use: "专武强化、铭刻、召唤券兑换与个体洗练" },
+  weapon_core: { name: "觉醒棱芯", from: "通关有首领的主线或裂隙", use: "专武觉醒" },
+  training_manual: { name: "历练手记", from: "通关有首领的主线或裂隙", use: "单人经验" },
+};
+const ARTIFACT_TICKETS = {
+  gem_ticket: { name: "宝石召唤券", color: "#b16a74", from: "主线首领胜利或用星锻矿兑换", use: "宝石召唤池 · 一券抽一颗" },
+  chip_ticket: { name: "芯片召唤券", color: "#557ca1", from: "任意裂隙胜利或用星锻矿兑换", use: "芯片召唤池 · 一券抽一枚" },
+};
+const CULTIVATION_STATS = { hp: "生命", atk: "攻击", def: "防御", spd: "速度" };
 
 /* ---------- 共鸣宝石 ---------- */
 const GEMS = {
@@ -456,8 +1220,8 @@ const DUNGEON_MECHANICS = {
 };
 
 const GACHA_RUN_MODES = {
-  expedition: { id: "expedition", name: "星穹远征", type: "周常爬塔", waves: 1, img: "assets/gen/enemy-boss.webp", starRound: 12, cost: 13 },
-  weekly_boss: { id: "weekly_boss", name: "每周元素首领", type: "周常首领", waves: 1, img: "assets/gen/enemy-boss.webp", starRound: 12, cost: 20 },
+  expedition: { id: "expedition", name: "星穹远征", type: "周常爬塔", waves: 1, img: "content/bosses/abyss-lord/assets/portrait.webp", starRound: 12, cost: 13 },
+  weekly_boss: { id: "weekly_boss", name: "每周元素首领", type: "周常首领", waves: 1, img: "content/bosses/abyss-lord/assets/portrait.webp", starRound: 12, cost: 20 },
 };
 
 /* ---------- 章节分组 ----------
@@ -1144,9 +1908,9 @@ const GACHA = {
 /* ---------- 养成配置 ---------- */
 const GROWTH = {
   expPerLevel: 100,       // 每级经验需求（线性，可调）
-  maxLevel: 60,
-  starCost: { 1: 20, 2: 40, 3: 80, 4: 120, 5: 200 },  // 升到对应星级所需碎片
-  starMax: 5,
+  maxLevel: 150,
+  starCost: { 1: 20, 2: 40, 3: 80, 4: 120, 5: 200, 6: 240, 7: 300, 8: 360, 9: 430, 10: 510, 11: 600, 12: 700 },  // 升到对应星级所需碎片
+  starMax: 12,
   levelStatGrow: { hp: 0.06, atk: 0.06, def: 0.05, spd: 0.005 },  // 每级成长率
   starStatGrow: { hp: 0.10, atk: 0.10, def: 0.08, spd: 0.01 },    // 每星成长率
 };
@@ -1160,37 +1924,336 @@ const FORMULA = {
 };
 
 /* ---------- 敌人模板（按副本等级生成数值） ---------- */
+// BEGIN GENERATED ENEMY_TPL — run python scripts/sync-catalog.py
 const ENEMY_TPL = [
-  { name: "魔化狼",  img: "assets/gen/enemy-wolf.webp", atkType: "melee",
-    hpM: 0.9, atkM: 1.0, defM: 0.8, spd: 100, boss: false },
-  { name: "石像卫兵", img: "assets/gen/enemy-golem.webp", atkType: "heavy",
-    hpM: 1.2, atkM: 0.8, defM: 1.3, spd: 90,  boss: false },
-  { name: "暗影法师", img: "assets/gen/enemy-mage.webp", atkType: "magic",
-    hpM: 0.8, atkM: 1.2, defM: 0.7, spd: 105, boss: false },
-  { name: "深渊主宰", img: "assets/gen/enemy-boss.webp", atkType: "magic",
-    hpM: 3.2, atkM: 1.5, defM: 1.5, spd: 110, boss: true  },
+  {
+    "name": "魔化狼",
+    "img": "content/enemies/wolf/assets/portrait.webp",
+    "elem": "plant",
+    "atkType": "melee",
+    "hpM": 0.9,
+    "atkM": 1,
+    "defM": 0.8,
+    "spd": 100,
+    "boss": false,
+    "id": "wolf",
+    "battleImg": "content/enemies/wolf/assets/portrait-cut.webp"
+  },
+  {
+    "name": "石像卫兵",
+    "img": "content/enemies/golem/assets/portrait.webp",
+    "elem": "star",
+    "atkType": "heavy",
+    "hpM": 1.2,
+    "atkM": 0.8,
+    "defM": 1.3,
+    "spd": 90,
+    "boss": false,
+    "id": "golem",
+    "battleImg": "content/enemies/golem/assets/portrait-cut.webp"
+  },
+  {
+    "name": "暗影法师",
+    "img": "content/enemies/mage/assets/portrait.webp",
+    "elem": "dark",
+    "atkType": "magic",
+    "hpM": 0.8,
+    "atkM": 1.2,
+    "defM": 0.7,
+    "spd": 105,
+    "boss": false,
+    "id": "mage",
+    "battleImg": "content/enemies/mage/assets/portrait-cut.webp"
+  },
+  {
+    "name": "深渊主宰",
+    "img": "content/bosses/abyss-lord/assets/portrait.webp",
+    "elem": "time",
+    "atkType": "magic",
+    "hpM": 3.2,
+    "atkM": 1.5,
+    "defM": 1.5,
+    "spd": 110,
+    "boss": true,
+    "id": "abyss-lord",
+    "battleImg": "content/bosses/abyss-lord/assets/portrait-cut.webp"
+  }
 ];
+// END GENERATED ENEMY_TPL
+
+// BEGIN GENERATED UNIT_ASSET_ALIASES — run python scripts/sync-catalog.py
+const UNIT_ASSET_ALIASES = {
+  "assets/c01-dengli.webp": "content/cards/c01/assets/portrait.webp",
+  "assets/c01-dengli-cut.webp": "content/cards/c01/assets/portrait-cut.webp",
+  "assets/c02-xiaoman.webp": "content/cards/c02/assets/portrait.webp",
+  "assets/c02-xiaoman-cut.webp": "content/cards/c02/assets/portrait-cut.webp",
+  "assets/c06-lingyu.webp": "content/cards/c06/assets/portrait.webp",
+  "assets/c06-lingyu-cut.webp": "content/cards/c06/assets/portrait-cut.webp",
+  "assets/c08-xiaohua.webp": "content/cards/c08/assets/portrait.webp",
+  "assets/c08-xiaohua-cut.webp": "content/cards/c08/assets/portrait-cut.webp",
+  "assets/c12-mei.webp": "content/cards/c12/assets/portrait.webp",
+  "assets/c12-mei-cut.webp": "content/cards/c12/assets/portrait-cut.webp",
+  "assets/c20-nuanxian.webp": "content/cards/c20/assets/portrait.webp",
+  "assets/c20-nuanxian-cut.webp": "content/cards/c20/assets/portrait-cut.webp",
+  "assets/c21-youya.webp": "content/cards/c21/assets/portrait.webp",
+  "assets/c21-youya-cut.webp": "content/cards/c21/assets/portrait-cut.webp",
+  "assets/c22-zhenguo.webp": "content/cards/c22/assets/portrait.webp",
+  "assets/c22-zhenguo-cut.webp": "content/cards/c22/assets/portrait-cut.webp",
+  "assets/c11-jianhua.webp": "content/cards/c11/assets/portrait.webp",
+  "assets/c11-jianhua-cut.webp": "content/cards/c11/assets/portrait-cut.webp",
+  "assets/c05-shuangyin.webp": "content/cards/c05/assets/portrait.webp",
+  "assets/c05-shuangyin-cut.webp": "content/cards/c05/assets/portrait-cut.webp",
+  "assets/c13-shengyu.webp": "content/cards/c13/assets/portrait.webp",
+  "assets/c13-shengyu-cut.webp": "content/cards/c13/assets/portrait-cut.webp",
+  "assets/c10-feipo.webp": "content/cards/c10/assets/portrait.webp",
+  "assets/c10-feipo-cut.webp": "content/cards/c10/assets/portrait-cut.webp",
+  "assets/c14-fusuo.webp": "content/cards/c14/assets/portrait.webp",
+  "assets/c14-fusuo-cut.webp": "content/cards/c14/assets/portrait-cut.webp",
+  "assets/c17-chengxi.webp": "content/cards/c17/assets/portrait.webp",
+  "assets/c17-chengxi-cut.webp": "content/cards/c17/assets/portrait-cut.webp",
+  "assets/c18-zhujian.webp": "content/cards/c18/assets/portrait.webp",
+  "assets/c18-zhujian-cut.webp": "content/cards/c18/assets/portrait-cut.webp",
+  "assets/c19-lanling.webp": "content/cards/c19/assets/portrait.webp",
+  "assets/c19-lanling-cut.webp": "content/cards/c19/assets/portrait-cut.webp",
+  "assets/c23-yeying.webp": "content/cards/c23/assets/portrait.webp",
+  "assets/c23-yeying-cut.webp": "content/cards/c23/assets/portrait-cut.webp",
+  "assets/c24-yutang.webp": "content/cards/c24/assets/portrait.webp",
+  "assets/c24-yutang-cut.webp": "content/cards/c24/assets/portrait-cut.webp",
+  "assets/c25-sulan.webp": "content/cards/c25/assets/portrait.webp",
+  "assets/c25-sulan-cut.webp": "content/cards/c25/assets/portrait-cut.webp",
+  "assets/c26-lingxiao.webp": "content/cards/c26/assets/portrait.webp",
+  "assets/c26-lingxiao-cut.webp": "content/cards/c26/assets/portrait-cut.webp",
+  "assets/c04-longyin.webp": "content/cards/c04/assets/portrait.webp",
+  "assets/c04-longyin-cut.webp": "content/cards/c04/assets/portrait-cut.webp",
+  "assets/c07-xingqiang.webp": "content/cards/c07/assets/portrait.webp",
+  "assets/c07-xingqiang-cut.webp": "content/cards/c07/assets/portrait-cut.webp",
+  "assets/c09-shiyu.webp": "content/cards/c09/assets/portrait.webp",
+  "assets/c09-shiyu-cut.webp": "content/cards/c09/assets/portrait-cut.webp",
+  "assets/c03-queen.webp": "content/cards/c03/assets/portrait.webp",
+  "assets/c03-queen-cut.webp": "content/cards/c03/assets/portrait-cut.webp",
+  "assets/c15-yueli.webp": "content/cards/c15/assets/portrait.webp",
+  "assets/c15-yueli-cut.webp": "content/cards/c15/assets/portrait-cut.webp",
+  "assets/c16-zhixing.webp": "content/cards/c16/assets/portrait.webp",
+  "assets/c16-zhixing-cut.webp": "content/cards/c16/assets/portrait-cut.webp",
+  "assets/c27-xueling.webp": "content/cards/c27/assets/portrait.webp",
+  "assets/c27-xueling-cut.webp": "content/cards/c27/assets/portrait-cut.webp",
+  "assets/c28-haili.webp": "content/cards/c28/assets/portrait.webp",
+  "assets/c28-haili-cut.webp": "content/cards/c28/assets/portrait-cut.webp",
+  "assets/gen/enemy-wolf.webp": "content/enemies/wolf/assets/portrait.webp",
+  "assets/gen/enemy-wolf-cut.webp": "content/enemies/wolf/assets/portrait-cut.webp",
+  "assets/enemy-wolf-cut.webp": "content/enemies/wolf/assets/portrait-cut.webp",
+  "assets/gen/enemy-golem.webp": "content/enemies/golem/assets/portrait.webp",
+  "assets/gen/enemy-golem-cut.webp": "content/enemies/golem/assets/portrait-cut.webp",
+  "assets/enemy-golem-cut.webp": "content/enemies/golem/assets/portrait-cut.webp",
+  "assets/gen/enemy-mage.webp": "content/enemies/mage/assets/portrait.webp",
+  "assets/gen/enemy-mage-cut.webp": "content/enemies/mage/assets/portrait-cut.webp",
+  "assets/enemy-mage-cut.webp": "content/enemies/mage/assets/portrait-cut.webp",
+  "assets/gen/enemy-boss.webp": "content/bosses/abyss-lord/assets/portrait.webp",
+  "assets/gen/enemy-boss-cut.webp": "content/bosses/abyss-lord/assets/portrait-cut.webp",
+  "assets/enemy-boss-cut.webp": "content/bosses/abyss-lord/assets/legacy-cut.webp"
+};
+// END GENERATED UNIT_ASSET_ALIASES
+
+// Resolve persisted battle-report image paths after the card folder migration.
+function unitAsset(src) { return UNIT_ASSET_ALIASES[src] || src; }
 
 // 只用于绘制当前账号的服务器快照，不提供客户端存档上传接口。
 let SAVE = null;
 
+function cultivationRules() { return Store.profile?.cultivation || null; }
+
+function individualBonuses(own) {
+  const rules = cultivationRules()?.individual, stats = { hp: 0, atk: 0, def: 0, spd: 0, cr: 0, cd: 0 };
+  if (rules && own?.star > 0 && own.iv_values?.length === rules.stats.length) {
+    rules.stats.forEach(({ stat, step }, index) => { stats[stat] = Math.floor(own.iv_values[index] / step); });
+  }
+  return stats;
+}
+
+function artifactIdentity(key) {
+  const grades = Store.profile?.artifact_grades;
+  if (grades) {
+    if (typeof key !== "string" || key.length > 40) return null;
+    const match = /^([a-z]+(?:_[1-6])?)(?:~([a-z]+))?(?:@([1-9]\d?)|!([1-9]\d{0,2})\.([1-9]\d?))?$/.exec(key);
+    if (!match) return null;
+    const base = match[1], [family, position] = base.split("_"), chip = !!position;
+    if (chip ? !Object.hasOwn(cultivationRules()?.artifacts?.chip_sets || {},family) : !Object.hasOwn(GEMS,base)) return null;
+    const standard = chip ? grades.chip_default : grades.gem_default, quality = match[2] || standard;
+    const grade = grades.qualities.findIndex(option => option.id === quality), legacy = Number(match[3] || 0);
+    const level = legacy ? legacy+1 : Number(match[4] || 1), rank = legacy ? Math.max(1,legacy) : Number(match[5] || 1);
+    if (grade < 0 || legacy > 12 || level > grades.level_max || rank > grades.rank_max || (rank > 1 && level < grades.rank_levels[rank-2] && (quality !== standard || rank > Math.min(12,level-1)))) return null;
+    const item = {base,family,chip,standard,quality,grade,level,rank};
+    return artifactProgressKey(item) === key ? item : null;
+  }
+  const limit = Store.profile?.equipment?.refinement?.costs.length || 0;
+  const match = /^([a-z]+(?:_[1-6])?)(?:@([1-9]\d?))?$/.exec(key || "");
+  return match && Number(match[2] || 0) <= limit ? { base:match[1], level:Number(match[2] || 0) } : null;
+}
+
+function artifactProgressKey({base,quality,standard,level,rank}) {
+  const id = quality === standard ? base : `${base}~${quality}`;
+  if (level === 1 && rank === 1) return id;
+  const legacy = level-1;
+  return quality === standard && legacy >= 1 && legacy <= 12 && rank === Math.max(1,legacy) ? `${id}@${legacy}` : `${id}!${level}.${rank}`;
+}
+
+function artifactGradeStats(identity, spec) {
+  const grades = Store.profile.artifact_grades, family = grades.families[identity.family], growth = grades.growth;
+  const early = Math.min(identity.level-1,growth.early_steps), late = identity.level-1-early;
+  const value = family.base[identity.grade]+(Math.floor(early/spec.every)+Math.floor(late/(growth.late_every*spec.every)))*spec.step;
+  return {baseValue:family.base[identity.grade],value,extraHp:late*growth.late_hp};
+}
+
+function artifactGradeEffects(item) {
+  const grades = Store.profile.artifact_grades, family = grades.families[item.family];
+  return [{...family.rank_effect, value: Math.max(0,item.rank-1), active:item.rank>1, gate:"每阶"},
+    ...item.spec.effects.map(effect=>({...effect,active:item.rank>=effect.level,gate:`${effect.level}阶`})),
+    ...family.rare.map((effect,index)=>({...effect,active:item.grade>=index+4,gate:grades.qualities[index+4].name}))];
+}
+
+function artifactPrices(tab, item) {
+  const grades = Store.profile.artifact_grades, rules = Store.profile.equipment.refinement, cost = grades.level_cost, step = item.level-1;
+  const material = tab === "gems" ? rules.gem_mat : rules.chip_mat, ticket = tab === "gems" ? "gem_ticket" : "chip_ticket";
+  return {level:item.level >= grades.level_max ? null : {[material]:cost.base+cost.linear*step+Math.floor(step*step/cost.square_divisor),forge_ore:cost.ore_base+Math.floor(step/cost.ore_every)},
+    rank:item.rank >= grades.rank_max ? null : {[Store.profile.equipment.star_mat]:grades.rank_rivets[item.rank-1],[ticket]:grades.rank_tickets[item.rank-1]}, rankLevel:grades.rank_levels[item.rank-1]};
+}
+
+function refinementItem(tab, key) {
+  const identity = artifactIdentity(key), rules = Store.profile?.equipment?.refinement;
+  if (!identity || !rules) return null;
+  const family = tab === "gems" ? identity.base : identity.base.split("_")[0], spec = rules[tab]?.[family];
+  if (identity.quality) return spec && identity.chip === (tab === "chips") ? {...identity,spec,...artifactGradeStats(identity,spec)} : null;
+  return spec ? { ...identity, family, spec, value:spec.base + Math.floor(identity.level / spec.every) * spec.step } : null;
+}
+
+function equippedRefinement(own) {
+  const stats = { hp:0, atk:0, def:0, spd:0, cr:0, cd:0 };
+  if (own?.star) for (const tab of ["gems","chips"]) for (const key of own[tab] || []) {
+    const item = refinementItem(tab,key);
+    if (item) {
+      stats[item.spec.stat] += item.value-(item.quality && item.base === "wind" ? 3 : 0);
+      stats.hp += item.extraHp || 0;
+    }
+  }
+  return stats;
+}
+
+function artifactBonuses(own) {
+  const rules = cultivationRules()?.artifacts;
+  const stats = { hp: 0, atk: 0, def: 0, spd: 0, cr: 0, cd: 0 };
+  if (!rules || !own?.star) return stats;
+  const gemCounts = {}, chipCounts = {};
+  for (const key of own.gems || []) {
+    const gem = artifactIdentity(key)?.base;
+    if (rules.gem_sets[gem]) gemCounts[gem] = (gemCounts[gem] || 0) + 1;
+  }
+  for (const [index, chip] of (own.chips || []).entries()) {
+    const base = artifactIdentity(chip)?.base, family = base?.split("_")[0];
+    if (rules.chip_sets[family] && base === `${family}_${index + 1}`) chipCounts[family] = (chipCounts[family] || 0) + 1;
+  }
+  for (const [counts, sets] of [[gemCounts, rules.gem_sets], [chipCounts, rules.chip_sets]]) {
+    for (const [key, count] of Object.entries(counts)) {
+      const set = sets[key];
+      if (set.base) stats[set.base.stat] += count * set.base.value;
+      for (const tier of set.tiers) if (count >= tier.count) stats[tier.stat] += tier.value;
+    }
+  }
+  return stats;
+}
+
+function collectionBonds(id) {
+  const rules = cultivationRules();
+  return (rules?.crews || rules?.fellowships || rules?.bonds || []).filter(bond => bond.members.includes(id)).map(bond => {
+    const spec = { ...bond, base: bond.base || rules.bond_base, advanced: bond.advanced || rules.bond_advanced };
+    const stars = spec.members.map(member => SAVE.girls[member]?.star || 0);
+    const owned = stars.filter(star => star > 0).length;
+    const percent = owned !== stars.length ? 0 : Math.min(...stars) >= rules.bond_star ? spec.advanced : spec.base;
+    return { spec, owned, percent };
+  });
+}
+
+function collectionBond(id) { return collectionBonds(id)[0] || null; }
+
+function boundGearBonuses(id, own) {
+  const rules = Store.profile?.equipment, stats = { hp: 0, atk: 0, def: 0, spd: 0, cr: 0, cd: 0 };
+  if (!rules || !own?.star) return stats;
+  for (const slot of rules.slots) {
+    const piece = own.equipment?.[slot.id], level = slot.id === "weapon" ? own.weapon_level : piece?.level;
+    const stat = slot.stat === "signature" ? cultivationRules()?.weapons[id]?.stat : slot.stat;
+    if (Object.hasOwn(stats, stat)) stats[stat] += (level || 0) * slot.per_level + (piece?.star || 0) * slot.per_star;
+  }
+  for (const tier of rules.set_tiers) {
+    if (rules.slots.filter(slot => (own.equipment?.[slot.id]?.star || 0) >= tier.star).length >= tier.pieces) {
+      for (const [stat, value] of Object.entries(tier.stats)) stats[stat] += value;
+    }
+  }
+  return stats;
+}
+
+function starMilestones(id) {
+  const girl = GIRLS.find(entry => entry.id === id), star = SAVE?.girls[id]?.star || 0;
+  const describe = {
+    rage: value => `开战时初始怒气 +${value}`,
+    rage_gain: value => `每次普攻额外回复 ${value} 怒气`,
+    shield: value => `开战时获得自身最大生命 ${value}% 的护盾`,
+    skill: value => `怒气技的伤害倍率 +${value}%`,
+    heal: value => `主动治疗与技能护盾效果 +${value}%`,
+    counter: value => `自身受到生命伤害且存活时，反震自身防御 ${value}% 的伤害`,
+    leech: value => `命中造成生命伤害时，回复实际伤害 ${value}% 的生命`,
+  };
+  return (cultivationRules()?.milestones?.[girl?.role] || []).map(step => ({ ...step, description: describe[step.effect](step.value), active: star >= step.star }));
+}
+
+function codexBonuses() {
+  const rules = cultivationRules(), flat = { hp: 0, atk: 0, def: 0 };
+  if (rules) for (const [id, own] of Object.entries(SAVE.girls)) {
+    const stat = rules.weapons[id]?.stat;
+    if (own.star > 0 && Object.hasOwn(flat, stat)) flat[stat] += rules.codex_flat[stat];
+  }
+  return flat;
+}
+
 /* ---------- 角色最终属性计算 ----------
  * finalStats(girlId) -> 含等级/星级成长
  */
+function cardLevelCost(level) {
+  if (level >= GROWTH.maxLevel) return 0;
+  const rules = Store.profile?.training?.experience;
+  const veteran = Math.max(0,level-(rules?.veteran_level ?? 60)+1), master = Math.max(0,level-(rules?.master_level ?? 120)+1);
+  return Math.max(1,level)*GROWTH.expPerLevel + veteran*veteran*(rules?.veteran_growth ?? 10) + master*master*(rules?.master_growth ?? 25);
+}
+
+function cardLevelLimit() {
+  const level = SAVE?.captain?.level;
+  return Number.isSafeInteger(level) && level > 0 ? Math.min(GROWTH.maxLevel, level) : GROWTH.maxLevel;
+}
+
 function finalStats(girlId, includeBonds = false) {
   const g = GIRLS.find(x => x.id === girlId);
   const own = SAVE.girls[girlId];
-  const lv = own && own.star > 0 ? own.level : 1;
+  const lv = own && own.star > 0 ? Math.max(1,own.level) : 1;
   const st = own && own.star > 0 ? own.star : RARITY[g.rarity].baseStar;
   const b = g.base, gr = GROWTH.levelStatGrow, sr = GROWTH.starStatGrow;
   const gemCounts = {};
-  for (const gem of own?.gems || []) if (gem) gemCounts[gem] = (gemCounts[gem] || 0) + 1;
+  for (const key of own?.gems || []) {
+    const gem = artifactIdentity(key)?.base;
+    if (gem) gemCounts[gem] = (gemCounts[gem] || 0) + 1;
+  }
   let hp = b.hp * (1 + gr.hp * (lv-1)) * (1 + sr.hp * (st-1)) * (1 + 0.05 * (gemCounts.jade || 0));
   let atk = b.atk * (1 + gr.atk * (lv-1)) * (1 + sr.atk * (st-1)) * (1 + 0.05 * (gemCounts.ruby || 0));
   let def = b.def * (1 + gr.def * (lv-1)) * (1 + sr.def * (st-1)) * (1 + 0.05 * (gemCounts.sapphire || 0));
   let spd = b.spd * (1 + gr.spd * (lv-1)) * (1 + sr.spd * (st-1)) + 3 * (gemCounts.wind || 0);
   let cr = b.cr + 3 * (gemCounts.amethyst || 0);
   let cd = b.cd, ehr = b.ehr, res = b.res;
+  const artifacts = artifactBonuses(own), individual = individualBonuses(own), gear = boundGearBonuses(girlId, own);
+  const carried = own?.star > 0 && Store.profile?.carry?.items?.[own.carry];
+  const combined = stat => artifacts[stat] + individual[stat] + gear[stat] + (carried?.stat === stat ? carried.value : 0);
+  hp *= 1 + combined("hp") / 100; atk *= 1 + combined("atk") / 100; def *= 1 + combined("def") / 100;
+  spd += combined("spd"); cr += combined("cr"); cd += combined("cd");
+  if (own?.training && typeof trainingBonuses === "function" && Store.profile?.training) {
+    const {percent,flat} = trainingBonuses(own), factor = 1 + percent/100;
+    hp = hp*factor + flat.hp; atk = atk*factor + flat.atk; def = def*factor + flat.def; spd += flat.spd; res += flat.res;
+  }
   const sigil = own?.sigil && SAVE.sigils?.[own.sigil];
   if (sigil && SIGIL_FAMILIES[sigil.family]) {
     const a = sigil.affixes || {};
@@ -1212,8 +2275,27 @@ function finalStats(girlId, includeBonds = false) {
     const team = SAVE.squad.map(id => GIRLS.find(girl => girl.id === id)).filter(Boolean);
     if (team.filter(girl => girl.elem === g.elem).length >= 2) atk *= 1.06;
     if (team.filter(girl => girl.role === g.role).length >= 3) hp *= 1.07;
-    if (team.length === 4 && new Set(team.map(girl => girl.elem)).size === 4) def *= 1.05;
+    if (team.length === 4 && new Set(team.map(girl => girl.elem)).size >= 4) def *= 1.05;
   }
+  const rules = cultivationRules();
+  if (rules && own?.star > 0) {
+    const stats = { hp, atk, def, spd }, weapon = rules.weapons[girlId];
+    if (weapon) stats[weapon.stat] *= 1 + (own.weapon_level || 0) * rules.weapon_per_level / 100;
+    stats.hp *= 1 + (own.weapon_awake || 0) * rules.weapon_vitality_per_awake / 100;
+    const bondTotals = { hp: 0, atk: 0, def: 0 };
+    for (const { spec, percent } of collectionBonds(girlId)) bondTotals[spec.stat] += percent;
+    for (const [stat, percent] of Object.entries(bondTotals)) stats[stat] *= 1 + Math.min(rules.bond_cap || 30, percent) / 100;
+    const potential = 1 + (own.potential || 0) * rules.potential_per_node / 100;
+    for (const stat of ["hp", "atk", "def"]) stats[stat] *= potential;
+    const engraving = rules.engravings[own.weapon_rune];
+    if (engraving?.stat === "spd") stats.spd += engraving.value;
+    else if (engraving) stats[engraving.stat] *= 1 + engraving.value / 100;
+    const flat = codexBonuses();
+    hp = stats.hp + flat.hp; atk = stats.atk + flat.atk; def = stats.def + flat.def; spd = stats.spd;
+  }
+  const flatRefinement = equippedRefinement(own);
+  hp += flatRefinement.hp; atk += flatRefinement.atk; def += flatRefinement.def; spd += flatRefinement.spd;
+  cr += flatRefinement.cr; cd += flatRefinement.cd;
   return {
     hp: Math.round(hp), atk: Math.round(atk), def: Math.round(def), spd: Math.round(spd),
     cr: Math.min(cr, 100), cd, ehr: Math.min(100, ehr), res: Math.min(100, Math.max(0, res)),

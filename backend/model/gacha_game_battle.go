@@ -10,6 +10,11 @@ import (
 	"strconv"
 )
 
+// Squad order is authoritative: slots 0..2 are the front row and 3..5 the back row.
+const GachaSquadLimit = 6
+const gachaFormationColumns = 3
+const gachaBattleReportVersion = 2
+
 type GachaBattleSnapshot struct {
 	UID        string `json:"uid"`
 	HP         int    `json:"hp"`
@@ -35,6 +40,7 @@ type GachaBattleSnapshot struct {
 
 type GachaBattleUnit struct {
 	GachaBattleSnapshot
+	Slot      int    `json:"slot"`
 	Side      string `json:"side"`
 	GirlID    string `json:"girlId"`
 	Elem      string `json:"elem,omitempty"`
@@ -69,6 +75,8 @@ type GachaBattleTarget struct {
 }
 
 type GachaBattleEvent struct {
+	Seq        int                   `json:"seq"`
+	Order      []string              `json:"order,omitempty"`
 	Kind       string                `json:"kind"`
 	Wave       int                   `json:"wave"`
 	Round      int                   `json:"round"`
@@ -82,6 +90,7 @@ type GachaBattleEvent struct {
 }
 
 type GachaBattleReport struct {
+	Version       int                 `json:"version"`
 	Allies        []GachaBattleUnit   `json:"allies"`
 	Waves         [][]GachaBattleUnit `json:"waves"`
 	Events        []GachaBattleEvent  `json:"events"`
@@ -97,6 +106,8 @@ type GachaBattleReport struct {
 }
 
 type gachaCombatUnit struct {
+	vigilAspect string
+	vigilValue  int
 	GachaBattleUnit
 	girl        *GachaGirl
 	skillBoost  float64
@@ -107,19 +118,21 @@ type gachaCombatUnit struct {
 	dotPct      float64
 	dotCap      float64
 	rageBonus   int
+	castRefund  int
 	activeSkill *GachaSkill
 }
 
 type gachaCombat struct {
-	allies   []*gachaCombatUnit
-	waves    [][]*gachaCombatUnit
-	wave     int
-	rounds   int
-	rng      *rand.Rand
-	formula  GachaFormula
-	report   *GachaBattleReport
-	pvp      bool
-	mechanic string
+	allies     []*gachaCombatUnit
+	waves      [][]*gachaCombatUnit
+	wave       int
+	rounds     int
+	roundLimit int
+	rng        *rand.Rand
+	formula    GachaFormula
+	report     *GachaBattleReport
+	pvp        bool
+	mechanic   string
 }
 
 // The production entry point never accepts a client seed or combat result.
@@ -136,10 +149,10 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 	if gachaCatalog == nil || state == nil || rng == nil {
 		return nil, errors.New("gacha combat is not initialized")
 	}
-	if len(state.Squad) == 0 || len(state.Squad) > 4 {
+	if len(state.Squad) == 0 || len(state.Squad) > GachaSquadLimit {
 		return nil, errors.New("invalid gacha squad")
 	}
-	if stage.Waves < 1 || stage.Waves > 8 || stage.EnemyCount < 1 || stage.EnemyCount > 8 || stage.EnemyLv < 1 || stage.EnemyLv > 200 || len(gachaCatalog.Enemies) < 4 {
+	if stage.Waves < 1 || stage.Waves > 8 || stage.EnemyCount < 1 || stage.EnemyCount > GachaSquadLimit || stage.EnemyLv < 1 || stage.EnemyLv > 200 || len(gachaCatalog.Enemies) < 4 {
 		return nil, errors.New("invalid gacha stage")
 	}
 	formula := gachaCatalog.Formula
@@ -173,6 +186,7 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 			level := float64(stage.EnemyLv)
 			u := &gachaCombatUnit{GachaBattleUnit: GachaBattleUnit{
 				GachaBattleSnapshot: GachaBattleSnapshot{UID: "e" + strconv.Itoa(i), Alive: true},
+				Slot:                i,
 				Side:                "enemy", Name: template.Name, Img: template.Img, AtkType: template.AtkType,
 				Elem: template.Elem,
 				Boss: bossWave, Level: stage.EnemyLv,
@@ -206,11 +220,15 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 }
 
 func gachaSquadUnits(state *GachaGameState, side, prefix string) ([]*gachaCombatUnit, error) {
-	if state == nil || len(state.Squad) == 0 || len(state.Squad) > 4 {
+	if state == nil || len(state.Squad) == 0 || len(state.Squad) > GachaSquadLimit {
 		return nil, ErrGachaTeam
 	}
 	units := make([]*gachaCombatUnit, 0, len(state.Squad))
 	growth := gachaCatalog.Growth
+	var collection gachaCollection
+	if !state.legacyArenaStats {
+		collection = state.collection()
+	}
 	elemCounts, roleCounts := map[string]int{}, map[string]int{}
 	for _, id := range state.Squad {
 		if girl := gachaGirl(id); girl != nil {
@@ -221,8 +239,11 @@ func gachaSquadUnits(state *GachaGameState, side, prefix string) ([]*gachaCombat
 	seen := make(map[string]bool, len(state.Squad))
 	for i, id := range state.Squad {
 		own := state.Girls[id]
-		if seen[id] || own == nil || own.Level < 1 || own.Level > growth.MaxLevel || own.Star < 1 || own.Star > growth.StarMax {
+		if seen[id] || !gachaCardOwned(own) || own.Star > growth.StarMax {
 			return nil, errors.New("invalid gacha squad ownership")
+		}
+		if !validGachaCultivationStateFor(own, state.advancedMasteryEnabled()) {
+			return nil, ErrGachaRunState
 		}
 		seen[id] = true
 		var girl *GachaGirl
@@ -235,8 +256,8 @@ func gachaSquadUnits(state *GachaGameState, side, prefix string) ([]*gachaCombat
 		if girl == nil {
 			return nil, errors.New("unknown gacha girl")
 		}
-		if len(own.Gems) != 0 && len(own.Gems) != 3 {
-			return nil, errors.New("invalid gacha gem slots")
+		if !validGachaArtifactCard(own) {
+			return nil, ErrGachaRunState
 		}
 		gemCounts := make(map[string]int, 3)
 		for _, gemID := range own.Gems {
@@ -246,17 +267,44 @@ func gachaSquadUnits(state *GachaGameState, side, prefix string) ([]*gachaCombat
 			if _, ok := gachaGem(gemID); !ok {
 				return nil, errors.New("unknown gacha gem")
 			}
-			gemCounts[gemID]++
+			baseID, _, _ := splitGachaRefinement(gemID)
+			gemCounts[baseID]++
 		}
 		base := girl.Base
 		levelGrowth, starGrowth := growth.LevelStatGrow, growth.StarStatGrow
-		level, star := float64(own.Level-1), float64(own.Star-1)
+		level, star := float64(max(0, own.Level-1)), float64(own.Star-1)
 		hp := float64(base.HP) * (1 + levelGrowth.HP*level) * (1 + starGrowth.HP*star) * (1 + 0.05*float64(gemCounts["jade"]))
 		atk := float64(base.Atk) * (1 + levelGrowth.Atk*level) * (1 + starGrowth.Atk*star) * (1 + 0.05*float64(gemCounts["ruby"]))
 		def := float64(base.Def) * (1 + levelGrowth.Def*level) * (1 + starGrowth.Def*star) * (1 + 0.05*float64(gemCounts["sapphire"]))
 		spd := float64(base.Spd)*(1+levelGrowth.Spd*level)*(1+starGrowth.Spd*star) + float64(3*gemCounts["wind"])
 		cr := base.CR + 3*gemCounts["amethyst"]
 		cd, ehr, res := base.CD, base.EHR, base.Res
+		if !state.legacyArenaStats {
+			bonus := gachaArtifactBonuses(own, gemCounts)
+			if state.currentAtelierRules() {
+				addGachaEquipmentBonuses(&bonus, id, own, state.masteryEnabled())
+			}
+			if state.masteryEnabled() && own.Carry != "" {
+				item, ok := gachaCarry.Items[own.Carry]
+				if !ok {
+					return nil, ErrGachaRunState
+				}
+				bonus.addCultivationStat(item.Stat, item.Value)
+			}
+			hp *= 1 + float64(bonus.HP)/100
+			atk *= 1 + float64(bonus.Atk)/100
+			def *= 1 + float64(bonus.Def)/100
+			spd += float64(bonus.Spd)
+			cr += bonus.CR
+			cd += bonus.CD
+		}
+		if state.masteryEnabled() && own.Training != nil {
+			percent, flat := gachaTrainingBonuses(own.Training, state.advancedMasteryEnabled())
+			factor := 1 + float64(percent)/100
+			hp, atk, def = hp*factor+float64(flat.HP), atk*factor+float64(flat.Atk), def*factor+float64(flat.Def)
+			spd += float64(flat.Spd)
+			res += flat.Res
+		}
 		var sigil *GachaSigil
 		if own.Sigil != "" {
 			sigil = state.Sigils[own.Sigil]
@@ -310,13 +358,28 @@ func gachaSquadUnits(state *GachaGameState, side, prefix string) ([]*gachaCombat
 		if roleCounts[girl.Role] >= 3 {
 			hp *= 1.07
 		}
-		if len(state.Squad) == 4 && len(elemCounts) == 4 {
+		if len(elemCounts) >= 4 {
 			def *= 1.05
+		}
+		if !state.legacyArenaStats {
+			hp, atk, def, spd = collection.stats(id, own, hp, atk, def, spd)
+		}
+		var refinementEffects []GachaRefinementEffect
+		if state.masteryEnabled() {
+			var flat GachaStats
+			if state.advancedMasteryEnabled() {
+				flat, refinementEffects = gachaEquippedArtifactGrades(own)
+			} else {
+				flat, refinementEffects = gachaEquippedRefinement(own)
+			}
+			hp, atk, def, spd = hp+float64(flat.HP), atk+float64(flat.Atk), def+float64(flat.Def), spd+float64(flat.Spd)
+			cr, cd = cr+flat.CR, cd+flat.CD
 		}
 		combatGirl := *girl
 		combatGirl.Skills.Skill = gachaAwakeningSkill(girl, own)
 		u := &gachaCombatUnit{girl: &combatGirl, GachaBattleUnit: GachaBattleUnit{
 			GachaBattleSnapshot: GachaBattleSnapshot{UID: prefix + strconv.Itoa(i), Alive: true},
+			Slot:                i,
 			Side:                side, GirlID: id, Elem: girl.Elem, Name: girl.Name, Img: girl.Img, AtkType: girl.AtkType, Level: own.Level,
 			MaxHP: int(math.Round(hp)), Atk: int(math.Round(atk)), Def: int(math.Round(def)), Spd: int(math.Round(spd)),
 			CR: min(cr, 100), CD: cd, EHR: min(100, ehr), Res: min(100, max(0, res)),
@@ -353,21 +416,45 @@ func gachaSquadUnits(state *GachaGameState, side, prefix string) ([]*gachaCombat
 				u.Rage += 45
 			}
 		}
-		u.Rage = min(gachaCatalog.Formula.RageMax, u.Rage)
+		if state.currentAtelierRules() {
+			applyGachaMilestones(u, girl.Role, own.Star)
+		}
+		for _, effect := range refinementEffects {
+			applyGachaCultivationEffect(u, effect.Effect, effect.Value)
+		}
+		if state.masteryEnabled() && own.Carry != "" {
+			applyGachaCarryEffects(u, state, gachaCarry.Items[own.Carry])
+		}
+		if state.masteryEnabled() {
+			applyGachaSkillTraining(u, own.Training, state.advancedMasteryEnabled())
+		}
+		u.Rage = min(gachaCatalog.Formula.RageMax, u.Rage+own.WeaponAwake*gachaCultivation.WeaponRagePerAwake)
 		u.HP = u.MaxHP
 		units = append(units, u)
+	}
+	if state.advancedMasteryEnabled() {
+		applyGachaVigilTeam(state, units)
+		applyGachaSealedRelic(state, units)
+	}
+	if state.mirrorTactic != "" {
+		applyMirrorTactic(units, state.mirrorTactic)
 	}
 	return units, nil
 }
 
 func (b *gachaCombat) fight(starRound int) *GachaBattleReport {
 	report := b.report
+	report.Version = gachaBattleReportVersion
+	roundLimit := b.roundLimit
+	if roundLimit <= 0 || roundLimit > 60 {
+		roundLimit = 60
+	}
 battle:
 	for b.wave = 0; b.wave < len(b.waves); b.wave++ {
 		b.record(GachaBattleEvent{Kind: "wave", Wave: b.wave, Round: b.rounds, DurationMS: 600, Targets: []GachaBattleTarget{}})
 		for len(gachaLivingUnits(b.waves[b.wave])) > 0 && len(gachaLivingUnits(b.allies)) > 0 {
 			// A healing/shield stalemate cannot generate an unbounded saved report.
-			if b.rounds >= 60 {
+			if b.rounds >= roundLimit {
 				report.TimedOut = true
 				break battle
 			}
@@ -387,6 +474,12 @@ battle:
 				}
 				return 0
 			})
+			turnOrder := make([]string, 0, len(order))
+			for _, u := range order {
+				turnOrder = append(turnOrder, u.UID)
+			}
+			// The browser replays this order; speed controls never recalculate it.
+			b.record(GachaBattleEvent{Kind: "round", Wave: b.wave, Round: b.rounds, Order: turnOrder, Targets: []GachaBattleTarget{}})
 			for _, u := range order {
 				if !u.Alive {
 					continue
@@ -432,7 +525,31 @@ func gachaLivingUnits(units []*gachaCombatUnit) []*gachaCombatUnit {
 	return living
 }
 
+// Normal attacks meet the opposing front row first. A matching column wins
+// ties; a defeated front row exposes its rear row without moving any slots.
+// Taunt is selected by act before this fallback. Skills retain their own targets.
+func gachaFormationTarget(actor *gachaCombatUnit, foes []*gachaCombatUnit) *gachaCombatUnit {
+	var target *gachaCombatUnit
+	priority := func(unit *gachaCombatUnit) int {
+		rank := unit.Slot
+		if unit.Slot%gachaFormationColumns == actor.Slot%gachaFormationColumns {
+			rank -= gachaFormationColumns
+		}
+		if unit.Slot >= gachaFormationColumns {
+			rank += GachaSquadLimit
+		}
+		return rank
+	}
+	for _, unit := range foes {
+		if unit.Alive && (target == nil || priority(unit) < priority(target)) {
+			target = unit
+		}
+	}
+	return target
+}
+
 func (b *gachaCombat) record(event GachaBattleEvent) {
+	event.Seq = len(b.report.Events) + 1
 	event.Units = make([]GachaBattleSnapshot, 0, len(b.allies)+len(b.waves[b.wave]))
 	for _, u := range b.allies {
 		event.Units = append(event.Units, u.GachaBattleSnapshot)
@@ -676,6 +793,7 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 		return
 	}
 	var taunter *gachaCombatUnit
+	b.invokeVigil(u, team, foes, "ready")
 	for _, f := range foes {
 		if f.Taunt > 0 {
 			taunter = f
@@ -683,7 +801,7 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 		}
 	}
 	if u.girl != nil && u.Rage >= b.formula.RageMax {
-		u.Rage = 0
+		u.Rage = min(b.formula.RageMax, u.castRefund)
 		skill := u.girl.Skills.Skill
 		u.activeSkill = &skill
 		skill.Mult *= 1 + u.skillBoost
@@ -764,7 +882,7 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 		u.Rage = min(b.formula.RageMax, u.Rage+b.formula.RagePerNormal+u.rageBonus)
 		target := taunter
 		if target == nil {
-			target = foes[b.rng.IntN(len(foes))]
+			target = gachaFormationTarget(u, foes)
 		}
 		mult := 1.0
 		if u.girl != nil {
@@ -825,4 +943,9 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 		}
 	}
 	b.record(event)
+	if event.Skill {
+		b.invokeVigil(u, team, foes, "cast")
+	} else {
+		b.invokeVigil(u, team, foes, "strike")
+	}
 }
