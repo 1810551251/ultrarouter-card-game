@@ -66,12 +66,12 @@ for phase in baseline candidate; do
   if [ "$phase" = baseline ] && [ -n "${GACHA_REVIEW_BASELINE:-}" ] && [ "$baseline" = 34ee691c5a7dd25bfab07ae86447794fd457158c ]; then
     raw_status=0
     REVIEW_PHASE=baseline go test -mod=mod -p 1 -parallel 1 -count=1 -timeout=12m -json ./model ./controller -skip '^TestReview' > /out/baseline-raw-tests.jsonl 2> /out/baseline-raw-build.txt || raw_status=$?
-    # Do not hide the original failure. Only the two verified test type errors
+    # Do not hide the original failure. Only the three verified test compile errors
     # may be adapted, after recording the raw result and exact before/after hashes.
     python3 "$harness/baseline_compat.py" "$workspace" /out "$baseline" "$raw_status"
   fi
   # Only the fixed historical baseline has an exact known-failure allowance.
-  # A supplied source snapshot must pass every test; the one audited type-only
+  # A supplied source snapshot must pass every test; the audited test-only
   # fixture adapter above has a separately reported failing raw-baseline result.
   REVIEW_PHASE="$phase" go test -mod=mod -p 1 -parallel 1 -count=1 -timeout=12m -json ./model ./controller -skip '^TestReview' > "/out/$phase-tests.jsonl" 2> "/out/$phase-build.txt" || { if [ "$phase" = candidate ] || [ -n "${GACHA_REVIEW_BASELINE:-}" ]; then status=1; fi; }
   if [ "$phase" = baseline ]; then case_name=TestReviewProduceLegacy; else case_name=TestReviewUpgradeLegacy; fi
