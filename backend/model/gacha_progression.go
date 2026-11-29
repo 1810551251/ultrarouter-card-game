@@ -188,7 +188,7 @@ func validateGachaProgressionIntent(intent GachaActionIntent) error {
 			return ErrGachaIntent
 		}
 	case "starter_select":
-		if !slices.Contains([]string{"c04", "c07", "c28"}, *intent.GirlID) {
+		if !gachaCardHasSource(gachaGirl(*intent.GirlID), "starter") {
 			return ErrGachaIntent
 		}
 	case "awakening_branch":
@@ -586,20 +586,17 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 		return ErrGachaProgressionLimit
 	case "wish":
 		girl := gachaGirl(*intent.GirlID)
+		if !gachaCardHasSource(girl, "growth") {
+			return ErrGachaCardSource
+		}
 		for i := range p.Days {
 			d := &p.Days[i]
 			if len(d.WishTargets) >= d.Rules.WishesPerDay || slices.Contains(d.WishTargets, girl.ID) {
 				continue
 			}
-			own := state.Girls[girl.ID]
-			if own == nil {
-				own = &GachaOwnedGirl{Gems: newGachaGemSlots()}
-				state.Girls[girl.ID] = own
+			if err := grantGachaSourceShards(state, girl, "growth", d.Rules.ShardsPerWish); err != nil {
+				return err
 			}
-			if own.Shards > gachaMaxResource-d.Rules.ShardsPerWish {
-				return ErrGachaCapacity
-			}
-			own.Shards += d.Rules.ShardsPerWish
 			d.WishTargets = append(d.WishTargets, girl.ID)
 			recordGachaProgressionActivity(state, "wish", now)
 			result.Drops = append(result.Drops, fmt.Sprintf("%s\u4e13\u5c5e\u788e\u7247 +%d", girl.Name, d.Rules.ShardsPerWish))
@@ -619,17 +616,16 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 				return ErrGachaCapacity
 			}
 			girl := gachaGirl(*intent.GirlID)
-			own := state.Girls[girl.ID]
-			if own == nil {
-				own = &GachaOwnedGirl{Gems: newGachaGemSlots()}
-				state.Girls[girl.ID] = own
+			if !gachaCardHasSource(girl, "growth") {
+				return ErrGachaCardSource
 			}
-			if own.Shards > gachaMaxResource-w.Rules.ShardsPerWeek {
-				return ErrGachaCapacity
+			if w.Rules.ShardsPerWeek > 0 {
+				if err := grantGachaSourceShards(state, girl, "growth", w.Rules.ShardsPerWeek); err != nil {
+					return err
+				}
 			}
 			p.Marks += w.Rules.MarksPerWeek
 			p.Permits += w.Rules.PermitsPerWeek
-			own.Shards += w.Rules.ShardsPerWeek
 			w.Claimed = true
 			result.Drops = append(result.Drops, fmt.Sprintf("\u5468\u5e38\uff1a\u5951\u7ea6\u5370 +%d\u3001\u62db\u52df\u5238 +%d\u3001%s\u788e\u7247 +%d", w.Rules.MarksPerWeek, w.Rules.PermitsPerWeek, girl.Name, w.Rules.ShardsPerWeek))
 			return nil
@@ -640,18 +636,8 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 			return ErrGachaProgressionLimit
 		}
 		girl := gachaGirl(*intent.GirlID)
-		own := state.Girls[girl.ID]
-		if own == nil {
-			own = &GachaOwnedGirl{Gems: newGachaGemSlots()}
-			state.Girls[girl.ID] = own
-		}
-		if own.Star > 0 {
-			if own.Shards > gachaMaxResource-girl.DupGain {
-				return ErrGachaCapacity
-			}
-			own.Shards += girl.DupGain
-		} else {
-			own.Star, own.Level = 3, 1
+		if _, err := grantGachaWholeCard(state, girl, "starter"); err != nil {
+			return err
 		}
 		p.StarterClaimed = true
 		result.Drops = append(result.Drops, "\u9996\u6838\u5fc3\u81ea\u9009\uff1a"+girl.Name+"\uff08\u5df2\u62e5\u6709\u65f6\u8f6c\u4e3a\u4e13\u5c5e\u788e\u7247\uff09")
@@ -852,13 +838,7 @@ func specialGachaProgressionStage(stageID string, state *GachaGameState, now tim
 		if day == nil {
 			return nil, snapshot, ErrGachaProgressionLimit
 		}
-		tier := 0
-		if state.Cleared["s3"] {
-			tier = 1
-		}
-		if state.Cleared["s6"] {
-			tier = 2
-		}
+		tier := gachaTrainingTier(state.Cleared) - 1
 		stage.Name, stage.EnemyLv, stage.Exp = "\u7ecf\u9a8c\u8bad\u7ec3", 1, day.Rules.TrainingXP[tier]
 		snapshot.TrainingDay, snapshot.ProgressionVersion = day.Date, day.Rules.Version
 		snapshot.Squad = slices.Clone(state.Squad)

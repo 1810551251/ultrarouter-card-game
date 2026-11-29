@@ -1,0 +1,365 @@
+{
+  "layer": "Real mobile Edge UI. The loopback fixture, clock, standings, receipts and balances are synthetic; no Go database or live service.",
+  "runs": {
+    "demo": {
+      "browser": "Edg/156.0.4314.50",
+      "steps": [
+        {
+          "week": "2026-11-30",
+          "hero": "c27",
+          "open": true,
+          "points": 2,
+          "claimed_mask": 0,
+          "hero_star": 0,
+          "hero_shards": 79,
+          "tickets": 1,
+          "gold": 2400,
+          "token": 660,
+          "visible": "强者世界 · 2026-11-30 周\n雪翎 · 限定 SSR\n\n北京时间周一 00:00 至周五 24:00；周末休息。本期召唤开放。\n\n限定券 ×1",
+          "rank_rows": [
+            {
+              "rank": 1,
+              "name": "模拟 · 珊瑚舟",
+              "self": false
+            },
+            {
+              "rank": 2,
+              "name": "模拟 · 海风铃",
+              "self": false
+            },
+            {
+              "rank": 3,
+              "name": "模拟 · 青鸥",
+              "self": false
+            },
+            {
+              "rank": 4,
+              "name": "模拟 · 我的船长",
+              "self": true
+            }
+          ],
+          "viewport": 390,
+          "document_width": 390,
+          "file": "01-featured-pool.png",
+          "bytes": 303215,
+          "sha256": "2988383a3d54ebb02e0036045d436c2743addb4cc131269bef786acb2fb38ed5"
+        },
+        {
+          "week": "2026-11-30",
+          "hero": "c27",
+          "open": true,
+          "points": 3,
+          "claimed_mask": 0,
+          "hero_star": 0,
+          "hero_shards": 80,
+          "tickets": 0,
+          "gold": 2400,
+          "token": 660,
+          "visible": "每抽消耗 1 张限定券，积 1 分\n\n我的本期积分：3\n\n单抽 · 1 限定券\n十连 · 10 限定券\n\n限定券来自每日任务积分箱、竞技场排名和本活动积分箱。\n\n雪翎碎片 ×1",
+          "rank_rows": [
+            {
+              "rank": 1,
+              "name": "模拟 · 珊瑚舟",
+              "self": false
+            },
+            {
+              "rank": 2,
+              "name": "模拟 · 海风铃",
+              "self": false
+            },
+            {
+              "rank": 3,
+              "name": "模拟 · 我的船长",
+              "self": true
+            },
+            {
+              "rank": 4,
+              "name": "模拟 · 青鸥",
+              "self": false
+            }
+          ],
+          "viewport": 390,
+          "document_width": 390,
+          "file": "02-single-fragment.png",
+          "bytes": 297079,
+          "sha256": "2d96918e24885a7ee2e41df7e495993101d4afd49727694e8303cfa60b3de680"
+        },
+        {
+          "week": "2026-11-30",
+          "hero": "c27",
+          "open": true,
+          "points": 3,
+          "claimed_mask": 0,
+          "hero_star": 0,
+          "hero_shards": 80,
+          "tickets": 0,
+          "gold": 2400,
+          "token": 660,
+          "visible": "合成召唤 · 80 枚同卡碎片",
+          "rank_rows": [
+            {
+              "rank": 1,
+              "name": "模拟 · 珊瑚舟",
+              "self": false
+            },
+            {
+              "rank": 2,
+              "name": "模拟 · 海风铃",
+              "self": false
+            },
+            {
+              "rank": 3,
+              "name": "模拟 · 我的船长",
+              "self": true
+            },
+            {
+              "rank": 4,
+              "name": "模拟 · 青鸥",
+              "self": false
+            }
+          ],
+          "viewport": 390,
+          "document_width": 390,
+          "file": "03-manual-synthesis.png",
+          "bytes": 181663,
+          "sha256": "a47d8c964bbdca4414b3fcc27b598a6ce9b594cefc22e101ffedbe3d4f8c8845"
+        },
+        {
+          "week": "2026-11-30",
+          "hero": "c27",
+          "open": true,
+          "points": 3,
+          "claimed_mask": 0,
+          "hero_star": 3,
+          "hero_shards": 0,
+          "tickets": 0,
+          "gold": 2400,
+          "token": 660,
+          "visible": "切换角色\n灯里 · R · Lv36\n铃羽 · R · Lv36\n霜音 · SR · Lv36\n龙音 · SSR · Lv36\n雪翎 · SSR · Lv1",
+          "rank_rows": [
+            {
+              "rank": 1,
+              "name": "模拟 · 珊瑚舟",
+              "self": false
+            },
+            {
+              "rank": 2,
+              "name": "模拟 · 海风铃",
+              "self": false
+            },
+            {
+              "rank": 3,
+              "name": "模拟 · 我的船长",
+              "self": true
+            },
+            {
+              "rank": 4,
+              "name": "模拟 · 青鸥",
+              "self": false
+            }
+          ],
+          "viewport": 390,
+          "document_width": 390,
+          "file": "04-summoned-hero.png",
+          "bytes": 137245,
+          "sha256": "201bab7717bae3af1592eeff721b2d87feb46c1516c47755ceda38094bfcd10e"
+        },
+        {
+          "week": "2026-11-30",
+          "hero": "c27",
+          "open": true,
+          "points": 3,
+          "claimed_mask": 1,
+          "hero_star": 3,
+          "hero_shards": 2,
+          "tickets": 0,
+          "gold": 2400,
+          "token": 660,
+          "visible": "第 1 名 · 模拟 · 珊瑚舟\n21 分 · 40 碎片\n第 2 名 · 模拟 · 海风铃\n5 分 · 24 碎片\n第 3 名 · 模拟 · 我的船长（我）\n3 分 · 15 碎片\n第 4 名 · 模拟 · 青鸥\n2 分 · 8 碎片",
+          "rank_rows": [
+            {
+              "rank": 1,
+              "name": "模拟 · 珊瑚舟",
+              "self": false
+            },
+            {
+              "rank": 2,
+              "name": "模拟 · 海风铃",
+              "self": false
+            },
+            {
+              "rank": 3,
+              "name": "模拟 · 我的船长",
+              "self": true
+            },
+            {
+              "rank": 4,
+              "name": "模拟 · 青鸥",
+              "self": false
+            }
+          ],
+          "viewport": 390,
+          "document_width": 390,
+          "file": "05-chest-and-ranking.png",
+          "bytes": 254923,
+          "sha256": "889ef59742ed2403852f0637ec09cde643c73004bfe22d8c6454d9e9a8e0b315"
+        },
+        {
+          "week": "2026-11-30",
+          "hero": "c27",
+          "open": true,
+          "points": 3,
+          "claimed_mask": 1,
+          "hero_star": 3,
+          "hero_shards": 2,
+          "tickets": 0,
+          "gold": 2400,
+          "token": 660,
+          "visible": "第 2 名 · 月璃碎片 24 · 已领",
+          "rank_rows": [
+            {
+              "rank": 1,
+              "name": "模拟 · 珊瑚舟",
+              "self": false
+            },
+            {
+              "rank": 2,
+              "name": "模拟 · 海风铃",
+              "self": false
+            },
+            {
+              "rank": 3,
+              "name": "模拟 · 我的船长",
+              "self": true
+            },
+            {
+              "rank": 4,
+              "name": "模拟 · 青鸥",
+              "self": false
+            }
+          ],
+          "viewport": 390,
+          "document_width": 390,
+          "file": "06-previous-rank.png",
+          "bytes": 254967,
+          "sha256": "1db0e9d33fb897793366ee295a478b61f7b6722125672346d0ffc8b4a2e6da85"
+        }
+      ],
+      "posts": [
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "world_pull",
+            "count": 1,
+            "item_id": "2026-11-30"
+          },
+          "complete": true,
+          "receipt": {
+            "revision": 4,
+            "tickets": 0,
+            "star": 0,
+            "shards": 80,
+            "drops": [
+              "雪翎碎片 ×1"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "shard_unlock",
+            "girl_id": "c27"
+          },
+          "complete": true,
+          "receipt": {
+            "revision": 5,
+            "tickets": 0,
+            "star": 3,
+            "shards": 0,
+            "drops": [
+              "本地手动合成：雪翎"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "world_chest",
+            "count": 3,
+            "item_id": "2026-11-30"
+          },
+          "complete": true,
+          "receipt": {
+            "revision": 6,
+            "tickets": 0,
+            "star": 3,
+            "shards": 2,
+            "drops": [
+              "雪翎碎片 +2"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "world_rank",
+            "item_id": "2026-11-23"
+          },
+          "complete": true,
+          "receipt": {
+            "revision": 7,
+            "tickets": 0,
+            "star": 3,
+            "shards": 2,
+            "drops": [
+              "月璃碎片 +24"
+            ]
+          }
+        }
+      ],
+      "errors": []
+    },
+    "calendar": {
+      "browser": "Edg/156.0.4314.50",
+      "steps": [
+        {
+          "week": "2026-11-23",
+          "hero": "c15",
+          "open": false,
+          "points": 0,
+          "claimed_mask": 0,
+          "hero_star": 0,
+          "hero_shards": 0,
+          "tickets": 3,
+          "gold": 2400,
+          "token": 660,
+          "visible": "强者世界 · 2026-11-23 周\n月璃 · 限定 SSR\n\n北京时间周一 00:00 至周五 24:00；周末休息。本期召唤已结束，下期 11/30 周一 00:00 开放。\n\n限定券 ×3",
+          "rank_rows": [
+            {
+              "rank": 1,
+              "name": "模拟 · 珊瑚舟",
+              "self": false
+            },
+            {
+              "rank": 2,
+              "name": "模拟 · 海风铃",
+              "self": false
+            },
+            {
+              "rank": 3,
+              "name": "模拟 · 青鸥",
+              "self": false
+            }
+          ],
+          "viewport": 390,
+          "document_width": 390,
+          "file": "07-weekend-rest.png",
+          "bytes": 297337,
+          "sha256": "3986a99bdcc9462bfc673fc830d347f6310f3f333b7dd04cd86780c157282f93"
+        }
+      ],
+      "posts": [],
+      "errors": []
+    }
+  }
+}

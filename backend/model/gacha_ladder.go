@@ -51,22 +51,21 @@ type GachaLadderMaterials struct {
 type GachaLadderRewardTier struct {
 	MaxRank   int                  `json:"max_rank"`
 	Materials GachaLadderMaterials `json:"materials"`
+	Token     int                  `json:"token"`
+	ArenaCoin int                  `json:"arena_coin"`
+	Tickets   int                  `json:"limited_ticket"`
 }
 
-var gachaLadderRewards = []GachaLadderRewardTier{
-	{1, GachaLadderMaterials{120, 60, 20}},
-	{3, GachaLadderMaterials{100, 50, 15}},
-	{10, GachaLadderMaterials{80, 40, 12}},
-	{50, GachaLadderMaterials{60, 30, 8}},
-	{100, GachaLadderMaterials{40, 20, 5}},
-	{0, GachaLadderMaterials{30, 15, 3}},
-}
+var gachaLadderRewards = gachaMarket.LadderRewards
 
 type GachaLadderMail struct {
 	UserID    int                  `gorm:"primaryKey;autoIncrement:false" json:"-"`
 	Day       string               `gorm:"type:varchar(10);primaryKey" json:"day"`
 	Rank      int                  `json:"rank"`
 	Materials GachaLadderMaterials `gorm:"embedded;embeddedPrefix:reward_" json:"materials"`
+	Token     int                  `gorm:"not null;default:0" json:"token"`
+	ArenaCoin int                  `gorm:"not null;default:0" json:"arena_coin"`
+	Tickets   int                  `gorm:"not null;default:0" json:"limited_ticket"`
 	SettledAt int64                `json:"settled_at"`
 	Claimed   bool                 `gorm:"not null;default:false" json:"claimed"`
 }
@@ -88,6 +87,7 @@ type GachaLadderBattle struct {
 
 type GachaLadderResult struct {
 	GachaLadderBattle
+	ArenaCoin int                `json:"arena_coin,omitempty"`
 	Ladder    bool               `json:"ladder"`
 	Name      string             `json:"name"`
 	Win       bool               `json:"win"`
@@ -120,12 +120,15 @@ func gachaLadderBoundary(now time.Time, hour int) time.Time {
 	return boundary
 }
 func GachaLadderReward(rank int) GachaLadderMaterials {
+	return gachaLadderTier(rank).Materials
+}
+func gachaLadderTier(rank int) GachaLadderRewardTier {
 	for _, tier := range gachaLadderRewards {
 		if rank > 0 && (tier.MaxRank == 0 || rank <= tier.MaxRank) {
-			return tier.Materials
+			return tier
 		}
 	}
-	return GachaLadderMaterials{}
+	return GachaLadderRewardTier{}
 }
 
 // Safe to call again after fresh or upgrade migrations. It never resets ranks.
@@ -200,8 +203,9 @@ func settleGachaLadder(tx *gorm.DB, now time.Time) error {
 			if player.JoinedAt > at.UnixMilli() {
 				continue
 			}
+			tier := gachaLadderTier(player.Rank)
 			mail := GachaLadderMail{UserID: player.ID, Day: at.Format("2006-01-02"), Rank: player.Rank,
-				Materials: GachaLadderReward(player.Rank), SettledAt: at.UnixMilli()}
+				Materials: tier.Materials, Token: tier.Token, ArenaCoin: tier.ArenaCoin, Tickets: tier.Tickets, SettledAt: at.UnixMilli()}
 			if err := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&mail).Error; err != nil {
 				return err
 			}
@@ -473,16 +477,29 @@ func applyGachaLadderAction(userID int, intent GachaActionIntent, now time.Time)
 			if err != nil {
 				return err
 			}
+			advanceGachaCaptainTask(state, "ladder")
+			coins := gachaMarket.ChallengeLoss
+			if result.Ladder.Win {
+				coins = gachaMarket.ChallengeWin
+			}
+			if state.Mats["arena_coin"] > gachaMaxResource-coins {
+				return ErrGachaCapacity
+			}
+			state.Mats["arena_coin"] += coins
+			result.Ladder.ArenaCoin = coins
 		case "ladder_claim":
 			var mail GachaLadderMail
 			if err := tx.First(&mail, "user_id = ? AND day = ?", userID, *intent.ItemID).Error; err != nil || mail.Claimed {
 				return ErrGachaLadder
 			}
-			for key, amount := range map[string]int{"mat_r": mail.Materials.R, "mat_sr": mail.Materials.SR, "mat_ssr": mail.Materials.SSR} {
-				if amount < 0 || state.Mats[key] < 0 || state.Mats[key] > gachaMaxResource-amount {
+			for key, amount := range map[string]int{"mat_r": mail.Materials.R, "mat_sr": mail.Materials.SR, "mat_ssr": mail.Materials.SSR, "token": mail.Token, "arena_coin": mail.ArenaCoin, "limited_ticket": mail.Tickets} {
+				balance, ok := gachaMailResource(state, key)
+				if !ok || amount < 0 || balance < 0 || balance > gachaMaxResource-amount {
 					return ErrGachaCapacity
 				}
-				state.Mats[key] += amount
+				if amount > 0 {
+					setGachaMailResource(state, key, balance+amount)
+				}
 			}
 			if err := tx.Model(&mail).Update("claimed", true).Error; err != nil {
 				return err

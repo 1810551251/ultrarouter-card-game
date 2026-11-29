@@ -127,6 +127,9 @@ type gachaCombat struct {
 
 // The production entry point never accepts a client seed or combat result.
 func SimulateGachaCombat(state *GachaGameState, stage GachaStage) (*GachaBattleReport, error) {
+	if stage.difficulty == nil && stage.ID != "" && gachaStage(stage.ID) != nil {
+		stage = gachaCombatStage(stage, gachaDifficulty.issue(stage.ID))
+	}
 	var seed [16]byte
 	if _, err := cryptorand.Read(seed[:]); err != nil {
 		return nil, err
@@ -148,6 +151,12 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 	formula := gachaCatalog.Formula
 	if formula.DefK <= 0 || formula.DefLv < 0 || formula.RageMax <= 0 || formula.RagePerNormal <= 0 {
 		return nil, errors.New("invalid gacha combat formula")
+	}
+	hpScale, atkScale, defScale := max(1, stage.HPScale), max(1, stage.AtkScale), max(1, stage.DefScale)
+	if rating := stage.difficulty; rating != nil {
+		hpScale *= float64(rating.HP) / 100
+		atkScale *= float64(rating.Atk) / 100
+		defScale *= float64(rating.Def) / 100
 	}
 	report := &GachaBattleReport{Allies: []GachaBattleUnit{}, Waves: [][]GachaBattleUnit{}, Events: []GachaBattleEvent{}}
 	b := &gachaCombat{rng: rng, formula: formula, report: report, mechanic: stage.Mechanic}
@@ -179,9 +188,9 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 				Side:                "enemy", Name: template.Name, Img: template.Img, AtkType: template.AtkType,
 				Elem: template.Elem,
 				Boss: bossWave, Level: stage.EnemyLv,
-				MaxHP: int(math.Round(260 * (1 + level*0.10) * template.HPM * max(1, stage.BossHPM) * max(1, stage.HPScale))),
-				Atk:   int(math.Round(55 * (1 + level*0.08) * template.AtkM * max(1, stage.BossAtkM) * max(1, stage.AtkScale))),
-				Def:   int(math.Round(15 * (1 + level*0.06) * template.DefM * max(1, stage.DefScale))),
+				MaxHP: int(math.Round(260 * (1 + level*0.10) * template.HPM * max(1, stage.BossHPM) * hpScale)),
+				Atk:   int(math.Round(55 * (1 + level*0.08) * template.AtkM * max(1, stage.BossAtkM) * atkScale)),
+				Def:   int(math.Round(15 * (1 + level*0.06) * template.DefM * defScale)),
 				Spd:   template.Spd, CR: 5, CD: 130,
 			}}
 			u.Res = stage.EnemyRes
@@ -278,7 +287,7 @@ func gachaSquadUnits(state *GachaGameState, side, prefix string) ([]*gachaCombat
 				if !ok {
 					return nil, ErrGachaRunState
 				}
-				bonus.addCultivationStat(item.Stat, item.Value)
+				bonus.addCultivationStat(item.Stat, item.Value+gachaCarryLevel(own.CarryXP)-1)
 			}
 			hp *= 1 + float64(bonus.HP)/100
 			atk *= 1 + float64(bonus.Atk)/100

@@ -170,7 +170,7 @@ func TestGachaCaptainBeijingMealBoundariesAndOverflow(t *testing.T) {
 		assert.Equal(t, 150, state.Stamina)
 		require.ErrorIs(t, applyGachaCaptainClaim(state, intent, &GachaActionResult{}, now), ErrGachaCaptainClaim)
 		state.Token = 100
-		require.ErrorIs(t, buyGachaShopItem(state, "stamina"), ErrGachaCapacity)
+		require.ErrorIs(t, buyGachaShopItem(state, "stamina_supply", now), ErrGachaCapacity)
 		assert.Equal(t, 100, state.Token)
 		regenGachaState(state, now.Add(8*time.Hour))
 		assert.Equal(t, 150, state.Stamina)

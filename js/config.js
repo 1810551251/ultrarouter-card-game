@@ -15,6 +15,7 @@ const SITE = {
     activate:  "/api/user/gacha/card/activate",// POST {card_id}
     social:    "/api/user/gacha/social",      // GET server shop, rankings, opponents
     fleet:     "/api/user/gacha/fleet",
+    world:     "/api/user/gacha/world",
     arenaQueue: "/api/user/gacha/arena/queue",
     arenaRooms: "/api/user/gacha/arena/rooms",
     arenaReplay: "/api/user/gacha/arena/replay",

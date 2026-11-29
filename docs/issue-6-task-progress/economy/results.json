@@ -1,0 +1,415 @@
+{
+  "seed": "0x9e3779b1",
+  "seedsPerRoute": 2048,
+  "daysPerSeed": 7,
+  "scenarioDays": 129024,
+  "stagesChecked": 70,
+  "packAmount": 30,
+  "packPrice": 36,
+  "slotLimit": 6,
+  "shopLimit": 18,
+  "refreshPrice": 180,
+  "battleTokenCap": null,
+  "capBonus": 0.3,
+  "previous": {
+    "skillEach": 430,
+    "effortEach": 0,
+    "weeklyBreaks": [
+      0,
+      0,
+      0
+    ],
+    "week": 24080,
+    "daily": 3440
+  },
+  "basket": {
+    "skillEach": 10430,
+    "effortEach": 650,
+    "weeklyBreaks": [
+      12080,
+      14480,
+      17100
+    ],
+    "week": 673240,
+    "daily": 96177.1
+  },
+  "routes": [
+    {
+      "id": "entry",
+      "name": "首关：三次上线，不买体力",
+      "win": 0.9,
+      "proc": 0,
+      "purchases": 0,
+      "tokenCost": 0,
+      "regen": 264,
+      "meals": 90,
+      "chest": 0,
+      "stored": 0,
+      "energy": 354,
+      "expected": 18319.5,
+      "mean": 18310.2,
+      "p05": 17412,
+      "median": 18321,
+      "p95": 19170,
+      "ceiling": 26550,
+      "runs": {
+        "s1": 177
+      },
+      "remainder": 0,
+      "capRuns": {
+        "s1": 177
+      },
+      "fundedWeeksPct": 0
+    },
+    {
+      "id": "noShop",
+      "name": "解锁全图，不买体力",
+      "win": 0.97,
+      "proc": 0.5,
+      "purchases": 0,
+      "tokenCost": 0,
+      "regen": 288,
+      "meals": 90,
+      "chest": 30,
+      "stored": 0,
+      "energy": 408,
+      "expected": 41081.3,
+      "mean": 41069.8,
+      "p05": 37356,
+      "median": 41154,
+      "p95": 44426,
+      "ceiling": 58630,
+      "runs": {
+        "res_caravan": 3,
+        "s12": 21
+      },
+      "remainder": 0,
+      "capRuns": {
+        "s12": 22,
+        "s7": 1,
+        "s1": 1
+      },
+      "fundedWeeksPct": 0
+    },
+    {
+      "id": "oneWindow",
+      "name": "只买一个时段的体力",
+      "win": 0.97,
+      "proc": 0.5,
+      "purchases": 6,
+      "tokenCost": 216,
+      "regen": 288,
+      "meals": 90,
+      "chest": 30,
+      "stored": 0,
+      "energy": 588,
+      "expected": 58929.6,
+      "mean": 58896.1,
+      "p05": 54492,
+      "median": 58984,
+      "p95": 63112,
+      "ceiling": 84630,
+      "runs": {
+        "res_caravan": 3,
+        "s12": 31
+      },
+      "remainder": 0,
+      "capRuns": {
+        "s12": 32,
+        "s7": 1,
+        "s1": 1
+      },
+      "fundedWeeksPct": 0
+    },
+    {
+      "id": "plain",
+      "name": "商店买满，无金币技能",
+      "win": 0.97,
+      "proc": 0,
+      "purchases": 18,
+      "tokenCost": 648,
+      "regen": 288,
+      "meals": 90,
+      "chest": 30,
+      "stored": 0,
+      "energy": 948,
+      "expected": 82752,
+      "mean": 82734.6,
+      "p05": 78341,
+      "median": 82886,
+      "p95": 86603,
+      "ceiling": 105600,
+      "runs": {
+        "res_caravan": 3,
+        "s12": 51
+      },
+      "remainder": 0,
+      "capRuns": {
+        "res_caravan": 3,
+        "s12": 51
+      },
+      "fundedWeeksPct": 0
+    },
+    {
+      "id": "regular",
+      "name": "商店买满，半数胜场触发金币技能",
+      "win": 0.97,
+      "proc": 0.5,
+      "purchases": 18,
+      "tokenCost": 648,
+      "regen": 288,
+      "meals": 90,
+      "chest": 30,
+      "stored": 0,
+      "energy": 948,
+      "expected": 94626,
+      "mean": 94606.4,
+      "p05": 88947,
+      "median": 94712,
+      "p95": 99994,
+      "ceiling": 136630,
+      "runs": {
+        "res_caravan": 3,
+        "s12": 51
+      },
+      "remainder": 0,
+      "capRuns": {
+        "s12": 52,
+        "s7": 1,
+        "s1": 1
+      },
+      "fundedWeeksPct": 10.6
+    },
+    {
+      "id": "treasure",
+      "name": "商店买满，每场胜利且触发加成",
+      "win": 1,
+      "proc": 1,
+      "purchases": 18,
+      "tokenCost": 648,
+      "regen": 288,
+      "meals": 90,
+      "chest": 30,
+      "stored": 0,
+      "energy": 948,
+      "expected": 109682.5,
+      "mean": 109687,
+      "p05": 106174,
+      "median": 109699,
+      "p95": 113205,
+      "ceiling": 136630,
+      "runs": {
+        "res_caravan": 3,
+        "s12": 51
+      },
+      "remainder": 0,
+      "capRuns": {
+        "s12": 52,
+        "s7": 1,
+        "s1": 1
+      },
+      "fundedWeeksPct": 100
+    },
+    {
+      "id": "paid",
+      "name": "另付代币刷新三次，全胜全加成",
+      "win": 1,
+      "proc": 1,
+      "purchases": 36,
+      "tokenCost": 1836,
+      "regen": 288,
+      "meals": 90,
+      "chest": 30,
+      "stored": 0,
+      "energy": 1488,
+      "expected": 172084,
+      "mean": 172086.7,
+      "p05": 167678,
+      "median": 172086,
+      "p95": 176490,
+      "ceiling": 214630,
+      "runs": {
+        "res_caravan": 3,
+        "s12": 81
+      },
+      "remainder": 0,
+      "capRuns": {
+        "s12": 82,
+        "s7": 1,
+        "s1": 1
+      },
+      "fundedWeeksPct": 100
+    },
+    {
+      "id": "saved900",
+      "name": "买满另领以往积存的 900 体力",
+      "win": 1,
+      "proc": 1,
+      "purchases": 18,
+      "tokenCost": 648,
+      "regen": 288,
+      "meals": 90,
+      "chest": 30,
+      "stored": 900,
+      "energy": 1848,
+      "expected": 213685,
+      "mean": 213666.9,
+      "p05": 208741,
+      "median": 213652,
+      "p95": 218642,
+      "ceiling": 266630,
+      "runs": {
+        "res_caravan": 3,
+        "s12": 101
+      },
+      "remainder": 0,
+      "capRuns": {
+        "s12": 102,
+        "s7": 1,
+        "s1": 1
+      },
+      "fundedWeeksPct": null
+    },
+    {
+      "id": "saved1800",
+      "name": "买满另领以往积存的 1,800 体力",
+      "win": 1,
+      "proc": 1,
+      "purchases": 18,
+      "tokenCost": 648,
+      "regen": 288,
+      "meals": 90,
+      "chest": 30,
+      "stored": 1800,
+      "energy": 2748,
+      "expected": 317687.5,
+      "mean": 317663.1,
+      "p05": 311614,
+      "median": 317678,
+      "p95": 323778,
+      "ceiling": 396630,
+      "runs": {
+        "res_caravan": 3,
+        "s12": 151
+      },
+      "remainder": 0,
+      "capRuns": {
+        "s12": 152,
+        "s7": 1,
+        "s1": 1
+      },
+      "fundedWeeksPct": null
+    }
+  ],
+  "participation": {
+    "scenarioDays": 114688,
+    "weeklyGoldPlan": 675480,
+    "weeklyTokenPlan": 588,
+    "routes": {
+      "full": {
+        "points": 100,
+        "goldDaily": 99422.5,
+        "packsBoughtDaily": 18,
+        "remainingWeekTokens": 607.7,
+        "planFundedWeeksPct": 97.8,
+        "bothFundedWeeksPct": 71.9,
+        "ticketsWeekly": 24,
+        "shopStaminaDaily": 222.9,
+        "arenaCoinsDaily": 123,
+        "dungeonCoinsDaily": 156,
+        "expeditionCoinsWeekly": 272.3
+      },
+      "noArena": {
+        "points": 80,
+        "goldDaily": 78549.5,
+        "packsBoughtDaily": 14.2,
+        "remainingWeekTokens": 23.2,
+        "planFundedWeeksPct": 0,
+        "bothFundedWeeksPct": 0,
+        "ticketsWeekly": 3,
+        "shopStaminaDaily": 126.2,
+        "arenaCoinsDaily": 0,
+        "dungeonCoinsDaily": 156,
+        "expeditionCoinsWeekly": 273.3
+      },
+      "noDungeons": {
+        "points": 100,
+        "goldDaily": 97747,
+        "packsBoughtDaily": 15.6,
+        "remainingWeekTokens": 23.2,
+        "planFundedWeeksPct": 74.9,
+        "bothFundedWeeksPct": 0,
+        "ticketsWeekly": 24,
+        "shopStaminaDaily": 137,
+        "arenaCoinsDaily": 122.8,
+        "dungeonCoinsDaily": 0,
+        "expeditionCoinsWeekly": 272.3
+      },
+      "noExpedition": {
+        "points": 100,
+        "goldDaily": 97661.4,
+        "packsBoughtDaily": 18,
+        "remainingWeekTokens": 485.6,
+        "planFundedWeeksPct": 80.9,
+        "bothFundedWeeksPct": 0,
+        "ticketsWeekly": 24,
+        "shopStaminaDaily": 182.6,
+        "arenaCoinsDaily": 122.9,
+        "dungeonCoinsDaily": 156,
+        "expeditionCoinsWeekly": 0
+      },
+      "noFestival": {
+        "points": 90,
+        "goldDaily": 99332,
+        "packsBoughtDaily": 18,
+        "remainingWeekTokens": 505.2,
+        "planFundedWeeksPct": 97.3,
+        "bothFundedWeeksPct": 1,
+        "ticketsWeekly": 14,
+        "shopStaminaDaily": 222.9,
+        "arenaCoinsDaily": 123,
+        "dungeonCoinsDaily": 156,
+        "expeditionCoinsWeekly": 272.3
+      },
+      "topThree": {
+        "points": 100,
+        "goldDaily": 102321.2,
+        "packsBoughtDaily": 18,
+        "remainingWeekTokens": 1530.6,
+        "planFundedWeeksPct": 100,
+        "bothFundedWeeksPct": 100,
+        "ticketsWeekly": 38,
+        "shopStaminaDaily": 252.8,
+        "arenaCoinsDaily": 152.9,
+        "dungeonCoinsDaily": 156,
+        "expeditionCoinsWeekly": 271.6
+      },
+      "noRankSeat": {
+        "points": 100,
+        "goldDaily": 86947.6,
+        "packsBoughtDaily": 15.6,
+        "remainingWeekTokens": 23.2,
+        "planFundedWeeksPct": 0,
+        "bothFundedWeeksPct": 0,
+        "ticketsWeekly": 10,
+        "shopStaminaDaily": 169.6,
+        "arenaCoinsDaily": 68.1,
+        "dungeonCoinsDaily": 156,
+        "expeditionCoinsWeekly": 271.7
+      },
+      "noPacks": {
+        "points": 100,
+        "goldDaily": 76430.4,
+        "packsBoughtDaily": 17.7,
+        "remainingWeekTokens": 30.1,
+        "planFundedWeeksPct": 0,
+        "bothFundedWeeksPct": 0,
+        "ticketsWeekly": 24,
+        "shopStaminaDaily": 0,
+        "arenaCoinsDaily": 122.9,
+        "dungeonCoinsDaily": 156,
+        "expeditionCoinsWeekly": 272.9
+      }
+    }
+  }
+}

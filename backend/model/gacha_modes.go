@@ -59,6 +59,7 @@ type GachaGuildState struct {
 	Week             string             `json:"week"`
 	BossHP           int                `json:"boss_hp"`
 	BossMaxHP        int                `json:"boss_max_hp"`
+	BossEdition      int                `json:"boss_edition,omitempty"`
 	TotalDamage      int                `json:"total_damage"`
 	ContributionWeek string             `json:"contribution_week"`
 	MyDamage         int                `json:"my_damage"`
@@ -81,6 +82,8 @@ type GachaGuildView struct {
 	CanClaim      bool               `json:"can_claim"`
 	RewardClaimed bool               `json:"reward_claimed"`
 	BossElement   string             `json:"boss_element"`
+	BossPhase     int                `json:"boss_phase,omitempty"`
+	AttackPercent int                `json:"attack_percent,omitempty"`
 	Listed        bool               `json:"listed"`
 	Harbor        GachaFleetHarbor   `json:"harbor"`
 }
@@ -225,7 +228,7 @@ func settleGachaMode(state *GachaGameState, stage *GachaStage, snapshot *GachaRu
 	if state.Expedition.Week == snapshot.Week && state.Expedition.Floor != snapshot.Floor {
 		return ErrGachaRunState
 	}
-	token, err := gachaRandomRange(stage.TokenRange)
+	token, err := awardGachaBattleTokens(state, stage, snapshot)
 	if err != nil {
 		return err
 	}
@@ -234,24 +237,20 @@ func settleGachaMode(state *GachaGameState, stage *GachaStage, snapshot *GachaRu
 		return err
 	}
 	if snapshot.Route == "fortune" {
-		token = (token*125 + 99) / 100
 		gold = (gold*125 + 99) / 100
 	}
-	if snapshot.MultiUsed {
-		token *= 2
-	}
-	token = min(token, max(0, gachaCatalog.TokenBudget-state.Daily.TokenGained))
 	material, err := gachaRandomRange(stage.Mat)
 	if err != nil {
 		return err
 	}
-	if state.Token > gachaMaxResource-token || state.Gold > gachaMaxResource-gold || state.Mats[stage.MatKey] > gachaMaxResource-material {
+	coins := gachaMarket.ExpeditionBase + gachaMarket.ExpeditionPerFloor*snapshot.Floor
+	if state.Gold > gachaMaxResource-gold || state.Mats[stage.MatKey] > gachaMaxResource-material || state.Mats["expedition_coin"] > gachaMaxResource-coins {
 		return ErrGachaFunds
 	}
-	state.Token += token
-	state.Daily.TokenGained += token
 	state.Gold += gold
 	state.Mats[stage.MatKey] += material
+	state.Mats["expedition_coin"] += coins
+	result.Drops = append(result.Drops, fmt.Sprintf("远征币 x%d", coins))
 	if token > 0 {
 		result.Drops = append(result.Drops, fmt.Sprintf("游戏代币 +%d", token))
 	}
@@ -316,8 +315,40 @@ func resetGuildBoss(guild *GachaGuildState, now time.Time) {
 	week := gachaWeekKey(now)
 	if guild.Week != week {
 		guild.Week, guild.BossMaxHP, guild.BossHP, guild.TotalDamage = week, gachaGuildBossMaxHP, gachaGuildBossMaxHP, 0
+		guild.BossEdition = 1
 		guild.Cargo = [3]int{}
 	}
+}
+
+func gachaGuildAttackTactics(guild *GachaGuildState, squad []string) (int, int) {
+	if guild.BossEdition != 1 || guild.BossMaxHP <= 0 || !validGachaWeek(guild.Week) {
+		return 0, 100
+	}
+	phase := 1
+	if 3*guild.BossHP <= 2*guild.BossMaxHP {
+		phase = 2
+	}
+	if 3*guild.BossHP <= guild.BossMaxHP {
+		phase = 3
+	}
+	if phase == 1 {
+		return phase, 100
+	}
+	percent := 130 - 25*phase
+	if len(squad) > 0 {
+		if girl := gachaGirl(squad[0]); girl != nil {
+			if multiplier, _ := gachaElementMultiplier(girl.Elem, weeklyBossElement(guild.Week)); multiplier > 1 {
+				percent += 15 * (phase - 1)
+			}
+		}
+	}
+	if slices.ContainsFunc(squad, func(id string) bool {
+		girl := gachaGirl(id)
+		return girl != nil && (girl.Role == "tank" || girl.Role == "heal")
+	}) {
+		percent += 5 * (phase - 1)
+	}
+	return phase, percent
 }
 
 func validGachaGuildOwner(guild *GachaGuildState, leaderID int, code string) bool {
@@ -364,7 +395,8 @@ func getGachaGuildView(tx *gorm.DB, userID int, state *GachaGameState, now time.
 		myDamage = state.Guild.MyDamage
 	}
 	claimed := state.GuildRewardWeek == week
-	return &GachaGuildView{Code: owner.Code, Name: owner.Name, LeaderID: owner.LeaderID, Members: slices.Clone(owner.Members),
+	phase, percent := gachaGuildAttackTactics(&viewOwner, state.Squad)
+	return &GachaGuildView{Code: owner.Code, Name: owner.Name, LeaderID: owner.LeaderID, Members: slices.Clone(owner.Members), BossPhase: phase, AttackPercent: percent,
 		BossWeek: week, BossHP: viewOwner.BossHP, BossMaxHP: viewOwner.BossMaxHP, TotalDamage: viewOwner.TotalDamage,
 		MyDamage: myDamage, AttackedToday: state.Daily.GuildAttacked, RewardClaimed: claimed, Listed: owner.Listed,
 		Harbor:   fleetHarborView(state, &viewOwner, week),
@@ -466,7 +498,7 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 				return err
 			}
 			state.Guild = &GachaGuildState{Code: fmt.Sprintf("%08X", userID), Name: strings.TrimSpace(*intent.ItemID), LeaderID: userID,
-				Listed: intent.Enabled != nil && *intent.Enabled, Members: []GachaGuildMember{{UserID: userID, Name: fleetPublicName(user.DisplayName, userID)}}, Week: week, BossHP: gachaGuildBossMaxHP, BossMaxHP: gachaGuildBossMaxHP, ContributionWeek: week}
+				Listed: intent.Enabled != nil && *intent.Enabled, Members: []GachaGuildMember{{UserID: userID, Name: fleetPublicName(user.DisplayName, userID)}}, Week: week, BossHP: gachaGuildBossMaxHP, BossMaxHP: gachaGuildBossMaxHP, BossEdition: 1, ContributionWeek: week}
 		case "guild_join":
 			code := strings.ToUpper(*intent.ItemID)
 			if state.Guild != nil || ownerMissing || leaderID == userID || !validGachaGuildOwner(owner.Guild, leaderID, code) {
@@ -556,7 +588,8 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 			if err != nil {
 				return err
 			}
-			damage := min(owner.Guild.BossHP, max(250, min(3000, int(int64(power)*int64(variance)*18/10000))))
+			phase, percent := gachaGuildAttackTactics(owner.Guild, state.Squad)
+			damage := min(owner.Guild.BossHP, max(250, min(3000, int(int64(power)*int64(variance)*18/10000)*percent/100)))
 			if err := spendGachaStamina(state, 10, now, &result.Drops); err != nil {
 				return err
 			}
@@ -567,6 +600,9 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 			owner.Guild.TotalDamage += damage
 			ownerChanged = true
 			result.Drops = append(result.Drops, fmt.Sprintf("本次造成 %d 伤害 · 金币 +80", damage))
+			if phase > 1 {
+				result.Drops = append(result.Drops, fmt.Sprintf("首领第%d阶段 · 本阵伤害系数 %d%%", phase, percent))
+			}
 			if owner.Guild.BossHP == 0 {
 				result.Drops = append(result.Drops, "首领已讨伐，参与者可领取本周协作奖励")
 			}

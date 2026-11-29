@@ -19,9 +19,12 @@ type GachaBreakGrade struct {
 }
 
 type GachaBreakCost struct {
-	InkBase      int `json:"ink_base"`
-	InkStep      int `json:"ink_step"`
-	SealInterval int `json:"seal_interval"`
+	InkBase       int `json:"ink_base"`
+	InkStep       int `json:"ink_step"`
+	SealInterval  int `json:"seal_interval"`
+	GoldBase      int `json:"gold_base"`
+	GoldStep      int `json:"gold_step"`
+	GoldQuadratic int `json:"gold_quadratic"`
 }
 
 type GachaEffortStage struct {
@@ -42,35 +45,39 @@ type GachaEffortStat struct {
 }
 
 type GachaTrainingRules struct {
-	Experience    GachaExperienceRules      `json:"experience"`
-	EffortDaily   int                       `json:"effort_daily"`
-	EffortKnee    int                       `json:"effort_knee"`
-	SkillPool     GachaSkillPoolRules       `json:"skill_pool"`
-	Grades        []GachaBreakGrade         `json:"grades"`
-	BreakPercent  int                       `json:"break_percent"`
-	BreakCost     GachaBreakCost            `json:"break_cost"`
-	EffortStages  []GachaEffortStage        `json:"effort_stages"`
-	EffortStats   []GachaEffortStat         `json:"effort_stats"`
-	SkillDaily    int                       `json:"skill_daily"`
-	SkillLevels   []int                     `json:"skill_levels"`
-	SkillGold     []int                     `json:"skill_gold"`
-	NormalPercent int                       `json:"normal_percent"`
-	RagePercent   int                       `json:"rage_percent"`
-	CastRefund    int                       `json:"cast_refund"`
-	NormalRage    int                       `json:"normal_rage"`
-	Drops         map[string]map[string]int `json:"drops"`
+	Experience          GachaExperienceRules      `json:"experience"`
+	EffortDaily         int                       `json:"effort_daily"`
+	EffortGoldBase      int                       `json:"effort_gold_base"`
+	EffortGoldStep      int                       `json:"effort_gold_step"`
+	EffortGoldQuadratic int                       `json:"effort_gold_quadratic"`
+	EffortKnee          int                       `json:"effort_knee"`
+	SkillPool           GachaSkillPoolRules       `json:"skill_pool"`
+	Grades              []GachaBreakGrade         `json:"grades"`
+	BreakPercent        int                       `json:"break_percent"`
+	BreakCost           GachaBreakCost            `json:"break_cost"`
+	EffortStages        []GachaEffortStage        `json:"effort_stages"`
+	EffortStats         []GachaEffortStat         `json:"effort_stats"`
+	SkillDaily          int                       `json:"skill_daily"`
+	SkillLevels         []int                     `json:"skill_levels"`
+	SkillGold           []int                     `json:"skill_gold"`
+	NormalPercent       int                       `json:"normal_percent"`
+	RagePercent         int                       `json:"rage_percent"`
+	CastRefund          int                       `json:"cast_refund"`
+	NormalRage          int                       `json:"normal_rage"`
+	Drops               map[string]map[string]int `json:"drops"`
 }
 
 type GachaSkillPoolRules struct {
-	Capacity        int `json:"capacity"`
-	IntervalSeconds int `json:"interval_seconds"`
-	BuyGold         int `json:"buy_gold"`
-	UpgradeGoldBase int `json:"upgrade_gold_base"`
-	UpgradeGoldStep int `json:"upgrade_gold_step"`
-	NormalBPS       int `json:"normal_bps"`
-	RageBPS         int `json:"rage_bps"`
-	CastRefundEvery int `json:"cast_refund_every"`
-	NormalRageEvery int `json:"normal_rage_every"`
+	Capacity             int `json:"capacity"`
+	IntervalSeconds      int `json:"interval_seconds"`
+	BuyGold              int `json:"buy_gold"`
+	UpgradeGoldBase      int `json:"upgrade_gold_base"`
+	UpgradeGoldStep      int `json:"upgrade_gold_step"`
+	UpgradeGoldQuadratic int `json:"upgrade_gold_quadratic"`
+	NormalBPS            int `json:"normal_bps"`
+	RageBPS              int `json:"rage_bps"`
+	CastRefundEvery      int `json:"cast_refund_every"`
+	NormalRageEvery      int `json:"normal_rage_every"`
 }
 
 type GachaSkillPool struct {
@@ -107,6 +114,10 @@ func gachaTrainingStat(id string) *GachaEffortStat {
 }
 
 func gachaSkillLine(id string) bool { return id == "normal" || id == "rage" || id == "passive" }
+
+func gachaTrainingGold(index, base, step, quadratic int) int {
+	return base + step*index + quadratic*index*index
+}
 
 func regenGachaSkillPool(state *GachaGameState, now time.Time) error {
 	rules, nowMS := gachaTraining.SkillPool, now.UnixMilli()
@@ -200,7 +211,7 @@ func applyGachaSkillAction(state *GachaGameState, intent GachaActionIntent, resu
 	}
 	count, cost := 0, 0
 	for count < limit {
-		next := rules.UpgradeGoldBase + rules.UpgradeGoldStep*(starting+count)
+		next := gachaTrainingGold(starting+count, rules.UpgradeGoldBase, rules.UpgradeGoldStep, rules.UpgradeGoldQuadratic)
 		if next > state.Gold-cost {
 			break
 		}
@@ -223,6 +234,7 @@ func applyGachaSkillAction(state *GachaGameState, intent GachaActionIntent, resu
 	trained.Skills[line] = starting + count
 	pool.Points -= count
 	state.Gold -= cost
+	advanceGachaCaptainTaskBy(state, "skill", count)
 	name := map[string]string{"normal": "普攻", "rage": "怒气技", "passive": "回怒"}[line]
 	result.Drops = append(result.Drops, fmt.Sprintf("%s研修 %d → %d 级 · %d 技能点 · %d 金币", name, starting, starting+count, count, cost))
 	return nil
@@ -349,7 +361,7 @@ func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, r
 		trained = *own.Training
 	}
 	stage := gachaTraining.EffortStages[trained.Stage]
-	ink, seals := 0, 0
+	ink, seals, gold, stones := 0, 0, 0, 0
 	var receipt string
 	sessions := 0
 	switch intent.Action {
@@ -362,6 +374,7 @@ func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, r
 		cost := gachaTraining.BreakCost
 		ink = cost.InkBase + cost.InkStep*completed + completed*(completed+1)/2
 		seals = (completed + 1) / cost.SealInterval
+		gold = gachaTrainingGold(completed, cost.GoldBase, cost.GoldStep, cost.GoldQuadratic)
 		var requiredLevel int
 		if trained.Plus < grade.MaxPlus {
 			requiredLevel = grade.PlusLevels[trained.Plus]
@@ -389,13 +402,24 @@ func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, r
 			return ErrGachaCultivationLocked
 		}
 		sessions = 1
+		price := gachaTrainingGold(trained.Stage, gachaTraining.EffortGoldBase, gachaTraining.EffortGoldStep, gachaTraining.EffortGoldQuadratic)
+		stock := state.Mats["effort_stone"]
+		if stock < 0 || stock > gachaMaxResource {
+			return ErrGachaRunState
+		}
 		if intent.Action == "effort_train_max" {
-			sessions = min(gachaTraining.EffortDaily-used, (stage.Cap-trained.Effort[key]+stage.Gain-1)/stage.Gain, state.Mats["training_ink"]/stage.Ink)
+			sessions = min(gachaTraining.EffortDaily-used, (stage.Cap-trained.Effort[key]+stage.Gain-1)/stage.Gain, (stock+state.Mats["training_ink"])/stage.Ink)
+			if price > 0 {
+				sessions = min(sessions, state.Gold/price)
+			}
 			if sessions < 1 {
 				return ErrGachaFunds
 			}
 		}
 		ink = stage.Ink * sessions
+		stones = min(stock, ink)
+		ink -= stones
+		gold = price * sessions
 		trained.Effort = maps.Clone(trained.Effort)
 		if trained.Effort == nil {
 			trained.Effort = map[string]int{}
@@ -416,11 +440,19 @@ func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, r
 		seals = next.Seals
 		receipt = "努力值晋段：" + next.Name
 	}
-	if state.Mats["training_ink"] < ink || state.Mats["break_seal"] < seals {
+	if state.Mats["training_ink"] < ink || state.Mats["break_seal"] < seals || state.Gold < gold {
 		return ErrGachaFunds
+	}
+	if gold > 0 {
+		state.Gold -= gold
+		receipt += fmt.Sprintf(" · 金币 −%d", gold)
 	}
 	if ink > 0 {
 		state.Mats["training_ink"] -= ink
+	}
+	if stones > 0 {
+		state.Mats["effort_stone"] -= stones
+		receipt += fmt.Sprintf(" · 努力培养石 −%d", stones)
 	}
 	if seals > 0 {
 		state.Mats["break_seal"] -= seals

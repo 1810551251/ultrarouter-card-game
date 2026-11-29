@@ -15,6 +15,17 @@ import (
 	"gorm.io/gorm"
 )
 
+type legacyLadderMaterialsMail struct {
+	UserID    int    `gorm:"primaryKey;autoIncrement:false"`
+	Day       string `gorm:"type:varchar(10);primaryKey"`
+	Rank      int
+	Materials model.GachaLadderMaterials `gorm:"embedded;embeddedPrefix:reward_"`
+	SettledAt int64
+	Claimed   bool `gorm:"not null;default:false"`
+}
+
+func (legacyLadderMaterialsMail) TableName() string { return "gacha_ladder_mails" }
+
 // Invoked inside the existing disposable SQLite/MySQL/PostgreSQL host matrix.
 // No substitute account model or in-memory database is used by these cases.
 func runGachaLadderMatrix(t *testing.T, clock time.Time) {
@@ -24,6 +35,15 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		now := time.Date(local.Year(), local.Month(), local.Day(), 20, 59, 0, 0, zone)
 		tables := []any{&model.GachaLadderGate{}, &model.GachaLadderEntry{}, &model.GachaLadderMail{}, &model.GachaLadderBattle{}}
 		require.NoError(t, model.DB.Migrator().DropTable(tables...))
+		archiveOwner := gachaUser(t)
+		archiveBalance := gachaState(t, archiveOwner.Id, now)
+		oldSettlement := now.AddDate(0, 0, -2).Add(time.Minute)
+		oldMail := legacyLadderMaterialsMail{UserID: archiveOwner.Id, Day: oldSettlement.Format("2006-01-02"), Rank: 1, Materials: model.GachaLadderMaterials{R: 120, SR: 60, SSR: 20}, SettledAt: oldSettlement.UnixMilli()}
+		alreadyPaid := oldMail
+		alreadyPaid.SettledAt, alreadyPaid.Day, alreadyPaid.Claimed = oldSettlement.AddDate(0, 0, -1).UnixMilli(), oldSettlement.AddDate(0, 0, -1).Format("2006-01-02"), true
+		require.NoError(t, model.DB.AutoMigrate(&legacyLadderMaterialsMail{}))
+		require.False(t, model.DB.Migrator().HasColumn(&legacyLadderMaterialsMail{}, "arena_coin"))
+		require.NoError(t, model.DB.Create(&[]legacyLadderMaterialsMail{oldMail, alreadyPaid}).Error)
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
 		strongGachaState(state)
@@ -37,6 +57,23 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		var after model.GachaPlayer
 		require.NoError(t, model.DB.First(&after, "user_id = ?", user.Id).Error)
 		assert.Equal(t, before, after, "fresh/upgrade ladder migration preserves game resources")
+		t.Run("existing_material_mail_never_receives_new_currency", func(t *testing.T) {
+			for _, old := range []legacyLadderMaterialsMail{oldMail, alreadyPaid} {
+				var migrated model.GachaLadderMail
+				require.NoError(t, model.DB.First(&migrated, "user_id = ? AND day = ?", old.UserID, old.Day).Error)
+				require.Equal(t, model.GachaLadderMail{UserID: old.UserID, Day: old.Day, Rank: old.Rank, SettledAt: old.SettledAt, Claimed: old.Claimed, Materials: old.Materials}, migrated)
+			}
+			archivedClaim := model.GachaActionIntent{Action: "ladder_claim", RequestID: uuid.NewString(), ItemID: &oldMail.Day}
+			paid, err := model.ApplyGachaAction(archiveOwner.Id, archivedClaim, now)
+			require.NoError(t, err)
+			for key, amount := range map[string]int{"mat_r": 120, "mat_sr": 60, "mat_ssr": 20, "arena_coin": 0, "limited_ticket": 0} {
+				require.Equal(t, archiveBalance.Mats[key]+amount, paid.Save.Mats[key])
+			}
+			require.Equal(t, archiveBalance.Token, paid.Save.Token)
+			archivedClaim.RequestID, archivedClaim.ItemID = uuid.NewString(), &alreadyPaid.Day
+			_, err = model.ApplyGachaAction(archiveOwner.Id, archivedClaim, now)
+			require.ErrorIs(t, err, model.ErrGachaLadder)
+		})
 		var count int64
 		require.NoError(t, model.DB.Model(&model.GachaLadderEntry{}).Count(&count).Error)
 		assert.EqualValues(t, 100, count, "idempotent NPC initialization")
@@ -90,6 +127,8 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		require.NotNil(t, out.Ladder)
 		require.True(t, out.Ladder.Win)
 		assert.Equal(t, 101, out.Ladder.OwnBefore)
+		assert.Equal(t, 16, out.Ladder.ArenaCoin)
+		assert.Equal(t, 16, out.Save.Mats["arena_coin"])
 		assert.Equal(t, 100, out.Ladder.OwnAfter)
 		assert.Zero(t, out.Save.Daily.ArenaPlayed, "ranked challenges do not consume E matchmaking allowance")
 		retry, err := model.ApplyGachaAction(user.Id, challenge, now.Add(2*time.Second))
@@ -111,6 +150,7 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		defenseBattle, err := model.ApplyGachaAction(other.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_challenge", OpponentID: &user.Id, Count: &defendedRank}, now.Add(3*time.Second))
 		require.NoError(t, err)
 		require.False(t, defenseBattle.Ladder.Win, "weak attack cannot beat the registered strong defense")
+		assert.Equal(t, 10, defenseBattle.Ladder.ArenaCoin)
 		defenderReplay, err := model.GetGachaLadderReplay(user.Id, defenseBattle.Ladder.ID)
 		require.NoError(t, err)
 		assert.True(t, defenderReplay.Win)
@@ -153,6 +193,9 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		require.Len(t, view.Mail, 1)
 		assert.Equal(t, 100, view.Mail[0].Rank, "21:00 snapshot precedes the post-21:00 rank change")
 		assert.Equal(t, model.GachaLadderReward(100), view.Mail[0].Materials)
+		assert.Equal(t, 80, view.Mail[0].Token)
+		assert.Equal(t, 40, view.Mail[0].ArenaCoin)
+		assert.Equal(t, 1, view.Mail[0].Tickets)
 		require.NoError(t, model.SettleGachaLadder(context.Background(), boundary.Add(3*time.Second)))
 		require.NoError(t, model.SettleGachaLadder(context.Background(), boundary.Add(3*time.Second)))
 		day := view.Mail[0].Day
@@ -161,6 +204,9 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		claimed, err := model.ApplyGachaAction(user.Id, claim, boundary.Add(4*time.Second))
 		require.NoError(t, err)
 		assert.Equal(t, oldR+40, claimed.Save.Mats["mat_r"])
+		assert.Equal(t, out.Save.Token+80, claimed.Save.Token)
+		assert.Equal(t, out.Save.Mats["arena_coin"]+40, claimed.Save.Mats["arena_coin"])
+		assert.Equal(t, out.Save.Mats["limited_ticket"]+1, claimed.Save.Mats["limited_ticket"])
 		again, err := model.ApplyGachaAction(user.Id, claim, boundary.Add(5*time.Second))
 		require.NoError(t, err)
 		assert.Equal(t, claimed, again, "claim retries do not credit twice")

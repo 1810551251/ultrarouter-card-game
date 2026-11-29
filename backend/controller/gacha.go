@@ -50,6 +50,14 @@ func decodeGachaIntent(c *gin.Context, body any, allowed []string) bool {
 func writeGachaError(c *gin.Context, err error) {
 	status, code, message := http.StatusInternalServerError, "GACHA_INTERNAL_ERROR", "游戏服务暂时不可用，请稍后重试"
 	switch {
+	case errors.Is(err, model.ErrGachaWorldClosed):
+		status, code, message = http.StatusConflict, "GACHA_WORLD_CLOSED", "强者世界本期已闭幕或已换期，请刷新；周末只开放领奖"
+	case errors.Is(err, model.ErrGachaWorldTickets):
+		status, code, message = http.StatusConflict, "GACHA_WORLD_TICKETS", "限定券不足；常驻招募券、金币和代币都不能用于强者世界"
+	case errors.Is(err, model.ErrGachaWorldReward):
+		status, code, message = http.StatusConflict, "GACHA_WORLD_REWARD", "积分、名次或领奖状态不符合条件，请刷新本期记录"
+	case errors.Is(err, model.ErrGachaCardSource):
+		status, code, message = http.StatusConflict, "GACHA_CARD_SOURCE", "此卡不在该途径的获取名单，请查看图鉴来源"
 	case errors.Is(err, model.ErrGachaLadder):
 		status, code, message = http.StatusConflict, "GACHA_LADDER_CHANGED", "排名或领取状态已变化，请刷新后重试"
 	case errors.Is(err, model.ErrGachaLadderLimit):
@@ -105,11 +113,9 @@ func writeGachaError(c *gin.Context, err error) {
 	case errors.Is(err, model.ErrGachaConfigVersion):
 		status, code, message = http.StatusConflict, "GACHA_CONFIG_VERSION", "配置版本已更新，请同步成长页面后重新提交新版本"
 	case errors.Is(err, model.ErrGachaShopLimit):
-		status, code, message = http.StatusConflict, "GACHA_SHOP_LIMIT", "今日商店20次兑换已用完，明天北京时间零点刷新"
-	case errors.Is(err, model.ErrGachaWalletFunds):
-		status, code, message = http.StatusConflict, "GACHA_WALLET_FUNDS", "站点可用余额不足，请减少兑换数量"
-	case errors.Is(err, model.ErrGachaExchangeUnavailable):
-		status, code, message = http.StatusConflict, "GACHA_EXCHANGE_UNAVAILABLE", "余额兑换暂不可用，请稍后重试"
+		status, code, message = http.StatusConflict, "GACHA_SHOP_LIMIT", "商品已售罄、库存已刷新或本店无需补货；请同步商店后重试"
+	case errors.Is(err, model.ErrGachaArtifactFree), errors.Is(err, model.ErrGachaArtifactFreeFirst):
+		status, code, message = http.StatusConflict, "GACHA_DRAW_PAYMENT", "请同步召唤池：每日先免费单抽一次，之后使用本池券或代币"
 	case errors.Is(err, model.ErrGachaCapacity):
 		status, code, message = http.StatusConflict, "GACHA_CAPACITY", "资源或灵印背包达到上限，请先使用或分解"
 	case errors.Is(err, model.ErrGachaSigil):
@@ -276,6 +282,19 @@ func GetGachaLadder(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+}
+
+func GetGachaWorld(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	view, err := model.GetGachaWorld(userID, time.Now())
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
 }
 
 func GetGachaLadderReplay(c *gin.Context) {

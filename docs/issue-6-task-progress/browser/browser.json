@@ -1,0 +1,952 @@
+{
+  "layer": "Real Edge, real game UI, independent loopback fixtures. No Go/DB/production execution.",
+  "receipt_source": "The fixture supplies fixed deterministic ally reports and models the old/new sweep policies. Only UI behavior, requests and rendering are observed here.",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1,
+    "touch": true
+  },
+  "runs": {
+    "before": {
+      "head_at_capture": "8877d515dcb59b481709a266d25ea9e156a57213",
+      "served_text_sha256_lf": {
+        "index.html": {
+          "served": "763bc2a352c7d193c4172614c5774f73b0d3b2ccc691c392ced37c38e418ac67",
+          "game_source": "92320f5d77d885445f60b8e831f378c7db16198bec45da74c190683169c6bec2"
+        },
+        "fleet.css": {
+          "served": "01e2057874e55542468918aea15595e1d26d11a61b189267951ea09d25246c1f",
+          "game_source": "01e2057874e55542468918aea15595e1d26d11a61b189267951ea09d25246c1f"
+        },
+        "harbor-mail.css": {
+          "served": "7395633cae47268f136ecc8b33cc1e511679aeaba6c3ef0eebcd2967b222fcde",
+          "game_source": "7395633cae47268f136ecc8b33cc1e511679aeaba6c3ef0eebcd2967b222fcde"
+        },
+        "harbor.css": {
+          "served": "9151811166b44eed293544823e7afce0ae47f77c6710e30f1c404ce242a8030d",
+          "game_source": "9151811166b44eed293544823e7afce0ae47f77c6710e30f1c404ce242a8030d"
+        },
+        "js/atelier.js": {
+          "served": "27eabff8b3f6c887b8d3fad7517c42cea2d6c90aa78885749d72b891698da596",
+          "game_source": "27eabff8b3f6c887b8d3fad7517c42cea2d6c90aa78885749d72b891698da596"
+        },
+        "js/battle.js": {
+          "served": "f2b1ab4f3e1de1aacb7927211e82b53b463edcde8a1f32df6eae05c3e89cb144",
+          "game_source": "f2b1ab4f3e1de1aacb7927211e82b53b463edcde8a1f32df6eae05c3e89cb144"
+        },
+        "js/captain.js": {
+          "served": "bdba479a6e4800a95a48ac6aa7245b888950d28ae631216a3dff30dd698c3109",
+          "game_source": "bdba479a6e4800a95a48ac6aa7245b888950d28ae631216a3dff30dd698c3109"
+        },
+        "js/carry.js": {
+          "served": "8a19cbc94b35c1bc058b0e98c9afd06d24ba86b76d8671b1978eedb1b1b7471f",
+          "game_source": "8a19cbc94b35c1bc058b0e98c9afd06d24ba86b76d8671b1978eedb1b1b7471f"
+        },
+        "js/cases.js": {
+          "served": "b233ba3d66662d434aebff0ed9830b9c6d0ad6b30a7a26cfdaaf1226d2773fbd",
+          "game_source": "b233ba3d66662d434aebff0ed9830b9c6d0ad6b30a7a26cfdaaf1226d2773fbd"
+        },
+        "js/cipher.js": {
+          "served": "90cc6eb7e6605a57de428b3fb63ed8c79310e39e22727dae2964f59856e4fe74",
+          "game_source": "90cc6eb7e6605a57de428b3fb63ed8c79310e39e22727dae2964f59856e4fe74"
+        },
+        "js/config.js": {
+          "served": "7bfb2e8ce9cb0a57be87e518d25f47f42d28973f4b04e4aeb53dbc813514cad0",
+          "game_source": "7bfb2e8ce9cb0a57be87e518d25f47f42d28973f4b04e4aeb53dbc813514cad0"
+        },
+        "js/data.js": {
+          "served": "ba5dfb72f345129f061ff29d0f8c77e86bf4cff415504476a891ae263d018223",
+          "game_source": "ba5dfb72f345129f061ff29d0f8c77e86bf4cff415504476a891ae263d018223"
+        },
+        "js/dispatch.js": {
+          "served": "b1d0b679660d8a96d09801bd2d064efd40020500a52cc1a55e194c8192a3454b",
+          "game_source": "b1d0b679660d8a96d09801bd2d064efd40020500a52cc1a55e194c8192a3454b"
+        },
+        "js/experience.js": {
+          "served": "ed68ad6e40a4fa2120acd17f34c95ea827bdd9bfc503de7928d69b723d36757e",
+          "game_source": "ed68ad6e40a4fa2120acd17f34c95ea827bdd9bfc503de7928d69b723d36757e"
+        },
+        "js/festival.js": {
+          "served": "3213983fbbdff0af47497684b734288d9ad9322cd6e819982ebc2429adba18be",
+          "game_source": "3213983fbbdff0af47497684b734288d9ad9322cd6e819982ebc2429adba18be"
+        },
+        "js/fleet.js": {
+          "served": "c9a0387178f91a5f56832a6045fe1b7e6ddb2bf5a4f52915ec2ff5d2fcdcd908",
+          "game_source": "c9a0387178f91a5f56832a6045fe1b7e6ddb2bf5a4f52915ec2ff5d2fcdcd908"
+        },
+        "js/ladder.js": {
+          "served": "c49114d6a764464093c07041b87b77bc8390525b49627423c85194244cc35ea7",
+          "game_source": "c49114d6a764464093c07041b87b77bc8390525b49627423c85194244cc35ea7"
+        },
+        "js/mail.js": {
+          "served": "51f8ebd5c5459f2e1a96145016f6c20390f942a541823b05caf94dc2f2095b38",
+          "game_source": "51f8ebd5c5459f2e1a96145016f6c20390f942a541823b05caf94dc2f2095b38"
+        },
+        "js/main.js": {
+          "served": "cb9ee1afb5773b2b89501c81fd36bf35b1a4a56742a3f82fc139e13a44992d67",
+          "game_source": "cb9ee1afb5773b2b89501c81fd36bf35b1a4a56742a3f82fc139e13a44992d67"
+        },
+        "js/progression.js": {
+          "served": "d5465cce2dfbcf6908f916e67ded1e80a22099a39b0701dc1d701eca59d2ee8e",
+          "game_source": "d5465cce2dfbcf6908f916e67ded1e80a22099a39b0701dc1d701eca59d2ee8e"
+        },
+        "js/store.js": {
+          "served": "9856b04670b5ec79379f9e4e95259040053312beee6ca7f24b5c09ec35fa304f",
+          "game_source": "9856b04670b5ec79379f9e4e95259040053312beee6ca7f24b5c09ec35fa304f"
+        },
+        "js/training.js": {
+          "served": "c42a209366bb897addd8946dad432584da5c37c03e5d2ff2208438ee0c93e386",
+          "game_source": "c42a209366bb897addd8946dad432584da5c37c03e5d2ff2208438ee0c93e386"
+        },
+        "js/ui.js": {
+          "served": "6a76dc71bafc4bb0db73bce6227334ac81ad58a33a04a40a7cab4cdc871098df",
+          "game_source": "6a76dc71bafc4bb0db73bce6227334ac81ad58a33a04a40a7cab4cdc871098df"
+        },
+        "js/vigil.js": {
+          "served": "329a4b28ac3ec73754cc391845807f20e09f4a7f1afa585a813a3dba51f18cf4",
+          "game_source": "329a4b28ac3ec73754cc391845807f20e09f4a7f1afa585a813a3dba51f18cf4"
+        },
+        "js/voyage-map.js": {
+          "served": "fc17b8951d1e0b599df2fe8c3e52d5e7c9483643a36e6b0d313cf553e5e172d9",
+          "game_source": "fc17b8951d1e0b599df2fe8c3e52d5e7c9483643a36e6b0d313cf553e5e172d9"
+        },
+        "js/voyage.js": {
+          "served": "637511acfa35df837fcaea314338dbc4ca9672bb73e3a4be7598b4b0f7699e49",
+          "game_source": "637511acfa35df837fcaea314338dbc4ca9672bb73e3a4be7598b4b0f7699e49"
+        },
+        "js/workshop.js": {
+          "served": "8c1bfcb9c610fd4c2a4983ad593c7349e00b0d35cffca46bdb01a55d7650e3ad",
+          "game_source": "8c1bfcb9c610fd4c2a4983ad593c7349e00b0d35cffca46bdb01a55d7650e3ad"
+        },
+        "mobile.css": {
+          "served": "0cc886eb2ca69fe8c77904cfb7ebbd03c8c7118847e3a2aa787ff4f4fd6c4311",
+          "game_source": "0cc886eb2ca69fe8c77904cfb7ebbd03c8c7118847e3a2aa787ff4f4fd6c4311"
+        },
+        "style.css": {
+          "served": "7297ff943077e1dfa69070fba353027bcc8fc3be04770551939e570cab6a5959",
+          "game_source": "7297ff943077e1dfa69070fba353027bcc8fc3be04770551939e570cab6a5959"
+        },
+        "voyage-map.css": {
+          "served": "df6d0ddcff8e2c72f9f54f67be338602961ac1463975e3f4e4df31205ea9dc08",
+          "game_source": "df6d0ddcff8e2c72f9f54f67be338602961ac1463975e3f4e4df31205ea9dc08"
+        },
+        "voyage-screen.css": {
+          "served": "ba687d92c5720b9a7163cb1b693a9133f464f5d910f9bc6f012f8f845a8d72af",
+          "game_source": "ba687d92c5720b9a7163cb1b693a9133f464f5d910f9bc6f012f8f845a8d72af"
+        },
+        "voyage.css": {
+          "served": "8ce488ec14401c9cec848f2e7ef9dc4b9064a06f38f78204d596d5800ff7c48f",
+          "game_source": "8ce488ec14401c9cec848f2e7ef9dc4b9064a06f38f78204d596d5800ff7c48f"
+        }
+      },
+      "browser": "Edg/156.0.4314.50",
+      "steps": [
+        {
+          "step": "signed, wrong actual leader",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c01",
+            "c04"
+          ],
+          "leader": "c04",
+          "progress": 0,
+          "claimed": false,
+          "claim_disabled": true,
+          "diagnosis": null,
+          "displayed": "契约 01\n静默护送\n\n签约角色领队，最多两人，主线无减员取胜两场。\n\n斥候札记 ×2 · 星钢板 ×4\n\n领队 龙音 · 0/2\n\n交付战报领奖",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 0
+          },
+          "file": "01-before-wrong-leader.png",
+          "bytes": 112863,
+          "sha256": "06d4cac536bedb7c0468fe0d470e3c26c4e8d43210ece696e22775b03ca54ed8"
+        },
+        {
+          "step": "formation corrected, not yet credited",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 0,
+          "claimed": false,
+          "claim_disabled": true,
+          "diagnosis": null,
+          "displayed": "契约 01\n静默护送\n\n签约角色领队，最多两人，主线无减员取胜两场。\n\n斥候札记 ×2 · 星钢板 ×4\n\n领队 龙音 · 0/2\n\n交付战报领奖",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 0
+          }
+        },
+        {
+          "step": "manual victory receipt",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 1,
+          "claimed": false,
+          "claim_disabled": null,
+          "diagnosis": null,
+          "displayed": "全员存活 2/2\n1 回合 · 目标 6\n刷新最佳\n\n芦岸浮标 · 剧情\n\n雾森边境 · 剧情 12/24 ★\n\n本地模拟战报（非正式战斗或奖励）\n静默护送 · 委托 1/2\n返回副本\n再来一次",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 0
+          }
+        },
+        {
+          "step": "one report, cannot claim",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 1,
+          "claimed": false,
+          "claim_disabled": true,
+          "diagnosis": null,
+          "displayed": "契约 01\n静默护送\n\n签约角色领队，最多两人，主线无减员取胜两场。\n\n斥候札记 ×2 · 星钢板 ×4\n\n领队 龙音 · 1/2\n\n交付战报领奖",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 0
+          }
+        },
+        {
+          "step": "three-star story sweep explanation",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 1,
+          "claimed": false,
+          "claim_disabled": null,
+          "diagnosis": null,
+          "displayed": "三星扫荡\n星锻矿 ×2\n研训墨 ×1\n\n每次将上述固定物资寄至邮箱，消耗 2 体力。不发站点额度、首胜、首次三星或战斗奖励，不计战斗任务。\n\n扫荡 1 次 · 2 体力\n扫荡 3 次 · 6 体力",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 0
+          }
+        },
+        {
+          "step": "after identical one-sweep intent",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 1,
+          "claimed": false,
+          "claim_disabled": true,
+          "diagnosis": null,
+          "displayed": "契约 01\n静默护送\n\n签约角色领队，最多两人，主线无减员取胜两场。\n\n斥候札记 ×2 · 星钢板 ×4\n\n领队 龙音 · 1/2\n\n交付战报领奖",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 0
+          },
+          "file": "06-before-after-sweep.png",
+          "bytes": 115377,
+          "sha256": "537bc0eedbc9a62f72d7f2bcd8601e450d62536d85f48c4150ad3645706bda86"
+        }
+      ],
+      "requests": [
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "squad",
+            "squad": [
+              "c01"
+            ]
+          },
+          "complete": true,
+          "receipt": {
+            "progress": null,
+            "claimed": false,
+            "squad": [
+              "c01"
+            ],
+            "drops": [
+              "本地编队已保存；已开局的战报不变。"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "squad",
+            "squad": [
+              "c01",
+              "c04"
+            ]
+          },
+          "complete": true,
+          "receipt": {
+            "progress": null,
+            "claimed": false,
+            "squad": [
+              "c01",
+              "c04"
+            ],
+            "drops": [
+              "本地编队已保存；已开局的战报不变。"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "contract_sign",
+            "choice": "courier",
+            "girl_id": "c04",
+            "item_id": "2026-11-28"
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 0,
+            "claimed": false,
+            "squad": [
+              "c01",
+              "c04"
+            ],
+            "drops": [
+              "本地已立约 · 静默护送"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "squad",
+            "squad": [
+              "c04"
+            ]
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 0,
+            "claimed": false,
+            "squad": [
+              "c04"
+            ],
+            "drops": [
+              "本地编队已保存；已开局的战报不变。"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "squad",
+            "squad": [
+              "c04",
+              "c01"
+            ]
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 0,
+            "claimed": false,
+            "squad": [
+              "c04",
+              "c01"
+            ],
+            "drops": [
+              "本地编队已保存；已开局的战报不变。"
+            ]
+          }
+        },
+        {
+          "endpoint": "run/start",
+          "intent": {
+            "stage": "v1s1"
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 0,
+            "claimed": false,
+            "squad": [
+              "c04",
+              "c01"
+            ],
+            "drops": [],
+            "report_roster": [
+              "c04",
+              "c01"
+            ]
+          }
+        },
+        {
+          "endpoint": "run/finish",
+          "intent": {},
+          "complete": true,
+          "receipt": {
+            "win": true,
+            "alive_n": 2,
+            "total_n": 2,
+            "rounds": 1,
+            "stars": 3,
+            "progress": 1,
+            "claimed": false,
+            "squad": [
+              "c04",
+              "c01"
+            ],
+            "drops": [
+              "本地模拟战报（非正式战斗或奖励）",
+              "静默护送 · 委托 1/2"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "voyage_sweep",
+            "choice": "2026-11-28",
+            "count": 1,
+            "item_id": "s1"
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 1,
+            "claimed": false,
+            "squad": [
+              "c04",
+              "c01"
+            ],
+            "drops": [
+              "物资已发送至邮箱，领取附件后入库",
+              "星锻矿 x2",
+              "研训墨 x1"
+            ]
+          }
+        }
+      ],
+      "page_errors": []
+    },
+    "after": {
+      "head_at_capture": "8877d515dcb59b481709a266d25ea9e156a57213",
+      "served_text_sha256_lf": {
+        "index.html": {
+          "served": "e8e7cf4ce92aa59f4772024fd989dd8603796c3394701a1bac9c1bf22e449e35",
+          "game_source": "94a527a28430a717fabc69dc83ef3bfe151b039aaa6790f69dbf93428cd5e3ae"
+        },
+        "fleet.css": {
+          "served": "01e2057874e55542468918aea15595e1d26d11a61b189267951ea09d25246c1f",
+          "game_source": "01e2057874e55542468918aea15595e1d26d11a61b189267951ea09d25246c1f"
+        },
+        "harbor-mail.css": {
+          "served": "7395633cae47268f136ecc8b33cc1e511679aeaba6c3ef0eebcd2967b222fcde",
+          "game_source": "7395633cae47268f136ecc8b33cc1e511679aeaba6c3ef0eebcd2967b222fcde"
+        },
+        "harbor.css": {
+          "served": "9151811166b44eed293544823e7afce0ae47f77c6710e30f1c404ce242a8030d",
+          "game_source": "9151811166b44eed293544823e7afce0ae47f77c6710e30f1c404ce242a8030d"
+        },
+        "js/atelier.js": {
+          "served": "27eabff8b3f6c887b8d3fad7517c42cea2d6c90aa78885749d72b891698da596",
+          "game_source": "27eabff8b3f6c887b8d3fad7517c42cea2d6c90aa78885749d72b891698da596"
+        },
+        "js/battle.js": {
+          "served": "f2b1ab4f3e1de1aacb7927211e82b53b463edcde8a1f32df6eae05c3e89cb144",
+          "game_source": "f2b1ab4f3e1de1aacb7927211e82b53b463edcde8a1f32df6eae05c3e89cb144"
+        },
+        "js/captain.js": {
+          "served": "a17884bcaa890a39589893ec546c9bad46959f3d2d406ceef56a5e1ecf074740",
+          "game_source": "a17884bcaa890a39589893ec546c9bad46959f3d2d406ceef56a5e1ecf074740"
+        },
+        "js/carry.js": {
+          "served": "24898ef75e88e463ee6732abc77bfe2624928e5028f81d977c6e1765eae6404c",
+          "game_source": "24898ef75e88e463ee6732abc77bfe2624928e5028f81d977c6e1765eae6404c"
+        },
+        "js/cases.js": {
+          "served": "b233ba3d66662d434aebff0ed9830b9c6d0ad6b30a7a26cfdaaf1226d2773fbd",
+          "game_source": "b233ba3d66662d434aebff0ed9830b9c6d0ad6b30a7a26cfdaaf1226d2773fbd"
+        },
+        "js/cipher.js": {
+          "served": "90cc6eb7e6605a57de428b3fb63ed8c79310e39e22727dae2964f59856e4fe74",
+          "game_source": "90cc6eb7e6605a57de428b3fb63ed8c79310e39e22727dae2964f59856e4fe74"
+        },
+        "js/config.js": {
+          "served": "eef12f99ba47b2880a36819d6ab678fab5bc1393901db91f474abcc8d4eb3888",
+          "game_source": "eef12f99ba47b2880a36819d6ab678fab5bc1393901db91f474abcc8d4eb3888"
+        },
+        "js/data.js": {
+          "served": "aa00152cccb198acfe09cea55992de03c4ea806e66b34b42d1195eceb78c3795",
+          "game_source": "aa00152cccb198acfe09cea55992de03c4ea806e66b34b42d1195eceb78c3795"
+        },
+        "js/dispatch.js": {
+          "served": "eddf207734d2667409245c8cdd6967effc99cbd4e8d94a28407d04d31e89cdea",
+          "game_source": "eddf207734d2667409245c8cdd6967effc99cbd4e8d94a28407d04d31e89cdea"
+        },
+        "js/experience.js": {
+          "served": "ed68ad6e40a4fa2120acd17f34c95ea827bdd9bfc503de7928d69b723d36757e",
+          "game_source": "ed68ad6e40a4fa2120acd17f34c95ea827bdd9bfc503de7928d69b723d36757e"
+        },
+        "js/festival.js": {
+          "served": "3213983fbbdff0af47497684b734288d9ad9322cd6e819982ebc2429adba18be",
+          "game_source": "3213983fbbdff0af47497684b734288d9ad9322cd6e819982ebc2429adba18be"
+        },
+        "js/fleet.js": {
+          "served": "c8924aa3d7b65ff6baf038262c69fb5d111068390d18508059fe20f6202906bf",
+          "game_source": "c8924aa3d7b65ff6baf038262c69fb5d111068390d18508059fe20f6202906bf"
+        },
+        "js/ladder.js": {
+          "served": "5c75ef5747c75f684ef7717eeed108832229e695aa15f24e2524befe9c175f0f",
+          "game_source": "5c75ef5747c75f684ef7717eeed108832229e695aa15f24e2524befe9c175f0f"
+        },
+        "js/mail.js": {
+          "served": "51f8ebd5c5459f2e1a96145016f6c20390f942a541823b05caf94dc2f2095b38",
+          "game_source": "51f8ebd5c5459f2e1a96145016f6c20390f942a541823b05caf94dc2f2095b38"
+        },
+        "js/main.js": {
+          "served": "cb9ee1afb5773b2b89501c81fd36bf35b1a4a56742a3f82fc139e13a44992d67",
+          "game_source": "cb9ee1afb5773b2b89501c81fd36bf35b1a4a56742a3f82fc139e13a44992d67"
+        },
+        "js/market.js": {
+          "served": "26f6ec5b304d47c49d2b15345cb7525257ca562a82e50ab32153a9310359d031",
+          "game_source": "26f6ec5b304d47c49d2b15345cb7525257ca562a82e50ab32153a9310359d031"
+        },
+        "js/progression.js": {
+          "served": "c2ce4aea71947b1d536683c9537471f042caeae95185e808f4d0d831c7dbd821",
+          "game_source": "c2ce4aea71947b1d536683c9537471f042caeae95185e808f4d0d831c7dbd821"
+        },
+        "js/store.js": {
+          "served": "d2e2540ae0dc8ed8f8e1dca9d7c0ea96cb202d5b566daac287a998d35d4e46db",
+          "game_source": "d2e2540ae0dc8ed8f8e1dca9d7c0ea96cb202d5b566daac287a998d35d4e46db"
+        },
+        "js/training.js": {
+          "served": "7c3054e43e2aad6db70ca58b838c40e720392a80f1c067434af4bf2e9ed308da",
+          "game_source": "7c3054e43e2aad6db70ca58b838c40e720392a80f1c067434af4bf2e9ed308da"
+        },
+        "js/ui.js": {
+          "served": "5db5ee07011a73ffd729aec05fcb3964ef3cff4bcf385a24ce2ffc699b3d0422",
+          "game_source": "5db5ee07011a73ffd729aec05fcb3964ef3cff4bcf385a24ce2ffc699b3d0422"
+        },
+        "js/vigil.js": {
+          "served": "329a4b28ac3ec73754cc391845807f20e09f4a7f1afa585a813a3dba51f18cf4",
+          "game_source": "329a4b28ac3ec73754cc391845807f20e09f4a7f1afa585a813a3dba51f18cf4"
+        },
+        "js/voyage-map.js": {
+          "served": "fc17b8951d1e0b599df2fe8c3e52d5e7c9483643a36e6b0d313cf553e5e172d9",
+          "game_source": "fc17b8951d1e0b599df2fe8c3e52d5e7c9483643a36e6b0d313cf553e5e172d9"
+        },
+        "js/voyage.js": {
+          "served": "89905c5dd25b8b13c17fd37e97a567cbe32e2022b9679b8f6a0cdc20632f8f04",
+          "game_source": "89905c5dd25b8b13c17fd37e97a567cbe32e2022b9679b8f6a0cdc20632f8f04"
+        },
+        "js/workshop.js": {
+          "served": "9337f55e6b5cc5e24ce5f8067f26e2753e6bcbee1a7e071a4083616dc71e9766",
+          "game_source": "9337f55e6b5cc5e24ce5f8067f26e2753e6bcbee1a7e071a4083616dc71e9766"
+        },
+        "js/world.js": {
+          "served": "e2114a286bbd1948f111dfb5b4df8187af8d3f4d84233f93157825cdb4b2ee27",
+          "game_source": "e2114a286bbd1948f111dfb5b4df8187af8d3f4d84233f93157825cdb4b2ee27"
+        },
+        "mobile.css": {
+          "served": "0cc886eb2ca69fe8c77904cfb7ebbd03c8c7118847e3a2aa787ff4f4fd6c4311",
+          "game_source": "0cc886eb2ca69fe8c77904cfb7ebbd03c8c7118847e3a2aa787ff4f4fd6c4311"
+        },
+        "style.css": {
+          "served": "7297ff943077e1dfa69070fba353027bcc8fc3be04770551939e570cab6a5959",
+          "game_source": "7297ff943077e1dfa69070fba353027bcc8fc3be04770551939e570cab6a5959"
+        },
+        "voyage-map.css": {
+          "served": "df6d0ddcff8e2c72f9f54f67be338602961ac1463975e3f4e4df31205ea9dc08",
+          "game_source": "df6d0ddcff8e2c72f9f54f67be338602961ac1463975e3f4e4df31205ea9dc08"
+        },
+        "voyage-screen.css": {
+          "served": "ba687d92c5720b9a7163cb1b693a9133f464f5d910f9bc6f012f8f845a8d72af",
+          "game_source": "ba687d92c5720b9a7163cb1b693a9133f464f5d910f9bc6f012f8f845a8d72af"
+        },
+        "voyage.css": {
+          "served": "43bf47605ada4f0e2a71e88256016d21f8ee98ba3204fe9c9691eb45c92ed2da",
+          "game_source": "43bf47605ada4f0e2a71e88256016d21f8ee98ba3204fe9c9691eb45c92ed2da"
+        }
+      },
+      "browser": "Edg/156.0.4314.50",
+      "steps": [
+        {
+          "step": "signed, wrong actual leader",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c01",
+            "c04"
+          ],
+          "leader": "c04",
+          "progress": 0,
+          "claimed": false,
+          "claim_disabled": true,
+          "diagnosis": "leader",
+          "displayed": "契约 01\n静默护送\n\n签约角色领队，最多两人，主线无减员取胜两场。\n\n斥候札记 ×2 · 星钢板 ×4\n\n签约领队 龙音 · 0/2\n\n实际出战：灯里、龙音。请将签约角色放在编队第一位。\n\n调整编队\n前往主线\n交付战报领奖",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 25
+          },
+          "file": "02-after-wrong-leader.png",
+          "bytes": 113336,
+          "sha256": "dc57607d8fd556e8cf7c1df2a4cf4b38ea2b34d72b0181cd5ccd86d265be3575"
+        },
+        {
+          "step": "formation corrected, not yet credited",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 0,
+          "claimed": false,
+          "claim_disabled": true,
+          "diagnosis": "ready",
+          "displayed": "契约 01\n静默护送\n\n签约角色领队，最多两人，主线无减员取胜两场。\n\n斥候札记 ×2 · 星钢板 ×4\n\n签约领队 龙音 · 0/2\n\n实际出战：龙音、灯里。当前编队符合出战条件；是否计数以本次服务器战报为准。\n\n调整编队\n前往主线\n交付战报领奖",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 25
+          }
+        },
+        {
+          "step": "manual victory receipt",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 1,
+          "claimed": false,
+          "claim_disabled": null,
+          "diagnosis": null,
+          "displayed": "全员存活 2/2\n1 回合 · 目标 6\n刷新最佳\n\n芦岸浮标 · 剧情\n\n雾森边境 · 剧情 12/24 ★\n\n本地模拟战报（非正式战斗或奖励）\n静默护送 · 委托 1/2\n返回副本\n再来一次",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 25
+          },
+          "file": "03-manual-report.png",
+          "bytes": 181541,
+          "sha256": "10e55cf5238e541944c6e94ad7b84080b69c5cf01745868501d6089507d61e82"
+        },
+        {
+          "step": "one report, cannot claim",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 1,
+          "claimed": false,
+          "claim_disabled": true,
+          "diagnosis": "ready",
+          "displayed": "契约 01\n静默护送\n\n签约角色领队，最多两人，主线无减员取胜两场。\n\n斥候札记 ×2 · 星钢板 ×4\n\n签约领队 龙音 · 1/2\n\n实际出战：龙音、灯里。当前编队符合出战条件；是否计数以本次服务器战报为准。\n\n调整编队\n前往主线\n交付战报领奖",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 25
+          },
+          "file": "04-one-of-two.png",
+          "bytes": 116850,
+          "sha256": "3cb8d2af75cb9915b67711cd270d097497d2b8778d95bdbe3d4e827b7aee7ce8"
+        },
+        {
+          "step": "three-star story sweep explanation",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 1,
+          "claimed": false,
+          "claim_disabled": null,
+          "diagnosis": null,
+          "displayed": "三星扫荡\n星锻矿 ×2\n研训墨 ×1\n\n每次将上述固定物资寄至邮箱，消耗 2 体力。已签主线委托时，服务器按当前编队逐场验战报；符合条款才计数，不凭历史三星计数。每成功扫荡一次，计入每日「三程巡航」一次；不计其他每日战斗任务。不发站点额度、首胜、首次三星或额外战利品。\n\n扫荡 1 次 · 2 体力\n扫荡 3 次 · 6 体力",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 25
+          },
+          "file": "05-sweep-rules.png",
+          "bytes": 169729,
+          "sha256": "3fa854d55903adbdeb35088885737e68818ee55b2ba4317ec30ef063ef9a9e3b"
+        },
+        {
+          "step": "after identical one-sweep intent",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 2,
+          "claimed": false,
+          "claim_disabled": false,
+          "diagnosis": null,
+          "displayed": "契约 01\n静默护送\n\n签约角色领队，最多两人，主线无减员取胜两场。\n\n斥候札记 ×2 · 星钢板 ×4\n\n签约领队 龙音 · 2/2\n\n交付战报领奖",
+          "materials": {
+            "field_notes": 0,
+            "gear_plate": 25
+          },
+          "file": "07-ready-to-claim.png",
+          "bytes": 116164,
+          "sha256": "9bc11f0d370573de1f9038e792401d21f666aab3f9233702627ab3f450daac03"
+        },
+        {
+          "step": "full reload, second touch on claimed button",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 2,
+          "claimed": true,
+          "claim_disabled": true,
+          "diagnosis": null,
+          "displayed": "契约 01\n静默护送\n\n签约角色领队，最多两人，主线无减员取胜两场。\n\n斥候札记 ×2 · 星钢板 ×4\n\n签约领队 龙音 · 2/2\n\n已领取",
+          "materials": {
+            "field_notes": 2,
+            "gear_plate": 29
+          },
+          "file": "08-claimed-after-reload.png",
+          "bytes": 115590,
+          "sha256": "0b68ee4f4176e7a4e72ea9b579193345bb9a0dad697b51df4d05cdd08c18727b"
+        },
+        {
+          "step": "late resource dungeon briefing before spending stamina",
+          "width": 390,
+          "document_width": 390,
+          "squad": [
+            "c04",
+            "c01"
+          ],
+          "leader": "c04",
+          "progress": 2,
+          "claimed": true,
+          "claim_disabled": null,
+          "diagnosis": null,
+          "displayed": "敌情 · 危境\n\n敌人为星系，可用时系克制。映伤 · 反弹12%生命伤害。准备护盾或治疗，避免主攻手被反伤击倒。\n\n相对本关基础：生命 ×2.98 · 攻击 ×2.52 · 防御 ×2.06。难度固定，不随你的战力上涨。",
+          "materials": {
+            "field_notes": 2,
+            "gear_plate": 29
+          },
+          "file": "09-salvage-briefing.png",
+          "bytes": 167986,
+          "sha256": "25ae7514fcffa6b17c9572e3bf60b9697aab29a83f2472a3fc29f70001a0cc4c"
+        }
+      ],
+      "requests": [
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "squad",
+            "squad": [
+              "c01"
+            ]
+          },
+          "complete": true,
+          "receipt": {
+            "progress": null,
+            "claimed": false,
+            "squad": [
+              "c01"
+            ],
+            "drops": [
+              "本地编队已保存；已开局的战报不变。"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "squad",
+            "squad": [
+              "c01",
+              "c04"
+            ]
+          },
+          "complete": true,
+          "receipt": {
+            "progress": null,
+            "claimed": false,
+            "squad": [
+              "c01",
+              "c04"
+            ],
+            "drops": [
+              "本地编队已保存；已开局的战报不变。"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "contract_sign",
+            "choice": "courier",
+            "girl_id": "c04",
+            "item_id": "2026-11-28"
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 0,
+            "claimed": false,
+            "squad": [
+              "c01",
+              "c04"
+            ],
+            "drops": [
+              "本地已立约 · 静默护送"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "squad",
+            "squad": [
+              "c04"
+            ]
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 0,
+            "claimed": false,
+            "squad": [
+              "c04"
+            ],
+            "drops": [
+              "本地编队已保存；已开局的战报不变。"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "squad",
+            "squad": [
+              "c04",
+              "c01"
+            ]
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 0,
+            "claimed": false,
+            "squad": [
+              "c04",
+              "c01"
+            ],
+            "drops": [
+              "本地编队已保存；已开局的战报不变。"
+            ]
+          }
+        },
+        {
+          "endpoint": "run/start",
+          "intent": {
+            "stage": "v1s1"
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 0,
+            "claimed": false,
+            "squad": [
+              "c04",
+              "c01"
+            ],
+            "drops": [],
+            "report_roster": [
+              "c04",
+              "c01"
+            ]
+          }
+        },
+        {
+          "endpoint": "run/finish",
+          "intent": {},
+          "complete": true,
+          "receipt": {
+            "win": true,
+            "alive_n": 2,
+            "total_n": 2,
+            "rounds": 1,
+            "stars": 3,
+            "progress": 1,
+            "claimed": false,
+            "squad": [
+              "c04",
+              "c01"
+            ],
+            "drops": [
+              "本地模拟战报（非正式战斗或奖励）",
+              "静默护送 · 委托 1/2"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "voyage_sweep",
+            "choice": "2026-11-28",
+            "count": 1,
+            "item_id": "s1"
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 2,
+            "claimed": false,
+            "squad": [
+              "c04",
+              "c01"
+            ],
+            "drops": [
+              "物资已发送至邮箱，领取附件后入库",
+              "星锻矿 x2",
+              "研训墨 x1",
+              "静默护送 · 委托 2/2"
+            ]
+          }
+        },
+        {
+          "endpoint": "action",
+          "intent": {
+            "action": "dispatch_contract_claim",
+            "item_id": "2026-11-28"
+          },
+          "complete": true,
+          "receipt": {
+            "progress": 2,
+            "claimed": true,
+            "squad": [
+              "c04",
+              "c01"
+            ],
+            "drops": [
+              "斥候札记 ×2",
+              "星钢板 ×4"
+            ]
+          }
+        }
+      ],
+      "page_errors": []
+    }
+  }
+}

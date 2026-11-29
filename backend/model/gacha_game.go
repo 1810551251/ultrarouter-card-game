@@ -72,11 +72,13 @@ type GachaOwnedGirl struct {
 	PeakLevel   int                            `json:"peak_level,omitempty"`
 	Exp         int                            `json:"exp"`
 	Shards      int                            `json:"shards"`
+	Copies      int                            `json:"copies,omitempty"`
 	Sockets     int                            `json:"sockets"`
 	Gems        []string                       `json:"gems"`
 	Talent      string                         `json:"talent,omitempty"`
 	Sigil       string                         `json:"sigil,omitempty"`
 	Carry       string                         `json:"carry,omitempty"`
+	CarryXP     int                            `json:"carry_xp,omitempty"`
 	Awakening   int                            `json:"awakening,omitempty"`
 	Branch      string                         `json:"branch,omitempty"`
 	WeaponLevel int                            `json:"weapon_level,omitempty"`
@@ -90,6 +92,7 @@ type GachaOwnedGirl struct {
 	Equipment   map[string]GachaEquipmentPiece `json:"equipment,omitempty"`
 }
 type GachaGameDaily struct {
+	ArtifactFree   map[string]bool   `json:"artifact_free,omitempty"`
 	CaptainLog     *GachaCaptainDay  `json:"captain_log,omitempty"`
 	VoyageAttempts map[string]int    `json:"voyage_attempts,omitempty"`
 	Dispatch       *GachaDispatchDay `json:"dispatch,omitempty"`
@@ -141,6 +144,8 @@ type GachaGameState struct {
 	Mats             map[string]int             `json:"mats"`
 	GemInventory     map[string]int             `json:"gem_inventory"`
 	CarryInventory   map[string]int             `json:"carry_inventory"`
+	CarryStoredXP    map[string]map[int]int     `json:"carry_stored_xp,omitempty"`
+	Market           GachaMarketStock           `json:"market"`
 	ChipInventory    map[string]int             `json:"chip_inventory"`
 	Sigils           map[string]*GachaSigil     `json:"sigils"`
 	Activity         GachaRunActivity           `json:"activity"`
@@ -218,6 +223,7 @@ type GachaSkills struct {
 }
 type GachaGirl struct {
 	ID       string      `json:"id"`
+	Sources  []string    `json:"sources,omitempty"`
 	Name     string      `json:"name"`
 	Rarity   string      `json:"rarity"`
 	Elem     string      `json:"elem"`
@@ -230,6 +236,7 @@ type GachaGirl struct {
 	Skills   GachaSkills `json:"skills"`
 }
 type GachaStage struct {
+	difficulty  *GachaIssuedDifficulty
 	ID          string  `json:"id"`
 	Name        string  `json:"name"`
 	Img         string  `json:"img"`
@@ -328,7 +335,7 @@ var gachaCatalog = func() *GachaCatalog {
 	if err := common.Unmarshal(gachaCatalogJSON, &catalog); err != nil {
 		panic(err)
 	}
-	if len(catalog.Girls) != 28 || len(catalog.Stages) != 24 || catalog.StaminaRegenMin < 1 {
+	if len(catalog.Girls) != 28 || len(catalog.Stages) != 24 || catalog.StaminaRegenMin < 1 || !validGachaCardSources(catalog.Girls) {
 		panic("invalid gacha catalog")
 	}
 	return &catalog
@@ -369,21 +376,21 @@ type GachaPullResult struct {
 	Shards int    `json:"shards"`
 }
 type GachaActionResult struct {
-	Ladder           *GachaLadderResult         `json:"ladder,omitempty"`
-	Feed             *GachaFeedReceipt          `json:"feed,omitempty"`
-	ArtifactLoot     []GachaArtifactLoot        `json:"artifact_loot,omitempty"`
-	Save             *GachaGameState            `json:"save"`
-	Revision         int64                      `json:"revision"`
-	Drops            []string                   `json:"drops,omitempty"`
-	Guild            *GachaGuildView            `json:"guild,omitempty"`
-	Results          []GachaPullResult          `json:"results,omitempty"`
-	Arena            *GachaArenaResult          `json:"arena,omitempty"`
-	Queue            *GachaArenaQueueView       `json:"queue,omitempty"`
-	Room             *GachaArenaRoomView        `json:"room,omitempty"`
-	Exchange         *GachaTokenExchangeReceipt `json:"exchange,omitempty"`
-	Decomposition    *GachaShardDecomposition   `json:"decomposition,omitempty"`
-	Sigil            *GachaSigil                `json:"sigil,omitempty"`
-	ProgressionRules *GachaProgressionConfig    `json:"progression_rules,omitempty"`
+	Ladder           *GachaLadderResult       `json:"ladder,omitempty"`
+	Feed             *GachaFeedReceipt        `json:"feed,omitempty"`
+	ArtifactLoot     []GachaArtifactLoot      `json:"artifact_loot,omitempty"`
+	ArtifactPayment  *GachaArtifactPayment    `json:"artifact_payment,omitempty"`
+	Save             *GachaGameState          `json:"save"`
+	Revision         int64                    `json:"revision"`
+	Drops            []string                 `json:"drops,omitempty"`
+	Guild            *GachaGuildView          `json:"guild,omitempty"`
+	Results          []GachaPullResult        `json:"results,omitempty"`
+	Arena            *GachaArenaResult        `json:"arena,omitempty"`
+	Queue            *GachaArenaQueueView     `json:"queue,omitempty"`
+	Room             *GachaArenaRoomView      `json:"room,omitempty"`
+	Decomposition    *GachaShardDecomposition `json:"decomposition,omitempty"`
+	Sigil            *GachaSigil              `json:"sigil,omitempty"`
+	ProgressionRules *GachaProgressionConfig  `json:"progression_rules,omitempty"`
 }
 type GachaShardDecomposition struct {
 	GirlID string `json:"girl_id"`
@@ -394,14 +401,15 @@ type GachaShardDecomposition struct {
 	Amount int    `json:"quantity,omitempty"`
 }
 type GachaRunResult struct {
-	ID       string             `json:"id"`
-	Stage    string             `json:"stage"`
-	ReadyAt  int64              `json:"ready_at"`
-	ExpireAt int64              `json:"expire_at"`
-	Result   *GachaBattleReport `json:"result"`
-	Save     *GachaGameState    `json:"save"`
-	Revision int64              `json:"revision"`
-	Scene    *GachaRunScene     `json:"scene,omitempty"`
+	ID         string                 `json:"id"`
+	Stage      string                 `json:"stage"`
+	ReadyAt    int64                  `json:"ready_at"`
+	ExpireAt   int64                  `json:"expire_at"`
+	Result     *GachaBattleReport     `json:"result"`
+	Save       *GachaGameState        `json:"save"`
+	Revision   int64                  `json:"revision"`
+	Scene      *GachaRunScene         `json:"scene,omitempty"`
+	Difficulty *GachaIssuedDifficulty `json:"difficulty,omitempty"`
 }
 type GachaRunScene struct {
 	Name      string `json:"name"`
@@ -409,6 +417,7 @@ type GachaRunScene struct {
 	StarRound int    `json:"star_round"`
 }
 type GachaRunSnapshot struct {
+	Difficulty         *GachaIssuedDifficulty       `json:"difficulty,omitempty"`
 	StaminaDrops       []string                     `json:"stamina_drops,omitempty"`
 	VoyageVersion      int                          `json:"voyage_version,omitempty"`
 	ContractDay        string                       `json:"contract_day,omitempty"`
@@ -533,7 +542,13 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	}
 	migrateGachaVoyage(&state)
 	regenGachaState(&state, now)
+	if err := syncGachaMarket(&state, now); err != nil {
+		return nil, nil, err
+	}
 	if err := syncGachaCaptain(&state); err != nil {
+		return nil, nil, err
+	}
+	if err := migrateGachaCaptainDay(tx, userID, &state, now); err != nil {
 		return nil, nil, err
 	}
 	if err := syncGachaFestival(&state, now); err != nil {
@@ -562,7 +577,7 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 		return nil, nil, ErrGachaRunState
 	}
 	for _, own := range state.Girls {
-		if own.Talent != "" && (!slices.Contains(gachaTalentIDs, own.Talent) || own.Star < 3) {
+		if own == nil || own.Copies < 0 || own.Copies > gachaMaxResource || own.Copies > 0 && !gachaCardOwned(own) || own.Talent != "" && (!slices.Contains(gachaTalentIDs, own.Talent) || own.Star < 3) {
 			return nil, nil, ErrGachaRunState
 		}
 	}
@@ -580,6 +595,7 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	if err := normalizeGachaProgression(&state, now, rules); err != nil {
 		return nil, nil, err
 	}
+	reconcileGachaCaptainDay(&state)
 	return &player, &state, nil
 }
 func storeGachaPlayer(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, now time.Time) error {
@@ -597,6 +613,7 @@ func storeGachaPlayer(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, n
 		return err
 	}
 	state.Power = power
+	reconcileGachaCaptainDay(state)
 	if err := deliverGachaDailyMail(state, now); err != nil {
 		return err
 	}
@@ -657,6 +674,9 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 	if !validateGachaUUID(intent.RequestID) || intent.Action != "card_feed" && intent.Materials != nil {
 		return ErrGachaIntent
 	}
+	if strings.HasPrefix(intent.Action, "world_") || intent.Action == "card_recycle_copy" {
+		return validateGachaWorldIntent(intent)
+	}
 	if strings.HasPrefix(intent.Action, "ladder_") {
 		return validateGachaLadderIntent(intent)
 	}
@@ -682,7 +702,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return validateGachaVoyageIntent(intent)
 	case "voyage_sweep":
 		return validateGachaSweepIntent(intent)
-	case "captain_task", "captain_supply":
+	case "captain_task", "captain_supply", "captain_chest":
 		return validateGachaCaptainIntent(intent)
 	case "card_feed":
 		return validateGachaFeedIntent(intent)
@@ -705,6 +725,9 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 	if strings.HasPrefix(intent.Action, "carry_") {
 		return validateGachaCarryIntent(intent)
 	}
+	if intent.Action == "shop" || intent.Action == "shop_refresh" || intent.Action == "use_stamina_pack" {
+		return validateGachaMarketIntent(intent)
+	}
 	if intent.Choice != nil || intent.Config != nil {
 		return ErrGachaIntent
 	}
@@ -714,10 +737,6 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return ErrGachaIntent
 	}
 	switch intent.Action {
-	case "token_exchange":
-		if intent.Count == nil || *intent.Count < 1 || *intent.Count > gachaMaxResource || intent.GirlID != nil || intent.Squad != nil || intent.Enabled != nil {
-			return ErrGachaIntent
-		}
 	case "room_create", "room_join", "room_ready", "room_leave":
 		if intent.Count != nil || intent.GirlID != nil || intent.Squad != nil || intent.Enabled != nil {
 			return ErrGachaIntent
@@ -727,10 +746,6 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 				return ErrGachaIntent
 			}
 		} else if intent.RoomID == nil || !validateGachaUUID(*intent.RoomID) {
-			return ErrGachaIntent
-		}
-	case "shop":
-		if intent.ItemID == nil || gachaShopItem(*intent.ItemID) == nil || intent.Count != nil || intent.GirlID != nil || intent.Squad != nil || intent.Enabled != nil {
 			return ErrGachaIntent
 		}
 	case "arena_join", "arena_cancel":
@@ -887,20 +902,8 @@ func gachaChance(rate float64) (bool, error) {
 	n, err := gachaRandom(1_000_000)
 	return float64(n) < rate*1_000_000, err
 }
-func gachaRandomGirl(rarity string) (*GachaGirl, error) {
-	pool := []*GachaGirl{}
-	for i := range gachaCatalog.Girls {
-		if gachaCatalog.Girls[i].Rarity == rarity {
-			pool = append(pool, &gachaCatalog.Girls[i])
-		}
-	}
-	n, err := gachaRandom(len(pool))
-	if err != nil {
-		return nil, err
-	}
-	return pool[n], nil
-}
 func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*GachaActionResult, error) {
+	worldStarted := time.Now()
 	if err := ValidateGachaAction(intent); err != nil {
 		return nil, err
 	}
@@ -922,9 +925,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 		return nil, err
 	}
 	result := &GachaActionResult{}
-	walletDelta := 0
 	err = gachaTransaction(func(tx *gorm.DB) error {
-		walletDelta = 0
 		player, state, err := loadGachaPlayer(tx, userID, now)
 		if err != nil {
 			return err
@@ -939,6 +940,14 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			mailBefore = beginGachaMailRewards(state)
 		}
 		switch intent.Action {
+		case "world_pull", "world_chest", "world_rank":
+			if err := applyGachaWorld(tx, userID, state, intent, result, now, worldStarted); err != nil {
+				return err
+			}
+		case "card_recycle_copy":
+			if err := recycleGachaWholeCopy(state, *intent.GirlID, result); err != nil {
+				return err
+			}
 		case "mail_read", "mail_claim", "mail_all", "mail_delete_read", "redeem_code":
 			if err := applyGachaMail(state, intent, result, now); err != nil {
 				return err
@@ -949,7 +958,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaProgressionAction(tx, userID, state, growthIntent, result, now); err != nil {
 				return err
 			}
-		case "captain_task", "captain_supply":
+		case "captain_task", "captain_supply", "captain_chest":
 			if err := applyGachaCaptainClaim(state, intent, result, now); err != nil {
 				return err
 			}
@@ -985,14 +994,8 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaSkillAction(state, intent, result, now); err != nil {
 				return err
 			}
-		case "token_exchange":
-			result.Exchange, err = exchangeGachaTokens(tx, userID, state, *intent.Count)
-			if err != nil {
-				return err
-			}
-			walletDelta = -result.Exchange.CostQuota
-		case "shop":
-			if err := buyGachaShopItem(state, *intent.ItemID); err != nil {
+		case "shop", "shop_refresh", "use_stamina_pack":
+			if err := applyGachaMarketIntent(state, intent, result, now); err != nil {
 				return err
 			}
 		case "gacha":
@@ -1038,25 +1041,13 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				if rarity != "R" {
 					tenGotSR = true
 				}
-				girl, err := gachaRandomGirl(rarity)
+				girl, err := pickGachaSourceGirl(rarity, "summon", "", gachaRandom)
 				if err != nil {
 					return err
 				}
-				own := state.Girls[girl.ID]
-				pull := GachaPullResult{GirlID: girl.ID, IsNew: own == nil || own.Star == 0}
-				if pull.IsNew {
-					shards := 0
-					if own != nil {
-						shards = own.Shards
-					}
-					state.Girls[girl.ID] = &GachaOwnedGirl{Star: gachaCatalog.Rarity[rarity].BaseStar, Level: 1, Shards: shards, Gems: newGachaGemSlots()}
-				} else {
-					if own.Shards > gachaMaxResource-girl.DupGain {
-						return ErrGachaFunds
-					}
-					own.Shards += girl.DupGain
-					pull.Dup = true
-					pull.Shards = girl.DupGain
+				pull, err := grantGachaWholeCard(state, girl, "summon")
+				if err != nil {
+					return err
 				}
 				result.Results = append(result.Results, pull)
 			}
@@ -1192,7 +1183,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaEquipmentAction(state, *intent.GirlID, *intent.ItemID, intent.Action, result); err != nil {
 				return err
 			}
-		case "carry_craft", "carry_equip", "carry_remove":
+		case "carry_craft", "carry_equip", "carry_remove", "carry_enhance":
 			if err := applyGachaCarryAction(state, intent, result); err != nil {
 				return err
 			}
@@ -1277,11 +1268,6 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 	if err != nil {
 		return nil, err
 	}
-	if walletDelta != 0 && common.RedisEnabled {
-		if cacheErr := cacheIncrUserQuota(userID, int64(walletDelta)); cacheErr != nil {
-			common.SysError(fmt.Sprintf("gacha token exchange cache sync failed for user %d: %v", userID, cacheErr))
-		}
-	}
 	return result, nil
 }
 
@@ -1309,6 +1295,7 @@ func gachaRunView(run *GachaRun, state *GachaGameState, revision int64) (*GachaR
 	if err := common.Unmarshal([]byte(run.Snapshot), &snapshot); err != nil {
 		return nil, err
 	}
+	view.Difficulty = snapshot.Difficulty
 	if snapshot.Mode != "" {
 		stage, err := specialGachaStageFromSnapshot(snapshot, run.Stage)
 		if err != nil {
@@ -1370,7 +1357,7 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 		if stage.UnlockStage != "" && !state.Cleared[stage.UnlockStage] {
 			return ErrGachaLocked
 		}
-		snapshot.RulesVersion = gachaStaminaXPVersion
+		snapshot.RulesVersion = gachaUncappedTokenVersion
 		issueGachaVigil(state, &snapshot)
 		issueGachaDispatch(state, stage, &snapshot)
 		if snapshot.ProgressionVersion == 0 {
@@ -1406,7 +1393,11 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 		} else if snapshot.Mode == "weekly_boss" {
 			state.WeeklyBoss.Attempts++
 		}
-		report, err := SimulateGachaCombat(&combatState, *stage)
+		combatStage, err := issueGachaCombatStage(*stage, &snapshot, state.Cleared)
+		if err != nil {
+			return err
+		}
+		report, err := SimulateGachaCombat(&combatState, combatStage)
 		if err != nil {
 			return err
 		}
@@ -1464,21 +1455,50 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 	return result, nil
 }
 
-func awardGachaGameRewards(state *GachaGameState, stage *GachaStage, snapshot *GachaRunSnapshot, report *GachaBattleReport, result *GachaFinishResult) error {
-	token, err := gachaRandomRange(stage.TokenRange)
+const gachaUncappedTokenVersion = 10
+
+func gachaBattleTokenRange(stage *GachaStage) [2]int {
+	if stage.Cost < 2 || stage.TokenRange[1] == 0 {
+		return [2]int{}
+	}
+	return [2]int{max(1, stage.Cost/3), stage.Cost / 2}
+}
+
+func awardGachaBattleTokens(state *GachaGameState, stage *GachaStage, snapshot *GachaRunSnapshot) (int, error) {
+	payout := stage.TokenRange
+	if snapshot.RulesVersion >= gachaUncappedTokenVersion {
+		payout = gachaBattleTokenRange(stage)
+	}
+	token, err := gachaRandomRange(payout)
 	if err != nil {
-		return err
+		return 0, err
+	}
+	if snapshot.Mode == "expedition" && snapshot.Route == "fortune" {
+		token = (token*125 + 99) / 100
+		if snapshot.RulesVersion >= gachaUncappedTokenVersion {
+			token = min(token, payout[1])
+		}
 	}
 	if snapshot.MultiUsed {
 		token *= 2
 	}
-	real := min(token, max(0, gachaCatalog.TokenBudget-state.Daily.TokenGained))
-	if state.Token > gachaMaxResource-real {
-		return ErrGachaFunds
+	if snapshot.RulesVersion < gachaUncappedTokenVersion {
+		token = min(token, max(0, gachaCatalog.TokenBudget-state.Daily.TokenGained))
 	}
-	state.Token += real
-	state.Daily.TokenGained += real
-	result.Drops = append(result.Drops, fmt.Sprintf("代币 x%d", real))
+	if state.Daily.TokenGained < 0 || state.Daily.TokenGained > math.MaxInt-token || state.Token > gachaMaxResource-token {
+		return 0, ErrGachaCapacity
+	}
+	state.Token += token
+	state.Daily.TokenGained += token
+	return token, nil
+}
+
+func awardGachaGameRewards(state *GachaGameState, stage *GachaStage, snapshot *GachaRunSnapshot, report *GachaBattleReport, result *GachaFinishResult) error {
+	token, err := awardGachaBattleTokens(state, stage, snapshot)
+	if err != nil {
+		return err
+	}
+	result.Drops = append(result.Drops, fmt.Sprintf("代币 x%d", token))
 	gold, err := gachaRandomRange(stage.Gold)
 	if err != nil {
 		return err
@@ -1541,44 +1561,18 @@ func awardGachaGameRewards(state *GachaGameState, stage *GachaStage, snapshot *G
 		if !ok {
 			continue
 		}
-		pool := []GachaGirl{}
+		element := ""
 		if family, ok := gachaSigilFamilies[stage.LootFamily]; ok && snapshot.RulesVersion >= 2 {
-			for _, girl := range gachaCatalog.Girls {
-				if girl.Rarity == drop.rarity && girl.Elem == family.Element {
-					pool = append(pool, girl)
-				}
-			}
+			element = family.Element
 		}
-		var girl *GachaGirl
-		if len(pool) > 0 {
-			index, pickErr := gachaRandom(len(pool))
-			if pickErr != nil {
-				return pickErr
-			}
-			girl = &pool[index]
-		} else {
-			girl, err = gachaRandomGirl(drop.rarity)
-		}
+		girl, err := pickGachaSourceGirl(drop.rarity, "voyage", element, gachaRandom)
 		if err != nil {
 			return err
 		}
-		own := state.Girls[girl.ID]
-		if own == nil {
-			own = &GachaOwnedGirl{Gems: newGachaGemSlots()}
-			state.Girls[girl.ID] = own
+		if err := grantGachaSourceShards(state, girl, "voyage", drop.count); err != nil {
+			return err
 		}
-		if own.Shards > gachaMaxResource-drop.count {
-			return ErrGachaFunds
-		}
-		own.Shards += drop.count
-		if snapshot.RulesVersion < gachaStaminaXPVersion && own.Star == 0 && own.Shards >= gachaCatalog.Rarity[drop.rarity].ShardToUnlock {
-			own.Shards -= gachaCatalog.Rarity[drop.rarity].ShardToUnlock
-			own.Star = gachaCatalog.Rarity[drop.rarity].BaseStar
-			own.Level = 1
-			result.Drops = append(result.Drops, "新少女解锁："+girl.Name)
-		} else {
-			result.Drops = append(result.Drops, fmt.Sprintf("%s碎片 x%d", girl.Name, drop.count))
-		}
+		result.Drops = append(result.Drops, fmt.Sprintf("%s碎片 x%d", girl.Name, drop.count))
 	}
 	bonus, err := gachaChance(0.08)
 	if err != nil {
@@ -1665,6 +1659,9 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 			mailBefore = beginGachaMailRewards(state)
 		}
 		settleGachaCaptainRun(state, stage, &snapshot, result)
+		if snapshot.RulesVersion >= gachaExperienceLootVersion {
+			settleGachaDispatch(state, stage, &snapshot, &report, result)
+		}
 		if snapshot.Mode != "" {
 			if result.Win {
 				result.Stars = report.Stars
@@ -1700,7 +1697,6 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 			}
 			if snapshot.RulesVersion >= gachaExperienceLootVersion {
 				settleGachaVigil(state, stage, &snapshot, &report, result)
-				settleGachaDispatch(state, stage, &snapshot, &report, result)
 				if err := awardGachaExperienceMaterials(state, stage, result); err != nil {
 					return err
 				}

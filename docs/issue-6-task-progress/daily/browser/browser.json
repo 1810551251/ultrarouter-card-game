@@ -1,0 +1,400 @@
+{
+  "environment": "isolated synthetic loopback, production JS, no Go/DB",
+  "browser": "Edg/156.0.4314.50",
+  "steps": [
+    {
+      "step": "30 points: one of four chests available",
+      "page": "page-captain",
+      "width": 390,
+      "document_width": 390,
+      "visible": "积分宝箱 · 30 / 100\n\n达成任务即计分，不必先领邮件。宝箱每日各限一次，附件可跨日领取。\n\n25 分宝箱\n\n30体力礼包 ×1 · 代币 ×5\n\n领取宝箱\n50 分宝箱\n\n宝石券 ×1 · 代币 ×8\n\n积分不足\n75 分宝箱\n\n芯片券 ×1 · 代币 ×12\n\n积分不足\n100 分宝箱\n\n限定券 ×1 · 代币 ×15\n\n积分不足",
+      "token": 660,
+      "tickets": [
+        10,
+        10
+      ],
+      "free": {},
+      "boxes": {},
+      "arena_coin": 280,
+      "pack_30": 1,
+      "pack_60": 0,
+      "sold": false,
+      "file": "01-earned-points.png",
+      "sha256": "c4736d0683088fe27c6a8904439d8d0a8a239743bb85c06e50dd3264428d892a",
+      "bytes": 317154
+    },
+    {
+      "step": "dated chest attachment: token and pack not yet credited",
+      "page": "page-mail",
+      "width": 390,
+      "document_width": 390,
+      "visible": "本地模拟航务署\n每日积分宝箱 · 25 分\n11/28 07:08 · 北京时间\n\n虚构试玩附件；正式账号不受影响。\n\n初芽\n体力礼包·30\n×1\n✦\n代币\n×5\n领取附件",
+      "token": 660,
+      "tickets": [
+        10,
+        10
+      ],
+      "free": {},
+      "boxes": {
+        "25": true
+      },
+      "arena_coin": 280,
+      "pack_30": 1,
+      "pack_60": 0,
+      "sold": false
+    },
+    {
+      "step": "gems: free then 1 paid by token",
+      "page": "page-gacha",
+      "width": 390,
+      "document_width": 390,
+      "visible": "本次结果\n定轨\n蓝\n苍蓝·坚壁蓝宝石 Lv.1 / 1阶\n×1",
+      "token": 657,
+      "tickets": [
+        10,
+        10
+      ],
+      "free": {
+        "gem_ticket": true
+      },
+      "boxes": {
+        "25": true
+      },
+      "arena_coin": 280,
+      "pack_30": 2,
+      "pack_60": 0,
+      "sold": false
+    },
+    {
+      "step": "chips: free then 10 paid by ticket",
+      "page": "page-gacha",
+      "width": 390,
+      "document_width": 390,
+      "visible": "本次结果\n1\n素印\n白\n素白·壁垒芯片 · 1号 Lv.1 / 1阶\n×1\n3\n初芽\n绿\n青绿·壁垒芯片 · 3号 Lv.1 / 1阶\n×1\n6\n初芽\n绿\n青绿·壁垒芯片 · 6号 Lv.1 / 1阶\n×1\n6\n素印\n白\n素白·壁垒芯片 · 6号 Lv.1 / 1阶\n×2\n2\n定轨\n蓝\n苍蓝·破阵芯片 · 2号 Lv.1 / 1阶\n×1\n3\n素印\n白\n素白·破阵芯片 · 3号 Lv.1 / 1阶\n×1\n4\n素印\n白\n素白·破阵芯片 · 4号 Lv.1 / 1阶\n×1\n6\n初芽\n绿\n青绿·破阵芯片 · 6号 Lv.1 / 1阶\n×1\n4\n冕章\n金\n鎏金·流光芯片 · 4号 Lv.1 / 1阶\n×1",
+      "token": 657,
+      "tickets": [
+        10,
+        0
+      ],
+      "free": {
+        "gem_ticket": true,
+        "chip_ticket": true
+      },
+      "boxes": {
+        "25": true
+      },
+      "arena_coin": 280,
+      "pack_30": 2,
+      "pack_60": 0,
+      "sold": false
+    },
+    {
+      "step": "arena personal stock starts at one",
+      "page": "page-shop",
+      "width": 390,
+      "document_width": 390,
+      "visible": "定轨\n体力礼包·60 ×1\n\n打开一份礼包。\n\n个人剩余 1 / 1\n兑换\n62 竞技场币",
+      "token": 657,
+      "tickets": [
+        10,
+        0
+      ],
+      "free": {
+        "gem_ticket": true,
+        "chip_ticket": true
+      },
+      "boxes": {
+        "25": true
+      },
+      "arena_coin": 280,
+      "pack_30": 2,
+      "pack_60": 0,
+      "sold": false
+    },
+    {
+      "step": "spent 62 arena coins: last 60-stamina pack sold out",
+      "page": "page-shop",
+      "width": 390,
+      "document_width": 390,
+      "visible": "定轨\n体力礼包·60 ×1\n\n打开一份礼包。\n\n个人剩余 0 / 1\n本期已售罄\n62 竞技场币",
+      "token": 657,
+      "tickets": [
+        10,
+        0
+      ],
+      "free": {
+        "gem_ticket": true,
+        "chip_ticket": true
+      },
+      "boxes": {
+        "25": true
+      },
+      "arena_coin": 218,
+      "pack_30": 2,
+      "pack_60": 1,
+      "sold": true,
+      "file": "02-personal-sold-out.png",
+      "sha256": "8132df943b0533ba0f8c0ae75e74dce191e149335476293ba8620929c829573b",
+      "bytes": 248763
+    },
+    {
+      "step": "paid personal refresh restores that same offer",
+      "page": "page-shop",
+      "width": 390,
+      "document_width": 390,
+      "visible": "定轨\n体力礼包·60 ×1\n\n打开一份礼包。\n\n个人剩余 1 / 1\n兑换\n62 竞技场币",
+      "token": 477,
+      "tickets": [
+        10,
+        0
+      ],
+      "free": {
+        "gem_ticket": true,
+        "chip_ticket": true
+      },
+      "boxes": {
+        "25": true
+      },
+      "arena_coin": 218,
+      "pack_30": 2,
+      "pack_60": 1,
+      "sold": false
+    }
+  ],
+  "posts": [
+    {
+      "endpoint": "action",
+      "intent": {
+        "action": "captain_chest",
+        "item_id": "2026-11-28:25"
+      },
+      "complete": true,
+      "receipt": {
+        "revision": 4,
+        "token": 660,
+        "arena_coin": 280,
+        "packs_30": 1,
+        "packs_60": 0,
+        "payment": null,
+        "loot": null,
+        "drops": [
+          "虚构奖励已寄送至邮箱；领取附件才入账"
+        ]
+      }
+    },
+    {
+      "endpoint": "action",
+      "intent": {
+        "action": "mail_claim",
+        "item_id": "daily:2026-11-28:chest-25"
+      },
+      "complete": true,
+      "receipt": {
+        "revision": 5,
+        "token": 665,
+        "arena_coin": 280,
+        "packs_30": 2,
+        "packs_60": 0,
+        "payment": null,
+        "loot": null,
+        "drops": [
+          "体力礼包·30 +1",
+          "代币 +5"
+        ]
+      }
+    },
+    {
+      "endpoint": "action",
+      "intent": {
+        "action": "draw_gems",
+        "choice": "free",
+        "count": 1,
+        "item_id": "2026-11-28"
+      },
+      "complete": true,
+      "receipt": {
+        "revision": 6,
+        "token": 665,
+        "arena_coin": 280,
+        "packs_30": 2,
+        "packs_60": 0,
+        "payment": {
+          "resource": "free",
+          "amount": 0
+        },
+        "loot": [
+          {
+            "item_id": "jade~green",
+            "quantity": 1
+          }
+        ],
+        "drops": [
+          "虚构召唤 ×1 · 今日免费"
+        ]
+      }
+    },
+    {
+      "endpoint": "action",
+      "intent": {
+        "action": "draw_gems",
+        "choice": "token",
+        "count": 1
+      },
+      "complete": true,
+      "receipt": {
+        "revision": 7,
+        "token": 657,
+        "arena_coin": 280,
+        "packs_30": 2,
+        "packs_60": 0,
+        "payment": {
+          "resource": "token",
+          "amount": 8
+        },
+        "loot": [
+          {
+            "item_id": "sapphire",
+            "quantity": 1
+          }
+        ],
+        "drops": [
+          "虚构召唤 ×1 · 代币 −8"
+        ]
+      }
+    },
+    {
+      "endpoint": "action",
+      "intent": {
+        "action": "draw_chips",
+        "choice": "free",
+        "count": 1,
+        "item_id": "2026-11-28"
+      },
+      "complete": true,
+      "receipt": {
+        "revision": 8,
+        "token": 657,
+        "arena_coin": 280,
+        "packs_30": 2,
+        "packs_60": 0,
+        "payment": {
+          "resource": "free",
+          "amount": 0
+        },
+        "loot": [
+          {
+            "item_id": "aegis_6",
+            "quantity": 1
+          }
+        ],
+        "drops": [
+          "虚构召唤 ×1 · 今日免费"
+        ]
+      }
+    },
+    {
+      "endpoint": "action",
+      "intent": {
+        "action": "draw_chips",
+        "choice": "ticket",
+        "count": 10
+      },
+      "complete": true,
+      "receipt": {
+        "revision": 9,
+        "token": 657,
+        "arena_coin": 280,
+        "packs_30": 2,
+        "packs_60": 0,
+        "payment": {
+          "resource": "chip_ticket",
+          "amount": 10
+        },
+        "loot": [
+          {
+            "item_id": "aegis_1~white",
+            "quantity": 1
+          },
+          {
+            "item_id": "aegis_3~green",
+            "quantity": 1
+          },
+          {
+            "item_id": "aegis_6~green",
+            "quantity": 1
+          },
+          {
+            "item_id": "aegis_6~white",
+            "quantity": 2
+          },
+          {
+            "item_id": "edge_2~blue",
+            "quantity": 1
+          },
+          {
+            "item_id": "edge_3~white",
+            "quantity": 1
+          },
+          {
+            "item_id": "edge_4~white",
+            "quantity": 1
+          },
+          {
+            "item_id": "edge_6~green",
+            "quantity": 1
+          },
+          {
+            "item_id": "tempo_4~gold",
+            "quantity": 1
+          }
+        ],
+        "drops": [
+          "虚构召唤 ×10 · 专券 −10"
+        ]
+      }
+    },
+    {
+      "endpoint": "action",
+      "intent": {
+        "action": "shop",
+        "choice": "1795784400000",
+        "item_id": "arena_pack_60"
+      },
+      "complete": true,
+      "receipt": {
+        "revision": 10,
+        "token": 657,
+        "arena_coin": 218,
+        "packs_30": 2,
+        "packs_60": 1,
+        "payment": null,
+        "loot": null,
+        "drops": [
+          "本地兑换成功，补给已入库。"
+        ]
+      }
+    },
+    {
+      "endpoint": "action",
+      "intent": {
+        "action": "shop_refresh",
+        "choice": "1795784400000",
+        "item_id": "arena"
+      },
+      "complete": true,
+      "receipt": {
+        "revision": 11,
+        "token": 477,
+        "arena_coin": 218,
+        "packs_30": 2,
+        "packs_60": 1,
+        "payment": null,
+        "loot": null,
+        "drops": [
+          "本地个人库存已补满。"
+        ]
+      }
+    }
+  ],
+  "page_errors": []
+}

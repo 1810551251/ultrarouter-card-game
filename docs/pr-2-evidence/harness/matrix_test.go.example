@@ -35,6 +35,10 @@ func TestConsolidatedReview(t *testing.T) {
 			runGachaLadderMatrix(t, clock)
 			runGachaLadderEligibility(t)
 			runGachaContractClaims(t)
+			runGachaIssue6Matrix(t, clock)
+			runGachaDailyEconomyMatrix(t, clock)
+			runGachaMarketAndBalanceMatrix(t, clock)
+			runGachaWorldMatrix(t)
 		})
 	}
 }

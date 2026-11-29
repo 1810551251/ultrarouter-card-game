@@ -31,10 +31,12 @@ test("all grades finish their own + tiers before crossing; card frames distingui
   assert.equal(view.trainingQuote("c01").canBreak,true);
   own.level = 9;
   assert.equal(view.trainingQuote("c01").canBreak,false);
-  own.training = {grade:1,plus:2}; own.star=1; own.level=20; state.mats.training_ink=42;
+  own.training = {grade:1,plus:2}; own.star=1; own.level=20; state.mats.training_ink=42; state.gold=3379;
   view.paintWorkshop(); assert.match(document.querySelector('[data-break-cost]').textContent,/42 \/ 43 还差 1/);
   assert.equal(view.trainingQuote('c01').canBreak,false);
-  state.mats.training_ink++; assert.equal(view.trainingQuote('c01').canBreak,true);
+  state.mats.training_ink++; assert.equal(view.trainingQuote('c01').canBreak,false);
+  assert.match(document.querySelector('[data-break-cost]').textContent,/金币3379 \/ 3380 还差 1/);
+  state.gold++; assert.equal(view.trainingQuote('c01').canBreak,true);
   own.level = 60; own.star = 12;
   let previous = 0;
   for (const [index,grade] of view.Store.profile.training.grades.entries()) {
@@ -91,6 +93,12 @@ test("effort carries floors, exposes its selected stat, and refuses an incomplet
   view.selectTrainingPanel('effort');
   assert.equal(document.querySelector('[data-effort-stat="res"] progress').value,0);
   assert.match(document.querySelector('[data-effort-stat="res"]').textContent,/160\/400/);
+  state.daily.effort_spent = {}; state.gold = 464; view.paintWorkshop();
+  assert.equal(view.trainingQuote('c01','res').effortGold,155);
+  assert.match(document.querySelector('[data-training-action="effort_train_max"]').textContent,/2 次 · 310 金币/);
+  state.gold=154; view.paintWorkshop();
+  assert.equal(document.querySelector('[data-training-action="effort_train"]').disabled,true);
+  assert.equal(document.querySelector('[data-training-action="effort_train_max"]').disabled,true);
 });
 
 test("selected books quote a real multi-level gain, clamp at 150 and submit only material counts", async context => {
@@ -139,7 +147,7 @@ test("skills use only confirmed shared points and gold; single, automatic and pu
   assert.equal(document.querySelectorAll("[data-skill-line]").length,3);
   assert.equal(document.querySelector("[data-skill-points]").textContent,"4/20");
   assert.equal(view.trainingSkillQuote("c01","normal").count,4);
-  assert.equal(view.trainingSkillQuote("c01","normal").cost,168);
+  assert.equal(view.trainingSkillQuote("c01","normal").cost,224);
   await view.actTraining("skill_point","invented"); await view.actTraining("skill_buy",-1); await view.actTraining("skill_buy",17);
   state.gold = 29; await view.actTraining("skill_point","normal"); await view.actTraining("skill_buy",1); assert.deepEqual(calls,[]);
   state.gold = 100; assert.equal(view.trainingSkillQuote("c01","normal").count,2);
@@ -152,7 +160,9 @@ test("skills use only confirmed shared points and gold; single, automatic and pu
   assert.equal(normal.querySelector('[data-skill-learned]').textContent,"12"); assert.equal(normal.querySelector('[data-skill-effective]').textContent,"0");
   assert.equal(normal.querySelector('[data-skill-up]').disabled,true);
   state.girls.c01.level = 7; assert.equal(view.trainingSkillQuote("c01","normal").effective,7);
-  state.girls.c01.level = 13; assert.equal(view.trainingSkillQuote("c01","normal").count,1);
+  state.girls.c01.level = 13; state.gold = 701;
+  assert.equal(view.trainingSkillQuote("c01","normal").count,0);
+  state.gold++; assert.equal(view.trainingSkillQuote("c01","normal").count,1);
   state.skill_pool.points = 0; view.openWorkshop("c08","training"); view.selectTrainingPanel("skills");
   assert.equal(document.querySelectorAll("[data-skill-auto]:disabled").length,3);
   await view.actTraining("skill_auto","rage"); assert.equal(calls.length,3);
@@ -163,6 +173,18 @@ test("skills use only confirmed shared points and gold; single, automatic and pu
   resolve({drops:["old training receipt"]}); await pending;
   assert.doesNotMatch(document.body.textContent,/old training receipt/);
   assert.equal(document.querySelector('[data-training-action="card_breakthrough"]').disabled,false);
+});
+
+test("older hosts retain linear skill quotes and do not advertise absent training gold charges", context => {
+  const {view,state,document} = setup(context), rules = view.Store.profile.training;
+  delete rules.skill_pool.upgrade_gold_quadratic;
+  for (const field of ["base","step","quadratic"]) {delete rules.break_cost["gold_"+field]; delete rules["effort_gold_"+field];}
+  assert.equal(view.trainingSkillQuote("c01","normal").cost,168);
+  state.gold=0; view.openWorkshop("c01","training");
+  const quote = view.trainingQuote("c01","hp");
+  assert.equal(quote.breakGold,0); assert.equal(quote.canBreak,true);
+  assert.equal(quote.effortGold,0); assert.equal(quote.batch,10);
+  assert.doesNotMatch(document.querySelector('[data-break-cost]').textContent,/金币/);
 });
 
 test("the display requests server regeneration at 20 seconds and never awards a point from a browser timer", async context => {

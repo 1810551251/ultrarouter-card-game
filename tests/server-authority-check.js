@@ -829,33 +829,33 @@ test("late profile snapshots cannot overwrite a newly settled wallet receipt", a
   assert.match(h.d.getElementById("res-site").textContent, /1\.9000 E/);
 });
 
-test("lost token-exchange reply retries one intent and preserves its wallet receipt", async t => {
+test("a lost shop reply retries one intent without altering the site wallet", async t => {
   const h = harness(t); await until(() => h.game.Store.ready());
   let receipt;
   const oldProfile = h.profile();
   h.respond((call, next) => {
     if (call.path === ep.action) {
       if (!receipt) {
-        h.database.state.token += 1; h.database.revision++;
-        receipt = {save:copy(h.database.state), revision:h.database.revision, exchange:{count:1,cost_quota:500000,wallet_quota:200000}};
+        h.database.state.mats.field_notes = 1; h.database.revision++;
+        receipt = {save:copy(h.database.state), revision:h.database.revision};
         throw new TypeError("REPLY_LOST_AFTER_COMMIT");
       }
       return ok(receipt);
     }
     return next(call);
   });
-  assert.equal(await h.game.Store.mutate("token_exchange", {count:1}), null);
-  assert.equal(h.game.save.token, 0, "no optimistic currency change");
+  assert.equal(await h.game.Store.mutate("shop", {item_id:"arena_book"}), null);
+  assert.equal(h.game.save.mats.field_notes || 0, 0, "no optimistic inventory change");
   await h.game.Store.retryPendingAction();
   const intents = h.calls.filter(call => call.path === ep.action).map(call => call.body);
   assert.deepEqual(intents[0], intents[1]);
-  assert.equal(h.game.save.token, 1);
+  assert.equal(h.game.save.mats.field_notes, 1);
   h.w.eval("renderTopbar()");
-  assert.match(h.d.getElementById("res-site").textContent, /0\.4000 E/);
+  const balance = h.d.getElementById("res-site").textContent;
   h.respond((call, next) => call.path === ep.profile ? ok(oldProfile) : next(call));
   await h.game.Store.refresh();
   h.w.eval("renderTopbar()");
-  assert.match(h.d.getElementById("res-site").textContent, /0\.4000 E/);
-  assert.equal(h.game.save.token, 1);
+  assert.equal(h.d.getElementById("res-site").textContent, balance);
+  assert.equal(h.game.save.mats.field_notes, 1);
   assertPrivateStorage(h);
 });

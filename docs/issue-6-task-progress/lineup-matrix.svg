@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 439" role="img" aria-labelledby="title desc">
+<title id="title">限期委托：玩家编队资格矩阵</title><desc id="desc">三个条款各自的编队符合、领队不符、超员或元素不足的测试数量。这是规则覆盖，不是玩家的胜率或完成率。</desc>
+<rect width="830" height="439" rx="16" fill="#f3f6fa"/><g font-family="system-ui,sans-serif" font-size="16" fill="#17293b">
+<text x="32" y="40" font-size="26" font-weight="700">限期委托 · 编队资格矩阵</text>
+<text x="32" y="73">28 位伙伴 × 3 项条款 · 277,536 个签约编队组合 · 832,608 次正式函数校验</text>
+<rect x="32" y="97" width="15" height="15" fill="#137459"/><text x="54" y="110">编队符合</text>
+<rect x="209" y="97" width="15" height="15" fill="#365b97"/><text x="231" y="110">领队不符</text>
+<rect x="386" y="97" width="15" height="15" fill="#b45515"/><text x="408" y="110">人数超限</text>
+<rect x="563" y="97" width="15" height="15" fill="#8b4788"/><text x="585" y="110">元素不足</text>
+<text x="32" y="147">静默护送</text><rect x="136.000" y="132" width="1.850" height="18" fill="#137459"><title>静默护送：编队符合 784</title></rect><rect x="137.850" y="132" width="436.667" height="18" fill="#365b97"><title>静默护送：领队不符 185,024</title></rect><rect x="574.517" y="132" width="216.483" height="18" fill="#b45515"><title>静默护送：人数超限 91,728</title></rect><rect x="791.000" y="132" width="0.000" height="18" fill="#8b4788"><title>静默护送：元素不足 0</title></rect><text x="136" y="171" font-size="14">编队符合 784　·　领队不符 185,024　·　人数超限 91,728</text>
+<text x="32" y="216">晨前破隙</text><rect x="136.000" y="201" width="218.333" height="18" fill="#137459"><title>晨前破隙：编队符合 92,512</title></rect><rect x="354.333" y="201" width="436.667" height="18" fill="#365b97"><title>晨前破隙：领队不符 185,024</title></rect><rect x="791.000" y="201" width="0.000" height="18" fill="#b45515"><title>晨前破隙：人数超限 0</title></rect><rect x="791.000" y="201" width="0.000" height="18" fill="#8b4788"><title>晨前破隙：元素不足 0</title></rect><text x="136" y="240" font-size="14">编队符合 92,512　·　领队不符 185,024</text>
+<text x="32" y="285">三色巡灯</text><rect x="136.000" y="270" width="162.287" height="18" fill="#137459"><title>三色巡灯：编队符合 68,764</title></rect><rect x="298.287" y="270" width="436.667" height="18" fill="#365b97"><title>三色巡灯：领队不符 185,024</title></rect><rect x="734.953" y="270" width="0.000" height="18" fill="#b45515"><title>三色巡灯：人数超限 0</title></rect><rect x="734.953" y="270" width="56.047" height="18" fill="#8b4788"><title>三色巡灯：元素不足 23,748</title></rect><text x="136" y="309" font-size="14">编队符合 68,764　·　领队不符 185,024　·　元素不足 23,748</text>
+<path d="M32 328H798" stroke="#c2cbd5"/><text x="32" y="362" font-weight="700">不合格页面的具体提示：修前 0/840　→　修后 840/840</text>
+<text x="32" y="394" font-size="14">页面数字来自按原因分层、逐例对照的两版渲染；修前已有静态条款说明。</text>
+<text x="32" y="417" font-size="14">只表示界面能否解释当前编队，不代表真实玩家分布、胜场、积分或奖励到账。</text></g></svg>

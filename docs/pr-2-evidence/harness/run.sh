@@ -18,7 +18,9 @@ for file in /src/backend/model/*.go /src/backend/model/*.json; do
     case "$file" in *_test.go) continue ;; esac
     cp "$file" model/
 done
-cp /src/backend/model/gacha_ladder_test.go /src/backend/model/gacha_contract_database_test.go model/
+cp /src/backend/model/gacha_ladder_test.go /src/backend/model/gacha_contract_database_test.go /src/backend/model/gacha_issue6_database_test.go /src/backend/model/gacha_difficulty_test.go model/
+cp /src/backend/model/gacha_world_test.go /src/backend/model/gacha_world_database_test.go /src/backend/model/gacha_daily_economy_database_test.go model/
+cp /src/backend/model/gacha_market_test.go model/
 cp /src/backend/controller/gacha.go controller/
 cp /src/backend/integration/gacha-database.go.example model/bootstrap.go
 cp /src/docs/pr-3-evidence/harness/go.mod.example go.mod
@@ -27,5 +29,5 @@ cp "$root/session.go.example" middleware/session.go
 cp "$root/matrix_test.go.example" model/review_test.go
 python3 "$root/setup.py"
 go mod edit -require=github.com/gin-gonic/gin@v1.10.1 -require=gorm.io/driver/mysql@v1.6.0 -require=gorm.io/driver/postgres@v1.6.0
-go test -mod=mod -p 1 -parallel 1 -count=1 -v ./model -run '^TestConsolidatedReview$' > /out/database.txt || { cat /out/database.txt; exit 1; }
+go test -mod=mod -p 1 -parallel 1 -count=1 -v ./model -run '^(TestConsolidatedReview|TestGachaDifficulty.*|TestGachaWorld.*|TestGachaMarket.*)$' > /out/database.txt || { cat /out/database.txt; exit 1; }
 cat /out/database.txt

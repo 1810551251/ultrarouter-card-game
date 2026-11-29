@@ -91,8 +91,28 @@ func TestGachaMailDailyDeliveryKeepsRewardsAcrossCalendarChanges(t *testing.T) {
 	require.NoError(t, deliverGachaDailyMail(state, next))
 	require.Len(t, state.Mailbox.Messages, 2)
 	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_claim", yesterday), &GachaActionResult{}, next))
-	assert.Equal(t, gold+50, state.Gold)
+	task := gachaCaptainTask("rollcall")
+	assert.Equal(t, gold+task.Gold, state.Gold)
+	assert.Equal(t, GachaCaptain{Level: 1, XP: task.XP}, *state.Captain)
+}
+
+func TestGachaDailyMailKeepsIssuedLegacyAttachment(t *testing.T) {
+	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	require.NoError(t, syncGachaCaptain(state))
+	log := state.Daily.CaptainLog
+	log.Edition, log.Claimed["rollcall"] = 0, true
+	mailID := "daily:" + gachaDay(now) + ":rollcall"
+	require.NoError(t, sendGachaMail(state, mailID, "旧版点名", "", map[string]int{"gold": 50}, 40, now))
+	require.NoError(t, syncGachaCaptain(state))
+	reconcileGachaCaptainDay(state)
+	require.NoError(t, deliverGachaDailyMail(state, now))
+	require.Len(t, state.Mailbox.Messages, 1)
+	assert.Equal(t, 40, state.Mailbox.Messages[0].CaptainXP)
+	assert.Equal(t, gachaCaptainTask("rollcall").Points, gachaCaptainPoints(log))
+	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_claim", mailID), &GachaActionResult{}, now))
 	assert.Equal(t, GachaCaptain{Level: 2, XP: 10}, *state.Captain)
+	require.ErrorIs(t, applyGachaMail(state, mailTestIntent("mail_claim", mailID), &GachaActionResult{}, now), ErrGachaMailUnavailable)
 }
 
 func TestGachaMailboxCapacityPreservesPendingRewardsAndDoesNotBlockReading(t *testing.T) {
@@ -113,10 +133,18 @@ func TestGachaMailboxCapacityPreservesPendingRewardsAndDoesNotBlockReading(t *te
 	require.NoError(t, sendGachaMail(state, "battle:completed", "副本结算", "", map[string]int{"forge_ore": 7}, 0, next))
 	require.Len(t, state.Mailbox.Messages, 201)
 	summary := state.Mailbox.Messages[200]
-	assert.Equal(t, 100, summary.Resources["gold"])
-	assert.Equal(t, 80, summary.CaptainXP)
+	assert.Equal(t, 2*gachaCaptainTask("rollcall").Gold, summary.Resources["gold"])
+	assert.Equal(t, 2*gachaCaptainTask("rollcall").XP, summary.CaptainXP)
 	assert.Equal(t, 7, summary.Resources["forge_ore"])
+	advanceGachaCaptainTaskBy(state, "ladder", gachaCaptainTask("ladder").Target)
+	chest := captainTestIntent(gachaDay(next), "captain_chest", "25")
+	require.NoError(t, applyGachaCaptainClaim(state, chest, &GachaActionResult{}, next))
+	require.ErrorIs(t, applyGachaCaptainClaim(state, chest, &GachaActionResult{}, next), ErrGachaCaptainClaim)
+	assert.Equal(t, 1, summary.Resources["stamina_pack_30"])
+	assert.Equal(t, 5, summary.Resources["token"])
 	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_all", ""), &GachaActionResult{}, now))
+	assert.Equal(t, 1, state.Mats["stamina_pack_30"])
+	assert.Equal(t, 5, state.Token)
 	require.NoError(t, deliverGachaDailyMail(state, next))
 	assert.True(t, state.Daily.CaptainLog.Claimed["rollcall"])
 }

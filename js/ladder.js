@@ -8,6 +8,10 @@ let ladderQuote = null;
 const ladderNow = () => ladderData ? ladderData.server_now + performance.now() - ladderSampledAt : Store.serverNow();
 const ladderTime = value => new Date(value).toLocaleString("zh-CN", {timeZone:"Asia/Shanghai", hour12:false});
 const ladderMaterials = materials => `<div class="ladder-materials">${["mat_r", "mat_sr", "mat_ssr"].map(key => `<span><i aria-hidden="true">◆</i>${esc(MATS[key]?.name || key)} <b>×${Number(materials?.[key]) || 0}</b></span>`).join("")}</div>`;
+function ladderRewardMarkup(reward) {
+  const extras=[["token","代币"],["arena_coin","竞技场币"],["limited_ticket","限定券"]].filter(([key])=>Number.isSafeInteger(reward?.[key]) && reward[key]>0);
+  return ladderMaterials(reward?.materials)+(extras.length ? `<div class="ladder-materials">${extras.map(([key,label])=>`<span>${label} <b>×${reward[key]}</b></span>`).join("")}</div>` : "");
+}
 
 async function renderLadder() {
   const epoch = Store.sessionEpoch, version = ++arenaQueueVersion;
@@ -37,7 +41,7 @@ function paintLadderSummary() {
 }
 
 function ladderHeading(title, note) {
-  return `<div class="arena-section-heading"><div><p class="social-kicker">RANKED ARENA · 每日 21:00</p><h3>${title}</h3><p>${note}</p></div><div><button class="social-refresh" onclick="renderArena()">刷新</button>${ladderData.me && arenaTab === "ladder" ? '<button class="social-refresh" onclick="confirmLadderLeave()">退出排名竞技</button>' : ""}</div></div>`;
+  return `<div class="arena-section-heading"><div><p class="social-kicker">RANKED ARENA · 每日 21:00</p><h3>${title}</h3><p>${note}</p></div><div><button class="social-refresh" onclick="renderArena()">刷新</button>${Store.profile?.market ? '<button class="social-refresh" onclick="openGameMarket(\'arena\')">竞技场商店</button>' : ""}${ladderData.me && arenaTab === "ladder" ? '<button class="social-refresh" onclick="confirmLadderLeave()">退出排名竞技</button>' : ""}</div></div>`;
 }
 function paintLadder() {
   if (!ladderData || !Store.ready()) return;
@@ -47,8 +51,8 @@ function paintLadder() {
   const {me, remaining, opponents} = ladderData;
   const tier = ladderData.rewards.find(t => !t.max_rank || me && me.rank <= t.max_rank);
   document.getElementById("arena-body").innerHTML = ladderHeading("向更高的名次出发", "挑战守卫与其他玩家的防守阵容 · 获胜晋位 · 不消耗 E 余额") +
-    `<div class="ladder-settlement"><div><span>距离下次材料结算</span><b data-ladder-time>—</b><small>北京时间每日 21:00</small></div><div><span>${me ? `当前第 ${me.rank} 名 · 预计奖励` : "报名后参与每日排名奖励"}</span>${me ? ladderMaterials(tier?.materials) : '<p>微光结晶 · 元素结晶 · 星屑</p>'}</div></div>` +
-    (!me ? `<div class="ladder-welcome"><span class="arena-empty-emblem">♜</span><h3>加入星霜竞技场</h3><p>从榜尾开始，逐步挑战更高排名的对手。报名会保存当前编队作为防守阵容，其他玩家可以挑战你的防守。</p><p>每日 5 次免费挑战，05:00 重置；21:00 按结算时名次发放材料。</p><button class="gbtn gbtn-primary" ${SAVE.squad.length ? "" : "disabled"} onclick="ladderAction('ladder_join')"><span>${SAVE.squad.length ? "免费报名 · 开启挑战" : "请先配置出战编队"}</span></button></div>` :
+    `<div class="ladder-settlement"><div><span>距离下次排名结算</span><b data-ladder-time>—</b><small>北京时间每日 21:00</small></div><div><span>${me ? `当前第 ${me.rank} 名 · 预计奖励` : "报名后参与每日排名奖励"}</span>${me ? ladderRewardMarkup(tier) : '<p>查看排名奖励档位与每档数量</p>'}</div></div>` +
+    (!me ? `<div class="ladder-welcome"><span class="arena-empty-emblem">♜</span><h3>加入星霜竞技场</h3><p>从榜尾开始，逐步挑战更高排名的对手。报名会保存当前编队作为防守阵容，其他玩家可以挑战你的防守。</p><p>每日 5 次免费挑战，05:00 重置；21:00 按结算时名次发放${Store.profile?.market ? "代币、竞技场币、限定券和材料" : "材料"}。</p><button class="gbtn gbtn-primary" ${SAVE.squad.length ? "" : "disabled"} onclick="ladderAction('ladder_join')"><span>${SAVE.squad.length ? "免费报名 · 开启挑战" : "请先配置出战编队"}</span></button></div>` :
     `<div class="arena-list-head"><p>今日剩余 <b>${remaining} / ${ladderData.limit}</b> 次 · <span data-ladder-cooldown>准备就绪</span></p><button class="social-refresh" onclick="renderArena()">换一批对手</button></div><div class="ladder-opponents">${opponents.map(entry => ladderOpponentCard(entry)).join("") || '<p class="social-empty">暂无可挑战对手，稍后刷新看看。</p>'}</div><div class="ladder-defense-tools"><div><b>我的防守阵容 · 战力 ${me.power.toLocaleString()}</b><div class="arena-squad">${arenaSquadHTML(me.squad)}</div><p>养成或调整编队后，点击保存才会更新防守。进攻使用当前编队。</p></div><button class="gbtn" onclick="confirmLadderDefense()"><span>保存当前编队为防守</span></button></div>`);
 }
 
@@ -80,13 +84,13 @@ async function ladderAction(action, fields = {}) {
   if (epoch !== Store.sessionEpoch || !Store.ready()) return;
   renderTopbar();
   if (result.ladder) showArenaResult(result.ladder);
-  else if (action === "ladder_claim") toast("排名材料已领取至背包");
+  else if (action === "ladder_claim") toast("排名奖励已领取入账");
   else if (action === "ladder_defense") toast("防守阵容已保存");
   else if (action === "ladder_leave") toast("已退出排名竞技");
 }
 
 function confirmLadderLeave() {
-  showModal('<h3>退出排名竞技？</h3><p>退榜后不再接受排名挑战，也不再获得新的排名奖励。已结算材料仍可领取，重回榜尾不会恢复当天次数。</p><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="ladderAction(\'ladder_leave\')"><span>确认退榜</span></button></div>');
+  showModal('<h3>退出排名竞技？</h3><p>退榜后不再接受排名挑战，也不再获得新的排名奖励。已结算的奖励仍可领取，重回榜尾不会恢复当天次数。</p><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="ladderAction(\'ladder_leave\')"><span>确认退榜</span></button></div>');
 }
 
 function paintLadderBoard() {
@@ -99,11 +103,11 @@ function paintLadderBoard() {
 function changeLadderPage(delta) { ladderRankPage += delta; paintLadderBoard(); }
 function paintLadderRewards() {
   const {me, rewards, mail} = ladderData;
-  document.getElementById("arena-body").innerHTML = ladderHeading("每日排名 · 材料补给", "北京时间 21:00 按当时排名结算，领取后进入材料背包") + `<div class="ladder-settlement"><div><span>下次结算倒计时</span><b data-ladder-time>—</b><small>${esc(ladderTime(ladderData.next_settlement))}（北京时间）</small></div><p>离线期间的奖励也会保留；每个结算日只能领取一次。</p></div><h3 class="ladder-subtitle">排名奖励档位</h3><div class="ladder-reward-tiers">${rewards.map((tier,i)=>{
+  document.getElementById("arena-body").innerHTML = ladderHeading("每日排名 · 结算奖励", "北京时间 21:00 锁定当时名次与奖励。旧邮件保留结算时的原奖励。") + `<div class="ladder-settlement"><div><span>下次结算倒计时</span><b data-ladder-time>—</b><small>${esc(ladderTime(ladderData.next_settlement))}（北京时间）</small></div><p>离线期间的奖励也会保留；每个结算日只能领取一次。</p></div><h3 class="ladder-subtitle">排名奖励档位</h3><div class="ladder-reward-tiers">${rewards.map((tier,i)=>{
     const min=i ? rewards[i-1].max_rank+1 : 1;
     const active=me && me.rank>=min && (!tier.max_rank || me.rank<=tier.max_rank);
-    return `<article class="ladder-reward-tier ${active?"is-current":""}"><div><b>${tier.max_rank===min ? `第 ${min} 名` : !tier.max_rank ? `${min} 名及以后` : `${min}～${tier.max_rank} 名`}</b>${active?'<span>当前档位</span>':""}</div>${ladderMaterials(tier.materials)}</article>`;
-  }).join("")}</div><h3 class="ladder-subtitle">结算记录与领取</h3><div class="arena-list">${mail.map(m=>`<article class="ladder-mail"><div><b>${esc(m.day)} · 第 ${m.rank} 名</b><p>21:00 排名结算</p>${ladderMaterials(m.materials)}</div><button class="gbtn gbtn-sm" ${m.claimed?"disabled":""} onclick="claimLadderMail('${esc(m.day)}')"><span>${m.claimed?"已领取":"领取材料"}</span></button></article>`).join("") || '<div class="social-empty">暂无结算记录。报名后，在下一次 21:00 结算时获得排名材料。</div>'}</div><p class="social-note">优先显示未领取奖励，最多显示 60 条；领取后刷新可继续查看更早的记录。材料达到背包上限时，奖励保留待领取。</p>`;
+    return `<article class="ladder-reward-tier ${active?"is-current":""}"><div><b>${tier.max_rank===min ? `第 ${min} 名` : !tier.max_rank ? `${min} 名及以后` : `${min}～${tier.max_rank} 名`}</b>${active?'<span>当前档位</span>':""}</div>${ladderRewardMarkup(tier)}</article>`;
+  }).join("")}</div><h3 class="ladder-subtitle">结算记录与领取</h3><div class="arena-list">${mail.map(m=>`<article class="ladder-mail"><div><b>${esc(m.day)} · 第 ${m.rank} 名</b><p>21:00 排名结算</p>${ladderRewardMarkup(m)}</div><button class="gbtn gbtn-sm" ${m.claimed?"disabled":""} onclick="claimLadderMail('${esc(m.day)}')"><span>${m.claimed?"已领取":"领取奖励"}</span></button></article>`).join("") || '<div class="social-empty">暂无结算记录。报名后可参加下一次 21:00 结算。</div>'}</div><p class="social-note">优先显示未领取奖励，最多显示 60 条；资源达到上限时，整份奖励保留待领取。</p>`;
 }
 async function claimLadderMail(day) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
@@ -128,7 +132,7 @@ async function replayLadder(id) {
   } catch(e) { if (epoch===Store.sessionEpoch && Store.ready()) toast(e.message); }
 }
 function showLadderResult(result) {
-  showModal(`<h3>排名竞技 · ${result.win?"胜利":"失败"}</h3><div class="social-confirm"><h4>${esc(result.name)}</h4><div class="arena-award">#${result.own_before} → #${result.own_after}<span>我的竞技排名</span></div><p>${result.report.timed_out?"达到60回合上限，防守方获胜。":"本场排名已结算。"} 材料在每日21:00按届时排名发放。</p><p>回放左侧为进攻方「${esc(result.attacker_name)}」，右侧为防守方「${esc(result.defender_name)}」。</p></div><div class="modal-btns"><button class="gbtn" onclick="leaveArenaReplay()"><span>返回排名竞技</span></button><button class="gbtn gbtn-primary" onclick="watchArenaResult()"><span>观看战报</span></button></div>`);
+  showModal(`<h3>排名竞技 · ${result.win?"胜利":"失败"}</h3><div class="social-confirm"><h4>${esc(result.name)}</h4><div class="arena-award">#${result.own_before} → #${result.own_after}<span>我的竞技排名</span></div><p>${result.report.timed_out?"达到60回合上限，防守方获胜。":"本场排名已结算。"} ${result.arena_coin>0 ? `主动挑战竞技场币 +${Number(result.arena_coin)}。` : ""}每日排名奖励另按 21:00 名次发放。</p><p>回放左侧为进攻方「${esc(result.attacker_name)}」，右侧为防守方「${esc(result.defender_name)}」。</p></div><div class="modal-btns"><button class="gbtn" onclick="leaveArenaReplay()"><span>返回排名竞技</span></button><button class="gbtn gbtn-primary" onclick="watchArenaResult()"><span>观看战报</span></button></div>`);
 }
 function tickLadderClock() {
   clearTimeout(arenaPollTimer);
@@ -143,5 +147,6 @@ function tickLadderClock() {
   arenaPollTimer=setTimeout(tickLadderClock,1000);
 }
 function showLadderRules() {
-  showModal(`<h3>排名竞技场规则</h3><div class="arena-rules"><section><h4>01 · 排名挑战</h4><p>免费报名后进入榜尾，系统推荐附近名次的对手。挑战对手保存的防守阵容，进攻获胜且对手名次更高时交换排名；失败或60回合未击败对手，排名不变。没有战力差限制，不消耗E余额。</p></section><section><h4>02 · 次数与防守</h4><p>每天5次主动挑战，北京时间05:00重置；每次挑战后冷却10秒。被其他玩家挑战不消耗次数。进攻使用当前编队，防守使用报名或最近一次保存的阵容快照。</p></section><section><h4>03 · 21点材料结算</h4><p>北京时间每天21:00按当时名次发放微光结晶、元素结晶和星屑，前往材料奖励栏目领取。离线也保留奖励，每个结算日只领取一次；领取或回放都不会再次改变排名。</p></section><section><h4>04 · 战报</h4><p>保留最近20场进攻与防守记录。回放使用当时的完整战斗记录，左侧进攻、右侧防守。余额匹配和自定义房间属于独立玩法，不影响此处排名和挑战次数。</p></section></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>知道了</span></button></div>`);
+  const market=Store.profile?.market;
+  showModal(`<h3>排名竞技场规则</h3><div class="arena-rules"><section><h4>01 · 排名挑战</h4><p>免费报名后进入榜尾，系统推荐附近名次的对手。挑战对手保存的防守阵容，进攻获胜且对手名次更高时交换排名；失败或60回合未击败对手，排名不变。没有战力差限制，不消耗E余额。${market ? `主动挑战获胜得 ${market.challenge_win} 竞技场币，失败得 ${market.challenge_loss}；防守不发币。` : ""}</p></section><section><h4>02 · 次数与防守</h4><p>每天5次主动挑战，北京时间05:00重置；每次挑战后冷却10秒。被其他玩家挑战不消耗次数。进攻使用当前编队，防守使用报名或最近一次保存的阵容快照。</p></section><section><h4>03 · 21点排名结算</h4><p>北京时间每天21:00按当时名次发放微光结晶、元素结晶和星屑${market ? "，另含代币、竞技场币和限定券" : ""}，在排名奖励中领取。离线也保留奖励，每个结算日只领取一次；领取或回放都不会再次改变排名。</p></section><section><h4>04 · 战报</h4><p>保留最近20场进攻与防守记录。回放使用当时的完整战斗记录，左侧进攻、右侧防守。余额匹配和自定义房间属于独立玩法，不影响此处排名和挑战次数，也不发排名竞技场币。</p></section></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>知道了</span></button></div>`);
 }

@@ -1,5 +1,11 @@
 # Game-Only Export Validation
 
+## Issue 6, Dungeon Difficulty And Game Economy · 2026-11-28
+
+- [PR walkthrough, figures and acceptance gates](docs/issue-6-task-progress/README.md). The formation matrix exercised the production UI helper 832,608 times. The [difficulty model](docs/issue-6-task-progress/difficulty/README.md) compared 20,400 fixed-seed action-level fights across 195 variants; the [economy model](docs/issue-6-task-progress/economy/README.md) covers 129,024 scheduled farming days and 114,688 independent participation scenarios counted in player-days. These are modeled results, not telemetry or Go battle logs.
+- The revised UI smoke check passed **89 assertions**. Focused DOM runs cover dispatch diagnoses, old-host fallbacks, training quotes, resource briefings, midnight boundaries, stock, draw payments and the 512 combinations of completed captain tasks. **19 Python preview/release tests** passed. The game catalogs parse with unique keys; the source release audit reports no unreviewed findings. See the dated PR subreports for which interactions were actually exercised in mobile Edge.
+- The CI now verifies the current PR in one half-CPU container per job. The Go files were parsed/formatted here; this Windows checkout has no Go compiler, Docker runtime or configured shared runner. **Go compilation, the full host suite and real SQLite/MySQL/PostgreSQL outcomes have not been verified locally.** Synthetic loopback accounts are not a production audit. Do not substitute the previous revision's database pass for a green check on this change.
+
 ## Consolidated Review · 2026-11-27
 
 PR #2 contains the fixes and history from PRs #1–#3. The [consolidated report](docs/pr-2-evidence/README.md) records the pinned baseline, Git tree comparison, three real database engines (15/15 focused cases), same-file SQLite upgrade and mail checks, 100 UI assertions, 129 Node tests, 19 Python tests, the release audit, and nine browser screenshots. The dated reports below describe their original revisions, not the consolidated result.

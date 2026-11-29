@@ -6,7 +6,7 @@
 const RARITY = {
   R:   { name: "R",   color: "#6d7f9a", shardToUnlock: 20,  baseStar: 1 },
   SR:  { name: "SR",  color: "#4a7dff", shardToUnlock: 50,  baseStar: 2 },
-  SSR: { name: "SSR", color: "#d9a94a", shardToUnlock: 100, baseStar: 3 },
+  SSR: { name: "SSR", color: "#d9a94a", shardToUnlock: 80, baseStar: 3 },
 };
 
 /* ---------- 元素 ---------- */
@@ -28,7 +28,7 @@ const ELEM = {
 const GIRLS = [
   /* ===== R 卡 ===== */
   {
-    id: "c01", name: "灯里", rarity: "R", elem: "fire", role: "adps", atkType: "magic",
+    id: "c01", sources: ["crew", "summon", "world", "voyage", "growth"], name: "灯里", rarity: "R", elem: "fire", role: "adps", atkType: "magic",
     img: "assets/c01-dengli.webp",
     base: { hp: 820, atk: 168, def: 62, spd: 102, cr: 5, cd: 150, ehr: 0, res: 10 },
     matBonus: 0,
@@ -53,7 +53,7 @@ const GIRLS = [
     desc: "菜园少女，上阵时副本材料掉落+5%。",
   },
   {
-    id: "c06", name: "铃羽", rarity: "R", elem: "plant", role: "sdps", atkType: "ranged",
+    id: "c06", sources: ["crew", "summon", "world", "voyage", "growth"], name: "铃羽", rarity: "R", elem: "plant", role: "sdps", atkType: "ranged",
     img: "assets/c06-lingyu.webp",
     base: { hp: 780, atk: 185, def: 55, spd: 108, cr: 8, cd: 150, ehr: 0, res: 10 },
     matBonus: 0,
@@ -65,7 +65,7 @@ const GIRLS = [
     desc: "草原弓手，怒气技对单体造成高额伤害。",
   },
   {
-    id: "c08", name: "小椛", rarity: "R", elem: "plant", role: "tank", atkType: "melee",
+    id: "c08", sources: ["crew", "summon", "world", "voyage", "growth"], name: "小椛", rarity: "R", elem: "plant", role: "tank", atkType: "melee",
     img: "assets/c08-xiaohua.webp",
     base: { hp: 1450, atk: 105, def: 105, spd: 92, cr: 5, cd: 150, ehr: 0, res: 20 },
     matBonus: 0,
@@ -79,7 +79,7 @@ const GIRLS = [
     desc: "举着樱花木盾的少女，队伍前排。",
   },
   {
-    id: "c12", name: "苺", rarity: "R", elem: "plant", role: "heal", atkType: "ranged",
+    id: "c12", sources: ["crew", "summon", "world", "voyage", "growth"], name: "苺", rarity: "R", elem: "plant", role: "heal", atkType: "ranged",
     img: "assets/c12-mei.webp",
     base: { hp: 880, atk: 128, def: 60, spd: 100, cr: 5, cd: 150, ehr: 0, res: 15 },
     matBonus: 0,
@@ -92,7 +92,7 @@ const GIRLS = [
     desc: "庭院草药少女，单体急救。",
   },
   {
-    id: "c20", name: "暖弦", rarity: "R", elem: "plant", role: "support", atkType: "magic",
+    id: "c20", sources: ["world", "voyage"], name: "暖弦", rarity: "R", elem: "plant", role: "support", atkType: "magic",
     img: "assets/c20-nuanxian.webp",
     base: { hp: 910, atk: 135, def: 65, spd: 105, cr: 5, cd: 150, ehr: 0, res: 15 },
     matBonus: 0,
@@ -118,7 +118,7 @@ const GIRLS = [
     desc: "花房里的见习药剂师，将晨露与草叶调成清甜药剂，为同伴恢复精神。",
   },
   {
-    id: "c22", name: "榛果", rarity: "R", elem: "plant", role: "tank", atkType: "heavy",
+    id: "c22", sources: ["world", "growth"], name: "榛果", rarity: "R", elem: "plant", role: "tank", atkType: "heavy",
     img: "assets/c22-zhenguo.webp",
     base: { hp: 1500, atk: 125, def: 98, spd: 89, cr: 5, cd: 150, ehr: 0, res: 20 },
     matBonus: 0, dupGain: 8,
@@ -145,7 +145,7 @@ const GIRLS = [
     desc: "拳法少女，单体爆发。",
   },
   {
-    id: "c05", name: "霜音", rarity: "SR", elem: "water", role: "adps", atkType: "magic",
+    id: "c05", sources: ["summon", "voyage", "growth"], name: "霜音", rarity: "SR", elem: "water", role: "adps", atkType: "magic",
     img: "assets/c05-shuangyin.webp",
     base: { hp: 1080, atk: 240, def: 78, spd: 104, cr: 8, cd: 150, ehr: 20, res: 15 },
     matBonus: 0,
@@ -158,7 +158,7 @@ const GIRLS = [
     desc: "雪街的冰系少女，群体减速。",
   },
   {
-    id: "c13", name: "圣愈", rarity: "SR", elem: "water", role: "heal", atkType: "magic",
+    id: "c13", sources: ["summon", "voyage", "growth"], name: "圣愈", rarity: "SR", elem: "water", role: "heal", atkType: "magic",
     img: "assets/c13-shengyu.webp",
     base: { hp: 1250, atk: 210, def: 90, spd: 98, cr: 5, cd: 150, ehr: 10, res: 25 },
     matBonus: 0,
@@ -197,7 +197,7 @@ const GIRLS = [
     desc: "锁链使，控制敌方关键单位。",
   },
   {
-    id: "c17", name: "澄汐", rarity: "SR", elem: "water", role: "heal", atkType: "magic",
+    id: "c17", sources: ["voyage", "growth"], name: "澄汐", rarity: "SR", elem: "water", role: "heal", atkType: "magic",
     img: "assets/c17-chengxi.webp",
     base: { hp: 1200, atk: 205, def: 88, spd: 101, cr: 5, cd: 150, ehr: 0, res: 25 },
     matBonus: 0,
@@ -237,7 +237,7 @@ const GIRLS = [
   },
 
   {
-    id: "c23", name: "夜萤", rarity: "SR", elem: "dark", role: "sdps", atkType: "melee",
+    id: "c23", sources: ["summon", "voyage", "growth"], name: "夜萤", rarity: "SR", elem: "dark", role: "sdps", atkType: "melee",
     img: "assets/c23-yeying.webp",
     base: { hp: 1070, atk: 255, def: 75, spd: 119, cr: 16, cd: 160, ehr: 0, res: 15 },
     matBonus: 0, dupGain: 15,
@@ -261,7 +261,7 @@ const GIRLS = [
     desc: "雨街守伞人，撑开的伞面既能挡住骤雨，也能为伙伴隔开迎面而来的锋芒。",
   },
   {
-    id: "c25", name: "苏兰", rarity: "SR", elem: "plant", role: "support", atkType: "magic",
+    id: "c25", sources: ["growth"], name: "苏兰", rarity: "SR", elem: "plant", role: "support", atkType: "magic",
     img: "assets/c25-sulan.webp",
     base: { hp: 1160, atk: 215, def: 85, spd: 108, cr: 5, cd: 150, ehr: 30, res: 20 },
     matBonus: 0, dupGain: 15,
@@ -287,7 +287,7 @@ const GIRLS = [
 
   /* ===== SSR 卡 ===== */
   {
-    id: "c04", name: "龙音", rarity: "SSR", elem: "fire", role: "sdps", atkType: "melee",
+    id: "c04", sources: ["summon", "starter", "voyage", "growth"], name: "龙音", rarity: "SSR", elem: "fire", role: "sdps", atkType: "melee",
     img: "assets/c04-longyin.webp",
     base: { hp: 1500, atk: 380, def: 110, spd: 116, cr: 15, cd: 170, ehr: 0, res: 20 },
     matBonus: 0,
@@ -300,7 +300,7 @@ const GIRLS = [
     desc: "龙角的枪之主人，单体主C。",
   },
   {
-    id: "c07", name: "星墙", rarity: "SSR", elem: "star", role: "tank", atkType: "heavy",
+    id: "c07", sources: ["summon", "starter", "voyage", "growth"], name: "星墙", rarity: "SSR", elem: "star", role: "tank", atkType: "heavy",
     img: "assets/c07-xingqiang.webp",
     base: { hp: 2100, atk: 180, def: 160, spd: 95, cr: 5, cd: 150, ehr: 0, res: 30 },
     matBonus: 0,
@@ -328,7 +328,7 @@ const GIRLS = [
     desc: "持有怀表的时之少女，让队友再动。",
   },
   {
-    id: "c03", name: "寻宝女王", rarity: "SSR", elem: "water", role: "support", atkType: "ranged",
+    id: "c03", sources: ["world"], name: "寻宝女王", rarity: "SSR", elem: "water", role: "support", atkType: "ranged",
     img: "assets/c03-queen.webp",
     base: { hp: 1350, atk: 245, def: 100, spd: 112, cr: 10, cd: 155, ehr: 0, res: 20 },
     matBonus: 0.15,   // 材料+15%
@@ -342,7 +342,7 @@ const GIRLS = [
     desc: "探险家女王，上阵时材料掉落+15%。",
   },
   {
-    id: "c15", name: "月璃", rarity: "SSR", elem: "dark", role: "adps", atkType: "magic",
+    id: "c15", sources: ["world"], name: "月璃", rarity: "SSR", elem: "dark", role: "adps", atkType: "magic",
     img: "assets/c15-yueli.webp",
     base: { hp: 1340, atk: 325, def: 96, spd: 111, cr: 10, cd: 165, ehr: 15, res: 25 },
     matBonus: 0,
@@ -368,7 +368,7 @@ const GIRLS = [
     desc: "星蝶偶师，在旧观星台修补木偶。她牵动细线，让失落的星光重新照向同伴。",
   },
   {
-    id: "c27", name: "雪翎", rarity: "SSR", elem: "star", role: "sdps", atkType: "ranged",
+    id: "c27", sources: ["world"], name: "雪翎", rarity: "SSR", elem: "star", role: "sdps", atkType: "ranged",
     img: "assets/c27-xueling.webp",
     base: { hp: 1360, atk: 350, def: 95, spd: 121, cr: 18, cd: 170, ehr: 0, res: 20 },
     matBonus: 0, dupGain: 25,
@@ -380,7 +380,7 @@ const GIRLS = [
     desc: "立于雪岭高台的白羽弓手，将黎明收进弓弦，让穿云之箭直抵敌阵要害。",
   },
   {
-    id: "c28", name: "海璃", rarity: "SSR", elem: "water", role: "heal", atkType: "magic",
+    id: "c28", sources: ["summon", "starter", "growth"], name: "海璃", rarity: "SSR", elem: "water", role: "heal", atkType: "magic",
     img: "assets/c28-haili.webp",
     base: { hp: 1550, atk: 270, def: 108, spd: 103, cr: 5, cd: 150, ehr: 0, res: 35 },
     matBonus: 0, dupGain: 25,
@@ -393,6 +393,12 @@ const GIRLS = [
   },
 
 ];
+
+function cardSources(girl) { return girl.sources || ["summon"]; }
+function cardSourceDescription(girl) {
+  const labels = {summon:"常驻召唤",world:girl.rarity === "SSR" ? "强者世界轮值碎片（召唤、积分箱、排名奖）" : "强者世界 R 整卡",voyage:"副本碎片",growth:"成长许愿与周常自选碎片",starter:"首核心自选",crew:"初始队伍"};
+  return cardSources(girl).map(key => labels[key]).join("、");
+}
 
 /* ---------- 突破材料 ----------
  * 三档材料按关卡产出，升星时与碎片一起消耗（按少女稀有度对应档位）。
@@ -408,7 +414,7 @@ const MAT_BY_RARITY = { R: "mat_r", SR: "mat_sr", SSR: "mat_ssr" };
 const MAT_STAR_COST = { R: 20, SR: 30, SSR: 50 };
 
 const CULTIVATION_ITEMS = {
-  forge_ore: { name: "星锻矿", from: "主线、裂隙通关", use: "专武强化、铭刻、召唤券兑换与个体洗练" },
+  forge_ore: { name: "星锻矿", from: "主线、裂隙通关", use: "专武强化与铭刻、宝芯精炼和召唤券兑换" },
   weapon_core: { name: "觉醒棱芯", from: "通关有首领的主线或裂隙", use: "专武觉醒" },
   training_manual: { name: "历练手记", from: "通关有首领的主线或裂隙", use: "单人经验" },
 };
@@ -518,7 +524,7 @@ const CHAPTERS = [
 /* ---------- 24 个副本 ----------
  * cost: 单次出战消耗体力
  * enemyLv: 敌人等级（决定防御与生命成长）
- * tokenRange: [最小, 最大] 单次掉落范围（受每日预算池约束）
+ * tokenRange: 历史宿主掉落范围；当前关卡显示服务端 stage_rewards。
  * unlockStage: 解锁条件（通关某副本序号）
  * starRound: 三星中的「速通」回合上限（超过只能拿两星）
  */
@@ -1138,9 +1144,6 @@ const STAGES = [
 }
 ];
 
-/* ---------- 每日代币预算池 ---------- */
-const TOKEN_BUDGET = 100;   // 每天最多从战斗中获取 100 代币
-
 /* ---------- 抽卡配置 ---------- */
 const GACHA = {
   cost1: 150,      // 单抽金币
@@ -1372,7 +1375,7 @@ function finalStats(girlId, includeBonds = false) {
   let cd = b.cd, ehr = b.ehr, res = b.res;
   const artifacts = artifactBonuses(own), individual = individualBonuses(own), gear = boundGearBonuses(girlId, own);
   const carried = own?.star > 0 && Store.profile?.carry?.items?.[own.carry];
-  const combined = stat => artifacts[stat] + individual[stat] + gear[stat] + (carried?.stat === stat ? carried.value : 0);
+  const combined = stat => artifacts[stat] + individual[stat] + gear[stat] + (carried?.stat === stat ? carried.value + (typeof carryLevel === "function" ? carryLevel(own.carry_xp || 0)-1 : 0) : 0);
   hp *= 1 + combined("hp") / 100; atk *= 1 + combined("atk") / 100; def *= 1 + combined("def") / 100;
   spd += combined("spd"); cr += combined("cr"); cd += combined("cd");
   if (own?.training && typeof trainingBonuses === "function" && Store.profile?.training) {

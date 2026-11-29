@@ -9,9 +9,9 @@ permissions:
 
 jobs:
   consolidated-database:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/cultivation-v8'
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/feat/cultivation-v8')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,6 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -62,8 +63,15 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*.py'
           python scripts/audit-release.py
+          python docs/issue-6-task-progress/verify.py
+          python docs/issue-6-task-progress/world/pacing.py
       - name: Run game UI checks with the shared half-CPU quota
         run: >-
           sh scripts/build-half-cpu.sh --run --rm
-          -v "$PWD:/workspace" -w /workspace node:24-bookworm-slim
-          sh -c 'npm ci --ignore-scripts && npm test'
+          -v "$PWD:/workspace" -w /workspace node:24-bookworm
+          sh -ec 'git config --global --add safe.directory /workspace;
+          npm ci --ignore-scripts && npm test &&
+          node docs/issue-6-task-progress/lineup-matrix.cjs --check &&
+          node docs/issue-6-task-progress/economy/simulate.cjs --check &&
+          node docs/issue-6-task-progress/difficulty/simulate.cjs --check &&
+          node docs/issue-6-task-progress/difficulty/guild.cjs'

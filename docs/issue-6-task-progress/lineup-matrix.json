@@ -1,0 +1,68 @@
+{
+  "boundary": "Deterministic checks of UI eligibility and markup, not player frequencies, battles, persisted progress or payouts.",
+  "baseline": "8877d515dcb59b481709a266d25ea9e156a57213",
+  "baseline_dispatch_sha256_lf": "b1d0b679660d8a96d09801bd2d064efd40020500a52cc1a55e194c8192a3454b",
+  "current_dispatch_sha256_lf": "eddf207734d2667409245c8cdd6967effc99cbd4e8d94a28407d04d31e89cdea",
+  "roster_id_element_sha256": "c242a74754dad63415ae5f7bbca51c34707c4b54e8e1638429226e55b32cd413",
+  "heroes": 28,
+  "squad_limit": 4,
+  "selection": "All subsets of 1–4 heroes and every possible first slot; canonical order thereafter. For each, sign with the first hero, the second when present, and one absent hero. Also test all 28 signatures on an empty squad.",
+  "formations": 92513,
+  "signed_formations": 277536,
+  "status_checks": 832608,
+  "statuses": {
+    "courier": {
+      "ready": 784,
+      "leader": 185024,
+      "size": 91728,
+      "elements": 0
+    },
+    "breach": {
+      "ready": 92512,
+      "leader": 185024,
+      "size": 0,
+      "elements": 0
+    },
+    "choir": {
+      "ready": 68764,
+      "leader": 185024,
+      "size": 0,
+      "elements": 23748
+    }
+  },
+  "squad_sizes": [
+    {
+      "size": 0,
+      "signed_formations": 28,
+      "status_checks": 84
+    },
+    {
+      "size": 1,
+      "signed_formations": 56,
+      "status_checks": 168
+    },
+    {
+      "size": 2,
+      "signed_formations": 2268,
+      "status_checks": 6804
+    },
+    {
+      "size": 3,
+      "signed_formations": 29484,
+      "status_checks": 88452
+    },
+    {
+      "size": 4,
+      "signed_formations": 245700,
+      "status_checks": 737100
+    }
+  ],
+  "rendered": {
+    "selection": "One witness per clause, actual first hero, squad size, signature relation and expected code, rendered by the actual contract page on both revisions.",
+    "paired_pages": 1064,
+    "blocked_pairs": 840,
+    "baseline_specific_warnings": 0,
+    "current_specific_warnings": 840,
+    "separate_claim_state_pairs": 9
+  }
+}

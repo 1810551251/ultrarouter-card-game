@@ -5,12 +5,13 @@ const { JSDOM } = require("jsdom");
 
 const root = path.resolve(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "backend/model/gacha_catalog.json")));
+const market = JSON.parse(fs.readFileSync(path.join(root, "backend/model/gacha_market.json")));
 const clone = value => JSON.parse(JSON.stringify(value));
 const server = {
   revision: 2, active: null, rejectFinish: false, calls: [], quota: 2500000,
   save: {
     stamina: 120, staminaMax: 120, staminaTs: Date.now(), token: 0, gold: 600,
-    multi: 1, multiOn: false, daily: { date: "2026-11-17", tokenGained: 0 },
+    multi: 1, multiOn: false, daily: { date: "2026-11-17", tokenGained: 0 }, market:{slot:Date.now(),next:Date.now()+3600000,bought:{}},
     pity: 0, totalPull: 0, squad: ["c08", "c06", "c01", "c12"],
     girls: Object.fromEntries(["c08", "c06", "c01", "c12"].map(id => [id, { star: 1, level: 1, exp: 0, shards: 0 }])),
     cleared: { s1: true }, stars: { s1: 3 }, history: [], mats: { mat_r: 0, mat_sr: 0, mat_ssr: 0 },
@@ -36,7 +37,7 @@ w.fetch = async (url, options) => {
     user: { id: 7 }, session: { sid: "test-session", current: true },
   };
   else if (ep.endsWith("/profile")) data = {
-    ...snapshot(), user_id: 7, name: "UI test", quota: server.quota, stored: 0, active: null,
+    ...snapshot(), market, user_id: 7, name: "UI test", quota: server.quota, stored: 0, active: null,
     today: { runs: 21, run_limit: null, quota: 8000000, quota_limit: null }, active_run: server.active,
     stage_rewards: { s1: { quota_min: 75000, quota_max: 110000 } },
   };
@@ -53,11 +54,7 @@ w.fetch = async (url, options) => {
     if (body.action === "squad") server.save.squad = body.squad;
     if (body.action === "shop") {
       server.save.token -= 30; server.save.gold += 150;
-      server.save.daily.shopBought = { gold: 1 };
-    }
-    if (body.action === "token_exchange") {
-      server.quota -= body.count * 500000;
-      server.save.token += body.count;
+      server.save.market.bought.gold = (server.save.market.bought.gold || 0)+1;
     }
     if (body.action === "arena_join") {
       server.queue = { id: "00000000-0000-4000-8000-000000000001", status: "waiting", stake_e: body.stake_e, power: 10000, min_power: 8334, max_power: 12000, expire_at: Date.now()+120000, quota: 5000000-body.stake_e*500000 };
@@ -68,7 +65,6 @@ w.fetch = async (url, options) => {
     server.revision++;
     data = snapshot();
     if (body.action === "ladder_challenge") data.ladder = clone(server.ladderResult);
-    if (body.action === "token_exchange") data.exchange = {count:body.count, cost_quota:body.count*500000, wallet_quota:server.quota};
     if (body.action.startsWith("arena_")) data.queue = clone(server.queue);
     if (body.action === "room_join") {
       server.room = { ...server.rooms.find(r => r.id === body.room_id), guest_id: 7, guest_name: "UI test", guest_power: 4567, host_ready: false, guest_ready: false };
@@ -80,7 +76,7 @@ w.fetch = async (url, options) => {
     data = { ...clone(server.ladder), server_now: Date.now(), next_settlement: Date.now() + 3600000, next_reset: Date.now() + 7200000 };
   } else if (ep.endsWith("/social")) {
     const opponent = { user_id: 9, name: '<img src=x onerror="bad()">', power: 4000, arena_points: 40, squad: [{ id: "c06", level: 10, star: 2 }] };
-    data = { arena_enabled: server.arenaEnabled !== false, shop_daily_limit: 20, token_exchange:{enabled:true, quota_per_token:500000, max_count:1000000000}, shop: [{ id: "gold", name: "金币补给", resource: "gold", amount: 150, price: 30, limit: 20 }, { id: "stamina", name: "体力补给", resource: "stamina", amount: 30, price: 20, limit: 20 }], power_board: [opponent], arena_board: [opponent], opponents: [opponent], power_rank: 2, arena_rank: 0, arena_limit: 5 };
+    data = { arena_enabled: server.arenaEnabled !== false, power_board: [opponent], arena_board: [opponent], opponents: [opponent], power_rank: 2, arena_rank: 0, arena_limit: 5 };
   } else if (ep.endsWith("/arena/queue")) {
     data = clone(server.queue || { status: "idle", quota: 5000000 });
   } else if (ep.endsWith("/arena/rooms")) {
@@ -220,36 +216,19 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   server.revision++;
   await G.Store.refresh();
   G.nav("page-shop"); await tick();
-  check(w.document.querySelectorAll(".shop-item").length === 2, "shop renders products and prices from server");
-  check(w.document.querySelector(".shop-stamina button").disabled, "shop blocks a stamina purchase that would overflow");
+  check(w.document.querySelectorAll(".shop-item").length === market.offers.filter(offer=>offer.shop==="token").length, "shop renders this currency's products from the server");
+  check(w.document.querySelector('[data-market-offer="stamina_supply"] button').disabled, "shop blocks a stamina purchase that would overflow");
   w.confirmShopItem("gold");
   check(w.document.getElementById("modal-box").textContent.includes("30 代币"), "shop confirmation shows the server price");
-  await w.buyShopItem("gold"); await tick();
+  await w.buyShopItem("gold",server.save.market.slot,G.Store.sessionEpoch); await tick();
   const purchase = server.calls.filter(c => c.body?.action === "shop").at(-1).body;
-  check(Object.keys(purchase).sort().join() === "action,item_id,request_id", "shop sends item intent without price, reward or save claims");
-  check(G.save.token === 70 && G.save.daily.shopBought.gold === 1, "shop uses returned inventory and daily purchase counts");
-  server.save.daily.shopBought = {};
+  check(Object.keys(purchase).sort().join() === "action,choice,item_id,request_id" && purchase.choice === String(server.save.market.slot), "shop sends the offer and issued stock window only");
+  check(G.save.token === 70 && G.save.market.bought.gold === 1, "shop uses confirmed currencies and stock");
+  server.save.market.bought.gold = 2;
   server.revision++;
   G.nav("page-shop"); await tick();
-  check(w.document.getElementById("shop-daily-remaining").textContent.includes("20 / 20"), "reopening shop refreshes shared daily allowance");
-  const input = w.document.getElementById("token-exchange-count");
-  for (const invalid of ["0", "-1", "1.5", "6", "1000000001", ""]) {
-    input.value = invalid; w.updateTokenExchange();
-    check(w.document.getElementById("token-exchange-submit").disabled, "exchange rejects invalid or unaffordable quantity " + invalid);
-  }
-  input.value = "3"; w.updateTokenExchange();
-  check(w.document.getElementById("token-exchange-cost").textContent.includes("消耗 3 E，获得 3 代币"), "exchange previews exact one-to-one cost");
-  const beforeConfirm = server.calls.length;
-  w.confirmTokenExchange();
-  check(w.document.getElementById("modal-box").textContent.includes("扣除 3 E") && server.calls.length === beforeConfirm, "wallet spend requires explicit confirmation");
-  await w.exchangeTokens(3); await tick();
-  const exchange = server.calls.filter(c => c.body?.action === "token_exchange").at(-1).body;
-  check(Object.keys(exchange).sort().join() === "action,count,request_id" && exchange.count === 3, "exchange sends quantity intent without client cost or rate");
-  check(G.save.token === 73 && w.document.getElementById("res-site").textContent.includes("2.0000 E"), "confirmed server receipt updates tokens and wallet");
-  server.save.daily.shopBought = {gold: 12, mat_r: 8}; server.revision++;
-  G.nav("page-shop"); await tick();
-  check(w.document.querySelector(".shop-gold button").disabled && w.document.getElementById("shop-daily-remaining").textContent.includes("0 / 20"), "twenty purchases across products disables further shopping");
-  check(!w.document.getElementById("token-exchange-submit").disabled, "wallet exchange remains available after shop allowance is used");
+  check(w.document.querySelector('[data-market-offer="gold"] button').disabled && w.document.querySelector('[data-market-offer="gold"]').textContent.includes("已售罄"), "reopening shows exhausted personal stock");
+  check(!w.document.getElementById("token-exchange-submit") && typeof w.exchangeTokens === "undefined", "site wallet cannot be spent in a game shop");
   G.nav("page-arena"); await tick();
   check(w.document.querySelector('[data-arena-tab="ladder"]').getAttribute("aria-pressed") === "true", "arena navigation opens the ladder");
   check(w.document.querySelector('#page-home [data-arena-mode="queue"]').textContent.includes("匹配对战"), "home has an explicit matchmaking entrance");

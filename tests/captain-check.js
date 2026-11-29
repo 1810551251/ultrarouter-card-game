@@ -18,10 +18,52 @@ function setup(context) {
   const girls = ["c01","c02","c03"].map(id => ({id,img:`assets/${id}.webp`}));
   Object.assign(browser.window,{SAVE:state,Store:store,BAT:null,GIRLS:girls,GROWTH:{maxLevel:150},toast:text => notices.push(text),nav:page => pages.push(page),requireGame:() => store.ready(),openHarborMail:tab => pages.push(`mail:${tab}`),openFleetRanking:board => pages.push(`rank:${board}`),openVoyage:port => pages.push(`voyage:${port}`),openVoyageChests:() => pages.push("chests"),voyageLedger:() => ({stars:17,maximum:156})});
   const ui = read("js/ui.js");
-  browser.window.eval(ui.slice(ui.indexOf("function esc("),ui.indexOf("/* ---------- 页面路由"))+ui.slice(ui.indexOf("function showModal("),ui.indexOf("function showPendingAction("))+read("js/captain.js")+`\nfunction renderTopbar(){renderCaptainSummary()}\nwindow.journalTest={renderCaptain,openCaptainProfile,syncCaptainProfile,renderCaptainSummary,captainJournalClick};renderCaptain();renderCaptainSummary();`);
+  browser.window.eval(ui.slice(ui.indexOf("function esc("),ui.indexOf("/* ---------- 页面路由"))+ui.slice(ui.indexOf("function showModal("),ui.indexOf("function showPendingAction("))+read("js/captain.js")+`\nfunction renderTopbar(){renderCaptainSummary()}\nwindow.journalTest={renderCaptain,openCaptainProfile,syncCaptainProfile,renderCaptainSummary,captainJournalClick,captainPoints,captainChests};renderCaptain();renderCaptainSummary();`);
   const api = browser.window.journalTest, document = browser.window.document;
   return {state,store,api,log,calls,notices,pages,document,clock:time => { now=Date.parse(time); api.renderCaptain(); api.renderCaptainSummary(); },click:selector => api.captainJournalClick({target:document.querySelector(selector)})};
 }
+
+test("all 512 duty combinations agree with every chest threshold and prior delivery", context => {
+  const {api} = setup(context), rules = JSON.parse(read("backend/model/gacha_captain.json"));
+  assert.equal(rules.tasks.length,9);
+  const ids = rules.tasks.map(task => task.id);
+  assert.equal(new Set(ids).size,9);
+  const intended = {rollcall:5,voyage:15,drill:10,wish:5,outfit:5,ladder:20,equipment:15,skill:15,festival:10};
+  for (let mask = 0; mask < 512; mask++) {
+    const progress = Object.fromEntries(rules.tasks.map((task,index) => [task.id,mask & (1 << index) ? task.target : task.target-1]));
+    const points = ids.reduce((sum,id,index) => sum + (mask & (1 << index) ? intended[id] : 0),0);
+    for (const sent of [false,true]) {
+      const journal = {rules,current:true,log:{progress,chests:sent ? Object.fromEntries(rules.chests.map(chest => [chest.id,true])) : {}}};
+      assert.equal(api.captainPoints(journal),points);
+      const html = api.captainChests(journal);
+      for (const chest of rules.chests) {
+        const button = html.match(new RegExp(`data-captain-chest="${chest.id}"([^>]*)>`))[1];
+        assert.equal(button.includes("disabled"),!sent && points < chest.points);
+        assert.equal(button.includes("data-captain-mail"),sent);
+      }
+    }
+  }
+});
+
+test("new daily points guide four destinations and mail only qualified dated chests", async context => {
+  const {store,api,log,document,calls,pages,click} = setup(context);
+  store.profile.captain_rules = JSON.parse(read("backend/model/gacha_captain.json"));
+  for (const id of ["voyage","rollcall"]) log.progress[id] = id === "voyage" ? 3 : 1;
+  api.renderCaptain();
+  assert.equal(document.querySelector('[data-captain-chest="25"]').disabled,true);
+  for (const [id,page] of [["ladder","page-arena"],["equipment","page-growth"],["skill","page-growth"],["festival","page-festival"]]) {
+    await click(`[data-captain-visit="${id}"]`); assert.equal(pages.at(-1),page);
+  }
+  log.progress.wish = 1; api.renderCaptain();
+  assert.equal(document.querySelector('[data-captain-chest="25"]').disabled,false);
+  assert.equal(document.querySelector('[data-captain-chest="50"]').disabled,true);
+  await click('[data-captain-chest="25"]');
+  assert.deepEqual(calls,[["captain_chest",{item_id:"2026-11-27:25"}]]);
+  assert.equal(log.chests,undefined);
+  log.chests = {25:true}; log.gear_review = true; api.renderCaptain();
+  await click('[data-captain-chest="25"]'); assert.equal(pages.at(-1),"mail:inbox");
+  await click('[data-captain-visit="equipment"]'); assert.equal(pages.at(-1),"page-stage");
+});
 
 test("captain journal reads confirmed progress and submits only dated task and meal IDs", async context => {
   const {document,log,calls,click,api,pages} = setup(context);

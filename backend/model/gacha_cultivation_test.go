@@ -198,13 +198,13 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		tick := now.Add(20 * time.Second)
 		next, err := model.ApplyGachaAction(user.Id, upgrade("skill_point", "c01", "normal"), tick)
 		require.NoError(t, err)
-		assert.Equal(t, 902, next.Save.Gold)
+		assert.Equal(t, 898, next.Save.Gold)
 		assert.Equal(t, tick.UnixMilli(), next.Save.SkillPool.TickAt)
 		five := 5
 		buy := model.GachaActionIntent{Action: "skill_buy", Count: &five, RequestID: uuid.NewString()}
 		bought, err := model.ApplyGachaAction(user.Id, buy, tick)
 		require.NoError(t, err)
-		assert.Equal(t, 302, bought.Save.Gold)
+		assert.Equal(t, 298, bought.Save.Gold)
 		assert.Equal(t, 5, bought.Save.SkillPool.Points)
 		receipt, err := model.ApplyGachaAction(user.Id, buy, tick)
 		require.NoError(t, err)
@@ -216,9 +216,9 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		require.ErrorIs(t, err, model.ErrGachaReplay)
 		up, err := model.ApplyGachaAction(user.Id, upgrade("skill_auto", "c08", "rage"), tick)
 		require.NoError(t, err)
-		assert.Equal(t, 32, up.Save.Gold)
-		assert.Zero(t, up.Save.SkillPool.Points)
-		assert.Equal(t, 6, up.Save.Girls["c08"].Training.Skills["rage"])
+		assert.Equal(t, 104, up.Save.Gold)
+		assert.Equal(t, 2, up.Save.SkillPool.Points)
+		assert.Equal(t, 4, up.Save.Girls["c08"].Training.Skills["rage"])
 		other.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, other, tick)
 		require.ErrorIs(t, err, model.ErrGachaFunds)
@@ -228,12 +228,15 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		_, err = model.ApplyGachaAction(user.Id, other, tick.Add(24*time.Hour))
 		require.ErrorIs(t, err, model.ErrGachaCapacity)
 	})
-	t.Run("cultivation_individual_reroll_charges_only_ore_preserves_locked_values_and_replays", func(t *testing.T) {
+	t.Run("cultivation_individual_reroll_charges_solvent_gold_and_progressive_locks", func(t *testing.T) {
 		user := gachaUser(t)
 		id := "c01"
 		state := gachaState(t, user.Id, now)
 		state.Squad = []string{"c08"}
-		state.Mats["forge_ore"], state.Gold = 13, 0
+		profile, err := model.GetGachaProfile(user.Id, now)
+		require.NoError(t, err)
+		prices := profile.Cultivation.Individual
+		state.Mats["iv_solvent"], state.Gold, state.Token = 3*prices.Solvent, 3*prices.Gold, prices.LockTokens[2]+prices.LockTokens[5]
 		state.Girls[id].Chips, state.Girls[id].ChipLocks = []string{"edge_1"}, 1
 		seedGachaState(t, user.Id, state)
 		lock := func(stat string, enabled bool) (*model.GachaActionResult, error) {
@@ -241,7 +244,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 			intent.Choice, intent.Enabled = &stat, &enabled
 			return model.ApplyGachaAction(user.Id, intent, now)
 		}
-		_, err := lock("hp", true)
+		_, err = lock("hp", true)
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
 		_, err = model.ApplyGachaAction(user.Id, cultivationIntent("iv_roll", "c04"), now)
 		require.ErrorIs(t, err, model.ErrGachaIntent)
@@ -254,7 +257,9 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 			assert.GreaterOrEqual(t, value, 0)
 			assert.LessOrEqual(t, value, 31)
 		}
-		assert.Equal(t, 11, out.Save.Mats["forge_ore"])
+		assert.Equal(t, 2*prices.Solvent, out.Save.Mats["iv_solvent"])
+		assert.Equal(t, 2*prices.Gold, out.Save.Gold)
+		assert.Equal(t, state.Token, out.Save.Token)
 		replayed, err := model.ApplyGachaAction(user.Id, first, now)
 		require.NoError(t, err)
 		assert.Equal(t, out, replayed)
@@ -264,7 +269,9 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		}
 		out, err = model.ApplyGachaAction(user.Id, cultivationIntent("iv_roll", id), now)
 		require.NoError(t, err)
-		assert.Equal(t, 7, out.Save.Mats["forge_ore"])
+		assert.Equal(t, prices.Solvent, out.Save.Mats["iv_solvent"])
+		assert.Equal(t, prices.Gold, out.Save.Gold)
+		assert.Equal(t, prices.LockTokens[5], out.Save.Token)
 		assert.Equal(t, 33, out.Save.Girls[id].IVLocks)
 		assert.Equal(t, initial[0], out.Save.Girls[id].IVValues[0])
 		assert.Equal(t, initial[5], out.Save.Girls[id].IVValues[5])
@@ -280,7 +287,8 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		assert.Equal(t, 61, out.Save.Girls[id].IVLocks)
 		out, err = model.ApplyGachaAction(user.Id, cultivationIntent("iv_roll", id), now)
 		require.NoError(t, err)
-		assert.Zero(t, out.Save.Mats["forge_ore"])
+		assert.Zero(t, out.Save.Mats["iv_solvent"])
+		assert.Zero(t, out.Save.Token)
 		assert.Equal(t, 1, out.Save.Girls[id].ChipLocks)
 		for index, value := range out.Save.Girls[id].IVValues {
 			if index != 1 {

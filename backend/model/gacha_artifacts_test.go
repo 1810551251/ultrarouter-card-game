@@ -264,6 +264,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
 		state.Gold, state.Token = 0, 0
+		state.Daily.ArtifactFree = map[string]bool{"gem_ticket": true, "chip_ticket": true}
 		state.Mats["forge_ore"], state.Mats["gem_ticket"], state.Mats["chip_ticket"] = 16, 9, 9
 		seedGachaState(t, user.Id, state)
 		for _, entry := range []struct{ ticket, action string }{{"gem_ticket", "draw_gems"}, {"chip_ticket", "draw_chips"}} {

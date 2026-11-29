@@ -870,7 +870,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Nil(t, profile.Today.RunLimit)
 			})
 
-			t.Run("expired_runs_and_token_limits_preserve_full_balance_rewards", func(t *testing.T) {
+			t.Run("expired_runs_and_uncapped_tokens_preserve_full_balance_rewards", func(t *testing.T) {
 				user := gachaUser(t)
 				state := gachaState(t, user.Id, now)
 				strongGachaState(state)
@@ -910,9 +910,9 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.LessOrEqual(t, uncapped.Quota, 110_000*percent/100)
 				assert.Equal(t, previousEarnings+result.Quota+uncapped.Quota, uncapped.Today.Quota)
 				assert.Nil(t, uncapped.QuotaLeft)
-				assert.Equal(t, 100, uncapped.Save.Daily.TokenGained)
+				assert.Equal(t, 101, uncapped.Save.Daily.TokenGained)
 				assert.Equal(t, 1, uncapped.Save.Token)
-				assert.NotContains(t, requireGachaTestMail(t, uncapped.Save, "battle:"+next.ID).Resources, "token")
+				assert.Equal(t, 1, requireGachaTestMail(t, uncapped.Save, "battle:"+next.ID).Resources["token"])
 				again, err := model.FinishGachaRun(user.Id, next.ID, false, time.UnixMilli(next.ReadyAt))
 				require.NoError(t, err)
 				assert.Equal(t, uncapped, again, "unlimited daily earnings must not duplicate a run's reward")
@@ -984,11 +984,12 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.EqualValues(t, 1, stored)
 			})
 
-			t.Run("shop_spending_is_atomic_idempotent_and_daily_limited", func(t *testing.T) {
+			t.Run("shop_spending_is_atomic_idempotent_and_personally_stocked", func(t *testing.T) {
 				user := gachaUser(t)
 				state := gachaState(t, user.Id, now)
 				state.Token, state.Stamina = 500, 60
-				state.Daily.ShopBought = map[string]int{"mat_r": 3}
+				state.Market = model.GachaMarketStock{}
+				state.Daily.ShopBought = map[string]int{"mat_r": 1}
 				seedGachaState(t, user.Id, state)
 				item := "gold"
 				intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "shop", ItemID: &item}
@@ -1005,29 +1006,23 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, results[0], results[1])
 				assert.Equal(t, 470, results[0].Save.Token)
 				assert.Equal(t, 750, results[0].Save.Gold)
-				assert.Equal(t, 3, results[0].Save.Daily.ShopBought["mat_r"], "existing daily purchases survive the new shared limit")
-				for range 2 {
-					intent.RequestID = uuid.NewString()
-					_, err := model.ApplyGachaAction(user.Id, intent, now)
-					require.NoError(t, err)
-				}
+				assert.Equal(t, 1, results[0].Save.Market.Bought["mat_r"], "legacy purchases map into the first personal window")
 				intent.RequestID = uuid.NewString()
 				_, err := model.ApplyGachaAction(user.Id, intent, now)
-				require.NoError(t, err, "the former three-purchase item limit no longer applies")
-				social, err := model.GetGachaSocial(user.Id)
 				require.NoError(t, err)
-				assert.Equal(t, 20, social.ShopDailyLimit)
-				assert.Equal(t, 500000, social.TokenExchange.QuotaPerToken)
+				intent.RequestID = uuid.NewString()
+				_, err = model.ApplyGachaAction(user.Id, intent, now)
+				require.ErrorIs(t, err, model.ErrGachaShopLimit)
 				for _, tc := range []struct {
 					id           string
 					cost, amount int
-				}{{"stamina", 20, 30}, {"mat_r", 15, 20}, {"mat_sr", 25, 10}, {"mat_ssr", 40, 5}, {"multi", 80, 1}} {
+				}{{"stamina_supply", 36, 30}, {"mat_r", 15, 20}, {"mat_sr", 25, 10}, {"mat_ssr", 40, 5}, {"multi", 80, 1}} {
 					before := gachaState(t, user.Id, now)
 					out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "shop", ItemID: &tc.id}, now)
 					require.NoError(t, err, tc.id)
 					assert.Equal(t, before.Token-tc.cost, out.Save.Token)
 					switch tc.id {
-					case "stamina":
+					case "stamina_supply":
 						assert.Equal(t, before.Stamina+tc.amount, out.Save.Stamina)
 					case "multi":
 						assert.Equal(t, before.Multi+tc.amount, out.Save.Multi)
@@ -1039,9 +1034,9 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				intent.RequestID = uuid.NewString()
 				next, err := model.ApplyGachaAction(user.Id, intent, now.Add(24*time.Hour))
 				require.NoError(t, err)
-				assert.Equal(t, 1, next.Save.Daily.ShopBought["gold"])
-				assert.Zero(t, next.Save.Daily.ShopBought["mat_r"])
-				item = "stamina"
+				assert.Equal(t, 1, next.Save.Market.Bought["gold"])
+				assert.Zero(t, next.Save.Market.Bought["mat_r"])
+				item = "stamina_supply"
 				before := gachaState(t, user.Id, now.Add(24*time.Hour))
 				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "shop", ItemID: &item}, now.Add(24*time.Hour))
 				require.ErrorIs(t, err, model.ErrGachaCapacity)
@@ -1064,13 +1059,13 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				}
 			})
 
-			t.Run("twentieth_shop_purchase_wins_once_across_items", func(t *testing.T) {
+			t.Run("last_copy_of_one_offer_settles_once", func(t *testing.T) {
 				user := gachaUser(t)
 				state := gachaState(t, user.Id, now)
 				state.Token = 1000
-				state.Daily.ShopBought = map[string]int{"gold": 18, "mat_r": 1}
+				state.Market.Bought = map[string]int{"gold": 1, "mat_r": 1}
 				seedGachaState(t, user.Id, state)
-				items := []string{"gold", "mat_sr"}
+				items := []string{"gold", "gold"}
 				errs := make([]error, len(items))
 				var wg sync.WaitGroup
 				for i := range items {
@@ -1090,14 +1085,14 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, 1, success)
 				after := gachaState(t, user.Id, now)
 				total := 0
-				for _, n := range after.Daily.ShopBought {
+				for _, n := range after.Market.Bought {
 					total += n
 				}
-				assert.Equal(t, 20, total)
-				assert.Contains(t, []int{970, 975}, after.Token)
+				assert.Equal(t, 3, total)
+				assert.Equal(t, 970, after.Token)
 			})
 
-			t.Run("token_exchange_is_atomic_and_replay_safe", func(t *testing.T) {
+			t.Run("retired_token_exchange_cannot_spend_a_wallet_or_mint_tokens", func(t *testing.T) {
 				user := gachaUser(t)
 				require.NoError(t, model.DB.Model(&user).Update("quota", 3*model.GachaArenaQuotaPerE+123).Error)
 				state := gachaState(t, user.Id, now)
@@ -1106,55 +1101,19 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				seedGachaState(t, user.Id, state)
 				count := 3
 				intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}
-				results, errs := make([]*model.GachaActionResult, 2), make([]error, 2)
+				errs := make([]error, 2)
 				var wg sync.WaitGroup
 				for i := range 2 {
-					wg.Go(func() { results[i], errs[i] = model.ApplyGachaAction(user.Id, intent, now) })
+					wg.Go(func() { _, errs[i] = model.ApplyGachaAction(user.Id, intent, now) })
 				}
 				wg.Wait()
 				for _, err := range errs {
-					require.NoError(t, err)
+					require.ErrorIs(t, err, model.ErrGachaIntent)
 				}
-				assert.Equal(t, results[0], results[1])
-				assert.Equal(t, &model.GachaTokenExchangeReceipt{Count: 3, CostQuota: 1500000, WalletQuota: 123}, results[0].Exchange)
-				assert.Equal(t, 3, results[0].Save.Token)
-				assert.Equal(t, state.Daily, results[0].Save.Daily, "exchange uses neither shop allowance nor dungeon token budget")
 				var wallet model.User
 				require.NoError(t, model.DB.First(&wallet, user.Id).Error)
-				assert.Equal(t, 123, wallet.Quota)
-				count = 1
-				_, err := model.ApplyGachaAction(user.Id, intent, now)
-				assert.ErrorIs(t, err, model.ErrGachaReplay)
-				intent.RequestID = uuid.NewString()
-				_, err = model.ApplyGachaAction(user.Id, intent, now)
-				assert.ErrorIs(t, err, model.ErrGachaWalletFunds)
-				assert.Equal(t, 3, gachaState(t, user.Id, now).Token)
-			})
-
-			t.Run("token_exchange_rolls_back_if_receipt_cannot_commit", func(t *testing.T) {
-				user := gachaUser(t)
-				require.NoError(t, model.DB.Model(&user).Update("quota", 500000).Error)
-				gachaState(t, user.Id, now)
-				count := 1
-				intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}
-				injected := errors.New("isolated receipt write failure")
-				callback := "gacha_test_exchange_receipt"
-				require.NoError(t, model.DB.Callback().Create().Before("gorm:create").Register(callback, func(tx *gorm.DB) {
-					if tx.Statement.Table == "gacha_actions" {
-						tx.AddError(injected)
-					}
-				}))
-				_, err := model.ApplyGachaAction(user.Id, intent, now)
-				require.NoError(t, model.DB.Callback().Create().Remove(callback))
-				assert.ErrorIs(t, err, injected)
-				var wallet model.User
-				require.NoError(t, model.DB.First(&wallet, user.Id).Error)
-				assert.Equal(t, 500000, wallet.Quota)
-				assert.Zero(t, gachaState(t, user.Id, now).Token)
-				out, err := model.ApplyGachaAction(user.Id, intent, now)
-				require.NoError(t, err)
-				assert.Equal(t, 1, out.Save.Token)
-				assert.Zero(t, out.Exchange.WalletQuota)
+				assert.Equal(t, 3*model.GachaArenaQuotaPerE+123, wallet.Quota)
+				assert.Equal(t, state.Token, gachaState(t, user.Id, now).Token)
 			})
 
 			t.Run("token_exchange_validates_amount_and_capacity_before_debit", func(t *testing.T) {
@@ -1169,29 +1128,11 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				}
 				body := map[string]any{"request_id": uuid.NewString(), "action": "token_exchange", "count": 1}
 				assert.Equal(t, http.StatusForbidden, gachaRequest(t, user.Id, false, controller.ApplyGachaAction, body).Code)
-				require.NoError(t, model.DB.Model(&user).Update("quota", 500_000_000_000_000).Error)
-				count := 1_000_000_000
-				out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}, now)
-				require.NoError(t, err)
-				assert.Equal(t, count, out.Save.Token)
-				assert.Equal(t, 500_000_000_000_000, out.Exchange.CostQuota)
-				assert.Zero(t, out.Exchange.WalletQuota)
-				require.NoError(t, model.DB.Model(&user).Update("quota", 500000).Error)
-				count = 1
-				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}, now)
-				assert.ErrorIs(t, err, model.ErrGachaCapacity)
-				var wallet model.User
-				require.NoError(t, model.DB.First(&wallet, user.Id).Error)
-				assert.Equal(t, 500000, wallet.Quota)
-				previousBatch := common.BatchUpdateEnabled
-				common.BatchUpdateEnabled = true
-				t.Cleanup(func() { common.BatchUpdateEnabled = previousBatch })
-				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "token_exchange", Count: &count}, now)
-				assert.ErrorIs(t, err, model.ErrGachaExchangeUnavailable)
+				assert.Equal(t, http.StatusBadRequest, gachaRequest(t, user.Id, true, controller.ApplyGachaAction, body).Code)
 			})
 
 			t.Run("token_exchange_competes_safely_with_wallet_spending", func(t *testing.T) {
-				for _, competitor := range []string{"exchange", "relay", "arena"} {
+				for _, competitor := range []string{"relay", "arena"} {
 					t.Run(competitor, func(t *testing.T) {
 						user := gachaUser(t)
 						require.NoError(t, model.DB.Model(&user).Update("quota", 500000).Error)
@@ -1216,29 +1157,13 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 							reserved = secondErr == nil
 						})
 						wg.Wait()
-						if firstErr == nil {
-							assert.False(t, reserved)
-						} else {
-							assert.ErrorIs(t, firstErr, model.ErrGachaWalletFunds)
-							assert.True(t, reserved)
-						}
-						if competitor == "relay" {
-							require.NoError(t, secondErr)
-						} else if !reserved {
-							expected := model.ErrGachaWalletFunds
-							if competitor == "arena" {
-								expected = model.ErrGachaArenaFunds
-							}
-							assert.ErrorIs(t, secondErr, expected)
-						}
+						assert.ErrorIs(t, firstErr, model.ErrGachaIntent)
+						require.NoError(t, secondErr)
+						assert.True(t, reserved)
 						var wallet model.User
 						require.NoError(t, model.DB.First(&wallet, user.Id).Error)
 						assert.Zero(t, wallet.Quota)
-						expectedTokens := 0
-						if firstErr == nil || competitor == "exchange" {
-							expectedTokens = 1
-						}
-						assert.Equal(t, expectedTokens, gachaState(t, user.Id, now).Token)
+						assert.Zero(t, gachaState(t, user.Id, now).Token)
 						if competitor == "arena" && reserved {
 							seat, err := model.GetGachaArenaQueue(user.Id, now)
 							require.NoError(t, err)
@@ -1275,7 +1200,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				after := gachaState(t, user.Id, now)
 				assert.Zero(t, after.Token)
 				assert.Equal(t, 750, after.Gold)
-				assert.Equal(t, 1, after.Daily.ShopBought[item])
+				assert.Equal(t, 1, after.Market.Bought[item])
 			})
 
 			t.Run("public_rooms_require_two_ready_players_and_isolate_random_queue", func(t *testing.T) {
@@ -2416,6 +2341,9 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 			})
 
 			runGachaProgressionMatrix(t, now)
+			runGachaIssue6Matrix(t, now)
+			runGachaDailyEconomyMatrix(t, now)
+			runGachaWorldMatrix(t)
 			runGachaLadderMatrix(t, now)
 			runGachaLadderEligibility(t)
 			runGachaContractClaims(t)

@@ -2,6 +2,7 @@
   "GIRLS": [
     {
       "id": "c01",
+      "sources": ["crew", "summon", "world", "voyage", "growth"],
       "name": "灯里",
       "rarity": "R",
       "elem": "fire",
@@ -75,6 +76,7 @@
     },
     {
       "id": "c06",
+      "sources": ["crew", "summon", "world", "voyage", "growth"],
       "name": "铃羽",
       "rarity": "R",
       "elem": "plant",
@@ -111,6 +113,7 @@
     },
     {
       "id": "c08",
+      "sources": ["crew", "summon", "world", "voyage", "growth"],
       "name": "小椛",
       "rarity": "R",
       "elem": "plant",
@@ -149,6 +152,7 @@
     },
     {
       "id": "c12",
+      "sources": ["crew", "summon", "world", "voyage", "growth"],
       "name": "苺",
       "rarity": "R",
       "elem": "plant",
@@ -186,6 +190,7 @@
     },
     {
       "id": "c20",
+      "sources": ["world", "voyage"],
       "name": "暖弦",
       "rarity": "R",
       "elem": "plant",
@@ -263,6 +268,7 @@
     },
     {
       "id": "c22",
+      "sources": ["world", "growth"],
       "name": "榛果",
       "rarity": "R",
       "elem": "plant",
@@ -339,6 +345,7 @@
     },
     {
       "id": "c05",
+      "sources": ["summon", "voyage", "growth"],
       "name": "霜音",
       "rarity": "SR",
       "elem": "water",
@@ -377,6 +384,7 @@
     },
     {
       "id": "c13",
+      "sources": ["summon", "voyage", "growth"],
       "name": "圣愈",
       "rarity": "SR",
       "elem": "water",
@@ -490,6 +498,7 @@
     },
     {
       "id": "c17",
+      "sources": ["voyage", "growth"],
       "name": "澄汐",
       "rarity": "SR",
       "elem": "water",
@@ -605,6 +614,7 @@
     },
     {
       "id": "c23",
+      "sources": ["summon", "voyage", "growth"],
       "name": "夜萤",
       "rarity": "SR",
       "elem": "dark",
@@ -681,6 +691,7 @@
     },
     {
       "id": "c25",
+      "sources": ["growth"],
       "name": "苏兰",
       "rarity": "SR",
       "elem": "plant",
@@ -758,6 +769,7 @@
     },
     {
       "id": "c04",
+      "sources": ["summon", "starter", "voyage", "growth"],
       "name": "龙音",
       "rarity": "SSR",
       "elem": "fire",
@@ -795,6 +807,7 @@
     },
     {
       "id": "c07",
+      "sources": ["summon", "starter", "voyage", "growth"],
       "name": "星墙",
       "rarity": "SSR",
       "elem": "star",
@@ -872,6 +885,7 @@
     },
     {
       "id": "c03",
+      "sources": ["world"],
       "name": "寻宝女王",
       "rarity": "SSR",
       "elem": "water",
@@ -911,6 +925,7 @@
     },
     {
       "id": "c15",
+      "sources": ["world"],
       "name": "月璃",
       "rarity": "SSR",
       "elem": "dark",
@@ -988,6 +1003,7 @@
     },
     {
       "id": "c27",
+      "sources": ["world"],
       "name": "雪翎",
       "rarity": "SSR",
       "elem": "star",
@@ -1025,6 +1041,7 @@
     },
     {
       "id": "c28",
+      "sources": ["summon", "starter", "growth"],
       "name": "海璃",
       "rarity": "SSR",
       "elem": "water",
@@ -1984,7 +2001,7 @@
     "SSR": {
       "name": "SSR",
       "color": "#d9a94a",
-      "shardToUnlock": 100,
+      "shardToUnlock": 80,
       "baseStar": 3
     }
   },
