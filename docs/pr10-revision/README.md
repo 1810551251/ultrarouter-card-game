@@ -39,4 +39,4 @@
 
 - [素材声明](../../ASSETS.md)、[素材清单及哈希](../../assets/PROVENANCE.json)、[SVG 导出映射](../../assets/originals/manifest.json)
 - [CI 工作流](../../.github/workflows/game-checks.yml)：前端及 SQLite／MySQL／PostgreSQL、同库升级、战斗回归均在共享半 CPU 硬限制容器内执行。
-- 本次最终提交、实际结果和浏览器证据将在验证完成后记录于同目录 `VALIDATION.md`。此前 PR 的通过计数不用于宣称当前代码通过。
+- 本次精确提交、实际结果和指定上游合并证据见 [验收报告](VALIDATION.md)。此前 PR 的通过计数不用于宣称当前代码通过。

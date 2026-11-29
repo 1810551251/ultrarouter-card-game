@@ -2,15 +2,17 @@
 
 This repository contains **only the card game**, not the maintainer's website or the complete new-api platform.
 
-Included: the browser game, 28 character definitions, game artwork, server-owned game rules, dungeon battles, progression, inventory, token shop, rankings, voluntary PvP matchmaking, custom rooms, and game regression tests.
+Included: the browser game, 29 character definitions (including 解弦川 / xs039), game artwork, server-owned game rules, dungeon battles, progression, inventory, token shop, rankings, voluntary PvP matchmaking, custom rooms, and game regression tests.
+
+当前规则与验收修订见 [PR10 更新说明 · 2026-11-29](docs/pr10-revision/README.md)。早期公告、截图与测试计数按原日期保留，不代表当前版本。
 
 ## 强者世界与补给经济
 
-- **站点 E 不再能兑换游戏代币。** 副本、远征仍按实际胜利产出代币，不设每日总量上限。副本的站点额度和自愿参与的 E 对战保持独立，都不能为游戏充值。
-- **强者世界**每周一北京时间 00:00 开放，周六 00:00 停抽。一周固定一位 SSR；每张限定券抽一次，55% 得该英雄 1 片，否则得一张 R 整卡，没有普通池保底。3/8/16/30/50 分有宝箱；全服前 20 的名次奖励依次为 40/24/15/8/5/3 片（第 1/2/3/4–5/6–10/11–20 名）。周末和换周后仍可领取已得权益。
+- **站点余额可按 1 E → 1 代币兑换。** 每账号每天最多通过余额兑换获得 **100 代币**，北京时间零点重置；界面显示已用额度、剩余额度与确认消耗。扣款、发币、日额度和请求回执由服务端在同一事务中提交。副本、远征按实际胜利产出代币，不设每日收益总量上限，也不占余额兑换额度；站点奖励与自愿 E 对战仍按各自规则结算。
+- **强者世界**每周一北京时间 00:00 开放，周六 00:00 停抽。自 **2026-11-30** 起的新排期只包含解弦川，后续角色待明确更新。每张限定券抽一次，且只产生一份结果：**解弦川碎片 1 枚（18%）／旧常驻 SSR 整卡（0.1%）／SR 整卡（11.9%）／R 整卡（70%）**；不直接发解弦川整卡，没有普通池保底。3/8/16/30/50 分宝箱分别给 **4/6/10/14/20 枚碎片及 0/2/2/4/4 张限定券**；第 1/2/3/4–5/6–10/11–20 名分别给 **80/48/30/16/10/6 枚碎片**。新期积分与排行奖励均为旧版两倍；已存往期保留原角色、概率与奖励快照，周末和换周后仍可领取。
 - **图鉴**列出每张卡的合法来源。碎片不会提前算作拥有；R/SR/SSR 分别攒齐同卡 20/50/80 片后点合成，已有卡继续用于升星。宝石、芯片各有一次每日免费单抽，此后可选本池专用券或代币。
 - **补给商店**在北京时间 09:00、14:00、21:00 分别补满个人库存；售罄不影响其他玩家。代币可以提前刷新本店。排名战、资源副本和远征分别给竞技场币、副本币和远征币；30/60/120 体力礼包可先存背包。每日排名邮件也发限定券。
-- 每日任务既看通关，也看实际挑战与培养。先完成低成本任务拿 25 分体力包，再按缺口选择护商、竞技场、远征或活动。每周培养预算、漏打对照、测试范围和复算命令见 [本轮验证记录](VALIDATION.md#玩家经济验收--2026-11-28)。
+- 每日任务既看通关，也看实际挑战与培养。先完成低成本任务拿 25 分体力包，再按缺口选择护商、竞技场、远征或活动。[2026-11-28 经济模拟](VALIDATION.md#玩家经济验收--2026-11-28)保留当时的培养预算和漏打对照；其中旧努力训练与世界池参数已被本轮修订替代，不作为当前收益承诺。
 
 ## 六人战斗与内容维护
 
@@ -53,17 +55,17 @@ Included: the browser game, 28 character definitions, game artwork, server-owned
 - 所有已拥有伙伴的装备或技能已练到当前上限时，对应每日任务可改用消耗体力的手动实战复盘：每场胜利计一次，失败、扫荡或查看回放不计。港口两场活动都用尽尝试也满足当日参与任务，但不会取得未解出的航章或活动奖励。
 - **主线副本**采用全屏地图、沿途关卡、顶部资源栏、章节切换和底部难度与星箱布局。共四章 52 关，每章剧情 8 关、困难 3 关、噩梦 2 关，各自记录最高星、首通和首次三星；每章每种难度有三档一次性星箱，共 36 档。困难和噩梦分别从船长 8、15 级起，还要满足副本通关条件。
 - **邮箱与兑换码**支持奖励附件、单封及一键领取、已领邮件整理。每日 21:00 排名结算保留自动邮件；所有玩家主动领取的奖励直接入库，包括历史排名档位、每日任务、定时补给、星箱、活动、公会奖励、商店兑换和兑换码礼包，副本结算也直接到账。旧邮件仍可领取，已领取记录不重置。公开礼包码 `STARFROST2026` 与 `VOYAGEGIFT` 每账号每种限兑一次，有效期为北京时间 2026-11-27 至 2027-12-31。
-- **资源航线**每天可分别挑战三次。领航抄录所产书卷，浮船锻造厂产装备工料，潮墨档案库产研训墨与晋阶章，星砂护商线产金币与徽记，深海星锻井产矿料与核心，棱镜打捞湾产宝芯券。达到三星的剧情、困难及资源航线可扫荡固定物资；不重复发首通、三星或站点余额。
+- **资源航线**每天可分别挑战三次。领航抄录所产书卷，浮船锻造厂产装备工料，潮墨档案库产研训墨、晋阶章及普通／高级努力值材料，星砂护商线产金币与徽记，深海星锻井产矿料与核心，棱镜打捞湾产宝芯券。达到三星的剧情、困难及资源航线可扫荡固定物资；不重复发首通、三星或站点余额。
 - **港口活动**每周有 14 场，每天两场，每场最多三次提交。轮换玩法是装船配载、海雾定位、灯阵调配和潮汐择时；完成一场盖一枚章，3、7、11 枚可领取周奖励。活动使用游戏日与服务器题面，不接受客户端分数。
 - **公会与排行**提供可翻页的招募列表，以及战力、收藏率、公会周航绩、竞技胜场、副本星级五种榜单。副本星级取四章三档难度每关的历史最高星，共 156 星。可点开榜内队伍；未登录也可在 `#rank-demo-stars` 查看独立标注的演示榜。会长可自选是否公开，成员每日可选一项港务共建，每周三线共同达到里程后由参与者领取奖励。
 
-Git 仓库的[本次更新公告](docs/pr-six-unit-guilds/README.md)与[合并验证记录](docs/pr-six-unit-guilds/VALIDATION.md)包含六人战斗、公会与领奖改动、三库升级数据和桌面／手机截图。截图与图表使用独立 GitHub 图床，不随游戏源文件压缩包分发；[上一版公告](docs/pr-harbor-voyages/README.md)继续保留。
+Git 仓库的[六人战斗更新公告](docs/pr-six-unit-guilds/README.md)与[当时的合并验证记录](docs/pr-six-unit-guilds/VALIDATION.md)保留六人战斗、公会与领奖改动、三库升级数据和桌面／手机截图。截图与图表使用独立 GitHub 图床，不随游戏源文件压缩包分发；[航务版公告](docs/pr-harbor-voyages/README.md)继续保留。
 
-最新的[强者世界、人物图鉴与每日任务更新说明](docs/pr-codex-daily-world-ui/README.md)包含界面配图、碎片合成规则、九项每日任务导航验收及独立图床索引。
+[强者世界、人物图鉴与每日任务旧版说明](docs/pr-codex-daily-world-ui/README.md)保留该版界面和导航证据。当前菜单按相近功能归为默认折叠的多级分类，异闻调查位于玩法入口；公会与活动增加原创场景图和功能图标。最新界面与规则以 [PR10 修订](docs/pr10-revision/README.md)为准。
 
 ## 卡牌培养
 
-打开「成长」或从「编队」点卡进入工坊：用顶部下拉框切换已获得的角色，卡面保留当前突破色、星级和实际属性，其余空间用于培养。培养和收藏羁绊不要求上阵；装备套装、战斗见证和队阵只看对应的实装、出战成员。
+打开「成长」或从「编队」点卡进入工坊：用紧凑头像栏与角色选择器切换已获得的角色，保留当前突破色、星级和实际属性，使用图标分页选择培养项目，长说明可折叠。材料不足时可打开获取途径；单一来源直接跳转，多个来源先列出供选择。培养和收藏羁绊不要求上阵；装备套装、战斗见证和队阵只看对应的实装、出战成员。
 
 | 玩法 | 生效条件与用途 |
 | --- | --- |
@@ -73,17 +75,17 @@ Git 仓库的[本次更新公告](docs/pr-six-unit-guilds/README.md)与[合并�
 | 五部位装备 | 专武、头、手、身、足生来都是白装。按已有材料可自动强化本部位，+3 / +6 / +10 / +15 / +22 / +30 依次变绿、蓝、紫、金、橙、红。装备升星是独立路线：每次升一星，不能靠换色跳星；12 星开冠，之后还有 13–15 星超限。 |
 | 卡牌突破 | 检查当前卡级，不看星级；已经完成 n 步时，下一步耗 420+135n 金币、对应研训墨与晋阶章。换色不重置成本，不清空卡牌等级和经验。 |
 | 角色升级 | 当前上限为**船长等级**，最终上限 **150 级**。「升级 → 一键升级」可选经验书和数量，达到本次上限即停止扣书。Lv.120→121 单级 49,235 经验；Lv.120→150 共 2,372,425 经验。 |
-| 努力值 | 生命、攻击、防御、速度、抵抗共 12 段，每卡每日 10 练。每练花 105 金币、每进一段再加 35 金币；优先用努力培养石，再用研训墨。自动训练只完成金币、材料和当日额度同时够付的次数。 |
-| 技能 | 普攻、怒气技和被动的可学上限均为角色当前等级。每学一级花 1 点及 `65 + 40 × 已学等级` 金币。账号容量 20 点，每 20 秒回 1 点；另买 1 点花 120 金币。自动升不暗中买点。 |
+| 努力值 | 生命、攻击、防御、速度、抵抗共 12 段，**每日训练不限次数**。选择普通或高级努力值材料并支付金币；同阶段高级单次提升为普通的 **5 倍**，金币为 **3 倍**。普通每次花 `105 + 35 × 阶段序号` 金币（序号从 0 开始），材料数量依阶段为 1–6 份。两档不混用，研训墨不再替代。自动训练按所选材料、金币与阶段上限结算。 |
+| 技能 | 普攻、怒气技和被动的可学上限均为角色当前等级。加点页显示技能描述、当前效果与下一等级变化，并标明不随等级变化的机制。每学一级花 1 点及 `65 + 40 × 已学等级` 金币。账号容量 20 点，每 20 秒回 1 点；另买 1 点花 120 金币。自动升不暗中买点。 |
 | 携带奇物 | 用行旅徽记与指定工料确定制作六种奇物。每卡一件，更换免费退回旧件。勘星手记、守望誓约两套：**上阵的不同角色携带同系列不同物件**才计入 2 / 3 档，仓库、替补和重复奇物不凑数。与纯收集羁绊不同。 |
 | 专武觉醒与铭刻 | 专武每级主属性 +2%；+3 开放刃纹、壁纹、律纹三选一。+5、+10 且角色觉醒达 1、3 阶，可消耗觉醒棱芯觉醒专武。每阶生命 +3%、开场怒气 +10。专武觉醒与装备升星是两项独立培养。 |
 | 材料与回收 | 历练手记、斥候札记、远征图志、星轨秘典每本分别提供 600 / 1,200 / 3,600 / 7,200 经验。背包列出七色品质、配方和来源。多余专属碎片只换锻矿（R 每 10 枚、SR 5 枚、SSR 2 枚换 1 矿）；自动保留解锁或下一星用量和零头。旧尘只能每 10 枚同种换 1 矿，不可垫升星。 |
 
 例如，「炉边誓约」需要灯里、剑华、龙音。只取得前两人时没有羁绊攻击；获得第三张整卡，三人立即各得攻击 +4%，三人都到 6 星提升为 +7%。竞技防守仍以最后保存的阵容快照为准。
 
-物品用白、绿、蓝、紫、金、橙、红七档品质，色框之外还有品质名和纹章；五类宝石的切面、三系芯片的线路也不同。背包、制作配方、关卡掉落和结算共用物品图鉴。研训墨用于日常培养，晋阶章用于开新色和努力阶段，行旅徽记可指定制作携带物。
+物品用白、绿、蓝、紫、金、橙、红七档品质，色框之外还有品质名和纹章；五类宝石的切面、三系芯片的线路也不同。背包、制作配方、关卡掉落和结算共用物品图鉴。研训墨用于突破、夜巡等明确配方，晋阶章用于开新色和努力晋段，行旅徽记可指定制作携带物。普通努力值可从主线、困难航线、裂隙、潮墨档案库与竞技场商店获得；高级努力值来自裂隙、噩梦航线、潮墨档案库与竞技场商店。旧努力培养石保留原数量并按普通努力值使用。
 
-**宝石和芯片分三条轴。** 品质从白到红，决定基础强度与高品质专有效果；等级 **1–120** 主要提升基础属性；阶 **1–12** 主要增强触发效果。换卡、卸下不会重置。宝石看同族而非品质颜色，九孔盘有 3/6/9 件效果；芯片有定位的六槽盘及 2/4/6 件效果。可混搭，芯片锁位防误拆。
+**宝石和芯片分三条轴。** 品质从白到红，决定基础强度、高品质专有效果和升级成长；七档成长系数依次为 **100% / 140% / 200% / 280% / 400% / 560% / 800%**，作用于升级增加的主属性和后期生命。等级 **1–120** 主要提升基础属性；阶 **1–12** 主要增强触发效果。已有宝芯在服务端读取时按新成长规则计算，数量、品质、槽位、等级和阶数保留，历史战报不重算。换卡、卸下不会重置。宝石看同族而非品质颜色，九孔盘有 3/6/9 件效果；芯片有定位的六槽盘及 2/4/6 件效果。可混搭，芯片锁位防误拆。
 
 「召唤」的宝石池和芯片池每天各送一次免费单抽，北京时间 00:00 刷新，不积攒。免费后可选对应专属券或代币，单抽 1 券或 8 代币，十连 10 券或 80 代币；资源不足不会自动扣另一种。主线首领、裂隙分别掉落两类券，也可用 8 星锻矿兑换。各支付方式概率相同：先取模板（五种宝石各 1/5；芯片三系六编号各 1/18），再独立确定品质。白 / 绿 / 蓝 / 紫 / 金 / 橙 / 红分别为 42% / 28% / 16.5% / 8.6% / 3.5% / 1.2% / 0.2%。
 
@@ -92,7 +94,7 @@ Git 仓库的[本次更新公告](docs/pr-six-unit-guilds/README.md)与[合并�
 ## 夜巡与异闻
 
 - **签下哪份誓约？** 灯使靠主线胜利留下见证，聆潮走裂隙，守阈要无减员归来。各卡独立，每日最多 3 印。印记累计至 3 / 9 / 21 并完成仪式才能晋阶；第二阶从两种分支择一，六种分支改变真实行动，例如「余烬标灯」首次施放怒气技后救援生命比例最低的队友，「逆潮」则抽走场上敌人的怒气。换分支要重新交证物与晋阶章。
-- **案件怎么结？** 在异闻调查局选案和领队，逐幕取证、隐行或冒险，决定何时归档、追查或撤离。证物用于定相、晋阶与镇定，不是角色经验。账号每天最多开两件不同的案，证物有独立日上限；当前案件由服务端记录，刷新不会重开。
+- **案件怎么结？** 从玩法菜单进入异闻调查局，选案和领队，逐幕取证、隐行或冒险，决定何时归档、追查或撤离。证物用于定相、晋阶与镇定，不直接增加角色经验。账号每天最多开两件不同的案，证物有独立日上限；当前案件由服务端记录，刷新不会重开。
 - **要不要借夜？** 借夜让誓约效果额外 +5，但开战先付最大生命的 12%；带卡取胜失序 +2，累积至 6 强制熄灯。守常胜利可慢慢恢复，或用回声类证物镇定。编队凑齐三条已晋阶誓约有开场回怒；同路不同分支能为该路成员提供开场护盾。收藏未上阵的卡不能凑队阵。
 
 ### 密务厅：七张能玩的桌子
@@ -115,7 +117,7 @@ Not included: the website dashboard, account-management implementation, API-prov
 
 排名挑战免费且不碰站点余额。报名保存当前防守阵容，允许其他玩家离线挑战；退出后立即退榜，已解锁的历史档位和已寄出的日结邮件仍可领取。重新报名从榜尾开始，不重置次数或冷却。每天 5 次挑战，北京时间 05:00 重置；历史名次奖励手动直领，21:00 按结算时名次自动寄送代币和材料。余额匹配和自定义大厅仍是独立入口，要求每场双方自愿且战力差不超过较低方的 20%。
 
-[合并与复审证据](docs/pr-2-evidence/README.md)列出了游戏端的验证条件、结果与截图。宿主迁移和结算任务见 [Backend Integration](backend/INTEGRATION.md)。
+[历史合并与复审证据](docs/pr-2-evidence/README.md)保留当时的验证条件、结果与截图。当前验收入口见 [PR10 修订](docs/pr10-revision/README.md)，宿主迁移和结算任务见 [Backend Integration](backend/INTEGRATION.md)。
 
 ## What Can Run Locally
 
@@ -137,7 +139,7 @@ The Go files are a **game extension**, not a standalone server. They currently u
 | Path | Game Content |
 | --- | --- |
 | `index.html`, `style.css`, `mobile.css`, `js/` | Game interface, server-state synchronization, battle playback |
-| `assets/` | Character, enemy, background and UI artwork; AI provenance |
+| `content/`, `assets/` | Unit definitions and artwork; shared scenes, UI artwork, original SVG sources and provenance |
 | `backend/model/gacha*.go` | Game state, rewards, battles, progression, guilds, matchmaking and settlement |
 | `backend/model/gacha_catalog.json` | Authoritative character and stage configuration |
 | `backend/model/gacha_cultivation.json` | Card-specific fellowships, star passives, shard recycling, weapons, potential, individual values and artifact sets |
@@ -167,4 +169,4 @@ Publishing this source does not deploy or connect to any production service. Che
 
 The existing game backend is based on [new-api / QuantumNous](https://github.com/QuantumNous/new-api). Its original identifiers and license/notice files are retained; preserving attribution does not mean the complete platform is included. Code follows the bundled GNU AGPLv3 terms and notices.
 
-The maintainer confirmed that all 28 character images are AI-generated. Artwork licensing is separate from code licensing; see `ASSETS.md` and `assets/PROVENANCE.json`. Do not assume an unconfirmed image license permits commercial redistribution.
+The original 28 character images retain their existing AI-generation provenance and licensing status. The maintainer separately confirmed generation and permission for public redistribution, modification and commercial use of xs039's six runtime images. The 40 Strong World UI assets, four activity scenes and ten harbor icons now use original SVG compositions and browser-rendered WebP outputs under AGPL-3.0-only. Exact scopes, declarations and hashes are recorded in [ASSETS.md](ASSETS.md) and `assets/PROVENANCE.json`; these additions do not change the licensing status of other existing artwork.

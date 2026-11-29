@@ -6,7 +6,7 @@
 
 ```text
 content/
-  cards/index.json                  # 28 张角色卡的图鉴顺序
+  cards/index.json                  # 29 张角色卡的图鉴顺序（含解弦川 xs039）
   cards/c01/card.json               # 灯里：属性、技能、介绍、图片与特效色
   cards/c01/assets/portrait.webp    # 图鉴/卡面
   cards/c01/assets/portrait-cut.webp # 战斗立绘
@@ -28,7 +28,7 @@ content/
 
 `GIRLS`、`ENEMY_TPL`、`UNIT_ASSET_ALIASES` 是生成区块，禁止手工维护。其余关卡与系统配置暂沿用原目录。客户端目录用于显示；正式玩法、账户与奖励仍由后端的嵌入目录和服务器结算决定，浏览器不能上传规则覆盖它们。
 
-卡的 `sources` 是获取白名单，省略即只进常驻召唤（`summon`）；填写后不隐含常驻。`world` 指强者世界（SSR 轮值碎片或 R 整卡），`voyage`、副本碎片，`growth`、许愿及周常自选碎片，`starter`、首核心自选，`crew`、初始队伍。碎片不自动开卡，可在图鉴用同卡 R 20 / SR 50 / SSR 80 枚合成；既有角色和已持有的碎片保留。
+卡的 `sources` 是获取白名单，省略即只进常驻召唤（`summon`）；填写后不隐含常驻。`world` 标记强者世界资格，轮值 SSR 碎片还须在 `gacha_world.json` 的生效排期中列明；2026-11-30 起仅排入解弦川，普通整卡结果从现有常驻召唤池取 SSR／SR／R，不能据 `world` 标签把限定 SSR 当作普通整卡发放。`voyage` 对应副本碎片，`growth` 对应许愿及周常自选碎片，`starter` 对应首核心自选，`crew` 对应初始队伍。碎片不自动开卡，可在图鉴用同卡 R 20 / SR 50 / SSR 80 枚合成；既有角色和已持有的碎片保留。当前概率、奖励与旧期兼容规则见 [PR10 修订](../docs/pr10-revision/README.md)。
 
 `index.json` 明确图鉴顺序，不能依赖文件系统排序。现有后端普通敌人循环使用前 3 个模板，并使用第 4 个模板作为首领；新增敌人类型还需同步后端选取规则，不应只追加索引就假定已投放到关卡。
 
