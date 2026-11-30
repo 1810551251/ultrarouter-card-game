@@ -151,11 +151,16 @@ func syncGachaMarket(state *GachaGameState, now time.Time) error {
 	// never the new date that daily regeneration will install across midnight.
 	if state.Daily.Date == gachaDay(now) {
 		// Retain main's counters, including both legacy/current stamina keys.
-		purchases := make(map[string]int, len(state.Daily.ShopBought))
+		// Empty omitempty maps must stay nil so a freshly issued receipt is
+		// identical to its JSON-decoded replay, including unrelated actions.
+		var purchases map[string]int
 		for id, used := range state.Daily.ShopBought {
 			item := gachaShopItem(id)
 			if item == nil || item.Shop != "token" || used < 0 || used > gachaMaxResource-purchases[item.ID] {
 				return ErrGachaRunState
+			}
+			if purchases == nil {
+				purchases = make(map[string]int, len(state.Daily.ShopBought))
 			}
 			purchases[item.ID] += used
 		}
@@ -172,7 +177,10 @@ func syncGachaMarket(state *GachaGameState, now time.Time) error {
 			// legacy purchase twice or allowing later restocks to erase it. An
 			// overnight window with today's saved date has no per-purchase date;
 			// conservatively retain its visible count rather than mint allowance.
-			if state.Market.TokenSlot == 0 && state.Daily.Date == gachaDay(now) {
+			if state.Market.TokenSlot == 0 && state.Daily.Date == gachaDay(now) && used > 0 {
+				if state.Daily.ShopBought == nil {
+					state.Daily.ShopBought = map[string]int{}
+				}
 				state.Daily.ShopBought[item.ID] = max(state.Daily.ShopBought[item.ID], used)
 			}
 			delete(state.Market.Bought, id)
