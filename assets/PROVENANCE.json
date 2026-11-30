@@ -254,5 +254,544 @@
     }
   ],
   "other_art": "Background and UI provenance has not been confirmed in this conversation.",
-  "metadata_check": "The 95 WebP files contain only loop and background metadata; no EXIF/XMP metadata was found."
+  "metadata_check": "The 95 WebP files contain only loop and background metadata; no EXIF/XMP metadata was found.",
+  "world_ui": {
+    "author": "OpenAI Codex, original procedural SVG contributions requested by the project maintainer",
+    "created": "2026-11-29",
+    "method": "Original SVG paths and compositions; headless Chromium screenshots converted to lossless WebP. No old APK pixels or traced geometry reused.",
+    "license": "AGPL-3.0-only",
+    "source_manifest": "assets/originals/manifest.json",
+    "renderer": "scripts/render-original-art.cjs",
+    "assets": [
+      {
+        "source": "assets/originals/world/bar_red.svg",
+        "output": "assets/world/bar_red.webp",
+        "width": 22,
+        "height": 20,
+        "source_sha256": "c4e5da06cb509f48448c91f6e837185cffffadd6314213e1842c5207e0d9f341",
+        "sha256": "622de618cb348d830c85e049db56cf4ed690e2cee3f0b21f686082799d4ee002",
+        "replaces_sha256": "3aa9eeec35ea79273661b0cee6560df7d09b699a8128cb94d5781cd39a5a4ace"
+      },
+      {
+        "source": "assets/originals/world/bar_red_d.svg",
+        "output": "assets/world/bar_red_d.webp",
+        "width": 22,
+        "height": 20,
+        "source_sha256": "c4e5da06cb509f48448c91f6e837185cffffadd6314213e1842c5207e0d9f341",
+        "sha256": "622de618cb348d830c85e049db56cf4ed690e2cee3f0b21f686082799d4ee002",
+        "replaces_sha256": "9843baeee904bdcd307a1efdfb006f33c22ce4fe43646bc98fa8fcb9af5c291e"
+      },
+      {
+        "source": "assets/originals/world/bg_1.svg",
+        "output": "assets/world/bg_1.webp",
+        "width": 126,
+        "height": 112,
+        "source_sha256": "be97b5287550bff76ce87357f61c38aedaee9893ad144c3ad5be855c9e6aa775",
+        "sha256": "982369ade329692d1baee97acd905854ed1dea3cbff8ce04c4f2a751babf79a5",
+        "replaces_sha256": "105357ebdf35f0d8057ad8b970f593a4fc7e71fc4b45f7907af59a70aadc7352"
+      },
+      {
+        "source": "assets/originals/world/bg_jf.svg",
+        "output": "assets/world/bg_jf.webp",
+        "width": 81,
+        "height": 81,
+        "source_sha256": "954d4e118cc872fe3bf177f2587f2472d1f1c2f781469b71250ed9dad49bb0cd",
+        "sha256": "415bb74e279fffbce8d7ebc8afec449243cbd5de55a6adcb404a21f6aef7394b",
+        "replaces_sha256": "ed86d1df095c7e03a0cc3ba5a46184f6e892aeae07f468f5d245dc4b887510dc"
+      },
+      {
+        "source": "assets/originals/world/bg_list.svg",
+        "output": "assets/world/bg_list.webp",
+        "width": 72,
+        "height": 70,
+        "source_sha256": "9743c7f07e3508ba3b22bf16a6c064a748cd630039981504115d10e972b36bea",
+        "sha256": "b6f6e09896ba4803b79e2876968a25b478ebe37e91685ced899e267d7d46f4a7",
+        "replaces_sha256": "58fd81913b6d67e3ab15019012595820a6d075ba1898d01f868920bcd8a1b1fc"
+      },
+      {
+        "source": "assets/originals/world/bg_list_bg.svg",
+        "output": "assets/world/bg_list_bg.webp",
+        "width": 428,
+        "height": 99,
+        "source_sha256": "e9621e23a2da654de433ce8f7307d1284292325b237e570f8881a2fdf3e0eedb",
+        "sha256": "1fcfb7211672335f9a133b005255cb8f858dabf0609c2b808f84bc562a770ab1",
+        "replaces_sha256": "3f3a65881396e4eeb307a9fc4d090b7da8e96d27a564bc51cc646c23ac540774"
+      },
+      {
+        "source": "assets/originals/world/bg_next.svg",
+        "output": "assets/world/bg_next.webp",
+        "width": 61,
+        "height": 61,
+        "source_sha256": "4e36563f90031b9e496947ef4f5688e79be60e862d31ab43251ae6ce08caa16b",
+        "sha256": "2252b9a3ad94aed0b9996e507d58db93d310df368629e298970a2a9ae27afacb",
+        "replaces_sha256": "6baba9427918604bdb0858b23e8688deb451d341e204940900b635772caa35a8"
+      },
+      {
+        "source": "assets/originals/world/bg_picture.svg",
+        "output": "assets/world/bg_picture.webp",
+        "width": 1200,
+        "height": 630,
+        "source_sha256": "c74525d7d4870c69aafa3f055a75d4202ab5eddc12ec11006d98276dd8c1f176",
+        "sha256": "6fb209da13ef30f561f9f68cce8d7e740d8e3f33be173218853cd3027fd02a3f",
+        "replaces_sha256": "dee831c0f95897c3e731469df98d03ec2aec4a7e381385221b217dde2dbd873f"
+      },
+      {
+        "source": "assets/originals/world/bg_tishi.svg",
+        "output": "assets/world/bg_tishi.webp",
+        "width": 42,
+        "height": 42,
+        "source_sha256": "31b189f7f8564e7e6cdf6dcb20361506afd4b66f589b1cc55a3c9599a58a474d",
+        "sha256": "38c44f58ee0ed2d37626702af468c0db127eed4952fe7ce0e2e455698c8fe29e",
+        "replaces_sha256": "5a69c74627f44c0ade402b1ddba0a82cf0b56d6cdf3e64998e99ddb2834a7359"
+      },
+      {
+        "source": "assets/originals/world/box_1.svg",
+        "output": "assets/world/box_1.webp",
+        "width": 216,
+        "height": 180,
+        "source_sha256": "aea4b70280218d774f702d27d53d116802d7ff387f051be6ff47b9618dc70ec7",
+        "sha256": "6494a17531182b6416d4cb00ab362314d09c4e5905b085acbeeccbe0ba75eb13",
+        "replaces_sha256": "fe9b6c5d636f99a2e4f009751756b964f38b2c43ab41b6ba310dc21859df1bef"
+      },
+      {
+        "source": "assets/originals/world/box_1_open.svg",
+        "output": "assets/world/box_1_open.webp",
+        "width": 216,
+        "height": 180,
+        "source_sha256": "8eb3a3ebd56a26138d392d7f33648f68fe848fe0accd23bc375f02b83245850b",
+        "sha256": "09a086de4e605ec1d40e117d5114d922dd90788af667078bae9b36181b21c8d3",
+        "replaces_sha256": "0cef8d0583d8c54969dea12c8b4555d2a2d1e3b77615b82c351ca60a0ce8be39"
+      },
+      {
+        "source": "assets/originals/world/box_2.svg",
+        "output": "assets/world/box_2.webp",
+        "width": 216,
+        "height": 180,
+        "source_sha256": "c64505cac846025d2ce8f400eb877604679f95493dfb6cce4ec539fbe7db084c",
+        "sha256": "ff91e6ddf73577456696cfa78f0c5e0f7aaaa5e0ba79247ff14d1bab87ab08f6",
+        "replaces_sha256": "9a423396881d14581fffcb3a606226740ee29651a56f5a673f13f8f742cff122"
+      },
+      {
+        "source": "assets/originals/world/box_2_open.svg",
+        "output": "assets/world/box_2_open.webp",
+        "width": 216,
+        "height": 180,
+        "source_sha256": "26c60829aa29aa545f1b7e4fa0789b5812dca7640f763c52b02497da0f6462eb",
+        "sha256": "1ee1bf2775de4f69343e708d412b68846bffc2db11f85756f87ae3d83e589129",
+        "replaces_sha256": "8f4401de919a21f8b3b611495a59414d94d10ac327b080d0e93163f428da54cc"
+      },
+      {
+        "source": "assets/originals/world/box_3.svg",
+        "output": "assets/world/box_3.webp",
+        "width": 216,
+        "height": 180,
+        "source_sha256": "d77cc97a485e42e22e950d43886c351344ee31acbd9e0391d9c3b073e4b145cc",
+        "sha256": "551a42a16ab4c439471bed57c6154fe914147e8d344f8fe8be6c2b0dcc9fa6a8",
+        "replaces_sha256": "8767de3cc7328e94bbe8ed0d1377bca79659dcbf200c5285ebf69e3f10ce393f"
+      },
+      {
+        "source": "assets/originals/world/box_3_open.svg",
+        "output": "assets/world/box_3_open.webp",
+        "width": 216,
+        "height": 180,
+        "source_sha256": "4713cd9f7d7c60e85d3b8f7f45e12abfad3261689110a6a1d7b55a6fe671625d",
+        "sha256": "fdd4448346c23054d9689929e7ce6e148bc3e85af49e021a4dc42e32864c3a55",
+        "replaces_sha256": "81c127b5de45bbd62d1213f1307dbc878217d082e4e33094ad4b432741f2ddcd"
+      },
+      {
+        "source": "assets/originals/world/btn_1.svg",
+        "output": "assets/world/btn_1.webp",
+        "width": 240,
+        "height": 110,
+        "source_sha256": "f34e9dac463bf2629a84435e616b190e0a4ab1d8553d613edf47e095dfcc656b",
+        "sha256": "047bb3de0dda5e07e68238115e9293123d4324341e922b84c2123e113d3f840e",
+        "replaces_sha256": "456b881e1e8fdf1132fa81ea96143f15213275611d8a396d4a894ee3f46bdcee"
+      },
+      {
+        "source": "assets/originals/world/btn_2.svg",
+        "output": "assets/world/btn_2.webp",
+        "width": 240,
+        "height": 110,
+        "source_sha256": "2d649abe9ee2314a212848b492a9a1e72347a96c32c2afd22be204f8bdd5bad4",
+        "sha256": "3e906d4d8f9fcad1beff1f9833e85b64e5a3ebebff5f3d8c1351d5ea5b5eb4a9",
+        "replaces_sha256": "e7960fafee5dd65240f0bc76d414ee31c827dc35dcc075f3fb9e67229f90adeb"
+      },
+      {
+        "source": "assets/originals/world/btn_c10c.svg",
+        "output": "assets/world/btn_c10c.webp",
+        "width": 600,
+        "height": 220,
+        "source_sha256": "0c9c87a81d852289d23d1783c52a4ac7eaec0f6ee36675cacd2e3c197edbca14",
+        "sha256": "5f7dfda21eeac94ea94484c0adcb7e92968d3205bb5a1942569df28f6b65bdb5",
+        "replaces_sha256": "d51742c850c1722f4557875d2dc7d2d84c8911268f1c21219254947075727672"
+      },
+      {
+        "source": "assets/originals/world/btn_c1c.svg",
+        "output": "assets/world/btn_c1c.webp",
+        "width": 600,
+        "height": 220,
+        "source_sha256": "0c9c87a81d852289d23d1783c52a4ac7eaec0f6ee36675cacd2e3c197edbca14",
+        "sha256": "5f7dfda21eeac94ea94484c0adcb7e92968d3205bb5a1942569df28f6b65bdb5",
+        "replaces_sha256": "d75a2516396e317fe633e163e3d7f17cc7b40504cbba8b1df828802321e32c1b"
+      },
+      {
+        "source": "assets/originals/world/btn_gift.svg",
+        "output": "assets/world/btn_gift.webp",
+        "width": 180,
+        "height": 180,
+        "source_sha256": "569a97174f916f022f4e0bdcfe4bbed1e9d0618d65dcfa1354c6a9ae40d71183",
+        "sha256": "b658c48f2449cc4b841ec481c36b97d617c5359caced60ad891ab354148df9b4",
+        "replaces_sha256": "b489ee172785eae3d556a95978ae848ec7914c619078e12c06bbfcde6b545fcf"
+      },
+      {
+        "source": "assets/originals/world/btn_gz.svg",
+        "output": "assets/world/btn_gz.webp",
+        "width": 240,
+        "height": 110,
+        "source_sha256": "f34e9dac463bf2629a84435e616b190e0a4ab1d8553d613edf47e095dfcc656b",
+        "sha256": "047bb3de0dda5e07e68238115e9293123d4324341e922b84c2123e113d3f840e",
+        "replaces_sha256": "5d5dd97b643103c2341eee4c00867ecd874941bc524b92ebf100d984571f3558"
+      },
+      {
+        "source": "assets/originals/world/btn_gz_icon.svg",
+        "output": "assets/world/btn_gz_icon.webp",
+        "width": 180,
+        "height": 180,
+        "source_sha256": "979aa29ad27a4c31234ec736f0a77bb28ab146ec4d3811d481c65d8c40425e7e",
+        "sha256": "dcaa599fd1c096b2730ff9dcb16d96d56225e3373e0659e1edd142c65b53a8cb",
+        "replaces_sha256": "f096702308979c82e605e2f5cf01737475d6e1138562e8591ba7b7a4fe206784"
+      },
+      {
+        "source": "assets/originals/world/btn_hd_close1.svg",
+        "output": "assets/world/btn_hd_close1.webp",
+        "width": 180,
+        "height": 180,
+        "source_sha256": "6419ee06af8aa7ce251c76525f7824124e76003e36fc1f092ac7cfbb9ef0e937",
+        "sha256": "de413cbd5b556e9138b7750c1fc89a5ac0ca33935148002717d4e4edc0374e9f",
+        "replaces_sha256": "d42765245b4a81324092b04e57d6c7361a68c3477626787076847e352167dd95"
+      },
+      {
+        "source": "assets/originals/world/btn_sx.svg",
+        "output": "assets/world/btn_sx.webp",
+        "width": 240,
+        "height": 110,
+        "source_sha256": "929b6b70cecf5cad595de3c2c44b09e2c7ef90ce2da19b5d3dca2703bc306ac4",
+        "sha256": "8f5252d393e084f5bf2fc0aca4d3d78b2574d32ded76f2733d67698104052fef",
+        "replaces_sha256": "b2ce0cb09823b53cfc47346d2a311cfeb6a1a30e9fb05bf28dc6f35b89e8256c"
+      },
+      {
+        "source": "assets/originals/world/btn_sz.svg",
+        "output": "assets/world/btn_sz.webp",
+        "width": 180,
+        "height": 180,
+        "source_sha256": "1dc912041f1422b9b3425e7d40d3d46c7ec88e4ffb4ced2f627f15f9d729a29c",
+        "sha256": "4df1a240f6f60e1f2f13448dc0195437d4a43fcc063ddf54b9c5b4f3d16c3482",
+        "replaces_sha256": "797d12978bba0aa7215a94a05b4b8e35ef4e0b886c14cf9d1aa7b8a48bb2e9e0"
+      },
+      {
+        "source": "assets/originals/world/btn_tj.svg",
+        "output": "assets/world/btn_tj.webp",
+        "width": 240,
+        "height": 110,
+        "source_sha256": "f34e9dac463bf2629a84435e616b190e0a4ab1d8553d613edf47e095dfcc656b",
+        "sha256": "047bb3de0dda5e07e68238115e9293123d4324341e922b84c2123e113d3f840e",
+        "replaces_sha256": "666fc92640c883ef661d278de603f0201b486afe7cc417afae79342bc7ae8182"
+      },
+      {
+        "source": "assets/originals/world/icon_jp.svg",
+        "output": "assets/world/icon_jp.webp",
+        "width": 180,
+        "height": 180,
+        "source_sha256": "6aa9a5c860e0644ebc227ecbe8f16be24e7af48f7571bff154a83b3392230618",
+        "sha256": "c463702707a94629d04b5a9536a2e838bf7c67052eecbb810bd6f43f93d9ca21",
+        "replaces_sha256": "556f5ef68a4699f470a37f80129c121567e64402b820baddda68c9c5d00c4826"
+      },
+      {
+        "source": "assets/originals/world/icon_rarity5.svg",
+        "output": "assets/world/icon_rarity5.webp",
+        "width": 180,
+        "height": 180,
+        "source_sha256": "da854d9a4e2b6c5107f4fcfe7eeb6120feec1f3d91b064704fcc1207f5d2920b",
+        "sha256": "688d4214e86e5d22fd12a27269171b4b57611a5ad1b8d41fafd9acfffbfedd07",
+        "replaces_sha256": "8f747a7ae1819f9054448dfaeb535dee5ba2d14ce620113c883f73a7e22e1452"
+      },
+      {
+        "source": "assets/originals/world/icon_tj@.svg",
+        "output": "assets/world/icon_tj@.webp",
+        "width": 180,
+        "height": 180,
+        "source_sha256": "979aa29ad27a4c31234ec736f0a77bb28ab146ec4d3811d481c65d8c40425e7e",
+        "sha256": "dcaa599fd1c096b2730ff9dcb16d96d56225e3373e0659e1edd142c65b53a8cb",
+        "replaces_sha256": "dc91bf006936b74fbd7f1b43a0102810e9196b873280d09d386b31499b6ec34d"
+      },
+      {
+        "source": "assets/originals/world/icon_tp.svg",
+        "output": "assets/world/icon_tp.webp",
+        "width": 180,
+        "height": 180,
+        "source_sha256": "44dbcea633ce33a3385a43dfbffdf411f12d2eedddba37e9fef71608fd5fb212",
+        "sha256": "4bd07a943eb915bd7c6061d13f54755c3820e376cc2e5789093cd6d37fc0786c",
+        "replaces_sha256": "f05e9aad21d9278a0cd903de5d3713783d8dce0392fa61707200473f925e64ed"
+      },
+      {
+        "source": "assets/originals/world/icon_yp.svg",
+        "output": "assets/world/icon_yp.webp",
+        "width": 180,
+        "height": 180,
+        "source_sha256": "8b8bdef3d0eeb25dfc7307401b5d9331eef07f9eadc373481dfb6f4cbf8a5000",
+        "sha256": "7a7307b4eff53ca3a5ca4b3c0aff3a3437d1f37bb50eb83c90ff7a02fa359e73",
+        "replaces_sha256": "d9a4f09c4350e0e53f960be3153df4c3bc691f36f6324d045ce5dcbc64d4060b"
+      },
+      {
+        "source": "assets/originals/world/rank_bg_1.svg",
+        "output": "assets/world/rank_bg_1.webp",
+        "width": 180,
+        "height": 210,
+        "source_sha256": "6965abb300e27cce9688dae636924408c6c163f5b9c8441f0ca7264bd4f18cac",
+        "sha256": "d9edb5b4b6630125aa902ed82e7ce872cb7cb5785a81dbfc1f80c296eb7f700c",
+        "replaces_sha256": "bfbb32c01c02052f72b69146f1e03cba24819dd7e3ec535189455efc47b71619"
+      },
+      {
+        "source": "assets/originals/world/rank_bg_2.svg",
+        "output": "assets/world/rank_bg_2.webp",
+        "width": 180,
+        "height": 210,
+        "source_sha256": "538052a6491252052223946b3dff6343db23e9b9e71952961f00490a1d62b219",
+        "sha256": "e967e9d8cd27ec232457f89c7b4fca367563499ef1ea3663a8239e35d4ca17ba",
+        "replaces_sha256": "9657efe5a2b4585a8c67f19f846953d2a1bc99a9b6644f3be3290bd48b182fa8"
+      },
+      {
+        "source": "assets/originals/world/rank_bg_3.svg",
+        "output": "assets/world/rank_bg_3.webp",
+        "width": 180,
+        "height": 210,
+        "source_sha256": "ba8083d957842ee29ce1e65f90a5daed3d24849b7433f45fb851095ec6762c85",
+        "sha256": "c828a916228cddc1a99f86beac73de0358b945a911c69efc121c4d34db388035",
+        "replaces_sha256": "91503f1fd2d1af8883c1bc4bc17abc4f3b472f2fad0beed10529432ad429cf1a"
+      },
+      {
+        "source": "assets/originals/world/rank_bg_4.svg",
+        "output": "assets/world/rank_bg_4.webp",
+        "width": 180,
+        "height": 210,
+        "source_sha256": "1aee9a785e597c5b0929027b6436f0d4beedd1802c1be28f6e883f4c465dccee",
+        "sha256": "5e5b3827d6a61e6f5fe61b8176a810bc50fa9626029418a2db1142e7fb5f0da8",
+        "replaces_sha256": "fe49ebc216b88ac128b14b6d7608f8b5ca34b976e4a07a807d5e5b96e8105b06"
+      },
+      {
+        "source": "assets/originals/world/score_bg_1.svg",
+        "output": "assets/world/score_bg_1.webp",
+        "width": 42,
+        "height": 42,
+        "source_sha256": "0cd1eba41dc56f937ed486c983f799f632d8c17e8c95123f51a24acad16d8b51",
+        "sha256": "0e762d6bded28fc7d129c8c246abe4b29d98a46b9fe29cc1ee3fdc1a544ad9b1",
+        "replaces_sha256": "800e5a0b5f95f7c6a7a7762d6b7872d57b3d170018abbd1122559e28ccaab79c"
+      },
+      {
+        "source": "assets/originals/world/score_bg_2.svg",
+        "output": "assets/world/score_bg_2.webp",
+        "width": 42,
+        "height": 42,
+        "source_sha256": "0cd1eba41dc56f937ed486c983f799f632d8c17e8c95123f51a24acad16d8b51",
+        "sha256": "0e762d6bded28fc7d129c8c246abe4b29d98a46b9fe29cc1ee3fdc1a544ad9b1",
+        "replaces_sha256": "966f5a06cd7ba36df64aed244f55fdca54c3d4f32283286d59574c31fe0f490a"
+      },
+      {
+        "source": "assets/originals/world/score_bg_3.svg",
+        "output": "assets/world/score_bg_3.webp",
+        "width": 42,
+        "height": 42,
+        "source_sha256": "0cd1eba41dc56f937ed486c983f799f632d8c17e8c95123f51a24acad16d8b51",
+        "sha256": "0e762d6bded28fc7d129c8c246abe4b29d98a46b9fe29cc1ee3fdc1a544ad9b1",
+        "replaces_sha256": "365ff23ece25f9940766cb168f011dde81374883537422deed56143753714d38"
+      },
+      {
+        "source": "assets/originals/world/score_bg_4.svg",
+        "output": "assets/world/score_bg_4.webp",
+        "width": 42,
+        "height": 42,
+        "source_sha256": "0cd1eba41dc56f937ed486c983f799f632d8c17e8c95123f51a24acad16d8b51",
+        "sha256": "0e762d6bded28fc7d129c8c246abe4b29d98a46b9fe29cc1ee3fdc1a544ad9b1",
+        "replaces_sha256": "d78fd18b333bb27fd702355c6968ed76ad2b91a6a151646a7784f419a3d3edc4"
+      },
+      {
+        "source": "assets/originals/world/title_shenshou.svg",
+        "output": "assets/world/title_shenshou.webp",
+        "width": 660,
+        "height": 210,
+        "source_sha256": "18a508efc772a0ada088bf320b7048535213aeab8b16bc75c8f56acd9149c201",
+        "sha256": "b692f69c6e9ec00fc306960636ac2d8205b869b522c4d3edecd157709b5c07a1",
+        "replaces_sha256": "d6a7dc1dca1de81fcd751082e87d0f6cb4954a9cf38958eeb3072bff8d44661e"
+      }
+    ]
+  },
+  "xs039_runtime_art": {
+    "source": "User-supplied completed battle-system card xs039",
+    "imported_on": "2026-11-28",
+    "method": "Unmodified copy of six runtime WebP files",
+    "files": [
+      {
+        "path": "content/cards/xs039/assets/portrait-cut.webp",
+        "sha256": "8e1e2397b87f898e6da74164b68b4bbb5b860f7aea36903a924299096c545aad"
+      },
+      {
+        "path": "content/cards/xs039/assets/portrait.webp",
+        "sha256": "903b75e35ec2c4b520808c3b6980372d7b770204d95061110e22e82512bd5edf"
+      },
+      {
+        "path": "content/cards/xs039/assets/fx/skill/cast.webp",
+        "sha256": "566c692ad5c5b2821a7fe3893873e4e5d5dbe9db9cb3c98dc03d84889147c9de"
+      },
+      {
+        "path": "content/cards/xs039/assets/fx/skill/impact.webp",
+        "sha256": "03f999cc43e071021d8fdbe31420e5c42d414091115f05fda6ff87d541747352"
+      },
+      {
+        "path": "content/cards/xs039/assets/fx/xs039-skill-2/cast.webp",
+        "sha256": "7100baaa3245b374ef6f7836de89eb94d7f63d0b2a7b848cf32f3bb588d269d4"
+      },
+      {
+        "path": "content/cards/xs039/assets/fx/xs039-skill-2/impact.webp",
+        "sha256": "998f867309869699ac260e67cc97da551c737ba02943b5d63549a027258e7fc0"
+      }
+    ],
+    "author": "Project maintainer, self-reported creator and generator operator",
+    "creation_tool": "GPT Image 2.6 (tool name supplied by the maintainer)",
+    "permission_confirmed_on": "2026-11-29",
+    "permission_basis": "The maintainer confirmed personal generation of all six files and expressly permits public redistribution, modification and commercial use. Declaration recorded in ASSETS.md; this is not an independently verified claim about vendor/version or third-party service terms.",
+    "allowed_uses": [
+      "public redistribution",
+      "modification",
+      "commercial use"
+    ],
+    "license": "Express maintainer artwork permission in ASSETS.md"
+  },
+  "activity_illustrations": {
+    "author": "OpenAI Codex, original procedural SVG contributions requested by the project maintainer",
+    "created": "2026-11-29",
+    "license": "AGPL-3.0-only",
+    "method": "Original self-contained SVG paths captured in Chromium and converted to lossless WebP; no external assets.",
+    "assets": [
+      {
+        "source": "assets/illustrations/festival-harbor.svg",
+        "output": "assets/illustrations/festival-harbor.webp",
+        "width": 1200,
+        "height": 500,
+        "source_sha256": "79c6c5c7bffcd1e6aa84f17df3a4369861a1146136cb47b2fd2eb8c81306974f",
+        "sha256": "117c67de2ee2cd3aa3fa160a691659945fbbad163ed9e92cbd437630f5d953d9"
+      },
+      {
+        "source": "assets/illustrations/guild-hall.svg",
+        "output": "assets/illustrations/guild-hall.webp",
+        "width": 1200,
+        "height": 500,
+        "source_sha256": "b99c64296a8c5f7724f87d798e07b3e5b90de4ac38ff0bd2cbb7be63dd4fc3e5",
+        "sha256": "aae892ea2b39ace929d51cce6307f42d8117370e06c14df0392512de1508b3aa"
+      },
+      {
+        "source": "assets/illustrations/guild-raid.svg",
+        "output": "assets/illustrations/guild-raid.webp",
+        "width": 1200,
+        "height": 500,
+        "source_sha256": "9d0feb4170e7c3bc4bcf4e5313c19f735d2fb136b67e332a1558cfbb7cdc3ea4",
+        "sha256": "954f7376d3dcb63a3fd824e21f3994113a39cc874a6645cc5f0d645e8df5ddcc"
+      },
+      {
+        "source": "assets/illustrations/resource-voyage.svg",
+        "output": "assets/illustrations/resource-voyage.webp",
+        "width": 1200,
+        "height": 500,
+        "source_sha256": "955c8fdf4aff16310851c650cc5fc9b2e3070c66fe8ebac5dd6af9f30fc6101c",
+        "sha256": "2d043b45ba1f6ed311720edeca5d111ac202b63e6a77d62fc1b011bfb3ec4eab"
+      }
+    ]
+  },
+  "harbor_pictograms": {
+    "author": "OpenAI Codex, original procedural SVG contributions requested by the project maintainer",
+    "created": "2026-11-29",
+    "license": "AGPL-3.0-only",
+    "method": "Original self-contained SVG captured in Chromium and converted to 96 by 96 lossless WebP.",
+    "assets": [
+      {
+        "source": "assets/originals/icons/growth.svg",
+        "output": "assets/ui/harbor-growth.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "16f1df329a66da53fdd6733a2b9b1dd5c272452161db1c1f7124c158c081aff3",
+        "sha256": "39850f58cc65cfb53e63b7de6514a501d3004d235e24b58997b93ba80c1f0f51"
+      },
+      {
+        "source": "assets/originals/icons/gear.svg",
+        "output": "assets/ui/harbor-gear.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "2ceb58ff66bb77c9b3b3116b7b1e35611375f2ec694cd4a7470cd2dc64f1aab0",
+        "sha256": "bae10b29e8192b396a2593bd787260a0a4fe5a0ec9e729c839eb29678696f331"
+      },
+      {
+        "source": "assets/originals/icons/pact.svg",
+        "output": "assets/ui/harbor-pact.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "94db2fb40efb645aa96d7fc1ef0f924b8a040507bb51313698d49f05db53b281",
+        "sha256": "abfdf558768e89f92475472f97caa7f27cf61bbb37002b1dc7c27fac4c19dc9e"
+      },
+      {
+        "source": "assets/originals/icons/quest.svg",
+        "output": "assets/ui/harbor-quest.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "dceb0df985c7219543c0905976c8620be7dbccaa730a16a16d852b31236ee378",
+        "sha256": "25b13750a870b8c667a17f9c91ae163173ac85c3149daba2289a7609e5f8950d"
+      },
+      {
+        "source": "assets/originals/icons/guild.svg",
+        "output": "assets/ui/harbor-guild.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "6a7aadf10a2c03ccae49e37802edce30e2469e0499c1f9e238817148561ded9e",
+        "sha256": "a83e8ee0a2e7a7bafbdfd45d8f3c852aa44b9d7de24846b0025825b9ed83c44f"
+      },
+      {
+        "source": "assets/originals/icons/festival.svg",
+        "output": "assets/ui/harbor-festival.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "38d6009ab0e4237d72257fae53801bd6d0b182f79fd651e1778d6c59b7d6c90b",
+        "sha256": "8c4321585825ac5c0d50b73007be95446c850815f984b99690fd231674e88674"
+      },
+      {
+        "source": "assets/originals/icons/coin.svg",
+        "output": "assets/ui/harbor-coin.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "93d92a716e4892b8d9b5eebcb59f5f3dec2f140c644b77f679daed7b95ee69b0",
+        "sha256": "ba364a7a61969c0093d120a4d9abafe0ac234eab66b1d5ee3a36f785efa6ff65"
+      },
+      {
+        "source": "assets/originals/icons/effort.svg",
+        "output": "assets/ui/harbor-effort.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "02082357d7c534193dc7b8d481a501032a5d06f5bba7f0ba0ce7a5645cf17158",
+        "sha256": "3904f2f662ed8d6583981d20ed188e8d7ea7128ab94ecba8c6c12669378ef4cb"
+      },
+      {
+        "source": "assets/originals/icons/gem.svg",
+        "output": "assets/ui/harbor-gem.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "be74eed420b9bfabfea8a2d05672b920b533b28b43bd59c6d2bcfb8e398039aa",
+        "sha256": "b85dbcfd6b53360f63bba1517507b9ea91fc885c03c3d2e5643727a6f8ce6c6c"
+      },
+      {
+        "source": "assets/originals/icons/chip.svg",
+        "output": "assets/ui/harbor-chip.webp",
+        "width": 96,
+        "height": 96,
+        "source_sha256": "17a4ab8a3688a42cca1d5fb3d417bf8d2098ff9a2022b58f5a65c83bf7e57511",
+        "sha256": "a4596f0fb09bb342e4d8d8f2a51b5333b57d0f4c3596f98fb43f5a40291689bc"
+      }
+    ]
+  }
 }

@@ -6,7 +6,7 @@
   "upstream_commit": "6370b29424168039e94d40d610191e7d2e65dbf4",
   "host_implementation_included": false,
   "source": {
-    "AGENTS.md": "86a5bfaabddcbcc8145f77ea7e16ecb943103888c7852e9ebecc14eced7cb328",
+    "AGENTS.md": "6c077cfe70ad7f6b6b42c05b2ee85c6df6b0b0c5e8da5f7be5d7bcb338f7a6f4",
     "assets/c01-dengli-cut.webp": "f087df485360dce66f0e282b3d047d10b01888ed659aa9aefac867147d7a12e4",
     "assets/c01-dengli.webp": "b67e3db8f443df31f9c730921194d6d020c3807e416bacfe8dc6b5f6a81c99e3",
     "assets/c02-xiaoman-cut.webp": "e84e18d60f8cbe49f6b42eccde14bbdc623b4be3d63c911e0f2a2f7ad8f8b5d4",
@@ -83,7 +83,7 @@
     "assets/gen/enemy-wolf.webp": "cd8aa677fbc82c9681b09c85d8732f02e5f067227dd5ac749d58c393da5882e6",
     "assets/gen/summon-circle.webp": "602510bc56d23346816669cfa692e61e82dc6b5d61ea5e88d1935d48cade926b",
     "assets/gen/title-kv.webp": "996888334daa5c206604f4034070a527d19132324056558c7f13c43bb9d77f97",
-    "assets/PROVENANCE.json": "87ee0ae2039f101d806e73f038720847a2b8f95fdc11ce7a6cafc3d9101ffa9a",
+    "assets/PROVENANCE.json": "c25d3530ed2ddb867cb8138208c8267915a7461dc5f27bb1f4af363f4abcad44",
     "assets/ui/btn-blue.webp": "b45db3cfe9a69a0f2660647cf1619385161767cadc9ee661bb6c44df51f734d0",
     "assets/ui/btn-dark.webp": "6943cd5006a924ec192dd1aebde08f9c5a9ba4879ddffa03b55a6d4206258a8e",
     "assets/ui/btn-gold.webp": "7718a574abd1c902dc3c3d41a174028334a783e31cdf3868468538cbe0d6c816",
@@ -103,46 +103,46 @@
     "assets/ui/slot-add.webp": "74afb096b2cd9434fed51ac651f64ec621d7ca0b8cc9d0019c7d0bc9cb45709d",
     "assets/ui/toggle-off.webp": "de1d81a310d4a30ce47b634ce9eccd417f73d811283228d78d720e830cb1614c",
     "assets/ui/toggle-on.webp": "2c6229ba2d21b070363e6d326350fe45eef148ec19e98303dd3c8954aaf877c1",
-    "backend/controller/gacha.go": "c263630e3bb882d7e74386cc9603a02e03e9b5007c3dcc19c9b24eb576703b36",
-    "backend/controller/gacha_authority_test.go": "0859a8c3b29ab1679f7bae90bbdedbff91dd8b1cf9f45c10db2ceb62efc897be",
-    "backend/model/gacha.go": "9b1b1fe22dc747ed24155af60ac32d5257d730c5aac144be25cd1796fe90250a",
-    "backend/model/gacha_builds.go": "b88ffe976c8a52c30ce022be3dc05f43bcf2fdfcf5de20bbe5fe23e91bbdaa5f",
-    "backend/model/gacha_catalog.json": "703dc1d42bd0a4c773f68b1960c4b5f4fea81a9e9fe322116840e03f689f5340",
-    "backend/model/gacha_game.go": "4d28e11fd4fd856245f52c815065255f776a9d4a945b4447d1153cf7733fc36c",
-    "backend/model/gacha_game_battle.go": "d114120a87fc090d2a8f8646128fbd10390e6fa0b00b6c29ee1c6751165f74e8",
-    "backend/model/gacha_game_battle_test.go": "726f776b0fc757725e6e7959755268a8cf5d9e2de032c4856136f3f248420851",
-    "backend/model/gacha_game_test.go": "fed8da3fe1dc8fd70d9083c338998a1c8a2e720b45d8dff410629e1360cacfcd",
+    "backend/controller/gacha.go": "6e4f43a7111224dba39c8823cdb9ab6152ccfafd45e1799148952d2dfa0fdcf2",
+    "backend/controller/gacha_authority_test.go": "d42bbaae588d82af61414183963c54f0892aa05facbecaf7e3b715898b5b7584",
+    "backend/model/gacha.go": "60763af8a83fbebc86845d8c9a99f694ccb61588bdd93b84bb84bd0fb3aa7256",
+    "backend/model/gacha_builds.go": "0cfece5e7055f80c26051010f6e368d3645bac9054d902b89beb17f7ce534fad",
+    "backend/model/gacha_catalog.json": "7cf2e6c43ef7283d6a55d6172d6231153f2c41c3422c03a9d90f260ef21fbed6",
+    "backend/model/gacha_game.go": "a7867ca28da37bf76b0c051e973b322e85a6262f63e2eadee2efff5f85c688cf",
+    "backend/model/gacha_game_battle.go": "b0ab8f10226229b809342748b834bb40d5266a4fd027aa1360145fbfe849adb8",
+    "backend/model/gacha_game_battle_test.go": "59cc2b216c30168e9bfc0852c82853381e5c552aea0f520735df742c85767b95",
+    "backend/model/gacha_game_test.go": "1a96cf43c6e567da8bfbb6244d37d37a16c9303d23344bfdd11462d6075c20e3",
     "backend/model/gacha_matchmaking.go": "dde2f8e943b4acbe80b86a2b7d091f45e815f4c6715850d2fae1951955f2c517",
-    "backend/model/gacha_modes.go": "33bc8869ada31d4c390caa6d113ed59b088abab7060812cf28a6a295d07c39b5",
-    "backend/model/gacha_progression.go": "7c9dae33d877aff500f5eae7ee08fecdbd1edaba26ed6895a5a852c4b6db40bb",
+    "backend/model/gacha_modes.go": "2ddc0526bd15cc8b929f0e08dc9d8ea4629d4bdbe3dfede2e3878354385408db",
+    "backend/model/gacha_progression.go": "d831c1ce6e67b665bfd2acd31249582e7fab61fbba445262d1c0b669976a1eb4",
     "backend/model/gacha_rooms.go": "094469f19fa03da471f84441a7d3df9cb9b0e167f688c20db93a89a215b16035",
-    "backend/model/gacha_social.go": "dcfd1fe6355be2aa79a69f3b3c04aac5f260ba634e728e261985def38a477dbf",
-    "index.html": "a749f673195c189ea4b70918d87af2b095de75fdc2283ec1651abfc917a98d23",
-    "js/battle.js": "bc5eae5c9685a1c2b444401edb70bf67907f5d1e684b8b8219cf39617de7722d",
-    "js/config.js": "01829cdb16f917a636ca0b8ff29d9759c01e7f24a80a20bdfc1e51809b1708a1",
-    "js/data.js": "c72d8658bbcd24b44f97e656efe22e44c4c492eb48475f7635618ad6dea75e34",
-    "js/main.js": "df91405cf6ab1e3670ce5bf61c89fe8ad432c997e1bcab6caa59fabf585cccbc",
-    "js/progression.js": "926304a65a561f3adf63bc8fdfa4c6f722fa3c9e127b80eaad73f67ec5fd782b",
+    "backend/model/gacha_social.go": "feb065fa1ab4e2afe24ef712d71d3cfd4bc8c85f984d8084cab2785d05b0d181",
+    "index.html": "9db42aab283a4d7fed34ffe9b50ac437b9977d62b39a5a4bd3b9c7414863a910",
+    "js/battle.js": "74d28c9c15d4569d1419da3d74bc303985c9bffebf5d75607284cafe2deaf77c",
+    "js/config.js": "0ccf9b86bfec96152637274411c2b5f15d636480c78892dcf1ae53a6d5f21eb3",
+    "js/data.js": "6b0a9214297d703e99cbc5a3914c12e08c34b3451571af3b407bd59702f81a62",
+    "js/main.js": "c98262652d1d501b14f8a3182cdfffe6a09950d8638b9576c6b4a528c7afdacd",
+    "js/progression.js": "93324550ea7b06a45c1b9b2bc9223f4ce5dc166db8a05234ac8bb8aa93328649",
     "js/store.js": "f89094a10ae91a87650b7f3c81ff7fb20c6f9652f3fcbd8612b526a5bb04e224",
-    "js/ui.js": "165d7bd8ecf14da72c0b6abdae8ebbb509ad5128dded5960ae52ad2fdb62a00b",
-    "LICENSE": "6f1e622c82a380075843bb084a7ec3b1f1d12a4a02526d75e78b0924a860aa75",
-    "mobile.css": "e276f3620527a25757aba21661a94b7ff1193fab5e3ef507318b349a6bbf67e6",
-    "NOTICE": "903b9ca441be6912459551f39b70338ee7a410eba6cce097043cf006622bd6bc",
-    "package-lock.json": "1df11a6754c08f446a7218bd39d39802527515c7b2c25c41b62abcc7ac19fb08",
-    "package.json": "56690f75e4872873a797810c388c010db64d8e3c555610ba1dabf9161d961e97",
-    "scripts/audit-release.py": "2940ed3a00feff8cf76d6285949a0a9ca04fdf87213369e9aa10b4c5108923b7",
-    "scripts/build-half-cpu.sh": "a036dc02af765753c3a39b6b25c1d2467bb71e62176a6e75369e152c0ab594d9",
-    "scripts/package-release.py": "674381ca9a0794b2adc715a76f6e87370bca5f84b1e1934cfe96a1f2c823d703",
-    "style.css": "07d8c7a1d25805a48dcfbb09e674669dd695d21765074ba4eee483c4128ef5cf",
-    "tests/detail-contrast-check.js": "06b3113769aeeee0b670d990a69b75d2b01f81ee6bb30ef8243009b5d432bde5",
-    "tests/server-authority-check.js": "cab3d00270e2269b8f484706ae0173b5d9ed429413db27cb9a7a2c9b8eb22388",
-    "tests/server-ui-check.js": "e1bce7e8442a5b20ccc96bed948bd0684a9e351c4729a661ff756f2a287b272e",
-    "tests/test_release_privacy.py": "b145201091f882b68b0d606e542e3663a183f99ed29fed2f5509d72dbeb261bc",
-    "THIRD-PARTY-LICENSES.md": "b8f50686e2ebbc7957dad65ed5288f99b2a26dcf91026a22e0a8ddd3e9c83495",
-    "js/workshop.js": "4cce7072854a8ae0a12cb2bb730a74f9c6f6fbe05b517613240e950426eb05d4",
-    "tests/cultivation-check.js": "75802a5129acdb501cbf1940e1010c58b513237acd8298714117c8fc0d184c2f",
-    "tests/squad-drag-check.js": "6d1fa2e88d3ca4804f1a766e18b5b8599966c9a61478fcacd7ba1663dc8a80f9",
-    "tests/battle-formation-check.js": "134f3003c8fda81607bd5daabf108b1f63698c814ad9014126be2b656ebd9215"
+    "js/ui.js": "e3240758fc84feb04c6c3cc115ec7828878d53b2d601650f088dee285d93bcb7",
+    "LICENSE": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "mobile.css": "0cc886eb2ca69fe8c77904cfb7ebbd03c8c7118847e3a2aa787ff4f4fd6c4311",
+    "NOTICE": "528067fcdf4f9d7e3fdb489d02cbdd36a0efa63fc2eb1686340612c26beb9f33",
+    "package-lock.json": "21371c0dee44bfe6656988ccc08ea0f4153b981a857f6336c186324f265754b3",
+    "package.json": "de42ffc118cacf516743e56ad2127386c62fdc2b94ef5a8fadb8f911583e05ca",
+    "scripts/audit-release.py": "27185c5f997fa4a0c515ff18363f097c57e6625b9ff83c2bc414c6288ac32aac",
+    "scripts/build-half-cpu.sh": "4513037052ca5ae938a7612e54144db187341338c68a6dcfc9b85d8858995138",
+    "scripts/package-release.py": "3b52dc05f7390b1fd673cac4b80aaa3cc447741579dcdf2c18d067ed25d63b10",
+    "style.css": "e2f1a8fda75a547754f1f505707094661acef962c456086e46180d83bff8d0f7",
+    "tests/detail-contrast-check.js": "16e0fb2841336553b372e53be71e3963b247570d5475237e241ca5297fc20da4",
+    "tests/server-authority-check.js": "80d1cc91d81ec7a7eb1cf8dd7cde420f8ff8b7f319491c088c403d8a895e3a39",
+    "tests/server-ui-check.js": "55764777dcbcdd537915914f616fda4e0fb89ba1d702ab452b505ba7138de1a0",
+    "tests/test_release_privacy.py": "0188209062559d83767d1f1c84dbcf5145b6521a1385b2edc1bd777efad150c2",
+    "THIRD-PARTY-LICENSES.md": "9fbf84bd75bdb45d8d430c32ddf02816bb8e6828b49c66d92f4b047b0f74361b",
+    "js/workshop.js": "640da4211e35ca9c37e919dee47221d251f4d86c50f0d9adcf16560b2b6859c0",
+    "tests/cultivation-check.js": "327968ae79d56d5987d161b9752ea98385a5ed277aa63dea2b0a0324df8acde6",
+    "tests/squad-drag-check.js": "79efe26a6b06a2ec204fbda7bce4d523f96747cc91c112a2ecb5e0908d7fec92",
+    "tests/battle-formation-check.js": "ff8ffacd98486cdada3521f378c0f2e6db710461a0365b565f2805e705b533db"
   },
   "packaging_changes": [
     {
@@ -153,17 +153,17 @@
     {
       "path": "index.html",
       "original_sha256": "6fd34b73744f77d0ba91403e4dad6a7a3612da90f00b711de5196fba7a184c5e",
-      "published_sha256": "4e9687314dd809ec641f27d7d5f7347810fa6f4cf317e160f735215e5678b41e"
+      "published_sha256": "9db42aab283a4d7fed34ffe9b50ac437b9977d62b39a5a4bd3b9c7414863a910"
     },
     {
       "path": "package.json",
       "original_sha256": "2d9aaf398dfdf3b06ac019072acd8be8538e623b30a9990da1dddfbac10c6bbd",
-      "published_sha256": "2a759bc18a135014c719fb05215bfd682a46a6e7ca19e57e4a9fbbf225b40222"
+      "published_sha256": "de42ffc118cacf516743e56ad2127386c62fdc2b94ef5a8fadb8f911583e05ca"
     },
     {
       "path": "scripts/audit-release.py",
       "original_sha256": "f3721b33b4fc2e9e60eb5a723240fbb03d8bd666c8d31c558eec267958ae37cd",
-      "published_sha256": "da71af5cf1728f5397f36b677a67a7c3bc83ef130f52fdef3dfbebd499e58ebd"
+      "published_sha256": "27185c5f997fa4a0c515ff18363f097c57e6625b9ff83c2bc414c6288ac32aac"
     },
     {
       "path": "scripts/package-release.py",
@@ -173,17 +173,17 @@
     {
       "path": "style.css",
       "original_sha256": "13dd5eab438c4ed2efc4c11a96f4ab04895b821313ca7d3172a609aacd265362",
-      "published_sha256": "72ef1d08e47e4cf6ee7a05bc695e64f8c877b4e8124cf2b0c362324727e358cf"
+      "published_sha256": "e2f1a8fda75a547754f1f505707094661acef962c456086e46180d83bff8d0f7"
     },
     {
       "path": "tests/server-authority-check.js",
       "original_sha256": "e15aefee9d9d6f89c02c5442d5af3c427c1f3bb91455cbd1f7ea3bf721edd848",
-      "published_sha256": "66850e424c54c6a349f1172d256a15c4b0840d0c76e5adac6e43a0c707a2f28f"
+      "published_sha256": "80d1cc91d81ec7a7eb1cf8dd7cde420f8ff8b7f319491c088c403d8a895e3a39"
     },
     {
       "path": "tests/test_release_privacy.py",
       "original_sha256": "cdf87ce7e352afaa4def29537f248a01b9da72159feff9cd6f77ebd7f5faf862",
-      "published_sha256": "7152c67f55c0c0263f329a4b7240e77adc2ad6c76f84ee83abcb5616eeec6d94"
+      "published_sha256": "0188209062559d83767d1f1c84dbcf5145b6521a1385b2edc1bd777efad150c2"
     }
   ],
   "notes": [

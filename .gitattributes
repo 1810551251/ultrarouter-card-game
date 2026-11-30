@@ -1,3 +1,5 @@
 backend/model/gacha_game_test.go text eol=lf
 tests/server-authority-check.js text eol=lf
 tests/server-ui-check.js text eol=lf
+assets/originals/**/*.svg text eol=lf
+assets/illustrations/*.svg text eol=lf

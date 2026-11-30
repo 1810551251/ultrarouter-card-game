@@ -49,12 +49,14 @@ func TestGachaEquippedRefinementStatsAndTriggeredEffects(t *testing.T) {
 	own.Gems = []string{"jade@6", "jade@12"}
 	first, other := units()
 	for _, unit := range []model.GachaBattleUnit{first, other} {
-		assert.Equal(t, base.MaxHP+12*(6+12), unit.MaxHP)
+		// Legacy item keys retain blue quality: level growth now receives its 200% quality factor.
+		assert.Equal(t, base.MaxHP+12*(6+12)*200/100, unit.MaxHP)
 		assert.Equal(t, unit.MaxHP*2/100, unit.Shield)
 	}
 	own.Chips = []string{"tempo_1@12"}
 	changed, _ := units()
-	assert.Equal(t, first.MaxHP+22+12*7, changed.MaxHP)
+	// Default purple tempo chips retain their base 22 HP and use 280% level growth, rounded down once.
+	assert.Equal(t, first.MaxHP+22+12*7*280/100, changed.MaxHP)
 	assert.Equal(t, first.Rage+5, changed.Rage)
 	state.GemInventory = map[string]int{"jade@12": 100}
 	state.ChipInventory = map[string]int{"tempo_1@12": 100}
