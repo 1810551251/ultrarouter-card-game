@@ -1,0 +1,92 @@
+{
+  "baseline_sha": "34ee691c5a7dd25bfab07ae86447794fd457158c",
+  "raw_baseline_passed": false,
+  "raw_exit_code": 1,
+  "adapter_applied": true,
+  "scope": "two test fixture type conversions and one missing existing clock argument; no assertion changes",
+  "raw_test_sha256": "43b29007ed7147a861bf33abaee47b9af11ef351b7c557a8e0625db68a52719f",
+  "raw_build_sha256": "fcf3bb64b0c5fbecac6eb7fd6986443caff29605ad9bd958f141ba370c7658df",
+  "test_files": {
+    "model/gacha_difficulty_test.go": {
+      "before_sha256": "7575eb3b227ab64b4cfcb96b04a7504514caf896ce02c30ddf0baf3f8451466b",
+      "replacements": {
+        "Snapshot: string(encoded)": "Snapshot: GachaDocument(encoded)",
+        "BattleReport: string(encodedReport)": "BattleReport: GachaDocument(encodedReport)"
+      },
+      "after_sha256": "ab3dca1674464c81133600b9dc160e63349388224c70605cedac7a0d42bb39c6"
+    },
+    "model/gacha_training_test.go": {
+      "before_sha256": "671b618274b73e84724447bd284f122e1b8ba3986e07a59e1c67bf8a6b78c17a",
+      "replacements": {
+        "applyGachaSkillAction(state, trainingTestIntent(action, \"rage\"), &GachaActionResult{})": "applyGachaSkillAction(state, trainingTestIntent(action, \"rage\"), &GachaActionResult{}, now)"
+      },
+      "after_sha256": "9626ba060bb1691b89a153b3d23b96c9762a54dbdfcf88aab2e877c2a06eca13"
+    }
+  },
+  "raw_failure_diagnostics": [
+    "# github.com/QuantumNous/new-api/model [github.com/QuantumNous/new-api/model.test]",
+    "model/gacha_difficulty_test.go:145:49: cannot use string(encoded) (value of type string) as GachaDocument value in struct literal",
+    "model/gacha_difficulty_test.go:145:80: cannot use string(encodedReport) (value of type string) as GachaDocument value in struct literal",
+    "model/gacha_training_test.go:234:87: not enough arguments in call to applyGachaSkillAction",
+    "\thave (*GachaGameState, GachaActionIntent, *GachaActionResult)",
+    "\twant (*GachaGameState, GachaActionIntent, *GachaActionResult, \"time\".Time)"
+  ],
+  "production_files_unchanged": true,
+  "production_sha256": {
+    "model/bootstrap.go": "99cc6f075d2d0b32a85d732dac647ea5e3f8099dda900d6e89e691fab3486775",
+    "model/gacha_artifacts.go": "e1942b70dbe2efc3e026b71282e1981be4c37c731cef054259740431d3289040",
+    "model/gacha.go": "cd41161cafc2b04ed41a108cf2de0eea39754da1d8fdf88bdc51be947a8c04f2",
+    "model/gacha_mail.go": "be9f53672f6bc7b6abfde24f34136f294429eabe201502d2534b97ae321dd546",
+    "model/gacha_progression.go": "0f5e1776f72cfc501b00d21d27681fa759a9117ba7ff1c6581ac5049fbb66865",
+    "model/gacha_experience.go": "c2da15b94369701f3ceb3c4d6cc260ebdb5b6e16568649d6ee0ec4afde12025e",
+    "model/gacha_festival.go": "54a75e795103291df9386275d9a7b28ea039a44595f9aa5f9350338cca586ec2",
+    "model/gacha_training.json": "937b95039142ea1eab5ab590e8ae27901f1c13d9de1b43d5eda6b9b0a0c40feb",
+    "model/gacha_catalog.json": "3ed2473cda5a0f2a83f685f9b2746c106ef30f5d3521bf9f2ef3db3e8985ed50",
+    "model/gacha_world.json": "8efa88d8762cdf636d7920ac73128ce3a114271f7cbb9aa755dc2e53540b49a0",
+    "model/gacha_cases.go": "da9025bf8bbbb14eb52f166735bc375192411762290e190a062d31a02d5eec5b",
+    "model/gacha_modes.go": "3c41d24ac0a72502ee319a90382b1e5c8d82a3565549810297600670610c6549",
+    "model/gacha_dispatch.json": "9779e275279ca003328123d8490c1248e29d1601dae61118f19d1dd4bce79838",
+    "model/gacha_fleet.go": "59f4e52639812d0910a14b2e79ba2ab03ac8369ce1746f57293871b4a028db45",
+    "model/gacha_difficulty.json": "34a3e5123f5135bed6b0947b11f9732e39685f01cfddf09b296548208ef0adad",
+    "model/gacha_game.go": "b768d4d2cb5fb2e56cd893300030bba48b86f75290281aaea2279644a15ad6bd",
+    "model/gacha_social.go": "7d8acbcacae47e25e2250eda523811cca8839a009ecc4f234d25146dcb3faf82",
+    "model/gacha_captain.go": "3a2d8466da1605b5174279c72780a3635bcee953f4b85a5673efe5d8470931f3",
+    "model/gacha_equipment.json": "d2be7f17ed2b8adc21e83c3870b0ce4541446c8097e08479d074a962eb51d669",
+    "model/gacha_equipment.go": "1daaac341c12101ea743ee10e7e37b493dad760896956d978d840a63fcaaa363",
+    "model/gacha_captain.json": "687b83b4e51855c7336536bb673ab58e3c491fd3f73efe4812a75191ddc2c77e",
+    "model/gacha_vigil.go": "640f0c36964ea0f99770a8558a5f84efc9c56de263933f78b2ac4eed3ba35512",
+    "model/gacha_vigil.json": "0257ca0e5c7497e8a4816eeeb08b4a04382c9151a97a25341a010bffa3f5a6c6",
+    "model/gacha_rooms.go": "094469f19fa03da471f84441a7d3df9cb9b0e167f688c20db93a89a215b16035",
+    "model/gacha_market.go": "c6f01e95ebf258572b42257726a020a1d7311a414ca6a9d9a34d286ff8be88b1",
+    "model/gacha_refinement.go": "f6cce4b11d57fc11e83fd80e4a196c7985eacaa4af2eac781f32ad70b3e2279d",
+    "model/gacha_training.go": "819b73453958ad367dd3854f2aba2b170c4ce16eefb53f489ffcfdc27840da63",
+    "model/gacha_voyage_sweep.go": "d86550e52222c694afd3cc7570422b215a3a16a47d4e9dc20c39f495932478a9",
+    "model/gacha_builds.go": "b26a2dd6499096b7e99f3448279025e09ec54d635ab7f868712b60508a7579b6",
+    "model/gacha_game_battle.go": "110e9a2f0b65630869484ef54d189dcdfe7a11effd599ce379b0a2a324785a6c",
+    "model/gacha_dispatch_boards.go": "7bdd7585f3c7d8c209c7bb97b032cf82bb09d6f0978aeb927182163803073c85",
+    "model/gacha_world.go": "8649311badaf6e64a7ae8bf66fb9d84833f33e180bac869d3e8e8f7c52d34356",
+    "model/gacha_cases.json": "5ef5a389f43dbc5a118d776a709241244da078fd9b17d6a3c1cbbc1417453a16",
+    "model/gacha_artifact_grades.go": "13df95a32c6ebfe4a7b1d1d116e5f113a1b41519447c9aee67d92103ddfa714f",
+    "model/gacha_carry.json": "55899676970a600f538f5416c3cab78f3d352a91db477ec1b8be800dd68a1fc4",
+    "model/gacha_festival.json": "298c594228f346a4867f229b89d6272cc44e425401b9c2aee133439382d1575f",
+    "model/gacha_difficulty.go": "999d9a9c0a6400f035060ab6551f0f9dd0b7a466a79c8d65032dbbd551adf27a",
+    "model/gacha_voyage.go": "94b2a52a57107b377db51c6781c0daf6878394fd1684103bb0ade83085ce1608",
+    "model/gacha_artifact_grades.json": "8a503a8fca42ec555e77a19b9fb57c02c7b0a94cf14283d21df71b8bdd92c01f",
+    "model/gacha_items.json": "fc505b6773e1bf7d8b5ce589e3d838d82846203cc04a3481f803163f97a76820",
+    "model/gacha_dispatch.go": "95ee13a9015fb6994477060a609341131a0c927f4bd8f599c5fb012aa9ec23e4",
+    "model/gacha_cultivation.json": "470a237da35a5c33e886a7ccc9c420dfaa1261e7067080f1fde8f52a86087d91",
+    "model/gacha_mail.json": "a8d7572fd160e056e326da86c39f6a5451f25d74fe8345e42a70e2d7723dec87",
+    "model/gacha_market.json": "54726bb84d5bde8dce68231b98928036ceaa6e39ab9da787c19c0231b3ec20f9",
+    "model/gacha_matchmaking.go": "dde2f8e943b4acbe80b86a2b7d091f45e815f4c6715850d2fae1951955f2c517",
+    "model/gacha_cipher.go": "88734a7e80c63794aa03b7c4780a9890d34bf9657398fbe19a8b19aa214cb21e",
+    "model/gacha_ladder.go": "785df1547bfa7e1baed9be5a02a74c90cff1956e3a7070f8d8ebc284fb242bb2",
+    "model/adapter.go": "4fcd1b0f3ebc2b03c74ab01f700d5d37f7b02cb740174f43c1a6fa75a68d4528",
+    "model/gacha_carry.go": "daa8d5d0c2ad16eb2b8ba78e143b7d8c70bde8b6cdb632895813fb81dc905929",
+    "model/review_worker.go": "c840e05a5fc5917d520156bd2f7d00eb46e5e06058b710ff11bfe1ba385a7182",
+    "model/gacha_cultivation.go": "998d89c64b5113edeeb75805e98d50afc5c22dcf30ad2d9a889d9694dbc0df08",
+    "model/gacha_items.go": "d5b1078791dc647ad3d6bcf3388f236da85302aac2526e4c167977e7619cb8b9",
+    "controller/gacha.go": "741e4599aa1783f6a88b9ff56114b7d64894dee9ea46f2251a29f8ec86de5825",
+    "common/common.go": "580f161b589f1a0d3dc965f551849a0c4d4ba9d4f377025ee2b77d7d1cbfb4f9",
+    "middleware/session.go": "2f98f26ae9e4cbb3c8022016f2d129ce07bc1cf8d0c6f47712f038921cc703af"
+  }
+}

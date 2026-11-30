@@ -9,7 +9,9 @@ function boot() {
 }
 
 function lockGame(message) {
+  if (typeof closeCodexDialogs === "function") closeCodexDialogs(false);
   if (typeof closeFleetOfficial === "function") closeFleetOfficial();
+  closeGameDirectory();
   document.getElementById("app").classList.add("hidden");
   document.getElementById("title-screen").classList.remove("hidden");
   document.getElementById("auth-status").textContent = message;
@@ -40,6 +42,7 @@ function unlockGame() {
     if (page === "page-captain" && typeof renderCaptain === "function") renderCaptain();
     if (page === "page-festival" && typeof festivalView !== "undefined" && festivalView?.date !== SAVE.daily.date) renderFestival();
     if (page === "page-home" && typeof renderFestivalToday === "function") renderFestivalToday();
+    if (page === "page-codex" && typeof renderCodex === "function") renderCodex();
     return;
   }
   if (battleRunning && BAT) { renderTopbar(); return; }
@@ -70,6 +73,7 @@ document.querySelectorAll("[data-nav]").forEach(el => {
   if (!el.classList.contains("nav-btn")) {
     el.addEventListener("click", () => {
       nav(el.dataset.nav);
+      if (el.dataset.homePool && Store.ready()) selectDrawPool(el.dataset.homePool);
       if (el.dataset.arenaMode) pickArenaTab(el.dataset.arenaMode);
     });
   }
@@ -115,5 +119,23 @@ if (typeof BroadcastChannel !== "undefined") {
     try { onSiteSessionEvent(JSON.parse(event.newValue)); } catch (e) {}
   });
 }
+
+function closeGameDirectory(restoreFocus = false) {
+  const panel = document.getElementById("game-directory"), toggle = document.getElementById("directory-toggle");
+  if (!panel || !toggle) return;
+  panel.hidden = true; toggle.setAttribute("aria-expanded", "false");
+  if (restoreFocus) toggle.focus();
+}
+function toggleGameDirectory() {
+  if (!requireGame() || battleRunning) return;
+  const panel = document.getElementById("game-directory"), toggle = document.getElementById("directory-toggle");
+  if (!panel.hidden) return closeGameDirectory(true);
+  panel.querySelectorAll("details").forEach(node => { node.open = false; });
+  panel.hidden = false; toggle.setAttribute("aria-expanded", "true");
+  panel.querySelector("summary").focus();
+}
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !document.getElementById("game-directory").hidden) closeGameDirectory(true);
+});
 
 boot();

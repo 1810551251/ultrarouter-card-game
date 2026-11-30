@@ -97,7 +97,9 @@ function unitHTML(u, idx) {
   </div>`;
 }
 function unitStatusMarkup(u) {
-  return `${u.dotT > 0 ? `<span class="poison-state" title="每次行动受到侵蚀，治疗与吸血减半">侵蚀 ${u.dotT}</span>` : ""}${u.stunT > 0 ? '<span>眩晕</span>' : ""}${u.shield > 0 ? '<span class="shield-state">护盾</span>' : ""}${u.reflectT > 0 ? `<span class="shield-state">盾反${u.reflectPct}%</span>` : ""}${u.atkUp > 0 ? `<span>攻+${u.atkUp}%</span>` : ""}${u.defUp > 0 ? `<span>防+${u.defUp}%</span>` : ""}${u.taunt > 0 ? '<span>嘲讽</span>' : ""}${u.defBreakT > 0 ? '<span>破甲</span>' : ""}${u.slowT > 0 ? '<span>减速</span>' : ""}${u.extra ? '<span>再动</span>' : ""}`;
+  const j = u.joinery;
+  const joinery = j ? `${u.girlId === "xs039" ? `<span>亮榫 ${j.peg || 0}/3</span>` : ""}${j.cooldown > 0 ? `<span>冷却 ${j.cooldown}</span>` : ""}${j.pulses?.length ? `<span class="poison-state" title="行动开始时推进，净化可移除">留震 ${j.pulses.length}</span>` : ""}${j.mark ? '<span class="shield-state">榫印</span>' : ""}${j.guard > 0 ? '<span class="shield-state">救助减伤</span>' : ""}${j.field_until > 0 ? '<span>弦场</span>' : ""}` : "";
+  return `${u.dotT > 0 ? `<span class="poison-state" title="每次行动受到侵蚀，治疗与吸血减半">侵蚀 ${u.dotT}</span>` : ""}${u.stunT > 0 ? '<span>眩晕</span>' : ""}${u.shield > 0 ? '<span class="shield-state">护盾</span>' : ""}${u.reflectT > 0 ? `<span class="shield-state">盾反${u.reflectPct}%</span>` : ""}${u.atkUp > 0 ? `<span>攻+${u.atkUp}%</span>` : ""}${u.defUp > 0 ? `<span>防+${u.defUp}%</span>` : ""}${u.taunt > 0 ? '<span>嘲讽</span>' : ""}${u.defBreakT > 0 ? '<span>破甲</span>' : ""}${u.slowT > 0 ? '<span>减速</span>' : ""}${u.extra ? '<span>再动</span>' : ""}${joinery}`;
 }
 function assignUids(list, side) { list.forEach((u, i) => u.uid = side + i); }
 function formationHTML(list, side) {
@@ -536,15 +538,25 @@ function battleUnit(battle, uid) {
   return [...battle.allies, ...battle.waves[battle.waveIdx]].find(u => u.uid === uid);
 }
 function mergeBattleEvent(battle, event) {
+  // Validate the complete server position update before moving any DOM nodes.
+  const next = new Map((event.units || []).map(snapshot => [snapshot.uid,snapshot]));
+  for (const team of [battle.allies,battle.waves[battle.waveIdx]]) {
+    const positions = team.map(unit => next.get(unit.uid)?.position ?? unit.slot);
+    if (positions.some(slot => !Number.isInteger(slot) || slot < 0 || slot >= 6) || new Set(positions).size !== positions.length) throw new Error("Invalid server formation snapshot");
+  }
+  let moved = false;
   for (const snapshot of event.units || []) {
     const unit = battleUnit(battle, snapshot.uid);
-    if (unit) { const slot = unit.slot; Object.assign(unit, snapshot, { slot }); updateUnit(unit); }
+    if (unit) { const slot = snapshot.position ?? unit.slot; moved ||= slot !== unit.slot; Object.assign(unit, snapshot, { slot }); updateUnit(unit); }
   }
+  if (moved) { renderBattle(); batLog("对榫换位 · 已按战报调整阵位"); }
   battle.rounds = event.round;
   renderBattleTimeline(battle);
 }
 function battleImpactFeedback(src, dst, target, event, color) {
   const pos = unitPoint(dst);
+  if (target.blocked) floatText(dst, "抵挡", "heal");
+  if (target.rescued) {floatText(dst, "衣角接坠", "heal");batLog(`${esc(dst.name)} 获得致命救援，生命 ${target.hp_set}`);}
   if (target.elemental) {
     const label = target.elemental === "advantage" ? "属性克制 +20%" : "属性受克 −20%";
     batLog(`${esc(src.name)} 对 ${esc(dst.name)} ${label}`);
@@ -630,7 +642,8 @@ async function playServerBattle(battle) {
       if (src) {
         document.getElementById("u-" + src.uid)?.classList.add("acting");
         const color = src.girl?.fxColor || (src.side === "ally" ? "#ffd76e" : "#ff8a8a");
-        if (event.kind === "ailment") batLog(esc(src.name) + " 受到侵蚀伤害");
+        if (event.passive) batLog(esc(src.name) + " · 【" + esc(event.skill_name) + "】");
+        else if (event.kind === "ailment") batLog(esc(src.name) + " 受到侵蚀伤害");
         else if (event.skipped) batLog(esc(src.name) + " 眩晕中，无法行动");
         else if (event.skill) {
           batLog(esc(src.name) + " 发动【" + esc(event.skill_name) + "】");

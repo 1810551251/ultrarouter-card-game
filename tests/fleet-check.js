@@ -26,6 +26,7 @@ function setup(context, guild = null, hash = "") {
   const ui = fs.readFileSync(path.join(__dirname, "../js/ui.js"), "utf8");
   window.eval(ui.slice(ui.indexOf("function esc("), ui.indexOf("/* ---------- 页面路由")));
   window.eval(`${fs.readFileSync(path.join(__dirname, "../js/data.js"), "utf8")}\nwindow.GIRLS = GIRLS;`);
+  window.eval(fs.readFileSync(path.join(__dirname, "../js/reward-chests.js"), "utf8"));
   window.eval(fs.readFileSync(path.join(__dirname, "../js/fleet.js"), "utf8"));
   const document = window.document;
   const click = selector => {
@@ -40,7 +41,8 @@ test("directory shows safe public entries, pages by cursor, and posts only the j
   const { window, document, reads, calls, click } = setup(context);
   await window.renderFleet();
   assert.deepEqual(reads, [["directory", 0]]);
-  assert.equal(document.querySelector("#fleet-body img"), null);
+  assert.equal(document.querySelector('#fleet-body img[src="x"]'), null);
+  assert.ok(document.querySelector('#fleet-body img[src="assets/illustrations/guild-hall.webp"]').hasAttribute("alt"));
   assert.ok(document.getElementById("fleet-pane").textContent.includes("<img src=x>"));
   await click('[data-fleet-act="next"]');
   assert.deepEqual(reads.at(-1), ["directory", 12]);
