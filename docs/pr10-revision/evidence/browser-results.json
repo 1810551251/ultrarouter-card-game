@@ -1,0 +1,266 @@
+{
+  "testedCommit": "0089f4c7e321c7ca5818912f0a292a760b547788",
+  "testedParents": [
+    "34ee691c5a7dd25bfab07ae86447794fd457158c",
+    "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a"
+  ],
+  "testedHashes": {
+    "index.html": "39ea59b24b91df4a1bd4af6bc220db1d69a26a75c108dc2c1ca39dfdfebdc307",
+    "js/workshop.js": "1af67ccfe9e296a6a71a56677418ab48c705177ba39e4e1d5ad8ed8602fbc39a",
+    "js/training.js": "eeb8fc2d7bf8e0cdee30f013d2db385147b061b8855121e633dded37e6c4367f",
+    "js/world.js": "b2a0ba252b138440406c68014af230d02a4076f2900f3a5cd280de5321f5dc94",
+    "js/market.js": "7820863f6401d0d77058d748f422e9efc3c7771526636a0f2695cf82ed5f743b",
+    "navigation.css": "259f1f2ea1647e30bf7dc421bfd9565b80348830ea30b4609c66cd1e9c8d97f2"
+  },
+  "scope": "Synthetic loopback account; real project DOM and assets. This is UI acceptance, not database or odds verification.",
+  "records": [
+    {
+      "name": "desktop",
+      "errors": [],
+      "httpErrors": [],
+      "checks": [
+        "Tree defaults collapsed; nested activity route opens independent cases page and closes directory.",
+        "Original world art loads; single xs039 rotation and exclusive 18/0.1/11.9/70 odds visible.",
+        "Exchange accepts 100 from server receipt, updates wallet and disables further daily exchange.",
+        "Portrait picker and both arrows switch owned heroes, retain skill tab, and do not mutate account data; nested cultivation navigation works.",
+        "xs039 ultimate description expands with 100 rage, 210% damage, 25% penetration, 40% conditional damage and two-round domain; text/tables have no horizontal clipping.",
+        "Skill description/current-next values stay visible; upgrade receipt updates; advanced effort receipt raises hp effort by 50.",
+        "Missing material opens multiple actual sources; choosing one navigates out of cultivation."
+      ],
+      "screenshots": [
+        {
+          "file": "desktop-menu.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-cases.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-world.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-exchange.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-character-picker.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-ultimate-description.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-skills.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-effort.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-material-sources.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-festival.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        },
+        {
+          "file": "desktop-guild.png",
+          "viewport": 1440,
+          "width": 1440,
+          "broken": []
+        }
+      ]
+    },
+    {
+      "name": "phone",
+      "errors": [],
+      "httpErrors": [],
+      "checks": [
+        "Tree defaults collapsed; nested activity route opens independent cases page and closes directory.",
+        "Original world art loads; single xs039 rotation and exclusive 18/0.1/11.9/70 odds visible.",
+        "Exchange accepts 100 from server receipt, updates wallet and disables further daily exchange.",
+        "Portrait picker and both arrows switch owned heroes, retain skill tab, and do not mutate account data; nested cultivation navigation works.",
+        "xs039 ultimate description expands with 100 rage, 210% damage, 25% penetration, 40% conditional damage and two-round domain; text/tables have no horizontal clipping.",
+        "Skill description/current-next values stay visible; upgrade receipt updates; advanced effort receipt raises hp effort by 50.",
+        "Missing material opens multiple actual sources; choosing one navigates out of cultivation."
+      ],
+      "screenshots": [
+        {
+          "file": "phone-menu.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-cases.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-world.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-exchange.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-character-picker.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-ultimate-description.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-skills.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-effort.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-material-sources.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-festival.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        },
+        {
+          "file": "phone-guild.png",
+          "viewport": 390,
+          "width": 390,
+          "broken": []
+        }
+      ]
+    },
+    {
+      "name": "landscape",
+      "errors": [],
+      "httpErrors": [],
+      "checks": [
+        "Tree defaults collapsed; nested activity route opens independent cases page and closes directory.",
+        "Original world art loads; single xs039 rotation and exclusive 18/0.1/11.9/70 odds visible.",
+        "Exchange accepts 100 from server receipt, updates wallet and disables further daily exchange.",
+        "Portrait picker and both arrows switch owned heroes, retain skill tab, and do not mutate account data; nested cultivation navigation works.",
+        "xs039 ultimate description expands with 100 rage, 210% damage, 25% penetration, 40% conditional damage and two-round domain; text/tables have no horizontal clipping.",
+        "Skill description/current-next values stay visible; upgrade receipt updates; advanced effort receipt raises hp effort by 50.",
+        "Missing material opens multiple actual sources; choosing one navigates out of cultivation."
+      ],
+      "screenshots": [
+        {
+          "file": "landscape-menu.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-cases.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-world.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-exchange.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-character-picker.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-ultimate-description.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-skills.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-effort.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-material-sources.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-festival.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        },
+        {
+          "file": "landscape-guild.png",
+          "viewport": 844,
+          "width": 844,
+          "broken": []
+        }
+      ]
+    }
+  ],
+  "serverErrors": "",
+  "source": "User-designated upstream working tree, isolated merge of 34ee691 and 7c19bca."
+}

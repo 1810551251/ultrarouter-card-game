@@ -1,0 +1,514 @@
+[
+  {
+    "path": ".github/workflows/game-checks.yml",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Current PR10 already includes the actual upstream fixes; retain the current implementation and dated compatibility fixes.",
+    "upstream_commit_sha256": "cd3d59e3a469b803b49b0955b4f53408b6b6a3200b9a56912ef6b7382516a6f4",
+    "chosen_sha256": "9cb5f74f168a7f40346efca43a76f4e6fa7e06c107eaff372a369413e8f6650a"
+  },
+  {
+    "path": "README.md",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "9f79efc67eadab9c12ef5548884febe3f154f404af179126d62a2df4939517e6",
+    "chosen_sha256": "7b22e2c56c5bd02c7831e8b5cf9151ecf0245569672e8be5de2b85c12264da11"
+  },
+  {
+    "path": "VALIDATION.md",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "e8d27a7e98db670d6f949f0e4d23d78fe0f575ad2daeee6867b051dffa47c4c9",
+    "chosen_sha256": "f6f81fb62d4357e0982898cb320999062968ff03150cabb336e6d05f6f117df0"
+  },
+  {
+    "path": "backend/INTEGRATION.md",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "03f8232dbc6cb42c9ccc9653689fbe360b2cff0b45e7b1f8cbc4412714abff56",
+    "chosen_sha256": "86ab0383fc4adb0f0fe66c94583892ae2462d996f000edea6548b5ac21b3fb74"
+  },
+  {
+    "path": "backend/controller/gacha.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "combine compatible changes; current behavior wins overlapping replacements",
+    "upstream_commit_sha256": "741e4599aa1783f6a88b9ff56114b7d64894dee9ea46f2251a29f8ec86de5825",
+    "chosen_sha256": "265d0e0229b7b9d9e8c86584fbb18e599a85b082ffbfae12b77eaf644bbed687"
+  },
+  {
+    "path": "backend/model/gacha.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "import independent change",
+    "upstream_commit_sha256": "cd41161cafc2b04ed41a108cf2de0eea39754da1d8fdf88bdc51be947a8c04f2",
+    "chosen_sha256": "a531f67d465cd503ecbcc15ccf56ba2e5db177aaf6e8a2355be50e22aac87c89"
+  },
+  {
+    "path": "backend/model/gacha_artifacts.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "combine compatible changes; current behavior wins overlapping replacements",
+    "upstream_commit_sha256": "e1942b70dbe2efc3e026b71282e1981be4c37c731cef054259740431d3289040",
+    "chosen_sha256": "c2ad8718b9354171a2e3c93f59b646b930ecb84a2f36d92db16b84b9b1089d10"
+  },
+  {
+    "path": "backend/model/gacha_captain.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "3a2d8466da1605b5174279c72780a3635bcee953f4b85a5673efe5d8470931f3",
+    "chosen_sha256": "645866ae1f0ec828f5aa13de08198717f04a7245d94697bd5e3ff44f02b29a33"
+  },
+  {
+    "path": "backend/model/gacha_captain.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "687b83b4e51855c7336536bb673ab58e3c491fd3f73efe4812a75191ddc2c77e",
+    "chosen_sha256": "b3fc206391f3bbcad8ef24f1134d994d32f28df6a95abe60bdba811f9152c9e2"
+  },
+  {
+    "path": "backend/model/gacha_carry.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "daa8d5d0c2ad16eb2b8ba78e143b7d8c70bde8b6cdb632895813fb81dc905929",
+    "chosen_sha256": "dcf9fe13b0d6cdbab2e6bdedadb46899467c422e9528db2b5b22f05b79fc1afe"
+  },
+  {
+    "path": "backend/model/gacha_carry.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "55899676970a600f538f5416c3cab78f3d352a91db477ec1b8be800dd68a1fc4",
+    "chosen_sha256": "6e3330c77d6ef6dca1e5e166c25efe8b3fb4c8826601faf64c63b5c95a19bc86"
+  },
+  {
+    "path": "backend/model/gacha_catalog.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "3ed2473cda5a0f2a83f685f9b2746c106ef30f5d3521bf9f2ef3db3e8985ed50",
+    "chosen_sha256": "7cf2e6c43ef7283d6a55d6172d6231153f2c41c3422c03a9d90f260ef21fbed6"
+  },
+  {
+    "path": "backend/model/gacha_cultivation.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "998d89c64b5113edeeb75805e98d50afc5c22dcf30ad2d9a889d9694dbc0df08",
+    "chosen_sha256": "abcf6cb8c3e180a2eb0b8cc9a27566cb0a102260b4aef6ef980cbcb217160b0b"
+  },
+  {
+    "path": "backend/model/gacha_cultivation.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "470a237da35a5c33e886a7ccc9c420dfaa1261e7067080f1fde8f52a86087d91",
+    "chosen_sha256": "ef413b6d174385f61e2d5db9ebdab60c7ffaba0396f99c6f2c518953b62831d9"
+  },
+  {
+    "path": "backend/model/gacha_cultivation_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "7b2bafe5416e65c5e2f697a2e39bfc8f0b604f4f1cb5590c9439ccbb08bc9aab",
+    "chosen_sha256": "5970770768788bc1030e9c9405a0cf44b2c22692315064ccd1086f4504160169"
+  },
+  {
+    "path": "backend/model/gacha_daily_economy_database_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Keep actual upstream daily-progress, idempotency and reset coverage adapted to manual task claims and direct resource credit.",
+    "upstream_commit_sha256": "2024e2cf2a5edb6dbd02def73b33c2b3c4b0706dc6d92c2c34bfa1a3a9098b10",
+    "chosen_sha256": "b5b61640f27d2df43665e49fcda1b7ef7a40defcb47ecaea7f850012347e70d6"
+  },
+  {
+    "path": "backend/model/gacha_difficulty.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "import independent change",
+    "upstream_commit_sha256": "34a3e5123f5135bed6b0947b11f9732e39685f01cfddf09b296548208ef0adad",
+    "chosen_sha256": "c877ce55cca104799750445a321799601472bfb322dc3059a79d29c769ab980b"
+  },
+  {
+    "path": "backend/model/gacha_difficulty_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "import independent change",
+    "upstream_commit_sha256": "7575eb3b227ab64b4cfcb96b04a7504514caf896ce02c30ddf0baf3f8451466b",
+    "chosen_sha256": "df7a596009edb5ec83e16b947905608f0a6c58dc3bb41593f51c37cafd44f2ff"
+  },
+  {
+    "path": "backend/model/gacha_festival.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "54a75e795103291df9386275d9a7b28ea039a44595f9aa5f9350338cca586ec2",
+    "chosen_sha256": "d6015deacef23bca8e32c924048e5ef28bc8f79c2eb7a6eaeaa41d9730d63a04"
+  },
+  {
+    "path": "backend/model/gacha_game.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "combine compatible changes; current behavior wins overlapping replacements",
+    "upstream_commit_sha256": "b768d4d2cb5fb2e56cd893300030bba48b86f75290281aaea2279644a15ad6bd",
+    "chosen_sha256": "b1ba58ccbdd4d5f4607436edcc236b666d272bae959b675fa3e493798ffba053"
+  },
+  {
+    "path": "backend/model/gacha_game_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "b4246fed9550c5cbcdef8e2ffd20293fab5fb0b57cac1b3b653bb6b1e0d089cb",
+    "chosen_sha256": "955f68a88b5014655191e2c483b47aad7a8996e33c20ab22d31965addc69bccc"
+  },
+  {
+    "path": "backend/model/gacha_items.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "fc505b6773e1bf7d8b5ce589e3d838d82846203cc04a3481f803163f97a76820",
+    "chosen_sha256": "b23ac26a82e6b6630e079e6dcbc81a3c0a4db21755b700b5a3b44c7ae2f90ce6"
+  },
+  {
+    "path": "backend/model/gacha_ladder.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "785df1547bfa7e1baed9be5a02a74c90cff1956e3a7070f8d8ebc284fb242bb2",
+    "chosen_sha256": "4c4182a6f340d3d25c13e0e8c4d7decacaa2b94844f3dd47391d989306d32aaa"
+  },
+  {
+    "path": "backend/model/gacha_ladder_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "12b8025cef067b1c889b1d3679f6f82b5ff68e7c72c3222d5430472ca6d43296",
+    "chosen_sha256": "24f69bae223fc4356b0b14bd6abd33e71f069585d156072941fe51fb2b9c5de5"
+  },
+  {
+    "path": "backend/model/gacha_mail.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "be9f53672f6bc7b6abfde24f34136f294429eabe201502d2534b97ae321dd546",
+    "chosen_sha256": "797804038066251b936cf734672122fedffb1bd6417c060910e4ddc602d1cb60"
+  },
+  {
+    "path": "backend/model/gacha_mail_database_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "import independent change",
+    "upstream_commit_sha256": "72d411682c5ddd7a88144842a24adabf94cb2afddc9f49ec603354a46eeaa9a9",
+    "chosen_sha256": "8d7cfcb392680455cd8910a2d28de2527676f45d78275f935f8d057f79b1d6e5"
+  },
+  {
+    "path": "backend/model/gacha_mail_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "42767d0885292c2c50d826b470ba7af399739a5ead98f37d4c28b3a183edbead",
+    "chosen_sha256": "72b545941eb2ca41731acc4d881322c6f13daefb077d200da9914c5de3346660"
+  },
+  {
+    "path": "backend/model/gacha_market.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Preserve current prices, guild economy and training sources; additionally import actual-source stock-window and late-dialog guards (market tests adapted to current rules).",
+    "upstream_commit_sha256": "c6f01e95ebf258572b42257726a020a1d7311a414ca6a9d9a34d286ff8be88b1",
+    "chosen_sha256": "24f46a156ecf0e4099c8f5a976a6aa9851c0cb090f0fa948c104de7328045fa0"
+  },
+  {
+    "path": "backend/model/gacha_market.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Preserve current prices, guild economy and training sources; additionally import actual-source stock-window and late-dialog guards (market tests adapted to current rules).",
+    "upstream_commit_sha256": "54726bb84d5bde8dce68231b98928036ceaa6e39ab9da787c19c0231b3ec20f9",
+    "chosen_sha256": "38cf55e28e02cf364b1e5238bbb4a2c6a6c2ae739f4e980f5c2ed0571b407fd9"
+  },
+  {
+    "path": "backend/model/gacha_market_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Preserve current prices, guild economy and training sources; additionally import actual-source stock-window and late-dialog guards (market tests adapted to current rules).",
+    "upstream_commit_sha256": "7f3a019927d3fc6be3a601b444fc8d552ccf62ebde704fa8d0d9d396adc28083",
+    "chosen_sha256": "70d0b0a77af607f3d32aad135dc1dc696912d82d48a873313c24aefc092eef72"
+  },
+  {
+    "path": "backend/model/gacha_modes.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "3c41d24ac0a72502ee319a90382b1e5c8d82a3565549810297600670610c6549",
+    "chosen_sha256": "2ddc0526bd15cc8b929f0e08dc9d8ea4629d4bdbe3dfede2e3878354385408db"
+  },
+  {
+    "path": "backend/model/gacha_social.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "7d8acbcacae47e25e2250eda523811cca8839a009ecc4f234d25146dcb3faf82",
+    "chosen_sha256": "feb065fa1ab4e2afe24ef712d71d3cfd4bc8c85f984d8084cab2785d05b0d181"
+  },
+  {
+    "path": "backend/model/gacha_training.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "819b73453958ad367dd3854f2aba2b170c4ce16eefb53f489ffcfdc27840da63",
+    "chosen_sha256": "bfd1bc0ca42c34934ad7903ae54e447d85679b9a7edd4ee61cd50ec1217cfa63"
+  },
+  {
+    "path": "backend/model/gacha_training.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "937b95039142ea1eab5ab590e8ae27901f1c13d9de1b43d5eda6b9b0a0c40feb",
+    "chosen_sha256": "c6168f4902faaee32033396be6e903a9f977b99ed5fc363e7e7be6e988fd1fcd"
+  },
+  {
+    "path": "backend/model/gacha_training_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "671b618274b73e84724447bd284f122e1b8ba3986e07a59e1c67bf8a6b78c17a",
+    "chosen_sha256": "007dc471337aa39c319fa0feddbb5241959675f25a7954f4a7c483e4a271423f"
+  },
+  {
+    "path": "backend/model/gacha_voyage.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "94b2a52a57107b377db51c6781c0daf6878394fd1684103bb0ade83085ce1608",
+    "chosen_sha256": "35dc84f3cb9512e3f5a601ba1eb0a6a1604c329262321f024f97a3542970ca58"
+  },
+  {
+    "path": "backend/model/gacha_world.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Keep frozen legacy edition 1 while using current requested edition 2, xs039-only rotation, 18 percent fragments and doubled prizes.",
+    "upstream_commit_sha256": "8649311badaf6e64a7ae8bf66fb9d84833f33e180bac869d3e8e8f7c52d34356",
+    "chosen_sha256": "d0b766005916ed3fef4afba8163e39c0010c7f32795851a6971d47082f271ade"
+  },
+  {
+    "path": "backend/model/gacha_world.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Keep frozen legacy edition 1 while using current requested edition 2, xs039-only rotation, 18 percent fragments and doubled prizes.",
+    "upstream_commit_sha256": "8efa88d8762cdf636d7920ac73128ce3a114271f7cbb9aa755dc2e53540b49a0",
+    "chosen_sha256": "69b94f725e1c0e7931591892e332e3bcc11f84c8825f269492f017bf2be92d0f"
+  },
+  {
+    "path": "backend/model/gacha_world_database_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Keep frozen legacy edition 1 while using current requested edition 2, xs039-only rotation, 18 percent fragments and doubled prizes.",
+    "upstream_commit_sha256": "3d023ba3de9a8b4adf937c422a8ee8fda8239c258342b70bde6d4a5faeb6d7dd",
+    "chosen_sha256": "5d7a285f86e3b2000a9e11ddb6f83bb31303db0cb84879f945ba392645e2b556"
+  },
+  {
+    "path": "backend/model/gacha_world_test.go",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Keep frozen legacy edition 1 while using current requested edition 2, xs039-only rotation, 18 percent fragments and doubled prizes.",
+    "upstream_commit_sha256": "b06587ab089430b6941df249cf9906874c8e8a394b45dbbdfdbcc564f2d45347",
+    "chosen_sha256": "1561e39ca91b45c39f657b291f56edb9753857e85ede70325a8196430e97a1c1"
+  },
+  {
+    "path": "index.html",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "0a0c7da3c0120a05bf5401e0070f4eb803157a20af99ee802f75dab4270650bb",
+    "chosen_sha256": "39ea59b24b91df4a1bd4af6bc220db1d69a26a75c108dc2c1ca39dfdfebdc307"
+  },
+  {
+    "path": "js/captain.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "a17884bcaa890a39589893ec546c9bad46959f3d2d406ceef56a5e1ecf074740",
+    "chosen_sha256": "d5370fbef4fd770d0e931e689a28f048969383f152ab34106f43dcbceb835d96"
+  },
+  {
+    "path": "js/carry.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "24898ef75e88e463ee6732abc77bfe2624928e5028f81d977c6e1765eae6404c",
+    "chosen_sha256": "d25f61217389a2df8fd49dc50cf282ea2aaf9555ceeee2a46fef0022a9fecdf7"
+  },
+  {
+    "path": "js/data.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "c48dc0db1fe965faa62231a88130ce4b8aee4da45192dc066a5c34c69c8844c8",
+    "chosen_sha256": "6b0a9214297d703e99cbc5a3914c12e08c34b3451571af3b407bd59702f81a62"
+  },
+  {
+    "path": "js/fleet.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "c8924aa3d7b65ff6baf038262c69fb5d111068390d18508059fe20f6202906bf",
+    "chosen_sha256": "ef6f45eb70e66a5ba620e758a16a758ce7c66e1904c01fe54fcce80f934522d7"
+  },
+  {
+    "path": "js/ladder.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "5c75ef5747c75f684ef7717eeed108832229e695aa15f24e2524befe9c175f0f",
+    "chosen_sha256": "4a650379d458a557911298774a39fd71c50e8449ab94551ea70efea54ac0a761"
+  },
+  {
+    "path": "js/market.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Preserve current prices, guild economy and training sources; additionally import actual-source stock-window and late-dialog guards (market tests adapted to current rules).",
+    "upstream_commit_sha256": "26f6ec5b304d47c49d2b15345cb7525257ca562a82e50ab32153a9310359d031",
+    "chosen_sha256": "7820863f6401d0d77058d748f422e9efc3c7771526636a0f2695cf82ed5f743b"
+  },
+  {
+    "path": "js/progression.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "c2ce4aea71947b1d536683c9537471f042caeae95185e808f4d0d831c7dbd821",
+    "chosen_sha256": "c81b9980ee311c9518373577b960f2926a420f862aa5ae547b1f2d248eeda6f6"
+  },
+  {
+    "path": "js/training.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "7c3054e43e2aad6db70ca58b838c40e720392a80f1c067434af4bf2e9ed308da",
+    "chosen_sha256": "eeb8fc2d7bf8e0cdee30f013d2db385147b061b8855121e633dded37e6c4367f"
+  },
+  {
+    "path": "js/ui.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "c3961d43a2063b34ca1021bb1145568acc84992eace455450083aa3b0e0076e6",
+    "chosen_sha256": "04ab8d1f682982cdcfd4a292fb98b42aa3bf82c678db44600b075c0ca3257dbb"
+  },
+  {
+    "path": "js/voyage.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "combine compatible changes; current behavior wins overlapping replacements",
+    "upstream_commit_sha256": "89905c5dd25b8b13c17fd37e97a567cbe32e2022b9679b8f6a0cdc20632f8f04",
+    "chosen_sha256": "c372431701093bdd24804ee36d4f17c4fa2c62108d564108ff1625e4479a5060"
+  },
+  {
+    "path": "js/workshop.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "combine compatible changes; current behavior wins overlapping replacements",
+    "upstream_commit_sha256": "9337f55e6b5cc5e24ce5f8067f26e2753e6bcbee1a7e071a4083616dc71e9766",
+    "chosen_sha256": "1af67ccfe9e296a6a71a56677418ab48c705177ba39e4e1d5ad8ed8602fbc39a"
+  },
+  {
+    "path": "js/world.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Keep frozen legacy edition 1 while using current requested edition 2, xs039-only rotation, 18 percent fragments and doubled prizes.",
+    "upstream_commit_sha256": "e2114a286bbd1948f111dfb5b4df8187af8d3f4d84233f93157825cdb4b2ee27",
+    "chosen_sha256": "b2a0ba252b138440406c68014af230d02a4076f2900f3a5cd280de5321f5dc94"
+  },
+  {
+    "path": "package.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "eef10dc863fdf8e4953a7845e35c56924dce0a742515720198f78a0254402de8",
+    "chosen_sha256": "de42ffc118cacf516743e56ad2127386c62fdc2b94ef5a8fadb8f911583e05ca"
+  },
+  {
+    "path": "release-review.json",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "a9ef5554084a20ad168e0504a41a7f59b0d5af6795e335b7066c0ae94ee8c09b",
+    "chosen_sha256": "27548ba3c9997a63346c8a1277c7e045740692444025ff8f0a204ce0c854fb1a"
+  },
+  {
+    "path": "scripts/audit-release.py",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "566eda010991f7b387bdf2a8b5c6ee1a23fdadf2325597686ad482e90c3c513d",
+    "chosen_sha256": "20a50595f9b8d9ad049b5214189a16b0ba4d546149b0df0d9efde6c7236d410d"
+  },
+  {
+    "path": "tests/captain-check.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "becf4edc1ff33b2abddb1a8e81d1c41a652a17cc9ccfca4a6ff417d0aad7391d",
+    "chosen_sha256": "6cef8999a03c13b790152a5cd5a63b41f1218a2b38ff58695467256325abab9e"
+  },
+  {
+    "path": "tests/cultivation-check.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "c836a8292dab2019e2e3789981eefb3a669b83063d7d10cf168a3008d1d71366",
+    "chosen_sha256": "3042ea44fffa6dee89ed4f9c7d67000f5113d2b20d335b4f10c2918ed7f29e72"
+  },
+  {
+    "path": "tests/market-check.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Preserve original stock-window and stale-dialog checks adapted to current PR10 prices and restored exchange.",
+    "upstream_commit_sha256": "5f6aaa9513004fc47d8f3123cefc89855916be53c0878fd03fbb53de88c82e26",
+    "chosen_sha256": "474ce3caf343bc64f00a2903e55fc34a95cef618c2475529c59912a58ed66390"
+  },
+  {
+    "path": "tests/server-authority-check.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "ce504400c228f1bc1cfa65ce05b349e36b026a54f2b3daa1d90a0bfc54e21670",
+    "chosen_sha256": "984d0a0c564a694ccc443ad8c51a481f43af3470307d84c2b0dcff53b60cc2ee"
+  },
+  {
+    "path": "tests/server-ui-check.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "17c0994633b13abf84ea378905129f6231b5ee8757920756e028b7ade67af6f2",
+    "chosen_sha256": "adcca8b906b913ed54b3b702628758588c842d23ab11570791196e67a4a7ab09"
+  },
+  {
+    "path": "tests/training-check.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "f7f66a0c1ae8b9a64067a9395e81550d29ba4ce8f22f4a7645a56775319f57e4",
+    "chosen_sha256": "59f8c889bf93b9e68329abfef2a3a8792729cb9d552065626b075050747104ae"
+  },
+  {
+    "path": "tests/voyage-check.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "retain current cumulative implementation",
+    "upstream_commit_sha256": "0cd2e7185254410e2f84009fddb537a6267c21aa9ba7ba85bdddde1064234c13",
+    "chosen_sha256": "24a8c30cef65a9402645211bb642c26d9856f4e9fac696352687c7b069aee1c6"
+  },
+  {
+    "path": "tests/world-check.js",
+    "choice": "exact candidate commit",
+    "candidate": "7c19bca0a82c5c5b0cb9897b6b60abe91334f51a",
+    "reason": "Keep frozen legacy edition 1 while using current requested edition 2, xs039-only rotation, 18 percent fragments and doubled prizes.",
+    "upstream_commit_sha256": "9dedc0067093eba039a6aba2268b6b2c091d182b896ee38afe10a3f48b910034",
+    "chosen_sha256": "d7a56c444261966b2b98676c2aa0786925c0970c627307a1812b3ff71f944047"
+  }
+]

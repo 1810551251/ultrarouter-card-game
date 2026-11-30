@@ -10,7 +10,7 @@ const plain = value=>JSON.parse(JSON.stringify(value));
 function fixture() {
   const own={star:5,level:40,sockets:3,gems:["ruby~red!2.1","ruby@6","ruby~white"],chips:["edge_1~gold!2.1","edge_2~blue"]};
   const save={girls:{c01:own},squad:["c01"],mats:{gear_thread:6,gear_plate:6,forge_ore:10,gear_rivet:2,gem_ticket:1,chip_ticket:1},gem_inventory:{"ruby~red!2.1":1,"ruby~red":3,ruby:2},chip_inventory:{"edge_1~orange":2}};
-  const panel={innerHTML:""}, store={profile,sessionEpoch:1,ready:()=>true}, ctx=vm.createContext({Store:store,save,esc:String,document:{querySelectorAll:()=>[],getElementById:()=>panel}});
+  const panel={innerHTML:"",dataset:{}}, store={profile,sessionEpoch:1,ready:()=>true}, ctx=vm.createContext({Store:store,save,esc:String,document:{querySelectorAll:()=>[],getElementById:()=>panel}});
   const api=vm.runInContext(["data","atelier","workshop"].map(name=>read(`js/${name}.js`)).join("\n;\n")+`\n;SAVE=save;({artifactIdentity,artifactProgressKey,artifactGradeEffects,artifactPrices,artifactBonuses,equippedRefinement,refinementItem,workshopItems,workshopItemIcon,workshopSlotInfo,workshopSlotControls,workshopRefinementInfo,workshopSlotAction,workshopBagBody,atelierItemDetails,workshopDrawReceipt,renderArtifactPool,drawPoolState,setView(view){workshopView=view},setBag(tab){workshopBag.tab=tab}})`,ctx);
   ctx.growthHeroOptions=()=>"";
   return {api,store,own,save,panel};
@@ -52,4 +52,23 @@ test("public pool, bag and final receipt render the actual received tier indepen
   const draw=api.drawPoolState();draw.id="gems";draw.quality="white";draw.loot=[{item_id:"ruby~red",quantity:2}];draw.drops=["不可用于推断品质"];
   assert.equal(api.renderArtifactPool(),true);assert.equal((panel.innerHTML.match(/data-pool-quality=/g)||[]).length,7);assert.match(panel.innerHTML,/0\.2%/);assert.match(panel.innerHTML,/data-receipt-item="ruby~red"/);assert.match(panel.innerHTML,/绯红·赤曜石/);assert.match(panel.innerHTML,/×2/);
   store.sessionEpoch++;assert.deepEqual(plain(api.drawPoolState().loot),[]);
+});
+
+
+test("quality differences grow with training instead of disappearing at level 120",()=>{
+  const {api}=fixture();
+  for (const [tab,base] of [["gems","ruby"],["gems","jade"],["gems","wind"],["gems","sapphire"],["gems","amethyst"],["chips","edge_1"],["chips","aegis_1"],["chips","tempo_1"]]) {
+    for (const level of [1,12,60,120]) {
+      let previous=-1;
+      for (const grade of profile.artifact_grades.qualities) {
+        const standard=tab==="gems" ? "blue" : "purple", key=api.artifactProgressKey({base,quality:grade.id,standard,level,rank:1});
+        const item=api.refinementItem(tab,key);
+        assert.ok(item.value>previous,`${base} ${level} ${grade.id}`);previous=item.value;
+      }
+    }
+    const standard=tab==="gems" ? "blue" : "purple";
+    const get=quality=>api.refinementItem(tab,api.artifactProgressKey({base,quality,standard,level:120,rank:1}));
+    assert.ok(get("red").value>=get("white").value*4,base);
+    assert.ok(get("red").extraHp>=get("white").extraHp*4,base);
+  }
 });

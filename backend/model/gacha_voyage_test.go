@@ -173,3 +173,25 @@ func TestGachaVoyageNormalizesOrphanStarsWithoutFabricatingClears(t *testing.T) 
 	state.Cleared["s2"] = true
 	assert.NoError(t, checkGachaVoyagePoint(state, point))
 }
+
+func TestGachaVoyageEffortRewardsAndSweepSources(t *testing.T) {
+	for _, id := range []string{"v1s1", "v1h1", "v1n1", "res_ink"} {
+		point := gachaVoyage.Stages[id]
+		require.NotNil(t, point)
+		prizes := map[string]int{}
+		for _, prize := range point.Prize {
+			prizes[prize.Item] += prize.Amount
+		}
+		if point.Kind == "nightmare" {
+			assert.Equal(t, 1, prizes["effort_advanced"])
+		} else {
+			assert.Positive(t, prizes["effort_stone"])
+			assert.Equal(t, point.Prize, point.SweepPrize, "sweep grants the same configured materials")
+		}
+		if id == "res_ink" {
+			assert.Equal(t, 5, prizes["effort_stone"])
+			assert.Equal(t, 1, prizes["effort_advanced"])
+		}
+	}
+	assert.Contains(t, gachaVoyage.Stages["s1"].SweepPrize, GachaVoyagePrize{"effort_stone", 2})
+}

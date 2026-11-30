@@ -4,18 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>星霜少女</title>
-<link rel="stylesheet" href="style.css?v=20261127-consolidated">
-<link rel="stylesheet" href="mobile.css?v=20261117-mobile5" media="(max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)">
-<link rel="stylesheet" href="harbor.css?v=20261127-captain">
-<link rel="stylesheet" href="voyage.css?v=20261127-dungeons">
-<link rel="stylesheet" href="voyage-map.css?v=20261127-dungeons">
-<link rel="stylesheet" href="voyage-screen.css?v=20261127-dungeons">
-<link rel="stylesheet" href="fleet.css?v=20261127-guild-growth">
-<link rel="stylesheet" href="arena-ladder.css?v=20261127-rewards">
-<link rel="stylesheet" href="harbor-mail.css?v=20261127">
-<link rel="stylesheet" href="battle.css?v=20261127-squad-drag">
-<link rel="stylesheet" href="battle-motion.css?v=20261127-ground">
-<link rel="stylesheet" href="battle-menu.css?v=20261127-immersive">
+<link rel="stylesheet" href="style.css?v=20261129-pr10">
+<link rel="stylesheet" href="mobile.css?v=20261129-pr10" media="(max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)">
+<link rel="stylesheet" href="harbor.css?v=20261129-pr10">
+<link rel="stylesheet" href="voyage.css?v=20261129-pr10">
+<link rel="stylesheet" href="voyage-map.css?v=20261129-pr10">
+<link rel="stylesheet" href="voyage-screen.css?v=20261129-pr10">
+<link rel="stylesheet" href="fleet.css?v=20261129-pr10">
+<link rel="stylesheet" href="arena-ladder.css?v=20261129-pr10">
+<link rel="stylesheet" href="harbor-mail.css?v=20261129-pr10">
+<link rel="stylesheet" href="battle.css?v=20261129-pr10">
+<link rel="stylesheet" href="battle-motion.css?v=20261129-pr10">
+<link rel="stylesheet" href="battle-menu.css?v=20261129-pr10">
+<link rel="stylesheet" href="world.css?v=20261129-pr10">
+<link rel="stylesheet" href="codex.css?v=20261129-pr10">
+<link rel="stylesheet" href="reward-chests.css?v=20261129-pr10">
+<link rel="stylesheet" href="navigation.css?v=20261129-pr10">
 </head>
 <body>
 
@@ -56,8 +60,8 @@
       <span class="res-val" id="res-multi">x1</span>
     </div>
     <div class="res">
-      <span class="res-label">今日代币池</span>
-      <span class="res-val" id="res-budget">100</span>
+      <span class="res-label">今日战斗代币</span>
+      <span class="res-val" id="res-budget">—</span>
     </div>
     <div class="res res-site">
       <span class="res-label">站点余额</span>
@@ -94,7 +98,8 @@
           </section>
           <section><h2>伙伴驻地</h2>
             <button class="harbor-route" type="button" data-nav="page-growth"><b>成长工坊</b><small>升级 · 突破 · 装备</small></button>
-            <button class="harbor-route" type="button" data-nav="page-gacha"><b>召唤少女</b><small>招募券 · 宝石 · 芯片</small></button>
+            <button class="harbor-route primary" type="button" data-nav="page-gacha" data-home-pool="world"><b>强者世界</b><small>每周限定 SSR · 仅用限定券</small></button>
+            <button class="harbor-route" type="button" data-nav="page-gacha" data-home-pool="heroes"><b>召唤少女</b><small>常驻角色 · 宝石 · 芯片</small></button>
             <button class="harbor-route" type="button" data-nav="page-bag"><b>物资背包</b><small>工料库存 · 养成来源</small></button>
           </section>
           <section><h2>同伴广场</h2>
@@ -104,7 +109,7 @@
             <button class="harbor-route" type="button" data-nav="page-arena" data-arena-mode="queue"><b>匹配对战</b><small>双方自愿 · 每场 1～5 E</small></button>
           </section>
         </div>
-        <details class="harbor-ledger"><summary>港务账本 · 余额与今日产出</summary><div id="home-info"></div><div id="site-account"></div><button class="harbor-link" type="button" data-nav="page-shop">前往代币商店 ›</button></details>
+        <details class="harbor-ledger"><summary>港务账本 · 余额与今日产出</summary><div id="home-info"></div><div id="site-account"></div><button class="harbor-link" type="button" data-nav="page-shop">前往补给商店 ›</button></details>
         <div id="home-growth"></div>
       </div>
       <footer class="source-notice">
@@ -114,7 +119,7 @@
     </section>
 
     <section class="page social-page" id="page-shop">
-      <div class="social-heading"><div><p class="social-kicker">星霜补给站</p><h2>代币商店</h2><p>1 E 兑换 1 代币 · 补给每天共可兑换 20 次</p></div><button class="gbtn gbtn-sm" data-nav="page-bag"><span>查看背包</span></button></div>
+      <div class="social-heading"><div><p class="social-kicker">星霜补给站</p><h2>补给商店</h2><p>个人库存 · 每天北京时间 09:00、14:00、21:00 补货</p></div><button class="gbtn gbtn-sm" data-nav="page-bag"><span>查看背包</span></button></div>
       <div id="shop-body" aria-live="polite"></div>
     </section>
 
@@ -128,6 +133,7 @@
             <button type="button" onclick="pickArenaTab('ladder-board')" data-arena-tab="ladder-board">竞技排名</button>
             <button type="button" onclick="pickArenaTab('ladder-rewards')" data-arena-tab="ladder-rewards">排名奖励<small>历史最佳 · 每日 21:00</small></button>
             <button type="button" onclick="pickArenaTab('ladder-records')" data-arena-tab="ladder-records">攻防战报</button>
+            <button type="button" onclick="openGameMarket('arena')">竞技场商店</button>
             <button type="button" onclick="pickArenaTab('queue')" data-arena-tab="queue">余额匹配</button>
             <button type="button" onclick="pickArenaTab('rooms')" data-arena-tab="rooms">自定义大厅</button>
             <button type="button" onclick="pickArenaTab('power')" data-arena-tab="power">战力排行</button>
@@ -163,7 +169,7 @@
 
     <!-- 编队页 -->
     <section class="page" id="page-squad">
-      <h2>编队</h2>
+      <div class="squad-page-heading"><h2>编队</h2><button type="button" class="gbtn gbtn-sm" data-nav="page-codex"><span>人物图鉴 ›</span></button></div>
       <div class="team-panel">
         <div class="team-head">
           <span class="t">出战队伍 <b id="team-count">0/6</b></span>
@@ -171,11 +177,15 @@
         </div>
         <div class="team-slots" id="squad-slots"></div>
         <div class="team-stats" id="team-stats"></div>
-        <div class="team-tip">前排 1–3 · 后排 4–6。拖动或依次点击两张队员卡交换站位，拖到空位移至队尾；点 × 下阵，下方图鉴点 + 上阵。普攻优先同路前排，嘲讽可保护队友。</div>
+        <div class="team-tip">前排 1–3 · 后排 4–6。拖动或依次点击两张队员卡交换站位，拖到空位移至队尾；点 × 下阵，下方已拥有伙伴点 + 上阵。未获得的伙伴与碎片进度可在人物图鉴查看。</div>
         <div id="squad-selection" role="status" aria-live="polite"></div>
       </div>
       <div class="sub-title" id="owned-title">已拥有</div>
       <div id="owned-list"></div>
+    </section>
+
+    <section class="page" id="page-codex" aria-label="人物图鉴">
+      <div id="codex-root" class="cx-layout"></div>
     </section>
 
     <!-- 副本页：章节 -> 关卡节点 -> 关卡详情 -->
@@ -271,10 +281,17 @@
       <div id="battle-log" hidden aria-hidden="true" role="log" aria-label="战斗记录" aria-live="off"><span class="bl-tag">战报</span><div class="bl-lines" tabindex="0" aria-label="战报历史，可滚动查看"></div></div>
     </section>
 
+    <section id="page-cases" class="page"><div class="harbor-heading"><div><p>星霜港调查局</p><h2>异闻调查</h2></div><button type="button" class="harbor-link" data-nav="page-festival">返回活动</button></div><div id="cases-body"></div></section>
   </main>
 
+  <aside id="game-directory" class="game-directory" hidden aria-labelledby="directory-title"><header><h2 id="directory-title">港口导览</h2><button type="button" onclick="closeGameDirectory(true)" aria-label="关闭功能导航">关闭</button></header><nav aria-label="全部游戏功能" class="game-tree">
+    <details><summary>伙伴与培养</summary><details><summary>伙伴档案</summary><button type="button" data-nav="page-squad">编队与卡牌培养</button><button type="button" data-nav="page-codex">人物图鉴</button></details><details><summary>成长资源</summary><button type="button" data-nav="page-growth">经验训练与觉醒</button><button type="button" data-nav="page-bag">背包与材料</button><button type="button" data-nav="page-gacha">角色、宝石与芯片召唤</button></details></details>
+    <details><summary>冒险与玩法</summary><details><summary>出航挑战</summary><button type="button" data-nav="page-stage">主线、资源航线与裂隙</button><button type="button" data-nav="page-modes">远征与每周首领</button><button type="button" data-nav="page-arena">竞技场</button></details><details><summary>港口活动</summary><button type="button" data-nav="page-festival">活动日历与强者世界</button><button type="button" data-nav="page-cases">异闻调查</button><button type="button" onclick="openActivityWorkshop('dispatch')">密务厅</button></details></details>
+    <details><summary>公会与补给</summary><details><summary>协作母港</summary><button type="button" data-nav="page-fleet">公会、讨伐与排行榜</button></details><details><summary>日常补给</summary><button type="button" data-nav="page-captain">每日任务与体力</button><button type="button" data-nav="page-shop">兑换商店</button><button type="button" data-nav="page-mail">邮箱</button></details></details>
+  </nav></aside>
   <!-- 底部导航（游戏 HUD） -->
   <nav id="navbar">
+    <button id="directory-toggle" type="button" class="directory-toggle" aria-controls="game-directory" aria-expanded="false" onclick="toggleGameDirectory()"><span aria-hidden="true">☰</span><span>菜单</span></button>
     <button class="nav-btn active" data-nav="page-home">
       <img class="nav-ic" src="assets/ui/ic-home.webp" alt=""><span>主页</span>
     </button>
@@ -283,6 +300,9 @@
     </button>
     <button class="nav-btn" data-nav="page-squad">
       <img class="nav-ic" src="assets/ui/ic-clover.webp" alt=""><span>编队</span>
+    </button>
+    <button class="nav-btn" data-nav="page-codex">
+      <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v16M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1Z"/></svg><span>图鉴</span>
     </button>
     <button class="nav-btn" data-nav="page-stage">
       <img class="nav-ic" src="assets/ui/ic-flag.webp" alt=""><span>副本</span>
@@ -307,29 +327,35 @@
 
 </div>
 
-<script src="js/config.js?v=20261127-consolidated"></script>
-<script src="js/store.js?v=20261123-progression1"></script>
-<script src="js/data.js?v=20261127-six"></script>
-<script src="js/ui.js?v=20261127-squad-drag"></script>
-<script src="js/ladder.js?v=20261127-direct-claim"></script>
-<script src="js/progression.js?v=20261127-six"></script>
-<script src="js/atelier.js?v=20261127-harbor"></script>
-<script src="js/training.js?v=20261126-v8"></script>
-<script src="js/experience.js?v=20261127-harbor"></script>
-<script src="js/vigil.js?v=20261126-v8"></script>
-<script src="js/cases.js?v=20261126-v8"></script>
-<script src="js/cipher.js?v=20261126-v8"></script>
-<script src="js/dispatch.js?v=20261127-consolidated"></script>
-<script src="js/carry.js?v=20261127-progression"></script>
-<script src="js/workshop.js?v=20261127-progression"></script>
-<script src="js/battle-motion.js?v=20261127-immersive"></script>
-<script src="js/battle.js?v=20261127-progression"></script>
-<script src="js/festival.js?v=20261127"></script>
-<script src="js/captain.js?v=20261127-progression"></script>
-<script src="js/voyage-map.js?v=20261127-dungeons"></script>
-<script src="js/voyage.js?v=20261127-progression"></script>
-<script src="js/fleet.js?v=20261127-guild-growth"></script>
-<script src="js/mail.js?v=20261127-direct-claim"></script>
-<script src="js/main.js?v=20261127-consolidated"></script>
+<script src="js/config.js?v=20261129-pr10"></script>
+<script src="js/store.js?v=20261129-pr10"></script>
+<script src="js/data.js?v=20261129-pr10"></script>
+<script src="js/ui.js?v=20261129-pr10"></script>
+<script src="js/reward-chests.js?v=20261129-pr10"></script>
+<script src="js/codex-data.js?v=20261129-pr10"></script>
+<script src="js/codex-effects.js?v=20261129-pr10"></script>
+<script src="js/codex.js?v=20261129-pr10"></script>
+<script src="js/market.js?v=20261129-pr10"></script>
+<script src="js/ladder.js?v=20261129-pr10"></script>
+<script src="js/progression.js?v=20261129-pr10"></script>
+<script src="js/atelier.js?v=20261129-pr10"></script>
+<script src="js/training.js?v=20261129-pr10"></script>
+<script src="js/experience.js?v=20261129-pr10"></script>
+<script src="js/vigil.js?v=20261129-pr10"></script>
+<script src="js/cases.js?v=20261129-pr10"></script>
+<script src="js/cipher.js?v=20261129-pr10"></script>
+<script src="js/dispatch.js?v=20261129-pr10"></script>
+<script src="js/carry.js?v=20261129-pr10"></script>
+<script src="js/world.js?v=20261129-pr10"></script>
+<script src="js/workshop.js?v=20261129-pr10"></script>
+<script src="js/battle-motion.js?v=20261129-pr10"></script>
+<script src="js/battle.js?v=20261129-pr10"></script>
+<script src="js/festival.js?v=20261129-pr10"></script>
+<script src="js/captain.js?v=20261129-pr10"></script>
+<script src="js/voyage-map.js?v=20261129-pr10"></script>
+<script src="js/voyage.js?v=20261129-pr10"></script>
+<script src="js/fleet.js?v=20261129-pr10"></script>
+<script src="js/mail.js?v=20261129-pr10"></script>
+<script src="js/main.js?v=20261129-pr10"></script>
 </body>
 </html>
