@@ -58,11 +58,15 @@ func TestGuildMarketStockSurvivesMidnightAndRefreshesSeparately(t *testing.T) {
 	state, owner := guildTestState(sunday)
 	state.GuildProgress.Coins, state.Token = 1000, 100
 	require.NoError(t, syncGachaMarket(state, sunday))
-	state.Market.Bought["gold"] = 2
+	state.Daily.ShopBought = map[string]int{"gold": 2}
+	state.Market.Bought["dungeon_wash"] = 1
 	for range 3 {
 		require.NoError(t, applyGuildShop(state, owner, "tokens", &GachaActionResult{}, sunday))
 	}
 	require.NoError(t, syncGachaMarket(state, monday))
+	regenGachaState(state, monday)
+	assert.Nil(t, state.Daily.ShopBought, "only the token shop resets at midnight")
+	require.NoError(t, buyGachaShopItem(state, "gold", monday))
 	require.NoError(t, syncGachaGuildProgress(state, monday))
 	require.ErrorIs(t, applyGuildShop(state, owner, "tokens", &GachaActionResult{}, monday), ErrGachaGuildLimit)
 	shop, period := "guild", strconv.FormatInt(state.Market.Slot, 10)
@@ -72,12 +76,16 @@ func TestGuildMarketStockSurvivesMidnightAndRefreshesSeparately(t *testing.T) {
 	require.NoError(t, applyGachaMarketIntent(state, intent, &GachaActionResult{}, monday))
 	assert.Equal(t, before-gachaMarket.RefreshPrice, state.Token)
 	assert.Empty(t, state.GuildProgress.Bought)
-	assert.Equal(t, 2, state.Market.Bought["gold"])
+	assert.Equal(t, map[string]int{"gold": 1}, state.Daily.ShopBought)
+	assert.Equal(t, map[string]int{"dungeon_wash": 1}, state.Market.Bought)
 	require.ErrorIs(t, applyGachaMarketIntent(state, intent, &GachaActionResult{}, monday), ErrGachaShopLimit)
 	require.NoError(t, applyGuildShop(state, owner, "tokens", &GachaActionResult{}, monday))
 	opening := time.Date(2026, 11, 30, 9, 0, 0, 0, gameZone)
+	require.NoError(t, syncGachaMarket(state, opening))
 	require.NoError(t, syncGachaGuildProgress(state, opening))
 	assert.Empty(t, state.GuildProgress.Bought)
+	assert.Empty(t, state.Market.Bought)
+	assert.Equal(t, map[string]int{"gold": 1}, state.Daily.ShopBought)
 }
 
 func TestGuildRoleAuthorityAndPositionLimits(t *testing.T) {

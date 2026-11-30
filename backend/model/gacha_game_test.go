@@ -1265,8 +1265,8 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, 1, success)
 				after := gachaState(t, user.Id, now)
 				assert.Zero(t, after.Token)
-				assert.Equal(t, 1200, after.Gold)
-				assert.Equal(t, 1, after.Market.Bought[item])
+				assert.Equal(t, 750, after.Gold)
+				assert.Equal(t, 1, after.Daily.ShopBought[item])
 			})
 
 			t.Run("public_rooms_require_two_ready_players_and_isolate_random_queue", func(t *testing.T) {
