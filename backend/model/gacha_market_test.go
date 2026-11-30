@@ -18,18 +18,18 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 	intent := func(action, item string) model.GachaActionIntent {
 		return model.GachaActionIntent{RequestID: uuid.NewString(), Action: action, ItemID: &item}
 	}
-	t.Run("stock_changes_at_09_14_21_not_midnight", func(t *testing.T) {
+	t.Run("special_currency_stock_changes_at_09_14_21_not_midnight", func(t *testing.T) {
 		user := gachaUser(t)
 		start := day.Add(-2 * time.Hour)
 		state := gachaState(t, user.Id, start)
-		state.Token = 600
+		state.Token, state.Mats["arena_coin"] = 600, 1000
 		seedGachaState(t, user.Id, state)
 		for _, hour := range []int{9, 14, 21} {
 			boundary := day.Add(time.Duration(hour) * time.Hour)
-			bought, err := model.ApplyGachaAction(user.Id, intent("shop", "multi"), start)
+			bought, err := model.ApplyGachaAction(user.Id, intent("shop", "arena_lens"), start)
 			require.NoError(t, err)
 			assert.Equal(t, boundary.UnixMilli(), bought.Save.Market.Next)
-			_, err = model.ApplyGachaAction(user.Id, intent("shop", "multi"), boundary.Add(-time.Millisecond))
+			_, err = model.ApplyGachaAction(user.Id, intent("shop", "arena_lens"), boundary.Add(-time.Millisecond))
 			require.ErrorIs(t, err, model.ErrGachaShopLimit)
 			fresh := gachaState(t, user.Id, boundary)
 			assert.Empty(t, fresh.Market.Bought)
@@ -64,17 +64,17 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 			}
 		}
 	})
-	t.Run("purchase_quote_rejects_previous_stock_window_without_charging", func(t *testing.T) {
+	t.Run("token_purchase_quote_rejects_previous_day_without_charging", func(t *testing.T) {
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, local)
 		state.Token = 300
 		seedGachaState(t, user.Id, state)
-		period := strconv.FormatInt(state.Market.Slot, 10)
+		period := strconv.FormatInt(state.Market.TokenSlot, 10)
 		purchase := intent("shop", "gold")
 		purchase.Choice = &period
 		first, err := model.ApplyGachaAction(user.Id, purchase, local)
 		require.NoError(t, err)
-		next := time.UnixMilli(first.Save.Market.Next)
+		next := time.UnixMilli(first.Save.Market.TokenNext)
 		replay, err := model.ApplyGachaAction(user.Id, purchase, next)
 		require.NoError(t, err)
 		require.Equal(t, first, replay)
@@ -84,8 +84,8 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		after := gachaState(t, user.Id, next)
 		require.Equal(t, first.Save.Token, after.Token)
 		require.Equal(t, first.Save.Gold, after.Gold)
-		require.Empty(t, after.Market.Bought)
-		current := strconv.FormatInt(after.Market.Slot, 10)
+		require.Empty(t, after.Daily.ShopBought)
+		current := strconv.FormatInt(after.Market.TokenSlot, 10)
 		purchase.Choice = &current
 		accepted, err := model.ApplyGachaAction(user.Id, purchase, next)
 		require.NoError(t, err)

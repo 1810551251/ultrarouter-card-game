@@ -978,10 +978,10 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.EqualValues(t, 1, stored)
 			})
 
-			t.Run("shop_spending_is_atomic_idempotent_and_individually_stocked", func(t *testing.T) {
+			t.Run("shop_spending_is_atomic_idempotent_and_daily_shared", func(t *testing.T) {
 				user := gachaUser(t)
 				state := gachaState(t, user.Id, now)
-				state.Token, state.Stamina = 500, 60
+				state.Token, state.Stamina = 1000, 60
 				state.Market = model.GachaMarketStock{}
 				state.Daily.ShopBought = map[string]int{"mat_r": 3}
 				seedGachaState(t, user.Id, state)
@@ -998,20 +998,20 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 					require.NoError(t, err)
 				}
 				assert.Equal(t, results[0], results[1])
-				assert.Equal(t, 470, results[0].Save.Token)
-				assert.Equal(t, 1200, results[0].Save.Gold)
-				assert.Equal(t, 2, results[0].Save.Market.Bought["mat_r"], "old purchases saturate only their own item")
-				assert.Empty(t, results[0].Save.Daily.ShopBought)
+				assert.Equal(t, 970, results[0].Save.Token)
+				assert.Equal(t, 750, results[0].Save.Gold)
+				assert.Equal(t, map[string]int{"mat_r": 3, "gold": 1}, results[0].Save.Daily.ShopBought, "old purchases remain in the shared daily budget")
+				assert.Empty(t, results[0].Save.Market.Bought)
 				intent.RequestID = uuid.NewString()
 				_, err := model.ApplyGachaAction(user.Id, intent, now)
 				require.NoError(t, err)
 				intent.RequestID = uuid.NewString()
 				_, err = model.ApplyGachaAction(user.Id, intent, now)
-				require.ErrorIs(t, err, model.ErrGachaShopLimit)
+				require.NoError(t, err, "there is no per-item stock cap")
 				for _, tc := range []struct {
 					id           string
 					cost, amount int
-				}{{"stamina_supply", 60, 30}, {"mat_sr", 25, 10}, {"mat_ssr", 40, 5}, {"multi", 80, 1}} {
+				}{{"stamina_supply", 20, 30}, {"mat_sr", 25, 10}, {"mat_ssr", 40, 5}, {"multi", 80, 1}} {
 					before := gachaState(t, user.Id, now)
 					out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "shop", ItemID: &tc.id}, now)
 					require.NoError(t, err, tc.id)
@@ -1026,11 +1026,19 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 					}
 					assert.Equal(t, before.Daily.TokenGained, out.Save.Daily.TokenGained)
 				}
+				for range 10 {
+					material := "mat_r"
+					_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "shop", ItemID: &material}, now)
+					require.NoError(t, err)
+				}
+				intent.RequestID = uuid.NewString()
+				_, err = model.ApplyGachaAction(user.Id, intent, now)
+				require.ErrorIs(t, err, model.ErrGachaShopLimit, "the twenty-first shared purchase is rejected")
 				intent.RequestID = uuid.NewString()
 				next, err := model.ApplyGachaAction(user.Id, intent, now.Add(24*time.Hour))
 				require.NoError(t, err)
-				assert.Equal(t, 1, next.Save.Market.Bought["gold"])
-				assert.Zero(t, next.Save.Market.Bought["mat_r"])
+				assert.Equal(t, map[string]int{"gold": 1}, next.Save.Daily.ShopBought)
+				assert.Empty(t, next.Save.Market.Bought)
 				item = "stamina_supply"
 				before := gachaState(t, user.Id, now.Add(24*time.Hour))
 				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "shop", ItemID: &item}, now.Add(24*time.Hour))
@@ -1054,11 +1062,11 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				}
 			})
 
-			t.Run("two_requests_for_one_remaining_item_grant_only_once", func(t *testing.T) {
+			t.Run("two_requests_for_last_shared_daily_purchase_grant_only_once", func(t *testing.T) {
 				user := gachaUser(t)
 				state := gachaState(t, user.Id, now)
 				state.Token = 1000
-				state.Market.Bought = map[string]int{"gold": 1}
+				state.Daily.ShopBought = map[string]int{"gold": 18, "mat_r": 1}
 				seedGachaState(t, user.Id, state)
 				items := []string{"gold", "gold"}
 				errs := make([]error, len(items))
@@ -1079,7 +1087,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				}
 				assert.Equal(t, 1, success)
 				after := gachaState(t, user.Id, now)
-				assert.Equal(t, 2, after.Market.Bought["gold"])
+				assert.Equal(t, map[string]int{"gold": 19, "mat_r": 1}, after.Daily.ShopBought)
 				assert.Equal(t, 970, after.Token)
 			})
 
@@ -1102,9 +1110,9 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 					require.NoError(t, err)
 				}
 				assert.Equal(t, results[0], results[1])
-				assert.Equal(t, &model.GachaTokenExchangeReceipt{Count: 3, CostQuota: 1500000, WalletQuota: 123, DailyUsed: 3, DailyRemaining: 97, Day: state.Daily.Date}, results[0].Exchange)
+				assert.Equal(t, &model.GachaTokenExchangeReceipt{Count: 3, CostQuota: 1500000, WalletQuota: 123}, results[0].Exchange)
 				assert.Equal(t, 3, results[0].Save.Token)
-				assert.Equal(t, 3, results[0].Save.Daily.TokenExchanged)
+				assert.Equal(t, state.Daily.ShopBought, results[0].Save.Daily.ShopBought, "exchange does not consume shop purchases")
 				assert.Equal(t, state.Daily.TokenGained, results[0].Save.Daily.TokenGained, "exchange does not consume dungeon earnings")
 				var wallet model.User
 				require.NoError(t, model.DB.First(&wallet, user.Id).Error)
@@ -1138,7 +1146,6 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				require.NoError(t, model.DB.First(&wallet, user.Id).Error)
 				assert.Equal(t, 500000, wallet.Quota)
 				assert.Zero(t, gachaState(t, user.Id, now).Token)
-				assert.Zero(t, gachaState(t, user.Id, now).Daily.TokenExchanged)
 				out, err := model.ApplyGachaAction(user.Id, intent, now)
 				require.NoError(t, err)
 				assert.Equal(t, 1, out.Save.Token)
@@ -1147,7 +1154,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 
 			t.Run("token_exchange_validates_amount_and_capacity_before_debit", func(t *testing.T) {
 				user := gachaUser(t)
-				for _, count := range []any{nil, 0, -1, 1.5, 101, 1_000_000_001, 1e30, "1"} {
+				for _, count := range []any{nil, 0, -1, 1.5, 1_000_000_001, 1e30, "1"} {
 					body := map[string]any{"request_id": uuid.NewString(), "action": "token_exchange", "count": count}
 					assert.Equal(t, http.StatusBadRequest, gachaRequest(t, user.Id, true, controller.ApplyGachaAction, body).Code)
 				}
@@ -2546,6 +2553,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 			})
 			runGachaCultivationMatrix(t, now)
 			runGachaMarketMatrix(t, now)
+			runGachaTokenShopDailyMatrix(t, now)
 
 			t.Run("disabled_or_missing_users_cannot_act", func(t *testing.T) {
 				user := gachaUser(t)

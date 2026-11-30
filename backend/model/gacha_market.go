@@ -3,6 +3,7 @@ package model
 import (
 	_ "embed"
 	"fmt"
+	"slices"
 	"strconv"
 	"time"
 
@@ -19,6 +20,8 @@ type GachaShopItem struct {
 }
 
 type GachaMarketRules struct {
+	TokenDailyLimit    int                     `json:"token_daily_limit"`
+	RestockShops       []string                `json:"restock_shops"`
 	RefreshPrice       int                     `json:"refresh_price"`
 	DungeonCoins       []int                   `json:"dungeon_coins"`
 	DungeonStamina     []int                   `json:"dungeon_stamina"`
@@ -48,10 +51,14 @@ type GachaMarketGuildRules struct {
 }
 
 type GachaMarketStock struct {
-	Slot   int64          `json:"slot"`
-	Next   int64          `json:"next"`
-	Bought map[string]int `json:"bought"`
+	TokenSlot int64          `json:"token_slot"`
+	TokenNext int64          `json:"token_next"`
+	Slot      int64          `json:"slot"`
+	Next      int64          `json:"next"`
+	Bought    map[string]int `json:"bought"`
 }
+
+const GachaShopDailyLimit = 20
 
 //go:embed gacha_market.json
 var gachaMarketJSON []byte
@@ -60,6 +67,9 @@ var gachaMarket = func() GachaMarketRules {
 	var rules GachaMarketRules
 	if err := common.Unmarshal(gachaMarketJSON, &rules); err != nil {
 		panic(err)
+	}
+	if rules.TokenDailyLimit != GachaShopDailyLimit || !slices.Equal(rules.RestockShops, []string{"arena", "dungeon", "expedition", "guild"}) {
+		panic("invalid token shop daily rules")
 	}
 	if rules.RefreshPrice < 1 || rules.ChallengeLoss < 1 || rules.ChallengeWin < rules.ChallengeLoss || len(rules.DungeonCoins) != 6 || len(rules.DungeonStamina) != len(rules.DungeonCoins) {
 		panic("invalid market currency rules")
@@ -84,6 +94,9 @@ var gachaMarket = func() GachaMarketRules {
 		if offer.ID == "" || seen[offer.ID] || currency == "" || offer.Resource == "" || offer.Resource == currency || offer.Amount < 1 || offer.Amount > gachaMaxResource || offer.Price < 1 || offer.Price > gachaMaxResource || offer.Limit < 1 {
 			panic("invalid market offer")
 		}
+		if offer.Shop == "token" && offer.Limit != GachaShopDailyLimit {
+			panic("token offers must share the daily purchase limit")
+		}
 		seen[offer.ID] = true
 	}
 	return rules
@@ -102,6 +115,10 @@ func gachaMarketWindow(now time.Time) (int64, int64) {
 }
 
 func gachaShopItem(id string) *GachaShopItem {
+	// Keep main's original stamina intent valid without changing its replay hash.
+	if id == "stamina" {
+		id = "stamina_supply"
+	}
 	for index := range gachaMarket.Offers {
 		if gachaMarket.Offers[index].ID == id {
 			return &gachaMarket.Offers[index]
@@ -125,33 +142,59 @@ func syncGachaMarket(state *GachaGameState, now time.Time) error {
 	if state.Market.Slot > slot || state.Market.Slot < 0 {
 		return ErrGachaRunState
 	}
-	if state.Market.Slot != 0 {
-		for id, used := range state.Market.Bought {
+	local := now.In(gameZone)
+	day := time.Date(local.Year(), local.Month(), local.Day(), 0, 0, 0, 0, gameZone)
+	if state.Market.TokenSlot > day.UnixMilli() || state.Market.TokenSlot < 0 {
+		return ErrGachaRunState
+	}
+	// loadGachaPlayer calls this before regenGachaState: use the saved date,
+	// never the new date that daily regeneration will install across midnight.
+	if state.Daily.Date == gachaDay(now) {
+		// Retain main's counters, including both legacy/current stamina keys.
+		purchases := make(map[string]int, len(state.Daily.ShopBought))
+		for id, used := range state.Daily.ShopBought {
 			item := gachaShopItem(id)
-			if item == nil || used < 0 || used > item.Limit {
+			if item == nil || item.Shop != "token" || used < 0 || used > gachaMaxResource-purchases[item.ID] {
 				return ErrGachaRunState
 			}
+			purchases[item.ID] += used
+		}
+		state.Daily.ShopBought = purchases
+	}
+	for id, used := range state.Market.Bought {
+		item := gachaShopItem(id)
+		if item == nil || used < 0 || used > item.Limit {
+			return ErrGachaRunState
+		}
+		if item.Shop == "token" {
+			// The unmerged stock-based draft could retain a partial daily count.
+			// Preserve that known usage on upgrade, without counting the same
+			// legacy purchase twice or allowing later restocks to erase it. An
+			// overnight window with today's saved date has no per-purchase date;
+			// conservatively retain its visible count rather than mint allowance.
+			if state.Market.TokenSlot == 0 && state.Daily.Date == gachaDay(now) {
+				state.Daily.ShopBought[item.ID] = max(state.Daily.ShopBought[item.ID], used)
+			}
+			delete(state.Market.Bought, id)
 		}
 	}
 	if state.Market.Slot != slot || state.Market.Bought == nil {
-		stock := map[string]int{}
-		if state.Market.Slot == 0 && state.Daily.Date == gachaDay(now) {
-			for id, used := range state.Daily.ShopBought {
-				if id == "stamina" {
-					id = "stamina_supply"
-				}
-				item := gachaShopItem(id)
-				if item == nil || item.Shop != "token" || used < 0 || used > 20 {
-					return ErrGachaRunState
-				}
-				stock[id] = min(item.Limit, used)
-			}
-		}
-		state.Market.Bought = stock
+		state.Market.Bought = map[string]int{}
 	}
-	state.Daily.ShopBought = nil
+	state.Market.TokenSlot, state.Market.TokenNext = day.UnixMilli(), day.AddDate(0, 0, 1).UnixMilli()
 	state.Market.Slot, state.Market.Next = slot, next
 	return nil
+}
+
+func gachaTokenShopRemaining(state *GachaGameState) (int, error) {
+	remaining := GachaShopDailyLimit
+	for _, used := range state.Daily.ShopBought {
+		if used < 0 {
+			return 0, ErrGachaRunState
+		}
+		remaining = max(0, remaining-used)
+	}
+	return remaining, nil
 }
 
 func restoreMarketStamina(state *GachaGameState, amount, capacity int, now time.Time) error {
@@ -170,7 +213,15 @@ func buyGachaShopItem(state *GachaGameState, id string, now time.Time) error {
 	if item == nil {
 		return ErrGachaIntent
 	}
-	if state.Market.Bought[id] >= item.Limit {
+	if item.Shop == "token" {
+		remaining, err := gachaTokenShopRemaining(state)
+		if err != nil {
+			return err
+		}
+		if remaining == 0 {
+			return ErrGachaShopLimit
+		}
+	} else if state.Market.Bought[item.ID] >= item.Limit {
 		return ErrGachaShopLimit
 	}
 	currency := gachaShopCurrency(item.Shop)
@@ -194,10 +245,17 @@ func buyGachaShopItem(state *GachaGameState, id string, now time.Time) error {
 		setGachaMailResource(state, item.Resource, value+item.Amount)
 	}
 	setGachaMailResource(state, currency, balance-item.Price)
-	if state.Market.Bought == nil {
-		state.Market.Bought = map[string]int{}
+	if item.Shop == "token" {
+		if state.Daily.ShopBought == nil {
+			state.Daily.ShopBought = map[string]int{}
+		}
+		state.Daily.ShopBought[item.ID]++
+	} else {
+		if state.Market.Bought == nil {
+			state.Market.Bought = map[string]int{}
+		}
+		state.Market.Bought[item.ID]++
 	}
-	state.Market.Bought[id]++
 	return nil
 }
 
@@ -215,7 +273,7 @@ func validateGachaMarketIntent(intent GachaActionIntent) error {
 	if intent.Action == "shop" && intent.Choice == nil {
 		return nil
 	}
-	if (intent.Action == "shop" || intent.Action == "shop_refresh" && (gachaShopCurrency(*intent.ItemID) != "" || *intent.ItemID == "guild")) && intent.Choice != nil {
+	if (intent.Action == "shop" || intent.Action == "shop_refresh" && slices.Contains(gachaMarket.RestockShops, *intent.ItemID)) && intent.Choice != nil {
 		slot, err := strconv.ParseInt(*intent.Choice, 10, 64)
 		if err == nil && slot > 0 && strconv.FormatInt(slot, 10) == *intent.Choice {
 			return nil
@@ -226,7 +284,11 @@ func validateGachaMarketIntent(intent GachaActionIntent) error {
 
 func applyGachaMarketIntent(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult, now time.Time) error {
 	id := *intent.ItemID
-	if intent.Choice != nil && *intent.Choice != strconv.FormatInt(state.Market.Slot, 10) {
+	quote := state.Market.Slot
+	if item := gachaShopItem(id); intent.Action == "shop" && item != nil && item.Shop == "token" {
+		quote = state.Market.TokenSlot
+	}
+	if intent.Choice != nil && *intent.Choice != strconv.FormatInt(quote, 10) {
 		return ErrGachaShopLimit
 	}
 	if intent.Action == "shop" {
@@ -243,6 +305,9 @@ func applyGachaMarketIntent(state *GachaGameState, intent GachaActionIntent, res
 		state.Mats[id]--
 		result.Drops = append(result.Drops, fmt.Sprintf("体力 +%d", amount))
 		return nil
+	}
+	if !slices.Contains(gachaMarket.RestockShops, id) {
+		return ErrGachaIntent
 	}
 	if *intent.Choice != strconv.FormatInt(state.Market.Slot, 10) {
 		return ErrGachaShopLimit

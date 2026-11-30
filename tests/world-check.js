@@ -209,38 +209,48 @@ function setupExchange(context) {
   const dom = new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal-box"></div></body>', {runScripts:"dangerously"});
   context.after(() => dom.window.close());
   const w = dom.window, now = Date.parse("2026-11-30T23:59:59+08:00");
-  const save = {token:5,daily:{token_exchanged:98},mats:{},market:{next:now+500,slot:now-1000,bought:{}}};
+  const save = {token:5,daily:{token_exchanged:10000,shopBought:{gold:20}},mats:{},market:{next:now+500,slot:now-1000,token_slot:now-86399000,token_next:now+1000,bought:{}}};
   const calls = [], pending = [];
-  const store = {sessionEpoch:3,ready:()=>true,serverNow:()=>now,profile:{market:{offers:[],packs:{},refresh_price:45},token_exchange:{enabled:true,quota_per_token:500000,max_count:1000000000,daily_limit:100,used:98,remaining:2,resets_at:now+1000}},
+  const store = {sessionEpoch:3,ready:()=>true,serverNow:()=>now,profile:{market:{offers:[],packs:{},refresh_price:45,token_daily_limit:20,restock_shops:['arena','dungeon','expedition','guild']},token_exchange:{enabled:true,quota_per_token:500000,max_count:1000000000}},
     mutate:async(action,fields)=>{calls.push([action,structuredClone(fields)]);return new Promise(resolve=>pending.push(resolve));}};
-  Object.assign(w,{SAVE:save,Store:store,SITE_ACCOUNT:{quota:50000000},esc:value=>String(value),quotaToE:value=>String(value/500000),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},closeModal:()=>{w.document.querySelector('#modal-box').innerHTML="";},showModal:html=>{w.document.querySelector('#modal-box').innerHTML=html;}});
+  Object.assign(w,{SAVE:save,Store:store,SITE_ACCOUNT:{quota:250000000},esc:value=>String(value),quotaToE:value=>String(value/500000),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},closeModal:()=>{w.document.querySelector('#modal-box').innerHTML="";},showModal:html=>{w.document.querySelector('#modal-box').innerHTML=html;}});
   w.eval(read("js/market.js")+";window.exchangeTest={paintShop,tokenExchangeMax,exchangeTokens,confirmTokenExchange,updateTokenExchange};");
   w.exchangeTest.paintShop();
   return {w,save,store,calls,pending,now,api:w.exchangeTest,document:w.document};
 }
 
-test("balance exchange exposes the daily remaining amount, confirms cost, and waits for one server receipt",async context=>{
- const {api,document,save,calls,pending} = setupExchange(context);
- assert.equal(api.tokenExchangeMax(),2);assert.match(document.body.textContent,/今日已兑 98 \/ 100/);
+test("balance exchange allows more than 100 tokens and ignores legacy daily counters while awaiting one receipt",async context=>{
+ const {w,api,document,save,calls,pending} = setupExchange(context);
+ assert.equal(api.tokenExchangeMax(),500);assert.match(document.body.textContent,/按当前余额与代币容量可兑换 500 代币/);
+ assert.doesNotMatch(document.body.textContent,/今日已兑|100代币兑换额度/);
  const input=document.getElementById('token-exchange-count'),button=document.getElementById('token-exchange-submit');
- for(const invalid of ['0','3','1.5']) {input.value=invalid;assert.equal(api.updateTokenExchange(),false);assert.equal(button.disabled,true)}
- input.value='2';api.updateTokenExchange();button.click();
- assert.match(document.querySelector('#modal-box').textContent,/扣除 2 E/);
+ for(const invalid of ['0','501','1.5']) {input.value=invalid;assert.equal(api.updateTokenExchange(),false);assert.equal(button.disabled,true)}
+ input.value='125';api.updateTokenExchange();button.click();
+ assert.match(document.querySelector('#modal-box').textContent,/扣除 125 E/);
  const confirm=document.querySelector('[data-exchange-confirm]');confirm.click();confirm.click();
- assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['token_exchange',{count:2}]]);
- assert.equal(save.token,5);assert.equal(save.daily.token_exchanged,98);assert.equal(confirm.disabled,true);
- save.token=7;save.daily.token_exchanged=100;pending.shift()({exchange:{count:2,daily_used:100}});await tick();
- assert.equal(document.getElementById('token-exchange-submit').disabled,true);
- assert.equal(document.querySelector('[data-exchange-remaining]').textContent,'0');
- assert.match(document.body.textContent,/今日100代币兑换额度已用完/);
+ assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['token_exchange',{count:125}]]);
+ assert.equal(save.token,5);assert.equal(save.daily.shopBought.gold,20);assert.equal(w.SITE_ACCOUNT.quota,250000000);assert.equal(confirm.disabled,true);
+ save.token=130;w.SITE_ACCOUNT.quota=187500000;pending.shift()({exchange:{count:125,cost_quota:62500000,wallet_quota:187500000}});await tick();
+ assert.equal(document.getElementById('token-exchange-submit').disabled,false);
+ assert.equal(document.querySelector('[data-exchange-remaining]').textContent,'375');
+ assert.equal(save.daily.shopBought.gold,20,'balance exchange never takes a shop purchase');
 });
 
-test("expired exchange quotes and late account replies cannot trigger or repaint another account",async context=>{
+test("midnight does not expire balance exchange but late replies cannot repaint another account",async context=>{
  const {api,document,store,calls,pending,now} = setupExchange(context);
- store.serverNow=()=>now+1000;assert.equal(api.updateTokenExchange(),false);await api.exchangeTokens(1);
- assert.equal(calls.length,0);assert.match(document.body.textContent,/已到次日/);
- store.serverNow=()=>now;const promise=api.exchangeTokens(1);assert.equal(calls.length,1);
+ store.serverNow=()=>now+1000;assert.equal(api.updateTokenExchange(),true);
+ const promise=api.exchangeTokens(101);assert.equal(calls.length,1);
  store.sessionEpoch++;document.querySelector('#shop-body').textContent='新的账号';
- pending.shift()({exchange:{count:1}});await promise;
+ pending.shift()({exchange:{count:101}});await promise;
  assert.equal(document.querySelector('#shop-body').textContent,'新的账号');
+});
+
+test("balance exchange still respects the wallet, integer input and token capacity",context=>{
+ const {w,api,document,store,save} = setupExchange(context);
+ store.profile.token_exchange.max_count=200;assert.equal(api.tokenExchangeMax(),195);
+ const input=document.getElementById('token-exchange-count');input.value='196';assert.equal(api.updateTokenExchange(),false);
+ w.SITE_ACCOUNT.quota=499999;assert.equal(api.tokenExchangeMax(),0);assert.equal(api.updateTokenExchange(),false);
+ w.SITE_ACCOUNT.quota=250000000;save.token=200;assert.equal(api.tokenExchangeMax(),0);
+ assert.equal(api.updateTokenExchange(),false);assert.match(document.body.textContent,/代币已达上限/);
+ store.profile.token_exchange.enabled=false;assert.equal(api.tokenExchangeMax(),0);
 });

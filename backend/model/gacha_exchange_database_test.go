@@ -1,6 +1,7 @@
 package model_test
 
 import (
+	"encoding/json"
 	"sync"
 	"testing"
 	"time"
@@ -12,29 +13,45 @@ import (
 
 // Called from the existing real SQLite/MySQL/PostgreSQL matrix.
 func runGachaExchangeDailyMatrix(t *testing.T) {
-	t.Run("exchange_daily100_concurrent_boundary_and_midnight_replay", func(t *testing.T) {
+	t.Run("exchange_over100_keeps_wallet_capacity_and_concurrent_replay_guards", func(t *testing.T) {
 		now := time.Date(2026, 11, 30, 23, 59, 59, 0, time.FixedZone("Beijing", 8*3600))
 		user := gachaUser(t)
-		quota := 300*model.GachaArenaQuotaPerE + 123
+		quota := 350*model.GachaArenaQuotaPerE + 123
 		require.NoError(t, model.DB.Model(&user).Update("quota", quota).Error)
 		before := gachaState(t, user.Id, now)
-		require.Zero(t, before.Daily.TokenExchanged, "old saves without the new JSON field start at zero")
+		before.Daily.ShopBought = map[string]int{"gold": 20}
+		seedGachaState(t, user.Id, before)
 		profile, err := model.GetGachaProfile(user.Id, now)
 		require.NoError(t, err)
-		require.Equal(t, 100, profile.TokenExchange.DailyLimit)
-		require.Equal(t, 100, profile.TokenExchange.Remaining)
-		require.Equal(t, now.Add(time.Second).UnixMilli(), profile.TokenExchange.ResetsAt)
+		rules, err := json.Marshal(profile.TokenExchange)
+		require.NoError(t, err)
+		require.JSONEq(t, `{"enabled":true,"quota_per_token":500000,"max_count":1000000000}`, string(rules))
 		command := func(count int) model.GachaActionIntent {
 			return model.GachaActionIntent{Action: "token_exchange", Count: &count, RequestID: uuid.NewString()}
 		}
 		first, err := model.ApplyGachaAction(user.Id, command(99), now)
 		require.NoError(t, err)
-		require.Equal(t, 99, first.Save.Daily.TokenExchanged)
-		require.Equal(t, 1, first.Exchange.DailyRemaining)
-		intents := []model.GachaActionIntent{command(1), command(1)}
+		require.Equal(t, before.Token+99, first.Save.Token)
+		duplicate := command(151)
 		replies := make([]*model.GachaActionResult, 2)
 		errs := make([]error, 2)
 		var wg sync.WaitGroup
+		for i := range 2 {
+			wg.Go(func() { replies[i], errs[i] = model.ApplyGachaAction(user.Id, duplicate, now) })
+		}
+		wg.Wait()
+		for _, err := range errs {
+			require.NoError(t, err, "single and cumulative exchanges may both exceed 100")
+		}
+		require.Equal(t, replies[0], replies[1])
+		full := replies[0]
+		require.Equal(t, before.Token+250, full.Save.Token)
+		require.Equal(t, before.Daily.ShopBought, full.Save.Daily.ShopBought)
+		require.Equal(t, &model.GachaTokenExchangeReceipt{Count: 151, CostQuota: 151 * model.GachaArenaQuotaPerE, WalletQuota: quota - 250*model.GachaArenaQuotaPerE}, full.Exchange)
+		var receipts int64
+		require.NoError(t, model.DB.Model(&model.GachaAction{}).Where("user_id = ? AND request_id = ?", user.Id, duplicate.RequestID).Count(&receipts).Error)
+		require.EqualValues(t, 1, receipts)
+		intents := []model.GachaActionIntent{command(100), command(100)}
 		for i := range 2 {
 			wg.Go(func() { replies[i], errs[i] = model.ApplyGachaAction(user.Id, intents[i], now) })
 		}
@@ -44,45 +61,21 @@ func runGachaExchangeDailyMatrix(t *testing.T) {
 			winner = 1
 		}
 		require.NoError(t, errs[winner])
-		require.ErrorIs(t, errs[1-winner], model.ErrGachaExchangeLimit)
-		full := replies[winner]
-		require.Equal(t, 100, full.Save.Daily.TokenExchanged)
-		require.Zero(t, full.Exchange.DailyRemaining)
-		require.Equal(t, before.Token+100, full.Save.Token)
+		require.ErrorIs(t, errs[1-winner], model.ErrGachaWalletFunds, "wallet sufficiency still serializes competing debits")
+		require.Equal(t, before.Token+350, replies[winner].Save.Token)
 		var wallet model.User
 		require.NoError(t, model.DB.First(&wallet, user.Id).Error)
-		require.Equal(t, quota-100*model.GachaArenaQuotaPerE, wallet.Quota)
-		var receipts int64
-		require.NoError(t, model.DB.Model(&model.GachaAction{}).Where("user_id = ? AND request_id IN ?", user.Id, []string{intents[0].RequestID, intents[1].RequestID}).Count(&receipts).Error)
-		require.EqualValues(t, 1, receipts)
-		profile, err = model.GetGachaProfile(user.Id, now)
-		require.NoError(t, err)
-		require.Equal(t, 100, profile.TokenExchange.Used)
-		require.Zero(t, profile.TokenExchange.Remaining)
-		replay, err := model.ApplyGachaAction(user.Id, intents[winner], now)
-		require.NoError(t, err)
-		require.Equal(t, full, replay)
-		_, err = model.ApplyGachaAction(user.Id, command(1), now)
-		require.ErrorIs(t, err, model.ErrGachaExchangeLimit)
+		require.Equal(t, 123, wallet.Quota)
 		tomorrow := now.Add(time.Second)
-		replay, err = model.ApplyGachaAction(user.Id, intents[winner], tomorrow)
+		replay, err := model.ApplyGachaAction(user.Id, duplicate, tomorrow)
 		require.NoError(t, err)
-		require.Equal(t, full, replay, "an old receipt cannot consume the new day's budget")
+		require.Equal(t, full, replay, "a replay remains the original receipt across midnight")
 		profile, err = model.GetGachaProfile(user.Id, tomorrow)
 		require.NoError(t, err)
-		require.Zero(t, profile.TokenExchange.Used)
-		require.Equal(t, 100, profile.TokenExchange.Remaining)
-		require.Equal(t, quota-100*model.GachaArenaQuotaPerE, profile.Quota)
-		renewed, err := model.ApplyGachaAction(user.Id, command(100), tomorrow)
-		require.NoError(t, err)
-		require.Equal(t, 100, renewed.Save.Daily.TokenExchanged)
-		require.Equal(t, before.Token+200, renewed.Save.Token)
-		require.Equal(t, "2026-12-01", renewed.Exchange.Day)
-		require.Equal(t, quota-200*model.GachaArenaQuotaPerE, renewed.Exchange.WalletQuota)
-		other := gachaUser(t)
-		require.NoError(t, model.DB.Model(&other).Update("quota", model.GachaArenaQuotaPerE).Error)
-		independent, err := model.ApplyGachaAction(other.Id, command(1), tomorrow)
-		require.NoError(t, err)
-		require.Equal(t, 99, independent.Exchange.DailyRemaining)
+		require.Equal(t, before.Token+350, profile.Save.Token)
+		require.Empty(t, profile.Save.Daily.ShopBought)
+		require.Equal(t, 123, profile.Quota)
+		_, err = model.ApplyGachaAction(user.Id, command(1), tomorrow)
+		require.ErrorIs(t, err, model.ErrGachaWalletFunds)
 	})
 }

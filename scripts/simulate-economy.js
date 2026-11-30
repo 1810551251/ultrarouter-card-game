@@ -38,7 +38,8 @@ function sampleWeek(seed, options = {}, prices = {}) {
   const dailyStamina = loginMinutes.reduce((sum, minutes) => sum + Math.min(staminaCap, Math.floor(minutes / game.STAMINA_REGEN_MIN)), 0)
     + captain.supplies.reduce((sum, meal) => sum + meal.stamina, 0) + chest('stamina_pack_30') * market.packs.stamina_pack_30;
   const output = { gold: 0, tokens: 0, goldPlan: 0, tokenPlan: 0, limitedTickets: 0, arenaCoins: 0, expeditionCoins: 0, dungeonCoins: 0,
-    stamps: 0, guildTokens: 0, packStamina: 0, oreTickets: 0, paidDraws: 0 };
+    stamps: 0, guildTokens: 0, packStamina: 0, oreTickets: 0, paidDraws: 0,
+    tokenShopPurchasesByDay: [], tokenShopStamina: 0, tokenShopSpent: 0 };
   const activeSkill = policy.skill + roll([-2, 2]);
   let nextFloor = 1, doubles = 1, ore = 0, guildCoins = 0, solvent = 0, boughtLens = false, boughtLog = false;
   const wallets = { arena: 0, dungeon: 0, expedition: 0 };
@@ -59,11 +60,17 @@ function sampleWeek(seed, options = {}, prices = {}) {
     output.arenaCoins += arenaToday;
     wallets.arena += arenaToday;
     let energy = dailyStamina;
+    let tokenPurchases = 0;
     if (policy.tokenStamina) {
-      const supply = offer('stamina_supply'), purchases = 3 * supply.limit;
-      energy += purchases * supply.amount;
-      output.tokenPlan += purchases * supply.price;
+      const supply = offer('stamina_supply');
+      tokenPurchases = Math.min(market.token_daily_limit, Math.max(0, Math.floor(policy.tokenStaminaPerDay ?? market.token_daily_limit)));
+      // Purchases are spread between runs so each immediate refill fits the stamina cap.
+      energy += tokenPurchases * supply.amount;
+      output.tokenPlan += tokenPurchases * supply.price;
+      output.tokenShopStamina += tokenPurchases * supply.amount;
+      output.tokenShopSpent += tokenPurchases * supply.price;
     }
+    output.tokenShopPurchasesByDay.push(tokenPurchases);
     if (policy.guild) {
       energy -= 20;
       const guild = market.guild;
@@ -186,6 +193,16 @@ function simulateWorld(tickets, rank, players = 8192) {
   return { tickets, rank, pulls, totalDraws: pulls * players, rankShards: prize, meanShards: +(total / players).toFixed(2), summonPct: +(100 * composed / players).toFixed(1) };
 }
 
+// This is an aggregate weekly budget, not proof that every purchase is affordable
+// at its proposed time. Remaining gold purchases share the daily token-store cap.
+function weeklyGoldBudget(week, goldSaved = 0, tokensSaved = 0) {
+  const goldBox = offer('gold');
+  const boxes = Math.max(0, Math.ceil((week.goldPlan - goldSaved - week.gold) / goldBox.amount));
+  const slots = week.tokenShopPurchasesByDay.reduce((total, used) => total + Math.max(0, market.token_daily_limit - used), 0);
+  const cost = boxes * goldBox.price;
+  return { boxes, slots, cost, feasible: boxes <= slots && week.tokens >= week.tokenPlan - tokensSaved + cost };
+}
+
 function simulate(players = 2048, prices = {}, scenarios = profiles) {
   const results = {};
   for (const [name, policy] of Object.entries(scenarios)) {
@@ -195,16 +212,14 @@ function simulate(players = 2048, prices = {}, scenarios = profiles) {
       const values = weeks.map(week => 100 * week[income] / week[demand]).sort((left, right) => left - right);
       return [0.1, 0.5, 0.9].map(quantile => Number(values[Math.floor((players-1) * quantile)].toFixed(1)));
     };
-    const goldBox = offer('gold');
-    const feasiblePct = (goldSaved, tokensSaved) => +(100 * weeks.filter(week => {
-      const boxes = Math.max(0, Math.ceil((week.goldPlan - goldSaved - week.gold) / goldBox.amount));
-      return boxes <= 21 * goldBox.limit && week.tokens >= week.tokenPlan - tokensSaved + boxes * goldBox.price;
-    }).length / players).toFixed(1);
+    const feasiblePct = (goldSaved, tokensSaved) => +(100 * weeks.filter(week => weeklyGoldBudget(week, goldSaved, tokensSaved).feasible).length / players).toFixed(1);
     results[name] = { goldPerDay: mean('gold'), goldPlan: mean('goldPlan'), goldCoverage: quantiles('gold', 'goldPlan'),
       tokensPerDay: mean('tokens'), tokenPlan: mean('tokenPlan'), tokenCoverage: quantiles('tokens', 'tokenPlan'),
       budgetFeasiblePct: feasiblePct(0, 0), onePolishDeferredPct: feasiblePct(cultivation.individual.gold, (prices.lockTokens || cultivation.individual.lock_tokens)[Math.max(...(policy.locks || [1, 2, 3, 3]))]), ticketsPerWeek: weeks[0].limitedTickets,
       arenaCoinsPerDay: mean('arenaCoins'), dungeonCoinsPerDay: mean('dungeonCoins'), expeditionCoinsPerDay: mean('expeditionCoins'),
-      guildTokensPerDay: mean('guildTokens'), packStaminaPerDay: mean('packStamina'), oreTicketsPerDay: mean('oreTickets'), paidItemDrawsPerDay: mean('paidDraws') };
+      guildTokensPerDay: mean('guildTokens'), packStaminaPerDay: mean('packStamina'), oreTicketsPerDay: mean('oreTickets'), paidItemDrawsPerDay: mean('paidDraws'),
+      tokenShopPurchasesPerDay: weeks[0].tokenShopPurchasesByDay.reduce((sum, used) => sum + used, 0) / 7,
+      tokenShopStaminaPerDay: mean('tokenShopStamina'), tokenShopSpentPerDay: mean('tokenShopSpent') };
   }
   return results;
 }
@@ -213,6 +228,8 @@ if (require.main === module) {
   const results = simulate();
   const worldResults = [[results.full.ticketsPerWeek, 21], [results.full.ticketsPerWeek, 20], [results.topThree.ticketsPerWeek, 2], [sampleWeek(0, { rank: 1 }).limitedTickets, 1]].map(([tickets, rank]) => simulateWorld(tickets, rank));
   const firstPass = process.argv.includes('--compare') ? simulate(2048, { skillStep: 22, effortGold: 85, breakGold: 360, lockTokens: [0, 12, 36, 84, 168, 300] }, { full: {} }).full : undefined;
-  console.log(JSON.stringify({ playersPerPolicy: 2048, days: 7, firstPass, results, worldResults }, null, 2));
+  console.log(JSON.stringify({ playersPerPolicy: 2048, days: 7,
+    budgetScope: 'Aggregate weekly resources; token stamina refills are spread between runs and share 20 daily purchases with gold. This does not verify purchase-time liquidity.',
+    firstPass, results, worldResults }, null, 2));
 }
-module.exports = { game, market, offer, sampleWeek, simulate, simulateWorld, stages };
+module.exports = { game, market, offer, sampleWeek, simulate, simulateWorld, weeklyGoldBudget, stages };

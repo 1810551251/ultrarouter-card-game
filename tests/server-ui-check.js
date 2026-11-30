@@ -11,8 +11,8 @@ const server = {
   revision: 2, active: null, rejectFinish: false, calls: [], quota: 2500000,
   save: {
     stamina: 120, staminaMax: 120, staminaTs: Date.now(), token: 0, gold: 600,
-    multi: 1, multiOn: false, daily: { date: "2026-11-17", tokenGained: 0 },
-    market: {slot:Date.now()-1000, next:Date.now()+3600000, bought:{}},
+    multi: 1, multiOn: false, daily: { date: "2026-11-17", tokenGained: 0, shopBought:{} },
+    market: {slot:Date.now()-1000, next:Date.now()+3600000, token_slot:Date.now()-3600000, token_next:Date.now()+86400000, bought:{}},
     pity: 0, totalPull: 0, squad: ["c08", "c06", "c01", "c12"],
     girls: Object.fromEntries(["c08", "c06", "c01", "c12"].map(id => [id, { star: 1, level: 1, exp: 0, shards: 0 }])),
     cleared: { s1: true }, stars: { s1: 3 }, history: [], mats: { mat_r: 0, mat_sr: 0, mat_ssr: 0 },
@@ -60,7 +60,8 @@ w.fetch = async (url, options) => {
       else server.save.mats[offer.shop+"_coin"] -= offer.price;
       if (offer.resource === "gold") server.save.gold += offer.amount;
       else server.save.mats[offer.resource] = (server.save.mats[offer.resource] || 0) + offer.amount;
-      server.save.market.bought[offer.id] = (server.save.market.bought[offer.id] || 0) + 1;
+      const purchases = offer.shop === 'token' ? server.save.daily.shopBought : server.save.market.bought;
+      purchases[offer.id] = (purchases[offer.id] || 0) + 1;
     }
     if (body.action === "shop_refresh") {
       server.save.token -= market.refresh_price;
@@ -238,15 +239,15 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   await w.buyShopItem("gold"); await tick();
   const purchase = server.calls.filter(c => c.body?.action === "shop").at(-1).body;
   check(Object.keys(purchase).sort().join() === "action,choice,item_id,request_id", "shop sends item intent without price, reward or save claims");
-  check(G.save.token === 70 && G.save.market.bought.gold === 1, "shop uses returned personal shelf stock");
-  server.save.market.bought = {};
+  check(G.save.token === 70 && G.save.daily.shopBought.gold === 1 && purchase.choice === String(G.save.market.token_slot), "token shop uses returned daily purchases and the displayed game day");
+  server.save.daily.shopBought = {gold:19};
   server.revision++;
   G.nav("page-shop"); await tick();
-  check(w.document.querySelector(".shop-gold .shop-stock").textContent.includes("2 / 2"), "reopening shop synchronizes replenished item stock");
+  check(w.document.querySelector(".shop-gold .shop-stock").textContent.includes("1 / 20"), "reopening shop preserves the server's shared daily purchases");
   check(!w.document.getElementById("token-exchange-submit") && typeof w.exchangeTokens === "function", "exchange controls require server-provided rules");
-  server.save.market.bought = {gold: 2}; server.save.mats.arena_coin = 64; server.revision++;
+  server.save.daily.shopBought = {gold:19,mat_r:1}; server.save.mats.arena_coin = 64; server.revision++;
   G.nav("page-shop"); await tick();
-  check(w.document.querySelector(".shop-gold button").disabled && !w.document.querySelector(".shop-mat_r button").disabled, "sold-out items do not block other personal stock");
+  check(w.document.querySelector(".shop-gold button").disabled && w.document.querySelector(".shop-mat_r button").disabled, "the twentieth purchase exhausts the whole token shop allowance");
   w.openGameMarket("arena"); await tick();
   w.confirmShopItem("arena_pack_30");
   check(w.document.getElementById("modal-box").textContent.includes("32 竞技场币"), "arena shop quotes its own currency");
@@ -257,7 +258,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   w.confirmMarketRefresh("arena");
   check(w.document.getElementById("modal-box").textContent.includes("45 代币"), "paid shelf refresh shows the cost first");
   await w.refreshMarketStock("arena", G.save.market.slot, G.Store.sessionEpoch);
-  check(G.save.token === 25 && !G.save.market.bought.arena_pack_30 && G.save.market.bought.gold === 2, "refresh consumes tokens only for the selected market");
+  check(G.save.token === 25 && !G.save.market.bought.arena_pack_30 && G.save.daily.shopBought.gold === 19 && G.save.daily.shopBought.mat_r === 1, "refresh consumes tokens only for the selected market and preserves token shop purchases");
   G.nav("page-arena"); await tick();
   check(w.document.querySelector('[data-arena-tab="ladder"]').getAttribute("aria-pressed") === "true", "arena navigation opens the ladder");
   check(w.document.querySelector('#page-home [data-arena-mode="queue"]').textContent.includes("匹配对战"), "home has an explicit matchmaking entrance");

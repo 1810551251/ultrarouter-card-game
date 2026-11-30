@@ -92,7 +92,6 @@ type GachaOwnedGirl struct {
 	Equipment   map[string]GachaEquipmentPiece `json:"equipment,omitempty"`
 }
 type GachaGameDaily struct {
-	TokenExchanged int               `json:"token_exchanged,omitempty"`
 	CaptainLog     *GachaCaptainDay  `json:"captain_log,omitempty"`
 	ArtifactFree   map[string]bool   `json:"artifact_free,omitempty"`
 	VoyageAttempts map[string]int    `json:"voyage_attempts,omitempty"`
@@ -764,7 +763,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 	}
 	switch intent.Action {
 	case "token_exchange":
-		if intent.Count == nil || *intent.Count < 1 || *intent.Count > GachaTokenExchangeDailyLimit || intent.GirlID != nil || intent.Squad != nil || intent.Enabled != nil {
+		if intent.Count == nil || *intent.Count < 1 || *intent.Count > gachaMaxResource || intent.GirlID != nil || intent.Squad != nil || intent.Enabled != nil {
 			return ErrGachaIntent
 		}
 	case "room_create", "room_join", "room_ready", "room_leave":
@@ -948,7 +947,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 		*result = GachaActionResult{}
 		switch intent.Action {
 		case "token_exchange":
-			result.Exchange, err = exchangeGachaTokens(tx, userID, state, *intent.Count, now)
+			result.Exchange, err = exchangeGachaTokens(tx, userID, state, *intent.Count)
 			if err != nil {
 				return err
 			}

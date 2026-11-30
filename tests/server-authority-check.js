@@ -866,7 +866,7 @@ test("retrying a game currency reward cannot change the separate site wallet", a
 });
 
 
-test("a confirmed token exchange updates wallet and daily counters only from the accepted receipt", async t => {
+test("a confirmed token exchange updates wallet and tokens only from the accepted receipt", async t => {
   const h = harness(t);
   await until(() => h.count(ep.profile) > 0 && !h.game.Store.connecting);
   const wait = deferred();
@@ -876,10 +876,10 @@ test("a confirmed token exchange updates wallet and daily counters only from the
   await until(() => h.count(ep.action) === 1);
   assert.equal(h.game.save.token,before);assert.equal(h.game.account.quota,wallet);
   assertIntentOnly(h.calls.find(call=>call.path===ep.action),["action","count","request_id"]);
-  const save=copy(h.game.save);save.token=before+1;save.daily.token_exchanged=1;
-  wait.resolve(ok({save,revision:h.database.revision+1,exchange:{count:1,cost_quota:500000,wallet_quota:wallet-500000,daily_used:1,daily_remaining:99}}));
+  const save=copy(h.game.save);save.token=before+1;
+  wait.resolve(ok({save,revision:h.database.revision+1,exchange:{count:1,cost_quota:500000,wallet_quota:wallet-500000}}));
   await pending;
-  assert.equal(h.game.save.token,before+1);assert.equal(h.game.save.daily.token_exchanged,1);
+  assert.equal(h.game.save.token,before+1);
   assert.equal(h.game.account.quota,wallet-500000);assert.equal(h.game.Store.profile.quota,wallet-500000);
   assertPrivateStorage(h);
 });

@@ -625,7 +625,7 @@ function materialSources(id) {
   if (profile.festival?.events?.some(event => event.reward?.[id] > 0) || Object.values(profile.festival?.album || {}).some(reward => reward[id] > 0)) add("festival","航务活动与集章册","参加对应日期活动或领取集章奖励","page","page-festival");
   if (profile.guild?.raid_stages?.some(stage => stage.resources?.[id] > 0)) add("guild:raid","公会讨伐","参与讨伐后领取阶段首通奖励","guild","raid");
   if (id === "contract_mark" && profile.progression) add("growth","成长委托","完成日常委托与周常委托后领取契约印","page","page-growth");
-  if (id === "token") { add("captain","每日任务与奖励","完成任务并领取积分宝箱","page","page-captain"); add("token","代币补给","站点余额兑换与每日额度见商店","shop","token"); }
+  if (id === "token") { add("captain","每日任务与奖励","完成任务并领取积分宝箱","page","page-captain"); add("token","代币补给","站点余额按 1 E 兑换 1 代币","shop","token"); }
   if (id === "stamina") { add("stamina:daily","每日体力补给","查看定时补给与任务体力礼包","page","page-captain"); add("stamina:bag","背包体力礼包","使用已持有的体力礼包","bag","materials"); }
   if (id === "sigil_dust") add("sigils","灵印回收","在背包分解未装备灵印取得粉尘","bag","sigils");
   if (id === "gem_ticket" || id === "chip_ticket") add("ticket:ore","星锻矿兑换召唤券","召唤页查看兑换所需星锻矿","draw",id === "gem_ticket" ? "gems" : "chips");
