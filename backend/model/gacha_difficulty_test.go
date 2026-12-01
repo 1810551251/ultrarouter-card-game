@@ -76,7 +76,7 @@ func difficultyScene(t *testing.T, key string, team []string, week time.Time) (*
 			mode = fmt.Sprintf("trial_%s_%d", team[0], number)
 		case "dual_trial":
 			state.Cleared["s6"] = true
-			state.Squad, state.Progression.ReserveSquad = attack, reserve
+			state.Progression.TrialSquad, state.Progression.ReserveSquad = attack, reserve
 			if number == 2 {
 				state.Progression.Dual.Phase = 1
 				state.Progression.Dual.Squads = [][]string{attack, reserve}

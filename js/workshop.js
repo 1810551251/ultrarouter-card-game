@@ -287,9 +287,9 @@ function workshopCardPanel(girl,own) {
 }
 
 function workshopSquadButton(id) {
-  const active = SAVE.squad.includes(id), full = !active && SAVE.squad.length >= 4;
+  const active = SAVE.squad.includes(id), full = !active && SAVE.squad.length >= SQUAD_LIMIT;
   const pending = workshopSquadPending?.epoch === Store.sessionEpoch;
-  const label = pending ? "正在确认编队…" : full ? "队伍已满（4/4）" : active ? "移出队伍" : "加入队伍";
+  const label = pending ? "正在确认编队…" : full ? `队伍已满（${SAVE.squad.length}/${SQUAD_LIMIT}）` : active ? "移出队伍" : "加入队伍";
   return `<button type="button" class="ws-command" data-workshop-action="squad" onclick="workshopSquadAction()" ${pending || full ? "disabled" : ""}>${label}</button>`;
 }
 
@@ -297,7 +297,7 @@ async function workshopSquadAction() {
   const view = currentWorkshop();
   if (!view || view.tab !== "overview" || workshopSquadPending?.epoch === Store.sessionEpoch) return;
   const active = SAVE.squad.includes(view.id);
-  if (!active && SAVE.squad.length >= 4) return;
+  if (!active && SAVE.squad.length >= SQUAD_LIMIT) return;
   const squad = active ? SAVE.squad.filter(id => id !== view.id) : [...SAVE.squad, view.id];
   const token = { epoch:Store.sessionEpoch };
   workshopSquadPending = token;

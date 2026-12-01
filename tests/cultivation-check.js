@@ -637,7 +637,7 @@ test("nine sockets, six protected chip slots and the six-node potential dial sub
 
 test("the workshop squad shortcut waits for its receipt without closing a different card", async context => {
   const { view, state, document } = workshop(context), calls = [];
-  state.squad = ["c08", "c06", "c12", "c11"];
+  state.squad = ["c08", "c06", "c12", "c11", "c13", "c14"];
   for (const id of state.squad) state.girls[id] = owned(1, 1);
   const button = () => document.querySelector('[data-workshop-action="squad"]');
   let complete;

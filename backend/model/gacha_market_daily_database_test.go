@@ -26,6 +26,33 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 		}
 		return intent
 	}
+	t.Run("legacy_zero_nineteen_twenty_upgrade_and_midnight", func(t *testing.T) {
+		for _, used := range []int{0, 19, 20} {
+			t.Run(strconv.Itoa(used), func(t *testing.T) {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				state.Market = model.GachaMarketStock{}
+				state.Daily.ShopBought = map[string]int{"gold": used}
+				state.Token = 1000
+				seedGachaState(t, user.Id, state)
+				profile, err := model.GetGachaProfile(user.Id, now)
+				require.NoError(t, err)
+				require.Equal(t, used, profile.Save.Daily.ShopBought["gold"])
+				purchase := command("shop", "gold", profile.Save.Market.TokenSlot)
+				result, err := model.ApplyGachaAction(user.Id, purchase, now)
+				if used == 20 {
+					require.ErrorIs(t, err, model.ErrGachaShopLimit)
+				} else {
+					require.NoError(t, err)
+					require.Equal(t, used+1, result.Save.Daily.ShopBought["gold"])
+				}
+				next, err := model.GetGachaProfile(user.Id, day.Add(24*time.Hour))
+				require.NoError(t, err)
+				require.Empty(t, next.Save.Daily.ShopBought)
+			})
+		}
+	})
+
 	t.Run("legacy_daily_counts_and_stamina_alias_survive_all_other_shop_restocks", func(t *testing.T) {
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
