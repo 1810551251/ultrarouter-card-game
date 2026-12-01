@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "snapshot_date": "2026-11-30",
+  "snapshot_date": "2026-12-01",
   "scope": "card-game-only",
   "upstream": "https://github.com/QuantumNous/new-api",
   "upstream_commit": "6370b29424168039e94d40d610191e7d2e65dbf4",
@@ -117,7 +117,7 @@
     "backend/model/gacha_progression.go": "d831c1ce6e67b665bfd2acd31249582e7fab61fbba445262d1c0b669976a1eb4",
     "backend/model/gacha_rooms.go": "094469f19fa03da471f84441a7d3df9cb9b0e167f688c20db93a89a215b16035",
     "backend/model/gacha_social.go": "feb065fa1ab4e2afe24ef712d71d3cfd4bc8c85f984d8084cab2785d05b0d181",
-    "index.html": "9db42aab283a4d7fed34ffe9b50ac437b9977d62b39a5a4bd3b9c7414863a910",
+    "index.html": "119d9a099c96af59d69484fa2ad3867cca70a0a918d47cdda00b35fd57bba24c",
     "js/battle.js": "74d28c9c15d4569d1419da3d74bc303985c9bffebf5d75607284cafe2deaf77c",
     "js/config.js": "0ccf9b86bfec96152637274411c2b5f15d636480c78892dcf1ae53a6d5f21eb3",
     "js/data.js": "6b0a9214297d703e99cbc5a3914c12e08c34b3451571af3b407bd59702f81a62",
@@ -136,7 +136,7 @@
     "style.css": "e2f1a8fda75a547754f1f505707094661acef962c456086e46180d83bff8d0f7",
     "tests/detail-contrast-check.js": "16e0fb2841336553b372e53be71e3963b247570d5475237e241ca5297fc20da4",
     "tests/server-authority-check.js": "80d1cc91d81ec7a7eb1cf8dd7cde420f8ff8b7f319491c088c403d8a895e3a39",
-    "tests/server-ui-check.js": "55764777dcbcdd537915914f616fda4e0fb89ba1d702ab452b505ba7138de1a0",
+    "tests/server-ui-check.js": "5bf61555c41df628d04ddbe43b475dfc53a85bd075d47ce3ec84295f4b0be650",
     "tests/test_release_privacy.py": "0188209062559d83767d1f1c84dbcf5145b6521a1385b2edc1bd777efad150c2",
     "THIRD-PARTY-LICENSES.md": "9fbf84bd75bdb45d8d430c32ddf02816bb8e6828b49c66d92f4b047b0f74361b",
     "js/workshop.js": "640da4211e35ca9c37e919dee47221d251f4d86c50f0d9adcf16560b2b6859c0",
@@ -153,7 +153,7 @@
     {
       "path": "index.html",
       "original_sha256": "6fd34b73744f77d0ba91403e4dad6a7a3612da90f00b711de5196fba7a184c5e",
-      "published_sha256": "9db42aab283a4d7fed34ffe9b50ac437b9977d62b39a5a4bd3b9c7414863a910"
+      "published_sha256": "119d9a099c96af59d69484fa2ad3867cca70a0a918d47cdda00b35fd57bba24c"
     },
     {
       "path": "package.json",

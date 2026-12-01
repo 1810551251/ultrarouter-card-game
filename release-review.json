@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "reviewed_on": "2026-11-30",
+  "reviewed_on": "2026-12-01",
   "credential_values_recorded": false,
   "files": {
     "backend/model/gacha_game_test.go": {
@@ -18,7 +18,7 @@
       "reason": "Reviewed synthetic test account, mock response or test URL; no production values or production connections."
     },
     "tests/server-ui-check.js": {
-      "sha256": "55764777dcbcdd537915914f616fda4e0fb89ba1d702ab452b505ba7138de1a0",
+      "sha256": "5bf61555c41df628d04ddbe43b475dfc53a85bd075d47ce3ec84295f4b0be650",
       "categories": [
         "quoted_secret"
       ],

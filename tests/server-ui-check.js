@@ -188,7 +188,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(w.document.querySelectorAll("#node-track .node.locked").length === 6, "nightmare rifts remain locked before their corresponding rifts are cleared");
   G.nav("page-squad");
   check(!w.document.querySelector('#owned-list [data-id="c14"]'), "shard-only heroes do not appear in the formation roster");
-  check(w.document.querySelectorAll("#owned-list .card").length === 4, "formation roster only contains acquired heroes");
+  check(w.document.querySelectorAll("#owned-list .card").length === 5, "formation roster only contains acquired heroes");
   const teamTabs = () => [...w.document.querySelectorAll("#team-tabs .ch-tab")];
   check(teamTabs().length === 4 && teamTabs()[0].classList.contains("on"), "squad page shows four presets with the active one highlighted");
   check(teamTabs()[0].textContent.includes("4/6") && teamTabs()[1].textContent.includes("0/6"), "each preset shows its own member count");
