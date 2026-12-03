@@ -31,7 +31,7 @@
       "name": "段乌青·普攻",
       "target": "enemy",
       "mult": 1,
-      "desc": "对单体造成100%攻击伤害。"
+      "desc": "对一名敌人造成100%攻击伤害。"
     },
     "skill": {
       "name": "冷壳开眼",
@@ -39,7 +39,7 @@
       "mult": 1.6,
       "defBreak": 20,
       "defBreakTurns": 2,
-      "desc": "攻击单体造成160%伤害，降低20%防御，持续2回合。"
+      "desc": "对一名敌人造成160%攻击伤害；防御降低20%。"
     }
   },
   "atlas": {
@@ -47,7 +47,12 @@
     "number": 30,
     "name": "段乌青",
     "title": "断纹师",
+    "rarity": "SR",
+    "role": "assault",
     "roleLabel": "突击",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
     "group": "旧火与潮路",
     "faction": "白旌诸堡",
     "origin": "手艺（裁石）＋器物（三柄刻刀）",
@@ -74,28 +79,544 @@
       }
     ],
     "related": "许单舟、蓝叩所在的两堡、守寡的女人",
-    "implementationNote": "本卡使用星霜港的普攻与怒气技规则。",
+    "skills": [
+      {
+        "id": "xs030-skill-1",
+        "name": "冷壳开眼",
+        "type": "小技能",
+        "target": "敌方一列",
+        "text": "160% 物攻；+1 层釉裂；对破甲或冰冻目标追 50%（仅一次）。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "第二刀侧过来，顺着既有裂缝或冻硬的壳轻叩，石粉落处透出壳背的光，最薄处只剩一层亮皮。这个\"眼\"不只给他看，同伴也能凭亮处下手。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "器物",
+          "意志",
+          "陶"
+        ],
+        "narrativeAbility": "冷壳开眼",
+        "quantities": [
+          {
+            "value": 160,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs030-skill-2",
+        "name": "九影拆面",
+        "type": "必杀",
+        "target": "当前生命最高敌人",
+        "text": "3 段各 115% 物攻；每段 +1 层流血（上限 3）；目标有釉裂时，第三段引爆，每层 +20%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "循纹末刃：第三段 115% → 125%。",
+        "visual": "末刀垂下，前两刀留下的白纹从壳底翻起；三道刃影各分三束，如九张贴合的亮纸逐层剥开，真正的撞击仍按三次落刀收束。",
+        "tags": [
+          "器物",
+          "意志",
+          "陶"
+        ],
+        "narrativeAbility": "九影拆面",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 115,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs030-skill-3",
+        "name": "三叩同纹",
+        "type": "被动",
+        "target": "自身",
+        "text": "连续普攻同一目标时，第二次 +50%、第三次 +90% 物攻。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "头一把刀落在纹头，第二把追着纹往前，第三把接在尾上，落点各异，后一刀却比前一刀吃得更深。中途停手，或换到另一块表面相仿的石头，深度都带不过去，须从头辨纹。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "器物",
+          "陶"
+        ],
+        "narrativeAbility": "三叩同纹",
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 90,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs030-skill-4",
+        "name": "逆纹撑刃",
+        "type": "被动",
+        "target": "自身",
+        "text": "首次生命 <30% 时获得破釜 2 回合：吸血 20%，受治疗 -30%。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "重伤时连刀尖都随手背发抖，他用牙抵紧刀柄，把最后一股反震从齿间带回肩臂，让手勉强稳住。别人此时给他疗伤，力量也难透过这阵震颤。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术",
+          "陶"
+        ],
+        "narrativeAbility": "逆纹撑刃",
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
     "basic": {
       "id": "xs030-basic",
       "name": "段乌青·普攻",
       "type": "普攻",
-      "target": "敌方单体",
-      "text": "对单体造成100%攻击伤害。"
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "起刀时他闭起迎灰的那只眼，一线白光已沿石纹走出去，到了分岔处才显出刀尖究竟向哪边偏。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "三叩同纹",
+      "rageGain": 35
     },
-    "skills": [
+    "stats": {
+      "hp": 1693,
+      "speed": 111,
+      "atk": 416,
+      "def": 122,
+      "spAtk": 257,
+      "spDef": 111
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与单体输出定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
       {
-        "id": "xs030-rage",
-        "name": "冷壳开眼",
-        "type": "怒气技",
-        "target": "敌方单体",
-        "text": "攻击单体造成160%伤害，降低20%防御，持续2回合。",
-        "rage": 100
+        "star": 6,
+        "name": "冷壳开眼 · 专精",
+        "text": "击破护盾后获得 20 怒气，每轮一次。"
       }
-    ]
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "段乌青 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +16%",
+        "percent": 16,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs045",
+        "targetIds": [
+          "xs045"
+        ],
+        "name": "段乌青 × 许单舟",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +13%",
+        "percent": 13,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs033",
+        "targetIds": [
+          "xs033"
+        ],
+        "name": "段乌青 × 邱旋踵",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +6%",
+        "percent": 6,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs094",
+        "targetIds": [
+          "xs094"
+        ],
+        "name": "段乌青 × 燕勒青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +9%",
+        "percent": 9,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs045",
+        "name": "许单舟",
+        "type": "生平原句",
+        "text": "白旌诸堡的裁石人段乌青一心要拜名匠许单舟，拿不出学费，竟把家里的祖像翻过身磨平，刻出三幅摹样。许单舟收了他，头一道功课却是凭记忆把祖父刻回来。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "zoro",
+      "originalName": "罗罗诺亚·索隆",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "030-段乌青断纹师",
+      "image": "assets/characters/zoro.jpg",
+      "face": "assets/characters/zoro-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c04+c27",
+      "originalSkillNames": [
+        "三刀流·破冰鬼斩",
+        "阿修罗·九刀流",
+        "三刀架势",
+        "剑士的约定"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "反击与冰冻限制普攻频率；追击不能触发追击。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "anchorNames": [
+          "龙音",
+          "雪翎"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1430,
+          "atk": 365,
+          "def": 102.5,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 1644.5,
+          "atk": 419.75,
+          "def": 112.75,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 532,
+            "speed": 57,
+            "atk": 76,
+            "def": 45,
+            "spAtk": 47,
+            "spDef": 41
+          },
+          "base": {
+            "hp": 532,
+            "atk": 76,
+            "def": 45,
+            "spd": 57
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 516.8,
+          "mainAttack": 76.6,
+          "defense": 41.6,
+          "speed": 60.8
+        },
+        "factors": {
+          "hp": 1.029411765,
+          "mainAttack": 0.992167102,
+          "defense": 1.033653846,
+          "speed": 0.9375
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.618421053,
+          "physicalDefense": 1.046511628,
+          "specialDefense": 0.953488372
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "中途停手，或换到另一块表面相仿的石头，深度都带不过去，须从头辨纹。完好又没冻结的厚壳，没有这条现成的路。",
+    "mechanic": {
+      "title": "断纹师",
+      "summary": "冷壳开眼：160% 物攻；+1 层釉裂；对破甲或冰冻目标追 50%（仅一次）。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 九影拆面：3 段各 115% 物攻；每段 +1 层流血（上限 3）；目标有釉裂时，第三段引爆，每层 +20%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "highlights": [
+        "冷壳开眼",
+        "九影拆面",
+        "三叩同纹",
+        "逆纹撑刃"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "三叩同纹",
+        "text": "中途停手，或换到另一块表面相仿的石头，深度都带不过去，须从头辨纹。"
+      },
+      {
+        "name": "冷壳开眼",
+        "text": "完好又没冻结的厚壳，没有这条现成的路。"
+      },
+      {
+        "name": "九影拆面",
+        "text": "三次叩击里只要有一把跨错石脉，九股白影照样闪出，却只够在表面刮出交叉的花纹。"
+      },
+      {
+        "name": "逆纹撑刃",
+        "text": "留下的是抓牢刀的一瞬，不是能再挡一次致命重击的护壳。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "青石灰与墨蓝为主，冷白刀锋和淡紫发梢点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": [
+        {
+          "id": "glaze",
+          "name": "釉裂",
+          "tag": "陶",
+          "maxStacks": 3,
+          "duration": 3,
+          "durationUnit": "回合",
+          "burstMultiplier": 0.8,
+          "armorBreakDuration": 2,
+          "text": "敌方层数，上限3层，持续3回合。满3层自动碎釉，追加80%攻击并破甲2回合，清空层数；技能可提前引爆，每层追加该技能指定倍率。"
+        }
+      ]
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs030-basic",
+          "name": "段乌青·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "起刀时他闭起迎灰的那只眼，一线白光已沿石纹走出去，到了分岔处才显出刀尖究竟向哪边偏。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "三叩同纹"
+        },
+        "skills": [
+          {
+            "id": "xs030-skill-1",
+            "name": "冷壳开眼",
+            "type": "小技能",
+            "target": "敌方一列",
+            "text": "160% 物攻；+1 层釉裂；对破甲或冰冻目标追 50%（仅一次）。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "第二刀侧过来，顺着既有裂缝或冻硬的壳轻叩，石粉落处透出壳背的光，最薄处只剩一层亮皮。这个\"眼\"不只给他看，同伴也能凭亮处下手。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "器物",
+              "意志",
+              "陶"
+            ],
+            "narrativeAbility": "冷壳开眼"
+          },
+          {
+            "id": "xs030-skill-2",
+            "name": "九影拆面",
+            "type": "必杀",
+            "target": "当前生命最高敌人",
+            "text": "3 段各 115% 物攻；每段 +1 层流血（上限 3）；目标有釉裂时，第三段引爆，每层 +20%。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "循纹末刃：第三段 115% → 125%。",
+            "visual": "末刀垂下，前两刀留下的白纹从壳底翻起；三道刃影各分三束，如九张贴合的亮纸逐层剥开，真正的撞击仍按三次落刀收束。",
+            "tags": [
+              "器物",
+              "意志",
+              "陶"
+            ],
+            "narrativeAbility": "九影拆面",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs030-skill-3",
+            "name": "三叩同纹",
+            "type": "被动",
+            "target": "自身",
+            "text": "连续普攻同一目标时，第二次 +50%、第三次 +90% 物攻。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "头一把刀落在纹头，第二把追着纹往前，第三把接在尾上，落点各异，后一刀却比前一刀吃得更深。中途停手，或换到另一块表面相仿的石头，深度都带不过去，须从头辨纹。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "器物",
+              "陶"
+            ],
+            "narrativeAbility": "三叩同纹"
+          },
+          {
+            "id": "xs030-skill-4",
+            "name": "逆纹撑刃",
+            "type": "被动",
+            "target": "自身",
+            "text": "首次生命 <30% 时获得破釜 2 回合：吸血 20%，受治疗 -30%。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "重伤时连刀尖都随手背发抖，他用牙抵紧刀柄，把最后一股反震从齿间带回肩臂，让手勉强稳住。别人此时给他疗伤，力量也难透过这阵震颤。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术",
+              "陶"
+            ],
+            "narrativeAbility": "逆纹撑刃"
+          }
+        ]
+      }
+    }
   },
   "art": {
-    "status": "emblem",
-    "note": "星霜港馆藏印记。角色原稿尚无成品立绘。"
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "palette": "青石灰与墨蓝为主，冷白刀锋和淡紫发梢点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "cutout": {
+        "sourceFile": "image-1e7e8358-546a-45a1-94b6-cc2374dbe1c6.png",
+        "sourceSha256": "db7f2d7679b841885792cbf205fd51f0878afc6e864b9356930564cf48a076da",
+        "sha256": "c24663361cb3ecb5154397f92057f5632cbcdeee4fbc4da95eefbf5ef16bda69",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.665271,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      },
+      "portrait": {
+        "sourceFile": "image-8ecbc31f-719f-4139-90dc-e8e023f8802a.png",
+        "sourceSha256": "dfc060330686f81bffd64226fe9393dd83f2bcf99e66deceae2b5d03939e4e6f",
+        "sha256": "4111a26774b4954bd339010ed5a63935818d53e2a54123d520f588929f291d72",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      }
+    }
   },
   "development": {
     "status": "draft",
@@ -103,13 +624,17 @@
     "source": {
       "project": "星霜少女战斗系统",
       "document": "content/cards/xs030/card.json",
-      "sha256": "0bcfc98063c7720d6c24a4859519c6653ce95cf6fce3d632b2241d3618059d04",
+      "sha256": "b5cac75bf70729161894d896fd01be1028479a5cc0c37663ecdd0dea15496b1d",
       "rarity": "SR"
     },
     "pending": [
       "ultimate",
       "unique-effects-and-synergies",
       "final-character-art"
-    ]
-  }
+    ],
+    "source_combat_profile": "company"
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "combatStatus": "configured"
 }

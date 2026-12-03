@@ -264,8 +264,8 @@ test("skill descriptions and exact next-rank coefficients remain visible, includ
   assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/256%257.28%/);
   state.girls.xs039 = {star:5,level:30,training:{skills:{rage:4,passive:3}}};
   view.openWorkshop("xs039","training"); view.selectTrainingPanel("skills");
-  assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/163.2%164%.*153%153.75%.*必杀施放回怒01/);
-  assert.match(document.querySelector('[data-skill-comparison="passive"]').textContent,/普攻额外回怒01.*2526/);
+  assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/163.2%164%.*275.4%276.75%.*必杀施放回怒01/);
+  assert.match(document.querySelector('[data-skill-comparison="passive"]').textContent,/普攻额外回怒01.*3536/);
   assert.match(document.querySelector('.tr-fixed-skill').textContent,/必杀穿刺210%.*保持固定/);
   assert.match(document.querySelector('[data-skill-line="rage"] [data-skill-description]').textContent,/消耗1亮榫点/);
 });

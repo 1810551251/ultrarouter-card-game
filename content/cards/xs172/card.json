@@ -1,0 +1,401 @@
+{
+  "id": "xs172",
+  "name": "贝锦鲤",
+  "rarity": "SR",
+  "elem": "water",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#65c9d9",
+  "desc": "锦鲤的母亲不卖鱼，卖汤。女儿却生就一把补网的好手，成年后在船边撑了个修渔具的小隔间。308 年倒潮时隔间随房子沉了，她从此只肯睡在能解索的甲板上。她喜欢的那个伙计恰恰晕船，两人约会九年，地点始终是两步就能上岸的栈桥头。",
+  "base": {
+    "hp": 1562,
+    "atk": 420,
+    "def": 107,
+    "spd": 124,
+    "spAtk": 315,
+    "spDef": 118,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs172-basic",
+      "name": "贝锦鲤·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs172-skill-1",
+      "name": "看活扣",
+      "desc": "记录一名受缚或在线上的敌人。",
+      "targetDescription": "一名确有束缚或活线牵住的敌方本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "裂伤流血",
+        "丝线共担",
+        "活扣",
+        "保留旧伤"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs172-skill-2",
+      "name": "着红",
+      "desc": "原扣仍有效时造成190%物攻伤害，加每跳20%物攻伤线2跳。",
+      "targetDescription": "原活扣仍在的敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "红布包旧结：若所选结原已留有其他来源的伤线，着红的直接段从190%提高至205%物攻；不改变旧层和新增层。",
+      "tags": [
+        "裂伤流血",
+        "丝线共担",
+        "活扣",
+        "保留旧伤"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs172-skill-3",
+        "name": "包结",
+        "desc": "本人着红后以布标记新层1轮。按每道伤线原来源和剩余跳数分别结算；两位来源的层不会因包在一处变为同来源，已满层时不另造层。",
+        "targetDescription": "同一结内的既有伤线",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "活扣",
+          "保留旧伤"
+        ]
+      },
+      {
+        "atlasSkillId": "xs172-skill-4",
+        "name": "退梭",
+        "desc": "解开这1处活扣即移除看活扣的记录，不能再从这结走梭。原有伤线保留各自剩余时限；解束缚不等于解除流血。",
+        "targetDescription": "原本被束缚的目标",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "活扣",
+          "保留旧伤"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs172/assets/portrait.webp",
+  "battleImg": "content/cards/xs172/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "separate-cutout",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 海网靛蓝为主，旧布朱红为辅，霜白鬓_1796282779713-ad68kzaljx_01.png",
+        "sourceSha256": "dd942dde6e17d5daf0654d2cfec5e58991aa495b2f22f2060fb77dd2f8561b19",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "file": "portrait.webp",
+        "bytes": 2087238,
+        "sha256": "8872ecef90a7bace12552bd379f84372a25af21dbe05d2d7485e61835fea8658",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "image-e19e62d8-5a83-431d-b830-6a12d49fa38d.png",
+        "sourceSha256": "4379d1faaa9466bf96f80c8d250acf3d80eb311ce4ec53ad17990b94dcec6b76",
+        "width": 1024,
+        "height": 1535,
+        "alpha": [
+          0,
+          255
+        ],
+        "transparentFraction": 0.654785,
+        "visibleBounds": [
+          235,
+          0,
+          793,
+          1527
+        ],
+        "file": "portrait-cut.webp",
+        "bytes": 861262,
+        "sha256": "0ce2e36a36f6d4f0cf76317d388cf52bcd196b592e7812a988d605fe5a8b375d",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs172",
+    "number": 172,
+    "name": "贝锦鲤",
+    "title": "给网结包红布的人",
+    "rarity": "SR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
+    "group": "火候与红线",
+    "origin": "器物（裹结梭）",
+    "address": "驮址·白礁旧街，南行早餐船的补网舷",
+    "biography": "锦鲤的母亲不卖鱼，卖汤。女儿却生就一把补网的好手，成年后在船边撑了个修渔具的小隔间。308 年倒潮时隔间随房子沉了，她从此只肯睡在能解索的甲板上。她喜欢的那个伙计恰恰晕船，两人约会九年，地点始终是两步就能上岸的栈桥头。",
+    "appearance": "贝锦鲤把粗黑的头发盘到颈后，左鬓那一绺先白的发丝和红布耳套分得清清楚楚。补网少女的深褐眼睛透过网眼去看打结人的手，两边耳垂都仔细包着，连耳套边也收进去了，免得钩子扯住。靛蓝衣襟上拴半尺备用红布，她把短梭藏在打梭的掌心，只露一截钝尖；走过已经吃力的活扣，手心才透出细小的红方格。旧伤线还在原来的网上，她另一只手夹住结外的布角，准备把硌人的那面包到里面。",
+    "storyAppearance": "发粗而黑，左鬓一绺先白，耳垂都让红布包着以防给网钩住。她的梭子短得握进手里便看不见，一走过有伤的活扣，打梭手心会透出小小的红方格。",
+    "palette": "海网靛蓝为主，旧布朱红为辅，霜白鬓丝与麻梭棕点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "学徒的手被收紧的渔网缠住，她若走梭能保住整张网，人腕上却还会多一道伤。她从中间剪开，舍去最值钱的兜底。第二天她拿坏网去赴约，以为伙计总算能在桥下笑她。伙计却把网钉在岸上窗框，改成一兜能睡午觉的软床。她在那里睡了倒潮后第一个踏实的岸上午觉，醒时身边放着母亲送来、还没起皮的一碗汤。",
+    "related": "马双星（171）、聂绯（165）、康千叶（189）",
+    "storyLinks": [
+      {
+        "targetId": "xs171",
+        "name": "马双星",
+        "type": "相关栏原句",
+        "text": "马双星（171）、聂绯（165）、康千叶（189）"
+      },
+      {
+        "targetId": "xs165",
+        "name": "聂绯",
+        "type": "相关栏原句",
+        "text": "马双星（171）、聂绯（165）、康千叶（189）"
+      },
+      {
+        "targetId": "xs189",
+        "name": "康千叶",
+        "type": "相关栏原句",
+        "text": "马双星（171）、聂绯（165）、康千叶（189）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "看活扣",
+        "description": "先认出眼前确已束住的一段，松绳随便绕着，不算能走梭的捆结。"
+      },
+      {
+        "name": "着红",
+        "description": "在束缚处顺现成受力添一道伤线，不必先把原有的血线剥去换取。"
+      },
+      {
+        "name": "包结",
+        "description": "将红布包在这一结外，旧层仍各算各的；红布不会让一道旧伤平白成两道。"
+      },
+      {
+        "name": "退梭",
+        "description": "松开束缚就不能再沿它添伤，原来的伤仍须另行照料，不能靠解绳治好。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs172-skill-1",
+        "name": "看活扣",
+        "type": "小技能",
+        "target": "一名确有束缚或活线牵住的敌方本体",
+        "text": "记录一名受缚或在线上的敌人。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "活扣",
+          "保留旧伤"
+        ],
+        "narrativeAbility": "看活扣",
+        "visual": "先认出眼前确已束住的一段，松绳随便绕着，不算能走梭的捆结。",
+        "upgrade": "",
+        "designText": "认下当前受力的结，最多记1处，持续2轮且不超过束缚剩余期限。松绳、普通减速和无实际连接的挂名均不能当作活扣。"
+      },
+      {
+        "id": "xs172-skill-2",
+        "name": "着红",
+        "type": "必杀",
+        "target": "原活扣仍在的敌方",
+        "text": "原扣仍有效时造成190%物攻伤害，加每跳20%物攻伤线2跳。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "活扣",
+          "保留旧伤"
+        ],
+        "narrativeAbility": "着红",
+        "visual": "在束缚处顺现成受力添一道伤线，不必先把原有的血线剥去换取。",
+        "upgrade": "红布包旧结：若所选结原已留有其他来源的伤线，着红的直接段从190%提高至205%物攻；不改变旧层和新增层。",
+        "enhancementStatus": "proposal",
+        "designText": "沿尚在受力的结造成190%物攻伤害，并加自己的1层伤线，每次目标行动末造成20%物攻伤害，持续2跳、同来源最多3层。只添本人这层，旧伤不消耗、不复制。"
+      },
+      {
+        "id": "xs172-skill-3",
+        "name": "包结",
+        "type": "被动",
+        "target": "同一结内的既有伤线",
+        "text": "本人着红后以布标记新层1轮。按每道伤线原来源和剩余跳数分别结算；两位来源的层不会因包在一处变为同来源，已满层时不另造层。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "活扣",
+          "保留旧伤"
+        ],
+        "narrativeAbility": "包结",
+        "visual": "将红布包在这一结外，旧层仍各算各的；红布不会让一道旧伤平白成两道。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs172-skill-4",
+        "name": "退梭",
+        "type": "被动",
+        "target": "原本被束缚的目标",
+        "text": "解开这1处活扣即移除看活扣的记录，不能再从这结走梭。原有伤线保留各自剩余时限；解束缚不等于解除流血。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "活扣",
+          "保留旧伤"
+        ],
+        "narrativeAbility": "退梭",
+        "visual": "松开束缚就不能再沿它添伤，原来的伤仍须另行照料，不能靠解绳治好。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs172-basic",
+      "name": "贝锦鲤·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 1562,
+      "speed": 124,
+      "atk": 420,
+      "def": 107,
+      "spAtk": 315,
+      "spDef": 118
+    },
+    "statNote": "设计初值：1级、初始4星、未突破，不含羁绊或装备。参照旧SSR 龙音、雪翎的均值，生命×1.15、主攻×1.15、双防均值×1.1。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "红布贴紧",
+        "ability": "包结",
+        "text": "着红新添的本人伤线第一次按原时点发作时，若还是同一处活扣且包结标记仍在，这一跳由20%提高至26%物攻，每轮至多1跳。原先已有的伤线、余跳和同来源层数都不变。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/163-172-火候与红线.md",
+      "storyAnchor": "p172",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "后排",
+        "hpFactor": 1.15,
+        "attackFactor": 1.15,
+        "defenseFactor": 1.1
+      }
+    },
+    "mechanic": {
+      "title": "裂伤流血",
+      "summary": "已有绑结就能添新伤，原来的伤和结并不互相抵消。",
+      "highlights": [
+        "丝线共担",
+        "活扣",
+        "保留旧伤"
+      ]
+    },
+    "counter": "先解实际束缚阻止走梭；已经留下的伤线须另行净化。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "裂伤流血",
+        "丝线共担"
+      ],
+      "hook": "她剪坏一张渔网，倒潮后头一次在岸上睡了好觉。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "tied knot",
+    "ultimate": "tied redKnot"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs172/card.json",
+      "sha256": "9319dbc75333324abf1baba216c3467876ab4dbbf5dab528a5772f82b07f605a"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

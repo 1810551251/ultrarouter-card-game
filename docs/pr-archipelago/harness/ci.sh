@@ -1,0 +1,24 @@
+#!/bin/sh
+# Disposable CI host; invoke through scripts/build-half-cpu.sh --run.
+set -eu
+export DEBIAN_FRONTEND=noninteractive GOMAXPROCS=1
+apt-get update -qq
+apt-get install -qy --no-install-recommends ca-certificates curl gcc libc6-dev git mysql-server postgresql python3
+curl -fsSL 'https://go.dev/dl/?mode=json&include=all' -o /tmp/go-downloads.json
+curl -fsSL https://go.dev/dl/go1.25.5.linux-amd64.tar.gz -o /tmp/go.tar.gz
+python3 - <<'PY'
+import hashlib,json
+rows=json.load(open('/tmp/go-downloads.json'))
+expected=next(f['sha256'] for r in rows if r['version']=='go1.25.5' for f in r['files'] if f['filename']=='go1.25.5.linux-amd64.tar.gz')
+assert hashlib.sha256(open('/tmp/go.tar.gz','rb').read()).hexdigest()==expected
+PY
+tar -C /usr/local -xzf /tmp/go.tar.gz
+export PATH="/usr/local/go/bin:/usr/lib/postgresql/16/bin:$PATH"
+baseline=${GACHA_REVIEW_BASELINE:-90466f8ff8adf967e5110e557532a379674af85e}
+mkdir -p /tmp/baseline /out
+git -c safe.directory=/src -C /src archive "$baseline" | tar -C /tmp/baseline -xf -
+git -c safe.directory=/src -C /src rev-parse HEAD > /out/candidate-commit.txt
+printf '%s\n' "$baseline" > /out/baseline-commit.txt
+# Existing opt-in balance searches are not needed for this data/UI update.
+export GACHA_HIGH_SEAS_SKIP_MATRIX=1 GACHA_HIGH_SEAS_SEEDS=3
+sh /src/docs/pr-archipelago/harness/run.sh /src /tmp/baseline /out

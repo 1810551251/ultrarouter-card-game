@@ -1,0 +1,328 @@
+package model_test
+
+import (
+	"encoding/json"
+	"fmt"
+	"github.com/QuantumNous/new-api/common"
+	"github.com/QuantumNous/new-api/model"
+	"github.com/google/uuid"
+	"github.com/stretchr/testify/require"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+)
+
+type reviewAccount struct {
+	ID            int             `json:"id"`
+	Save          json.RawMessage `json:"save"`
+	Quota         int             `json:"quota"`
+	RunID         string          `json:"run_id,omitempty"`
+	MailID        string          `json:"mail_id,omitempty"`
+	GiftDelivery  string          `json:"gift_delivery"`
+	GiftRequestID string          `json:"gift_request_id"`
+}
+type reviewCorpus struct {
+	At       int64           `json:"at"`
+	Accounts []reviewAccount `json:"accounts"`
+}
+
+func reviewOpenUpgrade(t *testing.T, engine string) {
+	t.Helper()
+	switch engine {
+	case "sqlite":
+		t.Setenv("SQL_DSN", "local")
+		common.SQLitePath = "/out/upgrade.sqlite?_pragma=busy_timeout(30000)&_pragma=journal_mode(WAL)&_txlock=immediate"
+	case "mysql":
+		t.Setenv("SQL_DSN", "root@unix(/var/run/mysqld/mysqld.sock)/gacha_upgrade_test?parseTime=true")
+	case "postgres":
+		t.Setenv("SQL_DSN", "host=/var/run/postgresql user=root dbname=gacha_upgrade_test sslmode=disable")
+	}
+	common.IsMasterNode = true
+	common.RedisEnabled = false
+	require.NoError(t, model.InitDB())
+	model.LOG_DB = model.DB
+	var version string
+	query := "SELECT version()"
+	if engine == "sqlite" {
+		query = "SELECT sqlite_version()"
+	}
+	require.NoError(t, model.DB.Raw(query).Scan(&version).Error)
+	require.NotEmpty(t, version)
+	t.Logf("actual %s database version: %s", engine, version)
+	versionJSON, err := json.MarshalIndent(map[string]string{"engine": engine, "version": version, "phase": os.Getenv("REVIEW_PHASE")}, "", "  ")
+	require.NoError(t, err)
+	require.NoError(t, os.WriteFile(filepath.Join("/out", os.Getenv("REVIEW_PHASE")+"-"+engine+"-version.json"), versionJSON, 0600))
+	t.Cleanup(func() { db, err := model.DB.DB(); require.NoError(t, err); require.NoError(t, db.Close()) })
+}
+func reviewAccountAssets(state *model.GachaGameState) map[string]any {
+	data, err := json.Marshal(state)
+	if err != nil {
+		panic(err)
+	}
+	var fields map[string]any
+	if err = json.Unmarshal(data, &fields); err != nil {
+		panic(err)
+	}
+	out := map[string]any{}
+	for _, key := range []string{"captain", "squad", "teams", "team_on", "trial_squad", "girls", "gold", "stamina", "token", "multi", "mats", "gem_inventory", "chip_inventory", "sigils", "carry_inventory", "cleared", "stars", "mailbox"} {
+		if _, exists := fields[key]; !exists && key != "trial_squad" {
+			panic("asset comparison field absent from serialized save: " + key)
+		}
+		out[key] = fields[key]
+	}
+	// Investment is new bookkeeping, not a change to owned cultivation or assets.
+	// Compare every preexisting girl field while separately checking ledger migration.
+	if girls, ok := out["girls"].(map[string]any); ok {
+		for _, value := range girls {
+			if girl, ok := value.(map[string]any); ok {
+				delete(girl, "investment")
+			}
+		}
+	}
+	return out
+}
+
+func TestReviewProduceLegacy(t *testing.T) {
+	if os.Getenv("REVIEW_PHASE") != "baseline" {
+		t.Skip("legacy producer is run only on the immutable upstream source")
+	}
+	for _, engine := range []string{"sqlite", "mysql", "postgres"} {
+		t.Run(engine, func(t *testing.T) {
+			reviewOpenUpgrade(t, engine)
+			now := time.Date(2026, time.December, 2, 10, 0, 0, 0, time.UTC)
+			corpus := reviewCorpus{At: now.UnixMilli()}
+			for i := 0; i < 96; i++ {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				strongGachaState(state)
+				state.Captain = &model.GachaCaptain{Level: []int{60, 74, 75, 90, 149}[i%5], XP: 100 + i}
+				state.Gold = 10000 + i*13
+				state.Token = 2000 + i
+				state.Stamina = 60
+				state.Mats["training_ink"] = 200 + i
+				state.GemInventory["ruby"] = 1 + i%7
+				state.CarryInventory["keepsake_lens"] = 1 + i%5
+				sigil := gachaTestSigil("astral", 1+i%3)
+				state.Sigils[sigil.ID] = sigil
+				state.Girls[state.Squad[0]].Sigil = sigil.ID
+				state.Girls["c01"] = &model.GachaOwnedGirl{Star: 3, Level: 40}
+				state.Girls["c06"] = &model.GachaOwnedGirl{Star: 3, Level: 40}
+				state.Cleared["s1"] = true
+				state.Stars["s1"] = 1 + i%3
+				seedGachaState(t, user.Id, state)
+				// The immutable main implementation writes these purchases itself.
+				// Include the old stamina ID and two other products so migration must
+				// preserve the shared counter instead of capping each product's stock.
+				purchases := []int{0, 19, 20}[i%3]
+				for bought := 0; bought < purchases; bought++ {
+					item := "mat_r"
+					if bought == 0 {
+						item = "stamina"
+					} else if bought%2 == 0 {
+						item = "gold"
+					}
+					_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "shop", ItemID: &item, RequestID: uuid.NewString()}, now)
+					require.NoError(t, err)
+				}
+				record := reviewAccount{ID: user.Id, Quota: user.Quota, GiftRequestID: uuid.NewString()}
+				gift := "STARFROST2026"
+				beforeGift := gachaState(t, user.Id, now)
+				giftResult, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "redeem_code", ItemID: &gift, RequestID: record.GiftRequestID}, now)
+				require.NoError(t, err)
+				require.True(t, giftResult.Save.Mailbox.Redeemed["welcome-2026"])
+				for _, message := range giftResult.Save.Mailbox.Messages {
+					if message.ID == "gift:welcome-2026" {
+						record.MailID, record.GiftDelivery = message.ID, "mail"
+						require.False(t, message.Claimed)
+						require.Equal(t, 300, message.Resources["gold"])
+					}
+				}
+				if record.GiftDelivery == "mail" {
+					require.Equal(t, beforeGift.Gold, giftResult.Save.Gold, "the old gift remains an unclaimed attachment")
+				} else {
+					record.GiftDelivery = "direct"
+					require.Equal(t, beforeGift.Gold+300, giftResult.Save.Gold, "the newer baseline delivers the gift immediately")
+				}
+				if i%4 == 0 {
+					name := fmt.Sprintf("迁移样本%02d", i)
+					_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
+					require.NoError(t, err)
+					state = gachaState(t, user.Id, now)
+					state.Guild.BossHP = 1 + i*227
+					state.Guild.TotalDamage = state.Guild.BossMaxHP - state.Guild.BossHP
+					state.Guild.MyDamage = state.Guild.TotalDamage
+					seedGachaState(t, user.Id, state)
+				}
+				if i%8 == 0 {
+					run, err := model.StartGachaRun(user.Id, "s1", uuid.NewString(), now)
+					require.NoError(t, err)
+					record.RunID = run.ID
+				}
+				state = gachaState(t, user.Id, now)
+				record.Save, err = json.Marshal(state)
+				require.NoError(t, err)
+				corpus.Accounts = append(corpus.Accounts, record)
+			}
+			data, err := json.MarshalIndent(corpus, "", "  ")
+			require.NoError(t, err)
+			require.NoError(t, os.WriteFile(filepath.Join("/out", engine+"-legacy-corpus.json"), data, 0600))
+			mailGifts, directGifts := 0, 0
+			for _, record := range corpus.Accounts {
+				if record.GiftDelivery == "mail" {
+					mailGifts++
+				} else {
+					directGifts++
+				}
+			}
+			t.Logf("produced 96 real upstream accounts with 0/19/20 actual token-shop purchases, 24 partially damaged guilds, 12 unsettled battles, %d gift attachments and %d direct gifts: %s", mailGifts, directGifts, engine)
+		})
+	}
+}
+
+func TestReviewUpgradeLegacy(t *testing.T) {
+	if os.Getenv("REVIEW_PHASE") != "candidate" {
+		t.Skip("upgrade consumer is run only on candidate source")
+	}
+	for _, engine := range []string{"sqlite", "mysql", "postgres"} {
+		t.Run(engine, func(t *testing.T) {
+			reviewOpenUpgrade(t, engine)
+			bytes, err := os.ReadFile(filepath.Join("/out", engine+"-legacy-corpus.json"))
+			require.NoError(t, err)
+			var corpus reviewCorpus
+			require.NoError(t, json.Unmarshal(bytes, &corpus))
+			require.Len(t, corpus.Accounts, 96)
+			now := time.UnixMilli(corpus.At).Add(time.Second)
+			for _, record := range corpus.Accounts {
+				t.Run(fmt.Sprintf("account_%d", record.ID), func(t *testing.T) {
+					var old model.GachaGameState
+					require.NoError(t, json.Unmarshal(record.Save, &old))
+					state := gachaState(t, record.ID, now)
+					require.Equal(t, reviewAccountAssets(&old), reviewAccountAssets(state), "upgrade preserves each owned asset, squad order, mail, and earned star")
+					again := gachaState(t, record.ID, now)
+					require.Equal(t, reviewAccountAssets(state), reviewAccountAssets(again), "normalization is idempotent")
+					firstJSON, err := json.Marshal(state)
+					require.NoError(t, err)
+					againJSON, err := json.Marshal(again)
+					require.NoError(t, err)
+					require.JSONEq(t, string(firstJSON), string(againJSON), "new migration bookkeeping is also idempotent")
+					var migrated map[string]any
+					require.NoError(t, json.Unmarshal(firstJSON, &migrated))
+					require.EqualValues(t, 1, migrated["card_investment_edition"])
+					for _, value := range migrated["girls"].(map[string]any) {
+						girl := value.(map[string]any)
+						if girl["star"].(float64) > 0 {
+							require.NotNil(t, girl["investment"])
+						}
+					}
+					bought := make(map[string]int)
+					total := 0
+					for id, count := range old.Daily.ShopBought {
+						if id == "stamina" {
+							id = "stamina_supply"
+						}
+						bought[id] += count
+						total += count
+					}
+					require.Equal(t, old.Daily.Date, state.Daily.Date)
+					require.Len(t, state.Daily.ShopBought, len(bought))
+					for id, count := range bought {
+						require.Equal(t, count, state.Daily.ShopBought[id], "old same-day purchases survive upgrade: %s", id)
+					}
+					require.Equal(t, state.Daily.ShopBought, again.Daily.ShopBought, "profile reload does not reset the shared allowance")
+					var user model.User
+					require.NoError(t, model.DB.First(&user, record.ID).Error)
+					require.Equal(t, record.Quota, user.Quota)
+					if old.Guild != nil {
+						require.NotNil(t, state.Guild)
+						require.Positive(t, old.Guild.BossMaxHP)
+						require.Equal(t, 26000000, state.Guild.BossMaxHP)
+						require.Equal(t, int((int64(old.Guild.BossHP)*26000000+int64(old.Guild.BossMaxHP)-1)/int64(old.Guild.BossMaxHP)), state.Guild.BossHP)
+						require.Equal(t, 4, state.Guild.RaidVersion)
+						// The producer is compiled against the immutable old
+						// model, which has no RaidHP field. Check the new wire
+						// state without requiring that field at compile time.
+						rawGuild, err := json.Marshal(state.Guild)
+						require.NoError(t, err)
+						var raid struct {
+							HP map[int]int `json:"raid_hp"`
+						}
+						require.NoError(t, json.Unmarshal(rawGuild, &raid))
+						require.Len(t, raid.HP, 10)
+						require.Equal(t, state.Guild.BossHP, raid.HP[1])
+						require.Equal(t, old.Guild.MyDamage, state.Guild.MyDamage)
+						require.Equal(t, old.Guild.TotalDamage, state.Guild.TotalDamage)
+					}
+					if record.RunID != "" {
+						before := state.Gold
+						result, err := model.FinishGachaRun(record.ID, record.RunID, true, now.Add(time.Second))
+						require.NoError(t, err)
+						require.False(t, result.Win)
+						replay, err := model.FinishGachaRun(record.ID, record.RunID, true, now.Add(2*time.Second))
+						require.NoError(t, err)
+						require.Equal(t, result, replay)
+						require.Equal(t, before, gachaState(t, record.ID, now.Add(2*time.Second)).Gold)
+					}
+					state = gachaState(t, record.ID, now.Add(3*time.Second))
+					switch record.GiftDelivery {
+					case "mail":
+						require.Equal(t, "gift:welcome-2026", record.MailID)
+						before := state.Gold
+						claim := model.GachaActionIntent{Action: "mail_claim", ItemID: &record.MailID, RequestID: uuid.NewString()}
+						paid, err := model.ApplyGachaAction(record.ID, claim, now.Add(3*time.Second))
+						require.NoError(t, err)
+						require.Equal(t, before+300, paid.Save.Gold)
+						replay, err := model.ApplyGachaAction(record.ID, claim, now.Add(4*time.Second))
+						require.NoError(t, err)
+						require.Equal(t, paid, replay)
+						claim.RequestID = uuid.NewString()
+						_, err = model.ApplyGachaAction(record.ID, claim, now.Add(4*time.Second))
+						require.ErrorIs(t, err, model.ErrGachaMailUnavailable)
+					case "direct":
+						require.Empty(t, record.MailID)
+						for _, message := range state.Mailbox.Messages {
+							require.NotEqual(t, "gift:welcome-2026", message.ID, "upgrade must not reissue an already delivered gift as mail")
+						}
+						mailID := "gift:welcome-2026"
+						_, err := model.ApplyGachaAction(record.ID, model.GachaActionIntent{Action: "mail_claim", ItemID: &mailID, RequestID: uuid.NewString()}, now.Add(4*time.Second))
+						require.ErrorIs(t, err, model.ErrGachaMailUnavailable)
+					default:
+						t.Fatalf("unsupported recorded gift delivery: %q", record.GiftDelivery)
+					}
+					code := "STARFROST2026"
+					beforeReplay := gachaState(t, record.ID, now.Add(4*time.Second))
+					require.NotEmpty(t, record.GiftRequestID)
+					_, err = model.ApplyGachaAction(record.ID, model.GachaActionIntent{Action: "redeem_code", ItemID: &code, RequestID: record.GiftRequestID}, now.Add(4*time.Second))
+					require.NoError(t, err, "the baseline's original gift receipt remains replayable")
+					_, err = model.ApplyGachaAction(record.ID, model.GachaActionIntent{Action: "redeem_code", ItemID: &code, RequestID: uuid.NewString()}, now.Add(4*time.Second))
+					require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+					require.Equal(t, reviewAccountAssets(beforeReplay), reviewAccountAssets(gachaState(t, record.ID, now.Add(4*time.Second))), "replay and duplicate gift attempts cannot reissue assets")
+					squad := append(append([]string{}, old.Squad...), "c01", "c06")
+					require.Len(t, squad, 6)
+					out, err := model.ApplyGachaAction(record.ID, model.GachaActionIntent{Action: "squad", Squad: &squad, RequestID: uuid.NewString()}, now.Add(5*time.Second))
+					require.NoError(t, err)
+					require.Equal(t, squad, out.Save.Squad)
+					if total > 0 {
+						item := "mat_r"
+						purchase := model.GachaActionIntent{Action: "shop", ItemID: &item, RequestID: uuid.NewString()}
+						if total == 19 {
+							twentieth, err := model.ApplyGachaAction(record.ID, purchase, now.Add(6*time.Second))
+							require.NoError(t, err)
+							replay, err := model.ApplyGachaAction(record.ID, purchase, now.Add(7*time.Second))
+							require.NoError(t, err)
+							require.Equal(t, twentieth, replay, "replay cannot spend a second purchase")
+							purchase.RequestID = uuid.NewString()
+						}
+						before := gachaState(t, record.ID, now.Add(8*time.Second))
+						_, err := model.ApplyGachaAction(record.ID, purchase, now.Add(8*time.Second))
+						require.ErrorIs(t, err, model.ErrGachaShopLimit)
+						after := gachaState(t, record.ID, now.Add(9*time.Second))
+						require.Equal(t, before.Token, after.Token)
+						require.Equal(t, before.Daily.ShopBought, after.Daily.ShopBought)
+					}
+				})
+			}
+			t.Logf("upgraded 96 accounts; preserved inventory/wallet/stars/mail and actual same-day shop purchases; verified purchase 20/21 and replay after migration; 24 guild HP preservation checks; 12 old run replays; 96 preserved gift deliveries and baseline receipt replays; 96 six-slot formations: %s", engine)
+		})
+	}
+}

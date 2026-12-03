@@ -1,0 +1,601 @@
+{
+  "id": "xs043",
+  "name": "傅煤心",
+  "rarity": "SR",
+  "elem": "fire",
+  "role": "sdps",
+  "atkType": "melee",
+  "fxColor": "#ee9265",
+  "desc": "傅煤心原是炉京匙柄街替人刮锅灰的学童。灯里（学籍名卢灯禾）教他验炉，把第一盏灯送了他。到盐海后，祝野杏让他握住一枚放凉的船钉，再把手伸进灰里，学会分辨\"看着冷\"和\"摸着冷\"。他开始替工坊检验事故留下的熔壳。别的孩子最想学把无论多硬的壳都打开，他长大一点，才学会盖子上的字也属于里面的人。",
+  "base": {
+    "hp": 1695,
+    "atk": 363,
+    "def": 106,
+    "spd": 117,
+    "spAtk": 224,
+    "spDef": 96,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "name": "傅煤心·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "三叩开息",
+      "desc": "对一名敌人造成175%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 3,
+      "mult": 1.75
+    }
+  },
+  "img": "content/cards/xs043/assets/portrait.webp",
+  "battleImg": "content/cards/xs043/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "palette": "暖茶棕与炭灰为主，橙金灯光、浅铜和米白点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 暖茶棕与炭灰为主，橙金灯光、浅铜和_1796284913285-0un6m7gegsw_01.png",
+        "sourceSha256": "7900a08be6fa6d148844bf383f7fa8bc38499aa54ae6e0ac4a54e90ec3779545",
+        "sha256": "c8e7abf65d676590a291f9b6536a672210a915b3d55541609e241868c28edabb",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-a4a59ae6-a7be-48d2-81ec-d6a9d6142184.png",
+        "sourceSha256": "43e98e91d4e40bb4a3a6b4e897e7496afd46d7c5ebda9900e25c547d6e67f938",
+        "sha256": "e1eb1981a59e6cf01d7a87e794cf412a0804dcbe9a24f73542ab312526a4a7f4",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.554253,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs043",
+    "number": 43,
+    "name": "傅煤心",
+    "title": "拆壳的孩子",
+    "rarity": "SR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "旧火与潮路",
+    "faction": "盐海工坊的检验间",
+    "origin": "手艺（验炉）＋器物（旧灯、冷船钉）",
+    "address": "驮址·盐海工坊的检验间（原籍炉京匙柄街）",
+    "biography": "傅煤心原是炉京匙柄街替人刮锅灰的学童。灯里（学籍名卢灯禾）教他验炉，把第一盏灯送了他。到盐海后，祝野杏让他握住一枚放凉的船钉，再把手伸进灰里，学会分辨\"看着冷\"和\"摸着冷\"。他开始替工坊检验事故留下的熔壳。别的孩子最想学把无论多硬的壳都打开，他长大一点，才学会盖子上的字也属于里面的人。",
+    "appearance": "傅煤心是一位俏丽灵敏的验炉少女，深茶色短卷发蓬松地绕着耳尖，额前一缕铜橙挑染格外亮，像灰烬里刚露头的火星。橙金眼睛圆而清澈，眉梢微翘，脸颊的小片炭痕也遮不住跃跃欲试的神情。她穿炭灰立领短衣与茶棕工装坎肩，米白卷边袖口露出纤细手腕，腰侧皮袋装着冷船钉，长裤下是耐磨短靴。旧铜灯挂在腰边，细工具钳握得规矩；她俯身时总先用指背拨开会相撞的金属件，再把眼睛凑近缝隙，像好奇的小雀，却记得每一步都要轻。",
+    "event": "矿主被控隐瞒窑难，躲进刻有亡工姓名的熔龛。把龛慢慢拆开，他就能从底部的通风井走掉。煤心攥碎金罩抓住人，名字也随罩烧成灰。他拿破案奖牌熔成填字料，挨家问亡者叫什么，至今还有三处空白。有人劝他拣三个好听的补上，他借来祝野杏教验火时用的那枚船钉，给三处各钉了一点空位，等认得的人回来。",
+    "abilities": [
+      {
+        "name": "抱壳化火",
+        "description": "两手一左一右扣实护壳，他掌下的外层泛红，收拢十指时，那层硬料被攥成一把旺火。前提是这层壳确实替里面的东西挡过力。空张着手做同样的动作，或根本没有护壳可扣，都攥不出这样的一把火。"
+      },
+      {
+        "name": "三叩开息",
+        "description": "他把指节落在壳的同一处，前两响沉，第三响才从里头回出来，先前黑着的内缝翻出细白的一条，像闭久了的嘴缓缓开口。三下须连续落在原处，旁人若在中间挡走一下，前面响过的不算，单补一个响头也开不了缝。"
+      },
+      {
+        "name": "扣住余焰",
+        "description": "正燃的甲边一烫起来，他便屈指扣牢，让本要沿壳走的热停在爪下一处，别人趁邻近层片还冷，分开那些粘住的东西。扣住是把火留在此处，并非灭掉，手一松，仍能烧的旧层很可能又从原边燃起。"
+      },
+      {
+        "name": "灯钉辨火",
+        "description": "他先把灯移近照清壳面，再把一枚冷船钉靠到相邻的层片上一一比较，哪一层才起火，哪一处只吃了前一层传来的余温，他分得开，这些先后能拼出火走过的路。路的尽头若没有人留下别的证据，灯和钉子都说不出是谁先点的火。"
+      }
+    ],
+    "related": "灯里、祝野杏、矿主",
+    "skills": [
+      {
+        "id": "xs043-skill-1",
+        "name": "三叩开息",
+        "type": "小技能",
+        "target": "敌方一列",
+        "text": "175% 物攻火伤；驱散护盾后 +20%；命中后留煤灰 2 回合（目标受火系伤害 +15%）。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他把指节落在壳的同一处，前两响沉，第三响才从里头回出来，先前黑着的内缝翻出细白的一条，像闭久了的嘴缓缓开口。三下须连续落在原处，旁人若在中间挡走一下，前面响过的不算，单补一个响头也开不了缝。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "复合",
+          "异能",
+          "体术"
+        ],
+        "narrativeAbility": "三叩开息",
+        "quantities": [
+          {
+            "value": 175,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 15,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs043-skill-2",
+        "name": "抱壳化火",
+        "type": "必杀",
+        "target": "敌方前排",
+        "text": "各 230% 物攻；攻击前移除一名主目标的数值护盾。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "壳火留温：主目标 230% → 245%。",
+        "visual": "十指扣住真正受过力的壳面，壳内先映出明红指痕；两手一收，整块护壳被揉成腾起的火团，焰光沿前排铺开后迅速收回掌中。",
+        "tags": [
+          "体术",
+          "意志"
+        ],
+        "narrativeAbility": "抱壳化火",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 230,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs043-skill-3",
+        "name": "扣住余焰",
+        "type": "被动",
+        "target": "常规攻击目标",
+        "text": "第三次普攻造成伤害后附破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "正燃的甲边一烫起来，他便屈指扣牢，让本要沿壳走的热停在爪下一处，别人趁邻近层片还冷，分开那些粘住的东西。扣住是把火留在此处，并非灭掉，手一松，仍能烧的旧层很可能又从原边燃起。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术",
+          "意志"
+        ],
+        "narrativeAbility": "扣住余焰",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs043-skill-4",
+        "name": "灯钉辨火",
+        "type": "被动",
+        "target": "自身",
+        "text": "祝野杏或贺紬阵亡时恢复 40 怒，此后两次普攻改为火系；每场一次。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他先把灯移近照清壳面，再把一枚冷船钉靠到相邻的层片上一一比较，哪一层才起火，哪一处只吃了前一层传来的余温，他分得开，这些先后能拼出火走过的路。路的尽头若没有人留下别的证据，灯和钉子都说不出是谁先点的火。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "灯钉辨火",
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs043-basic",
+      "name": "傅煤心·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "真正动手，十指才像爪一样张开合拢，先亮的是扣在手底下的壳，孩子的脸隔一会儿才被反光染红。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "抱壳化火",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1695,
+      "speed": 117,
+      "atk": 363,
+      "def": 106,
+      "spAtk": 224,
+      "spDef": 96
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与范围输出定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "三叩开息 · 专精",
+        "text": "首个友方阵亡时 +30 怒，每场一次。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs135",
+        "targetIds": [
+          "xs135"
+        ],
+        "name": "傅煤心 × 祝野杏",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +15%",
+        "percent": 15,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "傅煤心 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +12%",
+        "percent": 12,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs080",
+        "targetIds": [
+          "xs080"
+        ],
+        "name": "傅煤心 × 佘藏晦",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +6%",
+        "percent": 6,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs038",
+        "targetIds": [
+          "xs038"
+        ],
+        "name": "傅煤心 × 蓝叩",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +12%",
+        "percent": 12,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs001",
+        "name": "灯里",
+        "type": "生平原句",
+        "text": "灯里（学籍名卢灯禾）教他验炉，把第一盏灯送了他。"
+      },
+      {
+        "targetId": "xs135",
+        "name": "祝野杏",
+        "type": "事件原句",
+        "text": "有人劝他拣三个好听的补上，他借来祝野杏教验火时用的那枚船钉，给三处各钉了一点空位，等认得的人回来。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "sabo",
+      "originalName": "萨波",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "043-傅煤心拆壳的孩子",
+      "image": "assets/characters/sabo.jpg",
+      "face": "assets/characters/sabo-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c15",
+      "originalSkillNames": [
+        "龙爪·火焰继承",
+        "龙之吐息",
+        "龙爪扣锁",
+        "继承者"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "首回合没有免费满怒；保护卡可抵消关键一次技能。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/area",
+        "anchorIds": [
+          "c15"
+        ],
+        "anchorNames": [
+          "月璃"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1340,
+          "atk": 325,
+          "def": 96,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 1541,
+          "atk": 373.75,
+          "def": 105.6,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 532,
+            "speed": 57,
+            "atk": 76,
+            "def": 45,
+            "spAtk": 47,
+            "spDef": 41
+          },
+          "base": {
+            "hp": 532,
+            "atk": 76,
+            "def": 45,
+            "spd": 57
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 475,
+          "mainAttack": 78.25,
+          "defense": 44.875,
+          "speed": 54
+        },
+        "factors": {
+          "hp": 1.1,
+          "mainAttack": 0.971246006,
+          "defense": 0.95821727,
+          "speed": 1.055555556
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.618421053,
+          "physicalDefense": 1.046511628,
+          "specialDefense": 0.953488372
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "空张着手做同样的动作，或根本没有护壳可扣，都攥不出这样的一把火。三下须连续落在原处，旁人若在中间挡走一下，前面响过的不算，单补一个响头也开不了缝。",
+    "mechanic": {
+      "title": "拆壳的孩子",
+      "summary": "三叩开息：175% 物攻火伤；驱散护盾后 +20%；命中后留煤灰 2 回合（目标受火系伤害 +15%）。 抱壳化火：各 230% 物攻；攻击前移除一名主目标的数值护盾。",
+      "highlights": [
+        "三叩开息",
+        "抱壳化火",
+        "扣住余焰",
+        "灯钉辨火"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "抱壳化火",
+        "text": "空张着手做同样的动作，或根本没有护壳可扣，都攥不出这样的一把火。"
+      },
+      {
+        "name": "三叩开息",
+        "text": "三下须连续落在原处，旁人若在中间挡走一下，前面响过的不算，单补一个响头也开不了缝。"
+      },
+      {
+        "name": "扣住余焰",
+        "text": "扣住是把火留在此处，并非灭掉，手一松，仍能烧的旧层很可能又从原边燃起。"
+      },
+      {
+        "name": "灯钉辨火",
+        "text": "路的尽头若没有人留下别的证据，灯和钉子都说不出是谁先点的火。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "暖茶棕与炭灰为主，橙金灯光、浅铜和米白点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs043-basic",
+          "name": "傅煤心·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "真正动手，十指才像爪一样张开合拢，先亮的是扣在手底下的壳，孩子的脸隔一会儿才被反光染红。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "抱壳化火"
+        },
+        "skills": [
+          {
+            "id": "xs043-skill-1",
+            "name": "三叩开息",
+            "type": "小技能",
+            "target": "敌方一列",
+            "text": "175% 物攻火伤；驱散护盾后 +20%；命中后留煤灰 2 回合（目标受火系伤害 +15%）。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他把指节落在壳的同一处，前两响沉，第三响才从里头回出来，先前黑着的内缝翻出细白的一条，像闭久了的嘴缓缓开口。三下须连续落在原处，旁人若在中间挡走一下，前面响过的不算，单补一个响头也开不了缝。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "复合",
+              "异能",
+              "体术"
+            ],
+            "narrativeAbility": "三叩开息"
+          },
+          {
+            "id": "xs043-skill-2",
+            "name": "抱壳化火",
+            "type": "必杀",
+            "target": "敌方前排",
+            "text": "各 230% 物攻；攻击前移除一名主目标的数值护盾。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "壳火留温：主目标 230% → 245%。",
+            "visual": "十指扣住真正受过力的壳面，壳内先映出明红指痕；两手一收，整块护壳被揉成腾起的火团，焰光沿前排铺开后迅速收回掌中。",
+            "tags": [
+              "体术",
+              "意志"
+            ],
+            "narrativeAbility": "抱壳化火",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs043-skill-3",
+            "name": "扣住余焰",
+            "type": "被动",
+            "target": "常规攻击目标",
+            "text": "第三次普攻造成伤害后附破甲 2 回合。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "正燃的甲边一烫起来，他便屈指扣牢，让本要沿壳走的热停在爪下一处，别人趁邻近层片还冷，分开那些粘住的东西。扣住是把火留在此处，并非灭掉，手一松，仍能烧的旧层很可能又从原边燃起。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术",
+              "意志"
+            ],
+            "narrativeAbility": "扣住余焰"
+          },
+          {
+            "id": "xs043-skill-4",
+            "name": "灯钉辨火",
+            "type": "被动",
+            "target": "自身",
+            "text": "祝野杏或贺紬阵亡时恢复 40 怒，此后两次普攻改为火系；每场一次。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他先把灯移近照清壳面，再把一枚冷船钉靠到相邻的层片上一一比较，哪一层才起火，哪一处只吃了前一层传来的余温，他分得开，这些先后能拼出火走过的路。路的尽头若没有人留下别的证据，灯和钉子都说不出是谁先点的火。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "灯钉辨火"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "col p175 burn",
+    "ultimate": "front strip p230"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 15,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs043/card.json",
+      "sha256": "e5b870c2ce4f390fad88974d6f6f2e1687ccce2fa37866dbe27dc6657830be98",
+      "rarity": "SR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

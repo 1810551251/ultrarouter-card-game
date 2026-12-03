@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-03",
+  "target_commit": "90466f8ff8adf967e5110e557532a379674af85e",
+  "scope": "Historical full three-DB regression, final strengthened runtime with bounded combat, real upgrade, and separate UI evidence.",
+  "full_three_database_regression": {
+    "evidence": "final-200/db/candidate-tests.jsonl",
+    "sha256": "8089155b8b534c419d9cce88d8b243a122313a349660101565fb6f3d1c9f276e",
+    "events_with_parents": {
+      "pass": 2528,
+      "skip": 2
+    },
+    "leaf_tests": {
+      "pass": 2443,
+      "skip": 2
+    },
+    "failures": [],
+    "skipped": [
+      "TestGuildRaidV4TrainedCombatCalibration",
+      "TestGachaHighSeasScaleCalibration"
+    ],
+    "packages": [
+      {
+        "Time": "2026-12-03T03:10:40.816568658Z",
+        "Action": "pass",
+        "Package": "github.com/QuantumNous/new-api/model",
+        "Elapsed": 359.241
+      },
+      {
+        "Time": "2026-12-03T03:10:45.772075223Z",
+        "Action": "pass",
+        "Package": "github.com/QuantumNous/new-api/controller",
+        "Elapsed": 0.071
+      }
+    ]
+  },
+  "final_go_sqlite": {
+    "evidence": "release-200/strength-final/candidate-tests.jsonl",
+    "sha256": "01a101c24570bc7708c6e71412c338613ca3be7414047f2c2772aa426a6fd087",
+    "events_with_parents": {
+      "pass": 1385,
+      "skip": 5
+    },
+    "leaf_tests": {
+      "pass": 1329,
+      "skip": 5
+    },
+    "failures": [],
+    "skipped": [
+      "TestGuildRaidV4TrainedCombatCalibration",
+      "TestGuildRaidV4WeeklyCooperationMatrix",
+      "TestGachaHighSeasScaleCalibration",
+      "TestGachaAuthorityDatabaseMatrix/mysql",
+      "TestGachaAuthorityDatabaseMatrix/postgres"
+    ],
+    "packages": [
+      {
+        "Time": "2026-12-03T04:13:30.049939082Z",
+        "Action": "pass",
+        "Package": "github.com/QuantumNous/new-api/model",
+        "Elapsed": 44.104
+      },
+      {
+        "Time": "2026-12-03T04:13:33.956967261Z",
+        "Action": "pass",
+        "Package": "github.com/QuantumNous/new-api/controller",
+        "Elapsed": 0.088
+      }
+    ]
+  },
+  "independent_catalog_export": {
+    "evidence": "release-200/export/candidate-tests.jsonl",
+    "sha256": "055f370aa63179c0062632fe3590f5c2a82074f1c53acc64947544230c3fd945",
+    "events_with_parents": {
+      "pass": 1
+    },
+    "leaf_tests": {
+      "pass": 1
+    },
+    "failures": [],
+    "skipped": [],
+    "packages": [
+      {
+        "Time": "2026-12-03T04:16:25.554079036Z",
+        "Action": "pass",
+        "Package": "github.com/QuantumNous/new-api/model",
+        "Elapsed": 0.089
+      },
+      {
+        "Time": "2026-12-03T04:16:30.297926979Z",
+        "Action": "pass",
+        "Package": "github.com/QuantumNous/new-api/controller",
+        "Elapsed": 0.136
+      }
+    ]
+  },
+  "final_route_ci": {
+    "evidence": "release-200/route-ci/candidate-tests.jsonl",
+    "sha256": "f85a006c47aec832305c09e5217cfa6b07eb2d37de9eb1148da834263347f472",
+    "events_with_parents": {
+      "pass": 154
+    },
+    "leaf_tests": {
+      "pass": 153
+    },
+    "failures": [],
+    "skipped": [],
+    "packages": [
+      {
+        "Time": "2026-12-03T04:36:25.080770341Z",
+        "Action": "pass",
+        "Package": "github.com/QuantumNous/new-api/model",
+        "Elapsed": 4.7059999999999995
+      },
+      {
+        "Time": "2026-12-03T04:36:33.64689587Z",
+        "Action": "pass",
+        "Package": "github.com/QuantumNous/new-api/controller",
+        "Elapsed": 0.108
+      }
+    ]
+  },
+  "upgrade": [
+    {
+      "evidence": "release-200/upgrade/baseline-upgrade-tests.jsonl",
+      "sha256": "8e3b0a2d1688e09353474a5079fea9a6bc477b4856faa6551078d6571d11c211",
+      "events_with_parents": {
+        "pass": 4
+      },
+      "leaf_tests": {
+        "pass": 3
+      },
+      "failures": [],
+      "skipped": [],
+      "packages": [
+        {
+          "Time": "2026-12-03T04:04:31.975653806Z",
+          "Action": "pass",
+          "Package": "github.com/QuantumNous/new-api/model",
+          "Elapsed": 153.177
+        }
+      ]
+    },
+    {
+      "evidence": "release-200/upgrade/candidate-upgrade-tests.jsonl",
+      "sha256": "75d77390f1040dd4e47bc89bb5390e0f66353d28d73d1b75a31179d70798fa89",
+      "events_with_parents": {
+        "pass": 292
+      },
+      "leaf_tests": {
+        "pass": 288
+      },
+      "failures": [],
+      "skipped": [],
+      "packages": [
+        {
+          "Time": "2026-12-03T04:06:34.43603648Z",
+          "Action": "pass",
+          "Package": "github.com/QuantumNous/new-api/model",
+          "Elapsed": 82.674
+        }
+      ]
+    }
+  ],
+  "source_deltas": [
+    {
+      "manifest": "final-200/db/candidate-source-hashes.json",
+      "sha256": "065fb48132164ca6d32a70b7dcfc837c62a4f02920043bebd00c550005be8c5d",
+      "files": 111,
+      "changes_from_final": [
+        "backend/model/gacha_difficulty_test.go",
+        "backend/model/gacha_high_seas_playable_test.go",
+        "backend/model/gacha_high_seas_scale.json",
+        "backend/model/gacha_high_seas_test.go"
+      ],
+      "production_changes": [
+        "backend/model/gacha_high_seas_scale.json"
+      ]
+    },
+    {
+      "manifest": "release-200/upgrade/candidate-source-hashes.json",
+      "sha256": "67d41f7c40fb07734860fafe0a5662c24a3134e7cc9c87b25797d21d6999012e",
+      "files": 111,
+      "changes_from_final": [
+        "backend/model/gacha_difficulty_test.go",
+        "backend/model/gacha_high_seas_playable_test.go",
+        "backend/model/gacha_high_seas_test.go"
+      ],
+      "production_changes": []
+    },
+    {
+      "manifest": "release-200/strength-final/candidate-source-hashes.json",
+      "sha256": "1adf63f9069dc6301d35333b2a06083107a0d2c8e9df91ca3bb4df16b6768e4c",
+      "files": 111,
+      "changes_from_final": [
+        "backend/model/gacha_high_seas_test.go"
+      ],
+      "production_changes": []
+    },
+    {
+      "manifest": "release-200/export/candidate-source-hashes.json",
+      "sha256": "4815b335aeecacd2171270bf195429bb3e2782b67e71607f6ae29416beee782a",
+      "files": 111,
+      "changes_from_final": [
+        "backend/model/gacha_high_seas_test.go"
+      ],
+      "production_changes": []
+    },
+    {
+      "manifest": "release-200/route-ci/candidate-source-hashes.json",
+      "sha256": "f1cf557df62ecd2ada7b14f212d8284083786146f5765009d0c4cac9400b4d93",
+      "files": 111,
+      "changes_from_final": [],
+      "production_changes": []
+    }
+  ],
+  "front_end_initial": {
+    "evidence": "release-200/node-final.log",
+    "sha256": "c8536a1b37a86a65c5e12e6e5ba37a2234c110c7a676e575b15a77b1918eb7a1",
+    "counts": {
+      "tests": 302,
+      "suites": 0,
+      "pass": 299,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "front_end_economy_recheck": {
+    "evidence": "release-200/node-economy-recheck.log",
+    "sha256": "dcedfa3556bbaf5f60f2b0bbe28112049732a5dc913fc2e5b9a20ad73e26b8d9",
+    "counts": {
+      "tests": 11,
+      "suites": 0,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "front_end_final_unique_tests": 302,
+  "front_end_explanation": "Initial 299 passed and 3 economy cases failed because the bounded Go run had omitted its catalog export. After adding an independent production export, all 11 economy tests passed. 302 unique tests resolved; this is not a second full npm-test run.",
+  "supporting_checks": {
+    "python-final.log": {
+      "sha256": "310a013689ea1289625db9a247ec947e6681e3917c726a0ff5b7f76703b73628",
+      "tail": [
+        "----------------------------------------------------------------------",
+        "Ran 22 tests in 5.220s",
+        "",
+        "OK"
+      ]
+    },
+    "catalog-final.log": {
+      "sha256": "b3787c746001fce533412ba33635cbab56a7286866e711e67c54502e6adde763",
+      "tail": [
+        "Unit catalogs verified."
+      ]
+    },
+    "release-final.log": {
+      "sha256": "68bcebecd995541baa4cf5cebcd6d6fdd497ea73450e54a6c94cde28a7e8b016",
+      "tail": [
+        "Release scan passed: 491 files; 4 previously reviewed fixture/label matches; 0 private markers checked."
+      ]
+    }
+  },
+  "economics": {
+    "sha256": "2bdd6e068feedb918bb731344bc5314f4d834ff882ddce0a9c63f138ee654ca9",
+    "catalog_sha256": "c7ac7780069d6622ba1f9df5e4abfd93e4331e39fa00862fe2fc6afd5d2800b3",
+    "players_per_policy": 2048,
+    "policies": 39,
+    "simulated_days": 559104
+  },
+  "final_combat": {
+    "high-seas-playable-matrix.json": {
+      "sha256": "0464ba9fcc9c7ac0a720795bb639f1168e57ee67a9c9ffe90ce0f77c3d6cda11",
+      "fights": 480,
+      "wins": 3,
+      "three_stars": 0
+    },
+    "high-seas-trained-witness.json": {
+      "sha256": "cac4dd09e18b73e951c2f9a53bdb1bc3074c4a4ada092ca169bc788f95022ad8",
+      "fights": 90,
+      "wins": 90,
+      "three_stars": 90
+    },
+    "high-seas-playable-materials.json": {
+      "sha256": "9e68280ad5349e99faf37bfbfbcd08e94cb1a68c14914ae80367636d18e51f60",
+      "fights": 240,
+      "wins": 240,
+      "three_stars": 240
+    },
+    "all_route_structural_witness": {
+      "sha256": "22823032c65a7d3a6f3c2e423ca87351ed1fbdbdd17863a19a575b8199f41b57",
+      "nodes": 152,
+      "fights": 912,
+      "wins": 912,
+      "three_stars": 912,
+      "policy": "legal mature cultivation at chapter minus10/5/2; three-seed structural reachability witness, not a balance search"
+    }
+  },
+  "reference": [
+    {
+      "file": "chapter-23.json",
+      "sha256": "2b757b4f81ea750103f9abdcba217f02bf9be31aa483e71580eab17e1858f84a",
+      "chapter": 23,
+      "fights": 24,
+      "wins": 0,
+      "policy": "Reference PvE actions with an adapter for each area's enemy modifiers, scaling and nightmare guard. The growth preset is the reference mid investment adjusted to each row's level and seven stars. Production card rules, on-hit ordering and database transactions require Go verification."
+    },
+    {
+      "file": "chapter-5.json",
+      "sha256": "17e2570f0cae99d2720b9cf324deddea9892dfdb982152f0a865be67d42ef331",
+      "chapter": 5,
+      "fights": 24,
+      "wins": 0,
+      "policy": "Reference PvE actions with an adapter for each area's enemy modifiers, scaling and nightmare guard. The growth preset is the reference mid investment adjusted to each row's level and seven stars. Production card rules, on-hit ordering and database transactions require Go verification."
+    }
+  ],
+  "browser": [
+    {
+      "file": "adventure-browser.json",
+      "sha256": "14a30db9880de295d7fc6d573569d37b4275f96fd390ea6e32c2d434a22ea2b0",
+      "runs": 2,
+      "execution": "reused_after_hash_audit"
+    },
+    {
+      "file": "cards-browser.json",
+      "sha256": "58b470f5c6373f060695303bb8bffba00b3114cf6c03b49d1405da2cc33947c2",
+      "runs": 2,
+      "execution": "reused_after_hash_audit"
+    },
+    {
+      "file": "daily-browser.json",
+      "sha256": "5f3b5030ac9afed55793f574485208c095e4983d5a2e3e4d6ba3113c51abe47f",
+      "runs": 2,
+      "execution": "reused_after_hash_audit"
+    },
+    {
+      "file": "guild-browser.json",
+      "sha256": "117baeaa14c7a66e509cdbf02124e5b9001f4e2494aede891dffe4ad2d1a6229",
+      "runs": 2,
+      "execution": "rerun"
+    },
+    {
+      "file": "ranking-browser.json",
+      "sha256": "ba08786f05a43af3c08ce9f681b2c103b056a76c9df5667fadd96402f45a9009",
+      "runs": 2,
+      "execution": "reused_after_hash_audit"
+    },
+    {
+      "file": "voyage-browser.json",
+      "sha256": "3a43778fd9a69e1e29745beb740775bc1d0e5a5d5661ec25255486149472b546",
+      "runs": 2,
+      "execution": "rerun"
+    }
+  ],
+  "screenshots": {
+    "sha256": "5738786961bcb48d56b8f1aea7174ebad5c23b1ada4640cac87227a0c58b2ca8",
+    "verified": 38,
+    "total": 38,
+    "all_verified": true,
+    "images_inspected": false
+  },
+  "runtime_comparison": {
+    "files": 490,
+    "differences": [],
+    "expected_runtime_lf_sha256": "6bb8da216fb6d0c613fc01c7350ed0be6252393c0d651dd2595431380d31001f",
+    "tested_runtime_lf_sha256": "6bb8da216fb6d0c613fc01c7350ed0be6252393c0d651dd2595431380d31001f",
+    "scope": "Remote frozen candidate bytes; text was normalized to LF during upload; images hashed as opaque bytes."
+  },
+  "failed_strength_attempt": {
+    "evidence": "release-200/db/candidate-tests.jsonl",
+    "sha256": "f090841a12a8f455204b62c7196d3d3445c2bd55ce4493ec155a23cb15d4707c",
+    "explanation": "Weak seven-star material fixtures had zero three-star clears after strengthening; older capped fixtures had four nightmare nodes without a win. The final witnesses use explicitly stronger legal cultivation. The failed evidence remains available and runtime difficulty was not reduced."
+  }
+}

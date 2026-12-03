@@ -1,0 +1,791 @@
+{
+  "id": "xs131",
+  "name": "步逢蒲",
+  "rarity": "SSR",
+  "elem": "fire",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#ee9265",
+  "desc": "步逢蒲的母亲削冰，刀轻，取的一片薄冰能照见眼珠。父亲开冰路，刀沉，能把裂口沿出去好长。一艘运俘冰船出了事故。父亲带走的两把刀由两个幸存者送回，父亲却没有回来，两人还争说是自己害了他。逢蒲继承这对磨得只合父母手形的旧刀，四处为人开路，也各跟两人走过一季，想弄清父亲究竟有没有来得及给自己开一条路。他教唐止绯认刃，也肯把旅途日记借给只见一面的凌若牙。",
+  "base": {
+    "hp": 2437,
+    "atk": 645,
+    "def": 141,
+    "spd": 107,
+    "spAtk": 400,
+    "spDef": 129,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs131-basic",
+      "name": "步逢蒲·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs131-skill-1",
+      "name": "轻开线",
+      "desc": "260% 物攻，破甲 2 回合；目标已有破甲时，改为无视 35% 物防。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "targetDescription": "敌方一列",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "认回自己的白线：主目标的破甲由步逢蒲本人施加时，无视物防由 35% 提高至 40%，总穿防不超过 60%。",
+      "tags": [
+        "体术",
+        "线"
+      ],
+      "quantities": [
+        {
+          "value": 260,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 35,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs131-skill-2",
+      "name": "重走旧线",
+      "desc": "340% 物攻，兽化目标追 60%；攻击后受伤害 +10% 直到下次行动开始。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "体术",
+        "线"
+      ],
+      "quantities": [
+        {
+          "value": 340,
+          "unit": "%"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "value": 10,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs131-skill-3",
+        "name": "双刀问兽",
+        "desc": "普攻交替使用破甲刀（100% 物攻，破甲 1 回合）与斩流刀（150% 物攻）。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术",
+          "线"
+        ],
+        "quantities": [
+          {
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 150,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs131-skill-4",
+        "name": "代走一程",
+        "desc": "本场前两个友方阵亡各使其 +20 怒、速度 +10%（2 回合）。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术",
+          "线"
+        ],
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs131/assets/portrait.webp",
+  "battleImg": "content/cards/xs131/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "separate-cutout",
+    "assets": {
+      "portrait": {
+        "sourceFile": "image-448c1b06-85fb-499f-935f-69ea7c42b6ce.png",
+        "sourceSha256": "c57fbbf26cdf765a8a4d66753d1edebd0e15c33a6914bd40efa1899c2924a6a4",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "file": "portrait.webp",
+        "bytes": 1888586,
+        "sha256": "aa4d289f4021d6be9acff54527eb4be7012820c5b6be104585fcfd452dbed77d",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "image-cfc83cc1-f919-4d38-8d3d-1655afd84504.png",
+        "sourceSha256": "6462ff19f735a7dc768335f9624a58d4cce4bf8c09e65f5766729b0141af5808",
+        "width": 1231,
+        "height": 1278,
+        "alpha": [
+          0,
+          255
+        ],
+        "transparentFraction": 0.585471,
+        "visibleBounds": [
+          41,
+          0,
+          1155,
+          1278
+        ],
+        "file": "portrait-cut.webp",
+        "bytes": 1037184,
+        "sha256": "2cb1d38a50972b2346384d3d34f81508944160a716d388890ab8ed42471c576b",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs131",
+    "number": 131,
+    "name": "步逢蒲",
+    "title": "一轻一重",
+    "rarity": "SSR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "远岸来信",
+    "faction": "驮址，随行脚走，旅途日记是他的门牌簿",
+    "origin": "天赋异能（轻开线、重走旧线）；双刀为父母遗物",
+    "address": "驮址，随行脚走，旅途日记是他的门牌簿",
+    "biography": "步逢蒲的母亲削冰，刀轻，取的一片薄冰能照见眼珠。父亲开冰路，刀沉，能把裂口沿出去好长。一艘运俘冰船出了事故。父亲带走的两把刀由两个幸存者送回，父亲却没有回来，两人还争说是自己害了他。逢蒲继承这对磨得只合父母手形的旧刀，四处为人开路，也各跟两人走过一季，想弄清父亲究竟有没有来得及给自己开一条路。他教唐止绯认刃，也肯把旅途日记借给只见一面的凌若牙。",
+    "appearance": "步逢蒲是气质爽朗的双刀少女，乌黑长发扎成高马尾，发根宽绳结一青一褐，像两种性情并肩系在一起。她有暖蜜色肌肤，金褐杏眼明亮，笑时左颊浅窝轻轻陷下。靛蓝与霜白相间的短羽织收在腰带里，窄袖便于挥刀，分片裙摆配墨色长裤和软底绑靴；两柄长刀一柄雪青缠布，一柄麦褐缠布，护手都磨得圆润。她压低重心，先用轻刀拨开一线细霜，另一把沉刀仍稳稳贴着身侧；发尾扬起时她回头一笑，看似随性，脚下却把同行者能踩稳的每一步都算得很细。",
+    "event": "退冰的年份，他终于看见父亲那艘船的底。薄浅的一刀在前，重刀跟着走，这是父亲临时借了妻子的刀，在脚下开过一扇逃生口。两个幸存者跟他下去，第一次说出了彼此一直替对方隐瞒的半句话：一个带父亲踏上危险的冰，另一个先于父亲钻出了那道缝。两人各说自己害死他，才让家属误以为总有一个说谎。逢蒲拓下刀痕，把可从舱底出去的路画进日记。父亲下落一栏仍写\"未归\"。他能拿回家给母亲看的，是父亲最后真做成的那件事。",
+    "abilities": [
+      {
+        "name": "轻开线",
+        "description": "母亲的轻刀擦过冰面，只飞起一丝白粉。用靴尖蹭开，底下硬冰已经软出一道发白的细痕，却还没裂成路。这样的痕一次只留得下一条，他得先想清楚要带谁走、走去哪儿。分心在旁边比画第二条，沉刀落下时反而没路可循。"
+      },
+      {
+        "name": "重走旧线",
+        "description": "那根白线还在，父亲的沉刀沿它跟上去。岸上人先看见远处线尾张开一道细口，才听见近处冰层深处传来闷响，原先走不透的厚冰从头到尾分开。轻刀若没来过，同一把沉刀落在同一片冰上，也只能在脚前留下个白坑。"
+      },
+      {
+        "name": "双刀问兽",
+        "description": "两刀并走，好像一轻一重两句话叩在同一块兽甲上。厚甲表面还严丝合缝，底下已经答回一声空响，接着整片甲错开半寸。两把刀都送了出去，收势时他的双臂得向两边张开一瞬，胸前那幅蓝白条纹便无遮无掩。"
+      },
+      {
+        "name": "代走一程",
+        "description": "他亲眼看见同行者倒下，本来磨得抬不动的脚，忽然又能拔出深雪，替那人把未完的一段走下去。这股借来的气力头两回才有，且每回都会用尽。走到第三个倒下的同伴身边，他仍可以背人，那时靠的是自己的腿。走多远也叫不醒死者。"
+      }
+    ],
+    "related": "凌若牙（借日记）、唐止绯（学认刃）、运俘冰船的两个幸存者、母亲",
+    "skills": [
+      {
+        "id": "xs131-skill-1",
+        "name": "轻开线",
+        "type": "小技能",
+        "target": "敌方一列",
+        "text": "260% 物攻，破甲 2 回合；目标已有破甲时，改为无视 35% 物防。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "认回自己的白线：主目标的破甲由步逢蒲本人施加时，无视物防由 35% 提高至 40%，总穿防不超过 60%。",
+        "visual": "母亲的轻刀擦出一线白粉，沿自己留过的旧痕缓缓描深；极薄的刀光贴着冰纹向远处延去，白屑如细雪悬起，未断的硬冰只露出一道待人接续的窄隙。",
+        "tags": [
+          "体术",
+          "线"
+        ],
+        "narrativeAbility": "轻开线",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 260,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 35,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs131-skill-2",
+        "name": "重走旧线",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "340% 物攻，兽化目标追 60%；攻击后受伤害 +10% 直到下次行动开始。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "那根白线还在，父亲的沉刀沿它跟上去。岸上人先看见远处线尾张开一道细口，才听见近处冰层深处传来闷响，原先走不透的厚冰从头到尾分开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术",
+          "线"
+        ],
+        "narrativeAbility": "重走旧线",
+        "quantities": [
+          {
+            "value": 340,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs131-skill-3",
+        "name": "双刀问兽",
+        "type": "被动",
+        "target": "自身",
+        "text": "普攻交替使用破甲刀（100% 物攻，破甲 1 回合）与斩流刀（150% 物攻）。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "两刀并走，好像一轻一重两句话叩在同一块兽甲上。厚甲表面还严丝合缝，底下已经答回一声空响，接着整片甲错开半寸。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术",
+          "线"
+        ],
+        "narrativeAbility": "双刀问兽",
+        "quantities": [
+          {
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 150,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs131-skill-4",
+        "name": "代走一程",
+        "type": "被动",
+        "target": "自身",
+        "text": "本场前两个友方阵亡各使其 +20 怒、速度 +10%（2 回合）。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他亲眼看见同行者倒下，本来磨得抬不动的脚，忽然又能拔出深雪，替那人把未完的一段走下去。这股借来的气力头两回才有，且每回都会用尽。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术",
+          "线"
+        ],
+        "narrativeAbility": "代走一程",
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs131-basic",
+      "name": "步逢蒲·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "他试路时，先有一线白粉越过靴尖，等粉屑缓缓落回冰面，那声属于沉刀的、从脚底传上来的闷响才到。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "轻开线",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2437,
+      "speed": 107,
+      "atk": 645,
+      "def": 141,
+      "spAtk": 400,
+      "spDef": 129
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与单体输出定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "双刀交换",
+        "text": "可选择普攻循环从任意一刀开始，每次切换 -10 怒。"
+      },
+      {
+        "star": 11,
+        "name": "桃源遗志",
+        "text": "本场首次阵亡时，给同列存活者一枚遗志：下一次物理技能追 140% 步逢蒲物攻（快照），仅一次，不传递。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs060",
+        "targetIds": [
+          "xs060"
+        ],
+        "name": "步逢蒲 × 唐止绯",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs038",
+        "targetIds": [
+          "xs038"
+        ],
+        "name": "步逢蒲 × 蓝叩",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +12%",
+        "percent": 12,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs045",
+        "targetIds": [
+          "xs045"
+        ],
+        "name": "步逢蒲 × 许单舟",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +6%",
+        "percent": 6,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs041",
+        "targetIds": [
+          "xs041"
+        ],
+        "name": "步逢蒲 × 甘檐声",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +13%",
+        "percent": 13,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs043",
+        "targetIds": [
+          "xs043"
+        ],
+        "name": "步逢蒲 × 傅煤心",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +12%",
+        "percent": 12,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs060",
+        "name": "唐止绯",
+        "type": "生平原句",
+        "text": "他教唐止绯认刃，也肯把旅途日记借给只见一面的凌若牙。"
+      },
+      {
+        "targetId": "xs130",
+        "name": "凌若牙",
+        "type": "生平原句",
+        "text": "他教唐止绯认刃，也肯把旅途日记借给只见一面的凌若牙。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Kozuki_Oden",
+      "originalName": "光月御田",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "131-步逢蒲一轻一重",
+      "image": "assets/characters/Kozuki_Oden.jpg",
+      "face": "assets/characters/Kozuki_Oden-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c04+c27",
+      "originalSkillNames": [
+        "桃源十拳",
+        "御田二刀流·枪拟鬼",
+        "阎魔与天羽羽斩",
+        "开国之志"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "首回合没有免费满怒；保护卡可抵消关键一次技能。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "anchorNames": [
+          "龙音",
+          "雪翎"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1430,
+          "atk": 365,
+          "def": 102.5,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 2288,
+          "atk": 657,
+          "def": 125.05,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 644,
+            "speed": 69,
+            "atk": 92,
+            "def": 55,
+            "spAtk": 57,
+            "spDef": 50
+          },
+          "base": {
+            "hp": 644,
+            "atk": 92,
+            "def": 55,
+            "spd": 69
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 604.571428571,
+          "mainAttack": 93.714285714,
+          "defense": 48.642857143,
+          "speed": 78.857142857
+        },
+        "factors": {
+          "hp": 1.065217391,
+          "mainAttack": 0.981707317,
+          "defense": 1.079295154,
+          "speed": 0.9
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.619565217,
+          "physicalDefense": 1.047619048,
+          "specialDefense": 0.952380952
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "分心在旁边比画第二条，沉刀落下时反而没路可循。轻刀若没来过，同一把沉刀落在同一片冰上，也只能在脚前留下个白坑。",
+    "mechanic": {
+      "title": "一轻一重",
+      "summary": "轻开线：260% 物攻，破甲 2 回合；目标已有破甲时，改为无视 35% 物防。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 重走旧线：340% 物攻，兽化目标追 60%；攻击后受伤害 +10% 直到下次行动开始。",
+      "highlights": [
+        "轻开线",
+        "重走旧线",
+        "双刀问兽",
+        "代走一程"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "轻开线",
+        "text": "分心在旁边比画第二条，沉刀落下时反而没路可循。"
+      },
+      {
+        "name": "重走旧线",
+        "text": "轻刀若没来过，同一把沉刀落在同一片冰上，也只能在脚前留下个白坑。"
+      },
+      {
+        "name": "双刀问兽",
+        "text": "两把刀都送了出去，收势时他的双臂得向两边张开一瞬，胸前那幅蓝白条纹便无遮无掩。"
+      },
+      {
+        "name": "代走一程",
+        "text": "走多远也叫不醒死者。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "靛蓝为主，霜白为辅，雪青与麦褐点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": [
+        {
+          "id": "thread",
+          "name": "丝线",
+          "tag": "线",
+          "maxGroups": 1,
+          "linkedEnemies": 2,
+          "duration": 2,
+          "durationUnit": "回合",
+          "sharedDamage": 0.25,
+          "text": "连接2名敌方本体，持续2回合，同时最多1组；其中一人受到直接伤害时，另一人受到该伤害25%的牵连伤害。牵连不递归。卡内明确的持续时间覆盖默认值。"
+        }
+      ]
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs131-basic",
+          "name": "步逢蒲·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "他试路时，先有一线白粉越过靴尖，等粉屑缓缓落回冰面，那声属于沉刀的、从脚底传上来的闷响才到。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "轻开线"
+        },
+        "skills": [
+          {
+            "id": "xs131-skill-1",
+            "name": "轻开线",
+            "type": "小技能",
+            "target": "敌方一列",
+            "text": "260% 物攻，破甲 2 回合；目标已有破甲时，改为无视 35% 物防。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "认回自己的白线：主目标的破甲由步逢蒲本人施加时，无视物防由 35% 提高至 40%，总穿防不超过 60%。",
+            "visual": "母亲的轻刀擦出一线白粉，沿自己留过的旧痕缓缓描深；极薄的刀光贴着冰纹向远处延去，白屑如细雪悬起，未断的硬冰只露出一道待人接续的窄隙。",
+            "tags": [
+              "体术",
+              "线"
+            ],
+            "narrativeAbility": "轻开线",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs131-skill-2",
+            "name": "重走旧线",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "340% 物攻，兽化目标追 60%；攻击后受伤害 +10% 直到下次行动开始。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "那根白线还在，父亲的沉刀沿它跟上去。岸上人先看见远处线尾张开一道细口，才听见近处冰层深处传来闷响，原先走不透的厚冰从头到尾分开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术",
+              "线"
+            ],
+            "narrativeAbility": "重走旧线"
+          },
+          {
+            "id": "xs131-skill-3",
+            "name": "双刀问兽",
+            "type": "被动",
+            "target": "自身",
+            "text": "普攻交替使用破甲刀（100% 物攻，破甲 1 回合）与斩流刀（150% 物攻）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "两刀并走，好像一轻一重两句话叩在同一块兽甲上。厚甲表面还严丝合缝，底下已经答回一声空响，接着整片甲错开半寸。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术",
+              "线"
+            ],
+            "narrativeAbility": "双刀问兽"
+          },
+          {
+            "id": "xs131-skill-4",
+            "name": "代走一程",
+            "type": "被动",
+            "target": "自身",
+            "text": "本场前两个友方阵亡各使其 +20 怒、速度 +10%（2 回合）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他亲眼看见同行者倒下，本来磨得抬不动的脚，忽然又能拔出深雪，替那人把未完的一段走下去。这股借来的气力头两回才有，且每回都会用尽。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术",
+              "线"
+            ],
+            "narrativeAbility": "代走一程"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p260 armor",
+    "ultimate": "one p340"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs131/card.json",
+      "sha256": "e8a65f45a6e2e2de86e728e536785593cc6ca62ef0e242f1958e5c0667d0f3ec"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

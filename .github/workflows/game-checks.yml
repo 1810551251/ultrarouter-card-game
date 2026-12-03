@@ -61,7 +61,7 @@ jobs:
           mkdir "$RUNNER_TEMP/game-evidence"
           sh scripts/build-half-cpu.sh --run --rm -e GOMAXPROCS=1 -e GACHA_REVIEW_BASELINE \
             -v "$PWD:/src:ro" -v "$RUNNER_TEMP/game-evidence:/out" \
-            ubuntu:24.04 sh /src/docs/pr-six-unit-guilds/harness/run.sh
+            ubuntu:24.04 sh /src/docs/pr-archipelago/harness/ci.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

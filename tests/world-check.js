@@ -58,7 +58,7 @@ test("player sees the featured pool, can only spend tickets, and receives confir
   assert.match(api.cardSourceDescription(exclusive),/强者世界/);
   assert(!api.growthHeroOptions("c03").includes('value="c03"'));
   assert(api.growthHeroOptions("c01").includes('value="c01"'));
-  assert.equal(api.cardSourceDescription(all.find(card => card.id === "c16")),"常驻召唤");
+  assert.equal(api.cardSourceDescription(all.find(card => card.id === "c16")),"常驻召唤、副本碎片");
 });
 
 test("weekend disables pulling while past-week claims remain reachable; previous account responses are discarded", async context => {

@@ -1,0 +1,402 @@
+{
+  "id": "xs174",
+  "name": "田画眉",
+  "rarity": "SSR",
+  "elem": "dark",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "她替人画过讨喜的脸，也画过一看就会挨骂的脸。最难的一笔是给父亲画喜相。父亲欠着船租，偏要新年那日叫大家都觉得他过得很好。她画得太像，直到春天才有人问起老人的炉里怎么没烟。后来做面具，她总在里沿写明何时该揭下面来。",
+  "base": {
+    "hp": 1976,
+    "atk": 351,
+    "def": 110,
+    "spd": 124,
+    "spAtk": 468,
+    "spDef": 122,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs174-basic",
+      "name": "田画眉·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs174-skill-1",
+      "name": "借目色",
+      "desc": "观察按主攻最高或血线最低选单体的敌人。",
+      "targetDescription": "一名尚未锁定下次目标的敌方",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "镜路假身",
+        "工坊继件",
+        "假面",
+        "侧位"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs174-skill-2",
+      "name": "蒙机关",
+      "desc": "给己方在场机关装假面，诱导一次规则选敌，机关按实受伤害扣除生命。",
+      "targetDescription": "一具已经在己方侧位的工作机关",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "镜路假身",
+        "工坊继件",
+        "假面",
+        "侧位"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs174-skill-3",
+        "name": "偏一顾",
+        "desc": "该敌下一次按同一判据选单体、且尚未锁定时，改选戴面的侧机1次。仅改变初选，伤害和后续效果照着机关自身结算；不挡全体、定格和点名。",
+        "targetDescription": "画样时观察的敌方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "里沿还款数：若假面确实骗过的是“最低生命”判据且侧机承受直接伤害，画眉回10怒，每次假面限1次。",
+        "tags": [
+          "镜路假身",
+          "工坊继件",
+          "假面",
+          "侧位"
+        ]
+      },
+      {
+        "atlasSkillId": "xs174-skill-4",
+        "name": "漏真木",
+        "desc": "被选中1次即褪色，即使随后攻击落空也不恢复。侧机被清、假面超时或已锁定时不能换脸改命；褪色不制造零件。",
+        "targetDescription": "借了脸的侧机",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "镜路假身",
+          "工坊继件",
+          "假面",
+          "侧位"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs174/assets/portrait.webp",
+  "battleImg": "content/cards/xs174/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 彩面赭石为主，桐木淡黄为辅，眉梢烟_1796336648676-isp43w2qohn_01 (1).png",
+        "sourceSha256": "2bc28b2ffcb60daba558fed278daa422616cf9d26bc200c835451b2c5551176d",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 2117022,
+        "sha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 彩面赭石为主，桐木淡黄为辅，眉梢烟_1796336648676-isp43w2qohn_01 (1).png",
+        "sourceSha256": "2bc28b2ffcb60daba558fed278daa422616cf9d26bc200c835451b2c5551176d",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 2117022,
+        "sha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs174",
+    "number": 174,
+    "name": "田画眉",
+    "title": "做第一眼生意的人",
+    "rarity": "SSR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "借面过桥",
+    "origin": "器物（看客机关面）",
+    "address": "驮址·月影王庭轮值议船，侧廊面具摊",
+    "biography": "她替人画过讨喜的脸，也画过一看就会挨骂的脸。最难的一笔是给父亲画喜相。父亲欠着船租，偏要新年那日叫大家都觉得他过得很好。她画得太像，直到春天才有人问起老人的炉里怎么没烟。后来做面具，她总在里沿写明何时该揭下面来。",
+    "appearance": "侧廊里的田画眉眼尾短，眉梢却一直伸向太阳穴，把干净露出的前额衬得很宽。少女把褐发盘在头顶，几根刷子横插发髻，袖缘卷出一线胭粉；十指深浅不同的赭石颜料留得到处都是。桐木小机关拴在工作裙腰旁，只有头和肩，削平的木胸口把它和真人截然分开。她一手扶面，一手在面边轻轻补上一笔，让还没选定的人先往那边瞧。假面的里沿仍然能读到一行旧字，机关的手脚没有凭空长出来。",
+    "storyAppearance": "眼尾短，眉梢长得几乎到了太阳穴，十指不同程度沾着赭色。腰旁挂一具只有头肩的木机关；活起来时脸并不变美，只是人会忍不住先朝它看一眼。",
+    "palette": "彩面赭石为主，桐木淡黄为辅，眉梢烟黑与袖缘胭粉点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "议船交班，等投状纸的渔户被一位总挑衣着最寒酸者盘问的收纸人堵住。画眉把灰脸给了木机，那人果然先叫住它，渔户争到一次当面开口的机会。那张纸告的却是她父亲当年赖掉的船租。画眉没有再给自己做一张认不出的脸，拿着纸上船作证。回家以后她在父亲那张喜相里沿添了一个小数字，正是两人商定每月该还的数目。",
+    "related": "连芍（181）、柴戎（182）；议庭七户的传话脚",
+    "storyLinks": [
+      {
+        "targetId": "xs181",
+        "name": "连芍",
+        "type": "相关栏原句",
+        "text": "连芍（181）、柴戎（182）；议庭七户的传话脚"
+      },
+      {
+        "targetId": "xs182",
+        "name": "柴戎",
+        "type": "相关栏原句",
+        "text": "连芍（181）、柴戎（182）；议庭七户的传话脚"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "借目色",
+        "description": "先看清来人依什么挑目标，例如总挑看似最弱的那个，才画得出相应的第一眼。"
+      },
+      {
+        "name": "蒙机关",
+        "description": "把假面安在原有的侧架小机上，不多出第二个真人，也不给它被仿者的本领。"
+      },
+      {
+        "name": "偏一顾",
+        "description": "可在对方尚未定准时改一次选择；朝固定窗格来的目光，和扫过全船的灯都照常到。"
+      },
+      {
+        "name": "漏真木",
+        "description": "一经选中面色即褪，里沿的字露出。已经点了名的传唤不能靠换一张脸撤去。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs174-skill-1",
+        "name": "借目色",
+        "type": "小技能",
+        "target": "一名尚未锁定下次目标的敌方",
+        "text": "观察按主攻最高或血线最低选单体的敌人。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "镜路假身",
+          "工坊继件",
+          "假面",
+          "侧位"
+        ],
+        "narrativeAbility": "借目色",
+        "visual": "先看清来人依什么挑目标，例如总挑看似最弱的那个，才画得出相应的第一眼。",
+        "upgrade": "",
+        "designText": "观察其上一次单体技能是否按最高攻击或最低生命选人，记下其中1种判据，持续2轮。看不清判据便不记；固定人名、固定格和范围不作画样。"
+      },
+      {
+        "id": "xs174-skill-2",
+        "name": "蒙机关",
+        "type": "必杀",
+        "target": "一具已经在己方侧位的工作机关",
+        "text": "给己方在场机关装假面，诱导一次规则选敌，机关按实受伤害扣除生命。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "镜路假身",
+          "工坊继件",
+          "假面",
+          "侧位"
+        ],
+        "narrativeAbility": "蒙机关",
+        "visual": "把假面安在原有的侧架小机上，不多出第二个真人，也不给它被仿者的本领。",
+        "upgrade": "",
+        "designText": "把所记判据画成1副假面，装到原有侧架机关上，至下轮末。给假面优先匹配这1种判据的外表，不复制被仿者的属性、技能、职业或本体格。没有机关不能装。"
+      },
+      {
+        "id": "xs174-skill-3",
+        "name": "偏一顾",
+        "type": "被动",
+        "target": "画样时观察的敌方",
+        "text": "该敌下一次按同一判据选单体、且尚未锁定时，改选戴面的侧机1次。仅改变初选，伤害和后续效果照着机关自身结算；不挡全体、定格和点名。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "镜路假身",
+          "工坊继件",
+          "假面",
+          "侧位"
+        ],
+        "narrativeAbility": "偏一顾",
+        "visual": "可在对方尚未定准时改一次选择；朝固定窗格来的目光，和扫过全船的灯都照常到。",
+        "upgrade": "里沿还款数：若假面确实骗过的是“最低生命”判据且侧机承受直接伤害，画眉回10怒，每次假面限1次。",
+        "enhancementStatus": "proposal"
+      },
+      {
+        "id": "xs174-skill-4",
+        "name": "漏真木",
+        "type": "被动",
+        "target": "借了脸的侧机",
+        "text": "被选中1次即褪色，即使随后攻击落空也不恢复。侧机被清、假面超时或已锁定时不能换脸改命；褪色不制造零件。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "镜路假身",
+          "工坊继件",
+          "假面",
+          "侧位"
+        ],
+        "narrativeAbility": "漏真木",
+        "visual": "一经选中面色即褪，里沿的字露出。已经点了名的传唤不能靠换一张脸撤去。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs174-basic",
+      "name": "田画眉·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 1976,
+      "speed": 124,
+      "atk": 351,
+      "def": 110,
+      "spAtk": 468,
+      "spDef": 122
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 时雨的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "连看两次眼色",
+        "ability": "借目色",
+        "text": "该敌方最近2次单体技能确实按同一判据选人时，借目色对这1种判据的记录由2轮延至3轮，每次观察最多延1轮。固定格、点名或已经锁定的选择不作样。"
+      },
+      {
+        "star": 11,
+        "name": "面背垫木",
+        "ability": "蒙机关",
+        "text": "装的是「最高攻击」画样时，若假面确实把尚未锁定的来术引到侧机，其首段直接伤害对这具机关降低20%，每面限1段。假面仍在被选中时褪色；不替机关加行动，也不借别人的属性。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/173-182-借面过桥.md",
+      "storyAnchor": "p174",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "control",
+        "anchorIds": [
+          "c09"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "镜路假身",
+      "summary": "先知道对方第一眼在挑什么，才能把那一眼引去已有的侧架。",
+      "highlights": [
+        "工坊继件",
+        "假面",
+        "侧位"
+      ]
+    },
+    "counter": "换一种选敌判据，先拆机关，或直接使用范围、固定格和点名技能。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "镜路假身",
+        "工坊继件"
+      ],
+      "hook": "她帮人把状纸送进议庭，纸上告的却是自己的父亲。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "self studyMask",
+    "ultimate": "self dressMachine"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs174/card.json",
+      "sha256": "99c6ab39dc57b5a0344e61a7f5512796cba75e11a9a591912d73280db97bc3ee"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

@@ -101,7 +101,8 @@ func validateGachaBuildState(state *GachaGameState) error {
 		}
 	}
 	for id, spent := range state.Daily.EffortSpent {
-		if gachaGirl(id) == nil || state.Girls[id] == nil || spent < 0 || spent > 10 {
+		// Retain legacy counters for save compatibility, without a daily cap.
+		if gachaGirl(id) == nil || state.Girls[id] == nil || spent < 0 || spent > gachaMaxResource {
 			return ErrGachaRunState
 		}
 	}

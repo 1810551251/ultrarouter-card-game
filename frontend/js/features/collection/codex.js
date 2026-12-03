@@ -1,5 +1,6 @@
-/* The atlas lists implemented game heroes; ownership and fragments come from SAVE. */
-const CODEX_ROLES = {tank:"守护",sdps:"单体输出",adps:"群体输出",heal:"治疗",support:"辅助"};
+/* Preview cards are visible in the atlas; only GIRLS participate in server gameplay. */
+const codexCards = () => [...GIRLS, ...(typeof CODEX_PREVIEWS === "undefined" ? [] : CODEX_PREVIEWS)];
+const CODEX_ROLES = {tank:"守护",sdps:"单体输出",adps:"群体输出",heal:"治疗",support:"辅助",assault:"突击",caster:"术师",healer:"医师"};
 const CODEX_TABS = {skills:"卡牌技能",story:"人物档案",bonds:"人物羁绊",sources:"收录与获取"};
 let codexState = null;
 let codexDialogState = null;
@@ -13,23 +14,33 @@ function currentCodex() {
 }
 
 function codexOwnership(girl) {
+  if (girl.availability === "preview") return {owned:false, shards:0, need:0, status:"preview"};
   const own = SAVE?.girls?.[girl.id], owned = Boolean(own?.star > 0), shards = own?.shards || 0, need = RARITY[girl.rarity].shardToUnlock;
   return {owned,shards,need,status:owned ? "owned" : shards >= need ? "ready" : shards > 0 ? "shards" : "missing"};
 }
 
-function codexLore(id) { return GIRLS.find(girl => girl.id === id)?.atlas || (typeof CODEX_LORE === "undefined" ? {} : CODEX_LORE[id] || {}); }
+function codexLore(id) {
+  const fallback = typeof CODEX_LORE === "undefined" ? {} : CODEX_LORE[id] || {};
+  const card = codexCards().find(girl => girl.id === id), source = card?.atlas || {};
+  const note = card?.availability === "preview" ? "图鉴预览：已收录战斗工作台的数值和技能，专属机制尚未接入本游戏服务端，暂不可获取或上阵。" : card?.development?.status === "draft" ? "基础适配：本页完整技能为战斗工作台参考。当前游戏仅结算下列基础普攻与怒气技；专属机制和高星强化尚未接入。" : source.implementationNote;
+  return {...fallback,...source,...(note ? {implementationNote:note} : {}),runtimeSkills:card?.development?.status === "draft" ? card.skills : null};
+}
+
+function codexRarity(girl) {
+  return codexLore(girl.id).rarity || girl.rarity;
+}
 
 function codexMatches() {
   const state = currentCodex(), query = state.query.trim().toLocaleLowerCase();
-  return GIRLS.filter(girl => {
+  return codexCards().filter(girl => {
     const own = codexOwnership(girl), lore = codexLore(girl.id);
     const status = state.status === "all" || state.status === "owned" && own.owned || state.status === "missing" && !own.owned || state.status === "shards" && !own.owned && own.shards > 0 || state.status === "ready" && own.status === "ready";
-    return status && (state.rarity === "all" || girl.rarity === state.rarity) && (state.role === "all" || girl.role === state.role) && (!query || [girl.name,girl.desc,lore.title,lore.faction,lore.address,girl.skills.normal.name,girl.skills.skill.name,...(lore.abilities || []).map(entry => entry.name)].join(" ").toLocaleLowerCase().includes(query));
+    return status && (state.rarity === "all" || codexRarity(girl) === state.rarity) && (state.role === "all" || girl.role === state.role) && (!query || [girl.name,girl.desc,lore.title,lore.faction,lore.address,girl.skills.normal.name,girl.skills.skill.name,...(lore.abilities || []).map(entry => entry.name)].join(" ").toLocaleLowerCase().includes(query));
   });
 }
 
 function openCodex(id) {
-  if (!requireGame() || id && !GIRLS.some(girl => girl.id === id)) return;
+  if (!requireGame() || id && !codexCards().some(girl => girl.id === id)) return;
   const state = currentCodex();
   if (id) { state.id=id; state.mobileDetail=true; state.query=""; state.rarity=state.role=state.status="all"; }
   closeModal();
@@ -38,7 +49,7 @@ function openCodex(id) {
 }
 
 function selectCodexHero(id) {
-  if (!requireGame() || !GIRLS.some(girl => girl.id === id)) return;
+  if (!requireGame() || !codexCards().some(girl => girl.id === id)) return;
   closeCodexDialogs(false);
   const state = currentCodex();
   state.id=id; state.mobileDetail=true;
@@ -56,7 +67,7 @@ function renderCodex() {
     root.dataset.session = `${state.epoch}:${state.owner}`;
     root.innerHTML = `<aside class="cx-roster" aria-label="人物名录"><header class="cx-roster-head"><button type="button" class="cx-back" data-codex-action="squad" aria-label="返回编队">‹</button><div><h2>人物名录</h2><small>群星档案 · 星霜少女</small></div><button type="button" id="codex-sync" class="cx-back" data-codex-action="sync" aria-label="同步角色与碎片" title="同步角色与碎片">↻</button></header>
       <label class="cx-search"><span aria-hidden="true">⌕</span><input id="codex-search" type="search" placeholder="搜索姓名、技能或地域" aria-label="搜索人物" autocomplete="off"></label>
-      <div class="cx-rarity" role="group" aria-label="稀有度筛选">${["all", "SSR", "SR", "S", "R"].map(rarity => `<button type="button" data-codex-rarity="${rarity}" aria-pressed="false">${rarity === "all" ? "全部" : rarity}</button>`).join("")}</div>
+      <div class="cx-rarity" role="group" aria-label="稀有度筛选">${["all", "SSR", "SR", "S", "R", "A", "B"].map(rarity => `<button type="button" data-codex-rarity="${rarity}" aria-pressed="false">${rarity === "all" ? "全部" : rarity}</button>`).join("")}</div>
       <div class="cx-filters"><select id="codex-role" aria-label="战斗定位"><option value="all">全部定位</option>${Object.entries(CODEX_ROLES).map(([value,label]) => `<option value="${value}">${label}</option>`).join("")}</select><select id="codex-status" aria-label="获取状态"><option value="all">全部状态</option><option value="owned">已获得</option><option value="missing">未获得</option><option value="shards">已有碎片</option><option value="ready">可合成</option></select></div>
       <div class="cx-roster-tools"><span id="codex-filter-summary"></span><button type="button" data-codex-action="reset">重置筛选</button></div><p id="codex-count" role="status"></p><p id="codex-status-message" role="status" hidden></p><div id="codex-grid" class="cx-grid" aria-label="英雄列表"></div><footer class="cx-roster-footer">✧ 每一颗星，都有自己的来处。</footer></aside><section id="codex-detail" class="cx-detail" aria-label="人物详情" tabindex="-1"></section>`;
     root.onclick=codexClick;
@@ -76,14 +87,14 @@ function renderCodexRoster() {
   if (!Store.ready()) return;
   const state = currentCodex(), grid = document.getElementById("codex-grid");
   if (!grid) return;
-  const heroes=codexMatches(), owned=GIRLS.filter(girl => codexOwnership(girl).owned).length;
+  const heroes=codexMatches(), owned=codexCards().filter(girl => codexOwnership(girl).owned).length;
   const focused = grid.contains(document.activeElement) ? document.activeElement.dataset.codexId : "";
   document.getElementById("codex-search").value=state.query;
   document.getElementById("codex-role").value=state.role;
   document.getElementById("codex-status").value=state.status;
   document.querySelectorAll("[data-codex-rarity]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.codexRarity===state.rarity)));
   document.getElementById("codex-filter-summary").textContent=`当前显示 ${heroes.length} 位`;
-  document.getElementById("codex-count").textContent=`已获得 ${owned} / ${GIRLS.length} · ${GIRLS.filter(girl => codexOwnership(girl).status === "ready").length} 位可合成`;
+  document.getElementById("codex-count").textContent=`已获得 ${owned} / ${codexCards().length} · ${codexCards().filter(girl => codexOwnership(girl).status === "ready").length} 位可合成`;
   const statusMessage=document.getElementById("codex-status-message");
   statusMessage.textContent=state.error || (state.syncing ? "正在同步角色与碎片…" : "");
   statusMessage.hidden=!statusMessage.textContent;
@@ -91,8 +102,8 @@ function renderCodexRoster() {
   sync.disabled=state.syncing || state.busy;
   sync.setAttribute("aria-label",state.syncing ? "正在同步" : "同步角色与碎片");
   grid.innerHTML=heroes.map(girl => {
-    const own=codexOwnership(girl), label=own.owned ? "已获得" : own.status === "ready" ? "可合成" : "未获得";
-    return `<button type="button" class="cx-card" data-codex-id="${girl.id}" data-rarity="${girl.rarity}" data-owned="${own.owned}" data-status="${own.status}" aria-pressed="${state.id === girl.id}" aria-label="${esc(girl.name)}，${label}，碎片 ${own.shards}/${own.need}"><span class="cx-avatar"><img src="${esc(girl.img)}" alt="" loading="lazy"></span><b>${esc(girl.name)}</b><small>${girl.rarity} · ${CODEX_ROLES[girl.role]}</small><span class="cx-card-state">${label}${!own.owned && own.shards ? `<span>${own.shards}/${own.need} 碎片</span>` : ""}</span></button>`;
+    const own=codexOwnership(girl), label=own.status === "preview" ? "图鉴预览" : own.owned ? "已获得" : own.status === "ready" ? "可合成" : "未获得", rarity=codexRarity(girl);
+    return `<button type="button" class="cx-card" data-codex-id="${girl.id}" data-rarity="${rarity}" data-owned="${own.owned}" data-status="${own.status}" aria-pressed="${state.id === girl.id}" aria-label="${esc(girl.name)}，${rarity} 品质，${label}，碎片 ${own.shards}/${own.need}"><span class="cx-avatar"><img src="${esc(girl.img)}" alt="" loading="lazy"></span><b>${esc(girl.name)}</b><small>${rarity} · ${CODEX_ROLES[girl.role]}</small><span class="cx-card-state">${label}${!own.owned && own.shards ? `<span>${own.shards}/${own.need} 碎片</span>` : ""}</span></button>`;
   }).join("") || '<div class="cx-empty"><span>✧</span><p>没有符合条件的伙伴</p><button type="button" data-codex-action="reset">清除筛选</button></div>';
   if (focused) grid.querySelector(`[data-codex-id="${focused}"]`)?.focus({preventScroll:true});
 }
@@ -115,11 +126,13 @@ function codexSkillMarkup(skill, index, basic = false) {
 
 function codexSkillsTab(lore) {
   const skills=lore.skills || [], stars=lore.highStars || [];
+  const implemented=lore.runtimeSkills ? `<article class="cx-story-card"><h3>当前游戏基础效果</h3>${Object.values(lore.runtimeSkills).map(skill=>`<h4>${esc(skill.name)}</h4>${codexParagraphs(skill.desc)}`).join("")}</article>` : "";
   const separate=lore.basic && !skills.some(skill => skill.id === lore.basic.id);
-  return `${codexHeading("把本领，写成星光","THE ART OF STARS",`${skills.length} 项技能 · ${separate ? "另含独立普攻" : "含基础普攻"}`)}<div class="cx-skill-list">${separate ? codexSkillMarkup(lore.basic,-1,true) : ""}${skills.map((skill,index)=>codexSkillMarkup(skill,index)).join("")}</div>
-    ${stars.length ? `${codexHeading("星阶共鸣","",lore.implementationNote ? "设计预览 · 尚未启用" : "依培养阶段解锁")}<div class="cx-awakening-grid">${stars.map(step=>`<article class="cx-awakening-card" data-star-milestone="${step.star}"><span class="cx-star-level">${step.star} ✦</span><h4>${esc(step.name)}</h4>${codexParagraphs(step.text)}</article>`).join("")}</div>` : ""}
+  const designNote = lore.implementationNote || lore.designNote;
+  return `${lore.implementationNote ? `<p class="cx-pair-note" data-implementation-note>${esc(lore.implementationNote)}</p>` : ""}${implemented}${codexHeading("把本领，写成星光","THE ART OF STARS",`${skills.length} 项技能 · ${separate ? "另含独立普攻" : "含基础普攻"}`)}<div class="cx-skill-list">${separate ? codexSkillMarkup(lore.basic,-1,true) : ""}${skills.map((skill,index)=>codexSkillMarkup(skill,index)).join("")}</div>
+    ${stars.length ? `${codexHeading("星阶共鸣","",designNote ? "设计预览 · 尚未启用" : "依培养阶段解锁")}<div class="cx-awakening-grid">${stars.map(step=>`<article class="cx-awakening-card" data-star-milestone="${step.star}"><span class="cx-star-level">${step.star} ✦</span><h4>${esc(step.name)}</h4>${codexParagraphs(step.text)}</article>`).join("")}</div>` : ""}
     ${lore.counter ? `<article class="cx-story-card cx-combat-note"><span class="cx-eyebrow">知其所长，也知其所限</span><h3>应对与边界</h3>${codexParagraphs(lore.counter)}</article>` : ""}
-    <div class="cx-pair-note"><span aria-hidden="true">✧</span><p>${esc(lore.implementationNote || "演示展现招式的施放意象；具体目标、费用与次数以技能条目为准。星霜演化是此图鉴的融合设计，尚未接入实战结算。")}</p></div>`;
+    <div class="cx-pair-note"><span aria-hidden="true">✧</span><p>${esc(designNote || "演示展现招式的施放意象；具体目标、费用与次数以技能条目为准。星霜演化是此图鉴的融合设计，尚未接入实战结算。")}</p></div>`;
 }
 
 function codexStoryTab(lore) {
@@ -167,7 +180,7 @@ function openCodexWorld() {
 
 function openCodexPreview(key) {
   if (!requireGame() || document.body.dataset.page !== "page-codex") return;
-  const state=currentCodex(), girl=GIRLS.find(hero=>hero.id === state.id), lore=codexLore(state.id);
+  const state=currentCodex(), girl=codexCards().find(hero=>hero.id === state.id), lore=codexLore(state.id);
   const skill=key === "basic" ? lore.basic : lore.skills?.[Number(key)];
   if (!girl || !skill) return;
   const view=codexDialog("preview","codex-preview-title",`<header class="cx-preview-heading"><p class="cx-eyebrow">A MOMENT OF STARRIME</p><h2 id="codex-preview-title">${esc(skill.name)}</h2><p>${esc(girl.name)} / ${esc(skill.type || "技能")} · ${esc(skill.target || "施放意象")}</p></header><div class="cx-preview-stage"><canvas id="codex-effect-canvas" aria-label="技能施放视觉演示"></canvas><div id="codex-effect-caption" class="cx-effect-caption" aria-live="polite"></div><span class="cx-stage-label" aria-hidden="true">✦ SKILL PREVIEW</span></div><div class="cx-preview-controls"><button type="button" class="cx-primary-button" data-codex-preview-control="replay"><span aria-hidden="true">↻</span> 再次施放</button><button type="button" class="cx-secondary-button" data-codex-preview-control="pause" aria-pressed="false">暂停</button><label class="cx-speed-control"><span>播放速度</span><select data-codex-preview-speed aria-label="技能演示播放速度"><option value="0.65">0.65×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div><p class="cx-preview-mechanic">${esc(skill.visual || `${girl.name}施展${skill.name}。`)}</p><p class="cx-preview-note">视觉演示用于呈现技能意象；具体效果请以技能条目为准。</p>`);
@@ -195,24 +208,25 @@ function codexTabMarkup(girl,state) {
   if (state.tab === "bonds") {
     const rules=typeof cultivationRules === "function" ? cultivationRules() : null;
     const bonds=rules && typeof collectionBonds === "function" ? collectionBonds(girl.id) : [];
-    const links=(lore.storyLinks || []).filter(link=>GIRLS.some(hero=>hero.id===link.targetId));
+    const links=(lore.storyLinks || []).filter(link=>codexCards().some(hero=>hero.id===link.targetId));
     const stories=links.length ? `${codexHeading("故事中的交集","THREADS THAT REMAIN","来自人物小传")}${links.map(link=>`<article class="cx-source-card"><span class="cx-eyebrow">${esc(link.type)}</span><h4>${esc(link.name)}</h4><p>${esc(link.text)}</p><div class="cx-story-links"><button type="button" data-codex-id="${link.targetId}">${esc(link.name)}的档案 ↗</button></div></article>`).join("")}` : "";
-    return `${stories}<div class="cx-section-heading"><h3>收藏与战术共鸣</h3><small>获得整卡后激活</small></div><p>集齐同组伙伴即可激活，无需同时上阵；仅有碎片不计入已获得。</p>${bonds.length ? bonds.map(bond=>`<article class="cx-bond"><header><h4>${esc(bond.spec.name)}</h4><em>${bond.percent ? "已激活" : `待集齐 ${bond.owned}/${bond.spec.members.length}`}</em></header><div class="cx-bond-members">${bond.spec.members.map(id=>GIRLS.find(hero=>hero.id===id)).filter(Boolean).map(hero=>`<button type="button" data-codex-id="${hero.id}" data-owned="${codexOwnership(hero).owned}"><img src="${esc(hero.img)}" alt="" loading="lazy"><b>${esc(hero.name)}</b><small>${codexOwnership(hero).owned ? "已获得" : "未获得"}</small></button>`).join("")}</div><p>当前${esc(CULTIVATION_STATS[bond.spec.stat] || bond.spec.stat)} +${bond.percent}% · 集齐 +${bond.spec.base}% · 全员 ${rules.bond_star} 星 +${bond.spec.advanced}%</p></article>`).join("") : '<div class="cx-empty"><p>暂无可展示的羁绊资料。</p></div>'}${rules ? `<p class="cx-bond-total">图鉴常驻加成：${esc(codexSummary())}</p>` : ""}`;
+    return `${stories}<div class="cx-section-heading"><h3>收藏与战术共鸣</h3><small>获得整卡后激活</small></div><p>集齐同组伙伴即可激活，无需同时上阵；仅有碎片不计入已获得。</p>${bonds.length ? bonds.map(bond=>`<article class="cx-bond"><header><h4>${esc(bond.spec.name)}</h4><em>${bond.percent ? "已激活" : `待集齐 ${bond.owned}/${bond.spec.members.length}`}</em></header><div class="cx-bond-members">${bond.spec.members.map(id=>codexCards().find(hero=>hero.id===id)).filter(Boolean).map(hero=>`<button type="button" data-codex-id="${hero.id}" data-owned="${codexOwnership(hero).owned}"><img src="${esc(hero.img)}" alt="" loading="lazy"><b>${esc(hero.name)}</b><small>${codexOwnership(hero).owned ? "已获得" : "未获得"}</small></button>`).join("")}</div><p>当前${esc(CULTIVATION_STATS[bond.spec.stat] || bond.spec.stat)} +${bond.percent}% · 集齐 +${bond.spec.base}% · 全员 ${rules.bond_star} 星 +${bond.spec.advanced}%</p></article>`).join("") : '<div class="cx-empty"><p>暂无可展示的羁绊资料。</p></div>'}${rules ? `<p class="cx-bond-total">图鉴常驻加成：${esc(codexSummary())}</p>` : ""}`;
   }
-  if (state.tab === "sources") return `${codexHeading("循星寻人","WHERE OUR PATHS MEET",lore.group || "")}<article class="cx-source-card"><span class="cx-eyebrow">人物收录</span><h4>${esc(lore.group)} · 第 ${String(lore.number).padStart(3,"0")} 号</h4><p>${esc(girl.name)}，${esc(lore.title)}。门牌记作「${esc(lore.address || lore.faction)}」。</p></article><article class="cx-source-card"><span class="cx-eyebrow">获取途径</span><h4>${esc(girl.name)}</h4><p>${esc(cardSourceDescription(girl))}</p><button type="button" class="cx-primary" data-codex-action="source">前往获取途径 ›</button></article><article class="cx-source-card"><h4>同卡碎片合成</h4><p>集齐 ${RARITY[girl.rarity].shardToUnlock} 枚${esc(girl.name)}碎片后，可在本页主动合成。未合成前不加入编队；合成后可在编队中上阵。</p><p>已获得伙伴的剩余碎片可用于后续培养。</p></article><button type="button" class="cx-secondary" data-codex-action="world">读一页百骸洲纪事 ↗</button>`;
+  if (state.tab === "sources" && girl.availability === "preview") return `<article class="cx-source-card"><h4>图鉴预览 · 暂未开放获取</h4><p>已同步战斗工作台档案与图片；完成服务端专属技能迁移并验证后再开放获取、碎片合成与编队。</p></article>`;
+  if (state.tab === "sources") return `${codexHeading("循星寻人","WHERE OUR PATHS MEET",lore.group || "")}<article class="cx-source-card"><span class="cx-eyebrow">人物收录</span><h4>${esc(lore.group)} · 第 ${String(lore.number).padStart(3,"0")} 号</h4><p>${esc(girl.name)}，${esc(lore.title)}。门牌记作「${esc(lore.address || lore.faction)}」。</p></article><article class="cx-source-card"><span class="cx-eyebrow">获取途径</span><h4>${esc(girl.name)}</h4><p>${esc(cardSourceDescription(girl))}</p><button type="button" class="cx-primary" data-codex-action="source">前往获取途径 ›</button></article><article class="cx-source-card"><h4>同卡碎片合成</h4><p>集齐 ${RARITY[girl.rarity].shardToUnlock} 枚${esc(girl.name)}碎片后，可在本页主动合成。未合成前不加入编队；合成后可在编队中上阵。</p>${codexRarity(girl) !== girl.rarity ? `<p>原档案品质为 ${esc(codexRarity(girl))}；当前玩法按 ${esc(girl.rarity)} 档接入，培养规则不变。</p>` : ""}<p>已获得伙伴的剩余碎片可用于后续培养。</p></article><button type="button" class="cx-secondary" data-codex-action="world">读一页百骸洲纪事 ↗</button>`;
   return codexSkillsTab(lore);
 }
 
 function renderCodexDetail() {
-  const state=currentCodex(), girl=GIRLS.find(hero=>hero.id===state.id), detail=document.getElementById("codex-detail");
+  const state=currentCodex(), girl=codexCards().find(hero=>hero.id===state.id), detail=document.getElementById("codex-detail");
   if (!girl || !detail) return;
   const own=codexOwnership(girl), lore=codexLore(girl.id), busy=state.busy || state.syncing;
   const summary=(lore.biography || "").split(/(?<=[。！？])/).slice(0,2).join("");
   const hadFocus=detail.contains(document.activeElement), scroll=detail.scrollTop, focusAction=hadFocus ? document.activeElement.dataset.codexAction : "", focusTab=document.activeElement?.dataset.codexTab;
   detail.dataset.hero=girl.id;
   detail.innerHTML=`<div class="cx-detail-top"><button type="button" class="cx-mobile-back" data-codex-action="roster">‹ 人物名录</button><span>群星档案 <b>NO. ${String(lore.number || Number(girl.id.slice(1))).padStart(3,"0")}</b></span><div class="cx-pager"><button type="button" data-codex-action="previous" aria-label="上一位英雄">‹</button><button type="button" data-codex-action="next" aria-label="下一位英雄">›</button></div></div>
-    <div class="cx-hero" style="--cx-accent:${ELEM[girl.elem].color}"><div class="cx-visual"><div class="cx-orbit" aria-hidden="true"></div><img class="cx-portrait" src="${esc(girl.battleImg || girl.img)}" alt="${esc(girl.name)}立绘"><span class="cx-visual-caption">群星初见 · 旧梦新篇</span></div><div class="cx-intro"><div class="cx-kicker"><span class="cx-badge" data-rarity="${girl.rarity}">${girl.rarity}</span><span>${esc(lore.group || "初见群星")}</span><span class="cx-hero-serial">NO. ${String(lore.number).padStart(3,"0")}</span></div><h2 class="cx-name">${esc(girl.name)}</h2><p class="cx-title">${esc(lore.title || girl.desc)}</p><div class="cx-tags"><span>${esc(lore.roleLabel || CODEX_ROLES[girl.role])}</span>${lore.origin ? `<span>${esc(lore.origin.split(/[（(＋+]/)[0])}</span>` : ""}</div><blockquote>${esc(summary)}</blockquote><p class="cx-address"><span>落脚之处</span><strong>${esc(lore.address || lore.faction || "")}</strong></p></div></div>
-    <section class="cx-acquisition" data-status="${own.status}" aria-label="获取与碎片进度"><div><b>${own.owned ? `已获得 · ${SAVE.girls[girl.id].star} 星` : own.status === "ready" ? "碎片已集齐 · 可合成" : "尚未获得"}</b><small>同卡碎片 <strong>${own.shards}/${own.need}</strong></small></div><div class="cx-shard-meter" role="progressbar" aria-label="同卡碎片" aria-valuemin="0" aria-valuemax="${own.need}" aria-valuenow="${Math.min(own.shards,own.need)}"><i style="width:${Math.min(100,own.shards/own.need*100)}%"></i></div><div class="cx-action-row">${own.owned ? '<button type="button" class="cx-primary" data-codex-action="workshop">角色培养</button><button type="button" class="cx-secondary" data-codex-action="squad">前往编队</button>' : `<button type="button" class="cx-primary" data-codex-action="unlock"${busy || own.status !== "ready" ? " disabled" : ""}>${state.busy ? "正在确认合成…" : own.status === "ready" ? `合成召唤 · ${own.need} 碎片` : `还需 ${own.need-own.shards} 枚碎片`}</button><button type="button" class="cx-secondary" data-codex-action="source">获取途径 ›</button>`}</div>${state.error ? `<p role="status">${esc(state.error)}</p>` : ""}</section>
+    <div class="cx-hero" style="--cx-accent:${ELEM[girl.elem].color}"><div class="cx-visual"><div class="cx-orbit" aria-hidden="true"></div><img class="cx-portrait" src="${esc(girl.battleImg || girl.img)}" alt="${esc(girl.name)}立绘"><span class="cx-visual-caption">群星初见 · 旧梦新篇</span></div><div class="cx-intro"><div class="cx-kicker"><span class="cx-badge" data-rarity="${codexRarity(girl)}">${codexRarity(girl)}</span><span>${esc(lore.group || "初见群星")}</span><span class="cx-hero-serial">NO. ${String(lore.number).padStart(3,"0")}</span></div><h2 class="cx-name">${esc(girl.name)}</h2><p class="cx-title">${esc(lore.title || girl.desc)}</p><div class="cx-tags"><span>${esc(lore.roleLabel || CODEX_ROLES[girl.role])}</span>${lore.origin ? `<span>${esc(lore.origin.split(/[（(＋+]/)[0])}</span>` : ""}</div><blockquote>${esc(summary)}</blockquote><p class="cx-address"><span>落脚之处</span><strong>${esc(lore.address || lore.faction || "")}</strong></p></div></div>
+    ${girl.availability === "preview" ? `<section class="cx-acquisition" data-status="preview"><p>图鉴预览 · 专属技能接入后开放获取与上阵</p></section>` : `<section class="cx-acquisition" data-status="${own.status}" aria-label="获取与碎片进度"><div><b>${own.owned ? `已获得 · ${SAVE.girls[girl.id].star} 星` : own.status === "ready" ? "碎片已集齐 · 可合成" : "尚未获得"}</b><small>同卡碎片 <strong>${own.shards}/${own.need}</strong></small></div><div class="cx-shard-meter" role="progressbar" aria-label="同卡碎片" aria-valuemin="0" aria-valuemax="${own.need}" aria-valuenow="${Math.min(own.shards,own.need)}"><i style="width:${Math.min(100,own.shards/own.need*100)}%"></i></div><div class="cx-action-row">${own.owned ? '<button type="button" class="cx-primary" data-codex-action="workshop">角色培养</button><button type="button" class="cx-secondary" data-codex-action="squad">前往编队</button>' : `<button type="button" class="cx-primary" data-codex-action="unlock"${busy || own.status !== "ready" ? " disabled" : ""}>${state.busy ? "正在确认合成…" : own.status === "ready" ? `合成召唤 · ${own.need} 碎片` : `还需 ${own.need-own.shards} 枚碎片`}</button><button type="button" class="cx-secondary" data-codex-action="source">获取途径 ›</button>`}</div>${state.error ? `<p role="status">${esc(state.error)}</p>` : ""}</section>`}
     <div class="cx-tabs" role="tablist" aria-label="人物资料">${Object.entries(CODEX_TABS).map(([key,label],index)=>`<button type="button" id="codex-tab-${key}" role="tab" data-codex-tab="${key}" aria-selected="${state.tab === key}" aria-controls="codex-tab-content" tabindex="${state.tab === key ? 0 : -1}"><span class="cx-tab-index" aria-hidden="true">0${index+1}</span>${label}</button>`).join("")}</div><section id="codex-tab-content" class="cx-tab-content" role="tabpanel" aria-labelledby="codex-tab-${state.tab}">${codexTabMarkup(girl,state)}</section>`;
   detail.scrollTop=scroll;
   if (focusTab) detail.querySelector(`[data-codex-tab="${focusTab}"]`)?.focus({preventScroll:true});
@@ -222,8 +236,8 @@ function renderCodexDetail() {
 
 async function unlockCodexHero(id) {
   if (!requireGame()) return null;
-  const state=currentCodex(), girl=GIRLS.find(hero=>hero.id===id);
-  if (!girl || state.busy || state.syncing || codexOwnership(girl).status !== "ready") return null;
+  const state=currentCodex(), girl=codexCards().find(hero=>hero.id===id);
+  if (!girl || girl.availability === "preview" || state.busy || state.syncing || codexOwnership(girl).status !== "ready") return null;
   state.busy=true; state.error="";
   if (document.body.dataset.page === "page-codex") renderCodex();
   try {
@@ -280,7 +294,7 @@ function codexClick(event) {
     (document.querySelector(`#codex-grid [data-codex-id="${state.id}"]`) || document.getElementById("codex-search"))?.focus({preventScroll:true});
   }
   if (action === "previous" || action === "next") {
-    const matches=codexMatches(), heroes=matches.length ? matches : GIRLS, index=heroes.findIndex(girl=>girl.id===state.id);
+    const matches=codexMatches(), heroes=matches.length ? matches : codexCards(), index=heroes.findIndex(girl=>girl.id===state.id);
     const next=index < 0 ? (action === "next" ? 0 : heroes.length-1) : (index+(action === "next" ? 1 : -1)+heroes.length)%heroes.length;
     selectCodexHero(heroes[next].id);
   }

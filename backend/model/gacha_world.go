@@ -30,7 +30,7 @@ func validGachaCardSources(girls []GachaGirl) bool {
 			return false
 		}
 		for index, source := range girl.Sources {
-			if slices.Contains(girl.Sources[:index], source) || !slices.Contains([]string{"summon", "world", "voyage", "growth", "starter", "crew", "choice"}, source) || source == "world" && girl.Rarity == "SR" || source == "starter" && girl.Rarity != "SSR" {
+			if slices.Contains(girl.Sources[:index], source) || !slices.Contains([]string{"summon", "world", "voyage", "growth", "starter", "crew", "choice", "shop"}, source) || source == "world" && girl.Rarity == "SR" || source == "starter" && girl.Rarity != "SSR" {
 				return false
 			}
 		}
@@ -68,7 +68,11 @@ func pickGachaSourceGirl(rarity, source, element string, random func(int) (int, 
 }
 
 func grantGachaSourceShards(state *GachaGameState, girl *GachaGirl, source string, amount int) error {
-	if !gachaCardHasSource(girl, source) {
+	eligible := gachaCardHasSource(girl, source)
+	if source == "voyage_dungeon" {
+		eligible = gachaCardCanDropFromVoyage(girl)
+	}
+	if !eligible {
 		return ErrGachaCardSource
 	}
 	key := "shard:" + girl.ID

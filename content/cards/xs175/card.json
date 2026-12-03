@@ -1,0 +1,407 @@
+{
+  "id": "xs175",
+  "name": "宋秋汐",
+  "rarity": "SSR",
+  "elem": "time",
+  "role": "tank",
+  "atkType": "magic",
+  "fxColor": "#9ccbc0",
+  "desc": "秋汐家的寄物柜收破碗不收金子，一半为防盗，一半因为她母亲认定：「金子丢了有价，婆婆留下的豁口碗你赔多少？」她小时候听烦了，接手后却光靠认豁口就能把三家同款的碗送回原主。她不爱接的只有时钟，嫌这东西老在打烊后响。",
+  "base": {
+    "hp": 3528,
+    "atk": 243,
+    "def": 205,
+    "spd": 90,
+    "spAtk": 324,
+    "spDef": 185,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs175-basic",
+      "name": "宋秋汐·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs175-skill-1",
+      "name": "立柜",
+      "desc": "登记最低血线的友方所在格3轮。",
+      "targetDescription": "一个己方固定格",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "迟账延期",
+        "固定格",
+        "一笔迟伤",
+        "照数归还"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs175-skill-2",
+      "name": "迟一笔",
+      "desc": "该格下次直接损血迟记40%，最多25%当事人最大生命，下次本人行动末清账，当时的盾可吸收。",
+      "targetDescription": "柜所在格的下一名受击友方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "碎瓷作钥：首次记账时若柜中恰是立柜当时的占位者，本笔可迟记45%而非40%；最大生命25%的上限和全额清偿不变。",
+      "tags": [
+        "迟账延期",
+        "固定格",
+        "一笔迟伤",
+        "照数归还"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs175-skill-3",
+        "name": "等走手",
+        "desc": "该人下次行动结束照原数清这1笔，期间第二记直接伤害当下承担。移位不换债主，清账可用届时的数值盾吸收，不二次过防御、不再延期。",
+        "targetDescription": "欠账的原本体",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "迟账延期",
+          "固定格",
+          "一笔迟伤",
+          "照数归还"
+        ]
+      },
+      {
+        "atlasSkillId": "xs175-skill-4",
+        "name": "离柜清账",
+        "desc": "秋汐离开守柜时所站原格、退场或受硬控，已有的1笔立即到期。若尚未记账只撤柜，不造损血；不能转给后进柜的人。",
+        "targetDescription": "守柜人与待付的一笔",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "迟账延期",
+          "固定格",
+          "一笔迟伤",
+          "照数归还"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs175/assets/portrait.webp",
+  "battleImg": "content/cards/xs175/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜木乌棕为主，旧绸灰蓝为辅，碎瓷浅_1796336712732-m3v5hhbptj_01.png",
+        "sourceSha256": "61ef97cfb7ba561e02c3d73986d3eb397ce85540f978776ca4f0d3b57d6f391e",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 1787162,
+        "sha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜木乌棕为主，旧绸灰蓝为辅，碎瓷浅_1796336712732-m3v5hhbptj_01.png",
+        "sourceSha256": "61ef97cfb7ba561e02c3d73986d3eb397ce85540f978776ca4f0d3b57d6f391e",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 1787162,
+        "sha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs175",
+    "number": 175,
+    "name": "宋秋汐",
+    "title": "替柜台迟记一笔的人",
+    "rarity": "SSR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "time",
+    "elementLabel": "时",
+    "color": "#9ccbc0",
+    "group": "借面过桥",
+    "origin": "器物（欠拍算盘）",
+    "address": "钉址·炉京长栈，过渡房寄物柜",
+    "biography": "秋汐家的寄物柜收破碗不收金子，一半为防盗，一半因为她母亲认定：「金子丢了有价，婆婆留下的豁口碗你赔多少？」她小时候听烦了，接手后却光靠认豁口就能把三家同款的碗送回原主。她不爱接的只有时钟，嫌这东西老在打烊后响。",
+    "appearance": "寄物少女宋秋汐把一头栗色长发绾成低髻，细长的脖颈往前探一点，鼻尖几乎和柜顶投下的影子相齐。她眼睛往上听动静，手却还停在算盘上。乌棕窄袖衣的肘弯缝着软垫，一只柜钥匙从腰绳垂下，坠上那块浅白碎瓷把缺口磨平了。算盘最下一排包的是旧蓝绸，其余蜜褐珠子一齐向下，那一颗偏在指边逆向相碰。她另一手牢牢抵住自己站的柜角；身后抽屉各安其位，没把隔壁柜的账也拨到面前。",
+    "storyAppearance": "三十多岁，脖颈略往前伸，像随时在听柜顶的动静。她用旧蓝绸包着最下一排算珠，出力时那一颗不向下掉，逆着其余珠子轻轻碰上去。",
+    "palette": "柜木乌棕为主，旧绸灰蓝为辅，碎瓷浅白与算盘蜜褐点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "过渡房换横梁，柜上那排碗快被推倒，她抵住柜角把头一阵冲力记晚了一拍。她来得及捞母亲的豁碗，或把出口撑到搬运工走过去。她撑了门。柜门回弹时碗只碎了一只，偏偏就是母亲那只。秋汐没叫人重烧一只假装无事，把碎瓷分给两个姐姐作柜钥匙坠。三把钥匙一碰，仍是小时候她听烦了的那个声响。",
+    "related": "钟麦饴（176）、穆春杪（184）、商孤灯（191）",
+    "storyLinks": [
+      {
+        "targetId": "xs176",
+        "name": "钟麦饴",
+        "type": "相关栏原句",
+        "text": "钟麦饴（176）、穆春杪（184）、商孤灯（191）"
+      },
+      {
+        "targetId": "xs184",
+        "name": "穆春杪",
+        "type": "相关栏原句",
+        "text": "钟麦饴（176）、穆春杪（184）、商孤灯（191）"
+      },
+      {
+        "targetId": "xs191",
+        "name": "商孤灯",
+        "type": "相关栏原句",
+        "text": "钟麦饴（176）、穆春杪（184）、商孤灯（191）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "立柜",
+        "description": "她先选好自己能守的一格，只能替那一格记，不在柜前四处收账。"
+      },
+      {
+        "name": "迟一笔",
+        "description": "把一记已经落定的直接冲力挪晚一些承担，柜里放得下的只是一部分，那份力不曾减少。"
+      },
+      {
+        "name": "等走手",
+        "description": "当事人办完下一手该办的事，欠下的一笔即照原数落回，期间来第二记不再入柜。"
+      },
+      {
+        "name": "离柜清账",
+        "description": "她被迫离位或算盘被扣住，待账就到了。旧账不可再拨，也不能转给隔壁替付。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs175-skill-1",
+        "name": "立柜",
+        "type": "小技能",
+        "target": "一个己方固定格",
+        "text": "登记最低血线的友方所在格3轮。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "迟账延期",
+          "固定格",
+          "一笔迟伤",
+          "照数归还"
+        ],
+        "narrativeAbility": "立柜",
+        "visual": "她先选好自己能守的一格，只能替那一格记，不在柜前四处收账。",
+        "upgrade": "",
+        "designText": "选1格立柜，持续3轮，只同时守1格。站在格中的本体可以接下一笔账；柜不跟人移动，尚有欠账时不可在别格另开柜。"
+      },
+      {
+        "id": "xs175-skill-2",
+        "name": "迟一笔",
+        "type": "必杀",
+        "target": "柜所在格的下一名受击友方",
+        "text": "该格下次直接损血迟记40%，最多25%当事人最大生命，下次本人行动末清账，当时的盾可吸收。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "迟账延期",
+          "固定格",
+          "一笔迟伤",
+          "照数归还"
+        ],
+        "narrativeAbility": "迟一笔",
+        "visual": "把一记已经落定的直接冲力挪晚一些承担，柜里放得下的只是一部分，那份力不曾减少。",
+        "upgrade": "碎瓷作钥：首次记账时若柜中恰是立柜当时的占位者，本笔可迟记45%而非40%；最大生命25%的上限和全额清偿不变。",
+        "enhancementStatus": "proposal",
+        "designText": "预留1个账位至下轮末。该格本体下一次受直接伤害时，从防御和现有护盾结算后的损血中迟记40%，最多为当事人最大生命的25%；其余立即损血。周期伤和清旧账不能入柜。"
+      },
+      {
+        "id": "xs175-skill-3",
+        "name": "等走手",
+        "type": "被动",
+        "target": "欠账的原本体",
+        "text": "该人下次行动结束照原数清这1笔，期间第二记直接伤害当下承担。移位不换债主，清账可用届时的数值盾吸收，不二次过防御、不再延期。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "迟账延期",
+          "固定格",
+          "一笔迟伤",
+          "照数归还"
+        ],
+        "narrativeAbility": "等走手",
+        "visual": "当事人办完下一手该办的事，欠下的一笔即照原数落回，期间来第二记不再入柜。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs175-skill-4",
+        "name": "离柜清账",
+        "type": "被动",
+        "target": "守柜人与待付的一笔",
+        "text": "秋汐离开守柜时所站原格、退场或受硬控，已有的1笔立即到期。若尚未记账只撤柜，不造损血；不能转给后进柜的人。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "迟账延期",
+          "固定格",
+          "一笔迟伤",
+          "照数归还"
+        ],
+        "narrativeAbility": "离柜清账",
+        "visual": "她被迫离位或算盘被扣住，待账就到了。旧账不可再拨，也不能转给隔壁替付。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs175-basic",
+      "name": "宋秋汐·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 3528,
+      "speed": 90,
+      "atk": 243,
+      "def": 205,
+      "spAtk": 324,
+      "spDef": 185
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 星墙的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "柜口等人",
+        "ability": "立柜",
+        "text": "立柜时若选的是空格，首名友方本体随后进入该格时，当前柜的到期时点延后1轮，自立柜起总计不超过4轮，每柜1次。柜不跟人走，也不自动替进格者记账。"
+      },
+      {
+        "star": 11,
+        "name": "账讫再开工",
+        "ability": "等走手",
+        "text": "原债主办完下一手，照数清账后仍在场，且用生命实际偿付了至少自身最大生命8%时，该人获得12怒，每场至多2笔。因离柜提前到期不算；不减免旧账，不重新延期。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/173-182-借面过桥.md",
+      "storyAnchor": "p175",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "迟账延期",
+      "summary": "柜台给队友争取出手的时间，下一手办完，剩下的仍要当事人自己还。",
+      "highlights": [
+        "固定格",
+        "一笔迟伤",
+        "照数归还"
+      ]
+    },
+    "counter": "出第二记伤害，或逼秋汐离柜，让已经记下的伤提前到期。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "迟账延期"
+      ],
+      "hook": "柜台能替她迟记一笔冲力，救不了她最想留下的那只碗。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "patient desk",
+    "ultimate": "self defer"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs175/card.json",
+      "sha256": "a958a1d7ba462e2f8a3e43faaac6fc9d33eec69d322ca8b1ad4f17a30180f30d"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

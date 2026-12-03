@@ -173,6 +173,12 @@ function voyagePrizes(prizes) {
   return (prizes || []).map(prize => `<span class="voy-prize">${esc(voyageItem(prize.item))} <b>×${esc(prize.amount)}</b></span>`).join("");
 }
 
+function voyageCardShardNote(point) {
+  const rarities = point.card_shard_rarities || [];
+  if (!rarities.length) return "";
+  return `<p class="voy-card-shard-note">每次挑战结算额外随机获得 1 枚角色碎片；三星扫荡按次数各结算一次。品质范围：${rarities.map(esc).join(" / ")}。商店限定与强者世界限定角色不在此池。</p>`;
+}
+
 function voyageTotal(ids, state = SAVE) {
   return ids.reduce((sum, id) => sum + (state.cleared?.[id] ? Math.max(0, Math.min(3, Number(state.stars?.[id]) || 0)) : 0), 0);
 }
@@ -279,8 +285,8 @@ function voyageDetail(id) {
   });
   const enemies = [...new Set(waves.flat())].map(enemy => `<figure><img src="${esc(enemy.img)}" alt=""><figcaption>${esc(enemy.name)}</figcaption></figure>`).join("");
   const mobs = waves.map((wave,index) => `<p>第 ${index+1} 波 · ${wave.map(enemy => esc(enemy.name)).join("、")}</p>`).join("");
-  const rewards = point.prize ? `<div class="voy-drop-grid">${voyagePrizes(point.prize)}</div><p>出战伙伴经验 +${point.exp}</p>` : `<div class="voy-legacy-loot">${legacyStageDetailHTML(point, true)}</div>`;
-  const sweep = point.sweep_prize?.length ? `<section class="voy-sweep"><h4>三星扫荡</h4><div class="voy-drop-grid">${voyagePrizes(point.sweep_prize)}</div><p>每次直接获得上述固定物资，消耗 ${point.cost} 体力${point.daily_limit ? "及一次挑战次数" : ""}。${voyageSweepCredit(point)}不发站点额度、首胜、首次三星或额外战斗奖励。</p><div class="voy-sweep-buttons">${[1,3].map(count => `<button type="button" class="gbtn gbtn-sm" data-voy-sweep="${count}"><span>扫荡 ${count} 次 · ${point.cost*count} 体力</span></button>`).join("")}</div><small data-voy-sweep-status></small></section>` : "";
+  const rewards = point.prize ? `<div class="voy-drop-grid">${voyagePrizes(point.prize)}</div>${voyageCardShardNote(point)}<p>出战伙伴经验 +${point.exp}</p>` : `<div class="voy-legacy-loot">${legacyStageDetailHTML(point, true)}</div>`;
+  const sweep = point.sweep_prize?.length ? `<section class="voy-sweep"><h4>三星扫荡</h4><div class="voy-drop-grid">${voyagePrizes(point.sweep_prize)}</div>${voyageCardShardNote(point)}<p>每次直接获得上述固定物资，消耗 ${point.cost} 体力${point.daily_limit ? "及一次挑战次数" : ""}。${voyageSweepCredit(point)}不发站点额度、首胜、首次三星或其它战斗附加奖励。</p><div class="voy-sweep-buttons">${[1,3].map(count => `<button type="button" class="gbtn gbtn-sm" data-voy-sweep="${count}"><span>扫荡 ${count} 次 · ${point.cost*count} 体力</span></button>`).join("")}</div><small data-voy-sweep-status></small></section>` : "";
   const mechanic = DUNGEON_MECHANICS[point.mechanic];
   showModal(`<h3>${esc(point.name)}</h3><article class="voy-detail" data-voy-detail="${esc(id)}"><header><b>${esc(point.type)} · 敌人 Lv.${point.enemyLv}</b><span>历史最佳 ${starsHTML(best, 13)}</span></header><div class="voy-detail-grid"><figure class="voy-stage-art"><img src="${esc(point.img)}" alt=""><figcaption>${esc(point.desc)}</figcaption></figure><div><h4>三星挑战条件</h4><ul class="voy-star-rules"><li>战斗胜利</li><li>全员存活</li><li>${point.starRound} 回合内取胜</li></ul><h4>敌人阵容</h4><div class="voy-enemy-row">${enemies}</div></div></div><details class="voy-waves"><summary>波次情报 · ${point.waves} 波</summary>${mobs}${mechanic ? `<p>${esc(mechanic)}</p>` : ""}</details><h4>胜利奖励</h4>${rewards}${milestones}${sweep}<div class="voy-meta"><b>体力 ${point.cost}</b>${left !== null ? `<b data-voy-left>今日余 ${left}/${point.daily_limit} 次</b>` : ""}<span>当前 ${SAVE.stamina} 体力</span></div><p class="voy-gate" role="status">${gate ? `解锁条件：${esc(gate)}` : ""}</p><div class="modal-btns"><button class="gbtn gbtn-sm" type="button" data-voy-formation><span>布阵</span></button><button class="gbtn gbtn-primary" type="button" data-voy-start="${esc(id)}"><span>挑战 · ${point.cost} 体力</span></button></div></article>`);
   const detail = document.querySelector("[data-voy-detail]");

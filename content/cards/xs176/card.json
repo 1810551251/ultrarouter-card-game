@@ -1,0 +1,403 @@
+{
+  "id": "xs176",
+  "name": "钟麦饴",
+  "rarity": "SSR",
+  "elem": "fire",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#ee9265",
+  "desc": "麦饴家的糖得两人轮着搅。年少时她爱拿舀糖的长勺学大人拍桌，吵到一桌子人脸红，独她那锅糖拉得又透又亮。她以为自己天生有力，直到有个船工找来，说那天与人争饷本来能再讲两句，偏在她灶前把那口气丢了。她才晓得自己那只风匣打哪里吃饭。",
+  "base": {
+    "hp": 2042,
+    "atk": 342,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 456,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs176-basic",
+      "name": "钟麦饴·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs176-skill-1",
+      "name": "听实落",
+      "desc": "监听敌方怒气最高者的一笔外来实扣。",
+      "targetDescription": "一名敌方本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "食息转怒",
+        "实际扣怒",
+        "单次转怒",
+        "余息"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs176-skill-2",
+      "name": "送一手",
+      "desc": "交出匣中真实存怒，每轮全队至多给20怒，受益者怒气上限100。",
+      "targetDescription": "除自己外的一名友方本体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "留气念全单：一次给原本不足20怒的同伴实际送出至少15怒时，听实落的冷却缩短1次本人行动；不加大风匣容量。",
+      "tags": [
+        "食息转怒",
+        "实际扣怒",
+        "单次转怒",
+        "余息"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs176-skill-3",
+        "name": "盛风匣",
+        "desc": "每轮首次实际被扣怒，只收该笔实扣量，上限20，保存2轮。一匣只装1笔；已被别的收息者认领的部分不再入匣，全队每轮从余息最多送20怒。",
+        "targetDescription": "被观察者的实际怒气损失",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "食息转怒",
+          "实际扣怒",
+          "单次转怒",
+          "余息"
+        ]
+      },
+      {
+        "atlasSkillId": "xs176-skill-4",
+        "name": "迎冷灶",
+        "desc": "盯满2轮仍无实扣就空匣收班；自己、同伴的必杀费用及自己给出去的怒气均不入匣。只能照常普攻，不能靠搅空匣替自己生怒。",
+        "targetDescription": "没有听到实扣的一轮",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "食息转怒",
+          "实际扣怒",
+          "单次转怒",
+          "余息"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs176/assets/portrait.webp",
+  "battleImg": "content/cards/xs176/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麦芽琥珀为主，灶灰褐为辅，风车草金_1796336757850-4arr8h1pn7g_01.png",
+        "sourceSha256": "8286e8bdffabf561f286359167597a34949a8553311803ea3703e45e492545a8",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 2128144,
+        "sha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麦芽琥珀为主，灶灰褐为辅，风车草金_1796336757850-4arr8h1pn7g_01.png",
+        "sourceSha256": "8286e8bdffabf561f286359167597a34949a8553311803ea3703e45e492545a8",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 2128144,
+        "sha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs176",
+    "number": 176,
+    "name": "钟麦饴",
+    "title": "借气熬糖的人",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "借面过桥",
+    "origin": "借官（收息小风匣）",
+    "address": "驮址·五更港换班糖船，灶口靠岸一侧",
+    "biography": "麦饴家的糖得两人轮着搅。年少时她爱拿舀糖的长勺学大人拍桌，吵到一桌子人脸红，独她那锅糖拉得又透又亮。她以为自己天生有力，直到有个船工找来，说那天与人争饷本来能再讲两句，偏在她灶前把那口气丢了。她才晓得自己那只风匣打哪里吃饭。",
+    "appearance": "钟麦饴的卷发用一段稻草绳扎在后脑，右脸三个雀斑挤在一起，灶上热气一蒸就更加清楚。熬糖少女抬着深褐眼睛听岸上人说话，一手还缓缓推着木桨，臂力撑得围衣斜向一边。麦芽色糖围腰的风车绣歪了两针，针脚一直扎到了口袋上。收息风匣靠着腰带，确实收着的那一口气吹过匣叶，草金绣线才随着压伏。她把匣口转向同伴站的那一侧，锅边陶碗里盛着纯靠自己搅出来的一块糖。",
+    "storyAppearance": "卷发用稻草绳束着，右脸长了三粒挨在一处的雀斑。糖围腰绣着个跑针的风车，匣叶收到火气，绣线就顺着风向倒伏。",
+    "palette": "麦芽琥珀为主，灶灰褐为辅，风车草金与火舌橙点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "婶子带着班上人来讨少发的夜钱。船主发火又咽下，匣正好收着一口气。麦饴没有送给那个最会拍桌的大汉，却给了念单时老喘不过气的识字姑娘。姑娘从头到尾念完十二个名字，拿回十一份钱；第十二份缺一枚签，至今仍在讨。麦饴每趟回港都给那枚空签裹层油纸，绝不在欠条上写「已经欢喜收场」。",
+    "related": "宋秋汐（175）、金粟（188）；替船工讲价的婶子",
+    "storyLinks": [
+      {
+        "targetId": "xs175",
+        "name": "宋秋汐",
+        "type": "相关栏原句",
+        "text": "宋秋汐（175）、金粟（188）；替船工讲价的婶子"
+      },
+      {
+        "targetId": "xs188",
+        "name": "金粟",
+        "type": "相关栏原句",
+        "text": "宋秋汐（175）、金粟（188）；替船工讲价的婶子"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "听实落",
+        "description": "只认有人确实失去的一口怒气，嗓门大和故作生气都不等于有余息。"
+      },
+      {
+        "name": "盛风匣",
+        "description": "那一口落下才能收入，匣口很小；同一笔火气反复说起也只算一笔。"
+      },
+      {
+        "name": "送一手",
+        "description": "把所收的一截气送给一个同伴，助她轮到自己时使足力。送过就空，不从空匣往外倒。"
+      },
+      {
+        "name": "迎冷灶",
+        "description": "两边若都平静，她只好凭臂力搅糖；自己鼓掌喝彩，风车不会转给自己听。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs176-skill-1",
+        "name": "听实落",
+        "type": "小技能",
+        "target": "一名敌方本体",
+        "text": "监听敌方怒气最高者的一笔外来实扣。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "食息转怒",
+          "实际扣怒",
+          "单次转怒",
+          "余息"
+        ],
+        "narrativeAbility": "听实落",
+        "visual": "只认有人确实失去的一口怒气，嗓门大和故作生气都不等于有余息。",
+        "upgrade": "",
+        "designText": "向目标开匣2轮，等它确实被外来效果扣怒。普通喊声、技能自身付费、过量扣除和0怒不算。只盯1人；改盯别人先合上无息的旧匣。"
+      },
+      {
+        "id": "xs176-skill-2",
+        "name": "送一手",
+        "type": "必杀",
+        "target": "除自己外的一名友方本体",
+        "text": "交出匣中真实存怒，每轮全队至多给20怒，受益者怒气上限100。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "食息转怒",
+          "实际扣怒",
+          "单次转怒",
+          "余息"
+        ],
+        "narrativeAbility": "送一手",
+        "visual": "把所收的一截气送给一个同伴，助她轮到自己时使足力。送过就空，不从空匣往外倒。",
+        "upgrade": "留气念全单：一次给原本不足20怒的同伴实际送出至少15怒时，听实落的冷却缩短1次本人行动；不加大风匣容量。",
+        "enhancementStatus": "proposal",
+        "designText": "匣中确有余息才能施放，把实存的怒气交给该友方，最多20怒，到其上限即止；溢出的散去。一次交清，不额外赋行动，不借这次转怒再开匣。"
+      },
+      {
+        "id": "xs176-skill-3",
+        "name": "盛风匣",
+        "type": "被动",
+        "target": "被观察者的实际怒气损失",
+        "text": "每轮首次实际被扣怒，只收该笔实扣量，上限20，保存2轮。一匣只装1笔；已被别的收息者认领的部分不再入匣，全队每轮从余息最多送20怒。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "食息转怒",
+          "实际扣怒",
+          "单次转怒",
+          "余息"
+        ],
+        "narrativeAbility": "盛风匣",
+        "visual": "那一口落下才能收入，匣口很小；同一笔火气反复说起也只算一笔。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs176-skill-4",
+        "name": "迎冷灶",
+        "type": "被动",
+        "target": "没有听到实扣的一轮",
+        "text": "盯满2轮仍无实扣就空匣收班；自己、同伴的必杀费用及自己给出去的怒气均不入匣。只能照常普攻，不能靠搅空匣替自己生怒。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "食息转怒",
+          "实际扣怒",
+          "单次转怒",
+          "余息"
+        ],
+        "narrativeAbility": "迎冷灶",
+        "visual": "两边若都平静，她只好凭臂力搅糖；自己鼓掌喝彩，风车不会转给自己听。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs176-basic",
+      "name": "钟麦饴·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 342,
+      "def": 115,
+      "spAtk": 456,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "匣底衬糖纸",
+        "ability": "盛风匣",
+        "text": "已实收一笔不少于10怒的余息时，可将该匣保存3轮而非2轮，一匣只延1轮。仍只装这1笔、上限20怒；不能再认领另一人的余息或把两笔合装。"
+      },
+      {
+        "star": 11,
+        "name": "给念单人润嗓",
+        "ability": "送一手",
+        "text": "若另一名友方实际收到匣中全部余息、至少10怒、没有溢出，其下次行动结束前首个主动直接伤害段或治疗段的倍率提高10%（取先发生的一段）。每轮至多1段；没有额外行动，不从这笔转怒再取息。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/173-182-借面过桥.md",
+      "storyAnchor": "p176",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "食息转怒",
+      "summary": "先听清到底少了多少怒，才能把那一口气送给需要的人。",
+      "highlights": [
+        "实际扣怒",
+        "单次转怒",
+        "余息"
+      ]
+    },
+    "counter": "用普攻保怒、净掉减怒印，或让扣怒发生在风匣已满时。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "食息转怒"
+      ],
+      "hook": "她把一口气借给念单的姑娘，十二份夜钱只领回十一份。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highRage listenLoss",
+    "ultimate": "carry remit"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs176/card.json",
+      "sha256": "89a9dfe21231fdea6148fab8a8a59166e06f997b44e0124f7d0247394769f30a"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "id": "xs163",
+  "name": "苏焙月",
+  "rarity": "SSR",
+  "elem": "fire",
+  "role": "caster",
+  "atkType": "magic",
+  "fxColor": "#ee9265",
+  "desc": "苏家卖月饼一年只忙一季，其余日子靠替人把昨夜的饼烘软。焙月却爱焦边，同炉的客人嫌苦，她便收起来泡茶，居然有人专为这一口来。她和梅小甑有盘棋十来天没下完，只因两人铁了心都想执黑。谁守末炉谁先走，公炉因此再没冷得太早过。",
+  "base": {
+    "hp": 2037,
+    "atk": 439,
+    "def": 111,
+    "spd": 117,
+    "spAtk": 585,
+    "spDef": 123,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs163-basic",
+      "name": "苏焙月·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs163-skill-1",
+      "name": "看末边",
+      "desc": "记下仍在燃烧的一层余烬。",
+      "targetDescription": "一名仍带余烬的敌方",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "余烬点燃",
+        "余烬",
+        "提前燃尽",
+        "同盘"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs163-skill-2",
+      "name": "撮余火",
+      "desc": "移除已验原层并一次结清，用该层记录的每跳伤害乘真实余跳，不再过防或点燃。",
+      "targetDescription": "已验火候的敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "余烬点燃",
+        "余烬",
+        "提前燃尽",
+        "同盘"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs163-skill-3",
+        "name": "走盘",
+        "desc": "发动撮余火时可把同盘相邻目标纳入：结清总量在原目标和邻人间各分50%，不复制总量。中间空格、断台、隔列均不能接热，无邻人则全给原目标。",
+        "targetDescription": "同盘相邻的两格敌方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "转匀焦边：两端均实际分到热量且没有留白边时，焙月回8怒，每轮1次；不改两端合计火量。",
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "提前燃尽",
+          "同盘"
+        ]
+      },
+      {
+        "atlasSkillId": "xs163-skill-4",
+        "name": "留白边",
+        "desc": "若原层至少剩2跳，可在撮余火前指定留1跳；这1跳从本次总量中扣除，留在原目标按原时点结算。未结清的部分不参与走盘，不得再次提前燃尽同一份。",
+        "targetDescription": "要结算的余烬",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "提前燃尽",
+          "同盘"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs163/assets/portrait.webp",
+  "battleImg": "content/cards/xs163/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 烤饼麦金为主，公炉砖红为辅，桂木暖_1796335309226-7oy4z7m7u7i_01.png",
+        "sourceSha256": "c416854bcf4ea2f352c86ae6a43f8b0f8f168e2d0d73654a9b736c8779b8c339",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 1911388,
+        "sha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 烤饼麦金为主，公炉砖红为辅，桂木暖_1796335309226-7oy4z7m7u7i_01.png",
+        "sourceSha256": "c416854bcf4ea2f352c86ae6a43f8b0f8f168e2d0d73654a9b736c8779b8c339",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 1911388,
+        "sha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs163",
+    "number": 163,
+    "name": "苏焙月",
+    "title": "掐末火的饼师",
+    "rarity": "SSR",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "火候与红线",
+    "origin": "身体异能（拾余火）",
+    "address": "驮址·赤母肩后第九鳞，匙柄街公炉",
+    "biography": "苏家卖月饼一年只忙一季，其余日子靠替人把昨夜的饼烘软。焙月却爱焦边，同炉的客人嫌苦，她便收起来泡茶，居然有人专为这一口来。她和梅小甑有盘棋十来天没下完，只因两人铁了心都想执黑。谁守末炉谁先走，公炉因此再没冷得太早过。",
+    "appearance": "苏焙月把头发扎成一个小得能扣进掌心的髻，宽脸笑开来，右眼几乎只剩一道弯线。公炉边的饼师少女穿麦金色长围衣，红砖色袖边插着半截桂木签；一侧磨得极亮，随着手腕一转闪过银灰。她并不把手伸进整座炉里，两指只在眼前那张烤盘的饼边轻轻一撮，眉梢先映出一线红。盘上裂开的细缝把亮面和暗面分得清清楚楚，另一角还留着浅色的软边。她朝那边伸出木铲，平着托一托，免得饼自己翻过去。",
+    "storyAppearance": "脸阔、头小，一笑右眼几乎没了。袖口别着半截桂木签，反光时看着像根银针；她撮起末火，眉毛尖上会先红出细细一线。",
+    "palette": "烤饼麦金为主，公炉砖红为辅，桂木暖灰与眉梢火红点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "公炉要试挪，第一只轮轴上的湿泥怎么也烘不牢，炉里又排着二十张团圆饼。她撮尽盘下的余烬把轴圈烘定，来不及挨个翻面，饼就一面白、一面焦。那晚她按次品价送货，隔日孩子举着半黑半白的饼来问「哪面是旧家」。焙月教他们蘸茶吃，没有给这饼起什么迁居的雅名。后来看归还的空盘，焦边一块也没剩。",
+    "related": "祁炊娘（042）、梅小甑（164）、乌唤晴（162）",
+    "storyLinks": [
+      {
+        "targetId": "xs042",
+        "name": "祁炊娘",
+        "type": "相关栏原句",
+        "text": "祁炊娘（042）、梅小甑（164）、乌唤晴（162）"
+      },
+      {
+        "targetId": "xs164",
+        "name": "梅小甑",
+        "type": "生平原句",
+        "text": "她和梅小甑有盘棋十来天没下完，只因两人铁了心都想执黑。"
+      },
+      {
+        "targetId": "xs162",
+        "name": "乌唤晴",
+        "type": "相关栏原句",
+        "text": "祁炊娘（042）、梅小甑（164）、乌唤晴（162）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "看末边",
+        "description": "从饼沿或木炭上辨出还会慢慢烧完的那截火候，冷铁不在她眼里发亮。"
+      },
+      {
+        "name": "撮余火",
+        "description": "两指一撮，让余烬剩下的热一齐到来，原处随即烧尽，不会再替下锅饭保温。"
+      },
+      {
+        "name": "走盘",
+        "description": "可以让这一口热在同一张烤盘上走均；中间空着一条架缝，另一盘便分不到。"
+      },
+      {
+        "name": "留白边",
+        "description": "提前松手，剩下一角仍照自己的火候慢慢熟。那一角不算她已经催尽的份。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs163-skill-1",
+        "name": "看末边",
+        "type": "小技能",
+        "target": "一名仍带余烬的敌方",
+        "text": "记下仍在燃烧的一层余烬。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "提前燃尽",
+          "同盘"
+        ],
+        "narrativeAbility": "看末边",
+        "visual": "从饼沿或木炭上辨出还会慢慢烧完的那截火候，冷铁不在她眼里发亮。",
+        "upgrade": "",
+        "designText": "用桂木签选中1层仍有余跳的余烬，记下原来源和位置2轮。仅验火候，不刷新余烬、不添灼烧；若该层自然耗尽或被取走，记号随之消失。"
+      },
+      {
+        "id": "xs163-skill-2",
+        "name": "撮余火",
+        "type": "必杀",
+        "target": "已验火候的敌方",
+        "text": "移除已验原层并一次结清，用该层记录的每跳伤害乘真实余跳，不再过防或点燃。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "提前燃尽",
+          "同盘"
+        ],
+        "narrativeAbility": "撮余火",
+        "visual": "两指一撮，让余烬剩下的热一齐到来，原处随即烧尽，不会再替下锅饭保温。",
+        "upgrade": "",
+        "designText": "一次结清所选层尚余全部火跳，合为1段：按原来源每跳数值乘实际剩余跳数，不重新吃一次加成。结清的层立即移除；队伍每轮只可跨来源引爆余烬1次，此段不再点燃。"
+      },
+      {
+        "id": "xs163-skill-3",
+        "name": "走盘",
+        "type": "被动",
+        "target": "同盘相邻的两格敌方",
+        "text": "发动撮余火时可把同盘相邻目标纳入：结清总量在原目标和邻人间各分50%，不复制总量。中间空格、断台、隔列均不能接热，无邻人则全给原目标。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "提前燃尽",
+          "同盘"
+        ],
+        "narrativeAbility": "走盘",
+        "visual": "可以让这一口热在同一张烤盘上走均；中间空着一条架缝，另一盘便分不到。",
+        "upgrade": "转匀焦边：两端均实际分到热量且没有留白边时，焙月回8怒，每轮1次；不改两端合计火量。",
+        "enhancementStatus": "proposal"
+      },
+      {
+        "id": "xs163-skill-4",
+        "name": "留白边",
+        "type": "被动",
+        "target": "要结算的余烬",
+        "text": "若原层至少剩2跳，可在撮余火前指定留1跳；这1跳从本次总量中扣除，留在原目标按原时点结算。未结清的部分不参与走盘，不得再次提前燃尽同一份。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "提前燃尽",
+          "同盘"
+        ],
+        "narrativeAbility": "留白边",
+        "visual": "提前松手，剩下一角仍照自己的火候慢慢熟。那一角不算她已经催尽的份。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs163-basic",
+      "name": "苏焙月·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2037,
+      "speed": 117,
+      "atk": 439,
+      "def": 111,
+      "spAtk": 585,
+      "spDef": 123
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 月璃的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "盘心让三分",
+        "ability": "走盘",
+        "text": "两格相邻且同盘时，每轮1次可以把原本各半的结清量改为原格70%、邻格30%，或原格30%、邻格70%。两端合计仍是原来那一份，架缝两侧不能分热。"
+      },
+      {
+        "star": 11,
+        "name": "等白边熟透",
+        "ability": "留白边",
+        "text": "特意留下的最后1跳若在原目标按时自然结算并造成伤害，焙月的看末边剩余冷却缩短1次本人行动，每场至多2次。余烬被移走、洗掉或另作他用均不计，不补已经催尽的火。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/163-172-火候与红线.md",
+      "storyAnchor": "p163",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "area",
+        "anchorIds": [
+          "c15"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "余烬点燃",
+      "summary": "烧快只改变结算时点。分给另一边的热，原盘上就少同样一份。",
+      "highlights": [
+        "余烬",
+        "提前燃尽",
+        "同盘"
+      ]
+    },
+    "counter": "引爆前净化或消耗余烬；两格之间留空可阻止分热。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "余烬点燃"
+      ],
+      "hook": "公炉第一次试挪，那一炉团圆饼全烤成了半黑半白。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "burned sampleFire",
+    "ultimate": "burned settleFire"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs163/card.json",
+      "sha256": "f7123c7cee5acb2caa0c3789ea3e9a7475c53152211f0d26eb29e5778e6f9935"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

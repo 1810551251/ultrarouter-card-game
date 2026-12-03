@@ -20,7 +20,7 @@
     "res": 30
   },
   "rarity": "SR",
-  "role": "adps",
+  "role": "tank",
   "sources": [
     "choice"
   ],
@@ -31,7 +31,7 @@
       "name": "瞿砥潮·普攻",
       "target": "enemy",
       "mult": 1,
-      "desc": "对单体造成100%攻击伤害。"
+      "desc": "对一名敌人造成100%攻击伤害。"
     },
     "skill": {
       "name": "湿甲贯水",
@@ -39,7 +39,7 @@
       "mult": 1.4,
       "slow": 15,
       "slowTurns": 1,
-      "desc": "攻击敌方全体造成140%伤害并减速15%，持续1回合。"
+      "desc": "对全体敌人造成140%攻击伤害；速度降低15%。"
     }
   },
   "atlas": {
@@ -47,7 +47,12 @@
     "number": 37,
     "name": "瞿砥潮",
     "title": "分浪肩",
+    "rarity": "SR",
+    "role": "tank",
     "roleLabel": "守护",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
     "group": "旧火与潮路",
     "faction": "牙脊渡口的渡船",
     "origin": "身体（左肩）＋手艺（称人称货）",
@@ -74,28 +79,484 @@
       }
     ],
     "related": "诸迎舟、走散的孩子",
-    "implementationNote": "本卡使用星霜港的普攻与怒气技规则。",
+    "skills": [
+      {
+        "id": "xs037-skill-1",
+        "name": "湿甲贯水",
+        "type": "小技能",
+        "target": "敌方前排",
+        "text": "各 140% 物攻，潮湿 2 回合；已有潮湿者再降速 15%（1 回合）。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他掌心对着浸透的甲衣一送，金属外面看着未坏，甲与贴身衣料之间那层水却整个抖起来，把震力送到穿甲者身上，水珠从各条接缝一齐跳出。甲里甲外若已干透，他按下去就是寻常掌力，借不到水震。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "湿甲贯水",
+        "quantities": [
+          {
+            "value": 140,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 15,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs037-skill-2",
+        "name": "横潮慢步",
+        "type": "必杀",
+        "target": "当前生命最高敌人",
+        "text": "260% 物攻；潮湿时穿防 35%；随后移除目标 1 个攻击增益。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "顺湿定潮：穿防 35% → 40%。",
+        "visual": "双掌贴近水面外送，一道极低的横潮先卷上湿脚；浪纹沿目标的外护逆向拉开，后方水面留下深蓝、平直的一道空隙。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "横潮慢步",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 260,
+            "unit": "%"
+          },
+          {
+            "value": 35,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs037-skill-3",
+        "name": "分浪肩",
+        "type": "被动",
+        "target": "同列友方",
+        "text": "同列友方被普通单体攻击时，承担其最终伤害 25%，每轮最多 2 次。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他踩进与前面同行者相连的同一道水纹，把低下的肩送进纹里。对方迎头挨撞，其中一部分力会循纹折到他的肩窝，前面的人站稳了，淤青和裂痛却真会留在他身上。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "分浪肩",
+        "quantities": [
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs037-skill-4",
+        "name": "压船脚",
+        "type": "被动",
+        "target": "我方前排",
+        "text": "取消本场第一次敌方强制换位，取消后自身 +20 怒。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "水同时流过两人的湿衣，他沉肩稳住脚跟，布料向下贴紧，两人像忽然又踩实同一块船板，短短片刻里能顶住第一次无意的冲撞移位。它防的是人身不由己地滑走。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "压船脚",
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ],
     "basic": {
       "id": "xs037-basic",
       "name": "瞿砥潮·普攻",
       "type": "普攻",
-      "target": "敌方单体",
-      "text": "对单体造成100%攻击伤害。"
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "分力的刹那，前面的人还立得好好的，他肩窝里的水先凹下去，成一个实实在在的碗口。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "分浪肩",
+      "rageGain": 35
     },
-    "skills": [
+    "stats": {
+      "hp": 2415,
+      "speed": 95,
+      "atk": 207,
+      "def": 179,
+      "spAtk": 175,
+      "spDef": 173
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与守护定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
       {
-        "id": "xs037-rage",
-        "name": "湿甲贯水",
-        "type": "怒气技",
-        "target": "敌方全体",
-        "text": "攻击敌方全体造成140%伤害并减速15%，持续1回合。",
-        "rage": 100
+        "star": 6,
+        "name": "湿甲贯水 · 专精",
+        "text": "潮湿的敌人对其伤害 -15%。"
       }
-    ]
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "瞿砥潮 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +15%",
+        "percent": 15,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs135",
+        "targetIds": [
+          "xs135"
+        ],
+        "name": "瞿砥潮 × 祝野杏",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +12%",
+        "percent": 12,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs042",
+        "targetIds": [
+          "xs042"
+        ],
+        "name": "瞿砥潮 × 祁炊娘",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +13%",
+        "percent": 13,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs137",
+        "targetIds": [
+          "xs137"
+        ],
+        "name": "瞿砥潮 × 梅尽弦",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +11%",
+        "percent": 11,
+        "stat": "atk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs069",
+        "name": "诸迎舟",
+        "type": "生平原句",
+        "text": "只有诸迎舟没笑，帮他把孩子送了回去。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Jinbe",
+      "originalName": "甚平",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "037-瞿砥潮分浪肩",
+      "image": "assets/characters/Jinbe.jpg",
+      "face": "assets/characters/Jinbe-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c07",
+      "originalSkillNames": [
+        "鱼人空手道·海流",
+        "武赖贯",
+        "水流借力",
+        "舵手稳阵"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "先手破冰会提前解除控制；免控队让寒意只能减速。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "anchorNames": [
+          "星墙"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 2100,
+          "atk": 180,
+          "def": 160,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "anchorBase": {
+          "hp": 2415,
+          "atk": 207,
+          "def": 176,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "original": {
+          "stats": {
+            "hp": 798,
+            "speed": 38,
+            "atk": 45,
+            "def": 79,
+            "spAtk": 38,
+            "spDef": 76
+          },
+          "base": {
+            "hp": 798,
+            "atk": 45,
+            "def": 79,
+            "spd": 38
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 798,
+          "mainAttack": 45,
+          "defense": 77.5,
+          "speed": 38
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.844444444,
+          "physicalDefense": 1.019354839,
+          "specialDefense": 0.980645161
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "传来的劲就此落定，他不能把肩膀当中转，再推给第三人。甲里甲外若已干透，他按下去就是寻常掌力，借不到水震。",
+    "mechanic": {
+      "title": "分浪肩",
+      "summary": "湿甲贯水：各 140% 物攻，潮湿 2 回合；已有潮湿者再降速 15%（1 回合）。 横潮慢步：260% 物攻；潮湿时穿防 35%；随后移除目标 1 个攻击增益。",
+      "highlights": [
+        "湿甲贯水",
+        "横潮慢步",
+        "分浪肩",
+        "压船脚"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "分浪肩",
+        "text": "传来的劲就此落定，他不能把肩膀当中转，再推给第三人。"
+      },
+      {
+        "name": "湿甲贯水",
+        "text": "甲里甲外若已干透，他按下去就是寻常掌力，借不到水震。"
+      },
+      {
+        "name": "压船脚",
+        "text": "同伴若自己想从这一席挪到另一席，水不会替他把人扣住。"
+      },
+      {
+        "name": "横潮慢步",
+        "text": "脚下若尽是干板，他两掌推到头，也拍不出凭空的一片潮。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "海潮青与砂白为主，深棕皮革、暗银和青黑发色点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs037-basic",
+          "name": "瞿砥潮·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "分力的刹那，前面的人还立得好好的，他肩窝里的水先凹下去，成一个实实在在的碗口。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "分浪肩"
+        },
+        "skills": [
+          {
+            "id": "xs037-skill-1",
+            "name": "湿甲贯水",
+            "type": "小技能",
+            "target": "敌方前排",
+            "text": "各 140% 物攻，潮湿 2 回合；已有潮湿者再降速 15%（1 回合）。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他掌心对着浸透的甲衣一送，金属外面看着未坏，甲与贴身衣料之间那层水却整个抖起来，把震力送到穿甲者身上，水珠从各条接缝一齐跳出。甲里甲外若已干透，他按下去就是寻常掌力，借不到水震。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "湿甲贯水"
+          },
+          {
+            "id": "xs037-skill-2",
+            "name": "横潮慢步",
+            "type": "必杀",
+            "target": "当前生命最高敌人",
+            "text": "260% 物攻；潮湿时穿防 35%；随后移除目标 1 个攻击增益。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "顺湿定潮：穿防 35% → 40%。",
+            "visual": "双掌贴近水面外送，一道极低的横潮先卷上湿脚；浪纹沿目标的外护逆向拉开，后方水面留下深蓝、平直的一道空隙。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "横潮慢步",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs037-skill-3",
+            "name": "分浪肩",
+            "type": "被动",
+            "target": "同列友方",
+            "text": "同列友方被普通单体攻击时，承担其最终伤害 25%，每轮最多 2 次。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他踩进与前面同行者相连的同一道水纹，把低下的肩送进纹里。对方迎头挨撞，其中一部分力会循纹折到他的肩窝，前面的人站稳了，淤青和裂痛却真会留在他身上。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "分浪肩"
+          },
+          {
+            "id": "xs037-skill-4",
+            "name": "压船脚",
+            "type": "被动",
+            "target": "我方前排",
+            "text": "取消本场第一次敌方强制换位，取消后自身 +20 怒。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "水同时流过两人的湿衣，他沉肩稳住脚跟，布料向下贴紧，两人像忽然又踩实同一块船板，短短片刻里能顶住第一次无意的冲撞移位。它防的是人身不由己地滑走。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "压船脚"
+          }
+        ]
+      }
+    }
   },
   "art": {
-    "status": "emblem",
-    "note": "星霜港馆藏印记。角色原稿尚无成品立绘。"
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "palette": "海潮青与砂白为主，深棕皮革、暗银和青黑发色点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 海潮青与砂白为主，深棕皮革、暗银和_1796281406782-kde3vy7jf8_01.png",
+        "sourceSha256": "ccdae0d7531c81962e17a8cd94b01e60d994554b0cb2dcdea6e659e8e7913a7b",
+        "sha256": "62530245896c0c6ece63992722ca05bcb0d8426baddf491ceb3eeea1a308790c",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-93ed0d26-f8d6-41bd-b0aa-a1eceffdf065.png",
+        "sourceSha256": "7687aefaf1acea274b7cd8a33a419733d1814c9071bcf239931bd8c99f5ad6ac",
+        "sha256": "226bd863f2ab37623c0990f412ac4fefe041659e5c8b8e80c1c9949a9fdcfd0d",
+        "width": 1230,
+        "height": 1278,
+        "transparentFraction": 0.691903,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
+    }
   },
   "development": {
     "status": "draft",
@@ -103,13 +564,17 @@
     "source": {
       "project": "星霜少女战斗系统",
       "document": "content/cards/xs037/card.json",
-      "sha256": "c391e0eec187952080f4db2ad08c8ccd3125dcad698908a87faa5ff57ec66189",
+      "sha256": "9176f89805cfc42063c89278aa068c979086c20b4d0d0e1813f4df4d90175bd3",
       "rarity": "SR"
     },
     "pending": [
       "ultimate",
       "unique-effects-and-synergies",
       "final-character-art"
-    ]
-  }
+    ],
+    "source_combat_profile": "company"
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "combatStatus": "configured"
 }

@@ -1,0 +1,402 @@
+{
+  "id": "xs154",
+  "name": "郎小站",
+  "rarity": "SSR",
+  "elem": "steel",
+  "role": "control",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "小站的兄长跑点心车，最爱把着闸不放，好叫甜饼在站口多卖一会儿。她小时候也觉得这是两家人的默契，接了扳道班才知道慢的那几步是后车车夫用肩膀顶出来的。她给自己立了个很难做买卖的规矩：亲戚上车，也要等那声铃。",
+  "base": {
+    "hp": 2184,
+    "atk": 468,
+    "def": 122,
+    "spd": 112,
+    "spAtk": 351,
+    "spDef": 110,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs154-basic",
+      "name": "郎小站·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs154-skill-1",
+      "name": "报岔",
+      "desc": "记录一名敌人的原格，保留2轮。",
+      "targetDescription": "一名敌方本体与其相邻的空格",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "磁极列阵",
+        "地脉疆界",
+        "预告换列",
+        "拦截"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs154-skill-2",
+      "name": "翻列",
+      "desc": "将仍在原格且未受钉保护者移至同排相邻空格。",
+      "targetDescription": "已听铃且未入岔的敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "三齿归正：成功翻列且确实断开原有极性时，报岔冷却缩短1次本人行动；每轮只认1次断极。",
+      "tags": [
+        "磁极列阵",
+        "地脉疆界",
+        "预告换列",
+        "拦截"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs154-skill-3",
+        "name": "循钉抵车",
+        "desc": "报铃后若未翻列，且友方与小站间有完整钉路，可改为拦下该友方的下一次强制位移1次。消耗同一声铃；路线断开、来势已结算均不能顶。",
+        "targetDescription": "一名将被推出稳脚钉格的友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "磁极列阵",
+          "地脉疆界",
+          "预告换列",
+          "拦截"
+        ]
+      },
+      {
+        "atlasSkillId": "xs154-skill-4",
+        "name": "收叉",
+        "desc": "翻列或抵车一旦尝试，本次报岔即消耗。每轮至多兑现1种；旧铃不能再次报岔，下一次动作须等报岔冷却并先响新铃。",
+        "targetDescription": "本次报岔",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "磁极列阵",
+          "地脉疆界",
+          "预告换列",
+          "拦截"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs154/assets/portrait.webp",
+  "battleImg": "content/cards/xs154/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 轨铁黑为主，雨洗瓷青为辅，车灯黄与_1796334922617-lczlwgao2qb_01 - 副本.png",
+        "sourceSha256": "dd7840cd4419900ec453de2ade9c7490cbbb29a2d908838abb1aa07f1121e624",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 1822138,
+        "sha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 轨铁黑为主，雨洗瓷青为辅，车灯黄与_1796334922617-lczlwgao2qb_01 - 副本.png",
+        "sourceSha256": "dd7840cd4419900ec453de2ade9c7490cbbb29a2d908838abb1aa07f1121e624",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 1822138,
+        "sha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs154",
+    "number": 154,
+    "name": "郎小站",
+    "title": "先敲铃的扳道人",
+    "rarity": "SSR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "靠肩以前",
+    "origin": "器物（三齿扳叉）",
+    "address": "钉址·炉京长栈，废货轨第三岔",
+    "biography": "小站的兄长跑点心车，最爱把着闸不放，好叫甜饼在站口多卖一会儿。她小时候也觉得这是两家人的默契，接了扳道班才知道慢的那几步是后车车夫用肩膀顶出来的。她给自己立了个很难做买卖的规矩：亲戚上车，也要等那声铃。",
+    "appearance": "郎小站的黑发贴着两鬓削短，车灯照过来，浅棕眼睛仍直直望着岔道。扳道少女穿铁黑的工裤和砖红里子的窄袖衣，一只袖口卷过肘，另一只只折两指宽，从背后也认得出她的手势。三齿扳叉横抵在腰侧，尾端吊着缺边的青瓷片，缺口朝外，和轨上的黄灯隔着一臂远。她右腕轻抖，先叫瓷片碰响，左掌还敞开对着来车；等在那里的三根叉齿纹丝未动，能看清要嵌回岔口的每一个豁。",
+    "storyAppearance": "十七八岁，一只袖口永远卷得比另一只高，眼睛迎着车灯仍眯不起来。扳叉尾上挂块缺边青瓷，震起来先响一下清脆的「叮」，随后铁轨才开口。",
+    "palette": "轨铁黑为主，雨洗瓷青为辅，车灯黄与袖口砖红点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "兄长的大车抢进货岔，青瓷已经先响，与他隔轨同行的小贩当即把孩子拉开。小站没有偷偷再翻一次岔，只好让甜饼照已报的路进了北场。那天气暖，糖全化成一大张。兄妹吵了一夜，第二天拿凿子把糖饼敲碎按碗卖，反比整块卖得快。后来兄长的车尾也挂上瓷片，卖的就是那碗「岔铃糖」。",
+    "related": "董青箬（153）、白照葵（155）；开点心车的兄长",
+    "storyLinks": [
+      {
+        "targetId": "xs153",
+        "name": "董青箬",
+        "type": "相关栏原句",
+        "text": "董青箬（153）、白照葵（155）；开点心车的兄长"
+      },
+      {
+        "targetId": "xs155",
+        "name": "白照葵",
+        "type": "相关栏原句",
+        "text": "董青箬（153）、白照葵（155）；开点心车的兄长"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "报岔",
+        "description": "先叫瓷片响，才扳得动有她标记的岔舌；邻轨的人听得见，也来得及退开。"
+      },
+      {
+        "name": "翻列",
+        "description": "只换下一辆尚未入岔的车道，已经压过舌尖的轮，她伸手也追不回来。"
+      },
+      {
+        "name": "循钉抵车",
+        "description": "车若偏向守脚钉，她可沿完整钉路顶它一把，不必再扳道；断路顶了也是空的。"
+      },
+      {
+        "name": "收叉",
+        "description": "扳或顶只做得一件；要再出手，得将三齿重新嵌正，敲响下一声铃。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs154-skill-1",
+        "name": "报岔",
+        "type": "小技能",
+        "target": "一名敌方本体与其相邻的空格",
+        "text": "记录一名敌人的原格，保留2轮。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "磁极列阵",
+          "地脉疆界",
+          "预告换列",
+          "拦截"
+        ],
+        "narrativeAbility": "报岔",
+        "visual": "先叫瓷片响，才扳得动有她标记的岔舌；邻轨的人听得见，也来得及退开。",
+        "upgrade": "",
+        "designText": "公开1处预定岔口，使这名敌方到其第2次行动开始时才入岔；自己可在此之前扳叉。若它预先变位、可用格被占或已走过岔口，铃作废；已经锁定的攻击照常结算。"
+      },
+      {
+        "id": "xs154-skill-2",
+        "name": "翻列",
+        "type": "必杀",
+        "target": "已听铃且未入岔的敌方",
+        "text": "将仍在原格且未受钉保护者移至同排相邻空格。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "磁极列阵",
+          "地脉疆界",
+          "预告换列",
+          "拦截"
+        ],
+        "narrativeAbility": "翻列",
+        "visual": "只换下一辆尚未入岔的车道，已经压过舌尖的轮，她伸手也追不回来。",
+        "upgrade": "三齿归正：成功翻列且确实断开原有极性时，报岔冷却缩短1次本人行动；每轮只认1次断极。",
+        "enhancementStatus": "proposal",
+        "designText": "兑现这声铃，将目标移到预告的相邻空列1次；若已入岔或免疫位移，不能倒拨。只动这一人，不交换另一名真人；随之断开的极性按各自原规则消失。"
+      },
+      {
+        "id": "xs154-skill-3",
+        "name": "循钉抵车",
+        "type": "被动",
+        "target": "一名将被推出稳脚钉格的友方",
+        "text": "报铃后若未翻列，且友方与小站间有完整钉路，可改为拦下该友方的下一次强制位移1次。消耗同一声铃；路线断开、来势已结算均不能顶。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "磁极列阵",
+          "地脉疆界",
+          "预告换列",
+          "拦截"
+        ],
+        "narrativeAbility": "循钉抵车",
+        "visual": "车若偏向守脚钉，她可沿完整钉路顶它一把，不必再扳道；断路顶了也是空的。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs154-skill-4",
+        "name": "收叉",
+        "type": "被动",
+        "target": "本次报岔",
+        "text": "翻列或抵车一旦尝试，本次报岔即消耗。每轮至多兑现1种；旧铃不能再次报岔，下一次动作须等报岔冷却并先响新铃。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "磁极列阵",
+          "地脉疆界",
+          "预告换列",
+          "拦截"
+        ],
+        "narrativeAbility": "收叉",
+        "visual": "扳或顶只做得一件；要再出手，得将三齿重新嵌正，敲响下一声铃。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs154-basic",
+      "name": "郎小站·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 2184,
+      "speed": 112,
+      "atk": 468,
+      "def": 122,
+      "spAtk": 351,
+      "spDef": 110
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 时雨的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "慢车挂晚牌",
+        "ability": "报岔",
+        "text": "目标若从上轮末起未换格，可在报铃时公开选择晚一个班次：入岔时点由其第2次行动开始推迟到第3次行动开始。响后不能改牌，提前变位、空格被占或旧铃已用均作废。"
+      },
+      {
+        "star": 11,
+        "name": "拦过车才扳叉",
+        "ability": "循钉抵车",
+        "text": "沿完整钉路实际拦下强制位移后，接下来的3次本人行动内，若用新铃对发动该位移的本体成功翻列，这1次耗怒由100降至90。仍须先报出合法岔口和空格；旧铃不返还，每轮只选一种兑现。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/153-162-靠肩以前.md",
+      "storyAnchor": "p154",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "control",
+        "anchorIds": [
+          "c09"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "磁极列阵",
+      "summary": "先敲铃，留给两边退开的时间；选择扳岔，就失去这声铃能拦车的机会。",
+      "highlights": [
+        "地脉疆界",
+        "预告换列",
+        "拦截"
+      ]
+    },
+    "counter": "先变位或占掉预告空格；打断钉路可让她的抵车也失效。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "磁极列阵",
+        "地脉疆界"
+      ],
+      "hook": "信号已经敲响，她还能不能给亲兄长的点心车开方便之门？"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one bell",
+    "ultimate": "one switchLane"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs154/card.json",
+      "sha256": "b3e159915531950beac553e7fa792459d37d42af7db95ff7caa74aedbff5d489"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

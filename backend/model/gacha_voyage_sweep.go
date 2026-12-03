@@ -127,6 +127,13 @@ func sweepGachaVoyage(tx *gorm.DB, userID int, state *GachaGameState, intent Gac
 	if err != nil {
 		return err
 	}
+	if len(point.CardShardRarities) > 0 {
+		cardDrops, err := awardGachaVoyageCardShards(state, point, count)
+		if err != nil {
+			return err
+		}
+		drops = append(drops, cardDrops...)
+	}
 	if err := spendGachaStamina(state, point.Cost*count, now, &drops); err != nil {
 		return err
 	}

@@ -39,13 +39,17 @@ function workshop(context) {
   return { state, view, document: dom.window.document };
 }
 
-test("catalog covers every released card, retains legacy bonds and supports seven payable advanced stars", () => {
+test("cultivation covers every implemented card while the codex can include draft imports", () => {
   const ids = catalog.GIRLS.map(girl => girl.id).sort();
-  const legacy = catalog.GIRLS.filter(girl=>!girl.atlas).map(girl=>girl.id).sort();
+  const legacy = catalog.GIRLS.filter(girl=>/^c\d{2}$/.test(girl.id)).map(girl=>girl.id).sort();
   assert.equal(legacy.length, 28);
-  assert.deepEqual(Object.keys(rules.weapons).sort(), ids);
+  const implemented = Object.keys(rules.weapons).sort();
+  assert.ok(implemented.every(id => ids.includes(id)));
+  assert.deepEqual(implemented.filter(id => /^c\d{2}$/.test(id)), legacy);
+  assert.deepEqual(implemented, ids, "every playable import must have a working weapon configuration");
+  for (const id of ["xs030","xs031","xs033","xs034","xs035","xs037","xs039","xs083","xs140"]) assert.ok(implemented.includes(id));
   assert.deepEqual(rules.bonds.flatMap(bond => bond.members).sort(), legacy);
-  assert.equal(new Set(Object.values(rules.weapons).map(weapon => weapon.name)).size, ids.length);
+  assert.equal(new Set(Object.values(rules.weapons).map(weapon => weapon.name)).size, implemented.length);
   for (const bond of rules.bonds) {
     assert.equal(bond.members.length, 2);
     assert.ok(bond.name && Object.hasOwn(rules.codex_flat, bond.stat));

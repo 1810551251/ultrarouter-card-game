@@ -34,9 +34,12 @@ test("invalid partial swaps are rejected before any state changes",()=>{
 
 test("imported art, explicit rotations, and exclusive acquisition are present in the shipped catalog",()=>{
   const card=JSON.parse(read("content/cards/xs039/card.json"));
-  assert.deepEqual(card.sources,["world"]);assert.equal(card.initialStars,5);assert.equal(card.base.spAtk,78);
+  assert.deepEqual(card.sources,["world"]);assert.equal(card.initialStars,5);assert.equal(card.base.spAtk,456);
   assert.equal(card.skills["xs039-skill-2"].name,"空壳留震·三榫共鸣");
   for(const asset of [card.img,card.battleImg,...["skill","xs039-skill-2"].flatMap(skill=>["cast","impact"].map(phase=>`content/cards/xs039/assets/fx/${skill}/${phase}.webp`))]) assert.ok(fs.statSync(path.join(root,asset)).size>0);
-  const rotation=JSON.parse(read("backend/model/catalogs/gacha_world.json")).rotations.at(-1);
-  assert.equal(rotation.starts,"2026-11-30");assert.equal(rotation.heroes[0],"xs039");assert.equal(new Set(rotation.heroes).size,rotation.heroes.length);
+  const rotations=JSON.parse(read("backend/model/catalogs/gacha_world.json")).rotations;
+  assert.equal(rotations.at(-2).starts,"2026-11-30");assert.deepEqual(rotations.at(-2).heroes,["xs039"]);
+  const rotation=rotations.at(-1);
+  assert.equal(rotation.starts,"2026-12-07");assert.deepEqual(rotation.heroes,["xs078","xs080","xs082","xs040","xs042","xs137","xs049","xs141","xs052","xs121","xs123"]);
+  assert.equal(new Set(rotation.heroes).size,rotation.heroes.length);
 });

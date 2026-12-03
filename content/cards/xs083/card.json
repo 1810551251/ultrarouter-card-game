@@ -9,7 +9,7 @@
   "battleImg": "content/cards/xs083/assets/portrait-cut.webp",
   "base": {
     "hp": 1648,
-    "atk": 298,
+    "atk": 177,
     "def": 95,
     "spd": 103,
     "spAtk": 298,
@@ -31,14 +31,14 @@
       "name": "翟详生·普攻",
       "target": "enemy",
       "mult": 1,
-      "desc": "对单体造成100%攻击伤害。"
+      "desc": "对一名敌人造成100%攻击伤害。"
     },
     "skill": {
       "name": "三证并机",
       "target": "team",
       "healMult": 0.5,
       "rageGain": 15,
-      "desc": "支援机为全队恢复50%攻击的生命并回复15怒气。"
+      "desc": "为一名敌人恢复50%攻击的生命；恢复15怒气。"
     }
   },
   "atlas": {
@@ -46,7 +46,12 @@
     "number": 83,
     "name": "翟详生",
     "title": "六盏小先生",
+    "rarity": "SR",
+    "role": "support",
     "roleLabel": "支援",
+    "element": "star",
+    "elementLabel": "星",
+    "color": "#ddbf79",
     "group": "无主之地",
     "faction": "钉址，悬天台头朝下学舍（梁柱钉在天台根基上，不随篮走）",
     "origin": "天赋异能（六席分记、三证并机）",
@@ -73,28 +78,502 @@
       }
     ],
     "related": "桑厘（旧伙计）、吊篮停空事故、火警图",
-    "implementationNote": "本卡使用星霜港的普攻与怒气技规则。",
+    "skills": [
+      {
+        "id": "xs083-skill-1",
+        "name": "三证并机",
+        "type": "小技能",
+        "target": "侧翼召唤",
+        "text": "召唤支援机 3 回合，继承 20% 最大生命、50% 特攻，每轮末治疗最低生命友方 100% 继承特攻；治疗同时清 1 个减益。 支援机在场时，每轮首次由另一位队友的机关完成工作，给主攻最高的其他友方回35怒、180%特攻盾，并预备一次额外行动。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "三证校榫：首次治疗额外恢复 20% 继承特攻。",
+        "visual": "六盏铜灯错落悬起，三个灯盖映出出力、施术与伤口收拢的残像；蓝金光线钻进小机榫眼，两只撑手依次展开，最低的一盏先照向伤者。",
+        "tags": [
+          "机关",
+          "文"
+        ],
+        "narrativeAbility": "三证并机",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 3,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified",
+        "designText": "召唤支援机 3 回合，继承 20% 最大生命、50% 特攻，每轮末治疗最低生命友方 100% 继承特攻；治疗同时清 1 个减益。"
+      },
+      {
+        "id": "xs083-skill-2",
+        "name": "传拍",
+        "type": "必杀",
+        "target": "我方全体",
+        "text": "给每人当前缺少的协同：小技能冷却 >0 者冷却 -1，否则回复 15 怒。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "他可以把本该用作救护的那一次让掉，掀开灯盖，请它对着歇息的人报出\"双手有力可再上工\"的那一拍。听准的人会早些站起来，断口仍须自己补上。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "机关",
+          "文"
+        ],
+        "narrativeAbility": "传拍",
+        "quantities": [],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs083-skill-3",
+        "name": "六席分记",
+        "type": "被动",
+        "target": "自身",
+        "text": "队伍每施放一种不同类型技能（物理、特殊、治疗）记录一次研究；三类齐全后，下一次支援机行动效果翻倍。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "每盏铜灯各守着一个确实发生在眼前的动作，听完便扣盖。第二天逐只掀开，六张灯脸各复述自己所见，孩子能凑出吊篮停住前后到底发生过什么。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "机关",
+          "文"
+        ],
+        "narrativeAbility": "六席分记",
+        "quantities": [],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs083-skill-4",
+        "name": "低灯",
+        "type": "被动",
+        "target": "支援机",
+        "text": "支援机首次被击破时留下零件，下一次召唤 +20% 继承生命。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "老师傅把小修造机放到地上，最靠下的一盏灯兜过人群，自己找气息最弱的人停下，小机的手便先去照顾那位。亲学生在旁边叫得再响，也未必叫得过病号的呼吸。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "机关",
+          "文"
+        ],
+        "narrativeAbility": "低灯",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
     "basic": {
       "id": "xs083-basic",
       "name": "翟详生·普攻",
       "type": "普攻",
-      "target": "敌方单体",
-      "text": "对单体造成100%攻击伤害。"
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "要听学生演示，他就踮脚把最靠黑板的那一盏转过来，让它看清楚是谁动的手。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "六席分记",
+      "rageGain": 35
     },
-    "skills": [
+    "stats": {
+      "hp": 1648,
+      "speed": 103,
+      "atk": 177,
+      "def": 95,
+      "spAtk": 298,
+      "spDef": 139
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与支援定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
       {
-        "id": "xs083-rage",
-        "name": "三证并机",
-        "type": "怒气技",
-        "target": "我方全体",
-        "text": "支援机为全队恢复50%攻击的生命并回复15怒气。",
-        "rage": 100
+        "star": 6,
+        "name": "三证并机 · 专精",
+        "text": "支援机到期后返还 1 枚研究零件，每枚使下一次召唤继承生命 +5 个百分点，上限 2。"
       }
-    ]
+    ],
+    "bonds": [
+      {
+        "targetId": "xs084",
+        "targetIds": [
+          "xs084"
+        ],
+        "name": "翟详生 × 桑厘",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs082",
+        "targetIds": [
+          "xs082"
+        ],
+        "name": "翟详生 × 费无恙",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +13%",
+        "percent": 13,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "翟详生 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +13%",
+        "percent": 13,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs078",
+        "targetIds": [
+          "xs078"
+        ],
+        "name": "翟详生 × 宗拾夜",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +6%",
+        "percent": 6,
+        "stat": "speed"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs084",
+        "name": "桑厘",
+        "type": "事件原句",
+        "text": "桑厘问他：不让孩子看见师傅的伤，机器下回凭什么知道什么时候该停？"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Vegapunk",
+      "originalName": "贝加庞克",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "083-翟详生六盏小先生",
+      "image": "assets/characters/Vegapunk.jpg",
+      "face": "assets/characters/Vegapunk-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c03+c09+c16",
+      "originalSkillNames": [
+        "和平主义者·支援机",
+        "科研广播",
+        "六脑协同",
+        "实验装置"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "梦魇、饼干兵与痛苦球共用2位；潮湿泡软饼干，净化梦源或硬控造梦者清梦魇，群攻同时处理本体和造物。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "anchorNames": [
+          "寻宝女王",
+          "时雨",
+          "织星"
+        ],
+        "anchorWeights": [
+          0.333333333,
+          0.333333333,
+          0.333333333
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1343.333333333,
+          "atk": 253.333333333,
+          "def": 99,
+          "spd": 114.333333333,
+          "cr": 7.666666667,
+          "cd": 151.666666667,
+          "ehr": 6.666666667,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 1544.833333333,
+          "atk": 291.333333333,
+          "def": 108.9,
+          "spd": 114.333333333,
+          "cr": 7.666666667,
+          "cd": 151.666666667,
+          "ehr": 6.666666667,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 608,
+            "speed": 57,
+            "atk": 38,
+            "def": 49,
+            "spAtk": 64,
+            "spDef": 72
+          },
+          "base": {
+            "hp": 608,
+            "atk": 38,
+            "def": 49,
+            "spd": 57
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 570,
+          "mainAttack": 62.666666667,
+          "defense": 56.333333333,
+          "speed": 64.333333333
+        },
+        "factors": {
+          "hp": 1.066666667,
+          "mainAttack": 1.021276596,
+          "defense": 1.073964497,
+          "speed": 0.9
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.59375,
+          "physicalDefense": 0.809917355,
+          "specialDefense": 1.190082645
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若六盏都冲着教师的嘴听错同一句，第二天只会得到六个相同的错话。他能把机器带进来，不能替它越过病重的人点名。",
+    "mechanic": {
+      "title": "六盏小先生",
+      "summary": "三证并机：召唤支援机 3 回合，继承 20% 最大生命、50% 特攻，每轮末治疗最低生命友方 100% 继承特攻；治疗同时清 1 个减益。 传拍：给每人当前缺少的协同：小技能冷却 >0 者冷却 -1，否则回复 15 怒。",
+      "highlights": [
+        "三证并机",
+        "传拍",
+        "六席分记",
+        "低灯"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "六席分记",
+        "text": "若六盏都冲着教师的嘴听错同一句，第二天只会得到六个相同的错话。"
+      },
+      {
+        "name": "低灯",
+        "text": "他能把机器带进来，不能替它越过病重的人点名。"
+      },
+      {
+        "name": "三证并机",
+        "text": "少见过一次真出力，任凭他画满黑板，也伸不出第二只手。"
+      },
+      {
+        "name": "传拍",
+        "text": "让灯在边上报一夜，它也不会替已经睡着的师傅完成半盏铜灯。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：土金与奶白；辅色：浅棕；点缀：湖绿。",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": [
+        {
+          "id": "ink",
+          "name": "墨印",
+          "tag": "文",
+          "maxStacks": 1,
+          "duration": 3,
+          "durationUnit": "回合",
+          "damageReduction": 0.15,
+          "rageLoss": 10,
+          "text": "敌方每人1枚，持续3回合。敌人下一次释放小技能或必杀时，伤害降低15%，自身怒气减少10，随后移除。"
+        }
+      ],
+      "specialization": "支援机在场时，每轮首次由另一位队友的机关完成工作，给主攻最高的其他友方回35怒、180%特攻盾，并预备一次额外行动。"
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs083-basic",
+          "name": "翟详生·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "要听学生演示，他就踮脚把最靠黑板的那一盏转过来，让它看清楚是谁动的手。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "六席分记"
+        },
+        "skills": [
+          {
+            "id": "xs083-skill-1",
+            "name": "三证并机",
+            "type": "小技能",
+            "target": "侧翼召唤",
+            "text": "召唤支援机 3 回合，继承 20% 最大生命、50% 特攻，每轮末治疗最低生命友方 100% 继承特攻；治疗同时清 1 个减益。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "三证校榫：首次治疗额外恢复 20% 继承特攻。",
+            "visual": "六盏铜灯错落悬起，三个灯盖映出出力、施术与伤口收拢的残像；蓝金光线钻进小机榫眼，两只撑手依次展开，最低的一盏先照向伤者。",
+            "tags": [
+              "机关",
+              "文"
+            ],
+            "narrativeAbility": "三证并机",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs083-skill-2",
+            "name": "传拍",
+            "type": "必杀",
+            "target": "我方全体",
+            "text": "给每人当前缺少的协同：小技能冷却 >0 者冷却 -1，否则回复 15 怒。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "他可以把本该用作救护的那一次让掉，掀开灯盖，请它对着歇息的人报出\"双手有力可再上工\"的那一拍。听准的人会早些站起来，断口仍须自己补上。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "机关",
+              "文"
+            ],
+            "narrativeAbility": "传拍"
+          },
+          {
+            "id": "xs083-skill-3",
+            "name": "六席分记",
+            "type": "被动",
+            "target": "自身",
+            "text": "队伍每施放一种不同类型技能（物理、特殊、治疗）记录一次研究；三类齐全后，下一次支援机行动效果翻倍。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "每盏铜灯各守着一个确实发生在眼前的动作，听完便扣盖。第二天逐只掀开，六张灯脸各复述自己所见，孩子能凑出吊篮停住前后到底发生过什么。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "机关",
+              "文"
+            ],
+            "narrativeAbility": "六席分记"
+          },
+          {
+            "id": "xs083-skill-4",
+            "name": "低灯",
+            "type": "被动",
+            "target": "支援机",
+            "text": "支援机首次被击破时留下零件，下一次召唤 +20% 继承生命。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "老师傅把小修造机放到地上，最靠下的一盏灯兜过人群，自己找气息最弱的人停下，小机的手便先去照顾那位。亲学生在旁边叫得再响，也未必叫得过病号的呼吸。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "机关",
+              "文"
+            ],
+            "narrativeAbility": "低灯"
+          }
+        ]
+      }
+    }
   },
   "art": {
-    "status": "emblem",
-    "note": "星霜港馆藏印记。角色原稿尚无成品立绘。"
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "image-306f3bc8-3229-4e65-a525-82a763d931e9.png",
+        "sourceSha256": "f7dfa65de73a507d75505fe8b910b1ae37f2e96cad7412acfec138d463df2fd0",
+        "sha256": "7953b18bdace6bb581d04a3e37a21938e16e4847931ba88da8c9d5a227e5a1e5",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-8a72e8fa-9127-4761-8966-228cba3c792e.png",
+        "sourceSha256": "223850e30a3f23914d84b62ef63315a2d8e1bcf7d2ddcc2da36e2d740ed6f515",
+        "sha256": "2a2229aeb5f52246b63e65a62628a40d56967adc91a1d0336790edefa200d277",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.598944,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
+    }
   },
   "development": {
     "status": "draft",
@@ -102,13 +581,17 @@
     "source": {
       "project": "星霜少女战斗系统",
       "document": "content/cards/xs083/card.json",
-      "sha256": "354f6aac028367facbf2cd2ab5ee9a6b387246846158e547f616e533ee10b83f",
+      "sha256": "f097e4a07b3e77425099dd8ba99d4b8c9c3c45a59ff80f14923bb8b6d1912b14",
       "rarity": "SR"
     },
     "pending": [
       "ultimate",
       "unique-effects-and-synergies",
       "final-character-art"
-    ]
-  }
+    ],
+    "source_combat_profile": "company"
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "combatStatus": "configured"
 }

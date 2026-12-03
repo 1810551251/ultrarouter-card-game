@@ -1,0 +1,790 @@
+{
+  "id": "xs077",
+  "name": "严剪春",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#95bb80",
+  "desc": "严剪春种一种要两家各栽一半才结果的合抱树，这在雾林是果权的老规矩。年轻时，她用荆棘挡住闯进苗圃的山兽，救出七个小孩，一道看不见的刺却割伤了抱孩子的母亲。乡人编歌只唱前半桩。她与斧客萧镞枝因此头一回分床睡：她舍不得唯一赞她的歌，那人宁肯把受伤者也唱进去。",
+  "base": {
+    "hp": 2080,
+    "atk": 321,
+    "def": 104,
+    "spd": 118,
+    "spAtk": 468,
+    "spDef": 128,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs077-basic",
+      "name": "严剪春·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs077-skill-1",
+      "name": "双桩",
+      "desc": "240% 特攻，85% 概率捆绑，+1 层流血。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能",
+        "线"
+      ],
+      "quantities": [
+        {
+          "value": 240,
+          "unit": "%"
+        },
+        {
+          "value": 85,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs077-skill-2",
+      "name": "交枝笼",
+      "desc": "各 210% 特攻，流血 1 层；已捆绑者再 +1 层（上限 3）；被捆绑的敌人之间连丝线 2 回合。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "targetDescription": "敌方前排",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "旧缚生棘：施放前已被捆绑的目标，直接伤害由 210% 提高至 225% 特攻。",
+      "tags": [
+        "异能",
+        "线"
+      ],
+      "quantities": [
+        {
+          "value": 210,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs077-skill-3",
+        "name": "红线",
+        "desc": "每轮首次被敌方近战普攻后，给攻击者流血 1 层。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "targetDescription": "攻击自己的敌人",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能",
+          "线"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs077-skill-4",
+        "name": "抽根",
+        "desc": "自己施加的捆绑被净化时，下次小技能冷却 +1；自然到期时回 15 怒（每轮一次）。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能",
+          "线"
+        ],
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs077/assets/portrait.webp",
+  "battleImg": "content/cards/xs077/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：石榴红与苔绿；辅色：柔白；点_1796334323525-c5t3juo5t57_01.png",
+        "sourceSha256": "46dc10adfafb3e94a28ca300be623ccbb109670b31e263c0db63912faed41f70",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 2138628,
+        "sha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：石榴红与苔绿；辅色：柔白；点_1796334323525-c5t3juo5t57_01.png",
+        "sourceSha256": "46dc10adfafb3e94a28ca300be623ccbb109670b31e263c0db63912faed41f70",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 2138628,
+        "sha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs077",
+    "number": 77,
+    "name": "严剪春",
+    "title": "抱不得的花匠",
+    "rarity": "SSR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "无主之地",
+    "faction": "钉址，雾林苗圃，两株合抱树之间的空地",
+    "origin": "天赋异能（双桩、红线）",
+    "address": "钉址，雾林苗圃，两株合抱树之间的空地",
+    "biography": "严剪春种一种要两家各栽一半才结果的合抱树，这在雾林是果权的老规矩。年轻时，她用荆棘挡住闯进苗圃的山兽，救出七个小孩，一道看不见的刺却割伤了抱孩子的母亲。乡人编歌只唱前半桩。她与斧客萧镞枝因此头一回分床睡：她舍不得唯一赞她的歌，那人宁肯把受伤者也唱进去。",
+    "appearance": "护苗的少女有一张温柔明净的脸，深棕卷发挽成偏髻，细枝发簪上缀着一枚小小石榴花，像叶间刚露出的红蕊。她的绿色眼睛长睫分明，微笑时眼尾浅浅弯下。柔白衬衫配石榴红短夹袄与苔绿及膝裙，木棕护腿靴便于蹲起，腰间两柄嫁接剪用软布隔开，握柄一大一小。薄手套下的掌心有成对白色细痕，她抬手先将剪刃转向自己，再轻轻扶正一根嫩枝。红丝般的微光悬在指侧，神情却比露珠更小心，生怕自己的本领碰疼要护住的东西。",
+    "event": "两家新人同时病亡，双方都想把合葬地往自家挪。严剪春受托种界树，见双方举锄，便立栏挡住了人。一位老父没有硬闯，而是连根把树挖到两坟之间，让两家都够得着。她的手当场裂开，老人用自己的布带替她包好。树结头一个果子时，她没有剪开分账，而是请两位长辈自己决定谁先摘。",
+    "abilities": [
+      {
+        "name": "双桩",
+        "description": "两株真活着的树相对，她让自己一滴血落在中间，树皮下便有细刺往另一头长，接成近乎透明的栏。远看还像两个孩子都能跑过去的一块空地。若有一头只是插进土里的旧篱桩，掌上的血落了泥，再不会横空绷住。"
+      },
+      {
+        "name": "红线",
+        "description": "有人不慎碰到棘尖，渗出的血便沿原本看不见的细枝走开，树间这才显出弯曲的红栅道。站在后面的人可据此绕开，先碰到的那个却实实在在受了伤。显出一条线，并不会抹掉他手背上那对针孔。"
+      },
+      {
+        "name": "交枝笼",
+        "description": "将两段已经长成的刺栏前后交在一起，人在里面能转身，却没有肩膀能挤出去的空当。她从不请围观者把里面当作避难处：两枝之间的孔眼连阳光都漏得过，隔壁扔来的一颗石子照样能越栏落下。"
+      },
+      {
+        "name": "抽根",
+        "description": "有一株活支点被挖出原位，交在空中的刺便往回缩，红色的裂口同时从她自己的左掌张开。她愿意时，也可亲手搬走那株苗给人让路，但先前叫别人看不见的利刺，不会因为这回是放人就免去她掌上的疼。"
+      }
+    ],
+    "related": "萧镞枝（斧客，旧同伴）、一首只唱前半桩的歌、果权",
+    "skills": [
+      {
+        "id": "xs077-skill-1",
+        "name": "双桩",
+        "type": "小技能",
+        "target": "当前生命最高敌人",
+        "text": "240% 特攻，85% 概率捆绑，+1 层流血。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "两株真活着的树相对，她让自己一滴血落在中间，树皮下便有细刺往另一头长，接成近乎透明的栏。远看还像两个孩子都能跑过去的一块空地。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能",
+          "线"
+        ],
+        "narrativeAbility": "双桩",
+        "quantities": [
+          {
+            "value": 240,
+            "unit": "%"
+          },
+          {
+            "value": 85,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs077-skill-2",
+        "name": "交枝笼",
+        "type": "必杀",
+        "target": "敌方前排",
+        "text": "各 210% 特攻，流血 1 层；已捆绑者再 +1 层（上限 3）；被捆绑的敌人之间连丝线 2 回合。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "旧缚生棘：施放前已被捆绑的目标，直接伤害由 210% 提高至 225% 特攻。",
+        "visual": "两段已经长成的刺栏前后交错，嫩绿光沿枝尖迅速转为暗红；交枝间留着能透光的空孔，刺痕只在既有缠束的位置更深一线。",
+        "tags": [
+          "异能",
+          "线"
+        ],
+        "narrativeAbility": "交枝笼",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 210,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs077-skill-3",
+        "name": "红线",
+        "type": "被动",
+        "target": "攻击自己的敌人",
+        "text": "每轮首次被敌方近战普攻后，给攻击者流血 1 层。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "有人不慎碰到棘尖，渗出的血便沿原本看不见的细枝走开，树间这才显出弯曲的红栅道。站在后面的人可据此绕开，先碰到的那个却实实在在受了伤。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能",
+          "线"
+        ],
+        "narrativeAbility": "红线",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs077-skill-4",
+        "name": "抽根",
+        "type": "被动",
+        "target": "自身",
+        "text": "自己施加的捆绑被净化时，下次小技能冷却 +1；自然到期时回 15 怒（每轮一次）。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "有一株活支点被挖出原位，交在空中的刺便往回缩，红色的裂口同时从她自己的左掌张开。她愿意时，也可亲手搬走那株苗给人让路，但先前叫别人看不见的利刺，不会因为这回是放人就免去她掌上的疼。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能",
+          "线"
+        ],
+        "narrativeAbility": "抽根",
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs077-basic",
+      "name": "严剪春·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "树间的空气本来无物，几滴红色悬住不落，棘尖才显形。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "双桩",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2080,
+      "speed": 118,
+      "atk": 321,
+      "def": 104,
+      "spAtk": 468,
+      "spDef": 128
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与控制定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "棘线重织",
+        "text": "捆绑被净化后，冷却惩罚改为给另一名最高生命敌人流血 1 层，每轮一次。"
+      },
+      {
+        "star": 11,
+        "name": "围栏收束",
+        "text": "场上有 3 名不同的流血敌人时，必杀可各消耗 1 层流血，对全体追 150% 特攻；之后 2 回合红线暂停。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs075",
+        "targetIds": [
+          "xs075"
+        ],
+        "name": "严剪春 × 熊归尺",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs078",
+        "targetIds": [
+          "xs078"
+        ],
+        "name": "严剪春 × 宗拾夜",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +14%",
+        "percent": 14,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs079",
+        "targetIds": [
+          "xs079"
+        ],
+        "name": "严剪春 × 萧镞枝",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +17%",
+        "percent": 17,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs049",
+        "targetIds": [
+          "xs049"
+        ],
+        "name": "严剪春 × 莫垂星",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +13%",
+        "percent": 13,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs034",
+        "targetIds": [
+          "xs034"
+        ],
+        "name": "严剪春 × 雁十指",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +12%",
+        "percent": 12,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs079",
+        "name": "萧镞枝",
+        "type": "生平原句",
+        "text": "她与斧客萧镞枝因此头一回分床睡：她舍不得唯一赞她的歌，那人宁肯把受伤者也唱进去。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Saint_Shepherd_Sommers",
+      "originalName": "谢泼德·索玛兹圣",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "077-严剪春抱不得的花匠",
+      "image": "assets/characters/Saint_Shepherd_Sommers.jpg",
+      "face": "assets/characters/Saint_Shepherd_Sommers-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c09",
+      "originalSkillNames": [
+        "荆棘封锁",
+        "荆棘·交织牢笼",
+        "荆棘接触",
+        "围栏支点"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "捆绑允许普攻反打；驱散重力场不会产生流星，反复逼藤虎守护可延迟三场成组。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/control",
+        "anchorIds": [
+          "c09"
+        ],
+        "anchorNames": [
+          "时雨"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1300,
+          "atk": 260,
+          "def": 95,
+          "spd": 118,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 2080,
+          "atk": 468,
+          "def": 115.9,
+          "spd": 118,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 598,
+            "speed": 96,
+            "atk": 50,
+            "def": 52,
+            "spAtk": 73,
+            "spDef": 64
+          },
+          "base": {
+            "hp": 598,
+            "atk": 50,
+            "def": 52,
+            "spd": 96
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 598,
+          "mainAttack": 73,
+          "defense": 58,
+          "speed": 96
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.684931507,
+          "physicalDefense": 0.896551724,
+          "specialDefense": 1.103448276
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若有一头只是插进土里的旧篱桩，掌上的血落了泥，再不会横空绷住。显出一条线，并不会抹掉他手背上那对针孔。",
+    "mechanic": {
+      "title": "抱不得的花匠",
+      "summary": "双桩：240% 特攻，85% 概率捆绑，+1 层流血。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 交枝笼：各 210% 特攻，流血 1 层；已捆绑者再 +1 层（上限 3）；被捆绑的敌人之间连丝线 2 回合。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "highlights": [
+        "双桩",
+        "交枝笼",
+        "红线",
+        "抽根"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "双桩",
+        "text": "若有一头只是插进土里的旧篱桩，掌上的血落了泥，再不会横空绷住。"
+      },
+      {
+        "name": "红线",
+        "text": "显出一条线，并不会抹掉他手背上那对针孔。"
+      },
+      {
+        "name": "交枝笼",
+        "text": "她从不请围观者把里面当作避难处：两枝之间的孔眼连阳光都漏得过，隔壁扔来的一颗石子照样能越栏落下。"
+      },
+      {
+        "name": "抽根",
+        "text": "她愿意时，也可亲手搬走那株苗给人让路，但先前叫别人看不见的利刺，不会因为这回是放人就免去她掌上的疼。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：石榴红与苔绿；辅色：柔白；点缀：木棕。",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": [
+        {
+          "id": "thread",
+          "name": "丝线",
+          "tag": "线",
+          "maxGroups": 1,
+          "linkedEnemies": 2,
+          "duration": 2,
+          "durationUnit": "回合",
+          "sharedDamage": 0.25,
+          "text": "连接2名敌方本体，持续2回合，同时最多1组；其中一人受到直接伤害时，另一人受到该伤害25%的牵连伤害。牵连不递归。卡内明确的持续时间覆盖默认值。"
+        }
+      ]
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs077-basic",
+          "name": "严剪春·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "树间的空气本来无物，几滴红色悬住不落，棘尖才显形。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "双桩"
+        },
+        "skills": [
+          {
+            "id": "xs077-skill-1",
+            "name": "双桩",
+            "type": "小技能",
+            "target": "当前生命最高敌人",
+            "text": "240% 特攻，85% 概率捆绑，+1 层流血。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "两株真活着的树相对，她让自己一滴血落在中间，树皮下便有细刺往另一头长，接成近乎透明的栏。远看还像两个孩子都能跑过去的一块空地。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能",
+              "线"
+            ],
+            "narrativeAbility": "双桩"
+          },
+          {
+            "id": "xs077-skill-2",
+            "name": "交枝笼",
+            "type": "必杀",
+            "target": "敌方前排",
+            "text": "各 210% 特攻，流血 1 层；已捆绑者再 +1 层（上限 3）；被捆绑的敌人之间连丝线 2 回合。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "旧缚生棘：施放前已被捆绑的目标，直接伤害由 210% 提高至 225% 特攻。",
+            "visual": "两段已经长成的刺栏前后交错，嫩绿光沿枝尖迅速转为暗红；交枝间留着能透光的空孔，刺痕只在既有缠束的位置更深一线。",
+            "tags": [
+              "异能",
+              "线"
+            ],
+            "narrativeAbility": "交枝笼",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs077-skill-3",
+            "name": "红线",
+            "type": "被动",
+            "target": "攻击自己的敌人",
+            "text": "每轮首次被敌方近战普攻后，给攻击者流血 1 层。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "有人不慎碰到棘尖，渗出的血便沿原本看不见的细枝走开，树间这才显出弯曲的红栅道。站在后面的人可据此绕开，先碰到的那个却实实在在受了伤。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能",
+              "线"
+            ],
+            "narrativeAbility": "红线"
+          },
+          {
+            "id": "xs077-skill-4",
+            "name": "抽根",
+            "type": "被动",
+            "target": "自身",
+            "text": "自己施加的捆绑被净化时，下次小技能冷却 +1；自然到期时回 15 怒（每轮一次）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "有一株活支点被挖出原位，交在空中的刺便往回缩，红色的裂口同时从她自己的左掌张开。她愿意时，也可亲手搬走那株苗给人让路，但先前叫别人看不见的利刺，不会因为这回是放人就免去她掌上的疼。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能",
+              "线"
+            ],
+            "narrativeAbility": "抽根"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highHp m240 bind85 bleed",
+    "ultimate": "front m210 bleed wire"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs077/card.json",
+      "sha256": "7286b066e0a3f6dd0b1a9c65368c518473523d19bc2c2914693e869dad67ecd3"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

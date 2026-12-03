@@ -8,9 +8,12 @@ repository=harness.resolve().parents[2]
 for directory in ('model','controller','common','middleware'):Path(directory).mkdir()
 manifest={}
 for part in ('model','controller'):
-    for p in sorted((source/'backend'/part).iterdir()):
+    for p in sorted((source/'backend'/part).rglob('*')):
+        if not p.is_file():continue
         if p.suffix not in ('.go','.json'):continue
-        shutil.copy2(p,Path(part)/p.name)
+        destination=Path(part)/p.relative_to(source/'backend'/part)
+        destination.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(p,destination)
         manifest[str(p.relative_to(source))]=hashlib.sha256(p.read_bytes()).hexdigest()
 shutil.copy2(source/'backend/integration/gacha-database.go.example','model/bootstrap.go')
 shutil.copy2(source/'backend/integration/gacha-ladder-worker.go.example','model/review_worker.go')

@@ -1,0 +1,401 @@
+{
+  "id": "xs171",
+  "name": "马双星",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "control",
+  "atkType": "melee",
+  "fxColor": "#95bb80",
+  "desc": "双星靠一出「一人跌、两人疼」的滑稽戏吃了十年。台下以为姊妹俩配合得好，只有她知道小的已经不愿再跌，年年加的赏钱却都送到了大的手上。她从前怕散班，装没听懂。直到某日姐姐来看她，问能不能教自己也摔一次，她才肯重新排那出戏。",
+  "base": {
+    "hp": 2184,
+    "atk": 468,
+    "def": 122,
+    "spd": 112,
+    "spAtk": 351,
+    "spDef": 110,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs171-basic",
+      "name": "马双星·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs171-skill-1",
+      "name": "对身",
+      "desc": "记录敌方同列两人及其格号。",
+      "targetDescription": "同阵营两名在各自格内的本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "丝线共担",
+        "两人",
+        "直接损血",
+        "断线"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs171-skill-2",
+      "name": "挂一组",
+      "desc": "原位仍有两人时挂线2轮。每轮首笔直接损血传25%给另一端，上限100%本人物攻。",
+      "targetDescription": "仍站在所记原格的两名本体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "丝线共担",
+        "两人",
+        "直接损血",
+        "断线"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs171-skill-3",
+        "name": "分跌",
+        "desc": "每轮首笔本体直接攻击的实际损血，取25%、至多双星100%物攻作绳力：敌线使另一端额外承伤；友线从首端扣除同额、由伙伴分担，总损血不增。周期、召唤、反伤不入绳。",
+        "targetDescription": "与受击者成组的另一人",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "重新分赏：第二轮两端仍在最初的格位，首次牵连上限由100%提高至110%物攻；分受比例不变。",
+        "tags": [
+          "丝线共担",
+          "两人",
+          "直接损血",
+          "断线"
+        ]
+      },
+      {
+        "atlasSkillId": "xs171-skill-4",
+        "name": "止摆",
+        "desc": "1组线只传到另一端，不再触发丝线、磁极或追击；任一端换格、退场或线被拆，两端一起松开。已承受的一下不回滚。",
+        "targetDescription": "承受牵连的第二人",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "丝线共担",
+          "两人",
+          "直接损血",
+          "断线"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs171/assets/portrait.webp",
+  "battleImg": "content/cards/xs171/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 湖水绿为主，旧帘鸦灰为辅，磨肩布白_1796336611366-vrtuujgpnbr_01.png",
+        "sourceSha256": "8ddbcee02bddbc559ae70e702b60acbe166041caef8dcec242ee1d7cdaa19ba4",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 1783438,
+        "sha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 湖水绿为主，旧帘鸦灰为辅，磨肩布白_1796336611366-vrtuujgpnbr_01.png",
+        "sourceSha256": "8ddbcee02bddbc559ae70e702b60acbe166041caef8dcec242ee1d7cdaa19ba4",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 1783438,
+        "sha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs171",
+    "number": 171,
+    "name": "马双星",
+    "title": "走两头的排戏师",
+    "rarity": "SSR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "火候与红线",
+    "origin": "器物（双活扣）＋排戏手艺",
+    "address": "钉址·悬天台，旧棚戏台东台口",
+    "biography": "双星靠一出「一人跌、两人疼」的滑稽戏吃了十年。台下以为姊妹俩配合得好，只有她知道小的已经不愿再跌，年年加的赏钱却都送到了大的手上。她从前怕散班，装没听懂。直到某日姐姐来看她，问能不能教自己也摔一次，她才肯重新排那出戏。",
+    "appearance": "排戏少女马双星拢着半幅台帘走出来，短腿分开站定，粗实的手臂托得整块鸦灰布都离了地。深黑头发绞成两团紧髻，湖绿色戏衣在肩头磨成了白，眼睛还留意着台口另一侧的人有没有站稳。她手里只有一对双活扣，绳头分别伸向两处落脚点，扣子吃力时，两道胭红小痕在肩头一高一低地显出来。她没再追着晃动的帘子跑，只把重心放回脚心；身后两个站位间留着亮亮的一线台板。",
+    "storyAppearance": "手臂粗，腿短，拢起台帘能把个子更高的人整个裹进阴影里。她的戏服本来湖绿，双肩磨白了；两端绳扣吃力时，肩头各浮起一条细而不对称的红痕。",
+    "palette": "湖水绿为主，旧帘鸦灰为辅，磨肩布白与两线胭红点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "重排那晚，双星原可叫妹妹暗挨一下，让笨拙的姐姐显得很会跌。她没挂扣，让姐姐当众摔了个真正的屁股蹲。先笑的是妹妹，笑着笑着又伸手拉人，末排反比头排先鼓掌。自此滑稽戏有了两种演法：一个人跌时就算一个人的工，两个人都答应挂扣，那一场才把赏钱对开。",
+    "related": "贝锦鲤（172）、沈借青（173）；戏班里一对不肯再合演的姊妹",
+    "storyLinks": [
+      {
+        "targetId": "xs172",
+        "name": "贝锦鲤",
+        "type": "相关栏原句",
+        "text": "贝锦鲤（172）、沈借青（173）；戏班里一对不肯再合演的姊妹"
+      },
+      {
+        "targetId": "xs173",
+        "name": "沈借青",
+        "type": "相关栏原句",
+        "text": "贝锦鲤（172）、沈借青（173）；戏班里一对不肯再合演的姊妹"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "对身",
+        "description": "两个活人都各有实实在在的落脚处，扣子才能落定，木偶挂一头全然不响。"
+      },
+      {
+        "name": "挂一组",
+        "description": "一对双扣只系两人，再拿出新绳也不能让第三人平白入戏。"
+      },
+      {
+        "name": "分跌",
+        "description": "一人直接受撞，另一人只分到其中一截，最多叫她错一步；旧伤隐痛不会隔绳传递。"
+      },
+      {
+        "name": "止摆",
+        "description": "第二人受牵不再反拉第一人。有人离位扯散了绳头，两端都归自由。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs171-skill-1",
+        "name": "对身",
+        "type": "小技能",
+        "target": "同阵营两名在各自格内的本体",
+        "text": "记录敌方同列两人及其格号。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "丝线共担",
+          "两人",
+          "直接损血",
+          "断线"
+        ],
+        "narrativeAbility": "对身",
+        "visual": "两个活人都各有实实在在的落脚处，扣子才能落定，木偶挂一头全然不响。",
+        "upgrade": "",
+        "designText": "对准2个脚位，记录1组搭子至本人下次行动结束。选友方须两端愿意分担；可选两名敌方来演一跌两疼。不包括造物、假面或同一人；换位后原脚位不再作数。"
+      },
+      {
+        "id": "xs171-skill-2",
+        "name": "挂一组",
+        "type": "必杀",
+        "target": "仍站在所记原格的两名本体",
+        "text": "原位仍有两人时挂线2轮。每轮首笔直接损血传25%给另一端，上限100%本人物攻。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "丝线共担",
+          "两人",
+          "直接损血",
+          "断线"
+        ],
+        "narrativeAbility": "挂一组",
+        "visual": "一对双扣只系两人，再拿出新绳也不能让第三人平白入戏。",
+        "upgrade": "",
+        "designText": "扣1组戏绳，持续2轮，每组只有两端。全队的共担线同时最多1组，重牵先断旧组，不能添第三人。分跌依双方是同伴还是对手结算，不改首击目标。"
+      },
+      {
+        "id": "xs171-skill-3",
+        "name": "分跌",
+        "type": "被动",
+        "target": "与受击者成组的另一人",
+        "text": "每轮首笔本体直接攻击的实际损血，取25%、至多双星100%物攻作绳力：敌线使另一端额外承伤；友线从首端扣除同额、由伙伴分担，总损血不增。周期、召唤、反伤不入绳。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "丝线共担",
+          "两人",
+          "直接损血",
+          "断线"
+        ],
+        "narrativeAbility": "分跌",
+        "visual": "一人直接受撞，另一人只分到其中一截，最多叫她错一步；旧伤隐痛不会隔绳传递。",
+        "upgrade": "重新分赏：第二轮两端仍在最初的格位，首次牵连上限由100%提高至110%物攻；分受比例不变。",
+        "enhancementStatus": "proposal"
+      },
+      {
+        "id": "xs171-skill-4",
+        "name": "止摆",
+        "type": "被动",
+        "target": "承受牵连的第二人",
+        "text": "1组线只传到另一端，不再触发丝线、磁极或追击；任一端换格、退场或线被拆，两端一起松开。已承受的一下不回滚。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "丝线共担",
+          "两人",
+          "直接损血",
+          "断线"
+        ],
+        "narrativeAbility": "止摆",
+        "visual": "第二人受牵不再反拉第一人。有人离位扯散了绳头，两端都归自由。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs171-basic",
+      "name": "马双星·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 2184,
+      "speed": 112,
+      "atk": 468,
+      "def": 122,
+      "spAtk": 351,
+      "spDef": 110
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 时雨的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "台板记脚印",
+        "ability": "对身",
+        "text": "若对身选中的两名本体从上一轮末起都未换格，脚位记录延至双星第2次行动结束，单组只延1次。任一人先换格记录仍然失效；不得凭旧记录换第三个搭子。"
+      },
+      {
+        "star": 11,
+        "name": "让姐姐稳一步",
+        "ability": "挂一组",
+        "text": "愿接线的两名友方中，若首个受击者受击前不高于自身最大生命的40%、搭子生命比例更高，可把本次分担比例由25%提至35%，每组一次。仍受绳力的原上限约束；另一端实担多少，首端才少付多少，不增加总伤。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/163-172-火候与红线.md",
+      "storyAnchor": "p171",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "control",
+        "anchorIds": [
+          "c09"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "丝线共担",
+      "summary": "一组戏只挂两头；一人先跌，另一人有限地跟跌一次，不会互相扯个没完。",
+      "highlights": [
+        "两人",
+        "直接损血",
+        "断线"
+      ]
+    },
+    "counter": "换掉任一端的位置，或以小额直接伤害先用掉本轮分跌。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "丝线共担"
+      ],
+      "hook": "一人跌、两人疼的滑稽戏，赏钱却一直只给一个人。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "col fitLine",
+    "ultimate": "self tieLine"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs171/card.json",
+      "sha256": "630285afc95a210b8e0121f837d108a90dd72924d89042ea3386749b834972f5"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

@@ -1,0 +1,801 @@
+{
+  "id": "xs136",
+  "name": "莫观岳",
+  "rarity": "SSR",
+  "elem": "thunder",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#c6adf3",
+  "desc": "白角关有些人家把新人抬在石鹿上成婚。莫观岳从抬鹿的小工做到能独自走全程，人们便叫他\"侯爷\"。他没有封地，只有一间压在山嘴底下的石屋。\n\n窑主祁炊娘肯投钱，请他把老采石廊凿成通车的捷径，回本后平分路钱。他想用这条路养起全行那些老得抬不动鹿的人。\n\n钟匠贺紬却在开工图上认出了几道烟囱：商人画成空洞的那座山腹里，住着六家看窑人。",
+  "base": {
+    "hp": 3360,
+    "atk": 324,
+    "def": 199,
+    "spd": 95,
+    "spAtk": 271,
+    "spDef": 191,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs136-basic",
+      "name": "莫观岳·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs136-skill-1",
+      "name": "隔岭雷",
+      "desc": "260% 物攻，70% 概率眩晕 1 回合；本次受到的最终减伤 -20%。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "听石定杵：伤害成功但眩晕失败时，目标额外 -8 怒，每次一次。",
+      "tags": [
+        "体术",
+        "意志"
+      ],
+      "quantities": [
+        {
+          "value": 260,
+          "unit": "%"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs136-skill-2",
+      "name": "两层热衣",
+      "desc": "340% 特攻火伤，+2 层灼烧；随后自身速度 -10%（1 回合）。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 340,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        },
+        {
+          "value": 10,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs136-skill-3",
+        "name": "坐山鳞",
+        "desc": "生命 >50% 时减伤 25%；≤50% 时改为双攻 +25%。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs136-skill-4",
+        "name": "翻鳞开山·三式",
+        "desc": "每次普攻依次切换猛攻（下次小技能 +20%）、守势（受伤 -20%，1 回合）、狂怒（回 25 怒）。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs136/assets/portrait.webp",
+  "battleImg": "content/cards/xs136/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 赭红为主，岩黑为辅，鹿皮白与雷紫点_1796334463336-9hna9e40q1_01.png",
+        "sourceSha256": "fb52a3d42e5712d948ee92918c02e1a950638f042ebaf7834a58dce8243f434e",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 2148038,
+        "sha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 赭红为主，岩黑为辅，鹿皮白与雷紫点_1796334463336-9hna9e40q1_01.png",
+        "sourceSha256": "fb52a3d42e5712d948ee92918c02e1a950638f042ebaf7834a58dce8243f434e",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 2148038,
+        "sha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs136",
+    "number": 136,
+    "name": "莫观岳",
+    "title": "褪鳞侯",
+    "rarity": "SSR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "thunder",
+    "elementLabel": "雷",
+    "color": "#c6adf3",
+    "group": "同途异人",
+    "faction": "白角关，山嘴石屋",
+    "origin": "天赋异能",
+    "address": "钉址·白角关，山嘴石屋（压在山嘴底下，不移动）",
+    "biography": "白角关有些人家把新人抬在石鹿上成婚。莫观岳从抬鹿的小工做到能独自走全程，人们便叫他\"侯爷\"。他没有封地，只有一间压在山嘴底下的石屋。\n\n窑主祁炊娘肯投钱，请他把老采石廊凿成通车的捷径，回本后平分路钱。他想用这条路养起全行那些老得抬不动鹿的人。\n\n钟匠贺紬却在开工图上认出了几道烟囱：商人画成空洞的那座山腹里，住着六家看窑人。",
+    "appearance": "莫观岳是眉目冷艳的山岭少女，乌紫长发在两鬓用细铜箍束起，余发垂在背后，像从岩缝间落下的一匹深色绸。她的紫灰眼睛澄亮，鼻梁秀挺，下颌侧有三枚小小黑鳞，在光里泛着暗银。赭红短袍收出利落肩腰，白鹿皮肩垫覆着轻甲，岩黑长裤与厚底靴稳稳衬住身姿；腰后背着方头石杵，柄上缠浅色皮绳。她侧耳将指尖贴向一块石面，另一手按住杵柄，黑鳞沿颈侧轻轻接起一线；神情像石壁般不易亲近，落掌的力道却温柔，仿佛也怕惊醒山里睡着的东西。",
+    "event": "原定破廊那天，祁炊娘已把第一车货停在山口。贺紬把两口钟分架在山腹两面，叫住户听到第一声就回敲。\n\n莫观岳举杵时，耳边接连响了六声。他把杵头掉了个方向，改削自己这一面的山嘴，绕开住户，留下一条弯路。\n\n近道没打成，愿意付钱的车商仍走旧官道，两人都没赚到原先算好的钱。六家看窑人倒集资买下沿途的歇脚棚，请老抬工看守。如今新娘想走山路，谁家付不起钱，侯爷照样替她抬鹿。",
+    "abilities": [
+      {
+        "name": "坐山鳞",
+        "description": "他把肩送到重物下，身体还撑得稳时，颈侧第一片鳞便压住下一片，如同一坡扣合的屋瓦。肩头本该吃下的撞力沿宽背分走，能替他卸开一阵。若他已经伤重，大家看得到鳞缘往外翻；这时再叫他用肩去挡，挨那一下的是露出来的身体。"
+      },
+      {
+        "name": "翻鳞开山",
+        "description": "反翘的鳞先失去护身的分量，原本收在肩背里的劲才改往手脚去。他用的仍是腰后那根石杵，一下落到岩面，却比先前沉得多，抬脚也不再拖着一背硬甲。靠近时别以为他刀石不入，连旁边飞来的小石屑，都可能从翻鳞底下伤到他。"
+      },
+      {
+        "name": "隔岭雷",
+        "description": "把杵落在一整块相连的岩面上，他看不见山另一边的人，也能叫那人脚下忽地失衡。传过去的是石中震音，不是空中真雷：两人中间若有一道断层，对面的人照样听见很响的一杵，却能稳稳站住，身上不必挨那一下。"
+      },
+      {
+        "name": "两层热衣",
+        "description": "鳞缝里吐出一股近白的亮息，在岩壳表面先翻开暗红的一层，待热量走进去，下一层才跟着松。他须两腿站牢，看着前后两层依次烧完，不能趁表面刚亮就挪身去做别的事。等岩面终于肯让路，旁人走得动，他自己两腿却沉得要歇一阵。"
+      }
+    ],
+    "related": "祁炊娘、贺紬；山腹六家看窑人（各有钉址）",
+    "skills": [
+      {
+        "id": "xs136-skill-1",
+        "name": "隔岭雷",
+        "type": "小技能",
+        "target": "当前生命最高敌人",
+        "text": "260% 物攻，70% 概率眩晕 1 回合；本次受到的最终减伤 -20%。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "听石定杵：伤害成功但眩晕失败时，目标额外 -8 怒，每次一次。",
+        "visual": "方头石杵砸在完整岩面，暗金震纹钻入地底，隔岭的一点突然掀起；空中只闻雷声，传力仍走相连的石。",
+        "tags": [
+          "体术",
+          "意志"
+        ],
+        "narrativeAbility": "隔岭雷",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 260,
+            "unit": "%"
+          },
+          {
+            "value": 70,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs136-skill-2",
+        "name": "两层热衣",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "340% 特攻火伤，+2 层灼烧；随后自身速度 -10%（1 回合）。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "翻起的鳞缝吐出近白亮息，外层岩壳先泛暗红，内层随后发白；两层光幕相继烧尽，他的双腿也沉重下来。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "两层热衣",
+        "quantities": [
+          {
+            "value": 340,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs136-skill-3",
+        "name": "坐山鳞",
+        "type": "被动",
+        "target": "自身",
+        "text": "生命 >50% 时减伤 25%；≤50% 时改为双攻 +25%。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "生命尚足时，黑鳞如扣合屋瓦分走撞力；跌入伤重一侧，鳞缘外翻露出炉膛般白光，防护当场退去。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "坐山鳞",
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs136-skill-4",
+        "name": "翻鳞开山·三式",
+        "type": "被动",
+        "target": "自身",
+        "text": "每次普攻依次切换猛攻（下次小技能 +20%）、守势（受伤 -20%，1 回合）、狂怒（回 25 怒）。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "普攻之后石杵轮流亮起三种纹路：向前的锋、向内的盾、骤起的热；每次只点亮其中一式，不把三份力量同时收入肩背。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "翻鳞开山",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs136-basic",
+      "name": "莫观岳·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "那是一眼就能看出的危险，不是一身更坚固的新甲。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "坐山鳞",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 3360,
+      "speed": 95,
+      "atk": 324,
+      "def": 199,
+      "spAtk": 271,
+      "spDef": 191
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与守护定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "龙形升空",
+        "text": "两层热衣后可选择腾空 1 次行动：常规近战伤害 -40%，所受对角远程 +25%，下一次只能普攻。"
+      },
+      {
+        "star": 11,
+        "name": "翻鳞交替",
+        "text": "第三次姿态循环完成时，取消一次腾空普攻限制，下一次小技能追 240% 物攻；每场 2 次。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "莫观岳 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +17%",
+        "percent": 17,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs042",
+        "targetIds": [
+          "xs042"
+        ],
+        "name": "莫观岳 × 祁炊娘",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +16%",
+        "percent": 16,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs065",
+        "targetIds": [
+          "xs065"
+        ],
+        "name": "莫观岳 × 禾阙",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +14%",
+        "percent": 14,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs121",
+        "targetIds": [
+          "xs121"
+        ],
+        "name": "莫观岳 × 段鸣铁",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +12%",
+        "percent": 12,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs112",
+        "targetIds": [
+          "xs112"
+        ],
+        "name": "莫观岳 × 辛满潮",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs029",
+        "name": "贺紬",
+        "type": "事件原句",
+        "text": "贺紬把两口钟分架在山腹两面，叫住户听到第一声就回敲。"
+      },
+      {
+        "targetId": "xs042",
+        "name": "祁炊娘",
+        "type": "事件原句",
+        "text": "原定破廊那天，祁炊娘已把第一车货停在山口。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Kaido",
+      "originalName": "凯多",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "05-同途异人.md",
+      "storyAnchor": "136-莫观岳褪鳞侯",
+      "image": "assets/characters/Kaido.jpg",
+      "face": "assets/characters/Kaido-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c07",
+      "originalSkillNames": [
+        "雷鸣八卦",
+        "热息·火龙大炬",
+        "龙鳞",
+        "酒龙八卦"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "战意最多5层，金属与星愿各最多3；消费会失去对应成长或保命费用，净化与换位能拆磁极。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "anchorNames": [
+          "星墙"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 2100,
+          "atk": 180,
+          "def": 160,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "anchorBase": {
+          "hp": 3360,
+          "atk": 324,
+          "def": 195.2,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "original": {
+          "stats": {
+            "hp": 965,
+            "speed": 46,
+            "atk": 55,
+            "def": 96,
+            "spAtk": 46,
+            "spDef": 92
+          },
+          "base": {
+            "hp": 965,
+            "atk": 55,
+            "def": 96,
+            "spd": 46
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 965,
+          "mainAttack": 55,
+          "defense": 94,
+          "speed": 46
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.836363636,
+          "physicalDefense": 1.021276596,
+          "specialDefense": 0.978723404
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若他已经伤重，大家看得到鳞缘往外翻；这时再叫他用肩去挡，挨那一下的是露出来的身体。靠近时别以为他刀石不入，连旁边飞来的小石屑，都可能从翻鳞底下伤到他。",
+    "mechanic": {
+      "title": "褪鳞侯",
+      "summary": "隔岭雷：260% 物攻，70% 概率眩晕 1 回合；本次受到的最终减伤 -20%。 两层热衣：340% 特攻火伤，+2 层灼烧；随后自身速度 -10%（1 回合）。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "highlights": [
+        "隔岭雷",
+        "两层热衣",
+        "坐山鳞",
+        "翻鳞开山·三式"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "坐山鳞",
+        "text": "若他已经伤重，大家看得到鳞缘往外翻；这时再叫他用肩去挡，挨那一下的是露出来的身体。"
+      },
+      {
+        "name": "翻鳞开山",
+        "text": "靠近时别以为他刀石不入，连旁边飞来的小石屑，都可能从翻鳞底下伤到他。"
+      },
+      {
+        "name": "隔岭雷",
+        "text": "传过去的是石中震音，不是空中真雷：两人中间若有一道断层，对面的人照样听见很响的一杵，却能稳稳站住，身上不必挨那一下。"
+      },
+      {
+        "name": "两层热衣",
+        "text": "等岩面终于肯让路，旁人走得动，他自己两腿却沉得要歇一阵。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "赭红为主，岩黑为辅，鹿皮白与雷紫点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs136-basic",
+          "name": "莫观岳·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "那是一眼就能看出的危险，不是一身更坚固的新甲。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "坐山鳞"
+        },
+        "skills": [
+          {
+            "id": "xs136-skill-1",
+            "name": "隔岭雷",
+            "type": "小技能",
+            "target": "当前生命最高敌人",
+            "text": "260% 物攻，70% 概率眩晕 1 回合；本次受到的最终减伤 -20%。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "听石定杵：伤害成功但眩晕失败时，目标额外 -8 怒，每次一次。",
+            "visual": "方头石杵砸在完整岩面，暗金震纹钻入地底，隔岭的一点突然掀起；空中只闻雷声，传力仍走相连的石。",
+            "tags": [
+              "体术",
+              "意志"
+            ],
+            "narrativeAbility": "隔岭雷",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs136-skill-2",
+            "name": "两层热衣",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "340% 特攻火伤，+2 层灼烧；随后自身速度 -10%（1 回合）。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "翻起的鳞缝吐出近白亮息，外层岩壳先泛暗红，内层随后发白；两层光幕相继烧尽，他的双腿也沉重下来。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "两层热衣"
+          },
+          {
+            "id": "xs136-skill-3",
+            "name": "坐山鳞",
+            "type": "被动",
+            "target": "自身",
+            "text": "生命 >50% 时减伤 25%；≤50% 时改为双攻 +25%。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "生命尚足时，黑鳞如扣合屋瓦分走撞力；跌入伤重一侧，鳞缘外翻露出炉膛般白光，防护当场退去。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "坐山鳞"
+          },
+          {
+            "id": "xs136-skill-4",
+            "name": "翻鳞开山·三式",
+            "type": "被动",
+            "target": "自身",
+            "text": "每次普攻依次切换猛攻（下次小技能 +20%）、守势（受伤 -20%，1 回合）、狂怒（回 25 怒）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "普攻之后石杵轮流亮起三种纹路：向前的锋、向内的盾、骤起的热；每次只点亮其中一式，不把三份力量同时收入肩背。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "翻鳞开山"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "highHp p260 stun70",
+    "ultimate": "col m340 burn"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs136/card.json",
+      "sha256": "e3e36ec5b619b08f3547b5382a018d2987d3d3876a6d5907a6fd6c349a9b2efe"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

@@ -161,12 +161,13 @@ func TestGachaTrainingIntentAndEffortFloors(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 40, 3)
 	own := state.Girls["c01"]
 	state.Mats["training_ink"], state.Mats["effort_stone"], state.Mats["break_seal"], state.Gold = 17, 80, 1, 80*gachaTraining.EffortGoldBase
-	state.Daily.EffortSpent = map[string]int{"c01": 10}
+	state.Daily.EffortSpent = map[string]int{"c01": 1000}
 	for _, stat := range gachaTraining.EffortStats {
 		require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_promote", ""), &GachaActionResult{}), ErrGachaCultivationLocked)
 		require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train_max", stat.ID), &GachaActionResult{}))
 	}
-	require.Equal(t, 10, state.Daily.EffortSpent["c01"], "legacy daily counter is preserved, never enforced or incremented")
+	require.Equal(t, 1000, state.Daily.EffortSpent["c01"], "legacy daily counter is preserved, never enforced or incremented")
+	require.NoError(t, validateGachaBuildState(state), "legacy counters above ten cannot block training or saving")
 	require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("effort_promote", ""), &GachaActionResult{}))
 	assert.Equal(t, 1, own.Training.Stage)
 	for _, stat := range gachaTraining.EffortStats {

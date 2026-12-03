@@ -9,7 +9,7 @@
   "battleImg": "content/cards/xs140/assets/portrait-cut.webp",
   "base": {
     "hp": 1346,
-    "atk": 249,
+    "atk": 148,
     "def": 79,
     "spd": 109,
     "spAtk": 249,
@@ -31,14 +31,14 @@
       "name": "荻望实·普攻",
       "target": "enemy",
       "mult": 1,
-      "desc": "对单体造成100%攻击伤害。"
+      "desc": "对一名敌人造成100%攻击伤害。"
     },
     "skill": {
       "name": "两扣解结",
       "target": "ally",
       "healMult": 1.8,
       "cleanse": 2,
-      "desc": "治疗生命比例最低的队友，恢复180%攻击的生命，最多净化两项减益。"
+      "desc": "为生命比例最低队友恢复180%攻击的生命；净化2项负面。"
     }
   },
   "atlas": {
@@ -46,7 +46,12 @@
     "number": 140,
     "name": "荻望实",
     "title": "两步大医",
+    "rarity": "S",
+    "role": "support",
     "roleLabel": "支援",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
     "group": "同途异人",
     "faction": "盐海，退潮渡栈，矮柜台",
     "origin": "天赋异能",
@@ -73,28 +78,467 @@
       }
     ],
     "related": "苗燧白",
-    "implementationNote": "本卡使用星霜港的普攻与怒气技规则。",
+    "skills": [
+      {
+        "id": "xs140-skill-1",
+        "name": "两扣解结",
+        "type": "小技能",
+        "target": "生命比例最低友方",
+        "text": "恢复 180% 特攻 生命，移除 1 个硬控制与 1 个周期伤害状态；同名周期状态一次移除全部层数。 费无恙或何满瓯的小技能实际治疗并持有痛球时，每轮首次按球当前记录量给伤者护盾，给持球者回30怒、小技能冷却减1；另给主攻最高的可行动队友25怒，预备一次额外行动。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "分脉稳手：本次实际移除了硬控制时，治疗倍率由180%提高至195%特攻。只强化同一次单体治疗，不多净化一个状态，不因巨身而再次翻倍。",
+        "visual": "两手贴住活体，浅金与草绿两道回颤分开；指节轻扣两次，缠住关节的一道硬结与持续侵扰的一道异伤各自松落。",
+        "tags": [
+          "医术"
+        ],
+        "narrativeAbility": "两扣解结",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 180,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified",
+        "designText": "恢复 180% 特攻 生命，移除 1 个硬控制与 1 个周期伤害状态；同名周期状态一次移除全部层数。"
+      },
+      {
+        "id": "xs140-skill-2",
+        "name": "两步巨身",
+        "type": "必杀",
+        "target": "自身",
+        "text": "变形 2 次行动：最大生命临时 +30%并同步增加等额当前生命，普攻变为前排各 120% 物攻；到期扣回额外当前生命但至少留 1。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "她起身，两条预留褶袖像帆一样张开，肩背升到栈梁之上；两记大动作的光点逐个熄灭，身形缩回后脚边留下疲惫的灰白余光。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "两步巨身",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "次行动"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 120,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs140-skill-3",
+        "name": "显缝",
+        "type": "被动",
+        "target": "生命最高敌人",
+        "text": "每次两扣解结后，给当前生命最高敌人显缝标记 2 回合；下一次友方攻击它无视 25% 对应防御，随后消耗标记。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "诊清的硬结显出一条极细白线，下一名同伴的力道沿线进入；力一用过，白线随即消失。",
+        "tags": [
+          "医术"
+        ],
+        "narrativeAbility": "显缝",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs140-skill-4",
+        "name": "分脉·复诊",
+        "type": "被动",
+        "target": "自身",
+        "text": "两步巨身结束后进入疲劳 1 次行动，只能普攻；该次普攻后回复 20 怒气。治疗量不会因变形体型自动翻倍。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "巨身的第二步落尽，宽袖缓缓收回，她扶住药箱喘息；这一拍只做普通动作，等新的呼吸才重新提起精神。",
+        "tags": [
+          "规则"
+        ],
+        "narrativeAbility": "分脉",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "次行动"
+          },
+          {
+            "value": 20,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
     "basic": {
       "id": "xs140-basic",
       "name": "荻望实·普攻",
       "type": "普攻",
-      "target": "敌方单体",
-      "text": "对单体造成100%攻击伤害。"
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "要认她，抬头看额前：那一绺白发仍贴着原处，没有松动。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "分脉",
+      "rageGain": 30
     },
-    "skills": [
+    "stats": {
+      "hp": 1346,
+      "speed": 109,
+      "atk": 148,
+      "def": 79,
+      "spAtk": 249,
+      "spDef": 115
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与支援定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
       {
-        "id": "xs140-rage",
-        "name": "两扣解结",
-        "type": "怒气技",
-        "target": "生命比例最低友方",
-        "text": "治疗生命比例最低的队友，恢复180%攻击的生命，最多净化两项减益。",
-        "rage": 100
+        "star": 6,
+        "name": "两扣解结 · 专精",
+        "text": "治疗后赋予免控 1 回合。"
       }
-    ]
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "荻望实 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs034",
+        "targetIds": [
+          "xs034"
+        ],
+        "name": "荻望实 × 雁十指",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +10%",
+        "percent": 10,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs052",
+        "targetIds": [
+          "xs052"
+        ],
+        "name": "荻望实 × 苗燧白",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +13%",
+        "percent": 13,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs052",
+        "name": "苗燧白",
+        "type": "事件原句",
+        "text": "荻望实先把两只手贴上去，摸清疼在套子下面，叫苗燧白守住白线。她第一次发力抬起倒下的栈梁，第二次把两根弯柱分开，给兽留足转身的宽度；苗燧白才得以沿线解套。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "chopper",
+      "originalName": "托尼托尼·乔巴",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "05-同途异人.md",
+      "storyAnchor": "140-荻望实两步大医",
+      "image": "assets/characters/chopper.jpg",
+      "face": "assets/characters/chopper-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c18+c26",
+      "originalSkillNames": [
+        "船医急救",
+        "蓝波球·怪物强化",
+        "诊断弱点",
+        "医术与代价"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "净化者本人被先手沉默时链条失效；低伤害让成长队有时间。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/support",
+        "anchorIds": [
+          "c18",
+          "c26"
+        ],
+        "anchorNames": [
+          "朱笺",
+          "铃绡"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1170,
+          "atk": 207.5,
+          "def": 88,
+          "spd": 108.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 22.5
+        },
+        "anchorBase": {
+          "hp": 1345.5,
+          "atk": 249,
+          "def": 96.8,
+          "spd": 108.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 22.5
+        },
+        "original": {
+          "stats": {
+            "hp": 496,
+            "speed": 46,
+            "atk": 31,
+            "def": 40,
+            "spAtk": 52,
+            "spDef": 58
+          },
+          "base": {
+            "hp": 496,
+            "atk": 31,
+            "def": 40,
+            "spd": 46
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 496,
+          "mainAttack": 52,
+          "defense": 49,
+          "speed": 46
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.596153846,
+          "physicalDefense": 0.816326531,
+          "specialDefense": 1.183673469
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若碰不着活体，或好几道回颤叠得分不开，她便把两手收回来，请人给些别的证据，不硬报病因。寻常的伤口仍须处理；已经断去的生命，不在她能解的两个结里。",
+    "mechanic": {
+      "title": "两步大医",
+      "summary": "两扣解结：恢复 180% 特攻 生命，移除 1 个硬控制与 1 个周期伤害状态；同名周期状态一次移除全部层数。 两步巨身：变形 2 次行动：最大生命临时 +30%并同步增加等额当前生命，普攻变为前排各 120% 物攻；到期扣回额外当前生命但至少留 1。",
+      "highlights": [
+        "分脉",
+        "两扣解结",
+        "显缝",
+        "两步巨身"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "分脉",
+        "text": "若碰不着活体，或好几道回颤叠得分不开，她便把两手收回来，请人给些别的证据，不硬报病因。"
+      },
+      {
+        "name": "两扣解结",
+        "text": "寻常的伤口仍须处理；已经断去的生命，不在她能解的两个结里。"
+      },
+      {
+        "name": "显缝",
+        "text": "她只把能下手的位置指给人看，不会为借道先在病号身上剖开伤口。"
+      },
+      {
+        "name": "两步巨身",
+        "text": "那双巨掌不能兼做细诊，药箱里一人的分量也还是一人的分量。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "浅水蓝为主，草绿为辅，烟灰与乳白点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs140-basic",
+          "name": "荻望实·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "要认她，抬头看额前：那一绺白发仍贴着原处，没有松动。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "分脉"
+        },
+        "skills": [
+          {
+            "id": "xs140-skill-1",
+            "name": "两扣解结",
+            "type": "小技能",
+            "target": "生命比例最低友方",
+            "text": "恢复 180% 特攻 生命，移除 1 个硬控制与 1 个周期伤害状态；同名周期状态一次移除全部层数。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "分脉稳手：本次实际移除了硬控制时，治疗倍率由180%提高至195%特攻。只强化同一次单体治疗，不多净化一个状态，不因巨身而再次翻倍。",
+            "visual": "两手贴住活体，浅金与草绿两道回颤分开；指节轻扣两次，缠住关节的一道硬结与持续侵扰的一道异伤各自松落。",
+            "tags": [
+              "医术"
+            ],
+            "narrativeAbility": "两扣解结",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs140-skill-2",
+            "name": "两步巨身",
+            "type": "必杀",
+            "target": "自身",
+            "text": "变形 2 次行动：最大生命临时 +30%并同步增加等额当前生命，普攻变为前排各 120% 物攻；到期扣回额外当前生命但至少留 1。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "她起身，两条预留褶袖像帆一样张开，肩背升到栈梁之上；两记大动作的光点逐个熄灭，身形缩回后脚边留下疲惫的灰白余光。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "两步巨身"
+          },
+          {
+            "id": "xs140-skill-3",
+            "name": "显缝",
+            "type": "被动",
+            "target": "生命最高敌人",
+            "text": "每次两扣解结后，给当前生命最高敌人显缝标记 2 回合；下一次友方攻击它无视 25% 对应防御，随后消耗标记。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "诊清的硬结显出一条极细白线，下一名同伴的力道沿线进入；力一用过，白线随即消失。",
+            "tags": [
+              "医术"
+            ],
+            "narrativeAbility": "显缝"
+          },
+          {
+            "id": "xs140-skill-4",
+            "name": "分脉·复诊",
+            "type": "被动",
+            "target": "自身",
+            "text": "两步巨身结束后进入疲劳 1 次行动，只能普攻；该次普攻后回复 20 怒气。治疗量不会因变形体型自动翻倍。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "巨身的第二步落尽，宽袖缓缓收回，她扶住药箱喘息；这一拍只做普通动作，等新的呼吸才重新提起精神。",
+            "tags": [
+              "规则"
+            ],
+            "narrativeAbility": "分脉"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6",
+      "specialization": "费无恙或何满瓯的小技能实际治疗并持有痛球时，每轮首次按球当前记录量给伤者护盾，给持球者回30怒、小技能冷却减1；另给主攻最高的可行动队友25怒，预备一次额外行动。"
+    }
   },
   "art": {
-    "status": "emblem",
-    "note": "星霜港馆藏印记。角色原稿尚无成品立绘。"
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 浅水蓝为主，草绿为辅，烟灰与乳白点_1796280152803-qgfx1p47sj_01.png",
+        "sourceSha256": "af4fc64f7f4087456e1a845519a939d56a235bc2c7a118550e4108bce6181c75",
+        "sha256": "e820e4035497291b0bc3ade51f93b9092258afd9f50ef5d805cdd5371fca2732",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-f87704b3-96cd-44e1-89f8-5fdb524127fd.png",
+        "sourceSha256": "3c57c47e279e51e370d3f3d7d05e871c98492ed0fb8e2369c71f558305b72fcb",
+        "sha256": "74142b3396ecb8f446a686602bf174d21cafc214ee50a2ed86df471f5554ce1e",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.676461,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
+    }
   },
   "development": {
     "status": "draft",
@@ -102,7 +546,7 @@
     "source": {
       "project": "星霜少女战斗系统",
       "document": "content/cards/xs140/card.json",
-      "sha256": "07f557a8e7dc72473b768068d469a254dcccf1448124c064ea6aea98cac2169c",
+      "sha256": "6557d12fa08529922f5f790d6e959e82a575a5d658c3fe8358c79953c8c868ea",
       "rarity": "S"
     },
     "pending": [
@@ -110,6 +554,12 @@
       "unique-effects-and-synergies",
       "final-character-art"
     ],
-    "rarityDecision": "用户要求纳入SR自选箱，参考资料原为S；本次测试适配按SR接入，正式制卡仍需复核强度。"
-  }
+    "rarityDecision": "用户要求纳入SR自选箱，参考资料原为S；本次测试适配按SR接入，正式制卡仍需复核强度。",
+    "source_rarity_override": "S",
+    "gameplay_rarity_override_reason": "?????? SR ???? SR ??????????? atlas.rarity?",
+    "source_combat_profile": "company"
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "combatStatus": "configured"
 }

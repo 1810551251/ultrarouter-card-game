@@ -1,0 +1,403 @@
+{
+  "id": "xs143",
+  "name": "温荇",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#95bb80",
+  "desc": "温荇领的是洗衣钱。哪件褂子属于扛包人，哪件属于数车人，她不看领口的名字，摸摸袖肘就知道。姨母有回拧了腰，中途把衣服留给替班人，月底居然谁也领不到钱：两个人都只穿了半趟袖子。她就收起一箱没人肯认的破衣，想弄清一份活在哪里交了手。",
+  "base": {
+    "hp": 2042,
+    "atk": 342,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 456,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs143-basic",
+      "name": "温荇·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs143-skill-1",
+      "name": "试肘",
+      "desc": "登记最多两名友方，普攻实伤记推，主动实疗记扶，真实退场后收痕，手持2枚。每场首次队友的主动治疗为登记者实际回血时，另把一枚扶痕补入队仓。",
+      "targetDescription": "一名在场友方本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "遗蜕／亡灵",
+        "遗痕",
+        "离位",
+        "交班"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs143-skill-2",
+      "name": "交趟",
+      "desc": "将手中遗痕移入队仓，上限4枚，每轮最多入仓2枚。",
+      "targetDescription": "己方接班衣",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "分开两栏：同次交趟若确实交入来自两名本体的一推一扶，温荇回8怒；每场限1次，不额外生痕。",
+      "tags": [
+        "遗蜕／亡灵",
+        "遗痕",
+        "离位",
+        "交班"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs143-skill-3",
+        "name": "收空袖",
+        "desc": "登记者确实退场时，若工衣里有记录，收对应力痕1枚。换格、假身消散和造物损毁均不算；全队每轮至多收2枚遗痕，温荇手上至多2枚。",
+        "targetDescription": "已登记的友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "离位",
+          "交班"
+        ]
+      },
+      {
+        "atlasSkillId": "xs143-skill-4",
+        "name": "挑异纹",
+        "desc": "两名登记者即使先后在同一格做过活，也按本体分别记最后一个动作。每位本体全场最多留下1枚；不能把一个人的两次动作拆成两枚。",
+        "targetDescription": "不同登记者的工衣",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "离位",
+          "交班"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs143/assets/portrait.webp",
+  "battleImg": "content/cards/xs143/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 水洗靛蓝为主，漂布白为辅，米灰纹与_1796334536093-52h952zxm3p_01.png",
+        "sourceSha256": "7aa7bef6cfa592cb9b9d2f69091beefbe121329731fb4720dcd367f7eab1d6f2",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 2054520,
+        "sha256": "3c18854a5003f3be79c04dcc47e2f80eddf53a5e47bd27a6d94f5ec19e9799a5",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 水洗靛蓝为主，漂布白为辅，米灰纹与_1796334536093-52h952zxm3p_01.png",
+        "sourceSha256": "7aa7bef6cfa592cb9b9d2f69091beefbe121329731fb4720dcd367f7eab1d6f2",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 2054520,
+        "sha256": "3c18854a5003f3be79c04dcc47e2f80eddf53a5e47bd27a6d94f5ec19e9799a5",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs143",
+    "number": 143,
+    "name": "温荇",
+    "title": "收空袖的人",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "空衣交班",
+    "origin": "借官（记力的腕骨）",
+    "address": "钉址·炉京长栈后场，骨仓西更衣房",
+    "biography": "温荇领的是洗衣钱。哪件褂子属于扛包人，哪件属于数车人，她不看领口的名字，摸摸袖肘就知道。姨母有回拧了腰，中途把衣服留给替班人，月底居然谁也领不到钱：两个人都只穿了半趟袖子。她就收起一箱没人肯认的破衣，想弄清一份活在哪里交了手。",
+    "appearance": "洗衣少女温荇的两道浓眉一挑一平，低头时也像在追问一句话。墨发编成两条齐肩的短辫，发尾收在槐黄棉线里，弯到木盆边刚好碰不着水。她穿水洗靛蓝的宽褂，衣肘补得最厚，袖口一翻却露出一圈雪白衬布。褐眼顺着旧工衣的折缝往下看，一只手托起衣肘，另一只手从白衬背面轻轻摩挲；米灰色的小纹分出深浅两股。手边放两叠各自系绳的旧布，绳结之间留着一道清楚的空隙。",
+    "storyAppearance": "四十来岁，一高一低两道浓眉，辫子剪到搭不着洗衣水的地方。蓝褂袖里衬着雪白的布；托起旧袖时，白衬上会压出细小的米字纹，隔着布也摸得出深浅。",
+    "palette": "水洗靛蓝为主，漂布白为辅，米灰纹与槐黄线头点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "一次点工，西仓拿空衣推完的六车作凭据，要把在家养腰的姨母记成出勤。温荇没替自家认下这笔钱。她在总账上划开两栏，把姨母做过的前半趟、邻家姑娘接过的后半趟分开写，六车另记在器具栏。姨母当夜没留她吃饭。下次领钱，那个一直被叫作「搭把手的」姑娘，第一次拿到印着自己姓名的饭票。",
+    "related": "杜团（144）、罗茴（151）；在西仓替班的姨母",
+    "storyLinks": [
+      {
+        "targetId": "xs144",
+        "name": "杜团",
+        "type": "相关栏原句",
+        "text": "杜团（144）、罗茴（151）；在西仓替班的姨母"
+      },
+      {
+        "targetId": "xs151",
+        "name": "罗茴",
+        "type": "相关栏原句",
+        "text": "杜团（144）、罗茴（151）；在西仓替班的姨母"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "试肘",
+        "description": "把腕骨搁上衣肘，能辨出穿衣人最后反复做的一个动作；摔倒那一下不算工作。"
+      },
+      {
+        "name": "收空袖",
+        "description": "做活的人确已离位，她才收得起一枚压在旧布里的力痕。人还在推车，另脱一件外褂也采不到。"
+      },
+      {
+        "name": "挑异纹",
+        "description": "两人接过同一只车把，痕的方向往往不同。她能把交手处分开，却读不出两个人的名字。"
+      },
+      {
+        "name": "交趟",
+        "description": "把布缝进接班衣，旧劲便在那里候用；拆走以后，她手里的白衬只剩针眼，不能两头领趟数。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs143-skill-1",
+        "name": "试肘",
+        "type": "小技能",
+        "target": "一名在场友方本体",
+        "text": "登记最多两名友方，普攻实伤记推，主动实疗记扶，真实退场后收痕，手持2枚。每场首次队友的主动治疗为登记者实际回血时，另把一枚扶痕补入队仓。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "离位",
+          "交班"
+        ],
+        "narrativeAbility": "试肘",
+        "visual": "把腕骨搁上衣肘，能辨出穿衣人最后反复做的一个动作；摔倒那一下不算工作。",
+        "upgrade": "",
+        "designText": "替目标留一件待收的工衣，持续2轮。只记录这期间本人最后一次普攻命中（推），或本人施放的治疗确实回血、给出的盾实际吸收伤害（扶）；跌倒、空挥和溢疗不记。手上最多登记2人。"
+      },
+      {
+        "id": "xs143-skill-2",
+        "name": "交趟",
+        "type": "必杀",
+        "target": "己方接班衣",
+        "text": "将手中遗痕移入队仓，上限4枚，每轮最多入仓2枚。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "离位",
+          "交班"
+        ],
+        "narrativeAbility": "交趟",
+        "visual": "把布缝进接班衣，旧劲便在那里候用；拆走以后，她手里的白衬只剩针眼，不能两头领趟数。",
+        "upgrade": "分开两栏：同次交趟若确实交入来自两名本体的一推一扶，温荇回8怒；每场限1次，不额外生痕。",
+        "enhancementStatus": "proposal",
+        "designText": "选手中至多2枚已收的力痕，逐枚缝入接班衣，移进队伍遗痕栏，保留各自工种。队仓上限4枚，空位不足便留在手中；交出去的痕从手中划销。无痕不能施放。"
+      },
+      {
+        "id": "xs143-skill-3",
+        "name": "收空袖",
+        "type": "被动",
+        "target": "已登记的友方",
+        "text": "登记者确实退场时，若工衣里有记录，收对应力痕1枚。换格、假身消散和造物损毁均不算；全队每轮至多收2枚遗痕，温荇手上至多2枚。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "离位",
+          "交班"
+        ],
+        "narrativeAbility": "收空袖",
+        "visual": "做活的人确已离位，她才收得起一枚压在旧布里的力痕。人还在推车，另脱一件外褂也采不到。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs143-skill-4",
+        "name": "挑异纹",
+        "type": "被动",
+        "target": "不同登记者的工衣",
+        "text": "两名登记者即使先后在同一格做过活，也按本体分别记最后一个动作。每位本体全场最多留下1枚；不能把一个人的两次动作拆成两枚。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "离位",
+          "交班"
+        ],
+        "narrativeAbility": "挑异纹",
+        "visual": "两人接过同一只车把，痕的方向往往不同。她能把交手处分开，却读不出两个人的名字。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs143-basic",
+      "name": "温荇·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 342,
+      "def": 115,
+      "spAtk": 456,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "补长一截袖",
+        "ability": "试肘",
+        "text": "首次给某位本体登记工衣，若对方当轮就做成可记录的推或扶，这件工衣的登记期由2轮延至3轮。每名本体全场限1次；仍只记最后一项实做的活，离位前不收痕。"
+      },
+      {
+        "star": 11,
+        "name": "赶上末班",
+        "ability": "收空袖",
+        "text": "登记者在工衣有效的最后一轮确实退场，且温荇成功收进1枚遗痕时，试肘的剩余冷却缩短1次本人行动。每轮限1次；手满未收成不触发，个人与队仓的遗痕上限不变。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/143-152-空衣交班.md",
+      "storyAnchor": "p143",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "遗蜕／亡灵",
+      "summary": "先记活，再等人离开；手里的遗痕要交进接班衣，裁缝才拿得到。",
+      "highlights": [
+        "遗痕",
+        "离位",
+        "交班"
+      ]
+    },
+    "counter": "逼登记者换格不会让她收痕。拖到工衣过期，或在她交趟前压制她。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "遗蜕／亡灵"
+      ],
+      "hook": "姨母没做完的一趟活，工钱究竟该给谁？"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "carry register",
+    "ultimate": "self deliver"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs143/card.json",
+      "sha256": "7e5a428801415aaa02dbc6942d9d98f82c73a7aba9a8971875216105ce06d44f"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

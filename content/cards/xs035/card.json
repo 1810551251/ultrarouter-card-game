@@ -31,7 +31,7 @@
       "name": "蒲满箱·普攻",
       "target": "enemy",
       "mult": 1,
-      "desc": "对单体造成100%攻击伤害。"
+      "desc": "对一名敌人造成100%攻击伤害。"
     },
     "skill": {
       "name": "送拳穿襟",
@@ -39,7 +39,7 @@
       "mult": 2.2,
       "defBreak": 20,
       "defBreakTurns": 2,
-      "desc": "攻击单体造成220%伤害并破甲20%，持续2回合。"
+      "desc": "对一名敌人造成220%攻击伤害；防御降低20%。"
     }
   },
   "atlas": {
@@ -47,7 +47,12 @@
     "number": 35,
     "name": "蒲满箱",
     "title": "三腔人",
+    "rarity": "S",
+    "role": "tank",
     "roleLabel": "守护",
+    "element": "thunder",
+    "elementLabel": "雷",
+    "color": "#c6adf3",
     "group": "旧火与潮路",
     "faction": "炉京脚炉铺",
     "origin": "借官（取自死兽肺叶的风腔）＋手艺（妻子的铆铜）",
@@ -74,28 +79,481 @@
       }
     ],
     "related": "汪迎砖、桑厘、岳父与妻子",
-    "implementationNote": "本卡使用星霜港的普攻与怒气技规则。",
+    "skills": [
+      {
+        "id": "xs035-skill-1",
+        "name": "送拳穿襟",
+        "type": "小技能",
+        "target": "常规单体",
+        "text": "消耗1点腔风造成220%物攻并破甲2回合；腔风为0时造成140%物攻，不破甲。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "右拳推出时，胸前一瓣铜腮随之瘪下。拳头与铁甲之间明明还隔着空隙，那股积风已先到，从甲片原有的接缝里鼓出小包，拳才顺风抵上去。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "送拳穿襟",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 220,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 140,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs035-skill-2",
+        "name": "三腔齐放",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "消耗全部腔风，造成 200% 物攻，每点腔风额外 35% 物攻；无腔风也可施放，但不击退。满 3 点时移除该列一个可驱散护盾。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "满腔合拍：实际消耗满3点腔风时，每点原有追加倍率由35%提高至38%物攻。仅强化本次原有伤害，腔风照常清空，不多驱散一份护盾。",
+        "visual": "胸前三瓣铜腮依次张开，金色气流从三个深腔并成宽幅风墙；放空的铜腔一瓣瓣合上，最后一声响落下时，前方护障才向后翻折。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "三腔齐放",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 200,
+            "unit": "%"
+          },
+          {
+            "value": 35,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "点"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs035-skill-3",
+        "name": "铜腮攒风",
+        "type": "被动",
+        "target": "自身",
+        "text": "开战 1 点腔风，每次普攻 +1，上限 3；被沉默不阻止攒腔风。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "每当一拳真正落到实处，胸前便有一瓣铜腮从下缘鼓起，梅花向外翻，扣在里头的风使前襟绷紧，三瓣尽鼓是上限。他若只在买主面前挥拳造势，胸里只有青色炉液撞来撞去的水声，半瓣风也攒不下。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "铜腮攒风",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs035-skill-4",
+        "name": "开背活簧",
+        "type": "被动",
+        "target": "自身",
+        "text": "来自敌前排的物理直接伤害 -25%；来自后排的伤害不减。每轮首次遭后排攻击时损失 1 点腔风，最低 0。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "迎面的钝击敲在铜胸上，像敲一面低鼓，他还站得住。背后若突然遭袭，软皮底下的活簧会抢先弹开，一股风朝后掀起工服，把胸中来不及调开的压力泄出去。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "开背活簧",
+        "quantities": [
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "点"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
     "basic": {
       "id": "xs035-basic",
       "name": "蒲满箱·普攻",
       "type": "普攻",
-      "target": "敌方单体",
-      "text": "对单体造成100%攻击伤害。"
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "他明明在正经跟顾客讲话，尾音却尖尖翘上去，活像背后有人吹口哨。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "铜腮攒风",
+      "rageGain": 30
     },
-    "skills": [
+    "stats": {
+      "hp": 2001,
+      "speed": 96,
+      "atk": 192,
+      "def": 146,
+      "spAtk": 161,
+      "spDef": 140
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与守护定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
       {
-        "id": "xs035-rage",
-        "name": "送拳穿襟",
-        "type": "怒气技",
-        "target": "敌方单体",
-        "text": "攻击单体造成220%伤害并破甲20%，持续2回合。",
-        "rage": 100
+        "star": 6,
+        "name": "送拳穿襟 · 专精",
+        "text": "消耗最后1点腔风使右拳成功破甲后，下次普攻额外恢复1点腔风，每轮一次；满腔风时不储存溢出。"
       }
-    ]
+    ],
+    "bonds": [
+      {
+        "targetId": "xs084",
+        "targetIds": [
+          "xs084"
+        ],
+        "name": "蒲满箱 × 桑厘",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "蒲满箱 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +12%",
+        "percent": 12,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs032",
+        "targetIds": [
+          "xs032"
+        ],
+        "name": "蒲满箱 × 岑枝哨",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +9%",
+        "percent": 9,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs053",
+        "name": "汪迎砖",
+        "type": "生平原句",
+        "text": "汪迎砖曾隔着墙与他喝完一壶酒。"
+      },
+      {
+        "targetId": "xs084",
+        "name": "桑厘",
+        "type": "生平原句",
+        "text": "桑厘替夫妻俩调过青色炉液，不收钱，只要机器上刻明做活者的名字。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "franky",
+      "originalName": "弗兰奇",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "035-蒲满箱三腔人",
+      "image": "assets/characters/franky.jpg",
+      "face": "assets/characters/franky-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c24",
+      "originalSkillNames": [
+        "可乐·强壮右拳",
+        "风来炮",
+        "可乐引擎",
+        "改造前身"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "敌方分散站位减少传导收益，后排狙击威胁启动者。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/tank",
+        "anchorIds": [
+          "c24"
+        ],
+        "anchorNames": [
+          "雨棠"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1740,
+          "atk": 160,
+          "def": 130,
+          "spd": 96,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 2001,
+          "atk": 192,
+          "def": 143,
+          "spd": 96,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 651,
+            "speed": 31,
+            "atk": 37,
+            "def": 65,
+            "spAtk": 31,
+            "spDef": 62
+          },
+          "base": {
+            "hp": 651,
+            "atk": 37,
+            "def": 65,
+            "spd": 31
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 651,
+          "mainAttack": 37,
+          "defense": 63.5,
+          "speed": 31
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.837837838,
+          "physicalDefense": 1.023622047,
+          "specialDefense": 0.976377953
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "他若只在买主面前挥拳造势，胸里只有青色炉液撞来撞去的水声，半瓣风也攒不下。腔已放空也能把人撞退，却只是力士的一拳，换不来甲缝自行张开。",
+    "mechanic": {
+      "title": "三腔人",
+      "summary": "送拳穿襟：消耗1点腔风造成220%物攻并破甲2回合；腔风为0时造成140%物攻，不破甲。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 三腔齐放：消耗全部腔风，造成 200% 物攻，每点腔风额外 35% 物攻；无腔风也可施放，但不击退。满 3 点时移除该列一个可驱散护盾。",
+      "highlights": [
+        "铜腮攒风",
+        "送拳穿襟",
+        "三腔齐放",
+        "开背活簧"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "铜腮攒风",
+        "text": "他若只在买主面前挥拳造势，胸里只有青色炉液撞来撞去的水声，半瓣风也攒不下。"
+      },
+      {
+        "name": "送拳穿襟",
+        "text": "腔已放空也能把人撞退，却只是力士的一拳，换不来甲缝自行张开。"
+      },
+      {
+        "name": "三腔齐放",
+        "text": "风放净了，要立刻补第二拳，胸口只会空响。"
+      },
+      {
+        "name": "开背活簧",
+        "text": "这保的是胸腔不炸，不替他存风，漏掉几瓣，就得重新攒几瓣。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "靛蓝与暖铜为主，梅花粉、奶白和烟金发色点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs035-basic",
+          "name": "蒲满箱·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "他明明在正经跟顾客讲话，尾音却尖尖翘上去，活像背后有人吹口哨。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "铜腮攒风"
+        },
+        "skills": [
+          {
+            "id": "xs035-skill-1",
+            "name": "送拳穿襟",
+            "type": "小技能",
+            "target": "常规单体",
+            "text": "消耗1点腔风造成220%物攻并破甲2回合；腔风为0时造成140%物攻，不破甲。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "右拳推出时，胸前一瓣铜腮随之瘪下。拳头与铁甲之间明明还隔着空隙，那股积风已先到，从甲片原有的接缝里鼓出小包，拳才顺风抵上去。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "送拳穿襟"
+          },
+          {
+            "id": "xs035-skill-2",
+            "name": "三腔齐放",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "消耗全部腔风，造成 200% 物攻，每点腔风额外 35% 物攻；无腔风也可施放，但不击退。满 3 点时移除该列一个可驱散护盾。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "满腔合拍：实际消耗满3点腔风时，每点原有追加倍率由35%提高至38%物攻。仅强化本次原有伤害，腔风照常清空，不多驱散一份护盾。",
+            "visual": "胸前三瓣铜腮依次张开，金色气流从三个深腔并成宽幅风墙；放空的铜腔一瓣瓣合上，最后一声响落下时，前方护障才向后翻折。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "三腔齐放",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs035-skill-3",
+            "name": "铜腮攒风",
+            "type": "被动",
+            "target": "自身",
+            "text": "开战 1 点腔风，每次普攻 +1，上限 3；被沉默不阻止攒腔风。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "每当一拳真正落到实处，胸前便有一瓣铜腮从下缘鼓起，梅花向外翻，扣在里头的风使前襟绷紧，三瓣尽鼓是上限。他若只在买主面前挥拳造势，胸里只有青色炉液撞来撞去的水声，半瓣风也攒不下。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "铜腮攒风"
+          },
+          {
+            "id": "xs035-skill-4",
+            "name": "开背活簧",
+            "type": "被动",
+            "target": "自身",
+            "text": "来自敌前排的物理直接伤害 -25%；来自后排的伤害不减。每轮首次遭后排攻击时损失 1 点腔风，最低 0。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "迎面的钝击敲在铜胸上，像敲一面低鼓，他还站得住。背后若突然遭袭，软皮底下的活簧会抢先弹开，一股风朝后掀起工服，把胸中来不及调开的压力泄出去。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "开背活簧"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
   },
   "art": {
-    "status": "emblem",
-    "note": "星霜港馆藏印记。角色原稿尚无成品立绘。"
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "palette": "靛蓝与暖铜为主，梅花粉、奶白和烟金发色点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "image-74652add-3de3-46dd-8e2f-741e26a8e86b.png",
+        "sourceSha256": "ca8ead24443036d7df4a625ed8a7ebcdf33c07850ae75ce02eeca9e2813353a4",
+        "sha256": "06d22047f3f8f34275812566f0e74c200541fe07d091ec619c269170e46bfc37",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-94a9e598-3a54-4d04-a367-9de3b7366d14.png",
+        "sourceSha256": "3241f9296a8d897f6a17c77b4a68e820b0f37fba8be4f2ddf7ef17060f5bd42d",
+        "sha256": "a61b159f1dce6bf0ebd1ae2690e5b047f94f2c6b919968a8976eabc5310d347a",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.673093,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
+    }
   },
   "development": {
     "status": "draft",
@@ -103,13 +561,17 @@
     "source": {
       "project": "星霜少女战斗系统",
       "document": "content/cards/xs035/card.json",
-      "sha256": "ec81b6e272d13861926c21c988ed272d4e63ff62c2dab2d8b87264551dc5e9e3",
+      "sha256": "31b7b820333ef6999503b6a0a4215e4f95bcac29810115e3321f73716fa4dcc8",
       "rarity": "S"
     },
     "pending": [
       "ultimate",
       "unique-effects-and-synergies",
       "final-character-art"
-    ]
-  }
+    ],
+    "source_combat_profile": "company"
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "combatStatus": "configured"
 }

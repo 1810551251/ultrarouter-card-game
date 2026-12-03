@@ -1,0 +1,402 @@
+{
+  "id": "xs166",
+  "name": "涂白榆",
+  "rarity": "SSR",
+  "elem": "steel",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "裁布棚替沿线客栈做床罩。白榆最得意的是一匹布从头裁到尾，没有破布可卖。311 年断角夜，她年纪还小，裹着半床被与个陌生孩子在月台挤过一宿；天亮大人把被照尺裁平，两人各得一半。从那以后，她反而喜欢给别人留片不方不正的余布，急用时不用先问谁的尺寸。",
+  "base": {
+    "hp": 2402,
+    "atk": 657,
+    "def": 131,
+    "spd": 113,
+    "spAtk": 493,
+    "spDef": 119,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs166-basic",
+      "name": "涂白榆·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs166-skill-1",
+      "name": "开口",
+      "desc": "单体185%物攻伤害，存活目标加一层每跳20%物攻的伤线，持续2跳。",
+      "targetDescription": "一名可直接触及的敌方",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "裂伤流血",
+        "伤线",
+        "直接命中",
+        "追斩"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs166-skill-2",
+      "name": "跟一刀",
+      "desc": "单体235%物攻伤害，目标仍有旧伤时消耗一层追60%物攻。",
+      "targetDescription": "一名开着旧口的敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "留片余布：若此次实付的是本人此前开口留下的那层伤线，追加倍率由60%提高至70%物攻；不改变首段。",
+      "tags": [
+        "裂伤流血",
+        "伤线",
+        "直接命中",
+        "追斩"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs166-skill-3",
+        "name": "看经纬",
+        "desc": "该人若在本次出手前就有仍在发作的伤线，显出1条经线，持续至本人下次行动末。只看真实旧伤，首刀新伤不能让同一攻击当即追加。",
+        "targetDescription": "被直接命中的敌方本体",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "直接命中",
+          "追斩"
+        ]
+      },
+      {
+        "atlasSkillId": "xs166-skill-4",
+        "name": "收齿",
+        "desc": "每轮只准跟1刀，不叠流血、不回怒、不触发跟刀或其他再追；旧口已净、目标已退场则没有追加段。尺齿至下轮才能重新认刀。",
+        "targetDescription": "本人的追加段",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "直接命中",
+          "追斩"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs166/assets/portrait.webp",
+  "battleImg": "content/cards/xs166/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿裙布为主，榆木浅褐为辅，齿痕绛_1796335576290-4vxivzj3gvi_01.png",
+        "sourceSha256": "2ad6ed248d2550d7add4002c63a91aa629079d2d36f7743e71871aba06b28ec8",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 1864462,
+        "sha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿裙布为主，榆木浅褐为辅，齿痕绛_1796335576290-4vxivzj3gvi_01.png",
+        "sourceSha256": "2ad6ed248d2550d7add4002c63a91aa629079d2d36f7743e71871aba06b28ec8",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 1864462,
+        "sha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs166",
+    "number": 166,
+    "name": "涂白榆",
+    "title": "走第二刀的裁布人",
+    "rarity": "SSR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "火候与红线",
+    "origin": "手艺（压布尺、走口剪）",
+    "address": "钉址·白角关，裁布棚南剪台",
+    "biography": "裁布棚替沿线客栈做床罩。白榆最得意的是一匹布从头裁到尾，没有破布可卖。311 年断角夜，她年纪还小，裹着半床被与个陌生孩子在月台挤过一宿；天亮大人把被照尺裁平，两人各得一半。从那以后，她反而喜欢给别人留片不方不正的余布，急用时不用先问谁的尺寸。",
+    "appearance": "涂白榆从剪台边探身，长背弯下，细腰却仍贴着台角，方便两只手同时压住整匹布。少女的棕黑长发收进贴颈的低髻，眼睛对准一根翘起来的经线；右手拇指被剪环磨得微微向外，是她最容易辨认的手势。墨绿裙腰露出一小截榆木压布尺，尺面有平行的两排细齿，已经挨过第一道剪口的那排泛红。她把青黑剪尖送进原来那道口子，布边还有旧被里的补丁，剪到哪一层、哪一层还能留下，一眼可看出来。",
+    "storyAppearance": "背长，腰细，右手拇指被剪环磨得向外歪。墨绿裙腰插着一根压布尺，尺面有两排细齿；第一刀走过，一排齿就泛红，剪第二刀时才褪。",
+    "palette": "墨绿裙布为主，榆木浅褐为辅，齿痕绛红与剪环青黑点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "有人带来一大幅合缝遮雨布，想让她循旧伤一剪到底，做成两面体面的分家旗。她认出其中半掌布正是自己当年的被面，却没认出抬布的人。她只跟了一刀，裁下两条做门帘的窄边，整块天幕留作两院间的共檐。一个月后她去索工钱，雨底下两家仍不说话，却在同一根绳上晾着两床被子。这单她收了全价。",
+    "related": "聂绯（165）、康千叶（189）；断角夜留下的半床被",
+    "storyLinks": [
+      {
+        "targetId": "xs165",
+        "name": "聂绯",
+        "type": "相关栏原句",
+        "text": "聂绯（165）、康千叶（189）；断角夜留下的半床被"
+      },
+      {
+        "targetId": "xs189",
+        "name": "康千叶",
+        "type": "相关栏原句",
+        "text": "聂绯（165）、康千叶（189）；断角夜留下的半床被"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "开口",
+        "description": "平常一剪便能在直接碰到的地方留一道细伤；隔着衣堆剪，只算最上面那层。"
+      },
+      {
+        "name": "看经纬",
+        "description": "有伤的布向她显出下一道可走的经线，没受过力的布不会凭空显路。"
+      },
+      {
+        "name": "跟一刀",
+        "description": "借原伤补走一次，必得消去一道旧口才换得这一步深度。"
+      },
+      {
+        "name": "收齿",
+        "description": "跟刀后尺齿收平，这一下不能再造新口给自己接第三刀。余布须另起头裁。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs166-skill-1",
+        "name": "开口",
+        "type": "小技能",
+        "target": "一名可直接触及的敌方",
+        "text": "单体185%物攻伤害，存活目标加一层每跳20%物攻的伤线，持续2跳。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "直接命中",
+          "追斩"
+        ],
+        "narrativeAbility": "开口",
+        "visual": "平常一剪便能在直接碰到的地方留一道细伤；隔着衣堆剪，只算最上面那层。",
+        "upgrade": "",
+        "designText": "造成185%物攻的单体物理伤害。若直接命中本体，留下本人1层伤线：每次目标行动末造成20%物攻伤害，共2跳，同来源最多3层。未命中或只打到假身不留伤。"
+      },
+      {
+        "id": "xs166-skill-2",
+        "name": "跟一刀",
+        "type": "必杀",
+        "target": "一名开着旧口的敌方",
+        "text": "单体235%物攻伤害，目标仍有旧伤时消耗一层追60%物攻。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "直接命中",
+          "追斩"
+        ],
+        "narrativeAbility": "跟一刀",
+        "visual": "借原伤补走一次，必得消去一道旧口才换得这一步深度。",
+        "upgrade": "留片余布：若此次实付的是本人此前开口留下的那层伤线，追加倍率由60%提高至70%物攻；不改变首段。",
+        "enhancementStatus": "proposal",
+        "designText": "先造成235%物攻的直接物理伤害；确有经纬时消耗目标现有1层伤线，再追60%物攻。先选定本次旧口，追刀不额外制造伤线；每轮至多追1次。"
+      },
+      {
+        "id": "xs166-skill-3",
+        "name": "看经纬",
+        "type": "被动",
+        "target": "被直接命中的敌方本体",
+        "text": "该人若在本次出手前就有仍在发作的伤线，显出1条经线，持续至本人下次行动末。只看真实旧伤，首刀新伤不能让同一攻击当即追加。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "直接命中",
+          "追斩"
+        ],
+        "narrativeAbility": "看经纬",
+        "visual": "有伤的布向她显出下一道可走的经线，没受过力的布不会凭空显路。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs166-skill-4",
+        "name": "收齿",
+        "type": "被动",
+        "target": "本人的追加段",
+        "text": "每轮只准跟1刀，不叠流血、不回怒、不触发跟刀或其他再追；旧口已净、目标已退场则没有追加段。尺齿至下轮才能重新认刀。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "直接命中",
+          "追斩"
+        ],
+        "narrativeAbility": "收齿",
+        "visual": "跟刀后尺齿收平，这一下不能再造新口给自己接第三刀。余布须另起头裁。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs166-basic",
+      "name": "涂白榆·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 2402,
+      "speed": 113,
+      "atk": 657,
+      "def": 131,
+      "spAtk": 493,
+      "spDef": 119
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 龙音、雪翎的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "头剪辨布",
+        "ability": "开口",
+        "text": "开口直接命中此前没有任何伤线的本体时，首剪从185%提高至205%物攻，每轮至多1次。只留下原来那1层伤线；假身、落空均无此收益。"
+      },
+      {
+        "star": 11,
+        "name": "循旁人的经",
+        "ability": "看经纬",
+        "text": "出手前已从其他友方留下的旧伤看清经纬时，跟一刀在首段后实扣那一层，追加段才忽略目标20%物防，每轮1次。首段仍按原数，付掉的旧口不再跳伤；追刀不造新口，不开第三刀。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/163-172-火候与红线.md",
+      "storyAnchor": "p166",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "裂伤流血",
+      "summary": "首刀开口，第二刀得花掉一道旧伤。她会留下余布，不把一匹布剪到没有代价。",
+      "highlights": [
+        "伤线",
+        "直接命中",
+        "追斩"
+      ]
+    },
+    "counter": "在第二刀前清除伤线，或让她的初次攻击只能碰到假身。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "裂伤流血"
+      ],
+      "hook": "两家要她裁开一幅雨幕来分家，布里却有她睡过的半床被。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p185 bleed",
+    "ultimate": "one p235 cutBleed"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs166/card.json",
+      "sha256": "7a1db17ec84abf0a8cbb47bbbc3dd31b576a813d7db810cc88738503036d5b7c"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

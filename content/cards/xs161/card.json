@@ -1,0 +1,407 @@
+{
+  "id": "xs161",
+  "name": "蓝翠微",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "caster",
+  "atkType": "magic",
+  "fxColor": "#95bb80",
+  "desc": "育苗棚最里头那畦分给学徒，养坏了扣饭，养好了写师傅的名字。翠微从没扣过饭，却有三年没认回自己育的树。师傅去世时，名单上几百枝梨苗全叫一个人的名字，师娘连哪畦该寄往山外也分不清。翠微只好从每个徒弟的手势反查枝上的记号。",
+  "base": {
+    "hp": 2037,
+    "atk": 439,
+    "def": 111,
+    "spd": 117,
+    "spAtk": 585,
+    "spDef": 123,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs161-basic",
+      "name": "蓝翠微·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs161-skill-1",
+      "name": "点青",
+      "desc": "施一层梨斑，每次目标行动末扣施术时20%特攻，共3跳，同来源至多3层。普攻实际损血也补一层，已有重斑时普攻不补种。",
+      "targetDescription": "一名可见敌方本体",
+      "cooldown": 1,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "毒蚀",
+        "梨斑",
+        "按来源计层",
+        "重伤"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs161-skill-2",
+      "name": "合成重斑",
+      "desc": "消耗本人留在原目标的2或3斑，停止旧跳数，对应减疗30%或45%，持续2次目标行动；重斑未退时不能再合。",
+      "targetDescription": "一名带自己至少2层薄青的敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "署自己的名：三层都在原目标由本人点青且从未转移时，三层重斑的治疗削减由45%提高至49%，时限不变。",
+      "tags": [
+        "毒蚀",
+        "梨斑",
+        "按来源计层",
+        "重伤"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs161-skill-3",
+        "name": "认手",
+        "desc": "只数翠微亲手铺在该目标上的1至3层。被其他人从外枝移入的层即便颜色相同也不用于本次合斑；外人的毒储、伤线更不计入。",
+        "targetDescription": "场上的梨斑",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "按来源计层",
+          "重伤"
+        ]
+      },
+      {
+        "atlasSkillId": "xs161-skill-4",
+        "name": "松土等",
+        "desc": "重斑被净化或到期即消失，没有剩余跳数、返层或补伤。同一来源的重斑最多1道；重斑有效时不能给同一人再合一遍。",
+        "targetDescription": "被移除的重斑",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "按来源计层",
+          "重伤"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs161/assets/portrait.webp",
+  "battleImg": "content/cards/xs161/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 苗叶嫩青为主，潮土深褐为辅，曾青指_1796335252790-pawwwjvru59_01.png",
+        "sourceSha256": "db648039d6144735fa21494eba52ee82ec0d541119f28b5dedf2a264c2fcd82a",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 1925084,
+        "sha256": "e1efb89987cbf76318618a331b84ba2df0d72d4ac51ac6a915c1ff4876f9b618",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 苗叶嫩青为主，潮土深褐为辅，曾青指_1796335252790-pawwwjvru59_01.png",
+        "sourceSha256": "db648039d6144735fa21494eba52ee82ec0d541119f28b5dedf2a264c2fcd82a",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 1925084,
+        "sha256": "e1efb89987cbf76318618a331b84ba2df0d72d4ac51ac6a915c1ff4876f9b618",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs161",
+    "number": 161,
+    "name": "蓝翠微",
+    "title": "给青梨分畦的姑娘",
+    "rarity": "SSR",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "靠肩以前",
+    "origin": "身体异能（青斑）＋苗圃手艺",
+    "address": "钉址·雾林，育苗棚尾畦",
+    "biography": "育苗棚最里头那畦分给学徒，养坏了扣饭，养好了写师傅的名字。翠微从没扣过饭，却有三年没认回自己育的树。师傅去世时，名单上几百枝梨苗全叫一个人的名字，师娘连哪畦该寄往山外也分不清。翠微只好从每个徒弟的手势反查枝上的记号。",
+    "appearance": "蓝翠微在苗圃蹲得低，尖瘦的脸便从两片阔叶中间露出来，眼睛总是先寻自己做过记号的那面叶背。少女头顶的小髻朝前歪，紧缠发根的湿草上还带着一小粒泥。嫩青直领短衣压在深褐围裙下，裙带不系在身前，免得浇苗时拖湿。她摊开指腹给人看，原有三枚青点，其中一枚按上叶背，手上那处就空出一小块肤色。畦边的稻草名签留着两行字，另一只手用小指压住纸角，没有拿泥把任何一行抹去。",
+    "storyAppearance": "面庞尖瘦，头顶扎一枚向前歪的小髻，常拿湿草缠紧发根。她的指肚有三枚青点，按在苗叶上哪一枚，哪一枚便从手上暂时消失。",
+    "palette": "苗叶嫩青为主，潮土深褐为辅，曾青指点与稻草黄点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "她查到最后一株，记号分明是自己的，却已经许给师娘作养老钱。她若揭去薄青，没有人能证明这是谁的工。翠微把青斑留在上头，在寄树单上写「蓝翠微育，束家卖」。钱没拿到，名字留下了。过了一个花季，来问她买第二株的人有了；第一封请教信仍寄给师娘，两个人在同一张纸上各回了半页。",
+    "related": "乔佩兰（147）、乌唤晴（162）、秦楝（168）",
+    "storyLinks": [
+      {
+        "targetId": "xs147",
+        "name": "乔佩兰",
+        "type": "相关栏原句",
+        "text": "乔佩兰（147）、乌唤晴（162）、秦楝（168）"
+      },
+      {
+        "targetId": "xs162",
+        "name": "乌唤晴",
+        "type": "相关栏原句",
+        "text": "乔佩兰（147）、乌唤晴（162）、秦楝（168）"
+      },
+      {
+        "targetId": "xs168",
+        "name": "秦楝",
+        "type": "相关栏原句",
+        "text": "乔佩兰（147）、乌唤晴（162）、秦楝（168）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "点青",
+        "description": "随手一按就可在目及的异斑枝上添一层自己的薄青，不用动用一畦共有的老种。"
+      },
+      {
+        "name": "认手",
+        "description": "每位徒弟的斑路略不同；她能数出属于自己的，不能把佩兰移来的算在名下。"
+      },
+      {
+        "name": "合成重斑",
+        "description": "把自己攒下的薄青收作一道重斑，让枝上的伤一时难以长合；用过的薄青同时退尽。"
+      },
+      {
+        "name": "松土等",
+        "description": "重斑被冲净便了，不会有「本来还能长」的那一层回来。苗还得按节气慢慢养。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs161-skill-1",
+        "name": "点青",
+        "type": "小技能",
+        "target": "一名可见敌方本体",
+        "text": "施一层梨斑，每次目标行动末扣施术时20%特攻，共3跳，同来源至多3层。普攻实际损血也补一层，已有重斑时普攻不补种。",
+        "cooldown": 1,
+        "rage": 0,
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "按来源计层",
+          "重伤"
+        ],
+        "narrativeAbility": "点青",
+        "visual": "随手一按就可在目及的异斑枝上添一层自己的薄青，不用动用一畦共有的老种。",
+        "upgrade": "",
+        "designText": "留下自己的薄青梨斑1层，每层在目标行动末造成20%特攻毒伤，持续3次目标行动；同来源最多3层。满层时只刷新最早1层期限，不借队友的旧种。"
+      },
+      {
+        "id": "xs161-skill-2",
+        "name": "合成重斑",
+        "type": "必杀",
+        "target": "一名带自己至少2层薄青的敌方",
+        "text": "消耗本人留在原目标的2或3斑，停止旧跳数，对应减疗30%或45%，持续2次目标行动；重斑未退时不能再合。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "按来源计层",
+          "重伤"
+        ],
+        "narrativeAbility": "合成重斑",
+        "visual": "把自己攒下的薄青收作一道重斑，让枝上的伤一时难以长合；用过的薄青同时退尽。",
+        "upgrade": "署自己的名：三层都在原目标由本人点青且从未转移时，三层重斑的治疗削减由45%提高至49%，时限不变。",
+        "enhancementStatus": "proposal",
+        "designText": "一次消耗该人身上全部属于翠微的2至3层薄青，改为1道重斑：所受治疗降低30%，若实付3层则降45%，持续2次目标行动。已消耗的层不再跳毒。"
+      },
+      {
+        "id": "xs161-skill-3",
+        "name": "认手",
+        "type": "被动",
+        "target": "场上的梨斑",
+        "text": "只数翠微亲手铺在该目标上的1至3层。被其他人从外枝移入的层即便颜色相同也不用于本次合斑；外人的毒储、伤线更不计入。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "按来源计层",
+          "重伤"
+        ],
+        "narrativeAbility": "认手",
+        "visual": "每位徒弟的斑路略不同；她能数出属于自己的，不能把佩兰移来的算在名下。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs161-skill-4",
+        "name": "松土等",
+        "type": "被动",
+        "target": "被移除的重斑",
+        "text": "重斑被净化或到期即消失，没有剩余跳数、返层或补伤。同一来源的重斑最多1道；重斑有效时不能给同一人再合一遍。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "按来源计层",
+          "重伤"
+        ],
+        "narrativeAbility": "松土等",
+        "visual": "重斑被冲净便了，不会有「本来还能长」的那一层回来。苗还得按节气慢慢养。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs161-basic",
+      "name": "蓝翠微·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2037,
+      "speed": 117,
+      "atk": 439,
+      "def": 111,
+      "spAtk": 585,
+      "spDef": 123
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 月璃的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "新畦第一点",
+        "ability": "点青",
+        "text": "给没有本人薄青的敌方亲手种下首层时，这1层在原目标的第一次正常毒跳由20%增至24%特攻，后续仍为20%。转枝、提前合斑或净化均不补跳；满层刷新不算新种。"
+      },
+      {
+        "star": 11,
+        "name": "冲净之后重栽",
+        "ability": "松土等",
+        "text": "若敌方主动净掉本人的重斑，此后对同一人重新亲手铺满2枚新薄青，并恰用这2枚再合重斑，耗怒由100降至90。每场限1次；旧层不返还，仍要消耗两枚，新重斑的减疗与期限照旧。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/153-162-靠肩以前.md",
+      "storyAnchor": "p161",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "area",
+        "anchorIds": [
+          "c15"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "毒蚀",
+      "summary": "薄青是持续伤，重斑是减治疗。要早收重斑，就得放弃余下的毒伤。",
+      "highlights": [
+        "梨斑",
+        "按来源计层",
+        "重伤"
+      ]
+    },
+    "counter": "在她攒满前净化或搬走薄青，或在合斑后只清一道重斑。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "毒蚀"
+      ],
+      "hook": "树是徒弟养的，树钱却已许给师娘养老，一张单怎么写？"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "one pear",
+    "ultimate": "ownPear heavyPear"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs161/card.json",
+      "sha256": "7502bb69fe75de6915b39d8acaecd7b4785466698827e5821583b282ff78a4df"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

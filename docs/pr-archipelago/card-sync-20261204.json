@@ -1,0 +1,2584 @@
+{
+  "date": "2026-12-04",
+  "source_cards": 192,
+  "previous_game_cards": 67,
+  "new_preview_cards": 48,
+  "total_codex_cards": 115,
+  "shared_portraits": 43,
+  "separate_cutouts": 5,
+  "missing_art_cards": 77,
+  "new_weapon_configs": [
+    "xs040",
+    "xs041",
+    "xs042",
+    "xs043",
+    "xs049",
+    "xs052",
+    "xs056",
+    "xs078",
+    "xs079",
+    "xs080",
+    "xs082",
+    "xs097",
+    "xs115",
+    "xs121",
+    "xs123",
+    "xs137",
+    "xs139",
+    "xs141",
+    "xs146",
+    "xs148",
+    "xs150",
+    "xs153",
+    "xs157",
+    "xs167",
+    "xs168",
+    "xs177",
+    "xs180",
+    "xs183",
+    "xs187",
+    "xs192"
+  ],
+  "cards": [
+    {
+      "id": "xs077",
+      "name": "严剪春",
+      "source_card_sha256": "7286b066e0a3f6dd0b1a9c65368c518473523d19bc2c2914693e869dad67ecd3",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：石榴红与苔绿；辅色：柔白；点_1796334323525-c5t3juo5t57_01.png",
+          "sourceSha256": "46dc10adfafb3e94a28ca300be623ccbb109670b31e263c0db63912faed41f70",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2138628,
+          "sha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：石榴红与苔绿；辅色：柔白；点_1796334323525-c5t3juo5t57_01.png",
+          "sourceSha256": "46dc10adfafb3e94a28ca300be623ccbb109670b31e263c0db63912faed41f70",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2138628,
+          "sha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs162",
+      "name": "乌唤晴",
+      "source_card_sha256": "434f954bf1d94b77556b28e5487a7dad00fd3b53f04c15f8adb7b4d1cb69fc35",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 炭盆焦黑为主，花叶釉青为辅，掌心暖_1796335300050-2xcza2lwmby_01.png",
+          "sourceSha256": "2d40aed12e6d7af02e5cc9b89b55657cb8546baaa599b2aedb6159803b516972",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1899672,
+          "sha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 炭盆焦黑为主，花叶釉青为辅，掌心暖_1796335300050-2xcza2lwmby_01.png",
+          "sourceSha256": "2d40aed12e6d7af02e5cc9b89b55657cb8546baaa599b2aedb6159803b516972",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1899672,
+          "sha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs047",
+      "name": "乐斜明",
+      "source_card_sha256": "28203a054c298a382ff2983b12eb019141106f4596e63ecc0df8c6c912d59dff",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿与暖黄铜为主，乌黑奶白发色、深_1796331298828-z2fbx14godg_01.png",
+          "sourceSha256": "dc4858446ba904c92b92030f48e7ee29428e38255ad719201dac19f5ffc15097",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2196602,
+          "sha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿与暖黄铜为主，乌黑奶白发色、深_1796331298828-z2fbx14godg_01.png",
+          "sourceSha256": "dc4858446ba904c92b92030f48e7ee29428e38255ad719201dac19f5ffc15097",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2196602,
+          "sha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs147",
+      "name": "乔佩兰",
+      "source_card_sha256": "8872a13aab87503d824ca7ca3afae21b37ca353c11c7e1bc9bb756912cc81446",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 梨叶草绿为主，果肉乳白为辅，青斑色_1796334730558-acq3xgm1ek5_01.png",
+          "sourceSha256": "47f7eb0b7f32772920caa204dcd2b021ec1ba315d46d69bd4ffef7ba6ca26e2c",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2066302,
+          "sha256": "4b964646515b574132424d3a98ad0817dd40a28707c94120e941509d3edf698f",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 梨叶草绿为主，果肉乳白为辅，青斑色_1796334730558-acq3xgm1ek5_01.png",
+          "sourceSha256": "47f7eb0b7f32772920caa204dcd2b021ec1ba315d46d69bd4ffef7ba6ca26e2c",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2066302,
+          "sha256": "4b964646515b574132424d3a98ad0817dd40a28707c94120e941509d3edf698f",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs130",
+      "name": "凌若牙",
+      "source_card_sha256": "64629f2a310a8b7072e1d089bb4cbe944ec32f24c81214c9c67493d8c560afc5",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 霜白为主，藏青为辅，绯红与冰青点缀_1796334349843-2n2ym4r3xty_01.png",
+          "sourceSha256": "eebbef382bc0a5e4e3abb0a61bd6469eb1cfa2fbe7174e1da751618615fb251d",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2124038,
+          "sha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 霜白为主，藏青为辅，绯红与冰青点缀_1796334349843-2n2ym4r3xty_01.png",
+          "sourceSha256": "eebbef382bc0a5e4e3abb0a61bd6469eb1cfa2fbe7174e1da751618615fb251d",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2124038,
+          "sha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs159",
+      "name": "奚逢雨",
+      "source_card_sha256": "cef778be10a2cec2a4c58211b20e6c90f13cd6cecc5fe968f201c7922aa8a812",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麻绳麦褐为主，吊篮灰青为辅，葡紫盘_1796335132529-ofvmkannomr_01.png",
+          "sourceSha256": "ef44859e38ed2566f15c9710024142a1d71796b74923101a0cefd862d79f6221",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2157190,
+          "sha256": "33649db9622923c7717a437e5cb2706755401e6601fa7907e7fc48379d4912aa",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麻绳麦褐为主，吊篮灰青为辅，葡紫盘_1796335132529-ofvmkannomr_01.png",
+          "sourceSha256": "ef44859e38ed2566f15c9710024142a1d71796b74923101a0cefd862d79f6221",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2157190,
+          "sha256": "33649db9622923c7717a437e5cb2706755401e6601fa7907e7fc48379d4912aa",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs178",
+      "name": "孟凫青",
+      "source_card_sha256": "3484d80eb079e04e1148fa4480bfb34bd99e3250a8ef1e8644e95d10361739b2",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 泉碟青瓷为主，湿岩黛灰为辅，冰沿淡_1796336806720-s26770y6l6t_01.png",
+          "sourceSha256": "5ced56d41d2fd95cfaea311ae762e7afdbf20a7dcc10b7f029376218b343c1c8",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1994944,
+          "sha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 泉碟青瓷为主，湿岩黛灰为辅，冰沿淡_1796336806720-s26770y6l6t_01.png",
+          "sourceSha256": "5ced56d41d2fd95cfaea311ae762e7afdbf20a7dcc10b7f029376218b343c1c8",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1994944,
+          "sha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs175",
+      "name": "宋秋汐",
+      "source_card_sha256": "a958a1d7ba462e2f8a3e43faaac6fc9d33eec69d322ca8b1ad4f17a30180f30d",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜木乌棕为主，旧绸灰蓝为辅，碎瓷浅_1796336712732-m3v5hhbptj_01.png",
+          "sourceSha256": "61ef97cfb7ba561e02c3d73986d3eb397ce85540f978776ca4f0d3b57d6f391e",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1787162,
+          "sha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜木乌棕为主，旧绸灰蓝为辅，碎瓷浅_1796336712732-m3v5hhbptj_01.png",
+          "sourceSha256": "61ef97cfb7ba561e02c3d73986d3eb397ce85540f978776ca4f0d3b57d6f391e",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1787162,
+          "sha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs170",
+      "name": "尹如晤",
+      "source_card_sha256": "886a1734ac099510a98894a738b32556de694c298feffd2d371f1e11076cf23f",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 信纸象牙白为主，胭脂淡粉为辅，封泥_1796336602734-lktlxii2e98_01.png",
+          "sourceSha256": "1ceef3c7c31cf33727b58571bfddf10d224c3da10a92afd06066e64456821aba",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1953996,
+          "sha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 信纸象牙白为主，胭脂淡粉为辅，封泥_1796336602734-lktlxii2e98_01.png",
+          "sourceSha256": "1ceef3c7c31cf33727b58571bfddf10d224c3da10a92afd06066e64456821aba",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1953996,
+          "sha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs046",
+      "name": "戚流釉",
+      "source_card_sha256": "d0b49ea27df6cd68d70a1490aa80fbe905a9af6d30fa73f4092782ca95976d84",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 铁灰与赭红为主，熔釉橙、铜棕发色和_1796330896349-bf4wiothzvv_01.png",
+          "sourceSha256": "585e9b9dce7107022b89733e6f688aee13724a0211d388b9e0fd69ab220da7a6",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2142364,
+          "sha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 铁灰与赭红为主，熔釉橙、铜棕发色和_1796330896349-bf4wiothzvv_01.png",
+          "sourceSha256": "585e9b9dce7107022b89733e6f688aee13724a0211d388b9e0fd69ab220da7a6",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2142364,
+          "sha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs169",
+      "name": "方蛮",
+      "source_card_sha256": "943fd5be985ad56b6cc9041d6b44b4fdcad636da8afa68771f9e2e3ab0fe2fa0",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 山茶青为主，石面灰为辅，茶汤琥珀与_1796335611682-zc2xi0dkwb_01.png",
+          "sourceSha256": "49bd922c5467e080dcb9ccb6752b11bf6abc44b8f2860f3c55141d942a0f678d",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1828992,
+          "sha256": "feedec5479d6f8449478988fa95bb838e6ccef28b0b937c5eef253db4b3e7f26",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 山茶青为主，石面灰为辅，茶汤琥珀与_1796335611682-zc2xi0dkwb_01.png",
+          "sourceSha256": "49bd922c5467e080dcb9ccb6752b11bf6abc44b8f2860f3c55141d942a0f678d",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1828992,
+          "sha256": "feedec5479d6f8449478988fa95bb838e6ccef28b0b937c5eef253db4b3e7f26",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs044",
+      "name": "施凝脂",
+      "source_card_sha256": "9b5fe317e4c2f862ddfe4661ac2c335a70414af4c4bf3d330056ca2f186fb580",
+      "mode": "separate-cutout",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 烟灰与象牙白为主，葡萄紫、蜡金和柔_1796330503680-hcm5r3b1ja_01.png",
+          "sourceSha256": "a4be1ab7f56c985ce8f5b85c8df35e231fceb524979c2ba949aeb3c1a4fb393c",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "file": "portrait.webp",
+          "bytes": 1925084,
+          "sha256": "d6a55d620ce23409d37971834b5c23c7d664531a0001eabfe79e378007975c14",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "image-301ed774-bdf4-44b6-b8de-cc2085356569.png",
+          "sourceSha256": "f551c038aabbc2384ed318037cc8081f777a1b141498bff35c78168078136f1f",
+          "width": 1024,
+          "height": 1535,
+          "alpha": [
+            0,
+            255
+          ],
+          "transparentFraction": 0.543265,
+          "visibleBounds": [
+            30,
+            5,
+            962,
+            1517
+          ],
+          "file": "portrait-cut.webp",
+          "bytes": 1004160,
+          "sha256": "875481643f7da07604e17481a7fa5471e3c68645db69510e6e692a95976fb3d6",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs076",
+      "name": "曲泊金",
+      "source_card_sha256": "f12e0098c5c0d8f2df03f32eead114257fbfd2f0f9f931cca8f82b8421553462",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：炭灰与蜂蜜金；辅色：奶白；点_1796331991519-kdqp3mg2s2d_01.png",
+          "sourceSha256": "61fc63edf05a008222da113d42db0a5ce2113d96c8972640d398e3f2d50ca99c",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2122880,
+          "sha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：炭灰与蜂蜜金；辅色：奶白；点_1796331991519-kdqp3mg2s2d_01.png",
+          "sourceSha256": "61fc63edf05a008222da113d42db0a5ce2113d96c8972640d398e3f2d50ca99c",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2122880,
+          "sha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs144",
+      "name": "杜团",
+      "source_card_sha256": "b2a581f5bfd60152e2c200b0c9c77aebea9bce840cf539f97f06b0e31fa5b0a7",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 生麻白为主，熟杏黄为辅，橘皮棕与墨_1796334599820-0hae399hq1v_01.png",
+          "sourceSha256": "720e83b8086b6f4ec4b77e4736ae4ccdbe1f63e7f7b67ad1f5bb87c10c140e23",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1894884,
+          "sha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 生麻白为主，熟杏黄为辅，橘皮棕与墨_1796334599820-0hae399hq1v_01.png",
+          "sourceSha256": "720e83b8086b6f4ec4b77e4736ae4ccdbe1f63e7f7b67ad1f5bb87c10c140e23",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1894884,
+          "sha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs182",
+      "name": "柴戎",
+      "source_card_sha256": "ee747f9392d80a013a0652c0d82c0e496aa204e0d225633b0e25269642e4b3ea",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 刨木浅金为主，船坞青灰为辅，背带煤_1796336944941-kd85d73hpvm_01.png",
+          "sourceSha256": "4e2e3783f0c09fdec1d86b39fa769a5610ee0da15d492a5968aeefd3f1b45ad7",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1870204,
+          "sha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 刨木浅金为主，船坞青灰为辅，背带煤_1796336944941-kd85d73hpvm_01.png",
+          "sourceSha256": "4e2e3783f0c09fdec1d86b39fa769a5610ee0da15d492a5968aeefd3f1b45ad7",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1870204,
+          "sha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs160",
+      "name": "桑雪泥",
+      "source_card_sha256": "a78746480d9165c420e625a92a9e3abd29ea743578379442265a3ac24fd5a5aa",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜布靛青为主，发带浓黑为辅，印泥朱_1796335172176-z3x4cwqenel_01.png",
+          "sourceSha256": "6210e6519d2e0cc3c45b8fba6c726093815778b5d550210af13b024c81779575",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1691690,
+          "sha256": "7ef0450fe1d0163468d6f1aedacdb0bdda9b992ce37954ba6bc531d3bba9bfb4",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜布靛青为主，发带浓黑为辅，印泥朱_1796335172176-z3x4cwqenel_01.png",
+          "sourceSha256": "6210e6519d2e0cc3c45b8fba6c726093815778b5d550210af13b024c81779575",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1691690,
+          "sha256": "7ef0450fe1d0163468d6f1aedacdb0bdda9b992ce37954ba6bc531d3bba9bfb4",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs164",
+      "name": "梅小甑",
+      "source_card_sha256": "67c97ee73ddeeac95cc07e51772043c6f712bb6a9c47ab3e810f7fe99d2bf53a",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 三层炊烟灰为主，米浆白为辅，夹棉暗_1796335474062-bt03hq9ly17_02.png",
+          "sourceSha256": "42cca39bbebb7ecf1a0e6a2b6f461df50e97f1bb14b9065951d4dd503d417768",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1707924,
+          "sha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 三层炊烟灰为主，米浆白为辅，夹棉暗_1796335474062-bt03hq9ly17_02.png",
+          "sourceSha256": "42cca39bbebb7ecf1a0e6a2b6f461df50e97f1bb14b9065951d4dd503d417768",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1707924,
+          "sha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs131",
+      "name": "步逢蒲",
+      "source_card_sha256": "e8a65f45a6e2e2de86e728e536785593cc6ca62ef0e242f1958e5c0667d0f3ec",
+      "mode": "separate-cutout",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "image-448c1b06-85fb-499f-935f-69ea7c42b6ce.png",
+          "sourceSha256": "c57fbbf26cdf765a8a4d66753d1edebd0e15c33a6914bd40efa1899c2924a6a4",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "file": "portrait.webp",
+          "bytes": 1888586,
+          "sha256": "aa4d289f4021d6be9acff54527eb4be7012820c5b6be104585fcfd452dbed77d",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "image-cfc83cc1-f919-4d38-8d3d-1655afd84504.png",
+          "sourceSha256": "6462ff19f735a7dc768335f9624a58d4cce4bf8c09e65f5766729b0141af5808",
+          "width": 1231,
+          "height": 1278,
+          "alpha": [
+            0,
+            255
+          ],
+          "transparentFraction": 0.585471,
+          "visibleBounds": [
+            41,
+            0,
+            1155,
+            1278
+          ],
+          "file": "portrait-cut.webp",
+          "bytes": 1037184,
+          "sha256": "2cb1d38a50972b2346384d3d34f81508944160a716d388890ab8ed42471c576b",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs173",
+      "name": "沈借青",
+      "source_card_sha256": "5c77f69e4893382469e557cfe4b98c160d5a65be56245fc4df63c165d3722afe",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 戏棚苔青为主，齐发乌黑为辅，指套绒_1796336620037-6cycvtl9zrb_01.png",
+          "sourceSha256": "21e27dd9345560f57630dcf51b38709b22b5ee89e4ced34cc56bd1b86fff7f3b",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1770656,
+          "sha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 戏棚苔青为主，齐发乌黑为辅，指套绒_1796336620037-6cycvtl9zrb_01.png",
+          "sourceSha256": "21e27dd9345560f57630dcf51b38709b22b5ee89e4ced34cc56bd1b86fff7f3b",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1770656,
+          "sha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs166",
+      "name": "涂白榆",
+      "source_card_sha256": "7a1db17ec84abf0a8cbb47bbbc3dd31b576a813d7db810cc88738503036d5b7c",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿裙布为主，榆木浅褐为辅，齿痕绛_1796335576290-4vxivzj3gvi_01.png",
+          "sourceSha256": "2ad6ed248d2550d7add4002c63a91aa629079d2d36f7743e71871aba06b28ec8",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1864462,
+          "sha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿裙布为主，榆木浅褐为辅，齿痕绛_1796335576290-4vxivzj3gvi_01.png",
+          "sourceSha256": "2ad6ed248d2550d7add4002c63a91aa629079d2d36f7743e71871aba06b28ec8",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1864462,
+          "sha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs048",
+      "name": "温磬",
+      "source_card_sha256": "caa3b4eac29cc65b1b8e302e19d394293fc2af5f3e0e6b48ac5a60ef2f6dfa7a",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：蜜棕与奶油白；辅色：海青；点_1796331577267-t6uedxe5wrd_01 (1).png",
+          "sourceSha256": "cbb27f7bcbee99bf6fb1458ea09d6192ce01c6e77c3d1212ef97bc5205fd7f60",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2017622,
+          "sha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：蜜棕与奶油白；辅色：海青；点_1796331577267-t6uedxe5wrd_01 (1).png",
+          "sourceSha256": "cbb27f7bcbee99bf6fb1458ea09d6192ce01c6e77c3d1212ef97bc5205fd7f60",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2017622,
+          "sha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs143",
+      "name": "温荇",
+      "source_card_sha256": "7e5a428801415aaa02dbc6942d9d98f82c73a7aba9a8971875216105ce06d44f",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 水洗靛蓝为主，漂布白为辅，米灰纹与_1796334536093-52h952zxm3p_01.png",
+          "sourceSha256": "7aa7bef6cfa592cb9b9d2f69091beefbe121329731fb4720dcd367f7eab1d6f2",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2054520,
+          "sha256": "3c18854a5003f3be79c04dcc47e2f80eddf53a5e47bd27a6d94f5ec19e9799a5",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 水洗靛蓝为主，漂布白为辅，米灰纹与_1796334536093-52h952zxm3p_01.png",
+          "sourceSha256": "7aa7bef6cfa592cb9b9d2f69091beefbe121329731fb4720dcd367f7eab1d6f2",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2054520,
+          "sha256": "3c18854a5003f3be79c04dcc47e2f80eddf53a5e47bd27a6d94f5ec19e9799a5",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs075",
+      "name": "熊归尺",
+      "source_card_sha256": "6e1720d15d3e818f5b3863b6b7cd044ab8ff9c89ea08935dc0c5724d292334d3",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：鸦青与栗红；辅色：绷带白；点_1796331730768-wuh20671ad_01.png",
+          "sourceSha256": "ac136c52439dc65f31523384f3e3f7f1f8c293951eeaf908f70f34b67b39246d",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1992186,
+          "sha256": "d355c3cc5656f102b824c73633d3345943e35ebe74bf431ae53ecf7daaeb585c",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：鸦青与栗红；辅色：绷带白；点_1796331730768-wuh20671ad_01.png",
+          "sourceSha256": "ac136c52439dc65f31523384f3e3f7f1f8c293951eeaf908f70f34b67b39246d",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1992186,
+          "sha256": "d355c3cc5656f102b824c73633d3345943e35ebe74bf431ae53ecf7daaeb585c",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs174",
+      "name": "田画眉",
+      "source_card_sha256": "99c6ab39dc57b5a0344e61a7f5512796cba75e11a9a591912d73280db97bc3ee",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 彩面赭石为主，桐木淡黄为辅，眉梢烟_1796336648676-isp43w2qohn_01 (1).png",
+          "sourceSha256": "2bc28b2ffcb60daba558fed278daa422616cf9d26bc200c835451b2c5551176d",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2117022,
+          "sha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 彩面赭石为主，桐木淡黄为辅，眉梢烟_1796336648676-isp43w2qohn_01 (1).png",
+          "sourceSha256": "2bc28b2ffcb60daba558fed278daa422616cf9d26bc200c835451b2c5551176d",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2117022,
+          "sha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs155",
+      "name": "白照葵",
+      "source_card_sha256": "47f8c678aaef50288baa2b80b870656de5e12996a93dcf9ba2e2cd302553f630",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 碎铁铅灰为主，向阳肤褐为辅，葵仁淡_1796334954911-3kss9ezo72k_01.png",
+          "sourceSha256": "c00422e11bb4e1b6bc9196ed8b8c2b3bf03f8da89b21679bd331eda41111c883",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1977676,
+          "sha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 碎铁铅灰为主，向阳肤褐为辅，葵仁淡_1796334954911-3kss9ezo72k_01.png",
+          "sourceSha256": "c00422e11bb4e1b6bc9196ed8b8c2b3bf03f8da89b21679bd331eda41111c883",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1977676,
+          "sha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs156",
+      "name": "石绵绵",
+      "source_card_sha256": "9d12e79bf33869ce69e9a14001fd0a3d8f62cefabcc9e99f388abb8b68025cc8",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 蒸芋浅紫为主，棉絮乳白为辅，颊上桃_1796335013780-azmq2jsqoz6_01.png",
+          "sourceSha256": "7c0e9ef0187e68c9036dd2d72828a6f645b5ccfc95b6082dc1bd8866a7c433e4",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1949024,
+          "sha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 蒸芋浅紫为主，棉絮乳白为辅，颊上桃_1796335013780-azmq2jsqoz6_01.png",
+          "sourceSha256": "7c0e9ef0187e68c9036dd2d72828a6f645b5ccfc95b6082dc1bd8866a7c433e4",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1949024,
+          "sha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs151",
+      "name": "罗茴",
+      "source_card_sha256": "0e6eaee7e5b70859938b36cd6a8839a3afeac9346cf70db3094b3466aeb05f9c",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 吊索棕为主，油铁灰为辅，漂布白与茴_1796334807116-i77bm5m2x7l_01.png",
+          "sourceSha256": "6bb20b71a17e6b7f9c35e79d0b1191a412be0e95a4088b005126b2cec2079699",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1933552,
+          "sha256": "29c067ec0998dbb3bb08d403e992c22ec17e0777265282e212f5fffb12b70b64",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 吊索棕为主，油铁灰为辅，漂布白与茴_1796334807116-i77bm5m2x7l_01.png",
+          "sourceSha256": "6bb20b71a17e6b7f9c35e79d0b1191a412be0e95a4088b005126b2cec2079699",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1933552,
+          "sha256": "29c067ec0998dbb3bb08d403e992c22ec17e0777265282e212f5fffb12b70b64",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs165",
+      "name": "聂绯",
+      "source_card_sha256": "23ce90c3efe226b939297f0aaba825ad0f41bfcff148fe47cb2fab5036bde858",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 旧帆米灰为主，婚绫绯红为辅，暮紫梭_1796335528236-j24m8wu2ita_01.png",
+          "sourceSha256": "ae9bd9cf2b8f1f9a1cd285beaecedaad55b47236f328757d3946701b79a20bc5",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2041630,
+          "sha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 旧帆米灰为主，婚绫绯红为辅，暮紫梭_1796335528236-j24m8wu2ita_01.png",
+          "sourceSha256": "ae9bd9cf2b8f1f9a1cd285beaecedaad55b47236f328757d3946701b79a20bc5",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2041630,
+          "sha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs163",
+      "name": "苏焙月",
+      "source_card_sha256": "f7123c7cee5acb2caa0c3789ea3e9a7475c53152211f0d26eb29e5778e6f9935",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 烤饼麦金为主，公炉砖红为辅，桂木暖_1796335309226-7oy4z7m7u7i_01.png",
+          "sourceSha256": "c416854bcf4ea2f352c86ae6a43f8b0f8f168e2d0d73654a9b736c8779b8c339",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1911388,
+          "sha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 烤饼麦金为主，公炉砖红为辅，桂木暖_1796335309226-7oy4z7m7u7i_01.png",
+          "sourceSha256": "c416854bcf4ea2f352c86ae6a43f8b0f8f168e2d0d73654a9b736c8779b8c339",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1911388,
+          "sha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs134",
+      "name": "范筠关",
+      "source_card_sha256": "f16e6495e441e3f69f54557d3c4931a5cc89400660e40ae316c16a1ba1ab61f5",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 灰松绿为主，墨黑为辅，浅银与暖白点_1796334395795-a47emsedzqj_01 (1).png",
+          "sourceSha256": "f56d85838b2b60c7d56f9f442b54184c85a082a4237365d06cf8d86598f0b986",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1888768,
+          "sha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 灰松绿为主，墨黑为辅，浅银与暖白点_1796334395795-a47emsedzqj_01 (1).png",
+          "sourceSha256": "f56d85838b2b60c7d56f9f442b54184c85a082a4237365d06cf8d86598f0b986",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1888768,
+          "sha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs136",
+      "name": "莫观岳",
+      "source_card_sha256": "e3e36ec5b619b08f3547b5382a018d2987d3d3876a6d5907a6fd6c349a9b2efe",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 赭红为主，岩黑为辅，鹿皮白与雷紫点_1796334463336-9hna9e40q1_01.png",
+          "sourceSha256": "fb52a3d42e5712d948ee92918c02e1a950638f042ebaf7834a58dce8243f434e",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2148038,
+          "sha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 赭红为主，岩黑为辅，鹿皮白与雷紫点_1796334463336-9hna9e40q1_01.png",
+          "sourceSha256": "fb52a3d42e5712d948ee92918c02e1a950638f042ebaf7834a58dce8243f434e",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2148038,
+          "sha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs179",
+      "name": "葛枣",
+      "source_card_sha256": "3ca37b66ba452689cc23df1d69aca9ba752e4bd4406d982308629110017cdf79",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 晒枣深红为主，补衣线蓝为辅，唇上霜_1796336846319-s7zwni859d_01.png",
+          "sourceSha256": "9401259d1052426d9a395103463f9c489f17f3de741d61fa317810a13ef31280",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1946694,
+          "sha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 晒枣深红为主，补衣线蓝为辅，唇上霜_1796336846319-s7zwni859d_01.png",
+          "sourceSha256": "9401259d1052426d9a395103463f9c489f17f3de741d61fa317810a13ef31280",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1946694,
+          "sha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs038",
+      "name": "蓝叩",
+      "source_card_sha256": "50efef8079306193dcc921a462d05aa3f3caf6a15c345630662af855b6231994",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 素蓝与暖白为主，庆典朱红、青铜和深_1796330386202-jieow2jrecr_01.png",
+          "sourceSha256": "63269ee5bcac56b3c34273ae3d12a8b6a10ef04bb179d580fb5fdd6cd4b3cd75",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1742718,
+          "sha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 素蓝与暖白为主，庆典朱红、青铜和深_1796330386202-jieow2jrecr_01.png",
+          "sourceSha256": "63269ee5bcac56b3c34273ae3d12a8b6a10ef04bb179d580fb5fdd6cd4b3cd75",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1742718,
+          "sha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs161",
+      "name": "蓝翠微",
+      "source_card_sha256": "7502bb69fe75de6915b39d8acaecd7b4785466698827e5821583b282ff78a4df",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 苗叶嫩青为主，潮土深褐为辅，曾青指_1796335252790-pawwwjvru59_01.png",
+          "sourceSha256": "db648039d6144735fa21494eba52ee82ec0d541119f28b5dedf2a264c2fcd82a",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1925084,
+          "sha256": "e1efb89987cbf76318618a331b84ba2df0d72d4ac51ac6a915c1ff4876f9b618",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 苗叶嫩青为主，潮土深褐为辅，曾青指_1796335252790-pawwwjvru59_01.png",
+          "sourceSha256": "db648039d6144735fa21494eba52ee82ec0d541119f28b5dedf2a264c2fcd82a",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1925084,
+          "sha256": "e1efb89987cbf76318618a331b84ba2df0d72d4ac51ac6a915c1ff4876f9b618",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs045",
+      "name": "许单舟",
+      "source_card_sha256": "232a3bca6bb595bf3cf6ad778cf4978400bf1c40d7dda68b97f4b1c4fb9c3d01",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 靛黑与冷灰为主，银白发色、浅朱红和_1796330665706-8sj42kfhi82_01.png",
+          "sourceSha256": "fac6250590d5ced9c275be5acc2bbfe83031e93d5fcb9c6d584e33210421bca0",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1925654,
+          "sha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 靛黑与冷灰为主，银白发色、浅朱红和_1796330665706-8sj42kfhi82_01.png",
+          "sourceSha256": "fac6250590d5ced9c275be5acc2bbfe83031e93d5fcb9c6d584e33210421bca0",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1925654,
+          "sha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs149",
+      "name": "谢绛",
+      "source_card_sha256": "2546c582994080e63b5d28efe821e06c5458c0420991a10de6de3cd4bf5c34a3",
+      "mode": "separate-cutout",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 乌漆黑为主，账纸灰为辅，鱼鳞银与朱_1796282085682-phi4sa2r4si_01.png",
+          "sourceSha256": "4ebbf0833ed3b1a8ef7a8bd78fe5a4943a8c3b27a5cc05862dc43eaee36f3922",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "file": "portrait.webp",
+          "bytes": 1670190,
+          "sha256": "14fa11db29b2198e803104a6741d4b0bdf3bb1b3395d6a9e9db18bd5159e4ab5",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "image-288b13f5-2861-4858-a8db-62dd25e0e7fa.png",
+          "sourceSha256": "019f5fa401130adb2dbcec542e71a59e0209d4ffaa7c8b4f6da1fd99a6914855",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            0,
+            254
+          ],
+          "transparentFraction": 0.586186,
+          "visibleBounds": [
+            173,
+            0,
+            900,
+            1527
+          ],
+          "file": "portrait-cut.webp",
+          "bytes": 1219460,
+          "sha256": "25ec05bf3d79a29fcda5085b842bfb87185e0b235430eddc72d5d21ff42d06b0",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs172",
+      "name": "贝锦鲤",
+      "source_card_sha256": "9319dbc75333324abf1baba216c3467876ab4dbbf5dab528a5772f82b07f605a",
+      "mode": "separate-cutout",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 海网靛蓝为主，旧布朱红为辅，霜白鬓_1796282779713-ad68kzaljx_01.png",
+          "sourceSha256": "dd942dde6e17d5daf0654d2cfec5e58991aa495b2f22f2060fb77dd2f8561b19",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "file": "portrait.webp",
+          "bytes": 2087238,
+          "sha256": "8872ecef90a7bace12552bd379f84372a25af21dbe05d2d7485e61835fea8658",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "image-e19e62d8-5a83-431d-b830-6a12d49fa38d.png",
+          "sourceSha256": "4379d1faaa9466bf96f80c8d250acf3d80eb311ce4ec53ad17990b94dcec6b76",
+          "width": 1024,
+          "height": 1535,
+          "alpha": [
+            0,
+            255
+          ],
+          "transparentFraction": 0.654785,
+          "visibleBounds": [
+            235,
+            0,
+            793,
+            1527
+          ],
+          "file": "portrait-cut.webp",
+          "bytes": 861262,
+          "sha256": "0ce2e36a36f6d4f0cf76317d388cf52bcd196b592e7812a988d605fe5a8b375d",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs029",
+      "name": "贺紬",
+      "source_card_sha256": "78fdc0a64ec38163c012ec1cd1ceb6bc32c8469c68f1d0c391239221d37c400f",
+      "mode": "separate-cutout",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 铜灰与深茶棕为主，蜂蜜金眼色和赭红_1796330300127-d8wquih725k_01.png",
+          "sourceSha256": "82707a23ce19d68f695a7116cc2e9bdb020d0861990187c9d949c264ebe79176",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "file": "portrait.webp",
+          "bytes": 1989056,
+          "sha256": "dfd219ea542cd5ea2e74b77e39636f59393e96cbec5efb017be72d3d65b54bfc",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "image-67eddbe8-db83-4002-907d-df21e869cf39.png",
+          "sourceSha256": "53fa39717f64cba801874eefd430bd6b6a583a0a61c513bb12337685584604c0",
+          "width": 1234,
+          "height": 1275,
+          "alpha": [
+            0,
+            255
+          ],
+          "transparentFraction": 0.697438,
+          "visibleBounds": [
+            233,
+            7,
+            928,
+            1270
+          ],
+          "file": "portrait-cut.webp",
+          "bytes": 763524,
+          "sha256": "0a3239cf1135aeb0c512cc77fe23de882a710229db897c264a7d09d4b75135bf",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs181",
+      "name": "连芍",
+      "source_card_sha256": "2abb72e8855c951da66c4fe8c33467379872f9ed9487613ca52ab6618505b54a",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 试面裙赭为主，镜背乌铜为辅，芍药淡_1796336891038-k7456wx1wx_01.png",
+          "sourceSha256": "93f14c5aeed54aee693bf557ba733f7323bd33ce51879800ac96132a0bb9dfe8",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1793172,
+          "sha256": "9f4d9aff577aa58bfb939685d387523e3343943c1b52fb9d575901f8ff91d961",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 试面裙赭为主，镜背乌铜为辅，芍药淡_1796336891038-k7456wx1wx_01.png",
+          "sourceSha256": "93f14c5aeed54aee693bf557ba733f7323bd33ce51879800ac96132a0bb9dfe8",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1793172,
+          "sha256": "9f4d9aff577aa58bfb939685d387523e3343943c1b52fb9d575901f8ff91d961",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs152",
+      "name": "郁宝瓶",
+      "source_card_sha256": "783894b39dd27d5e79812cf3d24b2de6028a44d76c24063625f081eac765c4dc",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 榉木黄为主，尺带灰为辅，墨蓝袖缘与_1796334860299-z8i4iaaqj7_01.png",
+          "sourceSha256": "2b6392955ce0b0f43c8af1edccc94cc693d82a040b561dd92703df14a500adc9",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1934356,
+          "sha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 榉木黄为主，尺带灰为辅，墨蓝袖缘与_1796334860299-z8i4iaaqj7_01.png",
+          "sourceSha256": "2b6392955ce0b0f43c8af1edccc94cc693d82a040b561dd92703df14a500adc9",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1934356,
+          "sha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs154",
+      "name": "郎小站",
+      "source_card_sha256": "b3e159915531950beac553e7fa792459d37d42af7db95ff7caa74aedbff5d489",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 轨铁黑为主，雨洗瓷青为辅，车灯黄与_1796334922617-lczlwgao2qb_01 - 副本.png",
+          "sourceSha256": "dd7840cd4419900ec453de2ade9c7490cbbb29a2d908838abb1aa07f1121e624",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1822138,
+          "sha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 轨铁黑为主，雨洗瓷青为辅，车灯黄与_1796334922617-lczlwgao2qb_01 - 副本.png",
+          "sourceSha256": "dd7840cd4419900ec453de2ade9c7490cbbb29a2d908838abb1aa07f1121e624",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1822138,
+          "sha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs074",
+      "name": "郎旦虎",
+      "source_card_sha256": "908a676c33f8121f1a56fd5c02a3104a99696bac8b0d31c4395a278c19f7ac12",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：霜蓝与毛毡灰；辅色：麦白；点_1796331855408-oiq0geqnajc_01 (1).png",
+          "sourceSha256": "c25be4008bb7f84f7616160e9661da5e360c1fda48ca8ba88dde06acfd450cfa",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2251738,
+          "sha256": "ce23f0197374a9fc6ce64f63594fa2b5f7acd0c0eb412a17be5de5b3dbf992aa",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：霜蓝与毛毡灰；辅色：麦白；点_1796331855408-oiq0geqnajc_01 (1).png",
+          "sourceSha256": "c25be4008bb7f84f7616160e9661da5e360c1fda48ca8ba88dde06acfd450cfa",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2251738,
+          "sha256": "ce23f0197374a9fc6ce64f63594fa2b5f7acd0c0eb412a17be5de5b3dbf992aa",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs072",
+      "name": "鄂子磐",
+      "source_card_sha256": "577988b331ca537cc5299bcdbb5ab4e8c409665be7c70241de30f6a983205adc",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：金棕与岩灰；辅色：雾蓝；点缀_1796331409084-1qpdist0qxm_01.png",
+          "sourceSha256": "9e47c8262a084f70678c30fde09b3108a2072ccc1f2bf08d1aa25c6134355d2a",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2049854,
+          "sha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：金棕与岩灰；辅色：雾蓝；点缀_1796331409084-1qpdist0qxm_01.png",
+          "sourceSha256": "9e47c8262a084f70678c30fde09b3108a2072ccc1f2bf08d1aa25c6134355d2a",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2049854,
+          "sha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs176",
+      "name": "钟麦饴",
+      "source_card_sha256": "89a9dfe21231fdea6148fab8a8a59166e06f997b44e0124f7d0247394769f30a",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麦芽琥珀为主，灶灰褐为辅，风车草金_1796336757850-4arr8h1pn7g_01.png",
+          "sourceSha256": "8286e8bdffabf561f286359167597a34949a8553311803ea3703e45e492545a8",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2128144,
+          "sha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麦芽琥珀为主，灶灰褐为辅，风车草金_1796336757850-4arr8h1pn7g_01.png",
+          "sourceSha256": "8286e8bdffabf561f286359167597a34949a8553311803ea3703e45e492545a8",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2128144,
+          "sha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs145",
+      "name": "陆荠",
+      "source_card_sha256": "cecfe62684cc4ea4f9b845f14df7b0669527a43fbff6d7814d15b43b8f53c991",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 井石青为主，谷壳黄为辅，煤黑鞋面与_1796334673025-adxnl56vmgo_01.png",
+          "sourceSha256": "ac2edc1f6d902cb0d4d5a4e66bbed8f0a7509bb36911b205412203fe00965a64",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2024810,
+          "sha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 井石青为主，谷壳黄为辅，煤黑鞋面与_1796334673025-adxnl56vmgo_01.png",
+          "sourceSha256": "ac2edc1f6d902cb0d4d5a4e66bbed8f0a7509bb36911b205412203fe00965a64",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2024810,
+          "sha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs116",
+      "name": "鞠沉碧",
+      "source_card_sha256": "1776d74cb6b433f7cf7868c6d19a3a75aff4fefcac6e726ce8bf9799e3f0af6e",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 孔雀绿为主，瓷白为辅，深紫与青金点_1796334337372-dvbwm8t8l9_01 (1).png",
+          "sourceSha256": "9e32e05aa9f5056b154aa81269daede91318ce01bc5ba7ba7d3ce0879c72b27a",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 2263080,
+          "sha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 孔雀绿为主，瓷白为辅，深紫与青金点_1796334337372-dvbwm8t8l9_01 (1).png",
+          "sourceSha256": "9e32e05aa9f5056b154aa81269daede91318ce01bc5ba7ba7d3ce0879c72b27a",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 2263080,
+          "sha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs171",
+      "name": "马双星",
+      "source_card_sha256": "630285afc95a210b8e0121f837d108a90dd72924d89042ea3386749b834972f5",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 湖水绿为主，旧帘鸦灰为辅，磨肩布白_1796336611366-vrtuujgpnbr_01.png",
+          "sourceSha256": "8ddbcee02bddbc559ae70e702b60acbe166041caef8dcec242ee1d7cdaa19ba4",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1783438,
+          "sha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 湖水绿为主，旧帘鸦灰为辅，磨肩布白_1796336611366-vrtuujgpnbr_01.png",
+          "sourceSha256": "8ddbcee02bddbc559ae70e702b60acbe166041caef8dcec242ee1d7cdaa19ba4",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1783438,
+          "sha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
+          "encoding": "lossless-webp"
+        }
+      }
+    },
+    {
+      "id": "xs158",
+      "name": "魏横笛",
+      "source_card_sha256": "5a6ba2629ff52635c820b09f4de89813c3076c73e2657a64c0632b78c3d5dd78",
+      "mode": "shared-portrait",
+      "availability": "preview",
+      "images": {
+        "portrait": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 退墨蓝为主，灰白帆布为辅，铜钱暗绿_1796335063251-snziwqxbjkh_01.png",
+          "sourceSha256": "d0633e14b4439983d622c050dfd14bb73d1ca95a4e211af6b9632ccb9598ae51",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait.webp",
+          "bytes": 1812398,
+          "sha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
+          "encoding": "lossless-webp"
+        },
+        "battle": {
+          "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 退墨蓝为主，灰白帆布为辅，铜钱暗绿_1796335063251-snziwqxbjkh_01.png",
+          "sourceSha256": "d0633e14b4439983d622c050dfd14bb73d1ca95a4e211af6b9632ccb9598ae51",
+          "width": 1024,
+          "height": 1536,
+          "alpha": [
+            255,
+            255
+          ],
+          "transparentFraction": 0.0,
+          "visibleBounds": [
+            0,
+            0,
+            1024,
+            1536
+          ],
+          "sharedSource": true,
+          "file": "portrait-cut.webp",
+          "bytes": 1812398,
+          "sha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
+          "encoding": "lossless-webp"
+        }
+      }
+    }
+  ],
+  "source_engine_sha256": {
+    "battle/engine.js": "1cb6efc5a07b741cabee1433ed087bc3cc95c4b1c6cfe423c9b4673b15cdd35f",
+    "battle/company.js": "e2fdae44d08d9b791628e8ee3b68c697d421439ed38c609e422c3078b3a1f630",
+    "battle/specialists.js": "183861d960585a4d3b6113af2898c2d8cf43096f530d1ae533fbafa7f846d388"
+  },
+  "atlas_battle_card_json_equal": true
+}

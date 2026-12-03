@@ -22,3 +22,9 @@ __pycache__/
 
 # Private development notes
 /docs/
+!/docs/
+/docs/*
+!/docs/pr-archipelago/
+!/docs/pr-archipelago/**
+# Browser screenshot captures stay in the external image host, not this PR folder.
+/docs/pr-archipelago/screenshots/**

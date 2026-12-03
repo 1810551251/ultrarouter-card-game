@@ -11,14 +11,14 @@
       "reason": "Reviewed synthetic test account, mock response or test URL; no production values or production connections."
     },
     "tests/server-authority-check.js": {
-      "sha256": "25180f9e0b71494e5d1156a476d979ef044ba541b8bcbfae311a66a81972c225",
+      "sha256": "eed9f04a32da1a9e1a87f28627e36c014def855e569389d396255aa6a50e395e",
       "categories": [
         "quoted_secret"
       ],
       "reason": "Reviewed synthetic test account, mock response or test URL; no production values or production connections."
     },
     "tests/server-ui-check.js": {
-      "sha256": "b6a090d1a4dfc5ec09431905510b4fd091914b2bd72be66a10c31e17c7e46ce1",
+      "sha256": "0dcfa4263e88aa2bb8d6330ec923e0c20ebc8a1d3d1ecd6339c6c9c7f1bbc3c1",
       "categories": [
         "quoted_secret"
       ],

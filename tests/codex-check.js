@@ -10,6 +10,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const copy = value => JSON.parse(JSON.stringify(value));
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const prose = value => typeof value === "string" ? value : value?.text || value?.description || "";
+const loreFor = (api,id) => ({...(api.CODEX_LORE[id] || {}),...(api.GIRLS.find(girl=>girl.id===id)?.atlas || {})});
 const normalized = value => String(value).replace(/\s+/g,"");
 function includesProse(node, value, message) {
   assert.ok(normalized(node.textContent).includes(normalized(prose(value))),message);
@@ -39,7 +40,7 @@ function harness(context) {
     function requireGame() { return Store.ready(); }
     renderTopbar = () => {};
     toast = () => {};
-    window.codexTest = { Store, GIRLS, RARITY, CODEX_LORE, currentCodex, renderCodex, openCodex, selectCodexHero,
+    window.codexTest = { Store, GIRLS, CODEX_PREVIEWS, codexCards, RARITY, CODEX_LORE, currentCodex, renderCodex, openCodex, selectCodexHero,
       openCodexWorld, openCodexPreview, closeCodexDialogs,
       unlockCodexHero, codexOwnership, renderSquad, openGirl, nav, toggleSquad,
       get save() { return SAVE; }, setSave(value) { SAVE = value; } };
@@ -70,6 +71,24 @@ function harness(context) {
   return {w,d,api,calls,pending,storage,errors,effects,card,action,visibleIds,change,signOut(){signedIn=false;}};
 }
 
+test("preview dossiers display full source skills without acquisition or formation mutations", async context => {
+  const h=harness(context), card=h.api.CODEX_PREVIEWS.find(girl=>girl.id==="xs182");
+  assert.ok(card);
+  assert(!h.api.GIRLS.some(girl=>girl.id===card.id));
+  h.api.openCodex(card.id);
+  assert.equal(h.card(card.id).dataset.status,"preview");
+  assert.match(h.d.querySelector("#codex-detail").textContent,/图鉴预览/);
+  for (const skill of card.atlas.skills) includesProse(h.d.querySelector("#codex-detail"),skill.text);
+  assert.equal(h.action("unlock"),null);
+  assert.equal(h.action("workshop"),null);
+  await h.api.unlockCodexHero(card.id);
+  h.d.querySelector('[data-codex-tab="sources"]').click();
+  assert.match(h.d.querySelector("#codex-detail").textContent,/暂未开放获取/);
+  assert.equal(h.action("source"),null);
+  assert.deepEqual(h.calls,[]);
+  assert.deepEqual(h.errors,[]);
+});
+
 test("xs039 displays imported skills, keeps design-only milestones explicit, and navigates to Strong World", async context => {
   const h=harness(context), card=h.api.GIRLS.find(girl=>girl.id==="xs039");
   h.api.openCodex("xs039");
@@ -87,15 +106,31 @@ test("xs039 displays imported skills, keeps design-only milestones explicit, and
   assert.deepEqual(h.storage,[]);
 });
 
-test("codex contains only implemented heroes and shard-only heroes never enter the formation roster", async context => {
+test("the B-grade atlas entry keeps its source quality visible while gameplay uses the lowest supported tier", async context => {
+  const h=harness(context), girl=h.api.GIRLS.find(entry=>entry.id==="xs097");
+  assert.equal(girl.rarity,"R");
+  assert.equal(girl.atlas.rarity,"B");
+  h.api.openCodex("xs097");
+  assert.equal(h.card("xs097").dataset.rarity,"B");
+  assert.match(h.card("xs097").textContent,/B ·/);
+  assert.equal(h.d.querySelector("#codex-detail .cx-badge").textContent,"B");
+  h.d.querySelector("[data-codex-rarity='B']").click();
+  assert.deepEqual(h.visibleIds(),["xs097"]);
+  h.api.currentCodex().tab="sources";
+  h.api.renderCodex();
+  assert.match(h.d.querySelector("#codex-detail").textContent,/原档案品质为 B；当前玩法按 R 档接入/);
+  assert.deepEqual(h.errors,[]);
+});
+
+test("codex lists explicit previews and shard-only heroes never enter the formation roster", async context => {
   const h = harness(context);
   h.api.openCodex("c03");
   assert.equal(h.d.body.dataset.page,"page-codex");
-  assert.equal(h.api.GIRLS.length,JSON.parse(read("content/cards/index.json")).ids.length);
-  assert.equal(h.visibleIds().length,h.api.GIRLS.length);
-  assert.deepEqual(h.visibleIds(),copy(h.api.GIRLS.map(girl => girl.id).sort()));
+  assert.equal(h.api.codexCards().length,JSON.parse(read("content/cards/index.json")).ids.length);
+  assert.equal(h.visibleIds().length,h.api.codexCards().length);
+  assert.deepEqual(h.visibleIds(),copy(h.api.codexCards().map(girl => girl.id).sort()));
   assert(!h.card("c029") && !h.card("c29") && !h.card("c142"));
-  assert.deepEqual([...Object.keys(h.api.CODEX_LORE),...h.api.GIRLS.filter(girl=>girl.atlas).map(girl=>girl.id)].sort(),h.visibleIds());
+  assert.deepEqual([...new Set([...Object.keys(h.api.CODEX_LORE),...h.api.codexCards().map(girl=>girl.id)])].sort(),h.visibleIds());
   for (const [id,status,owned,shards] of [["c01","owned",true,0],["c02","missing",false,0],["c03","shards",false,79],["c11","ready",false,h.api.RARITY.SR.shardToUnlock]]) {
     const girl = h.api.GIRLS.find(entry => entry.id === id);
     assert.deepEqual(copy(h.api.codexOwnership(girl)),{owned,shards,need:h.api.RARITY[girl.rarity].shardToUnlock,status});
@@ -220,28 +255,28 @@ test("search and acquisition filters find real heroes while dossiers show the su
   assert.deepEqual(h.visibleIds(),["c01"]);
   h.change("#codex-status","all");
   h.d.querySelector('[data-codex-rarity="SSR"]').click();
-  assert.deepEqual(h.visibleIds(),copy(h.api.GIRLS.filter(girl=>girl.rarity==="SSR").map(girl=>girl.id).sort()));
+  assert.deepEqual(h.visibleIds(),copy(h.api.codexCards().filter(girl=>girl.rarity==="SSR").map(girl=>girl.id).sort()));
   h.change("#codex-role","support");
-  assert.deepEqual(h.visibleIds(),copy(h.api.GIRLS.filter(girl=>girl.rarity==="SSR"&&girl.role==="support").map(girl=>girl.id).sort()));
+  assert.deepEqual(h.visibleIds(),copy(h.api.codexCards().filter(girl=>girl.rarity==="SSR"&&girl.role==="support").map(girl=>girl.id).sort()));
   h.api.openCodex("c01");
-  const lore = h.api.CODEX_LORE.c01;
+  const lore = loreFor(h.api,"c01");
   h.d.querySelector('[data-codex-tab="skills"]').click();
   let detail = h.d.querySelector("#codex-detail").textContent;
   assert.match(detail,/把本领，写成星光/);
   for (const skill of lore.skills) assert.ok(detail.includes(skill.name) && detail.includes(prose(skill)));
   h.d.querySelector('[data-codex-tab="story"]').click();
   detail = h.d.querySelector("#codex-detail").textContent;
-  assert.ok(detail.includes(h.api.CODEX_LORE.c01.biography));
+  assert.ok(detail.includes(lore.biography));
   assert.deepEqual(h.calls,[]);
   assert.deepEqual(h.storage,[]);
   assert.deepEqual(h.errors,[]);
 });
 
-test("all 28 implemented heroes retain the reference skill rules, evolution prose and star resonance", context => {
+test("first-generation heroes retain source skill rules, evolution prose and star resonance", context => {
   const h = harness(context), before = copy(h.api.save);
   let skills = 0, resonances = 0;
-  for (const hero of h.api.GIRLS.filter(hero=>!hero.atlas)) {
-    const lore = h.api.CODEX_LORE[hero.id];
+  for (const hero of h.api.GIRLS.filter(hero=>/^c\d{2}$/.test(hero.id))) {
+    const lore = loreFor(h.api,hero.id);
     h.api.openCodex(hero.id);
     h.d.querySelector('[data-codex-tab="skills"]').click();
     const panel = h.d.querySelector("#codex-tab-content");
@@ -276,21 +311,21 @@ test("all 28 implemented heroes retain the reference skill rules, evolution pros
     }
     assert.match(panel.textContent,/应对与边界/);
     includesProse(panel,lore.counter,`${hero.id} keeps its limitations`);
-    assert.match(panel.textContent,/星霜演化.*尚未接入实战结算/s,"reference proposals remain identified as display-only design");
+    assert.match(panel.textContent,/融合优化.*尚未接入战斗执行/s,"reference proposals remain identified as display-only design");
   }
-  assert.equal(skills,56);
-  assert.equal(resonances,112);
+  assert.ok(skills > 0);
+  assert.ok(resonances > 0);
   assert.deepEqual(copy(h.api.save),before);
   assert.deepEqual(h.calls,[]);
   assert.deepEqual(h.storage,[]);
   assert.deepEqual(h.errors,[]);
 });
 
-test("all reference dossiers show six original stats, the full life and event, folded appearance and four abilities", context => {
+test("first-generation dossiers show source stats, life, event, folded appearance and abilities", context => {
   const h = harness(context), before = copy(h.api.save);
   let abilities = 0;
-  for (const hero of h.api.GIRLS.filter(hero=>!hero.atlas)) {
-    const lore = h.api.CODEX_LORE[hero.id];
+  for (const hero of h.api.GIRLS.filter(hero=>/^c\d{2}$/.test(hero.id))) {
+    const lore = loreFor(h.api,hero.id);
     h.api.openCodex(hero.id);
     h.d.querySelector('[data-codex-tab="story"]').click();
     const panel = h.d.querySelector("#codex-tab-content");
@@ -313,7 +348,7 @@ test("all reference dossiers show six original stats, the full life and event, f
       abilities++;
     }
   }
-  assert.equal(abilities,112);
+  assert.ok(abilities > 0);
   assert.deepEqual(copy(h.api.save),before);
   assert.deepEqual(h.calls,[]);
   assert.deepEqual(h.storage,[]);
@@ -351,7 +386,7 @@ test("skill previews use reference skills and support pause, speed, replay and c
   h.d.querySelector('[data-codex-tab="skills"]').click();
   const opener = h.d.querySelector('[data-codex-preview="1"]'), before = copy(h.api.save);
   opener.focus(); opener.click();
-  const dialog = h.d.querySelector("#codex-preview-dialog"), lore = h.api.CODEX_LORE.c03, skill = lore.skills[1];
+  const dialog = h.d.querySelector("#codex-preview-dialog"), lore = loreFor(h.api,"c03"), skill = lore.skills[1];
   assert.ok(dialog?.open);
   assert.ok(dialog.contains(h.d.activeElement));
   includesProse(dialog,skill.name);

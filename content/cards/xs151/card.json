@@ -1,0 +1,404 @@
+{
+  "id": "xs151",
+  "name": "罗茴",
+  "rarity": "SSR",
+  "elem": "steel",
+  "role": "support",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "靠肩班收桥以前须点清两侧的随行小机。罗茴最年轻时曾答「齐了」，其实只是看见两条绳子都在晃。她的搭档困在篮外等到夜里，得救后不愿再登高。两人没有闹翻，仍合伙卖卤豆；一到换班点，一人上桥，一人就在下头把炉子生起来。",
+  "base": {
+    "hp": 2257,
+    "atk": 456,
+    "def": 127,
+    "spd": 109,
+    "spAtk": 342,
+    "spDef": 115,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs151-basic",
+      "name": "罗茴·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs151-skill-1",
+      "name": "摸尾牌",
+      "desc": "挂钩已工作的可撤机关，自然卸班时收一枚工种痕。",
+      "targetDescription": "一具己方侧位工作件",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "遗蜕／亡灵",
+        "工坊继件",
+        "择材",
+        "侧翼"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs151-skill-2",
+      "name": "收铁舌",
+      "desc": "提前卸下机关收一旧件，本次卸收只结一次。",
+      "targetDescription": "挂钩的可撤工作件",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "留轮给地摊：确实用铁舌取回1件且另一己方侧位有合口机关时，摸尾牌冷却缩短1次本人行动；不立即修理。",
+      "tags": [
+        "遗蜕／亡灵",
+        "工坊继件",
+        "择材",
+        "侧翼"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs151-skill-3",
+        "name": "收布舌",
+        "desc": "若未选铁舌，工作件按原撤班时点卸下；若工衣上留有刚实际完成的推或扶，改收对应遗痕1枚，不得零件。队仓最多4痕、每轮至多2痕；不能从杜团的工作蜕再收。",
+        "targetDescription": "到期撤下的已挂钩工作件",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "遗蜕／亡灵",
+          "工坊继件",
+          "择材",
+          "侧翼"
+        ]
+      },
+      {
+        "atlasSkillId": "xs151-skill-4",
+        "name": "听空钩",
+        "desc": "工作件真正移出侧位才结算1舌。提前被击毁、移出视野或挂钩期间未卸工，都不给遗痕或旧件；同一次卸收不会再触发损毁留件。",
+        "targetDescription": "撤回后的侧位",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "遗蜕／亡灵",
+          "工坊继件",
+          "择材",
+          "侧翼"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs151/assets/portrait.webp",
+  "battleImg": "content/cards/xs151/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 吊索棕为主，油铁灰为辅，漂布白与茴_1796334807116-i77bm5m2x7l_01.png",
+        "sourceSha256": "6bb20b71a17e6b7f9c35e79d0b1191a412be0e95a4088b005126b2cec2079699",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 1933552,
+        "sha256": "29c067ec0998dbb3bb08d403e992c22ec17e0777265282e212f5fffb12b70b64",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 吊索棕为主，油铁灰为辅，漂布白与茴_1796334807116-i77bm5m2x7l_01.png",
+        "sourceSha256": "6bb20b71a17e6b7f9c35e79d0b1191a412be0e95a4088b005126b2cec2079699",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 1933552,
+        "sha256": "29c067ec0998dbb3bb08d403e992c22ec17e0777265282e212f5fffb12b70b64",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs151",
+    "number": 151,
+    "name": "罗茴",
+    "title": "替吊篮拆尾的人",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "空衣交班",
+    "origin": "器物（双舌卸钩）",
+    "address": "驮址·长栈靠肩班，随行的尾篮",
+    "biography": "靠肩班收桥以前须点清两侧的随行小机。罗茴最年轻时曾答「齐了」，其实只是看见两条绳子都在晃。她的搭档困在篮外等到夜里，得救后不愿再登高。两人没有闹翻，仍合伙卖卤豆；一到换班点，一人上桥，一人就在下头把炉子生起来。",
+    "appearance": "罗茴把又长又黑的头发挽成一块贴颈的小圆饼，迎风也不会窜进眼里。这个长臂少女鼻梁略向一边偏，俯身探篮底时，总是先拿眼角扫过身边的吊索。她穿茴草绿短衣和棕色背带裤，裤边包着耐磨的帆布，腰扣只留一手宽的余地。卸钩的两舌叉成燕尾，一舌缠白布，一舌露出油亮的灰铁；她用拇指开其中一舌，另一舌紧贴手背。画面一角露着吊篮的尾牌，另一端的索仍然绷紧，并没有被她一并收走。",
+    "storyAppearance": "胳膊长，鼻梁微歪，登高前把一头黑发扎成贴颈的小圆饼。她的卸钩像燕尾，一舌包布，一舌露铁；落下哪一舌，另一舌便贴紧她的手背。",
+    "palette": "吊索棕为主，油铁灰为辅，漂布白与茴草绿点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "收桥那天，一架披工衣的小机夹住尾绳。布舌留下的推力能赶上最后一车粮，铁舌留下的轮却能修搭档在地上推豆炉的车。罗茴选了轮，当面把少运的一趟划在自己名下。搭档换上轮，试着把热卤豆一路推到收桥的人跟前；头一碗卖给等粮的车夫，她没好意思收钱。",
+    "related": "温荇（143）、郁宝瓶（152）；不再登高的搭档",
+    "storyLinks": [
+      {
+        "targetId": "xs143",
+        "name": "温荇",
+        "type": "相关栏原句",
+        "text": "温荇（143）、郁宝瓶（152）；不再登高的搭档"
+      },
+      {
+        "targetId": "xs152",
+        "name": "郁宝瓶",
+        "type": "相关栏原句",
+        "text": "温荇（143）、郁宝瓶（152）；不再登高的搭档"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "摸尾牌",
+        "description": "只认侧篮里登过册、该撤下的工作件，不能见别人的篮子便伸钩。"
+      },
+      {
+        "name": "收布舌",
+        "description": "随行工衣卸工时，布舌留住最后一下工作痕；这时铁口合死，留不住零件。"
+      },
+      {
+        "name": "收铁舌",
+        "description": "若旧机本有可用的接口，也可反扣，带回一件旧件；已经散了的工作痕便不再归仓。"
+      },
+      {
+        "name": "听空钩",
+        "description": "空篮回到眼前才能报清点完毕。远处单响一声只证明绳子动过，不能证明人下来了。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs151-skill-1",
+        "name": "摸尾牌",
+        "type": "小技能",
+        "target": "一具己方侧位工作件",
+        "text": "挂钩已工作的可撤机关，自然卸班时收一枚工种痕。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "遗蜕／亡灵",
+          "工坊继件",
+          "择材",
+          "侧翼"
+        ],
+        "narrativeAbility": "摸尾牌",
+        "visual": "只认侧篮里登过册、该撤下的工作件，不能见别人的篮子便伸钩。",
+        "upgrade": "",
+        "designText": "核对撤班牌：须是登过册、有接口或工衣、实际完成过工作且将撤下的机关。标记1具至自身下次行动末；普通工衣蜕、敌方机关和真人不能挂钩。"
+      },
+      {
+        "id": "xs151-skill-2",
+        "name": "收铁舌",
+        "type": "必杀",
+        "target": "挂钩的可撤工作件",
+        "text": "提前卸下机关收一旧件，本次卸收只结一次。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "遗蜕／亡灵",
+          "工坊继件",
+          "择材",
+          "侧翼"
+        ],
+        "narrativeAbility": "收铁舌",
+        "visual": "若旧机本有可用的接口，也可反扣，带回一件旧件；已经散了的工作痕便不再归仓。",
+        "upgrade": "留轮给地摊：确实用铁舌取回1件且另一己方侧位有合口机关时，摸尾牌冷却缩短1次本人行动；不立即修理。",
+        "enhancementStatus": "proposal",
+        "designText": "在撤收前选择铁舌，收回该件并移除侧位；有相合旧接口才得1件零件，不留遗痕。每机号一次，遵守队仓3件、每轮得1件的上限。"
+      },
+      {
+        "id": "xs151-skill-3",
+        "name": "收布舌",
+        "type": "被动",
+        "target": "到期撤下的已挂钩工作件",
+        "text": "若未选铁舌，工作件按原撤班时点卸下；若工衣上留有刚实际完成的推或扶，改收对应遗痕1枚，不得零件。队仓最多4痕、每轮至多2痕；不能从杜团的工作蜕再收。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "遗蜕／亡灵",
+          "工坊继件",
+          "择材",
+          "侧翼"
+        ],
+        "narrativeAbility": "收布舌",
+        "visual": "随行工衣卸工时，布舌留住最后一下工作痕；这时铁口合死，留不住零件。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs151-skill-4",
+        "name": "听空钩",
+        "type": "被动",
+        "target": "撤回后的侧位",
+        "text": "工作件真正移出侧位才结算1舌。提前被击毁、移出视野或挂钩期间未卸工，都不给遗痕或旧件；同一次卸收不会再触发损毁留件。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "遗蜕／亡灵",
+          "工坊继件",
+          "择材",
+          "侧翼"
+        ],
+        "narrativeAbility": "听空钩",
+        "visual": "空篮回到眼前才能报清点完毕。远处单响一声只证明绳子动过，不能证明人下来了。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs151-basic",
+      "name": "罗茴·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 2257,
+      "speed": 109,
+      "atk": 456,
+      "def": 127,
+      "spAtk": 342,
+      "spDef": 115
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "尾牌多系一扣",
+        "ability": "摸尾牌",
+        "text": "挂牌时若待撤的已登记工作件已完成至少2次自身普通工作，挂钩从本人下次行动结束延至第2次行动结束。每个机号限1次；不延机关寿命，也不延后其原定卸班时间。"
+      },
+      {
+        "star": 11,
+        "name": "验空再卸",
+        "ability": "听空钩",
+        "text": "若队仓当前没有零件，且只剩这具挂钩的己方工作件占着侧位，收铁舌确能撤下它并留1件时，该次耗怒由100降至90。须有相合旧接口与本轮入仓名额；布舌作废，不按损毁另收。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/143-152-空衣交班.md",
+      "storyAnchor": "p151",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "遗蜕／亡灵",
+      "summary": "布舌留最后一趟活，铁舌留能再装的件；一只尾篮只够钩回一样。",
+      "highlights": [
+        "工坊继件",
+        "择材",
+        "侧翼"
+      ]
+    },
+    "counter": "在工作件撤班前清侧位，或先占满对应仓位。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "遗蜕／亡灵",
+        "工坊继件"
+      ],
+      "hook": "她只能从尾篮钩回一份东西，搭档的卤豆炉还缺个轮。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "self hook",
+    "ultimate": "self dismantle"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs151/card.json",
+      "sha256": "0e6eaee7e5b70859938b36cd6a8839a3afeac9346cf70db3094b3466aeb05f9c"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

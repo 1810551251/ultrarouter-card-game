@@ -1,0 +1,63 @@
+{
+  "scope": "Game UI on a synthetic profile. Action replies are fixtures; Go tests cover authoritative grants and combat.",
+  "runs": [
+    {
+      "viewport": [
+        1365,
+        800
+      ],
+      "islands": 15,
+      "offers": 9,
+      "horizontalOverflow": false,
+      "errors": [],
+      "intents": [
+        {
+          "action": "adventure_fight",
+          "choice": "2026-12-02/1/2"
+        },
+        {
+          "action": "adventure_buy",
+          "choice": "2026-12-02",
+          "item_id": "rain"
+        },
+        {
+          "action": "adventure_reset",
+          "choice": "2026-12-02/1/3"
+        },
+        {
+          "action": "adventure_sweep",
+          "choice": "2026-12-02/2/0"
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "islands": 15,
+      "offers": 9,
+      "horizontalOverflow": false,
+      "errors": [],
+      "intents": [
+        {
+          "action": "adventure_fight",
+          "choice": "2026-12-02/1/2"
+        },
+        {
+          "action": "adventure_buy",
+          "choice": "2026-12-02",
+          "item_id": "rain"
+        },
+        {
+          "action": "adventure_reset",
+          "choice": "2026-12-02/1/3"
+        },
+        {
+          "action": "adventure_sweep",
+          "choice": "2026-12-02/2/0"
+        }
+      ]
+    }
+  ]
+}

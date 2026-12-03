@@ -1,0 +1,463 @@
+{
+  "id": "xs097",
+  "name": "尹螺红",
+  "rarity": "R",
+  "elem": "steel",
+  "role": "sdps",
+  "atkType": "ranged",
+  "fxColor": "#aebfd1",
+  "desc": "螺红的父亲是卖贝货的瘸腿商人，给女儿两把长短不同的刀切船绳。她随勒天应学武，为救故园的枣树，破了师父的头斧，被逐出门。冬天收到一双软底鞋和备用的补鞋麻线，她才知道老师虽气她，仍肯护她。此后她与梁荻青搭伴，盼着靠自己的脚赢一回登塔赛，不戴谁家师门的颜色。",
+  "base": {
+    "hp": 702,
+    "atk": 201,
+    "def": 47,
+    "spd": 119,
+    "spAtk": 105,
+    "spDef": 52,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 0,
+    "res": 10
+  },
+  "skills": {
+    "normal": {
+      "name": "尹螺红·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复25怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 25,
+      "mult": 1
+    },
+    "skill": {
+      "name": "侧切",
+      "desc": "对一名敌人造成140%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 2,
+      "mult": 1.4
+    }
+  },
+  "img": "content/cards/xs097/assets/portrait.webp",
+  "battleImg": "content/cards/xs097/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 靛蓝为主，朱红为辅，银灰点缀 【外貌_1796284419769-ggq3e0tbwvn_01 (2).png",
+        "sourceSha256": "1f2ec70488b49f116bb6831db635d94f75af017050b0fde95501afd576378865",
+        "sha256": "4c4b3f2fe9b0089a5ec3643d58496a7740ba24fd1dabf6ad39383fea7194cbbd",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-8320d424-856d-408b-afa7-b85bf71f821b.png",
+        "sourceSha256": "e9692ef5fe3282f4aad4913abe99c2f54e064db013f81c43d38d4e49ebb3c0f2",
+        "sha256": "e300ea69dcabe3f11e02f9bb0b031874a8316e0e59cc2513ed9c5b6fcd66f34c",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.59905,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs097",
+    "number": 97,
+    "name": "尹螺红",
+    "title": "接在左手后的右手",
+    "rarity": "B",
+    "role": "sniper",
+    "roleLabel": "狙击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "无主之地",
+    "faction": "钉址，悬天台悬梯，最细的横档",
+    "origin": "天赋异能（听空拳、接右手）",
+    "address": "钉址，悬天台悬梯，最细的横档",
+    "biography": "螺红的父亲是卖贝货的瘸腿商人，给女儿两把长短不同的刀切船绳。她随勒天应学武，为救故园的枣树，破了师父的头斧，被逐出门。冬天收到一双软底鞋和备用的补鞋麻线，她才知道老师虽气她，仍肯护她。此后她与梁荻青搭伴，盼着靠自己的脚赢一回登塔赛，不戴谁家师门的颜色。",
+    "appearance": "尹螺红是像燕子一样轻盈的双刀少女，一根朱红发绳从高髻垂到腰后，穿过乌黑辫发时像晚霞缝进了夜色。她有蜜色肌肤和上挑的琥珀眼，鼻尖一点浅红让锐利眉眼多了俏气。靛蓝短襟外衣配灰黑束袖，斜裁裙片下露出贴腿长裤和软底系带靴；左胯的短弯刀有红铜护手，肩后长直刀以银线缠柄。她一脚点稳，偏头咬住笑意，左手先托起短刀，右手却仍松松搭在肩带上；两条红绳随转身划出弧线，看似爱逞强，脚尖却始终护着同伴要落下的位置。",
+    "event": "她与荻青赛攀悬梯，先割下塔顶红绳者领彩。荻青踩断横档，挥拳撑住塔壁，螺红借那一下率先够到红绳。她没有把绳收进怀里，而是剪断自己的奖绳，系住横档，把他拉上来。裁判无法认定谁先，最后两人各得半份奖金。她用自己那半份给师父买了袋枣，不托人替她道歉，亲自去敲了门。",
+    "abilities": [
+      {
+        "name": "听空拳",
+        "description": "软底鞋贴着同伴刚落过步的地面，她能从传到脚底的那一下，判断拳头打到了实物还是落空。看不见的塔壁另一面若真震了一下，她照样接得准。陌生人踩过去，她只听得出步子轻重，不能顺着一道脚印把人家的整套拳学会。"
+      },
+      {
+        "name": "侧切",
+        "description": "她从同一对象的侧后绕近，长直刀试着找外缘，短弯刀走过被前方障碍遮住的那一小段，两道影一合，遮挡后较薄的地方才露出来。面对面只给她看一块完整盾面，少了这种侧后的角度，两柄刀也找不出那处窄隙。"
+      },
+      {
+        "name": "接右手",
+        "description": "梁荻青的直拳确实落到东西上，脚底收来的那道震，才会在她短刃上漾红。她可以接它一次，让自己正在做的事再多一股余力。长刀没有这圈红，她也不能接连收进好几拳，插刀回家，打算明天再取出来用。"
+      },
+      {
+        "name": "回索",
+        "description": "原本要接在短刃上的那次出手，她可以舍去，把借来的劲沿一条已有可靠系点的松绳送回去。垂着的绳会一下绷直，给原来差一步的人一个可抓处。前头若只是甩在空中的散头，这股力不会替她凭空系出一只结。"
+      }
+    ],
+    "related": "勒天应（旧师）、梁荻青（搭伴）、故园枣树",
+    "skills": [
+      {
+        "id": "xs097-skill-1",
+        "name": "侧切",
+        "type": "小技能",
+        "target": "敌方后排最低生命者",
+        "text": "造成 140% 物攻；梁荻青在场时伤害 +20%。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "接得上的右手：梁荻青本大回合已经主动命中过同一目标时，本次基础倍率由140%提高至155%物攻，在场加成另按原规则计算。每大回合一次；只接实际命中，不储存到下一回合或追加行动。",
+        "visual": "软底鞋接住前方一记实响，长刀先挑开外缘，短弯刀贴着遮挡沉入；短刃红光恰接住拳声的尾端，两道错开的刀影在目标侧后合成一弯赤月。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "侧切",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 140,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs097-skill-2",
+        "name": "接右手",
+        "type": "被动",
+        "target": "梁荻青或同列友方",
+        "text": "此人完成小技能后，尹螺红下次普攻附带 20% 物攻；上限一次，不叠成永久增攻。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "梁荻青的直拳确实落到东西上，脚底收来的那道震，才会在她短刃上漾红。她可以接它一次，让自己正在做的事再多一股余力。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "接右手",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs097-basic",
+      "name": "尹螺红·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "等脚下那一拳真传过来，她先抬起短刃，刃边荡出窄窄一圈红波，肩后的长刀还照着原来的天色。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "听空拳",
+      "rageGain": 25
+    },
+    "stats": {
+      "hp": 702,
+      "speed": 119,
+      "atk": 201,
+      "def": 47,
+      "spAtk": 105,
+      "spDef": 52
+    },
+    "statNote": "1级、初始1星、未突破六维；按随机阵容对战后的B代际预算与单体输出定位校准。参照旧R基础值，生命×1、主攻击×1.05、双防均值×1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 4,
+        "name": "侧切 · 专精",
+        "text": "首次击杀获得 20 怒气，每场限 1 次。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs096",
+        "targetIds": [
+          "xs096"
+        ],
+        "name": "尹螺红 × 梁荻青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +6%",
+        "percent": 6,
+        "stat": "atk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs089",
+        "name": "勒天应",
+        "type": "生平原句",
+        "text": "她随勒天应学武，为救故园的枣树，破了师父的头斧，被逐出门。"
+      },
+      {
+        "targetId": "xs096",
+        "name": "梁荻青",
+        "type": "生平原句",
+        "text": "此后她与梁荻青搭伴，盼着靠自己的脚赢一回登塔赛，不戴谁家师门的颜色。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "东海普通关碎片；低成本功能位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Helmeppo",
+      "originalName": "贝鲁梅伯",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "097-尹螺红接在左手后的右手",
+      "image": "assets/characters/Helmeppo.jpg",
+      "face": "assets/characters/Helmeppo-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c06",
+      "originalSkillNames": [
+        "双刀·侧击",
+        "训练搭档"
+      ],
+      "originalSkillCount": 2,
+      "originalCounter": "反击与冰冻限制普攻频率；追击不能触发追击。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "B/single",
+        "anchorIds": [
+          "c06"
+        ],
+        "anchorNames": [
+          "铃羽"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1,
+          "atk": 1.05,
+          "def": 1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 780,
+          "atk": 185,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "anchorBase": {
+          "hp": 780,
+          "atk": 194.25,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "original": {
+          "stats": {
+            "hp": 240,
+            "speed": 40,
+            "atk": 42,
+            "def": 18,
+            "spAtk": 22,
+            "spDef": 20
+          },
+          "base": {
+            "hp": 240,
+            "atk": 42,
+            "def": 18,
+            "spd": 40
+          },
+          "statNote": "原独立图鉴卡：1级、初始1星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 270,
+          "mainAttack": 40.5,
+          "defense": 22,
+          "speed": 32.5
+        },
+        "factors": {
+          "hp": 0.9,
+          "mainAttack": 1.037037037,
+          "defense": 0.9,
+          "speed": 1.1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.523809524,
+          "physicalDefense": 0.947368421,
+          "specialDefense": 1.052631579
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 1,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "陌生人踩过去，她只听得出步子轻重，不能顺着一道脚印把人家的整套拳学会。面对面只给她看一块完整盾面，少了这种侧后的角度，两柄刀也找不出那处窄隙。",
+    "mechanic": {
+      "title": "接在左手后的右手",
+      "summary": "侧切：造成 140% 物攻；梁荻青在场时伤害 +20%。 接右手：此人完成小技能后，尹螺红下次普攻附带 20% 物攻；上限一次，不叠成永久增攻。",
+      "highlights": [
+        "听空拳",
+        "侧切",
+        "接右手",
+        "回索"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "听空拳",
+        "text": "陌生人踩过去，她只听得出步子轻重，不能顺着一道脚印把人家的整套拳学会。"
+      },
+      {
+        "name": "侧切",
+        "text": "面对面只给她看一块完整盾面，少了这种侧后的角度，两柄刀也找不出那处窄隙。"
+      },
+      {
+        "name": "接右手",
+        "text": "长刀没有这圈红，她也不能接连收进好几拳，插刀回家，打算明天再取出来用。"
+      },
+      {
+        "name": "回索",
+        "text": "前头若只是甩在空中的散头，这股力不会替她凭空系出一只结。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "靛蓝为主，朱红为辅，银灰点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 25,
+      "prior": {
+        "basic": {
+          "id": "xs097-basic",
+          "name": "尹螺红·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "等脚下那一拳真传过来，她先抬起短刃，刃边荡出窄窄一圈红波，肩后的长刀还照着原来的天色。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "听空拳"
+        },
+        "skills": [
+          {
+            "id": "xs097-skill-1",
+            "name": "侧切",
+            "type": "小技能",
+            "target": "敌方后排最低生命者",
+            "text": "造成 140% 物攻；梁荻青在场时伤害 +20%。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "接得上的右手：梁荻青本大回合已经主动命中过同一目标时，本次基础倍率由140%提高至155%物攻，在场加成另按原规则计算。每大回合一次；只接实际命中，不储存到下一回合或追加行动。",
+            "visual": "软底鞋接住前方一记实响，长刀先挑开外缘，短弯刀贴着遮挡沉入；短刃红光恰接住拳声的尾端，两道错开的刀影在目标侧后合成一弯赤月。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "侧切",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs097-skill-2",
+            "name": "接右手",
+            "type": "被动",
+            "target": "梁荻青或同列友方",
+            "text": "此人完成小技能后，尹螺红下次普攻附带 20% 物攻；上限一次，不叠成永久增攻。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "梁荻青的直拳确实落到东西上，脚底收来的那道震，才会在她短刃上漾红。她可以接它一次，让自己正在做的事再多一股余力。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "接右手"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 1,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "back p140",
+    "ultimate": "partner inspire"
+  },
+  "sources": [
+    "growth",
+    "voyage"
+  ],
+  "dupGain": 10,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs097/card.json",
+      "sha256": "8e8d79efed85fbd85ac6c4bbddc232df65f4a23cc96289968aa5b3ebf978b41f",
+      "rarity": "B"
+    },
+    "gameplay_rarity": "R",
+    "gameplay_rarity_override_reason": "?????? B???????? R?S?SR?SSR???? R ?????????? B ?????????? R ???",
+    "source_combat_profile": "company",
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_rarity": "B",
+    "gameplay_rarity_mapping_reason": "?? atlas.rarity ? B????? rarity ???? R?????????????????"
+  }
+}

@@ -1,0 +1,754 @@
+{
+  "id": "xs038",
+  "name": "蓝叩",
+  "rarity": "SSR",
+  "elem": "fire",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#ee9265",
+  "desc": "蓝叩在白旌婚宴上专替两家拦架，喝过的喜酒比许多堡主都多。她总抢在客人想拔刀前先开口，久而久之连自己弟弟想怎样过日子也替他答完了，他成婚那天，没有给她留请帖。她押在钟匠贺紬手里一枚缺齿铜戒，答应替他第一口让人欢喜的钟担保。钟没敲成之前，她还在学什么场合该让别人先出声。",
+  "base": {
+    "hp": 2335,
+    "atk": 571,
+    "def": 119,
+    "spd": 116,
+    "spAtk": 354,
+    "spDef": 109,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs038-basic",
+      "name": "蓝叩·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs038-skill-1",
+      "name": "截次声",
+      "desc": "270% 物攻；攻击前驱散 1 个增益；目标怒气 ≥75 时再 -25 怒；+1 层回响。",
+      "targetDescription": "当前攻击最高敌人",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "器物",
+        "意志",
+        "声"
+      ],
+      "quantities": [
+        {
+          "value": 270,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs038-skill-2",
+      "name": "远叩散势",
+      "desc": "210% 物攻；怒气最高者 -40，其余 -10；引爆全体回响，每层追 20%；自身下次普攻追 100% 物攻。",
+      "targetDescription": "敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "铜响回指：实际从最高怒气者处减 ≥30 怒时，下一次普攻追加由 100% 提高至 115%。",
+      "tags": [
+        "意志",
+        "声"
+      ],
+      "quantities": [
+        {
+          "value": 210,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs038-skill-3",
+        "name": "先闻定意",
+        "desc": "每轮第一次被必杀锁定时，若攻击者怒气 ≥100，伤害 -40%，并给攻击者 +1 层回响（不阻止其控制或驱散）。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "意志",
+          "声"
+        ],
+        "quantities": [
+          {
+            "value": 40,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs038-skill-4",
+        "name": "铜戒为约",
+        "desc": "首次行动时，给我方攻击最高的另一人「约定」3 回合：首次击杀返还 35 怒，并使其下次普攻 +30%。超时则约定消失。",
+        "targetDescription": "我方攻击最高的另一人",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术",
+          "声"
+        ],
+        "quantities": [
+          {
+            "value": 3,
+            "unit": "回合"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs038/assets/portrait.webp",
+  "battleImg": "content/cards/xs038/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "appearanceVersion": 2,
+    "palette": "素蓝与暖白为主，庆典朱红、青铜和深栗发色点缀",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 素蓝与暖白为主，庆典朱红、青铜和深_1796330386202-jieow2jrecr_01.png",
+        "sourceSha256": "63269ee5bcac56b3c34273ae3d12a8b6a10ef04bb179d580fb5fdd6cd4b3cd75",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 1742718,
+        "sha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 素蓝与暖白为主，庆典朱红、青铜和深_1796330386202-jieow2jrecr_01.png",
+        "sourceSha256": "63269ee5bcac56b3c34273ae3d12a8b6a10ef04bb179d580fb5fdd6cd4b3cd75",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 1742718,
+        "sha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs038",
+    "number": 38,
+    "name": "蓝叩",
+    "title": "先响的一拍",
+    "rarity": "SSR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "旧火与潮路",
+    "faction": "白旌婚宴厅",
+    "origin": "身体（先闻骨响）＋器物（青铜指套、缺齿铜戒）",
+    "address": "钉址·白旌婚宴厅",
+    "biography": "蓝叩在白旌婚宴上专替两家拦架，喝过的喜酒比许多堡主都多。她总抢在客人想拔刀前先开口，久而久之连自己弟弟想怎样过日子也替他答完了，他成婚那天，没有给她留请帖。她押在钟匠贺紬手里一枚缺齿铜戒，答应替他第一口让人欢喜的钟担保。钟没敲成之前，她还在学什么场合该让别人先出声。",
+    "appearance": "蓝叩是一位俊俏爽朗的宴席护卫少女，深栗色短卷发在颈后以朱红绳半束，右侧卷翘处露着一枚小小铜环。她的棕金眼睛明亮，脸颊留有淡淡半月形印记，平日笑起来显得亲切，收住笑时眉线却立刻清醒。素蓝短外衣配暖白窄袖衬衫，腰间双层皮带悬着缺齿铜戒，深灰修身长裤与棕色绑带靴方便迈步。右手中指的青铜指套磨得发亮，她总用指节轻叩另一只手的掌心，像替一场热闹提前数拍；视线在人群边缘一掠而过，敏锐藏在不动声色的笑里。",
+    "event": "夺席者打算在婚礼上拔刀，她赶在刀出鞘前叩散那人的气势，宾客以为危险已过。最小的花童在后头失手松了灯架，这件事没有一个人的骨响给她预告，她只能用肩接住落架，脸上烧出半圈。此后她在每场宴会开头先找管灯的孩子说话，不问\"你会不会失手\"，只问：\"若你真拿不住，喊我站在哪儿才接得到？\"",
+    "abilities": [
+      {
+        "name": "先闻定意",
+        "description": "桌旁传出一道很轻的骨响，发响的人此刻甚至还没抬手。那是他已决定要出手，她比旁人早听见半拍，刚够给自己让开一点位置。满桌醉客尽管暴怒，若谁想打谁都没定下来，声音反而乱作一处，她听不出清楚的预兆。"
+      },
+      {
+        "name": "远叩散势",
+        "description": "她举起戴指套的中指，隔空还对方一记铜响。不必摸到皮肉，众人中蓄劲最足的那个先泄气，随他拥上来的几个人，脚步也不如刚才凶猛。散的是将发的势，已经离手的东西，她叫不回来。"
+      },
+      {
+        "name": "截次声",
+        "description": "听过头一下，再听到同一个人换手欲动的第二声，她能在两声之间找出空挡，抢在新动作做全前伸手截住。要紧的是确有一个人打算换手：脚底滑了一跤，或门上机关忽然落闩，都不会为了让她来得及帮忙而预先响一响。"
+      },
+      {
+        "name": "铜戒为约",
+        "description": "她与一名伙伴把戒叩响，先说好当场要办的事。那个人若及时办到，最后一声铜音像留在身边，能从里面找回刚才用尽的勇气，让发软的腿再站直。这是对已履行的约作答，约定的时辰若已过，把旧戒敲破也等不到那一声。"
+      }
+    ],
+    "related": "贺紬、弟弟、花童",
+    "skills": [
+      {
+        "id": "xs038-skill-1",
+        "name": "截次声",
+        "type": "小技能",
+        "target": "当前攻击最高敌人",
+        "text": "270% 物攻；攻击前驱散 1 个增益；目标怒气 ≥75 时再 -25 怒；+1 层回响。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "听过头一下，再听到同一个人换手欲动的第二声，她能在两声之间找出空挡，抢在新动作做全前伸手截住。要紧的是确有一个人打算换手：脚底滑了一跤，或门上机关忽然落闩，都不会为了让她来得及帮忙而预先响一响。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "器物",
+          "意志",
+          "声"
+        ],
+        "narrativeAbility": "截次声",
+        "quantities": [
+          {
+            "value": 270,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs038-skill-2",
+        "name": "远叩散势",
+        "type": "必杀",
+        "target": "敌方全体",
+        "text": "210% 物攻；怒气最高者 -40，其余 -10；引爆全体回响，每层追 20%；自身下次普攻追 100% 物攻。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "铜响回指：实际从最高怒气者处减 ≥30 怒时，下一次普攻追加由 100% 提高至 115%。",
+        "visual": "铜指套在空中一叩，一圈金铜涟漪越过敌阵；最盛的一团怒光先被敲散，其余光点随回声逐个暗下，她指尖却留下一枚待发的余响。",
+        "tags": [
+          "意志",
+          "声"
+        ],
+        "narrativeAbility": "远叩散势",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 210,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs038-skill-3",
+        "name": "先闻定意",
+        "type": "被动",
+        "target": "自身",
+        "text": "每轮第一次被必杀锁定时，若攻击者怒气 ≥100，伤害 -40%，并给攻击者 +1 层回响（不阻止其控制或驱散）。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "桌旁传出一道很轻的骨响，发响的人此刻甚至还没抬手。那是他已决定要出手，她比旁人早听见半拍，刚够给自己让开一点位置。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "意志",
+          "声"
+        ],
+        "narrativeAbility": "先闻定意",
+        "quantities": [
+          {
+            "value": 40,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs038-skill-4",
+        "name": "铜戒为约",
+        "type": "被动",
+        "target": "我方攻击最高的另一人",
+        "text": "首次行动时，给我方攻击最高的另一人「约定」3 回合：首次击杀返还 35 怒，并使其下次普攻 +30%。超时则约定消失。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她与一名伙伴把戒叩响，先说好当场要办的事。那个人若及时办到，最后一声铜音像留在身边，能从里面找回刚才用尽的勇气，让发软的腿再站直。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术",
+          "声"
+        ],
+        "narrativeAbility": "铜戒为约",
+        "quantities": [
+          {
+            "value": 3,
+            "unit": "回合"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs038-basic",
+      "name": "蓝叩·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "要起事的人肩还没转，她胸口的衣料已凭空向外一鼓，她在那一下过后才收住笑，转向真正决定动手的人。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "先闻定意",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2335,
+      "speed": 116,
+      "atk": 571,
+      "def": 119,
+      "spAtk": 354,
+      "spDef": 109
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与范围输出定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "预见危险",
+        "text": "开局公开敌方最高攻击者的前两次目标选择；截次声命中该人时，可耗 20 怒，使其下一次小技能冷却 +1。"
+      },
+      {
+        "star": 11,
+        "name": "终结窗口",
+        "text": "成功减少敌人 ≥30 怒后，下次普攻追 120% 物攻（不驱散）；每场 2 次，无速度惩罚。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "蓝叩 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +17%",
+        "percent": 17,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs076",
+        "targetIds": [
+          "xs076"
+        ],
+        "name": "蓝叩 × 曲泊金",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +15%",
+        "percent": 15,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs074",
+        "targetIds": [
+          "xs074"
+        ],
+        "name": "蓝叩 × 郎旦虎",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs045",
+        "targetIds": [
+          "xs045"
+        ],
+        "name": "蓝叩 × 许单舟",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +13%",
+        "percent": 13,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs041",
+        "targetIds": [
+          "xs041"
+        ],
+        "name": "蓝叩 × 甘檐声",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +13%",
+        "percent": 13,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs029",
+        "name": "贺紬",
+        "type": "生平原句",
+        "text": "她押在钟匠贺紬手里一枚缺齿铜戒，答应替他第一口让人欢喜的钟担保。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Shanks",
+      "originalName": "香克斯",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "038-蓝叩先响的一拍",
+      "image": "assets/characters/Shanks.jpg",
+      "face": "assets/characters/Shanks-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c15",
+      "originalSkillNames": [
+        "神避·预判斩",
+        "霸王色·远距震慑",
+        "见闻预警",
+        "草帽的约定"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "首回合没有免费满怒；保护卡可抵消关键一次技能。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/area",
+        "anchorIds": [
+          "c15"
+        ],
+        "anchorNames": [
+          "月璃"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1340,
+          "atk": 325,
+          "def": 96,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 2144,
+          "atk": 585,
+          "def": 117.12,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 644,
+            "speed": 69,
+            "atk": 92,
+            "def": 55,
+            "spAtk": 57,
+            "spDef": 50
+          },
+          "base": {
+            "hp": 644,
+            "atk": 92,
+            "def": 55,
+            "spd": 69
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 591.428571429,
+          "mainAttack": 94.285714286,
+          "defense": 53.928571429,
+          "speed": 66.142857143
+        },
+        "factors": {
+          "hp": 1.088888889,
+          "mainAttack": 0.975757576,
+          "defense": 0.973509934,
+          "speed": 1.043196544
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.619565217,
+          "physicalDefense": 1.047619048,
+          "specialDefense": 0.952380952
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "满桌醉客尽管暴怒，若谁想打谁都没定下来，声音反而乱作一处，她听不出清楚的预兆。散的是将发的势，已经离手的东西，她叫不回来。",
+    "mechanic": {
+      "title": "先响的一拍",
+      "summary": "截次声：270% 物攻；攻击前驱散 1 个增益；目标怒气 ≥75 时再 -25 怒；+1 层回响。 远叩散势：210% 物攻；怒气最高者 -40，其余 -10；引爆全体回响，每层追 20%；自身下次普攻追 100% 物攻。",
+      "highlights": [
+        "截次声",
+        "远叩散势",
+        "先闻定意",
+        "铜戒为约"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "先闻定意",
+        "text": "满桌醉客尽管暴怒，若谁想打谁都没定下来，声音反而乱作一处，她听不出清楚的预兆。"
+      },
+      {
+        "name": "远叩散势",
+        "text": "散的是将发的势，已经离手的东西，她叫不回来。"
+      },
+      {
+        "name": "截次声",
+        "text": "要紧的是确有一个人打算换手：脚底滑了一跤，或门上机关忽然落闩，都不会为了让她来得及帮忙而预先响一响。"
+      },
+      {
+        "name": "铜戒为约",
+        "text": "这是对已履行的约作答，约定的时辰若已过，把旧戒敲破也等不到那一声。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "素蓝与暖白为主，庆典朱红、青铜和深栗发色点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": [
+        {
+          "id": "echo",
+          "name": "回响",
+          "tag": "声",
+          "maxStacks": 3,
+          "duration": 3,
+          "durationUnit": "回合",
+          "text": "敌方层数标记，上限3层，持续3回合。带「声」标签的技能可引爆，每层追加该技能指定倍率。"
+        }
+      ]
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs038-basic",
+          "name": "蓝叩·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "要起事的人肩还没转，她胸口的衣料已凭空向外一鼓，她在那一下过后才收住笑，转向真正决定动手的人。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "先闻定意"
+        },
+        "skills": [
+          {
+            "id": "xs038-skill-1",
+            "name": "截次声",
+            "type": "小技能",
+            "target": "当前攻击最高敌人",
+            "text": "270% 物攻；攻击前驱散 1 个增益；目标怒气 ≥75 时再 -25 怒；+1 层回响。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "听过头一下，再听到同一个人换手欲动的第二声，她能在两声之间找出空挡，抢在新动作做全前伸手截住。要紧的是确有一个人打算换手：脚底滑了一跤，或门上机关忽然落闩，都不会为了让她来得及帮忙而预先响一响。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "器物",
+              "意志",
+              "声"
+            ],
+            "narrativeAbility": "截次声"
+          },
+          {
+            "id": "xs038-skill-2",
+            "name": "远叩散势",
+            "type": "必杀",
+            "target": "敌方全体",
+            "text": "210% 物攻；怒气最高者 -40，其余 -10；引爆全体回响，每层追 20%；自身下次普攻追 100% 物攻。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "铜响回指：实际从最高怒气者处减 ≥30 怒时，下一次普攻追加由 100% 提高至 115%。",
+            "visual": "铜指套在空中一叩，一圈金铜涟漪越过敌阵；最盛的一团怒光先被敲散，其余光点随回声逐个暗下，她指尖却留下一枚待发的余响。",
+            "tags": [
+              "意志",
+              "声"
+            ],
+            "narrativeAbility": "远叩散势",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs038-skill-3",
+            "name": "先闻定意",
+            "type": "被动",
+            "target": "自身",
+            "text": "每轮第一次被必杀锁定时，若攻击者怒气 ≥100，伤害 -40%，并给攻击者 +1 层回响（不阻止其控制或驱散）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "桌旁传出一道很轻的骨响，发响的人此刻甚至还没抬手。那是他已决定要出手，她比旁人早听见半拍，刚够给自己让开一点位置。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "意志",
+              "声"
+            ],
+            "narrativeAbility": "先闻定意"
+          },
+          {
+            "id": "xs038-skill-4",
+            "name": "铜戒为约",
+            "type": "被动",
+            "target": "我方攻击最高的另一人",
+            "text": "首次行动时，给我方攻击最高的另一人「约定」3 回合：首次击杀返还 35 怒，并使其下次普攻 +30%。超时则约定消失。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她与一名伙伴把戒叩响，先说好当场要办的事。那个人若及时办到，最后一声铜音像留在身边，能从里面找回刚才用尽的勇气，让发软的腿再站直。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术",
+              "声"
+            ],
+            "narrativeAbility": "铜戒为约"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "highAtk strip p270 echo drain25",
+    "ultimate": "all p210 chorus drain10"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs038/card.json",
+      "sha256": "50efef8079306193dcc921a462d05aa3f3caf6a15c345630662af855b6231994"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

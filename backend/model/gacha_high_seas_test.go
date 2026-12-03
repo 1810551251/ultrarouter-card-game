@@ -657,3 +657,48 @@ func TestGachaCaptainLegacyVoyageSettlementUsesPaidCost(t *testing.T) {
 		})
 	}
 }
+
+func TestGachaEveryHardNightmareStageAwardsFarmableCardShards(t *testing.T) {
+	levels := []int{10, 25, 40, 55, 60, 65, 70, 75, 80}
+	for level := 85; level <= 150; level += 5 {
+		levels = append(levels, level)
+	}
+	for chapterIndex, chapter := range gachaVoyage.Chapters {
+		wantRarities := voyageCardShardRarities(levels[chapterIndex])
+		for _, mode := range []string{"hard", "nightmare"} {
+			for _, id := range chapter.Routes[mode] {
+				point := gachaVoyage.Stages[id]
+				require.Equal(t, wantRarities, point.CardShardRarities, "%s", id)
+				candidates := gachaVoyageCardShardCandidates(point)
+				require.NotEmpty(t, candidates, "%s", id)
+				for _, girl := range candidates {
+					require.True(t, gachaCardCanDropFromVoyage(girl), "%s", girl.ID)
+					require.True(t, slices.Contains(wantRarities, girl.Rarity), "%s", girl.ID)
+				}
+
+				state := newGachaState(time.Now())
+				before := 0
+				for _, girl := range gachaCatalog.Girls {
+					if own := state.Girls[girl.ID]; own != nil {
+						before += own.Shards
+					}
+				}
+				drops, err := awardGachaVoyageCardShards(state, point, 3)
+				require.NoError(t, err, "%s", id)
+				require.Len(t, drops, 3, "%s", id)
+				after := 0
+				for _, girl := range gachaCatalog.Girls {
+					if own := state.Girls[girl.ID]; own != nil {
+						after += own.Shards
+					}
+				}
+				require.Equal(t, before+3, after, "each repeat or sweep count awards one random shard")
+			}
+		}
+	}
+	choiceCard := gachaGirl("xs030")
+	require.NotNil(t, choiceCard)
+	require.True(t, gachaCardCanDropFromVoyage(choiceCard), "non-shop-only choice-box characters are eligible")
+	require.False(t, gachaCardCanDropFromVoyage(&GachaGirl{Rarity: "SR", Sources: []string{"shop"}}), "permanent shop-only cards stay out")
+	require.False(t, gachaCardCanDropFromVoyage(gachaGirl("xs040")), "Strong World cards stay out")
+}

@@ -1,0 +1,797 @@
+{
+  "id": "xs029",
+  "name": "贺紬",
+  "rarity": "SSR",
+  "elem": "earth",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#c6ac80",
+  "desc": "炉京试钟匠贺紬总让买家站在左边讲价。幼年时外祖母蔺鹤龄教他拳，她一咳嗽，他就想翻墙。妹妹卧床那阵，他又熟到能听出哪一声木槌是来报丧的。长大后，他执意留下那根旧丧槌，缠上外祖母的拳布，要造一口病人听见也想起床的钟。蓝叩替这买卖担保，押了一枚缺齿铜戒。他最得意的成品至今没卖掉一口，街坊嫌它太响。",
+  "base": {
+    "hp": 2437,
+    "atk": 645,
+    "def": 141,
+    "spd": 107,
+    "spAtk": 400,
+    "spDef": 129,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs029-basic",
+      "name": "贺紬·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs029-skill-1",
+      "name": "回槌",
+      "desc": "260% 物攻；自身 +1 战意；目标 +1 层回响。",
+      "targetDescription": "常规单体",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能",
+        "体术",
+        "声"
+      ],
+      "quantities": [
+        {
+          "value": 260,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs029-skill-2",
+      "name": "五圈鼓地",
+      "desc": "320% 物攻。消耗全部战意，每层 +25%；主目标眩晕概率 50%，每层 +5%，上限 75%。引爆主目标回响，每层追 25%。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "满纹合鸣：实际消耗满 5 层战意时，主目标基础倍率由 320% 提高至 335%。",
+      "tags": [
+        "异能",
+        "意志",
+        "声"
+      ],
+      "quantities": [
+        {
+          "value": 320,
+          "unit": "%"
+        },
+        {
+          "value": 25,
+          "unit": "%"
+        },
+        {
+          "value": 50,
+          "unit": "%"
+        },
+        {
+          "value": 5,
+          "unit": "%"
+        },
+        {
+          "value": 75,
+          "unit": "%"
+        },
+        {
+          "value": 25,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs029-skill-3",
+        "name": "吃钟皮",
+        "desc": "雷系伤害 -60%，钝击 -20%；每轮第一次受到这两类伤害时获得 1 层战意。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能",
+          "钟皮",
+          "声"
+        ],
+        "quantities": [
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs029-skill-4",
+        "name": "听反墙",
+        "desc": "每完成 2 次主动行动 +1 战意；首次满 5 层后，下一次必杀不耗战意（每场一次）。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "规则",
+          "声"
+        ],
+        "quantities": [
+          {
+            "value": 5,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs029/assets/portrait.webp",
+  "battleImg": "content/cards/xs029/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "appearanceVersion": 2,
+    "palette": "铜灰与深茶棕为主，蜂蜜金眼色和赭红织带点缀",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "separate-cutout",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 铜灰与深茶棕为主，蜂蜜金眼色和赭红_1796330300127-d8wquih725k_01.png",
+        "sourceSha256": "82707a23ce19d68f695a7116cc2e9bdb020d0861990187c9d949c264ebe79176",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "file": "portrait.webp",
+        "bytes": 1989056,
+        "sha256": "dfd219ea542cd5ea2e74b77e39636f59393e96cbec5efb017be72d3d65b54bfc",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "image-67eddbe8-db83-4002-907d-df21e869cf39.png",
+        "sourceSha256": "53fa39717f64cba801874eefd430bd6b6a583a0a61c513bb12337685584604c0",
+        "width": 1234,
+        "height": 1275,
+        "alpha": [
+          0,
+          255
+        ],
+        "transparentFraction": 0.697438,
+        "visibleBounds": [
+          233,
+          7,
+          928,
+          1270
+        ],
+        "file": "portrait-cut.webp",
+        "bytes": 763524,
+        "sha256": "0a3239cf1135aeb0c512cc77fe23de882a710229db897c264a7d09d4b75135bf",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs029",
+    "number": 29,
+    "name": "贺紬",
+    "title": "吃钟人",
+    "rarity": "SSR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "earth",
+    "elementLabel": "岩",
+    "color": "#c6ac80",
+    "group": "旧火与潮路",
+    "faction": "炉京钟楼街",
+    "origin": "身体（吃钟皮）＋器物（缠拳布的旧丧槌）",
+    "address": "钉址·炉京钟楼街",
+    "biography": "炉京试钟匠贺紬总让买家站在左边讲价。幼年时外祖母蔺鹤龄教他拳，她一咳嗽，他就想翻墙。妹妹卧床那阵，他又熟到能听出哪一声木槌是来报丧的。长大后，他执意留下那根旧丧槌，缠上外祖母的拳布，要造一口病人听见也想起床的钟。蓝叩替这买卖担保，押了一枚缺齿铜戒。他最得意的成品至今没卖掉一口，街坊嫌它太响。",
+    "appearance": "贺紬是一位高挑灵秀的钟匠少女，茶棕长发在右耳后编成紧辫，铜灰头巾只遮住耳侧，一枚弯月形铜扣让左右轮廓略有不同。蜜金眼睛带着活泼光点，笑起来左颊浮出浅浅梨涡，和手中沉甸甸的旧木槌形成反差。她穿米白立领内衫与铜灰短工褂，袖口卷齐，深棕高腰裤收进系带靴，赭红织带缠住护腕与槌柄。她把木槌轻搭臂弯，侧头露出左耳，像在听一颗藏进铜壳的心跳；开口前总先指尖试敲，俏皮里藏着只有手艺人懂的谨慎。",
+    "event": "旧钟楼塌时，守钟人和学徒被封在钟腹下。把钟往旁边推，只会压死堵在门边的人。贺紬以肩接住整口钟，把积下的震力送入地基，让钟和碎石一起弹起，守钟人牵着孩子爬了出来。他的右耳自此失聪。后来替莫观岳在岩洞架钟，他用左耳听见石壁彼端有人应答。一回救出的是认识的人，下一回的人，他至今连名字也不知道。",
+    "abilities": [
+      {
+        "name": "吃钟皮",
+        "description": "沉钟撞上肩头，肩肉随铜沿往下陷，筋膜拉得长长的，等钟弹开才一圈圈收回。电流落上来也容易沿皮面滑走。怕的是薄而利的锋口：表皮一旦割开，刚吃住的劲就从那道口子泄掉。"
+      },
+      {
+        "name": "回槌",
+        "description": "挨过一记闷响，他把受力的那条胳膊收在身前，不急着甩开。下次推手，沿臂伏着的一道纹跟到掌根，卡紧的钟轴像从另一面也挨了一槌，猛地弹回座里。手收回，纹也平了，同一次撞击不能推第二回。"
+      },
+      {
+        "name": "五圈鼓地",
+        "description": "皮上浮够五道纹，他蹲下把掌心按实，一拍之下，劲不往前走，脚边一小片地却像鼓皮被人从底下顶起。翻倒的钟、压在钟上的碎砖、站在砖边伸手救人的人，会一齐离地。他能选拍在哪里，不能单挑该被抬起来的那一个。"
+      },
+      {
+        "name": "听反墙",
+        "description": "左掌摊在岩面，另一手敲钟，等对面有人回敲，传进石里的震纹有一圈会在掌下消掉，他听到的正是这一处的答声。这与潮口相仿，只证明对岸有人应，不能把人送过来，更不是隔着山也能听人交谈。两壁若隔着断层，贴石的手也等不到回答。"
+      }
+    ],
+    "related": "蓝叩、莫观岳、祁炊娘、晏向隅",
+    "skills": [
+      {
+        "id": "xs029-skill-1",
+        "name": "回槌",
+        "type": "小技能",
+        "target": "常规单体",
+        "text": "260% 物攻；自身 +1 战意；目标 +1 层回响。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "挨过一记闷响，他把受力的那条胳膊收在身前，不急着甩开。下次推手，沿臂伏着的一道纹跟到掌根，卡紧的钟轴像从另一面也挨了一槌，猛地弹回座里。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能",
+          "体术",
+          "声"
+        ],
+        "narrativeAbility": "回槌",
+        "quantities": [
+          {
+            "value": 260,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs029-skill-2",
+        "name": "五圈鼓地",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "320% 物攻。消耗全部战意，每层 +25%；主目标眩晕概率 50%，每层 +5%，上限 75%。引爆主目标回响，每层追 25%。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "满纹合鸣：实际消耗满 5 层战意时，主目标基础倍率由 320% 提高至 335%。",
+        "visual": "五道铜金钟纹依次浮上手臂，掌心拍实地面，纹路骤然沉下；敌人脚下的一列地面鼓成透明钟面，五圈回音从低处向上翻起。",
+        "tags": [
+          "异能",
+          "意志",
+          "声"
+        ],
+        "narrativeAbility": "五圈鼓地",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 320,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 5,
+            "unit": "%"
+          },
+          {
+            "value": 75,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs029-skill-3",
+        "name": "吃钟皮",
+        "type": "被动",
+        "target": "自身",
+        "text": "雷系伤害 -60%，钝击 -20%；每轮第一次受到这两类伤害时获得 1 层战意。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "沉钟撞上肩头，肩肉随铜沿往下陷，筋膜拉得长长的，等钟弹开才一圈圈收回。电流落上来也容易沿皮面滑走。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能",
+          "钟皮",
+          "声"
+        ],
+        "narrativeAbility": "吃钟皮",
+        "quantities": [
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs029-skill-4",
+        "name": "听反墙",
+        "type": "被动",
+        "target": "自身",
+        "text": "每完成 2 次主动行动 +1 战意；首次满 5 层后，下一次必杀不耗战意（每场一次）。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "左掌摊在岩面，另一手敲钟，等对面有人回敲，传进石里的震纹有一圈会在掌下消掉，他听到的正是这一处的答声。这与潮口相仿，只证明对岸有人应，不能把人送过来，更不是隔着山也能听人交谈。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "规则",
+          "声"
+        ],
+        "narrativeAbility": "听反墙",
+        "quantities": [
+          {
+            "value": 5,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs029-basic",
+      "name": "贺紬·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "锤面抵下去，皮肤先凹出一个浅窝，再从窝底接连浮起雨点落水似的圆纹。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "吃钟皮",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2437,
+      "speed": 107,
+      "atk": 645,
+      "def": 141,
+      "spAtk": 400,
+      "spDef": 129
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与单体输出定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "鼓点续拍",
+        "text": "首次实际消耗 5 层战意的必杀后，返还 2 层，并使同列另一友方下次普攻 +60% 贺紬物攻（2 回合内）。取消疲劳。"
+      },
+      {
+        "star": 11,
+        "name": "自由的兑现",
+        "text": "每场第一次五圈鼓地打破数值护盾后，获得一次额外行动（只能普攻）。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs038",
+        "targetIds": [
+          "xs038"
+        ],
+        "name": "贺紬 × 蓝叩",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +17%",
+        "percent": 17,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs030",
+        "targetIds": [
+          "xs030"
+        ],
+        "name": "贺紬 × 段乌青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +13%",
+        "percent": 13,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs135",
+        "targetIds": [
+          "xs135"
+        ],
+        "name": "贺紬 × 祝野杏",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs039",
+        "targetIds": [
+          "xs039"
+        ],
+        "name": "贺紬 × 解弦川",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +15%",
+        "percent": 15,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs121",
+        "targetIds": [
+          "xs121"
+        ],
+        "name": "贺紬 × 段鸣铁",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +13%",
+        "percent": 13,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs038",
+        "name": "蓝叩",
+        "type": "生平原句",
+        "text": "蓝叩替这买卖担保，押了一枚缺齿铜戒。"
+      },
+      {
+        "targetId": "xs136",
+        "name": "莫观岳",
+        "type": "事件原句",
+        "text": "后来替莫观岳在岩洞架钟，他用左耳听见石壁彼端有人应答。"
+      },
+      {
+        "targetId": "xs139",
+        "name": "蔺鹤龄",
+        "type": "生平原句",
+        "text": "幼年时外祖母蔺鹤龄教他拳，她一咳嗽，他就想翻墙。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "luffy",
+      "originalName": "蒙奇·D·路飞",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "029-贺紬吃钟人",
+      "image": "assets/characters/luffy.jpg",
+      "face": "assets/characters/luffy-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c04+c27",
+      "originalSkillNames": [
+        "橡胶·回弹蓄势",
+        "猿神枪",
+        "橡胶体质",
+        "解放鼓点"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "战意最多5层，金属与星愿各最多3；消费会失去对应成长或保命费用，净化与换位能拆磁极。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "anchorNames": [
+          "龙音",
+          "雪翎"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1430,
+          "atk": 365,
+          "def": 102.5,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 2288,
+          "atk": 657,
+          "def": 125.05,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 644,
+            "speed": 69,
+            "atk": 92,
+            "def": 55,
+            "spAtk": 57,
+            "spDef": 50
+          },
+          "base": {
+            "hp": 644,
+            "atk": 92,
+            "def": 55,
+            "spd": 69
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 604.571428571,
+          "mainAttack": 93.714285714,
+          "defense": 48.642857143,
+          "speed": 78.857142857
+        },
+        "factors": {
+          "hp": 1.065217391,
+          "mainAttack": 0.981707317,
+          "defense": 1.079295154,
+          "speed": 0.9
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.619565217,
+          "physicalDefense": 1.047619048,
+          "specialDefense": 0.952380952
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "怕的是薄而利的锋口：表皮一旦割开，刚吃住的劲就从那道口子泄掉。手收回，纹也平了，同一次撞击不能推第二回。",
+    "mechanic": {
+      "title": "吃钟人",
+      "summary": "回槌：260% 物攻；自身 +1 战意；目标 +1 层回响。 五圈鼓地：320% 物攻。消耗全部战意，每层 +25%；主目标眩晕概率 50%，每层 +5%，上限 75%。引爆主目标回响，每层追 25%。",
+      "highlights": [
+        "回槌",
+        "五圈鼓地",
+        "吃钟皮",
+        "听反墙"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "吃钟皮",
+        "text": "怕的是薄而利的锋口：表皮一旦割开，刚吃住的劲就从那道口子泄掉。"
+      },
+      {
+        "name": "回槌",
+        "text": "手收回，纹也平了，同一次撞击不能推第二回。"
+      },
+      {
+        "name": "五圈鼓地",
+        "text": "他能选拍在哪里，不能单挑该被抬起来的那一个。"
+      },
+      {
+        "name": "听反墙",
+        "text": "两壁若隔着断层，贴石的手也等不到回答。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "铜灰与深茶棕为主，蜂蜜金眼色和赭红织带点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": [
+        {
+          "id": "echo",
+          "name": "回响",
+          "tag": "声",
+          "maxStacks": 3,
+          "duration": 3,
+          "durationUnit": "回合",
+          "text": "敌方层数标记，上限3层，持续3回合。带「声」标签的技能可引爆，每层追加该技能指定倍率。"
+        }
+      ]
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs029-basic",
+          "name": "贺紬·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "锤面抵下去，皮肤先凹出一个浅窝，再从窝底接连浮起雨点落水似的圆纹。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "吃钟皮"
+        },
+        "skills": [
+          {
+            "id": "xs029-skill-1",
+            "name": "回槌",
+            "type": "小技能",
+            "target": "常规单体",
+            "text": "260% 物攻；自身 +1 战意；目标 +1 层回响。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "挨过一记闷响，他把受力的那条胳膊收在身前，不急着甩开。下次推手，沿臂伏着的一道纹跟到掌根，卡紧的钟轴像从另一面也挨了一槌，猛地弹回座里。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能",
+              "体术",
+              "声"
+            ],
+            "narrativeAbility": "回槌"
+          },
+          {
+            "id": "xs029-skill-2",
+            "name": "五圈鼓地",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "320% 物攻。消耗全部战意，每层 +25%；主目标眩晕概率 50%，每层 +5%，上限 75%。引爆主目标回响，每层追 25%。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "满纹合鸣：实际消耗满 5 层战意时，主目标基础倍率由 320% 提高至 335%。",
+            "visual": "五道铜金钟纹依次浮上手臂，掌心拍实地面，纹路骤然沉下；敌人脚下的一列地面鼓成透明钟面，五圈回音从低处向上翻起。",
+            "tags": [
+              "异能",
+              "意志",
+              "声"
+            ],
+            "narrativeAbility": "五圈鼓地",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs029-skill-3",
+            "name": "吃钟皮",
+            "type": "被动",
+            "target": "自身",
+            "text": "雷系伤害 -60%，钝击 -20%；每轮第一次受到这两类伤害时获得 1 层战意。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "沉钟撞上肩头，肩肉随铜沿往下陷，筋膜拉得长长的，等钟弹开才一圈圈收回。电流落上来也容易沿皮面滑走。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能",
+              "钟皮",
+              "声"
+            ],
+            "narrativeAbility": "吃钟皮"
+          },
+          {
+            "id": "xs029-skill-4",
+            "name": "听反墙",
+            "type": "被动",
+            "target": "自身",
+            "text": "每完成 2 次主动行动 +1 战意；首次满 5 层后，下一次必杀不耗战意（每场一次）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "左掌摊在岩面，另一手敲钟，等对面有人回敲，传进石里的震纹有一圈会在掌下消掉，他听到的正是这一处的答声。这与潮口相仿，只证明对岸有人应，不能把人送过来，更不是隔着山也能听人交谈。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "规则",
+              "声"
+            ],
+            "narrativeAbility": "听反墙"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p260 echo",
+    "ultimate": "col p320 chorus stun50"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs029/card.json",
+      "sha256": "78fdc0a64ec38163c012ec1cd1ceb6bc32c8469c68f1d0c391239221d37c400f"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

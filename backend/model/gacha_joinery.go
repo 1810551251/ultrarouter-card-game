@@ -60,7 +60,7 @@ func validGachaCardDefinitions(girls []GachaGirl) bool {
 		if girl.CombatProfile != "" && girl.CombatProfile != "joinery" {
 			return false
 		}
-		if girl.CombatProfile == "joinery" && (girl.ID != "xs039" || girl.InitialStars != 5 || girl.StatProfile != "atlas-initial" || girl.Base.SpAtk <= 0 || girl.Base.SpDef <= 0 || girl.Skills.Skill.Cooldown != 3 || girl.Skills.JoineryUltimate.Name == "") {
+		if girl.CombatProfile == "joinery" && (girl.ID != "xs039" || girl.InitialStars != 5 || girl.StatProfile != "atlas-initial" || girl.Base.SpAtk <= 0 || girl.Base.SpDef <= 0 || girl.Skills.Skill.Cooldown != 2 || girl.Skills.JoineryUltimate.Name == "") {
 			return false
 		}
 	}

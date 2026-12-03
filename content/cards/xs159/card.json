@@ -1,0 +1,403 @@
+{
+  "id": "xs159",
+  "name": "奚逢雨",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#95bb80",
+  "desc": "吊床巷收学徒，看谁认得最多绳结。奚逢雨一道花结也不会打，却能闭眼找到一条绳子最旧的那一寸。她收钱巡视载人的篮底，把磨薄的窝圈出来。人家只在换新绳时付钱，因此她若报虚警，还能多赚一笔。她把拆下来的绳头全挂门口，任人解开验。",
+  "base": {
+    "hp": 2042,
+    "atk": 342,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 456,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs159-basic",
+      "name": "奚逢雨·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs159-skill-1",
+      "name": "描窝",
+      "desc": "记录最低血线队友所在格3轮。",
+      "targetDescription": "一个己方固定格",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "榫印接坠",
+        "固定格",
+        "承力点",
+        "致命前"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs159-skill-2",
+      "name": "预紧",
+      "desc": "预紧到下轮末，原格本体致命前以18%最大生命留场，每本体共享一次救助。",
+      "targetDescription": "已描好的旧窝",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "榫印接坠",
+        "固定格",
+        "承力点",
+        "致命前"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs159-skill-3",
+        "name": "托坠",
+        "desc": "致命结算前，若该人此前未获致命救助，消耗承力点并令其以最大生命18%留场。只处理这1次伤害，后续段仍可致命；不是治疗、不是死亡后的复活。每个本体全场共享1次救助资格。",
+        "targetDescription": "旧窝中将受致命伤的一名友方本体",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "锡箍碟沿：若被接者是在预紧后才进入该格，留场生命由18%提高至21%最大生命；仍消耗同一救助资格。",
+        "tags": [
+          "榫印接坠",
+          "固定格",
+          "承力点",
+          "致命前"
+        ]
+      },
+      {
+        "atlasSkillId": "xs159-skill-4",
+        "name": "亮断头",
+        "desc": "成功接过1人即剪断绳记，连窝带点一起收走。离格的人、造物、已退场的人不可接；出钱指定的原占位者也不例外。",
+        "targetDescription": "用过的旧窝",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "榫印接坠",
+          "固定格",
+          "承力点",
+          "致命前"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs159/assets/portrait.webp",
+  "battleImg": "content/cards/xs159/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麻绳麦褐为主，吊篮灰青为辅，葡紫盘_1796335132529-ofvmkannomr_01.png",
+        "sourceSha256": "ef44859e38ed2566f15c9710024142a1d71796b74923101a0cefd862d79f6221",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 2157190,
+        "sha256": "33649db9622923c7717a437e5cb2706755401e6601fa7907e7fc48379d4912aa",
+        "encoding": "lossless-webp"
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麻绳麦褐为主，吊篮灰青为辅，葡紫盘_1796335132529-ofvmkannomr_01.png",
+        "sourceSha256": "ef44859e38ed2566f15c9710024142a1d71796b74923101a0cefd862d79f6221",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 2157190,
+        "sha256": "33649db9622923c7717a437e5cb2706755401e6601fa7907e7fc48379d4912aa",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs159",
+    "number": 159,
+    "name": "奚逢雨",
+    "title": "认窝不认人的接篮手",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "靠肩以前",
+    "origin": "器物（套窝绳盘）",
+    "address": "驮址·悬天台吊床巷，校索篮",
+    "biography": "吊床巷收学徒，看谁认得最多绳结。奚逢雨一道花结也不会打，却能闭眼找到一条绳子最旧的那一寸。她收钱巡视载人的篮底，把磨薄的窝圈出来。人家只在换新绳时付钱，因此她若报虚警，还能多赚一笔。她把拆下来的绳头全挂门口，任人解开验。",
+    "appearance": "接篮少女奚逢雨的鼻尖晒得比面颊黑，抿紧略厚的下唇之前，总先用舌尖润一下裂开的唇纹。她把茶色头发束成贴背的低马尾，垂眼看绳盘时发尾擦过腰后的篮边。灰青交领衣的袖子束紧，麦褐麻绳在身前盘成恰好张开两掌大的圆，最外一道绕着葡紫细线。篮窝里确有重量，紫线才在指节印出浅沟；她一手扶住窝口，另一手把待剪的绳头递到脑后，让人看见接住的是这个空位落下的重量。",
+    "storyAppearance": "鼻尖晒黑、下唇略厚，讲话前有舔一下裂唇的习惯。身前的绳盘缠着紫线，圈中真有重量时，紫线会在她的指节勒出一道浅沟。",
+    "palette": "麻绳麦褐为主，吊篮灰青为辅，葡紫盘线与晒鼻深褐点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "一个卖唱人撂下铜钱，要她在拥挤的日子只接自己的儿子。篮子偏摆，第一个踏进旧窝的却是卖唱人的行李挑夫。逢雨接了他，把儿子交给巷口两人用普通绳慢慢拉上来。卖唱人砸了她的收钱碟。隔天挑夫捧来一只粗瓷碗，卖唱人也来了，端着昨天那只碟，一道裂缝让他用锡箍箍得很难看，却一点也不漏钱。",
+    "related": "游佩桐（185）、解弦川（039）",
+    "storyLinks": [
+      {
+        "targetId": "xs185",
+        "name": "游佩桐",
+        "type": "相关栏原句",
+        "text": "游佩桐（185）、解弦川（039）"
+      },
+      {
+        "targetId": "xs039",
+        "name": "解弦川",
+        "type": "相关栏原句",
+        "text": "游佩桐（185）、解弦川（039）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "描窝",
+        "description": "先把绳盘贴在一格固定的篮底描下旧窝，篮离了原位记号也不跟人走。"
+      },
+      {
+        "name": "预紧",
+        "description": "将一截好绳拉进旧窝，只留一次突然吃重的余地，平日不可借来吊货。"
+      },
+      {
+        "name": "托坠",
+        "description": "人在那一格将坠未坠，她用预紧之力接一下；落出圈外、已经跌到底的都接不回来。"
+      },
+      {
+        "name": "亮断头",
+        "description": "接过后剪开记号，窝里是空的。若还需保护，得另外安排人手重新守。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs159-skill-1",
+        "name": "描窝",
+        "type": "小技能",
+        "target": "一个己方固定格",
+        "text": "记录最低血线队友所在格3轮。",
+        "cooldown": 3,
+        "rage": 0,
+        "tags": [
+          "榫印接坠",
+          "固定格",
+          "承力点",
+          "致命前"
+        ],
+        "narrativeAbility": "描窝",
+        "visual": "先把绳盘贴在一格固定的篮底描下旧窝，篮离了原位记号也不跟人走。",
+        "upgrade": "",
+        "designText": "描下旧窝，保留3轮。只记录格位，不记当前占位者姓名；同时只守1窝，转描新窝会清掉原窝及其尚未用的承力点。"
+      },
+      {
+        "id": "xs159-skill-2",
+        "name": "预紧",
+        "type": "必杀",
+        "target": "已描好的旧窝",
+        "text": "预紧到下轮末，原格本体致命前以18%最大生命留场，每本体共享一次救助。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "榫印接坠",
+          "固定格",
+          "承力点",
+          "致命前"
+        ],
+        "narrativeAbility": "预紧",
+        "visual": "将一截好绳拉进旧窝，只留一次突然吃重的余地，平日不可借来吊货。",
+        "upgrade": "",
+        "designText": "把1段好绳预紧成1个承力点，持续至多2轮且不超过窝的原期限。只能等一次致命直接伤害；同格重复预紧不能叠次数，不提供常驻数值盾。"
+      },
+      {
+        "id": "xs159-skill-3",
+        "name": "托坠",
+        "type": "被动",
+        "target": "旧窝中将受致命伤的一名友方本体",
+        "text": "致命结算前，若该人此前未获致命救助，消耗承力点并令其以最大生命18%留场。只处理这1次伤害，后续段仍可致命；不是治疗、不是死亡后的复活。每个本体全场共享1次救助资格。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "榫印接坠",
+          "固定格",
+          "承力点",
+          "致命前"
+        ],
+        "narrativeAbility": "托坠",
+        "visual": "人在那一格将坠未坠，她用预紧之力接一下；落出圈外、已经跌到底的都接不回来。",
+        "upgrade": "锡箍碟沿：若被接者是在预紧后才进入该格，留场生命由18%提高至21%最大生命；仍消耗同一救助资格。",
+        "enhancementStatus": "proposal"
+      },
+      {
+        "id": "xs159-skill-4",
+        "name": "亮断头",
+        "type": "被动",
+        "target": "用过的旧窝",
+        "text": "成功接过1人即剪断绳记，连窝带点一起收走。离格的人、造物、已退场的人不可接；出钱指定的原占位者也不例外。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "榫印接坠",
+          "固定格",
+          "承力点",
+          "致命前"
+        ],
+        "narrativeAbility": "亮断头",
+        "visual": "接过后剪开记号，窝里是空的。若还需保护，得另外安排人手重新守。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs159-basic",
+      "name": "奚逢雨·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 342,
+      "def": 115,
+      "spAtk": 456,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "空篮留窝",
+        "ability": "描窝",
+        "text": "描窝时若所选己方格实际无人，格位记号由3轮延至4轮。空窝没有承力点；预紧后仍至多2轮，且不能晚于窝的期限。改描新格照旧清掉旧窝与旧点。"
+      },
+      {
+        "star": 11,
+        "name": "交班再绷绳",
+        "ability": "预紧",
+        "text": "若原格已先后站过2名不同友方本体，首次给这个旧窝预紧时，承力点的最长保留期由2轮增至3轮，但不得迟于窝本身到期。仍只存1点、不指定获救人；每个受益本体全场只有1次致命救助资格。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/153-162-靠肩以前.md",
+      "storyAnchor": "p159",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "榫印接坠",
+      "summary": "谁在旧窝里将要跌落，就接谁一次。让位可以换受惠者，不能把绳窝带走。",
+      "highlights": [
+        "固定格",
+        "承力点",
+        "致命前"
+      ]
+    },
+    "counter": "将人推出圈，先拆承力点，或用同一技能后续段继续施压。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "榫印接坠"
+      ],
+      "hook": "有人出钱请她保护儿子，第一个跌进旧窝的却是挑夫。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "patient nest",
+    "ultimate": "self tension"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs159/card.json",
+      "sha256": "cef778be10a2cec2a4c58211b20e6c90f13cd6cecc5fe968f201c7922aa8a812"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

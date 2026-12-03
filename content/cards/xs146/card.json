@@ -1,0 +1,317 @@
+{
+  "id": "xs146",
+  "name": "岑雀来",
+  "rarity": "SR",
+  "elem": "earth",
+  "role": "support",
+  "atkType": "melee",
+  "fxColor": "#c6ac80",
+  "desc": "雀来磨的砚一向歪，父亲不许她在底下刻家号。可那歪砚往案上一摆，总会朝有车经过的那条路偏。她干脆做起辨路的营生，靠两头对敲收钱。她最怕的不是听不见，是对岸没有回话，身后等答复的人却都盯着她。",
+  "base": {
+    "hp": 1468,
+    "atk": 291,
+    "def": 103,
+    "spd": 120,
+    "spAtk": 218,
+    "spDef": 114,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "name": "岑雀来·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "送叩",
+      "desc": "对一名敌人造成160%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 2,
+      "mult": 1.6
+    }
+  },
+  "img": "content/cards/xs146/assets/portrait.webp",
+  "battleImg": "content/cards/xs146/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 山岩青褐为主，石粉白为辅，松针绿与_1796281823860-g9mcir3xck_01.png",
+        "sourceSha256": "5875a8e6ff73dfa76e0cef5c5b52b1af4efc5faaa3561f981a41237567255498",
+        "sha256": "e37908929139e8a0b00440d17cf2655dd665b6d6a2075e652d068ec288783934",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-c78a760f-7e4c-4902-829e-06de67ace6b9.png",
+        "sourceSha256": "5889e6d8c7622804c98228a7e4d913c9f0644be7c19cc139670d879b7c111aeb",
+        "sha256": "a1899d54c1648caf2bb77175e2700c272405c870030e7a9a1d8dbf267fda91a2",
+        "width": 1199,
+        "height": 1312,
+        "transparentFraction": 0.555043,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs146",
+    "number": 146,
+    "name": "岑雀来",
+    "title": "敲石问路的人",
+    "rarity": "SR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "earth",
+    "elementLabel": "岩",
+    "color": "#c6ac80",
+    "group": "空衣交班",
+    "origin": "器物（双耳石枕）＋磨工手艺",
+    "address": "钉址·白角关，断层道磨石房",
+    "biography": "雀来磨的砚一向歪，父亲不许她在底下刻家号。可那歪砚往案上一摆，总会朝有车经过的那条路偏。她干脆做起辨路的营生，靠两头对敲收钱。她最怕的不是听不见，是对岸没有回话，身后等答复的人却都盯着她。",
+    "appearance": "从侧面先看见岑雀来伸长的脖颈，再看见她下唇挂住的一颗小虎牙。窄肩的少女把松针绿头绳沿后脑绕过，碎发贴在太阳穴，留出整只耳朵去靠双耳石枕。她一眼半闭，目光落在墙根的接缝。交领短衣与裤腿同是岩石的青褐色，跪下来才把膝前两片干净的白布翻到外面。枕的一头挨住岩面，另一头筛落几粒粉，落在她摊开的掌心；旁边的枣木小槌搁在地上，没有急着补敲第二声。",
+    "storyAppearance": "窄肩长颈，一颗虎牙总挂着下唇。青褐色裤腿上两团干净白布是跪地时才翻出来的。她把耳朵贴到石枕上，另一边枕耳会筛下一撮像盐粒的石粉。",
+    "palette": "山岩青褐为主，石粉白为辅，松针绿与枣木红点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "新砚开市，父亲的摊子恰在人人都想抄近路的断层对面。她试叩，只听见一声。父亲向来答两声。她拦住抬货人，自己花半天绕过去，才看见第一声是父亲敲的，缝却在那一声过后裂开了。错过头市的砚后来卖得很慢。末一方歪砚没卖，父亲在底下刻了她自己的名字，没刻家号。",
+    "related": "陆荠（145）、方蛮（169）；教她磨砚的父亲",
+    "storyLinks": [
+      {
+        "targetId": "xs145",
+        "name": "陆荠",
+        "type": "能力·认钉口原句",
+        "text": "用石枕试一枚落脚钉，能辨是不是陆荠那对中的一枚，不认泥里的普通铁钉。"
+      },
+      {
+        "targetId": "xs169",
+        "name": "方蛮",
+        "type": "相关栏原句",
+        "text": "陆荠（145）、方蛮（169）；教她磨砚的父亲"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "认钉口",
+        "description": "用石枕试一枚落脚钉，能辨是不是陆荠那对中的一枚，不认泥里的普通铁钉。"
+      },
+      {
+        "name": "送叩",
+        "description": "循两钉间整块石脊送去一小股叩劲。半路离开岩面的木车听不到。"
+      },
+      {
+        "name": "等答",
+        "description": "有人在另一枚钉上还了一下，她才知道那头有人；单凭反响分不出家人和陌生人。"
+      },
+      {
+        "name": "吞尾",
+        "description": "握住近钉可截去尚未传尽的尾声；已经抵达另一端的那一下收不回来。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs146-skill-1",
+        "name": "送叩",
+        "type": "小技能",
+        "target": "己方稳脚钉的另一端",
+        "text": "站在两钉之一向远端送叩，等待普攻答声。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "地脉疆界",
+          "稳脚钉",
+          "回叩",
+          "怒气"
+        ],
+        "narrativeAbility": "送叩",
+        "visual": "循两钉间整块石脊送去一小股叩劲。半路离开岩面的木车听不到。",
+        "upgrade": "",
+        "designText": "从已认出的近钉送1记叩劲至远钉。若远钉仍有友方本体，留一声待答至其下次行动结束；线路中断或目标离格即失效，不沿车木传递。"
+      },
+      {
+        "id": "xs146-skill-2",
+        "name": "等答",
+        "type": "必杀",
+        "target": "确实回叩的远端友方",
+        "text": "两钉仍在且答声有效，给远端队友25怒和一次15%直接减伤。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "地脉疆界",
+          "稳脚钉",
+          "回叩",
+          "怒气"
+        ],
+        "narrativeAbility": "等答",
+        "visual": "有人在另一枚钉上还了一下，她才知道那头有人；单凭反响分不出家人和陌生人。",
+        "upgrade": "歪砚听准：远端友方在送叩当轮已经回叩时，等答给该友方的怒气由25提高到30；每轮只认一次。",
+        "enhancementStatus": "proposal",
+        "designText": "远端友方在钉上完成普攻即算答声。2轮内可凭这一次答声使该友方回25怒，并让其下次受到的直接伤害降低15%，至其下次行动末。没有真实答声不能使用。"
+      },
+      {
+        "id": "xs146-skill-3",
+        "name": "认钉口",
+        "type": "被动",
+        "target": "一对稳脚钉",
+        "text": "只认陆荠所立、在同一完整岩面上的一对钉，自己须站在其中一端。场上至多记1条路；听到普通铁钉的撞声不算接路。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "地脉疆界",
+          "稳脚钉",
+          "回叩",
+          "怒气"
+        ],
+        "narrativeAbility": "认钉口",
+        "visual": "用石枕试一枚落脚钉，能辨是不是陆荠那对中的一枚，不认泥里的普通铁钉。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs146-skill-4",
+        "name": "吞尾",
+        "type": "被动",
+        "target": "未传尽的叩劲",
+        "text": "发出后若远端尚未答，雀来可在自己行动开始时握钉撤声，令送叩冷却缩短1次本人行动，每轮限1次；已经收到的答声不能撤回或再算一答。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "地脉疆界",
+          "稳脚钉",
+          "回叩",
+          "怒气"
+        ],
+        "narrativeAbility": "吞尾",
+        "visual": "握住近钉可截去尚未传尽的尾声；已经抵达另一端的那一下收不回来。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs146-basic",
+      "name": "岑雀来·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 1468,
+      "speed": 120,
+      "atk": 291,
+      "def": 103,
+      "spAtk": 218,
+      "spDef": 114
+    },
+    "statNote": "设计初值：1级、初始4星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.15、主攻×1.15、双防均值×1.1。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "隔壁再听一遍",
+        "ability": "送叩",
+        "text": "若从上轮末到送叩时两端一直是原来的两名本体，未答的一声可等到远端第2次行动结束，最长2轮。仍须在钉上完成普攻才算1答；任一端离格或岩路断开立刻消声。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/143-152-空衣交班.md",
+      "storyAnchor": "p146",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "后排",
+        "hpFactor": 1.15,
+        "attackFactor": 1.15,
+        "defenseFactor": 1.1
+      }
+    },
+    "mechanic": {
+      "title": "地脉疆界",
+      "summary": "两头都有人才有问答。她听得见回叩，不知道对岸是谁。",
+      "highlights": [
+        "稳脚钉",
+        "回叩",
+        "怒气"
+      ]
+    },
+    "counter": "钉路断开、响应者改用技能或远端离格，都能使问路失效。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "地脉疆界"
+      ],
+      "hook": "父亲从岩壁对面只敲了一声，他向来是敲两声的。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "self knock",
+    "ultimate": "self answer"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 15,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs146/card.json",
+      "sha256": "83883050840862a24ceb57f0826629fe6cc330f9eea4c5a90844d3e46ae00b1a",
+      "rarity": "SR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

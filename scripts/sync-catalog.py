@@ -53,9 +53,17 @@ def load_units(root=ROOT):
                 if unit.get('rarity') not in {'R', 'S', 'SR', 'SSR'} or not all(name in unit.get('skills', {}) for name in ('normal', 'skill')):
                     fail('Invalid rarity or skills for '+identity)
                 sources = unit.get('sources', ['summon'])
+                preview = unit.get('availability') == 'preview'
+                if unit.get('availability') not in {None, 'preview'}:
+                    fail('Unknown card availability: '+identity)
+                if preview:
+                    if sources != [] or unit.get('development', {}).get('status') != 'reference-only':
+                        fail('Preview cards must have no acquisition sources: '+identity)
+                    units.append(unit)
+                    continue
                 if identity in reserved_world and (unit['name'] != reserved_world[identity] or unit['rarity'] != 'SSR' or sources != ['world']):
                     fail('Reserved rotation hero must be an exclusive world SSR: '+identity)
-                if not isinstance(sources, list) or not sources or not all(isinstance(source, str) and source in {'summon', 'world', 'voyage', 'growth', 'starter', 'crew', 'choice'} for source in sources) or len(sources) != len(set(sources)):
+                if not isinstance(sources, list) or not sources or not all(isinstance(source, str) and source in {'summon', 'world', 'voyage', 'growth', 'starter', 'crew', 'choice', 'shop'} for source in sources) or len(sources) != len(set(sources)):
                     fail('Invalid acquisition sources for '+identity)
                 if 'world' in sources and unit['rarity'] == 'SR' or 'starter' in sources and unit['rarity'] != 'SSR':
                     fail('Invalid acquisition rarity for '+identity)
@@ -87,7 +95,8 @@ def replace_block(source, name, value):
 
 def outputs(root=ROOT):
     groups, aliases = load_units(root)
-    girls = groups['cards']
+    girls = [unit for unit in groups['cards'] if unit.get('availability') != 'preview']
+    previews = [unit for unit in groups['cards'] if unit.get('availability') == 'preview']
     # Preserve the historical normal-enemy-then-boss order consumed by host code.
     enemies = groups['enemies'] + groups['bosses']
     catalog_path = root/'backend/model/catalogs/gacha_catalog.json'
@@ -102,6 +111,10 @@ def outputs(root=ROOT):
     source_path = root/'frontend/js/data/data.js'
     source = source_path.read_text(encoding='utf-8')
     source = replace_block(source, 'GIRLS', girls)
+    if '// BEGIN GENERATED CODEX_PREVIEWS' not in source:
+        source = source.replace('// END GENERATED GIRLS', '// END GENERATED GIRLS\n\n'+generated_block('CODEX_PREVIEWS', previews))
+    else:
+        source = replace_block(source, 'CODEX_PREVIEWS', previews)
     source = replace_block(source, 'STAGES', catalog['STAGES'])
     source = replace_block(source, 'ENEMY_TPL', enemies)
     alias_block = generated_block('UNIT_ASSET_ALIASES', aliases)
