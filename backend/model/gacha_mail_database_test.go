@@ -167,7 +167,7 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		assert.False(t, unpaid.VoyageClaims[chestID])
 		assert.Equal(t, maxResource-150, unpaid.Gold)
 		assert.Equal(t, maxResource, unpaid.Mats["training_manual"])
-		unpaid.Mats["training_manual"]--
+		unpaid.Mats["training_manual"] -= 5
 		seedGachaState(t, owner.Id, unpaid)
 		paid, err := model.ApplyGachaAction(owner.Id, open, now)
 		require.NoError(t, err)

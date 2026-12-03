@@ -41,7 +41,7 @@ type GachaFestivalLog struct {
 	Claimed map[int]bool    `json:"claimed"`
 }
 
-//go:embed gacha_festival.json
+//go:embed catalogs/gacha_festival.json
 var gachaFestivalJSON []byte
 
 var festivalEvents = func() []GachaFestivalEvent {

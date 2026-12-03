@@ -8,9 +8,9 @@ const root = path.resolve(__dirname, "..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const json = name => JSON.parse(read(name));
 const plain = value => JSON.parse(JSON.stringify(value));
-const catalog = json("backend/model/gacha_catalog.json");
+const catalog = json("backend/model/catalogs/gacha_catalog.json");
 const context = vm.createContext({});
-vm.runInContext(read("js/data.js") + ";globalThis.units = { GIRLS, ENEMY_TPL, UNIT_ASSET_ALIASES, unitAsset };", context);
+vm.runInContext(read("frontend/js/data/data.js") + ";globalThis.units = { GIRLS, ENEMY_TPL, UNIT_ASSET_ALIASES, unitAsset };", context);
 
 test("card-owned definitions agree with both runtime catalogs and own their artwork", () => {
   const groups = {}, aliases = {}, identities = new Set();

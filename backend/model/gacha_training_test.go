@@ -22,6 +22,11 @@ func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 60, 12)
 	state.Gold = 100_000
 	state.Mats["training_ink"], state.Mats["break_seal"] = 99999, 999
+	for _, tier := range gachaTraining.BreakMaterials {
+		for id, amount := range tier.Materials {
+			state.Mats[id] = amount
+		}
+	}
 	own := state.Girls["c01"]
 	own.Exp = 325
 	own.Awakening, own.Branch = 3, GachaAwakeningBranches("c01")[0].ID
@@ -78,6 +83,11 @@ func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 		}
 	}
 	require.ErrorIs(t, applyGachaTrainingAction(state, intent, &GachaActionResult{}), ErrGachaCultivationLocked)
+	for _, tier := range gachaTraining.BreakMaterials {
+		for id := range tier.Materials {
+			assert.Zero(t, state.Mats[id], "each late breakthrough consumes its distinct four-material recipe: %s", id)
+		}
+	}
 	own.Level, own.PeakLevel = 60, 0
 	for _, bad := range []GachaCardTraining{{Grade: -1}, {Grade: 7}, {Plus: 3}, {Stage: -1}, {Stage: 1}, {Effort: map[string]int{"hp": 161}}, {Skills: map[string]int{"rage": gachaCatalog.Growth.MaxLevel + 1}}, {Skills: map[string]int{"extra": 1}}} {
 		state.Girls["c01"].Training = &bad

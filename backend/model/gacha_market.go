@@ -11,6 +11,7 @@ import (
 )
 
 type GachaShopItem struct {
+	Currency string `json:"currency,omitempty"`
 	ID       string `json:"id"`
 	Shop     string `json:"shop"`
 	Resource string `json:"resource"`
@@ -20,6 +21,7 @@ type GachaShopItem struct {
 }
 
 type GachaMarketRules struct {
+	CardExchange       *GachaCardExchangeRules `json:"card_exchange,omitempty"`
 	TokenDailyLimit    int                     `json:"token_daily_limit"`
 	RestockShops       []string                `json:"restock_shops"`
 	RefreshPrice       int                     `json:"refresh_price"`
@@ -60,7 +62,7 @@ type GachaMarketStock struct {
 
 const GachaShopDailyLimit = 20
 
-//go:embed gacha_market.json
+//go:embed catalogs/gacha_market.json
 var gachaMarketJSON []byte
 
 var gachaMarket = func() GachaMarketRules {
@@ -68,7 +70,7 @@ var gachaMarket = func() GachaMarketRules {
 	if err := common.Unmarshal(gachaMarketJSON, &rules); err != nil {
 		panic(err)
 	}
-	if rules.TokenDailyLimit != GachaShopDailyLimit || !slices.Equal(rules.RestockShops, []string{"arena", "dungeon", "expedition", "guild"}) {
+	if rules.TokenDailyLimit != GachaShopDailyLimit || !slices.Equal(rules.RestockShops, []string{"arena", "dungeon", "expedition", "guild", "card"}) {
 		panic("invalid token shop daily rules")
 	}
 	if rules.RefreshPrice < 1 || rules.ChallengeLoss < 1 || rules.ChallengeWin < rules.ChallengeLoss || len(rules.DungeonCoins) != 6 || len(rules.DungeonStamina) != len(rules.DungeonCoins) {
@@ -99,6 +101,8 @@ var gachaMarket = func() GachaMarketRules {
 		}
 		seen[offer.ID] = true
 	}
+	rules.CardExchange = &gachaCardExchange
+	rules.Offers = append(rules.Offers, gachaCardOffers()...)
 	return rules
 }()
 
@@ -232,12 +236,23 @@ func buyGachaShopItem(state *GachaGameState, id string, now time.Time) error {
 	} else if state.Market.Bought[item.ID] >= item.Limit {
 		return ErrGachaShopLimit
 	}
-	currency := gachaShopCurrency(item.Shop)
+	currency := item.Currency
+	if currency == "" {
+		currency = gachaShopCurrency(item.Shop)
+	}
 	balance, ok := gachaMailResource(state, currency)
 	if !ok || balance < item.Price {
 		return ErrGachaFunds
 	}
-	if item.Resource == "stamina" {
+	if item.Shop == "card" && item.Currency != "" && gachaGirl(item.Resource) != nil {
+		girl := gachaGirl(item.Resource)
+		if !gachaCardShopEligible(girl) {
+			return ErrGachaCardSource
+		}
+		if _, err := grantGachaExchangeCard(state, girl); err != nil {
+			return err
+		}
+	} else if item.Resource == "stamina" {
 		if err := restoreMarketStamina(state, item.Amount, state.StaminaMax, now); err != nil {
 			return err
 		}

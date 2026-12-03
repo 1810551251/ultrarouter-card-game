@@ -59,7 +59,7 @@ type GachaEquipmentPiece struct {
 	Star  int `json:"star,omitempty"`
 }
 
-//go:embed gacha_equipment.json
+//go:embed catalogs/gacha_equipment.json
 var gachaEquipmentJSON []byte
 
 var gachaEquipment = func() GachaEquipmentRules {

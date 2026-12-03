@@ -26,6 +26,12 @@ type GachaBreakCost struct {
 	SealInterval int `json:"seal_interval"`
 }
 
+type GachaBreakMaterialTier struct {
+	Level     int            `json:"level"`
+	Color     string         `json:"color"`
+	Materials map[string]int `json:"materials"`
+}
+
 type GachaEffortStage struct {
 	Name  string `json:"name"`
 	Cap   int    `json:"cap"`
@@ -60,6 +66,7 @@ type GachaTrainingRules struct {
 	Grades          []GachaBreakGrade         `json:"grades"`
 	BreakPercent    int                       `json:"break_percent"`
 	BreakCost       GachaBreakCost            `json:"break_cost"`
+	BreakMaterials  []GachaBreakMaterialTier  `json:"break_materials"`
 	EffortStages    []GachaEffortStage        `json:"effort_stages"`
 	EffortStats     []GachaEffortStat         `json:"effort_stats"`
 	SkillDaily      int                       `json:"skill_daily"`
@@ -97,7 +104,7 @@ type GachaCardTraining struct {
 	Skills map[string]int `json:"skills,omitempty"`
 }
 
-//go:embed gacha_training.json
+//go:embed catalogs/gacha_training.json
 var gachaTrainingJSON []byte
 
 var gachaTraining = func() GachaTrainingRules {
@@ -111,8 +118,31 @@ var gachaTraining = func() GachaTrainingRules {
 	if len(rules.EffortMaterials) != 2 || rules.EffortDaily != 0 || rules.EffortMaterials[0] != (GachaEffortMaterial{"effort_stone", 1, 1}) || rules.EffortMaterials[1] != (GachaEffortMaterial{"effort_advanced", 5, 3}) {
 		panic("invalid effort material rules")
 	}
+	if len(rules.BreakMaterials) != 5 || len(rules.Grades) != 7 || len(rules.Grades[6].PlusLevels) != 5 {
+		panic("invalid advanced breakthrough tiers")
+	}
+	seen := map[string]bool{}
+	for index, tier := range rules.BreakMaterials {
+		if tier.Level != 70+index*20 || tier.Level != rules.Grades[6].PlusLevels[index] || tier.Color != []string{"blue", "purple", "gold", "orange", "red"}[index] || len(tier.Materials) != 4 {
+			panic("invalid advanced breakthrough material tier")
+		}
+		for _, suffix := range []string{"crystal", "leaf", "core", "sigil"} {
+			id := "break_" + tier.Color + "_" + suffix
+			if tier.Materials[id] < 1 || tier.Materials[id] > gachaMaxResource || seen[id] {
+				panic("invalid advanced breakthrough material")
+			}
+			seen[id] = true
+		}
+	}
 	return rules
 }()
+
+func gachaBreakMaterials(grade, plus int) map[string]int {
+	if grade != len(gachaTraining.Grades)-1 || plus < 1 || plus > len(gachaTraining.BreakMaterials) {
+		return nil
+	}
+	return gachaTraining.BreakMaterials[plus-1].Materials
+}
 
 func gachaTrainingStat(id string) *GachaEffortStat {
 	for index := range gachaTraining.EffortStats {
@@ -211,7 +241,8 @@ func applyGachaSkillAction(state *GachaGameState, intent GachaActionIntent, resu
 	if starting >= own.Level {
 		return ErrGachaCultivationLocked
 	}
-	limit := min(own.Level-starting, pool.Points)
+	credit := state.Mats["skill_credit"]
+	limit := min(own.Level-starting, pool.Points+credit)
 	if intent.Action == "skill_point" {
 		limit = min(limit, 1)
 	}
@@ -238,7 +269,11 @@ func applyGachaSkillAction(state *GachaGameState, intent GachaActionIntent, resu
 		pool.TickAt = max(pool.TickAt, now.UnixMilli())
 	}
 	trained.Skills[line] = starting + count
-	pool.Points -= count
+	usedCredit := min(credit, count)
+	if usedCredit > 0 {
+		state.Mats["skill_credit"] -= usedCredit
+	}
+	pool.Points -= count - usedCredit
 	state.Gold -= cost
 	advanceGachaCaptainTaskBy(state, "skill", count)
 	name := map[string]string{"normal": "普攻", "rage": "怒气技", "passive": "回怒"}[line]
@@ -382,6 +417,7 @@ func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, r
 	stage := gachaTraining.EffortStages[trained.Stage]
 	ink, seals, gold, materialCost := 0, 0, 0, 0
 	materialID := ""
+	var breakthroughMaterials map[string]int
 	var receipt string
 	sessions := 0
 	switch intent.Action {
@@ -411,6 +447,7 @@ func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, r
 		if own.Level < requiredLevel {
 			return ErrGachaCultivationLocked
 		}
+		breakthroughMaterials = gachaBreakMaterials(trained.Grade, trained.Plus)
 		receipt = fmt.Sprintf("卡牌突破至%s +%d · 研训墨 −%d", grade.Name, trained.Plus, ink)
 		if seals > 0 {
 			receipt += fmt.Sprintf(" · 晋阶章 −%d", seals)
@@ -454,6 +491,16 @@ func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, r
 	}
 	if state.Mats["training_ink"] < ink || state.Mats["break_seal"] < seals || state.Gold < gold || materialCost > 0 && state.Mats[materialID] < materialCost {
 		return ErrGachaFunds
+	}
+	for id, amount := range breakthroughMaterials {
+		if state.Mats[id] < amount {
+			return ErrGachaFunds
+		}
+	}
+	for _, id := range slices.Sorted(maps.Keys(breakthroughMaterials)) {
+		amount := breakthroughMaterials[id]
+		state.Mats[id] -= amount
+		receipt += fmt.Sprintf(" · %s −%d", gachaItems.Items[id].Name, amount)
 	}
 	if materialCost > 0 {
 		state.Mats[materialID] -= materialCost

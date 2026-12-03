@@ -17,15 +17,15 @@ function setup(context) {
   const store = {sessionEpoch:1,authUserId:42,profile:{captain_rules:rules,name:'<img src=x onerror="unsafe()">',user_id:42,guild:{name:"纸鹤"}},ready:() => true,serverNow:() => now,mutate:async(action,fields) => { calls.push([action,JSON.parse(JSON.stringify(fields))]); return null; }};
   const girls = ["c01","c02","c03"].map(id => ({id,img:`assets/${id}.webp`}));
   Object.assign(browser.window,{SAVE:state,Store:store,BAT:null,GIRLS:girls,GROWTH:{maxLevel:150},toast:text => notices.push(text),nav:page => pages.push(page),requireGame:() => store.ready(),openHarborMail:tab => pages.push(`mail:${tab}`),openFleetRanking:board => pages.push(`rank:${board}`),openVoyage:(port,stage) => { pages.push(`voyage:${port}`); destinations.push(["voyage",port,stage]); },openVoyageChests:() => pages.push("chests"),voyageLedger:() => ({stars:17,maximum:156})});
-  const ui = read("js/ui.js");
-  browser.window.eval(ui.slice(ui.indexOf("function esc("),ui.indexOf("/* ---------- 页面路由"))+ui.slice(ui.indexOf("function showModal("),ui.indexOf("function showPendingAction("))+read("js/reward-chests.js")+read("js/captain.js")+`\nfunction renderTopbar(){renderCaptainSummary()}\nwindow.journalTest={renderCaptain,openCaptainProfile,syncCaptainProfile,renderCaptainSummary,captainJournalClick,captainPoints,captainChestReady,captainJournal,captainNavigateTask};renderCaptain();renderCaptainSummary();`);
+  const ui = read("frontend/js/shared/ui.js");
+  browser.window.eval(ui.slice(ui.indexOf("function esc("),ui.indexOf("/* ---------- 页面路由"))+ui.slice(ui.indexOf("function showModal("),ui.indexOf("function showPendingAction("))+read("frontend/js/shared/reward-chests.js")+read("frontend/js/features/harbor/captain.js")+`\nfunction renderTopbar(){renderCaptainSummary()}\nwindow.journalTest={renderCaptain,openCaptainProfile,syncCaptainProfile,renderCaptainSummary,captainJournalClick,captainPoints,captainChestReady,captainJournal,captainNavigateTask};renderCaptain();renderCaptainSummary();`);
   const api = browser.window.journalTest, document = browser.window.document;
   return {state,store,api,log,calls,notices,pages,destinations,document,window:browser.window,clock:time => { now=Date.parse(time); api.renderCaptain(); api.renderCaptainSummary(); },click:selector => api.captainJournalClick({target:document.querySelector(selector)})};
 }
 
 function dailyNavigation(context) {
   const harness = setup(context), {api,store,state,window,document,destinations} = harness;
-  store.profile.captain_rules = JSON.parse(read("backend/model/gacha_captain.json"));
+  store.profile.captain_rules = JSON.parse(read("backend/model/catalogs/gacha_captain.json"));
   store.profile.equipment = {slots:[{id:"weapon"},{id:"armor"}]};
   store.profile.training = {effort_stats:[{id:"hp"},{id:"atk"}]};
   state.mats = {};
@@ -68,6 +68,23 @@ test("captain journal reads confirmed progress and submits only dated task and m
   assert.deepEqual(pages,["voyage:story"]); assert.equal(calls.length,2);
 });
 
+test("captain XP meters use the server's fourfold requirement from 75 to 76 and retain earned XP", context => {
+  const {state,store,api,document} = setup(context);
+  store.profile.captain_rules = JSON.parse(read("backend/model/catalogs/gacha_captain.json"));
+  for (const [level,xp,cost] of [[70,120,720],[74,759,760],[75,769,3080],[76,779,3120],[149,6039,6040]]) {
+    state.captain = {level,xp};
+    api.renderCaptainSummary();
+    const meter = document.querySelector("#captain-home-xp progress");
+    assert.equal(meter.value,xp);
+    assert.equal(meter.max,cost);
+    assert.match(document.querySelector("#captain-home-xp").textContent,new RegExp(`${xp} / ${cost}`));
+    assert.equal(state.captain.xp,xp);
+  }
+  state.captain = {level:150,xp:0};
+  api.renderCaptainSummary();
+  assert.match(document.querySelector("#captain-home-xp").textContent,/已满级/);
+});
+
 test("home portrait opens a personal dossier with confirmed XP, full-card collection and working return and shortcuts", context => {
   const {state,store,api,document,pages,calls} = setup(context), find = selector => document.querySelector(selector), opener = find("#captain-home-profile");
   assert.equal(opener.getAttribute("aria-haspopup"),"dialog"); assert.equal(find("#captain-home-name").textContent,store.profile.name); assert.equal(find("#captain-home-name img"),null);
@@ -78,7 +95,7 @@ test("home portrait opens a personal dossier with confirmed XP, full-card collec
   assert.equal(record["玩家 ID"],"42"); assert.equal(record["所属公会"],"纸鹤"); assert.equal(record["图鉴收藏率"],"66.7%（2/3）"); assert.equal(record["伙伴数量"],"2");
   assert.equal(record["主线副本星数"],"17 / 156"); assert.equal(record["当前体力"],"131 / 120"); assert.match(find(".captain-dossier p").textContent,/实际消耗 1 点体力.*1 点船长经验/);
   document.dispatchEvent(new document.defaultView.KeyboardEvent("keydown",{key:"Escape"})); assert.equal(document.activeElement,opener); assert.equal(find("#modal-mask").classList.contains("hidden"),true);
-  for (const [target,result] of [["story","voyage:story"],["chests","chests"],["stars","rank:stars"],["power","rank:power"],["collection","rank:collection"],["inbox","mail:inbox"],["redeem","mail:redeem"],["journal","page-captain"]]) {
+  for (const [target,result] of [["story","voyage:story"],["chests","chests"],["inbox","mail:inbox"],["redeem","mail:redeem"],["journal","page-captain"]]) {
     api.openCaptainProfile(opener); find(`[data-captain-dest="${target}"]`).click(); assert.equal(pages.at(-1),result);
   }
   state.squad=[]; api.renderCaptainSummary(); assert.equal(find("#captain-home-face img").getAttribute("src"),"assets/c01.webp"); assert.deepEqual(calls,[]);
@@ -127,7 +144,7 @@ test("unfinished duties focus the wish or training control without performing th
 
 test("completed duties unlock dated chests before task claims and never grant assets in the browser", async context => {
   const {api,store,state,log,document,click,calls,clock,pages} = setup(context);
-  store.profile.captain_rules = JSON.parse(read("backend/model/gacha_captain.json"));
+  store.profile.captain_rules = JSON.parse(read("backend/model/catalogs/gacha_captain.json"));
   const rules = store.profile.captain_rules;
   api.renderCaptain();
   assert.equal(document.querySelector('[data-captain-chest="25"]').disabled,true);
@@ -136,8 +153,8 @@ test("completed duties unlock dated chests before task claims and never grant as
   await click('[data-captain-visit="equipment"]'); assert.equal(pages.at(-1),"voyage:story");
   for (const task of rules.tasks) log.progress[task.id] = task.target;
   api.renderCaptain(); api.renderCaptainSummary();
-  assert.match(document.querySelector("#captain-chests").textContent,/100\/100/);
-  assert.match(document.querySelector("#captain-summary").textContent,/4 个宝箱可领/);
+  assert.match(document.querySelector("#captain-chests").textContent,/175\/175/);
+  assert.match(document.querySelector("#captain-summary").textContent,/6 个宝箱可领/);
   assert.match(document.querySelector('[data-captain-chest="100"]').parentElement.textContent,/限定券/);
   await click('[data-captain-chest="100"]');
   assert.deepEqual(calls,[["captain_chest",{item_id:`${state.daily.date}:100`}]]);
@@ -150,7 +167,7 @@ test("completed duties unlock dated chests before task claims and never grant as
 });
 
 test("every possible task completion set agrees with the published chest thresholds", context => {
-  const {api,log} = setup(context), rules = JSON.parse(read("backend/model/gacha_captain.json"));
+  const {api,log} = setup(context), rules = JSON.parse(read("backend/model/catalogs/gacha_captain.json"));
   const journal = {current:true,rules,log};
   for (let mask = 0; mask < 2**rules.tasks.length; mask++) {
     let total = 0;
@@ -329,7 +346,7 @@ test("stale daily task destinations cannot navigate or consume after midnight or
 
 test("returning from a task keeps unconfirmed progress and enables rewards only after a server snapshot", async context => {
   const {api,store,state,log,document,click,calls} = setup(context);
-  store.profile.captain_rules = JSON.parse(read("backend/model/gacha_captain.json"));
+  store.profile.captain_rules = JSON.parse(read("backend/model/catalogs/gacha_captain.json"));
   log.progress = {rollcall:1,voyage:3,outfit:0};
   api.renderCaptain();
   assert.equal(api.captainPoints(api.captainJournal()),20);
@@ -361,7 +378,7 @@ test("returning from a task keeps unconfirmed progress and enables rewards only 
 test("confirmed workshop receipts refresh tasks and chest eligibility underneath the open workshop", async context => {
   for (const duty of ["equipment","skill"]) await context.test(duty,context => {
     const {api,window,state,log,document,calls} = dailyNavigation(context);
-    const ui = read("js/ui.js");
+    const ui = read("frontend/js/shared/ui.js");
     window.eval(ui.slice(ui.indexOf("function refreshCultivationViews("),ui.indexOf("async function cultivateGirl("))+"\nwindow.refreshDailyCultivation=refreshCultivationViews;");
     log.progress = {rollcall:1,voyage:3,[duty]:4};
     api.renderCaptain();

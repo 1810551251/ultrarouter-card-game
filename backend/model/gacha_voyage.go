@@ -13,14 +13,15 @@ type GachaVoyagePrize struct {
 
 type GachaVoyagePoint struct {
 	GachaStage
-	Kind        string             `json:"kind"`
-	Description string             `json:"description"`
-	Requires    []string           `json:"requires,omitempty"`
-	ChapterGate string             `json:"chapter_gate,omitempty"`
-	CaptainMin  int                `json:"captain_min,omitempty"`
-	DailyLimit  int                `json:"daily_limit,omitempty"`
-	Prize       []GachaVoyagePrize `json:"prize,omitempty"`
-	SweepPrize  []GachaVoyagePrize `json:"sweep_prize,omitempty"`
+	Kind            string             `json:"kind"`
+	Description     string             `json:"description"`
+	Requires        []string           `json:"requires,omitempty"`
+	ChapterGate     string             `json:"chapter_gate,omitempty"`
+	CaptainMin      int                `json:"captain_min,omitempty"`
+	DailyLimit      int                `json:"daily_limit,omitempty"`
+	ExtraSweepPrice int                `json:"extra_sweep_price,omitempty"`
+	Prize           []GachaVoyagePrize `json:"prize,omitempty"`
+	SweepPrize      []GachaVoyagePrize `json:"sweep_prize,omitempty"`
 }
 
 type GachaVoyageChest struct {
@@ -120,6 +121,8 @@ func buildGachaVoyage() GachaVoyageCatalog {
 		}
 		book.Chapters = append(book.Chapters, chapter)
 	}
+	addHighSeasChapters(&book)
+	configureVoyageRewards(&book)
 	resources := []struct {
 		id, name, gate, elem, mechanic, description string
 		level, waves, enemies                       int
@@ -184,7 +187,7 @@ func migrateGachaVoyage(state *GachaGameState) {
 	state.VoyageEdition = 1
 	for _, chapter := range gachaVoyage.Chapters[1:] {
 		id := chapter.Routes["story"][0]
-		if state.Cleared[gachaVoyage.Stages[id].UnlockStage] {
+		if legacyGate := gachaVoyage.Stages[id].UnlockStage; legacyGate != "" && state.Cleared[legacyGate] {
 			if state.VoyagePasses == nil {
 				state.VoyagePasses = map[string]bool{}
 			}
@@ -194,27 +197,34 @@ func migrateGachaVoyage(state *GachaGameState) {
 }
 
 func grantGachaVoyagePrize(state *GachaGameState, prizes []GachaVoyagePrize) ([]string, error) {
+	seen := map[string]bool{}
 	for _, prize := range prizes {
-		current := state.Mats[prize.Item]
-		if prize.Item == "gold" {
-			current = state.Gold
-		} else if gachaItems.Items[prize.Item].Name == "" {
+		current, valid := gachaIssuedResource(state, prize.Item)
+		girl, whole := voyageCardPrize(prize.Item)
+		if whole && girl != nil {
+			valid = prize.Amount == 1
+			if own := state.Girls[girl.ID]; gachaCardOwned(own) {
+				current = own.Copies
+			}
+		}
+		if !valid || seen[prize.Item] || (girl != nil && (gachaCardHasSource(girl, "world") || !gachaCardHasSource(girl, "voyage"))) {
 			return nil, ErrGachaRunState
 		}
+		seen[prize.Item] = true
 		if prize.Amount < 1 || current < 0 || current > gachaMaxResource-prize.Amount {
 			return nil, ErrGachaCapacity
 		}
 	}
 	var drops []string
 	for _, prize := range prizes {
-		name := "金币"
-		if prize.Item == "gold" {
-			state.Gold += prize.Amount
-		} else {
-			state.Mats[prize.Item] += prize.Amount
-			name = gachaItems.Items[prize.Item].Name
+		if girl, whole := voyageCardPrize(prize.Item); whole {
+			grantVoyageCard(state, girl)
+			drops = append(drops, girl.Name+"整卡 ×1")
+			continue
 		}
-		drops = append(drops, fmt.Sprintf("%s x%d", name, prize.Amount))
+		current, _ := gachaIssuedResource(state, prize.Item)
+		setGachaMailResource(state, prize.Item, current+prize.Amount)
+		drops = append(drops, fmt.Sprintf("%s x%d", gachaMailResourceName(prize.Item), prize.Amount))
 	}
 	return drops, nil
 }

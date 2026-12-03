@@ -21,4 +21,4 @@ __pycache__/
 *.tgz
 
 # Private development notes
-/docs/PRIVATE-DEVELOPMENT-GUIDE.zh-CN.md
+/docs/

@@ -1,3 +1,4 @@
+const { scriptPath } = require("./helpers/game-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -34,7 +35,7 @@ function harness(context) {
   w.addEventListener("error", event => errors.push(event.message));
   w.Storage.prototype.getItem = function(key) { storage.push(["read",key]); return JSON.stringify({ acquired:["c03","c11"], stars:99 }); };
   w.Storage.prototype.setItem = function(key) { storage.push(["write",key]); };
-  w.eval(["config", "store", "data", "ui", "progression", "battle", "codex-data", "codex"].map(name => read(`js/${name}.js`)).join("\n;\n") + `
+  w.eval(["config", "store", "data", "ui", "progression", "battle", "codex-data", "codex"].map(name => read(scriptPath(name))).join("\n;\n") + `
     function requireGame() { return Store.ready(); }
     renderTopbar = () => {};
     toast = () => {};
@@ -90,8 +91,8 @@ test("codex contains only implemented heroes and shard-only heroes never enter t
   const h = harness(context);
   h.api.openCodex("c03");
   assert.equal(h.d.body.dataset.page,"page-codex");
-  assert.equal(h.api.GIRLS.length,29);
-  assert.equal(h.visibleIds().length,29);
+  assert.equal(h.api.GIRLS.length,JSON.parse(read("content/cards/index.json")).ids.length);
+  assert.equal(h.visibleIds().length,h.api.GIRLS.length);
   assert.deepEqual(h.visibleIds(),copy(h.api.GIRLS.map(girl => girl.id).sort()));
   assert(!h.card("c029") && !h.card("c29") && !h.card("c142"));
   assert.deepEqual([...Object.keys(h.api.CODEX_LORE),...h.api.GIRLS.filter(girl=>girl.atlas).map(girl=>girl.id)].sort(),h.visibleIds());

@@ -1,3 +1,4 @@
+const { scriptPath } = require("./helpers/game-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -5,12 +6,12 @@ const test = require("node:test");
 const { JSDOM } = require("jsdom");
 
 const read = name => fs.readFileSync(path.join(__dirname,"..",name),"utf8");
-const config = name => JSON.parse(read(`backend/model/gacha_${name}.json`));
+const config = name => JSON.parse(read(`backend/model/catalogs/gacha_${name}.json`));
 
 function setup(context) {
   const dom = new JSDOM(read("index.html"),{runScripts:"outside-only"});
   context.after(() => dom.window.close());
-  const source = ["config","store","data","ui","progression","atelier","training","experience","workshop","battle"].map(name => read(`js/${name}.js`));
+  const source = ["config","store","data","ui","progression","atelier","training","experience","workshop","battle"].map(name => read(scriptPath(name)));
   dom.window.eval(source.join("\n;\n") + `\nfunction requireGame(){return Store.ready()}\nwindow.trainingTest={Store,openWorkshop,selectTrainingPanel,selectEffortStat,selectEffortMaterial,trainingBaseSkill,trainingSkillValues,trainingQuote,trainingSkillQuote,updateTrainingClock,actTraining,renderSquad,atelierGrowthDossier,finalStats,paintWorkshop,cardLevelCost,openUpgradePicker,confirmUpgradeFeed,setup(state){SAVE=state}};`);
   const view = dom.window.trainingTest, state = {girls:{c01:{star:2,level:30,training:{plus:1}},c08:{star:1,level:30}},squad:["c01"],gold:1000,mats:{training_ink:20,effort_stone:20,effort_advanced:4,break_seal:3},daily:{}};
   view.Store.profile = {training:config("training"),cultivation:config("cultivation"),equipment:config("equipment"),items:config("items")};
@@ -106,6 +107,43 @@ test("effort stones can fund training but not a breakthrough", context => {
   assert.match(document.querySelector("[data-effort-budget]").parentElement.textContent,/普通努力值 · 持有 3/);
   state.gold = 0;
   assert.equal(view.trainingQuote("c01","atk").canTrain, false);
+});
+
+test("late breakthroughs require four distinct chapter materials for each fixed target tier and send no price fields", async context => {
+  const {view,state,document} = setup(context), calls=[];
+  const own=state.girls.c01;
+  state.gold=1_000_000;
+  state.mats.training_ink=10000;
+  state.mats.break_seal=1000;
+  view.Store.mutate=async (action,fields) => {calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;};
+  for (const [index,tier] of view.Store.profile.training.break_materials.entries()) {
+    own.level=tier.level;
+    own.training={grade:6,plus:index};
+    for (const [id,count] of Object.entries(tier.materials)) state.mats[id]=count;
+    const material=Object.keys(tier.materials)[0];
+    state.mats[material]--;
+    view.openWorkshop("c01","training");
+    view.selectTrainingPanel("breakthrough");
+    const quote=view.trainingQuote("c01");
+    assert.equal(quote.breakLevel,tier.level);
+    assert.equal(Object.keys(quote.breakMaterials).length,4);
+    assert.equal(quote.canBreak,false);
+    assert.equal(document.querySelector('[data-training-action="card_breakthrough"]').disabled,true);
+    await view.actTraining("card_breakthrough");
+    assert.equal(calls.length,index);
+    state.mats[material]++;
+    own.level--;
+    assert.equal(view.trainingQuote("c01").canBreak,false);
+    own.level++;
+    assert.equal(view.trainingQuote("c01").canBreak,true);
+    await view.actTraining("card_breakthrough");
+    assert.deepEqual(calls.at(-1),["card_breakthrough",{girl_id:"c01"}]);
+    assert.equal(state.mats[material],tier.materials[material]);
+    assert.equal(own.training.plus,index);
+  }
+  own.level=150;
+  own.training={grade:0,plus:0};
+  assert.equal(Object.keys(view.trainingQuote("c01").breakMaterials).length,0,"delayed low-tier training keeps its original recipe");
 });
 
 test("selected books quote a real multi-level gain, clamp at 150 and submit only material counts", async context => {

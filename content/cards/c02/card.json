@@ -2,6 +2,7 @@
   "id": "c02",
   "name": "小满",
   "rarity": "R",
+  "sources": ["summon", "voyage"],
   "elem": "plant",
   "role": "support",
   "atkType": "ranged",

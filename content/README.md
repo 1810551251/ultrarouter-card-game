@@ -24,7 +24,7 @@ content/
 
 1. 修改已有单位，或新增一个 ID 目录，将 ID 加入所属 `index.json` 的 `ids` 列表。
 2. 在项目根目录执行 `python scripts/sync-catalog.py`（或 `npm run catalog:sync`）。
-3. 检查生成的 `js/data.js` 与 `backend/model/gacha_catalog.json` 差异，再执行 `python scripts/sync-catalog.py --check`。提交源目录和生成文件。
+3. 检查生成的 `frontend/js/data/data.js` 与 `backend/model/catalogs/gacha_catalog.json` 差异，再执行 `python scripts/sync-catalog.py --check`。提交源目录和生成文件。
 
 `GIRLS`、`ENEMY_TPL`、`UNIT_ASSET_ALIASES` 是生成区块，禁止手工维护。其余关卡与系统配置暂沿用原目录。客户端目录用于显示；正式玩法、账户与奖励仍由后端的嵌入目录和服务器结算决定，浏览器不能上传规则覆盖它们。
 

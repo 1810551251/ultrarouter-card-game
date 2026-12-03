@@ -2,6 +2,7 @@
   "id": "c10",
   "name": "绯破",
   "rarity": "SR",
+  "sources": ["summon", "voyage"],
   "elem": "dark",
   "role": "sdps",
   "atkType": "melee",

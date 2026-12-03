@@ -4,22 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>星霜少女</title>
-<link rel="stylesheet" href="style.css?v=20261129-pr10">
-<link rel="stylesheet" href="mobile.css?v=20261129-pr10" media="(max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)">
-<link rel="stylesheet" href="harbor.css?v=20261129-pr10">
-<link rel="stylesheet" href="voyage.css?v=20261129-pr10">
-<link rel="stylesheet" href="voyage-map.css?v=20261129-pr10">
-<link rel="stylesheet" href="voyage-screen.css?v=20261129-pr10">
-<link rel="stylesheet" href="fleet.css?v=20261129-pr10">
-<link rel="stylesheet" href="arena-ladder.css?v=20261129-pr10">
-<link rel="stylesheet" href="harbor-mail.css?v=20261129-pr10">
-<link rel="stylesheet" href="battle.css?v=20261129-pr10">
-<link rel="stylesheet" href="battle-motion.css?v=20261129-pr10">
-<link rel="stylesheet" href="battle-menu.css?v=20261129-pr10">
-<link rel="stylesheet" href="world.css?v=20261129-pr10">
-<link rel="stylesheet" href="codex.css?v=20261129-pr10">
-<link rel="stylesheet" href="reward-chests.css?v=20261129-pr10">
-<link rel="stylesheet" href="navigation.css?v=20261129-pr10">
+<link rel="stylesheet" href="frontend/css/base/style.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/base/mobile.css?v=20261203-layout" media="(max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)">
+<link rel="stylesheet" href="frontend/css/layout/harbor.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/voyage.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/voyage-map.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/voyage-screen.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/rankings.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/layout/home-tools.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/fleet.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/arena-ladder.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/harbor-mail.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/battle.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/battle-motion.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/battle-menu.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/world.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/codex.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/reward-chests.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/layout/navigation.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/adventure.css?v=20261203-layout">
+<link rel="stylesheet" href="frontend/css/features/card-exchange.css?v=20261203-layout">
 </head>
 <body>
 
@@ -74,6 +78,20 @@
 
     <!-- 主页 -->
     <section class="page active" id="page-home">
+      <nav id="home-tools" class="home-tools" aria-label="主页快捷工具栏">
+        <button type="button" data-nav="page-shop" aria-label="商店" aria-describedby="home-tool-shop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h18l-2-6H5l-2 6Zm1 0v10h16V10M9 20v-6h6v6M3 10c0 3 4.5 3 4.5 0 0 3 4.5 3 4.5 0 0 3 4.5 3 4.5 0 0 3 4.5 3 4.5 0"/></svg>
+          <span id="home-tool-shop" class="home-tool-label" role="tooltip">商店</span>
+        </button>
+        <button type="button" data-nav="page-fleet" aria-label="公会" aria-describedby="home-tool-guild">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3M5 6a3 3 0 0 0 0 6m14-6a3 3 0 0 1 0 6M2 20v-3a4 4 0 0 1 3-4m17 7v-3a4 4 0 0 0-3-4"/></svg>
+          <span id="home-tool-guild" class="home-tool-label" role="tooltip">公会</span>
+        </button>
+        <button type="button" data-home-ranking aria-label="排行榜" aria-describedby="home-tool-ranking" aria-haspopup="dialog" onclick="openHomeRanking(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 21V11h8v10M2 21V15h6m8 0h6v6M1 21h22M12 2l1.2 2.4 2.6.4-1.9 1.9.4 2.6L12 8.1 9.7 9.3l.4-2.6-1.9-1.9 2.6-.4L12 2Z"/></svg>
+          <span id="home-tool-ranking" class="home-tool-label" role="tooltip">排行榜</span>
+        </button>
+      </nav>
       <div id="home-hero">
         <div class="hero-bg"></div>
         <div class="captain-mast">
@@ -92,6 +110,7 @@
         <div class="harbor-today"><div id="captain-summary"></div><button class="harbor-link" type="button" id="captain-home-sync" onclick="syncCaptainProfile(this)" hidden>同步船长资料</button><button class="harbor-link" type="button" data-nav="page-captain">每日任务与体力 ›</button></div>
         <div class="harbor-berths">
           <section><h2>冒险码头</h2>
+            <button class="harbor-route" type="button" data-nav="page-adventure"><b>冒险之路</b><small>十五岛车轮战 · 冒险商店</small></button>
             <button class="harbor-route primary" type="button" onclick="openVoyage('resources')"><b>资源副本</b><small>选择要带回的材料</small></button>
             <button class="harbor-route" type="button" onclick="openVoyage('rifts')"><b>元素裂隙</b><small>挑战守门人 · 收集灵印</small></button>
             <button class="harbor-route" type="button" data-nav="page-festival"><b>港口活动</b><small id="home-festival-today">本周日历 · 集章奖励</small></button>
@@ -103,13 +122,12 @@
             <button class="harbor-route" type="button" data-nav="page-bag"><b>物资背包</b><small>工料库存 · 养成来源</small></button>
           </section>
           <section><h2>同伴广场</h2>
-            <button class="harbor-route" type="button" data-nav="page-fleet"><b>公会与排行榜</b><small>寻访公会 · 共建 · 榜单</small></button>
             <button class="harbor-route" type="button" data-nav="page-modes"><b>远征与周常</b><small>远征路线 · 元素首领</small></button>
             <button class="harbor-route" type="button" data-nav="page-arena"><b>排名竞技场</b><small>免费挑战 · 21 点结算</small></button>
             <button class="harbor-route" type="button" data-nav="page-arena" data-arena-mode="queue"><b>匹配对战</b><small>双方自愿 · 每场 1～5 E</small></button>
           </section>
         </div>
-        <details class="harbor-ledger"><summary>港务账本 · 余额与今日产出</summary><div id="home-info"></div><div id="site-account"></div><button class="harbor-link" type="button" data-nav="page-shop">前往补给商店 ›</button></details>
+        <details class="harbor-ledger"><summary>港务账本 · 余额与今日产出</summary><div id="home-info"></div><div id="site-account"></div></details>
         <div id="home-growth"></div>
       </div>
       <footer class="source-notice">
@@ -124,7 +142,7 @@
     </section>
 
     <section class="page social-page" id="page-arena">
-      <div class="social-heading"><div><p class="social-kicker">星霜演武场</p><h2>排行与匹配</h2><p>养成少女、调整阵容，提升编队战力</p></div><button class="harbor-link" data-nav="page-fleet">公会与总榜 ›</button><button class="gbtn gbtn-sm" data-nav="page-squad"><span>调整编队</span></button></div>
+      <div class="social-heading"><div><p class="social-kicker">星霜演武场</p><h2>排行与匹配</h2><p>养成少女、调整阵容，提升编队战力</p></div><button class="gbtn gbtn-sm" data-nav="page-squad"><span>调整编队</span></button></div>
       <div class="arena-shell">
         <aside class="arena-sidebar" aria-label="我的竞技档案">
           <div id="arena-summary"></div>
@@ -133,7 +151,7 @@
             <button type="button" onclick="pickArenaTab('ladder-board')" data-arena-tab="ladder-board">竞技排名</button>
             <button type="button" onclick="pickArenaTab('ladder-rewards')" data-arena-tab="ladder-rewards">排名奖励<small>历史最佳 · 每日 21:00</small></button>
             <button type="button" onclick="pickArenaTab('ladder-records')" data-arena-tab="ladder-records">攻防战报</button>
-            <button type="button" onclick="openGameMarket('arena')">竞技场商店</button>
+
             <button type="button" onclick="pickArenaTab('queue')" data-arena-tab="queue">余额匹配</button>
             <button type="button" onclick="pickArenaTab('rooms')" data-arena-tab="rooms">自定义大厅</button>
             <button type="button" onclick="pickArenaTab('power')" data-arena-tab="power">战力排行</button>
@@ -171,6 +189,7 @@
     <section class="page" id="page-squad">
       <div class="squad-page-heading"><h2>编队</h2><button type="button" class="gbtn gbtn-sm" data-nav="page-codex"><span>人物图鉴 ›</span></button></div>
       <div class="team-panel">
+        <div class="team-tabs" id="team-tabs"></div>
         <div class="team-head">
           <span class="t">出战队伍 <b id="team-count">0/6</b></span>
           <span class="p" id="team-power"></span>
@@ -191,7 +210,7 @@
     <!-- 副本页：章节 -> 关卡节点 -> 关卡详情 -->
     <section class="page" id="page-stage" aria-label="副本">
       <div id="voyage-map" class="map-screen" hidden></div>
-      <div id="voyage-unavailable" hidden><strong>主线副本</strong><span>当前服务器尚未提供三难度副本与星级宝箱。可继续挑战下方关卡。</span><button type="button" class="harbor-link" onclick="syncVoyageBook(this)">同步副本</button><a class="harbor-link" href="#rank-demo-stars" onclick="event.preventDefault();openFleetRankDemo('stars',this)">查看星级榜演示</a></div>
+      <div id="voyage-unavailable" hidden><strong>主线副本</strong><span>当前服务器尚未提供三难度副本与星级宝箱。可继续挑战下方关卡。</span><button type="button" class="harbor-link" onclick="syncVoyageBook(this)">同步副本</button></div>
       <div class="chapter-bar" id="chapter-bar"></div>
       <div class="stage-body">
         <div class="node-track" id="node-track"></div>
@@ -200,6 +219,7 @@
       <div class="stage-detail" id="stage-detail"></div>
     </section>
 
+    <section class="page" id="page-adventure" aria-label="冒险之路"><div id="adventure-body"></div></section>
     <section class="page social-page harbor-page" id="page-captain" aria-label="船长日志">
       <div class="harbor-heading"><div><p>星霜港航务署</p><h2>船长日志</h2></div><button type="button" class="harbor-link" data-nav="page-festival">活动日历 ›</button></div>
       <div id="captain-body" aria-live="polite"></div>
@@ -209,8 +229,8 @@
       <div id="festival-body"></div>
       <div id="festival-permanent"></div>
     </section>
-    <section class="page social-page harbor-page" id="page-fleet" aria-label="公会与排行榜">
-      <div class="harbor-heading"><div><p>星霜港公会署</p><h2>公会与排行榜</h2></div><button class="harbor-link" type="button" data-nav="page-arena">演武场 ›</button></div>
+    <section class="page social-page harbor-page" id="page-fleet" aria-label="公会">
+      <div class="harbor-heading"><div><p>星霜港公会署</p><h2>公会</h2></div><button class="harbor-link" type="button" data-nav="page-arena">演武场 ›</button></div>
       <div id="fleet-body" aria-live="polite"></div>
     </section>
 
@@ -286,8 +306,8 @@
 
   <aside id="game-directory" class="game-directory" hidden aria-labelledby="directory-title"><header><h2 id="directory-title">港口导览</h2><button type="button" onclick="closeGameDirectory(true)" aria-label="关闭功能导航">关闭</button></header><nav aria-label="全部游戏功能" class="game-tree">
     <details><summary>伙伴与培养</summary><details><summary>伙伴档案</summary><button type="button" data-nav="page-squad">编队与卡牌培养</button><button type="button" data-nav="page-codex">人物图鉴</button></details><details><summary>成长资源</summary><button type="button" data-nav="page-growth">经验训练与觉醒</button><button type="button" data-nav="page-bag">背包与材料</button><button type="button" data-nav="page-gacha">角色、宝石与芯片召唤</button></details></details>
-    <details><summary>冒险与玩法</summary><details><summary>出航挑战</summary><button type="button" data-nav="page-stage">主线、资源航线与裂隙</button><button type="button" data-nav="page-modes">远征与每周首领</button><button type="button" data-nav="page-arena">竞技场</button></details><details><summary>港口活动</summary><button type="button" data-nav="page-festival">活动日历与强者世界</button><button type="button" data-nav="page-cases">异闻调查</button><button type="button" onclick="openActivityWorkshop('dispatch')">密务厅</button></details></details>
-    <details><summary>公会与补给</summary><details><summary>协作母港</summary><button type="button" data-nav="page-fleet">公会、讨伐与排行榜</button></details><details><summary>日常补给</summary><button type="button" data-nav="page-captain">每日任务与体力</button><button type="button" data-nav="page-shop">兑换商店</button><button type="button" data-nav="page-mail">邮箱</button></details></details>
+    <details><summary>冒险与玩法</summary><details><summary>出航挑战</summary><button type="button" data-nav="page-adventure">冒险之路与冒险商店</button><button type="button" data-nav="page-stage">主线、资源航线与裂隙</button><button type="button" data-nav="page-modes">远征与每周首领</button><button type="button" data-nav="page-arena">竞技场</button></details><details><summary>港口活动</summary><button type="button" data-nav="page-festival">活动日历与强者世界</button><button type="button" data-nav="page-cases">异闻调查</button><button type="button" onclick="openActivityWorkshop('dispatch')">密务厅</button></details></details>
+    <details><summary>日常事务</summary><details><summary>日常补给</summary><button type="button" data-nav="page-captain">每日任务与体力</button><button type="button" data-nav="page-mail">邮箱</button></details></details>
   </nav></aside>
   <!-- 底部导航（游戏 HUD） -->
   <nav id="navbar">
@@ -310,9 +330,6 @@
     <button class="nav-btn" data-nav="page-festival">
       <img class="nav-ic" src="assets/ui/ic-spark.webp" alt=""><span>活动</span>
     </button>
-    <button class="nav-btn" data-nav="page-fleet">
-      <img class="nav-ic" src="assets/ui/ic-flag.webp" alt=""><span>公会榜</span>
-    </button>
   </nav>
 
   <!-- 通用弹窗层 -->
@@ -327,35 +344,38 @@
 
 </div>
 
-<script src="js/config.js?v=20261129-pr10"></script>
-<script src="js/store.js?v=20261129-pr10"></script>
-<script src="js/data.js?v=20261129-pr10"></script>
-<script src="js/ui.js?v=20261129-pr10"></script>
-<script src="js/reward-chests.js?v=20261129-pr10"></script>
-<script src="js/codex-data.js?v=20261129-pr10"></script>
-<script src="js/codex-effects.js?v=20261129-pr10"></script>
-<script src="js/codex.js?v=20261129-pr10"></script>
-<script src="js/market.js?v=20261129-pr10"></script>
-<script src="js/ladder.js?v=20261129-pr10"></script>
-<script src="js/progression.js?v=20261129-pr10"></script>
-<script src="js/atelier.js?v=20261129-pr10"></script>
-<script src="js/training.js?v=20261129-pr10"></script>
-<script src="js/experience.js?v=20261129-pr10"></script>
-<script src="js/vigil.js?v=20261129-pr10"></script>
-<script src="js/cases.js?v=20261129-pr10"></script>
-<script src="js/cipher.js?v=20261129-pr10"></script>
-<script src="js/dispatch.js?v=20261129-pr10"></script>
-<script src="js/carry.js?v=20261129-pr10"></script>
-<script src="js/world.js?v=20261129-pr10"></script>
-<script src="js/workshop.js?v=20261129-pr10"></script>
-<script src="js/battle-motion.js?v=20261129-pr10"></script>
-<script src="js/battle.js?v=20261129-pr10"></script>
-<script src="js/festival.js?v=20261129-pr10"></script>
-<script src="js/captain.js?v=20261129-pr10"></script>
-<script src="js/voyage-map.js?v=20261129-pr10"></script>
-<script src="js/voyage.js?v=20261129-pr10"></script>
-<script src="js/fleet.js?v=20261129-pr10"></script>
-<script src="js/mail.js?v=20261129-pr10"></script>
-<script src="js/main.js?v=20261129-pr10"></script>
+<script src="frontend/js/core/config.js?v=20261203-layout"></script>
+<script src="frontend/js/core/store.js?v=20261203-layout"></script>
+<script src="frontend/js/data/data.js?v=20261203-layout"></script>
+<script src="frontend/js/shared/ui.js?v=20261203-layout"></script>
+<script src="frontend/js/shared/reward-chests.js?v=20261203-layout"></script>
+<script src="frontend/js/features/collection/codex-data.js?v=20261203-layout"></script>
+<script src="frontend/js/features/collection/codex-effects.js?v=20261203-layout"></script>
+<script src="frontend/js/features/collection/codex.js?v=20261203-layout"></script>
+<script src="frontend/js/features/economy/market.js?v=20261203-layout"></script>
+<script src="frontend/js/features/arena/ladder.js?v=20261203-layout"></script>
+<script src="frontend/js/features/progression/progression.js?v=20261203-layout"></script>
+<script src="frontend/js/features/progression/atelier.js?v=20261203-layout"></script>
+<script src="frontend/js/features/progression/training.js?v=20261203-layout"></script>
+<script src="frontend/js/features/progression/experience.js?v=20261203-layout"></script>
+<script src="frontend/js/features/progression/vigil.js?v=20261203-layout"></script>
+<script src="frontend/js/features/activities/cases.js?v=20261203-layout"></script>
+<script src="frontend/js/features/activities/cipher.js?v=20261203-layout"></script>
+<script src="frontend/js/features/activities/dispatch.js?v=20261203-layout"></script>
+<script src="frontend/js/features/progression/carry.js?v=20261203-layout"></script>
+<script src="frontend/js/features/activities/world.js?v=20261203-layout"></script>
+<script src="frontend/js/features/progression/workshop.js?v=20261203-layout"></script>
+<script src="frontend/js/features/battle/battle-motion.js?v=20261203-layout"></script>
+<script src="frontend/js/features/battle/battle.js?v=20261203-layout"></script>
+<script src="frontend/js/features/activities/festival.js?v=20261203-layout"></script>
+<script src="frontend/js/features/harbor/captain.js?v=20261203-layout"></script>
+<script src="frontend/js/features/voyage/voyage-map.js?v=20261203-layout"></script>
+<script src="frontend/js/features/voyage/voyage.js?v=20261203-layout"></script>
+<script src="frontend/js/features/rankings/rankings.js?v=20261203-layout"></script>
+<script src="frontend/js/features/harbor/fleet.js?v=20261203-layout"></script>
+<script src="frontend/js/features/harbor/mail.js?v=20261203-layout"></script>
+<script src="frontend/js/features/collection/card-exchange.js?v=20261203-layout"></script>
+<script src="frontend/js/features/activities/adventure.js?v=20261203-layout"></script>
+<script src="frontend/js/core/main.js?v=20261203-layout"></script>
 </body>
 </html>

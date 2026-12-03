@@ -19,7 +19,7 @@ function setup(context, reduced = false) {
   document.getElementById("battle-scene").getBoundingClientRect = () => rect(100, 50, 800, 500);
   document.querySelector("#u-a0 .u-body").getBoundingClientRect = () => rect(130, 210, 100, 160);
   document.querySelector("#u-e0 .u-body").getBoundingClientRect = () => rect(580, 130, 120, 180);
-  w.eval(fs.readFileSync(path.join(__dirname, "../js/battle-motion.js"), "utf8"));
+  w.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/battle/battle-motion.js"), "utf8"));
   const battle = { epoch: 9, speed: 1, abort: false, skip: false };
   const src = { uid: "a0", side: "ally", atkType: "melee", name: "伙伴", hp: 900 };
   const event = { kind: "action", src: "a0", skill: false, duration_ms: 500,
@@ -187,7 +187,7 @@ test("menu pause also holds reduced-motion callbacks and cancellation releases t
 test("moving figures own their ground shadow and skill portraits cover elevated slots", async context => {
   const { w, document, battle, src, event, settle, tick } = setup(context);
   const style = document.createElement("style");
-  style.textContent = fs.readFileSync(path.join(__dirname, "../battle-motion.css"), "utf8");
+  style.textContent = fs.readFileSync(path.join(__dirname, "../frontend/css/features/battle-motion.css"), "utf8");
   document.head.appendChild(style);
   event.skill = true;
   const beginning = w.BattleMotion.beginBattleAction(battle, src, event);

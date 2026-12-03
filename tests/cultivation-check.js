@@ -1,3 +1,4 @@
+const { scriptPath } = require("./helpers/game-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -6,12 +7,12 @@ const { JSDOM } = require("jsdom");
 
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
-const rules = JSON.parse(read("backend/model/gacha_cultivation.json"));
-const catalog = JSON.parse(read("backend/model/gacha_catalog.json"));
-const equipment = JSON.parse(read("backend/model/gacha_equipment.json"));
-const atlas = JSON.parse(read("backend/model/gacha_items.json"));
-const carry = JSON.parse(read("backend/model/gacha_carry.json"));
-const training = JSON.parse(read("backend/model/gacha_training.json"));
+const rules = JSON.parse(read("backend/model/catalogs/gacha_cultivation.json"));
+const catalog = JSON.parse(read("backend/model/catalogs/gacha_catalog.json"));
+const equipment = JSON.parse(read("backend/model/catalogs/gacha_equipment.json"));
+const atlas = JSON.parse(read("backend/model/catalogs/gacha_items.json"));
+const carry = JSON.parse(read("backend/model/catalogs/gacha_carry.json"));
+const training = JSON.parse(read("backend/model/catalogs/gacha_training.json"));
 const plain = value => JSON.parse(JSON.stringify(value));
 const owned = (star, level = 60) => ({ star, level, exp: 0, shards: 0 });
 
@@ -19,7 +20,7 @@ function workshop(context) {
   const dom = new JSDOM(read("index.html"), { runScripts: "outside-only" });
   context.after(() => dom.window.close());
   const state = { squad: ["c01"], girls: { c01: owned(5) }, mats: {}, sigils: {}, daily: {}, cleared: {}, stars: {} };
-  const scripts = ["config", "store", "data", "ui", "progression", "atelier", "training", "carry", "workshop", "battle", "codex-data", "codex"].map(name => read(`js/${name}.js`));
+  const scripts = ["config", "store", "data", "ui", "progression", "atelier", "training", "carry", "workshop", "battle", "codex-data", "codex"].map(name => read(scriptPath(name)));
   dom.window.eval(scripts.join("\n;\n") + `
     function requireGame() { return Store.ready(); }
     window.workshop = { Store, finalStats, artifactBonuses, individualBonuses, growthStarMax, growthStarCost, growthStarStep, shardReserve,
@@ -637,7 +638,7 @@ test("nine sockets, six protected chip slots and the six-node potential dial sub
 
 test("the workshop squad shortcut waits for its receipt without closing a different card", async context => {
   const { view, state, document } = workshop(context), calls = [];
-  state.squad = ["c08", "c06", "c12", "c11"];
+  state.squad = ["c08", "c06", "c12", "c11", "c13", "c14"];
   for (const id of state.squad) state.girls[id] = owned(1, 1);
   const button = () => document.querySelector('[data-workshop-action="squad"]');
   let complete;

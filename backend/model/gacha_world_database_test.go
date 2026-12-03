@@ -18,11 +18,12 @@ func runGachaWorldMatrix(t *testing.T) {
 		now := time.Date(2030, 1, 7, 0, 0, 0, 0, time.FixedZone("Beijing", 8*3600))
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
-		state.Mats["limited_ticket"] = 10
+		state.Mats["limited_ticket"] = 51
 		seedGachaState(t, user.Id, state)
 		view, err := model.GetGachaWorld(user.Id, now)
 		require.NoError(t, err)
 		require.Equal(t, 2, view.Edition)
+		require.Equal(t, 51, view.RankMinPoints)
 		require.Equal(t, "xs039", view.Hero)
 		require.Equal(t, []string{"xs039"}, view.Rotation)
 		require.Equal(t, 18, view.ShardPercent)
@@ -37,6 +38,15 @@ func runGachaWorldMatrix(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, 2, view.Me.Edition)
 		require.Equal(t, 10, view.Me.Points)
+		require.Empty(t, view.Board, "ten draws do not qualify for the ranking")
+		for _, amount := range []int{10, 10, 10, 10, 1} {
+			result, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "world_pull", ItemID: &view.SeasonKey, Count: &amount, RequestID: uuid.NewString()}, now)
+			require.NoError(t, err)
+		}
+		view, err = model.GetGachaWorld(user.Id, now)
+		require.NoError(t, err)
+		require.Equal(t, 51, view.Me.Points)
+		require.Len(t, view.Board, 1)
 		before := 0
 		if own := result.Save.Girls["xs039"]; own != nil {
 			before = own.Shards
@@ -143,7 +153,7 @@ func runGachaWorldMatrix(t *testing.T) {
 		draw := command("world_pull", 10)
 		_, err = model.ApplyGachaAction(user.Id, draw, monday)
 		require.ErrorIs(t, err, model.ErrGachaFunds)
-		state.Mats["limited_ticket"] = 10
+		state.Mats["limited_ticket"] = 60
 		seedGachaState(t, user.Id, state)
 		callback := "world-rollback-" + uuid.NewString()
 		failure := errors.New("isolated receipt failure")
@@ -155,7 +165,7 @@ func runGachaWorldMatrix(t *testing.T) {
 		_, err = model.ApplyGachaAction(user.Id, draw, monday)
 		require.NoError(t, model.DB.Callback().Create().Remove(callback))
 		require.ErrorIs(t, err, failure)
-		require.Equal(t, 10, gachaState(t, user.Id, monday).Mats["limited_ticket"])
+		require.Equal(t, 60, gachaState(t, user.Id, monday).Mats["limited_ticket"])
 		empty, err := model.GetGachaWorld(user.Id, monday)
 		require.NoError(t, err)
 		require.Empty(t, empty.Board)
@@ -178,7 +188,7 @@ func runGachaWorldMatrix(t *testing.T) {
 		require.Equal(t, first.out, second.out)
 		result := first.out
 		require.Len(t, result.Drops, 10)
-		require.Zero(t, result.Save.Mats["limited_ticket"])
+		require.Equal(t, 50, result.Save.Mats["limited_ticket"])
 		require.Equal(t, 5000, result.Save.Token)
 		require.Equal(t, 5000, result.Save.Gold)
 		require.Equal(t, 5000, result.Save.Progression.Permits)
@@ -189,12 +199,18 @@ func runGachaWorldMatrix(t *testing.T) {
 		reused.RequestID = draw.RequestID
 		_, err = model.ApplyGachaAction(user.Id, reused, monday)
 		require.ErrorIs(t, err, model.ErrGachaReplay)
+		latest := result
+		for range 5 {
+			latest, err = model.ApplyGachaAction(user.Id, command("world_pull", 10), monday)
+			require.NoError(t, err)
+		}
+		require.Zero(t, latest.Save.Mats["limited_ticket"])
 		low := 0
 		for index := range 20 {
 			rival := gachaUser(t)
-			points := 1
+			points := 51
 			if index < 2 {
-				points = 20 - index
+				points = 70 - index
 			}
 			row := model.GachaWorldEntry{SeasonKey: view.SeasonKey, UserID: rival.Id, Hero: view.Hero, Name: fmt.Sprintf("航海员 %02d", index), Points: points, ReachedAt: monday.UnixMilli()}
 			require.NoError(t, model.DB.Create(&row).Error)
@@ -206,7 +222,7 @@ func runGachaWorldMatrix(t *testing.T) {
 		require.True(t, live.Board[2].Self)
 		require.Equal(t, pinned.Hero, live.Hero)
 		require.Equal(t, pinned.Edition, live.Edition)
-		require.Equal(t, 10, live.Me.Points)
+		require.Equal(t, 60, live.Me.Points)
 		_, err = model.ApplyGachaAction(user.Id, command("world_rank", 0), closeAt.Add(-time.Minute))
 		require.ErrorIs(t, err, model.ErrGachaWorldReward)
 		continued, err := model.ApplyGachaAction(user.Id, draw, closeAt)
@@ -230,10 +246,10 @@ func runGachaWorldMatrix(t *testing.T) {
 		require.Empty(t, rolled.Board)
 		require.Equal(t, closed.Board, rolled.PreviousBoard)
 		var before int
-		if own := result.Save.Girls[view.Hero]; own != nil {
+		if own := latest.Save.Girls[view.Hero]; own != nil {
 			before = own.Shards
 		}
-		for _, claim := range []model.GachaActionIntent{command("world_chest", 3), command("world_chest", 8), command("world_rank", 0)} {
+		for _, claim := range []model.GachaActionIntent{command("world_chest", 3), command("world_chest", 8), command("world_chest", 16), command("world_chest", 30), command("world_chest", 50), command("world_rank", 0)} {
 			paid, err := model.ApplyGachaAction(user.Id, claim, next)
 			require.NoError(t, err)
 			again, err := model.ApplyGachaAction(user.Id, claim, next)
@@ -244,12 +260,170 @@ func runGachaWorldMatrix(t *testing.T) {
 			require.ErrorIs(t, err, model.ErrGachaWorldReward)
 		}
 		state = gachaState(t, user.Id, next)
-		require.Equal(t, before+2+3+15, state.Girls[view.Hero].Shards)
-		require.Equal(t, 1, state.Mats["limited_ticket"])
+		require.Equal(t, before+2+3+5+7+10+15, state.Girls[view.Hero].Shards)
+		require.Equal(t, 6, state.Mats["limited_ticket"])
 		rolled, err = model.GetGachaWorld(user.Id, next)
 		require.NoError(t, err)
 		require.Empty(t, rolled.Unclaimed)
 		_, err = model.ApplyGachaAction(user.Id, command("world_pull", 1), next)
 		require.ErrorIs(t, err, model.ErrGachaWorldClosed)
+	})
+	t.Run("world_live_minimum_applies_to_open_editions_and_settlement_without_blocking_chests", func(t *testing.T) {
+		for _, edition := range []int{1, 2} {
+			t.Run(fmt.Sprintf("edition_%d", edition), func(t *testing.T) {
+				monday := time.Date(2030, 2, 4, 0, 0, 0, 0, time.FixedZone("Beijing", 8*3600)).AddDate(0, 0, 7*(edition-1))
+				closeAt := monday.AddDate(0, 0, 5)
+				hero := "c03"
+				if edition == 2 {
+					hero = "xs039"
+				}
+				season := model.GachaWorldSeason{SeasonKey: monday.Format("2006-01-02"), Edition: edition, Hero: hero, ClosesAt: closeAt.UnixMilli()}
+				require.NoError(t, model.DB.Create(&season).Error)
+				users := map[int]model.User{}
+				for _, points := range []int{0, 49, 50, 51} {
+					user := gachaUser(t)
+					gachaState(t, user.Id, monday)
+					users[points] = user
+					entry := model.GachaWorldEntry{SeasonKey: season.SeasonKey, UserID: user.Id, Hero: hero, Edition: edition, Name: fmt.Sprintf("门槛 %d", points), Points: points, ReachedAt: monday.Add(2 * time.Second).UnixMilli()}
+					require.NoError(t, model.DB.Create(&entry).Error)
+				}
+				// Created later but reaching the tied score first must outrank
+				// the earlier user ID; equal timestamps then use the user ID.
+				ties := make([]model.User, 2)
+				for index := range ties {
+					ties[index] = gachaUser(t)
+					gachaState(t, ties[index].Id, monday)
+					entry := model.GachaWorldEntry{SeasonKey: season.SeasonKey, UserID: ties[index].Id, Hero: hero, Edition: edition, Name: fmt.Sprintf("先到 %d", index), Points: 51, ReachedAt: monday.Add(time.Second).UnixMilli()}
+					require.NoError(t, model.DB.Create(&entry).Error)
+				}
+				view, err := model.GetGachaWorld(users[50].Id, monday.Add(3*time.Second))
+				require.NoError(t, err)
+				require.Equal(t, edition, view.Edition, "live eligibility must not migrate the pinned reward edition")
+				require.Equal(t, 51, view.RankMinPoints)
+				require.Equal(t, 50, view.Me.Points)
+				require.Len(t, view.Board, 3)
+				require.Equal(t, []string{"先到 0", "先到 1", "门槛 51"}, []string{view.Board[0].Name, view.Board[1].Name, view.Board[2].Name})
+				for _, standing := range view.Board {
+					require.Equal(t, 51, standing.Points)
+					require.False(t, standing.Self)
+				}
+				count := 50
+				chest := model.GachaActionIntent{Action: "world_chest", ItemID: &season.SeasonKey, Count: &count, RequestID: uuid.NewString()}
+				paid, err := model.ApplyGachaAction(users[50].Id, chest, monday.Add(3*time.Second))
+				require.NoError(t, err)
+				wantChest := 10
+				if edition == 2 {
+					wantChest = 20
+				}
+				require.Equal(t, wantChest, paid.Save.Girls[hero].Shards, "50-point personal chest remains claimable while absent from the ranking")
+				replay, err := model.ApplyGachaAction(users[50].Id, chest, monday.Add(3*time.Second))
+				require.NoError(t, err)
+				require.Equal(t, paid, replay)
+
+				crosser := gachaUser(t)
+				state := gachaState(t, crosser.Id, monday)
+				state.Mats["limited_ticket"] = 1
+				seedGachaState(t, crosser.Id, state)
+				entry := model.GachaWorldEntry{SeasonKey: season.SeasonKey, UserID: crosser.Id, Hero: hero, Edition: edition, Name: "刚过门槛", Points: 50, ReachedAt: monday.UnixMilli()}
+				require.NoError(t, model.DB.Create(&entry).Error)
+				count = 1
+				draw := model.GachaActionIntent{Action: "world_pull", ItemID: &season.SeasonKey, Count: &count, RequestID: uuid.NewString()}
+				pulled, err := model.ApplyGachaAction(crosser.Id, draw, monday.Add(4*time.Second))
+				require.NoError(t, err)
+				replay, err = model.ApplyGachaAction(crosser.Id, draw, monday.Add(4*time.Second))
+				require.NoError(t, err)
+				require.Equal(t, pulled, replay)
+				crossed, err := model.GetGachaWorld(crosser.Id, monday.Add(5*time.Second))
+				require.NoError(t, err)
+				require.Equal(t, 51, crossed.Me.Points)
+				require.Len(t, crossed.Board, 4)
+				require.True(t, crossed.Board[3].Self, "50 to 51 becomes eligible immediately, without waiting for another week")
+				premature := model.GachaActionIntent{Action: "world_rank", ItemID: &season.SeasonKey, RequestID: uuid.NewString()}
+				_, err = model.ApplyGachaAction(crosser.Id, premature, monday.Add(5*time.Second))
+				require.ErrorIs(t, err, model.ErrGachaWorldReward)
+
+				require.NoError(t, model.SettleGachaWorld(context.Background(), closeAt))
+				require.NoError(t, model.SettleGachaWorld(context.Background(), closeAt))
+				for _, points := range []int{0, 49, 50} {
+					user := users[points]
+					closed, err := model.GetGachaWorld(user.Id, closeAt)
+					require.NoError(t, err)
+					require.True(t, closed.Settled)
+					require.Len(t, closed.Board, 4)
+					require.Zero(t, closed.Me.FinalRank)
+					require.Zero(t, closed.Me.PrizeShards)
+					before := gachaState(t, user.Id, closeAt)
+					_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "world_rank", ItemID: &season.SeasonKey, RequestID: uuid.NewString()}, closeAt)
+					require.ErrorIs(t, err, model.ErrGachaWorldReward)
+					require.Equal(t, before, gachaState(t, user.Id, closeAt), "ineligible claims do not change any player resources")
+				}
+				for index, user := range []model.User{ties[0], ties[1], users[51], crosser} {
+					closed, err := model.GetGachaWorld(user.Id, closeAt)
+					require.NoError(t, err)
+					require.Equal(t, index+1, closed.Me.FinalRank)
+					require.Positive(t, closed.Me.PrizeShards)
+					before := gachaState(t, user.Id, closeAt)
+					beforeShards := 0
+					if own := before.Girls[hero]; own != nil {
+						beforeShards = own.Shards
+					}
+					claim := model.GachaActionIntent{Action: "world_rank", ItemID: &season.SeasonKey, RequestID: uuid.NewString()}
+					paid, err := model.ApplyGachaAction(user.Id, claim, closeAt)
+					require.NoError(t, err)
+					require.Equal(t, beforeShards+closed.Me.PrizeShards, paid.Save.Girls[hero].Shards)
+					replay, err := model.ApplyGachaAction(user.Id, claim, closeAt)
+					require.NoError(t, err)
+					require.Equal(t, paid, replay)
+					claim.RequestID = uuid.NewString()
+					_, err = model.ApplyGachaAction(user.Id, claim, closeAt)
+					require.ErrorIs(t, err, model.ErrGachaWorldReward)
+				}
+			})
+		}
+	})
+	t.Run("world_settled_low_score_history_keeps_recorded_prizes", func(t *testing.T) {
+		for _, edition := range []int{1, 2} {
+			t.Run(fmt.Sprintf("edition_%d", edition), func(t *testing.T) {
+				monday := time.Date(2030, 3, 4, 0, 0, 0, 0, time.FixedZone("Beijing", 8*3600)).AddDate(0, 0, 7*(edition-1))
+				now := monday.AddDate(0, 0, 7)
+				hero, prize := "c03", 40
+				if edition == 2 {
+					hero, prize = "xs039", 80
+				}
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				state.Girls[hero] = &model.GachaOwnedGirl{Shards: 9}
+				seedGachaState(t, user.Id, state)
+				season := model.GachaWorldSeason{SeasonKey: monday.Format("2006-01-02"), Edition: edition, Hero: hero, ClosesAt: monday.AddDate(0, 0, 5).UnixMilli(), Settled: true}
+				entry := model.GachaWorldEntry{SeasonKey: season.SeasonKey, UserID: user.Id, Hero: hero, Edition: edition, Name: "历史获奖者", Points: 50, ReachedAt: monday.UnixMilli(), FinalRank: 1, PrizeShards: prize, ChestMask: 31, Pending: true}
+				require.NoError(t, model.DB.Create(&season).Error)
+				require.NoError(t, model.DB.Create(&entry).Error)
+				view, err := model.GetGachaWorld(user.Id, now)
+				require.NoError(t, err)
+				require.NotNil(t, view.Previous)
+				require.Equal(t, season.SeasonKey, view.Previous.SeasonKey)
+				require.Len(t, view.PreviousBoard, 1)
+				require.Equal(t, 50, view.PreviousBoard[0].Points)
+				require.Equal(t, prize, view.PreviousBoard[0].Shards)
+				require.Len(t, view.Unclaimed, 1)
+				require.Equal(t, edition, view.Unclaimed[0].Edition)
+				claim := model.GachaActionIntent{Action: "world_rank", ItemID: &season.SeasonKey, RequestID: uuid.NewString()}
+				paid, err := model.ApplyGachaAction(user.Id, claim, now)
+				require.NoError(t, err)
+				require.Equal(t, 9+prize, paid.Save.Girls[hero].Shards)
+				replay, err := model.ApplyGachaAction(user.Id, claim, now)
+				require.NoError(t, err)
+				require.Equal(t, paid, replay)
+				claim.RequestID = uuid.NewString()
+				_, err = model.ApplyGachaAction(user.Id, claim, now)
+				require.ErrorIs(t, err, model.ErrGachaWorldReward)
+				require.NoError(t, model.SettleGachaWorld(context.Background(), now))
+				again, err := model.GetGachaWorld(user.Id, now)
+				require.NoError(t, err)
+				require.Empty(t, again.Unclaimed)
+				require.Equal(t, view.PreviousBoard, again.PreviousBoard)
+				require.Equal(t, 9+prize, gachaState(t, user.Id, now).Girls[hero].Shards)
+			})
+		}
 	})
 }

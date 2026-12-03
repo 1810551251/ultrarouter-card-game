@@ -111,7 +111,7 @@ function harness(t, { signedIn = true, responder, url = "https://example.test/ga
     });
   };
   w.addEventListener("error", event => errors.push(event.message));
-  const files = [...w.document.querySelectorAll('script[src^="js/"]')].map(script => script.getAttribute("src").split("?")[0]);
+  const files = [...w.document.querySelectorAll('script[src^="frontend/js/"]')].map(script => script.getAttribute("src").split("?")[0]);
   w.eval(files.map(file => fs.readFileSync(path.join(root, file), "utf8")).join("\n;\n") + `
     window.__authority = { Store, SITE, nav, doGacha, levelUp, starUp, toggleSquad, unslot, toggleMulti,
       openGirl, openCodex, unlockCodexHero, pickChapter, pickStage, openWarehouse, startBattle, resumeBattle, exitBattle, recoverBattle,

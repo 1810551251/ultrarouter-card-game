@@ -1,14 +1,15 @@
+const { scriptPath } = require("./helpers/game-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const {JSDOM} = require("jsdom");
 const read = name => fs.readFileSync(path.join(__dirname,"..",name),"utf8");
-const catalog = name => JSON.parse(read(`backend/model/gacha_${name}.json`));
+const catalog = name => JSON.parse(read(`backend/model/catalogs/gacha_${name}.json`));
 
 function desk(context) {
   const dom = new JSDOM(read("index.html"),{runScripts:"outside-only"}); context.after(() => dom.window.close());
-  dom.window.eval(["config","store","data","ui","progression","atelier","dispatch","workshop"].map(name => read(`js/${name}.js`)).join("\n;\n") + `\nfunction requireGame(){return Store.ready()}\nwindow.deskTest={Store,openWorkshop,paintWorkshop,setDispatchRoom,dispatchAction,dispatchClockPick,dispatchInk,dispatchPick,dispatchEvidenceBag,setup(value){SAVE=value}};`);
+  dom.window.eval(["config","store","data","ui","progression","atelier","dispatch","workshop"].map(name => read(scriptPath(name))).join("\n;\n") + `\nfunction requireGame(){return Store.ready()}\nwindow.deskTest={Store,openWorkshop,paintWorkshop,setDispatchRoom,dispatchAction,dispatchClockPick,dispatchInk,dispatchPick,dispatchEvidenceBag,setup(value){SAVE=value}};`);
   const view = dom.window.deskTest, document = dom.window.document, rules = catalog("dispatch"), day = "2026-11-26";
   const bureau = {clock:{hints:[{a:"moon",op:"next",b:"ash"},{a:"tide",op:"notfirst"}],guesses:[],solved:false},route:{tiles:"cache fog spring vault spring beacon fog cache spring beacon vault spring".split(" "),track:[],status:"open",light:5,cargo:0},mirror:{roster:rules.mirrors[0].pool,scene:0,attempts:0,won:false}};
   const state = {girls:{c01:{level:12,star:2}},squad:["c01"],mats:{},gold:50,dispatch:{relics:{},mosaic:{week:"2026-W48",cleared:0,marks:[0,4,8]}},daily:{date:day,dispatch:bureau},casebook:{evidence:{ember:1,echo:3},endings:{silent_bell:{revealed:1}}}};

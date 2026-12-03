@@ -39,7 +39,7 @@ type GachaIssuedDifficulty struct {
 	GachaDifficultyEncounter
 }
 
-//go:embed gacha_difficulty.json
+//go:embed catalogs/gacha_difficulty.json
 var gachaDifficultyData []byte
 
 var gachaDifficulty = func() GachaDifficultyCatalog {

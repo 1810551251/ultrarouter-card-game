@@ -60,12 +60,18 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_CARD_SOURCE", "此卡不在该途径的获取名单，请查看图鉴来源"
 	case errors.Is(err, model.ErrGachaLadder):
 		status, code, message = http.StatusConflict, "GACHA_LADDER_CHANGED", "排名或领取状态已变化，请刷新后重试"
+	case errors.Is(err, model.ErrGachaAdventure):
+		status, code, message = http.StatusConflict, "GACHA_ADVENTURE_CHANGED", "航程已变化或当前操作不可用，请重新查看海图"
+	case errors.Is(err, model.ErrGachaAdventureTeam):
+		status, code, message = http.StatusConflict, "GACHA_ADVENTURE_TEAM", "出战伙伴均已退场，请换上存活伙伴或重置航程"
 	case errors.Is(err, model.ErrGachaLadderLimit):
 		status, code, message = http.StatusConflict, "GACHA_LADDER_LIMIT", "挑战后冷却10秒，每天5次挑战于北京时间05:00重置"
 	case errors.Is(err, model.ErrGachaIntent):
 		status, code, message = http.StatusBadRequest, "GACHA_INVALID_INTENT", "操作参数不正确"
 	case errors.Is(err, model.ErrGachaStage):
 		status, code, message = http.StatusBadRequest, "GACHA_STAGE_UNKNOWN", "关卡不存在"
+	case errors.Is(err, model.ErrGachaTeamShared):
+		status, code, message = http.StatusBadRequest, "GACHA_TEAM_SHARED", "同一少女只能在一支队伍中出战，请先在本队或其他队伍中调整"
 	case errors.Is(err, model.ErrGachaTeam):
 		status, code, message = http.StatusBadRequest, "GACHA_TEAM_INVALID", "请先上阵已拥有的少女，队伍最多六人且不能重复"
 	case errors.Is(err, model.ErrGachaLocked):

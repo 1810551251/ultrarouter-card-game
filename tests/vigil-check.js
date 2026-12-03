@@ -8,11 +8,11 @@ const read = file => fs.readFileSync(path.join(__dirname,"..",file),"utf8");
 function setup(context) {
   const dom = new JSDOM('<div id="modal-mask"><main></main></div>',{runScripts:"outside-only"});
   context.after(() => dom.window.close());
-  const rules = JSON.parse(read("backend/model/gacha_vigil.json"));
+  const rules = JSON.parse(read("backend/model/catalogs/gacha_vigil.json"));
   const save = {girls:{c01:{star:2},c02:{star:1},c03:{star:2},c04:{star:2}},squad:["c01"],mats:{break_seal:10},daily:{},casebook:{evidence:{ember:2,echo:2,key:2}}};
   const view = {tab:"vigil",id:"c01",epoch:1}, calls = [];
   Object.assign(dom.window,{SAVE:save,view,Store:{sessionEpoch:1,ready:() => true,profile:{vigil:rules,cases:{evidence:{ember:"余烬拓片",echo:"回声蜡片",key:"门纹钥印"}}},mutate:async (action,fields) => { calls.push([action,JSON.parse(JSON.stringify(fields))]); return null; }},currentWorkshop:() => view,esc:String,toast:() => {},refreshCultivationViews:() => {}});
-  dom.window.eval(read("js/vigil.js") + `\nfunction paintWorkshop(){document.querySelector('main').innerHTML=vigilWorkshopPanel(view.id,view.vigilChoice)}\nwindow.vt={paintWorkshop,vigilQuote,vigilAction,selectVigilPath,selectVigilAspect};paintWorkshop();`);
+  dom.window.eval(read("frontend/js/features/progression/vigil.js") + `\nfunction paintWorkshop(){document.querySelector('main').innerHTML=vigilWorkshopPanel(view.id,view.vigilChoice)}\nwindow.vt={paintWorkshop,vigilQuote,vigilAction,selectVigilPath,selectVigilAspect};paintWorkshop();`);
   return {save,view,calls,api:dom.window.vt,store:dom.window.Store,dom:dom.window.document};
 }
 

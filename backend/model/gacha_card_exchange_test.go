@@ -1,0 +1,270 @@
+package model
+
+import (
+	"maps"
+	"slices"
+	"testing"
+	"time"
+
+	"github.com/QuantumNous/new-api/common"
+	"github.com/stretchr/testify/require"
+)
+
+func TestGachaCardShopOffersEveryOrdinarySRAndRejectsWorldSourceChanges(t *testing.T) {
+	now := time.Date(2026, 12, 3, 10, 0, 0, 0, gameZone)
+	offers := map[string]GachaShopItem{}
+	for _, offer := range gachaCardOffers() {
+		offers[offer.ID] = offer
+	}
+	count := 0
+	for _, girl := range gachaCatalog.Girls {
+		if girl.Rarity != "SR" || gachaCardHasSource(&girl, "world") {
+			continue
+		}
+		count++
+		t.Run(girl.ID, func(t *testing.T) {
+			offer, present := offers["card_offer_"+girl.ID]
+			require.True(t, present, "every ordinary SR keeps an intact-card offer")
+			state := newGachaState(now)
+			state.Market = GachaMarketStock{Bought: map[string]int{}}
+			state.Mats[cardStone("SR")] = offer.Price
+			require.NoError(t, buyGachaShopItem(state, offer.ID, now))
+			require.True(t, gachaCardOwned(state.Girls[girl.ID]))
+			require.Equal(t, gachaInitialStars(&girl), state.Girls[girl.ID].Star)
+			require.Zero(t, state.Mats[cardStone("SR")])
+			require.Equal(t, 1, state.Market.Bought[offer.ID])
+		})
+	}
+	require.Positive(t, count)
+
+	t.Run("world_source_blocks_new_and_already_published_offers", func(t *testing.T) {
+		girl := gachaGirl("c11")
+		require.NotNil(t, girl)
+		priorSources := girl.Sources
+		girl.Sources = append(slices.Clone(priorSources), "world")
+		t.Cleanup(func() { girl.Sources = priorSources })
+		for _, offer := range gachaCardOffers() {
+			require.NotEqual(t, girl.ID, offer.Resource, "a world card cannot enter a regenerated shelf")
+		}
+		offer := gachaShopItem("card_offer_" + girl.ID)
+		require.NotNil(t, offer, "exercise the stale published offer as well as shelf filtering")
+		state := newGachaState(now)
+		state.Market = GachaMarketStock{Bought: map[string]int{}}
+		state.Mats[cardStone("SR")] = offer.Price
+		before, err := common.Marshal(state)
+		require.NoError(t, err)
+		require.ErrorIs(t, buyGachaShopItem(state, offer.ID, now), ErrGachaCardSource)
+		after, err := common.Marshal(state)
+		require.NoError(t, err)
+		require.Equal(t, before, after, "a rejected purchase preserves cards, stones, inventory and daily state")
+	})
+}
+
+func TestGachaCardInvestmentRejectsInvalidRefundsAndClaims(t *testing.T) {
+	for _, resource := range []string{"stamina", "multi", "permits", "summon_sr_choice", "card_stone_sr", "arena_coin", "shard:c06", "evidence:missing", "break_blue_fake", "break_mythic_crystal", "unknown"} {
+		t.Run(resource, func(t *testing.T) {
+			state := newGachaState(time.Now())
+			state.Girls["c01"].Investment = &GachaCardInvestment{Paid: map[string]int{resource: 1}}
+			require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState)
+		})
+	}
+	for _, amount := range []int{-1, 0, gachaMaxResource + 1} {
+		state := newGachaState(time.Now())
+		state.Girls["c01"].Investment = &GachaCardInvestment{Paid: map[string]int{"gold": amount}}
+		require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState)
+	}
+	state := newGachaState(time.Now())
+	state.Girls["c01"].Star, state.Girls["c01"].Level = 0, 0
+	state.Girls["c01"].Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 1}}
+	require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState)
+	for _, pair := range [][2]int{{-1, 0}, {gachaMaxResource + 1, 0}, {0, -1}, {0, 1}, {99, 4}, {109, 5}, {gachaMaxResource, gachaMaxResource}} {
+		state = newGachaState(time.Now())
+		state.TotalPull, state.SummonChests = pair[0], pair[1]
+		require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState, "%v", pair)
+	}
+	for _, pair := range [][2]int{{0, 0}, {10, 1}, {100, 4}, {110, 5}, {200, 8}} {
+		state = newGachaState(time.Now())
+		state.TotalPull, state.SummonChests = pair[0], pair[1]
+		require.NoError(t, initializeGachaInvestments(state), "%v", pair)
+	}
+}
+
+func TestGachaCardRebirthPreservesDailyQuotasThroughReacquisition(t *testing.T) {
+	now := time.Date(2026, 12, 2, 1, 0, 0, 0, time.UTC)
+	state, id, path := newGachaState(now), "c01", "lantern"
+	own := state.Girls[id]
+	own.Vigil = &GachaVigil{Path: path}
+	state.Daily.VigilMarks = map[string]int{id: gachaVigil.DailyLimit}
+	state.Daily.EffortSpent = map[string]int{id: 10}
+	for _, dismantle := range []bool{false, true} {
+		if dismantle {
+			// Production dismantling requires the card to leave every preset.
+			setGachaActiveSquad(state, []string{"c08", "c06", "c12"})
+		}
+		require.NoError(t, resetGachaCard(state, gachaGirl(id), own, &GachaActionResult{}, dismantle))
+		require.NoError(t, validateGachaBuildState(state))
+		require.Equal(t, gachaVigil.DailyLimit, state.Daily.VigilMarks[id])
+		require.Equal(t, 10, state.Daily.EffortSpent[id])
+		if dismantle {
+			_, err := grantGachaExchangeCard(state, gachaGirl(id))
+			require.NoError(t, err)
+		}
+		require.NoError(t, applyGachaVigil(state, GachaActionIntent{Action: "vigil_bind", GirlID: &id, Choice: &path}, &GachaActionResult{}))
+		snapshot := &GachaRunSnapshot{Squad: []string{id}}
+		issueGachaVigil(state, snapshot)
+		settleGachaVigil(state, &GachaStage{ID: "s1"}, snapshot, &GachaBattleReport{}, &GachaFinishResult{Win: true})
+		require.Zero(t, own.Vigil.Marks, "rebinding cannot earn beyond the account's daily quota")
+	}
+	regenGachaState(state, now.Add(24*time.Hour))
+	require.Empty(t, state.Daily.VigilMarks)
+	require.Empty(t, state.Daily.EffortSpent)
+}
+
+func TestGachaCardRebirthRefundsConsumedBooksAndSkillPoints(t *testing.T) {
+	now, id := time.Now(), "c01"
+	state := newGachaState(now)
+	state.Captain.Level = 2
+	state.Mats["field_notes"] = 100
+	intent := GachaActionIntent{Action: "card_feed", GirlID: &id, Materials: map[string]int{"field_notes": 100}}
+	before := beginGachaCardSpend(state, intent)
+	require.NoError(t, applyGachaFeed(state, intent, &GachaActionResult{}))
+	require.NoError(t, before.record(state, intent))
+	require.Equal(t, map[string]int{"field_notes": 1}, state.Girls[id].Investment.Paid)
+	require.NoError(t, resetGachaCard(state, gachaGirl(id), state.Girls[id], &GachaActionResult{}, false))
+	require.Equal(t, 100, state.Mats["field_notes"], "unconsumed books are never refunded a second time")
+	require.ErrorIs(t, resetGachaCard(state, gachaGirl(id), state.Girls[id], &GachaActionResult{}, false), ErrGachaCultivationLocked)
+
+	state.Captain.Level, state.Girls[id].Level = 10, 10
+	state.SkillPool.Points, state.Mats["skill_credit"] = 2, 1
+	state.Gold = 5000
+	line := "normal"
+	intent = GachaActionIntent{Action: "skill_auto", GirlID: &id, Choice: &line}
+	before = beginGachaCardSpend(state, intent)
+	require.NoError(t, applyGachaSkillAction(state, intent, &GachaActionResult{}, now))
+	require.NoError(t, before.record(state, intent))
+	require.Equal(t, 3, state.Girls[id].Investment.Paid["skill_credit"])
+	require.NoError(t, resetGachaCard(state, gachaGirl(id), state.Girls[id], &GachaActionResult{}, false))
+	require.Equal(t, 3, state.Mats["skill_credit"]+state.SkillPool.Points)
+	require.Equal(t, 5000, state.Gold)
+}
+
+func TestGachaCardRebirthPreflightsEntireRefund(t *testing.T) {
+	for _, overflow := range []string{"resource", "gem", "carry"} {
+		t.Run(overflow, func(t *testing.T) {
+			state, id := newGachaState(time.Now()), "c01"
+			own := state.Girls[id]
+			own.Level = 2
+			own.Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 20, "evidence:echo": 1}}
+			state.Casebook = &GachaCasebook{Evidence: map[string]int{"echo": 0}}
+			switch overflow {
+			case "resource":
+				state.Casebook.Evidence["echo"] = gachaMaxResource
+			case "gem":
+				own.Gems = []string{"ruby", "ruby"}
+				state.GemInventory["ruby"] = gachaMaxResource - 1
+			case "carry":
+				own.Carry = "keepsake_lens"
+				state.CarryInventory = map[string]int{own.Carry: gachaMaxResource}
+			}
+			before, err := common.Marshal(state)
+			require.NoError(t, err)
+			out := &GachaActionResult{}
+			require.ErrorIs(t, resetGachaCard(state, gachaGirl(id), own, out, false), ErrGachaCapacity)
+			after, err := common.Marshal(state)
+			require.NoError(t, err)
+			require.Equal(t, before, after)
+			require.Empty(t, out.Drops)
+		})
+	}
+}
+
+func TestGachaCardLegacyConversionCannotBeReapplied(t *testing.T) {
+	state, id := newGachaState(time.Now()), "c01"
+	state.CardInvestmentEdition = 0
+	state.Girls[id].WeaponLevel = 1
+	require.NoError(t, initializeGachaInvestments(state))
+	paid := maps.Clone(state.Girls[id].Investment.Paid)
+	require.Equal(t, gachaEquipment.LevelCosts[0], paid["forge_ore"])
+	require.NoError(t, initializeGachaInvestments(state))
+	require.Equal(t, paid, state.Girls[id].Investment.Paid)
+	state.CardInvestmentEdition = 0
+	require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState, "a ledger cannot also be treated as a pre-ledger save")
+	state.CardInvestmentEdition = 1
+	require.NoError(t, resetGachaCard(state, gachaGirl(id), state.Girls[id], &GachaActionResult{}, false))
+	require.NoError(t, initializeGachaInvestments(state))
+	require.Empty(t, state.Girls[id].Investment.Paid)
+}
+
+func TestGachaCardLegacyRanksNeverInventColoredBreakthroughSpending(t *testing.T) {
+	state, id := newGachaState(time.Now()), "c01"
+	state.CardInvestmentEdition = 0
+	state.Captain.Level = 150
+	own := state.Girls[id]
+	own.Level = 150
+	own.Training = &GachaCardTraining{Grade: len(gachaTraining.Grades) - 1, Plus: 5}
+	require.NoError(t, initializeGachaInvestments(state))
+	require.Positive(t, own.Investment.Paid["training_ink"], "legacy costs remain conservatively reconstructable")
+	for _, tier := range gachaTraining.BreakMaterials {
+		for material := range tier.Materials {
+			require.Zero(t, own.Investment.Paid[material], material)
+			require.Zero(t, state.Mats[material], material)
+		}
+	}
+	require.NoError(t, resetGachaCard(state, gachaGirl(id), own, &GachaActionResult{}, false))
+	for _, tier := range gachaTraining.BreakMaterials {
+		for material := range tier.Materials {
+			require.Zero(t, state.Mats[material], "unpaid new materials cannot enter the account by rebirthing an old card")
+		}
+	}
+}
+
+func TestGachaCardAdvancedBreakthroughRequiresCurrentLevelWithoutPartialSpending(t *testing.T) {
+	for step, tier := range gachaTraining.BreakMaterials {
+		t.Run(tier.Color, func(t *testing.T) {
+			state, id := newGachaState(time.Date(2026, 12, 3, 10, 0, 0, 0, gameZone)), "c01"
+			state.Captain.Level = gachaCatalog.Growth.MaxLevel
+			state.Gold, state.Token = 100_000, 321
+			state.Mats["training_ink"], state.Mats["break_seal"] = 99_999, 999
+			for _, stockTier := range gachaTraining.BreakMaterials {
+				for material, amount := range stockTier.Materials {
+					state.Mats[material] = amount
+				}
+			}
+			own := state.Girls[id]
+			own.Level, own.PeakLevel, own.Exp = tier.Level-1, tier.Level, 50
+			own.Training = &GachaCardTraining{Grade: len(gachaTraining.Grades) - 1, Plus: step}
+			require.True(t, validGachaCardTraining(own), "already earned breakthrough progress remains valid")
+			intent := GachaActionIntent{Action: "card_breakthrough", GirlID: &id}
+			before, err := common.Marshal(state)
+			require.NoError(t, err)
+			out := &GachaActionResult{}
+			require.ErrorIs(t, applyGachaTrainingAction(state, intent, out), ErrGachaCultivationLocked,
+				"current level must meet this node even if the card reached that level in the past")
+			after, err := common.Marshal(state)
+			require.NoError(t, err)
+			require.Equal(t, before, after, "rejection cannot change any balance, ledger, training rank or daily progress")
+			require.Empty(t, out.Drops)
+
+			own.Level = tier.Level
+			require.NoError(t, applyGachaTrainingAction(state, intent, &GachaActionResult{}))
+			require.Equal(t, step+1, own.Training.Plus, "the exact level boundary opens this breakthrough")
+			require.Equal(t, tier.Level, own.Level)
+			require.Equal(t, 50, own.Exp)
+			for material := range tier.Materials {
+				require.Zero(t, state.Mats[material], "success consumes the four configured materials")
+			}
+		})
+	}
+}
+
+func TestGachaCardRebirthReturnsEnhancedCarryWithoutRefundingItTwice(t *testing.T) {
+	state, id := newGachaState(time.Now()), "c01"
+	own := state.Girls[id]
+	own.Level, own.Carry, own.CarryXP = 2, "keepsake_lens", 100
+	state.CarryInventory = map[string]int{}
+	require.NoError(t, resetGachaCard(state, gachaGirl(id), own, &GachaActionResult{}, false))
+	require.Equal(t, 1, state.CarryInventory["keepsake_lens"])
+	require.Equal(t, 1, state.CarryStoredXP["keepsake_lens"][100])
+	require.Zero(t, state.Mats["carry_stone_green"])
+	require.Empty(t, own.Carry)
+}

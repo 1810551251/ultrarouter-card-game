@@ -191,7 +191,7 @@ func (b *gachaCombat) joineryCleanse(u *gachaCombatUnit, count int) {
 		return
 	}
 	j := u.Joinery
-	for _, field := range []*int{&u.StunT, &j.Confused, &j.HealBlock, &j.Bound, &j.Heavy, &u.DotT, &u.SlowT, &u.DefBreakT, &j.Suppressed} {
+	for _, field := range []*int{&u.StunT, &j.Confused, &j.HealBlock, &u.SilenceT, &j.Bound, &j.Heavy, &u.DotT, &u.SlowT, &u.DefBreakT, &j.Suppressed} {
 		if count > 0 && *field > 0 {
 			*field = 0
 			count--
@@ -449,7 +449,7 @@ func (b *gachaCombat) actJoinery(u *gachaCombatUnit, team, foes []*gachaCombatUn
 	usable := joineryActive(u)
 	e := GachaBattleEvent{Kind: "action", Wave: b.wave, Round: b.rounds, Src: u.UID, Targets: []GachaBattleTarget{}}
 	switch {
-	case usable && u.Rage >= 100:
+	case usable && u.SilenceT == 0 && u.Rage >= 100:
 		skill := u.girl.Skills.JoineryUltimate
 		u.Rage = min(100, u.castRefund)
 		e.Skill, e.SkillKey, e.SkillName, e.DurationMS = true, "xs039-skill-2", skill.Name, 2520
@@ -477,7 +477,7 @@ func (b *gachaCombat) actJoinery(u *gachaCombatUnit, team, foes []*gachaCombatUn
 				e.Targets = append(e.Targets, b.damageOptions(u, target, mult*(1+u.skillBoost), int(math.Round(skill.IgnoreSpDef*100)), true, 0, false, true))
 			}
 		}
-	case usable && j.Peg > 0 && j.Cooldown == 0:
+	case usable && u.SilenceT == 0 && j.Peg > 0 && j.Cooldown == 0:
 		skill := u.girl.Skills.Skill
 		j.Peg--
 		j.Cooldown = skill.Cooldown

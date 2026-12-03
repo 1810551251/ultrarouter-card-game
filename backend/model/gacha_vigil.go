@@ -60,7 +60,7 @@ type GachaVigil struct {
 	Overdraw bool   `json:"overdraw"`
 }
 
-//go:embed gacha_vigil.json
+//go:embed catalogs/gacha_vigil.json
 var gachaVigilJSON []byte
 
 var gachaVigil = func() GachaVigilRules {

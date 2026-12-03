@@ -30,7 +30,7 @@ type GachaCarryRules struct {
 	Stones  map[string]int            `json:"stones"`
 }
 
-//go:embed gacha_carry.json
+//go:embed catalogs/gacha_carry.json
 var gachaCarryJSON []byte
 
 var gachaCarry = func() GachaCarryRules {

@@ -121,11 +121,12 @@ func TestGachaFormationIntentAndDualRosterCompatibility(t *testing.T) {
 		state.Cleared["s6"] = true
 		squad = slices.Clone(ids[:count])
 		require.NoError(t, applyGachaProgressionAction(nil, 1, state, GachaActionIntent{Action: "teams_save", Squad: &squad}, &GachaActionResult{}, now))
-		assert.Equal(t, squad[:count/2], state.Squad)
+		assert.Equal(t, ids, state.Squad, "trial save must not change the normal formation")
+		assert.Equal(t, squad[:count/2], state.Progression.TrialSquad)
 		assert.Equal(t, squad[count/2:], state.Progression.ReserveSquad)
 		_, snapshot, err := specialGachaProgressionStage("dual_trial", state, now)
 		require.NoError(t, err)
-		assert.Equal(t, state.Squad, snapshot.DualSquads[0])
+		assert.Equal(t, state.Progression.TrialSquad, snapshot.DualSquads[0])
 		assert.Equal(t, state.Progression.ReserveSquad, snapshot.DualSquads[1])
 		frozen := slices.Clone(snapshot.DualSquads[1])
 		state.Progression.ReserveSquad[0] = state.Squad[0]

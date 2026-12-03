@@ -4,14 +4,14 @@ const path = require("node:path");
 const test = require("node:test");
 const {JSDOM} = require("jsdom");
 const read = file => fs.readFileSync(path.join(__dirname,"..",file),"utf8");
-const market = JSON.parse(read("backend/model/gacha_market.json"));
+const market = JSON.parse(read("backend/model/catalogs/gacha_market.json"));
 
 function player(t) {
  const dom=new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal-box"></div></body>',{runScripts:"dangerously"});
  t.after(()=>dom.window.close());const w=dom.window,calls=[];
  const state={token:300,stamina:45,staminaMax:120,daily:{shopBought:{}},mats:{arena_coin:35,stamina_pack_30:1},market:{slot:1000,next:2000,token_slot:500,token_next:5000,bought:{}}};
- Object.assign(w,{SAVE:state,Store:{profile:{market,items:JSON.parse(read("backend/model/gacha_items.json"))},sessionEpoch:3,ready:()=>true,serverNow:()=>1500,mutate:async(action,fields)=>{calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;}},requireGame:()=>true,esc:String,nav:()=>{},showModal:html=>{w.document.getElementById("modal-box").innerHTML=html;},closeModal:()=>{w.document.getElementById("modal-box").innerHTML="";},renderTopbar:()=>{},toast:()=>{},fleetLoad:async()=>{},renderBag:()=>{},SITE_ACCOUNT:{quota:5000000},quotaToE:value=>value/500000});
- w.eval(read("js/market.js"));return {w,calls,state,body:w.document.getElementById("shop-body"),modal:w.document.getElementById("modal-box")};
+ Object.assign(w,{SAVE:state,Store:{profile:{market,items:JSON.parse(read("backend/model/catalogs/gacha_items.json"))},sessionEpoch:3,ready:()=>true,serverNow:()=>1500,mutate:async(action,fields)=>{calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;}},requireGame:()=>true,esc:String,nav:()=>{},showModal:html=>{w.document.getElementById("modal-box").innerHTML=html;},closeModal:()=>{w.document.getElementById("modal-box").innerHTML="";},renderTopbar:()=>{},toast:()=>{},fleetLoad:async()=>{},renderBag:()=>{},SITE_ACCOUNT:{quota:5000000},quotaToE:value=>value/500000});
+ w.eval(read("frontend/js/features/economy/market.js"));return {w,calls,state,body:w.document.getElementById("shop-body"),modal:w.document.getElementById("modal-box")};
 }
 
 test("token purchases share the daily allowance and quote the game day with main prices",async t=>{
@@ -58,10 +58,10 @@ test("token quotes survive other-shop restocks but require a fresh server day af
 });
 
 test("shop resources, pack sizes and ladder tickets share their server definitions",()=>{
- const ids=new Set(),items=JSON.parse(read("backend/model/gacha_items.json")).items;
+ const ids=new Set(),items=JSON.parse(read("backend/model/catalogs/gacha_items.json")).items;
  for(const offer of market.offers){assert(!ids.has(offer.id));ids.add(offer.id);assert(offer.price>0&&offer.amount>0&&offer.limit>0);assert(items[offer.resource]||["gold","stamina","multi","mat_r","mat_sr","mat_ssr"].includes(offer.resource));}
  const supply=market.offers.find(offer=>offer.id==="stamina_supply");assert.deepEqual([supply.amount,supply.price,market.token_daily_limit,market.refresh_price],[30,20,20,45]);
- assert.deepEqual(market.restock_shops,['arena','dungeon','expedition','guild']);
+ assert.deepEqual(market.restock_shops,['arena','dungeon','expedition','guild','card']);
  assert.deepEqual(market.offers.filter(offer=>offer.shop==='token').map(({id,price,amount})=>[id,price,amount]),[['gold',30,150],['stamina_supply',20,30],['mat_r',15,20],['mat_sr',25,10],['mat_ssr',40,5],['multi',80,1]]);
  assert.deepEqual(Object.values(market.packs).sort((a,b)=>a-b),[30,60,120]);assert.deepEqual(market.ladder_rewards.map(tier=>tier.limited_ticket),[5,4,3,2,1,1]);
 });

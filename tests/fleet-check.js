@@ -23,11 +23,12 @@ function setup(context, guild = null, hash = "") {
   };
   const window = dom.window;
   Object.assign(window, { Store: store, SITE: { ep: { fleet: "/api/user/gacha/fleet" } }, ELEM: {}, SAVE: { stamina: 90, squad: ["c01"] }, requireGame: () => true, renderTopbar() {}, toast: notice => notices.push(notice) });
-  const ui = fs.readFileSync(path.join(__dirname, "../js/ui.js"), "utf8");
+  const ui = fs.readFileSync(path.join(__dirname, "../frontend/js/shared/ui.js"), "utf8");
   window.eval(ui.slice(ui.indexOf("function esc("), ui.indexOf("/* ---------- 页面路由")));
-  window.eval(`${fs.readFileSync(path.join(__dirname, "../js/data.js"), "utf8")}\nwindow.GIRLS = GIRLS;`);
-  window.eval(fs.readFileSync(path.join(__dirname, "../js/reward-chests.js"), "utf8"));
-  window.eval(fs.readFileSync(path.join(__dirname, "../js/fleet.js"), "utf8"));
+  window.eval(`${fs.readFileSync(path.join(__dirname, "../frontend/js/data/data.js"), "utf8")}\nwindow.GIRLS = GIRLS;`);
+  window.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/shared/reward-chests.js"), "utf8"));
+  window.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/harbor/fleet.js"), "utf8"));
+  window.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/rankings/rankings.js"), "utf8"));
   const document = window.document;
   const click = selector => {
     const target = document.querySelector(selector);
@@ -50,7 +51,8 @@ test("directory shows safe public entries, pages by cursor, and posts only the j
   await click('[data-fleet-act="previous"]');
   await click('[data-fleet-act="recruit"]');
   assert.deepEqual(calls, [["guild_join", { item_id: "00000002" }]]);
-  await click('[data-fleet-act="hall"]');
+  assert.equal(document.querySelector('[data-fleet-act="hall"]'), null);
+  await window.openFleetRanking("power", document.getElementById("opener"));
   await click('[data-fleet-tab="collection"]');
   assert.match(document.querySelector(".fleet-standing").textContent, /第 78 名/);
   assert.match(document.querySelector(".rank-list").textContent, /25\.0%/);
@@ -76,7 +78,8 @@ test("cooperative commands use server eligibility and wait for confirmed grants"
 test("older rankings and late session responses cannot replace the current tab", async context => {
   const { window, document, click, store } = setup(context);
   await window.renderFleet();
-  await click('[data-fleet-act="hall"]');
+  assert.equal(document.querySelector('[data-fleet-act="hall"]'), null);
+  await window.openFleetRanking("power", document.getElementById("opener"));
   const immediate = store.api;
   let release;
   store.api = () => new Promise(done => { release = done; });
@@ -164,6 +167,7 @@ function upgradedGuild() {
     members: [{ user_id: 14, name: "会长", role: "leader" }, { user_id: 22, name: "<img src=x>", role: "member" }],
     raid_stages: [
       { stage: 1, name: "守卫", required_level: 1, hp: 900, max_hp: 24000, active: true, unlocked: true, participated: true, token: 40, material: "mat_sr", material_count: 3, coins: 60, gold: 250 },
+      { stage: 6, name: "禁潮巡卫", required_level: 2, hp: 98000000, max_hp: 98000000, unlocked: true, afflictions: ["silence", "slow"], description: "禁魔：禁止释放怒气技能 1 次行动，保留怒气，可净化。", damage_ranking: [{rank:1,user_id:22,name:"第二副本贡献者",damage:12000,attempts:1,member:true}], resources: {training_ink:40}, coins:400 },
       { stage: 2, name: "统领", required_level: 3, hp: 60000, max_hp: 60000, unlocked: true, token: 70, material: "mat_ssr", material_count: 2, coins: 90 },
       { stage: 3, name: "主宰", required_level: 5, hp: 120000, max_hp: 120000, unlocked: false, token: 110, material: "mat_ssr", material_count: 4, coins: 140 },
     ],
@@ -211,7 +215,60 @@ test("guild challenge starts server replay after confirmation and deduplicates r
   assert.equal(started[0][0].result, receipt.report);
   assert.equal(started[0][0].ready_at, 6000);
   assert.equal(started[0][1], false);
-  assert.equal(document.querySelectorAll(".guild-raid-card").length, 3);
+  assert.equal(document.querySelectorAll(".guild-raid-card").length, 4);
+});
+
+test("players choose any unlocked raid using its stable ID and the selected raid keeps its own ranking", async context => {
+  const guild = upgradedGuild(), { window, document, click, calls } = setup(context, guild);
+  await window.renderFleet(); await click('[data-fleet-tab="raid"]');
+  assert.equal(document.querySelector("[data-guild-raid-focus]").dataset.guildRaidFocus, "1");
+  assert.equal(guild.raid_stages[0].cleared, undefined);
+  await click('[data-fleet-act="raidSelect"][data-value="6"]');
+  assert.equal(document.querySelector("[data-guild-raid-focus]").dataset.guildRaidFocus, "6");
+  assert.equal(document.querySelector('[data-fleet-act="attack"]').dataset.value, "6");
+  assert.equal(document.querySelector('[data-fleet-act="attack"]').disabled, false, "Lv2 can be attacked before Lv1 is cleared");
+  assert.match(document.querySelector(".guild-damage-board").textContent, /第二副本贡献者/);
+  assert.match(document.querySelector(".guild-raid-focus").textContent, /保留怒气，可净化/);
+  assert.equal(document.querySelectorAll("[data-guild-affliction]").length, 2);
+  const stamina = window.SAVE.stamina;
+  await click('[data-fleet-act="attack"]');
+  assert.deepEqual(calls.at(-1), ["guild_attack", {count:6}]);
+  assert.equal(window.SAVE.stamina, stamina);
+  await window.fleetLoad(true);
+  assert.equal(document.querySelector("[data-guild-raid-focus]").dataset.guildRaidFocus, "6", "profile refresh keeps the selected stable ID");
+  await click('[data-fleet-act="raidSelect"][data-value="2"]');
+  assert.equal(document.querySelector('[data-fleet-act="attack"]').disabled, false);
+  await click('[data-fleet-act="attack"]');
+  assert.deepEqual(calls.at(-1), ["guild_attack", {count:2}], "Lv3 sends ID2, not display position3");
+  assert.doesNotMatch(document.querySelector(".guild-raid-focus").textContent, /第二副本贡献者/);
+});
+
+test("locked, cleared, exhausted and stale raid controls cannot submit an attack", async context => {
+  const guild = upgradedGuild(), { window, document, click, calls } = setup(context, guild);
+  await window.renderFleet(); await click('[data-fleet-tab="raid"]');
+  await click('[data-fleet-act="raidSelect"][data-value="3"]');
+  assert.equal(document.querySelector('[data-fleet-act="attack"]').disabled, true);
+  assert.match(document.querySelector('[data-fleet-act="attack"]').textContent, /Lv.5/);
+  await click('[data-fleet-act="attack"]');
+  const forged = document.createElement("button");
+  forged.dataset.fleetAct = "attack";
+  for (const value of ["3", "999", "0", "NaN"]) {
+    forged.dataset.value = value;
+    await window.fleetClick({target:forged});
+  }
+  await click('[data-fleet-act="raidSelect"][data-value="6"]');
+  const stale = document.querySelector('[data-fleet-act="attack"]');
+  guild.raid_stages[1].unlocked = false;
+  await window.fleetClick({target:stale});
+  guild.raid_stages[1].unlocked = true; guild.raid_stages[1].cleared = true;
+  await window.fleetClick({target:stale});
+  guild.raid_stages[1].cleared = false; guild.attempts_today = 2;
+  await window.fleetClick({target:stale});
+  guild.attempts_today = 0; window.SAVE.stamina = 9;
+  await window.fleetClick({target:stale});
+  window.SAVE.stamina = 90; window.SAVE.squad = [];
+  await window.fleetClick({target:stale});
+  assert.deepEqual(calls, []);
 });
 
 test("a guild battle response from an old account cannot start playback", async context => {

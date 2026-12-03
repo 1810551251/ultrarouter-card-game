@@ -20,6 +20,8 @@ class ReleasePrivacyTests(unittest.TestCase):
         self.directory = Path(self.temporary.name)
         self.root = self.directory/'project'
         self.root.mkdir()
+        (self.root/'frontend').mkdir()
+        shutil.copyfile(PROJECT/'frontend/manifest.json', self.root/'frontend/manifest.json')
         (self.root/'release-review.json').write_text('{"files": {}}', encoding='utf-8')
         spec = importlib.util.spec_from_file_location('privacy_audit', PROJECT/'scripts/audit-release.py')
         self.audit = importlib.util.module_from_spec(spec)
@@ -40,7 +42,7 @@ class ReleasePrivacyTests(unittest.TestCase):
         return self.audit.scan(files, markers)
 
     def test_same_origin_and_localhost_settings_pass(self):
-        self.write('js/config.js', b'const apiBase = ""; const home = "http://localhost:8080";')
+        self.write('frontend/js/core/config.js', b'const apiBase = ""; const home = "http://localhost:8080";')
         findings, _ = self.scan()
         self.assertEqual(findings, [])
 
@@ -67,7 +69,7 @@ class ReleasePrivacyTests(unittest.TestCase):
                 self.assertTrue(asset['source'].startswith('assets/originals/world/'))
 
     def test_site_domain_blocks_release_without_printing_its_value(self):
-        self.write('js/config.js', b'const apiBase = "https://INTERNAL.EXAMPLE/api";')
+        self.write('frontend/js/core/config.js', b'const apiBase = "https://INTERNAL.EXAMPLE/api";')
         findings, _ = self.scan()
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0]['category'], 'private_marker')
@@ -88,7 +90,7 @@ class ReleasePrivacyTests(unittest.TestCase):
 
     def test_windows_path_marker_matches_forward_slash_source(self):
         self.markers.write_text(json.dumps(['C:\\private\\deploy']), encoding='utf-8')
-        self.write('js/config.js', b'workspace = "C:/private/deploy"')
+        self.write('frontend/js/core/config.js', b'workspace = "C:/private/deploy"')
         findings, _ = self.scan()
         self.assertEqual([item['category'] for item in findings], ['private_marker'])
 
@@ -128,7 +130,7 @@ class ReleasePrivacyTests(unittest.TestCase):
             target = self.root/'scripts'/name
             target.parent.mkdir(exist_ok=True)
             shutil.copyfile(PROJECT/'scripts'/name, target)
-        self.write('js/config.js', b'const apiBase = "https://internal.example/api";')
+        self.write('frontend/js/core/config.js', b'const apiBase = "https://internal.example/api";')
         result = subprocess.run([
             sys.executable, str(self.root/'scripts/package-release.py'),
             '--private-markers', str(self.markers),
@@ -172,7 +174,7 @@ class ReleasePrivacyTests(unittest.TestCase):
             target = self.root/'scripts'/name
             target.parent.mkdir(exist_ok=True)
             shutil.copyfile(PROJECT/'scripts'/name, target)
-        self.write('js/config.js', b'const apiBase = "";')
+        self.write('frontend/js/core/config.js', b'const apiBase = "";')
         self.write('.env', b'SESSION_SECRET=not-for-publication')
         self.write('.local/data/game.db', b'private database')
         self.write('.local/release-private-markers.json', self.markers.read_bytes())

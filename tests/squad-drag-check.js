@@ -21,7 +21,7 @@ function harness(context, count = 6) {
   }};
   w.__notices = notices;
   w.requireGame = () => w.Store.ready();
-  w.eval(["js/data.js", "js/ui.js", "js/progression.js"].map(read).join("\n;\n") + `
+  w.eval(["frontend/js/data/data.js", "frontend/js/shared/ui.js", "frontend/js/features/progression/progression.js"].map(read).join("\n;\n") + `
     toast = message => __notices.push(message); renderTopbar = () => {};
     window.api = {renderSquad, selectSquadSlot, toggleSquad, unslot,
       get save() { return SAVE; }, setSave(value) { SAVE = value; },
@@ -183,4 +183,32 @@ test("clicking a selected member and then an empty slot uses the same server-own
   assert.deepEqual(clone(h.api.save.squad),ids.slice(0,3));
   h.accept(h.calls[0]); await pending;
   assert.equal(h.api.selected,null);
+});
+
+test("workshop uses six slots for button and mutation", async context => {
+  const h = harness(context,4), w = h.w;
+  w.CULTIVATION_STATS = {};
+  w.SQUAD_LIMIT = 6;
+  Object.defineProperty(w,"SAVE",{get:() => h.api.save});
+  w.eval(read("frontend/js/features/progression/workshop.js") + `
+    currentWorkshop = () => ({id:"c21",tab:"overview"});
+    paintWorkshop = () => {}; refreshCultivationViews = () => {};
+    window.ws = {button:workshopSquadButton, action:workshopSquadAction};
+  `);
+  for (const count of [4,5]) {
+    h.api.setSave({...h.api.save,squad:ids.slice(0,count)});
+    assert.ok(!w.ws.button("c21").includes("disabled"));
+    const pending = w.ws.action();
+    const call = h.calls.at(-1);
+    assert.equal(call.fields.squad.length,count+1);
+    assert.equal(call.fields.squad.at(-1),"c21");
+    call.resolve(null); await pending;
+  }
+  h.api.setSave({...h.api.save,squad:ids.slice(0,6)});
+  assert.ok(w.ws.button("c21").includes("6/6"));
+  assert.ok(w.ws.button("c21").includes("disabled"));
+  const count = h.calls.length;
+  await w.ws.action();
+  assert.equal(h.calls.length,count);
+  assert.ok(!w.ws.button(ids[0]).includes("disabled"));
 });

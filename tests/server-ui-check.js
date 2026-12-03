@@ -4,8 +4,8 @@ const assert = require("node:assert/strict");
 const { JSDOM } = require("jsdom");
 
 const root = path.resolve(__dirname, "..");
-const catalog = JSON.parse(fs.readFileSync(path.join(root, "backend/model/gacha_catalog.json")));
-const market = JSON.parse(fs.readFileSync(path.join(root, "backend/model/gacha_market.json")));
+const catalog = JSON.parse(fs.readFileSync(path.join(root, "backend/model/catalogs/gacha_catalog.json")));
+const market = JSON.parse(fs.readFileSync(path.join(root, "backend/model/catalogs/gacha_market.json")));
 const clone = value => JSON.parse(JSON.stringify(value));
 const server = {
   revision: 2, active: null, rejectFinish: false, calls: [], quota: 2500000,
@@ -14,7 +14,7 @@ const server = {
     multi: 1, multiOn: false, daily: { date: "2026-11-17", tokenGained: 0, shopBought:{} },
     market: {slot:Date.now()-1000, next:Date.now()+3600000, token_slot:Date.now()-3600000, token_next:Date.now()+86400000, bought:{}},
     pity: 0, totalPull: 0, squad: ["c08", "c06", "c01", "c12"],
-    girls: Object.fromEntries(["c08", "c06", "c01", "c12"].map(id => [id, { star: 1, level: 1, exp: 0, shards: 0 }])),
+    girls: Object.fromEntries(["c08", "c06", "c01", "c12", "c02"].map(id => [id, { star: 1, level: 1, exp: 0, shards: 0 }])),
     cleared: { s1: true }, stars: { s1: 3 }, history: [], mats: { mat_r: 0, mat_sr: 0, mat_ssr: 0 },
   },
 };
@@ -53,7 +53,15 @@ w.fetch = async (url, options) => {
     }
     if (body.action === "level") { server.save.gold -= 35; server.save.girls[body.girl_id].level++; }
     if (body.action === "multi") server.save.multiOn = body.enabled;
-    if (body.action === "squad") server.save.squad = body.squad;
+    if (!Array.isArray(server.save.teams)) { server.save.teams = [clone(server.save.squad), [], [], []]; server.save.team_on = 1; }
+    if (body.action === "squad") {
+      server.save.squad = body.squad;
+      server.save.teams[server.save.team_on - 1] = clone(body.squad);
+    }
+    if (body.action === "team_select") {
+      server.save.team_on = body.count;
+      server.save.squad = clone(server.save.teams[body.count - 1] || []);
+    }
     if (body.action === "shop") {
       const offer = market.offers.find(item => item.id === body.item_id);
       if (offer.shop === "token") server.save.token -= offer.price;
@@ -133,10 +141,10 @@ function report(live) {
     ] };
 }
 
-w.eval([...w.document.querySelectorAll('script[src^="js/"]')].map(script =>
+w.eval([...w.document.querySelectorAll('script[src^="frontend/js/"]')].map(script =>
   fs.readFileSync(path.join(root, script.getAttribute("src").split("?")[0]), "utf8")).join("\n;\n") + `
 ;window.G = {Store, nav, startBattle, resumeBattle, recoverBattle, exitBattle, battleEnd,
-  openGirl, levelUp, toggleSquad, closeModal, renderSquad, playServerBattle,
+  openGirl, levelUp, toggleSquad, closeModal, renderSquad, playServerBattle, switchTeam,
   get save(){return SAVE}, get battle(){return BAT}, get running(){return battleRunning},
   setBattle(value){BAT=value; battleRunning=true;},
   speedUp(){sleep=async()=>{};}, lockGame};`);
@@ -180,7 +188,23 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(w.document.querySelectorAll("#node-track .node.locked").length === 6, "nightmare rifts remain locked before their corresponding rifts are cleared");
   G.nav("page-squad");
   check(!w.document.querySelector('#owned-list [data-id="c14"]'), "shard-only heroes do not appear in the formation roster");
-  check(w.document.querySelectorAll("#owned-list .card").length === 4, "formation roster only contains acquired heroes");
+  check(w.document.querySelectorAll("#owned-list .card").length === 5, "formation roster only contains acquired heroes");
+  const teamTabs = () => [...w.document.querySelectorAll("#team-tabs .ch-tab")];
+  check(teamTabs().length === 4 && teamTabs()[0].classList.contains("on"), "squad page shows four presets with the active one highlighted");
+  check(teamTabs()[0].textContent.includes("4/6") && teamTabs()[1].textContent.includes("0/6"), "each preset shows its own member count");
+  await G.switchTeam(2);
+  check(G.save.team_on === 2 && G.save.squad.length === 0 && teamTabs()[1].classList.contains("on"), "switching to an empty preset makes it the live squad");
+  const switchIntent = server.calls.filter(c => c.body?.action === "team_select").at(-1).body;
+  check(Object.keys(switchIntent).sort().join() === "action,count,request_id", "team switch sends only the slot number, never a squad payload");
+  await G.toggleSquad("c02");
+  check(G.save.squad.join() === "c02" && G.save.teams[1].join() === "c02" && G.save.teams[0].length === 4, "editing a preset only rewrites that preset");
+  await G.switchTeam(1);
+  check(G.save.squad.join() === "c08,c06,c01,c12", "switching back restores the first preset");
+  await G.switchTeam(2);
+  await G.toggleSquad("c01");
+  check(G.save.squad.join() === "c02", "a girl already fielding in another preset cannot join this preset");
+  check([...w.document.body.children].map(el => el.textContent).join("|").includes("已在队伍1"), "blocked cross-preset pick tells the player which preset holds her");
+  await G.switchTeam(1);
   G.openGirl("c14");
   check(w.document.body.dataset.page === "page-codex", "unacquired hero details open in the codex");
   check(w.document.querySelector('#codex-grid [data-codex-id="c14"]').dataset.status === "shards", "codex shows the shard-only hero's actual acquisition state");

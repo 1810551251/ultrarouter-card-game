@@ -8,7 +8,7 @@ const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 
 function player() {
   const context=vm.createContext({window:{},document:{addEventListener(){}},console});
-  vm.runInContext(read("js/battle.js")+`
+  vm.runInContext(read("frontend/js/features/battle/battle.js")+`
     let draws=0, logs=[];
     updateUnit=()=>{};renderBattle=()=>{draws++};renderBattleTimeline=()=>{};batLog=text=>logs.push(text);
     globalThis.api={mergeBattleEvent,get draws(){return draws},logs};
@@ -37,6 +37,6 @@ test("imported art, explicit rotations, and exclusive acquisition are present in
   assert.deepEqual(card.sources,["world"]);assert.equal(card.initialStars,5);assert.equal(card.base.spAtk,78);
   assert.equal(card.skills["xs039-skill-2"].name,"空壳留震·三榫共鸣");
   for(const asset of [card.img,card.battleImg,...["skill","xs039-skill-2"].flatMap(skill=>["cast","impact"].map(phase=>`content/cards/xs039/assets/fx/${skill}/${phase}.webp`))]) assert.ok(fs.statSync(path.join(root,asset)).size>0);
-  const rotation=JSON.parse(read("backend/model/gacha_world.json")).rotations.at(-1);
+  const rotation=JSON.parse(read("backend/model/catalogs/gacha_world.json")).rotations.at(-1);
   assert.equal(rotation.starts,"2026-11-30");assert.equal(rotation.heroes[0],"xs039");assert.equal(new Set(rotation.heroes).size,rotation.heroes.length);
 });

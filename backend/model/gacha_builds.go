@@ -96,12 +96,12 @@ func validGachaSigil(sigil *GachaSigil) bool {
 
 func validateGachaBuildState(state *GachaGameState) error {
 	for id, marks := range state.Daily.VigilMarks {
-		if !gachaCardOwned(state.Girls[id]) || state.Girls[id].Vigil == nil || marks < 0 || marks > gachaVigil.DailyLimit {
+		if gachaGirl(id) == nil || state.Girls[id] == nil || marks < 0 || marks > gachaVigil.DailyLimit {
 			return ErrGachaRunState
 		}
 	}
 	for id, spent := range state.Daily.EffortSpent {
-		if !gachaCardOwned(state.Girls[id]) || spent < 0 || spent > 10 {
+		if gachaGirl(id) == nil || state.Girls[id] == nil || spent < 0 || spent > 10 {
 			return ErrGachaRunState
 		}
 	}
@@ -142,6 +142,42 @@ func validateGachaBuildState(state *GachaGameState) error {
 		if count < 0 || count > gachaMaxResource {
 			return ErrGachaRunState
 		}
+	}
+	if err := validateGachaTeams(state); err != nil {
+		return err
+	}
+	return nil
+}
+
+// validateGachaTeams rejects tampered presets: at most four squads of up to GachaSquadLimit
+// distinct owned girls each, and the active slot must match the live Squad.
+func validateGachaTeams(state *GachaGameState) error {
+	if len(state.Teams) != 4 {
+		return ErrGachaRunState
+	}
+	if state.TeamOn < 1 || state.TeamOn > 4 {
+		return ErrGachaRunState
+	}
+	seen := map[string]int{}
+	for index, team := range state.Teams {
+		if len(team) > GachaSquadLimit {
+			return ErrGachaRunState
+		}
+		for i, id := range team {
+			own := state.Girls[id]
+			if !gachaCardOwned(own) || gachaGirl(id) == nil || slices.Contains(team[:i], id) {
+				return ErrGachaRunState
+			}
+			// One girl, one preset: owning her twice across slots is a shared
+			// roster, which the four-preset feature explicitly forbids.
+			if _, ok := seen[id]; ok {
+				return ErrGachaRunState
+			}
+			seen[id] = index
+		}
+	}
+	if !slices.Equal(state.Teams[state.TeamOn-1], state.Squad) {
+		return ErrGachaRunState
 	}
 	return nil
 }

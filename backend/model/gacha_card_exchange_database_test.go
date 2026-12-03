@@ -1,0 +1,296 @@
+package model_test
+
+import (
+	"maps"
+	"slices"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/QuantumNous/new-api/model"
+	"github.com/google/uuid"
+	"github.com/stretchr/testify/require"
+)
+
+// Runs under each dialect of TestGachaAuthorityDatabaseMatrix.
+func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
+	t.Run("card_colored_breakthrough_spending_and_rebirth_are_atomic", func(t *testing.T) {
+		probe := gachaUser(t)
+		profile, err := model.GetGachaProfile(probe.Id, now)
+		require.NoError(t, err)
+		require.Len(t, profile.Training.BreakMaterials, 5)
+		for step, tier := range profile.Training.BreakMaterials {
+			t.Run(tier.Color, func(t *testing.T) {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				id := "c01"
+				state.Captain.Level = 150
+				state.Girls[id].Level = tier.Level
+				state.Girls[id].Training = &model.GachaCardTraining{Grade: 6, Plus: step}
+				state.Gold, state.Mats["training_ink"], state.Mats["break_seal"] = 1_000_000, 1_000_000, 1_000_000
+				keys := slices.Sorted(maps.Keys(tier.Materials))
+				require.Len(t, keys, 4)
+				for material, amount := range tier.Materials {
+					state.Mats[material] = amount + 4
+				}
+				missing := keys[0]
+				state.Mats[missing] = tier.Materials[missing] - 1
+				seedGachaState(t, user.Id, state)
+				var before, after model.GachaPlayer
+				require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
+				intent := model.GachaActionIntent{Action: "card_breakthrough", GirlID: &id, RequestID: uuid.NewString()}
+				_, err := model.ApplyGachaAction(user.Id, intent, now)
+				require.ErrorIs(t, err, model.ErrGachaFunds)
+				require.NoError(t, model.DB.First(&after, "user_id = ?", user.Id).Error)
+				require.Equal(t, before.State, after.State, "one missing colored material rolls back every price and rank change")
+				require.Equal(t, before.Revision, after.Revision)
+				var receipts int64
+				require.NoError(t, model.DB.Model(&model.GachaAction{}).Where("user_id = ? AND request_id = ?", user.Id, intent.RequestID).Count(&receipts).Error)
+				require.Zero(t, receipts)
+
+				state.Mats[missing] = tier.Materials[missing] + 4
+				seedGachaState(t, user.Id, state)
+				spent, err := model.ApplyGachaAction(user.Id, intent, now)
+				require.NoError(t, err)
+				require.Equal(t, step+1, spent.Save.Girls[id].Training.Plus)
+				for material, amount := range tier.Materials {
+					require.Equal(t, 4, spent.Save.Mats[material], material)
+					require.Equal(t, amount, spent.Save.Girls[id].Investment.Paid[material], material)
+				}
+				replay, err := model.ApplyGachaAction(user.Id, intent, now)
+				require.NoError(t, err)
+				require.Equal(t, spent, replay, "breakthrough replay cannot spend colored materials twice")
+
+				rebirth := model.GachaActionIntent{Action: "card_rebirth", GirlID: &id, RequestID: uuid.NewString()}
+				refunded, err := model.ApplyGachaAction(user.Id, rebirth, now)
+				require.NoError(t, err)
+				require.Equal(t, state.Gold, refunded.Save.Gold)
+				require.Equal(t, state.Mats["training_ink"], refunded.Save.Mats["training_ink"])
+				require.Equal(t, state.Mats["break_seal"], refunded.Save.Mats["break_seal"])
+				for material, amount := range tier.Materials {
+					require.Equal(t, amount+4, refunded.Save.Mats[material], material)
+				}
+				require.Empty(t, refunded.Save.Girls[id].Investment.Paid)
+				replay, err = model.ApplyGachaAction(user.Id, rebirth, now)
+				require.NoError(t, err)
+				require.Equal(t, refunded, replay, "rebirth replay cannot mint another set of colored materials")
+				rebirth.RequestID = uuid.NewString()
+				_, err = model.ApplyGachaAction(user.Id, rebirth, now)
+				require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+			})
+		}
+	})
+	t.Run("card_dismantle_preserves_inactive_and_trial_formations", func(t *testing.T) {
+		for _, location := range []string{"inactive_preset", "trial", "reserve"} {
+			t.Run(location, func(t *testing.T) {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				id, mode := "xs140", "owned"
+				state.Girls[id] = &model.GachaOwnedGirl{Star: 2, Level: 1}
+				switch location {
+				case "inactive_preset":
+					state.Teams[3] = []string{id}
+				case "trial":
+					state.Progression.TrialSquad = []string{id}
+				case "reserve":
+					state.Progression.ReserveSquad = []string{id}
+				}
+				seedGachaState(t, user.Id, state)
+				var before, after model.GachaPlayer
+				require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
+				intent := model.GachaActionIntent{Action: "card_dismantle", RequestID: uuid.NewString(), GirlID: &id, Choice: &mode}
+				_, err := model.ApplyGachaAction(user.Id, intent, now)
+				require.ErrorIs(t, err, model.ErrGachaTeam)
+				require.NoError(t, model.DB.First(&after, "user_id = ?", user.Id).Error)
+				require.Equal(t, before.State, after.State, "rejecting the sale preserves every preset and resource")
+				require.Equal(t, before.Revision, after.Revision)
+
+				state.Teams[3] = []string{}
+				state.Progression.TrialSquad, state.Progression.ReserveSquad = []string{}, []string{}
+				seedGachaState(t, user.Id, state)
+				out, err := model.ApplyGachaAction(user.Id, intent, now)
+				require.NoError(t, err, "a failed dismantle does not consume the request receipt")
+				require.Zero(t, out.Save.Girls[id].Star)
+				require.Equal(t, 12, out.Save.Mats["card_stone_sr"])
+				replay, err := model.ApplyGachaAction(user.Id, intent, now)
+				require.NoError(t, err)
+				require.Equal(t, out, replay)
+			})
+		}
+	})
+	t.Run("card_exchange_selection_refund_and_replay", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		state.TotalPull = 100
+		state.Mats["card_stone_sr"] = 60
+		state.Mats["card_stone_r"] = 12
+		state.Mats["card_stone_s"] = 12
+		state.Mats["field_notes"] = 20
+		state.Captain.Level = 20
+		seedGachaState(t, user.Id, state)
+		act := func(i model.GachaActionIntent) *model.GachaActionResult {
+			i.RequestID = uuid.NewString()
+			out, e := model.ApplyGachaAction(user.Id, i, now)
+			require.NoError(t, e)
+			replay, e := model.ApplyGachaAction(user.Id, i, now)
+			require.NoError(t, e)
+			require.Equal(t, out.Revision, replay.Revision)
+			return out
+		}
+		fail := func(i model.GachaActionIntent) {
+			i.RequestID = uuid.NewString()
+			_, e := model.ApplyGachaAction(user.Id, i, now)
+			require.Error(t, e)
+		}
+		for n := 1; n <= 4; n++ {
+			act(model.GachaActionIntent{Action: "summon_chest", Count: &n})
+		}
+		fifth := 5
+		fail(model.GachaActionIntent{Action: "summon_chest", Count: &fifth})
+		forbidden, chosen := "xs039", "xs140"
+		fail(model.GachaActionIntent{Action: "summon_choice", GirlID: &forbidden})
+		out := act(model.GachaActionIntent{Action: "summon_choice", GirlID: &chosen})
+		require.True(t, out.Results[0].IsNew)
+		require.Zero(t, out.Save.Mats["summon_sr_choice"])
+		fail(model.GachaActionIntent{Action: "summon_choice", GirlID: &chosen})
+		before := out.Save.Mats["field_notes"]
+		feed := act(model.GachaActionIntent{Action: "card_feed", GirlID: &chosen, Materials: map[string]int{"field_notes": 2}})
+		require.Equal(t, 2, feed.Save.Girls[chosen].Investment.Paid["field_notes"])
+		reborn := act(model.GachaActionIntent{Action: "card_rebirth", GirlID: &chosen})
+		require.Equal(t, before, reborn.Save.Mats["field_notes"])
+		require.Equal(t, 1, reborn.Save.Girls[chosen].Level)
+		fail(model.GachaActionIntent{Action: "card_rebirth", GirlID: &chosen})
+		mode := "owned"
+		gone := act(model.GachaActionIntent{Action: "card_dismantle", GirlID: &chosen, Choice: &mode})
+		require.Zero(t, gone.Save.Girls[chosen].Star)
+		require.Equal(t, 72, gone.Save.Mats["card_stone_sr"])
+		fail(model.GachaActionIntent{Action: "card_dismantle", GirlID: &chosen, Choice: &mode})
+		for _, id := range []string{"card_trade_r", "card_trade_s"} {
+			act(model.GachaActionIntent{Action: "shop", ItemID: &id})
+		}
+		offer := "card_offer_xs083"
+		bought := act(model.GachaActionIntent{Action: "shop", ItemID: &offer})
+		require.Equal(t, 2, bought.Save.Girls["xs083"].Star)
+		require.Equal(t, 18, bought.Save.Mats["card_stone_sr"])
+		require.Zero(t, bought.Save.Mats["card_stone_r"])
+		require.Zero(t, bought.Save.Mats["card_stone_s"])
+		fail(model.GachaActionIntent{Action: "shop", ItemID: &offer})
+		onTeam := bought.Save.Squad[0]
+		fail(model.GachaActionIntent{Action: "card_dismantle", GirlID: &onTeam, Choice: &mode})
+	})
+	t.Run("card_rebirth_legacy_conversion_once", func(t *testing.T) {
+		user := gachaUser(t)
+		s := gachaState(t, user.Id, now)
+		id := s.Squad[0]
+		s.CardInvestmentEdition = 0
+		s.Girls[id].Investment = nil
+		s.Girls[id].WeaponLevel = 1
+		seedGachaState(t, user.Id, s)
+		personal := gachaState(t, user.Id, now)
+		amount := personal.Girls[id].Investment.Paid["forge_ore"]
+		require.Positive(t, amount)
+		result, e := model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "card_rebirth", RequestID: uuid.NewString(), GirlID: &id}, now)
+		require.NoError(t, e)
+		require.Equal(t, s.Mats["forge_ore"]+amount, result.Save.Mats["forge_ore"])
+		again := gachaState(t, user.Id, now)
+		require.Empty(t, again.Girls[id].Investment.Paid)
+	})
+	t.Run("card_exchange_concurrent_choice_has_one_winner_and_bound_replay", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		state.Mats["summon_sr_choice"] = 1
+		seedGachaState(t, user.Id, state)
+		ids := []string{"xs140", "xs083"}
+		requests := []string{uuid.NewString(), uuid.NewString()}
+		results, errs := make([]*model.GachaActionResult, 2), make([]error, 2)
+		var wg sync.WaitGroup
+		for index := range 2 {
+			wg.Go(func() {
+				results[index], errs[index] = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "summon_choice", RequestID: requests[index], GirlID: &ids[index]}, now)
+			})
+		}
+		wg.Wait()
+		winner := 0
+		if errs[0] != nil {
+			winner = 1
+		}
+		require.NoError(t, errs[winner])
+		require.ErrorIs(t, errs[1-winner], model.ErrGachaFunds)
+		state = gachaState(t, user.Id, now)
+		require.Zero(t, state.Mats["summon_sr_choice"])
+		require.Positive(t, state.Girls[ids[winner]].Star)
+		require.Nil(t, state.Girls[ids[1-winner]])
+		replay, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "summon_choice", RequestID: requests[winner], GirlID: &ids[winner]}, now)
+		require.NoError(t, err)
+		require.Equal(t, results[winner].Revision, replay.Revision)
+		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "summon_choice", RequestID: requests[winner], GirlID: &ids[1-winner]}, now)
+		require.ErrorIs(t, err, model.ErrGachaReplay)
+	})
+	t.Run("card_dismantle_full_stones_rolls_back_refund_and_can_retry", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		id, mode := "xs140", "owned"
+		state.Girls[id] = &model.GachaOwnedGirl{Star: 2, Level: 2, Investment: &model.GachaCardInvestment{Paid: map[string]int{"field_notes": 1}}}
+		state.Mats["field_notes"], state.Mats["card_stone_sr"] = 4, 1_000_000_000
+		seedGachaState(t, user.Id, state)
+		var before, after model.GachaPlayer
+		require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
+		intent := model.GachaActionIntent{Action: "card_dismantle", RequestID: uuid.NewString(), GirlID: &id, Choice: &mode}
+		_, err := model.ApplyGachaAction(user.Id, intent, now)
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		require.NoError(t, model.DB.First(&after, "user_id = ?", user.Id).Error)
+		require.Equal(t, before.State, after.State)
+		require.Equal(t, before.Revision, after.Revision)
+		var recorded int64
+		require.NoError(t, model.DB.Model(&model.GachaAction{}).Where("user_id = ? AND request_id = ?", user.Id, intent.RequestID).Count(&recorded).Error)
+		require.Zero(t, recorded)
+		state.Mats["card_stone_sr"] = 0
+		seedGachaState(t, user.Id, state)
+		out, err := model.ApplyGachaAction(user.Id, intent, now)
+		require.NoError(t, err)
+		require.Zero(t, out.Save.Girls[id].Star)
+		require.Equal(t, 5, out.Save.Mats["field_notes"])
+		require.Equal(t, 12, out.Save.Mats["card_stone_sr"])
+	})
+	t.Run("card_rebirth_denies_unsettled_battle_and_keeps_resources", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		id := state.Squad[0]
+		state.Girls[id].Level = 2
+		state.Girls[id].Investment = &model.GachaCardInvestment{Paid: map[string]int{"field_notes": 1}}
+		seedGachaState(t, user.Id, state)
+		run, err := model.StartGachaRun(user.Id, "s1", uuid.NewString(), now)
+		require.NoError(t, err)
+		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "card_rebirth", RequestID: uuid.NewString(), GirlID: &id}, now)
+		require.ErrorIs(t, err, model.ErrGachaRunState)
+		state = gachaState(t, user.Id, now)
+		require.Equal(t, 2, state.Girls[id].Level)
+		require.Equal(t, 1, state.Girls[id].Investment.Paid["field_notes"])
+		_, err = model.FinishGachaRun(user.Id, run.ID, true, now)
+		require.NoError(t, err)
+		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "card_rebirth", RequestID: uuid.NewString(), GirlID: &id}, now)
+		require.NoError(t, err)
+	})
+	t.Run("card_s_rarity_star_refund_and_independent_stone", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		id, mode := "xs031", "owned"
+		state.Girls[id] = &model.GachaOwnedGirl{Level: 1, Star: 1, Shards: 200}
+		state.Mats["mat_r"] = 1000
+		seedGachaState(t, user.Id, state)
+		out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "star", RequestID: uuid.NewString(), GirlID: &id}, now)
+		require.NoError(t, err)
+		require.Equal(t, 2, out.Save.Girls[id].Star)
+		require.Less(t, out.Save.Mats["mat_r"], 1000)
+		out, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "card_rebirth", RequestID: uuid.NewString(), GirlID: &id}, now)
+		require.NoError(t, err)
+		require.Equal(t, 1000, out.Save.Mats["mat_r"])
+		require.Equal(t, 200, out.Save.Girls[id].Shards)
+		require.Equal(t, 1, out.Save.Girls[id].Star)
+		out, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "card_dismantle", RequestID: uuid.NewString(), GirlID: &id, Choice: &mode}, now)
+		require.NoError(t, err)
+		require.Equal(t, 10, out.Save.Mats["card_stone_s"])
+		require.Zero(t, out.Save.Mats["card_stone_r"])
+		require.Equal(t, 200, out.Save.Girls[id].Shards)
+	})
+}

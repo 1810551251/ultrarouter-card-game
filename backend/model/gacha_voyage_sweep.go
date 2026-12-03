@@ -15,7 +15,7 @@ var (
 )
 
 func gachaSweepPrizes(point *GachaVoyagePoint) []GachaVoyagePrize {
-	if point.RelicTier != 0 || !slices.Contains([]string{"story", "hard", "resources"}, point.Kind) {
+	if point.RelicTier != 0 || !slices.Contains([]string{"story", "hard", "nightmare", "resources"}, point.Kind) {
 		return nil
 	}
 	if len(point.Prize) > 0 {
@@ -28,13 +28,15 @@ func gachaSweepPrizes(point *GachaVoyagePoint) []GachaVoyagePrize {
 }
 
 func validateGachaSweepIntent(intent GachaActionIntent) error {
-	if intent.ItemID == nil || intent.Count == nil || *intent.Count != 1 && *intent.Count != 3 || intent.Choice == nil || intent.Materials != nil || intent.GirlID != nil || intent.Squad != nil || intent.Enabled != nil || intent.OpponentID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil || intent.Config != nil {
+	if intent.ItemID == nil || intent.Count == nil || *intent.Count != 1 && *intent.Count != 3 || intent.Choice == nil || intent.Materials != nil || intent.GirlID != nil || intent.Squad != nil || intent.OpponentID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil || intent.Config != nil {
 		return ErrGachaIntent
 	}
 	if _, err := gachaCalendarDay(*intent.Choice); err != nil {
 		return ErrGachaIntent
 	}
 	if point := gachaVoyage.Stages[*intent.ItemID]; point == nil || len(point.SweepPrize) == 0 {
+		return ErrGachaIntent
+	} else if intent.Enabled != nil && (!*intent.Enabled || point.ExtraSweepPrice <= 0 || *intent.Count != 1) {
 		return ErrGachaIntent
 	}
 	return nil
@@ -72,7 +74,16 @@ func sweepGachaVoyage(tx *gorm.DB, userID int, state *GachaGameState, intent Gac
 		return ErrGachaSweepDate
 	}
 	point, count := gachaVoyage.Stages[*intent.ItemID], *intent.Count
-	if err := checkGachaVoyagePoint(state, point); err != nil {
+	paid := intent.Enabled != nil && *intent.Enabled
+	err := checkGachaVoyagePoint(state, point)
+	if paid {
+		if !errors.Is(err, ErrGachaVoyageLimit) {
+			return ErrGachaIntent
+		}
+		if state.Token < point.ExtraSweepPrice {
+			return ErrGachaFunds
+		}
+	} else if err != nil {
 		return err
 	}
 	if !state.Cleared[point.ID] || state.Stars[point.ID] != gachaMaxStars {
@@ -103,7 +114,9 @@ func sweepGachaVoyage(tx *gorm.DB, userID int, state *GachaGameState, intent Gac
 		seen[prize.Item] = true
 		prizes[index].Amount *= count
 	}
-	if err := spendGachaVoyageAttempts(state, point, count); err != nil {
+	if paid {
+		state.Token -= point.ExtraSweepPrice
+	} else if err := spendGachaVoyageAttempts(state, point, count); err != nil {
 		return err
 	}
 	notices, err := verifyGachaDispatchSweep(state, point, count)
@@ -119,6 +132,9 @@ func sweepGachaVoyage(tx *gorm.DB, userID int, state *GachaGameState, intent Gac
 	}
 	state.Activity = budget.Activity
 	advanceGachaCaptainTaskBy(state, "voyage", count)
+	if point.Kind == "resources" {
+		advanceGachaCaptainTaskBy(state, "supplies", count)
+	}
 	result.Drops = append(drops, notices...)
 	return nil
 }

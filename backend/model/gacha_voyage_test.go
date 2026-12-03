@@ -12,9 +12,12 @@ import (
 func TestGachaVoyageRoutesHaveIndependentKeysAndRealBattleDefinitions(t *testing.T) {
 	seen := map[string]bool{}
 	chests := map[string]bool{}
-	require.Len(t, gachaVoyage.Chapters, 4)
-	for _, chapter := range gachaVoyage.Chapters {
+	require.Len(t, gachaVoyage.Chapters, 23)
+	for index, chapter := range gachaVoyage.Chapters {
 		for mode, length := range map[string]int{"story": 8, "hard": 3, "nightmare": 2} {
+			if index >= 4 && mode == "story" {
+				length = 3
+			}
 			route := chapter.Routes[mode]
 			require.Len(t, route, length)
 			for _, id := range route {
@@ -40,8 +43,8 @@ func TestGachaVoyageRoutesHaveIndependentKeysAndRealBattleDefinitions(t *testing
 			}
 		}
 	}
-	require.Len(t, seen, 52)
-	require.Len(t, chests, 36)
+	require.Len(t, seen, 204)
+	require.Len(t, chests, 207)
 	require.Len(t, gachaVoyage.Resources, 6)
 	for _, id := range gachaVoyage.Resources {
 		point := gachaVoyage.Stages[id]
@@ -107,7 +110,7 @@ func TestGachaVoyageChestCannotBorrowStarsOrClaimTwice(t *testing.T) {
 	state.Mats["training_manual"] = 0
 	require.NoError(t, claimGachaVoyageChest(state, id, result))
 	assert.True(t, state.VoyageClaims[id])
-	assert.Len(t, result.Drops, 2)
+	assert.Len(t, result.Drops, 4)
 	assert.ErrorIs(t, claimGachaVoyageChest(state, id, result), ErrGachaVoyageChest)
 	intent := GachaActionIntent{Action: "voyage_chest", RequestID: uuid.NewString(), ItemID: &id}
 	require.NoError(t, ValidateGachaAction(intent))
@@ -194,4 +197,72 @@ func TestGachaVoyageEffortRewardsAndSweepSources(t *testing.T) {
 		}
 	}
 	assert.Contains(t, gachaVoyage.Stages["s1"].SweepPrize, GachaVoyagePrize{"effort_stone", 2})
+}
+
+func TestGachaHighSeasProgressionAndCardSources(t *testing.T) {
+	for index, chapter := range gachaVoyage.Chapters {
+		for tier, mode := range []string{"story", "hard", "nightmare"} {
+			for _, id := range chapter.Routes[mode] {
+				point := gachaVoyage.Stages[id]
+				require.Equal(t, []int{5, 10, 12}[tier], point.Cost)
+				require.Equal(t, []int{0, 3, 3}[tier], point.DailyLimit)
+				if tier == 0 {
+					require.Zero(t, point.ShardSR)
+					require.Zero(t, point.ShardSSR)
+				}
+				if index >= 4 {
+					level := 60 + (index-4)*5
+					require.LessOrEqual(t, point.EnemyLv, gachaCatalog.Growth.MaxLevel, "named nightmare guards use valid card levels")
+					state := newGachaState(time.Now())
+					for _, gate := range point.Requires {
+						state.Cleared[gate] = true
+					}
+					state.Captain.Level = level - 1
+					require.ErrorIs(t, checkGachaVoyagePoint(state, point), ErrGachaLocked)
+					state.Captain.Level = level
+					require.NoError(t, checkGachaVoyagePoint(state, point))
+					delete(state.Cleared, point.Requires[0])
+					require.ErrorIs(t, checkGachaVoyagePoint(state, point), ErrGachaLocked)
+					if tier == 2 {
+						require.NotNil(t, gachaGirl(point.Guard))
+					}
+				}
+			}
+			state := newGachaState(time.Now())
+			for _, id := range chapter.Routes[mode] {
+				state.Cleared[id] = true
+				state.Stars[id] = 3
+			}
+			for step, chest := range chapter.Chests[mode] {
+				before := state.Token
+				require.NoError(t, claimGachaVoyageChest(state, chest.ID, &GachaActionResult{}), chest.ID)
+				require.GreaterOrEqual(t, state.Token-before, []int{40, 90, 200}[step])
+				if tier == 1 {
+					selected := 0
+					for _, prize := range chest.Prize {
+						girl, whole := voyageCardPrize(prize.Item)
+						if whole {
+							require.NotNil(t, girl)
+							require.False(t, gachaCardHasSource(girl, "world"))
+							require.True(t, gachaCardHasSource(girl, "voyage"))
+							require.True(t, gachaCardOwned(state.Girls[girl.ID]))
+							selected++
+						}
+					}
+					require.Equal(t, 1, selected, chest.ID)
+				}
+			}
+		}
+	}
+	for index, card := range []string{"c13", "c05", "c23", "c17", "c10"} {
+		chapter := gachaVoyage.Chapters[index+4]
+		for _, line := range []struct {
+			mode   string
+			shards int
+		}{{"hard", 1}, {"nightmare", 2}} {
+			ids := chapter.Routes[line.mode]
+			end := gachaVoyage.Stages[ids[len(ids)-1]]
+			require.Contains(t, end.SweepPrize, GachaVoyagePrize{"shard:" + card, line.shards})
+		}
+	}
 }

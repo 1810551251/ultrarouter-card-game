@@ -1,0 +1,31 @@
+#adventure-body{max-width:1120px;margin:auto;padding:8px 12px 30px}
+.adv-panel{background:#f9f3de;color:#153f46;border:1px solid #adb99d;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #082c3840}
+.adv-head,.adv-dock,.adv-crew>header,.adv-shop-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.adv-head{padding:19px clamp(14px,3vw,32px);background:linear-gradient(115deg,#fff5ce,#e1f8ec 70%,#c7e7de);border-bottom:1px solid #87bcb2}
+.adv-head h2,.adv-crew h3{margin:0;font:700 clamp(22px,3vw,32px)/1.25 Georgia,"Songti SC","SimSun",serif;letter-spacing:.05em}
+.adv-head p{margin:5px 0 0;font-size:13px;color:#37605e}
+.adv-purse,.adv-button{border:1px solid #80a897;border-radius:7px;font:inherit;cursor:pointer;background:#fffbeb;color:#244a42;font-weight:650;min-height:38px;padding:7px 13px}
+.adv-purse{display:grid;gap:2px;text-align:right;background:#fff8d8;border-color:#c2ae64}.adv-purse b{color:#75581c;font-size:12px}
+.adv-button:focus-visible,.adv-purse:focus-visible,.adv-island:focus-visible,.adv-scroll:focus-visible{outline:3px solid #a65d13;outline-offset:-2px}
+.adv-button:hover:not(:disabled),.adv-purse:hover{background:#e7f2db}.adv-button:disabled{opacity:.5;cursor:default}
+.adv-scroll{width:100%;height:331px;overflow:auto hidden;scrollbar-width:thin;scrollbar-color:#539c95 #c3e9d9;background-color:#a0dbc9;background-image:linear-gradient(115deg,#fff2b661,#a1f0dd21),linear-gradient(0deg,#97dbd5d9,#bddfc2c4),url("../../../assets/illustrations/resource-voyage.webp");background-position:center;background-size:cover}
+.adv-chart{height:315px;position:relative;background-image:linear-gradient(#ffffff17 1px,transparent 1px),linear-gradient(90deg,#ffffff17 1px,transparent 1px);background-size:36px 36px}
+.adv-routes{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#438c8c;stroke-width:3;stroke-dasharray:5 6;stroke-linecap:round}.adv-routes .passed{stroke:#207261;stroke-dasharray:none}
+.adv-island{position:absolute;transform:translate(-50%,-50%);width:154px;height:130px;border:0;background:transparent;color:#143c43;cursor:pointer;text-align:center;padding:0;font:inherit}
+.adv-island svg{position:absolute;width:150px;height:72px;left:2px;top:32px;filter:drop-shadow(0 3px 4px #246d742c)}
+.adv-island strong,.adv-island small{position:absolute;left:0;width:100%;line-height:1.35;text-shadow:0 1px 3px #f4ffed,0 0 4px #f4ffed}
+.adv-island strong{top:90px;font-size:15px}.adv-island small{top:111px;font-size:12px;font-weight:600}
+.adv-marker{position:absolute;left:50%;top:32px;transform:translateX(-50%);display:grid;place-items:center;border:2px solid #d5f2d7;border-radius:50%;width:39px;height:39px;overflow:visible;background:#457d70;color:white;box-shadow:0 2px 6px #214b4150}
+.adv-marker img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 25%}.adv-marker img+b{position:absolute;bottom:-4px;right:-6px;background:#28665d;border-radius:50%;min-width:18px;padding:1px 4px;font-size:11px}
+.adv-next .adv-marker{outline:3px solid #fff3a4;box-shadow:0 0 0 5px #ac751c}.adv-next strong{color:#624500}.adv-done .adv-marker{background:#2d715a}
+.adv-dock{padding:12px 17px;border-top:1px solid #b7d4bf;background:#f8f6e6}.adv-pan,.adv-actions{display:flex;gap:6px;flex-wrap:wrap}.adv-pan .adv-button{padding:5px 10px}
+.adv-button[data-adv="start"],.adv-actions .adv-button:last-child,.adv-dialog .adv-button[data-adv="fight"],.adv-button[data-adv="buy"]{background:#205f56;color:#fff9df;border-color:#205f56}
+.adv-crew{padding:16px 18px;margin-top:12px;border:1px solid #7d9c8c;border-radius:14px;background:#eff4e8;color:#264c45}.adv-crew h3{font-size:21px}.adv-crew p{font-size:13px;margin:12px 0 0}
+.adv-roster{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.adv-roster li{display:flex;align-items:center;gap:8px;border-radius:6px;border:1px solid #aabeb0;background:#fffdf0;color:#28483e;padding:5px;min-width:112px}
+.adv-roster img,.adv-stock-face{width:36px;height:44px;object-fit:cover;object-position:50% 25%;border-radius:4px}.adv-roster li>div,.adv-stock article>div{display:grid;gap:1px}.adv-roster small{font-size:11px}.adv-roster progress{width:68px;height:5px;accent-color:#39805c}.adv-fallen img{filter:grayscale(1)}
+.adv-dialog{color:inherit}.adv-dialog h4,.adv-dialog p{margin:.6em 0}.adv-dialog .adv-roster li{min-width:106px}
+.adv-shop-head{padding:8px 0 12px}.adv-shop-head small,.adv-stock small{font-size:12px}
+.adv-stock{display:grid;gap:7px}.adv-stock article{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid #9ba7896e;border-radius:7px;padding:6px 8px;background:#f8f3dc;color:#324a3d}.adv-stock article>.adv-button{margin-left:auto;white-space:nowrap}.adv-stock article>svg{width:34px;height:36px}
+.adv-loot{display:flex;flex-wrap:wrap;list-style:none;gap:6px;padding:0}.adv-loot li{padding:5px 8px;border-radius:4px;background:#dce8d6;color:#275747}.adv-dialog details{margin:10px 0}.adv-log{max-height:240px;overflow:auto;text-align:left;font-size:13px;padding-left:24px}
+@media(max-width:620px){#adventure-body{padding:4px 5px 24px}.adv-head{padding:12px}.adv-dock{padding:10px;gap:8px}.adv-button{padding:6px 9px}.adv-crew{padding:12px}.adv-crew .adv-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.adv-roster li{min-width:0}}

@@ -1,0 +1,82 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { JSDOM } = require("jsdom");
+const { scriptPath } = require("./helpers/game-source.cjs");
+const root = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const manifest = require("../frontend/manifest.json");
+
+test("entry point and release manifest agree, and every CSS image resolves after migration", t => {
+  const dom = new JSDOM(read("index.html"));
+  t.after(() => dom.window.close());
+  const doc = dom.window.document;
+  assert.deepEqual([...doc.querySelectorAll('link[rel="stylesheet"]')].map(el => el.getAttribute("href").split("?")[0]), manifest.styles);
+  assert.deepEqual([...doc.querySelectorAll("script[src]")].map(el => el.getAttribute("src").split("?")[0]), manifest.scripts);
+  for (const file of [...manifest.styles, ...manifest.scripts]) assert.ok(fs.existsSync(path.join(root, file)), file);
+  assert.equal(new Set([...manifest.styles, ...manifest.scripts]).size, manifest.styles.length + manifest.scripts.length);
+  for (const file of manifest.styles) {
+    for (const match of read(file).matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/g)) {
+      if (/^(?:data:|https?:|#)/.test(match[1])) continue;
+      const target = path.resolve(root, path.dirname(file), match[1].split(/[?#]/)[0]);
+      assert.ok(target.startsWith(root + path.sep), `${file}: ${match[1]}`);
+      assert.ok(fs.existsSync(target), `${file}: missing ${match[1]}`);
+    }
+  }
+  assert.deepEqual(fs.readdirSync(root).filter(name => name.endsWith(".css")), []);
+});
+
+test("home tools are ordered, uniquely placed, labelled and dispatch independently", async t => {
+  const dom = new JSDOM(read("index.html"), { runScripts: "dangerously", url: "http://localhost/gacha/" });
+  t.after(() => dom.window.close());
+  const w = dom.window, doc = w.document, calls = [];
+  Object.assign(w, {
+    Store: { ready: () => true, connecting: false }, BAT: null, battleRunning: false,
+    nav: page => calls.push(page), syncSiteAccount() {}, doGacha() {}, toast() {},
+    openFleetRanking: async (board, opener) => calls.push([board, opener.getAttribute("aria-label")]),
+  });
+  w.eval(read(scriptPath("main")).replace(/boot\(\);\s*$/, ""));
+  const buttons = [...doc.querySelectorAll("#home-tools > button")];
+  assert.deepEqual(buttons.map(button => button.getAttribute("aria-label")), ["商店", "公会", "排行榜"]);
+  for (const button of buttons) {
+    assert.equal(doc.getElementById(button.getAttribute("aria-describedby")).textContent, button.getAttribute("aria-label"));
+    assert.ok(button.querySelector('svg[aria-hidden="true"]'));
+    button.click();
+  }
+  assert.deepEqual(calls, ["page-shop", "page-fleet", ["power", "排行榜"]]);
+  for (const page of ["page-shop", "page-fleet"]) assert.equal(doc.querySelectorAll(`[data-nav="${page}"]`).length, 1);
+  assert.equal(doc.querySelectorAll("[data-home-ranking]").length, 1);
+  assert.equal(doc.querySelector("#page-home #home-tools")?.id, "home-tools");
+  assert.doesNotMatch(doc.querySelector("#page-fleet").textContent, /排行榜|风云榜/);
+  w.battleRunning = true;
+  buttons[2].click();
+  assert.equal(calls.length, 3);
+  w.battleRunning = false;
+  w.Store.ready = () => false;
+  buttons[2].click();
+  assert.equal(calls.length, 3);
+  assert.ok(doc.querySelector("#app").classList.contains("hidden"));
+});
+
+test("leaderboards run without loading the guild module and restore toolbar focus", async t => {
+  const dom = new JSDOM('<button id="ranking">排行榜</button>', { runScripts: "outside-only", url: "http://localhost/gacha/" });
+  t.after(() => dom.window.close());
+  const w = dom.window, calls = [];
+  Object.assign(w, {
+    esc: value => String(value), GIRLS: [],
+    SITE: { ep: { fleet: "/api/user/gacha/fleet" } },
+    Store: { ready: () => true, sessionEpoch: 1, api: async url => {
+      calls.push(url);
+      return { board: "power", entries: [{ name: "测试船长", value: 1234 }], my_value: 1234, my_rank: 1 };
+    } },
+  });
+  w.eval(read(scriptPath("rankings")));
+  const opener = w.document.getElementById("ranking");
+  await w.openFleetRanking("power", opener);
+  assert.equal(calls.length, 1);
+  assert.match(w.document.querySelector(".rank-list").textContent, /测试船长/);
+  w.closeFleetRanking();
+  assert.equal(w.document.querySelector("#fleet-rank-hall"), null);
+  assert.equal(w.document.activeElement, opener);
+});

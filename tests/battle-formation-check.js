@@ -28,7 +28,7 @@ function harness(t) {
   };
   w.requireGame = () => store.ready();
   w.__notices = notices; w.__dialogs = dialogs; w.__waits = waits;
-  w.eval(["js/data.js", "js/ui.js", "js/progression.js", "js/battle.js"].map(read).join("\n;\n") + `
+  w.eval(["frontend/js/data/data.js", "frontend/js/shared/ui.js", "frontend/js/features/progression/progression.js", "frontend/js/features/battle/battle.js"].map(read).join("\n;\n") + `
     toast = message => __notices.push(message);
     showModal = html => __dialogs.push(html);
     renderTopbar = () => {};
@@ -63,6 +63,23 @@ function unit(index, side = "ally", slot = index) {
     girlId: side === "ally" ? ids[index] : "", img: "assets/gen/enemy-wolf.webp", elem: "plant", atkType: "melee",
     hp: 100, maxHp: 100, atk: 30, def: 20, spd: 100 - index, rage: 0, alive: true };
 }
+
+test("guild silence is displayed from server snapshots and disappears after expiry", async t => {
+  const h = harness(t);
+  const ally = {...unit(0), silenceT:1};
+  const container = h.document.createElement("div");
+  container.innerHTML = h.api.formationHTML([ally], "ally");
+  assert.match(container.textContent, /禁魔 1/);
+  assert.match(container.querySelector(".poison-state").title, /怒气保留.*可净化/);
+  container.innerHTML = h.api.formationHTML([{...ally, silenceT:0}], "ally");
+  assert.doesNotMatch(container.textContent, /禁魔/);
+  await h.api.capture(run());
+  h.api.mergeBattleEvent(h.api.battle, {round:1, units:[{uid:"a0", silenceT:1}]});
+  assert.match(h.document.querySelector("#u-a0 .u-states").textContent, /禁魔 1/);
+  h.api.mergeBattleEvent(h.api.battle, {round:2, units:[{uid:"a0"}]});
+  assert.doesNotMatch(h.document.querySelector("#u-a0 .u-states").textContent, /禁魔/);
+  assert.equal(h.api.battle.allies[0].silenceT, 0, 'omitted zero in an authoritative snapshot clears the previous state');
+});
 
 function run(version = 2) {
   return { id: "formation-run", stage: "s1", ready_at: 1000, result: {
@@ -245,12 +262,12 @@ test("an abandoned final event cannot overwrite a new account's battle controls"
 
 test("dual-team editor preserves 4/5/6 and mixed legacy squads and submits twelve IDs", async t => {
   const h = harness(t);
-  const twelve = JSON.parse(read("backend/model/gacha_catalog.json")).GIRLS.slice(0, 12).map(girl => girl.id);
+  const twelve = JSON.parse(read("backend/model/catalogs/gacha_catalog.json")).GIRLS.slice(0, 12).map(girl => girl.id);
   const state = (first, second) => ({
     ...h.api.save, squad: twelve.slice(0, first),
     girls: Object.fromEntries(twelve.map(id => [id, { star: 3, level: 40, shards: 0, exp: 0 }])),
     stamina: 100, cleared: { s6: true },
-    progression: { reserve_squad: twelve.slice(first, first + second), dual: { phase: 0, cleared: false } },
+    progression: { trial_squad: twelve.slice(0, first), reserve_squad: twelve.slice(first, first + second), dual: { phase: 0, cleared: false } },
   });
   for (const [first, second] of [[4, 4], [5, 5], [6, 4], [6, 6]]) {
     h.api.setSave(state(first, second));
@@ -261,6 +278,13 @@ test("dual-team editor preserves 4/5/6 and mixed legacy squads and submits twelv
     assert.equal(h.document.getElementById("growth-team-save").disabled, first !== second, "new saves require equal team sizes");
     assert.match(h.document.getElementById("growth-team-warning").textContent, /已保存/);
   }
+  for (const normalSize of [1, 3, 4, 5, 6]) {
+    h.api.setSave({ ...state(6, 6), squad: twelve.slice(0, normalSize) });
+    h.api.mountDual();
+    assert.equal(h.document.getElementById("growth-dual-start").disabled, false, `normal squad size ${normalSize} must not block trial`);
+  }
+  h.api.setSave(state(6, 6));
+  h.api.mountDual();
   const before = clone(h.api.save);
   const saving = h.api.saveGrowthTeams();
   assert.equal(h.calls.length, 1);

@@ -148,6 +148,8 @@ func strongGachaState(state *model.GachaGameState) {
 	}
 }
 
+func ptrTo[T any](v T) *T { return &v }
+
 func gachaRequest(t *testing.T, userID int, session bool, handler gin.HandlerFunc, body any) *httptest.ResponseRecorder {
 	t.Helper()
 	data, err := common.Marshal(body)
@@ -567,6 +569,154 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				}
 			})
 
+			t.Run("a_girl_fields_in_only_one_preset_and_legacy_duplicates_are_repaired", func(t *testing.T) {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				for _, id := range []string{"c03", "c04", "c06", "c07", "c09"} {
+					state.Girls[id] = &model.GachaOwnedGirl{Star: 3, Level: 20}
+				}
+				state.Teams = [][]string{{"c04", "c07"}, {}, {}, {}}
+				state.TeamOn = 1
+				state.Squad = []string{"c04", "c07"}
+				seedGachaState(t, user.Id, state)
+
+				// Legacy saves could repeat a girl in two presets; loading repairs them.
+				broken := gachaState(t, user.Id, now)
+				broken.Teams = [][]string{{"c04", "c07"}, {"c04", "c06"}, {}, {}}
+				broken.TeamOn = 1
+				broken.Squad = []string{"c04", "c07"}
+				seedGachaState(t, user.Id, broken)
+				repaired := gachaState(t, user.Id, now)
+				assert.Equal(t, []string{"c06"}, repaired.Teams[1])
+
+				// The second preset refuses a girl still fielded by the first.
+				slot := 2
+				_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "team_select", Count: &slot}, now)
+				require.NoError(t, err)
+				shared := []string{"c04"}
+				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "squad", Squad: &shared}, now)
+				assert.ErrorIs(t, err, model.ErrGachaTeamShared)
+				assert.Equal(t, []string{"c06"}, gachaState(t, user.Id, now).Squad)
+
+				// A free girl still joins, and duplicates inside one preset stay rejected.
+				free := []string{"c06", "c09"}
+				out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "squad", Squad: &free}, now)
+				require.NoError(t, err)
+				assert.Equal(t, []string{"c06", "c09"}, out.Save.Squad)
+				assert.Equal(t, []string{"c04", "c07"}, out.Save.Teams[0])
+				assert.Equal(t, []string{"c06", "c09"}, out.Save.Teams[1])
+				duplicate := []string{"c09", "c09"}
+				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "squad", Squad: &duplicate}, now)
+				assert.ErrorIs(t, err, model.ErrGachaTeam)
+			})
+
+			t.Run("legacy_save_with_stale_or_shared_squad_entries_is_repaired_not_rejected", func(t *testing.T) {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				state.Teams = nil
+				state.TeamOn = 0
+				// A save written before presets existed: one live squad that still
+				// names a girl the account no longer owns, plus a duplicate id.
+				state.Squad = []string{"c08", "c06", "ghost_girl", "c08"}
+				seedGachaState(t, user.Id, state)
+				out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "team_select", Count: ptrTo(1)}, now)
+				require.NoError(t, err)
+				require.Len(t, out.Save.Teams, 4)
+				assert.Equal(t, []string{"c08", "c06"}, out.Save.Teams[0])
+				assert.Equal(t, 1, out.Save.TeamOn)
+				assert.Equal(t, []string{"c08", "c06"}, out.Save.Squad)
+			})
+
+			t.Run("six_member_legacy_and_reborn_zero_level_survive_preset_roundtrip", func(t *testing.T) {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				roster := []string{"c08", "c06", "c01", "c12", "c04", "c07"}
+				for _, id := range roster {
+					state.Girls[id] = &model.GachaOwnedGirl{Level: 40, Star: 3}
+				}
+				state.EffortVersion = 1
+				state.Girls["c07"].Level = 0
+				state.Girls["c07"].PeakLevel = 60
+				state.Girls["c07"].Training = &model.GachaCardTraining{Grade: 1}
+				state.Squad, state.Teams, state.TeamOn = slices.Clone(roster), nil, 0
+				seedGachaState(t, user.Id, state)
+				after := gachaState(t, user.Id, now)
+				assert.Equal(t, roster, after.Squad)
+				assert.Equal(t, roster, after.Teams[0])
+				out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "squad", Squad: &roster}, now)
+				require.NoError(t, err)
+				assert.Equal(t, roster, out.Save.Squad)
+				for _, slot := range []int{2, 1} {
+					_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "team_select", Count: ptrTo(slot)}, now)
+					require.NoError(t, err)
+				}
+				after = gachaState(t, user.Id, now)
+				assert.Equal(t, roster, after.Squad)
+				assert.Equal(t, roster, after.Teams[0])
+				assert.Equal(t, 0, after.Girls["c07"].Level)
+			})
+
+			t.Run("growth_page_save_of_team_two_is_checked_at_save_time_not_at_load", func(t *testing.T) {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				for _, id := range []string{"c04", "c07", "c09", "c28", "c11", "c05", "c13", "c10"} {
+					branch := model.GachaAwakeningBranches(id)[0].ID
+					state.Girls[id] = &model.GachaOwnedGirl{Level: 60, Star: 5, Awakening: 3, Branch: branch, Gems: make([]string, 3)}
+				}
+				state.Cleared["s6"] = true
+				state.Teams = [][]string{{"c04", "c07", "c11", "c05"}, {"c09", "c28", "c13", "c10"}, {}, {}}
+				state.TeamOn = 2
+				state.Squad = slices.Clone(state.Teams[1])
+				seedGachaState(t, user.Id, state)
+
+				// Trial girls may also belong to ordinary presets; saving never edits them.
+				shared := []string{"c09", "c04", "c13", "c10", "c11", "c05", "c07", "c28"}
+				out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "teams_save", Squad: &shared}, now)
+				require.NoError(t, err)
+				assert.Equal(t, shared[:4], out.Save.Progression.TrialSquad)
+				assert.Equal(t, shared[4:], out.Save.Progression.ReserveSquad)
+				after := gachaState(t, user.Id, now)
+				assert.Equal(t, []string{"c09", "c28", "c13", "c10"}, after.Squad)
+				assert.Equal(t, []string{"c04", "c07", "c11", "c05"}, after.Teams[0])
+				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "team_select", Count: ptrTo(1)}, now)
+				require.NoError(t, err)
+				after = gachaState(t, user.Id, now)
+				assert.Equal(t, shared[:4], after.Progression.TrialSquad)
+				assert.Equal(t, shared[4:], after.Progression.ReserveSquad)
+				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "team_select", Count: ptrTo(2)}, now)
+				require.NoError(t, err)
+
+				// The squad editor rejects the same girl, so both entries agree.
+				editor := []string{"c09", "c04"}
+				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "squad", Squad: &editor}, now)
+				assert.ErrorIs(t, err, model.ErrGachaTeamShared)
+
+				// A reload changes nothing: no ghost write reached the save.
+				reloaded := gachaState(t, user.Id, now)
+				assert.Equal(t, 2, reloaded.TeamOn)
+				assert.Equal(t, []string{"c09", "c28", "c13", "c10"}, reloaded.Teams[1])
+			})
+
+			t.Run("legacy_duplicate_is_repaired_in_favour_of_the_team_that_is_fighting", func(t *testing.T) {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				for _, id := range []string{"c04", "c07", "c09", "c28"} {
+					state.Girls[id] = &model.GachaOwnedGirl{Level: 20, Star: 3}
+				}
+				// A save written before the save-time check existed: preset two is
+				// live and shares c04 with preset one. Loading must keep her where
+				// the player is fighting, not strip the live team.
+				state.Teams = [][]string{{"c04", "c07"}, {"c04", "c09"}, {}, {}}
+				state.TeamOn = 2
+				state.Squad = []string{"c04", "c09"}
+				seedGachaState(t, user.Id, state)
+				out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "team_select", Count: ptrTo(2)}, now)
+				require.NoError(t, err)
+				assert.Equal(t, []string{"c07"}, out.Save.Teams[0])
+				assert.Equal(t, []string{"c04", "c09"}, out.Save.Teams[1])
+				assert.Equal(t, []string{"c04", "c09"}, out.Save.Squad)
+			})
+
 			t.Run("parallel_run_start_produces_only_one_active_run_and_stamina_charge", func(t *testing.T) {
 				user := gachaUser(t)
 				daily := model.GachaDaily{UserID: user.Id, Day: now.In(time.FixedZone("CST", 8*3600)).Format("2006-01-02"), Runs: 20}
@@ -591,7 +741,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				var pending int64
 				require.NoError(t, model.DB.Model(&model.GachaRun{}).Where("user_id = ? AND status = ? AND ready_at > ?", user.Id, "running", 0).Count(&pending).Error)
 				assert.EqualValues(t, 1, pending)
-				assert.Equal(t, 118, gachaState(t, user.Id, now).Stamina)
+				assert.Equal(t, 115, gachaState(t, user.Id, now).Stamina)
 				require.NoError(t, model.DB.Where("user_id = ? AND day = ?", user.Id, daily.Day).First(&daily).Error)
 				assert.Equal(t, 21, daily.Runs, "concurrent starts past 20 count and charge exactly once")
 			})
@@ -700,10 +850,10 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 					low, high int
 					cost      int
 				}{
-					{"s1", 75_000, 110_000, 2}, {"s5", 100_000, 150_000, 3}, {"s2", 200_000, 275_000, 5},
-					{"s4", 225_000, 325_000, 6}, {"s3", 375_000, 500_000, 9}, {"s6", 475_000, 625_000, 11},
-					{"s7", 425_000, 575_000, 10}, {"s8", 500_000, 675_000, 12}, {"s9", 625_000, 800_000, 14},
-					{"s10", 600_000, 775_000, 14}, {"s11", 700_000, 900_000, 16}, {"s12", 750_000, 1_000_000, 18},
+					{"s1", 75_000, 110_000, 5}, {"s5", 100_000, 150_000, 5}, {"s2", 200_000, 275_000, 5},
+					{"s4", 225_000, 325_000, 5}, {"s3", 375_000, 500_000, 5}, {"s6", 475_000, 625_000, 5},
+					{"s7", 425_000, 575_000, 5}, {"s8", 500_000, 675_000, 5}, {"s9", 625_000, 800_000, 5},
+					{"s10", 600_000, 775_000, 5}, {"s11", 700_000, 900_000, 5}, {"s12", 750_000, 1_000_000, 5},
 				} {
 					user := gachaUser(t)
 					state := gachaState(t, user.Id, now)
@@ -838,7 +988,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				requestID := uuid.NewString()
 				next, err := model.StartGachaRun(user.Id, "s1", requestID, now)
 				require.NoError(t, err, "the twenty-first run must be allowed")
-				assert.Equal(t, result.Save.Stamina-2, next.Save.Stamina)
+				assert.Equal(t, result.Save.Stamina-5, next.Save.Stamina)
 				replayed, err := model.StartGachaRun(user.Id, "s1", requestID, now)
 				require.NoError(t, err)
 				assert.Equal(t, next, replayed)
@@ -2010,7 +2160,11 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, 110, attack.Save.Stamina)
 				assert.Equal(t, &model.GachaCaptain{Level: 1, XP: 10}, attack.Save.Captain)
 				assert.Equal(t, attack.Guild.RaidStages[0].MaxHP, attack.Guild.RaidStages[0].HP+attack.Guild.TotalDamage)
-				assert.Len(t, attack.Guild.RaidStages, 5)
+				assert.Len(t, attack.Guild.RaidStages, 10)
+				for index, stage := range attack.Guild.RaidStages {
+					assert.Equal(t, index+1, stage.RequiredLevel)
+					assert.Equal(t, index == 0, stage.Unlocked, "a new level-one guild unlocks only its first dungeon")
+				}
 				assert.LessOrEqual(t, attack.GuildBattle.Report.Rounds, 20)
 				replay, err := model.ApplyGachaAction(member.Id, intent, now)
 				require.NoError(t, err)
@@ -2107,13 +2261,14 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				}
 				state := gachaState(t, leader.Id, now)
 				state.Guild.BossHP, state.Guild.TotalDamage = 1, state.Guild.BossMaxHP-1
+				state.Guild.RaidHP[1] = 1
 				seedGachaState(t, leader.Id, state)
 				attack, err := model.ApplyGachaAction(member.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "guild_attack"}, now)
 				require.NoError(t, err)
 				assert.Zero(t, attack.GuildBattle.BossHP)
 				assert.Equal(t, 1, attack.GuildBattle.Stage)
 				assert.True(t, attack.Guild.RaidStages[0].Cleared)
-				assert.Equal(t, 2, attack.Guild.RaidDamageRanking.Stage)
+				assert.Equal(t, 6, attack.Guild.RaidDamageRanking.Stage)
 				assert.Empty(t, attack.Guild.RaidDamageRanking.Entries, "clearing a boss starts a separate damage ranking")
 				assert.Equal(t, attack.Guild.RaidStages[1].MaxHP, attack.Guild.BossHP)
 				assert.Equal(t, 1, attack.Guild.MyDamage)
@@ -2377,7 +2532,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				wg.Wait()
 				assert.Equal(t, int32(1), success.Load())
 				state = gachaState(t, user.Id, now)
-				assert.Equal(t, 118, state.Stamina)
+				assert.Equal(t, 115, state.Stamina)
 				state.Activity.RestUntil = time.Now().Add(time.Minute).UnixMilli()
 				seedGachaState(t, user.Id, state)
 				response := gachaRequest(t, user.Id, true, controller.StartGachaRun, map[string]any{"stage": "s1", "request_id": uuid.NewString()})
@@ -2447,6 +2602,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 			})
 
 			runGachaProgressionMatrix(t, now)
+			runGachaAdventureMatrix(t, now)
 			runGachaLadderMatrix(t, now)
 			runGachaLadderEligibility(t)
 			runGachaContractClaims(t)
@@ -2472,7 +2628,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, 150, state.Stamina)
 				run, err := model.StartGachaRun(user.Id, "s1", uuid.NewString(), when.Add(time.Hour))
 				require.NoError(t, err)
-				assert.Equal(t, 148, run.Save.Stamina)
+				assert.Equal(t, 145, run.Save.Stamina)
 				assert.True(t, run.Save.Daily.CaptainLog.Supplies["morning"])
 				next := when.AddDate(0, 0, 1)
 				_, err = model.ApplyGachaAction(user.Id, intent, next)
@@ -2480,7 +2636,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				tag = "2026-11-28:morning"
 				fresh, err := model.ApplyGachaAction(user.Id, intent, next)
 				require.NoError(t, err)
-				assert.Equal(t, 178, fresh.Save.Stamina)
+				assert.Equal(t, 175, fresh.Save.Stamina)
 			})
 			t.Run("dispatch_clock_and_case_retries_do_not_repeat_awards", func(t *testing.T) {
 				user := gachaUser(t)
@@ -2553,6 +2709,8 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 			})
 			runGachaCultivationMatrix(t, now)
 			runGachaMarketMatrix(t, now)
+			runGachaCardExchangeMatrix(t, now)
+			runGachaGuildGrowthRepairMatrix(t, now)
 			runGachaTokenShopDailyMatrix(t, now)
 
 			t.Run("disabled_or_missing_users_cannot_act", func(t *testing.T) {
@@ -2964,7 +3122,7 @@ func runGachaProgressionMatrix(t *testing.T, now time.Time) {
 		for _, id := range team {
 			state.Girls[id] = &model.GachaOwnedGirl{Level: 60, Star: 5, Awakening: 3, Branch: model.GachaAwakeningBranches(id)[0].ID, Gems: make([]string, 3)}
 		}
-		state.Squad, state.Progression.ReserveSquad = slices.Clone(team[:4]), slices.Clone(team[4:])
+		state.Progression.TrialSquad, state.Progression.ReserveSquad = slices.Clone(team[:4]), slices.Clone(team[4:])
 		state.Cleared["s6"] = true
 		seedGachaState(t, user.Id, state)
 		run, err := model.StartGachaRun(user.Id, "dual_trial", uuid.NewString(), when)

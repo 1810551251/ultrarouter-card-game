@@ -126,6 +126,7 @@ type GachaProgressionState struct {
 	StarterClaimed bool                   `json:"starter_claimed"`
 	MainlineClaims []string               `json:"mainline_claims"`
 	TrialWins      map[string]int         `json:"trial_wins"`
+	TrialSquad     []string               `json:"trial_squad"`
 	ReserveSquad   []string               `json:"reserve_squad"`
 	Dual           GachaDualTrialState    `json:"dual"`
 	Milestones     map[string]int64       `json:"milestones"`
@@ -305,6 +306,12 @@ func normalizeGachaProgression(state *GachaGameState, now time.Time, rules Gacha
 	if p.Dual.Week != gachaWeekKey(now) {
 		p.Dual = GachaDualTrialState{Week: gachaWeekKey(now)}
 	}
+	if p.TrialSquad == nil {
+		p.TrialSquad = append([]string{}, state.Squad...)
+	}
+	if len(p.TrialSquad) > GachaSquadLimit {
+		return ErrGachaRunState
+	}
 	if len(p.Days) > 7 || len(p.Weeks) > 2 || len(p.MainlineClaims) > 3 || len(p.ReserveSquad) > GachaSquadLimit || len(p.ActiveDays) > 90 {
 		return ErrGachaRunState
 	}
@@ -428,7 +435,7 @@ func gachaStarShardCost(girl *GachaGirl, nextStar int) int {
 	if nextStar >= gachaFirstAdvancedStar {
 		return gachaCultivation.AdvancedShards[girl.Rarity][nextStar-gachaFirstAdvancedStar]
 	}
-	if girl.Rarity == "R" {
+	if girl.Rarity == "R" || girl.Rarity == "S" {
 		return [4]int{20, 40, 60, 80}[nextStar-2]
 	}
 	if girl.Rarity == "SR" {
@@ -730,8 +737,8 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 			}
 		}
 		split := len(team) / 2
-		state.Squad, p.ReserveSquad = slices.Clone(team[:split]), slices.Clone(team[split:])
-		result.Drops = append(result.Drops, "两支常用队伍已保存；试炼开局后使用当时锁定的角色与站位")
+		p.TrialSquad, p.ReserveSquad = slices.Clone(team[:split]), slices.Clone(team[split:])
+		result.Drops = append(result.Drops, "两支试炼队伍已保存；试炼开局后使用当时锁定的角色与站位")
 	case "sigil_refine":
 		sigil := state.Sigils[*intent.ItemID]
 		if !validGachaSigil(sigil) {
@@ -851,8 +858,8 @@ func specialGachaProgressionStage(stageID string, state *GachaGameState, now tim
 			return nil, snapshot, ErrGachaProgressionLimit
 		}
 		if len(p.Dual.Squads) == 0 {
-			all := append(slices.Clone(state.Squad), p.ReserveSquad...)
-			if len(state.Squad) < 4 || len(state.Squad) > GachaSquadLimit || len(p.ReserveSquad) < 4 || len(p.ReserveSquad) > GachaSquadLimit {
+			all := append(slices.Clone(p.TrialSquad), p.ReserveSquad...)
+			if len(p.TrialSquad) < 4 || len(p.TrialSquad) > GachaSquadLimit || len(p.ReserveSquad) < 4 || len(p.ReserveSquad) > GachaSquadLimit {
 				return nil, snapshot, ErrGachaDualTeam
 			}
 			for i, id := range all {
@@ -861,7 +868,7 @@ func specialGachaProgressionStage(stageID string, state *GachaGameState, now tim
 					return nil, snapshot, ErrGachaDualTeam
 				}
 			}
-			p.Dual.Squads = [][]string{slices.Clone(state.Squad), slices.Clone(p.ReserveSquad)}
+			p.Dual.Squads = [][]string{slices.Clone(p.TrialSquad), slices.Clone(p.ReserveSquad)}
 		}
 		if p.Dual.Phase < 0 || p.Dual.Phase > 1 || len(p.Dual.Squads) != 2 {
 			return nil, snapshot, ErrGachaRunState

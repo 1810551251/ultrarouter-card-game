@@ -4,7 +4,7 @@ const path = require("node:path");
 const test = require("node:test");
 const { JSDOM } = require("jsdom");
 
-const css = fs.readFileSync(path.join(__dirname, "../style.css"), "utf8");
+const css = fs.readFileSync(path.join(__dirname, "../frontend/css/base/style.css"), "utf8");
 const markup = `<div id="modal-box"><div class="mb-scroll">
   <div class="gc-head"><div class="gc-info">
     <div class="gc-desc">Character description</div>

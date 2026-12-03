@@ -1,0 +1,91 @@
+package model
+
+type GachaActionIntent struct {
+	Materials  map[string]int          `json:"materials,omitempty"`
+	RequestID  string                  `json:"request_id"`
+	Action     string                  `json:"action"`
+	Count      *int                    `json:"count,omitempty"`
+	GirlID     *string                 `json:"girl_id,omitempty"`
+	Squad      *[]string               `json:"squad,omitempty"`
+	Enabled    *bool                   `json:"enabled,omitempty"`
+	ItemID     *string                 `json:"item_id,omitempty"`
+	OpponentID *int                    `json:"opponent_id,omitempty"`
+	StakeE     *int                    `json:"stake_e,omitempty"`
+	QueueID    *string                 `json:"queue_id,omitempty"`
+	RoomID     *string                 `json:"room_id,omitempty"`
+	Choice     *string                 `json:"choice,omitempty"`
+	Config     *GachaProgressionConfig `json:"config,omitempty"`
+}
+type GachaPullResult struct {
+	GirlID string `json:"girl_id"`
+	IsNew  bool   `json:"is_new"`
+	Dup    bool   `json:"dup"`
+	Shards int    `json:"shards"`
+}
+type GachaActionResult struct {
+	Adventure        *GachaAdventureReceipt     `json:"adventure,omitempty"`
+	Exchange         *GachaTokenExchangeReceipt `json:"exchange,omitempty"`
+	Ladder           *GachaLadderResult         `json:"ladder,omitempty"`
+	Feed             *GachaFeedReceipt          `json:"feed,omitempty"`
+	ArtifactLoot     []GachaArtifactLoot        `json:"artifact_loot,omitempty"`
+	ArtifactPayment  *GachaArtifactPayment      `json:"artifact_payment,omitempty"`
+	Save             *GachaGameState            `json:"save"`
+	Revision         int64                      `json:"revision"`
+	Drops            []string                   `json:"drops,omitempty"`
+	Guild            *GachaGuildView            `json:"guild,omitempty"`
+	GuildBattle      *GachaGuildBattleResult    `json:"guild_battle,omitempty"`
+	Results          []GachaPullResult          `json:"results,omitempty"`
+	Arena            *GachaArenaResult          `json:"arena,omitempty"`
+	Queue            *GachaArenaQueueView       `json:"queue,omitempty"`
+	Room             *GachaArenaRoomView        `json:"room,omitempty"`
+	Decomposition    *GachaShardDecomposition   `json:"decomposition,omitempty"`
+	Sigil            *GachaSigil                `json:"sigil,omitempty"`
+	ProgressionRules *GachaProgressionConfig    `json:"progression_rules,omitempty"`
+}
+type GachaShardDecomposition struct {
+	GirlID string `json:"girl_id"`
+	Shards int    `json:"shards"`
+	Dust   int    `json:"dust,omitempty"`
+	Rarity string `json:"rarity,omitempty"`
+	ItemID string `json:"item_id,omitempty"`
+	Amount int    `json:"quantity,omitempty"`
+}
+type GachaRunResult struct {
+	ID         string                 `json:"id"`
+	Stage      string                 `json:"stage"`
+	ReadyAt    int64                  `json:"ready_at"`
+	ExpireAt   int64                  `json:"expire_at"`
+	Result     *GachaBattleReport     `json:"result"`
+	Save       *GachaGameState        `json:"save"`
+	Revision   int64                  `json:"revision"`
+	Scene      *GachaRunScene         `json:"scene,omitempty"`
+	Difficulty *GachaIssuedDifficulty `json:"difficulty,omitempty"`
+}
+type GachaRunScene struct {
+	Name      string `json:"name"`
+	Img       string `json:"img"`
+	StarRound int    `json:"star_round"`
+}
+type GachaRunSnapshot struct {
+	Difficulty         *GachaIssuedDifficulty       `json:"difficulty,omitempty"`
+	StaminaDrops       []string                     `json:"stamina_drops,omitempty"`
+	VoyageVersion      int                          `json:"voyage_version,omitempty"`
+	ContractDay        string                       `json:"contract_day,omitempty"`
+	ContractID         string                       `json:"contract_id,omitempty"`
+	Witnesses          map[string]GachaVigilWitness `json:"witnesses,omitempty"`
+	Version            int                          `json:"version"`
+	Squad              []string                     `json:"squad"`
+	MultiUsed          bool                         `json:"multi_used"`
+	Mode               string                       `json:"mode,omitempty"`
+	Week               string                       `json:"week,omitempty"`
+	Floor              int                          `json:"floor,omitempty"`
+	Route              string                       `json:"route,omitempty"`
+	RulesVersion       int                          `json:"rules_version,omitempty"`
+	RelicEligible      bool                         `json:"relic_eligible,omitempty"`
+	ProgressionVersion int                          `json:"progression_version,omitempty"`
+	ProgressionStage   *GachaStage                  `json:"progression_stage,omitempty"`
+	ProgressionGirl    string                       `json:"progression_girl,omitempty"`
+	ProgressionRank    int                          `json:"progression_rank,omitempty"`
+	TrainingDay        string                       `json:"training_day,omitempty"`
+	DualSquads         [][]string                   `json:"dual_squads,omitempty"`
+}

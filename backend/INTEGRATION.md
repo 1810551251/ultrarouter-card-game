@@ -6,7 +6,9 @@ The current revision is documented in [PR10 acceptance changes · 2026-11-30](..
 
 ## Files And Initialization
 
-Copy the allowlisted game `model/gacha*.go`, `controller/gacha*.go` and their companion embedded `model/gacha_*.json` catalogs into your compatible host packages, preserving the new-api import identifiers. Equipment, item design, training, carry, artifact grades, investigations, vigil rites and dispatch desks each have their own catalog. Use the examples in `integration/` to add only game routes and tables. The examples are not an automatic installer and never contact a maintainer server.
+Copy the allowlisted game `model/gacha*.go`, `controller/gacha*.go` and their companion embedded `model/catalogs/gacha_*.json` catalogs into your compatible host packages, preserving the new-api import identifiers. Equipment, item design, training, carry, artifact grades, investigations, vigil rites and dispatch desks each have their own catalog. Use the examples in `integration/` to add only game routes and tables. The examples are not an automatic installer and never contact a maintainer server.
+
+Keep `model/catalogs/` beside the Go files so `go:embed catalogs/gacha_*.json` resolves. The former `gacha_game.go` is now split into focused files (see [model responsibilities](model/README.md)); remove that obsolete file from the host game file set after backing up and comparing hashes, or duplicate declarations will prevent compilation. This source reorganization does not change database schemas.
 
 Use the complete table list in `integration/gacha-database.go.example`: the original ten game tables, four ranked-arena tables, and the two Strong World tables. Run migrations before initialization or enabling the worker. The host must also own the user, configuration and log stores consumed by the game.
 
@@ -14,11 +16,11 @@ Auto-migrate `GachaPlayer.State` as `GachaDocument` before enabling the mailbox.
 
 Serve the game files at `/gacha/` and the host APIs at the same origin. A navigation link may use `target="_blank"` and `rel="noopener noreferrer"`; no deployment domain or IP is supplied here.
 
-Ship the styles and scripts referenced by `index.html`, including `harbor-mail.css` and `js/mail.js`. The authenticated profile supplies `captain_rules`, `voyage`, `festival` and the current player's `save.mailbox`. Embedded game catalogs such as `gacha_festival.json` are not account stores. Static-only delivery cannot enable the new game actions.
+Ship the styles and scripts referenced by `index.html`, including `frontend/css/features/harbor-mail.css` and `frontend/js/features/harbor/mail.js`. The authenticated profile supplies `captain_rules`, `voyage`, `festival` and the current player's `save.mailbox`. Embedded game catalogs such as `gacha_festival.json` are not account stores. Static-only delivery cannot enable the new game actions.
 
 The journal accepts `captain_supply` with the issued Beijing `date:id`; the festival accepts `festival_play` with `date:event`, the expected attempt and the player's choice, or `festival_album` with the issued ISO week and threshold. These use the existing transaction/replay store; reject stale dates and do not derive claimability from the browser clock. Voyage chests take a catalog `item_id` only. The optional sweep takes a stage, issued day and count; it is an inventory operation, not a battle report, wallet operation or first clear.
 
-Expose only the game HTML, CSS, `js/` and artwork as static assets. Do not expose the host's environment/data directories, backend source, development scripts or test files through the game mount.
+Expose only the game HTML, the allowlisted `frontend/` CSS/JS and artwork as static assets. Do not expose the host's environment/data directories, backend source, development scripts or test files through the game mount.
 
 ## External Host Contracts
 
@@ -45,7 +47,7 @@ This list describes the integration boundary; it is not an implementation of the
 
 The route example lists the game GET/POST endpoints. The browser submits only action intent and server-issued run/card identifiers. Controllers reject unexpected fields, uploaded battle results and local saves. PvP is entered voluntarily through the queue or custom-room lobby; escrow and settlement are server-side.
 
-The refresh interface is a host authentication endpoint, not one of the exported game handlers. Match its response contract in `js/store.js` when adapting your own host. Keep HttpOnly session cookies, trusted-origin/CSRF controls, memory-only access tokens and logout invalidation.
+The refresh interface is a host authentication endpoint, not one of the exported game handlers. Match its response contract in `frontend/js/core/store.js` when adapting your own host. Keep HttpOnly session cookies, trusted-origin/CSRF controls, memory-only access tokens and logout invalidation.
 
 ### Personal Shops And Carry Items
 
@@ -81,7 +83,7 @@ Use the existing session-only `POST /api/user/gacha/action`. Every request inclu
 | `mail_delete_read` | None | Deletes read messages only when they are already claimed or have no attachment. |
 | `redeem_code` | `item_id`: public gift code, 1–40 bytes before trimming | Trims and uppercases the input, immediately credits the configured resources, and records the gift ID as redeemed in the same transaction. It creates no new mail. |
 
-Configure public promotional gifts in `model/gacha_mail.json`, embedded into the game backend at build time. Each entry supplies a stable unique `id`, uppercase `code`, display `name`, inclusive Beijing dates `starts` and `ends` (`YYYY-MM-DD`), and positive server-defined `resources` quantities. Keep a gift's ID stable when editing its copy or code: the once-per-account marker is keyed by that ID and survives deletion of the letter. Treat codes as publishable game content, not login credentials. Rebuild the game backend to change the embedded catalog.
+Configure public promotional gifts in `model/catalogs/gacha_mail.json`, embedded into the game backend at build time. Each entry supplies a stable unique `id`, uppercase `code`, display `name`, inclusive Beijing dates `starts` and `ends` (`YYYY-MM-DD`), and positive server-defined `resources` quantities. Keep a gift's ID stable when editing its copy or code: the once-per-account marker is keyed by that ID and survives deletion of the letter. Treat codes as publishable game content, not login credentials. Rebuild the game backend to change the embedded catalog.
 
 All player-initiated reward collection (including historical rank milestones, gift codes, chests, sweeps, captain tasks/supplies, progression, festival and guild claims/shop) and battle settlements credit game inventory immediately in the authoritative transaction. The daily 21:00 ranked settlement remains automatic mail, whose attachments are credited when claimed. Resource capacity errors roll back both rewards and claim markers. Shards stay attached to their hero, even at the unlock threshold: `shard_unlock` explicitly spends 20 R, 50 SR or 80 SSR same-hero fragments. Old unclaimed mail and existing claim markers remain valid; the upgrade never repeats an already mailed daily task, supply, gift or historical milestone.
 
@@ -205,7 +207,7 @@ For this update, Go files were formatted and parsed with `gofmt`; a compatible h
 
 ### Strong World Summons
 
-`model/gacha_world.json` is the authoritative event curve (`edition`, `editions[edition].shard_percent`, `chests`, `tiers`). When retuning, append a new edition and change the pointer; never edit or remove a published edition. On first draw the period pins its edition in SQL. Prior weeks retain their original rank pay table and chest threshold/amount/bit positions; archived claim entries expose their own `chests` list.
+`model/catalogs/gacha_world.json` is the authoritative event curve (`edition`, `editions[edition].shard_percent`, `chests`, `tiers`). When retuning, append a new edition and change the pointer; never edit or remove a published edition. On first draw the period pins its edition in SQL. Prior weeks retain their original rank pay table and chest threshold/amount/bit positions; archived claim entries expose their own `chests` list.
 
 Generic shop, gift, new mail and task bundles cannot issue `shard:<id>`. Card-specific grants must use their catalog-authorized acquisition path. Already-issued legacy attachments and the featured hero rewards owed by an existing season retain their original entitlements; receiving them never auto-summons a card.
 
