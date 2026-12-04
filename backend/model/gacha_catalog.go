@@ -39,6 +39,7 @@ type GachaSkill struct {
 	Target        string  `json:"target"`
 	Mult          float64 `json:"mult"`
 	HealMult      float64 `json:"healMult"`
+	RescueHPRatio float64 `json:"rescueHpRatio,omitempty"`
 	ShieldMult    float64 `json:"shieldMult"`
 	StunChance    float64 `json:"stunChance"`
 	GoldBonus     float64 `json:"goldBonus"`

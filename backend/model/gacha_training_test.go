@@ -161,7 +161,9 @@ func TestGachaTrainingIntentAndEffortFloors(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 40, 3)
 	own := state.Girls["c01"]
 	state.Mats["training_ink"], state.Mats["effort_stone"], state.Mats["break_seal"], state.Gold = 17, 80, 1, 80*gachaTraining.EffortGoldBase
+	normalizeGachaTeams(state)
 	state.Daily.EffortSpent = map[string]int{"c01": 1000}
+	require.NoError(t, validateGachaBuildState(state), "the training fixture must be a valid persisted build")
 	for _, stat := range gachaTraining.EffortStats {
 		require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_promote", ""), &GachaActionResult{}), ErrGachaCultivationLocked)
 		require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train_max", stat.ID), &GachaActionResult{}))

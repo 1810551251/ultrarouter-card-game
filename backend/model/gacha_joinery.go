@@ -60,7 +60,7 @@ func validGachaCardDefinitions(girls []GachaGirl) bool {
 		if girl.CombatProfile != "" && girl.CombatProfile != "joinery" {
 			return false
 		}
-		if girl.CombatProfile == "joinery" && (girl.ID != "xs039" || girl.InitialStars != 5 || girl.StatProfile != "atlas-initial" || girl.Base.SpAtk <= 0 || girl.Base.SpDef <= 0 || girl.Skills.Skill.Cooldown != 2 || girl.Skills.JoineryUltimate.Name == "") {
+		if girl.CombatProfile == "joinery" && (girl.ID != "xs039" || girl.InitialStars != 5 || girl.StatProfile != "atlas-initial" || girl.Base.SpAtk <= 0 || girl.Base.SpDef <= 0 || girl.Skills.Skill.Cooldown != 2 || girl.Skills.Skill.RescueHPRatio <= 0 || girl.Skills.Skill.RescueHPRatio > 1 || girl.Skills.JoineryUltimate.Name == "") {
 			return false
 		}
 	}
@@ -483,7 +483,7 @@ func (b *gachaCombat) actJoinery(u *gachaCombatUnit, team, foes []*gachaCombatUn
 		j.Cooldown = skill.Cooldown
 		e.Skill, e.SkillKey, e.SkillName, e.DurationMS = true, "skill", skill.Name, 1830
 		patient := joineryWeakest(team)
-		rescue := patient.HP*100 <= patient.MaxHP*45
+		rescue := float64(patient.HP) <= float64(patient.MaxHP)*skill.RescueHPRatio
 		for _, friend := range team {
 			rescue = rescue || friend.StunT > 0 || friend.Joinery.Confused > 0
 		}

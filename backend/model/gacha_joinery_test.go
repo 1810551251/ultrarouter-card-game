@@ -126,12 +126,12 @@ func TestJoineryCatalogAndFiveStarSynthesis(t *testing.T) {
 	units, err := gachaSquadUnits(state, "ally", "a")
 	require.NoError(t, err)
 	u := units[0]
-	require.Equal(t, 736, u.MaxHP)
-	require.Equal(t, 46, u.Atk)
-	require.Equal(t, 59, u.Def)
-	require.Equal(t, 69, u.Spd)
-	require.Equal(t, 78, u.SpAtk)
-	require.Equal(t, 87, u.SpDef)
+	require.Equal(t, 2149, u.MaxHP)
+	require.Equal(t, 269, u.Atk)
+	require.Equal(t, 98, u.Def)
+	require.Equal(t, 114, u.Spd)
+	require.Equal(t, 456, u.SpAtk)
+	require.Equal(t, 144, u.SpDef)
 }
 
 func TestJoineryRescueBranchTargetsSwapHealAndCleanse(t *testing.T) {
@@ -150,11 +150,11 @@ func TestJoineryRescueBranchTargetsSwapHealAndCleanse(t *testing.T) {
 			}
 			e := b.actJoinery(u, gachaLivingUnits(b.allies), gachaLivingUnits(b.waves[0]))
 			require.Equal(t, "rescue", e.Variant)
-			require.Equal(t, 1150, patient.HP)
+			require.Equal(t, 1270, patient.HP)
 			require.Zero(t, patient.StunT)
 			require.Equal(t, 2, patient.DotT)
 			require.Equal(t, 1, u.Joinery.Peg)
-			require.Equal(t, 3, u.Joinery.Cooldown)
+			require.Equal(t, 2, u.Joinery.Cooldown)
 			if bound {
 				require.Equal(t, 1, patient.Slot)
 				require.Equal(t, 2, other.Slot)
@@ -174,9 +174,29 @@ func TestJoineryRescueBranchTargetsSwapHealAndCleanse(t *testing.T) {
 	u.StunT = 1
 	e := b.actJoinery(u, b.allies, b.waves[0])
 	require.Equal(t, "rescue", e.Variant)
-	require.Equal(t, 1150, u.HP)
+	require.Equal(t, 1270, u.HP)
 	require.Zero(t, u.StunT)
 	require.Zero(t, u.Slot)
+}
+
+func TestJoineryRescueHealthBoundary(t *testing.T) {
+	for _, tc := range []struct {
+		hp      int
+		variant string
+	}{{6499, "rescue"}, {6500, "rescue"}, {6501, "cut"}} {
+		t.Run(strconv.Itoa(tc.hp), func(t *testing.T) {
+			b, u := joineryBattle(t)
+			patient := b.allies[1]
+			patient.HP = tc.hp
+			e := b.actJoinery(u, b.allies, b.waves[0])
+			require.Equal(t, tc.variant, e.Variant)
+			if tc.variant == "rescue" {
+				require.Equal(t, tc.hp+270, patient.HP)
+			} else {
+				require.Equal(t, tc.hp, patient.HP)
+			}
+		})
+	}
 }
 
 func TestJoineryCutCooldownAndPointEconomy(t *testing.T) {
@@ -193,7 +213,7 @@ func TestJoineryCutCooldownAndPointEconomy(t *testing.T) {
 	u.Rage = 0
 	e = b.actJoinery(u, b.allies, b.waves[0])
 	require.Equal(t, "normal", e.SkillKey)
-	require.Equal(t, 25, u.Rage)
+	require.Equal(t, 35, u.Rage)
 	require.Equal(t, 1, u.Joinery.Peg)
 	b.actJoinery(u, b.allies, b.waves[0])
 	require.Equal(t, 1, u.Joinery.Peg, "only one normal point per round")
@@ -466,7 +486,10 @@ func TestJoinerySnapshotsAreImmutableAndBothPvPSidesWork(t *testing.T) {
 func TestWorldExplicitRotationRejectsInvalidPoolsAndKeepsHistoricalSchedule(t *testing.T) {
 	start := time.Date(2026, 11, 30, 0, 0, 0, 0, gameZone)
 	require.Equal(t, "xs039", gachaWorldSchedule(start).Hero)
-	cycle := gachaWorldRotationAt(start).Heroes
+	require.Equal(t, "xs039", gachaWorldSchedule(start.AddDate(0, 0, 7).Add(-time.Nanosecond)).Hero)
+	start = start.AddDate(0, 0, 7)
+	cycle := []string{"xs078", "xs080", "xs082", "xs040", "xs042", "xs137", "xs049", "xs141", "xs052", "xs121", "xs123"}
+	require.Equal(t, cycle, gachaWorldRotationAt(start).Heroes)
 	for i := 0; i < 400; i++ {
 		require.Equal(t, cycle[i%len(cycle)], gachaWorldSchedule(start.AddDate(0, 0, i*7)).Hero)
 	}
@@ -474,7 +497,7 @@ func TestWorldExplicitRotationRejectsInvalidPoolsAndKeepsHistoricalSchedule(t *t
 		require.False(t, validGachaWorldRotations([]GachaWorldRotation{{Starts: "2026-11-30", Heroes: heroes}}))
 	}
 	require.True(t, validGachaWorldRotations([]GachaWorldRotation{{Starts: "2026-11-30", Heroes: []string{"xs039"}}}))
-	legacy := gachaWorldRotationAt(start.AddDate(0, 0, -7)).Heroes
+	legacy := gachaWorldRotationAt(start.AddDate(0, 0, -14)).Heroes
 	require.Equal(t, []string{"c03", "c15", "c27"}, legacy)
 	require.False(t, slices.Contains(legacy, "xs039"))
 }

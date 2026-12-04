@@ -48,7 +48,7 @@ func runGachaWorldMatrix(t *testing.T) {
 		require.Equal(t, 51, view.Me.Points)
 		require.Len(t, view.Board, 1)
 		before := 0
-		if own := result.Save.Girls["xs039"]; own != nil {
+		if own := result.Save.Girls[view.Hero]; own != nil {
 			before = own.Shards
 			require.Zero(t, own.Star)
 		}
@@ -56,7 +56,8 @@ func runGachaWorldMatrix(t *testing.T) {
 		claim := model.GachaActionIntent{Action: "world_chest", ItemID: &view.SeasonKey, Count: &count, RequestID: uuid.NewString()}
 		chest, err := model.ApplyGachaAction(user.Id, claim, now)
 		require.NoError(t, err)
-		require.Equal(t, before+6, chest.Save.Girls["xs039"].Shards)
+		require.NotNil(t, chest.Save.Girls[view.Hero])
+		require.Equal(t, before+6, chest.Save.Girls[view.Hero].Shards)
 		require.Equal(t, 2, chest.Save.Mats["limited_ticket"])
 		replay, err := model.ApplyGachaAction(user.Id, claim, now)
 		require.NoError(t, err)
@@ -64,14 +65,14 @@ func runGachaWorldMatrix(t *testing.T) {
 		next := now.AddDate(0, 0, 7)
 		rolled, err := model.GetGachaWorld(user.Id, next)
 		require.NoError(t, err)
-		require.Equal(t, "xs039", rolled.Hero)
+		require.Equal(t, "xs052", rolled.Hero)
 		require.Len(t, rolled.Unclaimed, 1)
 		require.Equal(t, 80, rolled.Unclaimed[0].PrizeShards)
 		rank := model.GachaActionIntent{Action: "world_rank", ItemID: &view.SeasonKey, RequestID: uuid.NewString()}
 		paid, err := model.ApplyGachaAction(user.Id, rank, next)
 		require.NoError(t, err)
-		require.Equal(t, before+6+80, paid.Save.Girls["xs039"].Shards)
-		require.Zero(t, paid.Save.Girls["xs039"].Star)
+		require.Equal(t, before+6+80, paid.Save.Girls[view.Hero].Shards)
+		require.Zero(t, paid.Save.Girls[view.Hero].Star)
 		replay, err = model.ApplyGachaAction(user.Id, rank, next)
 		require.NoError(t, err)
 		require.Equal(t, paid, replay)

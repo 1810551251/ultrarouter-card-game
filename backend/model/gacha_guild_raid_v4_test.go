@@ -29,7 +29,7 @@ func guildRaidReviewWrite(t *testing.T, name string, value any) {
 func guildRaidReviewHashes(t *testing.T) map[string]string {
 	t.Helper()
 	hashes := map[string]string{}
-	for _, name := range []string{"gacha_guild_progression.go", "gacha_modes.go", "gacha_game_battle.go", "gacha_guild_afflictions.go", "gacha_joinery.go", "gacha_guild_raid_v4_test.go", "gacha_market.json", "gacha_catalog.json", "gacha_training.json", "gacha_cultivation.json"} {
+	for _, name := range []string{"gacha_guild_progression.go", "gacha_modes.go", "gacha_game_battle.go", "gacha_guild_afflictions.go", "gacha_joinery.go", "gacha_guild_raid_v4_test.go", "catalogs/gacha_market.json", "catalogs/gacha_catalog.json", "catalogs/gacha_training.json", "catalogs/gacha_cultivation.json"} {
 		data, err := os.ReadFile(name)
 		require.NoError(t, err)
 		hashes[name] = fmt.Sprintf("%x", sha256.Sum256(bytes.ReplaceAll(data, []byte("\r\n"), []byte("\n"))))

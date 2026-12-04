@@ -131,14 +131,27 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 		require.NoError(t, err)
 		require.Equal(t, 3, free.Save.Daily.VoyageAttempts[stage])
 		require.Equal(t, 100, free.Save.Token)
-		require.Equal(t, 3, free.Save.Girls["c13"].Shards)
+		// Each clear awards one fixed fragment and one random fragment;
+		// the random pool can contain the fixed reward's card as well.
+		totalShards := func(save *model.GachaGameState) int {
+			total := 0
+			for _, own := range save.Girls {
+				total += own.Shards
+			}
+			return total
+		}
+		require.Equal(t, totalShards(state)+6, totalShards(free.Save))
+		require.GreaterOrEqual(t, free.Save.Girls["c13"].Shards, 3)
+		require.LessOrEqual(t, free.Save.Girls["c13"].Shards, 6)
 		_, err = model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
 		require.ErrorIs(t, err, model.ErrGachaVoyageLimit)
 		paid, err := model.ApplyGachaAction(user.Id, buy, now)
 		require.NoError(t, err)
 		require.Equal(t, 100-point.ExtraSweepPrice, paid.Save.Token)
 		require.Equal(t, 120-4*point.Cost, paid.Save.Stamina)
-		require.Equal(t, 4, paid.Save.Girls["c13"].Shards)
+		require.Equal(t, totalShards(free.Save)+2, totalShards(paid.Save))
+		require.GreaterOrEqual(t, paid.Save.Girls["c13"].Shards-free.Save.Girls["c13"].Shards, 1)
+		require.LessOrEqual(t, paid.Save.Girls["c13"].Shards-free.Save.Girls["c13"].Shards, 2)
 		retry, err := model.ApplyGachaAction(user.Id, buy, now)
 		require.NoError(t, err)
 		require.Equal(t, paid, retry)

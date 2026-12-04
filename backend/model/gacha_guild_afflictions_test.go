@@ -293,7 +293,7 @@ func TestGuildSilenceBlocksJoinerySmallSkillWithoutSpendingPeg(t *testing.T) {
 	require.Len(t, actions, 1)
 	require.False(t, actions[0].Skill)
 	require.Equal(t, "normal", actions[0].SkillKey)
-	require.Equal(t, 25, caster.Rage)
+	require.Equal(t, 35, caster.Rage)
 	require.Equal(t, 3, caster.Joinery.Peg, "silence blocks spending a peg, while the completed normal attack still restores one")
 	require.Zero(t, caster.Joinery.Cooldown, "a blocked small skill must not start its cooldown")
 	require.Zero(t, caster.SilenceT)
@@ -310,9 +310,9 @@ func TestGuildSilenceBlocksJoinerySmallSkillWithoutSpendingPeg(t *testing.T) {
 	require.True(t, actions[1].Skill)
 	require.Equal(t, "skill", actions[1].SkillKey)
 	require.Equal(t, "cut", actions[1].Variant)
-	require.Equal(t, 25, caster.Rage)
+	require.Equal(t, 35, caster.Rage)
 	require.Equal(t, 2, caster.Joinery.Peg)
-	require.Equal(t, 3, caster.Joinery.Cooldown)
+	require.Equal(t, 2, caster.Joinery.Cooldown)
 	require.Len(t, b.waves[0][0].Joinery.Pulses, 1)
 }
 

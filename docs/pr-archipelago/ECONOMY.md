@@ -4,7 +4,7 @@
 
 脚本同时读取服务端 JSON 规则与 Go 测试实际导出的 `voyage-catalog.json`，不在 JavaScript 中另写高阶关卡的奖励公式。可审阅数据及全部输入哈希见 [economy-summary.json](economy-summary.json)；原始完整结果 SHA-256 为 `2bdd6e068feedb918bb731344bc5314f4d834ff882ddce0a9c63f138ee654ca9`，真实关卡目录 SHA-256 为 `c7ac7780069d6622ba1f9df5e4abfd93e4331e39fa00862fe2fc6afd5d2800b3`，模拟脚本 SHA-256 为 `c671301952efdd6bc2e4311414ed241e69b4b67684b34c68ceb363822d99aab8`。十个源码输入按 LF 归一化后均与当前源码一致。原始结果与测试日志存放在项目外，截图也不进入游戏资源目录。
 
-最终 `release-200` 目录包含最后一轮战斗强度调整。与上一轮 `final-verified` 经济结果逐字段比较，变化仅是关卡目录输入哈希；所有策略收入、覆盖率、材料计划、突破天数、船长经验和强者世界结果完全一致。普通宝箱预算也从同一最终目录重新生成，见 [chest-training-budget.md](../pr-high-seas/chest-training-budget.md)；一次性宝箱仍独立于每日重复收入。
+最终 `release-200` 目录包含最后一轮战斗强度调整。与上一轮 `final-verified` 经济结果逐字段比较，变化仅是关卡目录输入哈希；所有策略收入、覆盖率、材料计划、突破天数、船长经验和强者世界结果完全一致。普通宝箱预算也从同一最终目录重新生成，见 [chest-training-budget.md](historical-high-seas/chest-training-budget.md)；一次性宝箱仍独立于每日重复收入。
 
 ## 复跑
 
