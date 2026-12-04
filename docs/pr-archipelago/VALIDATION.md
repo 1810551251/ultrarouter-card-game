@@ -1,5 +1,7 @@
 # 更新验证记录
 
+> Maintainer revision (2026-12-04): see [final release policy](maintainer-safe-release-20261204.md). The proposed 4x captain cost, 200-day guild curve, capacity-based demotion and multiplied old-boss stats are not enabled. Earlier reports below remain historical evidence for their recorded candidate.
+
 验证日期：2026-12-03。功能合并以原仓库提交 `90466f8ff8adf967e5110e557532a379674af85e` 为目标，在独立副本中完成三方合并；原仓库保持干净。下文为 2026-12-03 历史验证记录；本轮分支已推送，未部署。最新验证见下节。
 
 最终口径按最新需求调整：公会 1→10 级满贡献约 **200 天**；副本优先保证强度，允许偏难，不再围绕适中胜率反复扩大测试。完整基线、最终加强复核和页面验证分别记录，不能把加强前数据冒充加强后结果。

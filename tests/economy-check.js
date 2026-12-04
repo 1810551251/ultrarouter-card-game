@@ -182,7 +182,7 @@ test('five colored breakthroughs have reachable ordinary sources and six-card fa
   assert.throws(() => auditAdvancedSources(cycle), /unavailable prerequisite/);
 });
 
-test('captain progression models the fourfold 75-to-76 cost boundary and actual consumed stamina', () => {
+test('captain progression retains published costs across level 75 and actual consumed stamina', () => {
   const schedule = staminaSchedule(), report = captainProgression();
   assert.equal(schedule.natural, 264);
   assert.equal(schedule.meals, 90);
@@ -190,12 +190,12 @@ test('captain progression models the fourfold 75-to-76 cost boundary and actual 
   assert.equal(report.taskXP, 160);
   assert.equal(report.baselineXPPerDay, 544);
   assert.equal(report.multiplierFromLevel, 75);
-  assert.equal(report.multiplier, 4);
+  assert.equal(report.multiplier, 1);
   assert.equal(report.intervals.find(interval => interval.from === 70).xp, 3700);
-  assert.equal(report.intervals.find(interval => interval.from === 75).xp, 15800);
+  assert.equal(report.intervals.find(interval => interval.from === 75).xp, 3950);
   assert.equal(report.intervals.at(-1).to, 150);
-  assert.equal(report.totals.find(total => total.from === 75).xp, 342000);
-  assert.equal(report.totals.find(total => total.from === 70).xp, 345700);
+  assert.equal(report.totals.find(total => total.from === 75).xp, 85500);
+  assert.equal(report.totals.find(total => total.from === 70).xp, 89200);
   const normal = sampleWeek(37), bought = sampleWeek(37, {tokenStamina:true});
   for (const week of [normal, bought]) {
     assert.equal(week.staminaSpent, 7 * schedule.total + week.packStamina + week.tokenShopStamina - week.staminaUnspent);

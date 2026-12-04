@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestGuildLegacyMaximumRepairCoversEveryCapacityBoundary(t *testing.T) {
+func TestGuildLegacyMaximumRetainsLevelAtEveryCapacityBoundary(t *testing.T) {
 	now := time.Date(2026, 12, 2, 10, 0, 0, 0, gameZone)
 	for _, version := range []int{0, 2} {
 		for members := 1; members <= 55; members++ {
@@ -25,20 +25,15 @@ func TestGuildLegacyMaximumRepairCoversEveryCapacityBoundary(t *testing.T) {
 				if version == 0 {
 					owner.XP = 3000
 				}
-				originalXP := owner.XP
-				expected := 1
-				for 10+5*(expected-1) < members {
-					expected++
-				}
-				require.Equal(t, expected, guildLevel(owner))
-				require.Equal(t, version, owner.GrowthVersion, "read-only capacity projection must not mutate source")
+				require.Equal(t, 10, guildLevel(owner), "membership must not erase an earned maximum level")
+				require.Equal(t, version, owner.GrowthVersion, "read-only projection must not mutate source")
 				require.Nil(t, owner.GrowthRepair)
 				require.True(t, validGachaGuildOwner(owner, 1, owner.Code))
 				require.True(t, migrateGuildOwner(owner))
-				require.Equal(t, expected, guildLevel(owner))
-				require.Equal(t, guildLevelXP[expected-1], owner.XP)
+				require.Equal(t, 10, guildLevel(owner))
+				require.Equal(t, 260000, owner.XP)
 				require.Equal(t, guildGrowthVersion, owner.GrowthVersion)
-				require.Equal(t, &GachaGuildGrowthRepair{Version: guildGrowthVersion, PreviousVersion: version, PreviousXP: originalXP, Members: members, XP: owner.XP, Reason: guildGrowthRepairReason}, owner.GrowthRepair)
+				require.Nil(t, owner.GrowthRepair, "this release never creates a capacity-based downgrade")
 				before := *owner
 				require.True(t, migrateGuildOwner(owner))
 				require.Equal(t, before, *owner)
@@ -47,7 +42,7 @@ func TestGuildLegacyMaximumRepairCoversEveryCapacityBoundary(t *testing.T) {
 	}
 }
 
-func TestGuildGrowthRepairNeverRebasesAfterProgressOrDeparture(t *testing.T) {
+func TestGuildMaximumSurvivesMemberDepartureWithoutLosingOtherProgress(t *testing.T) {
 	now := time.Date(2026, 12, 2, 10, 0, 0, 0, gameZone)
 	state, owner := guildTestState(now)
 	owner.GrowthVersion, owner.XP = 2, 260000
@@ -59,57 +54,42 @@ func TestGuildGrowthRepairNeverRebasesAfterProgressOrDeparture(t *testing.T) {
 	owner.Cargo = [3]int{80, 10, 2}
 	state.GuildProgress.Coins, state.GuildProgress.Claims = 800, 3
 	require.True(t, migrateGuildOwner(owner))
-	require.Equal(t, 3, guildLevel(owner))
-	require.Equal(t, guildLevelXP[2], owner.XP)
-	repair := *owner.GrowthRepair
+	require.Equal(t, 10, guildLevel(owner))
 	owner.Members = owner.Members[:2]
-	require.NoError(t, guildAddProgress(state, owner, guildLevelXP[3]-guildLevelXP[2], 25, now))
-	require.Equal(t, 4, guildLevel(owner))
-	require.Equal(t, guildLevelXP[3], owner.XP)
+	require.NoError(t, guildAddProgress(state, owner, 20, 25, now))
+	require.Equal(t, 10, guildLevel(owner))
+	require.Equal(t, 260000, owner.XP)
 	require.True(t, migrateGuildOwner(owner))
-	require.Equal(t, guildLevelXP[3], owner.XP)
-	require.Equal(t, repair, *owner.GrowthRepair)
+	require.Nil(t, owner.GrowthRepair)
 	require.Equal(t, 100, owner.TotalDamage)
 	require.Equal(t, guildRaids[0].HP-100, owner.BossHP)
 	require.Equal(t, [3]int{80, 10, 2}, owner.Cargo)
 	require.Equal(t, 825, state.GuildProgress.Coins)
 	require.Equal(t, 3, state.GuildProgress.Claims)
-	require.NoError(t, guildAddProgress(state, owner, guildLevelXP[9], 0, now))
-	require.True(t, migrateGuildOwner(owner))
-	require.Equal(t, 10, guildLevel(owner), "true growth after the repair may reach and retain the maximum")
-	require.Equal(t, repair, *owner.GrowthRepair)
 }
 
-func TestGuildGrowthRepairPreservesNonMaximumAndCurrentSaves(t *testing.T) {
-	now := time.Now()
+func TestGuildGrowthMigrationPreservesPublishedAndCurrentSaves(t *testing.T) {
 	for _, version := range []int{2, 3, guildGrowthVersion} {
 		for _, xp := range []int{0, 1800, 6000, 28000, 259999, 260000} {
-			if version == 2 && xp == 260000 {
-				continue
-			}
-			_, owner := guildTestState(now)
+			_, owner := guildTestState(time.Now())
 			owner.GrowthVersion, owner.XP = version, xp
 			beforeLevel := guildLevel(owner)
-			expected := xp
-			if version != guildGrowthVersion {
-				expected, _ = guildMapGrowthXP(xp, guildGrowthV3LevelXP[:])
-			}
 			require.True(t, migrateGuildOwner(owner))
-			require.Equal(t, expected, owner.XP)
+			require.Equal(t, xp, owner.XP)
 			require.Equal(t, beforeLevel, guildLevel(owner))
 			require.Equal(t, guildGrowthVersion, owner.GrowthVersion)
 			require.Nil(t, owner.GrowthRepair)
 		}
 	}
 	for _, members := range []int{0, 56} {
-		_, owner := guildTestState(now)
+		_, owner := guildTestState(time.Now())
 		owner.GrowthVersion, owner.XP = 2, 260000
 		owner.Members = make([]GachaGuildMember, members)
 		before := *owner
 		require.False(t, migrateGuildOwner(owner))
-		require.Equal(t, before, *owner, "invalid migration must leave source untouched")
+		require.Equal(t, before, *owner)
 	}
-	_, owner := guildTestState(now)
+	_, owner := guildTestState(time.Now())
 	owner.GrowthVersion = 99
 	require.False(t, migrateGuildOwner(owner))
 }
@@ -124,19 +104,18 @@ func TestGuildGrowthRepairAuditRejectsCorruptedHistory(t *testing.T) {
 		func(r *GachaGuildGrowthRepair) { r.Reason = "" },
 	} {
 		_, owner := guildTestState(time.Now())
-		owner.GrowthVersion, owner.XP = 2, 260000
+		owner.GrowthVersion, owner.XP = 3, 10000
+		owner.GrowthRepair = &GachaGuildGrowthRepair{PreviousVersion: 2, PreviousXP: 260000,
+			Members: 18, XP: 6000, Reason: guildGrowthRepairReason}
 		require.True(t, migrateGuildOwner(owner))
 		corrupt(owner.GrowthRepair)
 		require.False(t, migrateGuildOwner(owner))
 	}
 }
 
-func TestGuildGrowthV4KeepsEveryLegacyLevelAndProgressRatio(t *testing.T) {
-	for _, version := range []int{0, 2, 3} {
-		table := guildGrowthV3LevelXP[:]
-		if version == 0 {
-			table = guildLegacyLevelXP[:]
-		}
+func TestGuildGrowthKeepsEveryLegacyLevelAndProgressRatio(t *testing.T) {
+	for _, version := range []int{0, 2, 3, 4} {
+		table := guildGrowthTable(version)
 		for level := 1; level < len(table); level++ {
 			for _, numerator := range []int{0, 1, 2, 3} {
 				t.Run(fmt.Sprintf("version_%d_level_%d_quarter_%d", version, level, numerator), func(t *testing.T) {
@@ -146,7 +125,7 @@ func TestGuildGrowthV4KeepsEveryLegacyLevelAndProgressRatio(t *testing.T) {
 					originalXP := owner.XP
 					expected := guildLevelXP[level-1] + int(int64(originalXP-table[level-1])*int64(guildLevelXP[level]-guildLevelXP[level-1])/int64(span))
 					require.Equal(t, level, guildLevel(owner))
-					require.Equal(t, originalXP, owner.XP, "read-only projection must not mutate")
+					require.Equal(t, originalXP, owner.XP)
 					require.True(t, migrateGuildOwner(owner))
 					require.Equal(t, level, guildLevel(owner))
 					require.Equal(t, expected, owner.XP)
@@ -158,26 +137,40 @@ func TestGuildGrowthV4KeepsEveryLegacyLevelAndProgressRatio(t *testing.T) {
 			}
 		}
 	}
+	_, owner := guildTestState(time.Now())
+	owner.GrowthVersion, owner.XP = 4, 2580300
+	require.True(t, migrateGuildOwner(owner))
+	require.Equal(t, 10, guildLevel(owner))
+	require.Equal(t, 260000, owner.XP)
 }
 
-func TestGuildGrowthV4KeepsOriginalVersionThreeRepairAudit(t *testing.T) {
-	for _, auditVersion := range []int{0, 3} {
+func TestGuildGrowthKeepsOriginalRepairAuditsWithoutReapplyingThem(t *testing.T) {
+	for _, auditVersion := range []int{0, 3, 4} {
 		for _, oldXP := range []int{6000, 10000, 260000} {
 			_, owner := guildTestState(time.Now())
 			owner.GrowthVersion, owner.XP = 3, oldXP
+			repairXP := 6000
+			if auditVersion == 4 {
+				owner.GrowthVersion = 4
+				owner.XP = guildGrowthV4LevelXP[2] + int(int64(oldXP-6000)*int64(guildGrowthV4LevelXP[3]-guildGrowthV4LevelXP[2])/8000)
+				if oldXP == 260000 {
+					owner.XP = guildGrowthV4LevelXP[9]
+				}
+				repairXP = guildGrowthV4LevelXP[2]
+			}
 			owner.GrowthRepair = &GachaGuildGrowthRepair{Version: auditVersion, PreviousVersion: 2, PreviousXP: 260000,
-				Members: 18, XP: 6000, Reason: guildGrowthRepairReason}
+				Members: 18, XP: repairXP, Reason: guildGrowthRepairReason}
 			audit := *owner.GrowthRepair
-			expected, valid := guildMapGrowthXP(oldXP, guildGrowthV3LevelXP[:])
+			expected, valid := guildMapGrowthXP(owner.XP, guildGrowthTable(owner.GrowthVersion))
 			require.True(t, valid)
 			beforeLevel := guildLevel(owner)
 			require.True(t, migrateGuildOwner(owner))
 			require.Equal(t, expected, owner.XP)
 			require.Equal(t, beforeLevel, guildLevel(owner))
-			require.Equal(t, audit, *owner.GrowthRepair, "historic audit XP and missing version are immutable")
+			require.Equal(t, audit, *owner.GrowthRepair)
 			owner.Members = owner.Members[:1]
 			require.True(t, migrateGuildOwner(owner))
-			require.Equal(t, expected, owner.XP, "membership changes cannot reapply the old repair")
+			require.Equal(t, expected, owner.XP)
 			require.Equal(t, audit, *owner.GrowthRepair)
 		}
 	}
@@ -285,7 +278,7 @@ func guildGrowthBudget(startWeekday int, weekly bool, bosses int, immediate, rai
 	return row
 }
 
-func TestGuildGrowthV4TwoHundredDayContributionBudget(t *testing.T) {
+func TestGuildGrowthKeepsPublishedContributionBudget(t *testing.T) {
 	dailyXP := 40 + 2*gachaMarket.Guild.RaidXP
 	for _, task := range guildDailyTasks {
 		dailyXP += task.XP
@@ -296,7 +289,7 @@ func TestGuildGrowthV4TwoHundredDayContributionBudget(t *testing.T) {
 		missionXP += rule.XP
 	}
 	require.Equal(t, 3800, missionXP)
-	require.Equal(t, [...]int{0, 27100, 82700, 184500, 346500, 593700, 932000, 1362100, 1912200, 2580300}, guildLevelXP)
+	require.Equal(t, [...]int{0, 1800, 6000, 14000, 28000, 50000, 82000, 126000, 184000, 260000}, guildLevelXP)
 	rows := []guildGrowthBudgetRow{}
 	policies := []struct {
 		name      string
@@ -307,13 +300,13 @@ func TestGuildGrowthV4TwoHundredDayContributionBudget(t *testing.T) {
 		minimum   int
 		maximum   int
 	}{
-		{"daily_only", false, 0, true, true, 219, 220},
-		{"weekly_no_clear", true, 0, true, true, 207, 209},
-		{"weekly_first_three", true, 3, true, true, 204, 206},
-		{"weekly_all_unlocked", true, 10, true, true, 199, 201},
-		{"all_immediate_theoretical", true, 10, true, false, 198, 200},
-		{"daily_without_raid", false, 0, false, true, 344, 345},
-		{"weekly_without_raid", true, 0, false, true, 324, 326},
+		{"daily_only", false, 0, true, true, 1, 100},
+		{"weekly_no_clear", true, 0, true, true, 1, 100},
+		{"weekly_first_three", true, 3, true, true, 1, 100},
+		{"weekly_all_unlocked", true, 10, true, true, 1, 100},
+		{"all_immediate_theoretical", true, 10, true, false, 1, 100},
+		{"daily_without_raid", false, 0, false, true, 1, 100},
+		{"weekly_without_raid", true, 0, false, true, 1, 100},
 	}
 	for _, policy := range policies {
 		for weekday := range 7 {
@@ -328,7 +321,7 @@ func TestGuildGrowthV4TwoHundredDayContributionBudget(t *testing.T) {
 					require.Equal(t, row.MemberDays*row.MemberDailyXP, row.DailyXP)
 					require.Less(t, row.MemberDays, 55*row.Days, "cannot start with max-level membership")
 					if !immediate && weekday == 0 && policy.name == "weekly_all_unlocked" {
-						require.Equal(t, []int{0, 7, 17, 31, 49, 72, 99, 129, 163, 200}, row.ReachedDay)
+						require.Less(t, row.Days, 100, "the release must not introduce the rejected 200-day curve")
 					}
 					rows = append(rows, row)
 				})

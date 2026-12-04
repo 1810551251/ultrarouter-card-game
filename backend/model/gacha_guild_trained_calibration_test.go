@@ -251,7 +251,7 @@ func TestGuildRaidV4TrainedCombatCalibration(t *testing.T) {
 	for _, multiplier := range []int{1, 2, 3} {
 		for index := range guildRaids {
 			guildRaids[index].Attack, guildRaids[index].Defense = baseAttack[index]*multiplier, baseDefense[index]*multiplier
-			require.Equal(t, originalRules[index].HP, guildRaids[index].HP, "candidate search must preserve the HP x20 cooperation target")
+			require.Equal(t, originalRules[index].HP, guildRaids[index].HP, "candidate search must preserve the released boss HP")
 		}
 		for _, formation := range highSeasReviewFormations {
 			for _, level := range levels {

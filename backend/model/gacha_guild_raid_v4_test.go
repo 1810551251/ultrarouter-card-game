@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
-	"math"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -42,11 +41,11 @@ func TestGuildRaidV4Catalog(t *testing.T) {
 	state, owner := guildTestState(now)
 	owner.XP = guildLevelXP[9]
 	expected := [][4]int{
-		{1, 26000000, 1100, 160}, {6, 98000000, 2350, 240},
-		{2, 170000000, 3600, 320}, {7, 505000000, 6800, 440},
-		{3, 840000000, 10000, 560}, {8, 1770000000, 15000, 730},
-		{4, 2700000000, 20000, 900}, {9, 4950000000, 28000, 1150},
-		{5, 7200000000, 36000, 1400}, {10, 9450000000, 44000, 1650},
+		{1, 1300000, 550, 80}, {6, 4900000, 1175, 120},
+		{2, 8500000, 1800, 160}, {7, 25250000, 3400, 220},
+		{3, 42000000, 5000, 280}, {8, 88500000, 7500, 365},
+		{4, 135000000, 10000, 450}, {9, 247500000, 14000, 575},
+		{5, 360000000, 18000, 700}, {10, 472500000, 22000, 825},
 	}
 	views := guildRaidViews(state, owner, now)
 	require.Len(t, views, 10)
@@ -54,7 +53,7 @@ func TestGuildRaidV4Catalog(t *testing.T) {
 		GachaGuildRaidView
 		Attack       int  `json:"attack"`
 		Defense      int  `json:"defense"`
-		BaseHP       int  `json:"base_hp_before_x20"`
+		BaseHP       int  `json:"base_hp"`
 		BaseAttack   int  `json:"base_attack"`
 		BaseDefense  int  `json:"base_defense"`
 		LegacyStage  bool `json:"legacy_stage"`
@@ -73,20 +72,25 @@ func TestGuildRaidV4Catalog(t *testing.T) {
 		require.Equal(t, defense, rule.Defense)
 		require.Equal(t, hp, view.HP)
 		require.True(t, view.Unlocked)
-		require.Contains(t, view.Afflictions, "silence")
+		if stage > 5 {
+			require.Contains(t, view.Afflictions, "silence")
+		} else {
+			require.Empty(t, view.Afflictions, "published bosses must not gain new debuffs")
+		}
 		require.False(t, view.CanClaim)
 		if stage <= 5 {
 			old := guildRaidV3[stage-1]
-			require.Equal(t, old.HP*20, hp)
-			require.Equal(t, old.Attack*2, attack)
-			require.Equal(t, old.Defense*2, defense)
+			require.Equal(t, old.HP, hp)
+			require.Equal(t, old.Attack, attack)
+			require.Equal(t, old.Defense, defense)
 			require.Equal(t, old.Coins, rule.Coins)
 			require.Equal(t, old.Resources, rule.Resources)
 			require.Equal(t, old.XP, rule.XP)
 			require.Equal(t, old.Mechanic, rule.Mechanic)
+			require.Equal(t, old.Description, rule.Description)
 		}
 		catalog = append(catalog, row{GachaGuildRaidView: view, Attack: attack, Defense: defense,
-			BaseHP: hp / 20, BaseAttack: attack / 2, BaseDefense: defense / 2,
+			BaseHP: hp, BaseAttack: attack, BaseDefense: defense,
 			LegacyStage: stage <= 5, ClearGuildXP: rule.XP})
 	}
 	for level := 1; level <= 10; level++ {
@@ -99,7 +103,7 @@ func TestGuildRaidV4Catalog(t *testing.T) {
 		}
 		require.Equal(t, level, unlocked, "every level adds exactly one independently selectable raid")
 	}
-	require.Greater(t, guildRaidTotalHP(), int(math.MaxInt32))
+	require.Positive(t, guildRaidTotalHP())
 	require.Less(t, guildRaidTotalHP(), int(1<<53), "all shared HP remains exactly representable by browser numbers")
 	require.True(t, validGuildRaidHP(owner))
 	guildRaidReviewWrite(t, "guild-raid-v4-catalog.json", map[string]any{
@@ -169,7 +173,7 @@ func TestGuildRaidV4MigrationPreservesEveryLegacyStageAndEntitlement(t *testing.
 		owner.RaidVersion, owner.RaidHP, owner.RaidCleared = 3, nil, 15
 		owner.BossHP, owner.BossMaxHP = remaining, 360000000
 		require.True(t, migrateGuildOwner(owner))
-		require.Equal(t, remaining*20, owner.RaidHP[5], "the largest v3 product must neither overflow nor round to a free clear")
+		require.Equal(t, remaining, owner.RaidHP[5], "a published v3 boss keeps its exact remaining HP")
 	}
 	_, completed := guildTestState(now)
 	completed.RaidVersion, completed.RaidHP, completed.RaidCleared = 3, nil, 31

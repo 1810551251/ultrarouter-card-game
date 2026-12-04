@@ -2,7 +2,7 @@
   "xp_base": 20,
   "xp_step": 10,
   "xp_multiplier_level": 75,
-  "xp_multiplier": 4,
+  "xp_multiplier": 1,
   "tasks": [
     {"id":"rollcall","name":"港口点名","goal":"今日抵达母港","target":1,"xp":5,"gold":50,"points":5},
     {"id":"voyage","name":"三程巡航","goal":"通关或扫荡消耗体力的副本，或赢得经验训练","target":3,"xp":20,"gold":60,"points":15},

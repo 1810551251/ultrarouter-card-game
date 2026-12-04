@@ -68,10 +68,10 @@ test("captain journal reads confirmed progress and submits only dated task and m
   assert.deepEqual(pages,["voyage:story"]); assert.equal(calls.length,2);
 });
 
-test("captain XP meters use the server's fourfold requirement from 75 to 76 and retain earned XP", context => {
+test("captain XP meters retain the published requirement across level 75 and earned XP", context => {
   const {state,store,api,document} = setup(context);
   store.profile.captain_rules = JSON.parse(read("backend/model/catalogs/gacha_captain.json"));
-  for (const [level,xp,cost] of [[70,120,720],[74,759,760],[75,769,3080],[76,779,3120],[149,6039,6040]]) {
+  for (const [level,xp,cost] of [[70,120,720],[74,759,760],[75,769,770],[76,779,780],[149,1509,1510]]) {
     state.captain = {level,xp};
     api.renderCaptainSummary();
     const meter = document.querySelector("#captain-home-xp progress");

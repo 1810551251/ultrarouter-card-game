@@ -14,9 +14,9 @@ func captainTestIntent(day, action, id string) GachaActionIntent {
 	return GachaActionIntent{Action: action, ItemID: &tag, RequestID: uuid.NewString()}
 }
 
-func TestGachaCaptainSeventyFiveGateUsesFourfoldCostWithoutMultiplyingEarnedXP(t *testing.T) {
+func TestGachaCaptainKeepsPublishedCostAcrossLevelSeventyFive(t *testing.T) {
 	now := time.Date(2026, 12, 3, 10, 0, 0, 0, gameZone)
-	for level, cost := range map[int]int{70: 720, 74: 760, 75: 3080, 76: 3120, 149: 6040} {
+	for level, cost := range map[int]int{70: 720, 74: 760, 75: 770, 76: 780, 149: 1510} {
 		require.Equal(t, cost, gachaCaptainCost(level))
 	}
 	state := newGachaState(now)
@@ -30,11 +30,11 @@ func TestGachaCaptainSeventyFiveGateUsesFourfoldCostWithoutMultiplyingEarnedXP(t
 	require.NoError(t, syncGachaCaptain(state))
 	require.Equal(t, 769, state.Captain.XP)
 	require.NoError(t, spendGachaStamina(state, 10, now, &drops))
-	require.Equal(t, GachaCaptain{Level: 75, XP: 779}, *state.Captain)
-	state.Captain.XP = 3079
+	require.Equal(t, GachaCaptain{Level: 76, XP: 9}, *state.Captain)
+	state.Captain = &GachaCaptain{Level: 75, XP: 769}
 	grantGachaCaptainXP(state, 2, &drops)
 	require.Equal(t, GachaCaptain{Level: 76, XP: 1}, *state.Captain)
-	state.Captain = &GachaCaptain{Level: 149, XP: 6039}
+	state.Captain = &GachaCaptain{Level: 149, XP: 1509}
 	grantGachaCaptainXP(state, 100, &drops)
 	require.Equal(t, GachaCaptain{Level: 150}, *state.Captain)
 	require.Contains(t, drops, "船长经验 +1")

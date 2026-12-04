@@ -1,5 +1,7 @@
 # 日常、群岛与 60–150 级培养收益口径
 
+> Maintainer revision (2026-12-04): see [final release policy](maintainer-safe-release-20261204.md). The proposed 4x captain cost, 200-day guild curve, capacity-based demotion and multiplied old-boss stats are not enabled. Earlier reports below remain historical evidence for their recorded candidate.
+
 本报告使用 `release-200/economics.json` 的最终 2,048 样本统计：60–150 级的金币中位覆盖率为 84.5%～88.1%，代币为 81.8%～82.1%，全部 19 档都无法从该周零存款收入同时支付完整培养计划。装备与部分通用材料有盈余，不能把这个结论理解成每种材料都不足。75 级后的四倍船长升级费用仍使五级章节间隔约需 20～38 个完整活跃日，属于需要单独评估的长期节奏。
 
 脚本同时读取服务端 JSON 规则与 Go 测试实际导出的 `voyage-catalog.json`，不在 JavaScript 中另写高阶关卡的奖励公式。可审阅数据及全部输入哈希见 [economy-summary.json](economy-summary.json)；原始完整结果 SHA-256 为 `2bdd6e068feedb918bb731344bc5314f4d834ff882ddce0a9c63f138ee654ca9`，真实关卡目录 SHA-256 为 `c7ac7780069d6622ba1f9df5e4abfd93e4331e39fa00862fe2fc6afd5d2800b3`，模拟脚本 SHA-256 为 `c671301952efdd6bc2e4311414ed241e69b4b67684b34c68ceb363822d99aab8`。十个源码输入按 LF 归一化后均与当前源码一致。原始结果与测试日志存放在项目外，截图也不进入游戏资源目录。

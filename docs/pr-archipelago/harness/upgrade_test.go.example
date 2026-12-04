@@ -236,8 +236,8 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					if old.Guild != nil {
 						require.NotNil(t, state.Guild)
 						require.Positive(t, old.Guild.BossMaxHP)
-						require.Equal(t, 26000000, state.Guild.BossMaxHP)
-						require.Equal(t, int((int64(old.Guild.BossHP)*26000000+int64(old.Guild.BossMaxHP)-1)/int64(old.Guild.BossMaxHP)), state.Guild.BossHP)
+						require.Equal(t, 1300000, state.Guild.BossMaxHP)
+						require.Equal(t, int((int64(old.Guild.BossHP)*1300000+int64(old.Guild.BossMaxHP)-1)/int64(old.Guild.BossMaxHP)), state.Guild.BossHP)
 						require.Equal(t, 4, state.Guild.RaidVersion)
 						// The producer is compiled against the immutable old
 						// model, which has no RaidHP field. Check the new wire

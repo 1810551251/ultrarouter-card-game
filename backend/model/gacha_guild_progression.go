@@ -27,16 +27,16 @@ type GachaGuildProgress struct {
 	Activity      *GachaGuildActivity `json:"activity,omitempty"`
 }
 
-// About 200 fully active days from level 1 to 10, filling the capacity unlocked
-// at each level. Weekly objectives and one clear per unlocked boss are included.
-var guildLevelXP = [...]int{0, 27100, 82700, 184500, 346500, 593700, 932000, 1362100, 1912200, 2580300}
+// Keep the published growth thresholds; new content must not slow existing guilds.
+var guildLevelXP = [...]int{0, 1800, 6000, 14000, 28000, 50000, 82000, 126000, 184000, 260000}
 var guildGrowthV3LevelXP = [...]int{0, 1800, 6000, 14000, 28000, 50000, 82000, 126000, 184000, 260000}
+var guildGrowthV4LevelXP = [...]int{0, 27100, 82700, 184500, 346500, 593700, 932000, 1362100, 1912200, 2580300}
 var guildLegacyLevelXP = [...]int{0, 100, 250, 450, 700, 1000, 1400, 1850, 2350, 3000}
 
 const guildRaidVersion = 4
 
 const (
-	guildGrowthVersion      = 4
+	guildGrowthVersion      = 5
 	guildBaseCapacity       = 10
 	guildCapacityStep       = 5
 	guildGrowthRepairReason = "legacy_max_level_capacity"
@@ -68,7 +68,7 @@ func legacyGuildMaximum(version, xp int) bool {
 }
 
 func guildMapGrowthXP(xp int, from []int) (int, bool) {
-	if xp < 0 || xp > from[len(from)-1] {
+	if len(from) != len(guildLevelXP) || xp < 0 || xp > from[len(from)-1] {
 		return 0, false
 	}
 	for index := len(from) - 1; index >= 0; index-- {
@@ -94,18 +94,37 @@ func validGuildGrowthRepair(guild *GachaGuildState) bool {
 	if !valid || !legacyGuildMaximum(repair.PreviousVersion, repair.PreviousXP) || repair.Reason != guildGrowthRepairReason {
 		return false
 	}
+	index := max(0, (repair.Members-guildBaseCapacity+guildCapacityStep-1)/guildCapacityStep)
 	switch repair.Version {
 	case 0, 3:
-		index := max(0, (repair.Members-guildBaseCapacity+guildCapacityStep-1)/guildCapacityStep)
 		if repair.XP != guildGrowthV3LevelXP[index] {
 			return false
 		}
-		return guild.GrowthVersion == 3 && guild.XP >= repair.XP ||
-			guild.GrowthVersion == guildGrowthVersion && guild.XP >= xp
-	case guildGrowthVersion:
-		return guild.GrowthVersion == guildGrowthVersion && repair.XP == xp && guild.XP >= repair.XP
+		if guild.GrowthVersion != 3 && guild.GrowthVersion != 4 && guild.GrowthVersion != guildGrowthVersion {
+			return false
+		}
+	case 4:
+		if repair.XP != guildGrowthV4LevelXP[index] ||
+			guild.GrowthVersion != 4 && guild.GrowthVersion != guildGrowthVersion {
+			return false
+		}
+	default:
+		return false
 	}
-	return false
+	projected, valid := guildMapGrowthXP(guild.XP, guildGrowthTable(guild.GrowthVersion))
+	return valid && projected >= xp
+}
+
+func guildGrowthTable(version int) []int {
+	switch version {
+	case 0:
+		return guildLegacyLevelXP[:]
+	case 2, 3, guildGrowthVersion:
+		return guildGrowthV3LevelXP[:]
+	case 4:
+		return guildGrowthV4LevelXP[:]
+	}
+	return nil
 }
 
 type guildRaidRule struct {
@@ -180,12 +199,9 @@ var guildRaids = func() [10]guildRaidRule {
 	labels := map[string]string{"silence": "禁魔：禁止释放怒气技能 1 次行动，保留怒气，可净化",
 		"armor_break": "破甲：防御降低 30%，持续 2 次行动", "slow": "迟滞：速度降低 20%，持续 2 次行动",
 		"venom": "侵蚀：每次按最大生命 2% 结算，上限为首领攻击的 35%，持续 2 次行动"}
-	for index := range rules {
+	for index := 5; index < len(rules); index++ {
 		rule := &rules[index]
-		// Shared HP sets the twenty-fold cooperation budget. Multiplying all
-		// three stats compounds that budget and kills teams before debuffs can
-		// matter; attack and defense are calibrated against trained rosters.
-		rule.HP, rule.Attack, rule.Defense = rule.HP*20, rule.Attack*2, rule.Defense*2
+		// Additional bosses may use new mechanics; the five published bosses stay unchanged.
 		rule.Afflictions = slices.Clone(afflictions[rule.Level-1])
 		var descriptions []string
 		for _, effect := range rule.Afflictions {
@@ -386,23 +402,19 @@ func guildGrowthXP(guild *GachaGuildState) (int, bool) {
 	if guild.GrowthVersion == guildGrowthVersion {
 		return guild.XP, guild.XP <= guildLevelXP[len(guildLevelXP)-1]
 	}
-	if legacyGuildMaximum(guild.GrowthVersion, guild.XP) {
-		return guildRosterMinimumXP(len(guild.Members))
-	}
-	if guild.GrowthVersion == 2 || guild.GrowthVersion == 3 {
-		return guildMapGrowthXP(guild.XP, guildGrowthV3LevelXP[:])
-	}
-	if guild.GrowthVersion != 0 {
+	table := guildGrowthTable(guild.GrowthVersion)
+	if len(table) == 0 {
 		return 0, false
 	}
-	return guildMapGrowthXP(guild.XP, guildLegacyLevelXP[:])
+	return guildMapGrowthXP(guild.XP, table)
 }
 
 // Validate old persisted counters before mapping. A live boss always retains at
 // least one HP; rounded damage can never award an unearned stage clear.
 func migrateGuildOwner(guild *GachaGuildState) bool {
 	xp, valid := guildGrowthXP(guild)
-	if !valid || guild.RaidVersion < 0 || guild.RaidVersion > guildRaidVersion {
+	if !valid || guild.RaidVersion < 0 || guild.RaidVersion > guildRaidVersion ||
+		len(guild.Members) < 1 || len(guild.Members) > guildBaseCapacity+guildCapacityStep*(len(guildLevelXP)-1) {
 		return false
 	}
 	original := guild
@@ -447,18 +459,13 @@ func migrateGuildOwner(guild *GachaGuildState) bool {
 		}
 		guild.RaidHP = newGuildRaidHP(guild.RaidCleared)
 		if stage < len(legacyHP) {
-			// The largest legacy product is 360,000,000 * 7,200,000,000,
-			// below int64 capacity. Round up so a living boss never clears.
+			// Round up so a living legacy boss never becomes an unearned clear.
 			guild.RaidHP[stage+1] = int((int64(guild.BossHP)*int64(guildRaids[stage].HP) + int64(legacyHP[stage]) - 1) / int64(legacyHP[stage]))
 		}
 		guild.RaidVersion = guildRaidVersion
 		syncGuildRaidBoss(guild)
 	} else if !validGuildRaidHP(guild) {
 		return false
-	}
-	if legacyGuildMaximum(guild.GrowthVersion, guild.XP) {
-		guild.GrowthRepair = &GachaGuildGrowthRepair{Version: guildGrowthVersion, PreviousVersion: guild.GrowthVersion, PreviousXP: guild.XP,
-			Members: len(guild.Members), XP: xp, Reason: guildGrowthRepairReason}
 	}
 	guild.XP, guild.GrowthVersion = xp, guildGrowthVersion
 	*original = *guild

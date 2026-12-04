@@ -10,7 +10,7 @@ const read = file => fs.readFileSync(path.join(root,file),"utf8");
 
 function guildFixture() {
   return {
-    name:"协力母港",code:"0000000E",leader_id:14,role:"leader",level:9,xp:1912200,next_xp:2580300,
+    name:"协力母港",code:"0000000E",leader_id:14,role:"leader",level:9,xp:184000,next_xp:260000,
     member_limit:50,coins:160,can_assign:true,can_manage:true,boss_week:"2026-W48",attempt_limit:2,attempts_today:0,
     members:[{user_id:14,name:"会长",role:"leader",can_kick:false},{user_id:22,name:"<img src=x>",role:"elder",can_kick:true},{user_id:23,name:"另一副会长",role:"deputy",can_kick:false}],
     activity:{day:"2026-11-27",week:"2026-W48",contribution:5,

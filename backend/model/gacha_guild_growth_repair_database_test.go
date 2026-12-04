@@ -22,13 +22,12 @@ func runGachaGuildGrowthRepairMatrix(t *testing.T, now time.Time) {
 				created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
 				require.NoError(t, err)
 				require.Equal(t, 1, created.Guild.Level)
-				require.Equal(t, 4, created.Save.Guild.GrowthVersion)
+				require.Equal(t, 5, created.Save.Guild.GrowthVersion)
 				state := created.Save
 				state.Guild.GrowthVersion, state.Guild.XP = version, 260000
 				if version == 0 {
 					state.Guild.XP = 3000
 				}
-				oldXP := state.Guild.XP
 				for id := 1; id < members; id++ {
 					state.Guild.Members = append(state.Guild.Members, model.GachaGuildMember{UserID: leader.Id + 1_000_000 + id, Name: fmt.Sprint(id)})
 				}
@@ -39,27 +38,24 @@ func runGachaGuildGrowthRepairMatrix(t *testing.T, now time.Time) {
 					wg.Go(func() { profiles[i], failures[i] = model.GetGachaProfile(leader.Id, now) })
 				}
 				wg.Wait()
-				expectedXP, expectedLevel := 27100, 2
-				if members == 18 {
-					expectedXP, expectedLevel = 82700, 3
-				}
+				expectedXP, expectedLevel := 260000, 10
 				for i, profile := range profiles {
 					require.NoError(t, failures[i])
 					require.Equal(t, expectedLevel, profile.Guild.Level)
 					require.Equal(t, expectedXP, profile.Save.Guild.XP)
 					require.Equal(t, members, len(profile.Guild.Members))
-					require.Equal(t, &model.GachaGuildGrowthRepair{Version: 4, PreviousVersion: version, PreviousXP: oldXP, Members: members, XP: expectedXP, Reason: "legacy_max_level_capacity"}, profile.Save.Guild.GrowthRepair)
+					require.Nil(t, profile.Save.Guild.GrowthRepair)
 				}
 				var persisted model.GachaPlayer
 				require.NoError(t, model.DB.First(&persisted, "user_id = ?", leader.Id).Error)
 				var saved model.GachaGameState
 				require.NoError(t, common.Unmarshal([]byte(persisted.State), &saved))
-				require.Equal(t, 4, saved.Guild.GrowthVersion)
-				repair := *saved.Guild.GrowthRepair
+				require.Equal(t, 5, saved.Guild.GrowthVersion)
+				require.Nil(t, saved.Guild.GrowthRepair)
 				intent := model.GachaActionIntent{Action: "guild_checkin", RequestID: uuid.NewString()}
 				out, err := model.ApplyGachaAction(leader.Id, intent, now)
 				require.NoError(t, err)
-				require.Greater(t, out.Save.Guild.XP, expectedXP)
+				require.Equal(t, expectedXP, out.Save.Guild.XP, "an earned maximum stays capped without losing XP")
 				replay, err := model.ApplyGachaAction(leader.Id, intent, now)
 				require.NoError(t, err)
 				require.Equal(t, out.Save.Guild.XP, replay.Save.Guild.XP)
@@ -67,7 +63,7 @@ func runGachaGuildGrowthRepairMatrix(t *testing.T, now time.Time) {
 				seedGachaState(t, leader.Id, out.Save)
 				after := gachaState(t, leader.Id, now.AddDate(0, 0, 7))
 				require.Equal(t, out.Save.Guild.XP, after.Guild.XP)
-				require.Equal(t, repair, *after.Guild.GrowthRepair)
+				require.Nil(t, after.Guild.GrowthRepair)
 			})
 		}
 	}
@@ -79,12 +75,14 @@ func runGachaGuildGrowthRepairMatrix(t *testing.T, now time.Time) {
 		level       int
 		legacyAudit bool
 	}{
-		{"v0_halfway", 0, 175, 54900, 2, false},
-		{"v2_halfway", 2, 10000, 133600, 3, false},
-		{"v3_halfway", 3, 10000, 133600, 3, false},
-		{"v3_repaired_halfway", 3, 10000, 133600, 3, true},
-		{"v3_repaired_maximum", 3, 260000, 2580300, 10, true},
-		{"v3_earned_maximum", 3, 260000, 2580300, 10, false},
+		{"v0_halfway", 0, 175, 3900, 2, false},
+		{"v2_halfway", 2, 10000, 10000, 3, false},
+		{"v3_halfway", 3, 10000, 10000, 3, false},
+		{"v3_repaired_halfway", 3, 10000, 10000, 3, true},
+		{"v3_repaired_maximum", 3, 260000, 260000, 10, true},
+		{"v3_earned_maximum", 3, 260000, 260000, 10, false},
+		{"v4_halfway", 4, 133600, 10000, 3, false},
+		{"v4_maximum", 4, 2580300, 260000, 10, false},
 	} {
 		t.Run("guild_growth_v4_"+fixture.name, func(t *testing.T) {
 			leader := gachaUser(t)
@@ -114,7 +112,7 @@ func runGachaGuildGrowthRepairMatrix(t *testing.T, now time.Time) {
 				require.NoError(t, failures[index])
 				require.Equal(t, fixture.level, profile.Guild.Level)
 				require.Equal(t, fixture.expectedXP, profile.Save.Guild.XP)
-				require.Equal(t, 4, profile.Save.Guild.GrowthVersion)
+				require.Equal(t, 5, profile.Save.Guild.GrowthVersion)
 				require.Equal(t, 789, profile.Save.GuildProgress.Coins)
 				require.Equal(t, audit, profile.Save.Guild.GrowthRepair)
 			}
@@ -127,7 +125,7 @@ func runGachaGuildGrowthRepairMatrix(t *testing.T, now time.Time) {
 			request := model.GachaActionIntent{Action: "guild_checkin", RequestID: uuid.NewString()}
 			action, err := model.ApplyGachaAction(leader.Id, request, now)
 			require.NoError(t, err)
-			require.Equal(t, min(2580300, fixture.expectedXP+20), action.Save.Guild.XP)
+			require.Equal(t, min(260000, fixture.expectedXP+20), action.Save.Guild.XP)
 			replay, err := model.ApplyGachaAction(leader.Id, request, now)
 			require.NoError(t, err)
 			require.Equal(t, action.Save.Guild.XP, replay.Save.Guild.XP)

@@ -179,7 +179,7 @@ func runGachaGuildRaidV4Matrix(t *testing.T, now time.Time) {
 		created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
 		require.NoError(t, err)
 		state := created.Save
-		state.Guild.XP = 27100
+		state.Guild.XP = 1800
 		state.Mats["training_ink"] = 1000000000
 		seedGachaState(t, leader.Id, state)
 		var before model.GachaPlayer
@@ -198,7 +198,7 @@ func runGachaGuildRaidV4Matrix(t *testing.T, now time.Time) {
 		created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
 		require.NoError(t, err)
 		state := created.Save
-		state.Guild.XP = 27100
+		state.Guild.XP = 1800
 		state.Guild.RaidCleared, state.Guild.RaidHP[6] = 1<<5, 0
 		seedGachaState(t, leader.Id, state)
 		var before model.GachaPlayer
