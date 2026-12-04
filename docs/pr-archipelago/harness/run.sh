@@ -56,6 +56,7 @@ for path in sorted(root.glob('*tests.jsonl')):
         try:row=json.loads(line)
         except ValueError:continue
         key=(row.get('Package',''),row.get('Test',''))
+        if row.get('Action')=='build-output':print(row.get('Output',''),end='')
         if row.get('Output'):output.setdefault(key,[]).append(row['Output'])
         if row.get('Action') in ('pass','fail','skip'):
             action=row['Action'];counts[action]=counts.get(action,0)+1

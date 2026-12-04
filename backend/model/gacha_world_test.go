@@ -241,8 +241,8 @@ func TestGachaWorldEditionTwoDoublesRewardsAndPreservesLegacy(t *testing.T) {
 	require.Equal(t, 1, gachaWorldSchedule(start.AddDate(0, 0, -7)).Edition)
 	require.Equal(t, 2, gachaWorldSchedule(start).Edition)
 	require.Equal(t, []string{"xs039"}, gachaWorldRotationAt(start).Heroes)
-	next := start.AddDate(0, 0, 7)
-	require.Equal(t, []string{"xs078", "xs080", "xs082", "xs040", "xs042", "xs137", "xs049", "xs141", "xs052", "xs121", "xs123"}, gachaWorldRotationAt(next).Heroes)
-	require.Equal(t, "xs078", gachaWorldSchedule(next).Hero)
-	require.Equal(t, "xs080", gachaWorldSchedule(next.AddDate(0, 0, 7)).Hero)
+	nextWeek := start.AddDate(0, 0, 7)
+	require.Equal(t, []string{"xs078", "xs080", "xs082", "xs040", "xs042", "xs137", "xs049", "xs141", "xs052", "xs121", "xs123"}, gachaWorldRotationAt(nextWeek).Heroes)
+	require.Equal(t, "xs078", gachaWorldSchedule(nextWeek).Hero)
+	require.Equal(t, "xs080", gachaWorldSchedule(nextWeek.AddDate(0, 0, 7)).Hero)
 }

@@ -1,0 +1,39 @@
+{
+  "viewports": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 960,
+      "images_loaded": 96,
+      "preview_not_acquirable": true,
+      "legacy_counter_1000_can_train": true
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "images_loaded": 96,
+      "preview_not_acquirable": true,
+      "legacy_counter_1000_can_train": true
+    },
+    {
+      "viewport": "small",
+      "width": 320,
+      "height": 740,
+      "images_loaded": 96,
+      "preview_not_acquirable": true,
+      "legacy_counter_1000_can_train": true
+    },
+    {
+      "viewport": "landscape",
+      "width": 844,
+      "height": 390,
+      "images_loaded": 96,
+      "preview_not_acquirable": true,
+      "legacy_counter_1000_can_train": true
+    }
+  ],
+  "pageErrors": [],
+  "failedAssets": [],
+  "fixtureOnly": true
+}
