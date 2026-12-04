@@ -435,7 +435,7 @@ func gachaStarShardCost(girl *GachaGirl, nextStar int) int {
 	if nextStar >= gachaFirstAdvancedStar {
 		return gachaCultivation.AdvancedShards[girl.Rarity][nextStar-gachaFirstAdvancedStar]
 	}
-	if girl.Rarity == "R" {
+	if girl.Rarity == "R" || girl.Rarity == "S" {
 		return [4]int{20, 40, 60, 80}[nextStar-2]
 	}
 	if girl.Rarity == "SR" {

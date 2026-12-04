@@ -19,12 +19,12 @@ class GamePreviewTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         for name, content in {
             'index.html': b'<main>game preview</main>',
-            'style.css': b'body { color: white; }',
-            'mobile.css': b'body { margin: 0; }',
-            'harbor.css': b'.harbor-home {}',
-            'voyage.css': b'.voyage-map {}',
-            'fleet.css': b'.fleet-board {}',
-            'js/config.js': b'const apiBase = "";',
+            'frontend/css/base/style.css': b'body { color: white; }',
+            'frontend/css/base/mobile.css': b'body { margin: 0; }',
+            'frontend/css/layout/harbor.css': b'.harbor-home {}',
+            'frontend/css/features/voyage.css': b'.voyage-map {}',
+            'frontend/css/features/fleet.css': b'.fleet-board {}',
+            'frontend/js/core/config.js': b'const apiBase = "";',
             'assets/portrait.webp': b'RIFF',
             'content/cards/c01/assets/portrait.webp': b'RIFF-card',
             'content/enemies/wolf/assets/portrait-cut.webp': b'RIFF-enemy',
@@ -61,7 +61,7 @@ class GamePreviewTests(unittest.TestCase):
             connection.close()
 
     def test_game_frontend_and_artwork_are_served(self):
-        for path in ('/gacha/', '/gacha/style.css', '/gacha/mobile.css', '/gacha/harbor.css', '/gacha/voyage.css', '/gacha/fleet.css', '/gacha/js/config.js', '/gacha/assets/portrait.webp', '/gacha/content/cards/c01/assets/portrait.webp', '/gacha/content/enemies/wolf/assets/portrait-cut.webp', '/gacha/content/bosses/abyss-lord/assets/portrait.webp'):
+        for path in ('/gacha/', '/gacha/frontend/css/base/style.css', '/gacha/frontend/css/base/mobile.css', '/gacha/frontend/css/layout/harbor.css', '/gacha/frontend/css/features/voyage.css', '/gacha/frontend/css/features/fleet.css', '/gacha/frontend/js/core/config.js', '/gacha/assets/portrait.webp', '/gacha/content/cards/c01/assets/portrait.webp', '/gacha/content/enemies/wolf/assets/portrait-cut.webp', '/gacha/content/bosses/abyss-lord/assets/portrait.webp'):
             with self.subTest(path=path):
                 status, headers, content = self.request(path)
                 self.assertEqual(status, 200)

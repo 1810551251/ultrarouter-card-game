@@ -1,0 +1,171 @@
+package model
+
+import (
+	"math/rand/v2"
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/require"
+)
+
+func TestGachaAdventureMilestonesAndRewardBudget(t *testing.T) {
+	want := []string{"S", "S", "SR", "SR", "SSR"}
+	require.Len(t, gachaAdventure.Islands, 15)
+	require.Len(t, gachaAdventure.Shards, 5)
+	for i, rarity := range want {
+		chest := gachaAdventure.Shards[(i+1)*3]
+		require.Equal(t, rarity, chest.Rarity)
+		for _, id := range chest.Cards {
+			girl := gachaGirl(id)
+			require.NotNil(t, girl)
+			require.Equal(t, rarity, girl.Rarity)
+			require.True(t, gachaCardHasSource(girl, "voyage"))
+			require.False(t, gachaCardHasSource(girl, "world"))
+		}
+	}
+	rng := rand.New(rand.NewPCG(145, 291))
+	totals := map[string]int{}
+	const voyages = 1000
+	for day := 0; day < voyages; day++ {
+		coins, gold, tokens, shards := 0, 0, 0, 0
+		for i := 1; i <= 15; i++ {
+			drop, err := adventurePrize(i, func(n int) (int, error) { return rng.IntN(n), nil })
+			require.NoError(t, err)
+			coins += drop["adventure_coin"]
+			gold += drop["gold"]
+			tokens += drop["token"]
+			require.Greater(t, drop["gold"], 0)
+			for id, amt := range drop {
+				totals[id] += amt
+				if len(id) > 6 && id[:6] == "shard:" {
+					shards += amt
+					require.Zero(t, i%3)
+				}
+			}
+		}
+		require.GreaterOrEqual(t, coins, 210)
+		require.LessOrEqual(t, coins, 270)
+		require.Equal(t, 15, tokens)
+		require.GreaterOrEqual(t, gold, 360)
+		require.LessOrEqual(t, gold, 420)
+		require.Equal(t, 12, shards)
+	}
+	t.Logf("%d complete routes, 15000 islands, summed grants: %v", voyages, totals)
+}
+
+func TestGachaAdventureCombatCarriesWoundsAcrossSlotsAndReserves(t *testing.T) {
+	attack := battleTestState([]string{"c01", "c12"}, 30, 2)
+	defense := battleTestState([]string{"c08", "c06"}, 25, 2)
+	copy := adventureDefense(defense)
+	day := GachaAdventureDay{Crew: map[string]GachaAdventureHealth{"c01": {HP: 0, MaxHP: 100, Rage: 15}, "c12": {HP: 50, MaxHP: 100, Rage: 45}}, Enemy: map[string]GachaAdventureHealth{"c08": {HP: 1, MaxHP: 2, Rage: 37}}}
+	report, err := fightAdventure(attack, &day, copy.state(), battleTestRNG())
+	require.NoError(t, err)
+	require.False(t, report.Allies[0].Alive)
+	require.Equal(t, report.Allies[1].MaxHP/2, report.Allies[1].HP)
+	require.Equal(t, 45, report.Allies[1].Rage)
+	require.Equal(t, report.Waves[0][0].MaxHP/2, report.Waves[0][0].HP)
+	require.Equal(t, 37, report.Waves[0][0].Rage)
+	require.Zero(t, day.Crew["c01"].HP)
+	attack.Squad = []string{"c01"}
+	_, err = fightAdventure(attack, &day, copy.state(), battleTestRNG())
+	require.ErrorIs(t, err, ErrGachaAdventureTeam)
+	attack.Girls["c06"] = &GachaOwnedGirl{Level: 1, Star: 1}
+	attack.Squad = []string{"c06", "c01"}
+	report, err = fightAdventure(attack, &day, copy.state(), battleTestRNG())
+	require.NoError(t, err)
+	require.Equal(t, report.Allies[0].MaxHP, report.Allies[0].HP)
+	require.False(t, report.Allies[1].Alive)
+}
+
+func TestGachaAdventureShopAndRoundEligibility(t *testing.T) {
+	st := battleTestState([]string{"c01"}, 1, 1)
+	now := time.Date(2026, 12, 2, 12, 0, 0, 0, gameZone)
+	st.Daily = GachaGameDaily{Date: gachaDay(now), Adventure: &GachaAdventureDay{Round: 2}}
+	d := st.Daily.Adventure
+	d.Route = adventureRoute(1)
+	d.Opponents = []GachaAdventureOpponent{{Rank: 1, Defense: adventureDefense(st)}}
+	quote := adventureQuote(st, d)
+	sweep := GachaActionIntent{Action: "adventure_sweep", Choice: &quote}
+	out := &GachaActionResult{}
+	require.ErrorIs(t, applyGachaAdventure(nil, 1, st, sweep, out, now), ErrGachaAdventure)
+	d.FirstClear = true
+	require.NoError(t, applyGachaAdventure(nil, 1, st, sweep, out, now))
+	require.Equal(t, 15, d.Cleared)
+	require.ErrorIs(t, applyGachaAdventure(nil, 1, st, sweep, out, now), ErrGachaAdventure)
+	rain := adventureOffer("rain")
+	st.Mats["adventure_coin"] = rain.Price * 2
+	require.NoError(t, buyGachaAdventure(st, d, rain, out, now))
+	require.True(t, gachaCardOwned(st.Girls["c24"]))
+	require.ErrorIs(t, buyGachaAdventure(st, d, rain, out, now), ErrGachaShopLimit)
+	require.Equal(t, rain.Price, st.Mats["adventure_coin"])
+	regenGachaState(st, now.AddDate(0, 0, 1))
+	require.Nil(t, st.Daily.Adventure)
+	require.Equal(t, rain.Price, st.Mats["adventure_coin"])
+}
+
+func TestGachaAdventureRejectsCorruptDayWithoutPanic(t *testing.T) {
+	base := func() *GachaAdventureDay {
+		return &GachaAdventureDay{Round: 1, Route: adventureRoute(1), Opponents: []GachaAdventureOpponent{{Rank: 1, Defense: adventureDefense(battleTestState([]string{"c01"}, 1, 1))}}}
+	}
+	for name, corrupt := range map[string]func(*GachaAdventureDay){
+		"negative island":       func(d *GachaAdventureDay) { d.Cleared = -1 },
+		"extra reset":           func(d *GachaAdventureDay) { d.Round = 3 },
+		"empty route":           func(d *GachaAdventureDay) { d.Route = nil },
+		"bad defender index":    func(d *GachaAdventureDay) { d.Route[0] = 1 },
+		"missing defender card": func(d *GachaAdventureDay) { d.Opponents[0].Defense.Girls = nil },
+		"invented first clear":  func(d *GachaAdventureDay) { d.FirstClear = true },
+		"bad wound":             func(d *GachaAdventureDay) { d.Crew = map[string]GachaAdventureHealth{"c01": {HP: 2, MaxHP: 1}} },
+		"bad rage": func(d *GachaAdventureDay) {
+			d.Enemy = map[string]GachaAdventureHealth{"c01": {HP: 1, MaxHP: 1, Rage: -1}}
+		},
+		"unknown stock":  func(d *GachaAdventureDay) { d.Bought = map[string]int{"missing": 1} },
+		"negative stock": func(d *GachaAdventureDay) { d.Bought = map[string]int{"rain": -1} },
+		"excess stock":   func(d *GachaAdventureDay) { d.Bought = map[string]int{"rain": 2} },
+	} {
+		t.Run(name, func(t *testing.T) {
+			st := battleTestState([]string{"c01"}, 1, 1)
+			st.Daily.Adventure = base()
+			corrupt(st.Daily.Adventure)
+			quote := adventureQuote(st, st.Daily.Adventure)
+			err := applyGachaAdventure(nil, 1, st, GachaActionIntent{Action: "adventure_fight", Choice: &quote}, &GachaActionResult{}, time.Now())
+			require.ErrorIs(t, err, ErrGachaRunState)
+		})
+	}
+	// A shop visit may precede the day's first route, and prior dead cards may be
+	// dismantled or benched without losing their wound record.
+	require.NoError(t, validateGachaAdventureDay(&GachaAdventureDay{Bought: map[string]int{"rain": 1}}))
+	d := base()
+	d.Crew = map[string]GachaAdventureHealth{"c12": {MaxHP: 100}}
+	require.NoError(t, validateGachaAdventureDay(d))
+}
+
+func TestGachaAdventureDefensePreservesSixMemberCombatAndExcludesLedger(t *testing.T) {
+	ids := []string{"c01", "c12", "c06", "c08", "c05", "c13"}
+	require.Len(t, ids, GachaSquadLimit)
+	s := battleTestState(ids, 50, 5)
+	s.Girls["c17"] = &GachaOwnedGirl{Level: 1, Star: 3}
+	s.Girls["c01"].Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 12345}}
+	snapshot := adventureDefense(s)
+	before, err := gachaSquadUnits(s, "enemy", "e")
+	require.NoError(t, err)
+	after, err := gachaSquadUnits(snapshot.state(), "enemy", "e")
+	require.NoError(t, err)
+	require.Len(t, after, GachaSquadLimit)
+	for i := range before {
+		require.Equal(t, before[i].GachaBattleUnit, after[i].GachaBattleUnit)
+		require.Nil(t, snapshot.Girls[ids[i]].Investment)
+		require.Zero(t, snapshot.Girls[ids[i]].Shards)
+	}
+	require.Equal(t, &GachaOwnedGirl{Star: 3}, snapshot.Girls["c17"])
+	require.Equal(t, 12345, s.Girls["c01"].Investment.Paid["gold"])
+}
+
+func TestGachaAdventureRejectsInvalidRewardRules(t *testing.T) {
+	rules := gachaAdventure
+	rules.Rewards.TokenEvery = 0
+	require.Error(t, validateGachaAdventureRules(rules))
+	rules = gachaAdventure
+	rules.Offers = append([]GachaShopItem{}, rules.Offers...)
+	rules.Offers[0].Resource = "card:missing"
+	require.Error(t, validateGachaAdventureRules(rules))
+}

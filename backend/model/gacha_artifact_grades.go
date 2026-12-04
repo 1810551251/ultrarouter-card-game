@@ -57,7 +57,7 @@ type GachaArtifactLoot struct {
 	Quantity int    `json:"quantity"`
 }
 
-//go:embed gacha_artifact_grades.json
+//go:embed catalogs/gacha_artifact_grades.json
 var gachaArtifactGradeJSON []byte
 
 var gachaArtifactGrades = func() GachaArtifactGradeRules {

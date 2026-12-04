@@ -5,6 +5,7 @@ const path = require("node:path");
 const { JSDOM } = require("jsdom");
 
 const clone = value => JSON.parse(JSON.stringify(value));
+const market = JSON.parse(fs.readFileSync(path.join(__dirname, "../backend/model/catalogs/gacha_market.json"), "utf8"));
 function fixture() {
   const squad = [{ id: "c01", level: 40, star: 3 }];
   const player = { id: 2, rank: 50, best_rank: 40, name: "<对手>", guild_name: "<海风公会>", power: 12345, squad, defense: { guild: { name: "旧快照公会" } } };
@@ -12,18 +13,18 @@ function fixture() {
     me: { id: 1, rank: 101, best_rank: 20, guild_name: "晨星", power: 5000, squad, cooldown_until: 0 },
     best_rank: 20, remaining: 5, limit: 5, total: 101, server_now: 1000, next_settlement: 10000000, next_reset: 20000000,
     opponents: [player], board: [player], history: [],
-    rewards: [{ max_rank: 1, token: 300, materials: { mat_r: 120, mat_sr: 60, mat_ssr: 20 } }, { max_rank: 0, token: 50, materials: { mat_r: 30, mat_sr: 15, mat_ssr: 3 } }],
+    rewards: clone(market.ladder_rewards),
     best_rewards: [{ max_rank: 100, token: 200 }, { max_rank: 50, token: 400 }, { max_rank: 20, token: 600 }, { max_rank: 10, token: 1000 }, { max_rank: 3, token: 1500 }, { max_rank: 1, token: 2500 }].map(tier => ({ ...tier, claimed: false, can_claim: tier.max_rank >= 20, delivered_at: 0 })),
     mail: [{ day: "2026-11-27", kind: "daily", rank: 101, token: 50, materials: { mat_r: 30, mat_sr: 15, mat_ssr: 3 }, settled_at: 1000, delivered_at: 1010, claimed: false }],
   };
 }
 function harness(context) {
-  const dom = new JSDOM('<body data-page="page-arena"><div id="arena-summary"></div><div id="arena-body"></div><div id="modal-box"></div></body>', { runScripts: "outside-only" });
+  const dom = new JSDOM('<body data-page="page-arena"><div id="arena-summary"></div><div id="arena-body"></div><div id="modal-box"></div></body>', { runScripts: "outside-only", pretendToBeVisual: true });
   const w = dom.window, calls = [], shown = [], watched = [], notices = [], reads = [];
   context.after(() => w.close());
   w.arenaTab = "ladder"; w.arenaQueueVersion = 0; w.arenaPollTimer = 0;
   w.lastArenaResult = null; w.lastArenaEpoch = 0;
-  w.SAVE = { squad: ["c01"], power: 9999, token: 12, gold: 55, mailbox: { messages: [] } };
+  w.SAVE = { squad: ["c01"], power: 9999, token: 12, gold: 55, mats: { arena_challenge_ticket: 2 }, mailbox: { messages: [] } };
   w.SITE_ACCOUNT = { name: "旅人" };
   w.SITE = { ep: { ladder: "/ladder", ladderReplay: "/ladder/replay" } };
   w.GIRLS = [{ id: "c01", name: "伙伴", img: "portrait.webp" }];
@@ -40,14 +41,16 @@ function harness(context) {
   w.renderArena = async () => { reads.push("render-arena"); };
   w.toast = message => notices.push(message);
   w.openHarborMail = () => { w.document.body.dataset.page = "page-mail"; };
+  w.openGameMarket = shop => { reads.push("market:" + shop); w.document.body.dataset.page = "page-shop"; };
   w.setTimeout = () => 0;
-  w.Store = { sessionEpoch: 4, authUserId: 1, ready: () => true, serverNow: () => 1000,
+  w.Store = { sessionEpoch: 4, authUserId: 1, ready: () => true, serverNow: () => 1000, profile: { market: clone(market) },
     refresh: async () => { reads.push("profile"); return {}; },
     api: async () => { reads.push("ladder"); return fixture(); },
     mutate: async (action, fields) => { calls.push({ action, ...clone(fields) }); return {}; } };
-  w.eval(fs.readFileSync(path.join(__dirname, "../js/ladder.js"), "utf8") + `
+  w.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/arena/ladder.js"), "utf8") + `
     window.__ladder = { paintLadder, paintLadderBoard, paintLadderRewards, paintLadderSummary,
-      previewLadderOpponent, submitLadderChallenge, ladderAction, claimLadderBest, replayLadder, renderLadder,
+      previewLadderOpponent, submitLadderChallenge, ladderAction, claimLadderBest, replayLadder, renderLadder, showLadderRules,
+      tickLadderClock, openLadderTicketShop,
       setData(value) { ladderData = value; ladderSampledAt = performance.now(); },
       get data() { return ladderData; }
     };
@@ -73,6 +76,41 @@ test("historical tiers offer server-approved direct collection while daily rewar
   assert.match(h.document.getElementById("arena-summary").textContent, /#20/, "retired players retain the server's historical best");
   assert.equal(h.document.querySelectorAll(".ladder-best-tier.is-reached").length, 3);
   assert.equal(h.document.querySelectorAll('[data-ladder-best]:not(:disabled)').length, 3);
+});
+
+test("new daily coin tiers and old issued mail display their own server amounts without granting inventory", context => {
+  const h = harness(context), before = clone(h.w.SAVE);
+  h.api.data.mail[0] = { ...h.api.data.mail[0], rank: 50, token: 120, arena_coin: 55, limited_ticket: 2, materials: { mat_r: 60, mat_sr: 30, mat_ssr: 8 } };
+  h.api.paintLadderRewards();
+  const tiers = [...h.document.querySelectorAll(".ladder-reward-tier")];
+  assert.equal(tiers.length, 6);
+  for (const [index, amount] of [200, 170, 140, 110, 80, 60].entries()) {
+    assert.match(tiers[index].textContent, new RegExp(`竞技场币\\s*×${amount}(?!\\d)`));
+    assert.match(tiers[index].textContent, new RegExp(`限定券\\s*×${[5, 4, 3, 2, 1, 1][index]}(?!\\d)`));
+  }
+  const oldMail = h.document.querySelector(".ladder-mail").textContent;
+  assert.match(oldMail, /竞技场币\s*×55(?!\d)/);
+  assert.doesNotMatch(oldMail, /竞技场币\s*×110(?!\d)/);
+  assert.equal(h.api.data.mail[0].arena_coin, 55);
+  assert.deepEqual(clone(h.w.SAVE), before);
+  assert.deepEqual(h.calls, []);
+});
+
+test("arena rules read challenge coin rates from the current server profile", context => {
+  const h = harness(context);
+  h.api.showLadderRules();
+  assert.match(h.document.getElementById("modal-box").textContent, /胜利获得 24 竞技场币，失败获得 15 竞技场币/);
+  h.w.Store.profile.market.challenge_win = 29;
+  h.w.Store.profile.market.challenge_loss = 19;
+  h.api.showLadderRules();
+  const rules = h.document.getElementById("modal-box").textContent;
+  assert.match(rules, /胜利获得 29 竞技场币，失败获得 19 竞技场币/);
+  assert.match(rules, /竞技场币、限定券、代币/);
+  assert.doesNotMatch(rules, /24 竞技场币|15 竞技场币/);
+  delete h.w.Store.profile;
+  h.api.showLadderRules();
+  assert.match(h.document.getElementById("modal-box").textContent, /主动挑战胜负均可获得竞技场币/);
+  assert.deepEqual(h.calls, []);
 });
 
 test("direct tier collection sends only its exact key and waits for the server before marking claimed", async context => {
@@ -149,6 +187,9 @@ test("confirming a challenge enters battle once before any result dialog or rank
   let resolve;
   h.w.Store.mutate = (action, fields) => { h.calls.push({ action, ...clone(fields) }); return new Promise(done => { resolve = done; }); };
   h.api.paintLadder(); h.api.previewLadderOpponent(2, true);
+  assert.match(h.document.querySelector("[data-ladder-challenge]").textContent, /免费/);
+  assert.match(h.document.querySelector("[data-ladder-submit]").textContent, /免费/);
+  assert.match(h.document.getElementById("modal-box").textContent, /免费机会，挑战券会保留/);
   const shownBefore = h.shown.length, before = clone(h.w.SAVE);
   const pending = h.api.submitLadderChallenge();
   await h.api.submitLadderChallenge();
@@ -162,6 +203,90 @@ test("confirming a challenge enters battle once before any result dialog or rank
   assert.deepEqual(h.watched, [result]);
   assert.equal(h.w.lastArenaEpoch, 4);
   assert.deepEqual(h.reads, [], "the rank page is not refreshed to reveal the result first");
+});
+
+test("ticket challenge is available after free attempts and only the server can consume its ticket", async context => {
+  const h = harness(context);
+  h.api.data.remaining = 0;
+  h.api.paintLadder(); h.api.previewLadderOpponent(2, true); h.api.tickLadderClock();
+  assert.equal(h.document.querySelector("[data-ladder-challenge]").disabled, false);
+  assert.equal(h.document.querySelector("[data-ladder-submit]").disabled, false);
+  assert.match(h.document.querySelector("[data-ladder-submit]").textContent, /1 张挑战券/);
+  assert.match(h.document.getElementById("modal-box").textContent, /本次消耗 1 张挑战券/);
+  assert.equal(h.document.querySelector("[data-ladder-ticket-shop]").hidden, true);
+  let resolve;
+  const before = clone(h.w.SAVE);
+  h.w.Store.mutate = (action, fields) => { h.calls.push({ action, ...clone(fields) }); return new Promise(done => { resolve = done; }); };
+  const pending = h.api.submitLadderChallenge();
+  await h.api.submitLadderChallenge();
+  assert.deepEqual(h.calls, [{ action: "ladder_challenge", opponent_id: 2, count: 50 }]);
+  assert.deepEqual(clone(h.w.SAVE), before, "the request contains no cost override and does not deduct locally");
+  assert.equal(h.document.querySelector("[data-ladder-submit]").disabled, true);
+  h.w.SAVE.mats.arena_challenge_ticket = 1; // Profile applied by the authoritative receipt.
+  const result = { ladder: true, win: false, arena_coin: 15, own_before: 101, own_after: 101, report: { duration_ms: 8000 } };
+  resolve({ ladder: result }); await pending;
+  assert.equal(h.w.SAVE.mats.arena_challenge_ticket, 1, "the UI must not subtract a second ticket");
+  assert.deepEqual(h.watched, [result]);
+});
+
+test("no free attempts and no tickets disable challenge and confirmation with a working shop link", async context => {
+  const h = harness(context);
+  h.api.data.remaining = 0; h.w.SAVE.mats.arena_challenge_ticket = 0;
+  h.api.paintLadder(); h.api.previewLadderOpponent(2, true); h.api.tickLadderClock();
+  assert.equal(h.document.querySelector("[data-ladder-challenge]").disabled, true);
+  assert.equal(h.document.querySelector("[data-ladder-submit]").disabled, true);
+  assert.match(h.document.querySelector("[data-ladder-submit]").textContent, /挑战券不足/);
+  assert.equal(h.document.querySelector("[data-ladder-ticket-shop]").hidden, false);
+  assert.match(h.document.getElementById("modal-box").textContent, /竞技场商店兑换挑战券/);
+  await h.api.submitLadderChallenge();
+  assert.deepEqual(h.calls, []);
+  h.api.openLadderTicketShop();
+  assert.deepEqual(h.reads, ["market:arena"]);
+  assert.equal(h.document.body.dataset.page, "page-shop");
+  assert.equal(h.document.getElementById("modal-box").textContent, "");
+});
+
+test("cooldown and refreshed inventory update both list and confirmation without local ticket changes", async context => {
+  const h = harness(context);
+  h.api.data.remaining = 0; h.api.data.me.cooldown_until = 60000;
+  h.api.paintLadder(); h.api.previewLadderOpponent(2, true); h.api.tickLadderClock();
+  assert.equal(h.document.querySelector("[data-ladder-challenge]").disabled, true);
+  assert.equal(h.document.querySelector("[data-ladder-submit]").disabled, true);
+  await h.api.submitLadderChallenge();
+  assert.deepEqual(h.calls, []);
+  h.api.data.me.cooldown_until = 0;
+  h.api.tickLadderClock();
+  assert.equal(h.document.querySelector("[data-ladder-challenge]").disabled, false);
+  assert.equal(h.document.querySelector("[data-ladder-submit]").disabled, false);
+  h.w.SAVE.mats.arena_challenge_ticket = 0;
+  h.api.tickLadderClock();
+  assert.equal(h.document.querySelector("[data-ladder-challenge]").disabled, true);
+  assert.equal(h.document.querySelector("[data-ladder-submit]").disabled, true);
+  assert.equal(h.document.querySelector("[data-ladder-ticket-shop]").hidden, false);
+  h.api.data.remaining = 5;
+  h.api.tickLadderClock();
+  assert.equal(h.document.querySelector("[data-ladder-challenge]").disabled, false);
+  assert.match(h.document.querySelector("[data-ladder-submit]").textContent, /免费/);
+  assert.equal(h.document.querySelector("[data-ladder-ticket-shop]").hidden, true);
+  assert.equal(h.w.SAVE.mats.arena_challenge_ticket, 0);
+  h.w.SAVE.squad = [];
+  h.api.tickLadderClock();
+  assert.equal(h.document.querySelector("[data-ladder-submit]").disabled, true);
+});
+
+test("denied ticket challenge stays retryable without spending locally and stale quotes are rejected", async context => {
+  const h = harness(context);
+  h.api.data.remaining = 0;
+  h.api.paintLadder(); h.api.previewLadderOpponent(2, true);
+  h.w.Store.mutate = async (action, fields) => { h.calls.push({ action, ...clone(fields) }); return null; };
+  const before = clone(h.w.SAVE);
+  await h.api.submitLadderChallenge();
+  assert.deepEqual(clone(h.w.SAVE), before);
+  assert.equal(h.document.querySelector("[data-ladder-submit]").disabled, false);
+  assert.equal(h.watched.length, 0);
+  h.w.Store.sessionEpoch++;
+  await h.api.submitLadderChallenge();
+  assert.equal(h.calls.length, 1);
 });
 
 test("failed and stale challenge responses do not open a battle; history still opens the replay result", async context => {

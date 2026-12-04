@@ -1,0 +1,417 @@
+{
+  "id": "xs173",
+  "name": "沈借青",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#95bb80",
+  "desc": "沈借青在戏箱里长大，第一份差事是给唱反串的娘亲扎袖口。娘亲想改唱本嗓那年，戏班拿她和老搭档的一条同台约说事。借青一度真信剪掉道具绳，娘就能得到自由。她后来去各班解旧线，必定先问一句：「说的是这一根，还是那张纸？」",
+  "base": {
+    "hp": 2042,
+    "atk": 342,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 456,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs173-basic",
+      "name": "沈借青·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs173-skill-1",
+      "name": "截中段",
+      "desc": "截断连在己方的共担线，取得一次换线资格。",
+      "targetDescription": "一组已辨明两端的活线",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "一纸包瓜子：若一次剪开的两端都是友方且伤害尚未传过，借青回8怒；每轮限1次，不生成新线。",
+      "tags": [
+        "丝线共担",
+        "断线",
+        "重牵",
+        "共担"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs173-skill-2",
+      "name": "换搭子",
+      "desc": "消费资格给己方同列两人牵线，每轮首笔损血分担20%，封顶100%本人特攻。",
+      "targetDescription": "本人经手的旧线与两名愿接线的友方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "丝线共担",
+        "断线",
+        "重牵",
+        "共担"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs173-skill-3",
+        "name": "辨两头",
+        "desc": "每次本人行动开始可辨1组实存共担线；若是两名友方的线且两人均在场，可接管该组，作为下一次换搭子的旧线。只有线的归属改变，期限与两端不会重置。",
+        "targetDescription": "碰到的现成共担线",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "丝线共担",
+          "断线",
+          "重牵",
+          "共担"
+        ]
+      },
+      {
+        "atlasSkillId": "xs173-skill-4",
+        "name": "空袖",
+        "desc": "选择只截旧线时不牵新线；换搭子若找不到2名愿接的友方，也保留空袖。每队至多1组，不牵造物；任一端换格即断，不转移已经承担的痛。",
+        "targetDescription": "刚截断或改牵的两端",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "丝线共担",
+          "断线",
+          "重牵",
+          "共担"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs173/assets/portrait.webp",
+  "battleImg": "content/cards/xs173/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 戏棚苔青为主，齐发乌黑为辅，指套绒_1796336620037-6cycvtl9zrb_01.png",
+        "sourceSha256": "21e27dd9345560f57630dcf51b38709b22b5ee89e4ced34cc56bd1b86fff7f3b",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 191620,
+        "sha256": "aa119790eaa8e2180b7e76418d7f29fa057a6e7a26c043e510b21c7547a301dd",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 戏棚苔青为主，齐发乌黑为辅，指套绒_1796336620037-6cycvtl9zrb_01.png",
+        "sourceSha256": "21e27dd9345560f57630dcf51b38709b22b5ee89e4ced34cc56bd1b86fff7f3b",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 191620,
+        "sha256": "aa119790eaa8e2180b7e76418d7f29fa057a6e7a26c043e510b21c7547a301dd",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs173",
+    "number": 173,
+    "name": "沈借青",
+    "title": "解旧搭子的换线师",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "借面过桥",
+    "origin": "手艺（截线指套）",
+    "address": "钉址·悬天台，旧棚戏台西台口",
+    "biography": "沈借青在戏箱里长大，第一份差事是给唱反串的娘亲扎袖口。娘亲想改唱本嗓那年，戏班拿她和老搭档的一条同台约说事。借青一度真信剪掉道具绳，娘就能得到自由。她后来去各班解旧线，必定先问一句：「说的是这一根，还是那张纸？」",
+    "appearance": "沈借青的一头乌黑齐颈发剪得很平，侧风掀开刘海，右眉上横过一道和眉毛方向相反的浅勒痕。换线少女的眼睛随着已有的绳子往两边走，先看定两端是谁，才用手指从中段插进去。她穿无领深青短衣，两只宽袖都挽高，苔青指套的绒面朝外，背面磨得极滑。绒毛倒向绳头的那一边，另一段已经从指尖松脱，落在朱褐色帘带前。她两手隔开一掌宽的距离，各自停在各自的袖口，并没替台上人把绳再接回去。",
+    "storyAppearance": "她剪一头乌黑齐颈发，右眉上横一道浅浅旧勒痕。苔青指套一端是绒的，另一端光滑，借力时绒毛会倒向线头所在的方向，像风来过一小阵。",
+    "palette": "戏棚苔青为主，齐发乌黑为辅，指套绒灰与帘带朱褐点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "老搭档孙女的开场戏，请来娘亲坐镇。借青见桌上摆着陈年的同台约，当即截线，满心等娘夸她。娘却发了一通火：「我愿意跟她再唱，碍着你了？」借青亲手把两只肯接的袖口重牵，没敢去摸桌上那张纸。散戏后，两位老人拿契纸包了半包瓜子，各自回家；那只借青替人保管多年的旧戏箱，则由她自己决定留下。",
+    "related": "马双星（171）、黎梭音（141）、连芍（181）",
+    "storyLinks": [
+      {
+        "targetId": "xs171",
+        "name": "马双星",
+        "type": "相关栏原句",
+        "text": "马双星（171）、黎梭音（141）、连芍（181）"
+      },
+      {
+        "targetId": "xs141",
+        "name": "黎梭音",
+        "type": "相关栏原句",
+        "text": "马双星（171）、黎梭音（141）、连芍（181）"
+      },
+      {
+        "targetId": "xs181",
+        "name": "连芍",
+        "type": "相关栏原句",
+        "text": "马双星（171）、黎梭音（141）、连芍（181）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "辨两头",
+        "description": "手指碰到现成的一组活线，能知道两端各落在哪，认不出纸契许过什么。"
+      },
+      {
+        "name": "截中段",
+        "description": "绒面从线间一走，已经牵着的两头都松；已经传过去的那一下痛留在原处。"
+      },
+      {
+        "name": "换搭子",
+        "description": "也可先断自己管的一组，再为眼前自愿接线的两人牵新，旧组不继续藏着受力。"
+      },
+      {
+        "name": "空袖",
+        "description": "不再重牵，就留两只各自活动的空袖。旁人拿来三份酬金也多不出一个线头。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs173-skill-1",
+        "name": "截中段",
+        "type": "小技能",
+        "target": "一组已辨明两端的活线",
+        "text": "截断连在己方的共担线，取得一次换线资格。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "丝线共担",
+          "断线",
+          "重牵",
+          "共担"
+        ],
+        "narrativeAbility": "截中段",
+        "visual": "绒面从线间一走，已经牵着的两头都松；已经传过去的那一下痛留在原处。",
+        "upgrade": "一纸包瓜子：若一次剪开的两端都是友方且伤害尚未传过，借青回8怒；每轮限1次，不生成新线。",
+        "enhancementStatus": "proposal",
+        "designText": "截断连在己方本体身上的1组共担线，两端同时解开。仅影响尚未顺线传递的后续伤害；已经结算的牵连不返还。墨印、磁极和纸契不在此列。"
+      },
+      {
+        "id": "xs173-skill-2",
+        "name": "换搭子",
+        "type": "必杀",
+        "target": "本人经手的旧线与两名愿接线的友方",
+        "text": "消费资格给己方同列两人牵线，每轮首笔损血分担20%，封顶100%本人特攻。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "丝线共担",
+          "断线",
+          "重牵",
+          "共担"
+        ],
+        "narrativeAbility": "换搭子",
+        "visual": "也可先断自己管的一组，再为眼前自愿接线的两人牵新，旧组不继续藏着受力。",
+        "upgrade": "",
+        "designText": "须有自己已接管的1组旧线。先断旧组，再给两名在不同原格的友方本体牵一组新线，持续2轮。每轮首次一端受直接损血时，将其中20%改由另一端承受，上限借青100%特攻；两端合计不多一份，不递归。"
+      },
+      {
+        "id": "xs173-skill-3",
+        "name": "辨两头",
+        "type": "被动",
+        "target": "碰到的现成共担线",
+        "text": "每次本人行动开始可辨1组实存共担线；若是两名友方的线且两人均在场，可接管该组，作为下一次换搭子的旧线。只有线的归属改变，期限与两端不会重置。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "丝线共担",
+          "断线",
+          "重牵",
+          "共担"
+        ],
+        "narrativeAbility": "辨两头",
+        "visual": "手指碰到现成的一组活线，能知道两端各落在哪，认不出纸契许过什么。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs173-skill-4",
+        "name": "空袖",
+        "type": "被动",
+        "target": "刚截断或改牵的两端",
+        "text": "选择只截旧线时不牵新线；换搭子若找不到2名愿接的友方，也保留空袖。每队至多1组，不牵造物；任一端换格即断，不转移已经承担的痛。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "丝线共担",
+          "断线",
+          "重牵",
+          "共担"
+        ],
+        "narrativeAbility": "空袖",
+        "visual": "不再重牵，就留两只各自活动的空袖。旁人拿来三份酬金也多不出一个线头。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs173-basic",
+      "name": "沈借青·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 342,
+      "def": 115,
+      "spAtk": 456,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "空袖先松",
+        "ability": "空袖",
+        "text": "自己已接管的友线将第一次把伤传向生命比例不足35%的另一端时，可在传递前截断整组，每场1次。原受击者照付这一下全部损血；双端不再重牵，这一剪不触发截中段的回怒。"
+      },
+      {
+        "star": 11,
+        "name": "留一人换搭",
+        "ability": "换搭子",
+        "text": "换搭子若实断旧组，只留其中1人与另一名愿意的友方重牵，新组首次分担由20%提高到28%，每组限1笔。上限仍是借青100%特攻，原首端只少付伙伴实际分担的数额；离开原格仍断线。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/173-182-借面过桥.md",
+      "storyAnchor": "p173",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "丝线共担",
+      "summary": "剪绳只解开下一次牵连。重排搭子还要找到愿意接两头的人。",
+      "highlights": [
+        "断线",
+        "重牵",
+        "共担"
+      ]
+    },
+    "counter": "先兑现牵连再让她截，或逼新搭子换格。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "丝线共担"
+      ],
+      "hook": "松开母亲的旧搭子不难，问母亲愿不愿意更难。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "self sever",
+    "ultimate": "ownCol retie"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs173/card.json",
+      "sha256": "5c77f69e4893382469e557cfe4b98c160d5a65be56245fc4df63c165d3722afe"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

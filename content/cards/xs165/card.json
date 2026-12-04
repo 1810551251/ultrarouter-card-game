@@ -1,0 +1,411 @@
+{
+  "id": "xs165",
+  "name": "聂绯",
+  "rarity": "SSR",
+  "elem": "water",
+  "role": "support",
+  "atkType": "melee",
+  "fxColor": "#65c9d9",
+  "desc": "聂绯和师姐合绣过一面婚帆，师姐绣鸟，她绣的浪太肥，人人看作一桌馒头。白礁倒潮之后，两人隔着早餐船道给对方补了九年帆，再也没见那件招人笑的旧作。原来师姐当年把它剪作两面灶帘，至今一侧有鸟，一侧还在蒸馒头。",
+  "base": {
+    "hp": 2042,
+    "atk": 456,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 342,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs165-basic",
+      "name": "聂绯·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs165-skill-1",
+      "name": "寻旧伤",
+      "desc": "登记一道真实伤线。",
+      "targetDescription": "一名已有伤线的敌方本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "裂伤流血",
+        "伤线",
+        "移层",
+        "相邻"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs165-skill-2",
+      "name": "走红梭",
+      "desc": "将仍在发作的原层移给同排相邻者，保留来源、每跳数值及余跳。",
+      "targetDescription": "钩线者及与其相邻的一名敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "借半条尾：所移伤线还剩最后1跳且成功接到相邻目标时，寻旧伤冷却缩短1次本人行动；不延长余跳。",
+      "tags": [
+        "裂伤流血",
+        "伤线",
+        "移层",
+        "相邻"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs165-skill-3",
+        "name": "扣住线头",
+        "desc": "同一时间最多决定1道伤线去向。挂梭期间原伤正常跳、可被净化；不提前结算，不把被净化的伤存作备用。",
+        "targetDescription": "所钩的单道旧伤",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "移层",
+          "相邻"
+        ]
+      },
+      {
+        "atlasSkillId": "xs165-skill-4",
+        "name": "放梭",
+        "desc": "转移只在两本体相邻时成立，每轮至多1次；任一离位或转移完成即放梭。目标后来归队，须重新寻找仍在发作的伤。",
+        "targetDescription": "两处原有承力边",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "移层",
+          "相邻"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs165/assets/portrait.webp",
+  "battleImg": "content/cards/xs165/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 旧帆米灰为主，婚绫绯红为辅，暮紫梭_1796335528236-j24m8wu2ita_01.png",
+        "sourceSha256": "ae9bd9cf2b8f1f9a1cd285beaecedaad55b47236f328757d3946701b79a20bc5",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 255582,
+        "sha256": "c74cd2892e81ed56b8918cc30442095d740ae29cabfb200da30c16398aa2be0d",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 旧帆米灰为主，婚绫绯红为辅，暮紫梭_1796335528236-j24m8wu2ita_01.png",
+        "sourceSha256": "ae9bd9cf2b8f1f9a1cd285beaecedaad55b47236f328757d3946701b79a20bc5",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 255582,
+        "sha256": "c74cd2892e81ed56b8918cc30442095d740ae29cabfb200da30c16398aa2be0d",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs165",
+    "number": 165,
+    "name": "聂绯",
+    "title": "替旧帆挪伤的人",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
+    "group": "火候与红线",
+    "origin": "手艺＋器物（红梭针）",
+    "address": "驮址·盐海合帆船队，后篷补帆台",
+    "biography": "聂绯和师姐合绣过一面婚帆，师姐绣鸟，她绣的浪太肥，人人看作一桌馒头。白礁倒潮之后，两人隔着早餐船道给对方补了九年帆，再也没见那件招人笑的旧作。原来师姐当年把它剪作两面灶帘，至今一侧有鸟，一侧还在蒸馒头。",
+    "appearance": "聂绯的细脖颈上顶着个扎得随意的发髻，藏蓝、暗红几截断线粘在鬓边，干脆充作了发饰。补帆少女的眼珠是日晒旧木的褐色，宽指节压住迎光的一角旧帆，手掌下面正是受力起毛的旧伤。她穿灰白工作衣，大襟用一小条剩下的婚绫包边，坐下来才露出背后挡风的靛蓝里子。无针眼的红梭夹在另两根手指间，只有靠近旧线的尖端浮起一缕浅红。线头正在挪向紧邻的承力边，后面原来那段已在她掌下褪色。",
+    "storyAppearance": "脖子细，指节宽，盘起的发上沾过什么颜色的线头就随它待一天。她的红梭没有针眼，靠近旧伤时尖端才浮出一缕比暮色还浅的红。",
+    "palette": "旧帆米灰为主，婚绫绯红为辅，暮紫梭影与海水靛点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "早餐船出摊，旧婚帆做的灶帘挂住缆索，裂线偏从绣鸟的长尾穿过。师姐喊她保鸟，她却把裂线从整条承重索移回了帘上。两家的锅没有一只翻，鸟少了半边尾。她拆开自己那一侧，拣出最肥的一团浪补给鸟。过了一个月，船客最爱指给孩子看的是那只屁股上长了个馒头的鸟。",
+    "related": "涂白榆（166）、贝锦鲤（172）；白礁早餐船上的师姐",
+    "storyLinks": [
+      {
+        "targetId": "xs166",
+        "name": "涂白榆",
+        "type": "相关栏原句",
+        "text": "涂白榆（166）、贝锦鲤（172）；白礁早餐船上的师姐"
+      },
+      {
+        "targetId": "xs172",
+        "name": "贝锦鲤",
+        "type": "相关栏原句",
+        "text": "涂白榆（166）、贝锦鲤（172）；白礁早餐船上的师姐"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "寻旧伤",
+        "description": "指尖顺光找出布皮或筋膜上已受力的伤线；完整的一片，她无从落梭。"
+      },
+      {
+        "name": "走红梭",
+        "description": "将既有的一道移到紧挨的承力边，原处褪色，深浅与余下的力并不增加。"
+      },
+      {
+        "name": "扣住线头",
+        "description": "她可暂时决定伤往哪边走，却不能替受伤的人把伤一笔勾销。"
+      },
+      {
+        "name": "放梭",
+        "description": "两处一分开便须交手。曾补过百面的老帆，也不能隔海再替它挪第二次。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs165-skill-1",
+        "name": "寻旧伤",
+        "type": "小技能",
+        "target": "一名已有伤线的敌方本体",
+        "text": "登记一道真实伤线。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "移层",
+          "相邻"
+        ],
+        "narrativeAbility": "寻旧伤",
+        "visual": "指尖顺光找出布皮或筋膜上已受力的伤线；完整的一片，她无从落梭。",
+        "upgrade": "",
+        "designText": "钩住其1道真实伤线，记录来源、每跳数值及余跳，至多2轮。若这层自然结算，记录随之减少；不从旧疤、道具或完整皮肉上生伤。"
+      },
+      {
+        "id": "xs165-skill-2",
+        "name": "走红梭",
+        "type": "必杀",
+        "target": "钩线者及与其相邻的一名敌方",
+        "text": "将仍在发作的原层移给同排相邻者，保留来源、每跳数值及余跳。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "移层",
+          "相邻"
+        ],
+        "narrativeAbility": "走红梭",
+        "visual": "将既有的一道移到紧挨的承力边，原处褪色，深浅与余下的力并不增加。",
+        "upgrade": "借半条尾：所移伤线还剩最后1跳且成功接到相邻目标时，寻旧伤冷却缩短1次本人行动；不延长余跳。",
+        "enhancementStatus": "proposal",
+        "designText": "将钩住的1层现存伤线移至相邻承力边，保留来源、深度与真实剩余跳数，原处移除。新处若已满同来源3层或两人已分开，不移层也不扣旧伤。"
+      },
+      {
+        "id": "xs165-skill-3",
+        "name": "扣住线头",
+        "type": "被动",
+        "target": "所钩的单道旧伤",
+        "text": "同一时间最多决定1道伤线去向。挂梭期间原伤正常跳、可被净化；不提前结算，不把被净化的伤存作备用。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "移层",
+          "相邻"
+        ],
+        "narrativeAbility": "扣住线头",
+        "visual": "她可暂时决定伤往哪边走，却不能替受伤的人把伤一笔勾销。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs165-skill-4",
+        "name": "放梭",
+        "type": "被动",
+        "target": "两处原有承力边",
+        "text": "转移只在两本体相邻时成立，每轮至多1次；任一离位或转移完成即放梭。目标后来归队，须重新寻找仍在发作的伤。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "伤线",
+          "移层",
+          "相邻"
+        ],
+        "narrativeAbility": "放梭",
+        "visual": "两处一分开便须交手。曾补过百面的老帆，也不能隔海再替它挪第二次。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs165-basic",
+      "name": "聂绯·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 456,
+      "def": 115,
+      "spAtk": 342,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "梭尖换经",
+        "ability": "扣住线头",
+        "text": "原先钩住的一层仍在发作时，每轮本人行动开始可改钩同一敌方本体上的另一道既有伤线1次，换钩沿用旧记录的到期时点。旧层继续在原处结算；已净掉的层不能借机换钩。"
+      },
+      {
+        "star": 11,
+        "name": "露出承力边",
+        "ability": "放梭",
+        "text": "走红梭成功移去1层并已放梭后，下一名其他友方本体若在1轮内用物理普攻击中接伤线的人，这一下忽略其12%物防。每轮只认第1次成功转移；不加一道伤线，也不改变旧伤深浅与余跳。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/163-172-火候与红线.md",
+      "storyAnchor": "p165",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "裂伤流血",
+      "summary": "能把旧帆上的伤移个位置，不能抹伤，也不能让两边都留着一份。",
+      "highlights": [
+        "伤线",
+        "移层",
+        "相邻"
+      ]
+    },
+    "counter": "分开两个目标，或在她走梭前净化那一道被钩的旧伤。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "裂伤流血"
+      ],
+      "hook": "当年绣坏的婚帆重现，两家灶头的锅比一条绣鸟尾巴更要紧。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "bleeding hookBleed",
+    "ultimate": "bleeding moveBleed"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs165/card.json",
+      "sha256": "23ce90c3efe226b939297f0aaba825ad0f41bfcff148fe47cb2fab5036bde858"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

@@ -3,6 +3,7 @@ package model
 import (
 	"fmt"
 	"math/rand"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -148,14 +149,17 @@ func TestGachaWorldWeeklyTicketPacing(t *testing.T) {
 	for _, scenario := range []struct {
 		arena, world, weeks int
 		minMean, maxMean    float64
-	}{{1, 1, 1, 143, 145}, {2, 2, 1, 89, 91}, {20, 20, 1, 30, 32}, {101, 21, 1, 23, 25}, {101, 21, 3, 63, 65}} {
+	}{{1, 1, 1, 143, 145}, {2, 2, 1, 41, 43}, {20, 20, 1, 24, 26}, {101, 21, 1, 23, 25}, {101, 21, 3, 63, 65}} {
 		tickets := (taskTickets + gachaLadderRewardTier(scenario.arena).Tickets) * 7 * scenario.weeks
-		draws, guaranteed := tickets, gachaWorldRankShards(scenario.world)
+		draws, guaranteed := tickets, 0
 		for _, chest := range gachaWorldChests {
 			if draws >= chest.Points {
 				draws += chest.Tickets
 				guaranteed += chest.Shards
 			}
+		}
+		if draws >= gachaWorldBook.RankMinPoints {
+			guaranteed += gachaWorldRankShards(scenario.world)
 		}
 		mean := float64(draws*gachaWorldShardPercent)/100 + float64(guaranteed)
 		assert.GreaterOrEqual(t, mean, scenario.minMean)
@@ -165,6 +169,19 @@ func TestGachaWorldWeeklyTicketPacing(t *testing.T) {
 	require.Zero(t, gachaWorldRankShards(21))
 	require.Equal(t, 20, gachaWorldTiers[len(gachaWorldTiers)-1].Through)
 	require.Equal(t, 3, gachaWorldEarnedMask(8))
+}
+
+func TestGachaWorldRankingMinimumDoesNotChangeEditionRewardsOrFiftyPointChests(t *testing.T) {
+	require.Equal(t, 51, gachaWorldBook.RankMinPoints)
+	for edition, rules := range gachaWorldBook.Editions {
+		t.Run(fmt.Sprint(edition), func(t *testing.T) {
+			index := slices.IndexFunc(rules.Chests, func(chest GachaWorldChest) bool { return chest.Points == 50 })
+			require.NotEqual(t, -1, index)
+			require.Zero(t, rules.earnedMask(49)&(1<<index))
+			require.NotZero(t, rules.earnedMask(50)&(1<<index), "personal chest eligibility is independent of the ranking gate")
+			require.NotZero(t, rules.earnedMask(51)&(1<<index))
+		})
+	}
 }
 
 func TestGachaWorldEveryProbabilityBoundaryIsOneExclusiveOutcome(t *testing.T) {
@@ -224,4 +241,8 @@ func TestGachaWorldEditionTwoDoublesRewardsAndPreservesLegacy(t *testing.T) {
 	require.Equal(t, 1, gachaWorldSchedule(start.AddDate(0, 0, -7)).Edition)
 	require.Equal(t, 2, gachaWorldSchedule(start).Edition)
 	require.Equal(t, []string{"xs039"}, gachaWorldRotationAt(start).Heroes)
+	nextWeek := start.AddDate(0, 0, 7)
+	require.Equal(t, []string{"xs078", "xs080", "xs082", "xs040", "xs042", "xs137", "xs049", "xs141", "xs052", "xs121", "xs123"}, gachaWorldRotationAt(nextWeek).Heroes)
+	require.Equal(t, "xs078", gachaWorldSchedule(nextWeek).Hero)
+	require.Equal(t, "xs080", gachaWorldSchedule(nextWeek.AddDate(0, 0, 7)).Hero)
 }

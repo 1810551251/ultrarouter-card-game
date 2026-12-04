@@ -1,0 +1,409 @@
+{
+  "id": "xs160",
+  "name": "桑雪泥",
+  "rarity": "SSR",
+  "elem": "dark",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "雪泥管存包柜，能按敲盖的响声认出九成木箱。她干过一桩蠢事：认出一箱是戏班的，便替他们答应第二天上台，戏班里却有个刚掉了门牙不肯见人的孩子。从那以后她只保证柜子不乱开，不再担保箱子的主人明天去哪里。",
+  "base": {
+    "hp": 1976,
+    "atk": 351,
+    "def": 110,
+    "spd": 124,
+    "spAtk": 468,
+    "spDef": 122,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs160-basic",
+      "name": "桑雪泥·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs160-skill-1",
+      "name": "铺候印",
+      "desc": "挂一枚候印3轮，下一主动伤害降低15%，结算后实扣至多10怒。",
+      "targetDescription": "一名无墨印的敌方本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "墨印封令",
+        "墨印",
+        "减怒",
+        "识别净化者"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs160-skill-2",
+      "name": "看破边",
+      "desc": "敌方亲自清掉候印后，对揭印者造成220%特攻伤害，使其下次受击增加10%。",
+      "targetDescription": "亲手清掉候印的敌方本体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "墨斗留齿：若揭印者不是原带印人，识出代揭之手的这段伤害由220%增至235%特攻；仍只留一次受击窗口。",
+      "tags": [
+        "墨印封令",
+        "墨印",
+        "减怒",
+        "识别净化者"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs160-skill-3",
+        "name": "留常口",
+        "desc": "普攻、待机、移位与被动不触印，不扣怒，不妨碍既有行动。若对手以普攻耗到3轮，印正常过期。",
+        "targetDescription": "带候印者",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "墨印封令",
+          "墨印",
+          "减怒",
+          "识别净化者"
+        ]
+      },
+      {
+        "atlasSkillId": "xs160-skill-4",
+        "name": "应令",
+        "desc": "先让技能按原目标付费并发出，再结算印的减伤与实扣；已付怒不倒退、不使技能失败。余怒不足10时只扣现有数值。",
+        "targetDescription": "实际带印施术的敌方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "墨印封令",
+          "墨印",
+          "减怒",
+          "识别净化者"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs160/assets/portrait.webp",
+  "battleImg": "content/cards/xs160/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜布靛青为主，发带浓黑为辅，印泥朱_1796335172176-z3x4cwqenel_01.png",
+        "sourceSha256": "6210e6519d2e0cc3c45b8fba6c726093815778b5d550210af13b024c81779575",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 161364,
+        "sha256": "9e87284a734cbdd4a22e9f616a1ac3fc8bb9a9471ba7cdfe10f122e6118a01bb",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "7ef0450fe1d0163468d6f1aedacdb0bdda9b992ce37954ba6bc531d3bba9bfb4",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜布靛青为主，发带浓黑为辅，印泥朱_1796335172176-z3x4cwqenel_01.png",
+        "sourceSha256": "6210e6519d2e0cc3c45b8fba6c726093815778b5d550210af13b024c81779575",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 161364,
+        "sha256": "9e87284a734cbdd4a22e9f616a1ac3fc8bb9a9471ba7cdfe10f122e6118a01bb",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "7ef0450fe1d0163468d6f1aedacdb0bdda9b992ce37954ba6bc531d3bba9bfb4",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs160",
+    "number": 160,
+    "name": "桑雪泥",
+    "title": "会留白的用印人",
+    "rarity": "SSR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "靠肩以前",
+    "origin": "器物（缺角墨斗）",
+    "address": "钉址·炉京长栈，存包柜西窗",
+    "biography": "雪泥管存包柜，能按敲盖的响声认出九成木箱。她干过一桩蠢事：认出一箱是戏班的，便替他们答应第二天上台，戏班里却有个刚掉了门牙不肯见人的孩子。从那以后她只保证柜子不乱开，不再担保箱子的主人明天去哪里。",
+    "appearance": "从存包柜的窗下望上去，先是桑雪泥一头松松的卷发，再是卷间系得齐整的一条墨黑发带。少女探出半边身子，眼睛平视来取东西的人，没把目光停在对方的衣着上。靛青宽裙束在腰间，左侧挂了只缺角的旧墨斗，走动时得用手扶一下。她把写好的一纸候签展在掌上，朱砂印边恰有个齿形小白口，和斗上的缺角在同一边。窗架投下一道影，白口依然看得清；手里另半张空纸还没交给等在窗外的人。",
+    "storyAppearance": "一头松卷的发，不肯用墨黑以外的发带。她的缺角墨斗挂在靛裙腰上；印下去的红墨有个小白口，远看像给纸留了颗牙。",
+    "palette": "柜布靛青为主，发带浓黑为辅，印泥朱砂与纸白缺口点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "戏班寄存的衣箱又遭冒领。这次来人当着她的面破了印，她本可以立刻喊「捉贼」，偏看清提箱的是当年掉牙的孩子，回来只为取母亲的旧头巾。她喊的是「关外门，请两边来认」。箱在众人跟前开，头巾下还压着一张写给孩子、从没送到的戏票。她赔了一晚误工，戏班补领箱单时特意留了一行，给暂时不想登台的人填。",
+    "related": "谢绛（149）、金粟（188）；寄放木箱的流动戏班",
+    "storyLinks": [
+      {
+        "targetId": "xs149",
+        "name": "谢绛",
+        "type": "相关栏原句",
+        "text": "谢绛（149）、金粟（188）；寄放木箱的流动戏班"
+      },
+      {
+        "targetId": "xs188",
+        "name": "金粟",
+        "type": "相关栏原句",
+        "text": "谢绛（149）、金粟（188）；寄放木箱的流动戏班"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "铺候印",
+        "description": "给眼前一份未执行的令挂一枚印，写满字也只能挂一枚。"
+      },
+      {
+        "name": "留常口",
+        "description": "小白口给不发令的人留路，照常说话、走动都不会触印。"
+      },
+      {
+        "name": "应令",
+        "description": "对方坚持发令时会付出这一枚印的代价；令已经发了，她没有权把它倒改成没发过。"
+      },
+      {
+        "name": "看破边",
+        "description": "若印先被揭破，她能循露白的一瞬辨见开柜的手，喊人来拦。这一声过后就没有第二次凭据。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs160-skill-1",
+        "name": "铺候印",
+        "type": "小技能",
+        "target": "一名无墨印的敌方本体",
+        "text": "挂一枚候印3轮，下一主动伤害降低15%，结算后实扣至多10怒。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "墨印封令",
+          "墨印",
+          "减怒",
+          "识别净化者"
+        ],
+        "narrativeAbility": "铺候印",
+        "visual": "给眼前一份未执行的令挂一枚印，写满字也只能挂一枚。",
+        "upgrade": "",
+        "designText": "挂1枚候印，最多3轮。受印者下次使用小技能或必杀时触发：此次主动伤害降低15%，实扣至多10怒后除印。每目标1枚；不覆盖或复制已有印。"
+      },
+      {
+        "id": "xs160-skill-2",
+        "name": "看破边",
+        "type": "必杀",
+        "target": "亲手清掉候印的敌方本体",
+        "text": "敌方亲自清掉候印后，对揭印者造成220%特攻伤害，使其下次受击增加10%。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "墨印封令",
+          "墨印",
+          "减怒",
+          "识别净化者"
+        ],
+        "narrativeAbility": "看破边",
+        "visual": "若印先被揭破，她能循露白的一瞬辨见开柜的手，喊人来拦。这一声过后就没有第二次凭据。",
+        "upgrade": "墨斗留齿：若揭印者不是原带印人，识出代揭之手的这段伤害由220%增至235%特攻；仍只留一次受击窗口。",
+        "enhancementStatus": "proposal",
+        "designText": "本轮确有敌方主动揭破她的印时，凭白边认出施净化者，造成220%特攻伤害，并令其下一次受击伤害增加10%，持续至其下次行动末。每次破印只作证1次；自然到期、正常应令均不留证。"
+      },
+      {
+        "id": "xs160-skill-3",
+        "name": "留常口",
+        "type": "被动",
+        "target": "带候印者",
+        "text": "普攻、待机、移位与被动不触印，不扣怒，不妨碍既有行动。若对手以普攻耗到3轮，印正常过期。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "墨印封令",
+          "墨印",
+          "减怒",
+          "识别净化者"
+        ],
+        "narrativeAbility": "留常口",
+        "visual": "小白口给不发令的人留路，照常说话、走动都不会触印。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs160-skill-4",
+        "name": "应令",
+        "type": "被动",
+        "target": "实际带印施术的敌方",
+        "text": "先让技能按原目标付费并发出，再结算印的减伤与实扣；已付怒不倒退、不使技能失败。余怒不足10时只扣现有数值。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "墨印封令",
+          "墨印",
+          "减怒",
+          "识别净化者"
+        ],
+        "narrativeAbility": "应令",
+        "visual": "对方坚持发令时会付出这一枚印的代价；令已经发了，她没有权把它倒改成没发过。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs160-basic",
+      "name": "桑雪泥·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 1976,
+      "speed": 124,
+      "atk": 351,
+      "def": 110,
+      "spAtk": 468,
+      "spDef": 122
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 时雨的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "重令压印",
+        "ability": "铺候印",
+        "text": "落印当时若受印者已有至少80怒，本印应令时对其本次主动伤害的削减由15%提高到18%。只影响真正触印的那次小技能或必杀；普攻不触，净化或过期也不补减伤。"
+      },
+      {
+        "star": 11,
+        "name": "按余数落墨",
+        "ability": "应令",
+        "text": "受印者实付主动技能费用后，若余怒仍至少20，本印一次实扣的上限由10提高至13。余怒不足20仍按原上限10结算；技能照常发出，结算后清印，不把未扣到的部分转给任何人。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/153-162-靠肩以前.md",
+      "storyAnchor": "p160",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "control",
+        "anchorIds": [
+          "c09"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "墨印封令",
+      "summary": "不发令就有白口可走。敌人若替同伴揭印，她追的是揭印的手。",
+      "highlights": [
+        "墨印",
+        "减怒",
+        "识别净化者"
+      ]
+    },
+    "counter": "用常规普攻等印消退，或用低伤小技能先付掉候印。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "墨印封令"
+      ],
+      "hook": "她认出一个揭了存包印的孩子，不肯直接喊捉贼。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highRage ink",
+    "ultimate": "breaker m220 expose"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs160/card.json",
+      "sha256": "a78746480d9165c420e625a92a9e3abd29ea743578379442265a3ac24fd5a5aa"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

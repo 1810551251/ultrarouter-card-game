@@ -30,7 +30,12 @@ function guildFixture() {
       {name:"深渊主宰",hp:2400000,max_hp:2400000,resources:{expedition_atlas:15,training_ink:80,break_seal:15,weapon_core:6}},
       {name:"永夜司钟",hp:5000000,max_hp:5000000,resources:{expedition_atlas:25,training_ink:120,weapon_core:12,gem_ticket:8}},
       {name:"终焉潮皇",hp:9000000,max_hp:9000000,resources:{expedition_atlas:40,training_ink:180,break_seal:40,weapon_core:20,chip_ticket:12}}
-    ].map((stage,index)=>({...stage,stage:index+1,required_level:1+index*2,coins:300+index*200,unlocked:true,active:index===1,cleared:index===0,participated:index<2,can_claim:index===0,claimed:false,description:"全体成员共同推进阶段首领"})),
+    ].map((stage,index)=>({...stage,stage:index+1,required_level:1+index*2,coins:300+index*200,unlocked:true,active:index===1,cleared:index===0,participated:index<2,can_claim:index===0,claimed:false,description:"全体成员共同推进阶段首领"}))
+      .concat(["禁潮巡卫","断帆织影","溺星巨像","蚀月判官","寂海终裁"].map((name,index)=>({
+        name,stage:6+index,required_level:2+index*2,hp:98000000*(index+1),max_hp:98000000*(index+1),
+        coins:400+index*200,unlocked:index<4,active:false,cleared:false,participated:false,can_claim:false,claimed:false,
+        resources:{training_ink:40+index*20},afflictions:["silence","slow"],description:"禁魔：禁止释放怒气技能 1 次行动，保留怒气，可净化。"
+      }))).sort((left,right)=>left.required_level-right.required_level),
     shop:[]
   };
 }
@@ -46,9 +51,9 @@ function harness(context) {
   Object.assign(w,{SITE:{ep:{fleet:"/fleet"}},SAVE:{stamina:90,squad:["c01"],token:5,mats:{training_ink:3}},requireGame:()=>Store.ready(),renderTopbar(){},toast:text=>notices.push(text)});
   w.showModal=html=>{w.document.getElementById("modal-box").innerHTML=html;};
   w.closeModal=()=>{w.document.getElementById("modal-box").innerHTML="";};
-  const ui=read("js/ui.js");
+  const ui=read("frontend/js/shared/ui.js");
   w.eval(ui.slice(ui.indexOf("function esc("),ui.indexOf("/* ---------- 页面路由")));
-  w.eval(read("js/fleet.js"));
+  w.eval(read("frontend/js/features/harbor/fleet.js"));
   function click(selector){const target=w.document.querySelector(selector);assert.ok(target,selector);return w.fleetClick({target});}
   function forged(command,value){const target=w.document.createElement("button");target.dataset.fleetAct=command;target.dataset.value=value;return w.fleetClick({target});}
   return {w,Store,document:w.document,calls,reads,notices,click,forged};
@@ -204,11 +209,12 @@ test("failed and stale claim responses cannot fabricate grants or paint another 
   assert.equal(h.w.SAVE.mats.training_ink,3);
 });
 
-test("all five raid stages display named cultivation resources and preserve server claim eligibility",async context=>{
+test("all ten raid stages follow unlock levels, show named resources and preserve server claim eligibility",async context=>{
   const h=harness(context);
   h.Store.profile.market={guild:{raid:59,raid_xp:73,raid_ink:11}};
   await h.w.renderFleet();await h.click('[data-fleet-tab="raid"]');
-  assert.equal(h.document.querySelectorAll('.guild-raid-card').length,5);
+  assert.equal(h.document.querySelectorAll('.guild-raid-card').length,10);
+  assert.deepEqual([...h.document.querySelectorAll('[data-guild-raid-stage]')].map(node=>Number(node.dataset.guildRaidStage)),[1,6,2,7,3,8,4,9,5,10]);
   const pane=h.document.getElementById("fleet-pane");
   assert.match(pane.textContent,/公会币 59、公会经验 73、研训墨 11/);
   for(const name of ["<专用训练手册>","研训墨","晋阶章","元素结晶","星锻矿","星屑","远征图鉴","觉醒核心","宝石券","芯片券"])assert.ok(pane.textContent.includes(name),name);
@@ -226,4 +232,24 @@ test("all five raid stages display named cultivation resources and preserve serv
   assert.deepEqual(h.calls[0].fields,{count:1});
   h.calls[0].resolve(null);await pending;
   assert.equal(h.w.SAVE.mats.training_ink,3);
+});
+
+test("old cleared raid entitlements remain claimable after guild level repair",async context=>{
+  const h=harness(context),guild=h.Store.profile.guild;
+  const old=guild.raid_stages.find(stage=>stage.stage===5);
+  guild.level=2;
+  guild.raid_stages.forEach(stage=>{stage.unlocked=stage.required_level<=2;stage.can_claim=false;});
+  Object.assign(old,{hp:0,cleared:true,participated:true,can_claim:true});
+  await h.w.renderFleet();await h.click('[data-fleet-tab="raid"]');
+  const claim=h.document.querySelector('[data-fleet-act="bossClaim"][data-value="5"]');
+  assert.equal(claim.disabled,false);
+  const pending=h.click('[data-fleet-act="bossClaim"][data-value="5"]');
+  assert.equal(h.calls[0].action,"guild_claim");
+  assert.deepEqual(h.calls[0].fields,{count:5});
+  h.calls[0].resolve(null);await pending;
+  await h.click('[data-fleet-act="raidSelect"][data-value="5"]');
+  assert.equal(h.document.querySelector('[data-fleet-act="attack"]').disabled,true);
+  old.can_claim=false;
+  await h.forged("bossClaim","5");
+  assert.equal(h.calls.length,1,"stale claim control must honor the refreshed server entitlement");
 });

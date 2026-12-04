@@ -1,10 +1,11 @@
+const { scriptPath } = require("./helpers/game-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const {JSDOM} = require("jsdom");
 const read = name => fs.readFileSync(path.join(__dirname,"..",name),"utf8");
-const legacy = JSON.parse(read("backend/model/gacha_catalog.json")).STAGES;
+const legacy = JSON.parse(read("backend/model/catalogs/gacha_catalog.json")).STAGES;
 
 function sampleVoyage() {
   const book = {stages:{}, chapters:[], resources:["res_manifest"], first_clear:[{item:"field_notes",amount:1}], first_three:[{item:"expedition_atlas",amount:1}]};
@@ -32,9 +33,9 @@ function voyageHarness(context) {
   context.after(() => dom.window.close());
   const doc = dom.window.document, book = sampleVoyage();
   const save = {gold:700, token:20, stamina:120, staminaMax:120, squad:["c08"], girls:{}, mats:{}, daily:{date:"2026-11-27", voyage_attempts:{}}, captain:{level:7}, cleared:{}, stars:{}, voyage_claims:{}};
-  dom.window.eval(["config","data","store","ui","reward-chests","voyage-map","voyage"].map(name => read(`js/${name}.js`)).join("\n;\n") + `\nconst BAT=null;function requireGame(){return Store.ready()} function renderTopbar(){} function toast(){} function closeOnly(){closeModal()} function nav(page){document.body.dataset.page=page;if(page==='page-stage')renderStage()} function startBattle(id){window.started=id} window.mapAPI={Store,openVoyage,openVoyageChests,renderStage,renderVoyage,renderVoyageSummary,voyageLedger,updateStageRunLimits,voyageResultSummary,voyageStage,closeOnly,setup(state){SAVE=state}};`);
+  dom.window.eval(["config","data","store","ui","reward-chests","voyage-map","voyage"].map(name => read(scriptPath(name))).join("\n;\n") + `\nconst BAT=null;function requireGame(){return Store.ready()} function renderTopbar(){} function toast(){} function closeOnly(){closeModal()} function nav(page){document.body.dataset.page=page;if(page==='page-stage')renderStage()} function startBattle(id){window.started=id} window.mapAPI={Store,openVoyage,openVoyageChests,renderStage,renderVoyage,renderVoyageSummary,voyageLedger,updateStageRunLimits,voyageResultSummary,voyageStage,closeOnly,setup(state){SAVE=state}};`);
   const api = dom.window.mapAPI, find = selector => doc.querySelector(selector), all = selector => [...doc.querySelectorAll(selector)];
-  api.Store.ready = () => true; api.Store.profile = {voyage:book,items:JSON.parse(read("backend/model/gacha_items.json"))}; api.setup(save);
+  api.Store.ready = () => true; api.Store.profile = {voyage:book,items:JSON.parse(read("backend/model/catalogs/gacha_items.json"))}; api.setup(save);
   api.Store.serverNow = () => Date.parse("2026-11-27T12:00:00+08:00");
   const calls = []; api.Store.mutate = async (action, fields) => {calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;};
   doc.body.dataset.page = "page-stage"; api.renderStage();
@@ -77,7 +78,7 @@ test("home star rewards count unique mainline records and deep-link to a claimab
   assert.match(find("[data-voy-claim]").textContent,/还差 5 星/); assert.equal(find("[data-voy-claim]").disabled,true);
   api.closeOnly(); delete api.Store.profile.voyage; api.renderVoyageSummary(); api.openVoyageChests();
   assert.match(find("#home-chest-progress").textContent,/待同步/); assert.equal(find("#voyage-unavailable").hidden,false);
-  assert.equal(find("#voyage-unavailable a").hash,"#rank-demo-stars"); assert.equal(find("#voyage-map").hidden,true); assert.deepEqual(calls,[]);
+  assert.equal(find("#voyage-unavailable a"),null); assert.equal(find("#voyage-map").hidden,true); assert.deepEqual(calls,[]);
 });
 
 test("locked resource previews name the fixed loot and direct links issue only the selected stage", context => {
@@ -130,6 +131,43 @@ test("sweeps require three stars, available attempts and stamina and submit only
   save.daily.voyage_attempts.res_manifest=0; api.Store.activeRun={id:"in_progress"}; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="1"]').disabled,true);
   api.Store.activeRun=null; api.openVoyage("resources","res_manifest"); await find('[data-voy-sweep="3"]').onclick();
   assert.deepEqual(calls,[["voyage_sweep",{item_id:"res_manifest",count:3,choice:"2026-11-27"}]]); assert.equal(save.stamina,120); assert.equal(save.daily.voyage_attempts.res_manifest,0);
+});
+
+test("exhausted hard stages show an explicit paid sweep price and send server consent only when funded", async context => {
+  const {save,book,api,find,calls} = voyageHarness(context);
+  Object.assign(book.stages.v1h1,{cost:10,daily_limit:3,extra_sweep_price:25});
+  save.captain.level=60; save.cleared.v1h1=true; save.stars.v1h1=3;
+  save.daily.voyage_attempts.v1h1=3; save.token=24;
+  find('[data-voy-mode="hard"]').click(); find('[data-voy-point="v1h1"]').click();
+  assert.equal(find('[data-voy-start]').disabled,true);
+  assert.equal(find('[data-voy-sweep="1"]').disabled,true);
+  assert.match(find('[data-voy-paid]').textContent,/25 代币 \+ 10 体力/);
+  assert.equal(find('[data-voy-paid]').disabled,true);
+  await find('[data-voy-paid]').onclick(); assert.deepEqual(calls,[]);
+  save.token=25; save.stamina=9; api.updateStageRunLimits();
+  assert.equal(find('[data-voy-paid]').disabled,true);
+  save.stamina=10; api.Store.activeRun={id:"pending"}; api.updateStageRunLimits();
+  assert.equal(find('[data-voy-paid]').disabled,true);
+  api.Store.activeRun=null; api.updateStageRunLimits();
+  assert.equal(find('[data-voy-paid]').disabled,false);
+  await find('[data-voy-paid]').onclick();
+  assert.deepEqual(calls,[["voyage_sweep",{item_id:"v1h1",count:1,choice:"2026-11-27",enabled:true}]]);
+  assert.equal(save.token,25); assert.equal(save.stamina,10); assert.equal(save.daily.voyage_attempts.v1h1,3);
+});
+
+test("paid sweeps disappear while free attempts remain and a stale midnight button cannot charge", async context => {
+  const {save,book,api,find,calls} = voyageHarness(context);
+  Object.assign(book.stages.v1h1,{cost:10,daily_limit:3,extra_sweep_price:25});
+  save.captain.level=60; save.cleared.v1h1=true; save.stars.v1h1=3; save.token=100;
+  save.daily.voyage_attempts.v1h1=2;
+  find('[data-voy-mode="hard"]').click(); find('[data-voy-point="v1h1"]').click();
+  assert.equal(find('[data-voy-paid]'),null); assert.equal(find('[data-voy-sweep="1"]').disabled,false);
+  api.closeOnly(); save.daily.voyage_attempts.v1h1=3; find('[data-voy-point="v1h1"]').click();
+  const paid=find('[data-voy-paid]'); assert.equal(paid.disabled,false);
+  api.Store.serverNow=()=>Date.parse("2026-11-27T16:00:00Z");
+  api.Store.refresh=async()=>{throw Error("offline")};
+  await paid.onclick(); await new Promise(done=>setImmediate(done));
+  assert.deepEqual(calls,[]); assert.equal(save.token,100); assert.equal(paid.disabled,true);
 });
 
 test("an idle voyage detail crosses Beijing midnight; only the confirmed new attempts unlock actions", async context => {

@@ -8,9 +8,9 @@ const root = path.resolve(__dirname, "..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const json = name => JSON.parse(read(name));
 const plain = value => JSON.parse(JSON.stringify(value));
-const catalog = json("backend/model/gacha_catalog.json");
+const catalog = json("backend/model/catalogs/gacha_catalog.json");
 const context = vm.createContext({});
-vm.runInContext(read("js/data.js") + ";globalThis.units = { GIRLS, ENEMY_TPL, UNIT_ASSET_ALIASES, unitAsset };", context);
+vm.runInContext(read("frontend/js/data/data.js") + ";globalThis.units = { GIRLS, CODEX_PREVIEWS, ENEMY_TPL, UNIT_ASSET_ALIASES, unitAsset };", context);
 
 test("card-owned definitions agree with both runtime catalogs and own their artwork", () => {
   const groups = {}, aliases = {}, identities = new Set();
@@ -37,9 +37,17 @@ test("card-owned definitions agree with both runtime catalogs and own their artw
     assert.deepEqual(fs.readdirSync(path.join(root, directory), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort(), [...ids].sort());
   }
   const enemies = [...groups.enemies, ...groups.bosses];
-  assert.deepEqual(catalog.GIRLS, groups.cards);
+  const playable = groups.cards.filter(card => card.availability !== "preview");
+  const previews = groups.cards.filter(card => card.availability === "preview");
+  assert.deepEqual(catalog.GIRLS, playable);
+  assert.deepEqual(plain(context.units.CODEX_PREVIEWS), previews);
+  for (const card of previews) {
+    assert.deepEqual(card.sources, []);
+    assert.equal(card.development.status, "reference-only");
+    assert(!catalog.GIRLS.some(hero => hero.id === card.id));
+  }
   assert.deepEqual(catalog.ENEMY_TPL, enemies);
-  assert.deepEqual(plain(context.units.GIRLS), groups.cards);
+  assert.deepEqual(plain(context.units.GIRLS), playable);
   assert.deepEqual(plain(context.units.ENEMY_TPL), enemies);
   assert.deepEqual(plain(context.units.UNIT_ASSET_ALIASES), aliases);
   assert(groups.enemies.every(enemy => enemy.boss === false));

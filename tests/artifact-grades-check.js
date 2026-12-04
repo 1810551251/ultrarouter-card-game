@@ -1,17 +1,18 @@
+const { scriptPath } = require("./helpers/game-source.cjs");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const read = name=>fs.readFileSync(path.join(__dirname,"..",name),"utf8");
-const profile = Object.fromEntries(["equipment","items","cultivation","artifact_grades"].map(key=>[key,JSON.parse(read(`backend/model/gacha_${key}.json`))]));
+const profile = Object.fromEntries(["equipment","items","cultivation","artifact_grades"].map(key=>[key,JSON.parse(read(`backend/model/catalogs/gacha_${key}.json`))]));
 const plain = value=>JSON.parse(JSON.stringify(value));
 
 function fixture() {
   const own={star:5,level:40,sockets:3,gems:["ruby~red!2.1","ruby@6","ruby~white"],chips:["edge_1~gold!2.1","edge_2~blue"]};
   const save={girls:{c01:own},squad:["c01"],mats:{gear_thread:6,gear_plate:6,forge_ore:10,gear_rivet:2,gem_ticket:1,chip_ticket:1},gem_inventory:{"ruby~red!2.1":1,"ruby~red":3,ruby:2},chip_inventory:{"edge_1~orange":2}};
   const panel={innerHTML:"",dataset:{}}, store={profile,sessionEpoch:1,ready:()=>true}, ctx=vm.createContext({Store:store,save,esc:String,document:{querySelectorAll:()=>[],getElementById:()=>panel}});
-  const api=vm.runInContext(["data","atelier","workshop"].map(name=>read(`js/${name}.js`)).join("\n;\n")+`\n;SAVE=save;({artifactIdentity,artifactProgressKey,artifactGradeEffects,artifactPrices,artifactBonuses,equippedRefinement,refinementItem,workshopItems,workshopItemIcon,workshopSlotInfo,workshopSlotControls,workshopRefinementInfo,workshopSlotAction,workshopBagBody,atelierItemDetails,workshopDrawReceipt,renderArtifactPool,drawPoolState,setView(view){workshopView=view},setBag(tab){workshopBag.tab=tab}})`,ctx);
+  const api=vm.runInContext(["data","atelier","workshop"].map(name=>read(scriptPath(name))).join("\n;\n")+`\n;SAVE=save;({artifactIdentity,artifactProgressKey,artifactGradeEffects,artifactPrices,artifactBonuses,equippedRefinement,refinementItem,workshopItems,workshopItemIcon,workshopSlotInfo,workshopSlotControls,workshopRefinementInfo,workshopSlotAction,workshopBagBody,atelierItemDetails,workshopDrawReceipt,renderArtifactPool,drawPoolState,setView(view){workshopView=view},setBag(tab){workshopBag.tab=tab}})`,ctx);
   ctx.growthHeroOptions=()=>"";
   return {api,store,own,save,panel};
 }

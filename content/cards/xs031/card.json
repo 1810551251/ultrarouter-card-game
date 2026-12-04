@@ -1,0 +1,573 @@
+{
+  "id": "xs031",
+  "name": "费青瓷",
+  "elem": "thunder",
+  "atkType": "magic",
+  "fxColor": "#c6adf3",
+  "desc": "费青瓷在盐海租晒场，知道咸鱼哪一面先干，也懂一场连雨值多少盐钱。她出本钱，岑枝哨出手艺，冷暖两支听潮竹接成了一根招云杖。卖盐分红时，她却只肯付做杖的现钱，两人再没一起做过买卖。她想当盐海最阔的租主，最后经营得最好的一样东西，却是一场赔本大雨里腌出来的蛋。",
+  "img": "content/cards/xs031/assets/portrait.webp",
+  "battleImg": "content/cards/xs031/assets/portrait-cut.webp",
+  "base": {
+    "hp": 1192,
+    "atk": 152,
+    "def": 73,
+    "spd": 102,
+    "spAtk": 291,
+    "spDef": 101,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 15
+  },
+  "rarity": "S",
+  "role": "adps",
+  "sources": [
+    "voyage"
+  ],
+  "dupGain": 10,
+  "matBonus": 0,
+  "skills": {
+    "normal": {
+      "name": "费青瓷·普攻",
+      "target": "enemy",
+      "mult": 1,
+      "desc": "对一名敌人造成100%攻击伤害。"
+    },
+    "skill": {
+      "name": "杖顶养云",
+      "target": "allEnemies",
+      "mult": 1.2,
+      "stunChance": 0.35,
+      "stunTurns": 1,
+      "desc": "对全体敌人造成120%攻击伤害；35%概率眩晕。"
+    }
+  },
+  "atlas": {
+    "id": "xs031",
+    "number": 31,
+    "name": "费青瓷",
+    "title": "收雷瓮主",
+    "rarity": "S",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "thunder",
+    "elementLabel": "雷",
+    "color": "#c6adf3",
+    "group": "旧火与潮路",
+    "faction": "盐海晒场",
+    "origin": "器物（三口收声瓮）＋器物（冷暖听潮竹合成的招云杖）",
+    "address": "钉址·盐海晒场",
+    "biography": "费青瓷在盐海租晒场，知道咸鱼哪一面先干，也懂一场连雨值多少盐钱。她出本钱，岑枝哨出手艺，冷暖两支听潮竹接成了一根招云杖。卖盐分红时，她却只肯付做杖的现钱，两人再没一起做过买卖。她想当盐海最阔的租主，最后经营得最好的一样东西，却是一场赔本大雨里腌出来的蛋。",
+    "appearance": "费青瓷是一位明丽自持的制瓮少女，蓝黑长发盘成偏侧螺髻，几缕柔卷垂在颈边，一串大小不一的珍珠发饰像瓮口滚落的水珠。紫灰眼睛清亮，眉峰轻挑，笑时眼尾先露出一点善于讲价的狡黠。她穿青瓷色交领短衣与雾紫及踝裙，腰前的小皮围裙压着白色绣浪边，袖口用银扣收住；三只渐小的青瓷瓮分别挂在腰架两侧，釉面留着细碎冰裂纹。她把听潮竹杖轻抵肩上，俯耳靠近最小的瓮，指尖先扶稳瓮盖，仿佛热闹都能谈价，手里的器物却半点不能怠慢。",
+    "event": "邻港车队趁阴天来卖便宜盐，她想以一道雷吓他们回去，先把集市路面淋湿。车夫见云在追车，纷纷脱鞋，把货抬上干台。那条没断的湿印反倒通向她自家的装货场，雷顺着湿路折返，劈塌半边仓墙，雨浇得一墙盐砖全成卤水。她低价收来裂壳鸭蛋，就着卤水开锅。岑枝哨偶尔来买，只肯付没下雨时的价。",
+    "abilities": [
+      {
+        "name": "三瓮记雨",
+        "description": "有人踏过积水，她顺着溅水声把瓮口侧过去，湿响在釉壁里转一圈才沉下。三口瓮最多收三种不同的声息。一双靴在同一处踢出十次同样的水响，听着再热闹，也只占一份，攒不出十道雷。"
+      },
+      {
+        "name": "杖顶养云",
+        "description": "一手稳住杖尾，一手让冷暖两段听潮竹碰出一响，杖顶便结一小团低云。她慢慢挪动竹影，能引云在路面淋出一小段湿地。云并未拴在杖上，强风一来就斜着漂走，她指着空路，靠边晾着的货也可能先挨雨。"
+      },
+      {
+        "name": "雷循足迹",
+        "description": "屈指叩开瓮底，雷不从人头顶落，而从第一枚湿脚印亮起，贴地沿相接的水痕拐弯，直追到一排鞋底。车夫换掉湿鞋，踏上没沾水的干台阶，亮线就只能在阶脚打转。站得再近，不在湿路上便能脱身。"
+      },
+      {
+        "name": "借响再雷",
+        "description": "头一遍雷走过，地上仍留着发颤的细水纹。她把杖顶的云拨回旧痕，可再点一次雷，也可借这一下响动给人报号。旧痕若已蒸干，她叩瓮叩得满街都听见，也没有第二响可借。"
+      }
+    ],
+    "related": "岑枝哨、邻港车队",
+    "skills": [
+      {
+        "id": "xs031-skill-1",
+        "name": "杖顶养云",
+        "type": "小技能",
+        "target": "敌方后排",
+        "text": "各造成 120% 特攻 雷系伤害，70% 概率感电 2 回合。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "一手稳住杖尾，一手让冷暖两段听潮竹碰出一响，杖顶便结一小团低云。她慢慢挪动竹影，能引云在路面淋出一小段湿地。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "杖顶养云",
+        "quantities": [
+          {
+            "value": 120,
+            "unit": "%"
+          },
+          {
+            "value": 70,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs031-skill-2",
+        "name": "雷循足迹",
+        "type": "必杀",
+        "target": "敌方后排",
+        "text": "各造成 180% 特攻 雷伤；消耗目标感电标记后再打一次 60% 特攻，不触发传导；没有感电时仅第一段。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "旧痕返雷：实际消耗感电标记的目标，原追加段由60%提高至70%特攻。每目标只强化原有一段，追加仍不传导，也不重新添加感电。",
+        "visual": "指节叩开青瓮底，第一枚湿脚印骤亮，青白雷蛇沿积水折转；后排脚下依次炸开窄窄光环，感电留下的旧光才会再亮一次。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "雷循足迹",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 180,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs031-skill-3",
+        "name": "三瓮记雨",
+        "type": "被动",
+        "target": "敌方潮湿者",
+        "text": "每轮第一个潮湿敌人行动后，费青瓷记录 1 点天气，上限 3；下次雷伤每点增加 15% 特攻，施放后清空。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "有人踏过积水，她顺着溅水声把瓮口侧过去，湿响在釉壁里转一圈才沉下。三口瓮最多收三种不同的声息。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "三瓮记雨",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 15,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs031-skill-4",
+        "name": "借响再雷",
+        "type": "被动",
+        "target": "同列友方",
+        "text": "费青瓷成功施加感电后，同列另一位友方速度 +15% 持续 1 回合；每轮一次，避免相邻传导时可拆列。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "头一遍雷走过，地上仍留着发颤的细水纹。她把杖顶的云拨回旧痕，可再点一次雷，也可借这一下响动给人报号。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "借响再雷",
+        "quantities": [
+          {
+            "value": 15,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs031-basic",
+      "name": "费青瓷·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "她低头抵住瓮沿听水，三种湿响收齐，原先空荡荡的釉壁里便透出深浅不同的三层青紫云色。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "三瓮记雨",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1192,
+      "speed": 102,
+      "atk": 152,
+      "def": 73,
+      "spAtk": 291,
+      "spDef": 101
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与范围输出定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "杖顶养云 · 专精",
+        "text": "对潮湿目标感电基础概率提升至 90%。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "费青瓷 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs032",
+        "targetIds": [
+          "xs032"
+        ],
+        "name": "费青瓷 × 岑枝哨",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +9%",
+        "percent": 9,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs042",
+        "targetIds": [
+          "xs042"
+        ],
+        "name": "费青瓷 × 祁炊娘",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +6%",
+        "percent": 6,
+        "stat": "speed"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs032",
+        "name": "岑枝哨",
+        "type": "事件原句",
+        "text": "岑枝哨偶尔来买，只肯付没下雨时的价。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "nami",
+      "originalName": "娜美",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "031-费青瓷收雷瓮主",
+      "image": "assets/characters/nami.jpg",
+      "face": "assets/characters/nami-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c05",
+      "originalSkillNames": [
+        "雷霆天候",
+        "宙斯·雷云追索",
+        "气候观测",
+        "航海士的节拍"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "敌方分散站位减少传导收益，后排狙击威胁启动者。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/area",
+        "anchorIds": [
+          "c05"
+        ],
+        "anchorNames": [
+          "霜音"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1080,
+          "atk": 240,
+          "def": 78,
+          "spd": 104,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 15
+        },
+        "anchorBase": {
+          "hp": 1242,
+          "atk": 288,
+          "def": 85.8,
+          "spd": 104,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 15
+        },
+        "original": {
+          "stats": {
+            "hp": 372,
+            "speed": 43,
+            "atk": 34,
+            "def": 31,
+            "spAtk": 65,
+            "spDef": 43
+          },
+          "base": {
+            "hp": 372,
+            "atk": 34,
+            "def": 31,
+            "spd": 43
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 387.5,
+          "mainAttack": 64.25,
+          "defense": 36.625,
+          "speed": 43.75
+        },
+        "factors": {
+          "hp": 0.96,
+          "mainAttack": 1.011673152,
+          "defense": 1.010238908,
+          "speed": 0.982857143
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.523076923,
+          "physicalDefense": 0.837837838,
+          "specialDefense": 1.162162162
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "一双靴在同一处踢出十次同样的水响，听着再热闹，也只占一份，攒不出十道雷。云并未拴在杖上，强风一来就斜着漂走，她指着空路，靠边晾着的货也可能先挨雨。",
+    "mechanic": {
+      "title": "收雷瓮主",
+      "summary": "杖顶养云：各造成 120% 特攻 雷系伤害，70% 概率感电 2 回合。 雷循足迹：各造成 180% 特攻 雷伤；消耗目标感电标记后再打一次 60% 特攻，不触发传导；没有感电时仅第一段。",
+      "highlights": [
+        "三瓮记雨",
+        "杖顶养云",
+        "雷循足迹",
+        "借响再雷"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "三瓮记雨",
+        "text": "一双靴在同一处踢出十次同样的水响，听着再热闹，也只占一份，攒不出十道雷。"
+      },
+      {
+        "name": "杖顶养云",
+        "text": "云并未拴在杖上，强风一来就斜着漂走，她指着空路，靠边晾着的货也可能先挨雨。"
+      },
+      {
+        "name": "雷循足迹",
+        "text": "站得再近，不在湿路上便能脱身。"
+      },
+      {
+        "name": "借响再雷",
+        "text": "旧痕若已蒸干，她叩瓮叩得满街都听见，也没有第二响可借。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "青瓷蓝与雾紫为主，珍珠白、银灰和淡铜点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs031-basic",
+          "name": "费青瓷·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "她低头抵住瓮沿听水，三种湿响收齐，原先空荡荡的釉壁里便透出深浅不同的三层青紫云色。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "三瓮记雨"
+        },
+        "skills": [
+          {
+            "id": "xs031-skill-1",
+            "name": "杖顶养云",
+            "type": "小技能",
+            "target": "敌方后排",
+            "text": "各造成 120% 特攻 雷系伤害，70% 概率感电 2 回合。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "一手稳住杖尾，一手让冷暖两段听潮竹碰出一响，杖顶便结一小团低云。她慢慢挪动竹影，能引云在路面淋出一小段湿地。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "杖顶养云"
+          },
+          {
+            "id": "xs031-skill-2",
+            "name": "雷循足迹",
+            "type": "必杀",
+            "target": "敌方后排",
+            "text": "各造成 180% 特攻 雷伤；消耗目标感电标记后再打一次 60% 特攻，不触发传导；没有感电时仅第一段。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "旧痕返雷：实际消耗感电标记的目标，原追加段由60%提高至70%特攻。每目标只强化原有一段，追加仍不传导，也不重新添加感电。",
+            "visual": "指节叩开青瓮底，第一枚湿脚印骤亮，青白雷蛇沿积水折转；后排脚下依次炸开窄窄光环，感电留下的旧光才会再亮一次。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "雷循足迹",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs031-skill-3",
+            "name": "三瓮记雨",
+            "type": "被动",
+            "target": "敌方潮湿者",
+            "text": "每轮第一个潮湿敌人行动后，费青瓷记录 1 点天气，上限 3；下次雷伤每点增加 15% 特攻，施放后清空。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "有人踏过积水，她顺着溅水声把瓮口侧过去，湿响在釉壁里转一圈才沉下。三口瓮最多收三种不同的声息。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "三瓮记雨"
+          },
+          {
+            "id": "xs031-skill-4",
+            "name": "借响再雷",
+            "type": "被动",
+            "target": "同列友方",
+            "text": "费青瓷成功施加感电后，同列另一位友方速度 +15% 持续 1 回合；每轮一次，避免相邻传导时可拆列。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "头一遍雷走过，地上仍留着发颤的细水纹。她把杖顶的云拨回旧痕，可再点一次雷，也可借这一下响动给人报号。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "借响再雷"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "appearanceVersion": 2,
+    "palette": "青瓷蓝与雾紫为主，珍珠白、银灰和淡铜点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 窑砖红与炭黑为主，象牙白鞋面和暖铜_1796281009729-cx9ljxet63_01.png",
+        "sourceSha256": "f586628d7873786952145a79b21314a704108239d3d7b823aafdea0031192501",
+        "sha256": "951aa37914059748664f195c206f3e31c5affffa83b1ec2584446b57103e8dd2",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 238242,
+        "originalWebpSha256": "58c5f0404ccdaa5d1f2c8d5a1b843ce994a7d5f02836bfe178f0c74dc708c506",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-f94080a9-c28a-4e3c-b1ef-167ad31ac31f.png",
+        "sourceSha256": "2e424018bd4ea7a7879689a17e1f48c44ec671f58a6dea1a9ccf13a6de71bfd9",
+        "sha256": "d7ea8c37fffc109176440bebc2beb333c7a811f0d40257c2a0f2e447e04b44d0",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.591371,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 287092,
+        "originalWebpSha256": "777be1c23812686f07a4ca8d0350b78f4e0fb5c8b62a9b522e4ad74a8ba1e3bd",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs031/card.json",
+      "sha256": "c12a7d402d02f687061a9ba4b989cd1ac86178172ec73a2e650f3a595f1311eb",
+      "rarity": "S"
+    },
+    "pending": [
+      "ultimate",
+      "unique-effects-and-synergies",
+      "final-character-art"
+    ],
+    "source_combat_profile": "company"
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "combatStatus": "configured"
+}

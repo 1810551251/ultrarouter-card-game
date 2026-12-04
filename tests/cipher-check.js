@@ -9,7 +9,7 @@ function setup(context) {
   context.after(() => dom.window.close());
   const board = {day:"2026-11-26",round:0,solved:false,attempts:[]}, view = {id:"c01",tab:"dispatch",dispatchRoom:"cipher",epoch:1}, calls = [], notices = [];
   Object.assign(dom.window,{SAVE:{cipher:board},view,Store:{sessionEpoch:1,ready:() => true,mutate:async(action,fields) => {calls.push([action,JSON.parse(JSON.stringify(fields))]); return null;}},currentWorkshop:() => view,esc:String,toast:value => notices.push(value)});
-  dom.window.eval(fs.readFileSync(path.join(__dirname,"../js/cipher.js"),"utf8")+`\nfunction paintWorkshop(){document.querySelector('main').innerHTML=cipherWorkshopPanel(view)}\nwindow.ct={cipherPick,cipherAction,paintWorkshop};paintWorkshop();`);
+  dom.window.eval(fs.readFileSync(path.join(__dirname,"../frontend/js/features/activities/cipher.js"),"utf8")+`\nfunction paintWorkshop(){document.querySelector('main').innerHTML=cipherWorkshopPanel(view)}\nwindow.ct={cipherPick,cipherAction,paintWorkshop};paintWorkshop();`);
   return {board,view,calls,notices,store:dom.window.Store,api:dom.window.ct,dom:dom.window.document};
 }
 

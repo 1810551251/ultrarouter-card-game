@@ -66,9 +66,11 @@ type GachaGuildMember struct {
 type GachaGuildState struct {
 	XP               int                                        `json:"xp,omitempty"`
 	GrowthVersion    int                                        `json:"growth_version,omitempty"`
+	GrowthRepair     *GachaGuildGrowthRepair                    `json:"growth_repair,omitempty"`
 	Missions         *GachaGuildMissions                        `json:"missions,omitempty"`
 	RaidVersion      int                                        `json:"raid_version,omitempty"`
 	RaidCleared      int                                        `json:"raid_cleared,omitempty"`
+	RaidHP           map[int]int                                `json:"raid_hp,omitempty"`
 	RaidDamage       map[int]map[int]GachaGuildRaidContribution `json:"raid_damage,omitempty"`
 	Code             string                                     `json:"code"`
 	Name             string                                     `json:"name"`
@@ -361,6 +363,7 @@ func resetGuildBoss(guild *GachaGuildState, now time.Time) {
 		guild.Week, guild.BossMaxHP, guild.BossHP, guild.TotalDamage = week, guildRaids[0].HP, guildRaids[0].HP, 0
 		guild.Cargo = [3]int{}
 		guild.RaidCleared = 0
+		guild.RaidHP = newGuildRaidHP(0)
 		guild.RaidDamage = nil
 		guild.RaidVersion = guildRaidVersion
 	}
@@ -378,7 +381,7 @@ func validGachaGuildOwner(guild *GachaGuildState, leaderID int, code string) boo
 	if guild == nil || guild.LeaderID != leaderID || guild.Code != code || len(guild.Members) < 1 || len(guild.Members) > guildCapacity(guild) {
 		return false
 	}
-	if !slices.Contains([]int{0, 1, 3, 7, 15, 31}, guild.RaidCleared) {
+	if !validGuildRaidHP(guild) {
 		return false
 	}
 	if !validGuildRaidContributions(guild) {
@@ -566,7 +569,7 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 				return err
 			}
 			state.Guild = &GachaGuildState{Code: fmt.Sprintf("%08X", userID), Name: strings.TrimSpace(*intent.ItemID), LeaderID: userID,
-				Listed: intent.Enabled != nil && *intent.Enabled, GrowthVersion: 2, RaidVersion: guildRaidVersion, Members: []GachaGuildMember{{UserID: userID, Name: fleetPublicName(user.DisplayName, userID), Role: "leader"}}, Week: week, BossHP: guildRaids[0].HP, BossMaxHP: guildRaids[0].HP, ContributionWeek: week}
+				Listed: intent.Enabled != nil && *intent.Enabled, GrowthVersion: guildGrowthVersion, RaidVersion: guildRaidVersion, RaidHP: newGuildRaidHP(0), Members: []GachaGuildMember{{UserID: userID, Name: fleetPublicName(user.DisplayName, userID), Role: "leader"}}, Week: week, BossHP: guildRaids[0].HP, BossMaxHP: guildRaids[0].HP, ContributionWeek: week}
 		case "guild_join":
 			code := strings.ToUpper(*intent.ItemID)
 			if state.Guild != nil || ownerMissing || leaderID == userID || !validGachaGuildOwner(owner.Guild, leaderID, code) {
@@ -643,7 +646,7 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 					return err
 				}
 			case "guild_attack":
-				if err := applyGuildRaid(state, owner.Guild, userID, result, now); err != nil {
+				if err := applyGuildRaidStage(state, owner.Guild, userID, intent.Count, result, now); err != nil {
 					return err
 				}
 				ownerChanged = true

@@ -35,7 +35,7 @@ type GachaItemAtlas struct {
 	Items      map[string]GachaItemDesign   `json:"items"`
 }
 
-//go:embed gacha_items.json
+//go:embed catalogs/gacha_items.json
 var gachaItemJSON []byte
 
 var gachaItems = func() GachaItemAtlas {

@@ -1,0 +1,586 @@
+{
+  "id": "xs115",
+  "name": "苗白檐",
+  "rarity": "S",
+  "elem": "ice",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#94d5ed",
+  "desc": "雪线小店收房钱的方式特别：在炉边讲一个你愿意说的梦。房东白檐曾受人指派，替造雾人郗无烛记试验数据，却把矿工无意说出的睡话夹进数表。那些话让一张张编号重新成了具体的人。她带着笔记离开，办成了这家不必报本名的客店。她自己越来越难入睡，最盼的是还有人记得，故事里的人后来怎么样了。",
+  "base": {
+    "hp": 1300,
+    "atk": 181,
+    "def": 83,
+    "spd": 107,
+    "spAtk": 261,
+    "spDef": 102,
+    "cr": 6,
+    "cd": 150,
+    "ehr": 33,
+    "res": 18
+  },
+  "skills": {
+    "normal": {
+      "name": "苗白檐·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复30怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 30,
+      "mult": 1
+    },
+    "skill": {
+      "name": "迷门",
+      "desc": "对一名敌人造成200%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 3,
+      "mult": 2.0
+    }
+  },
+  "img": "content/cards/xs115/assets/portrait.webp",
+  "battleImg": "content/cards/xs115/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 雪白为主，灰绿为辅，淡杏黄与冰蓝点_1796281715025-axxqt9c586u_01.png",
+        "sourceSha256": "9aae5cae5e382dccc636f2889b7b49417352a7101d6396a04ea94352b7666e52",
+        "sha256": "66cd04c17ac7795fc65cfd142955c3f8e51da2cc9511c23cabc8821dfe546892",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 292730,
+        "originalWebpSha256": "62170977f1e1a6d965416fe405c24ecc4e0ac89a8b7fb2eb9c462f9fc0a4cd73",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-54285817-e988-4cf7-a5f5-b10d541ea8e2.png",
+        "sourceSha256": "289e774482ac9becd391b774c4451ce28a40c21c9dd18b8a07b28f931d588e08",
+        "sha256": "bb7b0fcddacc9fc8369a31cebc1be4cc52bf914423a616c3050c0f642db3e49b",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.554327,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 247300,
+        "originalWebpSha256": "f74b9c17c7b4e0b00edd276c1d981d2741f24f6076be24d518da63d0ecd21fe7",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs115",
+    "number": 115,
+    "name": "苗白檐",
+    "title": "雪房东",
+    "rarity": "S",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "ice",
+    "elementLabel": "霜",
+    "color": "#94d5ed",
+    "group": "远岸来信",
+    "faction": "钉址，雪线小店，炉边的一张空椅",
+    "origin": "天赋异能（雪宿、入墙）",
+    "address": "钉址，雪线小店，炉边的一张空椅",
+    "biography": "雪线小店收房钱的方式特别：在炉边讲一个你愿意说的梦。房东白檐曾受人指派，替造雾人郗无烛记试验数据，却把矿工无意说出的睡话夹进数表。那些话让一张张编号重新成了具体的人。她带着笔记离开，办成了这家不必报本名的客店。她自己越来越难入睡，最盼的是还有人记得，故事里的人后来怎么样了。",
+    "appearance": "苗白檐是眉目柔和的雪宿少女，蓬松银白长发松松编成粗辫，辫间夹着细小雪片形发饰，像把整夜新雪轻轻拢在肩头。她的灰绿眼睛清亮，鼻尖与耳垂有一点浅粉，淡杏黄围巾衬得脸颊更暖。灰绿厚呢长裙以高腰线束起，白色短披肩边缘缀着绒球，裙侧几个小口袋露出不同颜色的记梦本，黑色短靴只在裙摆下露出圆润鞋尖。她托着一本翻开的册子，拇指轻按卷页，另一手拢住围巾向来人微笑；眉梢像屋檐上松软的雪，总把锐利的寒风隔在别人看不见的地方。",
+    "event": "一团白影曾在她店里住过整冬，醒后带着储雪离开，留下三个梦。其中一段是从前试验童工说过的玩笑。白檐最想相信孩子活了，却记得自己抄过那句话，笔记也曾向客人翻开。她锁门去找那位客人，不拿识得一句话，当作认领死生的证据。给无烛留下的字条说：找到说话的人，先问他自己的名字。",
+    "abilities": [
+      {
+        "name": "雪宿",
+        "description": "一口白气从围巾上方出去，沿来客刚踩出的脚印凝成细雪，先填亮靴跟压出的半月，再一道挨一道隆成矮墙。陷在第一层的人还能拔起脚，只是膝盖像在门口冻了一夜，步子开始发僵。这时便喊他已冻住不动，未免太早。"
+      },
+      {
+        "name": "迷门",
+        "description": "第二圈雪漫过来，旅人看见那扇有黄铜门环的小门，向前走，转过去，又是这一扇。揭开炉门放出火光，还能拆穿走哪儿都像走回原处的错觉。若让第三圈合拢，那就不只是眼睛认错路，想抬起的脚会真的冻在雪里。"
+      },
+      {
+        "name": "入墙",
+        "description": "她挨近亲手筑出的雪墙，银发与白霜先分不清，肩和裙摆随后陷入雪里，经过的人只找得到进来时的脚印。她并没有离开这段墙。炉口热浪一扑，半张脸便从融薄的雪面现出来，整片墙若挨了重撞，她同样躲不过去。"
+      },
+      {
+        "name": "收客雪",
+        "description": "旅客在檐下抖抖衣领，她张开袖口，原本会落地的一份寒霜贴着布衬收了进去。再筑一道墙时把这点霜借出来，本来矮薄的墙脚便能结厚。最多带得走三份。想拿一袖客人身上的碎霜封住远处整条山谷，她的手里没那样多的雪。"
+      }
+    ],
+    "related": "郗无烛（旧雇主）、一团白影、矿工童工",
+    "skills": [
+      {
+        "id": "xs115-skill-1",
+        "name": "迷门",
+        "type": "小技能",
+        "target": "敌方前排",
+        "text": "小技能给敌前排沾湿2次目标行动。沾湿后，梅尽弦（否则孟凫青）回50怒、清小技能冷却并预备额外行动。两人之一新冻住敌人时，每轮首次给施冻者回35怒、冷却减2，己方前排各得200%苗白檐特攻盾，另一位主攻最高的可行动队友预备额外行动。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "第三道门环：本次寒意实际触发冰冻时，使成功冰冻者中施放前速度最高的一名额外失去5怒气，并列取最小格号。每次施放一次；抵抗或控制保护下不触发，不增加冰冻时长或寒意层数。",
+        "visual": "靴印里的细雪先亮起半月，再围成两圈相似的门廊；第三圈将合，黄铜门环的倒影同时结霜，层层白门向内收束，把赶路的影子留在最后一阶。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "迷门",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 110,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified",
+        "designText": "各造成 110% 特攻，添加 1 层寒意；已有 2 层者本次再加 1 层。",
+        "designTarget": "敌方后排"
+      },
+      {
+        "id": "xs115-skill-2",
+        "name": "雪宿",
+        "type": "必杀",
+        "target": "敌方后排",
+        "text": "各造成 170% 特攻并加2层寒意；目标已冰冻时不加层，改减怒15。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "一口白气从围巾上方出去，沿来客刚踩出的脚印凝成细雪，先填亮靴跟压出的半月，再一道挨一道隆成矮墙。陷在第一层的人还能拔起脚，只是膝盖像在门口冻了一夜，步子开始发僵。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "雪宿",
+        "quantities": [
+          {
+            "value": 170,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs115-skill-3",
+        "name": "入墙",
+        "type": "被动",
+        "target": "自身",
+        "text": "有寒意的敌人对苗白檐暴击率 -20个百分点；受到火系主动伤害后此效果暂停到下次行动开始。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她挨近亲手筑出的雪墙，银发与白霜先分不清，肩和裙摆随后陷入雪里，经过的人只找得到进来时的脚印。她并没有离开这段墙。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "入墙",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "个百分点"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs115-skill-4",
+        "name": "收客雪",
+        "type": "被动",
+        "target": "自身",
+        "text": "每轮第一个敌人解除寒意时获得1点雪，上限3；普攻消耗全部，每点给目标1层寒意，但只判定一次冻结。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "旅客在檐下抖抖衣领，她张开袖口，原本会落地的一份寒霜贴着布衬收了进去。再筑一道墙时把这点霜借出来，本来矮薄的墙脚便能结厚。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "收客雪",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs115-basic",
+      "name": "苗白檐·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "待炉门重新开着，雪面靠火处才浮出一张有眼纹的脸。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "雪宿",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1300,
+      "speed": 107,
+      "atk": 181,
+      "def": 83,
+      "spAtk": 261,
+      "spDef": 102
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与控制定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "迷门 · 专精",
+        "text": "对冰冻目标额外削减 10 怒气。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs113",
+        "targetIds": [
+          "xs113"
+        ],
+        "name": "苗白檐 × 郗无烛",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +6%",
+        "percent": 6,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs137",
+        "targetIds": [
+          "xs137"
+        ],
+        "name": "苗白檐 × 梅尽弦",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +10%",
+        "percent": 10,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs037",
+        "targetIds": [
+          "xs037"
+        ],
+        "name": "苗白檐 × 瞿砥潮",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +12%",
+        "percent": 12,
+        "stat": "hp"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs113",
+        "name": "郗无烛",
+        "type": "生平原句",
+        "text": "房东白檐曾受人指派，替造雾人郗无烛记试验数据，却把矿工无意说出的睡话夹进数表。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "monet",
+      "originalName": "莫奈",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "115-苗白檐雪房东",
+      "image": "assets/characters/monet.jpg",
+      "face": "assets/characters/monet-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c14+c25",
+      "originalSkillNames": [
+        "雪雪·白色牢笼",
+        "雪屋·低温陷阱",
+        "风雪迷视",
+        "雪的堆积"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "先手破冰会提前解除控制；免控队让寒意只能减速。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/control",
+        "anchorIds": [
+          "c14",
+          "c25"
+        ],
+        "anchorNames": [
+          "缚锁",
+          "苏兰"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1130,
+          "atk": 217.5,
+          "def": 84.5,
+          "spd": 107,
+          "cr": 5.5,
+          "cd": 150,
+          "ehr": 32.5,
+          "res": 17.5
+        },
+        "anchorBase": {
+          "hp": 1299.5,
+          "atk": 261,
+          "def": 92.95,
+          "spd": 107,
+          "cr": 5.5,
+          "cd": 150,
+          "ehr": 32.5,
+          "res": 17.5
+        },
+        "original": {
+          "stats": {
+            "hp": 403,
+            "speed": 65,
+            "atk": 34,
+            "def": 35,
+            "spAtk": 49,
+            "spDef": 43
+          },
+          "base": {
+            "hp": 403,
+            "atk": 34,
+            "def": 35,
+            "spd": 65
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 403,
+          "mainAttack": 49,
+          "defense": 39,
+          "speed": 65
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.693877551,
+          "physicalDefense": 0.897435897,
+          "specialDefense": 1.102564103
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "这时便喊他已冻住不动，未免太早。若让第三圈合拢，那就不只是眼睛认错路，想抬起的脚会真的冻在雪里。",
+    "mechanic": {
+      "title": "雪房东",
+      "summary": "迷门：各造成 110% 特攻，添加 1 层寒意；已有 2 层者本次再加 1 层。 雪宿：各造成 170% 特攻并加2层寒意；目标已冰冻时不加层，改减怒15。",
+      "highlights": [
+        "雪宿",
+        "迷门",
+        "入墙",
+        "收客雪"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "雪宿",
+        "text": "这时便喊他已冻住不动，未免太早。"
+      },
+      {
+        "name": "迷门",
+        "text": "若让第三圈合拢，那就不只是眼睛认错路，想抬起的脚会真的冻在雪里。"
+      },
+      {
+        "name": "入墙",
+        "text": "炉口热浪一扑，半张脸便从融薄的雪面现出来，整片墙若挨了重撞，她同样躲不过去。"
+      },
+      {
+        "name": "收客雪",
+        "text": "想拿一袖客人身上的碎霜封住远处整条山谷，她的手里没那样多的雪。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "雪白为主，灰绿为辅，淡杏黄与冰蓝点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs115-basic",
+          "name": "苗白檐·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "待炉门重新开着，雪面靠火处才浮出一张有眼纹的脸。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "雪宿"
+        },
+        "skills": [
+          {
+            "id": "xs115-skill-1",
+            "name": "迷门",
+            "type": "小技能",
+            "target": "敌方后排",
+            "text": "各造成 110% 特攻，添加 1 层寒意；已有 2 层者本次再加 1 层。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "第三道门环：本次寒意实际触发冰冻时，使成功冰冻者中施放前速度最高的一名额外失去5怒气，并列取最小格号。每次施放一次；抵抗或控制保护下不触发，不增加冰冻时长或寒意层数。",
+            "visual": "靴印里的细雪先亮起半月，再围成两圈相似的门廊；第三圈将合，黄铜门环的倒影同时结霜，层层白门向内收束，把赶路的影子留在最后一阶。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "迷门",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs115-skill-2",
+            "name": "雪宿",
+            "type": "必杀",
+            "target": "敌方后排",
+            "text": "各造成 170% 特攻并加2层寒意；目标已冰冻时不加层，改减怒15。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "一口白气从围巾上方出去，沿来客刚踩出的脚印凝成细雪，先填亮靴跟压出的半月，再一道挨一道隆成矮墙。陷在第一层的人还能拔起脚，只是膝盖像在门口冻了一夜，步子开始发僵。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "雪宿"
+          },
+          {
+            "id": "xs115-skill-3",
+            "name": "入墙",
+            "type": "被动",
+            "target": "自身",
+            "text": "有寒意的敌人对苗白檐暴击率 -20个百分点；受到火系主动伤害后此效果暂停到下次行动开始。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她挨近亲手筑出的雪墙，银发与白霜先分不清，肩和裙摆随后陷入雪里，经过的人只找得到进来时的脚印。她并没有离开这段墙。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "入墙"
+          },
+          {
+            "id": "xs115-skill-4",
+            "name": "收客雪",
+            "type": "被动",
+            "target": "自身",
+            "text": "每轮第一个敌人解除寒意时获得1点雪，上限3；普攻消耗全部，每点给目标1层寒意，但只判定一次冻结。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "旅客在檐下抖抖衣领，她张开袖口，原本会落地的一份寒霜贴着布衬收了进去。再筑一道墙时把这点霜借出来，本来矮薄的墙脚便能结厚。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "收客雪"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6",
+      "specialization": "小技能给敌前排沾湿2次目标行动。沾湿后，梅尽弦（否则孟凫青）回50怒、清小技能冷却并预备额外行动。两人之一新冻住敌人时，每轮首次给施冻者回35怒、冷却减2，己方前排各得200%苗白檐特攻盾，另一位主攻最高的可行动队友预备额外行动。"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "back m110 chill",
+    "ultimate": "back m170 chill2",
+    "specialization": "小技能给敌前排沾湿2次目标行动。沾湿后，梅尽弦（否则孟凫青）回50怒、清小技能冷却并预备额外行动。两人之一新冻住敌人时，每轮首次给施冻者回35怒、冷却减2，己方前排各得200%苗白檐特攻盾，另一位主攻最高的可行动队友预备额外行动。"
+  },
+  "sources": [
+    "growth",
+    "voyage"
+  ],
+  "dupGain": 10,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs115/card.json",
+      "sha256": "5022cd487d8754c18975a8d2094842c536ca8ed4d23f8be153015cd54eb361b8",
+      "rarity": "S"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

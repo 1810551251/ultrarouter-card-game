@@ -1,0 +1,409 @@
+{
+  "id": "xs147",
+  "name": "乔佩兰",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#95bb80",
+  "desc": "两家梨枝长过同一堵篱，花在谁那边开就记谁照料过。佩兰是看果的，也最会偷偷换果：把自家阴面的瑕果换个向，市上就多算一等。有年嫂嫂带着娘家的梨来评果，头一眼就看见叶面朝错，偏没在人前点破她。",
+  "base": {
+    "hp": 1976,
+    "atk": 351,
+    "def": 110,
+    "spd": 124,
+    "spAtk": 468,
+    "spDef": 122,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs147-basic",
+      "name": "乔佩兰·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs147-skill-1",
+      "name": "护一斑",
+      "desc": "保护现有一层梨斑，抵挡一次普通净化。",
+      "targetDescription": "一名已有梨斑的敌方",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "画回原枝：本场首次确实挡下一次净化时，护一斑冷却缩短1次本人行动；指衣仍打开，不挡同次净化的第二层。",
+      "tags": [
+        "毒蚀",
+        "梨斑",
+        "移层",
+        "抗净化"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs147-skill-2",
+      "name": "换枝",
+      "desc": "将梨斑移到同排相邻敌人身上，继承来源、每跳数值和余跳。",
+      "targetDescription": "相邻的两名敌方本体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "毒蚀",
+        "梨斑",
+        "移层",
+        "抗净化"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs147-skill-3",
+        "name": "认枝斑",
+        "desc": "只认标签为「梨斑」的毒层，双方相邻2格才算同一梨畦。常规中毒、毒储和重斑不能移动，也不把别人的层改记作自己。",
+        "targetDescription": "场上的毒蚀",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "移层",
+          "抗净化"
+        ]
+      },
+      {
+        "atlasSkillId": "xs147-skill-4",
+        "name": "晒指衣",
+        "desc": "同时只护1层。护层被触发、原层到期或自己换枝时指衣解开；再次保护须等到下次本人行动。没有可护的旧斑就不占用指衣。",
+        "targetDescription": "自己的指衣",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "移层",
+          "抗净化"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs147/assets/portrait.webp",
+  "battleImg": "content/cards/xs147/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 梨叶草绿为主，果肉乳白为辅，青斑色_1796334730558-acq3xgm1ek5_01.png",
+        "sourceSha256": "47f7eb0b7f32772920caa204dcd2b021ec1ba315d46d69bd4ffef7ba6ca26e2c",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 275882,
+        "sha256": "01cab5e90d159681b6c38686cca9e3205905d2becd2419ffdf708bc7ec6d03fa",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "4b964646515b574132424d3a98ad0817dd40a28707c94120e941509d3edf698f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 梨叶草绿为主，果肉乳白为辅，青斑色_1796334730558-acq3xgm1ek5_01.png",
+        "sourceSha256": "47f7eb0b7f32772920caa204dcd2b021ec1ba315d46d69bd4ffef7ba6ca26e2c",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 275882,
+        "sha256": "01cab5e90d159681b6c38686cca9e3205905d2becd2419ffdf708bc7ec6d03fa",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "4b964646515b574132424d3a98ad0817dd40a28707c94120e941509d3edf698f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs147",
+    "number": 147,
+    "name": "乔佩兰",
+    "title": "给梨斑搬家的人",
+    "rarity": "SSR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "空衣交班",
+    "origin": "身体异能（斑指）",
+    "address": "钉址·雾林，双姓梨园守棚",
+    "biography": "两家梨枝长过同一堵篱，花在谁那边开就记谁照料过。佩兰是看果的，也最会偷偷换果：把自家阴面的瑕果换个向，市上就多算一等。有年嫂嫂带着娘家的梨来评果，头一眼就看见叶面朝错，偏没在人前点破她。",
+    "appearance": "乔佩兰靠在梨树分岔处，先伸手拨开挡眼的叶子，软颊上细细的晒斑映着一片阴影，唯独鼻尖留白。少女把蜜褐色头发编成偏在右边的短辫，好让左脸贴近枝身。她穿草绿小褂和乳白粗布裤，衣袋用一枚小木钮扣紧；左手两根指头裹着近乎透亮的果皮指衣，边缘还保留梨皮的淡黄。她捧住一枝有旧青斑的梨木，两片指衣间才露出一条细缝，另一根好枝还系着白布签，在身后安静垂着。",
+    "storyAppearance": "脸颊很软，晒出密密的细斑，鼻尖反而白。她穿草绿小褂，左手两指套着透明的果皮指衣；一旦接过梨木的青斑，两片指衣之间便亮起一道细缝。",
+    "palette": "梨叶草绿为主，果肉乳白为辅，青斑色与浅蜜褐点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "两家合养的老梨树要选一枝留种，佩兰本能把青斑挪到嫂嫂名下那枝，留下无瑕母枝给自家争牌。她把斑移到自己那根去，仍照原来的枝向画图交给评果人。两家都没拿到净果牌。入冬，别家的枝条分完了，还有三户拿着图来订他们有斑的梨：「至少知道买的是哪根。」头一个开价的竟是嫂嫂。",
+    "related": "蓝翠微（161）、秦楝（168）；隔篱嫁来的嫂嫂",
+    "storyLinks": [
+      {
+        "targetId": "xs161",
+        "name": "蓝翠微",
+        "type": "相关栏原句",
+        "text": "蓝翠微（161）、秦楝（168）；隔篱嫁来的嫂嫂"
+      },
+      {
+        "targetId": "xs168",
+        "name": "秦楝",
+        "type": "相关栏原句",
+        "text": "蓝翠微（161）、秦楝（168）；隔篱嫁来的嫂嫂"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "认枝斑",
+        "description": "她只认得本地梨枝上带异力的青斑，普通腐斑在她眼里就是烂果。"
+      },
+      {
+        "name": "护一斑",
+        "description": "指衣合住，可以替一处旧斑挡过一次冲散；再淋一次雨便和别的斑一样淡。"
+      },
+      {
+        "name": "换枝",
+        "description": "让斑从贴着的旧枝挪到同株另一枝，原处就空，不会平白让两处都着色。"
+      },
+      {
+        "name": "晒指衣",
+        "description": "一天的指衣晒脆才脱得干净；手上还占着一处，就没有本事再护另一家。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs147-skill-1",
+        "name": "护一斑",
+        "type": "小技能",
+        "target": "一名已有梨斑的敌方",
+        "text": "保护现有一层梨斑，抵挡一次普通净化。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "移层",
+          "抗净化"
+        ],
+        "narrativeAbility": "护一斑",
+        "visual": "指衣合住，可以替一处旧斑挡过一次冲散；再淋一次雨便和别的斑一样淡。",
+        "upgrade": "画回原枝：本场首次确实挡下一次净化时，护一斑冷却缩短1次本人行动；指衣仍打开，不挡同次净化的第二层。",
+        "enhancementStatus": "proposal",
+        "designText": "用指衣护住其现有1层梨斑，至目标下次行动末。为这1层挡首次普通净化，其他层仍照常被净化；不延长原有跳数，不挡第二次。"
+      },
+      {
+        "id": "xs147-skill-2",
+        "name": "换枝",
+        "type": "必杀",
+        "target": "相邻的两名敌方本体",
+        "text": "将梨斑移到同排相邻敌人身上，继承来源、每跳数值和余跳。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "移层",
+          "抗净化"
+        ],
+        "narrativeAbility": "换枝",
+        "visual": "让斑从贴着的旧枝挪到同株另一枝，原处就空，不会平白让两处都着色。",
+        "upgrade": "",
+        "designText": "选同一畦内相邻两格，将原目标至多2层梨斑移给另一目标。保留来源、强度和剩余跳数，目标同来源上限3层，装不下的留原位。每轮限1次；保护与移层不能同时留给两头。"
+      },
+      {
+        "id": "xs147-skill-3",
+        "name": "认枝斑",
+        "type": "被动",
+        "target": "场上的毒蚀",
+        "text": "只认标签为「梨斑」的毒层，双方相邻2格才算同一梨畦。常规中毒、毒储和重斑不能移动，也不把别人的层改记作自己。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "移层",
+          "抗净化"
+        ],
+        "narrativeAbility": "认枝斑",
+        "visual": "她只认得本地梨枝上带异力的青斑，普通腐斑在她眼里就是烂果。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs147-skill-4",
+        "name": "晒指衣",
+        "type": "被动",
+        "target": "自己的指衣",
+        "text": "同时只护1层。护层被触发、原层到期或自己换枝时指衣解开；再次保护须等到下次本人行动。没有可护的旧斑就不占用指衣。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "毒蚀",
+          "梨斑",
+          "移层",
+          "抗净化"
+        ],
+        "narrativeAbility": "晒指衣",
+        "visual": "一天的指衣晒脆才脱得干净；手上还占着一处，就没有本事再护另一家。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs147-basic",
+      "name": "乔佩兰·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 1976,
+      "speed": 124,
+      "atk": 351,
+      "def": 110,
+      "spAtk": 468,
+      "spDef": 122
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 时雨的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "晾到下一阵风",
+        "ability": "晒指衣",
+        "text": "套上指衣时若原层至少还剩2跳，且尚未挡过净化，可将这次保护从目标下次行动结束延至其第2次行动开始。只护这1层；首次净化、原斑耗尽或换枝照常解开，不增跳数。"
+      },
+      {
+        "star": 11,
+        "name": "窄枝过手",
+        "ability": "换枝",
+        "text": "若原枝恰有1层可移梨斑、相邻的新枝也有空位，成功移交这1层的换枝耗怒由100降至90。来源、强度与余跳照旧，原处不留副本；每轮仍只移1次，满枝不能借此施放。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/143-152-空衣交班.md",
+      "storyAnchor": "p147",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "control",
+        "anchorIds": [
+          "c09"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "毒蚀",
+      "summary": "替一层旧斑挡雨，或把旧斑移去邻枝；她不会凭空添斑。",
+      "highlights": [
+        "梨斑",
+        "移层",
+        "抗净化"
+      ]
+    },
+    "counter": "先消耗指衣再净化，或让两名载斑对象分开。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "毒蚀"
+      ],
+      "hook": "两家合种一棵梨，她得挑哪一根枝来背那块青斑。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "pear guardPear",
+    "ultimate": "pear movePear"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs147/card.json",
+      "sha256": "8872a13aab87503d824ca7ca3afae21b37ca353c11c7e1bc9bb756912cc81446"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

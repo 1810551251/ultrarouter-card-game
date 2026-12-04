@@ -1,0 +1,418 @@
+{
+  "id": "xs181",
+  "name": "连芍",
+  "rarity": "SSR",
+  "elem": "dark",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "连芍不大好意思说自己曾经靠替人装哭吃饭。议庭船要演旧案，家属常不肯站到台口，她便戴张面，替卷宗里一句「悲不能言」落两滴泪。收了七年工钱，有位家属看完说自己当时其实只有一肚子气。她转去排试面戏，先请挨过那桩事的人自己挑表情。",
+  "base": {
+    "hp": 2042,
+    "atk": 342,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 456,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs181-basic",
+      "name": "连芍·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs181-skill-1",
+      "name": "借现壁",
+      "desc": "登记一名已有纸壁或技能无效的友方。",
+      "targetDescription": "一个已经有未用护壁的己方格",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "镜路假身",
+        "偏转护壁",
+        "借壁",
+        "改选目标"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs181-skill-2",
+      "name": "递假面",
+      "desc": "赋予壁前友方一次高攻或低血选敌的改选资格，持续至下轮末。",
+      "targetDescription": "镜记中的现壁",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "镜路假身",
+        "偏转护壁",
+        "借壁",
+        "改选目标"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs181-skill-3",
+        "name": "认撞",
+        "desc": "改选成功且技能确实撞壁，假面与护壁各耗1次，按原壁处理该目标整次技能；不把伤害返给施术者，不让额外段再撞同一面墙。",
+        "targetDescription": "真撞到墙的一次异能",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "家属挑的表情：若撞来的是按最低生命选人的必杀且实际消耗了面与壁，连芍回12怒，每轮至多1次。",
+        "tags": [
+          "镜路假身",
+          "偏转护壁",
+          "借壁",
+          "改选目标"
+        ]
+      },
+      {
+        "atlasSkillId": "xs181-skill-4",
+        "name": "卸半妆",
+        "desc": "已经点名、锁定、固定落点和扫全场的技能都不改选；镜中只容1张脸。墙先被拆则面即卸下，未用的改选资格不转去另一面墙。",
+        "targetDescription": "不认假面的来术",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "镜路假身",
+          "偏转护壁",
+          "借壁",
+          "改选目标"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs181/assets/portrait.webp",
+  "battleImg": "content/cards/xs181/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 试面裙赭为主，镜背乌铜为辅，芍药淡_1796336891038-k7456wx1wx_01.png",
+        "sourceSha256": "93f14c5aeed54aee693bf557ba733f7323bd33ce51879800ac96132a0bb9dfe8",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 198914,
+        "sha256": "3693a42e70139e314681f5269705c8ab8d59a48bd8e1df40eeaf40933f926fdb",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "9f4d9aff577aa58bfb939685d387523e3343943c1b52fb9d575901f8ff91d961",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 试面裙赭为主，镜背乌铜为辅，芍药淡_1796336891038-k7456wx1wx_01.png",
+        "sourceSha256": "93f14c5aeed54aee693bf557ba733f7323bd33ce51879800ac96132a0bb9dfe8",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 198914,
+        "sha256": "3693a42e70139e314681f5269705c8ab8d59a48bd8e1df40eeaf40933f926fdb",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "9f4d9aff577aa58bfb939685d387523e3343943c1b52fb9d575901f8ff91d961",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs181",
+    "number": 181,
+    "name": "连芍",
+    "title": "把假面递给墙的人",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "借面过桥",
+    "origin": "器物（侧面妆镜）",
+    "address": "驮址·月影王庭，随轮值船搭起的试面台",
+    "biography": "连芍不大好意思说自己曾经靠替人装哭吃饭。议庭船要演旧案，家属常不肯站到台口，她便戴张面，替卷宗里一句「悲不能言」落两滴泪。收了七年工钱，有位家属看完说自己当时其实只有一肚子气。她转去排试面戏，先请挨过那桩事的人自己挑表情。",
+    "appearance": "连芍衣腰别着一面细长小镜，从正面看只够照进半张脸；镜沿一移，露出圆眼和左颊极浅的酒窝，非要她生气时才更清楚。试面少女将褐色头发绾在右耳旁，左边留下干净的脸廓，方便从侧边看清已有的壁。赭裙配芍药粉短衣，乌铜色镜柄系着短绳。她把镜面翻向预先立好的那格，镜里的假面正好与壁边叠在一起；空着的手捉住裙角，人已准备从台口退开。她腰间别的只有镜套，没有折纸。",
+    "storyAppearance": "圆眼，左颊有很浅的酒窝，要生气才看得出来。赭裙腰上别一面窄得只照得到半脸的镜子；镜面往有壁的格子一翻，前一刻还对着人的目光就会偏过去。",
+    "palette": "试面裙赭为主，镜背乌铜为辅，芍药淡粉与玻璃青白点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "请她重排那宗旧案的，恰是从前那位家属，对方自己出钱要演一出骂人的戏。排到传唤术认脸时，连芍递面撞壁，给台口的人留出开头一句的工夫。那人却没骂，只说「当时我有多生气，今天就有多饿」，领全屋去吃了顿饭。连芍照领试面钱，退回装哭钱。这是她头一回演完一桩伤心的事，回家还能好好吃下夜饭。",
+    "related": "田画眉（174）、路眉初（180）、沈借青（173）",
+    "storyLinks": [
+      {
+        "targetId": "xs174",
+        "name": "田画眉",
+        "type": "相关栏原句",
+        "text": "田画眉（174）、路眉初（180）、沈借青（173）"
+      },
+      {
+        "targetId": "xs180",
+        "name": "路眉初",
+        "type": "相关栏原句",
+        "text": "田画眉（174）、路眉初（180）、沈借青（173）"
+      },
+      {
+        "targetId": "xs173",
+        "name": "沈借青",
+        "type": "相关栏原句",
+        "text": "田画眉（174）、路眉初（180）、沈借青（173）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "借现壁",
+        "description": "先找到已经竖好的护壁，她不带折纸出门，自己竖不起来。"
+      },
+      {
+        "name": "递假面",
+        "description": "趁按面貌选人的术尚未锁死，把那一次注意引到壁前的假面去。"
+      },
+      {
+        "name": "认撞",
+        "description": "一招果真撞壁，面与壁各耗一次，不把撞击折回给施术人再赚一下。"
+      },
+      {
+        "name": "卸半妆",
+        "description": "点了名、固定落点或一面扫过来的术不会只认镜中半脸；这时她只好自己退出台口。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs181-skill-1",
+        "name": "借现壁",
+        "type": "小技能",
+        "target": "一个已经有未用护壁的己方格",
+        "text": "登记一名已有纸壁或技能无效的友方。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "镜路假身",
+          "偏转护壁",
+          "借壁",
+          "改选目标"
+        ],
+        "narrativeAbility": "借现壁",
+        "visual": "先找到已经竖好的护壁，她不带折纸出门，自己竖不起来。",
+        "upgrade": "",
+        "designText": "照准1处现壁，保留镜记2轮且不超过壁的原期限。只借它还剩的挡招资格；镜记不立新壁、不补层、不拉长原壁时限。"
+      },
+      {
+        "id": "xs181-skill-2",
+        "name": "递假面",
+        "type": "必杀",
+        "target": "镜记中的现壁",
+        "text": "赋予壁前友方一次高攻或低血选敌的改选资格，持续至下轮末。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "镜路假身",
+          "偏转护壁",
+          "借壁",
+          "改选目标"
+        ],
+        "narrativeAbility": "递假面",
+        "visual": "趁按面貌选人的术尚未锁死，把那一次注意引到壁前的假面去。",
+        "upgrade": "",
+        "designText": "把1副半面递到墙前，保留至下轮末。诱导下一次按最高攻击或最低生命选人的单体异能：只在尚未锁定、且原壁确能吃这一类异能时，把目标改向壁前。"
+      },
+      {
+        "id": "xs181-skill-3",
+        "name": "认撞",
+        "type": "被动",
+        "target": "真撞到墙的一次异能",
+        "text": "改选成功且技能确实撞壁，假面与护壁各耗1次，按原壁处理该目标整次技能；不把伤害返给施术者，不让额外段再撞同一面墙。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "镜路假身",
+          "偏转护壁",
+          "借壁",
+          "改选目标"
+        ],
+        "narrativeAbility": "认撞",
+        "visual": "一招果真撞壁，面与壁各耗一次，不把撞击折回给施术人再赚一下。",
+        "upgrade": "家属挑的表情：若撞来的是按最低生命选人的必杀且实际消耗了面与壁，连芍回12怒，每轮至多1次。",
+        "enhancementStatus": "proposal"
+      },
+      {
+        "id": "xs181-skill-4",
+        "name": "卸半妆",
+        "type": "被动",
+        "target": "不认假面的来术",
+        "text": "已经点名、锁定、固定落点和扫全场的技能都不改选；镜中只容1张脸。墙先被拆则面即卸下，未用的改选资格不转去另一面墙。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "镜路假身",
+          "偏转护壁",
+          "借壁",
+          "改选目标"
+        ],
+        "narrativeAbility": "卸半妆",
+        "visual": "点了名、固定落点或一面扫过来的术不会只认镜中半脸；这时她只好自己退出台口。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs181-basic",
+      "name": "连芍·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 342,
+      "def": 115,
+      "spAtk": 456,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "趁新壁照面",
+        "ability": "借现壁",
+        "text": "借到本轮刚立、尚未拦招的现壁时，借现壁的剩余冷却缩短1次本人行动，每轮1次。仍只照这一格，不叠镜记，墙先消失就得卸妆。"
+      },
+      {
+        "star": 11,
+        "name": "把开头一句让人",
+        "ability": "认撞",
+        "text": "按「最高攻击」择人的单体异能确实撞壁、面与壁都被耗掉后，原本会被选中的友方在2轮内的第一次普攻击中时忽略目标12%对应防御，每轮只交给1人。不能延后已经锁住的技能，也不把任何伤害返给施术者。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/173-182-借面过桥.md",
+      "storyAnchor": "p181",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "镜路假身",
+      "summary": "假面骗得第一眼，挡招得靠别人立好的墙；试面不反伤。",
+      "highlights": [
+        "偏转护壁",
+        "借壁",
+        "改选目标"
+      ]
+    },
+    "counter": "先用不看面貌的小术挑掉原壁，或改用范围、固定目标异能。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "偏转护壁",
+        "镜路假身"
+      ],
+      "hook": "装哭的人把舞台还给家属，家属却不想照卷宗上的样子悲伤。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "self borrowWall",
+    "ultimate": "self mirrorWall"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs181/card.json",
+      "sha256": "2abb72e8855c951da66c4fe8c33467379872f9ed9487613ca52ab6618505b54a"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

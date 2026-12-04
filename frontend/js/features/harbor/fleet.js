@@ -1,0 +1,268 @@
+const fleetTabs = { crew: "公会总览", growth: "公会成长", raid: "协力副本", shop: "公会商店", members: "成员", directory: "招募名录" };
+const fleetScreen = { tab: "directory", epoch: -1, request: 0, pages: [0], next: 0, raidStage: 0, raidOwner: "" };
+
+function fleetNumber(value) {
+  return (Number.isSafeInteger(value) && value >= 0 ? value : 0).toLocaleString("zh-CN");
+}
+
+function fleetButton(label, command, value = "", disabled = false) {
+  return `<button type="button" class="fleet-button" data-fleet-act="${command}" data-value="${esc(value)}" ${disabled ? "disabled" : ""}>${esc(label)}</button>`;
+}
+
+function fleetEnrollment() {
+  return `<div class="fleet-enroll"><details><summary>持邀请码入会</summary><form data-fleet-form="join"><label>邀请码<input name="code" placeholder="8 位邀请码" minlength="8" maxlength="8" pattern="[a-fA-F0-9]{8}" autocapitalize="characters" required></label><button class="fleet-button" type="submit">加入公会</button></form></details>
+    <details><summary>创建公会</summary><form data-fleet-form="create"><label>公会名称<input name="name" minlength="2" maxlength="12" required></label><label class="fleet-check"><input name="listed" type="checkbox" checked> 公开招募并参加公会榜</label><button class="fleet-button" type="submit">成立公会</button></form></details></div>`;
+}
+
+function fleetNoGuild() {
+  return `<section class="guild-welcome"><img class="guild-hero-art" src="assets/illustrations/guild-hall.webp" alt="等待伙伴归航的公会母港"><span class="guild-kicker">一起建港 · 一起成长</span><h3>让每一次出航，都留下共同的积累</h3><p>加入公会可获得每日公会币、协力首领首通奖励，以及每日三次补货的培养物资。你的原有副本与养成照常开放。</p><div class="guild-benefits"><article><b>十阶讨伐</b><small>公会每级开放一个副本<br>已开放副本保留，独立推进</small></article><article><b>每日 2 次</b><small>协力挑战积累个人公会币<br>伤害共同推进首领进度</small></article><article><b>培养补给</b><small>公会币兑换书卷、晋阶章<br>星屑、核心与训练材料</small></article></div>${fleetButton("查看招募名录", "tab", "directory")}</section>${fleetEnrollment()}`;
+}
+function fleetGuildHeader(guild) {
+  const level = guild.level || 1, members = guild.members || [];
+  return `<header class="guild-hero"><img class="guild-hero-art" src="assets/illustrations/guild-hall.webp" alt="星霜港公会母港" loading="lazy"><div><span class="guild-kicker">公会母港 · Lv.${fleetNumber(level)}</span><h3>${esc(guild.name)}</h3><p>${fleetNumber(members.length)} / ${fleetNumber(guild.member_limit || 10)} 位船员 · ${esc(fleetRoleName(guild.role || (Store.profile.user_id === guild.leader_id ? "leader" : "member")))}</p></div><div class="guild-wallet"><small>我的公会币</small><strong>${fleetNumber(guild.coins)}</strong><span>退会保留 · 个人限购跨公会共用</span></div><div class="guild-level"><label>母港经验 <b>${fleetNumber(guild.xp)}${guild.next_xp ? ` / ${fleetNumber(guild.next_xp)}` : " · 满级"}</b></label><progress max="${guild.next_xp || guild.xp || 1}" value="${guild.xp || 0}" aria-label="公会经验"></progress><small>${guild.next_xp ? "升级增加 5 个成员位置，并开放该级新副本。" : "母港已达最高等级，船员上限 55 人。"}</small></div></header>`;
+}
+function fleetRoleName(role) { return ({ leader: "会长", deputy: "副会长", elder: "长老", member: "成员" })[role] || "成员"; }
+function fleetResourceName(id) { return Store.profile?.items?.items?.[id]?.name || ({token:"代币",gold:"金币",mat_sr:"元素结晶",mat_ssr:"星屑",forge_ore:"星锻矿",training_manual:"训练手册",expedition_atlas:"远征图鉴",training_ink:"研训墨",break_seal:"晋阶章",weapon_core:"觉醒核心",gem_ticket:"宝石券",chip_ticket:"芯片券"})[id] || id; }
+function fleetPrizeIcon(id) {
+  if (typeof atelierIcon === "function" && typeof atelierItem === "function" && atelierItem(id)) return atelierIcon(id);
+  const icon=["token","gold","guild_coin"].includes(id) ? "coin" : id.includes("gem") ? "gem" : id.includes("chip") ? "chip" : id.startsWith("effort_") ? "effort" : "growth";
+  return `<img class="harbor-resource-icon" src="assets/ui/harbor-${icon}.webp" alt="" loading="lazy">`;
+}
+function fleetPrizes(resources, coins = 0) {
+  return `<div class="guild-materials">${coins ? `<span class="guild-coin-prize">${fleetPrizeIcon("guild_coin")}公会币 <b>×${fleetNumber(coins)}</b></span>` : ""}${Object.entries(resources || {}).filter(([,amount])=>amount>0).map(([id,amount])=>`<span>${fleetPrizeIcon(id)}${esc(fleetResourceName(id))} <b>×${fleetNumber(amount)}</b></span>`).join("")}</div>`;
+}
+function fleetGrowth(guild) {
+  if (!guild) return fleetNoGuild();
+  const activity = guild.activity;
+  if (!activity) return `${fleetGuildHeader(guild)}<p class="fleet-empty">成长任务正在同步，请刷新公会资料。</p>`;
+  return `${fleetGuildHeader(guild)}<section class="fleet-section"><div class="fleet-section-title"><h3>每日协力</h3><small>${esc(activity.day)} · 北京时间零点更新</small></div><p class="fleet-note">完成下列任务领取经验与公会币；换会不重置次数。</p><div class="guild-daily-grid">${activity.tasks.map(task=>`<article class="guild-task"><div class="guild-task-heading"><img src="assets/ui/harbor-${task.id === "checkin" ? "guild" : task.id === "training" ? "growth" : "quest"}.webp" alt=""><div><small>${task.claimed ? "今日已领取" : `${task.progress} / ${task.target}`}</small><h4>${esc(task.name)}</h4><p>${esc(task.goal)}</p></div></div><progress value="${task.progress}" max="${task.target}" aria-label="${esc(task.name)}进度"></progress><b>公会经验 +${task.xp} · 公会币 +${task.coins}</b>${fleetButton(task.claimed ? "已领取" : task.can_claim ? task.id === "checkin" ? "签到领取" : "领取贡献" : "未达成", task.id === "checkin" ? "checkin" : "activityClaim",task.id,!task.can_claim)}</article>`).join("")}</div></section>
+  <section class="fleet-section"><div class="fleet-section-title"><h3>全会周目标</h3><small>${esc(activity.week)} · 我的贡献 ${fleetNumber(activity.contribution)}</small></div><p class="fleet-note">全会达标自动获得经验。本周参与过的成员，每档可领一次材料。</p><div class="guild-mission-grid">${activity.missions.map(task=>`<article class="guild-task"><div><small>${task.progress} / ${task.target} · 公会经验 +${task.xp}</small><h4>${esc(task.name)}</h4><p>${esc(task.goal)}</p></div><progress value="${task.progress}" max="${task.target}" aria-label="${esc(task.name)}进度"></progress>${fleetPrizes(task.resources,task.coins)}${fleetButton(task.claimed ? "本周已领取" : task.can_claim ? "领取协力奖励" : activity.contribution ? "等待全会达标" : "参与公会后可领取","missionClaim",task.id,!task.can_claim)}</article>`).join("")}</div></section>
+  <details class="fleet-section activity-details"><summary>经验来源与阶段奖励</summary><div class="guild-xp-sources">${activity.sources.map(source=>`<article><b>${esc(source.name)}</b><span>${esc(source.detail)}</span><small>经验 +${source.xp}${source.coins ? ` · 公会币 +${source.coins}` : ""}</small></article>`).join("")}</div><p class="fleet-note">每级开放一个新副本，每个副本每周首次通关额外获得公会经验。升级经验沿用原有规则，已有等级不会因成员减少或本次更新而降低。</p></details>`;
+}
+function fleetCrew(guild) {
+  if (!guild) return fleetNoGuild();
+  const harbor = guild.harbor;
+  const beacons = harbor?.beacons.map(beacon => rewardChestCard({
+    title:beacon.name, threshold:`三个工位各 ${beacon.goal} 份`, tier:beacon.tier,
+    state:beacon.claimed ? "claimed" : beacon.eligible ? "ready" : "locked",
+    status:beacon.claimed ? "已领取" : beacon.eligible ? "领取物资" : "未达成",
+    rewards:[{name:fleetResourceName("gold"), count:beacon.gold}, {name:fleetResourceName("forge_ore"), count:beacon.ore}],
+    attributes:{"data-fleet-act":"claim", "data-value":String(beacon.tier)}, disabled:!beacon.eligible
+  })).join("") || "";
+  return `${fleetGuildHeader(guild)}<div class="guild-overview-links">${fleetButton("每日任务与公会成长", "tab", "growth")}${fleetButton("进入公会副本", "tab", "raid")}${fleetButton("打开公会商店", "tab", "shop")}${fleetButton("查看成员与职位", "tab", "members")}</div>
+    ${harbor ? `<section class="fleet-section"><div class="fleet-section-title"><h3>母港共建</h3><small>本周交付 ${fleetNumber(harbor.my_cargo)} 次 · ${harbor.supplied ? "今日已交付" : "今日任选一项"}</small></div><p class="fleet-note">每日交付：经验 +40 · 公会币 +35。公会成长与个人币保留。</p><div class="fleet-lanes">${harbor.lines.map((line, index) => `<article><small>工位 0${index + 1}</small><h4>${esc(line.name)}</h4><progress aria-label="${esc(line.name)}进度" value="${line.done}" max="${harbor.line_limit}"></progress><small>${fleetNumber(line.done)} / ${fleetNumber(harbor.line_limit)} 份</small>${fleetButton(`${line.cost} · 交付`, "supply", line.id, !line.eligible)}</article>`).join("")}</div>
+    <h4 class="fleet-minor-title">共建里程</h4><p class="fleet-note">三个工位同时达标后，本周在本会交付过的成员可领取。每档每账号每周一次，奖励直接入库。</p><div class="reward-chest-grid" tabindex="0" role="group" aria-label="公会共建里程宝箱">${beacons}</div></section>` : ""}
+    <details class="fleet-section activity-details"><summary>公会成长路线 · Lv.1—10</summary><div class="guild-roadmap">${Array.from({length:10},(_,index)=>{
+      const level=index+1, stage=guild.raid_stages?.find(entry=>entry.required_level===level);
+      return `<span><b>Lv.${level}</b>${10+index*5} 位成员 · ${stage ? esc(stage.name) : "开放该级副本"}</span>`;
+    }).join("")}</div><p class="fleet-note">每级开放一个新副本，已开放副本可继续选择，生命与伤害榜独立记录。公会副本与商店提供额外成长资源。</p>${guild.can_manage || Store.profile.user_id === guild.leader_id ? fleetButton(guild.listed ? "停止公开招募" : "开启公开招募", "listing", guild.listed ? "off" : "on") : ""}</details>`;
+}
+function fleetRaidRanking(guild, stage) {
+  const ranking = Array.isArray(stage?.damage_ranking)
+    ? {week:guild.boss_week,stage:stage.stage,stage_name:stage.name,all_cleared:stage.cleared,entries:stage.damage_ranking}
+    : guild.raid_damage_ranking;
+  if (!ranking) return "";
+  const entries = ranking.entries || [], total = entries.reduce((sum, entry) => sum + entry.damage, 0);
+  return `<details class="guild-damage-board" open><summary><span>当前首领 · 成员伤害榜</span><small>${esc(ranking.stage_name)}${ranking.all_cleared ? " · 本周已通关" : ""}</small></summary><p class="fleet-note">${esc(ranking.week)} · 统计本副本实际扣除的生命，包含本周已离会成员。每周一 00:00（北京时间）随副本重置。</p>${entries.length ? `<ol class="guild-damage-list" aria-label="当前首领成员累计伤害">${entries.map(entry => `<li class="${entry.user_id === Store.profile.user_id ? "is-mine" : ""}"><span class="guild-damage-rank">${fleetNumber(entry.rank)}</span><div><b>${esc(entry.name)}${entry.user_id === Store.profile.user_id ? " · 我" : ""}</b><small>${fleetNumber(entry.attempts)} 次挑战${entry.member === false ? " · 已离会" : ""}</small></div><div class="guild-damage-score"><strong>${fleetNumber(entry.damage)}</strong><small>${total ? (100 * entry.damage / total).toFixed(1) : "0.0"}% 贡献</small></div></li>`).join("")}</ol>` : '<p class="fleet-empty">本阶段还没有讨伐记录，出战后在这里查看贡献。</p>'}</details>`;
+}
+function fleetSelectedRaid(guild) {
+  const owner = `${Store.sessionEpoch}:${guild.code || guild.leader_id}`;
+  if (fleetScreen.raidOwner !== owner) { fleetScreen.raidOwner=owner; fleetScreen.raidStage=0; }
+  const stages = guild.raid_stages || [];
+  const selected = stages.find(stage=>stage.stage===fleetScreen.raidStage) || stages.find(stage=>stage.active) || stages.find(stage=>stage.unlocked&&!stage.cleared) || stages[0];
+  fleetScreen.raidStage = selected?.stage || 0;
+  return selected;
+}
+function fleetRaidCanAttack(guild, stage) {
+  return Boolean(stage?.unlocked && !stage.cleared && (guild.attempts_today || 0) < (guild.attempt_limit || 2) && SAVE.stamina >= 10 && SAVE.squad?.length);
+}
+function fleetRaidAfflictions(stage) {
+  const labels = {silence:"禁魔",armor_break:"破甲",slow:"迟滞",venom:"侵蚀"};
+  return (stage.afflictions || []).map(id=>labels[id] ? `<span data-guild-affliction="${id}">${labels[id]}</span>` : "").join("");
+}
+function fleetRaid(guild) {
+  if (!guild) return fleetNoGuild();
+  const stages = guild.raid_stages || [], active = fleetSelectedRaid(guild), attempts = guild.attempts_today || 0, limit = guild.attempt_limit || 2;
+  const canAttack = fleetRaidCanAttack(guild,active);
+  const label = !active ? "副本资料同步中" : active.cleared ? "本周已通关" : !active.unlocked ? `公会 Lv.${active.required_level} 解锁` : attempts >= limit ? "今日次数已用完" : !SAVE.squad.length ? "请先编队" : SAVE.stamina < 10 ? "体力不足" : "进入战斗 · 10 体力";
+  const reward = Store.profile?.market?.guild;
+  const pay = reward?.raid_ink ? `每次获得公会币 ${fleetNumber(reward.raid)}、公会经验 ${fleetNumber(reward.raid_xp)}、研训墨 ${fleetNumber(reward.raid_ink)}。` : "每次参战都有奖励，数量以结算为准。";
+  const focus = active ? `<section class="guild-raid-focus" data-guild-raid-focus="${active.stage}" aria-label="选中的公会副本"><div class="guild-raid-focus-title"><div><small>当前选择 · 公会 Lv.${active.required_level} 副本</small><h3>${esc(active.name)}</h3></div><div class="guild-afflictions">${fleetRaidAfflictions(active)}</div></div><progress value="${active.hp}" max="${active.max_hp}" aria-label="${esc(active.name)}剩余生命"></progress><p class="guild-raid-hp">剩余生命 <b>${fleetNumber(active.hp)}</b> / ${fleetNumber(active.max_hp)}</p><p class="fleet-note">${esc(active.description || "全会协作，共同推进首领生命。")}</p><div class="guild-raid-action"><div><strong>${active.cleared ? "本周已击败" : active.unlocked ? "已开放 · 可独立挑战" : `公会 Lv.${active.required_level} 开放`}</strong><small>我的本周累计伤害 ${fleetNumber(guild.my_damage)} · 各副本独立记录生命、伤害榜与首通。</small></div>${fleetButton(label,"attack",String(active.stage),!canAttack)}</div>${fleetRaidRanking(guild,active)}</section>` : '<p class="fleet-empty">副本资料正在同步，请刷新公会。</p>';
+  return `${fleetGuildHeader(guild)}<section class="fleet-section"><div class="fleet-section-title"><h3>协力副本</h3><small>${esc(guild.boss_week)} · 今日 ${attempts} / ${limit} 次</small></div><p class="fleet-note">公会 Lv.1—10 每级开放一个副本，已开放的副本均可选择，每日次数共用。每周一 00:00（北京时间）重置副本、首通奖励与伤害榜。每次自动战斗最多 20 回合，伤害保留至本周结束。${pay}</p>${focus}<div class="fleet-section-title"><h4>全部副本 · 已开放 ${stages.filter(stage=>stage.unlocked).length} / ${stages.length}</h4><small>选择首领查看情报与伤害榜</small></div><div class="guild-raid-grid">${stages.map(stage => `<article data-guild-raid-stage="${stage.stage}" class="guild-raid-card ${stage.stage === active?.stage ? "is-active" : ""} ${!stage.unlocked ? "is-locked" : ""}"><div class="guild-raid-number"><b>${String(stage.required_level).padStart(2,"0")}</b></div><div><small>公会 Lv.${stage.required_level} · ${stage.cleared ? "已通关" : stage.unlocked ? "已开放 · 可挑战" : "等级未解锁"}</small><h4>${esc(stage.name)}</h4><progress value="${stage.hp}" max="${stage.max_hp}" aria-label="${esc(stage.name)}剩余生命"></progress><p>${fleetNumber(stage.hp)} / ${fleetNumber(stage.max_hp)}</p><div class="guild-raid-select">${fleetButton(stage.stage === active?.stage ? "正在查看" : "选择副本","raidSelect",String(stage.stage),stage.stage === active?.stage)}</div><details class="activity-details"><summary>首领情报与首通奖励</summary><p class="fleet-note">${esc(stage.description || "全会协作，共同推进首领生命")}</p><h5>本周阶段首通奖励</h5>${fleetPrizes(stage.resources || (stage.material ? {[stage.material]:stage.material_count} : {}),stage.coins)}</details>${fleetButton(stage.claimed ? "本周已领取" : stage.can_claim ? "领取阶段首通" : !stage.participated ? "参战后可领取首通" : "等待通关", "bossClaim", String(stage.stage), !stage.can_claim)}</div></article>`).join("")}</div></section>`;
+}
+function fleetShop(guild) {
+  if (!guild) return fleetNoGuild();
+  const items = guild.shop || [], price = Store.profile.market?.refresh_price;
+  if (typeof scheduleMarketRestock === "function") scheduleMarketRestock("page-fleet", () => fleetScreen.tab === "shop" && fleetLoad(true));
+  const refresh = price ? `<button type="button" class="fleet-button" onclick="confirmMarketRefresh('guild')" ${SAVE.token >= price && items.some(item => item.remaining < item.limit) ? "" : "disabled"}>${price} 代币刷新本店</button>` : "";
+  return `${fleetGuildHeader(guild)}<section class="fleet-section"><div class="fleet-section-title"><h3>公会补给商店</h3><small>北京时间 09:00 / 14:00 / 21:00 补货</small></div><p class="fleet-note">签到、每日协力任务、共建、讨伐和周目标均可获得公会币。物资直接入库；个人库存不因更换公会重置。</p>${refresh}<div class="guild-shop-grid">${items.map(item => `<article class="guild-shop-card"><span class="guild-shop-icon">${fleetPrizeIcon(item.resource)}</span><small>公会 Lv.${item.level}</small><h4>${esc(item.name)}</h4><p>${esc(fleetResourceName(item.resource))} × ${item.amount}</p><strong>${item.cost} <small>公会币</small></strong><span>本期剩余 ${item.remaining} / ${item.limit}</span>${fleetButton(!item.unlocked ? `Lv.${item.level} 解锁` : item.remaining === 0 ? "本期已售罄" : guild.coins < item.cost ? "公会币不足" : "兑换", "shop", item.id, !item.can_buy)}</article>`).join("")}</div></section>`;
+}
+function fleetMembers(guild) {
+  if (!guild) return fleetNoGuild();
+  const members = guild.members || [], leader = Store.profile.user_id === guild.leader_id;
+  return `${fleetGuildHeader(guild)}<section class="fleet-section"><div class="fleet-section-title"><h3>成员与职位</h3><small>副会长最多 2 位 · 长老最多 4 位</small></div><p class="fleet-note">会长任免职位；会长与副会长管理公开招募。副会长可移出普通成员和长老，会长可移出其他成员；不能移出自己或会长。职位不影响个人奖励额度。</p><div class="guild-member-list">${members.map(member => { const role = member.role || (member.user_id === guild.leader_id ? "leader" : "member"); return `<article><div><b>${esc(member.name)}${member.user_id === Store.profile.user_id ? " · 我" : ""}</b><span class="guild-role guild-role-${esc(role)}">${esc(fleetRoleName(role))}</span></div>${guild.can_assign && member.user_id !== guild.leader_id ? `<div class="guild-role-controls">${["deputy","elder","member"].map(next => fleetButton(next === "member" ? "设为成员" : `任命${fleetRoleName(next)}`, "role", `${member.user_id}:${next}`, role === next)).join("")}</div>` : ""}${member.can_kick ? fleetButton("移出公会", "kick", String(member.user_id)) : ""}</article>`; }).join("")}</div><div class="fleet-actions">${fleetButton(`邀请码 ${guild.code} · 复制`,"copy",guild.code)}${guild.can_manage ? fleetButton(guild.listed ? "停止公开招募" : "开启公开招募","listing",guild.listed ? "off" : "on") : ""}</div><details class="fleet-details"><summary>退出公会</summary><p class="fleet-note">${leader && members.length > 1 ? "会长仍有其他成员时不能退出。" : "退出后本公会贡献清零；公会币、日挑战次数、本周领取和购买记录均保留。"}</p>${fleetButton("确认退出", "leave", "", leader && members.length > 1)}</details></section>`;
+}
+
+function fleetBoardMarkup(view) {
+  const member = Boolean(Store.profile?.guild);
+  const list = view.entries.map(entry => {
+    const limit = entry.member_limit || view.member_limit || 10;
+    const canJoin = !member && entry.members < limit && /^[0-9A-F]{8}$/.test(entry.code || "");
+    return `<li class="fleet-row${entry.mine ? " is-mine" : ""}"><span class="fleet-ordinal">帆</span><div><b>${esc(entry.name)}${entry.mine ? "<em>本会</em>" : ""}</b><small>${fleetNumber(entry.members)} / ${fleetNumber(limit)} 位成员</small></div><div class="fleet-value"><b>${fleetNumber(entry.value)}</b><small>航绩</small></div>${canJoin ? fleetButton("加入", "recruit", entry.code) : ""}</li>`;
+  }).join("");
+  return `<section class="fleet-section"><div class="fleet-section-title"><h3>招募名录</h3><small>第 ${fleetScreen.pages.length} 页</small></div><p class="fleet-note">公开招募 · 仅列未满员公会</p>
+    ${list ? `<ol class="fleet-list">${list}</ol>` : '<p class="fleet-empty">本页暂无招募中的公会，可凭邀请码加入或自行建会。</p>'}
+    <div class="fleet-pager">${fleetButton("‹ 上一页", "previous", "", fleetScreen.pages.length < 2)}${fleetButton("下一页 ›", "next", "", !view.next)}</div></section>${!member ? fleetNoGuild() : ""}`;
+}
+
+function fleetCurrent(request, epoch) {
+  return request === fleetScreen.request && Store.sessionEpoch === epoch && Store.ready() && document.body.dataset.page === "page-fleet";
+}
+
+async function fleetLoad(syncProfile = false) {
+  const pane = document.getElementById("fleet-pane"), tab = fleetScreen.tab;
+  if (!pane) return;
+  const epoch = Store.sessionEpoch, request = ++fleetScreen.request;
+  document.querySelectorAll("#fleet-body [data-fleet-tab]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.fleetTab === tab)));
+  pane.innerHTML = '<p class="fleet-empty" role="status">正在读取港务记录…</p>';
+  try {
+    if (syncProfile || tab !== "directory") {
+      if (!await Store.refresh()) throw new Error("暂未取得最新公会记录");
+      if (!fleetCurrent(request, epoch)) return;
+      renderTopbar();
+    }
+    if (tab !== "directory") { pane.innerHTML = ({crew:fleetCrew,growth:fleetGrowth,raid:fleetRaid,shop:fleetShop,members:fleetMembers})[tab](Store.profile?.guild); return; }
+    const after = tab === "directory" ? fleetScreen.pages.at(-1) : 0;
+    const data = await Store.api(`${SITE.ep.fleet}?board=${tab}&after=${after}`, "GET");
+    if (!fleetCurrent(request, epoch)) return;
+    if (data?.board !== tab || !Array.isArray(data.entries)) throw new Error("榜单记录暂不可用");
+    fleetScreen.next = data.next || 0;
+    pane.innerHTML = fleetBoardMarkup(data);
+  } catch (error) {
+    if (fleetCurrent(request, epoch)) pane.innerHTML = `<div class="fleet-empty"><p>${esc(error.message)}</p>${fleetButton("重新读取", "refresh")}</div>`;
+  }
+}
+
+async function fleetMutate(action, fields, message) {
+  const epoch = Store.sessionEpoch, request = fleetScreen.request;
+  if (fleetScreen.mutationEpoch === epoch) return;
+  fleetScreen.mutationEpoch = epoch;
+  try {
+    const result = await Store.mutate(action, fields);
+    if (!result || !fleetCurrent(request, epoch)) return;
+    if (["guild_join", "guild_create", "guild_leave"].includes(action)) {
+      fleetScreen.tab = action === "guild_leave" ? "directory" : "crew";
+      fleetScreen.pages = [0];
+    }
+    renderTopbar();
+    toast((result.drops || []).join(" · ") || message);
+    if (action === "guild_attack" && result.guild_battle?.report) {
+      const receipt = result.guild_battle;
+      return await resumeBattle({ id: "guild-" + Date.now(), stage: "guild_raid", guild_battle: receipt, result: receipt.report, ready_at: Store.serverNow() + receipt.report.duration_ms }, false);
+    }
+    await fleetLoad();
+  } finally { if (fleetScreen.mutationEpoch === epoch) fleetScreen.mutationEpoch = null; }
+}
+function finishGuildReplay(battle) {
+  if (!battleCurrent(battle) || !battle.guildBattle) return;
+  battle.settled = true; battleRunning = false;
+  renderBattleControls(battle, "协力挑战已结算");
+  const receipt = battle.guildBattle;
+  showModal(`<h3>${receipt.cleared ? "阶段首领已击败" : "协力挑战完成"}</h3><p style="text-align:center">${esc(receipt.stage_name)} · 本次伤害 ${fleetNumber(receipt.damage)}</p><p style="text-align:center">首领生命 ${fleetNumber(receipt.boss_hp)} / ${fleetNumber(receipt.boss_max_hp)}</p><ul class="drop-list">${(receipt.drops || []).map(line => `<li>${esc(line)}</li>`).join("")}</ul><div class="modal-btns"><button class="gbtn gbtn-primary" onclick="leaveGuildReplay()"><span>返回公会副本</span></button></div>`);
+}
+function leaveGuildReplay() {
+  if (!BAT?.guildBattle) return;
+  const previous = BAT; previous.abort = true;
+  if (typeof dismissBattleMenu === "function") dismissBattleMenu(previous, false);
+  window.BattleMotion?.cancelBattleMotion(previous);
+  BAT = null; battleRunning = false; closeModal(true);
+  fleetScreen.tab = "raid"; nav("page-fleet");
+}
+
+function fleetClick(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  const command = button.dataset.fleetAct, value = button.dataset.value || "";
+  const tab = button.dataset.fleetTab || (command === "tab" && value);
+  if (tab && Object.hasOwn(fleetTabs, tab)) {
+    fleetScreen.tab = tab; fleetScreen.pages = [0]; return fleetLoad();
+  }
+  switch (command) {
+    case "refresh": return fleetLoad(true);
+    case "previous": if (fleetScreen.pages.length > 1) { fleetScreen.pages.pop(); return fleetLoad(); } break;
+    case "next": if (fleetScreen.next) { fleetScreen.pages.push(fleetScreen.next); return fleetLoad(); } break;
+    case "recruit": if (/^[0-9A-F]{8}$/.test(value)) return fleetMutate("guild_join", { item_id: value }, "已加入公会"); break;
+    case "supply": return fleetMutate("guild_supply", { item_id: value }, "交付完成");
+    case "claim": return fleetMutate("guild_supply_claim", { count: Number(value) }, "里程奖励已领取");
+    case "listing": return fleetMutate("guild_listing", { enabled: value === "on" }, "招募状态已更新");
+    case "raidSelect": {
+      const guild=Store.profile?.guild, stage=guild?.raid_stages?.find(entry=>entry.stage===Number(value));
+      if (!stage || !Number.isSafeInteger(stage.stage)) return;
+      fleetSelectedRaid(guild); fleetScreen.raidStage=stage.stage;
+      return fleetLoad();
+    }
+    case "attack": {
+      const guild=Store.profile?.guild, stage=guild?.raid_stages?.find(entry=>entry.stage===Number(value));
+      if (stage && Number.isSafeInteger(stage.stage) && fleetRaidCanAttack(guild,stage)) return fleetMutate("guild_attack", {count:stage.stage}, "讨伐完成");
+      break;
+    }
+    case "bossClaim": {
+      const stage=Store.profile?.guild?.raid_stages?.find(entry=>entry.stage===Number(value));
+      if (stage?.can_claim && Number.isSafeInteger(stage.stage)) return fleetMutate("guild_claim", {count:stage.stage}, "讨伐奖励已领取");
+      break;
+    }
+    case "checkin": if (Store.profile?.guild?.activity?.tasks?.some(task=>task.id === "checkin" && task.can_claim)) return fleetMutate("guild_checkin", {}, "签到奖励已到账"); break;
+    case "activityClaim": if (["sortie","training","arena"].includes(value) && Store.profile?.guild?.activity?.tasks?.some(task=>task.id === value && task.can_claim)) return fleetMutate("guild_activity_claim", {item_id:value}, "成长贡献已到账"); break;
+    case "missionClaim": if (["supply","raid","active"].includes(value) && Store.profile?.guild?.activity?.missions?.some(task=>task.id === value && task.can_claim)) return fleetMutate("guild_mission_claim", {item_id:value}, "协力奖励已到账"); break;
+    case "kick": return confirmFleetKick(Number(value));
+    case "shop": return fleetMutate("guild_shop", {item_id:value}, "物资已入库");
+    case "role": { const [id,role]=value.split(":"); if (/^[1-9][0-9]*$/.test(id) && ["deputy","elder","member"].includes(role)) return fleetMutate("guild_role", {opponent_id:Number(id),item_id:role}, "职位已更新"); break; }
+    case "leave": return fleetMutate("guild_leave", {}, "已退出公会");
+    case "copy": return copyGuildCode(value);
+  }
+}
+
+function confirmFleetKick(id) {
+  const member = Store.profile?.guild?.members?.find(entry=>entry.user_id === id);
+  if (!member?.can_kick || !Store.ready() || document.body.dataset.page !== "page-fleet") return;
+  const epoch=Store.sessionEpoch, code=Store.profile.guild.code;
+  showModal(`<h3>移出公会成员</h3><p>确定将 <b>${esc(member.name)}</b>（${esc(fleetRoleName(member.role))} · ID ${id}）移出公会？</p><p class="fleet-note">对方的公会币和已获得物资保留，移出后不再属于本会。</p><div class="modal-btns"><button class="fleet-button" data-fleet-kick-cancel>取消</button><button class="fleet-button guild-danger" data-fleet-kick-confirm>确认移出</button></div>`);
+  document.querySelector('[data-fleet-kick-cancel]').onclick=()=>closeModal();
+  const confirm=document.querySelector('[data-fleet-kick-confirm]');
+  confirm.onclick=async()=>{
+    if(confirm.disabled || !confirm.isConnected || epoch!==Store.sessionEpoch || !Store.ready() || document.body.dataset.page!=="page-fleet" || code!==Store.profile?.guild?.code || !Store.profile.guild.members.some(entry=>entry.user_id===id&&entry.can_kick))return;
+    confirm.disabled=true;
+    closeModal();
+    await fleetMutate("guild_kick",{opponent_id:id},"成员已移出公会");
+  };
+}
+
+function fleetSubmit(event) {
+  const form = event.target;
+  if (!form.dataset.fleetForm) return;
+  event.preventDefault();
+  const data = new FormData(form);
+  if (form.dataset.fleetForm === "join") {
+    const code = String(data.get("code") || "").trim().toUpperCase();
+    if (!/^[0-9A-F]{8}$/.test(code)) return toast("请输入 8 位邀请码");
+    return fleetMutate("guild_join", { item_id: code }, "已加入公会");
+  }
+  const name = String(data.get("name") || "").trim();
+  if (Array.from(name).length < 2 || Array.from(name).length > 12) return toast("公会名称需为 2 至 12 个字");
+  return fleetMutate("guild_create", { item_id: name, enabled: data.has("listed") }, "公会已成立");
+}
+
+function renderFleet() {
+  if (!requireGame()) return;
+  if (fleetScreen.epoch !== Store.sessionEpoch) {
+    fleetScreen.epoch = Store.sessionEpoch;
+    fleetScreen.tab = Store.profile?.guild ? "crew" : "directory";
+    fleetScreen.pages = [0];
+  }
+  const root = document.getElementById("fleet-body");
+  root.innerHTML = `<div class="fleet-nav"><div role="group" aria-label="港务厅栏目">${Object.entries(fleetTabs).map(([tab, name]) => `<button type="button" data-fleet-tab="${tab}">${name}</button>`).join("")}</div><button type="button" class="fleet-reload" data-fleet-act="refresh" aria-label="刷新港务厅" title="刷新港务厅">↻</button></div><div id="fleet-pane"></div>`;
+  root.onclick = fleetClick;
+  root.onsubmit = fleetSubmit;
+  return fleetLoad();
+}
+

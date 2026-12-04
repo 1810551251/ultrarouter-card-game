@@ -1,0 +1,627 @@
+{
+  "id": "xs079",
+  "name": "萧镞枝",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "sdps",
+  "atkType": "melee",
+  "fxColor": "#95bb80",
+  "desc": "萧镞枝替榕君茧伯守过接穗。她与花匠严剪春一起睡过三年树洞，守候一株受过雷击的母树开花。严剪春把能再生视作福气，镞枝却管着树下八户菜园，知道一条没完没了的根，能夺走几家人的饭碗。年老后她仍拿两人共用的旧尺量枝。尺上的刻痕相同，下斧的判断却不再相同。",
+  "base": {
+    "hp": 2437,
+    "atk": 645,
+    "def": 141,
+    "spd": 107,
+    "spAtk": 400,
+    "spDef": 129,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "name": "萧镞枝·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "交锋",
+      "desc": "对一名敌人造成130%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 3,
+      "mult": 1.3
+    }
+  },
+  "img": "content/cards/xs079/assets/portrait.webp",
+  "battleImg": "content/cards/xs079/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：深青与芽白；辅色：嫩绿；点缀_1796285080345-nfz9pwzl60m_01.png",
+        "sourceSha256": "ced8e9fbca9c7c5ab40ea3c3ab3946b74d40b94fe578cf4d0931f4abcc7aefe4",
+        "sha256": "65ce385d5279fdcc78f5680a0010871804fa9969d4deb1c9b9014523c8fd1b73",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 270134,
+        "originalWebpSha256": "07e6f2ae3e2a5758e9104300864253ceb41e1c6a64d5873e4d6debdab89c9cff",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-fe11f337-6e7b-4903-b3e3-422b66d34bf0.png",
+        "sourceSha256": "d311ca97c60b87162fe1361a3cc420a411d847d3c401e177a64adc9b83f267b9",
+        "sha256": "e3e87e7aac64f6be1592fd9aa1ae28422bc2bf720578a0beace6855b0311c839",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.64346,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 208276,
+        "originalWebpSha256": "ee552b5ffbc7d8ea0b09c4c4e2c96602e2efe41457d7b9bbc9f88654e1f5681d",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs079",
+    "number": 79,
+    "name": "萧镞枝",
+    "title": "断芽的双斧客",
+    "rarity": "SSR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "无主之地",
+    "faction": "钉址，雾林树洞，下辖八户菜园",
+    "origin": "天赋异能（听芽、交锋）",
+    "address": "钉址，雾林树洞，下辖八户菜园",
+    "biography": "萧镞枝替榕君茧伯守过接穗。她与花匠严剪春一起睡过三年树洞，守候一株受过雷击的母树开花。严剪春把能再生视作福气，镞枝却管着树下八户菜园，知道一条没完没了的根，能夺走几家人的饭碗。年老后她仍拿两人共用的旧尺量枝。尺上的刻痕相同，下斧的判断却不再相同。",
+    "appearance": "听芽的双斧少女俏丽利落，芽白短发整齐贴着耳侧，左边别一枚嫩绿叶形发夹，浅棕雀斑在鼻梁轻轻散开。她的翠绿杏眼明亮，神情专注时下唇微微抿紧。深青收腰短外套叠着柔白上衣与窄褶裙，深色打底裤伸进绑带木底靴；两柄窄斧一赤一青，斧柄用同一块花布分别缠好，露出的花瓣恰能相接。她侧耳靠近枝头，双手松稳地握着斧柄，像听一个还没学会大声说话的秘密；判断清楚才抬眼，笑容干净，出手前从不急着卖弄。",
+    "event": "母树一支侧根越过八家菜园，等到开花季结束再砍，八家的秧苗便全死。镞枝叫八个孩子来认清斧主，自己劈断正长合的侧枝，宁愿将来由她一人挨骂。菜园活了下来，严剪春等了三年的接穗，也错过了唯一开花的几天。树后来长好，两人的花房却再没有开过同一扇门。",
+    "abilities": [
+      {
+        "name": "听芽",
+        "description": "红斧贴在树身不落刃，掌里若有断断续续的轻响，说明裂口两边还在往中央长，外头看不见也算活口。拿一截旧疤来试，木面再狰狞，斧柄也只有自己的手颤。她从这一下听出在不在长，听不出当年是谁砍的。"
+      },
+      {
+        "name": "交锋",
+        "description": "赤刃先在愈口留下一线，青斧横着压过那一线，正要接到一起的木筋才会暂停，并排的两边仍留一道能透天光的空隙。这只拦得住当前一个愈口。过些时去看，别处照旧抽绿，也不是把整条根斩成了死木。"
+      },
+      {
+        "name": "追根",
+        "description": "菜园两棵树的侧枝相接，枝力若从这里转到邻株，镞枝能挪过木底鞋，改把第二斧落在新的愈合点。旁人会看见邻枝停长，刚才压住的断口却开始吐出薄绿。青斧只有这一柄，不能请两家都当它仍在自家田头。"
+      },
+      {
+        "name": "三芽定时",
+        "description": "根藏在土下辨不清走向，她便在同一根旁坐下，看它连续吐过三次芽，才从落点的疏密认出下次会在哪一边顶破土。挪去把三株苗各数一次没有用。守满这段日子，季节也走了，不会为等她下斧而停住。"
+      }
+    ],
+    "related": "严剪春（旧同伴）、榕君茧伯（接穗）、八个孩子",
+    "skills": [
+      {
+        "id": "xs079-skill-1",
+        "name": "交锋",
+        "type": "小技能",
+        "target": "敌方一列",
+        "text": "先驱散主目标 1 个可驱散的再生增益，再对本列各 2 段 130% 物攻；第一段破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "赤刃先在愈口留下一线，青斧横着压过那一线，正要接到一起的木筋才会暂停，并排的两边仍留一道能透天光的空隙。这只拦得住当前一个愈口。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "交锋",
+        "quantities": [
+          {
+            "value": 130,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs079-skill-2",
+        "name": "追根",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "各 2 段 160% 物攻；第一段击破护盾时，第二段 +60%。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "裂壳循根：第二段额外倍率由 60% 提高至 70% 物攻。",
+        "visual": "青斧沿第一株的枝力劈下，护壳裂开的金光照出新的愈合点；木底鞋随势挪半步，第二斧循着那条光落到同列深处，前一处不再被同一柄斧压着。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "追根",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 160,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs079-skill-3",
+        "name": "听芽",
+        "type": "被动",
+        "target": "自身",
+        "text": "前两回合物攻 +10%，第三回合起效果抵抗 +20%。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "红斧贴在树身不落刃，掌里若有断断续续的轻响，说明裂口两边还在往中央长，外头看不见也算活口。拿一截旧疤来试，木面再狰狞，斧柄也只有自己的手颤。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "听芽",
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs079-skill-4",
+        "name": "三芽定时",
+        "type": "被动",
+        "target": "被命中敌人",
+        "text": "每轮首次对再生标签敌人造成直接伤害后，施加重伤 1 回合。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "根藏在土下辨不清走向，她便在同一根旁坐下，看它连续吐过三次芽，才从落点的疏密认出下次会在哪一边顶破土。挪去把三株苗各数一次没有用。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "三芽定时",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs079-basic",
+      "name": "萧镞枝·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "认准新芽时，斧刃的旧漆同时亮起，颜色比围裙上最后一朵花还鲜。",
+      "tags": [
+        "器物",
+        "意志"
+      ],
+      "narrativeAbility": "听芽",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2437,
+      "speed": 107,
+      "atk": 645,
+      "def": 141,
+      "spAtk": 400,
+      "spDef": 129
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与单体输出定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "断续斧势",
+        "text": "驱散再生成功后，第二段可转打主目标相邻一人，倍率固定 130%。"
+      },
+      {
+        "star": 11,
+        "name": "老兵拆阵",
+        "text": "本场累计 3 次有效驱散后，下一次交锋可额外削首领 1 格韧性，或使普通目标 -30 怒。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "萧镞枝 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +16%",
+        "percent": 16,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs077",
+        "targetIds": [
+          "xs077"
+        ],
+        "name": "萧镞枝 × 严剪春",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +14%",
+        "percent": 14,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs038",
+        "targetIds": [
+          "xs038"
+        ],
+        "name": "萧镞枝 × 蓝叩",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs045",
+        "targetIds": [
+          "xs045"
+        ],
+        "name": "萧镞枝 × 许单舟",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +13%",
+        "percent": 13,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs041",
+        "targetIds": [
+          "xs041"
+        ],
+        "name": "萧镞枝 × 甘檐声",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +13%",
+        "percent": 13,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs077",
+        "name": "严剪春",
+        "type": "事件原句",
+        "text": "菜园活了下来，严剪春等了三年的接穗，也错过了唯一开花的几天。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Scopper_Gaban",
+      "originalName": "斯巴克·贾巴",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "079-萧镞枝断芽的双斧客",
+      "image": "assets/characters/Scopper_Gaban.jpg",
+      "face": "assets/characters/Scopper_Gaban-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c04+c27",
+      "originalSkillNames": [
+        "双斧·破势",
+        "铜斧·交叉斩",
+        "老航海家的判断",
+        "拆解再生"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "首回合没有免费满怒；保护卡可抵消关键一次技能。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "anchorNames": [
+          "龙音",
+          "雪翎"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1430,
+          "atk": 365,
+          "def": 102.5,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 2288,
+          "atk": 657,
+          "def": 125.05,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 644,
+            "speed": 69,
+            "atk": 92,
+            "def": 55,
+            "spAtk": 57,
+            "spDef": 50
+          },
+          "base": {
+            "hp": 644,
+            "atk": 92,
+            "def": 55,
+            "spd": 69
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 604.571428571,
+          "mainAttack": 93.714285714,
+          "defense": 48.642857143,
+          "speed": 78.857142857
+        },
+        "factors": {
+          "hp": 1.065217391,
+          "mainAttack": 0.981707317,
+          "defense": 1.079295154,
+          "speed": 0.9
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.619565217,
+          "physicalDefense": 1.047619048,
+          "specialDefense": 0.952380952
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "她从这一下听出在不在长，听不出当年是谁砍的。过些时去看，别处照旧抽绿，也不是把整条根斩成了死木。",
+    "mechanic": {
+      "title": "断芽的双斧客",
+      "summary": "交锋：先驱散主目标 1 个可驱散的再生增益，再对本列各 2 段 130% 物攻；第一段破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 追根：各 2 段 160% 物攻；第一段击破护盾时，第二段 +60%。",
+      "highlights": [
+        "交锋",
+        "追根",
+        "听芽",
+        "三芽定时"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "听芽",
+        "text": "她从这一下听出在不在长，听不出当年是谁砍的。"
+      },
+      {
+        "name": "交锋",
+        "text": "过些时去看，别处照旧抽绿，也不是把整条根斩成了死木。"
+      },
+      {
+        "name": "追根",
+        "text": "青斧只有这一柄，不能请两家都当它仍在自家田头。"
+      },
+      {
+        "name": "三芽定时",
+        "text": "守满这段日子，季节也走了，不会为等她下斧而停住。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：深青与芽白；辅色：嫩绿；点缀：赤红。",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs079-basic",
+          "name": "萧镞枝·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "认准新芽时，斧刃的旧漆同时亮起，颜色比围裙上最后一朵花还鲜。",
+          "tags": [
+            "器物",
+            "意志"
+          ],
+          "narrativeAbility": "听芽"
+        },
+        "skills": [
+          {
+            "id": "xs079-skill-1",
+            "name": "交锋",
+            "type": "小技能",
+            "target": "敌方一列",
+            "text": "先驱散主目标 1 个可驱散的再生增益，再对本列各 2 段 130% 物攻；第一段破甲 2 回合。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "赤刃先在愈口留下一线，青斧横着压过那一线，正要接到一起的木筋才会暂停，并排的两边仍留一道能透天光的空隙。这只拦得住当前一个愈口。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "交锋"
+          },
+          {
+            "id": "xs079-skill-2",
+            "name": "追根",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "各 2 段 160% 物攻；第一段击破护盾时，第二段 +60%。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "裂壳循根：第二段额外倍率由 60% 提高至 70% 物攻。",
+            "visual": "青斧沿第一株的枝力劈下，护壳裂开的金光照出新的愈合点；木底鞋随势挪半步，第二斧循着那条光落到同列深处，前一处不再被同一柄斧压着。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "追根",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs079-skill-3",
+            "name": "听芽",
+            "type": "被动",
+            "target": "自身",
+            "text": "前两回合物攻 +10%，第三回合起效果抵抗 +20%。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "红斧贴在树身不落刃，掌里若有断断续续的轻响，说明裂口两边还在往中央长，外头看不见也算活口。拿一截旧疤来试，木面再狰狞，斧柄也只有自己的手颤。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "听芽"
+          },
+          {
+            "id": "xs079-skill-4",
+            "name": "三芽定时",
+            "type": "被动",
+            "target": "被命中敌人",
+            "text": "每轮首次对再生标签敌人造成直接伤害后，施加重伤 1 回合。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "根藏在土下辨不清走向，她便在同一根旁坐下，看它连续吐过三次芽，才从落点的疏密认出下次会在哪一边顶破土。挪去把三株苗各数一次没有用。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "三芽定时"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "col p130x2 armor",
+    "ultimate": "col p160x2"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 25,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs079/card.json",
+      "sha256": "34f6fddcc4374232783b9ea08ed903f78c0d1801d61cd93ce1996b77522124f3",
+      "rarity": "SSR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

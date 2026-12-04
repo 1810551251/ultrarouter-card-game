@@ -2,11 +2,17 @@
 
 This repository contains **only the card game**, not the maintainer's website or the complete new-api platform.
 
-Included: the browser game, 29 character definitions (including 解弦川 / xs039), game artwork, server-owned game rules, dungeon battles, progression, inventory, token shop, rankings, voluntary PvP matchmaking, custom rooms, and game regression tests.
+Included: the browser game, 37 character definitions (29 existing characters and 8 draft adapters awaiting final card content), game artwork, server-owned game rules, dungeon battles, progression, inventory, token shop, rankings, voluntary PvP matchmaking, custom rooms, and game regression tests.
 
 当前规则与验收修订见 [PR10 更新说明 · 2026-11-30](docs/pr10-revision/README.md)。早期公告、截图与测试计数按原日期保留，不代表当前版本。
 
 剧情共创从[「葬星之野」背景设定](backstory/README.md)开始：包含世界、29 名已入库角色的故事提案、人物关系和故事图鉴。该目录是创作文档，不增加可用卡牌，也不修改战斗、掉落或账号数据。
+
+## 代码维护目录
+
+浏览器资源集中在 `frontend/`：CSS 按基础、布局、功能分类，JS 按核心、公共组件、数据、玩法分类。参见 [前端维护入口](frontend/README.md)。主页左侧固定工具栏依次提供商店、公会、排行榜，鼠标悬停显示中文；其余主菜单不再重复这三个入口。
+
+后端保持兼容宿主的 `model` 包，原 `gacha_game.go` 已按数据模型、状态、存储、协议、动作、奖励、结算拆分，规则 JSON 集中到 `backend/model/catalogs/`。参见 [后端职责说明](backend/model/README.md) 与 [接入约定](backend/INTEGRATION.md)。
 
 ## 强者世界与补给经济
 
@@ -22,7 +28,7 @@ Included: the browser game, 29 character definitions (including 解弦川 / xs03
 
 战场按双方各六个固定阵位显示，阵亡不挪位，独立首领使用专属展示位。角色以透明立绘站在统一地面上，按纵深调整大小、遮挡和脚底阴影；宽屏左右对阵，手机竖屏采用更高的机位。战场占满页面，底部保留头像行动条，不显示外部战报和播放工具栏。左下倍速按钮轮换 1×/2×/4×；暂停图标立即冻结演出并打开「继续战斗 / 退出战斗」遮罩，退出失败可直接重试。行动顺序、血量、怒气、护盾与状态仍读取服务端 v2 战报，演出控制不改变服务器的结算时间、胜负或掉落。旧战报仍按原顺序播放。
 
-自动战斗依次播放角色行动、近战接敌或远程施法、逐次命中与回位，技能使用现有角色立绘展示特写。布局集中在 `battle.css`，战报状态与播放控制在 `js/battle.js`，动作模块单独放在 `js/battle-motion.js` 和 `battle-motion.css`，场内按钮与暂停菜单在 `battle-menu.css`；共用受击特效沿用 `style.css`。动作模块不计算伤害或选择目标，支持取消清理与减少动态效果设置。现有角色是二维立绘，空间感由场景投影和图层呈现；新卡需要交付的图片数量、尺寸、脚底基线及扩展动作图集详见 [美术制作标准](content/ART-SPEC.md)。
+自动战斗依次播放角色行动、近战接敌或远程施法、逐次命中与回位，技能使用现有角色立绘展示特写。布局集中在 `frontend/css/features/battle.css`，战报状态与播放控制在 `frontend/js/features/battle/battle.js`，动作模块单独放在 `frontend/js/features/battle/battle-motion.js` 和 `frontend/css/features/battle-motion.css`，场内按钮与暂停菜单在 `frontend/css/features/battle-menu.css`；共用受击特效沿用 `frontend/css/base/style.css`。动作模块不计算伤害或选择目标，支持取消清理与减少动态效果设置。现有角色是二维立绘，空间感由场景投影和图层呈现；新卡需要交付的图片数量、尺寸、脚底基线及扩展动作图集详见 [美术制作标准](content/ART-SPEC.md)。
 
 角色、普通敌人与首领统一归入 `content/cards/`、`content/enemies/`、`content/bosses/`，每个单位的定义与图片放在自己的目录中。维护入口见 [content/README.md](content/README.md)。编辑后运行 `npm run catalog:sync`，同步浏览器展示目录与后端嵌入目录；`npm run catalog:check` 检查是否遗漏同步。
 
@@ -140,13 +146,13 @@ The Go files are a **game extension**, not a standalone server. They currently u
 
 | Path | Game Content |
 | --- | --- |
-| `index.html`, `style.css`, `mobile.css`, `js/` | Game interface, server-state synchronization, battle playback |
+| `index.html`, `frontend/css/base/style.css`, `frontend/css/base/mobile.css`, `js/` | Game interface, server-state synchronization, battle playback |
 | `content/`, `assets/` | Unit definitions and artwork; shared scenes, UI artwork, original SVG sources and provenance |
 | `backend/model/gacha*.go` | Game state, rewards, battles, progression, guilds, matchmaking and settlement |
-| `backend/model/gacha_catalog.json` | Authoritative character and stage configuration |
-| `backend/model/gacha_cultivation.json` | Card-specific fellowships, star passives, shard recycling, weapons, potential, individual values and artifact sets |
-| `backend/model/gacha_equipment.json`, `backend/model/gacha_items.json` | Five-slot gear costs, progression and resonance; item qualities, categories, uses and sources |
-| `backend/model/gacha_training.json`, `backend/model/gacha_carry.json` | Breakthrough colours/sublevels, effort and skill costs; held-item recipes, passives and team sets |
+| `backend/model/catalogs/gacha_catalog.json` | Authoritative character and stage configuration |
+| `backend/model/catalogs/gacha_cultivation.json` | Card-specific fellowships, star passives, shard recycling, weapons, potential, individual values and artifact sets |
+| `backend/model/catalogs/gacha_equipment.json`, `backend/model/catalogs/gacha_items.json` | Five-slot gear costs, progression and resonance; item qualities, categories, uses and sources |
+| `backend/model/catalogs/gacha_training.json`, `backend/model/catalogs/gacha_carry.json` | Breakthrough colours/sublevels, effort and skill costs; held-item recipes, passives and team sets |
 | `backend/controller/gacha*.go` | Session-gated game endpoints and intent validation |
 | `backend/integration/` | Game-only route and migration examples for your own host |
 | `tests/` | Browser authority/readability checks, preview and release-boundary checks |

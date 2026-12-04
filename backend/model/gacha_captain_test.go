@@ -14,6 +14,32 @@ func captainTestIntent(day, action, id string) GachaActionIntent {
 	return GachaActionIntent{Action: action, ItemID: &tag, RequestID: uuid.NewString()}
 }
 
+func TestGachaCaptainKeepsPublishedCostAcrossLevelSeventyFive(t *testing.T) {
+	now := time.Date(2026, 12, 3, 10, 0, 0, 0, gameZone)
+	for level, cost := range map[int]int{70: 720, 74: 760, 75: 770, 76: 780, 149: 1510} {
+		require.Equal(t, cost, gachaCaptainCost(level))
+	}
+	state := newGachaState(now)
+	state.Captain = &GachaCaptain{Level: 74, XP: 759}
+	var drops []string
+	require.NoError(t, spendGachaStamina(state, 5, now, &drops))
+	require.Equal(t, GachaCaptain{Level: 75, XP: 4}, *state.Captain)
+	require.Contains(t, drops, "船长经验 +5")
+	// Reloading an already level-75 save retains its actual experience balance.
+	state.Captain.XP = 769
+	require.NoError(t, syncGachaCaptain(state))
+	require.Equal(t, 769, state.Captain.XP)
+	require.NoError(t, spendGachaStamina(state, 10, now, &drops))
+	require.Equal(t, GachaCaptain{Level: 76, XP: 9}, *state.Captain)
+	state.Captain = &GachaCaptain{Level: 75, XP: 769}
+	grantGachaCaptainXP(state, 2, &drops)
+	require.Equal(t, GachaCaptain{Level: 76, XP: 1}, *state.Captain)
+	state.Captain = &GachaCaptain{Level: 149, XP: 1509}
+	grantGachaCaptainXP(state, 100, &drops)
+	require.Equal(t, GachaCaptain{Level: 150}, *state.Captain)
+	require.Contains(t, drops, "船长经验 +1")
+}
+
 func TestGachaCaptainXPTracksActualStaminaDebitsAndIssuedRuns(t *testing.T) {
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
 	state := newGachaState(now)
@@ -188,7 +214,7 @@ func TestGachaCaptainChestThresholdsIndependentClaimsAndStaleDay(t *testing.T) {
 	for _, task := range gachaCaptainRules.Tasks {
 		advanceGachaCaptainTaskBy(state, task.ID, task.Target)
 	}
-	require.Equal(t, 100, gachaCaptainPoints(log))
+	require.Equal(t, 175, gachaCaptainPoints(log))
 	gold := state.Gold
 	last := captainTestIntent(gachaDay(now), "captain_chest", "100")
 	invalid := last
@@ -209,7 +235,7 @@ func TestGachaCaptainChestThresholdsIndependentClaimsAndStaleDay(t *testing.T) {
 	}
 	require.Equal(t, gold, state.Gold)
 	require.Empty(t, log.Claimed)
-	require.Equal(t, 40, state.Token)
+	require.Equal(t, 80, state.Token)
 	for _, itemID := range []string{"stamina_pack_30", "gem_ticket", "chip_ticket", "limited_ticket"} {
 		require.Equal(t, 1, state.Mats[itemID])
 	}
@@ -267,4 +293,52 @@ func TestGachaCaptainMasteryReviewsAndExistingEntitlements(t *testing.T) {
 	settleGachaCaptainRun(state, &GachaStage{Cost: 1}, snapshot, &GachaFinishResult{Win: true})
 	require.Equal(t, 1, log.Progress["skill"])
 	require.Equal(t, 2, log.Progress["equipment"])
+}
+
+func TestGachaCaptainExpandedJournalPreservesSameDayClaims(t *testing.T) {
+	now := time.Date(2026, 12, 2, 12, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	require.NoError(t, syncGachaCaptain(state))
+	log := state.Daily.CaptainLog
+	for _, id := range []string{"rollcall", "voyage", "drill", "wish", "outfit", "ladder", "equipment", "skill", "festival"} {
+		log.Progress[id] = gachaCaptainTask(id).Target
+		log.Claimed[id] = true
+	}
+	log.Chests = map[string]bool{"25": true, "50": true, "75": true, "100": true}
+	require.NoError(t, syncGachaCaptain(state))
+	require.Equal(t, 100, gachaCaptainPoints(log))
+	require.ErrorIs(t, applyGachaCaptainClaim(state, captainTestIntent(gachaDay(now), "captain_chest", "100"), &GachaActionResult{}, now), ErrGachaCaptainClaim)
+
+	// A resource route and island unlock 125 without another upgrade or summon.
+	advanceGachaCaptainTask(state, "supplies")
+	advanceGachaCaptainTask(state, "adventure")
+	require.Equal(t, 130, gachaCaptainPoints(log))
+	require.NoError(t, applyGachaCaptainClaim(state, captainTestIntent(gachaDay(now), "captain_chest", "125"), &GachaActionResult{}, now))
+	require.Equal(t, 18, state.Token)
+	require.ErrorIs(t, applyGachaCaptainClaim(state, captainTestIntent(gachaDay(now), "captain_chest", "125"), &GachaActionResult{}, now), ErrGachaCaptainClaim)
+	require.Equal(t, 18, state.Token)
+}
+
+func TestGachaCaptainNewRoutesDoNotRewardDestructiveOrCosmeticActions(t *testing.T) {
+	now := time.Date(2026, 12, 2, 12, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	require.NoError(t, syncGachaCaptain(state))
+	for _, action := range []string{"card_rebirth", "card_dismantle", "shard_decompose", "gem_equip", "chip_equip", "talent", "iv_lock", "adventure_reset"} {
+		recordGachaCaptainAction(state, action)
+	}
+	require.Equal(t, map[string]int{"rollcall": 1}, state.Daily.CaptainLog.Progress)
+	point := gachaVoyage.Stages["res_forge"]
+	require.NotNil(t, point)
+	snapshot := &GachaRunSnapshot{RulesVersion: gachaStaminaXPVersion}
+	settleGachaCaptainRun(state, &point.GachaStage, snapshot, &GachaFinishResult{Win: false})
+	require.Zero(t, state.Daily.CaptainLog.Progress["supplies"])
+	settleGachaCaptainRun(state, &point.GachaStage, snapshot, &GachaFinishResult{Win: true})
+	require.Equal(t, 1, state.Daily.CaptainLog.Progress["supplies"])
+	for range 10 {
+		recordGachaCaptainAction(state, "draw_gems")
+	}
+	require.Equal(t, 1, state.Daily.CaptainLog.Progress["artifact"])
+	regenGachaState(state, now.AddDate(0, 0, 1))
+	require.NoError(t, syncGachaCaptain(state))
+	require.Equal(t, map[string]int{"rollcall": 1}, state.Daily.CaptainLog.Progress)
 }

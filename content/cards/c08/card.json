@@ -1,6 +1,12 @@
 {
   "id": "c08",
-  "sources": ["crew", "summon", "world", "voyage", "growth"],
+  "sources": [
+    "crew",
+    "summon",
+    "world",
+    "voyage",
+    "growth"
+  ],
   "name": "小椛",
   "rarity": "R",
   "elem": "plant",
@@ -41,5 +47,233 @@
   "legacyImages": {
     "assets/c08-xiaohua.webp": "content/cards/c08/assets/portrait.webp",
     "assets/c08-xiaohua-cut.webp": "content/cards/c08/assets/portrait-cut.webp"
+  },
+  "combatStatus": "configured",
+  "art": {
+    "status": "legacy",
+    "standard": "starfrost-art-v1",
+    "note": "保留原素材；尺寸、机位与落点待按新规范验收。",
+    "appearanceVersion": 2,
+    "palette": "明橘与奶油白为主，盾面蓝、皮革棕和花瓣白点缀"
+  },
+  "atlas": {
+    "id": "xs008",
+    "number": 8,
+    "name": "小椛",
+    "title": "举着樱花木盾的少女",
+    "rarity": "R",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "初见群星",
+    "faction": "婚队与押运队",
+    "origin": "器物（老樱树心削成的圆盾）",
+    "address": "驮址·婚队与押运队",
+    "biography": "祝槿生家门前的老樱树倒了，父亲把记过她身高的那块木心削成圆盾。她带着盾替人护送婚队，从来抢着走头一个。她以为保护人就是替别人把气出完。直到星墙领她绕着一列担架站了一圈：队尾的人跌倒时，在队首跑得最快的那个反而看不见。她如今在喜宴和长途押运之间轮班，有时也甘愿走在末尾。",
+    "appearance": "小椛是活泼爽朗的持盾少女，栗橘色齐颈短发蓬松外翘，额前一枚红色小发夹与高高弹起的呆毛一起晃动。金棕圆眼里藏着灿烂笑意，鼻尖微翘，张口招呼时露出整齐的白牙。她穿交叉系带的米白短上衣和同色分片裙摆，橘色短斗篷绣着白花，棕皮腰带错落叠扣，深色连裤袜接着翻边短靴。银边蓝木盾上盛开一朵白色樱花，花心与斗篷扣同样温暖。她把盾稳稳举在一侧，另一手朝你竖起拇指，脚步轻快，像一簇迎风也不肯合拢的花。",
+    "event": "两堡合办喜宴，三位旧仇人摸刀。小椛开盾，把半厅怒客引到巷尾，席上无人受伤，新郎却趁乱跟旧情人走了。新娘不怪她没抓住男人，只问她能不能让自己把仪式结束的话说完。她放下盾守到客散，后来白给新娘送了一季信。几年后第二张喜帖送来，背面写着：\"带盾可以，闲事少管，坐着吃你的喜饼。\"她真备了两只空手。",
+    "abilities": [
+      {
+        "name": "盾击",
+        "description": "迎面的东西一碰盾，她拧腕，木纹顺来势咬住一瞬，拿盾缘整个撞开。旁人听见的是脆脆一声木响，不会错当金铁。若去撞平直不动的石壁，木纹无处借劲，她自己反被弹开。"
+      },
+      {
+        "name": "樱花铁壁",
+        "description": "她举盾向人，老木纹里开出密密的花。从侧面看，花壳只合在她身上，几步外的同伴连片花瓣也没有，眼前的敌手却会撇下旁人转头追她，她肯把它们领远，旁人才得空脱身。掉队的人不能指望背后自然多出一面盾。"
+      },
+      {
+        "name": "返枝",
+        "description": "盾角被撞飞，她捡回刚断的那片，对着参差的断茬按紧，沁出的花汁能黏住它，撑她举盾再走一段，下一次重撞就会松开。另砍一块木头削得再合，也接不回同一套纹路。"
+      },
+      {
+        "name": "催花报列",
+        "description": "出发前她把盾翻过来，让同行者一个个拍背，每只手掌压出一朵浅花。下一站再拍，深花浅花应能配上，孤零零浅着的一朵，就是还该回头找的人。起头就有人嫌麻烦没拍的，数再久也数不出他。"
+      }
+    ],
+    "related": "星墙、新娘、霜音所在的两堡",
+    "skills": [
+      {
+        "id": "xs008-skill-1",
+        "name": "盾击",
+        "type": "普攻",
+        "target": "敌方单体",
+        "text": "对单体造成90%攻击伤害",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "樱木纹路咬住来力，盾缘一旋，脆响与粉白木屑同时向前迸开。",
+        "tags": [
+          "森"
+        ],
+        "narrativeAbility": "盾击"
+      },
+      {
+        "id": "xs008-skill-2",
+        "name": "樱花铁壁",
+        "type": "必杀",
+        "target": "自身",
+        "text": "获得相当于220%攻击的护盾并嘲讽全体敌人1回合",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "返枝：本次自身护盾到期时若仍有剩余，恢复小椛10%攻击的生命。每次施放最多一次；护盾被击破或驱散时不触发，不给其他人生成护盾。",
+        "visual": "圆盾两个虫眼中挤出花苞，花壳旋转合拢在她自己身上；一圈樱色花瓣迎风炸散，引来敌人的目光。",
+        "tags": [
+          "森"
+        ],
+        "narrativeAbility": "樱花铁壁",
+        "enhancementStatus": "proposal"
+      }
+    ],
+    "basic": {
+      "id": "xs008-skill-1",
+      "name": "盾击",
+      "type": "普攻",
+      "target": "敌方单体",
+      "text": "对单体造成90%攻击伤害",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "樱木纹路咬住来力，盾缘一旋，脆响与粉白木屑同时向前迸开。",
+      "tags": [
+        "森"
+      ],
+      "narrativeAbility": "盾击"
+    },
+    "stats": {
+      "hp": 1450,
+      "speed": 92,
+      "atk": 105,
+      "def": 105,
+      "spAtk": null,
+      "spDef": null
+    },
+    "statNote": "原星霜少女卡：1级基础属性。攻击与防御采用统一标尺，原卡没有独立特攻、特防；不与迁入图鉴卡直接比较数值。",
+    "highStars": [
+      {
+        "star": 3,
+        "name": "披甲",
+        "text": "开战时获得自身最大生命 4% 的护盾。",
+        "sourceEffect": "shield",
+        "value": 4
+      },
+      {
+        "star": 6,
+        "name": "铁壁反震",
+        "text": "自身受到生命伤害且存活时，反震自身防御 20% 的伤害。",
+        "sourceEffect": "counter",
+        "value": 20
+      },
+      {
+        "star": 9,
+        "name": "临阵不退",
+        "text": "开战时初始怒气 +15。",
+        "sourceEffect": "rage",
+        "value": 15
+      },
+      {
+        "star": 12,
+        "name": "坚城誓约",
+        "text": "开战时获得自身最大生命 12% 的护盾。",
+        "sourceEffect": "shield",
+        "value": 12
+      }
+    ],
+    "bonds": [
+      {
+        "targetIds": [
+          "xs022",
+          "xs007"
+        ],
+        "targetId": "xs022",
+        "name": "林门守夜人",
+        "type": "收藏组合",
+        "text": "集齐组合成员后，按原卡收藏规则提供属性加成。组合本身不推定所有成员已经在故事中相识。",
+        "bonus": "防御 +4%",
+        "percent": 4,
+        "stat": "def"
+      },
+      {
+        "targetIds": [
+          "xs021",
+          "xs022"
+        ],
+        "targetId": "xs021",
+        "name": "树洞避风港",
+        "type": "收藏组合",
+        "text": "集齐组合成员后，按原卡收藏规则提供属性加成。组合本身不推定所有成员已经在故事中相识。",
+        "bonus": "防御 +4%",
+        "percent": 4,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs007",
+        "name": "星墙",
+        "type": "生平原句",
+        "text": "直到星墙领她绕着一列担架站了一圈：队尾的人跌倒时，在队首跑得最快的那个反而看不见。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "群星招募",
+        "text": "原卡收录于R招募名册；本图鉴提供查询，不执行抽卡或发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "c08",
+      "originalName": "小椛",
+      "roster": "星霜少女游戏原卡",
+      "storyFile": "01-初见群星.md",
+      "storyAnchor": "008-小椛举着樱花木盾的少女",
+      "image": "content/cards/c08/assets/portrait.webp",
+      "face": "",
+      "statBasis": "gacha_catalog.GIRLS.base",
+      "originalSkillNames": [
+        "盾击",
+        "樱花铁壁"
+      ],
+      "originalSkillCount": 2,
+      "originalCounter": ""
+    },
+    "counter": "若去撞平直不动的石壁，木纹无处借劲，她自己反被弹开。掉队的人不能指望背后自然多出一面盾。",
+    "mechanic": {
+      "title": "樱花铁壁",
+      "summary": "获得相当于220%攻击的护盾并嘲讽全体敌人1回合",
+      "highlights": [
+        "盾击",
+        "樱花铁壁",
+        "返枝",
+        "催花报列"
+      ],
+      "loop": [
+        "盾击积蓄怒气。",
+        "樱花铁壁在关键行动释放。"
+      ]
+    },
+    "limitations": [
+      {
+        "name": "盾击",
+        "text": "若去撞平直不动的石壁，木纹无处借劲，她自己反被弹开。"
+      },
+      {
+        "name": "樱花铁壁",
+        "text": "掉队的人不能指望背后自然多出一面盾。"
+      },
+      {
+        "name": "返枝",
+        "text": "另砍一块木头削得再合，也接不回同一套纹路。"
+      },
+      {
+        "name": "催花报列",
+        "text": "起头就有人嫌麻烦没拍的，数再久也数不出他。"
+      }
+    ],
+    "designNote": "技能数值继承对应原卡；星霜演绎为施放表现。标为「融合优化」的条目是图鉴设计提案，尚未接入战斗执行。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "明橘与奶油白为主，盾面蓝、皮革棕和花瓣白点缀"
   }
 }

@@ -1,6 +1,7 @@
 package model
 
 import (
+	"slices"
 	"strconv"
 	"testing"
 	"time"
@@ -11,8 +12,8 @@ import (
 
 func guildTestState(now time.Time) (*GachaGameState, *GachaGuildState) {
 	owner := &GachaGuildState{
-		Code: "00000001", Name: "测试母港", LeaderID: 1, XP: 28000, GrowthVersion: 2,
-		Week: gachaWeekKey(now), RaidVersion: guildRaidVersion, BossHP: guildRaids[0].HP, BossMaxHP: guildRaids[0].HP,
+		Code: "00000001", Name: "测试母港", LeaderID: 1, XP: guildLevelXP[4], GrowthVersion: guildGrowthVersion,
+		Week: gachaWeekKey(now), RaidVersion: guildRaidVersion, RaidHP: newGuildRaidHP(0), BossHP: guildRaids[0].HP, BossMaxHP: guildRaids[0].HP,
 		Members: []GachaGuildMember{{UserID: 1, Role: "leader"}, {UserID: 2, Role: "member"}},
 	}
 	state := battleTestState([]string{"c08", "c06", "c01", "c12"}, 30, 3)
@@ -29,6 +30,8 @@ func TestGuildLevelsPersistWhileWeeklyRaidAndPersonalLimitsReset(t *testing.T) {
 	assert.Equal(t, 30, guildCapacity(owner))
 	assert.Equal(t, 210, guildCargoLimit(owner), "every member can supply the same cargo lane for seven days")
 	owner.RaidCleared, owner.BossHP, owner.TotalDamage = 3, guildRaids[2].HP, guildRaids[0].HP+guildRaids[1].HP
+	owner.RaidHP = newGuildRaidHP(owner.RaidCleared)
+	syncGuildRaidBoss(owner)
 	owner.Cargo = [3]int{4, 3, 2}
 	p := state.GuildProgress
 	p.Coins, p.Claims, p.Attempts = 160, 3, 2
@@ -41,7 +44,7 @@ func TestGuildLevelsPersistWhileWeeklyRaidAndPersonalLimitsReset(t *testing.T) {
 	future := now.AddDate(0, 0, 7)
 	resetGuildBoss(owner, future)
 	require.NoError(t, syncGachaGuildProgress(state, future))
-	assert.Equal(t, 28000, owner.XP)
+	assert.Equal(t, guildLevelXP[4], owner.XP)
 	assert.Equal(t, guildRaids[0].HP, owner.BossHP)
 	assert.Zero(t, owner.RaidCleared)
 	assert.Equal(t, [3]int{}, owner.Cargo)
@@ -116,13 +119,17 @@ func TestGuildClaimsRequireThisGuildStageAndStayClaimedAcrossMembership(t *testi
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
 	state, owner := guildTestState(now)
 	owner.RaidCleared = 3
+	owner.RaidHP = newGuildRaidHP(owner.RaidCleared)
+	syncGuildRaidBoss(owner)
 	state.GuildProgress.Participation[owner.Code] = 2
 	state.Guild.MyDamage = 900
 	one, two := 1, 2
 	require.ErrorIs(t, applyGuildClaim(state, owner, &one, &GachaActionResult{}, now), ErrGachaGuildLimit)
 	owner.XP = 0
-	require.ErrorIs(t, applyGuildClaim(state, owner, &two, &GachaActionResult{}, now), ErrGachaGuildLimit)
-	owner.XP = 28000
+	require.True(t, slices.ContainsFunc(guildRaidViews(state, owner, now), func(view GachaGuildRaidView) bool {
+		return view.Stage == two && view.CanClaim
+	}), "a repaired guild level cannot revoke earned raid rewards")
+	owner.XP = guildLevelXP[4]
 	gold, token := state.Gold, state.Token
 	require.NoError(t, applyGuildClaim(state, owner, &two, &GachaActionResult{}, now))
 	assert.Equal(t, token, state.Token)
@@ -158,6 +165,7 @@ func TestGuildRaidUsesReportHealthAndDoesNotMutateSimulationInputs(t *testing.T)
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
 	state, owner := guildTestState(now)
 	owner.BossHP = 901
+	owner.RaidHP[1] = 901
 	beforeHP, beforeStamina := owner.BossHP, state.Stamina
 	report, err := simulateGuildRaid(state, owner, 0, battleTestRNG())
 	require.NoError(t, err)
@@ -185,11 +193,11 @@ func TestGuildProgressRejectsMalformedCountersBeforeReset(t *testing.T) {
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
 	for _, mutate := range []func(*GachaGuildProgress){
 		func(p *GachaGuildProgress) { p.Coins = -1 },
-		func(p *GachaGuildProgress) { p.Claims = 32 },
+		func(p *GachaGuildProgress) { p.Claims = 1024 },
 		func(p *GachaGuildProgress) { p.Attempts = -1 },
 		func(p *GachaGuildProgress) { p.Bought["tokens"] = 4 },
 		func(p *GachaGuildProgress) { p.Bought["unknown"] = 1 },
-		func(p *GachaGuildProgress) { p.Participation["00000001"] = 32 },
+		func(p *GachaGuildProgress) { p.Participation["00000001"] = 1024 },
 		func(p *GachaGuildProgress) { p.Week = "2099-W01" },
 	} {
 		state, _ := guildTestState(now)
@@ -228,17 +236,19 @@ func TestGuildDailyResetAndCompletedLegacyBossAdvanceOnlyOnce(t *testing.T) {
 	assert.Zero(t, p.Bought["tokens"], "a new market refresh window resets purchase counts")
 	assert.Equal(t, 80, p.Coins)
 	owner.RaidVersion, owner.RaidCleared, owner.BossHP = 0, 0, 0
+	owner.RaidHP = nil
 	owner.BossMaxHP = 24000
 	require.True(t, validGachaGuildOwner(owner, 1, owner.Code))
 	resetGuildBoss(owner, now)
 	assert.Equal(t, 1, owner.RaidCleared)
-	assert.Equal(t, guildRaids[1].HP, owner.BossHP)
+	assert.Equal(t, guildRaids[5].HP, owner.BossHP)
 	owner.BossHP = 50000
+	owner.RaidHP[6] = 50000
 	resetGuildBoss(owner, now)
 	assert.Equal(t, 50000, owner.BossHP, "migration must not heal the next stage repeatedly")
 	assert.True(t, validGachaGuildOwner(owner, 1, owner.Code))
 	owner.RaidCleared = 2
-	assert.False(t, validGachaGuildOwner(owner, 1, owner.Code), "stages cannot be cleared out of order")
+	assert.False(t, validGachaGuildOwner(owner, 1, owner.Code), "clear bits must match each independent remaining HP")
 }
 
 func TestGuildNewIntentRejectsExtraFieldsAndUnrecognizedRoles(t *testing.T) {
@@ -247,7 +257,7 @@ func TestGuildNewIntentRejectsExtraFieldsAndUnrecognizedRoles(t *testing.T) {
 	require.NoError(t, validateGachaGuildIntent(GachaActionIntent{Action: "guild_shop", ItemID: &item}))
 	require.ErrorIs(t, validateGachaGuildIntent(GachaActionIntent{Action: "guild_role", OpponentID: &member, ItemID: &invalid}), ErrGachaIntent)
 	require.ErrorIs(t, validateGachaGuildIntent(GachaActionIntent{Action: "guild_shop", ItemID: &item, OpponentID: &member}), ErrGachaIntent)
-	require.ErrorIs(t, validateGachaGuildIntent(GachaActionIntent{Action: "guild_attack", Count: &count}), ErrGachaIntent)
+	require.NoError(t, validateGachaGuildIntent(GachaActionIntent{Action: "guild_attack", Count: &count}))
 	require.NoError(t, validateGachaGuildIntent(GachaActionIntent{Action: "guild_kick", OpponentID: &member}))
 	require.ErrorIs(t, validateGachaGuildIntent(GachaActionIntent{Action: "guild_kick", OpponentID: &member, ItemID: &role}), ErrGachaIntent)
 	require.ErrorIs(t, validateGachaGuildIntent(GachaActionIntent{Action: "guild_kick"}), ErrGachaIntent)
@@ -255,17 +265,18 @@ func TestGuildNewIntentRejectsExtraFieldsAndUnrecognizedRoles(t *testing.T) {
 
 func TestGuildGrowthAndRaidMigrationPreservesLevelAndUnfinishedProgress(t *testing.T) {
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
-	for _, test := range []struct{ xp, mapped, level int }{{0, 0, 1}, {100, 1800, 2}, {175, 3900, 2}, {700, 28000, 5}, {3000, 260000, 10}} {
+	for _, test := range []struct{ xp, mapped, level int }{{0, 0, 1}, {100, guildLevelXP[1], 2}, {175, (guildLevelXP[1] + guildLevelXP[2]) / 2, 2}, {700, guildLevelXP[4], 5}} {
 		_, owner := guildTestState(now)
 		owner.GrowthVersion, owner.XP = 0, test.xp
 		owner.RaidVersion, owner.BossHP, owner.BossMaxHP = 1, 12000, 24000
+		owner.RaidHP = nil
 		assert.Equal(t, test.level, guildLevel(owner))
 		require.True(t, validGachaGuildOwner(owner, 1, owner.Code))
 		assert.Equal(t, 0, owner.GrowthVersion, "read-only checks do not mutate persisted state")
 		require.True(t, migrateGuildOwner(owner))
 		assert.Equal(t, test.mapped, owner.XP)
 		assert.Equal(t, guildRaids[0].HP/2, owner.BossHP)
-		assert.Equal(t, 2, owner.GrowthVersion)
+		assert.Equal(t, guildGrowthVersion, owner.GrowthVersion)
 		assert.Equal(t, guildRaidVersion, owner.RaidVersion)
 		assert.Zero(t, owner.RaidCleared)
 		require.True(t, migrateGuildOwner(owner))
@@ -273,20 +284,23 @@ func TestGuildGrowthAndRaidMigrationPreservesLevelAndUnfinishedProgress(t *testi
 	}
 	_, owner := guildTestState(now)
 	owner.RaidVersion, owner.BossHP, owner.BossMaxHP = 1, 1, 24000
+	owner.RaidHP = nil
 	require.True(t, migrateGuildOwner(owner))
 	assert.Equal(t, (guildRaids[0].HP+23999)/24000, owner.BossHP, "round toward life rather than a free clear")
 	owner.RaidVersion, owner.RaidCleared, owner.BossHP, owner.BossMaxHP = 1, 7, 0, 120000
+	owner.RaidHP = nil
 	require.True(t, migrateGuildOwner(owner))
 	assert.Equal(t, 7, owner.RaidCleared)
-	assert.Equal(t, guildRaids[3].HP, owner.BossHP)
-	assert.Equal(t, 3, guildActiveStage(owner))
+	assert.Equal(t, guildRaids[5].HP, owner.BossHP)
+	assert.Equal(t, 5, guildActiveStage(owner))
 	for _, stage := range []int{1, 2} {
 		_, migrated := guildTestState(now)
 		oldHP := []int{24000, 60000, 120000}[stage]
 		migrated.RaidVersion, migrated.RaidCleared = 1, (1<<stage)-1
+		migrated.RaidHP = nil
 		migrated.BossHP, migrated.BossMaxHP = oldHP/2, oldHP
 		require.True(t, migrateGuildOwner(migrated))
-		assert.Equal(t, guildRaids[stage].HP/2, migrated.BossHP)
+		assert.Equal(t, guildRaids[stage].HP/2, migrated.RaidHP[stage+1])
 		assert.Equal(t, (1<<stage)-1, migrated.RaidCleared)
 	}
 }
@@ -364,8 +378,9 @@ func TestGuildKickPermissionAndTargetMembershipAreCheckedBeforeMutation(t *testi
 func TestGuildFiveStageRewardsAreDirectAndCapacityFailureIsAtomic(t *testing.T) {
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
 	state, owner := guildTestState(now)
-	owner.XP, owner.RaidCleared = 260000, 31
-	owner.BossHP, owner.BossMaxHP = 0, guildRaids[4].HP
+	owner.XP, owner.RaidCleared = guildLevelXP[9], 31
+	owner.RaidHP = newGuildRaidHP(owner.RaidCleared)
+	syncGuildRaidBoss(owner)
 	state.GuildProgress.Participation[owner.Code] = 31
 	state.GuildProgress.Claims = 7
 	four, five := 4, 5
@@ -413,13 +428,13 @@ func TestGuildRaidRankingAggregatesSortsAndKeepsDepartedMembers(t *testing.T) {
 	assert.False(t, view.Entries[0].Member)
 	assert.Equal(t, 400, view.Entries[0].Damage)
 	owner.RaidCleared = 1
-	assert.Equal(t, 2, guildRaidRanking(owner).Stage)
+	assert.Equal(t, 6, guildRaidRanking(owner).Stage)
 	assert.Empty(t, guildRaidRanking(owner).Entries, "next boss has its own ranking")
 	assert.Equal(t, 400, owner.RaidDamage[1][2].Damage, "previous stage remains archived this week")
-	owner.RaidCleared = 31
-	require.NoError(t, recordGuildRaidContribution(owner, 5, 1, 900))
+	owner.RaidCleared = guildRaidMask()
+	require.NoError(t, recordGuildRaidContribution(owner, 10, 1, 900))
 	view = guildRaidRanking(owner)
-	assert.Equal(t, 5, view.Stage)
+	assert.Equal(t, 10, view.Stage)
 	assert.True(t, view.AllCleared)
 	require.Len(t, view.Entries, 1)
 	assert.Equal(t, 900, view.Entries[0].Damage)
@@ -452,6 +467,7 @@ func TestGuildRaidRankingMigrationNeverInventsAttribution(t *testing.T) {
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
 	_, owner := guildTestState(now)
 	owner.RaidVersion, owner.BossHP, owner.BossMaxHP, owner.TotalDamage = 1, 12000, 24000, 12000
+	owner.RaidHP = nil
 	require.True(t, migrateGuildOwner(owner))
 	assert.Empty(t, guildRaidRanking(owner).Entries)
 	assert.Equal(t, 12000, owner.TotalDamage)
@@ -469,6 +485,7 @@ func TestGuildRaidVersionTwoMigratesRemainingLifeWithoutInflatingDamageOrClaims(
 	for stage, hp := range oldHP {
 		state, owner := guildTestState(now)
 		owner.RaidVersion, owner.RaidCleared = 2, (1<<stage)-1
+		owner.RaidHP = nil
 		owner.BossHP, owner.BossMaxHP = hp/2, hp
 		owner.TotalDamage, owner.MyDamage = 12000, 7000
 		owner.RaidDamage = map[int]map[int]GachaGuildRaidContribution{stage + 1: {2: {Name: "真实旧伤害", Damage: 7000, Attempts: 2}}}
@@ -480,8 +497,10 @@ func TestGuildRaidVersionTwoMigratesRemainingLifeWithoutInflatingDamageOrClaims(
 		assert.Equal(t, 2, owner.RaidVersion, "read-only owner checks do not migrate the saved object")
 		require.NoError(t, syncGachaGuildProgress(state, now))
 		assert.Equal(t, guildRaidVersion, owner.RaidVersion)
-		assert.Equal(t, guildRaids[stage].HP/2, owner.BossHP)
-		assert.Equal(t, guildRaids[stage].HP, owner.BossMaxHP)
+		assert.Equal(t, guildRaids[stage].HP/2, owner.RaidHP[stage+1])
+		view := guildRaidViews(state, owner, now)
+		viewIndex := slices.IndexFunc(view, func(row GachaGuildRaidView) bool { return row.Stage == stage+1 })
+		assert.Equal(t, guildRaids[stage].HP, view[viewIndex].MaxHP)
 		assert.Equal(t, (1<<stage)-1, owner.RaidCleared)
 		assert.Equal(t, 12000, owner.TotalDamage)
 		assert.Equal(t, 7000, owner.MyDamage)
@@ -492,25 +511,27 @@ func TestGuildRaidVersionTwoMigratesRemainingLifeWithoutInflatingDamageOrClaims(
 		assert.Equal(t, 31, p.Participation[owner.Code])
 		assert.Equal(t, 2, p.Bought["ink"])
 		require.True(t, migrateGuildOwner(owner))
-		assert.Equal(t, guildRaids[stage].HP/2, owner.BossHP, "repeated normalization does not rescale HP")
+		assert.Equal(t, guildRaids[stage].HP/2, owner.RaidHP[stage+1], "repeated normalization does not rescale HP")
 	}
 	_, owner := guildTestState(now)
 	owner.RaidVersion, owner.RaidCleared, owner.BossHP, owner.BossMaxHP = 2, 31, 0, oldHP[4]
+	owner.RaidHP = nil
 	owner.TotalDamage = 17600000
 	owner.RaidDamage = map[int]map[int]GachaGuildRaidContribution{5: {2: {Name: "通关队员", Damage: 9000000, Attempts: 14}}}
 	require.True(t, migrateGuildOwner(owner))
 	require.True(t, validGachaGuildOwner(owner, 1, owner.Code))
-	assert.Zero(t, owner.BossHP)
-	assert.Equal(t, guildRaids[4].HP, owner.BossMaxHP)
+	assert.Zero(t, owner.RaidHP[5])
+	assert.Equal(t, guildRaids[5].HP, owner.BossMaxHP)
 	assert.Equal(t, 31, owner.RaidCleared)
 	assert.Equal(t, 17600000, owner.TotalDamage)
-	assert.Equal(t, 9000000, guildRaidRanking(owner).Entries[0].Damage)
+	assert.Equal(t, 9000000, guildRaidRankingForStage(owner, 5).Entries[0].Damage)
 }
 
 func TestGuildRaidVersionTwoMigrationKeepsLiveBossAndRejectsInconsistentState(t *testing.T) {
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
 	_, owner := guildTestState(now)
 	owner.RaidVersion, owner.BossHP, owner.BossMaxHP = 2, 1, 300000
+	owner.RaidHP = nil
 	require.True(t, migrateGuildOwner(owner))
 	assert.Equal(t, (guildRaids[0].HP+299999)/300000, owner.BossHP)
 	assert.Zero(t, owner.RaidCleared)
@@ -523,6 +544,7 @@ func TestGuildRaidVersionTwoMigrationKeepsLiveBossAndRejectsInconsistentState(t 
 	} {
 		_, broken := guildTestState(now)
 		broken.RaidVersion, broken.BossHP, broken.BossMaxHP = 2, 150000, 300000
+		broken.RaidHP = nil
 		mutate(broken)
 		before := *broken
 		assert.False(t, migrateGuildOwner(broken))

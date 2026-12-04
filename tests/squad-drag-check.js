@@ -21,7 +21,7 @@ function harness(context, count = 6) {
   }};
   w.__notices = notices;
   w.requireGame = () => w.Store.ready();
-  w.eval(["js/data.js", "js/ui.js", "js/progression.js"].map(read).join("\n;\n") + `
+  w.eval(["frontend/js/data/data.js", "frontend/js/shared/ui.js", "frontend/js/features/progression/progression.js"].map(read).join("\n;\n") + `
     toast = message => __notices.push(message); renderTopbar = () => {};
     window.api = {renderSquad, selectSquadSlot, toggleSquad, unslot,
       get save() { return SAVE; }, setSave(value) { SAVE = value; },
@@ -190,7 +190,7 @@ test("workshop uses six slots for button and mutation", async context => {
   w.CULTIVATION_STATS = {};
   w.SQUAD_LIMIT = 6;
   Object.defineProperty(w,"SAVE",{get:() => h.api.save});
-  w.eval(read("js/workshop.js") + `
+  w.eval(read("frontend/js/features/progression/workshop.js") + `
     currentWorkshop = () => ({id:"c21",tab:"overview"});
     paintWorkshop = () => {}; refreshCultivationViews = () => {};
     window.ws = {button:workshopSquadButton, action:workshopSquadAction};

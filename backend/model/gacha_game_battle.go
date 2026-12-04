@@ -26,6 +26,7 @@ type GachaBattleSnapshot struct {
 	Slow       int                `json:"slow"`
 	SlowT      int                `json:"slowT"`
 	StunT      int                `json:"stunT"`
+	SilenceT   int                `json:"silenceT,omitempty"`
 	Taunt      int                `json:"taunt"`
 	DefBreak   int                `json:"defBreak"`
 	DefBreakT  int                `json:"defBreakT"`
@@ -133,20 +134,21 @@ type gachaCombatUnit struct {
 }
 
 type gachaCombat struct {
-	joiners         []*gachaCombatUnit
-	pulseSequence   int
-	joineryPending  []GachaBattleEvent
-	joineryFlushing bool
-	allies          []*gachaCombatUnit
-	waves           [][]*gachaCombatUnit
-	wave            int
-	rounds          int
-	roundLimit      int
-	rng             *rand.Rand
-	formula         GachaFormula
-	report          *GachaBattleReport
-	pvp             bool
-	mechanic        string
+	joiners          []*gachaCombatUnit
+	pulseSequence    int
+	joineryPending   []GachaBattleEvent
+	joineryFlushing  bool
+	allies           []*gachaCombatUnit
+	waves            [][]*gachaCombatUnit
+	wave             int
+	rounds           int
+	roundLimit       int
+	rng              *rand.Rand
+	formula          GachaFormula
+	report           *GachaBattleReport
+	pvp              bool
+	mechanic         string
+	guildAfflictions []string
 }
 
 // The production entry point never accepts a client seed or combat result.
@@ -234,6 +236,38 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 			u.HP = u.MaxHP
 			units = append(units, u)
 			initial = append(initial, u.GachaBattleUnit)
+		}
+		if stage.Guard != "" && wave == stage.Waves-1 {
+			guard := gachaGirl(stage.Guard)
+			if guard == nil {
+				return nil, ErrGachaStage
+			}
+			// A named defender takes a real formation slot and uses the card's
+			// own rage and normal skills throughout the encounter.
+			defender := &GachaGameState{Squad: []string{guard.ID}, Girls: map[string]*GachaOwnedGirl{
+				guard.ID: {Level: stage.EnemyLv, Star: max(5, gachaInitialStars(guard)), Gems: newGachaGemSlots()},
+			}}
+			team, err := gachaSquadUnits(defender, "enemy", "guard")
+			if err != nil {
+				return nil, err
+			}
+			unit := team[0]
+			slot := len(units) - 1
+			if bossWave {
+				slot = len(units)
+			}
+			unit.Slot = slot
+			unit.HP = int(math.Round(float64(unit.HP) * hpScale))
+			unit.MaxHP = unit.HP
+			unit.Atk = int(math.Round(float64(unit.Atk) * atkScale))
+			unit.Def = int(math.Round(float64(unit.Def) * defScale))
+			if bossWave {
+				units = append(units, unit)
+				initial = append(initial, unit.GachaBattleUnit)
+			} else {
+				units[slot] = unit
+				initial[slot] = unit.GachaBattleUnit
+			}
 		}
 		b.waves = append(b.waves, units)
 		report.Waves = append(report.Waves, initial)
@@ -693,7 +727,11 @@ func (b *gachaCombat) damageOptions(src, dst *gachaCombatUnit, mult float64, ign
 			counter += int(math.Round(float64(dst.Def) * dst.counter))
 		}
 		if !b.pvp && dst.Side == "enemy" && b.mechanic == "reflection" {
-			counter += int(math.Round(float64(healthDamage) * 0.12))
+			reflected := int(math.Round(float64(healthDamage) * 0.12))
+			if len(b.guildAfflictions) > 0 {
+				reflected = min(reflected, max(1, src.MaxHP*6/100))
+			}
+			counter += reflected
 		}
 		if dst.Alive && dst.ReflectT > 0 && dst.ReflectPct > 0 {
 			counter += absorbed * dst.ReflectPct / 100
@@ -768,6 +806,8 @@ func (b *gachaCombat) support(src, target *gachaCombatUnit, skill GachaSkill) Ga
 			target.Dot, target.DotT = 0, 0
 		case target.StunT > 0:
 			target.StunT = 0
+		case target.SilenceT > 0:
+			target.SilenceT = 0
 		case target.DefBreakT > 0:
 			target.DefBreak, target.DefBreakT = 0, 0
 		case target.SlowT > 0:
@@ -838,7 +878,7 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 		u.HP -= damage
 		b.joineryLethal(u)
 		u.Alive = u.HP > 0
-		u.DotT--
+		u.DotT = max(0, u.DotT-1)
 		if u.DotT == 0 {
 			u.Dot = 0
 		}
@@ -860,6 +900,9 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 			u.AtkUp, u.AtkUpT = min(150, b.rounds*12), 2
 		case "regrowth":
 			heal := int(math.Round(float64(u.MaxHP) * 0.08))
+			if len(b.guildAfflictions) > 0 {
+				heal = min(heal, u.Atk*2)
+			}
 			if u.DotT > 0 {
 				heal /= 4
 			}
@@ -871,6 +914,9 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 		case "barrier":
 			if b.rounds%3 == 0 {
 				shield := min(u.MaxHP-u.Shield, int(math.Round(float64(u.MaxHP)*0.12)))
+				if len(b.guildAfflictions) > 0 {
+					shield = max(0, min(shield, u.Atk*8-u.Shield))
+				}
 				u.Shield += shield
 				b.record(GachaBattleEvent{Kind: "aura", Wave: b.wave, Round: b.rounds, Src: u.UID, Skill: true, SkillName: "结界", DurationMS: 350, Targets: []GachaBattleTarget{{UID: u.UID, Shield: shield}}})
 			}
@@ -880,6 +926,9 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 	if u.StunT > 0 || u.Joinery != nil && u.Joinery.Confused > 0 {
 		if u.StunT > 0 {
 			u.StunT--
+		}
+		if u.SilenceT > 0 {
+			u.SilenceT--
 		}
 		event.Skipped = true
 		b.record(event)
@@ -896,7 +945,7 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 	}
 	if u.girl != nil && u.girl.CombatProfile == "joinery" {
 		event = b.actJoinery(u, team, foes)
-	} else if u.girl != nil && u.Rage >= b.formula.RageMax && !cooldownBlocked && (u.Joinery == nil || u.Joinery.Suppressed == 0) {
+	} else if u.girl != nil && u.Rage >= b.formula.RageMax && u.SilenceT == 0 && !cooldownBlocked && (u.Joinery == nil || u.Joinery.Suppressed == 0) {
 		u.Rage = min(b.formula.RageMax, u.castRefund)
 		skill := u.girl.Skills.Skill
 		u.activeSkill = &skill
@@ -912,6 +961,11 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 				if f.Alive && skill.Slow > 0 {
 					wasActive := f.SlowT > 0
 					f.Slow, f.SlowT = skill.Slow, max(1, skill.SlowTurns)
+					b.joineryNewDebuff(f, wasActive)
+				}
+				if f.Alive && skill.StunChance > 0 && b.rng.Float64() < min(1, max(0, skill.StunChance+float64(u.EHR-f.Res)/200)) {
+					wasActive := f.StunT > 0
+					f.StunT = max(1, skill.StunTurns)
 					b.joineryNewDebuff(f, wasActive)
 				}
 			}
@@ -991,7 +1045,10 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 			mult = u.girl.Skills.Normal.Mult
 		}
 		impact := b.damage(u, target, mult, 0)
-		if !b.pvp && u.Side == "enemy" && u.girl == nil && target.Alive {
+		if !impact.Blocked {
+			b.applyGuildAfflictions(u, target)
+		}
+		if !b.pvp && len(b.guildAfflictions) == 0 && u.Side == "enemy" && u.girl == nil && target.Alive {
 			switch b.mechanic {
 			case "venom":
 				if b.rng.Float64() < max(0.1, 0.8-float64(target.Res)/150) {
@@ -1013,6 +1070,9 @@ func (b *gachaCombat) act(u *gachaCombatUnit) {
 		}
 	}
 	u.activeSkill = nil
+	if u.SilenceT > 0 {
+		u.SilenceT--
+	}
 	if u.ReflectT > 0 {
 		u.ReflectT--
 		if u.ReflectT == 0 {

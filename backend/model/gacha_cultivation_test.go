@@ -566,7 +566,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		check(asVersion(start("s1"), 2), false, false, 0, 0, 0, 0)
 		check(start("s1"), false, true, 1, 0, 0, 0)
 		boss := start("s3")
-		check(boss, false, true, 3, 1, 1, 0)
+		check(boss, false, true, 2, 1, 1, 0)
 		state = gachaState(t, user.Id, clock)
 		state.Mats["training_manual"] = 1_000_000_000
 		seedGachaState(t, user.Id, state)
@@ -574,7 +574,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		_, err := model.FinishGachaRun(user.Id, fullStore.ID, false, clock)
 		require.ErrorIs(t, err, model.ErrGachaCapacity)
 		state = gachaState(t, user.Id, clock)
-		assert.Equal(t, 3, state.Mats["forge_ore"])
+		assert.Equal(t, 2, state.Mats["forge_ore"])
 		assert.Equal(t, 1, state.Mats["weapon_core"])
 		assert.Equal(t, 1_000_000_000, state.Mats["training_manual"])
 		assert.Equal(t, 1, state.Mats["gem_ticket"])
@@ -583,13 +583,13 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		paid, err := model.FinishGachaRun(user.Id, fullStore.ID, false, clock)
 		require.NoError(t, err)
 		require.True(t, paid.Win)
-		for id, amount := range map[string]int{"forge_ore": 5, "weapon_core": 2, "training_manual": 2, "gem_ticket": 2, "chip_ticket": 0} {
+		for id, amount := range map[string]int{"forge_ore": 3, "weapon_core": 2, "training_manual": 2, "gem_ticket": 2, "chip_ticket": 0} {
 			assert.Equal(t, amount, paid.Save.Mats[id], id)
 		}
 		replay, err := model.FinishGachaRun(user.Id, fullStore.ID, false, clock)
 		require.NoError(t, err)
 		assert.Equal(t, paid, replay)
-		check(start("r1"), false, true, 8, 3, 2, 1)
-		check(asVersion(start("s3"), 3), false, false, 10, 4, 2, 1)
+		check(start("r1"), false, true, 6, 3, 2, 1)
+		check(asVersion(start("s3"), 3), false, false, 7, 4, 2, 1)
 	})
 }

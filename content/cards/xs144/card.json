@@ -1,0 +1,411 @@
+{
+  "id": "xs144",
+  "name": "杜团",
+  "rarity": "SSR",
+  "elem": "earth",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#c6ac80",
+  "desc": "杜团的姑姑凭兜里那只碗分饭。仓里来了接班蜕，姑姑照样要给它盛一碗：「不吃可以，得让我知道谁没吃。」杜团从给孩子放长裤脚起家，接了空衣的活却总做得太好看。头一具蜕给人绣上两撇翘胡子，正牌主人见了，问她打算拿这张脸去见谁。",
+  "base": {
+    "hp": 2042,
+    "atk": 342,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 456,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs144-basic",
+      "name": "杜团·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs144-skill-1",
+      "name": "配袖",
+      "desc": "队仓查验一推一扶。",
+      "targetDescription": "队仓内两枚相容遗痕",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "遗蜕／亡灵",
+        "遗痕",
+        "侧翼",
+        "工作蜕"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs144-skill-2",
+      "name": "起衣",
+      "desc": "实付一推一扶，占侧位造工作蜕2轮，生命为自身20%，轮末给同列最低血线者40%特攻盾。",
+      "targetDescription": "所选旧车道的空侧位",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "遗蜕／亡灵",
+        "遗痕",
+        "侧翼",
+        "工作蜕"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs144-skill-3",
+        "name": "走旧趟",
+        "desc": "每轮末，蜕在原列给生命比例最低的友方加等于工作强度的护盾，持续1轮；全程至多做2趟。同列无人就停步，不改走邻列。",
+        "targetDescription": "车道上的一名友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "翻兜交凳：蜕在同一旧车道实际完成第2趟时，该趟护盾额外增加杜团特攻的8%；仍只做两趟。",
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "侧翼",
+          "工作蜕"
+        ]
+      },
+      {
+        "atlasSkillId": "xs144-skill-4",
+        "name": "翻碗兜",
+        "desc": "第2趟结束、到期或被击破时工衣塌下，两枚旧痕一并用尽。拆衣不产遗痕或零件；已退场的工人始终不回场。",
+        "targetDescription": "自己的工作蜕",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "侧翼",
+          "工作蜕"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs144/assets/portrait.webp",
+  "battleImg": "content/cards/xs144/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 生麻白为主，熟杏黄为辅，橘皮棕与墨_1796334599820-0hae399hq1v_01.png",
+        "sourceSha256": "720e83b8086b6f4ec4b77e4736ae4ccdbe1f63e7f7b67ad1f5bb87c10c140e23",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 229934,
+        "sha256": "9b3c1d57483ff82222a8240c505a7a1bc1c31f0fd9e1f6d48f6a4f132b3a0649",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 生麻白为主，熟杏黄为辅，橘皮棕与墨_1796334599820-0hae399hq1v_01.png",
+        "sourceSha256": "720e83b8086b6f4ec4b77e4736ae4ccdbe1f63e7f7b67ad1f5bb87c10c140e23",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 229934,
+        "sha256": "9b3c1d57483ff82222a8240c505a7a1bc1c31f0fd9e1f6d48f6a4f132b3a0649",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs144",
+    "number": 144,
+    "name": "杜团",
+    "title": "给空衣缝饭兜的裁缝",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "earth",
+    "elementLabel": "岩",
+    "color": "#c6ac80",
+    "group": "空衣交班",
+    "origin": "手艺＋借官（接班蜕）",
+    "address": "钉址·炉京骨仓，门槛下的改衣摊",
+    "biography": "杜团的姑姑凭兜里那只碗分饭。仓里来了接班蜕，姑姑照样要给它盛一碗：「不吃可以，得让我知道谁没吃。」杜团从给孩子放长裤脚起家，接了空衣的活却总做得太好看。头一具蜕给人绣上两撇翘胡子，正牌主人见了，问她打算拿这张脸去见谁。",
+    "appearance": "门槛上的裁缝少女杜团把一只脚收进裙底，另一只穿着宽口软鞋稳稳踩住衣料。她个子小，栗色卷发常从耳后弹出来，只得拿晒干的橘皮瓣别住；抬眼咬断线头，鼻翼也跟着皱一下。熟杏黄短衣外系一片粗白麻围胸，胸前的圆兜照着饭碗缝，兜沿有几针歪斜的墨绿线。她将还没收好的针横夹在指缝，另一手从兜底托起一点鼓胀的布，让空工衣在自己膝前站直；衣领以上没有画脸。",
+    "storyAppearance": "个矮，脚宽，站上裁床反而不如坐在门槛上利索。耳后常夹一瓣晒干的橘皮压住发卷。白麻围胸上有个碗大的圆兜，动针时兜底会先鼓起一口气。",
+    "palette": "生麻白为主，熟杏黄为辅，橘皮棕与墨绿缝线点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "仓里有位推车工没能赶回侄女的喜宴，有人出钱请一身衣替他坐席。杜团很缺那笔钱，量好了肩宽，还是把礼服退了。她另做了一件没绣脸的短褂，请蜕赶在开席前把十二条板凳搬到院里。新娘在叔叔的空位上搁了双筷子，给裁缝留的是个正经坐人的位置。杜团第一次坐着吃到了喜宴的热菜。",
+    "related": "温荇（143）、蒲四喜（150）；掌饭勺的姑姑",
+    "storyLinks": [
+      {
+        "targetId": "xs143",
+        "name": "温荇",
+        "type": "能力·配袖原句",
+        "text": "从温荇交来的痕里找两枚能接续的，比如推车与扶辕；两枚都只会抬手，就抬不动一车粮。"
+      },
+      {
+        "targetId": "xs150",
+        "name": "蒲四喜",
+        "type": "相关栏原句",
+        "text": "温荇（143）、蒲四喜（150）；掌饭勺的姑姑"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "配袖",
+        "description": "从温荇交来的痕里找两枚能接续的，比如推车与扶辕；两枚都只会抬手，就抬不动一车粮。"
+      },
+      {
+        "name": "起衣",
+        "description": "两枚旧痕一同缝进空衣，它才撑得起来。穿在活人身上的褂子不会被她夺过去。"
+      },
+      {
+        "name": "走旧趟",
+        "description": "蜕可在熟悉的车道做完这一项工；临时把车道拐进别人的屋，它只在门口踏步。"
+      },
+      {
+        "name": "翻碗兜",
+        "description": "做完把兜翻出来，工衣便塌下，缝过的痕也散了。拆它没有第二份痕可收。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs144-skill-1",
+        "name": "配袖",
+        "type": "小技能",
+        "target": "队仓内两枚相容遗痕",
+        "text": "队仓查验一推一扶。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "侧翼",
+          "工作蜕"
+        ],
+        "narrativeAbility": "配袖",
+        "visual": "从温荇交来的痕里找两枚能接续的，比如推车与扶辕；两枚都只会抬手，就抬不动一车粮。",
+        "upgrade": "",
+        "designText": "预留1枚推痕和1枚扶痕，选一条己方列作旧车道，保留至自身下次行动结束。预留期间他人不能支用，仍占队仓名额；取消或超时解除预留。两枚同工种不能配。"
+      },
+      {
+        "id": "xs144-skill-2",
+        "name": "起衣",
+        "type": "必杀",
+        "target": "所选旧车道的空侧位",
+        "text": "实付一推一扶，占侧位造工作蜕2轮，生命为自身20%，轮末给同列最低血线者40%特攻盾。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "侧翼",
+          "工作蜕"
+        ],
+        "narrativeAbility": "起衣",
+        "visual": "两枚旧痕一同缝进空衣，它才撑得起来。穿在活人身上的褂子不会被她夺过去。",
+        "upgrade": "",
+        "designText": "从接班衣实付已配好的一推一扶，缝起1具无脸工作蜕：生命为杜团最大生命的20%，工作强度为其特攻的40%，持续至多2轮。全队侧翼上限2，无空位不扣痕、不占真人位置。"
+      },
+      {
+        "id": "xs144-skill-3",
+        "name": "走旧趟",
+        "type": "被动",
+        "target": "车道上的一名友方",
+        "text": "每轮末，蜕在原列给生命比例最低的友方加等于工作强度的护盾，持续1轮；全程至多做2趟。同列无人就停步，不改走邻列。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "侧翼",
+          "工作蜕"
+        ],
+        "narrativeAbility": "走旧趟",
+        "visual": "蜕可在熟悉的车道做完这一项工；临时把车道拐进别人的屋，它只在门口踏步。",
+        "upgrade": "翻兜交凳：蜕在同一旧车道实际完成第2趟时，该趟护盾额外增加杜团特攻的8%；仍只做两趟。",
+        "enhancementStatus": "proposal"
+      },
+      {
+        "id": "xs144-skill-4",
+        "name": "翻碗兜",
+        "type": "被动",
+        "target": "自己的工作蜕",
+        "text": "第2趟结束、到期或被击破时工衣塌下，两枚旧痕一并用尽。拆衣不产遗痕或零件；已退场的工人始终不回场。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "遗蜕／亡灵",
+          "遗痕",
+          "侧翼",
+          "工作蜕"
+        ],
+        "narrativeAbility": "翻碗兜",
+        "visual": "做完把兜翻出来，工衣便塌下，缝过的痕也散了。拆它没有第二份痕可收。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs144-basic",
+      "name": "杜团·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 342,
+      "def": 115,
+      "spAtk": 456,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "门槛上等一针",
+        "ability": "配袖",
+        "text": "预留一推一扶时，若所选旧车道已有2名友方本体，预留到期时可延到本人再下一次行动结束。每对只可延1次；这两枚痕仍占队仓，取消时只解除预留。"
+      },
+      {
+        "star": 11,
+        "name": "双工加衬",
+        "ability": "起衣",
+        "text": "起衣实付的推痕、扶痕若来自不同本体，该具工作蜕的初始生命由杜团最大生命的20%提高至24%。工作强度不变，仍须有空侧位，至多2轮、2趟，拆衣不返痕。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/143-152-空衣交班.md",
+      "storyAnchor": "p144",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "遗蜕／亡灵",
+      "summary": "她做的是替手，不是替身。一推一扶、一条旧路和一个空侧位都要备好。",
+      "highlights": [
+        "遗痕",
+        "侧翼",
+        "工作蜕"
+      ]
+    },
+    "counter": "占住侧位、击破工作蜕，或把需要保护的人调离旧车道。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "遗蜕／亡灵"
+      ],
+      "hook": "裁缝可以给空衣缝饭兜，却不肯替一位叔叔去吃喜酒。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "self pairTraces",
+    "ultimate": "self stitch"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs144/card.json",
+      "sha256": "b2a581f5bfd60152e2c200b0c9c77aebea9bce840cf539f97f06b0e31fa5b0a7"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

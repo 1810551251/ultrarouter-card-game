@@ -451,7 +451,11 @@ func TestGachaBattleCatalogSkills(t *testing.T) {
 				require.Fail(t, "skill did not produce exactly one authoritative event")
 			}
 			event, skill := combat.report.Events[0], girl.Skills.Skill
-			if !event.Skill || event.SkillName != skill.Name || caster.Rage != 0 {
+			expectedRage := 0
+			if skill.Target == "team" || skill.Target == "self" {
+				expectedRage = min(combat.formula.RageMax, skill.RageGain)
+			}
+			if !event.Skill || event.SkillName != skill.Name || caster.Rage != expectedRage {
 				require.Failf(t, "battle invariant failed", "skill was not cast or rage was not spent: %+v", event)
 			}
 			wantTargets := max(1, skill.Hits)
@@ -465,6 +469,9 @@ func TestGachaBattleCatalogSkills(t *testing.T) {
 				if skill.Mult > 0 && target.Damage <= 0 || skill.HealMult > 0 && target.Heal <= 0 ||
 					skill.ShieldMult > 0 && target.Shield <= 0 {
 					require.Failf(t, "battle invariant failed", "catalog skill effect was not applied: %+v", target)
+				}
+				if skill.RageGain > 0 {
+					require.Equal(t, skill.RageGain, target.RageDelta, "support rage gain is included in each authoritative hit")
 				}
 			}
 			if skill.Taunt && caster.Taunt != 1 || skill.SelfDefUp > 0 && (caster.DefUp != skill.SelfDefUp || caster.DefUpT != 1) {
@@ -483,10 +490,13 @@ func TestGachaBattleCatalogSkills(t *testing.T) {
 				if skill.Slow > 0 && (enemy.Slow != skill.Slow || enemy.SlowT != skill.SlowTurns) {
 					require.Fail(t, "area slow was not applied to every enemy")
 				}
+				if skill.Target == "allEnemies" && skill.StunChance > 0 {
+					require.Equal(t, skill.StunTurns, enemy.StunT, "the fixture's effect hit rate guarantees the area debuff on every living target")
+				}
 			}
 			target := combat.waves[0][1]
 			if skill.DefBreak > 0 && (target.DefBreak != skill.DefBreak || target.DefBreakT != skill.DefBreakTurns) ||
-				skill.StunChance > 0 && target.StunT != skill.StunTurns {
+				skill.Target != "allEnemies" && skill.StunChance > 0 && target.StunT != skill.StunTurns {
 				require.Fail(t, "single-target debuff was not applied")
 			}
 			combat, caster, _ = battleTestSkillCombat(girl)
@@ -497,6 +507,66 @@ func TestGachaBattleCatalogSkills(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestGachaBattleAreaStunUsesEachTargetsResistance(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		effectHit int
+		resist    [2]int
+		expected  [2]int
+	}{
+		{"guaranteed_by_effect_hit", 200, [2]int{0, 0}, [2]int{1, 1}},
+		{"resisted_by_each_target", 0, [2]int{200, 200}, [2]int{0, 0}},
+		{"individual_resistance", 200, [2]int{0, 400}, [2]int{1, 0}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			combat, caster, _ := battleTestSkillCombat(gachaGirl("xs031"))
+			caster.EHR = tc.effectHit
+			for i, enemy := range combat.waves[0] {
+				enemy.Res = tc.resist[i]
+			}
+			combat.act(caster)
+			require.Len(t, combat.report.Events, 1)
+			require.Len(t, combat.report.Events[0].Targets, 2)
+			for i, enemy := range combat.waves[0] {
+				require.Equal(t, tc.expected[i], enemy.StunT)
+			}
+		})
+	}
+	t.Run("base_probability_is_not_a_shared_all_or_none_roll", func(t *testing.T) {
+		counts := [3]int{}
+		for seed := uint64(0); seed < 64; seed++ {
+			combat, caster, _ := battleTestSkillCombat(gachaGirl("xs031"))
+			combat.rng = rand.New(rand.NewPCG(seed, seed+1))
+			caster.EHR = 0
+			combat.act(caster)
+			stunned := 0
+			for _, enemy := range combat.waves[0] {
+				if enemy.StunT > 0 {
+					stunned++
+				}
+			}
+			counts[stunned]++
+		}
+		require.Positive(t, counts[0], "base probability must permit resisting all targets")
+		require.Positive(t, counts[1], "targets must use independent debuff rolls")
+		require.Positive(t, counts[2], "base probability must permit stunning both targets")
+	})
+}
+
+func TestGachaBattleTeamRageSupportSpendsBeforeRestoringAndCapsAllies(t *testing.T) {
+	combat, caster, ally := battleTestSkillCombat(gachaGirl("xs083"))
+	ally.Rage = combat.formula.RageMax - 5
+	combat.act(caster)
+	require.Equal(t, 15, caster.Rage, "casting spends the full bar before the caster receives team support")
+	require.Equal(t, combat.formula.RageMax, ally.Rage)
+	require.Len(t, combat.report.Events, 1)
+	event := combat.report.Events[0]
+	require.True(t, event.Skill)
+	require.Len(t, event.Targets, 2)
+	require.Equal(t, 15, event.Targets[0].RageDelta)
+	require.Equal(t, 5, event.Targets[1].RageDelta, "the replay reports actual rage gained at the cap")
 }
 
 func TestGachaBattleDamageAndStatus(t *testing.T) {

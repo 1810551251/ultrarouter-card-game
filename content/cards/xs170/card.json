@@ -1,0 +1,410 @@
+{
+  "id": "xs170",
+  "name": "尹如晤",
+  "rarity": "SSR",
+  "elem": "dark",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "如晤给人代写家书时，最难熬的是写到「见字如晤」四个字。信客明明几年没见，自己却天天替他们说仿佛已经见面。她索性让顾客在印旁开一次口，不会说话的就拿物件敲一下。她自己的信一直没写完，欠家中一个迟了好几年的道歉，不晓得该配哪种声音。",
+  "base": {
+    "hp": 1976,
+    "atk": 351,
+    "def": 110,
+    "spd": 124,
+    "spAtk": 468,
+    "spDef": 122,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs170-basic",
+      "name": "尹如晤·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs170-skill-1",
+      "name": "押声印",
+      "desc": "给主攻最高敌人挂声印2轮，原人下一次主动伤害降低15%、实扣至多10怒，应令留下1回响。",
+      "targetDescription": "本轮确实受过「声」技能的敌方本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "墨印封令",
+        "回响合鸣",
+        "声印",
+        "二择一"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs170-skill-2",
+      "name": "先消",
+      "desc": "提前交还本人未启声印，造成210%特攻伤害，耗印。",
+      "targetDescription": "仍持本人未启声印的敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "掌心认声：压的是本轮刚记录的实响且当轮先消时，交回伤害由210%提高至225%特攻；不生成留尾。",
+      "tags": [
+        "墨印封令",
+        "回响合鸣",
+        "声印",
+        "二择一"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs170-skill-3",
+        "name": "留尾",
+        "desc": "由印主自己发令而正常启印后，目标原处留下1层回响，持续3轮、上限3。仅有旧音色；净化、超时、先消均没有这层响。",
+        "targetDescription": "按约启印的位置",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "墨印封令",
+          "回响合鸣",
+          "声印",
+          "二择一"
+        ]
+      },
+      {
+        "atlasSkillId": "xs170-skill-4",
+        "name": "白听",
+        "desc": "友方可在3轮内用明确的引爆技能接走，否则自然消散，不退款、不存入笔盒。一枚声印至多走先消或留尾的一路。",
+        "targetDescription": "留下的回响",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "墨印封令",
+          "回响合鸣",
+          "声印",
+          "二择一"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs170/assets/portrait.webp",
+  "battleImg": "content/cards/xs170/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 信纸象牙白为主，胭脂淡粉为辅，封泥_1796336602734-lktlxii2e98_01.png",
+        "sourceSha256": "1ceef3c7c31cf33727b58571bfddf10d224c3da10a92afd06066e64456821aba",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 242962,
+        "sha256": "46a3026a23ab7d81103f226af3be2964ffc283eb0c80fd93f0e6b0739fc3de42",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 信纸象牙白为主，胭脂淡粉为辅，封泥_1796336602734-lktlxii2e98_01.png",
+        "sourceSha256": "1ceef3c7c31cf33727b58571bfddf10d224c3da10a92afd06066e64456821aba",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 242962,
+        "sha256": "46a3026a23ab7d81103f226af3be2964ffc283eb0c80fd93f0e6b0739fc3de42",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs170",
+    "number": 170,
+    "name": "尹如晤",
+    "title": "替哑信收声的人",
+    "rarity": "SSR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "火候与红线",
+    "origin": "家传器物（声印泥）",
+    "address": "钉址·炉京钟楼街，代写信摊",
+    "biography": "如晤给人代写家书时，最难熬的是写到「见字如晤」四个字。信客明明几年没见，自己却天天替他们说仿佛已经见面。她索性让顾客在印旁开一次口，不会说话的就拿物件敲一下。她自己的信一直没写完，欠家中一个迟了好几年的道歉，不晓得该配哪种声音。",
+    "appearance": "在代写信的摊前，尹如晤低头时格外显得脖颈修长，乌发挽起，鬓边两绺顺着面颊垂在白领上。写信少女微垂的眼神很柔，握笔的食指却压得笔尖都分出一道缝。她穿象牙白细布衣和墨青半裙，桌边那只淡粉胭脂盒揭开盖，露出的并非脂粉，而是一窝用过的声印泥。掌根随盒里的轻响动一下，她用空着的手把信边压正。纸上只盖一处朱红，另一侧的封口干干净净，留给真正来接这封信的人打开。",
+    "storyAppearance": "颈长，双眼向下看人时显得很柔和，提笔却有压破纸的劲。她把印泥藏在淡粉胭脂盒里，揭开盖，掌根会随盒里那一声轻轻动一下。",
+    "palette": "信纸象牙白为主，胭脂淡粉为辅，封泥丹红与笔锋墨青点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "一个聋了多年的老人请她给旧友寄一句「我还记得咱俩的调」。如晤做好声印，老人却摸着纸说：「你听见了，我不知道是不是我那一声。」她在他手掌里先消印，让他凭熟悉的震感认了一回，寄出去的信只剩一块淡红。友人后来寄来一块有缺口的旧梆板，没有求补录。她也终于写完自己的信，落款旁歪歪地留了个手掌印。",
+    "related": "巴月琴（148）、桑雪泥（160）；跑长栈的信脚",
+    "storyLinks": [
+      {
+        "targetId": "xs148",
+        "name": "巴月琴",
+        "type": "相关栏原句",
+        "text": "巴月琴（148）、桑雪泥（160）；跑长栈的信脚"
+      },
+      {
+        "targetId": "xs160",
+        "name": "桑雪泥",
+        "type": "相关栏原句",
+        "text": "巴月琴（148）、桑雪泥（160）；跑长栈的信脚"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "押声印",
+        "description": "先有一声实响才押得成印；笔下抄得再像，也造不出没来过的人的声音。"
+      },
+      {
+        "name": "留尾",
+        "description": "等印照约被打开，一丝旧响留在纸边，可由听者接走；它只带音色，不会代死者接话。"
+      },
+      {
+        "name": "先消",
+        "description": "信还没启时也可主动抹印，把那一声当场交还，纸上的留响便同时落空。"
+      },
+      {
+        "name": "白听",
+        "description": "听者不肯取，响会自己淡掉。她不能摘一圈印反复卖给参加葬礼的人。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs170-skill-1",
+        "name": "押声印",
+        "type": "小技能",
+        "target": "本轮确实受过「声」技能的敌方本体",
+        "text": "给主攻最高敌人挂声印2轮，原人下一次主动伤害降低15%、实扣至多10怒，应令留下1回响。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "墨印封令",
+          "回响合鸣",
+          "声印",
+          "二择一"
+        ],
+        "narrativeAbility": "押声印",
+        "visual": "先有一声实响才押得成印；笔下抄得再像，也造不出没来过的人的声音。",
+        "upgrade": "",
+        "designText": "收实响压1枚声印，持续2轮、占目标唯一墨印位。本人下次发小技能或必杀，应令后该次主动伤害降低15%、实扣至多10怒并启印。普攻不启；不代替未曾响过的人发声。"
+      },
+      {
+        "id": "xs170-skill-2",
+        "name": "先消",
+        "type": "必杀",
+        "target": "仍持本人未启声印的敌方",
+        "text": "提前交还本人未启声印，造成210%特攻伤害，耗印。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "墨印封令",
+          "回响合鸣",
+          "声印",
+          "二择一"
+        ],
+        "narrativeAbility": "先消",
+        "visual": "信还没启时也可主动抹印，把那一声当场交还，纸上的留响便同时落空。",
+        "upgrade": "掌心认声：压的是本轮刚记录的实响且当轮先消时，交回伤害由210%提高至225%特攻；不生成留尾。",
+        "enhancementStatus": "proposal",
+        "designText": "在启印前主动抹去声印，将旧声当场交回：造成210%特攻伤害，不扣怒、不触发应令减伤，也不在目标上留下回响。已启或被净化的印无从先消。"
+      },
+      {
+        "id": "xs170-skill-3",
+        "name": "留尾",
+        "type": "被动",
+        "target": "按约启印的位置",
+        "text": "由印主自己发令而正常启印后，目标原处留下1层回响，持续3轮、上限3。仅有旧音色；净化、超时、先消均没有这层响。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "墨印封令",
+          "回响合鸣",
+          "声印",
+          "二择一"
+        ],
+        "narrativeAbility": "留尾",
+        "visual": "等印照约被打开，一丝旧响留在纸边，可由听者接走；它只带音色，不会代死者接话。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs170-skill-4",
+        "name": "白听",
+        "type": "被动",
+        "target": "留下的回响",
+        "text": "友方可在3轮内用明确的引爆技能接走，否则自然消散，不退款、不存入笔盒。一枚声印至多走先消或留尾的一路。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "墨印封令",
+          "回响合鸣",
+          "声印",
+          "二择一"
+        ],
+        "narrativeAbility": "白听",
+        "visual": "听者不肯取，响会自己淡掉。她不能摘一圈印反复卖给参加葬礼的人。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs170-basic",
+      "name": "尹如晤·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 1976,
+      "speed": 124,
+      "atk": 351,
+      "def": 110,
+      "spAtk": 468,
+      "spDef": 122
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 时雨的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "压住起笔声",
+        "ability": "押声印",
+        "text": "敌人以造成直接伤害的小技能正常启印时，该次技能的伤害削减由15%提高至20%。每枚声印限1次；应令仍实扣至多10怒，必杀按原削减量，普攻不启印。"
+      },
+      {
+        "star": 11,
+        "name": "梆板等回音",
+        "ability": "留尾",
+        "text": "声印由持有者发令正常开启后，其他友方若在3轮内真正引爆这枚印留下的那1层回响，如晤的押声印剩余冷却缩短1次本人行动，每场最多2次。没接走的响会散；先消和净化都不能触发。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/163-172-火候与红线.md",
+      "storyAnchor": "p170",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "control",
+        "anchorIds": [
+          "c09"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "墨印封令",
+      "summary": "让对方正常启印，可以留一声给同伴；现在揭开，就只能得眼前的一响。",
+      "highlights": [
+        "回响合鸣",
+        "声印",
+        "二择一"
+      ]
+    },
+    "counter": "净化声印后两种兑现都落空；普攻等过2轮也能避开应令。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "回响合鸣",
+        "墨印封令"
+      ],
+      "hook": "把印里的声音先还给寄信人，收信人便听不见了。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highAtk soundInk",
+    "ultimate": "soundMarked dismiss"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs170/card.json",
+      "sha256": "886a1734ac099510a98894a738b32556de694c298feffd2d371f1e11076cf23f"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

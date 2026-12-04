@@ -4,8 +4,8 @@ const assert = require("node:assert/strict");
 const { JSDOM } = require("jsdom");
 
 const root = path.resolve(__dirname, "..");
-const catalog = JSON.parse(fs.readFileSync(path.join(root, "backend/model/gacha_catalog.json")));
-const market = JSON.parse(fs.readFileSync(path.join(root, "backend/model/gacha_market.json")));
+const catalog = JSON.parse(fs.readFileSync(path.join(root, "backend/model/catalogs/gacha_catalog.json")));
+const market = JSON.parse(fs.readFileSync(path.join(root, "backend/model/catalogs/gacha_market.json")));
 const clone = value => JSON.parse(JSON.stringify(value));
 const server = {
   revision: 2, active: null, rejectFinish: false, calls: [], quota: 2500000,
@@ -141,7 +141,7 @@ function report(live) {
     ] };
 }
 
-w.eval([...w.document.querySelectorAll('script[src^="js/"]')].map(script =>
+w.eval([...w.document.querySelectorAll('script[src^="frontend/js/"]')].map(script =>
   fs.readFileSync(path.join(root, script.getAttribute("src").split("?")[0]), "utf8")).join("\n;\n") + `
 ;window.G = {Store, nav, startBattle, resumeBattle, recoverBattle, exitBattle, battleEnd,
   openGirl, levelUp, toggleSquad, closeModal, renderSquad, playServerBattle, switchTeam,

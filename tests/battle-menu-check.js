@@ -22,7 +22,7 @@ async function harness(context, arena = false) {
   w.requireGame = () => true;
   w.__dialogs = dialogs; w.__notices = notices; w.__hits = hits;
   w.__sleep = milliseconds => new Promise(resolve => waits.push({ due: time + milliseconds, resolve }));
-  w.eval(["js/data.js", "js/ui.js", "js/battle-motion.js", "js/battle.js"].map(read).join("\n;\n") + `
+  w.eval(["frontend/js/data/data.js", "frontend/js/shared/ui.js", "frontend/js/features/battle/battle-motion.js", "frontend/js/features/battle/battle.js"].map(read).join("\n;\n") + `
     sleep = __sleep;
     toast = message => __notices.push(message);
     showModal = html => __dialogs.push(html);

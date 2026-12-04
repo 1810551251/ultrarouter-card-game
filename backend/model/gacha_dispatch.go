@@ -61,7 +61,7 @@ type GachaDispatchRules struct {
 	MirrorReward map[string]int            `json:"mirror_reward"`
 }
 
-//go:embed gacha_dispatch.json
+//go:embed catalogs/gacha_dispatch.json
 var gachaDispatchJSON []byte
 var gachaDispatch = func() GachaDispatchRules {
 	var rules GachaDispatchRules

@@ -1,0 +1,12 @@
+.summon-ledger {margin:1rem 0;padding:clamp(.8rem,2.3vw,1.4rem);color:#263b4b;border:1px solid #d0bc83;border-radius:14px;background:linear-gradient(125deg,#fff9df,#fcf9f0 60%,#eaf6ed);box-shadow:0 6px 16px #52391111}
+.summon-ledger header,.summon-ledger footer {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.summon-ledger h3 {font-size:1.15rem;margin:0;color:#334533}.summon-ledger header span,.summon-ledger footer span {font-size:.8rem;color:#505f58}
+.summon-ledger progress {display:block;width:100%;height:8px;margin:.8rem 0;accent-color:#b58132}
+.summon-tiers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:.8rem 0}
+.summon-tiers button,.summon-choices button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.32rem;border:1px solid #b6b7a1;border-radius:.6rem;background:#fffdf7;color:#3b443f;padding:.6rem;line-height:1.35}
+.summon-tiers button:disabled,.summon-choices button:disabled {opacity:1}.summon-tiers .ready {color:#1c5239;background:#eff9ea;border:2px solid #508060;cursor:pointer}
+.summon-tiers span,.summon-tiers small,.summon-choices small {font-size:.75rem}.summon-tiers small {color:#62685a}
+.summon-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:.5rem;margin:.8rem 0;max-height:60vh;overflow:auto}
+.summon-choices img {width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}.card-salvage {display:flex;gap:.45rem;flex-wrap:wrap}.card-shop-art {width:42px;height:54px;object-fit:cover;border-radius:4px}.card.r-S {border-color:#47876c}
+@media(max-width:540px){.summon-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.summon-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+

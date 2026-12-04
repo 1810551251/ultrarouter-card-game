@@ -1,0 +1,752 @@
+{
+  "id": "xs072",
+  "name": "鄂子磐",
+  "rarity": "SSR",
+  "elem": "earth",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#c6ac80",
+  "desc": "鄂子磐与瘸腿的弟弟共同继承一座石山。弟弟卖石养羊，他替人搬岩，赌自己总能赚得比采石快。弟弟受伤那年，他典掉两把薄刃付医钱，弟弟又卖掉半群羊赎刀，谁也算不清谁欠谁。钉址条例禁止移动山岩，矿主却想给新炉院腾一块平地，便问他能不能\"挪山\"。他瞒着弟弟，签了一份只卖\"山影\"的契书。",
+  "base": {
+    "hp": 2080,
+    "atk": 321,
+    "def": 104,
+    "spd": 118,
+    "spAtk": 468,
+    "spDef": 128,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs072-basic",
+      "name": "鄂子磐·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs072-skill-1",
+      "name": "签石",
+      "desc": "各 200% 物攻，重压 2 回合；生命最高者 60% 眩晕 1 回合。",
+      "targetDescription": "敌方前排",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 200,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs072-skill-2",
+      "name": "双刃浮岩",
+      "desc": "各 240% 特攻；在侧翼生成 1 块岩块（2 回合，继承 20% 施放者最大生命）。到期砸最高攻击敌人 200% 特攻并重压；最多一块。",
+      "targetDescription": "敌方前排",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "稳签托岩：岩块继承生命由 20% 提高至 22%。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 240,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 200,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs072-skill-3",
+        "name": "卸势",
+        "desc": "岩块在场时速度 +20%；被异能压制时岩块立刻落地，对双方前排各 60% 特攻。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs072-skill-4",
+        "name": "双刃回秤",
+        "desc": "连续普攻两次后，下次普攻改为两段各 80% 物攻，均带斩击标签。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "器物"
+        ],
+        "quantities": [
+          {
+            "value": 80,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs072/assets/portrait.webp",
+  "battleImg": "content/cards/xs072/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：金棕与岩灰；辅色：雾蓝；点缀_1796331409084-1qpdist0qxm_01.png",
+        "sourceSha256": "9e47c8262a084f70678c30fde09b3108a2072ccc1f2bf08d1aa25c6134355d2a",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 263052,
+        "sha256": "03272d9766ec0a9de23ff9cc9dc4ff11ce995e2ef82d4657463eb962233aadaa",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：金棕与岩灰；辅色：雾蓝；点缀_1796331409084-1qpdist0qxm_01.png",
+        "sourceSha256": "9e47c8262a084f70678c30fde09b3108a2072ccc1f2bf08d1aa25c6134355d2a",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 263052,
+        "sha256": "03272d9766ec0a9de23ff9cc9dc4ff11ce995e2ef82d4657463eb962233aadaa",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs072",
+    "number": 72,
+    "name": "鄂子磐",
+    "title": "论斤卖山的客商",
+    "rarity": "SSR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "earth",
+    "elementLabel": "岩",
+    "color": "#c6ac80",
+    "group": "无主之地",
+    "faction": "钉址，石山坡上羊圈，门牌写在石上",
+    "origin": "天赋异能（签石、双刃浮岩）",
+    "address": "钉址，石山坡上羊圈，门牌写在石上",
+    "biography": "鄂子磐与瘸腿的弟弟共同继承一座石山。弟弟卖石养羊，他替人搬岩，赌自己总能赚得比采石快。弟弟受伤那年，他典掉两把薄刃付医钱，弟弟又卖掉半群羊赎刀，谁也算不清谁欠谁。钉址条例禁止移动山岩，矿主却想给新炉院腾一块平地，便问他能不能\"挪山\"。他瞒着弟弟，签了一份只卖\"山影\"的契书。",
+    "appearance": "卖山的少女明艳利落，蜂蜜金短发在两侧挽成小小的弧辫，白色羊角形发扣压住鬓发，像把两片浅月别在耳边。灰蓝眼瞳机敏地转动，笑时眉梢先扬起一点。她穿雾蓝衬衣和金棕双排扣短外套，岩灰裙裤配柔软护膝与系带靴，腰带中央是一枚精巧的秤盘扣。两柄灰蓝薄刃各缺一角，柄尾垂着滑润的羊角坠。她托起手心一块碎石，身体轻轻侧转，发扣与刀穗都静止着，唯独石屑向上飘。眼里刚闪过算价的光，便又留意起同伴踩着的松石。",
+    "event": "矿主选的卸山点，恰是十几户共用的老湖。子磐把整面山壁举起来，才发现弟弟还带着羊守在山上，拒绝看他填湖。他不能一直不睡，只好一边稳住岩层，一边请弟弟领人羊下山。最后山落在空坡，矿主却要他退还已花掉的定金。听契的雁十指确实听见弟弟说\"我下来\"，不肯替矿主在笔录上写成\"他也答应卖山\"。债因此只由签契的哥哥一人来还。弟弟仍每天把卖石头的车拉来，一车替他省一趟脚钱。",
+    "abilities": [
+      {
+        "name": "签石",
+        "description": "他把两柄薄刃依次贴到同一块死岩上，第二把刚碰实，第一道刀痕里的白石粉便往上跳，这才算牵得动的签。挨着的另一块石头若隔着一条缝，不算他碰过。也别把手伸给他签活人，刀尖上留下的只有指印。"
+      },
+      {
+        "name": "双刃浮岩",
+        "description": "他同一时间只托一整块签过的死岩，站牢的羊和基脚安稳的屋子由岩载着上升。岩面若倾斜，人的鞋底会滑，檐下松放的水罐也会掉，他不会另有一股力去捞水罐。赤母还活着，她身上再硬的鳞，他也签不动。"
+      },
+      {
+        "name": "卸势",
+        "description": "石头还悬着，他垂手便可让它先行降下，底下的草叶一齐伏倒，人得赶在岩底的重压到来前避开。他若忽然昏睡，两柄灰蓝刀一低，岩也会直落。弟弟站在下面，失去意识的哥哥照样不能替他缓一下。"
+      },
+      {
+        "name": "双刃回秤",
+        "description": "让两刃交替擦过同一段岩面，一道浅裂会向薄弱处偏斜。他从裂口先张开的一头判断，哪半扇岩壁悬起来会先崩。羊倌有时只看见他拿刀试两下就绕路。他少带一柄时，只见表面白痕，不肯拿整座山去赌里层。"
+      }
+    ],
+    "related": "雁十指（听契人）、鄂家弟弟、矿主、老湖",
+    "skills": [
+      {
+        "id": "xs072-skill-1",
+        "name": "签石",
+        "type": "小技能",
+        "target": "敌方前排",
+        "text": "各 200% 物攻，重压 2 回合；生命最高者 60% 眩晕 1 回合。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他把两柄薄刃依次贴到同一块死岩上，第二把刚碰实，第一道刀痕里的白石粉便往上跳，这才算牵得动的签。挨着的另一块石头若隔着一条缝，不算他碰过。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "签石",
+        "quantities": [
+          {
+            "value": 200,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs072-skill-2",
+        "name": "双刃浮岩",
+        "type": "必杀",
+        "target": "敌方前排",
+        "text": "各 240% 特攻；在侧翼生成 1 块岩块（2 回合，继承 20% 施放者最大生命）。到期砸最高攻击敌人 200% 特攻并重压；最多一块。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "稳签托岩：岩块继承生命由 20% 提高至 22%。",
+        "visual": "签过的死岩边缘浮出金灰字痕，地面裂出两道浮刃，前排先接到碎岩冲击；唯一一块侧翼岩缓缓悬起，底下星点倒数至落地的一刻。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "双刃浮岩",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 240,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 200,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs072-skill-3",
+        "name": "卸势",
+        "type": "被动",
+        "target": "自身",
+        "text": "岩块在场时速度 +20%；被异能压制时岩块立刻落地，对双方前排各 60% 特攻。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "石头还悬着，他垂手便可让它先行降下，底下的草叶一齐伏倒，人得赶在岩底的重压到来前避开。他若忽然昏睡，两柄灰蓝刀一低，岩也会直落。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "卸势",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs072-skill-4",
+        "name": "双刃回秤",
+        "type": "被动",
+        "target": "自身",
+        "text": "连续普攻两次后，下次普攻改为两段各 80% 物攻，均带斩击标签。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "让两刃交替擦过同一段岩面，一道浅裂会向薄弱处偏斜。他从裂口先张开的一头判断，哪半扇岩壁悬起来会先崩。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "器物"
+        ],
+        "narrativeAbility": "双刃回秤",
+        "quantities": [
+          {
+            "value": 80,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs072-basic",
+      "name": "鄂子磐·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "弟弟在坡上牵羊，他便得转过头，看石屑有没有从羊蹄下滑走。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "签石",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2080,
+      "speed": 118,
+      "atk": 321,
+      "def": 104,
+      "spAtk": 468,
+      "spDef": 128
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与控制定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "双重浮岛",
+        "text": "岩块上限变 2，每块继承 12%；每次仍只召一块。"
+      },
+      {
+        "star": 11,
+        "name": "地卷坠落",
+        "text": "必杀可提前坠落两块岩块，对全体各 120% 特攻；之后自己 1 次行动不能召岩。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs041",
+        "targetIds": [
+          "xs041"
+        ],
+        "name": "鄂子磐 × 甘檐声",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "鄂子磐 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +13%",
+        "percent": 13,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs049",
+        "targetIds": [
+          "xs049"
+        ],
+        "name": "鄂子磐 × 莫垂星",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +15%",
+        "percent": 15,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs034",
+        "targetIds": [
+          "xs034"
+        ],
+        "name": "鄂子磐 × 雁十指",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +12%",
+        "percent": 12,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs099",
+        "targetIds": [
+          "xs099"
+        ],
+        "name": "鄂子磐 × 岑渐白",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +11%",
+        "percent": 11,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs034",
+        "name": "雁十指",
+        "type": "事件原句",
+        "text": "听契的雁十指确实听见弟弟说\"我下来\"，不肯替矿主在笔录上写成\"他也答应卖山\"。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Shiki",
+      "originalName": "史基",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "072-鄂子磐论斤卖山的客商",
+      "image": "assets/characters/Shiki.jpg",
+      "face": "assets/characters/Shiki-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c09",
+      "originalSkillNames": [
+        "飘飘·狮子威",
+        "狮子威·地卷",
+        "飘浮掌控",
+        "金狮子的双刃"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "捆绑允许普攻反打；驱散重力场不会产生流星，反复逼藤虎守护可延迟三场成组。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/control",
+        "anchorIds": [
+          "c09"
+        ],
+        "anchorNames": [
+          "时雨"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1300,
+          "atk": 260,
+          "def": 95,
+          "spd": 118,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 2080,
+          "atk": 468,
+          "def": 115.9,
+          "spd": 118,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 598,
+            "speed": 96,
+            "atk": 50,
+            "def": 52,
+            "spAtk": 73,
+            "spDef": 64
+          },
+          "base": {
+            "hp": 598,
+            "atk": 50,
+            "def": 52,
+            "spd": 96
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 598,
+          "mainAttack": 73,
+          "defense": 58,
+          "speed": 96
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.684931507,
+          "physicalDefense": 0.896551724,
+          "specialDefense": 1.103448276
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "也别把手伸给他签活人，刀尖上留下的只有指印。赤母还活着，她身上再硬的鳞，他也签不动。",
+    "mechanic": {
+      "title": "论斤卖山的客商",
+      "summary": "签石：各 200% 物攻，重压 2 回合；生命最高者 60% 眩晕 1 回合。 双刃浮岩：各 240% 特攻；在侧翼生成 1 块岩块（2 回合，继承 20% 施放者最大生命）。到期砸最高攻击敌人 200% 特攻并重压；最多一块。",
+      "highlights": [
+        "签石",
+        "双刃浮岩",
+        "卸势",
+        "双刃回秤"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "签石",
+        "text": "也别把手伸给他签活人，刀尖上留下的只有指印。"
+      },
+      {
+        "name": "双刃浮岩",
+        "text": "赤母还活着，她身上再硬的鳞，他也签不动。"
+      },
+      {
+        "name": "卸势",
+        "text": "弟弟站在下面，失去意识的哥哥照样不能替他缓一下。"
+      },
+      {
+        "name": "双刃回秤",
+        "text": "他少带一柄时，只见表面白痕，不肯拿整座山去赌里层。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：金棕与岩灰；辅色：雾蓝；点缀：羊角白。",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs072-basic",
+          "name": "鄂子磐·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "弟弟在坡上牵羊，他便得转过头，看石屑有没有从羊蹄下滑走。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "签石"
+        },
+        "skills": [
+          {
+            "id": "xs072-skill-1",
+            "name": "签石",
+            "type": "小技能",
+            "target": "敌方前排",
+            "text": "各 200% 物攻，重压 2 回合；生命最高者 60% 眩晕 1 回合。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他把两柄薄刃依次贴到同一块死岩上，第二把刚碰实，第一道刀痕里的白石粉便往上跳，这才算牵得动的签。挨着的另一块石头若隔着一条缝，不算他碰过。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "签石"
+          },
+          {
+            "id": "xs072-skill-2",
+            "name": "双刃浮岩",
+            "type": "必杀",
+            "target": "敌方前排",
+            "text": "各 240% 特攻；在侧翼生成 1 块岩块（2 回合，继承 20% 施放者最大生命）。到期砸最高攻击敌人 200% 特攻并重压；最多一块。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "稳签托岩：岩块继承生命由 20% 提高至 22%。",
+            "visual": "签过的死岩边缘浮出金灰字痕，地面裂出两道浮刃，前排先接到碎岩冲击；唯一一块侧翼岩缓缓悬起，底下星点倒数至落地的一刻。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "双刃浮岩",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs072-skill-3",
+            "name": "卸势",
+            "type": "被动",
+            "target": "自身",
+            "text": "岩块在场时速度 +20%；被异能压制时岩块立刻落地，对双方前排各 60% 特攻。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "石头还悬着，他垂手便可让它先行降下，底下的草叶一齐伏倒，人得赶在岩底的重压到来前避开。他若忽然昏睡，两柄灰蓝刀一低，岩也会直落。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "卸势"
+          },
+          {
+            "id": "xs072-skill-4",
+            "name": "双刃回秤",
+            "type": "被动",
+            "target": "自身",
+            "text": "连续普攻两次后，下次普攻改为两段各 80% 物攻，均带斩击标签。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "让两刃交替擦过同一段岩面，一道浅裂会向薄弱处偏斜。他从裂口先张开的一头判断，哪半扇岩壁悬起来会先崩。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "器物"
+            ],
+            "narrativeAbility": "双刃回秤"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "front p200 slow",
+    "ultimate": "front m240 rock"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs072/card.json",
+      "sha256": "577988b331ca537cc5299bcdbb5ab4e8c409665be7c70241de30f6a983205adc"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

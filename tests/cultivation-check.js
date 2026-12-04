@@ -1,3 +1,4 @@
+const { scriptPath } = require("./helpers/game-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -6,12 +7,12 @@ const { JSDOM } = require("jsdom");
 
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
-const rules = JSON.parse(read("backend/model/gacha_cultivation.json"));
-const catalog = JSON.parse(read("backend/model/gacha_catalog.json"));
-const equipment = JSON.parse(read("backend/model/gacha_equipment.json"));
-const atlas = JSON.parse(read("backend/model/gacha_items.json"));
-const carry = JSON.parse(read("backend/model/gacha_carry.json"));
-const training = JSON.parse(read("backend/model/gacha_training.json"));
+const rules = JSON.parse(read("backend/model/catalogs/gacha_cultivation.json"));
+const catalog = JSON.parse(read("backend/model/catalogs/gacha_catalog.json"));
+const equipment = JSON.parse(read("backend/model/catalogs/gacha_equipment.json"));
+const atlas = JSON.parse(read("backend/model/catalogs/gacha_items.json"));
+const carry = JSON.parse(read("backend/model/catalogs/gacha_carry.json"));
+const training = JSON.parse(read("backend/model/catalogs/gacha_training.json"));
 const plain = value => JSON.parse(JSON.stringify(value));
 const owned = (star, level = 60) => ({ star, level, exp: 0, shards: 0 });
 
@@ -19,7 +20,7 @@ function workshop(context) {
   const dom = new JSDOM(read("index.html"), { runScripts: "outside-only" });
   context.after(() => dom.window.close());
   const state = { squad: ["c01"], girls: { c01: owned(5) }, mats: {}, sigils: {}, daily: {}, cleared: {}, stars: {} };
-  const scripts = ["config", "store", "data", "ui", "progression", "atelier", "training", "carry", "workshop", "battle", "codex-data", "codex"].map(name => read(`js/${name}.js`));
+  const scripts = ["config", "store", "data", "ui", "progression", "atelier", "training", "carry", "workshop", "battle", "codex-data", "codex"].map(name => read(scriptPath(name)));
   dom.window.eval(scripts.join("\n;\n") + `
     function requireGame() { return Store.ready(); }
     window.workshop = { Store, finalStats, artifactBonuses, individualBonuses, growthStarMax, growthStarCost, growthStarStep, shardReserve,
@@ -38,13 +39,17 @@ function workshop(context) {
   return { state, view, document: dom.window.document };
 }
 
-test("catalog covers every released card, retains legacy bonds and supports seven payable advanced stars", () => {
+test("cultivation covers every implemented card while the codex can include draft imports", () => {
   const ids = catalog.GIRLS.map(girl => girl.id).sort();
-  const legacy = catalog.GIRLS.filter(girl=>!girl.atlas).map(girl=>girl.id).sort();
+  const legacy = catalog.GIRLS.filter(girl=>/^c\d{2}$/.test(girl.id)).map(girl=>girl.id).sort();
   assert.equal(legacy.length, 28);
-  assert.deepEqual(Object.keys(rules.weapons).sort(), ids);
+  const implemented = Object.keys(rules.weapons).sort();
+  assert.ok(implemented.every(id => ids.includes(id)));
+  assert.deepEqual(implemented.filter(id => /^c\d{2}$/.test(id)), legacy);
+  assert.deepEqual(implemented, ids, "every playable import must have a working weapon configuration");
+  for (const id of ["xs030","xs031","xs033","xs034","xs035","xs037","xs039","xs083","xs140"]) assert.ok(implemented.includes(id));
   assert.deepEqual(rules.bonds.flatMap(bond => bond.members).sort(), legacy);
-  assert.equal(new Set(Object.values(rules.weapons).map(weapon => weapon.name)).size, ids.length);
+  assert.equal(new Set(Object.values(rules.weapons).map(weapon => weapon.name)).size, implemented.length);
   for (const bond of rules.bonds) {
     assert.equal(bond.members.length, 2);
     assert.ok(bond.name && Object.hasOwn(rules.codex_flat, bond.stat));

@@ -108,7 +108,7 @@ type GachaCultivationRules struct {
 	Individual             GachaIndividualRules              `json:"individual"`
 }
 
-//go:embed gacha_cultivation.json
+//go:embed catalogs/gacha_cultivation.json
 var gachaCultivationJSON []byte
 
 var gachaCultivation = func() GachaCultivationRules {
@@ -124,6 +124,17 @@ var gachaCultivation = func() GachaCultivationRules {
 		if individual.LockTokens[index] <= individual.LockTokens[index-1] || individual.LockTokens[index] > gachaMaxResource {
 			panic("invalid individual value lock price")
 		}
+	}
+	if len(rules.Weapons) != len(gachaCatalog.Girls) {
+		panic("every catalog card needs weapon cultivation")
+	}
+	names := map[string]bool{}
+	for _, girl := range gachaCatalog.Girls {
+		weapon, exists := rules.Weapons[girl.ID]
+		if !exists || weapon.Name == "" || names[weapon.Name] || !slices.Contains([]string{"hp", "atk", "def", "spd"}, weapon.Stat) {
+			panic("invalid card weapon cultivation")
+		}
+		names[weapon.Name] = true
 	}
 	return rules
 }()

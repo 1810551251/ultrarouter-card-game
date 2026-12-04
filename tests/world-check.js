@@ -11,16 +11,16 @@ function setup(context) {
   const dom = new JSDOM('<body data-page="page-gacha"><main id="page-gacha"><nav id="gacha-pools"></nav><div id="gacha-banner"></div><div id="artifact-draw"></div></main></body>', {runScripts:"dangerously"});
   context.after(() => dom.window.close());
   const day = "2026-11-23", now = Date.parse("2026-11-23T00:00:00+08:00");
-  const view = {week:day, hero:"c03", open:true, closes_at:now+5*86400000, next_open:now+7*86400000, settled:false, shard_percent:55,
+  const view = {week:day, hero:"c03", open:true, closes_at:now+5*86400000, next_open:now+7*86400000, settled:false, shard_percent:55, rank_min_points:51,
     me:{week:day, hero:"c03", points:3, chest_mask:0}, chests:[{points:3,shards:2,tickets:0},{points:8,shards:3,tickets:1}], tiers:[{through:1,shards:40},{through:20,shards:3}],
-    board:[{rank:1,name:"<b>玩家昵称</b>",self:false,points:20,shards:40}], previous:null, unclaimed:[]};
+    board:[{rank:1,name:"<b>玩家昵称</b>",self:false,points:51,shards:40}], previous:null, unclaimed:[]};
   const save = {girls:{c03:{star:0,level:0,shards:79}}, mats:{limited_ticket:1}, gold:10000, token:10000};
   const calls = [], pending = [];
   const store = {profile:{},sessionEpoch:1,authUserId:1,ready:() => true,serverNow:() => now,api:async () => structuredClone(view),
     mutate:async (action, fields) => { calls.push([action,JSON.parse(JSON.stringify(fields))]); return await new Promise(resolve => pending.push(resolve)); }};
   dom.window.Store = store;
   dom.window.setupSave = save;
-  dom.window.eval([read("js/config.js"),read("js/data.js"),read("js/ui.js"),read("js/progression.js"),read("js/workshop.js"),read("js/world.js"),`
+  dom.window.eval([read("frontend/js/core/config.js"),read("frontend/js/data/data.js"),read("frontend/js/shared/ui.js"),read("frontend/js/features/progression/progression.js"),read("frontend/js/features/progression/workshop.js"),read("frontend/js/features/activities/world.js"),`
     SAVE = window.setupSave; function requireGame(){return true} function renderTopbar(){} function renderGacha(){renderArtifactPool()}
     window.worldTest = {start(){renderGacha();selectDrawPool('world')}, refreshWorldPool, selectDrawPool, currentWorldPool, renderGacha, growthHeroOptions, cardSourceDescription, girls:GIRLS};
   `].join("\n;\n"));
@@ -58,7 +58,7 @@ test("player sees the featured pool, can only spend tickets, and receives confir
   assert.match(api.cardSourceDescription(exclusive),/强者世界/);
   assert(!api.growthHeroOptions("c03").includes('value="c03"'));
   assert(api.growthHeroOptions("c01").includes('value="c01"'));
-  assert.equal(api.cardSourceDescription(all.find(card => card.id === "c16")),"常驻召唤");
+  assert.equal(api.cardSourceDescription(all.find(card => card.id === "c16")),"常驻召唤、副本碎片");
 });
 
 test("weekend disables pulling while past-week claims remain reachable; previous account responses are discarded", async context => {
@@ -89,6 +89,7 @@ test("ranking rewards use server tiers and tabs support mouse and keyboard navig
   const {api,document,view,calls} = setup(context);
   view.tiers = [{through:1,shards:40},{through:3,shards:12},{through:20,shards:3}];
   view.board[0].self = true;
+  view.me.points = 51;
   api.start(); await tick();
   const body = document.querySelector("#artifact-draw");
   const tab = name => body.querySelector(`#sw-tab-${name}`);
@@ -132,6 +133,8 @@ test("rules dialog contains focus and Escape returns to its entry without changi
   assert(body.querySelector(".sw-frame").hasAttribute("inert"));
   assert.match(dialog.textContent,/55%/);
   assert.match(dialog.textContent,/每抽消耗 1 张限定券/);
+  assert.match(dialog.textContent,/积分超过 50 分（达到 51 分）才有上榜资格/);
+  assert.match(dialog.textContent,/50 分宝箱仍可领取/);
   const close = dialog.querySelector('[data-world-action="close-panel"]');
   const summary = dialog.querySelector("summary");
   assert.equal(document.activeElement,close);
@@ -144,6 +147,35 @@ test("rules dialog contains focus and Escape returns to its entry without changi
   assert(!body.querySelector(".sw-frame").hasAttribute("inert"));
   assert.equal(document.activeElement,body.querySelector('[data-world-action="rules"]'));
   assert.deepEqual(calls,[]);
+});
+
+test("ranking requires 51 points while the 50-point personal chest remains usable", async context => {
+  const {api,document,day,view,save,calls,pending} = setup(context);
+  view.board = [];
+  view.chests.push({points:50,shards:10,tickets:2});
+  api.start(); await tick();
+  const body = document.querySelector("#artifact-draw");
+  for (const points of [0,49,50,51]) {
+    view.me.points = points;
+    view.board = points >= 51 ? [{rank:1,name:"达到门槛",self:true,points,shards:40}] : [];
+    await api.refreshWorldPool();
+    assert.match(body.querySelector(".sw-board-note").textContent,/达到 51 分才有上榜资格/);
+    assert.match(body.querySelector(".sw-my-rank").textContent,points >= 51 ? /我的排名：第 1 名/ : /我的排名：未上榜/);
+    assert.equal(body.querySelectorAll(".sw-ranking:not(.sw-reward-list) li").length,points >= 51 ? 1 : 0);
+    assert.equal(body.querySelector('[data-world-action="world_chest"][data-count="50"]').disabled,points < 50);
+    assert.equal(body.querySelector('[data-world-action="world_rank"]'),null,"live eligibility does not award a settled prize");
+  }
+  assert.deepEqual(calls,[]);
+  view.me.points = 50; view.board = [];
+  await api.refreshWorldPool();
+  body.querySelector('[data-world-action="world_chest"][data-count="50"]').click();
+  assert.deepEqual(calls,[["world_chest",{item_id:day,count:50}]]);
+  assert.equal(save.girls.c03.shards,79,"clicking a chest cannot mint local shards");
+  view.me.chest_mask = 1 << 2;
+  pending.shift()({drops:["积分宝箱已确认"]}); await tick();
+  assert.equal(body.querySelector('[data-world-action="world_chest"][data-count="50"]').disabled,true);
+  assert.match(body.querySelector(".sw-my-rank").textContent,/未上榜/);
+  assert.equal(body.querySelector('[data-world-action="world_rank"]'),null);
 });
 
 test("failed ranking refresh disables spending and retry reads the server without writing", async context => {
@@ -214,7 +246,7 @@ function setupExchange(context) {
   const store = {sessionEpoch:3,ready:()=>true,serverNow:()=>now,profile:{market:{offers:[],packs:{},refresh_price:45,token_daily_limit:20,restock_shops:['arena','dungeon','expedition','guild']},token_exchange:{enabled:true,quota_per_token:500000,max_count:1000000000}},
     mutate:async(action,fields)=>{calls.push([action,structuredClone(fields)]);return new Promise(resolve=>pending.push(resolve));}};
   Object.assign(w,{SAVE:save,Store:store,SITE_ACCOUNT:{quota:250000000},esc:value=>String(value),quotaToE:value=>String(value/500000),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},closeModal:()=>{w.document.querySelector('#modal-box').innerHTML="";},showModal:html=>{w.document.querySelector('#modal-box').innerHTML=html;}});
-  w.eval(read("js/market.js")+";window.exchangeTest={paintShop,tokenExchangeMax,exchangeTokens,confirmTokenExchange,updateTokenExchange};");
+  w.eval(read("frontend/js/features/economy/market.js")+";window.exchangeTest={paintShop,tokenExchangeMax,exchangeTokens,confirmTokenExchange,updateTokenExchange};");
   w.exchangeTest.paintShop();
   return {w,save,store,calls,pending,now,api:w.exchangeTest,document:w.document};
 }

@@ -1,0 +1,327 @@
+{
+  "id": "xs183",
+  "name": "卓素枕",
+  "rarity": "SR",
+  "elem": "dark",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "素枕替学舍浆洗枕套。她年轻时夜盲，天一暗就得让小她九岁的堂妹领路。堂妹婚后头一次带孩子回来，夜里婴儿哭、娘亲醒、外婆跟着醒，唯有她摸黑也能把那张床照料得像白天一样。学舍后来请她做宿长，她只肯管被角：「管孩子什么时候醒，未免太高看一块布。」",
+  "base": {
+    "hp": 1468,
+    "atk": 218,
+    "def": 103,
+    "spd": 120,
+    "spAtk": 291,
+    "spDef": 114,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "name": "卓素枕·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "找梦脚",
+      "desc": "对一名敌人造成160%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 2,
+      "mult": 1.6
+    }
+  },
+  "img": "content/cards/xs183/assets/portrait.webp",
+  "battleImg": "content/cards/xs183/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 枕布米白为主，熄灯靛青为辅，田埂灰_1796282986778-6xo0j1i1qit_01.png",
+        "sourceSha256": "62d0bba0988b5ab4928d0d830a41ed20f02f29005272224076bd2c207a1f42cf",
+        "sha256": "201c3a2587298c3235ca077ee93174c212347cbee59f616c560c7d2e7c2f3129",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 186038,
+        "originalWebpSha256": "fe13a20ac1b2d1e12eaf675240ed77c47bcd901b6575364ce218ff2330184aff",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-a4a99058-4b15-4b4a-9cf3-17b4e74dc1ff.png",
+        "sourceSha256": "38fca45c95edcc9de2c170be70750bc31025fa20d003f3ea26bbb6b396c629fd",
+        "sha256": "2a037b53bb90be3d3638763ba3d67a45f90181881aa4b0ebab4ea7c98435768c",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.616519,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 144676,
+        "originalWebpSha256": "a5af3a2d7bb197c152a3cb8d672ed1bd88840d00bbda004acc052eadb83c5ac0",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs183",
+    "number": 183,
+    "name": "卓素枕",
+    "title": "把夜铃折进被角的人",
+    "rarity": "SR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "守到交班",
+    "origin": "手艺＋借官（静褶枕套）",
+    "address": "驮址·悬天台学舍，宿班吊篮的下铺",
+    "biography": "素枕替学舍浆洗枕套。她年轻时夜盲，天一暗就得让小她九岁的堂妹领路。堂妹婚后头一次带孩子回来，夜里婴儿哭、娘亲醒、外婆跟着醒，唯有她摸黑也能把那张床照料得像白天一样。学舍后来请她做宿长，她只肯管被角：「管孩子什么时候醒，未免太高看一块布。」",
+    "appearance": "守夜少女卓素枕的两颊饱满，眼瞳深得在暗处几乎和睫毛连作一线。她把黑发编进一条短绳辫，让颈后贴着棉布也能轻松转头；穿过没灯的房间，惯常先伸出一只脚去试木板。靛青宿衣的肩缝宽松，护着熟睡的人时，肩线随对方的呼吸一起缓缓起伏。米白枕套搭在她臂上，纵横细针脚压住一道小褶，像把一格田埂轻折在手里。她的空手就停在被沿，没盖住睡者的耳朵，也给随时要醒的人留着出口。",
+    "storyAppearance": "两颊有肉，眼瞳很深，站在没灯的地方习惯先伸出一只脚。白布套上纵横的针脚细似田埂，护着一处安睡时，她自己的肩也会跟着里面的人一呼一吸。",
+    "palette": "枕布米白为主，熄灯靛青为辅，田埂灰线与木板蜜黄点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "管事要她把晨铃折小，好叫从雾林来的孩子都睡过返乡班次，省得逐个劝。她问过每张床，把枕套铺在唯一不想回去的女孩头下，其余的逐个叩醒。女孩睡到午间，醒来第一句是「这次我想留在这儿」。素枕的夜班钱被扣了一个早晨；月底她在被角里摸出一枚守静糖，没拿去跟石绵绵换钱，自己悄悄吃了。",
+    "related": "石绵绵（156）、宗拾夜（078）；一群自己定熄灯时辰的学童",
+    "storyLinks": [
+      {
+        "targetId": "xs156",
+        "name": "石绵绵",
+        "type": "事件原句",
+        "text": "素枕的夜班钱被扣了一个早晨；月底她在被角里摸出一枚守静糖，没拿去跟石绵绵换钱，自己悄悄吃了。"
+      },
+      {
+        "targetId": "xs078",
+        "name": "宗拾夜",
+        "type": "相关栏原句",
+        "text": "石绵绵（156）、宗拾夜（078）；一群自己定熄灯时辰的学童"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "找梦脚",
+        "description": "得先认出眼前确有一段已系住的梦；她不能替醒着的人无故定下梦源。"
+      },
+      {
+        "name": "折一声",
+        "description": "守着那人，把一次外来的轻扰收进枕褶，让梦不致被这一声叫断；直接受创、被人救醒照旧会醒。"
+      },
+      {
+        "name": "熬过更点",
+        "description": "若梦还在，那股梦意才磨去梦中人一小截火气。人本已平静，她枕下也攒不出怒来。"
+      },
+      {
+        "name": "展被",
+        "description": "梦源一解，褶子就平。她没有替人补出新梦、补满侧床的本领。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs183-skill-1",
+        "name": "找梦脚",
+        "type": "小技能",
+        "target": "一名已有梦源的敌方本体",
+        "text": "守候一名已有友方梦源的敌人。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "梦源牵制",
+          "守梦",
+          "轻扰",
+          "实扣怒气"
+        ],
+        "narrativeAbility": "找梦脚",
+        "visual": "得先认出眼前确有一段已系住的梦；她不能替醒着的人无故定下梦源。",
+        "upgrade": "",
+        "designText": "认定1处尚在维系的友方梦源，守至自身下次行动结束。只登记这处梦和对应的梦者，不能对清醒者施加睡眠，也不占第二张侧床。"
+      },
+      {
+        "id": "xs183-skill-2",
+        "name": "熬过更点",
+        "type": "必杀",
+        "target": "守护期间仍未醒的梦者",
+        "text": "预定一次轮末更点，原梦仍存时实扣至多15怒。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "梦源牵制",
+          "守梦",
+          "轻扰",
+          "实扣怒气"
+        ],
+        "narrativeAbility": "熬过更点",
+        "visual": "若梦还在，那股梦意才磨去梦中人一小截火气。人本已平静，她枕下也攒不出怒来。",
+        "upgrade": "枕套里的糖：本次确实折过1次轻扰，且原梦完整守到更点时，实扣上限由15怒增至18怒；目标现有怒气仍是上限。",
+        "enhancementStatus": "proposal",
+        "designText": "在守梦期间预定本轮末的一次更点；届时若原梦仍在，使其本人实际减少至多15怒，不能降至负数。梦者先醒便无事发生；这笔怒不进素枕的口袋。"
+      },
+      {
+        "id": "xs183-skill-3",
+        "name": "折一声",
+        "type": "被动",
+        "target": "当前守着的梦",
+        "text": "每次守梦只可挡1次未造成直接伤害的普通声响惊扰。直接受创、救醒、净化和主动收梦照常结束梦源，不挡第二声。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "梦源牵制",
+          "守梦",
+          "轻扰",
+          "实扣怒气"
+        ],
+        "narrativeAbility": "折一声",
+        "visual": "守着那人，把一次外来的轻扰收进枕褶，让梦不致被这一声叫断；直接受创、被人救醒照旧会醒。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs183-skill-4",
+        "name": "展被",
+        "type": "被动",
+        "target": "原梦解除时",
+        "text": "原梦或床位消失立刻清除守候、枕褶及待收的更点；解除后即使原人又入梦也算另1场，不能靠被角补梦或续床。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "梦源牵制",
+          "守梦",
+          "轻扰",
+          "实扣怒气"
+        ],
+        "narrativeAbility": "展被",
+        "visual": "梦源一解，褶子就平。她没有替人补出新梦、补满侧床的本领。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs183-basic",
+      "name": "卓素枕·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 1468,
+      "speed": 120,
+      "atk": 218,
+      "def": 103,
+      "spAtk": 291,
+      "spDef": 114
+    },
+    "statNote": "设计初值：1级、初始4星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.15、主攻×1.15、双防均值×1.1。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "守静糖",
+        "ability": "找梦脚",
+        "text": "守候将结束时，若原梦仍在且枕褶从未挡过轻扰，可多守到下次本人行动结束，限续1次。梦源自身不延长，也不增加挡声次数。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/183-192-守到交班.md",
+      "storyAnchor": "p183",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.15,
+        "attackFactor": 1.15,
+        "defenseFactor": 1.1
+      }
+    },
+    "mechanic": {
+      "title": "梦源牵制",
+      "summary": "她守一处已成的梦，等更点到来才磨去梦者的火气。",
+      "highlights": [
+        "守梦",
+        "轻扰",
+        "实扣怒气"
+      ]
+    },
+    "counter": "直接命中梦者或救醒，能越过枕褶；赶在更点前拆掉梦源也能止损。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "梦源牵制"
+      ],
+      "hook": "她能把晨铃折进被角，却得先问哪张床上的孩子想多睡一会。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "dream vigil",
+    "ultimate": "dream nightWatch"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 15,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs183/card.json",
+      "sha256": "2fb52368ffd932c2586305656943174f959e6f6958423d881f82619b971a0ece",
+      "rarity": "SR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

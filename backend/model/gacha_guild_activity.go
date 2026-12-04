@@ -187,6 +187,9 @@ func recordGuildTrainingAction(state *GachaGameState, action string, now time.Ti
 // Shared missions have a permanent-in-this-week XP marker; individual reward
 // collection never grants shared XP again. Both live in the caller transaction.
 func recordGuildSharedActivity(state *GachaGameState, owner *GachaGuildState, kind string, amount int, now time.Time) error {
+	if !migrateGuildOwner(owner) {
+		return ErrGachaRunState
+	}
 	guildProgress(state, now)
 	if err := syncGuildActivity(state, now); err != nil {
 		return err

@@ -1,0 +1,603 @@
+{
+  "id": "xs056",
+  "name": "宁饼炉",
+  "rarity": "SR",
+  "elem": "star",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#ddbf79",
+  "desc": "宁饼炉在白旌堡宴上做末席厨子，梦想赚头席的薪俸，自己偏怕挨打。小时候祁炊娘饿倒在窑前，吃他第一块硬饼时夸得真心，他便相信自己天生该做饼，至今年年寄她一包。别的客人觉得这饼太硬，没人当面讲，倒是他烤出的两个面人替他争到不少上席的机会。第一个给他指出吃法不对的，是给他端汤的徒工。",
+  "base": {
+    "hp": 2415,
+    "atk": 207,
+    "def": 179,
+    "spd": 95,
+    "spAtk": 175,
+    "spDef": 173,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "name": "宁饼炉·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "硬饼请席",
+      "desc": "对一名敌人造成30%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 3,
+      "mult": 0.3
+    }
+  },
+  "img": "content/cards/xs056/assets/portrait.webp",
+  "battleImg": "content/cards/xs056/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：奶油白与麦金；辅色：靛蓝；点_1796283640974-x5ux9lju64f_01.png",
+        "sourceSha256": "90535bbf41095e43ccc75b5578f2008e003cde2791bd191a394b3a7eac3d83ab",
+        "sha256": "c082453f5bfc3c5fd287f6c0a6a0d05bb63703964ac93be8485c344f4f12d65b",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 229204,
+        "originalWebpSha256": "277b7ea2f7c128037ef9d9558ceac53030c48275c82c282ee47a810e760accd4",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-76edc465-b1f6-4afa-860b-46377c29599d.png",
+        "sourceSha256": "387a003be797e9fedd6863f65b3c4eafe135b1f13efe4b772ede17da33aad9c5",
+        "sha256": "009e2f2e5d01f90f8eeea70357122e534b9cbda983e699003bb5a33c46e42f3d",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.613934,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 225544,
+        "originalWebpSha256": "36f2f23c94e7e48219041186feb389e7a857bb5ca1fc67b23bf571239bee778c",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs056",
+    "number": 56,
+    "name": "宁饼炉",
+    "title": "两位替席者",
+    "rarity": "SR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "star",
+    "elementLabel": "星",
+    "color": "#ddbf79",
+    "group": "旧火与潮路",
+    "faction": "白旌堡宴厨房",
+    "origin": "手艺（烤饼）＋器物（炉膛）",
+    "address": "钉址·白旌堡宴厨房（侯府在册）",
+    "biography": "宁饼炉在白旌堡宴上做末席厨子，梦想赚头席的薪俸，自己偏怕挨打。小时候祁炊娘饿倒在窑前，吃他第一块硬饼时夸得真心，他便相信自己天生该做饼，至今年年寄她一包。别的客人觉得这饼太硬，没人当面讲，倒是他烤出的两个面人替他争到不少上席的机会。第一个给他指出吃法不对的，是给他端汤的徒工。",
+    "appearance": "烤饼的少女有一头松软的麦金卷发，两个低低的圆发髻像刚烘好的小餐包，碎发间系着靛蓝细缎带。蜜棕眼睛圆润有神，鼻尖沾的一点面粉让清丽的脸添了亲近感。奶油白泡袖衬衣配靛蓝背带围裙裙，裙角绣两枚麦穗，白袜与焦糖色圆头鞋干净整齐。她的护腕是厚棉布，腰带插着木面刀，手中长柄烤盘边缘泛着暖金光。她把饼递出去时笑得很轻，回手却仔细遮住烫热的盘沿；即使两尊金黄面偶立在身后，她也先给面前的人留出舒服的位置。",
+    "event": "侯府摆擂挑侍卫，他躲在两位面人背后连胜，最后对上个端汤的小徒工。孩子不与面人打，只问：\"师傅，您总说这饼能吃，为什么非得干吃？\"一碗热汤劈头浇下，壳软，厨子露了真身。侯府把他降回末席，徒工反来约他合开烤坊，卖能装汤、趁热泡软了吃的饼。那年寄给祁炊娘的包裹里，他头一回加了一只小汤碗。",
+    "abilities": [
+      {
+        "name": "硬饼请席",
+        "description": "面人得从里到外烤透，且有完整的一层硬壳，才听他指点，从炉边自己走向指定的位置。他能同时顾到的只有两个，柜上即便并排烤好第三个，也只是一件做得出色的饼，不会因为炉膛够大，就再生出一位听令的随从。"
+      },
+      {
+        "name": "借人挡半",
+        "description": "面人挡在前头时，第一记迎面撞击有一半分到外壳最完整的那只身上，金黄肩头先落饼屑，厨子本人少受半下。倘若来人绕开它们，直接到了厨子跟前，这份分担就没帮上忙，他对疼的畏惧反比普通人还重。"
+      },
+      {
+        "name": "两席合围",
+        "description": "他把两个面人分指两处，一个先出拳，另一个迟一拍在另一头跟上，正好封住同一列人的前路。金黄硬壳使这两下错落有致地接合。外壳一旦泡进水里，宽肩仍在，胳膊却软得迟迟伸不直，凑到一起也只剩慢慢的一次推搡。"
+      },
+      {
+        "name": "回炉收干",
+        "description": "饼壳进水，他得让其中一个停下，牵回炉边加热。烤进去的热能把水逼出去，壳面由软转脆。它若已碎掉一条腿，湿气逃走也不会把掉落的面屑接成腿。这期间另一只还在外面，只能靠自己顶住，得不到炉边这位伙伴补位。"
+      }
+    ],
+    "related": "祁炊娘、端汤的徒工",
+    "skills": [
+      {
+        "id": "xs056-skill-1",
+        "name": "硬饼请席",
+        "type": "小技能",
+        "target": "侧翼召唤",
+        "text": "召唤饼干兵 3 个大回合，继承 30% 最大生命、55% 物攻；满位时改为修复最低生命饼干兵 20%。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "面人得从里到外烤透，且有完整的一层硬壳，才听他指点，从炉边自己走向指定的位置。他能同时顾到的只有两个，柜上即便并排烤好第三个，也只是一件做得出色的饼，不会因为炉膛够大，就再生出一位听令的随从。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能",
+          "召唤"
+        ],
+        "narrativeAbility": "硬饼请席",
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 55,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs056-skill-2",
+        "name": "两席合围",
+        "type": "必杀",
+        "target": "敌方前排",
+        "text": "本体各 140% 物攻；每只未潮湿的饼干兵，再对前排生命比例最低者追 90% 继承物攻（最多 2 只；潮湿兵 45%）。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "干壳合围：90% → 100%。",
+        "visual": "两座金黄面人一前一后错拍挥拳，烘烤纹路在臂上依次发亮；泡湿的那一座只散出迟缓面屑，仍沿原路推去，不凭空恢复硬壳。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "两席合围",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 140,
+            "unit": "%"
+          },
+          {
+            "value": 90,
+            "unit": "%"
+          },
+          {
+            "value": 45,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs056-skill-3",
+        "name": "借人挡半",
+        "type": "被动",
+        "target": "自身与饼干兵",
+        "text": "有兵时，每轮第一记敌方普通单体攻击的 50% 由饼干兵承担。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "面人挡在前头时，第一记迎面撞击有一半分到外壳最完整的那只身上，金黄肩头先落饼屑，厨子本人少受半下。倘若来人绕开它们，直接到了厨子跟前，这份分担就没帮上忙，他对疼的畏惧反比普通人还重。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "借人挡半",
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs056-skill-4",
+        "name": "回炉收干",
+        "type": "被动",
+        "target": "自己的饼干兵",
+        "text": "饼干兵潮湿时双防 -30%；被火系命中后清除潮湿；饼干兵阵亡时，宁饼炉获得 10 怒。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "饼壳进水，他得让其中一个停下，牵回炉边加热。烤进去的热能把水逼出去，壳面由软转脆。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "回炉收干",
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs056-basic",
+      "name": "宁饼炉·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "近看，那两只粗手正把自己的罩衣下摆攥出一束小褶。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "硬饼请席",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2415,
+      "speed": 95,
+      "atk": 207,
+      "def": 179,
+      "spAtk": 175,
+      "spDef": 173
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与守护定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "硬饼请席 · 专精",
+        "text": "放弃本次小技能机会，烘干 1 只潮湿饼干兵并恢复其 20% 最大生命，随后只能普攻。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs042",
+        "targetIds": [
+          "xs042"
+        ],
+        "name": "宁饼炉 × 祁炊娘",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +16%",
+        "percent": 16,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "宁饼炉 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +13%",
+        "percent": 13,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs031",
+        "targetIds": [
+          "xs031"
+        ],
+        "name": "宁饼炉 × 费青瓷",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +11%",
+        "percent": 11,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs078",
+        "targetIds": [
+          "xs078"
+        ],
+        "name": "宁饼炉 × 宗拾夜",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +11%",
+        "percent": 11,
+        "stat": "atk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs042",
+        "name": "祁炊娘",
+        "type": "事件原句",
+        "text": "那年寄给祁炊娘的包裹里，他头一回加了一只小汤碗。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Charlotte_Cracker",
+      "originalName": "夏洛特·克力架",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "056-宁饼炉两位替席者",
+      "image": "assets/characters/Charlotte_Cracker.jpg",
+      "face": "assets/characters/Charlotte_Cracker-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c07",
+      "originalSkillNames": [
+        "饼干士兵",
+        "千手·饼干军势",
+        "怕痛的本体",
+        "饼干遇水"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "潮湿削弱饼干兵防御和军势伤害，范围清兵暴露本体20%承伤弱点；固定对角技能不会被替挡普攻的饼干兵挡住。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "anchorNames": [
+          "星墙"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 2100,
+          "atk": 180,
+          "def": 160,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "anchorBase": {
+          "hp": 2415,
+          "atk": 207,
+          "def": 176,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "original": {
+          "stats": {
+            "hp": 798,
+            "speed": 38,
+            "atk": 45,
+            "def": 79,
+            "spAtk": 38,
+            "spDef": 76
+          },
+          "base": {
+            "hp": 798,
+            "atk": 45,
+            "def": 79,
+            "spd": 38
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 798,
+          "mainAttack": 45,
+          "defense": 77.5,
+          "speed": 38
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.844444444,
+          "physicalDefense": 1.019354839,
+          "specialDefense": 0.980645161
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "他能同时顾到的只有两个，柜上即便并排烤好第三个，也只是一件做得出色的饼，不会因为炉膛够大，就再生出一位听令的随从。倘若来人绕开它们，直接到了厨子跟前，这份分担就没帮上忙，他对疼的畏惧反比普通人还重。",
+    "mechanic": {
+      "title": "两位替席者",
+      "summary": "硬饼请席：召唤饼干兵 3 个大回合，继承 30% 最大生命、55% 物攻；满位时改为修复最低生命饼干兵 20%。 两席合围：本体各 140% 物攻；每只未潮湿的饼干兵，再对前排生命比例最低者追 90% 继承物攻（最多 2 只；潮湿兵 45%）。",
+      "highlights": [
+        "硬饼请席",
+        "两席合围",
+        "借人挡半",
+        "回炉收干"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "硬饼请席",
+        "text": "他能同时顾到的只有两个，柜上即便并排烤好第三个，也只是一件做得出色的饼，不会因为炉膛够大，就再生出一位听令的随从。"
+      },
+      {
+        "name": "借人挡半",
+        "text": "倘若来人绕开它们，直接到了厨子跟前，这份分担就没帮上忙，他对疼的畏惧反比普通人还重。"
+      },
+      {
+        "name": "两席合围",
+        "text": "外壳一旦泡进水里，宽肩仍在，胳膊却软得迟迟伸不直，凑到一起也只剩慢慢的一次推搡。"
+      },
+      {
+        "name": "回炉收干",
+        "text": "这期间另一只还在外面，只能靠自己顶住，得不到炉边这位伙伴补位。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：奶油白与麦金；辅色：靛蓝；点缀：焦糖棕。",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs056-basic",
+          "name": "宁饼炉·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "近看，那两只粗手正把自己的罩衣下摆攥出一束小褶。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "硬饼请席"
+        },
+        "skills": [
+          {
+            "id": "xs056-skill-1",
+            "name": "硬饼请席",
+            "type": "小技能",
+            "target": "侧翼召唤",
+            "text": "召唤饼干兵 3 个大回合，继承 30% 最大生命、55% 物攻；满位时改为修复最低生命饼干兵 20%。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "面人得从里到外烤透，且有完整的一层硬壳，才听他指点，从炉边自己走向指定的位置。他能同时顾到的只有两个，柜上即便并排烤好第三个，也只是一件做得出色的饼，不会因为炉膛够大，就再生出一位听令的随从。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能",
+              "召唤"
+            ],
+            "narrativeAbility": "硬饼请席"
+          },
+          {
+            "id": "xs056-skill-2",
+            "name": "两席合围",
+            "type": "必杀",
+            "target": "敌方前排",
+            "text": "本体各 140% 物攻；每只未潮湿的饼干兵，再对前排生命比例最低者追 90% 继承物攻（最多 2 只；潮湿兵 45%）。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "干壳合围：90% → 100%。",
+            "visual": "两座金黄面人一前一后错拍挥拳，烘烤纹路在臂上依次发亮；泡湿的那一座只散出迟缓面屑，仍沿原路推去，不凭空恢复硬壳。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "两席合围",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs056-skill-3",
+            "name": "借人挡半",
+            "type": "被动",
+            "target": "自身与饼干兵",
+            "text": "有兵时，每轮第一记敌方普通单体攻击的 50% 由饼干兵承担。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "面人挡在前头时，第一记迎面撞击有一半分到外壳最完整的那只身上，金黄肩头先落饼屑，厨子本人少受半下。倘若来人绕开它们，直接到了厨子跟前，这份分担就没帮上忙，他对疼的畏惧反比普通人还重。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "借人挡半"
+          },
+          {
+            "id": "xs056-skill-4",
+            "name": "回炉收干",
+            "type": "被动",
+            "target": "自己的饼干兵",
+            "text": "饼干兵潮湿时双防 -30%；被火系命中后清除潮湿；饼干兵阵亡时，宁饼炉获得 10 怒。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "饼壳进水，他得让其中一个停下，牵回炉边加热。烤进去的热能把水逼出去，壳面由软转脆。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "回炉收干"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "self soldier",
+    "ultimate": "front p140 work"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 15,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs056/card.json",
+      "sha256": "c23ddbcaa9d799f0a52236ce64b1d7e5b075e98ee18723f2d0765ba1d0662f87",
+      "rarity": "SR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

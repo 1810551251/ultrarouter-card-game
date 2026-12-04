@@ -4,13 +4,13 @@ const vm = require("node:vm");
 const fs = require("node:fs");
 const path = require("node:path");
 const read = file=>fs.readFileSync(path.join(__dirname,"..",file),"utf8");
-const rules=JSON.parse(read("backend/model/gacha_cases.json"));
+const rules=JSON.parse(read("backend/model/catalogs/gacha_cases.json"));
 const plain=value=>JSON.parse(JSON.stringify(value));
 
 function fixture() {
   const book={date:"2026-11-26",opened:[],awarded:0,evidence:{key:2},endings:{}}, requests=[], girl={id:"c01",name:"领队"}, own={star:1,vigil:{path:"lantern",rank:1}}, view={id:"c01",tab:"cases",epoch:1}, select={checked:true};
   const ctx=vm.createContext({Store:{profile:{cases:rules},sessionEpoch:1,ready:()=>true,mutate:async(action,fields)=>{requests.push([action,plain(fields)]);return null;}},SAVE:{casebook:book},esc:String,GIRLS:[girl],currentWorkshop:()=>view,document:{querySelector:()=>select}});
-  const api=vm.runInContext(read("js/cases.js")+"\n;({casesWorkshopPanel,caseWorkshopAction})",ctx);
+  const api=vm.runInContext(read("frontend/js/features/activities/cases.js")+"\n;({casesWorkshopPanel,caseWorkshopAction})",ctx);
   return {book,requests,select,view,api,html:()=>api.casesWorkshopPanel(girl,own)};
 }
 

@@ -1,0 +1,665 @@
+{
+  "id": "xs041",
+  "name": "甘檐声",
+  "rarity": "SSR",
+  "elem": "fire",
+  "role": "sdps",
+  "atkType": "melee",
+  "fxColor": "#ee9265",
+  "desc": "甘檐声头一条船被官差征走时，她躲在床底，听他们喊船名也没敢答。干儿子苗燧白把剩饭端到床下，两人约定：以后自家船上，胆小的人也有位置。她后来牵头阻止征船，赎过斗场工人班蚀，把祝野杏视若家人，也罚过拿一船鸡蛋打赌的叶刻湾。这支船队的人未必都赞同她，却都记得一条：上过她的船，干活的日子就不会被从工钱簿上划去。",
+  "base": {
+    "hp": 2335,
+    "atk": 571,
+    "def": 119,
+    "spd": 116,
+    "spAtk": 354,
+    "spDef": 109,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "name": "甘檐声·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "敲骨海震",
+      "desc": "对一名敌人造成170%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 3,
+      "mult": 1.7
+    }
+  },
+  "img": "content/cards/xs041/assets/portrait.webp",
+  "battleImg": "content/cards/xs041/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "appearanceVersion": 2,
+    "palette": "炭黑与铁锈红为主，雾银发色、哑金和船木棕点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 炭黑与铁锈红为主，雾银发色、哑金和_1796283927622-q203o6cnukp_01.png",
+        "sourceSha256": "0c6854115282d0eea5072efccb30e41823c0920d128f2a1856ee3215c712d92b",
+        "sha256": "9be9c6400b539209ab369135fc488288e7855ecc3e443d06012fec4283c5e955",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 241826,
+        "originalWebpSha256": "bc5a0abaa67043a9d516fac0bda79b38685b221ea0757c55b510beff8c7807cd",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-508db10d-d694-4ea5-84dd-baf1f8f56605.png",
+        "sourceSha256": "5568866867c7f3b9f6c4121eb5546feb1063bdaac798140a78c11c49317c55b0",
+        "sha256": "8e94dbdca9c9e6711e5bdb26d84de4633ac275a05a852ba599b2d68a5105a30a",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.642186,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 161322,
+        "originalWebpSha256": "885034d09f57a75dbcbda5e1acdb42baddb3cb5a05ac30190e3113018dfc6f11",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs041",
+    "number": 41,
+    "name": "甘檐声",
+    "title": "沉舰的第五锤",
+    "rarity": "SSR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "旧火与潮路",
+    "faction": "船队",
+    "origin": "器物（短柄船锤，木骨留响）",
+    "address": "驮址·船队（人已亡，船队仍以她的名字排班）",
+    "biography": "甘檐声头一条船被官差征走时，她躲在床底，听他们喊船名也没敢答。干儿子苗燧白把剩饭端到床下，两人约定：以后自家船上，胆小的人也有位置。她后来牵头阻止征船，赎过斗场工人班蚀，把祝野杏视若家人，也罚过拿一船鸡蛋打赌的叶刻湾。这支船队的人未必都赞同她，却都记得一条：上过她的船，干活的日子就不会被从工钱簿上划去。",
+    "appearance": "甘檐声是一位英姿清朗的船锤少女，雾银色短发向后半束，额前留两缕柔软碎发，左眉旁一道浅色小疤像给她利落眉线点下的逗号。灰金眼睛目光坦然，笑时唇角只略略扬起，却让冷硬装备也显得可靠。炭黑长外衣在腰际以宽皮带束住，铁锈红内衬从开衩衣摆露出，白色袖口收得整齐，深棕长靴包着旧铜护片。短柄船锤斜握在手中，木柄留着磨亮的拇指窝；她站得平稳，锤头轻抵地面，像在替摇晃的世界敲定一拍，先听别人说完，才慢慢点头。",
+    "event": "封港时官舰把民船全串上征收索。甘檐声先让小渔船割索脱身，自己队伍的头桅却已同敌舰绷在一线，等全脱开，官舰就能拖走港里最后一批船。她在第四响把锤打实，官船从中断裂，自家的头桅也折下，夺了她的命。第五响沿木骨传出时，守在身边的船员已摸不到她的呼吸。如今渔船每年只敲四下，留下最后一下不替她敲。",
+    "abilities": [
+      {
+        "name": "敲骨海震",
+        "description": "短柄锤落在前后相连的船骨上，细震沿木骨跑，遇到绷实的连船索还能越过去，叫串成一列的船先从甲板和外壳起裂。锤声传得很远，震却不一定同行：早已割索漂开的那片浮板照样浮着，不会因离得近就裂开。"
+      },
+      {
+        "name": "裂响递手",
+        "description": "先有一层护壳被她敲破，还有劲没走尽时，压在裂处的下一只手会忽然一麻，像也握上了那柄船锤，贴上来的同伴可趁这股余波接一手力。手属于谁，锤不知道，混乱中若是对方先伸手抵住裂口，收到回响的就是对方。"
+      },
+      {
+        "name": "以背代舷",
+        "description": "她站定在船员与已裂开的舱壁之间，侧过身，用肩背迎沿坏木传来的第一震，后面扶墙的人因此能稳住几息，好松开卡着的绳或站回甲板中央。她不是把裂木重新接好，木屑还在往下掉，冲进肩胛的伤也会留下。"
+      },
+      {
+        "name": "木记末锤",
+        "description": "她握紧锤柄落下最后一击，让反震留在船骨里。人若死了，右手仍扣在柄上，木头会把积下的那一下补足，再响第五声。若在木骨回响前先把手从锤柄上取开，这一声就没有了。听见第五响，只能证明锤没脱手，不能证明握锤的人又活了。"
+      }
+    ],
+    "related": "苗燧白、班蚀、祝野杏、叶刻湾、鄂细沙",
+    "skills": [
+      {
+        "id": "xs041-skill-1",
+        "name": "敲骨海震",
+        "type": "小技能",
+        "target": "敌方全体",
+        "text": "170% 物攻；前排 +60%，并有 70% 概率破甲 2 回合；全体附潮湿 1 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "短柄船锤落在相连木骨上，海面先划过一根笔直亮线，震响随后才沿连船索追到敌阵。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "敲骨海震",
+        "quantities": [
+          {
+            "value": 170,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 70,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs041-skill-2",
+        "name": "裂响递手·断舷",
+        "type": "必杀",
+        "target": "敌方全体",
+        "text": "220% 物攻；护盾额外损失 100% 物攻的吸收量（溢出不转生命）；前排破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "裂响递手：实际击破至少一份护盾后，攻击最高的另一名友方获得余响（下次主动攻击伤害 +5%，1 回合）。每次施放仅一份。",
+        "visual": "木骨裂纹从前舷奔向后舷，护壳碎成层层白线；最后一道余震透过绷紧的船索，接到紧随其后的手边。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "裂响递手",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 220,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs041-skill-3",
+        "name": "以背代舷",
+        "type": "被动",
+        "target": "我方后排",
+        "text": "每名后排本场第一次降至 40% 以下时，甘檐声获得 1 层怒涛（双攻 +10%，上限 3），该后排获得 8% 甘檐声最大生命的护盾。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她侧过宽背站在舱壁之前，每有一名后排同伴第一次伤重，锤柄就多亮一圈沉金年轮，最多三圈。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "以背代舷",
+        "quantities": [
+          {
+            "value": 40,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 8,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs041-skill-4",
+        "name": "木记末锤",
+        "type": "被动",
+        "target": "敌方全体",
+        "text": "首次致命伤时，先以 150% 物攻震动敌方全体再阵亡；不复活，每场一次。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "生命停下以后，扣在锤柄上的右手没有松；船骨替她补足第五响，波纹越过全阵，握锤的人仍然没有醒来。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "木记末锤",
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs041-basic",
+      "name": "甘檐声·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "她一落锤，隔船的人先看见海面亮起一根笔直细线，等那线划过船影，自己脚底的甲板才咚地发响。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "敲骨海震",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2335,
+      "speed": 116,
+      "atk": 571,
+      "def": 119,
+      "spAtk": 354,
+      "spDef": 109
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与范围输出定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "震荡余波",
+        "text": "敲骨海震击破护盾后在本列留下余波 1 回合，下一次友方物理命中追 60% 物攻，每列一次。"
+      },
+      {
+        "star": 11,
+        "name": "家人的航路",
+        "text": "木记末锤发动前可消耗全部怒涛，每层使一名最低生命友方恢复 10% 甘檐声最大生命；仍正常阵亡。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs135",
+        "targetIds": [
+          "xs135"
+        ],
+        "name": "甘檐声 × 祝野杏",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +16%",
+        "percent": 16,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs052",
+        "targetIds": [
+          "xs052"
+        ],
+        "name": "甘檐声 × 苗燧白",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +14%",
+        "percent": 14,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs040",
+        "targetIds": [
+          "xs040"
+        ],
+        "name": "甘檐声 × 班蚀",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs038",
+        "targetIds": [
+          "xs038"
+        ],
+        "name": "甘檐声 × 蓝叩",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +13%",
+        "percent": 13,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs045",
+        "targetIds": [
+          "xs045"
+        ],
+        "name": "甘檐声 × 许单舟",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +13%",
+        "percent": 13,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs040",
+        "name": "班蚀",
+        "type": "生平原句",
+        "text": "她后来牵头阻止征船，赎过斗场工人班蚀，把祝野杏视若家人，也罚过拿一船鸡蛋打赌的叶刻湾。"
+      },
+      {
+        "targetId": "xs052",
+        "name": "苗燧白",
+        "type": "生平原句",
+        "text": "干儿子苗燧白把剩饭端到床下，两人约定：以后自家船上，胆小的人也有位置。"
+      },
+      {
+        "targetId": "xs135",
+        "name": "祝野杏",
+        "type": "生平原句",
+        "text": "她后来牵头阻止征船，赎过斗场工人班蚀，把祝野杏视若家人，也罚过拿一船鸡蛋打赌的叶刻湾。"
+      },
+      {
+        "targetId": "xs142",
+        "name": "叶刻湾",
+        "type": "生平原句",
+        "text": "她后来牵头阻止征船，赎过斗场工人班蚀，把祝野杏视若家人，也罚过拿一船鸡蛋打赌的叶刻湾。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "edward_newgate",
+      "originalName": "爱德华·纽盖特",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "041-甘檐声沉舰的第五锤",
+      "image": "assets/characters/edward_newgate.jpg",
+      "face": "assets/characters/edward_newgate-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c15",
+      "originalSkillNames": [
+        "震震·海震",
+        "震裂海域",
+        "家人的背影",
+        "旧时代的最后一击"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "首回合没有免费满怒；保护卡可抵消关键一次技能。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/area",
+        "anchorIds": [
+          "c15"
+        ],
+        "anchorNames": [
+          "月璃"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1340,
+          "atk": 325,
+          "def": 96,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 2144,
+          "atk": 585,
+          "def": 117.12,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 644,
+            "speed": 69,
+            "atk": 92,
+            "def": 55,
+            "spAtk": 57,
+            "spDef": 50
+          },
+          "base": {
+            "hp": 644,
+            "atk": 92,
+            "def": 55,
+            "spd": 69
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 591.428571429,
+          "mainAttack": 94.285714286,
+          "defense": 53.928571429,
+          "speed": 66.142857143
+        },
+        "factors": {
+          "hp": 1.088888889,
+          "mainAttack": 0.975757576,
+          "defense": 0.973509934,
+          "speed": 1.043196544
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.619565217,
+          "physicalDefense": 1.047619048,
+          "specialDefense": 0.952380952
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "锤声传得很远，震却不一定同行：早已割索漂开的那片浮板照样浮着，不会因离得近就裂开。手属于谁，锤不知道，混乱中若是对方先伸手抵住裂口，收到回响的就是对方。",
+    "mechanic": {
+      "title": "沉舰的第五锤",
+      "summary": "敲骨海震：170% 物攻；前排 +60%，并有 70% 概率破甲 2 回合；全体附潮湿 1 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 裂响递手·断舷：220% 物攻；护盾额外损失 100% 物攻的吸收量（溢出不转生命）；前排破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "highlights": [
+        "敲骨海震",
+        "裂响递手·断舷",
+        "以背代舷",
+        "木记末锤"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "敲骨海震",
+        "text": "锤声传得很远，震却不一定同行：早已割索漂开的那片浮板照样浮着，不会因离得近就裂开。"
+      },
+      {
+        "name": "裂响递手",
+        "text": "手属于谁，锤不知道，混乱中若是对方先伸手抵住裂口，收到回响的就是对方。"
+      },
+      {
+        "name": "以背代舷",
+        "text": "她不是把裂木重新接好，木屑还在往下掉，冲进肩胛的伤也会留下。"
+      },
+      {
+        "name": "木记末锤",
+        "text": "听见第五响，只能证明锤没脱手，不能证明握锤的人又活了。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "炭黑与铁锈红为主，雾银发色、哑金和船木棕点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs041-basic",
+          "name": "甘檐声·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "她一落锤，隔船的人先看见海面亮起一根笔直细线，等那线划过船影，自己脚底的甲板才咚地发响。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "敲骨海震"
+        },
+        "skills": [
+          {
+            "id": "xs041-skill-1",
+            "name": "敲骨海震",
+            "type": "小技能",
+            "target": "敌方全体",
+            "text": "170% 物攻；前排 +60%，并有 70% 概率破甲 2 回合；全体附潮湿 1 回合。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "短柄船锤落在相连木骨上，海面先划过一根笔直亮线，震响随后才沿连船索追到敌阵。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "敲骨海震"
+          },
+          {
+            "id": "xs041-skill-2",
+            "name": "裂响递手·断舷",
+            "type": "必杀",
+            "target": "敌方全体",
+            "text": "220% 物攻；护盾额外损失 100% 物攻的吸收量（溢出不转生命）；前排破甲 2 回合。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "裂响递手：实际击破至少一份护盾后，攻击最高的另一名友方获得余响（下次主动攻击伤害 +5%，1 回合）。每次施放仅一份。",
+            "visual": "木骨裂纹从前舷奔向后舷，护壳碎成层层白线；最后一道余震透过绷紧的船索，接到紧随其后的手边。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "裂响递手",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs041-skill-3",
+            "name": "以背代舷",
+            "type": "被动",
+            "target": "我方后排",
+            "text": "每名后排本场第一次降至 40% 以下时，甘檐声获得 1 层怒涛（双攻 +10%，上限 3），该后排获得 8% 甘檐声最大生命的护盾。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她侧过宽背站在舱壁之前，每有一名后排同伴第一次伤重，锤柄就多亮一圈沉金年轮，最多三圈。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "以背代舷"
+          },
+          {
+            "id": "xs041-skill-4",
+            "name": "木记末锤",
+            "type": "被动",
+            "target": "敌方全体",
+            "text": "首次致命伤时，先以 150% 物攻震动敌方全体再阵亡；不复活，每场一次。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "生命停下以后，扣在锤柄上的右手没有松；船骨替她补足第五响，波纹越过全阵，握锤的人仍然没有醒来。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "木记末锤"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "all p170 wet",
+    "ultimate": "all p220 armor"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 25,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs041/card.json",
+      "sha256": "d2eaa71319a0b7285bb7e477a8faf0250a8764f47eeeda87296d6927a6a354a7",
+      "rarity": "SSR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

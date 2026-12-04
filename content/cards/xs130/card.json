@@ -1,0 +1,758 @@
+{
+  "id": "xs130",
+  "name": "凌若牙",
+  "rarity": "SSR",
+  "elem": "ice",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#94d5ed",
+  "desc": "凌若牙长在一座一直未能取名的小关。收税时它算城，风雪压坏屋顶、要钱修房时又只算一段城墙。她年少便戴一副长角守关盔，在门洞里收留没人接回家的孩子。盐海的祝野杏有年押送冬料，带来一车可以当柴的旧船板。见孩子们只能蹲在门口，就从柴堆里挑出两块仍能负重的，和若牙一起搭了条长凳。听她说起自己曾经烧错过一个孩子的家，若牙在登簿上好好记了这位过客，也学游侠步逢蒲的样子，在名字旁边画路。步逢蒲真来那日，没给关口起个漂亮名字，只把旅途日记借她：有些地方是先有人喊惯了，才有人写上图。",
+  "base": {
+    "hp": 3360,
+    "atk": 324,
+    "def": 199,
+    "spd": 95,
+    "spAtk": 271,
+    "spDef": 191,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs130-basic",
+      "name": "凌若牙·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs130-skill-1",
+      "name": "雪牙守门",
+      "desc": "各 200% 特攻，+1 层寒意；自身获得 20% 最大生命的护盾。",
+      "targetDescription": "敌方一列及自身",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 200,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs130-skill-2",
+      "name": "镜山冰甲",
+      "desc": "生成冰甲 2 回合，吸收 260% 特攻伤害；被击破时对攻击者造成 180% 物攻并 +1 层寒意（每份冰甲反击一次）。冰甲存在期间，首次受到的硬控时长缩短为 0。",
+      "targetDescription": "自身",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "裂面认寒：攻击者此前已有寒意时，反击倍率由 180% 提高至 195% 物攻。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 260,
+          "unit": "%"
+        },
+        {
+          "value": 180,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs130-skill-3",
+        "name": "残镜熄火",
+        "desc": "每轮首次获得灼烧时，可消耗初始冰甲吸收量 30% 的剩余冰甲，移除该层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs130-skill-4",
+        "name": "借来的胆",
+        "desc": "首次必杀后，同列另一人获得意志 2 回合（下一次硬控时长缩短为 0）。",
+        "targetDescription": "同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs130/assets/portrait.webp",
+  "battleImg": "content/cards/xs130/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 霜白为主，藏青为辅，绯红与冰青点缀_1796334349843-2n2ym4r3xty_01.png",
+        "sourceSha256": "eebbef382bc0a5e4e3abb0a61bd6469eb1cfa2fbe7174e1da751618615fb251d",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 291822,
+        "sha256": "8164fb15b953e4039ed65a179f7a889b12d21c5cf01bdfda47f47546af55e030",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 霜白为主，藏青为辅，绯红与冰青点缀_1796334349843-2n2ym4r3xty_01.png",
+        "sourceSha256": "eebbef382bc0a5e4e3abb0a61bd6469eb1cfa2fbe7174e1da751618615fb251d",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 291822,
+        "sha256": "8164fb15b953e4039ed65a179f7a889b12d21c5cf01bdfda47f47546af55e030",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs130",
+    "number": 130,
+    "name": "凌若牙",
+    "title": "碎镜关主",
+    "rarity": "SSR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "ice",
+    "elementLabel": "霜",
+    "color": "#94d5ed",
+    "group": "远岸来信",
+    "faction": "钉址，一座一直未能取名的小关，门洞里的长凳",
+    "origin": "天赋异能（雪牙守门、镜山冰甲），可现白牙冰兽形",
+    "address": "钉址，一座一直未能取名的小关，门洞里的长凳",
+    "biography": "凌若牙长在一座一直未能取名的小关。收税时它算城，风雪压坏屋顶、要钱修房时又只算一段城墙。她年少便戴一副长角守关盔，在门洞里收留没人接回家的孩子。盐海的祝野杏有年押送冬料，带来一车可以当柴的旧船板。见孩子们只能蹲在门口，就从柴堆里挑出两块仍能负重的，和若牙一起搭了条长凳。听她说起自己曾经烧错过一个孩子的家，若牙在登簿上好好记了这位过客，也学游侠步逢蒲的样子，在名字旁边画路。步逢蒲真来那日，没给关口起个漂亮名字，只把旅途日记借她：有些地方是先有人喊惯了，才有人写上图。",
+    "appearance": "凌若牙是眉目明朗的守关少女，额角一双短角由朱红渐淡成骨白，像雪枝上最后未落的红梅。过膝白发分成两股粗辫，发尾浸着冰青，衬着一双清亮蓝眼，微扬的唇角带着直爽笑意。藏青短襟战衣束出利落腰线，绯红肩披在胸前打结，白边裙片叠在深色长裤外，皮靴侧面压着细银护甲；肩头横着缺了一齿的长铁杖，杖柄缠红绳。她先把一股辫子拨到身前，再偏头看向伙伴，握杖的手指轻轻一紧；外表像迎风亮起的寒霜，说话时却总把眉眼放得很暖。",
+    "event": "关署要封门，把未入户籍的孩子赶去雪里。一名守役挥锤砸她的镜甲，镜面才裂，门上巡火灯已经翻倒，妖火沿他的双手爬了上去。只要等他再落一锤，他就会吃到碎甲的反击。若牙却先拆下余冰，裹住他的双手，自己裸着胳膊站在雪里。后来把钥匙送到门洞的，是同一个守役。孩子们半带玩笑，开始把两人一齐烘过手的地方叫作\"热手关\"。三年后，步逢蒲收回日记，发现她没在第一页写自己的名字，倒在地图上原先空着的地方补了这三个字。",
+    "abilities": [
+      {
+        "name": "雪牙守门",
+        "description": "她双脚踏住门槛，身躯拔高成仍用两足站立的白牙冰兽。铁杖在身侧带过一道寒息，前臂、肩头、宽阔的背便依次结上护冰。转身时她先招呼旁人让开，杖是过去了，厚厚一扇冰肩还跟在后头，足够把长凳整个扫翻。"
+      },
+      {
+        "name": "镜山冰甲",
+        "description": "新甲亮得照得出人的眉眼。第一道裂纹横过镜中人的脸，什么也没有发生。直到一击将整片甲真正打碎，寒力才沿裂纹原路折回，找上打碎它的人。冰片落在地上，再踢一脚也不会折回第二次。她自己解下完整的甲，更不会。"
+      },
+      {
+        "name": "残镜熄火",
+        "description": "甲上还留着足够厚的冰，她就能从裂边剥下一层，压在刚蹿起的妖火上，等火光在冰底一点点暗掉。这层冰可以给自己，也可以拿去包住方才砸她的人那双手。冰已经留在别人手上，她的臂膀就少了一层，再来的风直接透进袖口。"
+      },
+      {
+        "name": "借来的胆",
+        "description": "头一次甲碎，她想起日记里的守桥人，叫出那人的名字。刚才吓得不能动的伙伴就站在肩边，听见她还喊得出声，凝住的一口气终于吐出来，膝盖也能挪一步。这份胆子够人从一场惊惧里走出去。若脚踝确实绑着绳，还得有人来解绳结。"
+      }
+    ],
+    "related": "祝野杏（盐海押料人）、步逢蒲（游侠，日记）、关署、守役",
+    "skills": [
+      {
+        "id": "xs130-skill-1",
+        "name": "雪牙守门",
+        "type": "小技能",
+        "target": "敌方一列及自身",
+        "text": "各 200% 特攻，+1 层寒意；自身获得 20% 最大生命的护盾。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她双脚踏住门槛，身躯拔高成仍用两足站立的白牙冰兽。铁杖在身侧带过一道寒息，前臂、肩头、宽阔的背便依次结上护冰。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "雪牙守门",
+        "quantities": [
+          {
+            "value": 200,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs130-skill-2",
+        "name": "镜山冰甲",
+        "type": "必杀",
+        "target": "自身",
+        "text": "生成冰甲 2 回合，吸收 260% 特攻伤害；被击破时对攻击者造成 180% 物攻并 +1 层寒意（每份冰甲反击一次）。冰甲存在期间，首次受到的硬控时长缩短为 0。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "裂面认寒：攻击者此前已有寒意时，反击倍率由 180% 提高至 195% 物攻。",
+        "visual": "护冰从肩头铺成映得见眉眼的镜山，裂纹经过时只闪不响；整片冰甲被打碎的一刻，每道裂面都映出攻击者，寒光沿这些倒影折回成一束碎镜长虹。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "镜山冰甲",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 260,
+            "unit": "%"
+          },
+          {
+            "value": 180,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs130-skill-3",
+        "name": "残镜熄火",
+        "type": "被动",
+        "target": "自身",
+        "text": "每轮首次获得灼烧时，可消耗初始冰甲吸收量 30% 的剩余冰甲，移除该层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "甲上还留着足够厚的冰，她就能从裂边剥下一层，压在刚蹿起的妖火上，等火光在冰底一点点暗掉。这层冰可以给自己，也可以拿去包住方才砸她的人那双手。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "残镜熄火",
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs130-skill-4",
+        "name": "借来的胆",
+        "type": "被动",
+        "target": "同列友方",
+        "text": "首次必杀后，同列另一人获得意志 2 回合（下一次硬控时长缩短为 0）。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "头一次甲碎，她想起日记里的守桥人，叫出那人的名字。刚才吓得不能动的伙伴就站在肩边，听见她还喊得出声，凝住的一口气终于吐出来，膝盖也能挪一步。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "借来的胆",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs130-basic",
+      "name": "凌若牙·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "化兽前她会先往身旁看一眼，嘴边结起细细一圈冰晶，两股长发蓬开如白狼背毛，长凳上顷刻就没她能坐的地方了。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "雪牙守门",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 3360,
+      "speed": 95,
+      "atk": 324,
+      "def": 199,
+      "spAtk": 271,
+      "spDef": 191
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与守护定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "冰甲替身",
+        "text": "镜山冰甲可改为给同列另一友方冰甲，倍率仍 260%，反击仍按凌若牙属性。"
+      },
+      {
+        "star": 11,
+        "name": "护国反攻",
+        "text": "冰甲被击破两次后，下一次雷鸣类攻击追 140% 物攻意志，并清掉目标 1 个攻击增益。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs135",
+        "targetIds": [
+          "xs135"
+        ],
+        "name": "凌若牙 × 祝野杏",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +15%",
+        "percent": 15,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs137",
+        "targetIds": [
+          "xs137"
+        ],
+        "name": "凌若牙 × 梅尽弦",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +13%",
+        "percent": 13,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs115",
+        "targetIds": [
+          "xs115"
+        ],
+        "name": "凌若牙 × 苗白檐",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +11%",
+        "percent": 11,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs037",
+        "targetIds": [
+          "xs037"
+        ],
+        "name": "凌若牙 × 瞿砥潮",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +11%",
+        "percent": 11,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs036",
+        "targetIds": [
+          "xs036"
+        ],
+        "name": "凌若牙 × 房晚墨",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs131",
+        "name": "步逢蒲",
+        "type": "事件原句",
+        "text": "三年后，步逢蒲收回日记，发现她没在第一页写自己的名字，倒在地图上原先空着的地方补了这三个字。"
+      },
+      {
+        "targetId": "xs135",
+        "name": "祝野杏",
+        "type": "生平原句",
+        "text": "盐海的祝野杏有年押送冬料，带来一车可以当柴的旧船板。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "YAMATO",
+      "originalName": "大和",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "130-凌若牙碎镜关主",
+      "image": "assets/characters/YAMATO.jpg",
+      "face": "assets/characters/YAMATO-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c07",
+      "originalSkillNames": [
+        "无侍冰牙·护国",
+        "镜山·冰甲反击",
+        "大口真神",
+        "御田的航海日记"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "先手破冰会提前解除控制；免控队让寒意只能减速。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "anchorNames": [
+          "星墙"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 2100,
+          "atk": 180,
+          "def": 160,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "anchorBase": {
+          "hp": 3360,
+          "atk": 324,
+          "def": 195.2,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "original": {
+          "stats": {
+            "hp": 965,
+            "speed": 46,
+            "atk": 55,
+            "def": 96,
+            "spAtk": 46,
+            "spDef": 92
+          },
+          "base": {
+            "hp": 965,
+            "atk": 55,
+            "def": 96,
+            "spd": 46
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 965,
+          "mainAttack": 55,
+          "defense": 94,
+          "speed": 46
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.836363636,
+          "physicalDefense": 1.021276596,
+          "specialDefense": 0.978723404
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "转身时她先招呼旁人让开，杖是过去了，厚厚一扇冰肩还跟在后头，足够把长凳整个扫翻。她自己解下完整的甲，更不会。",
+    "mechanic": {
+      "title": "碎镜关主",
+      "summary": "雪牙守门：各 200% 特攻，+1 层寒意；自身获得 20% 最大生命的护盾。 镜山冰甲：生成冰甲 2 回合，吸收 260% 特攻伤害；被击破时对攻击者造成 180% 物攻并 +1 层寒意（每份冰甲反击一次）。冰甲存在期间，首次受到的硬控时长缩短为 0。",
+      "highlights": [
+        "雪牙守门",
+        "镜山冰甲",
+        "残镜熄火",
+        "借来的胆"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "雪牙守门",
+        "text": "转身时她先招呼旁人让开，杖是过去了，厚厚一扇冰肩还跟在后头，足够把长凳整个扫翻。"
+      },
+      {
+        "name": "镜山冰甲",
+        "text": "她自己解下完整的甲，更不会。"
+      },
+      {
+        "name": "残镜熄火",
+        "text": "冰已经留在别人手上，她的臂膀就少了一层，再来的风直接透进袖口。"
+      },
+      {
+        "name": "借来的胆",
+        "text": "若脚踝确实绑着绳，还得有人来解绳结。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "霜白为主，藏青为辅，绯红与冰青点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs130-basic",
+          "name": "凌若牙·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "化兽前她会先往身旁看一眼，嘴边结起细细一圈冰晶，两股长发蓬开如白狼背毛，长凳上顷刻就没她能坐的地方了。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "雪牙守门"
+        },
+        "skills": [
+          {
+            "id": "xs130-skill-1",
+            "name": "雪牙守门",
+            "type": "小技能",
+            "target": "敌方一列及自身",
+            "text": "各 200% 特攻，+1 层寒意；自身获得 20% 最大生命的护盾。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她双脚踏住门槛，身躯拔高成仍用两足站立的白牙冰兽。铁杖在身侧带过一道寒息，前臂、肩头、宽阔的背便依次结上护冰。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "雪牙守门"
+          },
+          {
+            "id": "xs130-skill-2",
+            "name": "镜山冰甲",
+            "type": "必杀",
+            "target": "自身",
+            "text": "生成冰甲 2 回合，吸收 260% 特攻伤害；被击破时对攻击者造成 180% 物攻并 +1 层寒意（每份冰甲反击一次）。冰甲存在期间，首次受到的硬控时长缩短为 0。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "裂面认寒：攻击者此前已有寒意时，反击倍率由 180% 提高至 195% 物攻。",
+            "visual": "护冰从肩头铺成映得见眉眼的镜山，裂纹经过时只闪不响；整片冰甲被打碎的一刻，每道裂面都映出攻击者，寒光沿这些倒影折回成一束碎镜长虹。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "镜山冰甲",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs130-skill-3",
+            "name": "残镜熄火",
+            "type": "被动",
+            "target": "自身",
+            "text": "每轮首次获得灼烧时，可消耗初始冰甲吸收量 30% 的剩余冰甲，移除该层。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "甲上还留着足够厚的冰，她就能从裂边剥下一层，压在刚蹿起的妖火上，等火光在冰底一点点暗掉。这层冰可以给自己，也可以拿去包住方才砸她的人那双手。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "残镜熄火"
+          },
+          {
+            "id": "xs130-skill-4",
+            "name": "借来的胆",
+            "type": "被动",
+            "target": "同列友方",
+            "text": "首次必杀后，同列另一人获得意志 2 回合（下一次硬控时长缩短为 0）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "头一次甲碎，她想起日记里的守桥人，叫出那人的名字。刚才吓得不能动的伙伴就站在肩边，听见她还喊得出声，凝住的一口气终于吐出来，膝盖也能挪一步。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "借来的胆"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "col m200 chill",
+    "ultimate": "self shield260 immune"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs130/card.json",
+      "sha256": "64629f2a310a8b7072e1d089bb4cbe944ec32f24c81214c9c67493d8c560afc5"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

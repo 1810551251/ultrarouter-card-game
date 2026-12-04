@@ -45,7 +45,7 @@ type gachaGiftCode struct {
 	Resources map[string]int `json:"resources"`
 }
 
-//go:embed gacha_mail.json
+//go:embed catalogs/gacha_mail.json
 var gachaGiftJSON []byte
 
 var gachaGiftCodes = func() []gachaGiftCode {

@@ -1,24 +1,24 @@
 {
   "format": 1,
-  "reviewed_on": "2026-12-01",
+  "reviewed_on": "2026-12-04",
   "credential_values_recorded": false,
   "files": {
     "backend/model/gacha_game_test.go": {
-      "sha256": "1a96cf43c6e567da8bfbb6244d37d37a16c9303d23344bfdd11462d6075c20e3",
+      "sha256": "f3f5dd0722c9557761b811e5789bd4f451b0ad4e2b179a2bc4f0a332dabe844c",
       "categories": [
         "quoted_secret"
       ],
       "reason": "Reviewed synthetic test account, mock response or test URL; no production values or production connections."
     },
     "tests/server-authority-check.js": {
-      "sha256": "80d1cc91d81ec7a7eb1cf8dd7cde420f8ff8b7f319491c088c403d8a895e3a39",
+      "sha256": "eed9f04a32da1a9e1a87f28627e36c014def855e569389d396255aa6a50e395e",
       "categories": [
         "quoted_secret"
       ],
       "reason": "Reviewed synthetic test account, mock response or test URL; no production values or production connections."
     },
     "tests/server-ui-check.js": {
-      "sha256": "5bf61555c41df628d04ddbe43b475dfc53a85bd075d47ce3ec84295f4b0be650",
+      "sha256": "0dcfa4263e88aa2bb8d6330ec923e0c20ebc8a1d3d1ecd6339c6c9c7f1bbc3c1",
       "categories": [
         "quoted_secret"
       ],

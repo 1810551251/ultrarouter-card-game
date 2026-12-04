@@ -1,0 +1,213 @@
+{
+  "edition": 2,
+  "rank_min_points": 51,
+  "editions": {
+    "1": {
+      "shard_percent": 55,
+      "chests": [
+        {
+          "points": 3,
+          "shards": 2,
+          "tickets": 0
+        },
+        {
+          "points": 8,
+          "shards": 3,
+          "tickets": 1
+        },
+        {
+          "points": 16,
+          "shards": 5,
+          "tickets": 1
+        },
+        {
+          "points": 30,
+          "shards": 7,
+          "tickets": 2
+        },
+        {
+          "points": 50,
+          "shards": 10,
+          "tickets": 2
+        }
+      ],
+      "tiers": [
+        {
+          "through": 1,
+          "shards": 40
+        },
+        {
+          "through": 2,
+          "shards": 24
+        },
+        {
+          "through": 3,
+          "shards": 15
+        },
+        {
+          "through": 5,
+          "shards": 8
+        },
+        {
+          "through": 10,
+          "shards": 5
+        },
+        {
+          "through": 20,
+          "shards": 3
+        }
+      ]
+    },
+    "2": {
+      "shard_percent": 18,
+      "chests": [
+        {
+          "points": 3,
+          "shards": 4,
+          "tickets": 0
+        },
+        {
+          "points": 8,
+          "shards": 6,
+          "tickets": 2
+        },
+        {
+          "points": 16,
+          "shards": 10,
+          "tickets": 2
+        },
+        {
+          "points": 30,
+          "shards": 14,
+          "tickets": 4
+        },
+        {
+          "points": 50,
+          "shards": 20,
+          "tickets": 4
+        }
+      ],
+      "tiers": [
+        {
+          "through": 1,
+          "shards": 80
+        },
+        {
+          "through": 2,
+          "shards": 48
+        },
+        {
+          "through": 3,
+          "shards": 30
+        },
+        {
+          "through": 5,
+          "shards": 16
+        },
+        {
+          "through": 10,
+          "shards": 10
+        },
+        {
+          "through": 20,
+          "shards": 6
+        }
+      ],
+      "cards": [
+        {
+          "rarity": "SSR",
+          "basis_points": 10
+        },
+        {
+          "rarity": "SR",
+          "basis_points": 1190
+        },
+        {
+          "rarity": "R",
+          "basis_points": 7000
+        }
+      ]
+    }
+  },
+  "rotations": [
+    {
+      "starts": "2026-01-05",
+      "heroes": [
+        "c03",
+        "c15",
+        "c27"
+      ],
+      "edition": 1
+    },
+    {
+      "starts": "2026-11-30",
+      "heroes": [
+        "xs039"
+      ],
+      "edition": 2
+    },
+    {
+      "starts": "2026-12-07",
+      "heroes": [
+        "xs078",
+        "xs080",
+        "xs082",
+        "xs040",
+        "xs042",
+        "xs137",
+        "xs049",
+        "xs141",
+        "xs052",
+        "xs121",
+        "xs123"
+      ],
+      "edition": 2
+    }
+  ],
+  "next_roster": [
+    {
+      "id": "xs078",
+      "name": "宗拾夜"
+    },
+    {
+      "id": "xs080",
+      "name": "佘藏晦"
+    },
+    {
+      "id": "xs082",
+      "name": "费无恙"
+    },
+    {
+      "id": "xs040",
+      "name": "班蚀"
+    },
+    {
+      "id": "xs042",
+      "name": "祁炊娘"
+    },
+    {
+      "id": "xs137",
+      "name": "梅尽弦"
+    },
+    {
+      "id": "xs049",
+      "name": "莫垂星"
+    },
+    {
+      "id": "xs141",
+      "name": "黎梭音"
+    },
+    {
+      "id": "xs052",
+      "name": "苗燧白"
+    },
+    {
+      "id": "xs121",
+      "name": "段鸣铁"
+    },
+    {
+      "id": "xs123",
+      "name": "封砚秋"
+    }
+  ]
+}

@@ -27,10 +27,105 @@ type GachaGuildProgress struct {
 	Activity      *GachaGuildActivity `json:"activity,omitempty"`
 }
 
+// Keep the published growth thresholds; new content must not slow existing guilds.
 var guildLevelXP = [...]int{0, 1800, 6000, 14000, 28000, 50000, 82000, 126000, 184000, 260000}
+var guildGrowthV3LevelXP = [...]int{0, 1800, 6000, 14000, 28000, 50000, 82000, 126000, 184000, 260000}
+var guildGrowthV4LevelXP = [...]int{0, 27100, 82700, 184500, 346500, 593700, 932000, 1362100, 1912200, 2580300}
 var guildLegacyLevelXP = [...]int{0, 100, 250, 450, 700, 1000, 1400, 1850, 2350, 3000}
 
-const guildRaidVersion = 3
+const guildRaidVersion = 4
+
+const (
+	guildGrowthVersion      = 5
+	guildBaseCapacity       = 10
+	guildCapacityStep       = 5
+	guildGrowthRepairReason = "legacy_max_level_capacity"
+)
+
+// The old maximum was promoted to the new maximum without recording its origin.
+// Retain the prior values when applying the one-time capacity-based correction.
+type GachaGuildGrowthRepair struct {
+	// Absent in the first repair schema: zero therefore means version 3 XP.
+	// Old audit values stay immutable when the growth table changes.
+	Version         int    `json:"version,omitempty"`
+	PreviousVersion int    `json:"previous_version"`
+	PreviousXP      int    `json:"previous_xp"`
+	Members         int    `json:"members"`
+	XP              int    `json:"xp"`
+	Reason          string `json:"reason"`
+}
+
+func guildRosterMinimumXP(members int) (int, bool) {
+	if members < 1 || members > guildBaseCapacity+guildCapacityStep*(len(guildLevelXP)-1) {
+		return 0, false
+	}
+	levelIndex := max(0, (members-guildBaseCapacity+guildCapacityStep-1)/guildCapacityStep)
+	return guildLevelXP[levelIndex], true
+}
+
+func legacyGuildMaximum(version, xp int) bool {
+	return version == 0 && xp == guildLegacyLevelXP[len(guildLegacyLevelXP)-1] || version == 2 && xp == guildGrowthV3LevelXP[len(guildGrowthV3LevelXP)-1]
+}
+
+func guildMapGrowthXP(xp int, from []int) (int, bool) {
+	if len(from) != len(guildLevelXP) || xp < 0 || xp > from[len(from)-1] {
+		return 0, false
+	}
+	for index := len(from) - 1; index >= 0; index-- {
+		if xp < from[index] {
+			continue
+		}
+		if index == len(from)-1 {
+			return guildLevelXP[index], true
+		}
+		progress := int64(xp - from[index])
+		span := int64(guildLevelXP[index+1] - guildLevelXP[index])
+		return guildLevelXP[index] + int(progress*span/int64(from[index+1]-from[index])), true
+	}
+	return 0, false
+}
+
+func validGuildGrowthRepair(guild *GachaGuildState) bool {
+	repair := guild.GrowthRepair
+	if repair == nil {
+		return true
+	}
+	xp, valid := guildRosterMinimumXP(repair.Members)
+	if !valid || !legacyGuildMaximum(repair.PreviousVersion, repair.PreviousXP) || repair.Reason != guildGrowthRepairReason {
+		return false
+	}
+	index := max(0, (repair.Members-guildBaseCapacity+guildCapacityStep-1)/guildCapacityStep)
+	switch repair.Version {
+	case 0, 3:
+		if repair.XP != guildGrowthV3LevelXP[index] {
+			return false
+		}
+		if guild.GrowthVersion != 3 && guild.GrowthVersion != 4 && guild.GrowthVersion != guildGrowthVersion {
+			return false
+		}
+	case 4:
+		if repair.XP != guildGrowthV4LevelXP[index] ||
+			guild.GrowthVersion != 4 && guild.GrowthVersion != guildGrowthVersion {
+			return false
+		}
+	default:
+		return false
+	}
+	projected, valid := guildMapGrowthXP(guild.XP, guildGrowthTable(guild.GrowthVersion))
+	return valid && projected >= xp
+}
+
+func guildGrowthTable(version int) []int {
+	switch version {
+	case 0:
+		return guildLegacyLevelXP[:]
+	case 2, 3, guildGrowthVersion:
+		return guildGrowthV3LevelXP[:]
+	case 4:
+		return guildGrowthV4LevelXP[:]
+	}
+	return nil
+}
 
 type guildRaidRule struct {
 	Name        string
@@ -42,16 +137,82 @@ type guildRaidRule struct {
 	XP          int
 	Resources   map[string]int
 	Mechanic    string
+	Afflictions []string
 	Description string
 }
 
-var guildRaids = [...]guildRaidRule{
+// IDs 1..5 and their entitlement bits remain stable across raid editions.
+// Display and default attack order follow unlock levels, never array position.
+var guildRaidOrder = [...]int{1, 6, 2, 7, 3, 8, 4, 9, 5, 10}
+
+var guildRaidV3 = [...]guildRaidRule{
 	{Name: "暗礁守卫", Level: 1, HP: 1300000, Attack: 550, Defense: 80, Coins: 300, XP: 200, Resources: map[string]int{"training_manual": 12, "training_ink": 30, "break_seal": 4, "mat_sr": 12}, Mechanic: "fury", Description: "每回合攻击增强；组织轮番进攻，在狂怒压垮阵容前积累伤害。"},
 	{Name: "深潮统领", Level: 3, HP: 8500000, Attack: 1800, Defense: 160, Coins: 500, XP: 400, Resources: map[string]int{"training_manual": 20, "training_ink": 50, "break_seal": 8, "forge_ore": 35, "mat_ssr": 8}, Mechanic: "venom", Description: "普通攻击可能附加持续侵蚀；治疗与抗性能够延长输出时间。"},
 	{Name: "深渊主宰", Level: 5, HP: 42000000, Attack: 5000, Defense: 280, Coins: 800, XP: 700, Resources: map[string]int{"expedition_atlas": 15, "training_ink": 80, "break_seal": 15, "weapon_core": 6, "mat_ssr": 15}, Mechanic: "reflection", Description: "受到伤害会反射给攻击者；搭配护盾和治疗维持全队。"},
 	{Name: "永夜司钟", Level: 7, HP: 135000000, Attack: 10000, Defense: 450, Coins: 1200, XP: 1100, Resources: map[string]int{"expedition_atlas": 25, "training_ink": 120, "break_seal": 25, "weapon_core": 12, "gem_ticket": 8, "mat_ssr": 25}, Mechanic: "silence", Description: "偶数回合的普通攻击削减目标怒气；依靠协同蓄怒争取技能释放。"},
 	{Name: "终焉潮皇", Level: 9, HP: 360000000, Attack: 18000, Defense: 700, Coins: 1800, XP: 1600, Resources: map[string]int{"expedition_atlas": 40, "training_ink": 180, "break_seal": 40, "weapon_core": 20, "chip_ticket": 12, "mat_ssr": 40}, Mechanic: "fury", Description: "随回合不断狂化的最终首领；集结高阶队伍共同攻破三亿六千万生命。"},
 }
+
+var guildRaids = func() [10]guildRaidRule {
+	var rules [10]guildRaidRule
+	copy(rules[:5], guildRaidV3[:])
+	names := []string{"禁潮巡卫", "断帆织影", "溺星巨像", "蚀月判官", "寂海终裁"}
+	mechanics := []string{"barrier", "regrowth", "fury", "reflection", "fury"}
+	mechanicDescriptions := map[string]string{
+		"barrier":    "每三回合展开生命上限 12% 的护盾，护盾总量不超过基础攻击的 8 倍。",
+		"regrowth":   "每回合回复生命上限 8%，单次不超过基础攻击的 2 倍；受到侵蚀时恢复量降至四分之一。",
+		"fury":       "每回合攻击增强，组织轮番进攻累积伤害。",
+		"reflection": "受到伤害会反射 12% 给攻击者，每次不超过攻击者最大生命的 6%；搭配治疗维持队伍。",
+	}
+	for index := range 5 {
+		lower := guildRaidV3[index]
+		upper := lower
+		if index < 4 {
+			upper = guildRaidV3[index+1]
+		}
+		rule := guildRaidRule{Name: names[index], Level: 2 + index*2, HP: (lower.HP + upper.HP) / 2,
+			Attack: (lower.Attack + upper.Attack) / 2, Defense: (lower.Defense + upper.Defense) / 2,
+			Coins: (lower.Coins + upper.Coins) / 2, XP: (lower.XP + upper.XP) / 2,
+			Resources: map[string]int{}, Mechanic: mechanics[index]}
+		for id, amount := range lower.Resources {
+			rule.Resources[id] = (amount + upper.Resources[id]) / 2
+		}
+		for id, amount := range upper.Resources {
+			if _, exists := rule.Resources[id]; !exists {
+				rule.Resources[id] = amount / 2
+			}
+		}
+		if index == 4 {
+			previous := guildRaidV3[3]
+			rule.HP += (lower.HP - previous.HP) / 2
+			rule.Attack += (lower.Attack - previous.Attack) / 2
+			rule.Defense += (lower.Defense - previous.Defense) / 2
+		}
+		rules[index+5] = rule
+	}
+	afflictions := [][]string{
+		{"silence"}, {"silence", "slow"}, {"silence", "venom"}, {"silence", "armor_break"},
+		{"silence", "armor_break", "venom"}, {"silence", "slow", "venom"},
+		{"silence", "armor_break", "slow"}, {"silence", "armor_break", "slow", "venom"},
+		{"silence", "armor_break", "slow", "venom"}, {"silence", "armor_break", "slow", "venom"},
+	}
+	labels := map[string]string{"silence": "禁魔：禁止释放怒气技能 1 次行动，保留怒气，可净化",
+		"armor_break": "破甲：防御降低 30%，持续 2 次行动", "slow": "迟滞：速度降低 20%，持续 2 次行动",
+		"venom": "侵蚀：每次按最大生命 2% 结算，上限为首领攻击的 35%，持续 2 次行动"}
+	for index := 5; index < len(rules); index++ {
+		rule := &rules[index]
+		// Additional bosses may use new mechanics; the five published bosses stay unchanged.
+		rule.Afflictions = slices.Clone(afflictions[rule.Level-1])
+		var descriptions []string
+		for _, effect := range rule.Afflictions {
+			descriptions = append(descriptions, labels[effect])
+		}
+		rule.Description = mechanicDescriptions[rule.Mechanic] + "普通攻击命中存活目标后，各负面效果按命中与抵抗独立判定。" + strings.Join(descriptions, "；") + "。"
+	}
+	return rules
+}()
+
+func guildRaidMask() int { return (1 << len(guildRaids)) - 1 }
 
 func guildRaidTotalHP() int {
 	total := 0
@@ -62,25 +223,27 @@ func guildRaidTotalHP() int {
 }
 
 type GachaGuildRaidView struct {
-	Stage         int            `json:"stage"`
-	Name          string         `json:"name"`
-	RequiredLevel int            `json:"required_level"`
-	HP            int            `json:"hp"`
-	MaxHP         int            `json:"max_hp"`
-	Cleared       bool           `json:"cleared"`
-	Unlocked      bool           `json:"unlocked"`
-	Active        bool           `json:"active"`
-	Participated  bool           `json:"participated"`
-	Claimed       bool           `json:"claimed"`
-	CanClaim      bool           `json:"can_claim"`
-	Token         int            `json:"token"`
-	Material      string         `json:"material"`
-	MaterialCount int            `json:"material_count"`
-	Coins         int            `json:"coins"`
-	Gold          int            `json:"gold"`
-	Resources     map[string]int `json:"resources"`
-	Mechanic      string         `json:"mechanic"`
-	Description   string         `json:"description"`
+	Stage         int                          `json:"stage"`
+	Name          string                       `json:"name"`
+	RequiredLevel int                          `json:"required_level"`
+	HP            int                          `json:"hp"`
+	MaxHP         int                          `json:"max_hp"`
+	Cleared       bool                         `json:"cleared"`
+	Unlocked      bool                         `json:"unlocked"`
+	Active        bool                         `json:"active"`
+	Participated  bool                         `json:"participated"`
+	Claimed       bool                         `json:"claimed"`
+	CanClaim      bool                         `json:"can_claim"`
+	Token         int                          `json:"token"`
+	Material      string                       `json:"material"`
+	MaterialCount int                          `json:"material_count"`
+	Coins         int                          `json:"coins"`
+	Gold          int                          `json:"gold"`
+	Resources     map[string]int               `json:"resources"`
+	Mechanic      string                       `json:"mechanic"`
+	Afflictions   []string                     `json:"afflictions"`
+	DamageRanking []GachaGuildRaidRankingEntry `json:"damage_ranking"`
+	Description   string                       `json:"description"`
 }
 
 type GachaGuildRaidContribution struct {
@@ -107,17 +270,25 @@ type GachaGuildRaidRanking struct {
 }
 
 func validGuildRaidContributions(owner *GachaGuildState) bool {
+	limits := make([]int, len(guildRaids))
+	for index, rule := range guildRaids {
+		limits[index] = rule.HP
+	}
+	return validGuildRaidContributionsForHP(owner, limits)
+}
+
+func validGuildRaidContributionsForHP(owner *GachaGuildState, limits []int) bool {
 	for stage, rows := range owner.RaidDamage {
-		if stage < 1 || stage > len(guildRaids) {
+		if stage < 1 || stage > len(limits) {
 			return false
 		}
 		total := 0
 		for userID, row := range rows {
-			if userID <= 0 || row.Name == "" || row.Damage < 0 || row.Damage > guildRaids[stage-1].HP || row.Attempts < 1 || row.Attempts > 14 {
+			if userID <= 0 || row.Name == "" || row.Damage < 0 || row.Damage > limits[stage-1] || row.Attempts < 1 || row.Attempts > 14 {
 				return false
 			}
 			total += row.Damage
-			if total > guildRaids[stage-1].HP {
+			if total > limits[stage-1] {
 				return false
 			}
 		}
@@ -147,10 +318,8 @@ func recordGuildRaidContribution(owner *GachaGuildState, stage, userID, damage i
 	return nil
 }
 
-func guildRaidRanking(owner *GachaGuildState) *GachaGuildRaidRanking {
-	active := guildActiveStage(owner)
-	stage := min(active+1, len(guildRaids))
-	view := &GachaGuildRaidRanking{Week: owner.Week, Stage: stage, StageName: guildRaids[stage-1].Name, AllCleared: active == len(guildRaids), Entries: []GachaGuildRaidRankingEntry{}}
+func guildRaidRankingForStage(owner *GachaGuildState, stage int) *GachaGuildRaidRanking {
+	view := &GachaGuildRaidRanking{Week: owner.Week, Stage: stage, StageName: guildRaids[stage-1].Name, AllCleared: owner.RaidCleared == guildRaidMask(), Entries: []GachaGuildRaidRankingEntry{}}
 	for userID, row := range owner.RaidDamage[stage] {
 		member := slices.ContainsFunc(owner.Members, func(member GachaGuildMember) bool { return member.UserID == userID })
 		view.Entries = append(view.Entries, GachaGuildRaidRankingEntry{UserID: userID, Name: row.Name, Damage: row.Damage, Attempts: row.Attempts, Member: member})
@@ -171,6 +340,11 @@ func guildRaidRanking(owner *GachaGuildState) *GachaGuildRaidRanking {
 		view.Entries[i].Rank = i + 1
 	}
 	return view
+}
+
+func guildRaidRanking(owner *GachaGuildState) *GachaGuildRaidRanking {
+	stage := min(guildActiveStage(owner)+1, len(guildRaids))
+	return guildRaidRankingForStage(owner, stage)
 }
 
 type GachaGuildShopItem struct {
@@ -222,50 +396,52 @@ func guildLevel(guild *GachaGuildState) int {
 
 // Read-only callers must see the same level before and after the saved migration.
 func guildGrowthXP(guild *GachaGuildState) (int, bool) {
-	if guild == nil || guild.XP < 0 {
+	if guild == nil || guild.XP < 0 || !validGuildGrowthRepair(guild) {
 		return 0, false
 	}
-	if guild.GrowthVersion == 2 {
+	if guild.GrowthVersion == guildGrowthVersion {
 		return guild.XP, guild.XP <= guildLevelXP[len(guildLevelXP)-1]
 	}
-	if guild.GrowthVersion != 0 || guild.XP > guildLegacyLevelXP[len(guildLegacyLevelXP)-1] {
+	table := guildGrowthTable(guild.GrowthVersion)
+	if len(table) == 0 {
 		return 0, false
 	}
-	for i := len(guildLegacyLevelXP) - 1; i >= 0; i-- {
-		if guild.XP >= guildLegacyLevelXP[i] {
-			if i == len(guildLegacyLevelXP)-1 {
-				return guildLevelXP[i], true
-			}
-			progress := guild.XP - guildLegacyLevelXP[i]
-			return guildLevelXP[i] + progress*(guildLevelXP[i+1]-guildLevelXP[i])/(guildLegacyLevelXP[i+1]-guildLegacyLevelXP[i]), true
-		}
-	}
-	return 0, false
+	return guildMapGrowthXP(guild.XP, table)
 }
 
 // Validate old persisted counters before mapping. A live boss always retains at
 // least one HP; rounded damage can never award an unearned stage clear.
 func migrateGuildOwner(guild *GachaGuildState) bool {
 	xp, valid := guildGrowthXP(guild)
-	if !valid || guild.RaidVersion < 0 || guild.RaidVersion > guildRaidVersion {
+	if !valid || guild.RaidVersion < 0 || guild.RaidVersion > guildRaidVersion ||
+		len(guild.Members) < 1 || len(guild.Members) > guildBaseCapacity+guildCapacityStep*(len(guildLevelXP)-1) {
 		return false
 	}
 	original := guild
+	migrated := *guild
+	guild = &migrated
 	if guild.RaidVersion < guildRaidVersion {
 		legacyHP := []int{24000, 60000, 120000}
 		if guild.RaidVersion == 2 {
 			legacyHP = []int{300000, 900000, 2400000, 5000000, 9000000}
+		} else if guild.RaidVersion == 3 {
+			legacyHP = make([]int, len(guildRaidV3))
+			for index, rule := range guildRaidV3 {
+				legacyHP[index] = rule.HP
+			}
 		}
 		legacyTotal := 0
 		for _, hp := range legacyHP {
 			legacyTotal += hp
 		}
-		if guild.RaidCleared < 0 || guild.RaidCleared > (1<<len(legacyHP))-1 || guild.RaidCleared&(guild.RaidCleared+1) != 0 || guild.TotalDamage < 0 || guild.TotalDamage > legacyTotal {
+		if guild.RaidCleared < 0 || guild.RaidCleared > (1<<len(legacyHP))-1 || guild.RaidCleared&(guild.RaidCleared+1) != 0 || guild.TotalDamage < 0 || guild.TotalDamage > legacyTotal ||
+			guild.RaidHP != nil || !validGuildRaidContributionsForHP(guild, legacyHP) {
 			return false
 		}
-		migrated := *guild
-		guild = &migrated
-		stage := guildActiveStage(guild)
+		stage := 0
+		for stage < len(legacyHP) && guild.RaidCleared&(1<<stage) != 0 {
+			stage++
+		}
 		if guild.RaidVersion == 0 {
 			if guild.RaidCleared != 0 || guild.BossMaxHP != legacyHP[0] || guild.BossHP < 0 || guild.BossHP > legacyHP[0] {
 				return false
@@ -281,24 +457,23 @@ func migrateGuildOwner(guild *GachaGuildState) bool {
 		} else if guild.BossHP <= 0 || guild.BossHP > legacyHP[stage] || guild.BossMaxHP != legacyHP[stage] {
 			return false
 		}
-		if stage == len(guildRaids) {
-			guild.BossHP, guild.BossMaxHP = 0, guildRaids[len(guildRaids)-1].HP
-		} else if stage == len(legacyHP) {
-			guild.BossHP = guildRaids[stage].HP
-			guild.BossMaxHP = guild.BossHP
-		} else {
-			guild.BossHP = int((int64(guild.BossHP)*int64(guildRaids[stage].HP) + int64(legacyHP[stage]) - 1) / int64(legacyHP[stage]))
-			guild.BossMaxHP = guildRaids[stage].HP
+		guild.RaidHP = newGuildRaidHP(guild.RaidCleared)
+		if stage < len(legacyHP) {
+			// Round up so a living legacy boss never becomes an unearned clear.
+			guild.RaidHP[stage+1] = int((int64(guild.BossHP)*int64(guildRaids[stage].HP) + int64(legacyHP[stage]) - 1) / int64(legacyHP[stage]))
 		}
 		guild.RaidVersion = guildRaidVersion
+		syncGuildRaidBoss(guild)
+	} else if !validGuildRaidHP(guild) {
+		return false
 	}
-	guild.XP, guild.GrowthVersion = xp, 2
+	guild.XP, guild.GrowthVersion = xp, guildGrowthVersion
 	*original = *guild
 	return true
 }
 
 func guildCapacity(guild *GachaGuildState) int {
-	return 10 + 5*(guildLevel(guild)-1)
+	return guildBaseCapacity + guildCapacityStep*(guildLevel(guild)-1)
 }
 
 func guildCargoLimit(guild *GachaGuildState) int {
@@ -342,12 +517,48 @@ func applyGuildKick(owner *GachaGuildState, actor, target int, state *GachaGameS
 }
 
 func guildActiveStage(guild *GachaGuildState) int {
-	for i := range guildRaids {
-		if guild.RaidCleared&(1<<i) == 0 {
-			return i
+	for _, stage := range guildRaidOrder {
+		if guild.RaidCleared&(1<<(stage-1)) == 0 {
+			return stage - 1
 		}
 	}
 	return len(guildRaids)
+}
+
+func newGuildRaidHP(cleared int) map[int]int {
+	hp := make(map[int]int, len(guildRaids))
+	for index, rule := range guildRaids {
+		if cleared&(1<<index) != 0 {
+			hp[index+1] = 0
+		} else {
+			hp[index+1] = rule.HP
+		}
+	}
+	return hp
+}
+
+func syncGuildRaidBoss(owner *GachaGuildState) {
+	stage := guildActiveStage(owner)
+	if stage == len(guildRaids) {
+		owner.BossHP, owner.BossMaxHP = 0, guildRaids[len(guildRaids)-1].HP
+		return
+	}
+	owner.BossHP, owner.BossMaxHP = owner.RaidHP[stage+1], guildRaids[stage].HP
+}
+
+func validGuildRaidHP(owner *GachaGuildState) bool {
+	if owner.RaidCleared < 0 || owner.RaidCleared > guildRaidMask() || len(owner.RaidHP) != len(guildRaids) {
+		return false
+	}
+	for index, rule := range guildRaids {
+		hp, present := owner.RaidHP[index+1]
+		if !present || hp < 0 || hp > rule.HP || (hp == 0) != (owner.RaidCleared&(1<<index) != 0) {
+			return false
+		}
+	}
+	copy := *owner
+	syncGuildRaidBoss(&copy)
+	return copy.BossHP == owner.BossHP && copy.BossMaxHP == owner.BossMaxHP
 }
 
 func guildProgress(state *GachaGameState, now time.Time) *GachaGuildProgress {
@@ -395,7 +606,7 @@ func syncGachaGuildProgress(state *GachaGameState, now time.Time) error {
 		}
 		return syncGuildActivity(state, now)
 	}
-	if p.Coins < 0 || p.Coins > gachaMaxResource || p.Claims < 0 || p.Claims > 31 || p.Attempts < 0 || p.Attempts > 2 || len(p.Participation) > 64 {
+	if p.Coins < 0 || p.Coins > gachaMaxResource || p.Claims < 0 || p.Claims > guildRaidMask() || p.Attempts < 0 || p.Attempts > 2 || len(p.Participation) > 64 {
 		return ErrGachaRunState
 	}
 	if !validGachaWeek(p.Week) || p.Week > gachaWeekKey(now) {
@@ -415,7 +626,7 @@ func syncGachaGuildProgress(state *GachaGameState, now time.Time) error {
 		}
 	}
 	for code, mask := range p.Participation {
-		if gachaGuildLeaderFromCode(code) == 0 || code != strings.ToUpper(code) || mask < 0 || mask > 31 {
+		if gachaGuildLeaderFromCode(code) == 0 || code != strings.ToUpper(code) || mask < 0 || mask > guildRaidMask() {
 			return ErrGachaRunState
 		}
 	}
@@ -436,7 +647,7 @@ func validateGachaGuildIntent(intent GachaActionIntent) error {
 	if intent.Action != "guild_create" && intent.Action != "guild_listing" && intent.Enabled != nil {
 		return ErrGachaIntent
 	}
-	if intent.Action != "guild_claim" && intent.Action != "guild_supply_claim" && intent.Count != nil {
+	if intent.Action != "guild_claim" && intent.Action != "guild_supply_claim" && intent.Action != "guild_attack" && intent.Count != nil {
 		return ErrGachaIntent
 	}
 	switch intent.Action {
@@ -464,7 +675,11 @@ func validateGachaGuildIntent(intent GachaActionIntent) error {
 		if intent.ItemID == nil && (intent.Count == nil || *intent.Count >= 1 && *intent.Count <= len(guildRaids)) {
 			return nil
 		}
-	case "guild_leave", "guild_attack":
+	case "guild_attack":
+		if intent.ItemID == nil && (intent.Count == nil || *intent.Count >= 1 && *intent.Count <= len(guildRaids)) {
+			return nil
+		}
+	case "guild_leave":
 		if intent.ItemID == nil {
 			return nil
 		}
@@ -493,8 +708,11 @@ func guildAddProgress(state *GachaGameState, owner *GachaGuildState, xp, coins i
 	if p.Coins < 0 || p.Coins > gachaMaxResource-coins {
 		return ErrGachaCapacity
 	}
+	if !migrateGuildOwner(owner) {
+		return ErrGachaRunState
+	}
 	p.Coins += coins
-	owner.XP, owner.GrowthVersion = min(guildLevelXP[len(guildLevelXP)-1], currentXP+xp), 2
+	owner.XP, owner.GrowthVersion = min(guildLevelXP[len(guildLevelXP)-1], currentXP+xp), guildGrowthVersion
 	return nil
 }
 
@@ -502,14 +720,10 @@ func guildRaidViews(state *GachaGameState, owner *GachaGuildState, now time.Time
 	p := guildProgress(state, now)
 	active := guildActiveStage(owner)
 	views := make([]GachaGuildRaidView, 0, len(guildRaids))
-	for i, rule := range guildRaids {
+	for _, stageID := range guildRaidOrder {
+		i, rule := stageID-1, guildRaids[stageID-1]
 		cleared := owner.RaidCleared&(1<<i) != 0
-		hp := rule.HP
-		if cleared {
-			hp = 0
-		} else if i == active {
-			hp = owner.BossHP
-		}
+		hp := owner.RaidHP[stageID]
 		participated := p.Participation[owner.Code]&(1<<i) != 0
 		claimed := p.Claims&(1<<i) != 0
 		unlocked := guildLevel(owner) >= rule.Level
@@ -520,8 +734,9 @@ func guildRaidViews(state *GachaGameState, owner *GachaGuildState, now time.Time
 		views = append(views, GachaGuildRaidView{
 			Stage: i + 1, Name: rule.Name, RequiredLevel: rule.Level, HP: hp, MaxHP: rule.HP,
 			Cleared: cleared, Unlocked: unlocked, Active: i == active, Participated: participated,
-			Claimed: claimed, CanClaim: cleared && participated && !claimed && unlocked,
-			Resources: resources, Coins: rule.Coins * gachaMarket.Guild.RaidClear, Mechanic: rule.Mechanic, Description: rule.Description,
+			Claimed: claimed, CanClaim: cleared && participated && !claimed,
+			Resources: resources, Coins: rule.Coins * gachaMarket.Guild.RaidClear, Mechanic: rule.Mechanic,
+			Afflictions: slices.Clone(rule.Afflictions), DamageRanking: guildRaidRankingForStage(owner, stageID).Entries, Description: rule.Description,
 		})
 	}
 	return views
@@ -598,8 +813,9 @@ func applyGuildShop(state *GachaGameState, owner *GachaGuildState, id string, re
 
 func applyGuildClaim(state *GachaGameState, owner *GachaGuildState, tier *int, result *GachaActionResult, now time.Time) error {
 	p := guildProgress(state, now)
-	for i, view := range guildRaidViews(state, owner, now) {
-		if tier != nil && *tier != i+1 {
+	for _, view := range guildRaidViews(state, owner, now) {
+		i := view.Stage - 1
+		if tier != nil && *tier != view.Stage {
 			continue
 		}
 		if !view.CanClaim {
@@ -635,7 +851,7 @@ func applyGuildClaim(state *GachaGameState, owner *GachaGuildState, tier *int, r
 }
 
 func simulateGuildRaid(state *GachaGameState, owner *GachaGuildState, index int, rng *rand.Rand) (*GachaBattleReport, error) {
-	if index < 0 || index >= len(guildRaids) || owner.BossHP <= 0 || rng == nil || gachaCatalog == nil || len(gachaCatalog.Enemies) == 0 {
+	if index < 0 || index >= len(guildRaids) || owner.RaidHP[index+1] <= 0 || rng == nil || gachaCatalog == nil || len(gachaCatalog.Enemies) == 0 {
 		return nil, ErrGachaGuildLimit
 	}
 	allies, err := gachaSquadUnits(state, "ally", "a")
@@ -645,10 +861,10 @@ func simulateGuildRaid(state *GachaGameState, owner *GachaGuildState, index int,
 	rule := guildRaids[index]
 	template := gachaCatalog.Enemies[len(gachaCatalog.Enemies)-1]
 	boss := &gachaCombatUnit{GachaBattleUnit: GachaBattleUnit{
-		GachaBattleSnapshot: GachaBattleSnapshot{UID: "e0", HP: owner.BossHP, Alive: true},
+		GachaBattleSnapshot: GachaBattleSnapshot{UID: "e0", HP: owner.RaidHP[index+1], Alive: true},
 		Slot:                1, Side: "enemy", Name: rule.Name, Img: template.Img, AtkType: template.AtkType,
-		Elem: weeklyBossElement(owner.Week), Boss: true, Level: 20 + index*15, MaxHP: rule.HP,
-		Atk: rule.Attack, Def: rule.Defense, Spd: 90 + index*10, CR: 5, CD: 130,
+		Elem: weeklyBossElement(owner.Week), Boss: true, Level: 20 + (rule.Level-1)*15/2, MaxHP: rule.HP,
+		Atk: rule.Attack, Def: rule.Defense, Spd: 90 + (rule.Level-1)*5, CR: 5, CD: 130,
 	}}
 	report := &GachaBattleReport{
 		Allies: []GachaBattleUnit{}, Waves: [][]GachaBattleUnit{{boss.GachaBattleUnit}}, Events: []GachaBattleEvent{},
@@ -658,7 +874,7 @@ func simulateGuildRaid(state *GachaGameState, owner *GachaGuildState, index int,
 	}
 	battle := &gachaCombat{
 		allies: allies, waves: [][]*gachaCombatUnit{{boss}}, rng: rng, formula: gachaCatalog.Formula, report: report,
-		mechanic: rule.Mechanic, roundLimit: 20,
+		mechanic: rule.Mechanic, guildAfflictions: slices.Clone(rule.Afflictions), roundLimit: 20,
 	}
 	return battle.fight(20), nil
 }
@@ -680,9 +896,17 @@ func guildRaidDamage(report *GachaBattleReport) int {
 }
 
 func applyGuildRaid(state *GachaGameState, owner *GachaGuildState, userID int, result *GachaActionResult, now time.Time) error {
+	return applyGuildRaidStage(state, owner, userID, nil, result, now)
+}
+
+func applyGuildRaidStage(state *GachaGameState, owner *GachaGuildState, userID int, selected *int, result *GachaActionResult, now time.Time) error {
 	p := guildProgress(state, now)
 	index := guildActiveStage(owner)
-	if index >= len(guildRaids) || guildLevel(owner) < guildRaids[index].Level || p.Attempts >= 2 {
+	if selected != nil {
+		index = *selected - 1
+	}
+	if index < 0 || index >= len(guildRaids) || guildLevel(owner) < guildRaids[index].Level || p.Attempts >= 2 ||
+		owner.RaidCleared&(1<<index) != 0 || owner.RaidHP[index+1] <= 0 {
 		return ErrGachaGuildLimit
 	}
 	if len(state.Squad) == 0 {
@@ -715,27 +939,26 @@ func applyGuildRaid(state *GachaGameState, owner *GachaGuildState, userID int, r
 	state.Daily.GuildAttacked = p.Attempts >= 2
 	p.Participation[owner.Code] |= 1 << index
 	state.Guild.MyDamage += damage
-	owner.BossHP -= damage
+	owner.RaidHP[index+1] -= damage
+	cleared := owner.RaidHP[index+1] == 0
+	if cleared {
+		owner.RaidCleared |= 1 << index
+	}
+	syncGuildRaidBoss(owner)
 	owner.TotalDamage += damage
 	state.Mats["training_ink"] += rewards.RaidInk
 	if err := guildAddProgress(state, owner, rewards.RaidXP, rewards.Raid, now); err != nil {
 		return err
 	}
-	cleared := owner.BossHP == 0
 	result.GuildBattle = &GachaGuildBattleResult{
 		Report: report, Stage: index + 1, StageName: guildRaids[index].Name, Damage: damage,
-		BossHP: owner.BossHP, BossMaxHP: guildRaids[index].HP, Cleared: cleared,
+		BossHP: owner.RaidHP[index+1], BossMaxHP: guildRaids[index].HP, Cleared: cleared,
 	}
 	result.Drops = append(result.Drops, fmt.Sprintf("对%s造成 %d 伤害 · 研训墨 +%d · 公会币 +%d · 公会经验 +%d", guildRaids[index].Name, damage, rewards.RaidInk, rewards.Raid, rewards.RaidXP))
 	if cleared {
-		owner.RaidCleared |= 1 << index
 		owner.XP = min(guildLevelXP[len(guildLevelXP)-1], owner.XP+guildRaids[index].XP)
 		result.Drops = append(result.Drops, "阶段已通关，参战成员可领取本周首通奖励")
-		next := guildActiveStage(owner)
-		if next < len(guildRaids) {
-			owner.BossHP = guildRaids[next].HP
-			owner.BossMaxHP = owner.BossHP
-		}
+		syncGuildRaidBoss(owner)
 	}
 	if err := recordGuildSharedActivity(state, owner, "raid", 1, now); err != nil {
 		return err

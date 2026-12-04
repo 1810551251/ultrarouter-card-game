@@ -60,6 +60,10 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_CARD_SOURCE", "此卡不在该途径的获取名单，请查看图鉴来源"
 	case errors.Is(err, model.ErrGachaLadder):
 		status, code, message = http.StatusConflict, "GACHA_LADDER_CHANGED", "排名或领取状态已变化，请刷新后重试"
+	case errors.Is(err, model.ErrGachaAdventure):
+		status, code, message = http.StatusConflict, "GACHA_ADVENTURE_CHANGED", "航程已变化或当前操作不可用，请重新查看海图"
+	case errors.Is(err, model.ErrGachaAdventureTeam):
+		status, code, message = http.StatusConflict, "GACHA_ADVENTURE_TEAM", "出战伙伴均已退场，请换上存活伙伴或重置航程"
 	case errors.Is(err, model.ErrGachaLadderLimit):
 		status, code, message = http.StatusConflict, "GACHA_LADDER_LIMIT", "挑战后冷却10秒，每天5次挑战于北京时间05:00重置"
 	case errors.Is(err, model.ErrGachaIntent):

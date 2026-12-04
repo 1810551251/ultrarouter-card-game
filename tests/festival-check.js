@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { JSDOM } = require("jsdom");
 const root = path.join(__dirname, "..");
-const events = JSON.parse(fs.readFileSync(path.join(root,"backend/model/gacha_festival.json")));
+const events = JSON.parse(fs.readFileSync(path.join(root,"backend/model/catalogs/gacha_festival.json")));
 
 function festivalHarness() {
   const dom = new JSDOM('<body data-page="page-festival"><div id="festival-body"></div></body>', {runScripts:"outside-only"});
@@ -15,8 +15,8 @@ function festivalHarness() {
   window.renderTopbar = () => {};
   window.requireGame = () => window.Store.ready();
   window.nav = page => { window.document.body.dataset.page = page; window.renderFestival(); };
-  window.eval(fs.readFileSync(path.join(root,"js/reward-chests.js"), "utf8"));
-  window.eval(fs.readFileSync(path.join(root,"js/festival.js"), "utf8"));
+  window.eval(fs.readFileSync(path.join(root,"frontend/js/shared/reward-chests.js"), "utf8"));
+  window.eval(fs.readFileSync(path.join(root,"frontend/js/features/activities/festival.js"), "utf8"));
   window.renderFestival();
   return dom;
 }

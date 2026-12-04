@@ -2,6 +2,10 @@
   "id": "c02",
   "name": "小满",
   "rarity": "R",
+  "sources": [
+    "summon",
+    "voyage"
+  ],
   "elem": "plant",
   "role": "support",
   "atkType": "ranged",
@@ -39,5 +43,239 @@
   "legacyImages": {
     "assets/c02-xiaoman.webp": "content/cards/c02/assets/portrait.webp",
     "assets/c02-xiaoman-cut.webp": "content/cards/c02/assets/portrait-cut.webp"
+  },
+  "combatStatus": "configured",
+  "art": {
+    "status": "legacy",
+    "standard": "starfrost-art-v1",
+    "note": "保留原素材；尺寸、机位与落点待按新规范验收。",
+    "appearanceVersion": 2,
+    "palette": "嫩叶绿与麦穗黄为主，栗棕和奶白为辅"
+  },
+  "atlas": {
+    "id": "xs002",
+    "number": 2,
+    "name": "小满",
+    "title": "菜园少女",
+    "rarity": "R",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "初见群星",
+    "faction": "雾林菜地",
+    "origin": "手艺（家传的嫁接与育苗）＋器物（穗光铃）",
+    "address": "钉址·雾林菜地",
+    "biography": "小满种雾林一块只够养活两家的菜地。大饥年，外婆被年轻的茧伯背上了坡，至今向他敬第一碗饭，母亲却再不肯拜他。茧伯成了榕君，把各家快死的母株嫁接在自己身上。他的后人便以活木冠承着全林的种，各家的豆种从此要等\"王\"亲手剪给你。小满带菜去赴王宴，只想讨回自家九节豆的最后一荚。",
+    "appearance": "小满是带着田园气息的园艺少女，宽草帽边缘垂着淡绿长缎带，一簇白花紧挨着帽带，远远便能认出。栗棕长发编成两条厚辫，辫梢各系一只小黄结；圆润的棕金眼睛笑得弯起来，鼻梁与脸颊散着几粒浅雀斑。她把嫩绿衬衫卷到肘上，明黄围裙的大口袋装着剪刀和折好的白手巾，深灰卷脚长裤配米色短袜与棕皮靴。她一手提着铺绿白方格布的柳篮，一手高高招呼，辫子随着身子前倾晃起来，像两束刚收拢的麦穗，连忙碌都透着愿意分人一份的爽快。",
+    "event": "王宴上，九节豆的青荚正在开裂。若等王把冠上的杂枝逐家拆下，种子就要落进席下的滚水。小满先摇了铃，豆芽吞尽了供养木冠的老根。冠塌了，王本人无恙，四户的嫁枝却跟着枯了。得救的农人叫她\"食王\"，失种的人家关上了门。今春宴席上留出的四只空碟，就是那四户。她把新豆分给柚芽和苏兰，约好两处先种活、再分还乡亲。她没有把这批新豆说成那四户已经失去的老种。",
+    "abilities": [
+      {
+        "name": "篮击",
+        "description": "提篮的手不松，她用另一只手敲一记迎上去的那面，柳条当即咬紧，撞上去像撞实木。朝里的一面仍软，幼苗只晃几下。若举错面，先压烂的往往是自己护着的菜。"
+      },
+      {
+        "name": "丰收祝福",
+        "description": "她摇穗光铃，篮中活籽边裂边生根，片刻便有够一队人吃的鲜叶，脚夫的乏劲也能缓过来。芽长得越急，抢养分越凶，满篮鲜绿有时正说明邻枝已被吸空，她得认得什么时候停铃。"
+      },
+      {
+        "name": "认母根",
+        "description": "几家的嫁枝缠在一起时，她不用刀，两指轻拈有汁的那一节，指腹会鼓起与母株相同的节纹，栽过那株树的人顺纹便认得归谁。放到干朽才来求她，指上只沾木屑。"
+      },
+      {
+        "name": "留二茬",
+        "description": "摘完一茬，她挑仍粗实有根的断茎，把篮帮上一缕柳丝绕在茬口，过一夜多收一回。连根带泥全装车的东西，绑满柳丝也长不出第二茬。"
+      }
+    ],
+    "related": "柚芽、苏兰、茧伯一脉",
+    "skills": [
+      {
+        "id": "xs002-skill-1",
+        "name": "篮击",
+        "type": "普攻",
+        "target": "敌方单体",
+        "text": "对单体造成100%攻击伤害",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "柳条沿受力的一侧瞬间咬紧成木纹，篮内幼苗只轻轻一晃，撞击在篮外散成翠绿星屑。",
+        "tags": [
+          "森"
+        ],
+        "narrativeAbility": "篮击"
+      },
+      {
+        "id": "xs002-skill-2",
+        "name": "丰收祝福",
+        "type": "必杀",
+        "target": "己方全体",
+        "text": "治疗全队（80%攻击），并提升本次副本材料掉落",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "留二茬：本次治疗后，生命比例最低的存活友方在其下次行动开始时额外恢复小满20%攻击的生命。每次施放仅留一份芽印，同名刷新，不叠加。",
+        "visual": "穗光铃摇出一圈圈金绿涟漪，种子破壳，细根沿队列铺开；鲜叶把暖光送到每个仍在呼吸的同伴身边。",
+        "tags": [
+          "森"
+        ],
+        "narrativeAbility": "丰收祝福",
+        "enhancementStatus": "proposal"
+      }
+    ],
+    "basic": {
+      "id": "xs002-skill-1",
+      "name": "篮击",
+      "type": "普攻",
+      "target": "敌方单体",
+      "text": "对单体造成100%攻击伤害",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "柳条沿受力的一侧瞬间咬紧成木纹，篮内幼苗只轻轻一晃，撞击在篮外散成翠绿星屑。",
+      "tags": [
+        "森"
+      ],
+      "narrativeAbility": "篮击"
+    },
+    "stats": {
+      "hp": 900,
+      "speed": 98,
+      "atk": 120,
+      "def": 70,
+      "spAtk": null,
+      "spDef": null
+    },
+    "statNote": "原星霜少女卡：1级基础属性。攻击与防御采用统一标尺，原卡没有独立特攻、特防；不与迁入图鉴卡直接比较数值。",
+    "highStars": [
+      {
+        "star": 3,
+        "name": "启奏",
+        "text": "开战时初始怒气 +6。",
+        "sourceEffect": "rage",
+        "value": 6
+      },
+      {
+        "star": 6,
+        "name": "回旋节拍",
+        "text": "每次普攻额外回复 5 怒气。",
+        "sourceEffect": "rage_gain",
+        "value": 5
+      },
+      {
+        "star": 9,
+        "name": "守望星幕",
+        "text": "开战时获得自身最大生命 8% 的护盾。",
+        "sourceEffect": "shield",
+        "value": 8
+      },
+      {
+        "star": 12,
+        "name": "终章先声",
+        "text": "开战时初始怒气 +20。",
+        "sourceEffect": "rage",
+        "value": 20
+      }
+    ],
+    "bonds": [
+      {
+        "targetIds": [
+          "xs021",
+          "xs025"
+        ],
+        "targetId": "xs021",
+        "name": "第一场春雨",
+        "type": "收藏组合",
+        "text": "集齐组合成员后，按原卡收藏规则提供属性加成。组合本身不推定所有成员已经在故事中相识。",
+        "bonus": "生命 +4%",
+        "percent": 4,
+        "stat": "hp"
+      },
+      {
+        "targetIds": [
+          "xs012",
+          "xs017"
+        ],
+        "targetId": "xs012",
+        "name": "溪岸药圃",
+        "type": "收藏组合",
+        "text": "集齐组合成员后，按原卡收藏规则提供属性加成。组合本身不推定所有成员已经在故事中相识。",
+        "bonus": "生命 +4%",
+        "percent": 4,
+        "stat": "hp"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs021",
+        "name": "柚芽",
+        "type": "事件原句",
+        "text": "她把新豆分给柚芽和苏兰，约好两处先种活、再分还乡亲。"
+      },
+      {
+        "targetId": "xs025",
+        "name": "苏兰",
+        "type": "事件原句",
+        "text": "她把新豆分给柚芽和苏兰，约好两处先种活、再分还乡亲。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "群星招募",
+        "text": "原卡收录于R招募名册；本图鉴提供查询，不执行抽卡或发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "c02",
+      "originalName": "小满",
+      "roster": "星霜少女游戏原卡",
+      "storyFile": "01-初见群星.md",
+      "storyAnchor": "002-小满菜园少女",
+      "image": "content/cards/c02/assets/portrait.webp",
+      "face": "",
+      "statBasis": "gacha_catalog.GIRLS.base",
+      "originalSkillNames": [
+        "篮击",
+        "丰收祝福"
+      ],
+      "originalSkillCount": 2,
+      "originalCounter": ""
+    },
+    "counter": "若举错面，先压烂的往往是自己护着的菜。芽长得越急，抢养分越凶，满篮鲜绿有时正说明邻枝已被吸空，她得认得什么时候停铃。",
+    "mechanic": {
+      "title": "丰收祝福",
+      "summary": "治疗全队（80%攻击），并提升本次副本材料掉落",
+      "highlights": [
+        "篮击",
+        "丰收祝福",
+        "认母根",
+        "留二茬"
+      ],
+      "loop": [
+        "篮击积蓄怒气。",
+        "丰收祝福在关键行动释放。"
+      ]
+    },
+    "limitations": [
+      {
+        "name": "篮击",
+        "text": "若举错面，先压烂的往往是自己护着的菜。"
+      },
+      {
+        "name": "丰收祝福",
+        "text": "芽长得越急，抢养分越凶，满篮鲜绿有时正说明邻枝已被吸空，她得认得什么时候停铃。"
+      },
+      {
+        "name": "认母根",
+        "text": "放到干朽才来求她，指上只沾木屑。"
+      },
+      {
+        "name": "留二茬",
+        "text": "连根带泥全装车的东西，绑满柳丝也长不出第二茬。"
+      }
+    ],
+    "designNote": "技能数值继承对应原卡；星霜演绎为施放表现。标为「融合优化」的条目是图鉴设计提案，尚未接入战斗执行。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "嫩叶绿与麦穗黄为主，栗棕和奶白为辅"
   }
 }

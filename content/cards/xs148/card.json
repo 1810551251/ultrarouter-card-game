@@ -1,0 +1,326 @@
+{
+  "id": "xs148",
+  "name": "巴月琴",
+  "rarity": "SR",
+  "elem": "star",
+  "role": "adps",
+  "atkType": "magic",
+  "fxColor": "#ddbf79",
+  "desc": "月琴卖过前排票，最恨末排人提前起身，长凳一响，前头的好戏就算白唱。后来她母亲腿不好，只肯坐离门近的那一排，她才听见戏园把最后一个字撞成了两个。她攒钱租下最差的位置，专替戏班收散掉的尾音。报酬一半要钱，一半要两张靠门的票。",
+  "base": {
+    "hp": 1464,
+    "atk": 281,
+    "def": 100,
+    "spd": 117,
+    "spAtk": 374,
+    "spDef": 111,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "name": "巴月琴·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "扶杯",
+      "desc": "对一名敌人造成160%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 2,
+      "mult": 1.6
+    }
+  },
+  "img": "content/cards/xs148/assets/portrait.webp",
+  "battleImg": "content/cards/xs148/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 葡萄皮紫为主，乌木褐为辅，旧黄铜与_1796281950480-e8b1a75lcos_01.png",
+        "sourceSha256": "0e59d856bcf3430b24fb289f519287f4dac960896d6542f3573876e39d441560",
+        "sha256": "253e8453bfd8343f2579b3816d7e9de50e70c427249938e662d4bf41d01bddb4",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 185824,
+        "originalWebpSha256": "245b16568564f058df70c603a560257b65bf478381785b63a06db1d8089e01d3",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-d2524719-322d-4e14-a1a0-4499cdb39fcb.png",
+        "sourceSha256": "789e16ab5835dad067cda64650482e565f755fb9d251482510436b7883f95067",
+        "sha256": "b896e50b2d29c6a00ffc2bbed47b236cd4c90055d0a2198a0a1bfb73e2364255",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.62335,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 176024,
+        "originalWebpSha256": "435512e147b31708f13a1621f6cb3131a7204db100366cf4ff18a263c9bab45f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs148",
+    "number": 148,
+    "name": "巴月琴",
+    "title": "替末排收音的人",
+    "rarity": "SR",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "star",
+    "elementLabel": "星",
+    "color": "#ddbf79",
+    "group": "空衣交班",
+    "origin": "手艺＋器物（木耳杯）",
+    "address": "钉址·炉京钟楼街，小戏园末排",
+    "biography": "月琴卖过前排票，最恨末排人提前起身，长凳一响，前头的好戏就算白唱。后来她母亲腿不好，只肯坐离门近的那一排，她才听见戏园把最后一个字撞成了两个。她攒钱租下最差的位置，专替戏班收散掉的尾音。报酬一半要钱，一半要两张靠门的票。",
+    "appearance": "戏园末排的巴月琴瘦长，坐着也得屈起一条腿，好给前座留下过路的空。少女梳得贴头的黑短发露出双耳，一对黄铜坠子左长右短，转眼望向戏台时只晃动长的那只。葡萄紫坎肩罩着藕灰短衣，下摆的系绳垂到一只乌木色小杯的杯耳。她没把杯凑到嘴边，只用拇指扶正杯口，歪头等台上的尾音抵到手中。颈边鼓起一点小酒窝，垂在膝头的那只手仍然张开，好像也替旁边听戏的人留着一拍。",
+    "storyAppearance": "个子瘦高，短发梳得贴头，黄铜耳坠一长一短。紫布坎肩的下摆垂着一只木杯；杯口碰到声纹时，她颈边也会鼓出一个小酒窝。",
+    "palette": "葡萄皮紫为主，乌木褐为辅，旧黄铜与藕灰布边点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "母亲最后一次登台，在最拿手的曲子中途自己停了。月琴杯里已攒着两个「归」字，倒出去足够替她唱个好结尾。台上却说：「今儿我想坐着听。」月琴把杯口扣上，挪开身边那张票。那晚偏有观众索回没唱完一折的票钱，她退了，没退自己和母亲挨着坐的两张票根。",
+    "related": "贺紬（029）、尹如晤（170）、蔺三秋（190）",
+    "storyLinks": [
+      {
+        "targetId": "xs029",
+        "name": "贺紬",
+        "type": "相关栏原句",
+        "text": "贺紬（029）、尹如晤（170）、蔺三秋（190）"
+      },
+      {
+        "targetId": "xs170",
+        "name": "尹如晤",
+        "type": "相关栏原句",
+        "text": "贺紬（029）、尹如晤（170）、蔺三秋（190）"
+      },
+      {
+        "targetId": "xs190",
+        "name": "蔺三秋",
+        "type": "相关栏原句",
+        "text": "贺紬（029）、尹如晤（170）、蔺三秋（190）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "扶杯",
+        "description": "杯口只能接住同一处已经留下的回声，听到台前唱词不等于杯里便有一层。"
+      },
+      {
+        "name": "认薄响",
+        "description": "一声或两声，她能用拇指摸出厚薄；不必等第三声，却也得不到三声齐响的分量。"
+      },
+      {
+        "name": "收梢",
+        "description": "在歌者停口时把杯倾倒，旧响拢作一个短尾，方才攒住的回声一并用尽。"
+      },
+      {
+        "name": "让静",
+        "description": "若人还要说话，她可以捂杯让尾声散去；捂掉的字不能在散场后卖给别人再听。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs148-skill-1",
+        "name": "扶杯",
+        "type": "小技能",
+        "target": "一名留有回响的敌方",
+        "text": "登记已有1至2层回响的敌人。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "回响合鸣",
+          "回响",
+          "少层收尾"
+        ],
+        "narrativeAbility": "扶杯",
+        "visual": "杯口只能接住同一处已经留下的回声，听到台前唱词不等于杯里便有一层。",
+        "upgrade": "",
+        "designText": "把杯对准目标1轮；其身上现有1或2层回响时才记为薄响。杯不搬走层数，也不阻止净化或别人的引爆；换目标前须放开旧杯。"
+      },
+      {
+        "id": "xs148-skill-2",
+        "name": "收梢",
+        "type": "必杀",
+        "target": "已扶杯的目标",
+        "text": "消耗该人现有1至2层回响，造成一段（150＋25×实耗层数）%特攻伤害。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "回响合鸣",
+          "回响",
+          "少层收尾"
+        ],
+        "narrativeAbility": "收梢",
+        "visual": "在歌者停口时把杯倾倒，旧响拢作一个短尾，方才攒住的回声一并用尽。",
+        "upgrade": "靠门的两张票：恰好用尽2层薄响时，收梢的基础段由150%提高到165%特攻；1层与每层追伤不变。",
+        "enhancementStatus": "proposal",
+        "designText": "目标一次行动结束且杯中仍见1或2层时，可一次清掉其所有回响，造成150%特攻伤害，每消耗1层追加25%特攻。合成1段，不再生响；0层或已成3层时不能施放。"
+      },
+      {
+        "id": "xs148-skill-3",
+        "name": "认薄响",
+        "type": "被动",
+        "target": "扶杯的原处",
+        "text": "以施放那一刻目标的实有层数计，不记曾经的峰值。1层和2层各按实值收；异处两声不得装作同杯。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "回响合鸣",
+          "回响",
+          "少层收尾"
+        ],
+        "narrativeAbility": "认薄响",
+        "visual": "一声或两声，她能用拇指摸出厚薄；不必等第三声，却也得不到三声齐响的分量。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs148-skill-4",
+        "name": "让静",
+        "type": "被动",
+        "target": "尚未收梢的杯",
+        "text": "若决定不出尾音，可在自己行动开始时扣杯：所选旧响自然散去，不造成伤害、不返怒，每轮至多1次；扣掉的层不再结算。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "回响合鸣",
+          "回响",
+          "少层收尾"
+        ],
+        "narrativeAbility": "让静",
+        "visual": "若人还要说话，她可以捂杯让尾声散去；捂掉的字不能在散场后卖给别人再听。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs148-basic",
+      "name": "巴月琴·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 1464,
+      "speed": 117,
+      "atk": 281,
+      "def": 100,
+      "spAtk": 374,
+      "spDef": 111
+    },
+    "statNote": "设计初值：1级、初始4星、未突破，不含羁绊或装备。参照旧SSR 月璃的均值，生命×1.15、主攻×1.15、双防均值×1.1。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "末排留座",
+        "ability": "扶杯",
+        "text": "开始扶杯时，若原目标恰好只有1层回响，瞄准期由1轮放宽到2轮。杯不锁层，也不延长回响本身；收梢仍须在目标行动结束时用掉实有的1或2层，换目标先放旧杯。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/143-152-空衣交班.md",
+      "storyAnchor": "p148",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "area",
+        "anchorIds": [
+          "c15"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.15,
+        "attackFactor": 1.15,
+        "defenseFactor": 1.1
+      }
+    },
+    "mechanic": {
+      "title": "回响合鸣",
+      "summary": "一两声便能收尾，不必等第三声；若想听满三声，就得把旧响留给别人。",
+      "highlights": [
+        "回响",
+        "少层收尾"
+      ]
+    },
+    "counter": "清掉薄响，或把同一目标叠到3层使她无法收梢。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "回响合鸣"
+      ],
+      "hook": "母亲在台上停了口，末排的女儿还替她攒着两个「归」字。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "thin listen",
+    "ultimate": "thin thinChord"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 15,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs148/card.json",
+      "sha256": "1055cc8e3b07fa29c5141a7d19ff2edc00dbe7f916fad853354b7752d52c668a",
+      "rarity": "SR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

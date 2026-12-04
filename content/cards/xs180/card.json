@@ -1,0 +1,325 @@
+{
+  "id": "xs180",
+  "name": "路眉初",
+  "rarity": "SR",
+  "elem": "plant",
+  "role": "tank",
+  "atkType": "magic",
+  "fxColor": "#95bb80",
+  "desc": "眉初给演武人裁过窗纸，最贵的纸往往头一日就报废。她到廊下看了一回才明白，坏的总是离看客最近的那扇。她在纸面画出两条斜线，改收看守座的钱；第一排看客的确花得少了，她却和原来靠卖整窗新纸过日子的兄长断了往来。",
+  "base": {
+    "hp": 2536,
+    "atk": 155,
+    "def": 185,
+    "spd": 90,
+    "spAtk": 207,
+    "spDef": 167,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "name": "路眉初·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "立纸",
+      "desc": "对一名敌人造成160%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 2,
+      "mult": 1.6
+    }
+  },
+  "img": "content/cards/xs180/assets/portrait.webp",
+  "battleImg": "content/cards/xs180/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 折纸灰白为主，窗框雁灰为辅，眉尖浅_1796282909797-ph7alc3oaus_01.png",
+        "sourceSha256": "e4e5f2b9b6e1357497ba7f74df4a060245c539d1b02f5a03e0f8ffbfc29a33c8",
+        "sha256": "58a0b12c81e1bb95c2b7b9c5d81a6922ec45f75f6c5883d7f62114a9965d3e8c",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 187458,
+        "originalWebpSha256": "cb7366cec706aa2ccdf32841985aa8a2d6cafd322eed1adb54d07f7f63c62b18",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-f61cde91-a9be-43f4-bfd3-75b9b58d2f02.png",
+        "sourceSha256": "6650c956f5d7e97d886cc473416cef0aae50b2ba73ea41d983fe95db39d0e322",
+        "sha256": "e60c4fe650feed9b13a496dc36f4d4027b614286c272a80fc237d9b163b9d6a5",
+        "width": 1254,
+        "height": 1254,
+        "transparentFraction": 0.747854,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 143292,
+        "originalWebpSha256": "8b5390834201a38a60358f41f0ef948716520a0b4c80798e0527df9cd1b7a2ed",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs180",
+    "number": 180,
+    "name": "路眉初",
+    "title": "画斜窗的看守",
+    "rarity": "SR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "借面过桥",
+    "origin": "手艺＋器物（角窗纸）",
+    "address": "钉址·白角关，演武廊斜窗",
+    "biography": "眉初给演武人裁过窗纸，最贵的纸往往头一日就报废。她到廊下看了一回才明白，坏的总是离看客最近的那扇。她在纸面画出两条斜线，改收看守座的钱；第一排看客的确花得少了，她却和原来靠卖整窗新纸过日子的兄长断了往来。",
+    "appearance": "路眉初站在斜窗内，平额下的眉梢微红，耳后别的削纸刀把一边鬓发压得翘起。看守少女把其余黑发拢成短尾，眯起一只眼，对着窗框的两处对角比划。身上的灰白长背心由两块布沿斜线拼成，里面露出雁灰色的窄袖衣，单薄纸壁立稳时，那道拼缝跟着挺直了一瞬。她的左手捏住已经压折的纸角，右肩后仍透得过一线窗光；纸只斜斜护住对面一处位置，两侧长廊的门扇依旧看得清楚。",
+    "storyAppearance": "平额，眉梢天生微红，削纸刀老别在耳后，把那边的鬓发压得翘起。她穿一件拼成对角的灰白长背心，纸面立稳时，两块布的接缝便挺直一瞬。",
+    "palette": "折纸灰白为主，窗框雁灰为辅，眉尖浅赭与刀背银青点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "兄长领孩子来看比试，买的偏是最差的斜角票。她转纸去护他们，正位花大价钱买护壁的人当即不依。开场前眉初把钱退了，带着兄长重新丈量一遍，发现只要把座横过来半尺，人人都看得清受护的是哪一格。隔天兄妹合做一面窗：哥哥出纸，她来压折，谁受护谁才付钱。第一张纸照样让花架子的小术挑破，两人倒一起为这头一单笑了很久。",
+    "related": "封砚秋（123）、连芍（181）",
+    "storyLinks": [
+      {
+        "targetId": "xs123",
+        "name": "封砚秋",
+        "type": "相关栏原句",
+        "text": "封砚秋（123）、连芍（181）"
+      },
+      {
+        "targetId": "xs181",
+        "name": "连芍",
+        "type": "相关栏原句",
+        "text": "封砚秋（123）、连芍（181）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "对角",
+        "description": "在看得清的两处对角间压出一道折，护的只有那头一格，不沿整条廊伸长。"
+      },
+      {
+        "name": "立纸",
+        "description": "花很少的一点力即可竖起一层薄壁，叠第二张不会多挡一次。"
+      },
+      {
+        "name": "吃一招",
+        "description": "壁替格内的人拦住一次冲这人来的异能，纸虽薄，却不按一招有几段拆成几张。"
+      },
+      {
+        "name": "破窗",
+        "description": "轻巧的一招也能预先挑掉这层壁；普通拳脚和等到纸失效的来势仍得另防。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs180-skill-1",
+        "name": "立纸",
+        "type": "小技能",
+        "target": "与本人构成对角的一格友方位置",
+        "text": "给对角友方立纸壁，拦一次符合条件的单体异能，维持至下轮末。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "偏转护壁",
+          "对角",
+          "一次异能",
+          "固定格"
+        ],
+        "narrativeAbility": "立纸",
+        "visual": "花很少的一点力即可竖起一层薄壁，叠第二张不会多挡一次。",
+        "upgrade": "",
+        "designText": "不耗怒立1层薄壁，持续2次本人行动，保护远端固定格。只挡1次点向该格本体的单体异能；本人的墙同时上限1层，不能叠纸挡两招。"
+      },
+      {
+        "id": "xs180-skill-2",
+        "name": "对角",
+        "type": "必杀",
+        "target": "旧壁与另一处可见的己方对角格",
+        "text": "将未耗纸壁移到新的对角占位者，保留原期限。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "偏转护壁",
+          "对角",
+          "一次异能",
+          "固定格"
+        ],
+        "narrativeAbility": "对角",
+        "visual": "在看得清的两处对角间压出一道折，护的只有那头一格，不沿整条廊伸长。",
+        "upgrade": "横座半尺：若转折时新格站着生命不足一半的友方，旧纸剩余期限延长1次本人行动，但不超过初始2次，仍只挡1招。",
+        "enhancementStatus": "proposal",
+        "designText": "将仍未用过的这一层折向新的合法对角格，旧格即空。保留剩余期限和1次拦招资格，不生新墙；没有现壁，或旧壁已经吃招时不能转折。"
+      },
+      {
+        "id": "xs180-skill-3",
+        "name": "吃一招",
+        "type": "被动",
+        "target": "格内已被指向的友方本体",
+        "text": "挡下时只为这个目标使这1个技能的全部段无效，并立即耗壁。技能对别处的伤害、普通体术与环境伤害照常；不反弹也不额外给行动。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "偏转护壁",
+          "对角",
+          "一次异能",
+          "固定格"
+        ],
+        "narrativeAbility": "吃一招",
+        "visual": "壁替格内的人拦住一次冲这人来的异能，纸虽薄，却不按一招有几段拆成几张。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs180-skill-4",
+        "name": "破窗",
+        "type": "被动",
+        "target": "有纸壁的原格",
+        "text": "再轻的1次合格单体异能都能先挑掉它。普攻、体术与固定格范围不帮它耗层也不被挡；墙到期、被拆或场上无合法对角即失效。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "偏转护壁",
+          "对角",
+          "一次异能",
+          "固定格"
+        ],
+        "narrativeAbility": "破窗",
+        "visual": "轻巧的一招也能预先挑掉这层壁；普通拳脚和等到纸失效的来势仍得另防。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs180-basic",
+      "name": "路眉初·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2536,
+      "speed": 90,
+      "atk": 155,
+      "def": 185,
+      "spAtk": 207,
+      "spDef": 167
+    },
+    "statNote": "设计初值：1级、初始4星、未突破，不含羁绊或装备。参照旧SSR 星墙的均值，生命×1.15、主攻×1.15、双防均值×1.1。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "窗后留一口气",
+        "ability": "吃一招",
+        "text": "纸壁在原格确实拦下1次对友方本体施放的单体小技能时，该友方在此技能结算完毕后获得6怒，每轮至多1次。纸壁当即耗尽；不反弹，也不再拦下一招。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/173-182-借面过桥.md",
+      "storyAnchor": "p180",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "前排",
+        "hpFactor": 1.15,
+        "attackFactor": 1.15,
+        "defenseFactor": 1.1
+      }
+    },
+    "mechanic": {
+      "title": "偏转护壁",
+      "summary": "低费竖纸，贵的是改在这一刻护谁。对手也能先用小术挑破它。",
+      "highlights": [
+        "对角",
+        "一次异能",
+        "固定格"
+      ]
+    },
+    "counter": "低费异能试墙，或改用普通拳脚、范围和固定落点。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "偏转护壁"
+      ],
+      "hook": "演武廊只有一扇受护的角窗，亲人和买票人隔着廊坐。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "ownDiag paper",
+    "ultimate": "self fold"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 15,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs180/card.json",
+      "sha256": "d77e39bfc8c51e329a9f140a75e3c95240dce3a17e9144bcdbe80815edababba",
+      "rarity": "SR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

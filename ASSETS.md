@@ -1,10 +1,10 @@
 # Game Artwork
 
-The maintainer confirmed on 2026-11-24 that the 28 character images were AI-generated. Character names, IDs and image paths are listed in `assets/PROVENANCE.json`. The generation tool and its terms have not been supplied.
+On 2026-12-03, the maintainer stated that all 67 card portraits and all 67 transparent battle cutouts imported from the referenced battle system were generated with GPT Image 2.6, and authorized their use in this game project. Character IDs, paths, hashes, tool attribution and permission scope are recorded in `assets/PROVENANCE.json`.
 
 Character artwork now lives alongside its definitions under `content/cards/<id>/assets/`; normal enemies use `content/enemies/` and bosses use `content/bosses/`. Shared scenes and UI artwork remain under `assets/`. See [content maintenance](content/README.md). Image bytes were preserved during the move; legacy report paths are resolved through the generated unit asset aliases.
 
-The maintainer requested publication of the existing card game, including the supplied artwork. The artwork is retained for inspection, but no independent public artwork license has been specified and the generation tool's terms have not been verified. Public availability is not a commercial-use or redistribution license. Before reusing or redistributing an image, confirm its permitted uses, including modification and commercial use. Unconfirmed images can instead be replaced with distributable placeholders.
+The maintainer authorized use of the imported battle-system card artwork in this game project. This records that project-specific permission without asserting broader license or commercial-use terms. Background and UI artwork provenance remains unconfirmed.
 
 Background and UI artwork provenance still needs confirmation. The code's AGPL license does not automatically establish an artwork license.
 
@@ -19,3 +19,11 @@ Ten compact harbor pictograms in `assets/ui/harbor-*.webp` are also original con
 The six `xs039` runtime WebP files retain their original pixels and hashes: the card portrait, transparent battle portrait, and cast/impact images for `skill` and `xs039-skill-2`. On **2026-11-29**, the project maintainer confirmed that they personally generated all six using the tool they identify as **“GPT Image 2.6”**, and explicitly authorized **public redistribution, modification and commercial use**. Their statement was: “我本人生成，允许公开再分发、修改和商用”, followed by “使用gpt image 2.6生成”. This is the maintainer's express artwork permission for these six files, not an inferred permission from supplying files or hashes. Retain this source/permission record when redistributing them.
 
 The tool name and creator identity are maintainer declarations; the repository does not independently certify that tool's vendor/version, service terms, exclusivity or third-party rights. The permission declaration, six exact paths and SHA-256 hashes are recorded under `xs039_runtime_art` in `assets/PROVENANCE.json`. No replacement portrait was adopted. Review screenshots are stored separately from runtime artwork.
+
+On 2026-12-04 the maintainer supplied 53 original images for 48 more characters and requested their use in this project and its public PR. Five folders have a separate transparent battle image, identified by actual alpha data. For 43 single-image folders, the supplied portrait was losslessly converted once and copied to both runtime filenames at the maintainer's explicit request; those battle images retain the card background and are not cutouts. At import time, all 96 output files preserved source dimensions and decoded RGBA. See `character_art_20261204` in `assets/PROVENANCE.json` for the original source hashes and current runtime hashes; historical import reports retain the pre-compression hashes.
+
+## Runtime WebP Optimization
+
+On 2026-12-04, 172 previously lossless WebP images for 86 characters were recompressed with libwebp 1.6.0, method 6, RGB quality 82, and alpha quality 100. This is **lossy RGB compression**, not pixel-identical RGBA preservation. Every image retains its original dimensions and byte-identical decoded alpha channel; nothing was stretched, cropped or redrawn. The 43 shared portrait/battle pairs still use identical image bytes and retain their original card backgrounds.
+
+The optimized files decreased from 295,912,954 to 40,692,314 bytes (86.2% smaller). The other 152 runtime WebP files were left untouched to avoid repeated lossy encoding or needless changes to compact UI art. The six `xs039` files and their permission records are unchanged. Full pre/post hashes, sizes, selected qualities and quality measurements are recorded under `runtime_webp_compression` in `assets/PROVENANCE.json`. Historical import documents describe the original lossless import, not the subsequently optimized runtime bytes. Compression does not alter the source artwork attribution or permission scope.

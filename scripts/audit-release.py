@@ -8,47 +8,54 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+FRONTEND = json.loads((ROOT/'frontend/manifest.json').read_text(encoding='utf-8'))
 ROOT_FILES = {
-    'arena-ladder.css', 'world.css', 'codex.css', 'reward-chests.css', 'navigation.css',
-    'index.html', 'style.css', 'battle.css', 'battle-motion.css', 'battle-menu.css', 'mobile.css', 'harbor.css', 'voyage.css', 'voyage-map.css', 'voyage-screen.css', 'fleet.css', 'harbor-mail.css', 'package.json', 'package-lock.json',
+    'index.html', 'package.json', 'package-lock.json',
     '.gitignore', '.gitattributes',
     'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'ASSETS.md',
     'LICENSE', 'NOTICE', 'THIRD-PARTY-LICENSES.md', 'SOURCE.lock.json',
     'release-review.json', 'VALIDATION.md', 'AGENTS.md',
 }
-ROOT_DIRECTORIES = {'backend', 'js', 'assets', 'content', 'tests', 'scripts', '.github'}
+ROOT_DIRECTORIES = {'backend', 'frontend', 'assets', 'content', 'tests', 'scripts', '.github'}
 NON_GAME_ROOT_FILES = {'Dockerfile', 'compose.yml', 'compose.yaml', 'docker-compose.yml', 'docker-compose.yaml'}
 SCOPED_FILES = {
     'backend': {
-        'backend/AGENTS.md', 'backend/INTEGRATION.md',
+        'backend/model/gacha_adventure.go', 'backend/model/catalogs/gacha_adventure.json',
+        'backend/model/gacha_adventure_test.go', 'backend/model/gacha_adventure_database_test.go',
+        'backend/model/gacha_card_exchange.go', 'backend/model/catalogs/gacha_card_exchange.json',
+        'backend/model/gacha_card_exchange_test.go', 'backend/model/gacha_card_exchange_database_test.go',
+        'backend/model/gacha_high_seas.go', 'backend/model/catalogs/gacha_high_seas.json', 'backend/model/catalogs/gacha_high_seas_scale.json',
+        'backend/model/gacha_high_seas_test.go',
+        'backend/model/gacha_high_seas_playable_test.go',
+        'backend/AGENTS.md', 'backend/model/README.md', 'backend/INTEGRATION.md',
         'backend/model/gacha.go', 'backend/model/gacha_builds.go',
-        'backend/model/gacha_game.go', 'backend/model/gacha_game_battle.go',
+        'backend/model/gacha_models.go', 'backend/model/gacha_state.go', 'backend/model/gacha_catalog.go', 'backend/model/gacha_errors.go', 'backend/model/gacha_protocol.go', 'backend/model/gacha_repository.go', 'backend/model/gacha_random.go', 'backend/model/gacha_actions.go', 'backend/model/gacha_runs.go', 'backend/model/gacha_rewards.go', 'backend/model/gacha_settlement.go', 'backend/model/gacha_game_battle.go',
         'backend/model/gacha_joinery.go', 'backend/model/gacha_joinery_test.go',
-        'backend/model/gacha_difficulty.go', 'backend/model/gacha_difficulty.json', 'backend/model/gacha_difficulty_test.go',
+        'backend/model/gacha_difficulty.go', 'backend/model/catalogs/gacha_difficulty.json', 'backend/model/gacha_difficulty_test.go',
         'backend/model/gacha_issue6_database_test.go', 'backend/model/gacha_daily_economy_database_test.go',
         'backend/model/gacha_matchmaking.go', 'backend/model/gacha_modes.go',
         'backend/model/gacha_progression.go', 'backend/model/gacha_rooms.go',
-        'backend/model/gacha_social.go', 'backend/model/gacha_catalog.json',
+        'backend/model/gacha_social.go', 'backend/model/catalogs/gacha_catalog.json',
         'backend/model/gacha_ladder.go', 'backend/model/gacha_ladder_test.go', 'backend/model/gacha_contract_database_test.go',
         'backend/model/gacha_game_test.go', 'backend/model/gacha_game_battle_test.go',
         'backend/model/gacha_formation_test.go',
-        'backend/model/gacha_world.go', 'backend/model/gacha_world.json', 'backend/model/gacha_world_test.go', 'backend/model/gacha_world_database_test.go',
-        'backend/model/gacha_market.go', 'backend/model/gacha_market.json', 'backend/model/gacha_market_test.go',
-        'backend/model/gacha_market_daily_database_test.go', 'backend/model/gacha_captain.json',
+        'backend/model/gacha_world.go', 'backend/model/catalogs/gacha_world.json', 'backend/model/gacha_world_test.go', 'backend/model/gacha_world_database_test.go',
+        'backend/model/gacha_market.go', 'backend/model/catalogs/gacha_market.json', 'backend/model/gacha_market_test.go',
+        'backend/model/gacha_market_daily_database_test.go', 'backend/model/catalogs/gacha_captain.json',
         'backend/model/gacha_exchange.go',
         'backend/model/gacha_exchange_database_test.go',
-        'backend/model/gacha_cultivation.go', 'backend/model/gacha_cultivation.json',
+        'backend/model/gacha_cultivation.go', 'backend/model/catalogs/gacha_cultivation.json',
         'backend/model/gacha_cultivation_test.go', 'backend/model/gacha_artifacts.go', 'backend/model/gacha_artifacts_test.go',
-        'backend/model/gacha_items.go', 'backend/model/gacha_items.json',
-        'backend/model/gacha_equipment.go', 'backend/model/gacha_equipment.json', 'backend/model/gacha_equipment_test.go',
-        'backend/model/gacha_training.go', 'backend/model/gacha_training.json', 'backend/model/gacha_training_test.go',
-        'backend/model/gacha_carry.go', 'backend/model/gacha_carry.json', 'backend/model/gacha_carry_test.go',
+        'backend/model/gacha_items.go', 'backend/model/catalogs/gacha_items.json',
+        'backend/model/gacha_equipment.go', 'backend/model/catalogs/gacha_equipment.json', 'backend/model/gacha_equipment_test.go',
+        'backend/model/gacha_training.go', 'backend/model/catalogs/gacha_training.json', 'backend/model/gacha_training_test.go',
+        'backend/model/gacha_carry.go', 'backend/model/catalogs/gacha_carry.json', 'backend/model/gacha_carry_test.go',
         'backend/model/gacha_refinement.go', 'backend/model/gacha_refinement_test.go',
-        'backend/model/gacha_artifact_grades.go', 'backend/model/gacha_artifact_grades.json', 'backend/model/gacha_artifact_grades_test.go',
+        'backend/model/gacha_artifact_grades.go', 'backend/model/catalogs/gacha_artifact_grades.json', 'backend/model/gacha_artifact_grades_test.go',
         'backend/model/gacha_experience.go', 'backend/model/gacha_experience_test.go',
-        'backend/model/gacha_cases.go', 'backend/model/gacha_cases.json', 'backend/model/gacha_cases_test.go',
-        'backend/model/gacha_vigil.go', 'backend/model/gacha_vigil.json', 'backend/model/gacha_vigil_test.go',
-        'backend/model/gacha_dispatch.go', 'backend/model/gacha_dispatch_boards.go', 'backend/model/gacha_dispatch.json', 'backend/model/gacha_dispatch_test.go',
+        'backend/model/gacha_cases.go', 'backend/model/catalogs/gacha_cases.json', 'backend/model/gacha_cases_test.go',
+        'backend/model/gacha_vigil.go', 'backend/model/catalogs/gacha_vigil.json', 'backend/model/gacha_vigil_test.go',
+        'backend/model/gacha_dispatch.go', 'backend/model/gacha_dispatch_boards.go', 'backend/model/catalogs/gacha_dispatch.json', 'backend/model/gacha_dispatch_test.go',
         'backend/model/gacha_cipher.go', 'backend/model/gacha_cipher_test.go',
         'backend/model/gacha_captain.go', 'backend/model/gacha_captain_test.go',
         'backend/model/gacha_voyage.go', 'backend/model/gacha_voyage_test.go',
@@ -56,8 +63,13 @@ SCOPED_FILES = {
         'backend/model/gacha_fleet.go', 'backend/model/gacha_fleet_test.go',
         'backend/model/gacha_guild_progression.go', 'backend/model/gacha_guild_progression_test.go',
         'backend/model/gacha_guild_activity.go', 'backend/model/gacha_guild_activity_test.go',
-        'backend/model/gacha_festival.go', 'backend/model/gacha_festival.json', 'backend/model/gacha_festival_test.go',
-        'backend/model/gacha_mail.go', 'backend/model/gacha_mail.json', 'backend/model/gacha_mail_test.go', 'backend/model/gacha_mail_database_test.go',
+        'backend/model/gacha_guild_growth_repair_test.go', 'backend/model/gacha_guild_growth_repair_database_test.go',
+        'backend/model/gacha_guild_afflictions.go', 'backend/model/gacha_guild_afflictions_test.go',
+        'backend/model/gacha_guild_raid_v4_test.go', 'backend/model/gacha_guild_raid_v4_database_test.go',
+        'backend/model/gacha_guild_trained_calibration_test.go',
+        'backend/model/gacha_guild_weekly_cooperation_test.go',
+        'backend/model/gacha_festival.go', 'backend/model/catalogs/gacha_festival.json', 'backend/model/gacha_festival_test.go',
+        'backend/model/gacha_mail.go', 'backend/model/catalogs/gacha_mail.json', 'backend/model/gacha_mail_test.go', 'backend/model/gacha_mail_database_test.go',
         'backend/controller/gacha.go', 'backend/controller/gacha_authority_test.go',
         'backend/integration/gacha-routes.go.example', 'backend/integration/gacha-database.go.example',
         'backend/integration/gacha-ladder-worker.go.example',
@@ -69,7 +81,7 @@ SCOPED_FILES = {
         'scripts/render-original-art.cjs',
     },
     'tests': {
-        'tests/navigation-check.js',
+        'tests/navigation-check.js', 'tests/helpers/game-source.cjs', 'tests/layout-check.js',
         'tests/market-check.js',
         'tests/server-ui-check.js', 'tests/server-authority-check.js',
         'tests/detail-contrast-check.js', 'tests/cultivation-check.js',
@@ -81,7 +93,7 @@ SCOPED_FILES = {
         'tests/unit-catalog-check.js', 'tests/battle-formation-check.js', 'tests/battle-motion-check.js', 'tests/battle-menu-check.js',
         'tests/world-check.js', 'tests/economy-check.js', 'tests/codex-check.js', 'tests/xs039-check.js',
     },
-    'js': {'js/'+name+'.js' for name in ('config', 'store', 'data', 'ui', 'codex', 'codex-data', 'codex-effects', 'reward-chests', 'market', 'world', 'ladder', 'progression', 'atelier', 'carry', 'training', 'experience', 'cases', 'vigil', 'dispatch', 'cipher', 'workshop', 'battle', 'battle-motion', 'captain', 'voyage', 'voyage-map', 'fleet', 'festival', 'mail', 'main')},
+    'frontend': set(FRONTEND['styles'] + FRONTEND['scripts']) | {'frontend/manifest.json', 'frontend/README.md'},
     '.github': {'.github/workflows/game-checks.yml'},
 }
 IGNORED_PARTS = {'node_modules', 'dist', '__pycache__', '.git', '.local', '.cache'}
@@ -193,7 +205,13 @@ def scan(files, private_markers=None):
         except UnicodeDecodeError:
             continue
         review = reviews.get(relative, {})
-        approved_hash = review.get('sha256') == hashlib.sha256(content).hexdigest()
+        # Git checks text out as CRLF on Windows and LF on Linux. Accept the
+        # reviewed LF form as well as legacy byte hashes; content changes still
+        # invalidate the review. Binary artwork never enters this text scan.
+        approved_hash = review.get('sha256') in {
+            hashlib.sha256(content).hexdigest(),
+            hashlib.sha256(content.replace(b'\r\n', b'\n')).hexdigest(),
+        }
         for category, pattern in PATTERNS.items():
             for match in pattern.finditer(text):
                 if approved_hash and category in review.get('categories', []):

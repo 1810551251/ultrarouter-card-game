@@ -7,6 +7,8 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
+FRONTEND = json.loads((ROOT/'frontend/manifest.json').read_text(encoding='utf-8'))
+FRONTEND_FILES = frozenset(FRONTEND['styles'] + FRONTEND['scripts'])
 
 
 def preview_handler(root=ROOT):
@@ -65,11 +67,7 @@ def preview_handler(root=ROOT):
             if not parts or '..' in parts or '\\' in relative or ':' in relative or any(ord(character) < 32 for character in relative):
                 self.send_error(404, 'Invalid game asset path.')
                 return
-            allowed = relative in {'index.html', 'style.css', 'battle.css', 'battle-motion.css', 'battle-menu.css', 'arena-ladder.css', 'world.css', 'codex.css', 'reward-chests.css', 'mobile.css', 'harbor.css', 'voyage.css', 'voyage-map.css', 'voyage-screen.css', 'fleet.css', 'harbor-mail.css'} or (
-                relative == 'navigation.css'
-            ) or (
-                parts[0] == 'js' and relative.endswith('.js')
-            ) or (
+            allowed = relative == 'index.html' or relative in FRONTEND_FILES or (
                 parts[0] == 'assets' and relative.endswith('.webp')
             ) or (
                 relative in {'assets/illustrations/guild-hall.svg', 'assets/illustrations/guild-raid.svg', 'assets/illustrations/festival-harbor.svg', 'assets/illustrations/resource-voyage.svg'}

@@ -1,0 +1,66 @@
+/* Home-only shortcuts. Reserve a gutter so fixed buttons never cover content. */
+#page-home {
+  --home-tools-gutter: 86px;
+  padding-left: calc(var(--home-tools-gutter) + env(safe-area-inset-left, 0px));
+}
+.home-tools {
+  position: fixed;
+  z-index: 80;
+  top: 50%;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 8px;
+  border: 1px solid #afc5b5;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #214c50f5, #142e3af5);
+  box-shadow: 0 8px 24px #102c3b45, inset 0 1px #fff3;
+}
+.home-tools > button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  border: 1px solid #d8c58d75;
+  border-radius: 12px;
+  background: #fff8dc0d;
+  color: #f5dfab;
+  cursor: pointer;
+}
+.home-tools svg { width: 28px; height: 28px; pointer-events: none; }
+.home-tools > button:hover,
+.home-tools > button:focus-visible { background: #486a60; border-color: #f0d28b; outline: 2px solid #f0d28b; outline-offset: 2px; }
+.home-tool-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 14px);
+  transform: translateY(-50%);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border: 1px solid #b8c8ac;
+  border-radius: 8px;
+  background: #183c43;
+  color: #fff2cf;
+  font-size: 14px;
+  box-shadow: 0 4px 12px #112b3933;
+}
+.home-tools > button:hover .home-tool-label,
+.home-tools > button:focus-visible .home-tool-label { visibility: visible; opacity: 1; }
+body.in-battle .home-tools { display: none; }
+@media (max-width: 700px), (max-height: 500px) {
+  #page-home { --home-tools-gutter: 64px; }
+  .home-tools { left: max(5px, env(safe-area-inset-left, 0px)); gap: 8px; padding: 8px 5px; border-radius: 14px; }
+  .home-tools > button { width: 44px; height: 44px; padding: 8px; }
+  .home-tools svg { width: 25px; height: 25px; }
+}
+@media (hover: none) {
+  .home-tools > button { height: 54px; padding: 4px 8px 18px; }
+  .home-tool-label { top: auto; bottom: 3px; left: 50%; transform: translateX(-50%); visibility: visible; opacity: 1; padding: 0; border: 0; background: transparent; box-shadow: none; font-size: 10px; }
+}

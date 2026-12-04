@@ -96,12 +96,13 @@ func validGachaSigil(sigil *GachaSigil) bool {
 
 func validateGachaBuildState(state *GachaGameState) error {
 	for id, marks := range state.Daily.VigilMarks {
-		if !gachaCardOwned(state.Girls[id]) || state.Girls[id].Vigil == nil || marks < 0 || marks > gachaVigil.DailyLimit {
+		if gachaGirl(id) == nil || state.Girls[id] == nil || marks < 0 || marks > gachaVigil.DailyLimit {
 			return ErrGachaRunState
 		}
 	}
 	for id, spent := range state.Daily.EffortSpent {
-		if !gachaCardOwned(state.Girls[id]) || spent < 0 || spent > 10 {
+		// Retain legacy counters for save compatibility, without a daily cap.
+		if gachaGirl(id) == nil || state.Girls[id] == nil || spent < 0 || spent > gachaMaxResource {
 			return ErrGachaRunState
 		}
 	}

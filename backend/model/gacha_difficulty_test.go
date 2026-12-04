@@ -110,7 +110,7 @@ func difficultyScene(t *testing.T, key string, team []string, week time.Time) (*
 
 func TestGachaDifficultyCatalogAndFrozenReports(t *testing.T) {
 	require.NoError(t, gachaDifficulty.validate())
-	require.Len(t, gachaDifficulty.Stages, 89)
+	require.Len(t, gachaDifficulty.Stages, 241)
 	bad := gachaDifficulty
 	bad.Stages = maps.Clone(bad.Stages)
 	delete(bad.Stages, "res_forge")
@@ -194,22 +194,66 @@ func TestGachaDifficultyUsesFixedEnemiesAndPreservesNativeMechanics(t *testing.T
 func TestGachaDifficultySeededClearability(t *testing.T) {
 	attack := []string{"c04", "c11", "c19", "c23"}
 	sustain := []string{"c28", "c24", "c11", "c19"}
+	highSeas := map[string]bool{}
+	for _, chapter := range gachaVoyage.Chapters[4:] {
+		for _, route := range chapter.Routes {
+			for _, key := range route {
+				highSeas[key] = true
+			}
+		}
+	}
 	for _, key := range slices.Sorted(maps.Keys(gachaDifficulty.Stages)) {
 		t.Run(key, func(t *testing.T) {
-			wins, sampled := 0, 0
-			for _, team := range [][]string{attack, sustain} {
+			wins, sampled, guardActions, guardSkills := 0, 0, 0, 0
+			teams := [][]string{attack, sustain}
+			if highSeas[key] {
+				// Keep the legacy four-card witnesses for old encounters. New
+				// chapters use legal fully trained six-card witnesses. The
+				// separate playable matrix retains its weaker numeric control.
+				teams = nil
+				for _, formation := range highSeasReviewFormations {
+					require.Len(t, formation.team, GachaSquadLimit)
+					teams = append(teams, formation.team)
+				}
+			}
+			for _, team := range teams {
 				state, stage, _ := difficultyScene(t, key, team, difficultyTestDay)
+				if highSeas[key] {
+					state = guildTrainedReviewPlayer(t, team, gachaCatalog.Growth.MaxLevel, "max_investment")
+				}
 				for seed := range 3 {
 					report, err := simulateGachaCombat(state, stage, difficultyRNG(seed))
 					require.NoError(t, err)
 					require.LessOrEqual(t, report.Rounds, 60)
+					if highSeas[key] {
+						require.Len(t, report.Allies, GachaSquadLimit)
+						point := gachaVoyage.Stages[key]
+						if point.Kind == "nightmare" {
+							guard := gachaGirl(point.Guard)
+							require.NotNil(t, guard, "nightmare must retain its named special-card defender")
+							lastWave := report.Waves[len(report.Waves)-1]
+							slot := slices.IndexFunc(lastWave, func(unit GachaBattleUnit) bool { return unit.GirlID == guard.ID })
+							require.NotEqual(t, -1, slot, "the configured defender must appear in the actual final wave")
+							require.Equal(t, guard.Name, lastWave[slot].Name)
+							require.Equal(t, stage.EnemyLv, lastWave[slot].Level)
+							for _, event := range report.Events {
+								if event.Src == lastWave[slot].UID && event.Kind == "action" && !event.Skipped {
+									guardActions++
+									if event.Skill {
+										guardSkills++
+										require.Equal(t, guard.Skills.Skill.Name, event.SkillName, "defenders must execute their real card skill")
+									}
+								}
+							}
+						}
+					}
 					if report.Win {
 						wins++
 					}
 					sampled++
 				}
 			}
-			t.Logf("strong-team clear witnesses %d/%d", wins, sampled)
+			t.Logf("strong-team clear witnesses %d/%d; named defender actions=%d skills=%d", wins, sampled, guardActions, guardSkills)
 			require.Positive(t, wins, "no reachable win observed for capped candidate teams; inspect balance")
 		})
 	}

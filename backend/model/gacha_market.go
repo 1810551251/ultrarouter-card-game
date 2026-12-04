@@ -5,12 +5,14 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
 )
 
 type GachaShopItem struct {
+	Currency string `json:"currency,omitempty"`
 	ID       string `json:"id"`
 	Shop     string `json:"shop"`
 	Resource string `json:"resource"`
@@ -20,6 +22,7 @@ type GachaShopItem struct {
 }
 
 type GachaMarketRules struct {
+	CardExchange       *GachaCardExchangeRules `json:"card_exchange,omitempty"`
 	TokenDailyLimit    int                     `json:"token_daily_limit"`
 	RestockShops       []string                `json:"restock_shops"`
 	RefreshPrice       int                     `json:"refresh_price"`
@@ -60,7 +63,7 @@ type GachaMarketStock struct {
 
 const GachaShopDailyLimit = 20
 
-//go:embed gacha_market.json
+//go:embed catalogs/gacha_market.json
 var gachaMarketJSON []byte
 
 var gachaMarket = func() GachaMarketRules {
@@ -68,7 +71,7 @@ var gachaMarket = func() GachaMarketRules {
 	if err := common.Unmarshal(gachaMarketJSON, &rules); err != nil {
 		panic(err)
 	}
-	if rules.TokenDailyLimit != GachaShopDailyLimit || !slices.Equal(rules.RestockShops, []string{"arena", "dungeon", "expedition", "guild"}) {
+	if rules.TokenDailyLimit != GachaShopDailyLimit || !slices.Equal(rules.RestockShops, []string{"arena", "dungeon", "expedition", "guild", "card"}) {
 		panic("invalid token shop daily rules")
 	}
 	if rules.RefreshPrice < 1 || rules.ChallengeLoss < 1 || rules.ChallengeWin < rules.ChallengeLoss || len(rules.DungeonCoins) != 6 || len(rules.DungeonStamina) != len(rules.DungeonCoins) {
@@ -99,6 +102,8 @@ var gachaMarket = func() GachaMarketRules {
 		}
 		seen[offer.ID] = true
 	}
+	rules.CardExchange = &gachaCardExchange
+	rules.Offers = append(rules.Offers, gachaCardOffers()...)
 	return rules
 }()
 
@@ -167,6 +172,15 @@ func syncGachaMarket(state *GachaGameState, now time.Time) error {
 		state.Daily.ShopBought = purchases
 	}
 	for id, used := range state.Market.Bought {
+		if id == "card_trade_r" || id == "card_trade_s" {
+			if used < 0 || used > 8 {
+				return ErrGachaRunState
+			}
+			// Retired offers must not prevent old saves from loading. Preserve
+			// stone balances; only their obsolete stock counters are removed.
+			delete(state.Market.Bought, id)
+			continue
+		}
 		item := gachaShopItem(id)
 		if item == nil || used < 0 || used > item.Limit {
 			return ErrGachaRunState
@@ -232,12 +246,29 @@ func buyGachaShopItem(state *GachaGameState, id string, now time.Time) error {
 	} else if state.Market.Bought[item.ID] >= item.Limit {
 		return ErrGachaShopLimit
 	}
-	currency := gachaShopCurrency(item.Shop)
+	currency := item.Currency
+	if currency == "" {
+		currency = gachaShopCurrency(item.Shop)
+	}
+	if item.Shop == "card" || strings.HasPrefix(currency, "card_stone_") {
+		girl := gachaGirl(item.Resource)
+		if item.Shop != "card" || !gachaCardShopEligible(girl) || item.Amount != 1 || currency != cardStone(girl.Rarity) || item.Price != gachaCardExchange.ShopPrice[girl.Rarity] {
+			return ErrGachaCardSource
+		}
+	}
 	balance, ok := gachaMailResource(state, currency)
 	if !ok || balance < item.Price {
 		return ErrGachaFunds
 	}
-	if item.Resource == "stamina" {
+	if item.Shop == "card" && item.Currency != "" && gachaGirl(item.Resource) != nil {
+		girl := gachaGirl(item.Resource)
+		if !gachaCardShopEligible(girl) {
+			return ErrGachaCardSource
+		}
+		if _, err := grantGachaExchangeCard(state, girl); err != nil {
+			return err
+		}
+	} else if item.Resource == "stamina" {
 		if err := restoreMarketStamina(state, item.Amount, state.StaminaMax, now); err != nil {
 			return err
 		}

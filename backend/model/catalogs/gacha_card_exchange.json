@@ -1,0 +1,54 @@
+{
+  "choice": [
+    "xs140",
+    "xs083",
+    "c11",
+    "c14",
+    "c18",
+    "c25",
+    "c26",
+    "xs030",
+    "xs033",
+    "xs034",
+    "xs037"
+  ],
+  "ssr_shop": [],
+  "stone_yield": {
+    "R": 8,
+    "S": 10,
+    "SR": 12,
+    "SSR": 16
+  },
+  "shop_price": {
+    "SR": 60,
+    "SSR": 96
+  },
+  "summon_rewards": [
+    {
+      "points": 10,
+      "items": {
+        "field_notes": 2
+      }
+    },
+    {
+      "points": 30,
+      "items": {
+        "training_ink": 12,
+        "effort_stone": 8
+      }
+    },
+    {
+      "points": 60,
+      "items": {
+        "forge_ore": 12,
+        "break_seal": 3
+      }
+    },
+    {
+      "points": 100,
+      "items": {
+        "summon_sr_choice": 1
+      }
+    }
+  ]
+}

@@ -16,6 +16,7 @@ import (
 
 const GachaLadderDailyLimit = 5
 const GachaLadderBots = 100
+const gachaLadderChallengeTicket = "arena_challenge_ticket"
 
 var ErrGachaLadder = errors.New("ranked arena state changed or action unavailable")
 var ErrGachaLadderLimit = errors.New("ranked arena daily limit or cooldown reached")
@@ -746,7 +747,8 @@ func challengeGachaLadder(tx *gorm.DB, me *GachaLadderEntry, attack *GachaGameSt
 	if me.Day != day {
 		me.Day, me.Used = day, 0
 	}
-	if me.Used >= GachaLadderDailyLimit || now.UnixMilli() < me.CooldownUntil {
+	useTicket := me.Used >= GachaLadderDailyLimit
+	if useTicket && attack.Mats[gachaLadderChallengeTicket] < 1 || now.UnixMilli() < me.CooldownUntil {
 		return nil, ErrGachaLadderLimit
 	}
 	var opponent GachaLadderEntry
@@ -785,6 +787,13 @@ func challengeGachaLadder(tx *gorm.DB, me *GachaLadderEntry, attack *GachaGameSt
 		if err := tx.Save(&opponent).Error; err != nil {
 			return nil, err
 		}
+	}
+	// Free challenges always take priority. The ticket, battle, rank swap and
+	// action receipt commit together under the ladder gate and player row lock.
+	// Used counts completed challenges, including paid ones; Remaining clamps
+	// the free allowance to zero until the next 05:00 reset.
+	if useTicket {
+		attack.Mats[gachaLadderChallengeTicket]--
 	}
 	me.Used++
 	me.CooldownUntil = now.Add(10 * time.Second).UnixMilli()

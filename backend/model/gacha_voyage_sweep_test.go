@@ -1,6 +1,7 @@
 package model_test
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
@@ -39,12 +40,12 @@ func claimGachaTestMail(t *testing.T, userID int, message *model.GachaMailMessag
 
 func TestGachaVoyageSweepIntent(t *testing.T) {
 	day := "2026-11-27"
-	for _, point := range []string{"s1", "v1h1", "res_manifest"} {
+	for _, point := range []string{"s1", "v1h1", "v1n1", "res_manifest"} {
 		for _, count := range []int{1, 3} {
 			require.NoError(t, model.ValidateGachaAction(sweepCommand(point, day, count)))
 		}
 	}
-	for _, intent := range []model.GachaActionIntent{sweepCommand("v1n1", day, 1), sweepCommand("r1", day, 1), sweepCommand("n1", day, 1), sweepCommand("weekly_boss", day, 1), sweepCommand("s1", "2026-11-31", 1), sweepCommand("s1", day, 0), sweepCommand("s1", day, 2), sweepCommand("s1", day, 4)} {
+	for _, intent := range []model.GachaActionIntent{sweepCommand("r1", day, 1), sweepCommand("n1", day, 1), sweepCommand("weekly_boss", day, 1), sweepCommand("s1", "2026-11-31", 1), sweepCommand("s1", day, 0), sweepCommand("s1", day, 2), sweepCommand("s1", day, 4)} {
 		require.ErrorIs(t, model.ValidateGachaAction(intent), model.ErrGachaIntent)
 	}
 	intent := sweepCommand("s1", day, 1)
@@ -56,6 +57,105 @@ func TestGachaVoyageSweepIntent(t *testing.T) {
 }
 
 func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
+	t.Run("all_twenty_advanced_materials_are_real_repeatable_ordinary_sweeps", func(t *testing.T) {
+		for tier, color := range []string{"blue", "purple", "gold", "orange", "red"} {
+			for node, suffixes := range [][]string{{"crystal"}, {"leaf"}, {"core", "sigil"}} {
+				stage := fmt.Sprintf("v%ds%d", 7+tier*4, node+1)
+				t.Run(stage, func(t *testing.T) {
+					now := clock
+					day := now.In(time.FixedZone("Beijing", 8*3600)).Format("2006-01-02")
+					user := gachaUser(t)
+					profile, err := model.GetGachaProfile(user.Id, now)
+					require.NoError(t, err)
+					point, state := profile.Voyage.Stages[stage], profile.Save
+					require.NotNil(t, point)
+					state.Captain.Level = 70 + tier*20
+					state.Stamina = 120
+					state.Cleared[stage], state.Stars[stage] = true, 3
+					for _, gate := range point.Requires {
+						state.Cleared[gate] = true
+					}
+					before := map[string]int{}
+					for _, suffix := range suffixes {
+						id := "break_" + color + "_" + suffix
+						before[id] = state.Mats[id]
+					}
+					seedGachaState(t, user.Id, state)
+					command := sweepCommand(stage, day, 3)
+					receipt, err := model.ApplyGachaAction(user.Id, command, now)
+					require.NoError(t, err)
+					require.Equal(t, 105, receipt.Save.Stamina)
+					require.Zero(t, receipt.Save.Daily.VoyageAttempts[stage])
+					for id, initial := range before {
+						drop := 1
+						if node < 2 {
+							drop = 2
+						}
+						require.Equal(t, initial+3*drop, receipt.Save.Mats[id])
+					}
+					replay, err := model.ApplyGachaAction(user.Id, command, now)
+					require.NoError(t, err)
+					require.Equal(t, receipt, replay, "network retries cannot duplicate advanced materials")
+					extra, err := model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
+					require.NoError(t, err, "ordinary material routes have no three-attempt limit")
+					require.Equal(t, 100, extra.Save.Stamina)
+					require.Equal(t, state.Token, extra.Save.Token)
+				})
+			}
+		}
+	})
+	t.Run("paid_sweep_requires_explicit_consent_after_the_free_three", func(t *testing.T) {
+		now := clock
+		day := now.In(time.FixedZone("Beijing", 8*3600)).Format("2006-01-02")
+		user := gachaUser(t)
+		profile, err := model.GetGachaProfile(user.Id, now)
+		require.NoError(t, err)
+		stage := "v5h3"
+		point := profile.Voyage.Stages[stage]
+		state := profile.Save
+		state.Captain.Level = 60
+		state.Token = 100
+		state.Stamina = 120
+		for _, id := range point.Requires {
+			state.Cleared[id] = true
+		}
+		state.Cleared[stage] = true
+		state.Stars[stage] = 3
+		seedGachaState(t, user.Id, state)
+		consent := true
+		buy := sweepCommand(stage, day, 1)
+		buy.Enabled = &consent
+		_, err = model.ApplyGachaAction(user.Id, buy, now)
+		require.ErrorIs(t, err, model.ErrGachaIntent)
+		free, err := model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 3), now)
+		require.NoError(t, err)
+		require.Equal(t, 3, free.Save.Daily.VoyageAttempts[stage])
+		require.Equal(t, 100, free.Save.Token)
+		// Each clear awards one fixed fragment and one random fragment;
+		// the random pool can contain the fixed reward's card as well.
+		totalShards := func(save *model.GachaGameState) int {
+			total := 0
+			for _, own := range save.Girls {
+				total += own.Shards
+			}
+			return total
+		}
+		require.Equal(t, totalShards(state)+6, totalShards(free.Save))
+		require.GreaterOrEqual(t, free.Save.Girls["c13"].Shards, 3)
+		require.LessOrEqual(t, free.Save.Girls["c13"].Shards, 6)
+		_, err = model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
+		require.ErrorIs(t, err, model.ErrGachaVoyageLimit)
+		paid, err := model.ApplyGachaAction(user.Id, buy, now)
+		require.NoError(t, err)
+		require.Equal(t, 100-point.ExtraSweepPrice, paid.Save.Token)
+		require.Equal(t, 120-4*point.Cost, paid.Save.Stamina)
+		require.Equal(t, totalShards(free.Save)+2, totalShards(paid.Save))
+		require.GreaterOrEqual(t, paid.Save.Girls["c13"].Shards-free.Save.Girls["c13"].Shards, 1)
+		require.LessOrEqual(t, paid.Save.Girls["c13"].Shards-free.Save.Girls["c13"].Shards, 2)
+		retry, err := model.ApplyGachaAction(user.Id, buy, now)
+		require.NoError(t, err)
+		require.Equal(t, paid, retry)
+	})
 	zone := time.FixedZone("Beijing", 8*3600)
 	local := clock.In(zone)
 	now := time.Date(local.Year(), local.Month(), local.Day(), 23, 56, 0, 0, zone)
@@ -67,7 +167,7 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 	point := profile.Voyage.Stages[stage]
 	require.NotNil(t, point)
 	assert.Equal(t, point.Prize, point.SweepPrize)
-	assert.Empty(t, profile.Voyage.Stages["v1n1"].SweepPrize)
+	assert.NotEmpty(t, profile.Voyage.Stages["v1n1"].SweepPrize)
 	assert.Equal(t, []model.GachaVoyagePrize{{Item: "forge_ore", Amount: 2}, {Item: "training_ink", Amount: 1}, {Item: "effort_stone", Amount: 2}}, profile.Voyage.Stages["s1"].SweepPrize)
 	state := profile.Save
 	state.Captain.Level = 5

@@ -1,0 +1,409 @@
+{
+  "id": "xs164",
+  "name": "梅小甑",
+  "rarity": "SSR",
+  "elem": "fire",
+  "role": "tank",
+  "atkType": "magic",
+  "fxColor": "#ee9265",
+  "desc": "小甑年轻时在饭铺算分量，一大勺一小勺，把同桌的两姊妹喂出了十几年恩怨。后来自己生双胞女儿，她才发觉一人要脆锅巴、一人要稀米汤，匀给她们反倒两人都不乐意。她开早粥棚后给每位常客留一只不同的碗，运东西倒不怕，就怕搬家把碗的次序打乱。",
+  "base": {
+    "hp": 3528,
+    "atk": 243,
+    "def": 205,
+    "spd": 90,
+    "spAtk": 324,
+    "spDef": 185,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs164-basic",
+      "name": "梅小甑·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs164-skill-1",
+      "name": "留眼火",
+      "desc": "从活余烬扣除最后一跳，守到轮末养成夹层，最多保存2轮。",
+      "targetDescription": "一层尚燃的余烬",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "余烬点燃",
+        "余烬",
+        "单人护盾",
+        "受击消耗"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs164-skill-2",
+      "name": "披肩",
+      "desc": "消耗夹层，给予最低血线友方180%特攻护盾；首次直接受击后拆除余量，最迟下轮末到期。",
+      "targetDescription": "一名己方本体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "奶碗护肩：目标当前生命低于一半且没有数值护盾时，甑衣盾量从180%提高到198%特攻；仍只吃第一击。",
+      "tags": [
+        "余烬点燃",
+        "余烬",
+        "单人护盾",
+        "受击消耗"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs164-skill-3",
+        "name": "养夹层",
+        "desc": "守着眼火到随后第一次轮末，才养成1件夹层，保存至多2轮；等待期间本人被硬控就散热。夹层与眼火共用1处，满时不再留火。",
+        "targetDescription": "自己的甑衣",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "单人护盾",
+          "受击消耗"
+        ]
+      },
+      {
+        "atlasSkillId": "xs164-skill-4",
+        "name": "散棉",
+        "desc": "披出便消耗夹层。盾被驱散、到期或吸收第1次直接受击后，剩量不转给下一人，不退火；须回到新的活余烬边重新养。",
+        "targetDescription": "已披出去的甑衣",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "单人护盾",
+          "受击消耗"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs164/assets/portrait.webp",
+  "battleImg": "content/cards/xs164/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 三层炊烟灰为主，米浆白为辅，夹棉暗_1796335474062-bt03hq9ly17_02.png",
+        "sourceSha256": "42cca39bbebb7ecf1a0e6a2b6f461df50e97f1bb14b9065951d4dd503d417768",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 157910,
+        "sha256": "03381596ccd0c4550c24aa4a081b7b64b984925fd00ea2fe925d6d233c6faacd",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 三层炊烟灰为主，米浆白为辅，夹棉暗_1796335474062-bt03hq9ly17_02.png",
+        "sourceSha256": "42cca39bbebb7ecf1a0e6a2b6f461df50e97f1bb14b9065951d4dd503d417768",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 157910,
+        "sha256": "03381596ccd0c4550c24aa4a081b7b64b984925fd00ea2fe925d6d233c6faacd",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs164",
+    "number": 164,
+    "name": "梅小甑",
+    "title": "替人穿暖甲的饭头",
+    "rarity": "SSR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "火候与红线",
+    "origin": "家传器物（夹层甑衣）",
+    "address": "驮址·赤母肩后第九鳞，公炉外的早粥棚",
+    "biography": "小甑年轻时在饭铺算分量，一大勺一小勺，把同桌的两姊妹喂出了十几年恩怨。后来自己生双胞女儿，她才发觉一人要脆锅巴、一人要稀米汤，匀给她们反倒两人都不乐意。她开早粥棚后给每位常客留一只不同的碗，运东西倒不怕，就怕搬家把碗的次序打乱。",
+    "appearance": "粥棚的饭头梅小甑个子结实，短发包在米白浆洗过的布巾里，两道浓眉弯得像碗沿刮在桌上的痕。少女的栗色眼睛越过蒸汽，先看等粥人露在外面的肩头。她身上叠三件短棉衣，由深灰渐到浅灰，最外件薄得能看到整齐的方格缉线；双肘挟住衣褶，双手就能拢起一件递出去。小灶还留一眼火，衣格里的旧金色也只暖到她捧住的那一角。身旁盛粥的木桶敞着，桶沿搁一把正等人接过的长柄勺。",
+    "storyAppearance": "身形敦实，两道眉毛像碗沿刮出的弧。她身上三件灰棉衣从深到浅，外件最薄；炉里还有火时，棉衣格子里会泛起暗金色，看着倒像旧了的年糕。",
+    "palette": "三层炊烟灰为主，米浆白为辅，夹棉暗金与炉膛赤褐点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "试挪公炉，有人叫她把棋盘下剩的火全让给苏焙月，她偏留了最细的一眼，养出一件只能护肩的薄衣。抬炉的年轻母亲怕袖里孩子的奶碗颠碎，小甑脱给她穿。轴转过斜处，轮架确实撞了那肩一下。傍晚碗完好地回到架上，粥却凉了。焙月拿茶煮热再吃，低头发现自己那颗必胜的黑豆棋子已经泡得开花。",
+    "related": "苏焙月（163）、游佩桐（185）；吃头锅粥的扛炉班",
+    "storyLinks": [
+      {
+        "targetId": "xs163",
+        "name": "苏焙月",
+        "type": "事件原句",
+        "text": "试挪公炉，有人叫她把棋盘下剩的火全让给苏焙月，她偏留了最细的一眼，养出一件只能护肩的薄衣。"
+      },
+      {
+        "targetId": "xs185",
+        "name": "游佩桐",
+        "type": "相关栏原句",
+        "text": "苏焙月（163）、游佩桐（185）；吃头锅粥的扛炉班"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "留眼火",
+        "description": "从未烧尽的余烬旁留一眼小火，得有人耐心看着，不能从冷灶取暖。"
+      },
+      {
+        "name": "养夹层",
+        "description": "拿那点余温慢慢养厚一件甑衣；用来暖饭的热便少同样一份。"
+      },
+      {
+        "name": "披肩",
+        "description": "衣给谁穿就替谁吃下一次冲撞，已穿在前头的人身上，挡不了背后别人的伤。"
+      },
+      {
+        "name": "散棉",
+        "description": "夹层受力便散，抖松后只是普通棉衣。再要养厚得回到尚燃的灶边。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs164-skill-1",
+        "name": "留眼火",
+        "type": "小技能",
+        "target": "一层尚燃的余烬",
+        "text": "从活余烬扣除最后一跳，守到轮末养成夹层，最多保存2轮。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "单人护盾",
+          "受击消耗"
+        ],
+        "narrativeAbility": "留眼火",
+        "visual": "从未烧尽的余烬旁留一眼小火，得有人耐心看着，不能从冷灶取暖。",
+        "upgrade": "",
+        "designText": "从所选层预留最后1跳，截下它原有的余热入衣，原余烬立即少1跳；没有剩余火跳不能取。只留1眼火，保存至自己下次行动结束；该份不再供引爆或换青。"
+      },
+      {
+        "id": "xs164-skill-2",
+        "name": "披肩",
+        "type": "必杀",
+        "target": "一名己方本体",
+        "text": "消耗夹层，给予最低血线友方180%特攻护盾；首次直接受击后拆除余量，最迟下轮末到期。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "单人护盾",
+          "受击消耗"
+        ],
+        "narrativeAbility": "披肩",
+        "visual": "衣给谁穿就替谁吃下一次冲撞，已穿在前头的人身上，挡不了背后别人的伤。",
+        "upgrade": "奶碗护肩：目标当前生命低于一半且没有数值护盾时，甑衣盾量从180%提高到198%特攻；仍只吃第一击。",
+        "enhancementStatus": "proposal",
+        "designText": "把养好的夹层给一人，提供180%小甑特攻的数值护盾，持续2轮。只在该人第一次直接受击时吸收，不管是否用尽，受击后拆衣；多段技后段照常，不能同时为另一人挡。"
+      },
+      {
+        "id": "xs164-skill-3",
+        "name": "养夹层",
+        "type": "被动",
+        "target": "自己的甑衣",
+        "text": "守着眼火到随后第一次轮末，才养成1件夹层，保存至多2轮；等待期间本人被硬控就散热。夹层与眼火共用1处，满时不再留火。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "单人护盾",
+          "受击消耗"
+        ],
+        "narrativeAbility": "养夹层",
+        "visual": "拿那点余温慢慢养厚一件甑衣；用来暖饭的热便少同样一份。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs164-skill-4",
+        "name": "散棉",
+        "type": "被动",
+        "target": "已披出去的甑衣",
+        "text": "披出便消耗夹层。盾被驱散、到期或吸收第1次直接受击后，剩量不转给下一人，不退火；须回到新的活余烬边重新养。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "余烬点燃",
+          "余烬",
+          "单人护盾",
+          "受击消耗"
+        ],
+        "narrativeAbility": "散棉",
+        "visual": "夹层受力便散，抖松后只是普通棉衣。再要养厚得回到尚燃的灶边。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs164-basic",
+      "name": "梅小甑·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 3528,
+      "speed": 90,
+      "atk": 243,
+      "def": 205,
+      "spAtk": 324,
+      "spDef": 185
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 星墙的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "甑边慢焐",
+        "ability": "养夹层",
+        "text": "从留出眼火到第一次轮末，小甑始终守在原格并成功养成夹层时，这一件的保存期由2轮延至3轮，每件只延1次。仍要先交出1跳余烬；等待期间受硬控照常散热。"
+      },
+      {
+        "star": 11,
+        "name": "散棉护领",
+        "ability": "散棉",
+        "text": "甑衣第一击实际吸收的伤害达到穿衣者最大生命的8%时，拆衣后，穿衣者的效果抵抗提高15个百分点，至其下次行动开始，每件至多1次。没有再留一层盾；后续伤害段照常结算。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/163-172-火候与红线.md",
+      "storyAnchor": "p164",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "余烬点燃",
+      "summary": "预先舍掉一跳火，再守到轮末养一件衣。薄衣能护一个人的肩，护不住第二记冲撞。",
+      "highlights": [
+        "余烬",
+        "单人护盾",
+        "受击消耗"
+      ]
+    },
+    "counter": "在她养衣时硬控，或先用低伤普攻耗掉甑衣。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "余烬点燃"
+      ],
+      "hook": "她从棋盘下留了一眼火，用它护住一个人的肩。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "burned takeEmber",
+    "ultimate": "patient coat"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs164/card.json",
+      "sha256": "67c97ee73ddeeac95cc07e51772043c6f712bb6a9c47ab3e810f7fe99d2bf53a"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

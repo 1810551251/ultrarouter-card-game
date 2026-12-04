@@ -57,14 +57,16 @@ type GachaCaptainSupply struct {
 }
 
 type GachaCaptainRules struct {
-	XPBase   int                  `json:"xp_base"`
-	XPStep   int                  `json:"xp_step"`
-	Tasks    []GachaCaptainTask   `json:"tasks"`
-	Supplies []GachaCaptainSupply `json:"supplies"`
-	Chests   []GachaCaptainChest  `json:"chests"`
+	XPBase            int                  `json:"xp_base"`
+	XPStep            int                  `json:"xp_step"`
+	XPMultiplierLevel int                  `json:"xp_multiplier_level"`
+	XPMultiplier      int                  `json:"xp_multiplier"`
+	Tasks             []GachaCaptainTask   `json:"tasks"`
+	Supplies          []GachaCaptainSupply `json:"supplies"`
+	Chests            []GachaCaptainChest  `json:"chests"`
 }
 
-//go:embed gacha_captain.json
+//go:embed catalogs/gacha_captain.json
 var gachaCaptainRulesJSON []byte
 
 var gachaCaptainRules = func() GachaCaptainRules {
@@ -72,7 +74,7 @@ var gachaCaptainRules = func() GachaCaptainRules {
 	if err := common.Unmarshal(gachaCaptainRulesJSON, &rules); err != nil {
 		panic(err)
 	}
-	if rules.XPBase <= 0 || rules.XPStep <= 0 || len(rules.Tasks) != 9 || len(rules.Chests) == 0 || len(rules.Supplies) != 3 {
+	if rules.XPBase <= 0 || rules.XPStep <= 0 || rules.XPMultiplierLevel < 1 || rules.XPMultiplierLevel >= 150 || rules.XPMultiplier < 1 || rules.XPMultiplier > 100 || len(rules.Tasks) == 0 || len(rules.Chests) == 0 || len(rules.Supplies) != 3 {
 		panic("invalid captain rules")
 	}
 	points, last := 0, 0
@@ -95,7 +97,7 @@ var gachaCaptainRules = func() GachaCaptainRules {
 		}
 		last = chest.Points
 	}
-	if last != points {
+	if last > points {
 		panic("invalid captain point total")
 	}
 	return rules
@@ -109,7 +111,11 @@ func gachaCaptainLevel(state *GachaGameState) int {
 }
 
 func gachaCaptainCost(level int) int {
-	return gachaCaptainRules.XPBase + level*gachaCaptainRules.XPStep
+	cost := gachaCaptainRules.XPBase + level*gachaCaptainRules.XPStep
+	if level >= gachaCaptainRules.XPMultiplierLevel {
+		cost *= gachaCaptainRules.XPMultiplier
+	}
+	return cost
 }
 
 func gachaCaptainTask(id string) *GachaCaptainTask {
@@ -308,6 +314,9 @@ func reconcileGachaCaptainDay(state *GachaGameState) {
 				if len(day.WishTargets) > 0 {
 					log.Progress["wish"] = 1
 				}
+				if day.PermitsClaimed {
+					log.Progress["recruit"] = 1
+				}
 			}
 		}
 	}
@@ -319,9 +328,27 @@ func reconcileGachaCaptainDay(state *GachaGameState) {
 	}
 }
 
+// Rules v8 charged stamina on start but credited captain XP at settlement.
+// Those persisted runs must use the cost they paid before voyage costs changed.
+func gachaCaptainLegacyStaminaCost(stage *GachaStage) int {
+	legacy := map[string]int{"s1": 2, "s5": 3, "s2": 5, "s4": 6, "s3": 9, "s6": 11, "s7": 10, "s8": 12, "s9": 14, "s10": 14, "s11": 16, "s12": 18}
+	if cost, ok := legacy[stage.ID]; ok {
+		return cost
+	}
+	for chapter, base := range []int{5, 11, 14, 18} {
+		for tier, suffix := range []string{"s", "h", "n"} {
+			prefix := fmt.Sprintf("v%d%s", chapter+1, suffix)
+			if strings.HasPrefix(stage.ID, prefix) {
+				return base + tier*2
+			}
+		}
+	}
+	return stage.Cost
+}
+
 func settleGachaCaptainRun(state *GachaGameState, stage *GachaStage, snapshot *GachaRunSnapshot, result *GachaFinishResult) {
 	if snapshot.RulesVersion == gachaCaptainLootVersion {
-		grantGachaCaptainXP(state, stage.Cost, &result.Drops)
+		grantGachaCaptainXP(state, gachaCaptainLegacyStaminaCost(stage), &result.Drops)
 	} else if snapshot.RulesVersion >= gachaStaminaXPVersion {
 		result.Drops = append(result.Drops, snapshot.StaminaDrops...)
 	}
@@ -329,6 +356,12 @@ func settleGachaCaptainRun(state *GachaGameState, stage *GachaStage, snapshot *G
 		return
 	}
 	advanceGachaCaptainTask(state, "voyage")
+	if point := gachaVoyage.Stages[stage.ID]; point != nil && point.Kind == "resources" {
+		advanceGachaCaptainTask(state, "supplies")
+	}
+	if stage.RelicTier > 0 {
+		advanceGachaCaptainTask(state, "relic")
+	}
 	if stage.Cost > 0 {
 		gear, skills := gachaCaptainMastery(state)
 		if gear {
@@ -347,6 +380,16 @@ func settleGachaCaptainRun(state *GachaGameState, stage *GachaStage, snapshot *G
 }
 
 func recordGachaCaptainAction(state *GachaGameState, action string) {
+	switch action {
+	case "daily_permits", "shard_unlock", "gacha":
+		advanceGachaCaptainTask(state, "recruit")
+	case "card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "star", "awakening", "potential_unlock":
+		advanceGachaCaptainTask(state, "mentor")
+	case "draw_gems", "draw_chips", "gem_level", "chip_level", "gem_rank", "chip_rank":
+		advanceGachaCaptainTask(state, "artifact")
+	case "sigil_craft", "carry_craft", "carry_enhance", "case_close":
+		advanceGachaCaptainTask(state, "relic")
+	}
 	switch action {
 	case "wish":
 		advanceGachaCaptainTask(state, "wish")

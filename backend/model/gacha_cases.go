@@ -77,7 +77,7 @@ type GachaCasebook struct {
 	Last     *GachaCaseReport          `json:"last,omitempty"`
 }
 
-//go:embed gacha_cases.json
+//go:embed catalogs/gacha_cases.json
 var gachaCasesJSON []byte
 
 var gachaCases = func() GachaCaseRules {

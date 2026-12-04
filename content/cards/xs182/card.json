@@ -1,0 +1,416 @@
+{
+  "id": "xs182",
+  "name": "柴戎",
+  "rarity": "SSR",
+  "elem": "earth",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#c6ac80",
+  "desc": "柴戎的父亲给木偶开脸，能把人逗得舍不得散场。她偏只会搭骨架，每次被问「你家会做脸的来了吗」，便说还在路上。父亲故去以后的第三年，她总算挂出自己的招牌，牌上不做眼鼻，只画一副扎实的肩膀。她的生意竟是从给各种脸做肩膀起的。",
+  "base": {
+    "hp": 3528,
+    "atk": 324,
+    "def": 205,
+    "spd": 90,
+    "spAtk": 243,
+    "spDef": 185,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs182-basic",
+      "name": "柴戎·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs182-skill-1",
+      "name": "支空架",
+      "desc": "支付一份自带木料造侧架2轮，生命为本人22%，全场两份。",
+      "targetDescription": "一个己方空侧位",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "工坊继件",
+        "镜路假身",
+        "空肩架",
+        "侧翼"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs182-skill-2",
+      "name": "引一眼",
+      "desc": "由在场空架诱导一次高攻或低血选敌，承受该次攻击。",
+      "targetDescription": "一副在场、未用过的本人空架",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "肩上自己的铺牌：第一次引走本会指向最低生命友方的技能时，仅本架为此次受击加本人最大生命4%的临时耐久；技能结束即撤，不再骗第二次。",
+      "tags": [
+        "工坊继件",
+        "镜路假身",
+        "空肩架",
+        "侧翼"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs182-skill-3",
+        "name": "拆架",
+        "desc": "每轮本人行动开始可提前拆1架，归还侧位。若来术已经锁定本架，须等这次攻击结算才拆；未诱的机会随架消失，木料不退。",
+        "targetDescription": "自己的空肩架",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "工坊继件",
+          "镜路假身",
+          "空肩架",
+          "侧翼"
+        ]
+      },
+      {
+        "atlasSkillId": "xs182-skill-4",
+        "name": "认木条",
+        "desc": "普通拆架或到期只留木条，0件入仓。要作为继件须另有事前登记、真正做过工作、仍相合的旧机号，且只在其真实损毁时按留件者的规则记1件，不因支架便宜而重复产件。",
+        "targetDescription": "一副退下的空架",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "工坊继件",
+          "镜路假身",
+          "空肩架",
+          "侧翼"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs182/assets/portrait.webp",
+  "battleImg": "content/cards/xs182/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 刨木浅金为主，船坞青灰为辅，背带煤_1796336944941-kd85d73hpvm_01.png",
+        "sourceSha256": "4e2e3783f0c09fdec1d86b39fa769a5610ee0da15d492a5968aeefd3f1b45ad7",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 233160,
+        "sha256": "a590930ae86f24052b0ebcca9340f9e15f123eb0cb2f9c9e9d811535242c5aef",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 刨木浅金为主，船坞青灰为辅，背带煤_1796336944941-kd85d73hpvm_01.png",
+        "sourceSha256": "4e2e3783f0c09fdec1d86b39fa769a5610ee0da15d492a5968aeefd3f1b45ad7",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 233160,
+        "sha256": "a590930ae86f24052b0ebcca9340f9e15f123eb0cb2f9c9e9d811535242c5aef",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs182",
+    "number": 182,
+    "name": "柴戎",
+    "title": "让空架先露脸的木匠",
+    "rarity": "SSR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "earth",
+    "elementLabel": "岩",
+    "color": "#c6ac80",
+    "group": "借面过桥",
+    "origin": "机关手艺（侧架替身）",
+    "address": "钉址·五更港，修船坞下的木架铺",
+    "biography": "柴戎的父亲给木偶开脸，能把人逗得舍不得散场。她偏只会搭骨架，每次被问「你家会做脸的来了吗」，便说还在路上。父亲故去以后的第三年，她总算挂出自己的招牌，牌上不做眼鼻，只画一副扎实的肩膀。她的生意竟是从给各种脸做肩膀起的。",
+    "appearance": "修坞少女柴戎个子很高，深眼窝在棚檐下也仍看得清，一头剪短的黑发夹着片浅金刨花，偏偏在头顶翘得最高。青灰色工衣剪窄两肩，好套上背后的大木架；光看背影，像还藏着比她宽一倍的人。她一只手正松煤黑背带，另一手去压住架上赤褐色的木节，假肩先于她自己的肩抖了一下。侧面可以看穿架子的中空，一截截合拢的木条没有画出面孔，脚旁还留出一块让她随时能拆架放料的空地。",
+    "storyAppearance": "个子高，眼窝深，剪短的头发里总嵌着一片刨花。她背着一副合拢的空肩架，背影比正面宽得多；松开背带时假肩先抖一下，倒像架子才是那个喘粗气的人。",
+    "palette": "刨木浅金为主，船坞青灰为辅，背带煤黑与木节赤褐点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "有人订一副她父亲的等身架，想让老客远远以为人又回了铺。柴戎接单，开张时却把次序颠倒：先请客人近看空架，再让田画眉的假脸蒙上去。骗不住谁，那些人反而认出老匠人做肩时偏高的一侧。有个十来岁的孩子摸了半天问：「这个不画脸的师傅叫什么？」柴戎把自己的铺牌递给了她。",
+    "related": "田画眉（174）、樊水银（177）、夏秧（192）",
+    "storyLinks": [
+      {
+        "targetId": "xs174",
+        "name": "田画眉",
+        "type": "事件原句",
+        "text": "柴戎接单，开张时却把次序颠倒：先请客人近看空架，再让田画眉的假脸蒙上去。"
+      },
+      {
+        "targetId": "xs177",
+        "name": "樊水银",
+        "type": "相关栏原句",
+        "text": "田画眉（174）、樊水银（177）、夏秧（192）"
+      },
+      {
+        "targetId": "xs192",
+        "name": "夏秧",
+        "type": "相关栏原句",
+        "text": "田画眉（174）、樊水银（177）、夏秧（192）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "支空架",
+        "description": "花一点旧料把肩架搭在一个空侧位，那里已经有人或别的机关便搭不了。"
+      },
+      {
+        "name": "引一眼",
+        "description": "架势能让按强弱选人的来术误认一次，不能挡一片扫过去的浪，也不能代替真人答话。"
+      },
+      {
+        "name": "拆架",
+        "description": "主人可以提前拆掉它腾位，诱过去的那一眼并不因此回到手里。"
+      },
+      {
+        "name": "认木条",
+        "description": "拆下的是寻常木条；若要作为继件，得是预先登记且仍合口的旧机，不因搭得便宜就无穷出件。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs182-skill-1",
+        "name": "支空架",
+        "type": "小技能",
+        "target": "一个己方空侧位",
+        "text": "支付一份自带木料造侧架2轮，生命为本人22%，全场两份。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "工坊继件",
+          "镜路假身",
+          "空肩架",
+          "侧翼"
+        ],
+        "narrativeAbility": "支空架",
+        "visual": "花一点旧料把肩架搭在一个空侧位，那里已经有人或别的机关便搭不了。",
+        "upgrade": "",
+        "designText": "花1份自带旧木料支起空肩架，生命为本人最大生命的22%，持续2轮。开场带2份木料，每架占1侧位，自己同时最多1架、全队2侧位；木料不是队仓零件，占满不能搭。"
+      },
+      {
+        "id": "xs182-skill-2",
+        "name": "引一眼",
+        "type": "必杀",
+        "target": "一副在场、未用过的本人空架",
+        "text": "由在场空架诱导一次高攻或低血选敌，承受该次攻击。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "工坊继件",
+          "镜路假身",
+          "空肩架",
+          "侧翼"
+        ],
+        "narrativeAbility": "引一眼",
+        "visual": "架势能让按强弱选人的来术误认一次，不能挡一片扫过去的浪，也不能代替真人答话。",
+        "upgrade": "肩上自己的铺牌：第一次引走本会指向最低生命友方的技能时，仅本架为此次受击加本人最大生命4%的临时耐久；技能结束即撤，不再骗第二次。",
+        "enhancementStatus": "proposal",
+        "designText": "调整肩势，到下轮末可骗过下一次尚未锁定的最高攻击或最低生命单体选择1次，令其打到空架上。假肩没有本体的属性和技能，不吃固定格、点名和范围的选敌。"
+      },
+      {
+        "id": "xs182-skill-3",
+        "name": "拆架",
+        "type": "被动",
+        "target": "自己的空肩架",
+        "text": "每轮本人行动开始可提前拆1架，归还侧位。若来术已经锁定本架，须等这次攻击结算才拆；未诱的机会随架消失，木料不退。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "工坊继件",
+          "镜路假身",
+          "空肩架",
+          "侧翼"
+        ],
+        "narrativeAbility": "拆架",
+        "visual": "主人可以提前拆掉它腾位，诱过去的那一眼并不因此回到手里。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs182-skill-4",
+        "name": "认木条",
+        "type": "被动",
+        "target": "一副退下的空架",
+        "text": "普通拆架或到期只留木条，0件入仓。要作为继件须另有事前登记、真正做过工作、仍相合的旧机号，且只在其真实损毁时按留件者的规则记1件，不因支架便宜而重复产件。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "工坊继件",
+          "镜路假身",
+          "空肩架",
+          "侧翼"
+        ],
+        "narrativeAbility": "认木条",
+        "visual": "拆下的是寻常木条；若要作为继件，得是预先登记且仍合口的旧机，不因搭得便宜就无穷出件。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs182-basic",
+      "name": "柴戎·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 3528,
+      "speed": 90,
+      "atk": 324,
+      "def": 205,
+      "spAtk": 243,
+      "spDef": 185
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 星墙的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "空铺先立肩",
+        "ability": "支空架",
+        "text": "本场第一次支空架时，若己方两个侧位都为空，这架的最长存留由2轮增至3轮，限这1架。照付1份旧木料，占1侧位；已引过的一眼不会随多留一轮而回到手里。"
+      },
+      {
+        "star": 11,
+        "name": "腾位迎新工",
+        "ability": "拆架",
+        "text": "主动拆下已引开过1招且仍存活的肩架后，若另一名友方在本轮实付所需材料、于同一侧位部署工作机关，该机获得其初始耐久10%的数值盾（不超过柴戎最大生命5%），持续2轮，每场1次。拆架仍不退木料、不产零件，已锁定的来术须先算完。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/173-182-借面过桥.md",
+      "storyAnchor": "p182",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "工坊继件",
+      "summary": "搭架、摆肩、骗一眼；提前拆能腾出侧位，却不能把那一眼和木料拿回来。",
+      "highlights": [
+        "镜路假身",
+        "空肩架",
+        "侧翼"
+      ]
+    },
+    "counter": "在她摆好肩势之前打掉空架，或用全体攻击一并处理。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "镜路假身",
+        "工坊继件"
+      ],
+      "hook": "父亲做脸，她做肩膀；木架能不能挂自己的招牌？"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "self decoy",
+    "ultimate": "self bait"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs182/card.json",
+      "sha256": "ee747f9392d80a013a0652c0d82c0e496aa204e0d225633b0e25269642e4b3ea"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

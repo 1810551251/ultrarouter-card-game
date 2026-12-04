@@ -30,7 +30,7 @@ func validGachaCardSources(girls []GachaGirl) bool {
 			return false
 		}
 		for index, source := range girl.Sources {
-			if slices.Contains(girl.Sources[:index], source) || !slices.Contains([]string{"summon", "world", "voyage", "growth", "starter", "crew"}, source) || source == "world" && girl.Rarity == "SR" || source == "starter" && girl.Rarity != "SSR" {
+			if slices.Contains(girl.Sources[:index], source) || !slices.Contains([]string{"summon", "world", "voyage", "growth", "starter", "crew", "choice", "shop"}, source) || source == "world" && girl.Rarity == "SR" || source == "starter" && girl.Rarity != "SSR" {
 				return false
 			}
 		}
@@ -68,7 +68,11 @@ func pickGachaSourceGirl(rarity, source, element string, random func(int) (int, 
 }
 
 func grantGachaSourceShards(state *GachaGameState, girl *GachaGirl, source string, amount int) error {
-	if !gachaCardHasSource(girl, source) {
+	eligible := gachaCardHasSource(girl, source)
+	if source == "voyage_dungeon" {
+		eligible = gachaCardCanDropFromVoyage(girl)
+	}
+	if !eligible {
 		return ErrGachaCardSource
 	}
 	key := "shard:" + girl.ID
@@ -173,9 +177,10 @@ type gachaWorldRules struct {
 }
 
 type gachaWorldRulebook struct {
-	Rotations []GachaWorldRotation    `json:"rotations"`
-	Edition   int                     `json:"edition"`
-	Editions  map[int]gachaWorldRules `json:"editions"`
+	Rotations     []GachaWorldRotation    `json:"rotations"`
+	Edition       int                     `json:"edition"`
+	Editions      map[int]gachaWorldRules `json:"editions"`
+	RankMinPoints int                     `json:"rank_min_points"`
 }
 
 type GachaWorldRotation struct {
@@ -184,7 +189,7 @@ type GachaWorldRotation struct {
 	Heroes  []string `json:"heroes"`
 }
 
-//go:embed gacha_world.json
+//go:embed catalogs/gacha_world.json
 var gachaWorldJSON []byte
 
 var gachaWorldBook = func() gachaWorldRulebook {
@@ -194,6 +199,9 @@ var gachaWorldBook = func() gachaWorldRulebook {
 	}
 	if _, ok := book.Editions[book.Edition]; !ok {
 		panic("missing active world edition")
+	}
+	if book.RankMinPoints < 1 || book.RankMinPoints > gachaMaxResource {
+		panic("invalid world ranking minimum")
 	}
 	if !validGachaWorldRotations(book.Rotations) {
 		panic("invalid world rotation pool")
@@ -436,8 +444,11 @@ func gachaWorldBoardQuery(tx *gorm.DB, season *GachaWorldSeason) *gorm.DB {
 	if season.Settled {
 		return query.Where("final_rank > 0").Order("final_rank ASC").Limit(20)
 	}
+	// Ranking eligibility is a live policy for every unsettled season. Reward
+	// editions remain pinned so changing this gate cannot alter chests or odds.
+	// Settled seasons above retain their recorded winners, including old scores.
 	enabled := tx.Session(&gorm.Session{NewDB: true}).Model(&User{}).Select("id").Where("status = ?", common.UserStatusEnabled)
-	return query.Where("points > 0 AND user_id IN (?)", enabled).Order("points DESC, reached_at ASC, user_id ASC").Limit(20)
+	return query.Where("points >= ? AND user_id IN (?)", gachaWorldBook.RankMinPoints, enabled).Order("points DESC, reached_at ASC, user_id ASC").Limit(20)
 }
 
 func settleLockedGachaWorld(tx *gorm.DB, season *GachaWorldSeason, now time.Time) error {
@@ -554,6 +565,8 @@ func applyGachaWorld(tx *gorm.DB, userID int, state *GachaGameState, intent Gach
 		}
 		entry.ChestMask |= 1 << index
 	case "world_rank":
+		// FinalRank and PrizeShards are the immutable settlement entitlement.
+		// Rechecking today's points policy would revoke earned historical prizes.
 		if !season.Settled || entry.FinalRank < 1 || entry.FinalRank > 20 || entry.PrizeShards < 1 || entry.RankClaimed {
 			return ErrGachaWorldReward
 		}
@@ -589,6 +602,7 @@ type GachaWorldView struct {
 	NextOpen      int64                `json:"next_open"`
 	Open          bool                 `json:"open"`
 	ShardPercent  int                  `json:"shard_percent"`
+	RankMinPoints int                  `json:"rank_min_points"`
 	Chests        []GachaWorldChest    `json:"chests"`
 	Tiers         []GachaWorldTier     `json:"tiers"`
 	Me            GachaWorldEntry      `json:"me"`
@@ -631,7 +645,7 @@ func GetGachaWorld(userID int, now time.Time) (*GachaWorldView, error) {
 			return err
 		}
 		season := gachaWorldSchedule(now)
-		view = GachaWorldView{GachaWorldSeason: season, NextOpen: gachaMonday(now).AddDate(0, 0, 7).UnixMilli(), Rotation: slices.Clone(gachaWorldRotationAt(now).Heroes), NextHero: gachaWorldSchedule(gachaMonday(now).AddDate(0, 0, 7)).Hero}
+		view = GachaWorldView{GachaWorldSeason: season, RankMinPoints: gachaWorldBook.RankMinPoints, NextOpen: gachaMonday(now).AddDate(0, 0, 7).UnixMilli(), Rotation: slices.Clone(gachaWorldRotationAt(now).Heroes), NextHero: gachaWorldSchedule(gachaMonday(now).AddDate(0, 0, 7)).Hero}
 		var stored GachaWorldSeason
 		err := tx.Where("season_key = ?", season.SeasonKey).Take(&stored).Error
 		if err == nil {

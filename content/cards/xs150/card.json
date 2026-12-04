@@ -1,0 +1,339 @@
+{
+  "id": "xs150",
+  "name": "蒲四喜",
+  "rarity": "SSR",
+  "elem": "steel",
+  "role": "support",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "蒲家的四桩喜事写在铺额上，头三件是孩子出生，第四件是铺子开张。四喜一直怀疑自己其实是铺子，直到找出出生那年买的豆糕收条。她怕别人分不清人和东西，修具账却比谁都爱给木车起小名。她带过的学徒最先记住的规矩是：来历讲不清的轴，再合手也得先搁着。",
+  "base": {
+    "hp": 2042,
+    "atk": 456,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 342,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "name": "蒲四喜·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "记车口",
+      "desc": "对一名敌人造成160%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 2,
+      "mult": 1.6
+    }
+  },
+  "img": "content/cards/xs150/assets/portrait.webp",
+  "battleImg": "content/cards/xs150/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 栗皮褐为主，烟镜灰为辅，霜白鬓发与_1796283769970-hib91dyft5q_01.png",
+        "sourceSha256": "6247ccd7ac2c5bfcd5244f333d3f62642a1d59cfc9e8995e3ab1c4b3c3822eb5",
+        "sha256": "c4db8b844d402acaa7a83c05b64a1beebda07e63797cd7d831fd1eb91d5492a5",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 222388,
+        "originalWebpSha256": "295fe2f46e0f0484a8b4bc16e05c1c151b3f7dbd5d5a04b667c09c201d6a46f0",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-0184c824-fdbc-4378-9651-55ccfb04f6d5.png",
+        "sourceSha256": "b398e32b0ab37d13e46c8634ac625e410319f453ecdc1bb266b1b14ba65a6361",
+        "sha256": "824a92c0d16042148a61efb35ebde2df5cdad48f5956b42af9b0ced7d4374bd7",
+        "width": 1234,
+        "height": 1275,
+        "transparentFraction": 0.70726,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 153178,
+        "originalWebpSha256": "6025a7d66f56241472dcea20a9d758370a0b44d924738d9b7390c294645c0fc2",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs150",
+    "number": 150,
+    "name": "蒲四喜",
+    "title": "认得旧轴的修娘",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "空衣交班",
+    "origin": "手艺（试轴）＋器物（半月规）",
+    "address": "钉址·炉京长栈后场，蒲家修具铺",
+    "biography": "蒲家的四桩喜事写在铺额上，头三件是孩子出生，第四件是铺子开张。四喜一直怀疑自己其实是铺子，直到找出出生那年买的豆糕收条。她怕别人分不清人和东西，修具账却比谁都爱给木车起小名。她带过的学徒最先记住的规矩是：来历讲不清的轴，再合手也得先搁着。",
+    "appearance": "修具少女蒲四喜弯腰时习惯从镜框上方看人，一边鬓发天生雪白，和另一边栗黑的短发一起扎进脑后的布圈。旧圆镜滑到鼻尖，恰好让眼里两弯半月映在镜片上。她的烟灰工衣领口收得很服帖，身前罩着结实的褐皮裙，裙侧钉一弯黄铜边的空规，没有遮住轴头的豁口。她托轴的手在下，扶规的手在上，两眼里的半月要到规口合准才接成圆。桌沿刚好搁得下一只小车轮，轮旁的木屑被扫成了小堆。",
+    "storyAppearance": "五十出头，一边鬓发天生白，戴着会滑到鼻尖的旧镜片。褐皮裙上钉一弯半月形空规；规口碰对轴头，她两眼里的半月会接成一个圆。",
+    "palette": "栗皮褐为主，烟镜灰为辅，霜白鬓发与黄铜规边点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "铺里那头叫「细脚」的送炭车断轴时，四喜的徒弟正要出师。照惯例该把好件给师门最贵的车，她却把那枚带半月缺的轴留给徒弟第一次修的小车。小车往后替半条街送过东西。有人拿着「细脚」的旧车牌讨修费，她翻出半月拓样，一码归一码：借过劲，不等于继承了前一辆车的欠款。",
+    "related": "杜团（144）、郁宝瓶（152）、夏秧（192）",
+    "storyLinks": [
+      {
+        "targetId": "xs144",
+        "name": "杜团",
+        "type": "相关栏原句",
+        "text": "杜团（144）、郁宝瓶（152）、夏秧（192）"
+      },
+      {
+        "targetId": "xs152",
+        "name": "郁宝瓶",
+        "type": "相关栏原句",
+        "text": "杜团（144）、郁宝瓶（152）、夏秧（192）"
+      },
+      {
+        "targetId": "xs192",
+        "name": "夏秧",
+        "type": "相关栏原句",
+        "text": "杜团（144）、郁宝瓶（152）、夏秧（192）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "记车口",
+        "description": "机关还在做工时先量接口，记住是哪一家哪一具；只见过它推来的货不算。"
+      },
+      {
+        "name": "留轴",
+        "description": "旧机关确实损毁，才取得一枚仍含原来转劲的件。散在路旁的骨屑和用尽的蜕都不认。"
+      },
+      {
+        "name": "听合",
+        "description": "试件在规口打转的声音，一圈能听出合不合；勉强塞紧不是接成功。"
+      },
+      {
+        "name": "还转",
+        "description": "合件交给另一具相配的旧机，给它补一次转动；已装上的旧件不再算散件。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs150-skill-1",
+        "name": "记车口",
+        "type": "小技能",
+        "target": "一具仍在工作的友方机关",
+        "text": "登记已完成工作的机关。其真正损毁可留一件同类零件。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "工坊继件",
+          "登记",
+          "零件",
+          "机关"
+        ],
+        "narrativeAbility": "记车口",
+        "visual": "机关还在做工时先量接口，记住是哪一家哪一具；只见过它推来的货不算。",
+        "upgrade": "",
+        "designText": "登记其接口和工种，持续到该机退场。手上至多1份拓样，改记即放弃旧样；须亲眼见其实际完成过1次工作，空架与工作蜕均不能登记。"
+      },
+      {
+        "id": "xs150-skill-2",
+        "name": "还转",
+        "type": "必杀",
+        "target": "另一具同接口的在场友方机关",
+        "text": "支付同类旧件，机关以60%原强度工作一次。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "工坊继件",
+          "登记",
+          "零件",
+          "机关"
+        ],
+        "narrativeAbility": "还转",
+        "visual": "合件交给另一具相配的旧机，给它补一次转动；已装上的旧件不再算散件。",
+        "upgrade": "半月缺轴：若受件机关从未受过还转，本次工作强度从60%提高到68%；同一机号只验这一次。",
+        "enhancementStatus": "proposal",
+        "designText": "消耗1枚相合的旧件，令目标再做一次原有的普通工作，强度为正常的60%。不给本体额外行动，不重置寿命；这次工作不能产件或触发其他追加工作。"
+      },
+      {
+        "id": "xs150-skill-3",
+        "name": "留轴",
+        "type": "被动",
+        "target": "自己登记的旧机",
+        "text": "已登记机关真实损毁时才留1枚可用旧件。自然到期、主动回收、拆料、蜕散均不算；每个机号一次，全队每轮最多新得1件、最多存3件。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "工坊继件",
+          "登记",
+          "零件",
+          "机关"
+        ],
+        "narrativeAbility": "留轴",
+        "visual": "旧机关确实损毁，才取得一枚仍含原来转劲的件。散在路旁的骨屑和用尽的蜕都不认。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs150-skill-4",
+        "name": "听合",
+        "type": "被动",
+        "target": "待装的旧件与受件机关",
+        "text": "一次比对1件与1具机关；工种、接口均合才可装，原机关或已停工者不能受件。不合不扣件，装成即从仓中划掉。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "工坊继件",
+          "登记",
+          "零件",
+          "机关"
+        ],
+        "narrativeAbility": "听合",
+        "visual": "试件在规口打转的声音，一圈能听出合不合；勉强塞紧不是接成功。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs150-basic",
+      "name": "蒲四喜·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 456,
+      "def": 115,
+      "spAtk": 342,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "看够两趟",
+        "ability": "记车口",
+        "text": "亲眼见某具在场机关完成至少2次自身的普通工作后，首次为它拓样时，记车口本次冷却由2次本人行动缩短至1次。还转等追加工作不凑数；重记仍丢旧样，未损毁不出件。"
+      },
+      {
+        "star": 11,
+        "name": "旧轴配伤轮",
+        "ability": "听合",
+        "text": "若另一具同工种、同接口的受件机关在上次普通工作后确实损失过生命且仍未修满，给它实装旧件的还转耗怒由100降至90。仍付1枚相合零件，只做原定1次工作，不修生命、不产件。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/143-152-空衣交班.md",
+      "storyAnchor": "p150",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "工坊继件",
+      "summary": "先看旧机怎样做工，毁后才留件；那一圈转劲只能交给另一具合机。",
+      "highlights": [
+        "登记",
+        "零件",
+        "机关"
+      ]
+    },
+    "counter": "逼她提早改记，或先清掉能接这枚轴的另一具机关。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "工坊继件"
+      ],
+      "hook": "老车的好轴，装在师门最贵的车还是徒弟的第一辆小车上？"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "self registerMachine",
+    "ultimate": "self repeatWork"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 25,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs150/card.json",
+      "sha256": "70542dee497aafb4d9cac1ef557c27c3601b64ab8f0919b4f894005fc14cebd0",
+      "rarity": "SSR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

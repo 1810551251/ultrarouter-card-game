@@ -1,0 +1,825 @@
+{
+  "id": "xs046",
+  "name": "戚流釉",
+  "rarity": "SSR",
+  "elem": "fire",
+  "role": "caster",
+  "atkType": "magic",
+  "fxColor": "#ee9265",
+  "desc": "戚流釉做过赤冶军的围城师。父亲替阵亡者烧骨坛，一排坛子连名字都没收到，她也照样升迁，以为只要够服从，自家后街就永远是图上的安全区。直到铸王绘新城，后街连同原本住在那里的军户一起从图上消失。她从父亲存下的无名坛里翻出一枚自己缝过的制服扣，终于肯问：上一次打下的那座城，究竟是谁的家。",
+  "base": {
+    "hp": 2001,
+    "atk": 310,
+    "def": 100,
+    "spd": 107,
+    "spAtk": 596,
+    "spDef": 139,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs046-basic",
+      "name": "戚流釉·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs046-skill-1",
+      "name": "釉入旧火",
+      "desc": "260% 特攻，重伤 2 回合，+1 层灼烧、+1 层釉裂。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+      "targetDescription": "生命比例最低敌人",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能",
+        "陶"
+      ],
+      "quantities": [
+        {
+          "value": 260,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        },
+        {
+          "value": 50,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs046-skill-2",
+      "name": "红雨追裂",
+      "desc": "210% 特攻火伤；生命 <35% 者追 80% 特攻；每层釉裂可提前引爆，每层追 15% 特攻。",
+      "targetDescription": "敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "追裂余釉：满足低生命条件的目标，追加倍率由 80% 提高至 90% 特攻。",
+      "tags": [
+        "异能",
+        "陶"
+      ],
+      "quantities": [
+        {
+          "value": 210,
+          "unit": "%"
+        },
+        {
+          "value": 35,
+          "unit": "%"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 15,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs046-skill-3",
+        "name": "熔痕记地",
+        "desc": "直接命中灼烧者后，其 1 层灼烧升级为熔伤（每跳 40% 特攻），不增加持续次数。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "targetDescription": "灼烧敌人",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能",
+          "陶"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 40,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs046-skill-4",
+        "name": "闭火推进",
+        "desc": "击杀后，下一次普攻必定攻击生命比例最低者，附重伤 2 回合，并回复 15 怒；每次击杀仅保留一个待触发次数。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能",
+          "陶"
+        ],
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs046/assets/portrait.webp",
+  "battleImg": "content/cards/xs046/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "appearanceVersion": 2,
+    "palette": "铁灰与赭红为主，熔釉橙、铜棕发色和米白点缀",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 铁灰与赭红为主，熔釉橙、铜棕发色和_1796330896349-bf4wiothzvv_01.png",
+        "sourceSha256": "585e9b9dce7107022b89733e6f688aee13724a0211d388b9e0fd69ab220da7a6",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 278248,
+        "sha256": "abd68af5a03cab8e980aa9ffd82bef1a2da712ab40898c670bf2bca461dd7dc1",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 铁灰与赭红为主，熔釉橙、铜棕发色和_1796330896349-bf4wiothzvv_01.png",
+        "sourceSha256": "585e9b9dce7107022b89733e6f688aee13724a0211d388b9e0fd69ab220da7a6",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 278248,
+        "sha256": "abd68af5a03cab8e980aa9ffd82bef1a2da712ab40898c670bf2bca461dd7dc1",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs046",
+    "number": 46,
+    "name": "戚流釉",
+    "title": "窑底的红雨",
+    "rarity": "SSR",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "旧火与潮路",
+    "faction": "赤冶军旧部",
+    "origin": "手艺（围城师）＋器物（赭釉护片）",
+    "address": "驮址·赤冶军旧部（后街已从图上消失）",
+    "biography": "戚流釉做过赤冶军的围城师。父亲替阵亡者烧骨坛，一排坛子连名字都没收到，她也照样升迁，以为只要够服从，自家后街就永远是图上的安全区。直到铸王绘新城，后街连同原本住在那里的军户一起从图上消失。她从父亲存下的无名坛里翻出一枚自己缝过的制服扣，终于肯问：上一次打下的那座城，究竟是谁的家。",
+    "appearance": "戚流釉是一位冷静英秀的窑阵少女，铜棕长发扎成笔直高马尾，发尾染着一小段赭红，像烧过的釉面仍藏着余温。浅金褐眼睛目光明晰，眉形利落，耳后别一枚细长红釉发卡，让端正侧脸多出一点鲜亮。铁灰短罩衣外叠着数片赭釉护甲，光滑甲片与哑光布料交错，米白袖缘卷得齐整，深色长裤配包铜护踝靴。她托着一块薄釉片，另一手平伸试温，指尖始终留着谨慎距离；站姿像一把量直的尺，回头解释时却放柔眼神，耐心等旁人看清每一道裂纹。",
+    "event": "军队要拆后街拓宽军道，戚流釉先熔断护坡，逼主力绕行，街坊得以撤走。红雨又顺着破墙落到原守坡的伤兵身上，那颗自家制服扣并没让她的火多认得一个人。她没回军中领功，把能找回的兵衣一件件送还。另一次窑火里，她最先认出墙后有童工，赶紧喊住梅尽弦，尽弦借湿甲转去的护冰才穿过砖缝，救出孩子。两人名下后来多了一块孩子亲烧的瓦。",
+    "abilities": [
+      {
+        "name": "釉入旧火",
+        "description": "她指引一滴熔釉落到已受过火伤的地方，原来跳着的明火低下去，颜色从表皮转入细缝，在里面继续暗灼。看着不冒焰，不等于熄了火，燃烧的时长也没有因此增加。火伤在谁身上就往谁的伤处走，釉不识军服和旗色。"
+      },
+      {
+        "name": "红雨追裂",
+        "description": "所指的东西快散架时，第二阵釉雨会自己寻着热裂的走向落下，仿佛裂纹在替每粒红珠开道。墙若已破，灼热的釉便可能顺缝流到背面，落上躲在那边的人。她在这一面看得见起点，并不意味着能隔墙把每一滴叫停。"
+      },
+      {
+        "name": "熔痕记地",
+        "description": "地面的明火退了，脚边还有一层暗红熔痕。下一个人踏进去，先前留在地上的第一层火会顺着鞋底附过去。她能认出哪一抹颜色还危险，指出哪块路不能走。要让后来的人真正通过，得有人拿冷土把那处实实在在清干净。"
+      },
+      {
+        "name": "闭火推进",
+        "description": "第一阵热气由她自己放出，她能迎住这一扑，在卷起的烟里站稳脚跟继续往前，不至被自己的火势逼回。沿途若有人带火倒下，她能停下来替那人清火，但人停在这里，远处靠她继续向前的进势便跟着断，不能两头兼做。"
+      }
+    ],
+    "related": "梅尽弦、铸王一脉、童工",
+    "skills": [
+      {
+        "id": "xs046-skill-1",
+        "name": "釉入旧火",
+        "type": "小技能",
+        "target": "生命比例最低敌人",
+        "text": "260% 特攻，重伤 2 回合，+1 层灼烧、+1 层釉裂。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她指引一滴熔釉落到已受过火伤的地方，原来跳着的明火低下去，颜色从表皮转入细缝，在里面继续暗灼。看着不冒焰，不等于熄了火，燃烧的时长也没有因此增加。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能",
+          "陶"
+        ],
+        "narrativeAbility": "釉入旧火",
+        "quantities": [
+          {
+            "value": 260,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs046-skill-2",
+        "name": "红雨追裂",
+        "type": "必杀",
+        "target": "敌方全体",
+        "text": "210% 特攻火伤；生命 <35% 者追 80% 特攻；每层釉裂可提前引爆，每层追 15% 特攻。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "追裂余釉：满足低生命条件的目标，追加倍率由 80% 提高至 90% 特攻。",
+        "visual": "红釉如细雨覆盖敌阵，第一片热裂映出亮红脉络；已经濒临散架的地方随后接到更浓的一阵，釉珠沿裂缝一颗颗亮至白热。",
+        "tags": [
+          "异能",
+          "陶"
+        ],
+        "narrativeAbility": "红雨追裂",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 210,
+            "unit": "%"
+          },
+          {
+            "value": 35,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 15,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs046-skill-3",
+        "name": "熔痕记地",
+        "type": "被动",
+        "target": "灼烧敌人",
+        "text": "直接命中灼烧者后，其 1 层灼烧升级为熔伤（每跳 40% 特攻），不增加持续次数。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "地面的明火退了，脚边还有一层暗红熔痕。下一个人踏进去，先前留在地上的第一层火会顺着鞋底附过去。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能",
+          "陶"
+        ],
+        "narrativeAbility": "熔痕记地",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 40,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs046-skill-4",
+        "name": "闭火推进",
+        "type": "被动",
+        "target": "自身",
+        "text": "击杀后，下一次普攻必定攻击生命比例最低者，附重伤 2 回合，并回复 15 怒；每次击杀仅保留一个待触发次数。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "第一阵热气由她自己放出，她能迎住这一扑，在卷起的烟里站稳脚跟继续往前，不至被自己的火势逼回。沿途若有人带火倒下，她能停下来替那人清火，但人停在这里，远处靠她继续向前的进势便跟着断，不能两头兼做。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能",
+          "陶"
+        ],
+        "narrativeAbility": "闭火推进",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs046-basic",
+      "name": "戚流釉·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "指尖仍是冰凉的，砖面先泛出橘红，再鼓起一个又一个薄皮亮泡，把她的脸从下方照得像站在窑口。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "釉入旧火",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2001,
+      "speed": 107,
+      "atk": 310,
+      "def": 100,
+      "spAtk": 596,
+      "spDef": 139
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与范围输出定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "熔岩断路",
+        "text": "釉入旧火命中后在目标格留下 1 回合熔岩，下一位进入该格的本体获得 1 层灼烧，每格一次。"
+      },
+      {
+        "star": 11,
+        "name": "追击的代价",
+        "text": "本场首次击杀后，可消耗全部怒气（≥50）追加一次对角 220% 特攻釉入旧火，无重伤；不增加冷却。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs137",
+        "targetIds": [
+          "xs137"
+        ],
+        "name": "戚流釉 × 梅尽弦",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +17%",
+        "percent": 17,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs047",
+        "targetIds": [
+          "xs047"
+        ],
+        "name": "戚流釉 × 乐斜明",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +14%",
+        "percent": 14,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs135",
+        "targetIds": [
+          "xs135"
+        ],
+        "name": "戚流釉 × 祝野杏",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs116",
+        "targetIds": [
+          "xs116"
+        ],
+        "name": "戚流釉 × 鞠沉碧",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +13%",
+        "percent": 13,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs113",
+        "targetIds": [
+          "xs113"
+        ],
+        "name": "戚流釉 × 郗无烛",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +12%",
+        "percent": 12,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs137",
+        "name": "梅尽弦",
+        "type": "事件原句",
+        "text": "另一次窑火里，她最先认出墙后有童工，赶紧喊住梅尽弦，尽弦借湿甲转去的护冰才穿过砖缝，救出孩子。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Sakazuki",
+      "originalName": "萨卡斯基",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "046-戚流釉窑底的红雨",
+      "image": "assets/characters/Sakazuki.jpg",
+      "face": "assets/characters/Sakazuki-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c15",
+      "originalSkillNames": [
+        "冥狗·熔岩",
+        "流星火山",
+        "熔岩侵蚀",
+        "绝对推进"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "需要准备回合；引爆消耗状态；百分比伤害对 首领 有上限。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/area",
+        "anchorIds": [
+          "c15"
+        ],
+        "anchorNames": [
+          "月璃"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1340,
+          "atk": 325,
+          "def": 96,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 2144,
+          "atk": 585,
+          "def": 117.12,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 552,
+            "speed": 64,
+            "atk": 50,
+            "def": 46,
+            "spAtk": 96,
+            "spDef": 64
+          },
+          "base": {
+            "hp": 552,
+            "atk": 50,
+            "def": 46,
+            "spd": 64
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 591.428571429,
+          "mainAttack": 94.285714286,
+          "defense": 53.928571429,
+          "speed": 66.142857143
+        },
+        "factors": {
+          "hp": 0.933333333,
+          "mainAttack": 1.018181818,
+          "defense": 1.01986755,
+          "speed": 0.967602592
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.520833333,
+          "physicalDefense": 0.836363636,
+          "specialDefense": 1.163636364
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "火伤在谁身上就往谁的伤处走，釉不识军服和旗色。她在这一面看得见起点，并不意味着能隔墙把每一滴叫停。",
+    "mechanic": {
+      "title": "窑底的红雨",
+      "summary": "釉入旧火：260% 特攻，重伤 2 回合，+1 层灼烧、+1 层釉裂。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。 红雨追裂：210% 特攻火伤；生命 <35% 者追 80% 特攻；每层釉裂可提前引爆，每层追 15% 特攻。",
+      "highlights": [
+        "釉入旧火",
+        "红雨追裂",
+        "熔痕记地",
+        "闭火推进"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "釉入旧火",
+        "text": "火伤在谁身上就往谁的伤处走，釉不识军服和旗色。"
+      },
+      {
+        "name": "红雨追裂",
+        "text": "她在这一面看得见起点，并不意味着能隔墙把每一滴叫停。"
+      },
+      {
+        "name": "熔痕记地",
+        "text": "要让后来的人真正通过，得有人拿冷土把那处实实在在清干净。"
+      },
+      {
+        "name": "闭火推进",
+        "text": "沿途若有人带火倒下，她能停下来替那人清火，但人停在这里，远处靠她继续向前的进势便跟着断，不能两头兼做。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "铁灰与赭红为主，熔釉橙、铜棕发色和米白点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": [
+        {
+          "id": "glaze",
+          "name": "釉裂",
+          "tag": "陶",
+          "maxStacks": 3,
+          "duration": 3,
+          "durationUnit": "回合",
+          "burstMultiplier": 0.8,
+          "armorBreakDuration": 2,
+          "text": "敌方层数，上限3层，持续3回合。满3层自动碎釉，追加80%攻击并破甲2回合，清空层数；技能可提前引爆，每层追加该技能指定倍率。"
+        }
+      ]
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs046-basic",
+          "name": "戚流釉·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "指尖仍是冰凉的，砖面先泛出橘红，再鼓起一个又一个薄皮亮泡，把她的脸从下方照得像站在窑口。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "釉入旧火"
+        },
+        "skills": [
+          {
+            "id": "xs046-skill-1",
+            "name": "釉入旧火",
+            "type": "小技能",
+            "target": "生命比例最低敌人",
+            "text": "260% 特攻，重伤 2 回合，+1 层灼烧、+1 层釉裂。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她指引一滴熔釉落到已受过火伤的地方，原来跳着的明火低下去，颜色从表皮转入细缝，在里面继续暗灼。看着不冒焰，不等于熄了火，燃烧的时长也没有因此增加。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能",
+              "陶"
+            ],
+            "narrativeAbility": "釉入旧火"
+          },
+          {
+            "id": "xs046-skill-2",
+            "name": "红雨追裂",
+            "type": "必杀",
+            "target": "敌方全体",
+            "text": "210% 特攻火伤；生命 <35% 者追 80% 特攻；每层釉裂可提前引爆，每层追 15% 特攻。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "追裂余釉：满足低生命条件的目标，追加倍率由 80% 提高至 90% 特攻。",
+            "visual": "红釉如细雨覆盖敌阵，第一片热裂映出亮红脉络；已经濒临散架的地方随后接到更浓的一阵，釉珠沿裂缝一颗颗亮至白热。",
+            "tags": [
+              "异能",
+              "陶"
+            ],
+            "narrativeAbility": "红雨追裂",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs046-skill-3",
+            "name": "熔痕记地",
+            "type": "被动",
+            "target": "灼烧敌人",
+            "text": "直接命中灼烧者后，其 1 层灼烧升级为熔伤（每跳 40% 特攻），不增加持续次数。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "地面的明火退了，脚边还有一层暗红熔痕。下一个人踏进去，先前留在地上的第一层火会顺着鞋底附过去。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能",
+              "陶"
+            ],
+            "narrativeAbility": "熔痕记地"
+          },
+          {
+            "id": "xs046-skill-4",
+            "name": "闭火推进",
+            "type": "被动",
+            "target": "自身",
+            "text": "击杀后，下一次普攻必定攻击生命比例最低者，附重伤 2 回合，并回复 15 怒；每次击杀仅保留一个待触发次数。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "第一阵热气由她自己放出，她能迎住这一扑，在卷起的烟里站稳脚跟继续往前，不至被自己的火势逼回。沿途若有人带火倒下，她能停下来替那人清火，但人停在这里，远处靠她继续向前的进势便跟着断，不能两头兼做。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能",
+              "陶"
+            ],
+            "narrativeAbility": "闭火推进"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "weak m260 burn glaze wound",
+    "ultimate": "all m210 shatter"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs046/card.json",
+      "sha256": "d0b49ea27df6cd68d70a1490aa80fbe905a9af6d30fa73f4092782ca95976d84"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

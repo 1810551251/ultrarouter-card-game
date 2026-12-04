@@ -1,0 +1,409 @@
+{
+  "id": "xs179",
+  "name": "葛枣",
+  "rarity": "SSR",
+  "elem": "ice",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#94d5ed",
+  "desc": "冰库有口很窄的门，盘库人得侧身过，同行们就在墙上留记号，每年看谁又胖了。葛枣留下过一条很宽的线，因为那天她衣里藏了一只活蹦乱跳的幼鱼。库里都夸她盘数最准，只有侄女知道她账上始终故意少一尾。鱼长得快，那道线已改过三次。",
+  "base": {
+    "hp": 2184,
+    "atk": 351,
+    "def": 122,
+    "spd": 112,
+    "spAtk": 468,
+    "spDef": 110,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs179-basic",
+      "name": "葛枣·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs179-skill-1",
+      "name": "摸住霜",
+      "desc": "登记现有冻结的原人。",
+      "targetDescription": "一名已实际冻结的敌方本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "寒潮破冰",
+        "已有冻结",
+        "让出破冰",
+        "一次停步"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs179-skill-2",
+      "name": "忍手",
+      "desc": "在现有冻结上登记一次留霜资格，每个本体全场一次，冻结沿用公共破冰与行动规则。",
+      "targetDescription": "一名仍被冻结的敌方本体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "墙上一尾鱼：本场首次确实保住冻结并使原目标少行动1次时，葛枣回10怒；仍不可对同一人再扣一息。",
+      "tags": [
+        "寒潮破冰",
+        "已有冻结",
+        "让出破冰",
+        "一次停步"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs179-skill-3",
+        "name": "只含一息",
+        "desc": "每名本体全场最多被葛枣以此法实际扣1次行动。目标有控制保护、免控或首领不许失能时不延留；本次结束立即换气，不连续压住两次行动。",
+        "targetDescription": "这次被稳住的原目标",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "寒潮破冰",
+          "已有冻结",
+          "让出破冰",
+          "一次停步"
+        ]
+      },
+      {
+        "atlasSkillId": "xs179-skill-4",
+        "name": "见融",
+        "desc": "冰被净去、被伙伴物理打碎或目标离场，已含的1口霜和未到的停步一起消失。不能转扣其他人，不能靠消失再拿一次破冰增伤。",
+        "targetDescription": "遭净化或提前破冰的目标",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "寒潮破冰",
+          "已有冻结",
+          "让出破冰",
+          "一次停步"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs179/assets/portrait.webp",
+  "battleImg": "content/cards/xs179/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 晒枣深红为主，补衣线蓝为辅，唇上霜_1796336846319-s7zwni859d_01.png",
+        "sourceSha256": "9401259d1052426d9a395103463f9c489f17f3de741d61fa317810a13ef31280",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 234808,
+        "sha256": "02f1b051aa6aa3360fa7555d871b3b6bbb1b033ac68d313b5e3be4c4c3318e8a",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 晒枣深红为主，补衣线蓝为辅，唇上霜_1796336846319-s7zwni859d_01.png",
+        "sourceSha256": "9401259d1052426d9a395103463f9c489f17f3de741d61fa317810a13ef31280",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 234808,
+        "sha256": "02f1b051aa6aa3360fa7555d871b3b6bbb1b033ac68d313b5e3be4c4c3318e8a",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs179",
+    "number": 179,
+    "name": "葛枣",
+    "title": "给冰留一息的盘库娘",
+    "rarity": "SSR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "ice",
+    "elementLabel": "霜",
+    "color": "#94d5ed",
+    "group": "借面过桥",
+    "origin": "身体异能（含霜）",
+    "address": "钉址·白旌诸堡，冰库矮门",
+    "biography": "冰库有口很窄的门，盘库人得侧身过，同行们就在墙上留记号，每年看谁又胖了。葛枣留下过一条很宽的线，因为那天她衣里藏了一只活蹦乱跳的幼鱼。库里都夸她盘数最准，只有侄女知道她账上始终故意少一尾。鱼长得快，那道线已改过三次。",
+    "appearance": "葛枣站在冰库矮门下，肩膀略往里收，半阖的眼睛像在掂量一句该不该说的话。盘库少女把头发松松挽到脑后，额前碎发和长睫一点霜星也不沾，只有双唇暂时褪成白色。枣红大棉袄用粗蓝线反复缀补，补过的肘部厚到可以垫着冰库门栓。她一掌轻按在已经结冰的棘轮上，另一只手把原可拿来敲冰的小槌放在砖阶。霜皮完好，轮齿留在原来的位置；她胸前衣襟轻轻鼓起，只容这一下换气。",
+    "storyAppearance": "肩微驼，双眼总半阖，像在嘴里含着一句话。枣红大棉袄用蓝线反复缀过，发动本领时她双唇发白，睫毛上却一星雪也没有。",
+    "palette": "晒枣深红为主，补衣线蓝为辅，唇上霜白与冰库砖灰点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "侄女想把账上那尾鱼放进第一趟开春的活水，盘库的人正在挨排叫号，冰门已滑下一半。葛枣含住门底那片霜，让棘轮少吃一格，使桶刚好过去。尊贵客人的一匣鲜鱼为等她换气迟出了库，她照实登记。次年盘点，大家第一次看见那个少了一尾的缺口；墙上最宽的那道线却没人许擦，连一向最要紧账目的管事都添了一笔鱼尾。",
+    "related": "孟凫青（178）、梅尽弦（137）；运鲜鱼的侄女",
+    "storyLinks": [
+      {
+        "targetId": "xs178",
+        "name": "孟凫青",
+        "type": "相关栏原句",
+        "text": "孟凫青（178）、梅尽弦（137）；运鲜鱼的侄女"
+      },
+      {
+        "targetId": "xs137",
+        "name": "梅尽弦",
+        "type": "相关栏原句",
+        "text": "孟凫青（178）、梅尽弦（137）；运鲜鱼的侄女"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "摸住霜",
+        "description": "只有对方已被冻住，她才含得住那点寒；湿而未冻的木头只是木头。"
+      },
+      {
+        "name": "忍手",
+        "description": "她选择不打碎它，留住冻结，压住被冻者下一次本来能做的动作。"
+      },
+      {
+        "name": "只含一息",
+        "description": "撑过这一下就须换气，同一人不会被她用一口霜接一口霜扣在那里。"
+      },
+      {
+        "name": "见融",
+        "description": "若冰被净去或旁人先敲碎，嘴里的寒立刻消去，没扣住的那一息也不能转扣给别人。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs179-skill-1",
+        "name": "摸住霜",
+        "type": "小技能",
+        "target": "一名已实际冻结的敌方本体",
+        "text": "登记现有冻结的原人。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "寒潮破冰",
+          "已有冻结",
+          "让出破冰",
+          "一次停步"
+        ],
+        "narrativeAbility": "摸住霜",
+        "visual": "只有对方已被冻住，她才含得住那点寒；湿而未冻的木头只是木头。",
+        "upgrade": "",
+        "designText": "贴住正在冻结的原目标，留1口霜至本人下次行动结束。单有潮湿或寒意不算冻结；同时只能含1口，不能另挑一人续。"
+      },
+      {
+        "id": "xs179-skill-2",
+        "name": "忍手",
+        "type": "必杀",
+        "target": "一名仍被冻结的敌方本体",
+        "text": "在现有冻结上登记一次留霜资格，每个本体全场一次，冻结沿用公共破冰与行动规则。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "寒潮破冰",
+          "已有冻结",
+          "让出破冰",
+          "一次停步"
+        ],
+        "narrativeAbility": "忍手",
+        "visual": "她选择不打碎它，留住冻结，压住被冻者下一次本来能做的动作。",
+        "upgrade": "墙上一尾鱼：本场首次确实保住冻结并使原目标少行动1次时，葛枣回10怒；仍不可对同一人再扣一息。",
+        "enhancementStatus": "proposal",
+        "designText": "花掉摸住的1口霜；若尚未含霜，也可当场摸住现有冻结再付。本次不伤人、不破冰，预留原冻结的1次停步：该人下次本可行动时（含插队或获赠行动）仍冻，则先跳过这一手并解除原冻，不再扣常规行动。"
+      },
+      {
+        "id": "xs179-skill-3",
+        "name": "只含一息",
+        "type": "被动",
+        "target": "这次被稳住的原目标",
+        "text": "每名本体全场最多被葛枣以此法实际扣1次行动。目标有控制保护、免控或首领不许失能时不延留；本次结束立即换气，不连续压住两次行动。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "寒潮破冰",
+          "已有冻结",
+          "让出破冰",
+          "一次停步"
+        ],
+        "narrativeAbility": "只含一息",
+        "visual": "撑过这一下就须换气，同一人不会被她用一口霜接一口霜扣在那里。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs179-skill-4",
+        "name": "见融",
+        "type": "被动",
+        "target": "遭净化或提前破冰的目标",
+        "text": "冰被净去、被伙伴物理打碎或目标离场，已含的1口霜和未到的停步一起消失。不能转扣其他人，不能靠消失再拿一次破冰增伤。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "寒潮破冰",
+          "已有冻结",
+          "让出破冰",
+          "一次停步"
+        ],
+        "narrativeAbility": "见融",
+        "visual": "若冰被净去或旁人先敲碎，嘴里的寒立刻消去，没扣住的那一息也不能转扣给别人。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs179-basic",
+      "name": "葛枣·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2184,
+      "speed": 112,
+      "atk": 351,
+      "def": 122,
+      "spAtk": 468,
+      "spDef": 110
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 时雨的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "见融先换气",
+        "ability": "见融",
+        "text": "含住的冻结在停步以前被敌方主动净化时，摸住霜的剩余冷却缩短1次本人行动，每轮至多1次。已含的一息照常作废；自然消散和友方主动破冰不触发，不能换人扣步。"
+      },
+      {
+        "star": 11,
+        "name": "棘轮退半齿",
+        "ability": "只含一息",
+        "text": "若实际扣掉的是原目标获赠或插队的那次行动，接下来的2轮内，其首次正常行动的首段直接伤害降低15%，每名本体全场至多1段。原冻立即解除；不再扣正常行动，没有伤害段也不顺延。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/173-182-借面过桥.md",
+      "storyAnchor": "p179",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "control",
+        "anchorIds": [
+          "c09"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "寒潮破冰",
+      "summary": "别人在等碎冰的伤害，她选的是放弃那一击，替队伍多争眼前一步。",
+      "highlights": [
+        "已有冻结",
+        "让出破冰",
+        "一次停步"
+      ]
+    },
+    "counter": "净化、先行敲碎现有冻结或用免控保护；湿而未冻不会给她起手。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "寒潮破冰"
+      ],
+      "hook": "盘点最准的人，账上有意少记了一尾活鱼。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "frozen keepFrost",
+    "ultimate": "frozen reserveFrost"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs179/card.json",
+      "sha256": "3ca37b66ba452689cc23df1d69aca9ba752e4bd4406d982308629110017cdf79"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}

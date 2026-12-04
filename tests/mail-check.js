@@ -14,7 +14,7 @@ function mailHarness(context) {
   window.esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");
   window.renderTopbar = () => {};
   window.requireGame = () => true; window.closeModal = () => {}; window.nav = () => {};
-  window.eval(fs.readFileSync(path.join(__dirname,"../js/mail.js"),"utf8"));
+  window.eval(fs.readFileSync(path.join(__dirname,"../frontend/js/features/harbor/mail.js"),"utf8"));
   window.renderHarborMail();
   return {window,document:window.document,message:window.SAVE.mailbox.messages[0]};
 }

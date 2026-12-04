@@ -22,6 +22,11 @@ func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 60, 12)
 	state.Gold = 100_000
 	state.Mats["training_ink"], state.Mats["break_seal"] = 99999, 999
+	for _, tier := range gachaTraining.BreakMaterials {
+		for id, amount := range tier.Materials {
+			state.Mats[id] = amount
+		}
+	}
 	own := state.Girls["c01"]
 	own.Exp = 325
 	own.Awakening, own.Branch = 3, GachaAwakeningBranches("c01")[0].ID
@@ -78,6 +83,11 @@ func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 		}
 	}
 	require.ErrorIs(t, applyGachaTrainingAction(state, intent, &GachaActionResult{}), ErrGachaCultivationLocked)
+	for _, tier := range gachaTraining.BreakMaterials {
+		for id := range tier.Materials {
+			assert.Zero(t, state.Mats[id], "each late breakthrough consumes its distinct four-material recipe: %s", id)
+		}
+	}
 	own.Level, own.PeakLevel = 60, 0
 	for _, bad := range []GachaCardTraining{{Grade: -1}, {Grade: 7}, {Plus: 3}, {Stage: -1}, {Stage: 1}, {Effort: map[string]int{"hp": 161}}, {Skills: map[string]int{"rage": gachaCatalog.Growth.MaxLevel + 1}}, {Skills: map[string]int{"extra": 1}}} {
 		state.Girls["c01"].Training = &bad
@@ -151,12 +161,15 @@ func TestGachaTrainingIntentAndEffortFloors(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 40, 3)
 	own := state.Girls["c01"]
 	state.Mats["training_ink"], state.Mats["effort_stone"], state.Mats["break_seal"], state.Gold = 17, 80, 1, 80*gachaTraining.EffortGoldBase
-	state.Daily.EffortSpent = map[string]int{"c01": 10}
+	normalizeGachaTeams(state)
+	state.Daily.EffortSpent = map[string]int{"c01": 1000}
+	require.NoError(t, validateGachaBuildState(state), "the training fixture must be a valid persisted build")
 	for _, stat := range gachaTraining.EffortStats {
 		require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_promote", ""), &GachaActionResult{}), ErrGachaCultivationLocked)
 		require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train_max", stat.ID), &GachaActionResult{}))
 	}
-	require.Equal(t, 10, state.Daily.EffortSpent["c01"], "legacy daily counter is preserved, never enforced or incremented")
+	require.Equal(t, 1000, state.Daily.EffortSpent["c01"], "legacy daily counter is preserved, never enforced or incremented")
+	require.NoError(t, validateGachaBuildState(state), "legacy counters above ten cannot block training or saving")
 	require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("effort_promote", ""), &GachaActionResult{}))
 	assert.Equal(t, 1, own.Training.Stage)
 	for _, stat := range gachaTraining.EffortStats {

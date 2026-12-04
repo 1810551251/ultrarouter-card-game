@@ -1,3 +1,4 @@
+const { scriptPath } = require("./helpers/game-source.cjs");
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -5,13 +6,13 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const read = name => fs.readFileSync(path.join(__dirname,"..",name),"utf8");
-const profile = Object.fromEntries([["equipment","equipment"],["cultivation","cultivation"],["items","items"]].map(([key,file]) => [key,JSON.parse(read(`backend/model/gacha_${file}.json`))]));
+const profile = Object.fromEntries([["equipment","equipment"],["cultivation","cultivation"],["items","items"]].map(([key,file]) => [key,JSON.parse(read(`backend/model/catalogs/gacha_${file}.json`))]));
 
 function fixture() {
   const card = {star:12,level:60,weapon_level:10,sockets:2,gems:["ruby","ruby@1"],chips:["edge_1@5"],equipment:{head:{level:30,star:12}}};
   const state = {girls:{c01:card},squad:["c01"],mats:{gear_rivet:230,route_badge:59,gear_plate:27,gear_thread:5,forge_ore:4},gem_inventory:{ruby:4,"ruby@2":1},chip_inventory:{edge_1:40}};
   const sandbox = vm.createContext({Store:{profile,ready:()=>true,sessionEpoch:1},state,esc:String});
-  const api = vm.runInContext(["data","atelier","workshop"].map(name=>read(`js/${name}.js`)).join("\n;\n") + `\n;SAVE=state;({atelierGearGrade,atelierGearArt,atelierGearQuote,atelierGearStat,artifactIdentity,refinementItem,equippedRefinement,workshopSlotInfo,workshopSlotControls,workshopRefinementInfo,workshopItems,workshopSlotAction,setView(view){workshopView=view}})`,sandbox);
+  const api = vm.runInContext(["data","atelier","workshop"].map(name=>read(scriptPath(name))).join("\n;\n") + `\n;SAVE=state;({atelierGearGrade,atelierGearArt,atelierGearQuote,atelierGearStat,artifactIdentity,refinementItem,equippedRefinement,workshopSlotInfo,workshopSlotControls,workshopRefinementInfo,workshopItems,workshopSlotAction,setView(view){workshopView=view}})`,sandbox);
   return {state,card,api,store:sandbox.Store};
 }
 

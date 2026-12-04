@@ -1,0 +1,338 @@
+{
+  "id": "xs168",
+  "name": "秦楝",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "adps",
+  "atkType": "magic",
+  "fxColor": "#95bb80",
+  "desc": "秦楝年幼时腕上生着褐斑，外人不肯碰她烧过的碗。阿娘索性拿那只碗给她开了一间一客茶铺：谁愿意坐下，就只烧那一个人的茶。这铺子后来阔到六个座，秦楝却宁愿跑去窑边，想看那点令人皱眉的褐色能不能浇出比茶更好看的釉。",
+  "base": {
+    "hp": 2037,
+    "atk": 439,
+    "def": 111,
+    "spd": 117,
+    "spAtk": 585,
+    "spDef": 123,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "name": "秦楝·普攻",
+      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
+      "target": "enemy",
+      "cooldown": 0,
+      "rageGain": 35,
+      "mult": 1
+    },
+    "skill": {
+      "name": "投斑",
+      "desc": "对一名敌人造成20%攻击伤害。",
+      "target": "enemy",
+      "cooldown": 2,
+      "mult": 0.2
+    }
+  },
+  "img": "content/cards/xs168/assets/portrait.webp",
+  "battleImg": "content/cards/xs168/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 梨木茶褐为主，薄釉淡青为辅，楝花艳_1796284728553-gch2xub541n_01.png",
+        "sourceSha256": "dd0595a83f64fd8207911e54fae28dae5d782d753914df183d0433085412c7a4",
+        "sha256": "ff84e20f28e326feead4699efcf32da3d0825dc8e4d884eca90576c4cc190978",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 203722,
+        "originalWebpSha256": "d75a0be0a98df9c3bc355d43ff1c5ca645e3ee45035abb293b68ce552d31ff89",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-1b98fb4a-53a1-41d1-af13-f08d60bc652f.png",
+        "sourceSha256": "25757063836508e18d55838047f321e81c7287f28bc75ba722b7529767feb3ad",
+        "sha256": "42f771e142810042c6f24fd730fa48765daa2b1faefb1aeecac81d417c49f13b",
+        "width": 1233,
+        "height": 1275,
+        "transparentFraction": 0.551407,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 216026,
+        "originalWebpSha256": "7156c3c962f8f02db8b9a9d04c6e869305dd1e0da07512dc8080904b78df57e0",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs168",
+    "number": 168,
+    "name": "秦楝",
+    "title": "拿自己的斑试釉的人",
+    "rarity": "SSR",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "火候与红线",
+    "origin": "身体异能（楝斑）＋制釉手艺",
+    "address": "钉址·雾林东口，梨木试窑",
+    "biography": "秦楝年幼时腕上生着褐斑，外人不肯碰她烧过的碗。阿娘索性拿那只碗给她开了一间一客茶铺：谁愿意坐下，就只烧那一个人的茶。这铺子后来阔到六个座，秦楝却宁愿跑去窑边，想看那点令人皱眉的褐色能不能浇出比茶更好看的釉。",
+    "appearance": "秦楝蹲在试窑的低台边，把盛废水的盆挪开半步，好让自己的手能迎光伸直。齐耳的黑发下垂着一朵很艳的紫色耳花，少女颧骨有几粒灰褐的小点，垂眼时仍清楚可辨。浅茶褐窑衣的袖子高高折起，左腕那枚楝斑正离开原处，抵到她举起的指腹。她用指尖轻轻触碗，碗底泛出像茶汤倒尽后才看得见的淡青釉色，身前那条矮矮的釉纹还没接满。瓷盆搭一块粗布，碎屑落进去便和洗过的灰混在一起。",
+    "storyAppearance": "她梳齐耳的头发，颧骨上有零星灰褐点，平常爱戴艳紫耳花。动手时腕上楝斑浮到指腹，釉面反倒泛成淡青，像茶喝尽后露出的碗底。",
+    "palette": "梨木茶褐为主，薄釉淡青为辅，楝花艳紫与灰褐斑点点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "一位给母亲办寿席的客人要她烧一套人人肯用的雪白小盏。秦楝答应了，头窑却烧出整片带斑的青。她可以趁壳硬前把这些斑送入釉里做成白盏，代价是遮掉母亲用拇指摁在盏上的花。她只开了一只样给客人挑。客人拿走白样招呼宾客，给寿星独留带花的一盏。母亲来取工钱时看了好久，说那只白的也挺好，用不着替她跟人赌气。",
+    "related": "乔佩兰（147）、蓝翠微（161）、井阿缃（167）",
+    "storyLinks": [
+      {
+        "targetId": "xs147",
+        "name": "乔佩兰",
+        "type": "相关栏原句",
+        "text": "乔佩兰（147）、蓝翠微（161）、井阿缃（167）"
+      },
+      {
+        "targetId": "xs161",
+        "name": "蓝翠微",
+        "type": "相关栏原句",
+        "text": "乔佩兰（147）、蓝翠微（161）、井阿缃（167）"
+      },
+      {
+        "targetId": "xs167",
+        "name": "井阿缃",
+        "type": "相关栏原句",
+        "text": "乔佩兰（147）、蓝翠微（161）、井阿缃（167）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "认楝色",
+        "description": "她只称得出自己先前留下的异斑，不会拿邻园养好的青斑当现成材料。"
+      },
+      {
+        "name": "投斑",
+        "description": "在有釉的壳上付去自己的一层旧斑，才添一道釉纹；斑不会留着继续发作。"
+      },
+      {
+        "name": "抢开",
+        "description": "也可借自己的斑让未满的釉纹提早碎开，口子浅，不能再等一次满纹的深裂。"
+      },
+      {
+        "name": "淘盏",
+        "description": "被洗去的斑、碎落的釉都进废盆，她从废水里捞不出第二份颜色。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs168-skill-1",
+        "name": "投斑",
+        "type": "小技能",
+        "target": "同时有本人楝斑和硬釉的敌方",
+        "text": "普攻每轮首次留楝斑，每跳20%特攻，共2跳。向有硬壳的原目标交一斑添一纹。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "釉裂破甲",
+          "毒蚀",
+          "私有楝斑",
+          "提前开片"
+        ],
+        "narrativeAbility": "投斑",
+        "visual": "在有釉的壳上付去自己的一层旧斑，才添一道釉纹；斑不会留着继续发作。",
+        "upgrade": "",
+        "designText": "交掉本人留在此人身上的1层楝斑，停止该层后续毒伤，只在同一壳上添1道釉纹。可补足第三纹走正常满纹开片，不在这次另行抢开。"
+      },
+      {
+        "id": "xs168-skill-2",
+        "name": "抢开",
+        "type": "必杀",
+        "target": "带本人旧斑且仅有1或2道釉纹的敌方",
+        "text": "消耗原目标的一斑及一至两纹，打110%特攻，双防降低12%一次目标行动。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "釉裂破甲",
+          "毒蚀",
+          "私有楝斑",
+          "提前开片"
+        ],
+        "narrativeAbility": "抢开",
+        "visual": "也可借自己的斑让未满的釉纹提早碎开，口子浅，不能再等一次满纹的深裂。",
+        "upgrade": "只开一只样：用尽恰好2道纹抢开时，浅口双防削减由12%提高至15%，仍仅1次行动，不追加满纹效果。",
+        "enhancementStatus": "proposal",
+        "designText": "付本人1层楝斑，耗掉这层壳的全部现有釉纹，打出浅口：造成110%特攻伤害、双防降低12%，持续目标1次行动。壳已开不能再补到3纹；满纹、无纹都不能抢开。"
+      },
+      {
+        "id": "xs168-skill-3",
+        "name": "认楝色",
+        "type": "被动",
+        "target": "本人直接普攻命中的目标",
+        "text": "每轮首次普攻接触时可留下1层自己的楝斑，每次目标行动末造成20%特攻毒伤，持续2跳，同来源最多2层。仅此种仍在目标身上的旧斑可投；邻园梨斑和他人毒层不作数。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "釉裂破甲",
+          "毒蚀",
+          "私有楝斑",
+          "提前开片"
+        ],
+        "narrativeAbility": "认楝色",
+        "visual": "她只称得出自己先前留下的异斑，不会拿邻园养好的青斑当现成材料。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs168-skill-4",
+        "name": "淘盏",
+        "type": "被动",
+        "target": "用掉或被清的楝斑与釉纹",
+        "text": "同1次出手只能投斑或抢开，被净化、已碎落的层都不返还。浅口持续期间不能从同一层壳再走三纹开片。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "釉裂破甲",
+          "毒蚀",
+          "私有楝斑",
+          "提前开片"
+        ],
+        "narrativeAbility": "淘盏",
+        "visual": "被洗去的斑、碎落的釉都进废盆，她从废水里捞不出第二份颜色。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs168-basic",
+      "name": "秦楝·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2037,
+      "speed": 117,
+      "atk": 439,
+      "def": 111,
+      "spAtk": 585,
+      "spDef": 123
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 月璃的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "头斑见青",
+        "ability": "认楝色",
+        "text": "普攻首次把自己的楝斑留在原无本人楝斑的本体上时，该层自然发作的第1跳从20%提高至28%特攻，每轮至多1层。若先投斑、抢开或被洗净，未到的毒伤不补算。"
+      },
+      {
+        "star": 11,
+        "name": "寿盏留花",
+        "ability": "投斑",
+        "text": "投去本人1层仍有效的楝斑并在同壳恰好补齐第3纹时，若另一名友方本体在1轮内首次直接命中开片后的生胎，该友方获得12怒。每轮至多1次；原斑不返还，这次仍不能另行抢开。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/163-172-火候与红线.md",
+      "storyAnchor": "p168",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "area",
+        "anchorIds": [
+          "c15"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "釉裂破甲",
+      "summary": "她用的是自己的斑。多等一纹，或现在拿一个较浅的破甲窗口，两种开法不能兼得。",
+      "highlights": [
+        "毒蚀",
+        "私有楝斑",
+        "提前开片"
+      ]
+    },
+    "counter": "先洗她的楝斑，即便釉已两纹，也没人替她付抢开的价。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "毒蚀",
+        "釉裂破甲"
+      ],
+      "hook": "寿宴要全白的盏，青釉底下偏留着母亲用拇指按的花。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "ownBlot feedGlaze",
+    "ultimate": "ownBlot shallow"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "dupGain": 25,
+  "matBonus": 0,
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs168/card.json",
+      "sha256": "864d5436748af08122a8c5d0fbf8678be2b2c98431aa66c51c6ca041dd0272fe",
+      "rarity": "SSR"
+    },
+    "pending": [
+      "source-specific-skills-and-statuses",
+      "synergies-and-final-balance"
+    ],
+    "source_combat_profile": "company"
+  }
+}

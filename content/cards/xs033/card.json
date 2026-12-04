@@ -1,0 +1,604 @@
+{
+  "id": "xs033",
+  "name": "邱旋踵",
+  "elem": "fire",
+  "atkType": "melee",
+  "fxColor": "#ee9265",
+  "desc": "邱旋踵的腿天生一长一短。幼时戏班嫌她上台不好看，叫她敲场、给演员留饭，她从那时起就能从脚步声里听出谁说吃饱了其实在硬撑。后来她在赤冶窑区教人跳送工舞，把两只鞋做成不同的厚度，将跛步编成一段没人学得比她稳的换位。她攒钱想买回旧台，把第一排留给被赶到后台的孩子，没攒够，就先在台口放了张领饭的凳子。",
+  "img": "content/cards/xs033/assets/portrait.webp",
+  "battleImg": "content/cards/xs033/assets/portrait-cut.webp",
+  "base": {
+    "hp": 1693,
+    "atk": 416,
+    "def": 122,
+    "spd": 111,
+    "spAtk": 257,
+    "spDef": 111,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "rarity": "SR",
+  "role": "sdps",
+  "sources": [
+    "choice"
+  ],
+  "dupGain": 15,
+  "matBonus": 0,
+  "skills": {
+    "normal": {
+      "name": "邱旋踵·普攻",
+      "target": "enemy",
+      "mult": 1,
+      "desc": "对一名敌人造成100%攻击伤害。"
+    },
+    "skill": {
+      "name": "点窑踵",
+      "target": "enemy",
+      "mult": 1.9,
+      "dotPct": 0.3,
+      "dotCap": 0.9,
+      "desc": "对一名敌人造成190%攻击伤害；附加30%生命持续伤害。"
+    }
+  },
+  "atlas": {
+    "id": "xs033",
+    "number": 33,
+    "name": "邱旋踵",
+    "title": "四拍火鞋",
+    "rarity": "SR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "旧火与潮路",
+    "faction": "赤冶窑区旧戏台",
+    "origin": "身体（一长一短的腿）＋器物（黑白火鞋）＋手艺（送工舞）",
+    "address": "钉址·赤冶窑区旧戏台",
+    "biography": "邱旋踵的腿天生一长一短。幼时戏班嫌她上台不好看，叫她敲场、给演员留饭，她从那时起就能从脚步声里听出谁说吃饱了其实在硬撑。后来她在赤冶窑区教人跳送工舞，把两只鞋做成不同的厚度，将跛步编成一段没人学得比她稳的换位。她攒钱想买回旧台，把第一排留给被赶到后台的孩子，没攒够，就先在台口放了张领饭的凳子。",
+    "appearance": "邱旋踵是一位明媚灵动的踏舞少女，赤铜色卷发挽成高高的花苞髻，一根乌木筷斜斜穿过，卷曲刘海随着笑意弹动。琥珀眼睛大而有神，脸颊的浅梨涡与略扬眉梢使她像随时要邀人起舞。砖红短上衣在腰侧叠出小褶，黑色裙裤配两侧长短不同的米白布摆，柔皮护腕以铜铃扣紧。最醒目的是一黑一白的厚底舞靴，鞋缘各绕一圈暗红焰纹；她一足轻点、一足稳稳承重，双臂平展如托住看不见的节拍，回眸的笑意坦荡，仿佛再难的步子也愿意陪你慢慢练会。",
+    "event": "旧戏台的梁在谢幕时折断，一名孩子一脚踏空。邱旋踵听出他的鞋还踩着自己教过的重拍，当即两步换位，把孩子换到完整台板上，自己落到断梁。她踏完最后两拍才借火蹬开，没跟着梁掉进窑口。存的买台钱赔光了。后台的孩子凑钱抬来一截新梁，最早躲在凳子底下偷吃的那个先开口：\"台可以迟点起，我们的饭凳得先修。\"",
+    "abilities": [
+      {
+        "name": "点窑踵",
+        "description": "厚鞋跟踩准重拍，踵下的灰一跳，选好的落点便留下一星火，亮得像窑门刚开的一线。她收脚，火星仍在。若踩在湿透的泥坡上，水汽会把这点火吃去大半，最多烘干一枚边缘发白的脚印。"
+      },
+      {
+        "name": "四拍火步",
+        "description": "头一脚留下暗红印，后三脚紧跟同一个节奏，四处落点依次着起，光顺着她走过的步子一格格递过去。末步若正踩在旧火星上，蹬起时火头最旺。抢快或拖慢都算乱拍，四脚一处没少，也只是四下跺地声。"
+      },
+      {
+        "name": "空步换脚",
+        "description": "头两拍踏稳，她的肩膀先朝伴舞的位置一偏。跟在同一拍子上的一名伙伴还没迈脚，两人已站到对方刚踩的那块台板上，旁人只听见原处各补一声鞋响。若两人的重拍错开，各自都会往以为能落脚的地方扑空，双双跌倒。"
+      },
+      {
+        "name": "留饭拍",
+        "description": "一轮舞收脚时，她把剩下的暖意朝摆饭的凳面送去，坐下的人觉得小腿不再打颤，能慢慢吃饭，缓回劳作耗去的体力。温度留在凳上，不会变成碗里的饭，只给饿着肚子的人敲一阵热闹节拍，他依然会饿。"
+      }
+    ],
+    "related": "祁炊娘、后台的孩子们",
+    "skills": [
+      {
+        "id": "xs033-skill-1",
+        "name": "点窑踵",
+        "type": "小技能",
+        "target": "固定对角",
+        "text": "190% 物攻火系物理伤害，+1 层灼烧；目标有狙击标记时自身 +15 怒。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "厚鞋跟踩准重拍，踵下的灰一跳，选好的落点便留下一星火，亮得像窑门刚开的一线。她收脚，火星仍在。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "点窑踵",
+        "quantities": [
+          {
+            "value": 190,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs033-skill-2",
+        "name": "四拍火步",
+        "type": "必杀",
+        "target": "固定对角",
+        "text": "4 段各 70% 物攻火伤；流血或灼烧时最后一段追 60%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "末拍添薪：追加 60% → 70%。",
+        "visual": "暗红足印一格接一格燃起，四次踢击像四扇相继打开的炉门；末步踩上旧火时，环状焰冠只在最后一个落点骤然升高。",
+        "tags": [
+          "体术",
+          "意志"
+        ],
+        "narrativeAbility": "四拍火步",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 70,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs033-skill-3",
+        "name": "空步换脚",
+        "type": "被动",
+        "target": "自身",
+        "text": "每第二次主动攻击后与同排最左存活友方交换格号，每轮一次。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "头两拍踏稳，她的肩膀先朝伴舞的位置一偏。跟在同一拍子上的一名伙伴还没迈脚，两人已站到对方刚踩的那块台板上，旁人只听见原处各补一声鞋响。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "空步换脚",
+        "quantities": [],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs033-skill-4",
+        "name": "留饭拍",
+        "type": "被动",
+        "target": "生命最低友方",
+        "text": "累计 3 次直接攻击后，恢复生命最低友方 160% 特攻；同时清 1 个减益。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "一轮舞收脚时，她把剩下的暖意朝摆饭的凳面送去，坐下的人觉得小腿不再打颤，能慢慢吃饭，缓回劳作耗去的体力。温度留在凳上，不会变成碗里的饭，只给饿着肚子的人敲一阵热闹节拍，他依然会饿。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "医术"
+        ],
+        "narrativeAbility": "留饭拍",
+        "quantities": [
+          {
+            "value": 160,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs033-basic",
+      "name": "邱旋踵·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "侧面看她发力，火从踩住的那枚鞋印往外舒展，已经抬起的另一只脚连袜边都干干净净。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "点窑踵",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1693,
+      "speed": 111,
+      "atk": 416,
+      "def": 122,
+      "spAtk": 257,
+      "spDef": 111
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与单体输出定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "点窑踵 · 专精",
+        "text": "击杀后把补给计数 +1，每场最多 2 次。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "邱旋踵 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +15%",
+        "percent": 15,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs030",
+        "targetIds": [
+          "xs030"
+        ],
+        "name": "邱旋踵 × 段乌青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +12%",
+        "percent": 12,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs031",
+        "targetIds": [
+          "xs031"
+        ],
+        "name": "邱旋踵 × 费青瓷",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs047",
+        "targetIds": [
+          "xs047"
+        ],
+        "name": "邱旋踵 × 乐斜明",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +12%",
+        "percent": 12,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "sanji",
+      "originalName": "山治",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "033-邱旋踵四拍火鞋",
+      "image": "assets/characters/sanji.jpg",
+      "face": "assets/characters/sanji-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c04+c27",
+      "originalSkillNames": [
+        "恶魔风脚",
+        "魔神风脚",
+        "空步换线",
+        "厨师的补给"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "巴基或屏障卡放对角会吃掉关键爆发；不可智能跳过保护。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "anchorNames": [
+          "龙音",
+          "雪翎"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1430,
+          "atk": 365,
+          "def": 102.5,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 1644.5,
+          "atk": 419.75,
+          "def": 112.75,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 532,
+            "speed": 57,
+            "atk": 76,
+            "def": 45,
+            "spAtk": 47,
+            "spDef": 41
+          },
+          "base": {
+            "hp": 532,
+            "atk": 76,
+            "def": 45,
+            "spd": 57
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 516.8,
+          "mainAttack": 76.6,
+          "defense": 41.6,
+          "speed": 60.8
+        },
+        "factors": {
+          "hp": 1.029411765,
+          "mainAttack": 0.992167102,
+          "defense": 1.033653846,
+          "speed": 0.9375
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.618421053,
+          "physicalDefense": 1.046511628,
+          "specialDefense": 0.953488372
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若踩在湿透的泥坡上，水汽会把这点火吃去大半，最多烘干一枚边缘发白的脚印。抢快或拖慢都算乱拍，四脚一处没少，也只是四下跺地声。",
+    "mechanic": {
+      "title": "四拍火鞋",
+      "summary": "点窑踵：190% 物攻火系物理伤害，+1 层灼烧；目标有狙击标记时自身 +15 怒。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 四拍火步：4 段各 70% 物攻火伤；流血或灼烧时最后一段追 60%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "highlights": [
+        "点窑踵",
+        "四拍火步",
+        "空步换脚",
+        "留饭拍"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "点窑踵",
+        "text": "若踩在湿透的泥坡上，水汽会把这点火吃去大半，最多烘干一枚边缘发白的脚印。"
+      },
+      {
+        "name": "四拍火步",
+        "text": "抢快或拖慢都算乱拍，四脚一处没少，也只是四下跺地声。"
+      },
+      {
+        "name": "空步换脚",
+        "text": "若两人的重拍错开，各自都会往以为能落脚的地方扑空，双双跌倒。"
+      },
+      {
+        "name": "留饭拍",
+        "text": "温度留在凳上，不会变成碗里的饭，只给饿着肚子的人敲一阵热闹节拍，他依然会饿。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "窑砖红与炭黑为主，象牙白鞋面和暖铜扣件点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs033-basic",
+          "name": "邱旋踵·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "侧面看她发力，火从踩住的那枚鞋印往外舒展，已经抬起的另一只脚连袜边都干干净净。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "点窑踵"
+        },
+        "skills": [
+          {
+            "id": "xs033-skill-1",
+            "name": "点窑踵",
+            "type": "小技能",
+            "target": "固定对角",
+            "text": "190% 物攻火系物理伤害，+1 层灼烧；目标有狙击标记时自身 +15 怒。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "厚鞋跟踩准重拍，踵下的灰一跳，选好的落点便留下一星火，亮得像窑门刚开的一线。她收脚，火星仍在。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "点窑踵"
+          },
+          {
+            "id": "xs033-skill-2",
+            "name": "四拍火步",
+            "type": "必杀",
+            "target": "固定对角",
+            "text": "4 段各 70% 物攻火伤；流血或灼烧时最后一段追 60%。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "末拍添薪：追加 60% → 70%。",
+            "visual": "暗红足印一格接一格燃起，四次踢击像四扇相继打开的炉门；末步踩上旧火时，环状焰冠只在最后一个落点骤然升高。",
+            "tags": [
+              "体术",
+              "意志"
+            ],
+            "narrativeAbility": "四拍火步",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs033-skill-3",
+            "name": "空步换脚",
+            "type": "被动",
+            "target": "自身",
+            "text": "每第二次主动攻击后与同排最左存活友方交换格号，每轮一次。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "头两拍踏稳，她的肩膀先朝伴舞的位置一偏。跟在同一拍子上的一名伙伴还没迈脚，两人已站到对方刚踩的那块台板上，旁人只听见原处各补一声鞋响。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "空步换脚"
+          },
+          {
+            "id": "xs033-skill-4",
+            "name": "留饭拍",
+            "type": "被动",
+            "target": "生命最低友方",
+            "text": "累计 3 次直接攻击后，恢复生命最低友方 160% 特攻；同时清 1 个减益。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "一轮舞收脚时，她把剩下的暖意朝摆饭的凳面送去，坐下的人觉得小腿不再打颤，能慢慢吃饭，缓回劳作耗去的体力。温度留在凳上，不会变成碗里的饭，只给饿着肚子的人敲一阵热闹节拍，他依然会饿。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "医术"
+            ],
+            "narrativeAbility": "留饭拍"
+          }
+        ]
+      }
+    }
+  },
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "appearanceVersion": 2,
+    "palette": "窑砖红与炭黑为主，象牙白鞋面和暖铜扣件点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 窑砖红与炭黑为主，象牙白鞋面和暖铜_1796281114817-8p2moi92v8e_01.png",
+        "sourceSha256": "83ecbb48fae336f93eebbeb6c40591d7be3a7a5e70f6bd1f11be8ab3ae68827e",
+        "sha256": "6638bfd9977fef2cfb2575bef05b3c1dcb25b8a6212035e03d6d712639604df0",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 242612,
+        "originalWebpSha256": "a65114d041f6612309e316c6b2c2001fd589a016e5c021b71b1b752e9444bb5f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-c769687b-099f-4879-bcaa-b283c2af05de.png",
+        "sourceSha256": "300d74a8a0e64fb71adf55995a4577d5524635c6f8dad2036e972be71fad9742",
+        "sha256": "8326280fdc813f57290cabe9e06081ca2f58c455d21d1de370a16da2966b7933",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.550893,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 302756,
+        "originalWebpSha256": "47bc1f6d61a15dd4e433c4ef0b8fd6f8f1bec63deba13e751bf46c2dc9da3805",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs033/card.json",
+      "sha256": "cf0349aac45540b745adb7a1871c1f5734845766290d59507910315104d025aa",
+      "rarity": "SR"
+    },
+    "pending": [
+      "ultimate",
+      "unique-effects-and-synergies",
+      "final-character-art"
+    ],
+    "source_combat_profile": "company"
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "combatStatus": "configured"
+}

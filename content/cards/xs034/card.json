@@ -1,0 +1,610 @@
+{
+  "id": "xs034",
+  "name": "雁十指",
+  "elem": "dark",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "雁十指幼时口吃，薛耳石教她先认人家的嘴形，再慢慢说自己的话。长大后她在悬天台公证院旁听，服下\"观众\"魔药，擅长察觉面色与动作的不协调，院方很快请她坐上固定庭席。她一度以为看出证人撒谎，就明白了他为何撒谎，差点把两门本领都当作判案的资格。壁手是她家祖传的，药剂给她的只是观察力，不是读心。",
+  "img": "content/cards/xs034/assets/portrait.webp",
+  "battleImg": "content/cards/xs034/assets/portrait-cut.webp",
+  "base": {
+    "hp": 1495,
+    "atk": 204,
+    "def": 94,
+    "spd": 118,
+    "spAtk": 299,
+    "spDef": 115,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 25
+  },
+  "rarity": "SR",
+  "role": "support",
+  "sources": [
+    "choice"
+  ],
+  "dupGain": 15,
+  "matBonus": 0,
+  "skills": {
+    "normal": {
+      "name": "雁十指·普攻",
+      "target": "enemy",
+      "mult": 1,
+      "desc": "对一名敌人造成100%攻击伤害。"
+    },
+    "skill": {
+      "name": "壁手扣节",
+      "target": "enemy",
+      "mult": 1.5,
+      "stunChance": 0.8,
+      "stunTurns": 1,
+      "desc": "对一名敌人造成150%攻击伤害；80%概率眩晕。"
+    }
+  },
+  "atlas": {
+    "id": "xs034",
+    "number": 34,
+    "name": "雁十指",
+    "title": "壁上见证人",
+    "rarity": "SR",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "旧火与潮路",
+    "faction": "悬天台公证院",
+    "origin": "家传（壁手）＋非凡途径（\"观众\"途径魔药）",
+    "address": "钉址·悬天台公证院",
+    "biography": "雁十指幼时口吃，薛耳石教她先认人家的嘴形，再慢慢说自己的话。长大后她在悬天台公证院旁听，服下\"观众\"魔药，擅长察觉面色与动作的不协调，院方很快请她坐上固定庭席。她一度以为看出证人撒谎，就明白了他为何撒谎，差点把两门本领都当作判案的资格。壁手是她家祖传的，药剂给她的只是观察力，不是读心。",
+    "appearance": "雁十指是一位沉静秀雅的观测少女，漆黑长发低低挽在颈后，一枚细银镜片发夹压住耳侧，未束起的细发像墨线落在白纸上。她的淡紫眼睛清澈而专注，眉形平缓，轻抿的嘴唇让神色显得克制。石灰色立领长衣收出纤细腰线，窄袖以浅紫绳扣束住，裙摆两侧留出行动褶，灰白短靴整齐贴合脚踝；袖内的小镜仅露一线银边，腕上各绕一条柔软细带。她将修长指尖轻搭在身前，目光从来人的眼睛移到唇角，像在仔细听一句无声的话，安静里有绝不肯漏看细节的耐心。",
+    "event": "审逃犯时，证人突然去拉示警铃。她从他的眼神判断门外有同伙，伸出壁手扣住手指。门外的确查到逃犯，证人却是看见旁听席有个孩子喘不过气，孩子没等到医生。她主动撤回自己声称\"看出动机\"的证词，失了终身庭席。后来贺紬的友人晏向隅在另一次指证中护住一个女孩，她自己靠壁手脱险，只肯指认当时哪只手拉了自己，不替那只手说为什么。",
+    "abilities": [
+      {
+        "name": "隔墙借耳",
+        "description": "她摊掌贴上连续的一面墙，另一面灰皮鼓出耳轮，砖后有人用汤勺敲了三下，她在这头就实实在在听见三声。断开的墙体送不回响动。对方只动嘴没出声，或心里有一句话始终没讲，这只耳朵也听不见。"
+      },
+      {
+        "name": "壁手扣节",
+        "description": "她先看清一处还能转动的关节，指尖随它的角度轻轻弯起，近旁灰墙里便探出一只手，扣住那截手指、腕子或肘。对方一扭身，墙上的指节收紧，拉扯的力也原样回到她腕上。扣住人，不等于能不疼不痒地把人吊在那里。"
+      },
+      {
+        "name": "百腕合掌",
+        "description": "散在灰墙上的几只手收拢，指尖归指尖、掌根归掌根，合成一只足够托起挡门重物的大掌，也可把已扣住的那个人抓牢。原来的手一旦抽走，刚被扶稳的凳子也会当场歪倒。"
+      },
+      {
+        "name": "观众辨隙",
+        "description": "安静坐下，她把同一个人的话、呼吸和手势分开看：嘴刚说完\"不怕\"，小指却还在找桌边。这样的出入让她知道下一句该问什么，答案不会交到她手里。失亲的人想忍住眼泪、被告怕遭错判、证人有心撒谎，都可能露出同一个停顿。"
+      }
+    ],
+    "related": "施凝脂、晏向隅、贺紬、薛耳石",
+    "skills": [
+      {
+        "id": "xs034-skill-1",
+        "name": "壁手扣节",
+        "type": "小技能",
+        "target": "当前生命最高敌人",
+        "text": "150% 特攻，80% 概率捆绑 1 回合；目标有重压时再 -15 怒。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她先看清一处还能转动的关节，指尖随它的角度轻轻弯起，近旁灰墙里便探出一只手，扣住那截手指、腕子或肘。对方一扭身，墙上的指节收紧，拉扯的力也原样回到她腕上。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "壁手扣节",
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs034-skill-2",
+        "name": "百腕合掌",
+        "type": "必杀",
+        "target": "当前生命最高敌人",
+        "text": "250% 特攻；目标被捆绑时，额外造成最大生命 5% 的伤害（封顶 150% 特攻，首领封顶 1%），并消耗捆绑。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "收掌留隙：实际消耗捆绑后 +5 怒。",
+        "visual": "灰墙上的细指同时转向，掌根与掌根接成一只层叠巨掌；缠在目标身边的手影先合拢，随后整片墙纹沿掌心压成白色震圈。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "百腕合掌",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 250,
+            "unit": "%"
+          },
+          {
+            "value": 5,
+            "unit": "%"
+          },
+          {
+            "value": 150,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs034-skill-3",
+        "name": "隔墙借耳",
+        "type": "被动",
+        "target": "敌后排",
+        "text": "每轮开始揭示生命比例最低的后排隐匿，仅一个。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她摊掌贴上连续的一面墙，另一面灰皮鼓出耳轮，砖后有人用汤勺敲了三下，她在这头就实实在在听见三声。断开的墙体送不回响动。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "隔墙借耳",
+        "quantities": [],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs034-skill-4",
+        "name": "同感承痛",
+        "type": "被动",
+        "target": "自身",
+        "text": "被命中时若场上存在自己施加的捆绑，额外承受 10% 直接伤害；该目标行动结束后恢复 80% 特攻。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她先看清一处还能转动的关节，指尖随它的角度轻轻弯起，近旁灰墙里便探出一只手，扣住那截手指、腕子或肘。对方一扭身，墙上的指节收紧，拉扯的力也原样回到她腕上。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "壁手扣节",
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs034-basic",
+      "name": "雁十指·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "几处壁手一齐承重，她腕骨两侧便红得像刚脱下一对紧镯。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "隔墙借耳",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1495,
+      "speed": 118,
+      "atk": 204,
+      "def": 94,
+      "spAtk": 299,
+      "spDef": 115
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与控制定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "壁手扣节 · 专精",
+        "text": "捆绑成功时，目标双攻 -15%（2 回合）。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs087",
+        "targetIds": [
+          "xs087"
+        ],
+        "name": "雁十指 × 薛耳石",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +6%",
+        "percent": 6,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "雁十指 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +12%",
+        "percent": 12,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs050",
+        "targetIds": [
+          "xs050"
+        ],
+        "name": "雁十指 × 鄂细沙",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +15%",
+        "percent": 15,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs036",
+        "targetIds": [
+          "xs036"
+        ],
+        "name": "雁十指 × 房晚墨",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +12%",
+        "percent": 12,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs029",
+        "name": "贺紬",
+        "type": "事件原句",
+        "text": "后来贺紬的友人晏向隅在另一次指证中护住一个女孩，她自己靠壁手脱险，只肯指认当时哪只手拉了自己，不替那只手说为什么。"
+      },
+      {
+        "targetId": "xs087",
+        "name": "薛耳石",
+        "type": "生平原句",
+        "text": "雁十指幼时口吃，薛耳石教她先认人家的嘴形，再慢慢说自己的话。"
+      },
+      {
+        "targetId": "xs138",
+        "name": "晏向隅",
+        "type": "事件原句",
+        "text": "后来贺紬的友人晏向隅在另一次指证中护住一个女孩，她自己靠壁手脱险，只肯指认当时哪只手拉了自己，不替那只手说为什么。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "robin",
+      "originalName": "妮可·罗宾",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "034-雁十指壁上见证人",
+      "image": "assets/characters/robin.jpg",
+      "face": "assets/characters/robin-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c09",
+      "originalSkillNames": [
+        "百花缭乱·关节锁",
+        "恶魔开花",
+        "花手侦察",
+        "花瓣承痛"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "捆绑允许普攻反打；驱散重力场不会产生流星，反复逼藤虎守护可延迟三场成组。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/control",
+        "anchorIds": [
+          "c09"
+        ],
+        "anchorNames": [
+          "时雨"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1300,
+          "atk": 260,
+          "def": 95,
+          "spd": 118,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 1495,
+          "atk": 299,
+          "def": 104.5,
+          "spd": 118,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 494,
+            "speed": 79,
+            "atk": 41,
+            "def": 43,
+            "spAtk": 60,
+            "spDef": 53
+          },
+          "base": {
+            "hp": 494,
+            "atk": 41,
+            "def": 43,
+            "spd": 79
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 494,
+          "mainAttack": 60,
+          "defense": 48,
+          "speed": 79
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.683333333,
+          "physicalDefense": 0.895833333,
+          "specialDefense": 1.104166667
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "对方只动嘴没出声，或心里有一句话始终没讲，这只耳朵也听不见。扣住人，不等于能不疼不痒地把人吊在那里。",
+    "mechanic": {
+      "title": "壁上见证人",
+      "summary": "壁手扣节：150% 特攻，80% 概率捆绑 1 回合；目标有重压时再 -15 怒。 百腕合掌：250% 特攻；目标被捆绑时，额外造成最大生命 5% 的伤害（封顶 150% 特攻，首领封顶 1%），并消耗捆绑。",
+      "highlights": [
+        "壁手扣节",
+        "百腕合掌",
+        "隔墙借耳",
+        "同感承痛"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "隔墙借耳",
+        "text": "对方只动嘴没出声，或心里有一句话始终没讲，这只耳朵也听不见。"
+      },
+      {
+        "name": "壁手扣节",
+        "text": "扣住人，不等于能不疼不痒地把人吊在那里。"
+      },
+      {
+        "name": "百腕合掌",
+        "text": "原来的手一旦抽走，刚被扶稳的凳子也会当场歪倒。"
+      },
+      {
+        "name": "观众辨隙",
+        "text": "失亲的人想忍住眼泪、被告怕遭错判、证人有心撒谎，都可能露出同一个停顿。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "石灰白与淡烟紫为主，墨黑发色和冷银镜面点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs034-basic",
+          "name": "雁十指·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "几处壁手一齐承重，她腕骨两侧便红得像刚脱下一对紧镯。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "隔墙借耳"
+        },
+        "skills": [
+          {
+            "id": "xs034-skill-1",
+            "name": "壁手扣节",
+            "type": "小技能",
+            "target": "当前生命最高敌人",
+            "text": "150% 特攻，80% 概率捆绑 1 回合；目标有重压时再 -15 怒。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她先看清一处还能转动的关节，指尖随它的角度轻轻弯起，近旁灰墙里便探出一只手，扣住那截手指、腕子或肘。对方一扭身，墙上的指节收紧，拉扯的力也原样回到她腕上。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "壁手扣节"
+          },
+          {
+            "id": "xs034-skill-2",
+            "name": "百腕合掌",
+            "type": "必杀",
+            "target": "当前生命最高敌人",
+            "text": "250% 特攻；目标被捆绑时，额外造成最大生命 5% 的伤害（封顶 150% 特攻，首领封顶 1%），并消耗捆绑。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "收掌留隙：实际消耗捆绑后 +5 怒。",
+            "visual": "灰墙上的细指同时转向，掌根与掌根接成一只层叠巨掌；缠在目标身边的手影先合拢，随后整片墙纹沿掌心压成白色震圈。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "百腕合掌",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs034-skill-3",
+            "name": "隔墙借耳",
+            "type": "被动",
+            "target": "敌后排",
+            "text": "每轮开始揭示生命比例最低的后排隐匿，仅一个。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她摊掌贴上连续的一面墙，另一面灰皮鼓出耳轮，砖后有人用汤勺敲了三下，她在这头就实实在在听见三声。断开的墙体送不回响动。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "隔墙借耳"
+          },
+          {
+            "id": "xs034-skill-4",
+            "name": "同感承痛",
+            "type": "被动",
+            "target": "自身",
+            "text": "被命中时若场上存在自己施加的捆绑，额外承受 10% 直接伤害；该目标行动结束后恢复 80% 特攻。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她先看清一处还能转动的关节，指尖随它的角度轻轻弯起，近旁灰墙里便探出一只手，扣住那截手指、腕子或肘。对方一扭身，墙上的指节收紧，拉扯的力也原样回到她腕上。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "壁手扣节"
+          }
+        ]
+      }
+    }
+  },
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "appearanceVersion": 2,
+    "palette": "石灰白与淡烟紫为主，墨黑发色和冷银镜面点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 石灰白与淡烟紫为主，墨黑发色和冷银_1796281563087-267yxhin0rd_01.png",
+        "sourceSha256": "5ed5cd31cc36acf367653c3a5f6309960f950640920b921876be2cc01947f327",
+        "sha256": "4393d746227f301b26c266a52970f0c4684e73b552c4c3cd3dd541e123a75ce5",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossy-webp",
+        "bytes": 229122,
+        "originalWebpSha256": "fe70fe3478e439bfe43e0001c07eddf0ba90023f4e521691bb186f4ffa403e8d",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "cutout": {
+        "sourceFile": "image-9ef73bcb-42cb-4f1e-a9f5-181a3cc9cd11.png",
+        "sourceSha256": "9091f367a34134b9a8565ede875054f310025ca90e8e28a928b57a3e155f2c9e",
+        "sha256": "099b9d3352434126875bfd56ba3fee6ec5cad39a17b11b767d978bec97b51607",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.519018,
+        "file": "portrait-cut.webp",
+        "encoding": "lossy-webp",
+        "bytes": 230380,
+        "originalWebpSha256": "d342e19519a5a2a36070c900849a2068da71740ab2ebfa3444772957b35df6e0",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "development": {
+    "status": "draft",
+    "implementation": "basic-test-adapter",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs034/card.json",
+      "sha256": "88ba8a0a91fb58a67c7c5fe4de41f2f543558675b68339ba55b8e96ebc572959",
+      "rarity": "SR"
+    },
+    "pending": [
+      "ultimate",
+      "unique-effects-and-synergies",
+      "final-character-art"
+    ],
+    "source_combat_profile": "company"
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "combatStatus": "configured"
+}

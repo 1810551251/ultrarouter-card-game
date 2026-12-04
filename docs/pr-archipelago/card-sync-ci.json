@@ -1,0 +1,127 @@
+{
+  "run": "https://github.com/1810551251/ultrarouter-card-game/actions/runs/47241845021",
+  "conclusion": "success",
+  "candidate_commit": "70eac7f2712e2f0868c52ffc0feaacd9d9bc5fca",
+  "baseline_commit": "90466f8ff8adf967e5110e557532a379674af85e",
+  "artifact_id": 15791613560,
+  "artifact_sha256": "14b4e032ea04ea6260f78792780734dc2e32a0571b4bdc4b821de3e1a405c6e7",
+  "suites": {
+    "baseline-tests.jsonl": {
+      "events": {
+        "pass": 931
+      },
+      "leaf_tests": {
+        "pass": 892
+      },
+      "failures": [],
+      "skips": [],
+      "sha256": "db372b4819d586e131a54b36d68704cb6722c3b29a3bb66af2f3882535804df7"
+    },
+    "baseline-upgrade-tests.jsonl": {
+      "events": {
+        "pass": 5
+      },
+      "leaf_tests": {
+        "pass": 3
+      },
+      "failures": [],
+      "skips": [],
+      "sha256": "48a03031feddeec4a8f7a75c03c2dd8f308beeab7343399f84111b06bbd73b1a"
+    },
+    "candidate-tests.jsonl": {
+      "events": {
+        "pass": 2315,
+        "skip": 6
+      },
+      "leaf_tests": {
+        "pass": 2229,
+        "skip": 6
+      },
+      "failures": [],
+      "skips": [
+        "TestGuildRaidV4TrainedCombatCalibration",
+        "TestGuildRaidV4WeeklyCooperationMatrix",
+        "TestGachaHighSeasPlayableRosterMatrix",
+        "TestGachaHighSeasPlayableMaterialSources",
+        "TestGachaHighSeasTrainedStrengthWitness",
+        "TestGachaHighSeasScaleCalibration"
+      ],
+      "sha256": "0404d889401542b4033a1b7641ea9e4237d58a641528196767f481dea551d539"
+    },
+    "candidate-upgrade-tests.jsonl": {
+      "events": {
+        "pass": 293
+      },
+      "leaf_tests": {
+        "pass": 288
+      },
+      "failures": [],
+      "skips": [],
+      "sha256": "d55a0a0088449fcc46cd7f85c83c78a77b395182132fc2c0b10ce8f26a01b4e8"
+    }
+  },
+  "backend_source_hashes_sha256": "b0e95bf473edc39c43fc08f7aaa4b9cd6a8fa7c7a20934fbde0fb451c62a1923",
+  "frontend": {
+    "tests": 308,
+    "passed": 308,
+    "failed": 0,
+    "skipped": 0,
+    "catalog_from_run": 47237747860,
+    "log_sha256": "1cf5bcc6dbfaec1422ef804ca9ebc8231eb0755b05b439b1a76eeacb6f20615c"
+  },
+  "browser": {
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1440,
+        "height": 960,
+        "images_loaded": 96,
+        "preview_not_acquirable": true,
+        "legacy_counter_1000_can_train": true,
+        "same_quality_lossy_card_shop": true
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844,
+        "images_loaded": 96,
+        "preview_not_acquirable": true,
+        "legacy_counter_1000_can_train": true,
+        "same_quality_lossy_card_shop": true
+      },
+      {
+        "viewport": "small",
+        "width": 320,
+        "height": 740,
+        "images_loaded": 96,
+        "preview_not_acquirable": true,
+        "legacy_counter_1000_can_train": true,
+        "same_quality_lossy_card_shop": true
+      },
+      {
+        "viewport": "landscape",
+        "width": 844,
+        "height": 390,
+        "images_loaded": 96,
+        "preview_not_acquirable": true,
+        "legacy_counter_1000_can_train": true,
+        "same_quality_lossy_card_shop": true
+      }
+    ],
+    "pageErrors": [],
+    "failedAssets": [],
+    "fixtureOnly": true
+  },
+  "scope": {
+    "playable_cards": 67,
+    "codex_previews": 48,
+    "new_preview_mechanics_ported": false,
+    "deployed": false,
+    "baseline_upgrade_accounts_per_database": 96,
+    "databases": [
+      "sqlite",
+      "mysql",
+      "postgres"
+    ]
+  }
+}

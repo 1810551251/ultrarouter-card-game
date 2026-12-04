@@ -1,0 +1,700 @@
+{
+  "id": "xs047",
+  "name": "乐斜明",
+  "rarity": "SSR",
+  "elem": "dark",
+  "role": "sniper",
+  "atkType": "ranged",
+  "fxColor": "#b39bdc",
+  "desc": "乐斜明是盐海灯路上给船队和宴席报幕的人，嗓子平常，举起灯，全场便知道该看哪里。悬天台学舍的翟详生想买他的灯图，指出光路遇空席照样会折，乐斜明因此没卖：一条折光路线足以指船归港，也足以让不了解灯的人相信八把椅子上都坐着贵客。他想买一条不靠替别人撑场面也吃得上饭的船。",
+  "base": {
+    "hp": 2089,
+    "atk": 351,
+    "def": 106,
+    "spd": 130,
+    "spAtk": 673,
+    "spDef": 119,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs047-basic",
+      "name": "乐斜明·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs047-skill-1",
+      "name": "先灯一步",
+      "desc": "3 段各 100% 特攻；三段共同消耗一层技能无效；结束后获得 1 道光路。",
+      "targetDescription": "固定对角",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs047-skill-2",
+      "name": "八束巡席",
+      "desc": "8 束各 65% 特攻，按 1→6 循环分配给存活本体，开局锁定；同一目标吃满 3 束或以上时，其 -10 怒。",
+      "targetDescription": "敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "首束校光：第一束命中其锁定的存活目标时，倍率由 65% 提高至 75% 特攻。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 65,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs047-skill-3",
+        "name": "薄光替身",
+        "desc": "每次小技能后积累 1 道光路（上限 2）；下次普攻改为对角，消耗 1 道，造成 150% 特攻。与先灯一步结束后的光路为同一次获得；同一次小技能仅计1道，不重复获得。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs047-skill-4",
+        "name": "暗席报幕",
+        "desc": "本轮尚未受直接攻击时速度 +25%；每轮第一次受击后，获得 1 道光路。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs047/assets/portrait.webp",
+  "battleImg": "content/cards/xs047/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "appearanceVersion": 2,
+    "palette": "墨绿与暖黄铜为主，乌黑奶白发色、深紫和象牙白点缀",
+    "importedAt": "2026-12-04",
+    "deliverySource": "user-provided",
+    "battleImageMode": "shared-portrait",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿与暖黄铜为主，乌黑奶白发色、深_1796331298828-z2fbx14godg_01.png",
+        "sourceSha256": "dc4858446ba904c92b92030f48e7ee29428e38255ad719201dac19f5ffc15097",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait.webp",
+        "bytes": 311980,
+        "sha256": "b93c16c59e884da77dddbb6bac278d9c7624fc60bad3a8a6af55957caa73711c",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      },
+      "battle": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿与暖黄铜为主，乌黑奶白发色、深_1796331298828-z2fbx14godg_01.png",
+        "sourceSha256": "dc4858446ba904c92b92030f48e7ee29428e38255ad719201dac19f5ffc15097",
+        "width": 1024,
+        "height": 1536,
+        "alpha": [
+          255,
+          255
+        ],
+        "transparentFraction": 0.0,
+        "visibleBounds": [
+          0,
+          0,
+          1024,
+          1536
+        ],
+        "sharedSource": true,
+        "file": "portrait-cut.webp",
+        "bytes": 311980,
+        "sha256": "b93c16c59e884da77dddbb6bac278d9c7624fc60bad3a8a6af55957caa73711c",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs047",
+    "number": 47,
+    "name": "乐斜明",
+    "title": "八束夜灯",
+    "rarity": "SSR",
+    "role": "sniper",
+    "roleLabel": "狙击",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "旧火与潮路",
+    "faction": "盐海灯船与宴席",
+    "origin": "器物（黄铜灯杖）＋手艺（报幕灯序）",
+    "address": "驮址·盐海灯船与宴席",
+    "biography": "乐斜明是盐海灯路上给船队和宴席报幕的人，嗓子平常，举起灯，全场便知道该看哪里。悬天台学舍的翟详生想买他的灯图，指出光路遇空席照样会折，乐斜明因此没卖：一条折光路线足以指船归港，也足以让不了解灯的人相信八把椅子上都坐着贵客。他想买一条不靠替别人撑场面也吃得上饭的船。",
+    "appearance": "乐斜明是一位优雅灵动的执灯少女，乌黑长发向后梳成低束，右鬓一绺奶白挑染蓬松地卷起，像深色幕布上漏进的一点灯光。她的金绿眼睛含着笑意，眼尾上扬，红润唇角仿佛随时会接出一句俏皮报幕。墨绿短礼服配象牙白立领内衫，腰后分成燕尾状长摆，深紫细领带与皮靴扣相映；一枚圆镜片挂在衣襟，黄铜灯杖的八瓣罩沿刻着细纹。她一手扶杖，一手略提衣摆行礼，动作流畅，最后却故意慢半拍眨眼，让严整的仪态也有了亲近人的余地。",
+    "event": "八位船主关门竞买一艘灯船，说好本人在席出价才作数。厅里报了八声价，乐斜明却看见三束灯穿过椅背，齐齐落在后墙。侍者在帘后替缺席的人加价。他没有拿这件事去换低价，直接翻开灯罩让在场的人看，又赔掉自己报幕的工钱补散席。灯船重新开卖时，他买下了它，船名叫\"三把空椅\"。",
+    "abilities": [
+      {
+        "name": "先灯一步",
+        "description": "迎面的来势快到身前，他的衣襟先被旁边那处灯色照亮，人已沿预置的灯路挪开一步。能走到哪里，取决于先前给自己留过哪里，并非有光处都能去。事前没排这一站，或整块地板连灯位一并塌落，他就无路可挪。"
+      },
+      {
+        "name": "八束巡席",
+        "description": "他斜过黄铜杖，主灯的亮面折为八束，按事先排好的次序一席接一席巡过八点。座上有人，灯落在人衣上，座上没人，那束光便穿过椅背的空隙，直直留在后墙。它照的是安排好的位置，满堂有人换座，也不会自行去追真人。"
+      },
+      {
+        "name": "薄光替身",
+        "description": "刚离开一处灯位，他的袖边和侧脸还可薄薄留在原光里，看起来仍有人正要转身。朝那里来的一次寻常击打会先打在光形上，给真人省下那一下。来力若包住整片灯区，打散一道旧影并不使旁边的新位置安全，他一样会挨到。"
+      },
+      {
+        "name": "暗席报幕",
+        "description": "在一段排好的灯序里，他特意留一盏不亮。轮到这一拍，熟悉次序的人便知何时能借短短的黑暗换位置，别人只当报幕略有停顿。暗的是哪一席，须在开场前留下，一段既已走起来，看见客人临时换座，也不能跟着更换暗拍。"
+      }
+    ],
+    "related": "翟详生、八位船主",
+    "skills": [
+      {
+        "id": "xs047-skill-1",
+        "name": "先灯一步",
+        "type": "小技能",
+        "target": "固定对角",
+        "text": "3 段各 100% 特攻；三段共同消耗一层技能无效；结束后获得 1 道光路。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "迎面的来势快到身前，他的衣襟先被旁边那处灯色照亮，人已沿预置的灯路挪开一步。能走到哪里，取决于先前给自己留过哪里，并非有光处都能去。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "先灯一步",
+        "quantities": [
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs047-skill-2",
+        "name": "八束巡席",
+        "type": "必杀",
+        "target": "敌方全体",
+        "text": "8 束各 65% 特攻，按 1→6 循环分配给存活本体，开局锁定；同一目标吃满 3 束或以上时，其 -10 怒。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "首束校光：第一束命中其锁定的存活目标时，倍率由 65% 提高至 75% 特攻。",
+        "visual": "黄铜杖斜过主灯，整面光折成八束锐亮镜线；光束按预排座次逐席巡过，空席后的墙同样会亮起，不追逐临时离席的影子。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "八束巡席",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 65,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs047-skill-3",
+        "name": "薄光替身",
+        "type": "被动",
+        "target": "自身",
+        "text": "每次小技能后积累 1 道光路（上限 2）；下次普攻改为对角，消耗 1 道，造成 150% 特攻。与先灯一步结束后的光路为同一次获得；同一次小技能仅计1道，不重复获得。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "刚离开一处灯位，他的袖边和侧脸还可薄薄留在原光里，看起来仍有人正要转身。朝那里来的一次寻常击打会先打在光形上，给真人省下那一下。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "薄光替身",
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs047-skill-4",
+        "name": "暗席报幕",
+        "type": "被动",
+        "target": "自身",
+        "text": "本轮尚未受直接攻击时速度 +25%；每轮第一次受击后，获得 1 道光路。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "在一段排好的灯序里，他特意留一盏不亮。轮到这一拍，熟悉次序的人便知何时能借短短的黑暗换位置，别人只当报幕略有停顿。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "暗席报幕",
+        "quantities": [
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs047-basic",
+      "name": "乐斜明·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "他手臂往前送，前七条相继抬袖，最后一条却像散席后才想起礼数，迟一步追到袖口下。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "先灯一步",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2089,
+      "speed": 130,
+      "atk": 351,
+      "def": 106,
+      "spAtk": 673,
+      "spDef": 119
+    },
+    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与单体输出定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "折射光路",
+        "text": "两道光路可被一次小技能消耗，第一束先打对角同列前排 60%，再打原对角三束各 75%。"
+      },
+      {
+        "star": 11,
+        "name": "光子分身",
+        "text": "必杀后留下 1 个 1 生命的分身直到下次行动开始，替自己承受下一次普通攻击；无速度惩罚。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs083",
+        "targetIds": [
+          "xs083"
+        ],
+        "name": "乐斜明 × 翟详生",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +12%",
+        "percent": 12,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs046",
+        "targetIds": [
+          "xs046"
+        ],
+        "name": "乐斜明 × 戚流釉",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "乐斜明 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +16%",
+        "percent": 16,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs134",
+        "targetIds": [
+          "xs134"
+        ],
+        "name": "乐斜明 × 范筠关",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +13%",
+        "percent": 13,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs032",
+        "targetIds": [
+          "xs032"
+        ],
+        "name": "乐斜明 × 岑枝哨",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +10%",
+        "percent": 10,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs083",
+        "name": "翟详生",
+        "type": "生平原句",
+        "text": "悬天台学舍的翟详生想买他的灯图，指出光路遇空席照样会折，乐斜明因此没卖：一条折光路线足以指船归港，也足以让不了解灯的人相信八把椅子上都坐着贵客。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "传奇篇章首通、长期碎片兑换与定向招募；上限核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Borsalino",
+      "originalName": "波鲁萨利诺",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "047-乐斜明八束夜灯",
+      "image": "assets/characters/Borsalino.jpg",
+      "face": "assets/characters/Borsalino-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c04+c27",
+      "originalSkillNames": [
+        "八尺光束",
+        "八尺琼勾玉",
+        "光速轨迹",
+        "模棱两可的正义"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "巴基或屏障卡放对角会吃掉关键爆发；不可智能跳过保护。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SSR/single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "anchorNames": [
+          "龙音",
+          "雪翎"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.6,
+          "atk": 1.8,
+          "def": 1.22
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1430,
+          "atk": 365,
+          "def": 102.5,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 2288,
+          "atk": 657,
+          "def": 125.05,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 552,
+            "speed": 92,
+            "atk": 50,
+            "def": 41,
+            "spAtk": 96,
+            "spDef": 46
+          },
+          "base": {
+            "hp": 552,
+            "atk": 50,
+            "def": 41,
+            "spd": 92
+          },
+          "statNote": "原独立图鉴卡：1级、初始5星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 604.571428571,
+          "mainAttack": 93.714285714,
+          "defense": 48.642857143,
+          "speed": 78.857142857
+        },
+        "factors": {
+          "hp": 0.913043478,
+          "mainAttack": 1.024390244,
+          "defense": 0.9,
+          "speed": 1.1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.520833333,
+          "physicalDefense": 0.942528736,
+          "specialDefense": 1.057471264
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 5,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "事前没排这一站，或整块地板连灯位一并塌落，他就无路可挪。它照的是安排好的位置，满堂有人换座，也不会自行去追真人。",
+    "mechanic": {
+      "title": "八束夜灯",
+      "summary": "先灯一步：3 段各 100% 特攻；三段共同消耗一层技能无效；结束后获得 1 道光路。 八束巡席：8 束各 65% 特攻，按 1→6 循环分配给存活本体，开局锁定；同一目标吃满 3 束或以上时，其 -10 怒。",
+      "highlights": [
+        "先灯一步",
+        "八束巡席",
+        "薄光替身",
+        "暗席报幕"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "先灯一步",
+        "text": "事前没排这一站，或整块地板连灯位一并塌落，他就无路可挪。"
+      },
+      {
+        "name": "八束巡席",
+        "text": "它照的是安排好的位置，满堂有人换座，也不会自行去追真人。"
+      },
+      {
+        "name": "薄光替身",
+        "text": "来力若包住整片灯区，打散一道旧影并不使旁边的新位置安全，他一样会挨到。"
+      },
+      {
+        "name": "暗席报幕",
+        "text": "暗的是哪一席，须在开场前留下，一段既已走起来，看见客人临时换座，也不能跟着更换暗拍。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "墨绿与暖黄铜为主，乌黑奶白发色、深紫和象牙白点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs047-basic",
+          "name": "乐斜明·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "他手臂往前送，前七条相继抬袖，最后一条却像散席后才想起礼数，迟一步追到袖口下。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "先灯一步"
+        },
+        "skills": [
+          {
+            "id": "xs047-skill-1",
+            "name": "先灯一步",
+            "type": "小技能",
+            "target": "固定对角",
+            "text": "3 段各 100% 特攻；三段共同消耗一层技能无效；结束后获得 1 道光路。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "迎面的来势快到身前，他的衣襟先被旁边那处灯色照亮，人已沿预置的灯路挪开一步。能走到哪里，取决于先前给自己留过哪里，并非有光处都能去。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "先灯一步"
+          },
+          {
+            "id": "xs047-skill-2",
+            "name": "八束巡席",
+            "type": "必杀",
+            "target": "敌方全体",
+            "text": "8 束各 65% 特攻，按 1→6 循环分配给存活本体，开局锁定；同一目标吃满 3 束或以上时，其 -10 怒。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "首束校光：第一束命中其锁定的存活目标时，倍率由 65% 提高至 75% 特攻。",
+            "visual": "黄铜杖斜过主灯，整面光折成八束锐亮镜线；光束按预排座次逐席巡过，空席后的墙同样会亮起，不追逐临时离席的影子。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "八束巡席",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs047-skill-3",
+            "name": "薄光替身",
+            "type": "被动",
+            "target": "自身",
+            "text": "每次小技能后积累 1 道光路（上限 2）；下次普攻改为对角，消耗 1 道，造成 150% 特攻。与先灯一步结束后的光路为同一次获得；同一次小技能仅计1道，不重复获得。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "刚离开一处灯位，他的袖边和侧脸还可薄薄留在原光里，看起来仍有人正要转身。朝那里来的一次寻常击打会先打在光形上，给真人省下那一下。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "薄光替身"
+          },
+          {
+            "id": "xs047-skill-4",
+            "name": "暗席报幕",
+            "type": "被动",
+            "target": "自身",
+            "text": "本轮尚未受直接攻击时速度 +25%；每轮第一次受击后，获得 1 道光路。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "在一段排好的灯序里，他特意留一盏不亮。轮到这一拍，熟悉次序的人便知何时能借短短的黑暗换位置，别人只当报幕略有停顿。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "暗席报幕"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "diag m100x3",
+    "ultimate": "all scatter8"
+  },
+  "combatProfile": "company",
+  "availability": "preview",
+  "sources": [],
+  "development": {
+    "status": "reference-only",
+    "source": {
+      "project": "星霜少女战斗系统",
+      "document": "content/cards/xs047/card.json",
+      "sha256": "28203a054c298a382ff2983b12eb019141106f4596e63ecc0df8c6c912d59dff"
+    },
+    "pending": [
+      "server-specific-skills-and-statuses",
+      "server-combat-validation",
+      "acquisition-release"
+    ]
+  }
+}
