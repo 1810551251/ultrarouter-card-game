@@ -46,4 +46,29 @@ for phase in ${GACHA_REVIEW_PHASES:-baseline candidate}; do
         REVIEW_PHASE="$phase" go test -mod=mod -p 1 -parallel 1 -count=1 -timeout=15m -json ./model -run "^$case_name$" > "$out/$phase-upgrade-tests.jsonl" 2> "$out/$phase-upgrade-build.log" || status=1
     fi
 done
+python3 - "$out" <<'PY'
+import json,sys
+from pathlib import Path
+root=Path(sys.argv[1]);summary={}
+for path in sorted(root.glob('*tests.jsonl')):
+    counts={};failures=[];output={}
+    for line in path.read_text().splitlines():
+        try:row=json.loads(line)
+        except ValueError:continue
+        key=(row.get('Package',''),row.get('Test',''))
+        if row.get('Output'):output.setdefault(key,[]).append(row['Output'])
+        if row.get('Action') in ('pass','fail','skip'):
+            action=row['Action'];counts[action]=counts.get(action,0)+1
+            if action=='fail':failures.append(key)
+    summary[path.name]={'events':counts,'failures':failures}
+    print(path.name,counts)
+    for key in failures:
+        print('FAILED', '/'.join(key))
+        print(''.join(output.get(key,[]))[-5000:])
+for path in sorted(root.glob('*build.log')):
+    # Dependency downloads are routine; emit compiler diagnostics only.
+    lines=[line for line in path.read_text().splitlines() if not line.startswith('go: downloading')]
+    if lines:print(path.name,'\n'.join(lines[-40:]))
+(root/'test-summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+PY
 exit "$status"

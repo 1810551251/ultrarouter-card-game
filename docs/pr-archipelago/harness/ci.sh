@@ -2,6 +2,10 @@
 # Disposable CI host; invoke through scripts/build-half-cpu.sh --run.
 set -eu
 export DEBIAN_FRONTEND=noninteractive GOMAXPROCS=1
+# Go fixtures write evidence with 0600 inside a root-owned container. Make only
+# this disposable artifact directory readable by the Actions uploader, even on
+# failure; never change source or production permissions.
+trap 'find /out -type d -exec chmod a+rx {} +; find /out -type f -exec chmod a+r {} +' EXIT
 apt-get update -qq
 apt-get install -qy --no-install-recommends ca-certificates curl gcc libc6-dev git mysql-server postgresql python3
 curl -fsSL 'https://go.dev/dl/?mode=json&include=all' -o /tmp/go-downloads.json
