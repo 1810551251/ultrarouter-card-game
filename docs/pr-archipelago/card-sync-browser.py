@@ -16,6 +16,14 @@ read=lambda name:json.loads((root/'backend/model/catalogs'/('gacha_'+name+'.json
 now=int(time.time()*1000)
 save={'stamina':120,'staminaMax':120,'staminaTs':now,'token':280,'gold':1000000,'multi':1,'multiOn':False,'daily':{'date':'2026-12-04','effort_spent':{'c01':1000},'tokenGained':0,'shopBought':{}},'captain':{'level':35,'xp':280},'market':{'slot':now-1000,'next':now+3600000,'token_next':now+7200000,'bought':{}},'girls':{'c01':{'star':3,'level':35,'exp':0,'shards':0}},'squad':['c01'],'cleared':{},'stars':{},'mats':{'effort_stone':1000,'effort_advanced':1000},'pity':0,'totalPull':0,'power':12000}
 profile={'save':save,'revision':1,'user_id':7,'name':'图鉴验收','quota':0,'stored':0,'active':None,'today':{'runs':0,'quota':0,'run_limit':None,'quota_limit':None},'guild':None,'captain_rules':read('captain'),'market':read('market'),'items':read('items'),'cultivation':read('cultivation'),'training':read('training'),'equipment':read('equipment')}
+# Reproduce the server's currently published card offers for this synthetic profile.
+exchange=read('card_exchange')
+profile['market']['card_exchange']=exchange
+for card in read('catalog')['GIRLS']:
+    if 'world' in card.get('sources',[]) or not (card['rarity']=='SR' or card['id'] in exchange['ssr_shop']):
+        continue
+    profile['market']['offers'].append({'id':'card_offer_'+card['id'],'shop':'card','resource':card['id'],'amount':1,'limit':1,'price':exchange['shop_price'][card['rarity']],'currency':'card_stone_'+card['rarity'].lower()})
+save['mats'].update({'card_stone_r':100,'card_stone_s':100,'card_stone_sr':120})
 errors=[];missing=[];results=[]
 def api(route):
     if '/auth/refresh' in route.request.url:data={'access_token':'browser-fixture-only','token_type':'Bearer','access_expires_at':time.time()+3600,'user':{'id':7},'session':{'sid':'local-browser-fixture','current':True}}
@@ -53,7 +61,15 @@ try:
             assert '每日训练不限次数' in page.locator('[data-effort-budget]').inner_text()
             assert page.evaluate('trainingQuote("c01","hp").canTrain')
             page.screenshot(path=str(out/f'effort-{name}.png'),full_page=True)
-            results.append({'viewport':name,'width':width,'height':height,'images_loaded':len(images),'preview_not_acquirable':True,'legacy_counter_1000_can_train':True})
+            page.evaluate('closeModal(); openGameMarket("card")')
+            page.wait_for_selector('body[data-page="page-shop"] .card-shop-art')
+            page.wait_for_function('[...document.querySelectorAll(".card-shop-art")].every(i=>i.complete&&i.naturalWidth>0)')
+            market=page.locator('#shop-body').inner_text()
+            assert '不可跨品质兑换' in market and '兑换有损耗' in market
+            assert page.locator('[onclick*="card_trade_"]').count()==0
+            assert page.locator('body').evaluate('(el)=>el.scrollWidth<=innerWidth'),name
+            page.screenshot(path=str(out/f'card-shop-same-quality-{name}.png'),full_page=True)
+            results.append({'viewport':name,'width':width,'height':height,'images_loaded':len(images),'preview_not_acquirable':True,'legacy_counter_1000_can_train':True,'same_quality_lossy_card_shop':True})
             page.close()
         browser.close()
     assert not errors,errors

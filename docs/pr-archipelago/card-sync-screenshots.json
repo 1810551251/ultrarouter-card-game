@@ -29,6 +29,21 @@
       "bytes": 143488,
       "sha256": "9d54c6759926559296e36b024ab0d5d5483f8793d243b3ff8a7d91c0e5a8b7f6",
       "url": "https://raw.githubusercontent.com/1810551251/ultrarouter-card-game-screenshots/12e989812832a85d71d40e14d22d4d9d9e21f5c5/archipelago-card-sync-20261204/effort-mobile.png"
+    },
+    {
+      "file": "card-shop-same-quality-desktop.png",
+      "path": "archipelago-card-sync-20261204/card-shop-same-quality-desktop.png",
+      "bytes": 825292,
+      "sha256": "bc7ff2ee03f96b66db4be286cc4ab0b6f2e876e531ae20d4a6d5b8dbe0689079",
+      "url": "https://raw.githubusercontent.com/1810551251/ultrarouter-card-game-screenshots/c58954ed7ac51173e46ab92c11a817b3d2239cfb/archipelago-card-sync-20261204/card-shop-same-quality-desktop.png"
+    },
+    {
+      "file": "card-shop-same-quality-mobile.png",
+      "path": "archipelago-card-sync-20261204/card-shop-same-quality-mobile.png",
+      "bytes": 254040,
+      "sha256": "5114a4f705c0d02c0cae7324464a1f0281726fe9f64316bbcf94d8b302aa89dd",
+      "url": "https://raw.githubusercontent.com/1810551251/ultrarouter-card-game-screenshots/c58954ed7ac51173e46ab92c11a817b3d2239cfb/archipelago-card-sync-20261204/card-shop-same-quality-mobile.png"
     }
-  ]
+  ],
+  "shopCommit": "c58954ed7ac51173e46ab92c11a817b3d2239cfb"
 }

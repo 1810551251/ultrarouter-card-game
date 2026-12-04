@@ -199,7 +199,7 @@
 
 | 万能石商店 | 重生返还确认 |
 | --- | --- |
-| ![万能石卡牌商店](https://1810551251.github.io/ultrarouter-card-game-screenshots/archipelago-20261203-998ab231bde4/cards-03-shop.png) | ![卡牌重生返还预览](https://1810551251.github.io/ultrarouter-card-game-screenshots/archipelago-20261203-998ab231bde4/cards-04-rebirth.png) |
+| ![万能石卡牌商店](https://raw.githubusercontent.com/1810551251/ultrarouter-card-game-screenshots/c58954ed7ac51173e46ab92c11a817b3d2239cfb/archipelago-card-sync-20261204/card-shop-same-quality-desktop.png) | ![卡牌重生返还预览](https://1810551251.github.io/ultrarouter-card-game-screenshots/archipelago-20261203-998ab231bde4/cards-04-rebirth.png) |
 
 | SR 自选面板 | 每日任务与六档活跃奖励 |
 | --- | --- |

@@ -211,7 +211,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		}
 		offer := "card_offer_xs083"
 		bought := act(model.GachaActionIntent{Action: "shop", ItemID: &offer})
-		require.Equal(t, 2, bought.Save.Girls["xs083"].Star)
+		require.Equal(t, 4, bought.Save.Girls["xs083"].Star)
 		require.Equal(t, 12, bought.Save.Mats["card_stone_sr"])
 		require.Equal(t, 12, bought.Save.Mats["card_stone_r"])
 		require.Equal(t, 12, bought.Save.Mats["card_stone_s"])
@@ -316,18 +316,18 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
 		id, mode := "xs031", "owned"
-		state.Girls[id] = &model.GachaOwnedGirl{Level: 1, Star: 1, Shards: 200}
+		state.Girls[id] = &model.GachaOwnedGirl{Level: 1, Star: 3, Shards: 200}
 		state.Mats["mat_r"] = 1000
 		seedGachaState(t, user.Id, state)
 		out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "star", RequestID: uuid.NewString(), GirlID: &id}, now)
 		require.NoError(t, err)
-		require.Equal(t, 2, out.Save.Girls[id].Star)
+		require.Equal(t, 4, out.Save.Girls[id].Star)
 		require.Less(t, out.Save.Mats["mat_r"], 1000)
 		out, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "card_rebirth", RequestID: uuid.NewString(), GirlID: &id}, now)
 		require.NoError(t, err)
 		require.Equal(t, 1000, out.Save.Mats["mat_r"])
 		require.Equal(t, 200, out.Save.Girls[id].Shards)
-		require.Equal(t, 1, out.Save.Girls[id].Star)
+		require.Equal(t, 3, out.Save.Girls[id].Star)
 		out, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "card_dismantle", RequestID: uuid.NewString(), GirlID: &id, Choice: &mode}, now)
 		require.NoError(t, err)
 		require.Equal(t, 10, out.Save.Mats["card_stone_s"])
