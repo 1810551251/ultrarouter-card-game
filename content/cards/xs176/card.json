@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,9 +126,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 2128144,
-        "sha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
-        "encoding": "lossless-webp"
+        "bytes": 283700,
+        "sha256": "8553e1e8383b8b5b90b9289faeacd909dabf773530d49fb45cfae7bc2e549239",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麦芽琥珀为主，灶灰褐为辅，风车草金_1796336757850-4arr8h1pn7g_01.png",
@@ -148,9 +152,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 2128144,
-        "sha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
-        "encoding": "lossless-webp"
+        "bytes": 283700,
+        "sha256": "8553e1e8383b8b5b90b9289faeacd909dabf773530d49fb45cfae7bc2e549239",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

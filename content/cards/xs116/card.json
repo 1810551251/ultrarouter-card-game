@@ -177,7 +177,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -201,9 +201,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 2263080,
-        "sha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
-        "encoding": "lossless-webp"
+        "bytes": 316946,
+        "sha256": "669637395aa83e26a1608c55294080d207aba31129400f199b54859fb4799dce",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 孔雀绿为主，瓷白为辅，深紫与青金点_1796334337372-dvbwm8t8l9_01 (1).png",
@@ -223,9 +227,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 2263080,
-        "sha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
-        "encoding": "lossless-webp"
+        "bytes": 316946,
+        "sha256": "669637395aa83e26a1608c55294080d207aba31129400f199b54859fb4799dce",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

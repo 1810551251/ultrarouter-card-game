@@ -174,7 +174,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "palette": "铁灰与赭红为主，熔釉橙、铜棕发色和米白点缀",
     "importedAt": "2026-12-04",
@@ -199,9 +199,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 2142364,
-        "sha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
-        "encoding": "lossless-webp"
+        "bytes": 278248,
+        "sha256": "abd68af5a03cab8e980aa9ffd82bef1a2da712ab40898c670bf2bca461dd7dc1",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 铁灰与赭红为主，熔釉橙、铜棕发色和_1796330896349-bf4wiothzvv_01.png",
@@ -221,9 +225,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 2142364,
-        "sha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
-        "encoding": "lossless-webp"
+        "bytes": 278248,
+        "sha256": "abd68af5a03cab8e980aa9ffd82bef1a2da712ab40898c670bf2bca461dd7dc1",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

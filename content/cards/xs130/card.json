@@ -146,7 +146,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -170,9 +170,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 2124038,
-        "sha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
-        "encoding": "lossless-webp"
+        "bytes": 291822,
+        "sha256": "8164fb15b953e4039ed65a179f7a889b12d21c5cf01bdfda47f47546af55e030",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 霜白为主，藏青为辅，绯红与冰青点缀_1796334349843-2n2ym4r3xty_01.png",
@@ -192,9 +196,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 2124038,
-        "sha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
-        "encoding": "lossless-webp"
+        "bytes": 291822,
+        "sha256": "8164fb15b953e4039ed65a179f7a889b12d21c5cf01bdfda47f47546af55e030",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

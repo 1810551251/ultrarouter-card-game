@@ -42,7 +42,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
     "appearanceVersion": 2,
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
@@ -50,22 +50,32 @@
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 雪白为主，灰绿为辅，淡杏黄与冰蓝点_1796281715025-axxqt9c586u_01.png",
         "sourceSha256": "9aae5cae5e382dccc636f2889b7b49417352a7101d6396a04ea94352b7666e52",
-        "sha256": "62170977f1e1a6d965416fe405c24ecc4e0ac89a8b7fb2eb9c462f9fc0a4cd73",
+        "sha256": "66cd04c17ac7795fc65cfd142955c3f8e51da2cc9511c23cabc8821dfe546892",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossless-webp"
+        "encoding": "lossy-webp",
+        "bytes": 292730,
+        "originalWebpSha256": "62170977f1e1a6d965416fe405c24ecc4e0ac89a8b7fb2eb9c462f9fc0a4cd73",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "cutout": {
         "sourceFile": "image-54285817-e988-4cf7-a5f5-b10d541ea8e2.png",
         "sourceSha256": "289e774482ac9becd391b774c4451ce28a40c21c9dd18b8a07b28f931d588e08",
-        "sha256": "f74b9c17c7b4e0b00edd276c1d981d2741f24f6076be24d518da63d0ecd21fe7",
+        "sha256": "bb7b0fcddacc9fc8369a31cebc1be4cc52bf914423a616c3050c0f642db3e49b",
         "width": 1024,
         "height": 1535,
         "transparentFraction": 0.554327,
         "file": "portrait-cut.webp",
-        "encoding": "lossless-webp"
+        "encoding": "lossy-webp",
+        "bytes": 247300,
+        "originalWebpSha256": "f74b9c17c7b4e0b00edd276c1d981d2741f24f6076be24d518da63d0ecd21fe7",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

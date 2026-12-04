@@ -41,7 +41,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -63,9 +63,13 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 1884802,
-        "sha256": "e1613e3c084b28fea5df6bec82ab007ffc7ee5b3f0fa48813dd50b9e80f976dc",
-        "encoding": "lossless-webp"
+        "bytes": 221804,
+        "sha256": "86dda36b71b869d7139f2d37dfbb1cd8932493fa597d4fbd10451fb6059d7cf2",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "e1613e3c084b28fea5df6bec82ab007ffc7ee5b3f0fa48813dd50b9e80f976dc",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "image-e6931466-b372-4805-af7a-8ea14dc8513a.png",
@@ -84,9 +88,13 @@
           1530
         ],
         "file": "portrait-cut.webp",
-        "bytes": 1286526,
-        "sha256": "2acc9d31b49abb978a77c214cc7777cd5bde09bcc906ff647612280bff1e4063",
-        "encoding": "lossless-webp"
+        "bytes": 202288,
+        "sha256": "c30773de2f1ba49722c616fba68b4bdcc18f9f6898ef6402fc38e196f859d772",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "2acc9d31b49abb978a77c214cc7777cd5bde09bcc906ff647612280bff1e4063",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

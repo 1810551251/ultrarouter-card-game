@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,9 +126,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1994944,
-        "sha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
-        "encoding": "lossless-webp"
+        "bytes": 235444,
+        "sha256": "34baa3c65055175ec0a4568e8bc59643f6fda4583977053d6d52dd57051cd224",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 泉碟青瓷为主，湿岩黛灰为辅，冰沿淡_1796336806720-s26770y6l6t_01.png",
@@ -148,9 +152,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1994944,
-        "sha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
-        "encoding": "lossless-webp"
+        "bytes": 235444,
+        "sha256": "34baa3c65055175ec0a4568e8bc59643f6fda4583977053d6d52dd57051cd224",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

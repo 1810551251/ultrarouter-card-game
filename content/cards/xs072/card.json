@@ -146,7 +146,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -170,9 +170,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 2049854,
-        "sha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
-        "encoding": "lossless-webp"
+        "bytes": 263052,
+        "sha256": "03272d9766ec0a9de23ff9cc9dc4ff11ce995e2ef82d4657463eb962233aadaa",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：金棕与岩灰；辅色：雾蓝；点缀_1796331409084-1qpdist0qxm_01.png",
@@ -192,9 +196,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 2049854,
-        "sha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
-        "encoding": "lossless-webp"
+        "bytes": 263052,
+        "sha256": "03272d9766ec0a9de23ff9cc9dc4ff11ce995e2ef82d4657463eb962233aadaa",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

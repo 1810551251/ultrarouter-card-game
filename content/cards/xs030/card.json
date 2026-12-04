@@ -590,7 +590,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
     "appearanceVersion": 2,
     "palette": "青石灰与墨蓝为主，冷白刀锋和淡紫发梢点缀",
     "importedAt": "2026-12-03",
@@ -599,22 +599,32 @@
       "cutout": {
         "sourceFile": "image-1e7e8358-546a-45a1-94b6-cc2374dbe1c6.png",
         "sourceSha256": "db7f2d7679b841885792cbf205fd51f0878afc6e864b9356930564cf48a076da",
-        "sha256": "c24663361cb3ecb5154397f92057f5632cbcdeee4fbc4da95eefbf5ef16bda69",
+        "sha256": "a49b48af3405aa08e7050e925eebb0be546b38621390f75cfc166e6434e0a087",
         "width": 1024,
         "height": 1535,
         "transparentFraction": 0.665271,
         "file": "portrait-cut.webp",
-        "encoding": "lossless-webp"
+        "encoding": "lossy-webp",
+        "bytes": 146852,
+        "originalWebpSha256": "c24663361cb3ecb5154397f92057f5632cbcdeee4fbc4da95eefbf5ef16bda69",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "portrait": {
         "sourceFile": "image-8ecbc31f-719f-4139-90dc-e8e023f8802a.png",
         "sourceSha256": "dfc060330686f81bffd64226fe9393dd83f2bcf99e66deceae2b5d03939e4e6f",
-        "sha256": "4111a26774b4954bd339010ed5a63935818d53e2a54123d520f588929f291d72",
+        "sha256": "d319ccab78e3beac3cb9a471db667df49ae2972c316711e423133c3dc44ce625",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossless-webp"
+        "encoding": "lossy-webp",
+        "bytes": 178998,
+        "originalWebpSha256": "4111a26774b4954bd339010ed5a63935818d53e2a54123d520f588929f291d72",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

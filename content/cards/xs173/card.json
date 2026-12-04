@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,9 +126,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1770656,
-        "sha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
-        "encoding": "lossless-webp"
+        "bytes": 191620,
+        "sha256": "aa119790eaa8e2180b7e76418d7f29fa057a6e7a26c043e510b21c7547a301dd",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 戏棚苔青为主，齐发乌黑为辅，指套绒_1796336620037-6cycvtl9zrb_01.png",
@@ -148,9 +152,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1770656,
-        "sha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
-        "encoding": "lossless-webp"
+        "bytes": 191620,
+        "sha256": "aa119790eaa8e2180b7e76418d7f29fa057a6e7a26c043e510b21c7547a301dd",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

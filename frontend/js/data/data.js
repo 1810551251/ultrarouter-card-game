@@ -9132,7 +9132,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "palette": "青石灰与墨蓝为主，冷白刀锋和淡紫发梢点缀",
       "importedAt": "2026-12-03",
@@ -9141,22 +9141,32 @@ const GIRLS = [
         "cutout": {
           "sourceFile": "image-1e7e8358-546a-45a1-94b6-cc2374dbe1c6.png",
           "sourceSha256": "db7f2d7679b841885792cbf205fd51f0878afc6e864b9356930564cf48a076da",
-          "sha256": "c24663361cb3ecb5154397f92057f5632cbcdeee4fbc4da95eefbf5ef16bda69",
+          "sha256": "a49b48af3405aa08e7050e925eebb0be546b38621390f75cfc166e6434e0a087",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.665271,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 146852,
+          "originalWebpSha256": "c24663361cb3ecb5154397f92057f5632cbcdeee4fbc4da95eefbf5ef16bda69",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "portrait": {
           "sourceFile": "image-8ecbc31f-719f-4139-90dc-e8e023f8802a.png",
           "sourceSha256": "dfc060330686f81bffd64226fe9393dd83f2bcf99e66deceae2b5d03939e4e6f",
-          "sha256": "4111a26774b4954bd339010ed5a63935818d53e2a54123d520f588929f291d72",
+          "sha256": "d319ccab78e3beac3cb9a471db667df49ae2972c316711e423133c3dc44ce625",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 178998,
+          "originalWebpSha256": "4111a26774b4954bd339010ed5a63935818d53e2a54123d520f588929f291d72",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -9695,7 +9705,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "palette": "青瓷蓝与雾紫为主，珍珠白、银灰和淡铜点缀",
       "importedAt": "2026-12-03",
@@ -9704,22 +9714,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 窑砖红与炭黑为主，象牙白鞋面和暖铜_1796281009729-cx9ljxet63_01.png",
           "sourceSha256": "f586628d7873786952145a79b21314a704108239d3d7b823aafdea0031192501",
-          "sha256": "58c5f0404ccdaa5d1f2c8d5a1b843ce994a7d5f02836bfe178f0c74dc708c506",
+          "sha256": "951aa37914059748664f195c206f3e31c5affffa83b1ec2584446b57103e8dd2",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 238242,
+          "originalWebpSha256": "58c5f0404ccdaa5d1f2c8d5a1b843ce994a7d5f02836bfe178f0c74dc708c506",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-f94080a9-c28a-4e3c-b1ef-167ad31ac31f.png",
           "sourceSha256": "2e424018bd4ea7a7879689a17e1f48c44ec671f58a6dea1a9ccf13a6de71bfd9",
-          "sha256": "777be1c23812686f07a4ca8d0350b78f4e0fb5c8b62a9b522e4ad74a8ba1e3bd",
+          "sha256": "d7ea8c37fffc109176440bebc2beb333c7a811f0d40257c2a0f2e447e04b44d0",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.591371,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 287092,
+          "originalWebpSha256": "777be1c23812686f07a4ca8d0350b78f4e0fb5c8b62a9b522e4ad74a8ba1e3bd",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -10289,7 +10309,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "palette": "窑砖红与炭黑为主，象牙白鞋面和暖铜扣件点缀",
       "importedAt": "2026-12-03",
@@ -10298,22 +10318,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 窑砖红与炭黑为主，象牙白鞋面和暖铜_1796281114817-8p2moi92v8e_01.png",
           "sourceSha256": "83ecbb48fae336f93eebbeb6c40591d7be3a7a5e70f6bd1f11be8ab3ae68827e",
-          "sha256": "a65114d041f6612309e316c6b2c2001fd589a016e5c021b71b1b752e9444bb5f",
+          "sha256": "6638bfd9977fef2cfb2575bef05b3c1dcb25b8a6212035e03d6d712639604df0",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 242612,
+          "originalWebpSha256": "a65114d041f6612309e316c6b2c2001fd589a016e5c021b71b1b752e9444bb5f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-c769687b-099f-4879-bcaa-b283c2af05de.png",
           "sourceSha256": "300d74a8a0e64fb71adf55995a4577d5524635c6f8dad2036e972be71fad9742",
-          "sha256": "47bc1f6d61a15dd4e433c4ef0b8fd6f8f1bec63deba13e751bf46c2dc9da3805",
+          "sha256": "8326280fdc813f57290cabe9e06081ca2f58c455d21d1de370a16da2966b7933",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.550893,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 302756,
+          "originalWebpSha256": "47bc1f6d61a15dd4e433c4ef0b8fd6f8f1bec63deba13e751bf46c2dc9da3805",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -10889,7 +10919,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "palette": "石灰白与淡烟紫为主，墨黑发色和冷银镜面点缀",
       "importedAt": "2026-12-03",
@@ -10898,22 +10928,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 石灰白与淡烟紫为主，墨黑发色和冷银_1796281563087-267yxhin0rd_01.png",
           "sourceSha256": "5ed5cd31cc36acf367653c3a5f6309960f950640920b921876be2cc01947f327",
-          "sha256": "fe70fe3478e439bfe43e0001c07eddf0ba90023f4e521691bb186f4ffa403e8d",
+          "sha256": "4393d746227f301b26c266a52970f0c4684e73b552c4c3cd3dd541e123a75ce5",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 229122,
+          "originalWebpSha256": "fe70fe3478e439bfe43e0001c07eddf0ba90023f4e521691bb186f4ffa403e8d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-9ef73bcb-42cb-4f1e-a9f5-181a3cc9cd11.png",
           "sourceSha256": "9091f367a34134b9a8565ede875054f310025ca90e8e28a928b57a3e155f2c9e",
-          "sha256": "d342e19519a5a2a36070c900849a2068da71740ab2ebfa3444772957b35df6e0",
+          "sha256": "099b9d3352434126875bfd56ba3fee6ec5cad39a17b11b767d978bec97b51607",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.519018,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 230380,
+          "originalWebpSha256": "d342e19519a5a2a36070c900849a2068da71740ab2ebfa3444772957b35df6e0",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -11466,7 +11506,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "palette": "靛蓝与暖铜为主，梅花粉、奶白和烟金发色点缀",
       "importedAt": "2026-12-03",
@@ -11475,22 +11515,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "image-74652add-3de3-46dd-8e2f-741e26a8e86b.png",
           "sourceSha256": "ca8ead24443036d7df4a625ed8a7ebcdf33c07850ae75ce02eeca9e2813353a4",
-          "sha256": "06d22047f3f8f34275812566f0e74c200541fe07d091ec619c269170e46bfc37",
+          "sha256": "741ad387ae3032ac7a31f8cca70b596adc3bcbd651c219be3380257a2ed9dc54",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 225408,
+          "originalWebpSha256": "06d22047f3f8f34275812566f0e74c200541fe07d091ec619c269170e46bfc37",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-94a9e598-3a54-4d04-a367-9de3b7366d14.png",
           "sourceSha256": "3241f9296a8d897f6a17c77b4a68e820b0f37fba8be4f2ddf7ef17060f5bd42d",
-          "sha256": "a61b159f1dce6bf0ebd1ae2690e5b047f94f2c6b919968a8976eabc5310d347a",
+          "sha256": "1ce9b4442ddd4886acc89b16879b7c46d44270f28bf900d9787e458a2229b840",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.673093,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 163818,
+          "originalWebpSha256": "a61b159f1dce6bf0ebd1ae2690e5b047f94f2c6b919968a8976eabc5310d347a",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -12046,7 +12096,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "palette": "海潮青与砂白为主，深棕皮革、暗银和青黑发色点缀",
       "importedAt": "2026-12-03",
@@ -12055,22 +12105,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 海潮青与砂白为主，深棕皮革、暗银和_1796281406782-kde3vy7jf8_01.png",
           "sourceSha256": "ccdae0d7531c81962e17a8cd94b01e60d994554b0cb2dcdea6e659e8e7913a7b",
-          "sha256": "62530245896c0c6ece63992722ca05bcb0d8426baddf491ceb3eeea1a308790c",
+          "sha256": "9b3b8ab52d5522bd80dcb6b44a0ef483de18013889cdaf0708d46051f8bb89a5",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 234762,
+          "originalWebpSha256": "62530245896c0c6ece63992722ca05bcb0d8426baddf491ceb3eeea1a308790c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-93ed0d26-f8d6-41bd-b0aa-a1eceffdf065.png",
           "sourceSha256": "7687aefaf1acea274b7cd8a33a419733d1814c9071bcf239931bd8c99f5ad6ac",
-          "sha256": "226bd863f2ab37623c0990f412ac4fefe041659e5c8b8e80c1c9949a9fdcfd0d",
+          "sha256": "05d53ad363cf93ef3fd0dd55574705e38aac478b8b401b20286e9e0f393c474e",
           "width": 1230,
           "height": 1278,
           "transparentFraction": 0.691903,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 215114,
+          "originalWebpSha256": "226bd863f2ab37623c0990f412ac4fefe041659e5c8b8e80c1c9949a9fdcfd0d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -12820,7 +12880,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "palette": "墨黑与深烟紫为主，淡银、冰蓝眼色和旧铜点缀",
       "importedAt": "2026-11-29",
@@ -12843,9 +12903,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1826194,
-          "sha256": "06bc216cdbcab309b340410b79d0dae469b007facb589556e9c4059e0e8542b2",
-          "encoding": "lossless-webp"
+          "bytes": 212436,
+          "sha256": "4333419e539dd3164583110bae86d9fc68901080fe43999fec2e55a16d9ee00c",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "06bc216cdbcab309b340410b79d0dae469b007facb589556e9c4059e0e8542b2",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-e6b5ea2d-08c0-4d58-9cdd-9ffc7a1861bf.png",
@@ -12864,9 +12928,13 @@ const GIRLS = [
             1522
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1000772,
-          "sha256": "45f9ed04a47371b29e38364b751641523bf99d9a149e817923793c5537360324",
-          "encoding": "lossless-webp"
+          "bytes": 121506,
+          "sha256": "13c96b69fc2c68d372c35cad25f271f23636ca7035bbf42b460502d6be6f1468",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "45f9ed04a47371b29e38364b751641523bf99d9a149e817923793c5537360324",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -13507,7 +13575,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "palette": "炭黑与铁锈红为主，雾银发色、哑金和船木棕点缀",
       "importedAt": "2026-12-03",
@@ -13516,22 +13584,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 炭黑与铁锈红为主，雾银发色、哑金和_1796283927622-q203o6cnukp_01.png",
           "sourceSha256": "0c6854115282d0eea5072efccb30e41823c0920d128f2a1856ee3215c712d92b",
-          "sha256": "bc5a0abaa67043a9d516fac0bda79b38685b221ea0757c55b510beff8c7807cd",
+          "sha256": "9be9c6400b539209ab369135fc488288e7855ecc3e443d06012fec4283c5e955",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 241826,
+          "originalWebpSha256": "bc5a0abaa67043a9d516fac0bda79b38685b221ea0757c55b510beff8c7807cd",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-508db10d-d694-4ea5-84dd-baf1f8f56605.png",
           "sourceSha256": "5568866867c7f3b9f6c4121eb5546feb1063bdaac798140a78c11c49317c55b0",
-          "sha256": "885034d09f57a75dbcbda5e1acdb42baddb3cb5a05ac30190e3113018dfc6f11",
+          "sha256": "8e94dbdca9c9e6711e5bdb26d84de4633ac275a05a852ba599b2d68a5105a30a",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.642186,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 161322,
+          "originalWebpSha256": "885034d09f57a75dbcbda5e1acdb42baddb3cb5a05ac30190e3113018dfc6f11",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -14161,7 +14239,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "palette": "茜红与暖米白为主，朱红钴蓝双面具和乌棕发色点缀",
       "importedAt": "2026-11-29",
@@ -14184,9 +14262,13 @@ const GIRLS = [
             1508
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1066636,
-          "sha256": "78f77735b6733ae0d3eec916da69f83feb1c540b3501479648773448b10ae07e",
-          "encoding": "lossless-webp"
+          "bytes": 262940,
+          "sha256": "0e2fcd8dd5b876e7074747414aecd3ac22fa388ec96e721e4f9e937af90ac616",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "78f77735b6733ae0d3eec916da69f83feb1c540b3501479648773448b10ae07e",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "portrait": {
           "sourceFile": "image-ddfa0228-459b-4d37-a43f-650db58faac4 (1).png",
@@ -14205,9 +14287,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 2080906,
-          "sha256": "985997bf418b68473e8f38052226c141311be72b95e19666611930fc5e9b619d",
-          "encoding": "lossless-webp"
+          "bytes": 273762,
+          "sha256": "f404f75a06cb6c0dc921e61351fcb21582140bb6528e5c5d23524b2232bcc73c",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "985997bf418b68473e8f38052226c141311be72b95e19666611930fc5e9b619d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -14831,7 +14917,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "palette": "暖茶棕与炭灰为主，橙金灯光、浅铜和米白点缀",
       "importedAt": "2026-12-03",
@@ -14840,22 +14926,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 暖茶棕与炭灰为主，橙金灯光、浅铜和_1796284913285-0un6m7gegsw_01.png",
           "sourceSha256": "7900a08be6fa6d148844bf383f7fa8bc38499aa54ae6e0ac4a54e90ec3779545",
-          "sha256": "c8e7abf65d676590a291f9b6536a672210a915b3d55541609e241868c28edabb",
+          "sha256": "f34c8488793804ace913d407c32d13faa084e01e3d60464376dee52bc957f49a",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 226302,
+          "originalWebpSha256": "c8e7abf65d676590a291f9b6536a672210a915b3d55541609e241868c28edabb",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-a4a59ae6-a7be-48d2-81ec-d6a9d6142184.png",
           "sourceSha256": "43e98e91d4e40bb4a3a6b4e897e7496afd46d7c5ebda9900e25c547d6e67f938",
-          "sha256": "e1eb1981a59e6cf01d7a87e794cf412a0804dcbe9a24f73542ab312526a4a7f4",
+          "sha256": "8fc6fc9e4f455eecb964dad12d8317b6e3727ceb0d9750ea91b9a99330ef007c",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.554253,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 233994,
+          "originalWebpSha256": "e1eb1981a59e6cf01d7a87e794cf412a0804dcbe9a24f73542ab312526a4a7f4",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -15431,7 +15527,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-11-29",
       "deliverySource": "user-provided",
@@ -15453,9 +15549,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1870586,
-          "sha256": "1f7b6cf3725497f448f8f180b7128227b804b1ebbe3a43da0e85c5cc4d4fab75",
-          "encoding": "lossless-webp"
+          "bytes": 214840,
+          "sha256": "18fba9fd2c6a288446297f3b0c5e84de42c8ea916d9283ff2492dc62e36403d0",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "1f7b6cf3725497f448f8f180b7128227b804b1ebbe3a43da0e85c5cc4d4fab75",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-99705a23-cd60-40d8-af99-168dbf926b63.png",
@@ -15474,9 +15574,13 @@ const GIRLS = [
             1520
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1230434,
-          "sha256": "a599c8f5dcb458d3d4bce5ff2675f2367eda7b92a926760872acf14a19eeeed5",
-          "encoding": "lossless-webp"
+          "bytes": 295072,
+          "sha256": "ec80c153dfd53c2a6a904d995f4d0bcfd3598a3b6ae3f66a966d78849b02e883",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "a599c8f5dcb458d3d4bce5ff2675f2367eda7b92a926760872acf14a19eeeed5",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -16130,7 +16234,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-11-29",
       "deliverySource": "user-provided",
@@ -16152,9 +16256,13 @@ const GIRLS = [
             1535
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1266946,
-          "sha256": "e8d346a71d3004665bd6b08d59d110ddf38b9acad38f7c9e0cf9108125bab368",
-          "encoding": "lossless-webp"
+          "bytes": 353288,
+          "sha256": "6a3add037cd0992320df9a590fd3922c0f2212a12555fc4ef3570cab59eff536",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "e8d346a71d3004665bd6b08d59d110ddf38b9acad38f7c9e0cf9108125bab368",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "portrait": {
           "sourceFile": "image-284de5c7-0acb-4787-a7c5-0ae2dafe460c.png",
@@ -16173,9 +16281,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1965722,
-          "sha256": "954782d6ad0e75b047823ce22051e7705340401d387e02104fa6252c2f40b4ea",
-          "encoding": "lossless-webp"
+          "bytes": 242468,
+          "sha256": "972d15ebdce1505300b7d21ca4d6b89cf20c820d6f96b990fc127ec72d154b8a",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "954782d6ad0e75b047823ce22051e7705340401d387e02104fa6252c2f40b4ea",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -16838,7 +16950,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
@@ -16846,22 +16958,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：奶油白与麦金；辅色：靛蓝；点_1796283640974-x5ux9lju64f_01.png",
           "sourceSha256": "90535bbf41095e43ccc75b5578f2008e003cde2791bd191a394b3a7eac3d83ab",
-          "sha256": "277b7ea2f7c128037ef9d9558ceac53030c48275c82c282ee47a810e760accd4",
+          "sha256": "c082453f5bfc3c5fd287f6c0a6a0d05bb63703964ac93be8485c344f4f12d65b",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 229204,
+          "originalWebpSha256": "277b7ea2f7c128037ef9d9558ceac53030c48275c82c282ee47a810e760accd4",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-76edc465-b1f6-4afa-860b-46377c29599d.png",
           "sourceSha256": "387a003be797e9fedd6863f65b3c4eafe135b1f13efe4b772ede17da33aad9c5",
-          "sha256": "36f2f23c94e7e48219041186feb389e7a857bb5ca1fc67b23bf571239bee778c",
+          "sha256": "009e2f2e5d01f90f8eeea70357122e534b9cbda983e699003bb5a33c46e42f3d",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.613934,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 225544,
+          "originalWebpSha256": "36f2f23c94e7e48219041186feb389e7a857bb5ca1fc67b23bf571239bee778c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -17430,7 +17552,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-11-29",
       "deliverySource": "user-provided",
@@ -17452,9 +17574,13 @@ const GIRLS = [
             1517
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1252842,
-          "sha256": "f1cee3e076b88bff907055b05f143f82030c705695e52f35a259e209853cf2ea",
-          "encoding": "lossless-webp"
+          "bytes": 301652,
+          "sha256": "f657feee92b151edb03cb10e834e185dbb7d8da3a9a083ee8a573ae3149bf81f",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "f1cee3e076b88bff907055b05f143f82030c705695e52f35a259e209853cf2ea",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "portrait": {
           "sourceFile": "image-e8a6bb7d-36da-42ca-8839-20b3344557f9.png",
@@ -17473,9 +17599,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1773450,
-          "sha256": "5db39aa9a18838762001e90c2c05bc5941513cb64f78ba271bc0354211149605",
-          "encoding": "lossless-webp"
+          "bytes": 202690,
+          "sha256": "3559019fee532bbc2628b8905b013ced2e370486e32ad85bded5ec4dd27e86f8",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "5db39aa9a18838762001e90c2c05bc5941513cb64f78ba271bc0354211149605",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -18099,7 +18229,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
@@ -18107,22 +18237,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：深青与芽白；辅色：嫩绿；点缀_1796285080345-nfz9pwzl60m_01.png",
           "sourceSha256": "ced8e9fbca9c7c5ab40ea3c3ab3946b74d40b94fe578cf4d0931f4abcc7aefe4",
-          "sha256": "07e6f2ae3e2a5758e9104300864253ceb41e1c6a64d5873e4d6debdab89c9cff",
+          "sha256": "65ce385d5279fdcc78f5680a0010871804fa9969d4deb1c9b9014523c8fd1b73",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 270134,
+          "originalWebpSha256": "07e6f2ae3e2a5758e9104300864253ceb41e1c6a64d5873e4d6debdab89c9cff",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-fe11f337-6e7b-4903-b3e3-422b66d34bf0.png",
           "sourceSha256": "d311ca97c60b87162fe1361a3cc420a411d847d3c401e177a64adc9b83f267b9",
-          "sha256": "ee552b5ffbc7d8ea0b09c4c4e2c96602e2efe41457d7b9bbc9f88654e1f5681d",
+          "sha256": "e3e87e7aac64f6be1592fd9aa1ae28422bc2bf720578a0beace6855b0311c839",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.64346,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 208276,
+          "originalWebpSha256": "ee552b5ffbc7d8ea0b09c4c4e2c96602e2efe41457d7b9bbc9f88654e1f5681d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -18715,7 +18855,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-11-29",
       "deliverySource": "user-provided",
@@ -18737,9 +18877,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1855562,
-          "sha256": "8a669dab0144efe347e749013d8381311369bb4e904c1cf11eb9daf5ec5057f6",
-          "encoding": "lossless-webp"
+          "bytes": 218474,
+          "sha256": "f075186ec0a12f878d6745c05015b9c97e379e828a688db159db39ef06ae2b85",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "8a669dab0144efe347e749013d8381311369bb4e904c1cf11eb9daf5ec5057f6",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-d4b57721-b631-4592-b8cc-4ac05d2ee9a6.png",
@@ -18758,9 +18902,13 @@ const GIRLS = [
             1517
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1459830,
-          "sha256": "4ce5f8aae93505b04760952a0caa867132b11e70183509577484fe402994c053",
-          "encoding": "lossless-webp"
+          "bytes": 259670,
+          "sha256": "9b6ba6c36e0a05593b6f90f5b7c48a9d63d6222e2b5bb774d01b7a6348f22199",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "4ce5f8aae93505b04760952a0caa867132b11e70183509577484fe402994c053",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -19392,7 +19540,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-11-29",
       "deliverySource": "user-provided",
@@ -19414,9 +19562,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1434982,
-          "sha256": "136af78d0d3fa16a6ef1d49c0122fde056516fec9ebe8b2b78bd70b5c4f7cf09",
-          "encoding": "lossless-webp"
+          "bytes": 238968,
+          "sha256": "8abeee8ad9da358c17c7fb1f0fe63bde3f06b28ecd231cd4897ea3db5040cce0",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "136af78d0d3fa16a6ef1d49c0122fde056516fec9ebe8b2b78bd70b5c4f7cf09",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "portrait": {
           "sourceFile": "image-b5386e76-bc5a-4ca6-86fd-f1584ee579b5.png",
@@ -19435,9 +19587,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1902340,
-          "sha256": "426ca070538d8c6bbebfc34f73da60a610bb6331124b4c4f4476974ab16bb722",
-          "encoding": "lossless-webp"
+          "bytes": 223420,
+          "sha256": "b40a01129d00d2f4e29cc6ce98b07fcae7f1b363eba55dbe375a3ec8b3fe9d33",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "426ca070538d8c6bbebfc34f73da60a610bb6331124b4c4f4476974ab16bb722",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -20569,7 +20725,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
@@ -20577,22 +20733,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "image-306f3bc8-3229-4e65-a525-82a763d931e9.png",
           "sourceSha256": "f7dfa65de73a507d75505fe8b910b1ae37f2e96cad7412acfec138d463df2fd0",
-          "sha256": "7953b18bdace6bb581d04a3e37a21938e16e4847931ba88da8c9d5a227e5a1e5",
+          "sha256": "2c3f66b2899233123da93f7b5312a78c9f7d8d7a4240d419554c54b517151a78",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 285698,
+          "originalWebpSha256": "7953b18bdace6bb581d04a3e37a21938e16e4847931ba88da8c9d5a227e5a1e5",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-8a72e8fa-9127-4761-8966-228cba3c792e.png",
           "sourceSha256": "223850e30a3f23914d84b62ef63315a2d8e1bcf7d2ddcc2da36e2d740ed6f515",
-          "sha256": "2a2229aeb5f52246b63e65a62628a40d56967adc91a1d0336790edefa200d277",
+          "sha256": "d62bbb1c11ee46b8a5d624e77f35e5124b3b1d7fd46f674c595e8a271b72ec6f",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.598944,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 231318,
+          "originalWebpSha256": "2a2229aeb5f52246b63e65a62628a40d56967adc91a1d0336790edefa200d277",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -20660,7 +20826,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
@@ -20668,22 +20834,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 靛蓝为主，朱红为辅，银灰点缀 【外貌_1796284419769-ggq3e0tbwvn_01 (2).png",
           "sourceSha256": "1f2ec70488b49f116bb6831db635d94f75af017050b0fde95501afd576378865",
-          "sha256": "4c4b3f2fe9b0089a5ec3643d58496a7740ba24fd1dabf6ad39383fea7194cbbd",
+          "sha256": "aef1c191d9e0a04cb821303078fa7b532f8a92abd18bfe181852814c21cf5827",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 243096,
+          "originalWebpSha256": "4c4b3f2fe9b0089a5ec3643d58496a7740ba24fd1dabf6ad39383fea7194cbbd",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-8320d424-856d-408b-afa7-b85bf71f821b.png",
           "sourceSha256": "e9692ef5fe3282f4aad4913abe99c2f54e064db013f81c43d38d4e49ebb3c0f2",
-          "sha256": "e300ea69dcabe3f11e02f9bb0b031874a8316e0e59cc2513ed9c5b6fcd66f34c",
+          "sha256": "503f7c1f2a496bbd81e564c7c895dcedfaaf5bb7b5f97988674052dbcf10e2db",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.59905,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 273680,
+          "originalWebpSha256": "e300ea69dcabe3f11e02f9bb0b031874a8316e0e59cc2513ed9c5b6fcd66f34c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -21123,7 +21299,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
@@ -21131,22 +21307,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 雪白为主，灰绿为辅，淡杏黄与冰蓝点_1796281715025-axxqt9c586u_01.png",
           "sourceSha256": "9aae5cae5e382dccc636f2889b7b49417352a7101d6396a04ea94352b7666e52",
-          "sha256": "62170977f1e1a6d965416fe405c24ecc4e0ac89a8b7fb2eb9c462f9fc0a4cd73",
+          "sha256": "66cd04c17ac7795fc65cfd142955c3f8e51da2cc9511c23cabc8821dfe546892",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 292730,
+          "originalWebpSha256": "62170977f1e1a6d965416fe405c24ecc4e0ac89a8b7fb2eb9c462f9fc0a4cd73",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-54285817-e988-4cf7-a5f5-b10d541ea8e2.png",
           "sourceSha256": "289e774482ac9becd391b774c4451ce28a40c21c9dd18b8a07b28f931d588e08",
-          "sha256": "f74b9c17c7b4e0b00edd276c1d981d2741f24f6076be24d518da63d0ecd21fe7",
+          "sha256": "bb7b0fcddacc9fc8369a31cebc1be4cc52bf914423a616c3050c0f642db3e49b",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.554327,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 247300,
+          "originalWebpSha256": "f74b9c17c7b4e0b00edd276c1d981d2741f24f6076be24d518da63d0ecd21fe7",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -21698,7 +21884,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-11-29",
       "deliverySource": "user-provided",
@@ -21720,9 +21906,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1963010,
-          "sha256": "3a778ddcbcd7c2965d9cf8e92e7ef5c2b62eb2e98b2732fe1666f43840fe6670",
-          "encoding": "lossless-webp"
+          "bytes": 220774,
+          "sha256": "135af80d24ca213d56327d61ba2b7b35a396f983740f92b1ea1eb7f1023efe0a",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "3a778ddcbcd7c2965d9cf8e92e7ef5c2b62eb2e98b2732fe1666f43840fe6670",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-d4338809-b870-4931-af16-31a823d0f9c2.png",
@@ -21741,9 +21931,13 @@ const GIRLS = [
             1506
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1097766,
-          "sha256": "3f87e450bd8a1bfd75d0d61dce965b282a45cfed14f5673324dd237336aae0a9",
-          "encoding": "lossless-webp"
+          "bytes": 138720,
+          "sha256": "2410cf09f81633b362ad3b007c79bf39904733b10b67783b70b912e45d47d2e0",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "3f87e450bd8a1bfd75d0d61dce965b282a45cfed14f5673324dd237336aae0a9",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -22372,7 +22566,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-11-29",
       "deliverySource": "user-provided",
@@ -22394,9 +22588,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1884802,
-          "sha256": "e1613e3c084b28fea5df6bec82ab007ffc7ee5b3f0fa48813dd50b9e80f976dc",
-          "encoding": "lossless-webp"
+          "bytes": 221804,
+          "sha256": "86dda36b71b869d7139f2d37dfbb1cd8932493fa597d4fbd10451fb6059d7cf2",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "e1613e3c084b28fea5df6bec82ab007ffc7ee5b3f0fa48813dd50b9e80f976dc",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-e6931466-b372-4805-af7a-8ea14dc8513a.png",
@@ -22415,9 +22613,13 @@ const GIRLS = [
             1530
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1286526,
-          "sha256": "2acc9d31b49abb978a77c214cc7777cd5bde09bcc906ff647612280bff1e4063",
-          "encoding": "lossless-webp"
+          "bytes": 202288,
+          "sha256": "c30773de2f1ba49722c616fba68b4bdcc18f9f6898ef6402fc38e196f859d772",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2acc9d31b49abb978a77c214cc7777cd5bde09bcc906ff647612280bff1e4063",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -23019,7 +23221,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-11-29",
       "deliverySource": "user-provided",
@@ -23041,9 +23243,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 2134920,
-          "sha256": "b6515b41d0a071515acdc14bb60f0af3af30b6973aebe9abe94dc7c92988143f",
-          "encoding": "lossless-webp"
+          "bytes": 301198,
+          "sha256": "e8da8e6667f658e9a8e3adbe28e52178cbff6c6f0199305dd0a1128e171691f9",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "b6515b41d0a071515acdc14bb60f0af3af30b6973aebe9abe94dc7c92988143f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-bfb357f8-46f0-4859-889e-a7808e4ccc71 (1).png",
@@ -23062,9 +23268,13 @@ const GIRLS = [
             1530
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1240682,
-          "sha256": "7de6ebb1251c4c4f20492776989b3b11a0c708d94afdb56332318fcacc2f590e",
-          "encoding": "lossless-webp"
+          "bytes": 339430,
+          "sha256": "163a96c79faf7f4554a8b03517c91b67e06eeb256b2af6df3b987a855925ad89",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "7de6ebb1251c4c4f20492776989b3b11a0c708d94afdb56332318fcacc2f590e",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -23736,7 +23946,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
@@ -23744,22 +23954,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 旧红为主，青黑为辅，银白与暖铜点缀_1796284166200-oje84oo2uo_01.png",
           "sourceSha256": "183997bbc47d18d9bfff639a1dc950fba267b14ac4f29f670d0f6111db863c06",
-          "sha256": "9e47e986eefd4337046c81c60a63d0fe7404ab76cdc22dc511029ce21df8f002",
+          "sha256": "3274eb3347ce57c9a114af6b4231df8e276dc0d75a0473c5dc46da00e1654801",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 235364,
+          "originalWebpSha256": "9e47e986eefd4337046c81c60a63d0fe7404ab76cdc22dc511029ce21df8f002",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-7249000a-f1c6-4050-b9c9-73b7ca5cc3ae.png",
           "sourceSha256": "9d5f8a65e2e370eed5c0b2371cd54cfce5eb11e32f39d1709ea37014d2767a4a",
-          "sha256": "5cdbd6e254c5545bcc95df6b4ca283462d6351852f650aab7c3d244cdf2c82d5",
+          "sha256": "87fecb13ef3cb83588ccfacb6d91fd04044110b061055caedd97a635be4074e9",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.67453,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 170808,
+          "originalWebpSha256": "5cdbd6e254c5545bcc95df6b4ca283462d6351852f650aab7c3d244cdf2c82d5",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -24839,7 +25059,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "appearanceVersion": 2,
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
@@ -24847,22 +25067,32 @@ const GIRLS = [
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 浅水蓝为主，草绿为辅，烟灰与乳白点_1796280152803-qgfx1p47sj_01.png",
           "sourceSha256": "af4fc64f7f4087456e1a845519a939d56a235bc2c7a118550e4108bce6181c75",
-          "sha256": "e820e4035497291b0bc3ade51f93b9092258afd9f50ef5d805cdd5371fca2732",
+          "sha256": "002ae7d00f39a19ed2dd4bb8762bed850c1a9887e559822f852bf84b231b357c",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 276262,
+          "originalWebpSha256": "e820e4035497291b0bc3ade51f93b9092258afd9f50ef5d805cdd5371fca2732",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-f87704b3-96cd-44e1-89f8-5fdb524127fd.png",
           "sourceSha256": "3c57c47e279e51e370d3f3d7d05e871c98492ed0fb8e2369c71f558305b72fcb",
-          "sha256": "74142b3396ecb8f446a686602bf174d21cafc214ee50a2ed86df471f5554ce1e",
+          "sha256": "f2ad70aeaf7221e685162ef314d9a3cc1aacf5c82b3cc6e2cb1861ff3a0efa7b",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.676461,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 172690,
+          "originalWebpSha256": "74142b3396ecb8f446a686602bf174d21cafc214ee50a2ed86df471f5554ce1e",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -24932,7 +25162,7 @@ const GIRLS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-11-29",
       "deliverySource": "user-provided",
@@ -24954,9 +25184,13 @@ const GIRLS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1829628,
-          "sha256": "35f90573d6904aa6a632d15a5b863aa1a19f8d6be191bf88b67165d94f07375a",
-          "encoding": "lossless-webp"
+          "bytes": 194794,
+          "sha256": "2255fb4cf08ddefff051881c1d0ce4d75f2a3d648c9a5639f84e5b62a672e64d",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "35f90573d6904aa6a632d15a5b863aa1a19f8d6be191bf88b67165d94f07375a",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-26b995db-50b5-49b0-b7ad-5e8fd901d7bd (1).png",
@@ -24975,9 +25209,13 @@ const GIRLS = [
             1524
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1127496,
-          "sha256": "38e0e85d39de382bea14ab3f234074d00d5099dfcc005f4c9fc65271642aa9a9",
-          "encoding": "lossless-webp"
+          "bytes": 339520,
+          "sha256": "29bf21058356bc8d6d526763fde39a51632fbcbfaf2afae024d46fdb4c481a81",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "38e0e85d39de382bea14ab3f234074d00d5099dfcc005f4c9fc65271642aa9a9",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -25592,29 +25830,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 山岩青褐为主，石粉白为辅，松针绿与_1796281823860-g9mcir3xck_01.png",
           "sourceSha256": "5875a8e6ff73dfa76e0cef5c5b52b1af4efc5faaa3561f981a41237567255498",
-          "sha256": "e37908929139e8a0b00440d17cf2655dd665b6d6a2075e652d068ec288783934",
+          "sha256": "c45221c19fcd87a03123ca8d1e9a2510a17e1780fa985b1d68cff02d0eb2ed90",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 214232,
+          "originalWebpSha256": "e37908929139e8a0b00440d17cf2655dd665b6d6a2075e652d068ec288783934",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-c78a760f-7e4c-4902-829e-06de67ace6b9.png",
           "sourceSha256": "5889e6d8c7622804c98228a7e4d913c9f0644be7c19cc139670d879b7c111aeb",
-          "sha256": "a1899d54c1648caf2bb77175e2700c272405c870030e7a9a1d8dbf267fda91a2",
+          "sha256": "e0a8e879c020014924360ed7e86bd7bc7fedd6c066f5a91b62bac699462313cb",
           "width": 1199,
           "height": 1312,
           "transparentFraction": 0.555043,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 203062,
+          "originalWebpSha256": "a1899d54c1648caf2bb77175e2700c272405c870030e7a9a1d8dbf267fda91a2",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -25909,29 +26157,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 葡萄皮紫为主，乌木褐为辅，旧黄铜与_1796281950480-e8b1a75lcos_01.png",
           "sourceSha256": "0e59d856bcf3430b24fb289f519287f4dac960896d6542f3573876e39d441560",
-          "sha256": "245b16568564f058df70c603a560257b65bf478381785b63a06db1d8089e01d3",
+          "sha256": "253e8453bfd8343f2579b3816d7e9de50e70c427249938e662d4bf41d01bddb4",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 185824,
+          "originalWebpSha256": "245b16568564f058df70c603a560257b65bf478381785b63a06db1d8089e01d3",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-d2524719-322d-4e14-a1a0-4499cdb39fcb.png",
           "sourceSha256": "789e16ab5835dad067cda64650482e565f755fb9d251482510436b7883f95067",
-          "sha256": "435512e147b31708f13a1621f6cb3131a7204db100366cf4ff18a263c9bab45f",
+          "sha256": "b896e50b2d29c6a00ffc2bbed47b236cd4c90055d0a2198a0a1bfb73e2364255",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.62335,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 176024,
+          "originalWebpSha256": "435512e147b31708f13a1621f6cb3131a7204db100366cf4ff18a263c9bab45f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -26225,29 +26483,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 栗皮褐为主，烟镜灰为辅，霜白鬓发与_1796283769970-hib91dyft5q_01.png",
           "sourceSha256": "6247ccd7ac2c5bfcd5244f333d3f62642a1d59cfc9e8995e3ab1c4b3c3822eb5",
-          "sha256": "295fe2f46e0f0484a8b4bc16e05c1c151b3f7dbd5d5a04b667c09c201d6a46f0",
+          "sha256": "c4db8b844d402acaa7a83c05b64a1beebda07e63797cd7d831fd1eb91d5492a5",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 222388,
+          "originalWebpSha256": "295fe2f46e0f0484a8b4bc16e05c1c151b3f7dbd5d5a04b667c09c201d6a46f0",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-0184c824-fdbc-4378-9651-55ccfb04f6d5.png",
           "sourceSha256": "b398e32b0ab37d13e46c8634ac625e410319f453ecdc1bb266b1b14ba65a6361",
-          "sha256": "6025a7d66f56241472dcea20a9d758370a0b44d924738d9b7390c294645c0fc2",
+          "sha256": "824a92c0d16042148a61efb35ebde2df5cdad48f5956b42af9b0ced7d4374bd7",
           "width": 1234,
           "height": 1275,
           "transparentFraction": 0.70726,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 153178,
+          "originalWebpSha256": "6025a7d66f56241472dcea20a9d758370a0b44d924738d9b7390c294645c0fc2",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -26554,29 +26822,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 箬叶青为主，井砂褐为辅，月牙浅白与_1796282719236-uhy0jtt33hp_01.png",
           "sourceSha256": "04158d507a03e930a97993537c135b90f15d5de5eed550c58c7f57b8bbdbb97e",
-          "sha256": "18e1a0c43c05b27465b1dcf41efc9fae94ce43993e17357d3c626d95d1e475a9",
+          "sha256": "99c94f2cc56e3473d65ee3e023d22840fbbca718c243d600ae70a17136a1d164",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 254540,
+          "originalWebpSha256": "18e1a0c43c05b27465b1dcf41efc9fae94ce43993e17357d3c626d95d1e475a9",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-4add221f-e147-4352-a63f-7b94c003ce9a.png",
           "sourceSha256": "427df907ce9a3eba43a133241e6c53006c916690d5a914b9042e855744ac2653",
-          "sha256": "19bd6e1ecf6e631c79e0e6bdbd806446b93d797c2429063516e5dc1d58c26865",
+          "sha256": "1703b38281af88f5efd8f51d08780e2a3b2239c8d5bf8d1c4e25e88c7028d9f3",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.645536,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 159810,
+          "originalWebpSha256": "19bd6e1ecf6e631c79e0e6bdbd806446b93d797c2429063516e5dc1d58c26865",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -26869,29 +27147,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 吹炉靛蓝为主，琉璃水青为辅，双颊炉_1796284283940-ossg5jgmnq_01.png",
           "sourceSha256": "ad6a1e8928440eabec2efc5a2bcd4a17e4d104466ea558356359ef0ceec75460",
-          "sha256": "3730911dcc38d53a15072665264e05b9a463ee2ba06bef85ff5064e938a3a5da",
+          "sha256": "bab0c331d4c93eab5654bafb968174a920483796efe9f866fc7accf6920f6159",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 250612,
+          "originalWebpSha256": "3730911dcc38d53a15072665264e05b9a463ee2ba06bef85ff5064e938a3a5da",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-b4726341-ec55-47bd-b0ad-2f3ceff192ef.png",
           "sourceSha256": "1af14eecc5cb13b87944073d81502d81cd491f1cc78050adf534321cfc4f83f9",
-          "sha256": "bf94fe072c2529aeada7c773c48ddec7a1337838a6c7b61204564f81a9e4b144",
+          "sha256": "e344e9ca635ba92dcc8ca3e28ef8dfb9842656ea56ef75547a1cf72a74b7f133",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.691002,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 171312,
+          "originalWebpSha256": "bf94fe072c2529aeada7c773c48ddec7a1337838a6c7b61204564f81a9e4b144",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -27186,29 +27474,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 窑釉缃黄为主，试盏瓷青为辅，胎土暖_1796284602948-ckwoydpgcm7_01.png",
           "sourceSha256": "ebfe17ccd4af0cfcf6e66203076ee98f05d6886c1d4da95640b43c5fa773cbb9",
-          "sha256": "4b45b2c25f86087c69c71c0976ef22ef67bec34300bc19a2d9dec10015e2566c",
+          "sha256": "d024716880185c3d1aab3c0be295d21d8fe7fe059696943cfa380f2d912bda21",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 247562,
+          "originalWebpSha256": "4b45b2c25f86087c69c71c0976ef22ef67bec34300bc19a2d9dec10015e2566c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-890d9545-7967-44e9-b710-6e731d77067c.png",
           "sourceSha256": "805d62a429e9225a4b78c29576b908202b7ef7b178c6c529a14b14feccc79696",
-          "sha256": "2d80e0b21c7c90d0fcc58f522523315360b13d0667665d1d7d4dc8d67b4d53b2",
+          "sha256": "dfbb40567d57430049048603c534d2cc6bef9b9ed7845af2432fa16196a61c22",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.644498,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 184370,
+          "originalWebpSha256": "2d80e0b21c7c90d0fcc58f522523315360b13d0667665d1d7d4dc8d67b4d53b2",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -27507,29 +27805,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 梨木茶褐为主，薄釉淡青为辅，楝花艳_1796284728553-gch2xub541n_01.png",
           "sourceSha256": "dd0595a83f64fd8207911e54fae28dae5d782d753914df183d0433085412c7a4",
-          "sha256": "d75a0be0a98df9c3bc355d43ff1c5ca645e3ee45035abb293b68ce552d31ff89",
+          "sha256": "ff84e20f28e326feead4699efcf32da3d0825dc8e4d884eca90576c4cc190978",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 203722,
+          "originalWebpSha256": "d75a0be0a98df9c3bc355d43ff1c5ca645e3ee45035abb293b68ce552d31ff89",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-1b98fb4a-53a1-41d1-af13-f08d60bc652f.png",
           "sourceSha256": "25757063836508e18d55838047f321e81c7287f28bc75ba722b7529767feb3ad",
-          "sha256": "7156c3c962f8f02db8b9a9d04c6e869305dd1e0da07512dc8080904b78df57e0",
+          "sha256": "42f771e142810042c6f24fd730fa48765daa2b1faefb1aeecac81d417c49f13b",
           "width": 1233,
           "height": 1275,
           "transparentFraction": 0.551407,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 216026,
+          "originalWebpSha256": "7156c3c962f8f02db8b9a9d04c6e869305dd1e0da07512dc8080904b78df57e0",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -27835,29 +28143,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 报岸墨黑为主，翻鳞锡银为辅，碎釉孔_1796284861405-ziz51gtc65d_01.png",
           "sourceSha256": "1d8663a46397eed965deb0c10f6dba8009e814ac9a385e043302c4587dde8bae",
-          "sha256": "4c6592904ddf863152ade50be603a89b3e949790888aabe3c41d456fd80caef3",
+          "sha256": "b252bbe07bacf0b941e901897d4b79fa4217e93017586fddbe58a9ee2dfb0001",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 263158,
+          "originalWebpSha256": "4c6592904ddf863152ade50be603a89b3e949790888aabe3c41d456fd80caef3",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-40857be7-e971-47e1-85b2-00e636e91d18.png",
           "sourceSha256": "2eb4691b69a98b2482a6136104c8734ed6b2e7e3cfa8cb0e467114fd8f3fa17a",
-          "sha256": "2a1e490fd89dbdffa4e1cc1d854c423e910b3878e48525eec6aa1986394ffcec",
+          "sha256": "7fdfdd238c5806237f9e30683a39bfb936ef43e825c1926b4bacc70c871ce50f",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.616373,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 243900,
+          "originalWebpSha256": "2a1e490fd89dbdffa4e1cc1d854c423e910b3878e48525eec6aa1986394ffcec",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -28164,29 +28482,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 折纸灰白为主，窗框雁灰为辅，眉尖浅_1796282909797-ph7alc3oaus_01.png",
           "sourceSha256": "e4e5f2b9b6e1357497ba7f74df4a060245c539d1b02f5a03e0f8ffbfc29a33c8",
-          "sha256": "cb7366cec706aa2ccdf32841985aa8a2d6cafd322eed1adb54d07f7f63c62b18",
+          "sha256": "58a0b12c81e1bb95c2b7b9c5d81a6922ec45f75f6c5883d7f62114a9965d3e8c",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 187458,
+          "originalWebpSha256": "cb7366cec706aa2ccdf32841985aa8a2d6cafd322eed1adb54d07f7f63c62b18",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-f61cde91-a9be-43f4-bfd3-75b9b58d2f02.png",
           "sourceSha256": "6650c956f5d7e97d886cc473416cef0aae50b2ba73ea41d983fe95db39d0e322",
-          "sha256": "8b5390834201a38a60358f41f0ef948716520a0b4c80798e0527df9cd1b7a2ed",
+          "sha256": "e60c4fe650feed9b13a496dc36f4d4027b614286c272a80fc237d9b163b9d6a5",
           "width": 1254,
           "height": 1254,
           "transparentFraction": 0.747854,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 143292,
+          "originalWebpSha256": "8b5390834201a38a60358f41f0ef948716520a0b4c80798e0527df9cd1b7a2ed",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -28479,29 +28807,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 枕布米白为主，熄灯靛青为辅，田埂灰_1796282986778-6xo0j1i1qit_01.png",
           "sourceSha256": "62d0bba0988b5ab4928d0d830a41ed20f02f29005272224076bd2c207a1f42cf",
-          "sha256": "fe13a20ac1b2d1e12eaf675240ed77c47bcd901b6575364ce218ff2330184aff",
+          "sha256": "201c3a2587298c3235ca077ee93174c212347cbee59f616c560c7d2e7c2f3129",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 186038,
+          "originalWebpSha256": "fe13a20ac1b2d1e12eaf675240ed77c47bcd901b6575364ce218ff2330184aff",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-a4a99058-4b15-4b4a-9cf3-17b4e74dc1ff.png",
           "sourceSha256": "38fca45c95edcc9de2c170be70750bc31025fa20d003f3ea26bbb6b396c629fd",
-          "sha256": "a5af3a2d7bb197c152a3cb8d672ed1bd88840d00bbda004acc052eadb83c5ac0",
+          "sha256": "2a037b53bb90be3d3638763ba3d67a45f90181881aa4b0ebab4ea7c98435768c",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.616519,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 144676,
+          "originalWebpSha256": "a5af3a2d7bb197c152a3cb8d672ed1bd88840d00bbda004acc052eadb83c5ac0",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -28796,29 +29134,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 北屏煤灰为主，铁片冷白为辅，锈签棕_1796283109039-06472ywhjx6q_01.png",
           "sourceSha256": "dd9269b8cdfc265e24b045c0bf2debe6304f1ee72e3eb1fc4956a7c35c56d863",
-          "sha256": "d5e96394ed825612333e361305669dbb689378d04b60ae3b80c4ea498a5ea192",
+          "sha256": "239e50829b131064f5889f385db07b9658ff08c746b8c3c18375f10def992c87",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 223002,
+          "originalWebpSha256": "d5e96394ed825612333e361305669dbb689378d04b60ae3b80c4ea498a5ea192",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-579215e9-7685-47f9-83d1-21016c367372.png",
           "sourceSha256": "922a35b47087daedc70f18fecb2e8ff1cbc0e2d06edd7a04f021697d81f963dd",
-          "sha256": "9151a12228205d9fd3bcde6a1359de9f47dc7132bca323176525158d7dfa1d20",
+          "sha256": "5d3b325012fddc82ca3d19569fa079056671427011252c3ebcb7f691155583a7",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.678216,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 131458,
+          "originalWebpSha256": "9151a12228205d9fd3bcde6a1359de9f47dc7132bca323176525158d7dfa1d20",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -29107,29 +29455,39 @@ const GIRLS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+      "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
       "importedAt": "2026-12-03",
       "deliverySource": "user-provided",
       "assets": {
         "portrait": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 工桌榆褐为主，骨夹乳白为辅，旧铃铜_1796284061732-noe9i8r764i_01.png",
           "sourceSha256": "1c389e850d3aca8ede4605ceb310ab30b03f45764dee607c4ea25ebd5ace6adb",
-          "sha256": "4e0807b85da88d7d561d267ad41e92e71df2996a84bd886aa91eb9fab65a023b",
+          "sha256": "ce17f3e59db512da5497bc6d97ad1ae257f96ac32b491b175d5858e97a2c1546",
           "width": 1024,
           "height": 1536,
           "transparentFraction": 0.0,
           "file": "portrait.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 256132,
+          "originalWebpSha256": "4e0807b85da88d7d561d267ad41e92e71df2996a84bd886aa91eb9fab65a023b",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "cutout": {
           "sourceFile": "image-9548f0c9-2daf-4b58-88e3-7a6670f9f17a.png",
           "sourceSha256": "55a97398f2d139f87743acaca17ed9ef52afab252173a6a759bb4d6db8b2dd50",
-          "sha256": "97eaa3145fc4f3a119d502883cc2eca25e72aaddfe21dab262bf7a59b6b61fb4",
+          "sha256": "9f28d25456d55a6506286137afd2263b7f90122426ec147ea75f847e39272274",
           "width": 1024,
           "height": 1535,
           "transparentFraction": 0.662146,
           "file": "portrait-cut.webp",
-          "encoding": "lossless-webp"
+          "encoding": "lossy-webp",
+          "bytes": 194674,
+          "originalWebpSha256": "97eaa3145fc4f3a119d502883cc2eca25e72aaddfe21dab262bf7a59b6b61fb4",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -29562,7 +29920,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "palette": "铜灰与深茶棕为主，蜂蜜金眼色和赭红织带点缀",
       "importedAt": "2026-12-04",
@@ -29586,9 +29944,13 @@ const CODEX_PREVIEWS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1989056,
-          "sha256": "dfd219ea542cd5ea2e74b77e39636f59393e96cbec5efb017be72d3d65b54bfc",
-          "encoding": "lossless-webp"
+          "bytes": 268242,
+          "sha256": "287d6e99b54a76be8f4ba9467ca4ffed3bacde04557b4dc0c96e6df36e5ce65e",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "dfd219ea542cd5ea2e74b77e39636f59393e96cbec5efb017be72d3d65b54bfc",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-67eddbe8-db83-4002-907d-df21e869cf39.png",
@@ -29607,9 +29969,13 @@ const CODEX_PREVIEWS = [
             1270
           ],
           "file": "portrait-cut.webp",
-          "bytes": 763524,
-          "sha256": "0a3239cf1135aeb0c512cc77fe23de882a710229db897c264a7d09d4b75135bf",
-          "encoding": "lossless-webp"
+          "bytes": 211156,
+          "sha256": "38e98907bd386a9fd839805e13073d0992cac6a6269c0f80536c258edb9f643f",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0a3239cf1135aeb0c512cc77fe23de882a710229db897c264a7d09d4b75135bf",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -30345,7 +30711,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "palette": "素蓝与暖白为主，庆典朱红、青铜和深栗发色点缀",
       "importedAt": "2026-12-04",
@@ -30370,9 +30736,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1742718,
-          "sha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
-          "encoding": "lossless-webp"
+          "bytes": 193136,
+          "sha256": "4f65bf30a38b9a01fd6a9f5dcbf6f95c990a711c950f8e745cc017351734c2ae",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 素蓝与暖白为主，庆典朱红、青铜和深_1796330386202-jieow2jrecr_01.png",
@@ -30392,9 +30762,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1742718,
-          "sha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
-          "encoding": "lossless-webp"
+          "bytes": 193136,
+          "sha256": "4f65bf30a38b9a01fd6a9f5dcbf6f95c990a711c950f8e745cc017351734c2ae",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -31115,7 +31489,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "palette": "烟灰与象牙白为主，葡萄紫、蜡金和柔银发色点缀",
       "importedAt": "2026-12-04",
@@ -31139,9 +31513,13 @@ const CODEX_PREVIEWS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1925084,
-          "sha256": "d6a55d620ce23409d37971834b5c23c7d664531a0001eabfe79e378007975c14",
-          "encoding": "lossless-webp"
+          "bytes": 254058,
+          "sha256": "ad35dca91387ad20aa156b998cd553aa6e3a3ba44c5f74f03814019fdeac5954",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "d6a55d620ce23409d37971834b5c23c7d664531a0001eabfe79e378007975c14",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-301ed774-bdf4-44b6-b8de-cc2085356569.png",
@@ -31160,9 +31538,13 @@ const CODEX_PREVIEWS = [
             1517
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1004160,
-          "sha256": "875481643f7da07604e17481a7fa5471e3c68645db69510e6e692a95976fb3d6",
-          "encoding": "lossless-webp"
+          "bytes": 211208,
+          "sha256": "e0fee8f7ec6a7a67f5ff6fef6542a6a11c14dab03521785763c2272fdde4be26",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "875481643f7da07604e17481a7fa5471e3c68645db69510e6e692a95976fb3d6",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -31878,7 +32260,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "palette": "靛黑与冷灰为主，银白发色、浅朱红和哑钢点缀",
       "importedAt": "2026-12-04",
@@ -31903,9 +32285,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1925654,
-          "sha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
-          "encoding": "lossless-webp"
+          "bytes": 225836,
+          "sha256": "f69c820486d8de3a1064e193977a1c8480269279570494cd918059e6dd665994",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 靛黑与冷灰为主，银白发色、浅朱红和_1796330665706-8sj42kfhi82_01.png",
@@ -31925,9 +32311,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1925654,
-          "sha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
-          "encoding": "lossless-webp"
+          "bytes": 225836,
+          "sha256": "f69c820486d8de3a1064e193977a1c8480269279570494cd918059e6dd665994",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -32662,7 +33052,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "palette": "铁灰与赭红为主，熔釉橙、铜棕发色和米白点缀",
       "importedAt": "2026-12-04",
@@ -32687,9 +33077,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2142364,
-          "sha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
-          "encoding": "lossless-webp"
+          "bytes": 278248,
+          "sha256": "abd68af5a03cab8e980aa9ffd82bef1a2da712ab40898c670bf2bca461dd7dc1",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 铁灰与赭红为主，熔釉橙、铜棕发色和_1796330896349-bf4wiothzvv_01.png",
@@ -32709,9 +33103,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2142364,
-          "sha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
-          "encoding": "lossless-webp"
+          "bytes": 278248,
+          "sha256": "abd68af5a03cab8e980aa9ffd82bef1a2da712ab40898c670bf2bca461dd7dc1",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -33423,7 +33821,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "palette": "墨绿与暖黄铜为主，乌黑奶白发色、深紫和象牙白点缀",
       "importedAt": "2026-12-04",
@@ -33448,9 +33846,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2196602,
-          "sha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
-          "encoding": "lossless-webp"
+          "bytes": 311980,
+          "sha256": "b93c16c59e884da77dddbb6bac278d9c7624fc60bad3a8a6af55957caa73711c",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿与暖黄铜为主，乌黑奶白发色、深_1796331298828-z2fbx14godg_01.png",
@@ -33470,9 +33872,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2196602,
-          "sha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
-          "encoding": "lossless-webp"
+          "bytes": 311980,
+          "sha256": "b93c16c59e884da77dddbb6bac278d9c7624fc60bad3a8a6af55957caa73711c",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -34126,7 +34532,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -34150,9 +34556,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2017622,
-          "sha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
-          "encoding": "lossless-webp"
+          "bytes": 275772,
+          "sha256": "ec74512087104d4dc86abf4be967086cb04b213cde9cfd75b1d433e9dd04f50d",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：蜜棕与奶油白；辅色：海青；点_1796331577267-t6uedxe5wrd_01 (1).png",
@@ -34172,9 +34582,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2017622,
-          "sha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
-          "encoding": "lossless-webp"
+          "bytes": 275772,
+          "sha256": "ec74512087104d4dc86abf4be967086cb04b213cde9cfd75b1d433e9dd04f50d",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -34866,7 +35280,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -34890,9 +35304,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2049854,
-          "sha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
-          "encoding": "lossless-webp"
+          "bytes": 263052,
+          "sha256": "03272d9766ec0a9de23ff9cc9dc4ff11ce995e2ef82d4657463eb962233aadaa",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：金棕与岩灰；辅色：雾蓝；点缀_1796331409084-1qpdist0qxm_01.png",
@@ -34912,9 +35330,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2049854,
-          "sha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
-          "encoding": "lossless-webp"
+          "bytes": 263052,
+          "sha256": "03272d9766ec0a9de23ff9cc9dc4ff11ce995e2ef82d4657463eb962233aadaa",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "6ca00a9325d47659fecbbb2cdf0adcc776085c53bd35d5261e34d106a78e387c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -35589,7 +36011,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -35613,9 +36035,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2251738,
-          "sha256": "ce23f0197374a9fc6ce64f63594fa2b5f7acd0c0eb412a17be5de5b3dbf992aa",
-          "encoding": "lossless-webp"
+          "bytes": 327164,
+          "sha256": "3d36c5cde424491404565e786845a3237437a6e6f7ea7491b41f13c6336f3d29",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "ce23f0197374a9fc6ce64f63594fa2b5f7acd0c0eb412a17be5de5b3dbf992aa",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：霜蓝与毛毡灰；辅色：麦白；点_1796331855408-oiq0geqnajc_01 (1).png",
@@ -35635,9 +36061,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2251738,
-          "sha256": "ce23f0197374a9fc6ce64f63594fa2b5f7acd0c0eb412a17be5de5b3dbf992aa",
-          "encoding": "lossless-webp"
+          "bytes": 327164,
+          "sha256": "3d36c5cde424491404565e786845a3237437a6e6f7ea7491b41f13c6336f3d29",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "ce23f0197374a9fc6ce64f63594fa2b5f7acd0c0eb412a17be5de5b3dbf992aa",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -36302,7 +36732,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -36326,9 +36756,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1992186,
-          "sha256": "d355c3cc5656f102b824c73633d3345943e35ebe74bf431ae53ecf7daaeb585c",
-          "encoding": "lossless-webp"
+          "bytes": 242004,
+          "sha256": "0637076b8f5381dc95eaa8521bd429ecfb6274e98802c0ade77f7479b51c464c",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "d355c3cc5656f102b824c73633d3345943e35ebe74bf431ae53ecf7daaeb585c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：鸦青与栗红；辅色：绷带白；点_1796331730768-wuh20671ad_01.png",
@@ -36348,9 +36782,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1992186,
-          "sha256": "d355c3cc5656f102b824c73633d3345943e35ebe74bf431ae53ecf7daaeb585c",
-          "encoding": "lossless-webp"
+          "bytes": 242004,
+          "sha256": "0637076b8f5381dc95eaa8521bd429ecfb6274e98802c0ade77f7479b51c464c",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "d355c3cc5656f102b824c73633d3345943e35ebe74bf431ae53ecf7daaeb585c",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -37051,7 +37489,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -37075,9 +37513,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2122880,
-          "sha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
-          "encoding": "lossless-webp"
+          "bytes": 295162,
+          "sha256": "0f2c2f3c330da4c6f2cb46db3ddf9de246b9d34078c828c15b545078f012c9dc",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：炭灰与蜂蜜金；辅色：奶白；点_1796331991519-kdqp3mg2s2d_01.png",
@@ -37097,9 +37539,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2122880,
-          "sha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
-          "encoding": "lossless-webp"
+          "bytes": 295162,
+          "sha256": "0f2c2f3c330da4c6f2cb46db3ddf9de246b9d34078c828c15b545078f012c9dc",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -37809,7 +38255,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -37833,9 +38279,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2138628,
-          "sha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
-          "encoding": "lossless-webp"
+          "bytes": 311582,
+          "sha256": "73ea6835ed62e9670e8ec3b4ac906c9b2eb801b91c13c7fd0cbbd4609010a528",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：石榴红与苔绿；辅色：柔白；点_1796334323525-c5t3juo5t57_01.png",
@@ -37855,9 +38305,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2138628,
-          "sha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
-          "encoding": "lossless-webp"
+          "bytes": 311582,
+          "sha256": "73ea6835ed62e9670e8ec3b4ac906c9b2eb801b91c13c7fd0cbbd4609010a528",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -38615,7 +39069,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -38639,9 +39093,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2263080,
-          "sha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
-          "encoding": "lossless-webp"
+          "bytes": 316946,
+          "sha256": "669637395aa83e26a1608c55294080d207aba31129400f199b54859fb4799dce",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 孔雀绿为主，瓷白为辅，深紫与青金点_1796334337372-dvbwm8t8l9_01 (1).png",
@@ -38661,9 +39119,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2263080,
-          "sha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
-          "encoding": "lossless-webp"
+          "bytes": 316946,
+          "sha256": "669637395aa83e26a1608c55294080d207aba31129400f199b54859fb4799dce",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "64d967da6748e8afea5e972c49293020dccdc9b8f90fd389050eff49a8f42dbf",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -39406,7 +39868,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -39430,9 +39892,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2124038,
-          "sha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
-          "encoding": "lossless-webp"
+          "bytes": 291822,
+          "sha256": "8164fb15b953e4039ed65a179f7a889b12d21c5cf01bdfda47f47546af55e030",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 霜白为主，藏青为辅，绯红与冰青点缀_1796334349843-2n2ym4r3xty_01.png",
@@ -39452,9 +39918,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2124038,
-          "sha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
-          "encoding": "lossless-webp"
+          "bytes": 291822,
+          "sha256": "8164fb15b953e4039ed65a179f7a889b12d21c5cf01bdfda47f47546af55e030",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0402f84c343b0b0d06fc24757aeee9130b86a4b476f08ddbe7b38f9b2479d1b3",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -40168,7 +40638,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -40191,9 +40661,13 @@ const CODEX_PREVIEWS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1888586,
-          "sha256": "aa4d289f4021d6be9acff54527eb4be7012820c5b6be104585fcfd452dbed77d",
-          "encoding": "lossless-webp"
+          "bytes": 220542,
+          "sha256": "ff6ef2cb8bab4bf383add92cf2a651243eeb027562739c21dc813bdfc059daba",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "aa4d289f4021d6be9acff54527eb4be7012820c5b6be104585fcfd452dbed77d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-cfc83cc1-f919-4d38-8d3d-1655afd84504.png",
@@ -40212,9 +40686,13 @@ const CODEX_PREVIEWS = [
             1278
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1037184,
-          "sha256": "2cb1d38a50972b2346384d3d34f81508944160a716d388890ab8ed42471c576b",
-          "encoding": "lossless-webp"
+          "bytes": 292260,
+          "sha256": "987d5b18ccd7547fb92df9d3ca2d5eaa60ed30129d84e0c2e3dc9c2c8e355625",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2cb1d38a50972b2346384d3d34f81508944160a716d388890ab8ed42471c576b",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -40943,7 +41421,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -40967,9 +41445,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1888768,
-          "sha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
-          "encoding": "lossless-webp"
+          "bytes": 244378,
+          "sha256": "ab2e85ccfe2482c2844dfcb818132bf00c1e8962017c1f270f0f3efed51187e9",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 灰松绿为主，墨黑为辅，浅银与暖白点_1796334395795-a47emsedzqj_01 (1).png",
@@ -40989,9 +41471,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1888768,
-          "sha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
-          "encoding": "lossless-webp"
+          "bytes": 244378,
+          "sha256": "ab2e85ccfe2482c2844dfcb818132bf00c1e8962017c1f270f0f3efed51187e9",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -41727,7 +42213,7 @@ const CODEX_PREVIEWS = [
     "art": {
       "status": "delivered",
       "standard": "starfrost-art-v1",
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "appearanceVersion": 2,
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
@@ -41751,9 +42237,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2148038,
-          "sha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
-          "encoding": "lossless-webp"
+          "bytes": 304376,
+          "sha256": "534933d194b254262f3833ac75f992326ce782a7905babd70c381333ff7e040d",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 赭红为主，岩黑为辅，鹿皮白与雷紫点_1796334463336-9hna9e40q1_01.png",
@@ -41773,9 +42263,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2148038,
-          "sha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
-          "encoding": "lossless-webp"
+          "bytes": 304376,
+          "sha256": "534933d194b254262f3833ac75f992326ce782a7905babd70c381333ff7e040d",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -42460,7 +42954,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -42483,9 +42977,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2054520,
-          "sha256": "3c18854a5003f3be79c04dcc47e2f80eddf53a5e47bd27a6d94f5ec19e9799a5",
-          "encoding": "lossless-webp"
+          "bytes": 288938,
+          "sha256": "7ec5a5db116bbf887b156be0192ddd457e7062b9e28cd3c3d7fd9a7ecc04ec7b",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "3c18854a5003f3be79c04dcc47e2f80eddf53a5e47bd27a6d94f5ec19e9799a5",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 水洗靛蓝为主，漂布白为辅，米灰纹与_1796334536093-52h952zxm3p_01.png",
@@ -42505,9 +43003,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2054520,
-          "sha256": "3c18854a5003f3be79c04dcc47e2f80eddf53a5e47bd27a6d94f5ec19e9799a5",
-          "encoding": "lossless-webp"
+          "bytes": 288938,
+          "sha256": "7ec5a5db116bbf887b156be0192ddd457e7062b9e28cd3c3d7fd9a7ecc04ec7b",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "3c18854a5003f3be79c04dcc47e2f80eddf53a5e47bd27a6d94f5ec19e9799a5",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -42863,7 +43365,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -42886,9 +43388,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1894884,
-          "sha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
-          "encoding": "lossless-webp"
+          "bytes": 229934,
+          "sha256": "9b3c1d57483ff82222a8240c505a7a1bc1c31f0fd9e1f6d48f6a4f132b3a0649",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 生麻白为主，熟杏黄为辅，橘皮棕与墨_1796334599820-0hae399hq1v_01.png",
@@ -42908,9 +43414,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1894884,
-          "sha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
-          "encoding": "lossless-webp"
+          "bytes": 229934,
+          "sha256": "9b3c1d57483ff82222a8240c505a7a1bc1c31f0fd9e1f6d48f6a4f132b3a0649",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -43266,7 +43776,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -43289,9 +43799,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2024810,
-          "sha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
-          "encoding": "lossless-webp"
+          "bytes": 253602,
+          "sha256": "2da57b43c3875bb4190c9f66fddf0ca22994988b1fd9225184bd1c87983023b2",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 井石青为主，谷壳黄为辅，煤黑鞋面与_1796334673025-adxnl56vmgo_01.png",
@@ -43311,9 +43825,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2024810,
-          "sha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
-          "encoding": "lossless-webp"
+          "bytes": 253602,
+          "sha256": "2da57b43c3875bb4190c9f66fddf0ca22994988b1fd9225184bd1c87983023b2",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -43667,7 +44185,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -43690,9 +44208,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2066302,
-          "sha256": "4b964646515b574132424d3a98ad0817dd40a28707c94120e941509d3edf698f",
-          "encoding": "lossless-webp"
+          "bytes": 275882,
+          "sha256": "01cab5e90d159681b6c38686cca9e3205905d2becd2419ffdf708bc7ec6d03fa",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "4b964646515b574132424d3a98ad0817dd40a28707c94120e941509d3edf698f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 梨叶草绿为主，果肉乳白为辅，青斑色_1796334730558-acq3xgm1ek5_01.png",
@@ -43712,9 +44234,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2066302,
-          "sha256": "4b964646515b574132424d3a98ad0817dd40a28707c94120e941509d3edf698f",
-          "encoding": "lossless-webp"
+          "bytes": 275882,
+          "sha256": "01cab5e90d159681b6c38686cca9e3205905d2becd2419ffdf708bc7ec6d03fa",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "4b964646515b574132424d3a98ad0817dd40a28707c94120e941509d3edf698f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -44068,7 +44594,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "separate-cutout",
@@ -44090,9 +44616,13 @@ const CODEX_PREVIEWS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 1670190,
-          "sha256": "14fa11db29b2198e803104a6741d4b0bdf3bb1b3395d6a9e9db18bd5159e4ab5",
-          "encoding": "lossless-webp"
+          "bytes": 167960,
+          "sha256": "7aa039c2252c67d7cdf27c9e021a19e4ba82734acfc5d17f5404e9d4005535f2",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "14fa11db29b2198e803104a6741d4b0bdf3bb1b3395d6a9e9db18bd5159e4ab5",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-288b13f5-2861-4858-a8db-62dd25e0e7fa.png",
@@ -44111,9 +44641,13 @@ const CODEX_PREVIEWS = [
             1527
           ],
           "file": "portrait-cut.webp",
-          "bytes": 1219460,
-          "sha256": "25ec05bf3d79a29fcda5085b842bfb87185e0b235430eddc72d5d21ff42d06b0",
-          "encoding": "lossless-webp"
+          "bytes": 181292,
+          "sha256": "0e4d5bcae4202494e5ef631f742a76f8894eaaa05a345943dd6eb9463fc48ae7",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "25ec05bf3d79a29fcda5085b842bfb87185e0b235430eddc72d5d21ff42d06b0",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -44463,7 +44997,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -44486,9 +45020,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1933552,
-          "sha256": "29c067ec0998dbb3bb08d403e992c22ec17e0777265282e212f5fffb12b70b64",
-          "encoding": "lossless-webp"
+          "bytes": 240452,
+          "sha256": "ee457b6051caa5f2623bf9ed719f3715336f75a77f0d0b1ff5b8518974b28b94",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "29c067ec0998dbb3bb08d403e992c22ec17e0777265282e212f5fffb12b70b64",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 吊索棕为主，油铁灰为辅，漂布白与茴_1796334807116-i77bm5m2x7l_01.png",
@@ -44508,9 +45046,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1933552,
-          "sha256": "29c067ec0998dbb3bb08d403e992c22ec17e0777265282e212f5fffb12b70b64",
-          "encoding": "lossless-webp"
+          "bytes": 240452,
+          "sha256": "ee457b6051caa5f2623bf9ed719f3715336f75a77f0d0b1ff5b8518974b28b94",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "29c067ec0998dbb3bb08d403e992c22ec17e0777265282e212f5fffb12b70b64",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -44867,7 +45409,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -44890,9 +45432,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1934356,
-          "sha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
-          "encoding": "lossless-webp"
+          "bytes": 248448,
+          "sha256": "8b40c181e54e50221f2d05c697d11db406fc2c7aae14ba5068aa5eb57d23f186",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 榉木黄为主，尺带灰为辅，墨蓝袖缘与_1796334860299-z8i4iaaqj7_01.png",
@@ -44912,9 +45458,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1934356,
-          "sha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
-          "encoding": "lossless-webp"
+          "bytes": 248448,
+          "sha256": "8b40c181e54e50221f2d05c697d11db406fc2c7aae14ba5068aa5eb57d23f186",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -45277,7 +45827,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -45300,9 +45850,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1822138,
-          "sha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
-          "encoding": "lossless-webp"
+          "bytes": 206426,
+          "sha256": "8a4f2a06708188406d66d7c47ee5b2017bb801ab4aaebfa64ec9ae9de081845e",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 轨铁黑为主，雨洗瓷青为辅，车灯黄与_1796334922617-lczlwgao2qb_01 - 副本.png",
@@ -45322,9 +45876,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1822138,
-          "sha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
-          "encoding": "lossless-webp"
+          "bytes": 206426,
+          "sha256": "8a4f2a06708188406d66d7c47ee5b2017bb801ab4aaebfa64ec9ae9de081845e",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -45679,7 +46237,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -45702,9 +46260,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1977676,
-          "sha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
-          "encoding": "lossless-webp"
+          "bytes": 258106,
+          "sha256": "b5b073a450a307fa59da91fdc1cd9d376232ff5128d111a47360140c52814677",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 碎铁铅灰为主，向阳肤褐为辅，葵仁淡_1796334954911-3kss9ezo72k_01.png",
@@ -45724,9 +46286,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1977676,
-          "sha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
-          "encoding": "lossless-webp"
+          "bytes": 258106,
+          "sha256": "b5b073a450a307fa59da91fdc1cd9d376232ff5128d111a47360140c52814677",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -46082,7 +46648,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -46105,9 +46671,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1949024,
-          "sha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
-          "encoding": "lossless-webp"
+          "bytes": 242032,
+          "sha256": "bab8bc2e7faa3455edbba690d3abcac3d5052e46f48989c8a1582af52eba5788",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 蒸芋浅紫为主，棉絮乳白为辅，颊上桃_1796335013780-azmq2jsqoz6_01.png",
@@ -46127,9 +46697,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1949024,
-          "sha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
-          "encoding": "lossless-webp"
+          "bytes": 242032,
+          "sha256": "bab8bc2e7faa3455edbba690d3abcac3d5052e46f48989c8a1582af52eba5788",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -46477,7 +47051,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -46500,9 +47074,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1812398,
-          "sha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
-          "encoding": "lossless-webp"
+          "bytes": 223908,
+          "sha256": "dac0eaf31220f8ae5bfba9a802038337a2dc9e1f19a5918cc569c7f515ea9c7a",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 退墨蓝为主，灰白帆布为辅，铜钱暗绿_1796335063251-snziwqxbjkh_01.png",
@@ -46522,9 +47100,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1812398,
-          "sha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
-          "encoding": "lossless-webp"
+          "bytes": 223908,
+          "sha256": "dac0eaf31220f8ae5bfba9a802038337a2dc9e1f19a5918cc569c7f515ea9c7a",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -46878,7 +47460,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -46901,9 +47483,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2157190,
-          "sha256": "33649db9622923c7717a437e5cb2706755401e6601fa7907e7fc48379d4912aa",
-          "encoding": "lossless-webp"
+          "bytes": 315676,
+          "sha256": "52498c2ebacb45c638de118c6f5a18ea8087de30f848ae0bf59836f566639a3b",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "33649db9622923c7717a437e5cb2706755401e6601fa7907e7fc48379d4912aa",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麻绳麦褐为主，吊篮灰青为辅，葡紫盘_1796335132529-ofvmkannomr_01.png",
@@ -46923,9 +47509,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2157190,
-          "sha256": "33649db9622923c7717a437e5cb2706755401e6601fa7907e7fc48379d4912aa",
-          "encoding": "lossless-webp"
+          "bytes": 315676,
+          "sha256": "52498c2ebacb45c638de118c6f5a18ea8087de30f848ae0bf59836f566639a3b",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "33649db9622923c7717a437e5cb2706755401e6601fa7907e7fc48379d4912aa",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -47281,7 +47871,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -47304,9 +47894,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1691690,
-          "sha256": "7ef0450fe1d0163468d6f1aedacdb0bdda9b992ce37954ba6bc531d3bba9bfb4",
-          "encoding": "lossless-webp"
+          "bytes": 161364,
+          "sha256": "9e87284a734cbdd4a22e9f616a1ac3fc8bb9a9471ba7cdfe10f122e6118a01bb",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "7ef0450fe1d0163468d6f1aedacdb0bdda9b992ce37954ba6bc531d3bba9bfb4",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜布靛青为主，发带浓黑为辅，印泥朱_1796335172176-z3x4cwqenel_01.png",
@@ -47326,9 +47920,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1691690,
-          "sha256": "7ef0450fe1d0163468d6f1aedacdb0bdda9b992ce37954ba6bc531d3bba9bfb4",
-          "encoding": "lossless-webp"
+          "bytes": 161364,
+          "sha256": "9e87284a734cbdd4a22e9f616a1ac3fc8bb9a9471ba7cdfe10f122e6118a01bb",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "7ef0450fe1d0163468d6f1aedacdb0bdda9b992ce37954ba6bc531d3bba9bfb4",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -47682,7 +48280,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -47705,9 +48303,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1925084,
-          "sha256": "e1efb89987cbf76318618a331b84ba2df0d72d4ac51ac6a915c1ff4876f9b618",
-          "encoding": "lossless-webp"
+          "bytes": 244876,
+          "sha256": "9716265b30ff7915d0d74e47cbe440c4679b584a0b029c07f65c3e160479ad1e",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "e1efb89987cbf76318618a331b84ba2df0d72d4ac51ac6a915c1ff4876f9b618",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 苗叶嫩青为主，潮土深褐为辅，曾青指_1796335252790-pawwwjvru59_01.png",
@@ -47727,9 +48329,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1925084,
-          "sha256": "e1efb89987cbf76318618a331b84ba2df0d72d4ac51ac6a915c1ff4876f9b618",
-          "encoding": "lossless-webp"
+          "bytes": 244876,
+          "sha256": "9716265b30ff7915d0d74e47cbe440c4679b584a0b029c07f65c3e160479ad1e",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "e1efb89987cbf76318618a331b84ba2df0d72d4ac51ac6a915c1ff4876f9b618",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -48089,7 +48695,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -48112,9 +48718,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1899672,
-          "sha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
-          "encoding": "lossless-webp"
+          "bytes": 225152,
+          "sha256": "e26492764a4f4bae5c56076c2064239862a10221e861c6b02765c544f3dceb50",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 炭盆焦黑为主，花叶釉青为辅，掌心暖_1796335300050-2xcza2lwmby_01.png",
@@ -48134,9 +48744,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1899672,
-          "sha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
-          "encoding": "lossless-webp"
+          "bytes": 225152,
+          "sha256": "e26492764a4f4bae5c56076c2064239862a10221e861c6b02765c544f3dceb50",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -48493,7 +49107,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -48516,9 +49130,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1911388,
-          "sha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
-          "encoding": "lossless-webp"
+          "bytes": 217062,
+          "sha256": "072d20b12c49a99b37f44df582269e5f5e88e54d42f99d3a352ab9535f2b8628",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 烤饼麦金为主，公炉砖红为辅，桂木暖_1796335309226-7oy4z7m7u7i_01.png",
@@ -48538,9 +49156,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1911388,
-          "sha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
-          "encoding": "lossless-webp"
+          "bytes": 217062,
+          "sha256": "072d20b12c49a99b37f44df582269e5f5e88e54d42f99d3a352ab9535f2b8628",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -48900,7 +49522,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -48923,9 +49545,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1707924,
-          "sha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
-          "encoding": "lossless-webp"
+          "bytes": 157910,
+          "sha256": "03381596ccd0c4550c24aa4a081b7b64b984925fd00ea2fe925d6d233c6faacd",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 三层炊烟灰为主，米浆白为辅，夹棉暗_1796335474062-bt03hq9ly17_02.png",
@@ -48945,9 +49571,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1707924,
-          "sha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
-          "encoding": "lossless-webp"
+          "bytes": 157910,
+          "sha256": "03381596ccd0c4550c24aa4a081b7b64b984925fd00ea2fe925d6d233c6faacd",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -49301,7 +49931,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -49324,9 +49954,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2041630,
-          "sha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
-          "encoding": "lossless-webp"
+          "bytes": 255582,
+          "sha256": "c74cd2892e81ed56b8918cc30442095d740ae29cabfb200da30c16398aa2be0d",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 旧帆米灰为主，婚绫绯红为辅，暮紫梭_1796335528236-j24m8wu2ita_01.png",
@@ -49346,9 +49980,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2041630,
-          "sha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
-          "encoding": "lossless-webp"
+          "bytes": 255582,
+          "sha256": "c74cd2892e81ed56b8918cc30442095d740ae29cabfb200da30c16398aa2be0d",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -49704,7 +50342,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -49727,9 +50365,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1864462,
-          "sha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
-          "encoding": "lossless-webp"
+          "bytes": 224972,
+          "sha256": "98b67f465d72b14007060cd3a226beea1de498058012dba500ae66c1058c1415",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿裙布为主，榆木浅褐为辅，齿痕绛_1796335576290-4vxivzj3gvi_01.png",
@@ -49749,9 +50391,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1864462,
-          "sha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
-          "encoding": "lossless-webp"
+          "bytes": 224972,
+          "sha256": "98b67f465d72b14007060cd3a226beea1de498058012dba500ae66c1058c1415",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -50106,7 +50752,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -50129,9 +50775,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1828992,
-          "sha256": "feedec5479d6f8449478988fa95bb838e6ccef28b0b937c5eef253db4b3e7f26",
-          "encoding": "lossless-webp"
+          "bytes": 213832,
+          "sha256": "0fed20d4c7bfb74b91f7262fe57ec47db04c85f4e1e2a21d1b5192a263814e29",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "feedec5479d6f8449478988fa95bb838e6ccef28b0b937c5eef253db4b3e7f26",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 山茶青为主，石面灰为辅，茶汤琥珀与_1796335611682-zc2xi0dkwb_01.png",
@@ -50151,9 +50801,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1828992,
-          "sha256": "feedec5479d6f8449478988fa95bb838e6ccef28b0b937c5eef253db4b3e7f26",
-          "encoding": "lossless-webp"
+          "bytes": 213832,
+          "sha256": "0fed20d4c7bfb74b91f7262fe57ec47db04c85f4e1e2a21d1b5192a263814e29",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "feedec5479d6f8449478988fa95bb838e6ccef28b0b937c5eef253db4b3e7f26",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -50516,7 +51170,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -50539,9 +51193,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1953996,
-          "sha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
-          "encoding": "lossless-webp"
+          "bytes": 242962,
+          "sha256": "46a3026a23ab7d81103f226af3be2964ffc283eb0c80fd93f0e6b0739fc3de42",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 信纸象牙白为主，胭脂淡粉为辅，封泥_1796336602734-lktlxii2e98_01.png",
@@ -50561,9 +51219,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1953996,
-          "sha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
-          "encoding": "lossless-webp"
+          "bytes": 242962,
+          "sha256": "46a3026a23ab7d81103f226af3be2964ffc283eb0c80fd93f0e6b0739fc3de42",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -50918,7 +51580,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -50941,9 +51603,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1783438,
-          "sha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
-          "encoding": "lossless-webp"
+          "bytes": 183102,
+          "sha256": "a6b1e819c887ebd8933db40ccaa9b830248bef05bd716dece0cc01d8a3b67781",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 湖水绿为主，旧帘鸦灰为辅，磨肩布白_1796336611366-vrtuujgpnbr_01.png",
@@ -50963,9 +51629,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1783438,
-          "sha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
-          "encoding": "lossless-webp"
+          "bytes": 183102,
+          "sha256": "a6b1e819c887ebd8933db40ccaa9b830248bef05bd716dece0cc01d8a3b67781",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -51319,7 +51989,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "separate-cutout",
@@ -51341,9 +52011,13 @@ const CODEX_PREVIEWS = [
             1536
           ],
           "file": "portrait.webp",
-          "bytes": 2087238,
-          "sha256": "8872ecef90a7bace12552bd379f84372a25af21dbe05d2d7485e61835fea8658",
-          "encoding": "lossless-webp"
+          "bytes": 287232,
+          "sha256": "e6c48e59cc59ae9c23b266cd2c12e9ccb33d8cd248e9f48d9872eb9cba446300",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "8872ecef90a7bace12552bd379f84372a25af21dbe05d2d7485e61835fea8658",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "image-e19e62d8-5a83-431d-b830-6a12d49fa38d.png",
@@ -51362,9 +52036,13 @@ const CODEX_PREVIEWS = [
             1527
           ],
           "file": "portrait-cut.webp",
-          "bytes": 861262,
-          "sha256": "0ce2e36a36f6d4f0cf76317d388cf52bcd196b592e7812a988d605fe5a8b375d",
-          "encoding": "lossless-webp"
+          "bytes": 180960,
+          "sha256": "fbe441a07048f0b90c60adcd7dde967b2d9698ff55a42e314fd742e9654e8943",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0ce2e36a36f6d4f0cf76317d388cf52bcd196b592e7812a988d605fe5a8b375d",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -51720,7 +52398,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -51743,9 +52421,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1770656,
-          "sha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
-          "encoding": "lossless-webp"
+          "bytes": 191620,
+          "sha256": "aa119790eaa8e2180b7e76418d7f29fa057a6e7a26c043e510b21c7547a301dd",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 戏棚苔青为主，齐发乌黑为辅，指套绒_1796336620037-6cycvtl9zrb_01.png",
@@ -51765,9 +52447,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1770656,
-          "sha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
-          "encoding": "lossless-webp"
+          "bytes": 191620,
+          "sha256": "aa119790eaa8e2180b7e76418d7f29fa057a6e7a26c043e510b21c7547a301dd",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "9948ec02c09989f760f8c67fa2f4d434f6d63e69b2b9063c07b5af99b4d98cc1",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -52129,7 +52815,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -52152,9 +52838,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2117022,
-          "sha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
-          "encoding": "lossless-webp"
+          "bytes": 283666,
+          "sha256": "6d1a9928926b14dada200c9f41a24132759b6dbaa2c257bec7e56c2411b7ad5a",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 彩面赭石为主，桐木淡黄为辅，眉梢烟_1796336648676-isp43w2qohn_01 (1).png",
@@ -52174,9 +52864,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2117022,
-          "sha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
-          "encoding": "lossless-webp"
+          "bytes": 283666,
+          "sha256": "6d1a9928926b14dada200c9f41a24132759b6dbaa2c257bec7e56c2411b7ad5a",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -52531,7 +53225,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -52554,9 +53248,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1787162,
-          "sha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
-          "encoding": "lossless-webp"
+          "bytes": 197280,
+          "sha256": "796c537619ea8807e63cffaef6b04344f417f95fa8b6557ce72f8f1ea72293c7",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜木乌棕为主，旧绸灰蓝为辅，碎瓷浅_1796336712732-m3v5hhbptj_01.png",
@@ -52576,9 +53274,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1787162,
-          "sha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
-          "encoding": "lossless-webp"
+          "bytes": 197280,
+          "sha256": "796c537619ea8807e63cffaef6b04344f417f95fa8b6557ce72f8f1ea72293c7",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -52938,7 +53640,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -52961,9 +53663,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 2128144,
-          "sha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
-          "encoding": "lossless-webp"
+          "bytes": 283700,
+          "sha256": "8553e1e8383b8b5b90b9289faeacd909dabf773530d49fb45cfae7bc2e549239",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 麦芽琥珀为主，灶灰褐为辅，风车草金_1796336757850-4arr8h1pn7g_01.png",
@@ -52983,9 +53689,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 2128144,
-          "sha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
-          "encoding": "lossless-webp"
+          "bytes": 283700,
+          "sha256": "8553e1e8383b8b5b90b9289faeacd909dabf773530d49fb45cfae7bc2e549239",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "07a27a7d5aad613d241e59d1396a65652ad41442811dc50186e47b0f945a6d4f",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -53341,7 +54051,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -53364,9 +54074,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1994944,
-          "sha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
-          "encoding": "lossless-webp"
+          "bytes": 235444,
+          "sha256": "34baa3c65055175ec0a4568e8bc59643f6fda4583977053d6d52dd57051cd224",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 泉碟青瓷为主，湿岩黛灰为辅，冰沿淡_1796336806720-s26770y6l6t_01.png",
@@ -53386,9 +54100,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1994944,
-          "sha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
-          "encoding": "lossless-webp"
+          "bytes": 235444,
+          "sha256": "34baa3c65055175ec0a4568e8bc59643f6fda4583977053d6d52dd57051cd224",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "a0f4692b11109abcd3a5ec64b6af935191b6a92ee5941e808f0a45a8ad52abb0",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -53736,7 +54454,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -53759,9 +54477,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1946694,
-          "sha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
-          "encoding": "lossless-webp"
+          "bytes": 234808,
+          "sha256": "02f1b051aa6aa3360fa7555d871b3b6bbb1b033ac68d313b5e3be4c4c3318e8a",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 晒枣深红为主，补衣线蓝为辅，唇上霜_1796336846319-s7zwni859d_01.png",
@@ -53781,9 +54503,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1946694,
-          "sha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
-          "encoding": "lossless-webp"
+          "bytes": 234808,
+          "sha256": "02f1b051aa6aa3360fa7555d871b3b6bbb1b033ac68d313b5e3be4c4c3318e8a",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -54137,7 +54863,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -54160,9 +54886,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1793172,
-          "sha256": "9f4d9aff577aa58bfb939685d387523e3343943c1b52fb9d575901f8ff91d961",
-          "encoding": "lossless-webp"
+          "bytes": 198914,
+          "sha256": "3693a42e70139e314681f5269705c8ab8d59a48bd8e1df40eeaf40933f926fdb",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "9f4d9aff577aa58bfb939685d387523e3343943c1b52fb9d575901f8ff91d961",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 试面裙赭为主，镜背乌铜为辅，芍药淡_1796336891038-k7456wx1wx_01.png",
@@ -54182,9 +54912,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1793172,
-          "sha256": "9f4d9aff577aa58bfb939685d387523e3343943c1b52fb9d575901f8ff91d961",
-          "encoding": "lossless-webp"
+          "bytes": 198914,
+          "sha256": "3693a42e70139e314681f5269705c8ab8d59a48bd8e1df40eeaf40933f926fdb",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "9f4d9aff577aa58bfb939685d387523e3343943c1b52fb9d575901f8ff91d961",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },
@@ -54547,7 +55281,7 @@ const CODEX_PREVIEWS = [
       "status": "delivered",
       "standard": "starfrost-art-v1",
       "appearanceVersion": 2,
-      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+      "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
       "importedAt": "2026-12-04",
       "deliverySource": "user-provided",
       "battleImageMode": "shared-portrait",
@@ -54570,9 +55304,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait.webp",
-          "bytes": 1870204,
-          "sha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
-          "encoding": "lossless-webp"
+          "bytes": 233160,
+          "sha256": "a590930ae86f24052b0ebcca9340f9e15f123eb0cb2f9c9e9d811535242c5aef",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         },
         "battle": {
           "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 刨木浅金为主，船坞青灰为辅，背带煤_1796336944941-kd85d73hpvm_01.png",
@@ -54592,9 +55330,13 @@ const CODEX_PREVIEWS = [
           ],
           "sharedSource": true,
           "file": "portrait-cut.webp",
-          "bytes": 1870204,
-          "sha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
-          "encoding": "lossless-webp"
+          "bytes": 233160,
+          "sha256": "a590930ae86f24052b0ebcca9340f9e15f123eb0cb2f9c9e9d811535242c5aef",
+          "encoding": "lossy-webp",
+          "originalWebpSha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
+          "quality": 82,
+          "alphaQuality": 100,
+          "alphaPreserved": true
         }
       }
     },

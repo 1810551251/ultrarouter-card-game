@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,9 +126,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1946694,
-        "sha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
-        "encoding": "lossless-webp"
+        "bytes": 234808,
+        "sha256": "02f1b051aa6aa3360fa7555d871b3b6bbb1b033ac68d313b5e3be4c4c3318e8a",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 晒枣深红为主，补衣线蓝为辅，唇上霜_1796336846319-s7zwni859d_01.png",
@@ -148,9 +152,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1946694,
-        "sha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
-        "encoding": "lossless-webp"
+        "bytes": 234808,
+        "sha256": "02f1b051aa6aa3360fa7555d871b3b6bbb1b033ac68d313b5e3be4c4c3318e8a",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "20ce8e9a78cf3f645c54739d32b05283e63778434858b4529876de2d6bbc3880",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

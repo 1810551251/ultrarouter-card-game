@@ -161,7 +161,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -185,9 +185,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 2138628,
-        "sha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
-        "encoding": "lossless-webp"
+        "bytes": 311582,
+        "sha256": "73ea6835ed62e9670e8ec3b4ac906c9b2eb801b91c13c7fd0cbbd4609010a528",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：石榴红与苔绿；辅色：柔白；点_1796334323525-c5t3juo5t57_01.png",
@@ -207,9 +211,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 2138628,
-        "sha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
-        "encoding": "lossless-webp"
+        "bytes": 311582,
+        "sha256": "73ea6835ed62e9670e8ec3b4ac906c9b2eb801b91c13c7fd0cbbd4609010a528",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "48e7d47827707f54af82b332a0e3504eb2aef82c08303907646af40212c1669b",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

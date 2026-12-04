@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,9 +126,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1870204,
-        "sha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
-        "encoding": "lossless-webp"
+        "bytes": 233160,
+        "sha256": "a590930ae86f24052b0ebcca9340f9e15f123eb0cb2f9c9e9d811535242c5aef",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 刨木浅金为主，船坞青灰为辅，背带煤_1796336944941-kd85d73hpvm_01.png",
@@ -148,9 +152,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1870204,
-        "sha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
-        "encoding": "lossless-webp"
+        "bytes": 233160,
+        "sha256": "a590930ae86f24052b0ebcca9340f9e15f123eb0cb2f9c9e9d811535242c5aef",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0a107c90c79ae8310f4446d77fc2d55151f06884039135d975fdf3499568e372",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,9 +126,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1783438,
-        "sha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
-        "encoding": "lossless-webp"
+        "bytes": 183102,
+        "sha256": "a6b1e819c887ebd8933db40ccaa9b830248bef05bd716dece0cc01d8a3b67781",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 湖水绿为主，旧帘鸦灰为辅，磨肩布白_1796336611366-vrtuujgpnbr_01.png",
@@ -148,9 +152,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1783438,
-        "sha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
-        "encoding": "lossless-webp"
+        "bytes": 183102,
+        "sha256": "a6b1e819c887ebd8933db40ccaa9b830248bef05bd716dece0cc01d8a3b67781",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "7be47cba8bee8d6d67c051ff24a63b25145446f31b013591ed45311de8c0767e",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

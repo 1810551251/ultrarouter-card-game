@@ -118,7 +118,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "palette": "墨绿与暖黄铜为主，乌黑奶白发色、深紫和象牙白点缀",
     "importedAt": "2026-12-04",
@@ -143,9 +143,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 2196602,
-        "sha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
-        "encoding": "lossless-webp"
+        "bytes": 311980,
+        "sha256": "b93c16c59e884da77dddbb6bac278d9c7624fc60bad3a8a6af55957caa73711c",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿与暖黄铜为主，乌黑奶白发色、深_1796331298828-z2fbx14godg_01.png",
@@ -165,9 +169,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 2196602,
-        "sha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
-        "encoding": "lossless-webp"
+        "bytes": 311980,
+        "sha256": "b93c16c59e884da77dddbb6bac278d9c7624fc60bad3a8a6af55957caa73711c",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "f8d4553255e573a5ee7b0380b4091dfcedbd664e1b21b855208d7a9848ee5659",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

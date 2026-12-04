@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,9 +126,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1822138,
-        "sha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
-        "encoding": "lossless-webp"
+        "bytes": 206426,
+        "sha256": "8a4f2a06708188406d66d7c47ee5b2017bb801ab4aaebfa64ec9ae9de081845e",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 轨铁黑为主，雨洗瓷青为辅，车灯黄与_1796334922617-lczlwgao2qb_01 - 副本.png",
@@ -148,9 +152,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1822138,
-        "sha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
-        "encoding": "lossless-webp"
+        "bytes": 206426,
+        "sha256": "8a4f2a06708188406d66d7c47ee5b2017bb801ab4aaebfa64ec9ae9de081845e",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "2ee1fd3de8f7c6cecd91a8e6437443cd56ff9403b4558414a542359a8cdd99bc",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

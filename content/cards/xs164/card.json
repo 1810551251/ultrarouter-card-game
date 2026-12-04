@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,9 +126,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1707924,
-        "sha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
-        "encoding": "lossless-webp"
+        "bytes": 157910,
+        "sha256": "03381596ccd0c4550c24aa4a081b7b64b984925fd00ea2fe925d6d233c6faacd",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 三层炊烟灰为主，米浆白为辅，夹棉暗_1796335474062-bt03hq9ly17_02.png",
@@ -148,9 +152,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1707924,
-        "sha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
-        "encoding": "lossless-webp"
+        "bytes": 157910,
+        "sha256": "03381596ccd0c4550c24aa4a081b7b64b984925fd00ea2fe925d6d233c6faacd",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "b72a6de59006498a7e5d4ca877c0625bebc040c269626b6160b300d13d248abf",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

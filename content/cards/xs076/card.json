@@ -145,7 +145,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -169,9 +169,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 2122880,
-        "sha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
-        "encoding": "lossless-webp"
+        "bytes": 295162,
+        "sha256": "0f2c2f3c330da4c6f2cb46db3ddf9de246b9d34078c828c15b545078f012c9dc",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：炭灰与蜂蜜金；辅色：奶白；点_1796331991519-kdqp3mg2s2d_01.png",
@@ -191,9 +195,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 2122880,
-        "sha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
-        "encoding": "lossless-webp"
+        "bytes": 295162,
+        "sha256": "0f2c2f3c330da4c6f2cb46db3ddf9de246b9d34078c828c15b545078f012c9dc",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "66ad18cf7174818798486a33c89ffeafa46c5f8819dde4d8acc008363be6e69a",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,9 +126,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1977676,
-        "sha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
-        "encoding": "lossless-webp"
+        "bytes": 258106,
+        "sha256": "b5b073a450a307fa59da91fdc1cd9d376232ff5128d111a47360140c52814677",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 碎铁铅灰为主，向阳肤褐为辅，葵仁淡_1796334954911-3kss9ezo72k_01.png",
@@ -148,9 +152,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1977676,
-        "sha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
-        "encoding": "lossless-webp"
+        "bytes": 258106,
+        "sha256": "b5b073a450a307fa59da91fdc1cd9d376232ff5128d111a47360140c52814677",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "d6fbccd417493e2af39afe4580e73abf7adbf74e9752c6bb44e3070627bf2239",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

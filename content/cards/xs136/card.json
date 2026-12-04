@@ -171,7 +171,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -195,9 +195,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 2148038,
-        "sha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
-        "encoding": "lossless-webp"
+        "bytes": 304376,
+        "sha256": "534933d194b254262f3833ac75f992326ce782a7905babd70c381333ff7e040d",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 赭红为主，岩黑为辅，鹿皮白与雷紫点_1796334463336-9hna9e40q1_01.png",
@@ -217,9 +221,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 2148038,
-        "sha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
-        "encoding": "lossless-webp"
+        "bytes": 304376,
+        "sha256": "534933d194b254262f3833ac75f992326ce782a7905babd70c381333ff7e040d",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0913fc57a2d463237e881aa9c5af96fa37761b20d8e8c9c8ca9f7f16a8ff206d",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

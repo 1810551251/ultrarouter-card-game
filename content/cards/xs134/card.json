@@ -142,7 +142,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -166,9 +166,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1888768,
-        "sha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
-        "encoding": "lossless-webp"
+        "bytes": 244378,
+        "sha256": "ab2e85ccfe2482c2844dfcb818132bf00c1e8962017c1f270f0f3efed51187e9",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 灰松绿为主，墨黑为辅，浅银与暖白点_1796334395795-a47emsedzqj_01 (1).png",
@@ -188,9 +192,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1888768,
-        "sha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
-        "encoding": "lossless-webp"
+        "bytes": 244378,
+        "sha256": "ab2e85ccfe2482c2844dfcb818132bf00c1e8962017c1f270f0f3efed51187e9",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "56ddfa746ac3c12efe8d5e666f99213332921ef81b97642a1ac5dfeb75a4980f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

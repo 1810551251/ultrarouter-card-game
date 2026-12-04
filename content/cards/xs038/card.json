@@ -143,7 +143,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "palette": "素蓝与暖白为主，庆典朱红、青铜和深栗发色点缀",
     "importedAt": "2026-12-04",
@@ -168,9 +168,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1742718,
-        "sha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
-        "encoding": "lossless-webp"
+        "bytes": 193136,
+        "sha256": "4f65bf30a38b9a01fd6a9f5dcbf6f95c990a711c950f8e745cc017351734c2ae",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 素蓝与暖白为主，庆典朱红、青铜和深_1796330386202-jieow2jrecr_01.png",
@@ -190,9 +194,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1742718,
-        "sha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
-        "encoding": "lossless-webp"
+        "bytes": 193136,
+        "sha256": "4f65bf30a38b9a01fd6a9f5dcbf6f95c990a711c950f8e745cc017351734c2ae",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "0f9d8575c39d2a6efbfbda844c552fb88b27ce9a1e0524cc6c60160ec0ab992f",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },

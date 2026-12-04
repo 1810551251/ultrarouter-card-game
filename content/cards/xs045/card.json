@@ -152,7 +152,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "palette": "靛黑与冷灰为主，银白发色、浅朱红和哑钢点缀",
     "importedAt": "2026-12-04",
@@ -177,9 +177,13 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 1925654,
-        "sha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
-        "encoding": "lossless-webp"
+        "bytes": 225836,
+        "sha256": "f69c820486d8de3a1064e193977a1c8480269279570494cd918059e6dd665994",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 靛黑与冷灰为主，银白发色、浅朱红和_1796330665706-8sj42kfhi82_01.png",
@@ -199,9 +203,13 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 1925654,
-        "sha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
-        "encoding": "lossless-webp"
+        "bytes": 225836,
+        "sha256": "f69c820486d8de3a1064e193977a1c8480269279570494cd918059e6dd665994",
+        "encoding": "lossy-webp",
+        "originalWebpSha256": "2e85de5c19261b37d6ac2ecc71c725ebc92f0dad407e582b55e5b9d442985000",
+        "quality": 82,
+        "alphaQuality": 100,
+        "alphaPreserved": true
       }
     }
   },
