@@ -60,6 +60,35 @@ func TestGachaCardShopOffersEveryOrdinarySRAndRejectsWorldSourceChanges(t *testi
 	})
 }
 
+func TestGachaCardStoneOffersRejectCrossQualityAndDiscountedStaleQuotes(t *testing.T) {
+	now := time.Date(2026, 12, 4, 10, 0, 0, 0, gameZone)
+	for _, offer := range gachaCardOffers() {
+		girl := gachaGirl(offer.Resource)
+		require.NotNil(t, girl, "stone conversion offers are not published")
+		require.Equal(t, cardStone(girl.Rarity), offer.Currency)
+		require.Greater(t, offer.Price, gachaCardExchange.StoneYield[girl.Rarity])
+	}
+	prior := gachaMarket.Offers
+	t.Cleanup(func() { gachaMarket.Offers = prior })
+	for _, offer := range []GachaShopItem{
+		{ID: "stale_stone_trade", Shop: "card", Resource: "card_stone_sr", Currency: "card_stone_r", Amount: 3, Price: 12, Limit: 8},
+		{ID: "wrong_quality_card", Shop: "card", Resource: "c11", Currency: "card_stone_s", Amount: 1, Price: 60, Limit: 1},
+		{ID: "lossless_card", Shop: "card", Resource: "c11", Currency: "card_stone_sr", Amount: 1, Price: 12, Limit: 1},
+	} {
+		t.Run(offer.ID, func(t *testing.T) {
+			gachaMarket.Offers = append(slices.Clone(prior), offer)
+			state := newGachaState(now)
+			state.Mats[offer.Currency] = 100
+			before, err := common.Marshal(state)
+			require.NoError(t, err)
+			require.ErrorIs(t, buyGachaShopItem(state, offer.ID, now), ErrGachaCardSource)
+			after, err := common.Marshal(state)
+			require.NoError(t, err)
+			require.Equal(t, before, after)
+		})
+	}
+}
+
 func TestGachaCardInvestmentRejectsInvalidRefundsAndClaims(t *testing.T) {
 	for _, resource := range []string{"stamina", "multi", "permits", "summon_sr_choice", "card_stone_sr", "arena_coin", "shard:c06", "evidence:missing", "break_blue_fake", "break_mythic_crystal", "unknown"} {
 		t.Run(resource, func(t *testing.T) {

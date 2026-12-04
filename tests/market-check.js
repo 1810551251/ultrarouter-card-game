@@ -31,6 +31,26 @@ test("token purchases share the daily allowance and quote the game day with main
  assert.deepEqual(calls,[["shop",{item_id:"stamina_supply",choice:"500"}]]);
 });
 
+test("card shop quotes same-quality stones and the reduced duplicate fragment return",t=>{
+ const {w,state,body,modal}=player(t);
+ const girl=JSON.parse(read("content/cards/c11/card.json"));
+ const rules=JSON.parse(read("backend/model/catalogs/gacha_card_exchange.json"));
+ w.GIRLS=[girl];
+ w.Store.profile.market={...market,card_exchange:rules,offers:[{id:"card_offer_c11",shop:"card",resource:girl.id,amount:1,price:rules.shop_price.SR,currency:"card_stone_sr",limit:1}]};
+ state.mats.card_stone_sr=60;
+ w.openGameMarket("card");w.paintShop();
+ assert.match(body.textContent,/不可跨品质兑换/);
+ assert.match(body.textContent,/兑换有损耗/);
+ assert.match(body.textContent,/重复获得 15 枚同卡碎片/);
+ assert.doesNotMatch(body.textContent,/低品质石可兑换|换 3 SR/);
+ assert.equal(body.querySelectorAll(".shop-item").length,1);
+ w.confirmShopItem("card_offer_c11");
+ assert.match(modal.textContent,/60 SR 万能石/);
+ state.mats.card_stone_sr=0;state.mats.card_stone_r=9999;state.mats.card_stone_s=9999;
+ w.paintShop();
+ assert.equal(body.querySelector(".shop-item button").disabled,true,"lower-quality stock cannot pay for SR goods");
+});
+
 test("new currency shelves retain their windows and refresh without a token-store reset",async t=>{
  const {w,calls,state,body,modal}=player(t);state.daily.shopBought={gold:20};
  w.openGameMarket("arena");w.paintShop();assert.match(body.textContent,/竞技场币/);

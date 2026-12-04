@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
@@ -171,6 +172,15 @@ func syncGachaMarket(state *GachaGameState, now time.Time) error {
 		state.Daily.ShopBought = purchases
 	}
 	for id, used := range state.Market.Bought {
+		if id == "card_trade_r" || id == "card_trade_s" {
+			if used < 0 || used > 8 {
+				return ErrGachaRunState
+			}
+			// Retired offers must not prevent old saves from loading. Preserve
+			// stone balances; only their obsolete stock counters are removed.
+			delete(state.Market.Bought, id)
+			continue
+		}
 		item := gachaShopItem(id)
 		if item == nil || used < 0 || used > item.Limit {
 			return ErrGachaRunState
@@ -239,6 +249,12 @@ func buyGachaShopItem(state *GachaGameState, id string, now time.Time) error {
 	currency := item.Currency
 	if currency == "" {
 		currency = gachaShopCurrency(item.Shop)
+	}
+	if item.Shop == "card" || strings.HasPrefix(currency, "card_stone_") {
+		girl := gachaGirl(item.Resource)
+		if item.Shop != "card" || !gachaCardShopEligible(girl) || item.Amount != 1 || currency != cardStone(girl.Rarity) || item.Price != gachaCardExchange.ShopPrice[girl.Rarity] {
+			return ErrGachaCardSource
+		}
 	}
 	balance, ok := gachaMailResource(state, currency)
 	if !ok || balance < item.Price {

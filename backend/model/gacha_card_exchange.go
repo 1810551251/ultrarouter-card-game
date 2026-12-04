@@ -63,6 +63,19 @@ var gachaCardExchange = func() GachaCardExchangeRules {
 	if rules.ShopPrice["SR"] <= rules.StoneYield["SR"] || rules.ShopPrice["SSR"] <= rules.StoneYield["SSR"] || rules.ShopPrice["SR"] > gachaMaxResource || rules.ShopPrice["SSR"] > gachaMaxResource {
 		panic("invalid card stone price")
 	}
+	// Even when exchanging between two cards of the same rarity, fragments
+	// obtained through dismantling must be fewer than recycling the copy.
+	for _, source := range gachaCatalog.Girls {
+		for _, target := range gachaCatalog.Girls {
+			price := rules.ShopPrice[target.Rarity]
+			if source.Rarity != target.Rarity || price == 0 {
+				continue
+			}
+			if source.DupGain < 1 || target.DupGain < 1 || int64(rules.StoneYield[source.Rarity])*int64(target.DupGain) >= int64(price)*int64(source.DupGain) {
+				panic("card stone exchange must lose fragment value")
+			}
+		}
+	}
 	return rules
 }()
 
@@ -79,10 +92,6 @@ func gachaCardOffers() []GachaShopItem {
 		if gachaCardShopEligible(&girl) {
 			items = append(items, GachaShopItem{ID: "card_offer_" + girl.ID, Shop: "card", Resource: girl.ID, Amount: 1, Limit: 1, Price: gachaCardExchange.ShopPrice[girl.Rarity], Currency: cardStone(girl.Rarity)})
 		}
-	}
-	// Lower qualities can contribute to an SR purchase without creating a buy/salvage loop.
-	for _, rarity := range []string{"R", "S"} {
-		items = append(items, GachaShopItem{ID: "card_trade_" + strings.ToLower(rarity), Shop: "card", Resource: cardStone("SR"), Amount: 3, Limit: 8, Price: 12, Currency: cardStone(rarity)})
 	}
 	return items
 }
