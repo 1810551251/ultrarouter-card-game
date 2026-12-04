@@ -123,7 +123,8 @@ func runGachaGuildRaidV4Matrix(t *testing.T, now time.Time) {
 		require.Equal(t, 1, ownerAfter.Guild.RaidDamage[6][member.Id].Attempts)
 		require.Equal(t, attack.GuildBattle.Damage, ownerAfter.Guild.RaidDamage[6][member.Id].Damage)
 
-		ownerAfter.Guild.XP = attack.Guild.NextXP - 10
+		// Independently exercise a level-2-to-3 unlock; the migrated guild is already level 10.
+		ownerAfter.Guild.XP = 5990
 		seedGachaState(t, leader.Id, ownerAfter)
 		upgraded, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_checkin", RequestID: uuid.NewString()}, now)
 		require.NoError(t, err)
