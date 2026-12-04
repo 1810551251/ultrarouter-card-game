@@ -205,7 +205,13 @@ def scan(files, private_markers=None):
         except UnicodeDecodeError:
             continue
         review = reviews.get(relative, {})
-        approved_hash = review.get('sha256') == hashlib.sha256(content).hexdigest()
+        # Git checks text out as CRLF on Windows and LF on Linux. Accept the
+        # reviewed LF form as well as legacy byte hashes; content changes still
+        # invalidate the review. Binary artwork never enters this text scan.
+        approved_hash = review.get('sha256') in {
+            hashlib.sha256(content).hexdigest(),
+            hashlib.sha256(content.replace(b'\r\n', b'\n')).hexdigest(),
+        }
         for category, pattern in PATTERNS.items():
             for match in pattern.finditer(text):
                 if approved_hash and category in review.get('categories', []):

@@ -20,5 +20,5 @@ git -c safe.directory=/src -C /src archive "$baseline" | tar -C /tmp/baseline -x
 git -c safe.directory=/src -C /src rev-parse HEAD > /out/candidate-commit.txt
 printf '%s\n' "$baseline" > /out/baseline-commit.txt
 # Existing opt-in balance searches are not needed for this data/UI update.
-export GACHA_HIGH_SEAS_SKIP_MATRIX=1 GACHA_HIGH_SEAS_SEEDS=3
+export GACHA_HIGH_SEAS_SEEDS=3
 sh /src/docs/pr-archipelago/harness/run.sh /src /tmp/baseline /out

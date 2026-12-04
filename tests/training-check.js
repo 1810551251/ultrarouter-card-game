@@ -238,7 +238,7 @@ test("the display requests server regeneration at 20 seconds and never awards a 
 
 test("ordinary and advanced effort consume explicit materials, ignore old quota, and never spend ink", async context => {
   const {view,state,document} = setup(context), calls = [];
-  state.daily.effort_spent = {c01:10}; state.gold = 10000;
+  state.daily.effort_spent = {c01:1000}; state.gold = 10000;
   state.mats.effort_stone = 0; state.mats.training_ink = 9999;
   assert.equal(view.trainingQuote("c01","hp").canTrain,false);
   state.mats.effort_stone = 100;

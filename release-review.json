@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "reviewed_on": "2026-12-03",
+  "reviewed_on": "2026-12-04",
   "credential_values_recorded": false,
   "files": {
     "backend/model/gacha_game_test.go": {

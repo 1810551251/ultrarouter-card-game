@@ -105,6 +105,23 @@ class ReleasePrivacyTests(unittest.TestCase):
         findings, _ = self.scan()
         self.assertEqual([item['category'] for item in findings], ['private_marker'])
 
+    def test_review_survives_checkout_line_endings_but_rejects_content_changes(self):
+        field = 'pass' + 'word'
+        original = f'const {field} = "synthetic-fixture-only";\n'.encode()
+        relative = 'tests/server-authority-check.js'
+        (self.root/'release-review.json').write_text(json.dumps({'files': {
+            relative: {'sha256': hashlib.sha256(original).hexdigest(), 'categories': ['quoted_secret']},
+        }}), encoding='utf-8')
+        for ending in (b'\n', b'\r\n'):
+            self.write(relative, original.replace(b'\n', ending))
+            findings, reviewed = self.scan()
+            self.assertEqual(findings, [])
+            self.assertEqual(reviewed, 1)
+        self.write(relative, original.replace(b'fixture', b'changed'))
+        findings, reviewed = self.scan()
+        self.assertEqual([item['category'] for item in findings], ['quoted_secret'])
+        self.assertEqual(reviewed, 0)
+
     def test_private_marker_configuration_must_not_be_published(self):
         published = self.write('SOURCE.lock.json', self.markers.read_bytes())
         with self.assertRaisesRegex(RuntimeError, 'must stay outside'):
