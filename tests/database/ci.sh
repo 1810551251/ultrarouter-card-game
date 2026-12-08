@@ -17,15 +17,15 @@ expected=next(f['sha256'] for r in rows if r['version']=='go1.25.5' for f in r['
 assert hashlib.sha256(open('/tmp/go.tar.gz','rb').read()).hexdigest()==expected
 PY
 tar -C /usr/local -xzf /tmp/go.tar.gz
-curl -fsSL https://nodejs.org/dist/v24.11.1/node-v24.11.1-linux-x64.tar.xz -o /tmp/node.tar.xz
-curl -fsSL https://nodejs.org/dist/v24.11.1/SHASUMS256.txt -o /tmp/node-sums.txt
+curl -fsSL https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.xz -o /tmp/node.tar.xz
+curl -fsSL https://nodejs.org/dist/v24.23.0/SHASUMS256.txt -o /tmp/node-sums.txt
 python3 - <<'PY'
 import hashlib
-expected=next(line.split()[0] for line in open('/tmp/node-sums.txt') if line.rstrip().endswith('node-v24.11.1-linux-x64.tar.xz'))
+expected=next(line.split()[0] for line in open('/tmp/node-sums.txt') if line.rstrip().endswith('node-v24.23.0-linux-x64.tar.xz'))
 assert hashlib.file_digest(open('/tmp/node.tar.xz','rb'),'sha256').hexdigest()==expected
 PY
 tar -C /usr/local -xJf /tmp/node.tar.xz
-export PATH="/usr/local/go/bin:/usr/local/node-v24.11.1-linux-x64/bin:/usr/lib/postgresql/16/bin:$PATH"
+export PATH="/usr/local/go/bin:/usr/local/node-v24.23.0-linux-x64/bin:/usr/lib/postgresql/16/bin:$PATH"
 baseline=${GACHA_REVIEW_BASELINE:-5b164c92e588e520405867ea26f4b13c09da312a}
 mkdir -p /tmp/baseline /out
 git -c safe.directory=/src -C /src archive "$baseline" | tar -C /tmp/baseline -xf -
