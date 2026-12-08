@@ -76,9 +76,10 @@ func runGachaIssue6Matrix(t *testing.T, clock time.Time) {
 			require.Equal(t, 3, finish(prior, false, 0).Stars, "earn the three stars for the later sweep")
 			finish(start("res_manifest"), false, 0)
 			finish(start("training"), false, 0)
+			sweepStage := "v1s1"
 			sweep := func(want, executed int, notice string) {
 				t.Helper()
-				stage, count := "v1s1", 3
+				stage, count := sweepStage, 3
 				intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "voyage_sweep", ItemID: &stage, Count: &count, Choice: &day}
 				before := gachaState(t, user.Id, now)
 				out, err := model.ApplyGachaAction(user.Id, intent, now)
@@ -164,9 +165,26 @@ func runGachaIssue6Matrix(t *testing.T, clock time.Time) {
 				day = gachaState(t, user.Id, now).Daily.Date
 				weak := "c12"
 				setTeam([]string{weak})
+				// A level-one healer can randomly win the opening node under
+				// current combat rules. Use a verified losing late encounter
+				// rather than making the negative contract case seed-dependent.
+				sweepStage = "v23s3"
+				weakState := gachaState(t, user.Id, now)
+				weakState.Captain.Level, weakState.Captain.XP = 150, 0
+				weakState.Cleared[sweepStage], weakState.Stars[sweepStage] = true, 3
+				for _, prior := range profile.Voyage.Stages[sweepStage].Requires {
+					weakState.Cleared[prior] = true
+				}
+				seedGachaState(t, user.Id, weakState)
 				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "contract_sign", ItemID: &day, GirlID: &weak, Choice: &clause}, now)
 				require.NoError(t, err)
 				require.Equal(t, 3, gachaState(t, user.Id, now).Stars["v1s1"])
+				lostRun := start(sweepStage)
+				now = time.UnixMilli(lostRun.ReadyAt).Add(time.Second)
+				lost, err := model.FinishGachaRun(user.Id, lostRun.ID, false, now)
+				require.NoError(t, err)
+				require.False(t, lost.Win, "negative fixture must actually lose before checking contract progress")
+				require.Zero(t, lost.Save.Daily.Dispatch.Contract.Progress)
 				sweep(0, 3, "本场未取胜或已退出")
 			}
 		})

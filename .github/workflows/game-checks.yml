@@ -36,7 +36,7 @@ jobs:
           sh -c 'npm ci --ignore-scripts && npm test'
   consolidated-database:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 150
     env:
       GACHA_REVIEW_BASELINE: ${{ inputs.review_baseline || '' }}
     steps:

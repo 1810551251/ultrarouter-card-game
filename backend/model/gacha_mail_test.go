@@ -84,3 +84,67 @@ func TestGachaRankingOverflowAndDirectClaimsAreIndependent(t *testing.T) {
 	assert.Equal(t, before+250, state.Gold)
 	assert.ErrorIs(t, applyGachaMail(state, mailTestIntent("mail_all", ""), &GachaActionResult{}, now), ErrGachaMailUnavailable)
 }
+
+func TestGachaUpdateAnnouncementIsDeliveredOnceAndClaimedThroughMailbox(t *testing.T) {
+	beforeLaunch := time.Date(2026, 12, 7, 23, 59, 59, 0, gameZone)
+	launch := beforeLaunch.Add(time.Second)
+	state := newGachaState(beforeLaunch)
+	require.NoError(t, syncGachaCaptain(state))
+	require.NoError(t, syncGachaMailbox(state))
+	delivered, err := syncGachaUpdateMailbox(state, beforeLaunch)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.Empty(t, state.Mailbox.Messages)
+	gold, token, stamina := state.Gold, state.Token, state.Stamina
+	delivered, err = syncGachaUpdateMailbox(state, launch)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, state.Mailbox.Messages, 1)
+	message := state.Mailbox.Messages[0]
+	require.Equal(t, "system:update:2026-12-08", message.ID)
+	require.Equal(t, map[string]int{"limited_ticket": 5, "stamina_pack_120": 1, "token": 300}, message.Resources)
+	require.True(t, state.Mailbox.Redeemed[message.ID])
+	require.Equal(t, gold, state.Gold)
+	require.Equal(t, token, state.Token)
+	require.Equal(t, stamina, state.Stamina)
+	delivered, err = syncGachaUpdateMailbox(state, launch)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_claim", message.ID), &GachaActionResult{}, launch))
+	require.Equal(t, token+300, state.Token)
+	require.Equal(t, 5, state.Mats["limited_ticket"])
+	require.Equal(t, 1, state.Mats["stamina_pack_120"])
+	require.Equal(t, stamina, state.Stamina, "the stamina pack is not automatically spent")
+	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_delete_read", ""), &GachaActionResult{}, launch))
+	require.Empty(t, state.Mailbox.Messages)
+	delivered, err = syncGachaUpdateMailbox(state, launch.AddDate(0, 0, 30))
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.Empty(t, state.Mailbox.Messages)
+	require.Equal(t, token+300, state.Token)
+}
+
+func TestGachaUpdateAnnouncementDefersFullInboxAndIncludesNewAccounts(t *testing.T) {
+	now := time.Date(2026, 12, 9, 10, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	require.NoError(t, syncGachaMailbox(state))
+	for i := range 200 {
+		require.NoError(t, sendGachaMail(state, fmt.Sprintf("existing:%d", i), "Existing", "",
+			map[string]int{"gold": 1}, 0, now))
+	}
+	delivered, err := syncGachaUpdateMailbox(state, now)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.False(t, state.Mailbox.Redeemed["system:update:2026-12-08"])
+	require.Len(t, state.Mailbox.Messages, 200)
+	state.Mailbox.Messages = state.Mailbox.Messages[1:]
+	delivered, err = syncGachaUpdateMailbox(state, now)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, state.Mailbox.Messages, 200)
+	fresh := newGachaState(now.AddDate(0, 0, 1))
+	delivered, err = syncGachaUpdateMailbox(fresh, now.AddDate(0, 0, 1))
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, fresh.Mailbox.Messages, 1)
+}

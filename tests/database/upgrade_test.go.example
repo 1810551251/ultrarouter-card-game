@@ -239,10 +239,17 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					var migrated map[string]any
 					require.NoError(t, json.Unmarshal(firstJSON, &migrated))
 					require.EqualValues(t, 1, migrated["card_investment_edition"])
-					for _, value := range migrated["girls"].(map[string]any) {
+					var original map[string]any
+					require.NoError(t, json.Unmarshal(record.Save, &original))
+					for id, value := range migrated["girls"].(map[string]any) {
 						girl := value.(map[string]any)
 						if girl["star"].(float64) > 0 {
-							require.NotNil(t, girl["investment"])
+							if original["card_investment_edition"] == float64(1) {
+								prior := original["girls"].(map[string]any)[id].(map[string]any)
+								require.Equal(t, prior["investment"], girl["investment"], "an existing investment ledger must not be recomputed")
+							} else {
+								require.NotNil(t, girl["investment"])
+							}
 						}
 					}
 					bought := make(map[string]int)
