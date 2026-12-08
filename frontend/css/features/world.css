@@ -1,7 +1,7 @@
 /* Strong World: generated observatory and reward art. */
 #artifact-draw[data-draw-pool="world"] { padding:16px 24px 12px; flex:1 1 auto; overflow:auto; color:var(--text-2); }
 #page-gacha:has(#artifact-draw[data-draw-pool="world"]):not([hidden]) { padding-bottom:0; }
-.sw-frame { position:relative; isolation:isolate; width:100%; max-width:1280px; margin:14px auto 0; padding:0 20px 10px; border:3px solid var(--border-subtle); border-radius:26px; background:linear-gradient(180deg,rgba(11,18,32,.3),var(--bg-void)),var(--surface-solid-2) url("../../../assets/ui/stage3/world-observatory-bg.png") center top / 100% auto no-repeat; box-shadow:var(--shadow-glass); font-family:var(--font-sans); }
+.sw-frame { position:relative; isolation:isolate; width:100%; max-width:1280px; margin:14px auto 0; padding:0 20px 10px; border:3px solid var(--border-subtle); border-radius:26px; background:linear-gradient(180deg,rgba(11,18,32,.3),var(--bg-void)),var(--surface-solid-2) url("../../../assets/ui/stage3/world-observatory-bg.webp") center top / 100% auto no-repeat; box-shadow:var(--shadow-glass); font-family:var(--font-sans); }
 .sw-frame button,.sw-dialog button { font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .sw-frame button:disabled,.sw-dialog button:disabled { cursor:default; }
 .sw-frame button:focus-visible,.sw-dialog button:focus-visible,.sw-dialog summary:focus-visible { outline:3px solid var(--accent-ice); outline-offset:3px; }
@@ -106,7 +106,7 @@
 .sw-empty>span { font-size:38px; color:var(--text-2); }
 #artifact-draw .sw-empty p { color:var(--text-2); font-size:17px; margin:2px 0; }
 .sw-empty small { font-size:12px; }
-.sw-loading { display:grid; justify-items:center; align-content:center; gap:20px; min-height:400px; margin:auto; border-radius:20px; background:linear-gradient(180deg,rgba(11,18,32,.3),var(--bg-void)),var(--surface-solid-2) url("../../../assets/ui/stage3/world-observatory-bg.png") center / cover; }
+.sw-loading { display:grid; justify-items:center; align-content:center; gap:20px; min-height:400px; margin:auto; border-radius:20px; background:linear-gradient(180deg,rgba(11,18,32,.3),var(--bg-void)),var(--surface-solid-2) url("../../../assets/ui/stage3/world-observatory-bg.webp") center / cover; }
 .sw-loading>img { width:240px; }
 .sw-overlay { position:fixed; z-index:120; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; background:var(--surface-solid-2); }
 .sw-dialog { width:min(640px,100%); max-height:85dvh; display:flex; flex-direction:column; border:3px solid var(--border-subtle); border-radius:18px; background:var(--surface-solid-2); box-shadow:0 12px 50px #321a1766; color:var(--text-2); }
@@ -225,7 +225,7 @@
 .pool-tab-copy small { font-size:10px; white-space:normal; overflow-wrap:anywhere; }
 .pool-tab-badge { position:absolute; top:3px; right:5px; font:600 9px var(--font-sans); color:var(--accent-gold); }
 .pool-tab-card.has-free .pool-tab-badge { color:var(--ok); }
-#page-gacha #gacha-banner { height:390px; min-height:0; flex:none; margin:0 20px; border:1px solid var(--border-subtle); border-radius:var(--radius-panel); isolation:isolate; background:var(--bg-canvas) url("../../../assets/ui/stage3/gacha-standard-bg.png") center / cover; }
+#page-gacha #gacha-banner { height:390px; min-height:0; flex:none; margin:0 20px; border:1px solid var(--border-subtle); border-radius:var(--radius-panel); isolation:isolate; background:var(--bg-canvas) url("../../../assets/ui/stage3/gacha-standard-bg.webp") center / cover; }
 #gacha-banner::after { pointer-events:none; background:linear-gradient(90deg,rgba(11,18,32,.94),rgba(11,18,32,.55) 42%,rgba(11,18,32,.05) 70%),linear-gradient(0deg,rgba(11,18,32,.7),transparent 45%); }
 #gacha-banner .gb-standee { position:absolute; top:0; right:2%; width:58%; height:100%; object-fit:contain; object-position:center bottom; z-index:0; filter:drop-shadow(0 10px 20px rgba(0,0,0,.4)); }
 .gb-stage-veil { position:absolute; inset:0; background:linear-gradient(180deg,rgba(11,18,32,.3),transparent); pointer-events:none; }

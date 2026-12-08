@@ -7,6 +7,7 @@ import (
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/base64"
+	"fmt"
 	"io"
 	"os"
 	"strconv"
@@ -38,19 +39,17 @@ type gachaSealedGiftPayload struct {
 
 func readGachaSealedGiftConfig() (*gachaSealedGiftConfig, error) {
 	path := os.Getenv("GACHA_REDEEM_CONFIG")
-	var data []byte
 	if path == "" {
-		data = embeddedGachaSealedGiftConfig()
-	} else {
-		file, err := os.Open(path)
-		if err != nil {
-			return nil, ErrGachaRedeemCode
-		}
-		defer file.Close()
-		data, err = io.ReadAll(io.LimitReader(file, 131073))
-		if err != nil || len(data) > 131072 {
-			return nil, ErrGachaRedeemCode
-		}
+		return nil, ErrGachaRedeemCode
+	}
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, ErrGachaRedeemCode
+	}
+	defer file.Close()
+	data, err := io.ReadAll(io.LimitReader(file, 131073))
+	if err != nil || len(data) > 131072 {
+		return nil, ErrGachaRedeemCode
 	}
 	var config gachaSealedGiftConfig
 	if common.Unmarshal(data, &config) != nil || config.Version != 2 || len(config.Resources) == 0 || config.NotAfter < 0 {
@@ -134,9 +133,19 @@ func applyGachaSealedGift(userID int, state *GachaGameState, code string, receip
 	if err != nil {
 		return err
 	}
+	if err := syncGachaMailbox(state); err != nil {
+		return err
+	}
+	marker := fmt.Sprintf("sealed:v2:%x", sha256.Sum256([]byte(code)))
+	if state.Mailbox.Redeemed[marker] {
+		return ErrGachaRedeemCode
+	}
 	if err := grantGachaDirectResources(state, resources, receipt, now); err != nil {
 		return err
 	}
+	// ApplyGachaAction holds the player lock and commits this marker together
+	// with the grant and request receipt; another request cannot claim it again.
+	state.Mailbox.Redeemed[marker] = true
 	receipt.Drops = append(receipt.Drops, "兑换成功，礼包已直接到账")
 	return nil
 }

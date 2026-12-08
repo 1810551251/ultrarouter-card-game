@@ -40,9 +40,9 @@ const chapters=sections.map((s,index)=>{
     const id=`v${index+5}${['s','h','n'][tier]}${n}`;
     routes[mode].push(row[3].trim());nodes[id]={name:row[3].trim(),description:row[4].trim(),team,boss:final?boss.id:'',deputy:final?deputy.id:'',level:Math.min(150,level+n-1+tier*3)};
   }
-  return {id:summary[1],image:`assets/maps/migration/${summary[1]}.png`,level,name:s[2].trim(),landmark:summary[5].trim(),theme:summary[6].trim(),description:field('地图短描述'),story:field('地图长描述'),route:field('地图动线'),encounter:field('遭遇与机制'),outcome:field('本章成果'),art:index,environment:environments[index],boss:boss.id,deputy:deputy.id,bossRank:boss.rank,deputyRank:deputy.rank,nodes,routes,card:legacy[index].card};
+  return {id:summary[1],image:`assets/maps/migration/${summary[1]}.webp`,level,name:s[2].trim(),landmark:summary[5].trim(),theme:summary[6].trim(),description:field('地图短描述'),story:field('地图长描述'),route:field('地图动线'),encounter:field('遭遇与机制'),outcome:field('本章成果'),art:index,environment:environments[index],boss:boss.id,deputy:deputy.id,bossRank:boss.rank,deputyRank:deputy.rank,nodes,routes,card:legacy[index].card};
 });
-const manifest={version:'migration-1',title:'百骸迁居录',atlas:'assets/maps/migration/chapters-atlas.png',columns:5,rows:4,chapters,monsters:Object.fromEntries(monsters.map(m=>[m.id,{...m,rank:ranks.find(r=>r.id===m.id)?.rank,portrait:m.battleImg}]))};
+const manifest={version:'migration-1',title:'百骸迁居录',atlas:'assets/maps/migration/chapters-atlas.webp',columns:5,rows:4,chapters,monsters:Object.fromEntries(monsters.map(m=>[m.id,{...m,rank:ranks.find(r=>r.id===m.id)?.rank,portrait:m.battleImg}]))};
 output('backend/model/catalogs/gacha_migration.json',manifest);
 write('frontend/js/data/migration.js',`/* Generated text catalog; server still owns unlocks, formations and results. */\nglobalThis.MigrationCatalog = ${JSON.stringify(manifest)};\n`);
 for(const f of ['catalog.js','sequences.js'])write('content/monsters/'+f,read(path.join(source,'content/monsters',f)));

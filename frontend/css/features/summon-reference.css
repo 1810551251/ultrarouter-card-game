@@ -233,7 +233,7 @@ body[data-page="page-gacha"] .ui-toast {z-index: 1500; color: var(--accent-gold)
 body[data-page="page-gacha"] #summon-fx {pointer-events: auto; z-index: 1300; background: var(--surface-solid-1); backdrop-filter: blur(8px);}
 body[data-page="page-gacha"] .sequence-content {display: flex; flex-direction: column; align-items: center; color: var(--accent-gold); width: 100%;}
 body[data-page="page-gacha"] .sequence-kicker {font-size: 10px; letter-spacing: 4px; opacity: 0.65;}
-body[data-page="page-gacha"] #summon-fx .ui-sequence-sprite {background-image: url("../../../assets/ui/module-replica/summon/astral-summon-16.png"); background-size: 400% 400%; mix-blend-mode: screen; width: min(480px, 90vw, 65dvh);}
+body[data-page="page-gacha"] #summon-fx .ui-sequence-sprite {background-image: url("../../../assets/ui/module-replica/summon/astral-summon-16.webp"); background-size: 400% 400%; mix-blend-mode: screen; width: min(480px, 90vw, 65dvh);}
 body[data-page="page-gacha"] .sequence-caption {font: 400 22px / 1.5 STKaiti, KaiTi, serif; letter-spacing: 5px;}
 body[data-page="page-gacha"] .ui-sequence-skip {bottom: max(32px, calc(env(safe-area-inset-bottom) + 20px)); right: max(28px, env(safe-area-inset-right)); background: var(--surface-solid-2); color: var(--accent-gold); border: 1px solid rgba(188, 165, 116, 0.333); font-size: 12px;}
 @keyframes altar-float {
@@ -371,7 +371,7 @@ body[data-page="page-gacha"] #pages{flex:1;overflow:auto;min-height:0;padding-bo
 body[data-page="page-gacha"] #page-gacha{max-width:1480px;margin:0 auto;color:var(--text-1);background:transparent}
 body[data-page="page-gacha"] #page-gacha #gacha-pools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;flex:none}
 body[data-page="page-gacha"] #gacha-pools .pool-tab-card{position:relative;display:flex;align-items:center;min-width:0;color:var(--ok);box-shadow:none;background-image:none}
-body[data-page="page-gacha"] #gacha-banner{position:relative;background:#15263a url('../../../assets/ui/stage3/gacha-standard-bg.png') center/cover no-repeat}
+body[data-page="page-gacha"] #gacha-banner{position:relative;background:#15263a url('../../../assets/ui/stage3/gacha-standard-bg.webp') center/cover no-repeat}
 body[data-page="page-gacha"] #gacha-banner .gb-title{line-height:1.35}
 body[data-page="page-gacha"] #gacha-banner .gb-top-actions{z-index:4}
 body[data-page="page-gacha"] #gacha-pools .pool-tab-card[aria-pressed="true"]{color:#f6e2b6}

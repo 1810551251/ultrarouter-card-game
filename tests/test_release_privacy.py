@@ -14,6 +14,14 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 class ReleasePrivacyTests(unittest.TestCase):
+    def test_sealed_gifts_have_no_embedded_configuration_fallback(self):
+        source = (PROJECT/'backend/model/gacha_sealed_gift.go').read_text(encoding='utf-8')
+        self.assertIn('os.Getenv("GACHA_REDEEM_CONFIG")', source)
+        self.assertIn('if path == "" {\n\t\treturn nil, ErrGachaRedeemCode', source)
+        self.assertNotIn('embeddedGachaSealedGiftConfig', source)
+        self.assertFalse((PROJECT/'backend/model/gacha_sealed_gift_data.go').exists())
+        self.assertIn('state.Mailbox.Redeemed[marker] = true', source)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
@@ -47,7 +55,7 @@ class ReleasePrivacyTests(unittest.TestCase):
         self.assertEqual(findings, [])
 
     def test_generated_pngs_are_packaged_and_svg_sources_are_rejected(self):
-        for source in ('assets/gen/icons.png', 'assets/ui/stage2/harbor.png', 'assets/ui/items/expansion-icons.png'):
+        for source in ('assets/gen/icons.png', 'assets/ui/stage2/harbor.png', 'assets/ui/items/expansion-icons.webp'):
             self.write(source, b'\x89PNG\r\n\x1a\n')
             self.assertIn(self.root/source, self.audit.release_files())
         for source in ('assets/originals/world/btn_1.svg', 'assets/gen/script.svg', 'assets/other.png'):
@@ -60,11 +68,29 @@ class ReleasePrivacyTests(unittest.TestCase):
     def test_generated_art_matches_provenance(self):
         provenance = json.loads((PROJECT/'assets/PROVENANCE.json').read_text(encoding='utf-8'))
         assets = provenance['graphic_transition_20261206']['assets']
+        optimized = {row['before_path']: row for row in provenance['runtime_webp_compression_20261209']['files']}
         self.assertIn('assets/gen/ui-box-1.webp', assets)
         self.assertIn('assets/gen/ui-atlas-inventory.webp', assets)
         for output, digest in assets.items():
             with self.subTest(asset=output):
-                self.assertEqual(hashlib.sha256((PROJECT/output).read_bytes()).hexdigest(), digest)
+                if output in optimized:
+                    row = optimized[output]
+                    self.assertEqual(digest, row['before_sha256'])
+                    self.assertEqual(hashlib.sha256((PROJECT/row['path']).read_bytes()).hexdigest(), row['sha256'])
+                else:
+                    self.assertEqual(hashlib.sha256((PROJECT/output).read_bytes()).hexdigest(), digest)
+
+    def test_optimized_runtime_art_matches_its_current_delivery_record(self):
+        provenance = json.loads((PROJECT/'assets/PROVENANCE.json').read_text(encoding='utf-8'))
+        for row in provenance['runtime_webp_compression_20261209']['files']:
+            with self.subTest(asset=row['path']):
+                data = (PROJECT/row['path']).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(), row['sha256'])
+                self.assertEqual(len(data), row['bytes'])
+                self.assertEqual(data[:4], b'RIFF')
+                self.assertEqual(data[8:12], b'WEBP')
+                self.assertTrue(row['dimensions_preserved'])
+                self.assertTrue(row['alpha_preserved'])
 
     def test_site_domain_blocks_release_without_printing_its_value(self):
         self.write('frontend/js/core/config.js', b'const apiBase = "https://INTERNAL.EXAMPLE/api";')

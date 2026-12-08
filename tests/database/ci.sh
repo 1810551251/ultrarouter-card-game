@@ -26,7 +26,7 @@ assert hashlib.file_digest(open('/tmp/node.tar.xz','rb'),'sha256').hexdigest()==
 PY
 tar -C /usr/local -xJf /tmp/node.tar.xz
 export PATH="/usr/local/go/bin:/usr/local/node-v24.11.1-linux-x64/bin:/usr/lib/postgresql/16/bin:$PATH"
-baseline=${GACHA_REVIEW_BASELINE:-90466f8ff8adf967e5110e557532a379674af85e}
+baseline=${GACHA_REVIEW_BASELINE:-5b164c92e588e520405867ea26f4b13c09da312a}
 mkdir -p /tmp/baseline /out
 git -c safe.directory=/src -C /src archive "$baseline" | tar -C /tmp/baseline -xf -
 git -c safe.directory=/src -C /src rev-parse HEAD > /out/candidate-commit.txt

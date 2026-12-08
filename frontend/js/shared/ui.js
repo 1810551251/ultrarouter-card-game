@@ -371,7 +371,7 @@ function uiModeHeroHTML(opts = {}) {
     </div>
     <div class="ui-mode-hero-actions">
       ${actionsHTML}
-      ${ruleKey ? `<button type="button" class="ui-rule-trigger" onclick="openRuleSheet('${esc(ruleKey)}', this)"><img src="assets/ui/stage2/hud-rule-book.png" alt="" aria-hidden="true"><span>规则</span></button>` : ""}
+      ${ruleKey ? `<button type="button" class="ui-rule-trigger" onclick="openRuleSheet('${esc(ruleKey)}', this)"><img src="assets/ui/stage2/hud-rule-book.webp" alt="" aria-hidden="true"><span>规则</span></button>` : ""}
     </div>
   </header>`;
 }
@@ -400,7 +400,7 @@ function openRuleSheet(ruleKey = "default", opener = document.activeElement) {
   showModal(`<h3>${esc(spec.title)}</h3>
     <section class="ui-rule-sheet" aria-label="${esc(spec.title)}">
       <div class="ui-rule-banner">
-        <img src="assets/ui/stage2/hud-rule-book.png" alt="" aria-hidden="true">
+        <img src="assets/ui/stage2/hud-rule-book.webp" alt="" aria-hidden="true">
         <div><b>核心机制速览</b><p>${esc(spec.summary)}</p></div>
       </div>
       <ol class="ui-rule-list">
@@ -441,7 +441,7 @@ function openStaminaSupplyModal(opener = document.activeElement) {
           <b>${esc(slot.name)}</b>
           <span>+${esc(slot.stamina)} 体力</span>
           <button type="button" class="stamina-claim-icon" aria-label="${esc(slot.name)}：${esc(state)}，体力 +${esc(slot.stamina)}" title="${esc(state)}" ${ready ? `onclick="claimQuickGalleyMeal('${esc(slot.id)}')"` : "disabled"}>
-            <img src="assets/ui/stage2/hud-stamina-plus.png" alt=""><span>${esc(state)}</span>
+            <img src="assets/ui/stage2/hud-stamina-plus.webp" alt=""><span>${esc(state)}</span>
           </button>
         </article>`;
       }).join("")}</div>`
@@ -454,7 +454,7 @@ function openStaminaSupplyModal(opener = document.activeElement) {
       name: label,
       count: owned,
       rarity: Number(amount) >= 120 ? "SSR" : Number(amount) >= 60 ? "SR" : "R",
-      img: "assets/ui/stage2/hud-stamina-plus.png",
+      img: "assets/ui/stage2/hud-stamina-plus.webp",
       disabled: owned <= 0,
       onclick: owned > 0 ? `useQuickStaminaPack('${id}')` : "",
       attrs: `data-quick-stamina-pack="${esc(id)}"`,
@@ -465,7 +465,7 @@ function openStaminaSupplyModal(opener = document.activeElement) {
     <section class="stamina-supply-modal" aria-label="体力快捷补给">
       <div class="stamina-supply-meter">
         <div>
-          <img src="assets/ui/stage2/hud-stamina-plus.png" alt="" aria-hidden="true">
+          <img src="assets/ui/stage2/hud-stamina-plus.webp" alt="" aria-hidden="true">
           <div>
             <div class="modal-note">当前储备体力</div>
             <strong>${esc(SAVE.stamina)} / ${esc(SAVE.staminaMax)}</strong>
@@ -1029,7 +1029,7 @@ function renderGacha() {
     <div class="pity-stage-card" style="--pity-deg:${pityDeg}deg">
       <div class="pity-ring-box" aria-hidden="true">
         <div class="pity-ring-dial">
-          <img src="assets/ui/stage3/pity-astrolabe.png" alt="">
+          <img src="assets/ui/stage3/pity-astrolabe.webp" alt="">
         </div>
         <span class="pity-ring-count">差 <b>${GACHA.pitySSR - pityDone}</b> 抽</span>
       </div>

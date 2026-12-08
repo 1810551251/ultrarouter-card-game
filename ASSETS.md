@@ -51,3 +51,19 @@ Rebuild metadata with `python scripts/build-item-icon-catalog.py`; reproduce cro
 ## 2026-12-07 竞技图标与资源岛
 
 `assets/ui/final-polish/competition-icons.png` 与 `resource-islands.png` 为 Magpie 生图小站 `llm-lyzm-xyz-406/gpt-image-2.6` 生成的 1536×1024 静态图集，均使用 3×2 CSS 格位。前者包含问号、奖杯、交叉剑、赏金币、公会旗、奖励箱；后者包含六种岛屿外观，其中金矿、宝石、芯片与奇物岛接入资源群岛。全程未读取、打开或视觉分析图片。任务、提示词及无图验证记录见 `docs/最终优化/`，来源记录见 `assets/PROVENANCE.json` 的 `competition_polish_20261207`。
+
+
+## Runtime WebP Optimization (2026-12-09)
+
+Before deployment, 188 runtime PNG files were converted to WebP and five large
+lossless WebP files were recompressed. The 969 runtime images decrease from
+620,630,251 to 270,783,162 bytes (56.4% smaller). No image is resized, cropped,
+stretched or redrawn; decoded alpha channels are byte-identical. RGB compression
+is lossy unless a file is explicitly marked lossless. Previously compact or
+lossy WebPs and the six specially licensed `xs039` images remain unchanged.
+
+The encoder is libwebp 1.6.0, method 4, with alpha quality 100. RGB quality is
+selected per file against measured native/display PSNR gates, with a lossless
+fallback. Current delivery paths, hashes, dimensions and metrics are recorded
+under `runtime_webp_compression_20261209` in `assets/PROVENANCE.json`. Earlier
+import records still describe original source bytes and their permission scope.

@@ -311,3 +311,17 @@ Delivery uses the existing player row lock and state transaction. The namespaced
 ## Fixed-quality choice chests (2026-12-07)
 
 Import `model/gacha_choice_chests.go` with the updated `gacha_items.go`, `gacha_actions.go` and `catalogs/gacha_items.json`. The additive `choice_chest` metadata is exposed by the existing item profile. `choice_chest_open` consumes exactly one stored material chest in the existing idempotent transaction and returns `artifact_loot`; chips use `count` for their selected slot (1?6). Quality comes from the server catalog. No acquisition source, initial grant or new database schema is configured. Include the frontend choice-chest scripts/styles and generated atlases; see [the complete item and UI integration notes](../docs/choice-chests.md). Run `TestChoiceChest` in the repository-required capped disposable host before deploying this backend. Local JavaScript and image-blocked browser checks do not substitute for Go host compilation.
+
+## Optional Sealed Gift Configuration
+
+Signed `SG2` gifts are disabled unless the deployment owner supplies a private
+`GACHA_REDEEM_CONFIG` file. Never embed encryption/binding keys, account-specific
+configuration, or signing private keys in the published source or image.
+Ordinary catalog gift codes do not require this optional configuration.
+
+Every valid sealed code is single-use per bound account. Its SHA-256 consumption
+marker persists in the existing mailbox ledger under the player row lock, in
+the same transaction as the resource grant and request receipt. Retrying the
+same committed request returns its receipt; a different request cannot redeem
+the same code again. Capacity/transaction failures do not consume the code, and
+deleting claimed mail does not erase consumption markers.

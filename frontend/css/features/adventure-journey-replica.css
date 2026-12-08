@@ -113,7 +113,7 @@ body[data-page="page-adventure"] #app #page-adventure .adv-icon-button{ display:
 
 body[data-page="page-adventure"] #app #page-adventure .adv-icon-button:hover{ background: var(--sea-light); }
 /* 插画只做氛围底图。左侧独立的浅色遮罩保证文字可读。 */
-body[data-page="page-adventure"] #app #page-adventure .adv-hero{ min-height: 274px; position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; background-color: #dbeee7; background-image: linear-gradient(90deg, #eaf4e9 0%, rgba(234,244,233,.96) 28%, rgba(234,244,233,.4) 53%, rgba(234,244,233,0) 72%), url("../../../assets/ui/module-replica/adventure/sunlit-archipelago.png"); background-size: cover; background-position: center, center 45%; }
+body[data-page="page-adventure"] #app #page-adventure .adv-hero{ min-height: 274px; position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; background-color: #dbeee7; background-image: linear-gradient(90deg, #eaf4e9 0%, rgba(234,244,233,.96) 28%, rgba(234,244,233,.4) 53%, rgba(234,244,233,0) 72%), url("../../../assets/ui/module-replica/adventure/sunlit-archipelago.webp"); background-size: cover; background-position: center, center 45%; }
 
 body[data-page="page-adventure"] #app #page-adventure .adv-hero-content{ position: relative; z-index: 1; padding: 30px 38px 28px; }
 
@@ -685,7 +685,7 @@ body[data-page="page-adventure"] #app #page-adventure .adv-view-nav{ gap: 6px; p
 
 body[data-page="page-adventure"] #app #page-adventure .adv-view-tab{ flex: 1; justify-content: center; border-radius: 10px; font-size: 12px; min-height: 42px; }
 
-body[data-page="page-adventure"] #app #page-adventure .adv-hero{ min-height: 238px; border-radius: 18px; background-image: linear-gradient(90deg, #eaf4e9 0%, rgba(234,244,233,.96) 44%, rgba(234,244,233,.4) 80%), url("../../../assets/ui/module-replica/adventure/sunlit-archipelago.png"); background-position: center, 62% center; }
+body[data-page="page-adventure"] #app #page-adventure .adv-hero{ min-height: 238px; border-radius: 18px; background-image: linear-gradient(90deg, #eaf4e9 0%, rgba(234,244,233,.96) 44%, rgba(234,244,233,.4) 80%), url("../../../assets/ui/module-replica/adventure/sunlit-archipelago.webp"); background-position: center, 62% center; }
 
 body[data-page="page-adventure"] #app #page-adventure .adv-hero-content{ padding: 24px 22px; }
 

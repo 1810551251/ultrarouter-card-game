@@ -90,6 +90,8 @@ def preview_handler(root=ROOT):
                 '.js': 'text/javascript; charset=utf-8',
                 '.css': 'text/css; charset=utf-8',
                 '.html': 'text/html; charset=utf-8',
+                '.webp': 'image/webp',
+                '.png': 'image/png',
             }.get(target.suffix, mimetypes.guess_type(str(target))[0] or 'application/octet-stream')
             self.send_content(200, content, content_type)
 

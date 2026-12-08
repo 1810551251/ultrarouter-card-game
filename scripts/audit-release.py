@@ -112,7 +112,6 @@ SCOPED_FILES = {
         'backend/model/gacha_festival.go', 'backend/model/catalogs/gacha_festival.json', 'backend/model/gacha_festival_test.go',
         'backend/model/gacha_mail.go', 'backend/model/catalogs/gacha_mail.json', 'backend/model/gacha_mail_test.go', 'backend/model/gacha_mail_database_test.go',
         'backend/model/gacha_sealed_gift.go', 'backend/model/gacha_sealed_gift_test.go',
-        'backend/model/gacha_sealed_gift_data.go',
         'backend/controller/gacha.go', 'backend/controller/gacha_authority_test.go',
         'backend/integration/gacha-routes.go.example', 'backend/integration/gacha-database.go.example',
         'backend/integration/gacha-ladder-worker.go.example',
@@ -201,14 +200,14 @@ def release_files():
                 relative.parts[:2] == ('assets', 'gen')
                 or relative.parts[:3] == ('assets', 'maps', 'migration')
                 or relative.parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3')}
-                or relative.as_posix() == 'assets/ui/items/expansion-icons.png'
-                or relative.as_posix() in {'assets/ui/module-replica/adventure/sunlit-archipelago.png', 'assets/ui/module-replica/summon/astral-summon-16.png'}
+                or relative.as_posix() == 'assets/ui/items/expansion-icons.webp'
+                or relative.as_posix() in {'assets/ui/module-replica/adventure/sunlit-archipelago.webp', 'assets/ui/module-replica/summon/astral-summon-16.webp'}
                 or relative.as_posix() in {
-                    'assets/ui/feedback/sunlit-reward-sheet.png', 'assets/ui/feedback/sunlit-summon-sheet.png',
-                    'assets/ui/final-polish/competition-icons.png', 'assets/ui/final-polish/resource-islands.png',
-                    'assets/ui/gold-lottery/machine-source.png', 'assets/ui/gold-lottery/rewards-source.png',
-                    'assets/ui/items/families-atlas.png', 'assets/ui/items/frames-atlas.png', 'assets/ui/items/items-atlas.png',
-                    'assets/ui/tower/tower-actions.png',
+                    'assets/ui/feedback/sunlit-reward-sheet.webp', 'assets/ui/feedback/sunlit-summon-sheet.webp',
+                    'assets/ui/final-polish/competition-icons.webp', 'assets/ui/final-polish/resource-islands.webp',
+                    'assets/ui/gold-lottery/machine-source.webp', 'assets/ui/gold-lottery/rewards-source.webp',
+                    'assets/ui/items/families-atlas.webp', 'assets/ui/items/frames-atlas.webp', 'assets/ui/items/items-atlas.webp',
+                    'assets/ui/tower/tower-actions.webp',
                 }
             )
             if not (generated_png or relative.as_posix() in {'assets/PROVENANCE.json', 'assets/ui/items/manifest.json', 'assets/ui/items/PROVENANCE.json', 'assets/ui/gold-lottery/manifest.json'}):

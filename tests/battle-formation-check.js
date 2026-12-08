@@ -99,7 +99,7 @@ test("server replacement identity refreshes the cached card and portrait path", 
 
 test("monster status expiry clears omitted status snapshots and dual bosses keep their portraits",async t=>{
   const h=harness(t);
-  const m={...unit(0,'enemy'),monsterId:'m060',bossRole:'main',boss:true,img:'content/monsters/m060/portrait.png',monsterStates:[{id:'blind',name:'盲目',turns:2}]};
+  const m={...unit(0,'enemy'),monsterId:'m060',bossRole:'main',boss:true,img:'content/monsters/m060/portrait.webp',monsterStates:[{id:'blind',name:'盲目',turns:2}]};
   const container=h.document.createElement('div');container.innerHTML=h.api.formationHTML([m],'enemy');
   assert.match(container.textContent,/正 BOSS/);assert.match(container.textContent,/盲目 2/);
   assert.equal(container.querySelector('.u-face').getAttribute('src'),m.img);

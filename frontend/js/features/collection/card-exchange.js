@@ -20,7 +20,7 @@ function summonChestShelf() {
   const round = Math.floor(claimed / tiers.length), cycle = tiers.at(-1).points;
   const points = Math.max(0, SAVE.totalPull - round * cycle);
   const boxes = SAVE.mats?.summon_sr_choice || 0;
-  return `<section class="summon-ledger"><header><div class="summon-ledger-brand"><img class="summon-ledger-ic" src="assets/ui/stage3/milestone-chest.png" alt="" aria-hidden="true"><div><small class="summon-ledger-kicker">✦ MILESTONE REWARDS</small><h3>常驻招募积分礼匣</h3></div></div><span class="summon-ledger-round">第 ${round+1} 轮 · <b>${Math.min(points,cycle)}</b> / ${cycle} 分</span></header>
+  return `<section class="summon-ledger"><header><div class="summon-ledger-brand"><img class="summon-ledger-ic" src="assets/ui/stage3/milestone-chest.webp" alt="" aria-hidden="true"><div><small class="summon-ledger-kicker">✦ MILESTONE REWARDS</small><h3>常驻招募积分礼匣</h3></div></div><span class="summon-ledger-round">第 ${round+1} 轮 · <b>${Math.min(points,cycle)}</b> / ${cycle} 分</span></header>
     <progress value="${Math.min(points,cycle)}" max="${cycle}" aria-label="本轮招募积分"></progress>
     <div class="summon-tiers">${tiers.map((tier,index) => {
       const order = round*tiers.length+index+1, taken = order<=claimed;

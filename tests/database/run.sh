@@ -3,7 +3,7 @@
 # Needs Go >=1.25, Python 3, GCC, MySQL and PostgreSQL; never a production DB.
 set -eu
 candidate=${1:?candidate source directory}
-baseline=${2:?immutable 90466f8 source directory}
+baseline=${2:?immutable deployed source directory}
 out=${3:-/out}
 harness="$candidate/tests/database"
 export GOMAXPROCS=1 GACHA_REQUIRE_DB_MATRIX=1 GACHA_REVIEW_OUTPUT="$out"

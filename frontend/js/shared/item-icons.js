@@ -84,9 +84,9 @@ function itemIcon(id, options = {}) {
   const mark = info.position || info.variant;
   const sprite = ITEM_ICON_DATA.sprites[info.sprite];
   const symbol = sprite?.sheet === 'choice-chests'
-    ? `<span class="item-symbol item-choice-chest-symbol" aria-hidden="true" style="background-image:url('assets/gen/choice-chests-atlas.png');background-size:500% 400%;background-position:${(sprite.cell%5)*25}% ${Math.floor(sprite.cell/5)*100/3}%"></span>`
+    ? `<span class="item-symbol item-choice-chest-symbol" aria-hidden="true" style="background-image:url('assets/gen/choice-chests-atlas.webp');background-size:500% 400%;background-position:${(sprite.cell%5)*25}% ${Math.floor(sprite.cell/5)*100/3}%"></span>`
     : sprite?.sheet === 'expansion'
-    ? `<span class="item-symbol item-expansion-symbol" aria-hidden="true" style="background-image:url('assets/ui/items/expansion-icons.png');background-size:400% 200%;background-position:${(sprite.cell%4)*100/3}% ${Math.floor(sprite.cell/4)*100}%"></span>`
+    ? `<span class="item-symbol item-expansion-symbol" aria-hidden="true" style="background-image:url('assets/ui/items/expansion-icons.webp');background-size:400% 200%;background-position:${(sprite.cell%4)*100/3}% ${Math.floor(sprite.cell/4)*100}%"></span>`
     : `<img class="item-symbol" src="${esc(info.portrait || `assets/ui/items/${info.sprite}.webp`)}" alt="" decoding="async" loading="lazy" draggable="false">`;
   return `<span class="item-icon at-icon" data-item-id="${esc(info.id)}" data-rarity-quality="${info.quality}" data-grade-rank="${rank}" ${itemTipAttributes(info.id,options.detail || options.effect || '',options.name || '')} data-item-quality="${info.quality}" role="img" aria-label="${esc(label)}" tabindex="0" style="--quality:${ITEM_QUALITY_COLORS[info.quality] || '#b6c4d1'};--item-frame:url('${esc(new URL(`assets/ui/items/frame-${info.quality}.webp`,document.baseURI).href)}')">${symbol}${mark ? `<b class="item-corner" aria-hidden="true">${esc(mark)}</b>` : ''}<i class="item-quality-marks" aria-hidden="true">${'◆'.repeat(Math.min(5,rank+1))}${rank>4?'✦':''}</i>${info.level ? `<small class="item-level" aria-hidden="true">${info.level}${info.rank ? `/${info.rank}` : ''}</small>` : ''}${info.identity?.bound ? itemStateBadge('bound','已绑定') : ''}${info.identity?.curio && info.identity.open ? itemStateBadge('open','已启封') : ''}</span>`;
 }

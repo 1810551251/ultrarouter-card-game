@@ -82,7 +82,7 @@ function renderAstralArtifactPool(body){
   const free=curios?false:artifactFreeToday(key),busy=astralSession.busy;
   const price=curios?rules.token_cost:rules.draw_token;
   const enabled=curios?rules.enabled:chips?chipRules()?.enabled:true;
-  const icon=curios?'assets/ui/items/curio_guard.webp':`assets/ui/stage3/pool-${pool}.png`;
+  const icon=curios?'assets/ui/items/curio_guard.webp':`assets/ui/stage3/pool-${pool}.webp`;
   const drawButton=n=>{
     const quote=artifactDrawQuote(key,n,price),cost=`${quote.amount} ${quote.resource==='ticket'?ticket:'代币'}`;
     return n===100?`<button type="button" class="text-action" data-astral-draw="100" onclick="drawAstralPool(100)" ${busy||!enabled||!quote.available?'disabled':''}>召唤百次 · ${cost} ›</button>`:`<button type="button" class="gbtn ${n===10?'gbtn-gold':''}" data-astral-draw="${n}" onclick="drawAstralPool(${n})" ${busy||!enabled||!quote.available?'disabled':''}><span>${n===1?'召唤一次':'召唤十次'}</span><span class="sub">${cost}</span></button>`;

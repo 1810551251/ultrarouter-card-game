@@ -103,7 +103,7 @@ test('SVG interface icons are replaced while all 15 distinct adventure atlas cel
     const source=read(file);assert.match(source,/sunlitIcon/);assert.equal(source.includes('<svg class="ui-icon'),false);
   }
   assert.match(read('frontend/js/features/activities/adventure.js'),/data-island-art="\$\{i\}"/);
-  assert.equal(fs.existsSync(path.join(ROOT,'assets/gen/adventure-islands-atlas.png')),true);
-  assert.equal(fs.existsSync(path.join(ROOT,'assets/gen/sunlit-ui-icons-atlas.png')),true);
-  assert.equal(fs.existsSync(path.join(ROOT,'assets/gen/sunlit-buttons-atlas.png')),true);
+  assert.equal(fs.existsSync(path.join(ROOT,'assets/gen/adventure-islands-atlas.webp')),true);
+  assert.equal(fs.existsSync(path.join(ROOT,'assets/gen/sunlit-ui-icons-atlas.webp')),true);
+  assert.equal(fs.existsSync(path.join(ROOT,'assets/gen/sunlit-buttons-atlas.webp')),true);
 });

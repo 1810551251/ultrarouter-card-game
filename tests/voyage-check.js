@@ -72,7 +72,7 @@ test("migration chapter detail displays the server six-slot roster, both bosses 
   find('[data-voy-point="v5s3"]').click();
   assert.equal(all('.voy-migration-enemies figure').length,6);assert.equal(all('.voy-migration-enemies .is-boss').length,2);
   assert.match(find('.voy-detail').textContent,/正 Boss/);assert.match(find('.voy-detail').textContent,/副 Boss/);
-  assert(find('.migration-art').style.backgroundImage.includes('c5.png'));
+  assert(find('.migration-art').style.backgroundImage.includes('c5.webp'));
   assert(!find('.voy-detail').textContent.includes('深渊主宰'));
   assert.match(find('.voy-briefing').textContent,/沿用卡牌规则/);
   find('[data-voy-start]').click();assert.equal(dom.window.started,'v5s3');

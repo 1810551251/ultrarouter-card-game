@@ -388,7 +388,7 @@ body[data-page="page-tower"]:not(.in-battle) #pages{padding-bottom:0;overflow:hi
 body[data-page="page-tower"] #page-tower.active{height:100%;min-height:0}
 body[data-page="page-tower"] #tower-body{height:100%}
 body[data-page="page-tower"] #tower-body .tower-scene{height:100%;min-height:0}
-.tower-art{display:inline-block;flex:none;width:54px;height:72px;background-image:url('../../../assets/ui/tower/tower-actions.png');background-size:400% 200%;background-position:0 0;border-radius:10px;vertical-align:middle;pointer-events:none}
+.tower-art{display:inline-block;flex:none;width:54px;height:72px;background-image:url('../../../assets/ui/tower/tower-actions.webp');background-size:400% 200%;background-position:0 0;border-radius:10px;vertical-align:middle;pointer-events:none}
 .tower-art[data-tower-art="loot"]{background-position:33.333333% 0}
 .tower-art[data-tower-art="ranking"]{background-position:66.666667% 0}
 .tower-art[data-tower-art="sweep"]{background-position:100% 0}

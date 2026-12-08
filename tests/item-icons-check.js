@@ -23,7 +23,7 @@ test('all static items resolve to generated assets and every card/artifact quali
   for(const id of Object.keys(f.profile.items.items)){
     const info=f.api.itemInfo(id);assert.ok(manifest.sprites[info.sprite],id);
     const sheet=manifest.sprites[info.sprite].sheet;
-    const asset=sheet==='choice-chests'?'assets/gen/choice-chests-atlas.png':`assets/ui/items/${sheet==='expansion'?'expansion-icons.png':info.sprite+'.webp'}`;
+    const asset=sheet==='choice-chests'?'assets/gen/choice-chests-atlas.webp':`assets/ui/items/${sheet==='expansion'?'expansion-icons.webp':info.sprite+'.webp'}`;
     assert.ok(fs.existsSync(path.join(__dirname,'..',asset)),id);
     assert.ok(fs.existsSync(path.join(__dirname,'../assets/ui/items',`frame-${info.quality}.webp`)),id);
     const node=f.doc.createElement('div');node.innerHTML=f.api.itemIcon(id);

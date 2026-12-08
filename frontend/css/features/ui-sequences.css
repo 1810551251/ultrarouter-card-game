@@ -44,7 +44,7 @@
 }
 #reward-fx .ui-sequence-sprite {
   width: min(176px, 40vw);
-  background-image: url("../../../assets/ui/stage3/fx-reward-sheet.png");
+  background-image: url("../../../assets/ui/stage3/fx-reward-sheet.webp");
 }
 .ui-sequence-caption {
   border: 1px solid var(--border-gold);

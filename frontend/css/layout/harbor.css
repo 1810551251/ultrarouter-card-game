@@ -191,7 +191,7 @@
 .home-lobby-shell { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:18px; width:min(100%,var(--shell-max)); margin:0 auto; padding:16px 20px 20px; align-items:start; }
 .home-lobby-shell > * { min-width:0; }
 #page-home #home-hero.home-mascot-stage { height:650px; min-height:0; border:1px solid var(--border-subtle); border-radius:var(--radius-panel); isolation:isolate; background:var(--bg-void); box-shadow:var(--shadow-glass); }
-#page-home #home-hero .hero-bg { background:url("../../../assets/ui/stage3/harbor-stage-bg.png") center / cover no-repeat; filter:none; opacity:.72; }
+#page-home #home-hero .hero-bg { background:url("../../../assets/ui/stage3/harbor-stage-bg.webp") center / cover no-repeat; filter:none; opacity:.72; }
 #page-home #home-hero::after { z-index:0; pointer-events:none; background:linear-gradient(180deg,rgba(11,18,32,.75),transparent 25%,transparent 65%,rgba(11,18,32,.92)); }
 .home-mascot-stage .captain-mast { z-index:4; inset:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:12px; color:var(--text-1); }
 .home-mascot-stage .captain-mast-identity { gap:8px; flex:1 1 170px; }
@@ -230,7 +230,7 @@
 .todo-copy small { color:var(--text-2); font-size:10px; line-height:1.4; overflow-wrap:anywhere; }
 .todo-capsule.is-ready { border-color:var(--border-gold); }
 .portal-card { position:relative; min-width:0; overflow:hidden; border:1px solid var(--border-subtle); border-radius:var(--radius-panel); background:var(--surface-solid-1); box-shadow:var(--shadow-card); }
-.portal-campaign { background:linear-gradient(90deg,rgba(11,18,32,.92),rgba(11,18,32,.42)),url("../../../assets/ui/stage3/portal-campaign-bg.png") center / cover; border-color:var(--border-gold); }
+.portal-campaign { background:linear-gradient(90deg,rgba(11,18,32,.92),rgba(11,18,32,.42)),url("../../../assets/ui/stage3/portal-campaign-bg.webp") center / cover; border-color:var(--border-gold); }
 .portal-campaign-launch { display:flex; flex-direction:column; align-items:flex-start; gap:10px; width:100%; min-height:180px; padding:20px 24px; border:0; background:none; color:var(--text-1); text-align:left; cursor:pointer; }
 .portal-kicker { color:var(--accent-gold); font-size:10px; font-weight:700; letter-spacing:1.5px; }
 .portal-title { font-size:clamp(20px,2vw,28px); }
@@ -245,8 +245,8 @@
 .portal-mini-btn { display:flex; align-items:center; gap:4px; min-height:44px; padding:4px 7px; background:var(--surface-2); border:1px solid var(--border-subtle); border-radius:var(--radius-control); color:var(--text-1); font-size:11px; cursor:pointer; }
 .portal-mini-btn img { width:26px; height:26px; object-fit:contain; }
 .portal-subgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-.portal-voyage { display:flex; flex-direction:column; justify-content:space-between; min-height:170px; gap:8px; padding:16px; background:linear-gradient(180deg,rgba(11,18,32,.75),rgba(11,18,32,.96)),url("../../../assets/ui/stage3/portal-voyage-bg.png") center / cover; }
-.portal-summon { display:flex; flex-direction:column; justify-content:space-between; min-height:170px; gap:8px; padding:16px; background:linear-gradient(180deg,rgba(11,18,32,.76),rgba(11,18,32,.92)),url("../../../assets/ui/stage3/portal-summon-bg.png") center / cover; }
+.portal-voyage { display:flex; flex-direction:column; justify-content:space-between; min-height:170px; gap:8px; padding:16px; background:linear-gradient(180deg,rgba(11,18,32,.75),rgba(11,18,32,.96)),url("../../../assets/ui/stage3/portal-voyage-bg.webp") center / cover; }
+.portal-summon { display:flex; flex-direction:column; justify-content:space-between; min-height:170px; gap:8px; padding:16px; background:linear-gradient(180deg,rgba(11,18,32,.76),rgba(11,18,32,.92)),url("../../../assets/ui/stage3/portal-summon-bg.webp") center / cover; }
 .portal-hall-cta { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:44px; padding:7px 10px; border:1px solid var(--border-gold); border-radius:var(--radius-control); background:var(--surface-2); color:var(--accent-gold-strong); font:700 13px var(--font-sans); cursor:pointer; }
 .portal-hall-cta img { width:28px; height:28px; object-fit:contain; }
 .portal-hall-cta .ui-art { --art-size:26px; }

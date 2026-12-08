@@ -6,9 +6,9 @@
 #topbar .res, #topbar .res-summon-pill { background:var(--surface-solid-1); box-shadow:var(--shadow-card); }
 .subpage-bar { background:linear-gradient(90deg,var(--surface-solid-1),var(--surface-solid-2)); }
 #page-home #home-hero::after { background:linear-gradient(180deg,#fffdf6a6,transparent 35%,transparent 55%,#eff7f2e8); }
-.portal-campaign { background-image:linear-gradient(90deg,#fffdf6f2,#eff7f2ba),url('../../../assets/ui/stage3/portal-campaign-bg.png'); }
-.portal-voyage { background-image:linear-gradient(180deg,#fffdf6d6,#eff7f2eb),url('../../../assets/ui/stage3/portal-voyage-bg.png'); }
-.portal-summon { background-image:linear-gradient(180deg,#fffdf6d6,#eff7f2eb),url('../../../assets/ui/stage3/portal-summon-bg.png'); }
+.portal-campaign { background-image:linear-gradient(90deg,#fffdf6f2,#eff7f2ba),url('../../../assets/ui/stage3/portal-campaign-bg.webp'); }
+.portal-voyage { background-image:linear-gradient(180deg,#fffdf6d6,#eff7f2eb),url('../../../assets/ui/stage3/portal-voyage-bg.webp'); }
+.portal-summon { background-image:linear-gradient(180deg,#fffdf6d6,#eff7f2eb),url('../../../assets/ui/stage3/portal-summon-bg.webp'); }
 .home-tools button, .home-tools [role=tooltip], .home-tool-label { background:var(--surface-solid-1); color:var(--text-1); }
 .gbtn:not(.gbtn-primary):not(.gbtn-gold), .ws-command, .team-slot.empty { background:var(--surface-solid-2); color:var(--text-1); }
 .gbtn:disabled, #modal-box .gbtn:disabled { background:var(--surface-solid-2); color:var(--text-2); opacity:1; }

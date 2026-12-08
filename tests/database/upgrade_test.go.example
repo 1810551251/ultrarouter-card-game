@@ -83,6 +83,24 @@ func reviewAccountAssets(state *model.GachaGameState) map[string]any {
 	return out
 }
 
+func reviewExpectedUpgradeAssets(t *testing.T, old *model.GachaGameState) map[string]any {
+	t.Helper()
+	expected := reviewAccountAssets(old)
+	stock := expected["gem_inventory"].(map[string]any)
+	// This immutable corpus owns basic ruby gems. Verify the explicit wire-key
+	// conversion and fixed compensation rather than normalizing the expectation.
+	if amount, legacy := stock["ruby"]; legacy {
+		delete(stock, "ruby")
+		key := "g2:ruby:blue:blaze:1:1:0::0"
+		require.NotContains(t, stock, key)
+		stock[key] = amount
+		mats := expected["mats"].(map[string]any)
+		dust, _ := mats["gem_dust"].(float64)
+		mats["gem_dust"] = dust + 100
+	}
+	return expected
+}
+
 func TestReviewProduceLegacy(t *testing.T) {
 	if os.Getenv("REVIEW_PHASE") != "baseline" {
 		t.Skip("legacy producer is run only on the immutable upstream source")
@@ -152,6 +170,18 @@ func TestReviewProduceLegacy(t *testing.T) {
 					state.Guild.BossHP = 1 + i*227
 					state.Guild.TotalDamage = state.Guild.BossMaxHP - state.Guild.BossHP
 					state.Guild.MyDamage = state.Guild.TotalDamage
+					// A v4 baseline persists the selected boss in both views.
+					// Use wire fields so pre-v4 baselines remain compilable.
+					guildJSON, err := json.Marshal(state.Guild)
+					require.NoError(t, err)
+					var guildFields map[string]any
+					require.NoError(t, json.Unmarshal(guildJSON, &guildFields))
+					if health, ok := guildFields["raid_hp"].(map[string]any); ok {
+						health["1"] = state.Guild.BossHP
+						guildJSON, err = json.Marshal(guildFields)
+						require.NoError(t, err)
+						require.NoError(t, json.Unmarshal(guildJSON, state.Guild))
+					}
 					seedGachaState(t, user.Id, state)
 				}
 				if i%8 == 0 {
@@ -198,7 +228,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					var old model.GachaGameState
 					require.NoError(t, json.Unmarshal(record.Save, &old))
 					state := gachaState(t, record.ID, now)
-					require.Equal(t, reviewAccountAssets(&old), reviewAccountAssets(state), "upgrade preserves each owned asset, squad order, mail, and earned star")
+					require.Equal(t, reviewExpectedUpgradeAssets(t, &old), reviewAccountAssets(state), "upgrade preserves owned assets with the exact documented gem conversion")
 					again := gachaState(t, record.ID, now)
 					require.Equal(t, reviewAccountAssets(state), reviewAccountAssets(again), "normalization is idempotent")
 					firstJSON, err := json.Marshal(state)

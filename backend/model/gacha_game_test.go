@@ -1931,6 +1931,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 			t.Run("fleet_boards_backfill_and_cooperative_rewards", func(t *testing.T) { testGachaFleetDatabase(t, now) })
 			t.Run("voyage_sweeps_share_challenge_limits_without_replaying_rewards", func(t *testing.T) { testGachaVoyageSweepDatabase(t, now) })
 			t.Run("mail_claims_are_account_scoped_transactional_and_replay_safe", func(t *testing.T) { testGachaMailDatabase(t, now) })
+			t.Run("sealed_gifts_require_private_configuration_and_single_use", func(t *testing.T) { testGachaSealedGiftDatabase(t, now) })
 
 			t.Run("rankings_are_current_stable_public_snapshots_and_exclude_disabled_players", func(t *testing.T) {
 				user, other := gachaUser(t), gachaUser(t)
@@ -3219,14 +3220,16 @@ func runGachaProgressionMatrix(t *testing.T, now time.Time) {
 // omitted empty maps. Compare every serialized field, including all balances,
 // inventory, reports and revisions, without treating internal caches as assets.
 func assertGachaWireEqual(t *testing.T, expected, actual any, message ...any) bool {
- t.Helper()
- left, err := common.Marshal(expected)
- require.NoError(t, err)
- right, err := common.Marshal(actual)
- require.NoError(t, err)
- return assert.JSONEq(t, string(left), string(right), message...)
+	t.Helper()
+	left, err := common.Marshal(expected)
+	require.NoError(t, err)
+	right, err := common.Marshal(actual)
+	require.NoError(t, err)
+	return assert.JSONEq(t, string(left), string(right), message...)
 }
 func requireGachaWireEqual(t *testing.T, expected, actual any, message ...any) {
- t.Helper()
- if !assertGachaWireEqual(t, expected, actual, message...) { t.FailNow() }
+	t.Helper()
+	if !assertGachaWireEqual(t, expected, actual, message...) {
+		t.FailNow()
+	}
 }

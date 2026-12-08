@@ -1,10 +1,10 @@
 /* Raster art only. Live labels, focus outlines and disabled states stay in the DOM. */
-.ui-icon.sunlit-icon { display:inline-block; flex:none; width:22px; height:22px; background-image:url('../../../assets/gen/sunlit-ui-icons-atlas.png'); background-size:600% 400%; background-position:var(--sunlit-x,0%) var(--sunlit-y,0%); background-repeat:no-repeat; vertical-align:middle; }
+.ui-icon.sunlit-icon { display:inline-block; flex:none; width:22px; height:22px; background-image:url('../../../assets/gen/sunlit-ui-icons-atlas.webp'); background-size:600% 400%; background-position:var(--sunlit-x,0%) var(--sunlit-y,0%); background-repeat:no-repeat; vertical-align:middle; }
 .item-icon .item-choice-chest-symbol { display:block; background-repeat:no-repeat; }
 body[data-page="page-adventure"] #app #page-adventure .adv-isle.adv-painted-island {
   width:98px; height:90px; left:50%; top:45%; border:0; border-radius:0; box-shadow:none;
   transform:translate(-50%,-50%); filter:drop-shadow(0 3px 2px #25464c22);
-  background:url('../../../assets/gen/adventure-islands-atlas.png') var(--island-x,0%) var(--island-y,0%) / 500% 300% no-repeat;
+  background:url('../../../assets/gen/adventure-islands-atlas.webp') var(--island-x,0%) var(--island-y,0%) / 500% 300% no-repeat;
 }
 body[data-page="page-adventure"] #app #page-adventure .adv-isle.adv-painted-island::before,
 body[data-page="page-adventure"] #app #page-adventure .adv-isle.adv-painted-island::after { content:none; }
@@ -25,7 +25,7 @@ body #app .gbtn::after,body #modal-box .gbtn::after,
 body[data-page="page-adventure"] #app #page-adventure .adv-button::after,
 body[data-page="page-adventure"] #modal-box .adv-button::after {
   content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; border-radius:inherit;
-  background:url('../../../assets/gen/sunlit-buttons-atlas.png') var(--plate-x) var(--plate-y) / 200% 300% no-repeat;
+  background:url('../../../assets/gen/sunlit-buttons-atlas.webp') var(--plate-x) var(--plate-y) / 200% 300% no-repeat;
 }
 body #app .gbtn-primary,body #modal-box .gbtn-primary,
 body[data-page="page-adventure"] #app #page-adventure .adv-button.adv-primary,

@@ -24,6 +24,26 @@ var highSeasReviewFormations = []struct {
 	{"rain_escort", []string{"c24", "c11", "c10", "c25", "c17", "c26"}},
 }
 
+func requireHighSeasEncounter(t *testing.T, stage GachaStage, report *GachaBattleReport) {
+	t.Helper()
+	require.Len(t, report.Allies, GachaSquadLimit)
+	require.Len(t, report.Waves, stage.Waves)
+	if len(stage.MonsterTeam) > 0 {
+		require.Len(t, report.Waves, 1)
+		require.Len(t, report.Waves[0], len(stage.MonsterTeam))
+		for slot, id := range stage.MonsterTeam {
+			unit := report.Waves[0][slot]
+			require.Equal(t, id, unit.MonsterID)
+			require.Equal(t, slot, unit.Slot)
+			require.Equal(t, id == stage.MainBoss || id == stage.SubBoss, unit.Boss)
+		}
+	} else if stage.Guard != "" {
+		require.True(t, slices.ContainsFunc(report.Waves[len(report.Waves)-1], func(unit GachaBattleUnit) bool {
+			return unit.GirlID == stage.Guard
+		}), "the named guard must remain in the terminal wave")
+	}
+}
+
 // Browser and economy checks need the production catalog even when the optional
 // large combat matrices are omitted from a bounded verification run.
 func TestGachaHighSeasExportCatalog(t *testing.T) {
@@ -128,14 +148,7 @@ func TestGachaHighSeasCombatMatrix(t *testing.T) {
 							for seed := range seeds {
 								report, err := simulateGachaCombat(state, stage, difficultyRNG(seedStart+seed))
 								require.NoError(t, err)
-								require.Len(t, report.Allies, 6)
-								require.Len(t, report.Waves, 2+tier)
-								if tier == 2 {
-									require.NotEmpty(t, base.Guard)
-									require.True(t, slices.ContainsFunc(report.Waves[len(report.Waves)-1], func(unit GachaBattleUnit) bool {
-										return unit.GirlID == base.Guard
-									}), "the named guard must remain in terminal and preceding nightmare nodes")
-								}
+								requireHighSeasEncounter(t, stage, report)
 								if report.Win {
 									row.Wins++
 								}
@@ -230,8 +243,7 @@ func TestGachaHighSeasAllRouteCombatCoverage(t *testing.T) {
 						for seed := range seeds {
 							report, err := simulateGachaCombat(state, stage, difficultyRNG(seedStart+seed))
 							require.NoError(t, err)
-							require.Len(t, report.Allies, 6)
-							require.Len(t, report.Waves, 2+tier)
+							requireHighSeasEncounter(t, stage, report)
 							if report.Win {
 								row.Wins++
 								wins++
@@ -261,7 +273,7 @@ func TestGachaHighSeasAllRouteCombatCoverage(t *testing.T) {
 // Compare both existing six-card teams at each tier's opening level and the
 // previous red breakthrough, with legal mature training in the other systems.
 func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testing.T) {
-	const seeds, seedStart, grade = 8, 5000, 6
+	const seeds, seedStart = 8, 5000
 	type result struct {
 		Stage      string   `json:"stage"`
 		Formation  string   `json:"formation"`
@@ -277,7 +289,20 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 	}
 	var rows []result
 	coveredMaterials, coveredStages := map[string]bool{}, map[string]bool{}
-	for tierIndex, tier := range gachaTraining.BreakMaterials {
+	for _, tier := range gachaTraining.BreakMaterials {
+		grade, priorPlus := -1, -1
+		for index, rule := range gachaTraining.Grades {
+			for plus, level := range rule.PlusLevels {
+				if level == tier.Level && gachaBreakMaterials(index, plus+1) != nil {
+					grade, priorPlus = index, plus
+					break
+				}
+			}
+			if grade >= 0 {
+				break
+			}
+		}
+		require.NotEqual(t, -1, grade, "each material tier must fund a reachable breakthrough")
 		var route []string
 		for _, chapter := range gachaVoyage.Chapters[4:] {
 			if first := gachaVoyage.Stages[chapter.Routes["story"][0]]; first.CaptainMin == tier.Level {
@@ -286,7 +311,7 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 			}
 		}
 		require.Len(t, route, 3, "each material tier must open with three ordinary sources")
-		require.Equal(t, tier.Materials, gachaBreakMaterials(grade, tierIndex+1), "the next, unpurchased breakthrough must require this tier")
+		require.Equal(t, tier.Materials, gachaBreakMaterials(grade, priorPlus+1), "the next, unpurchased breakthrough must require this tier")
 		for _, key := range route {
 			point := gachaVoyage.Stages[key]
 			var materials []string
@@ -305,7 +330,7 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 					state := guildTrainedReviewPlayer(t, formation.team, tier.Level, "mature")
 					for _, id := range formation.team {
 						state.Girls[id].Training.Grade = grade
-						state.Girls[id].Training.Plus = tierIndex
+						state.Girls[id].Training.Plus = priorPlus
 					}
 					for _, materialTier := range gachaTraining.BreakMaterials {
 						for id := range materialTier.Materials {
@@ -322,7 +347,7 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 					stage, err := issueGachaCombatStage(point.GachaStage, &GachaRunSnapshot{Squad: formation.team}, state.Cleared)
 					require.NoError(t, err)
 					row := result{Stage: key, Formation: formation.name, Materials: materials, Level: tier.Level, Grade: grade,
-						Plus: tierIndex, Power: power, Samples: seeds, SeedStart: seedStart}
+						Plus: priorPlus, Power: power, Samples: seeds, SeedStart: seedStart}
 					for seed := range seeds {
 						report, err := simulateGachaCombat(state, stage, difficultyRNG(seedStart+seed))
 						require.NoError(t, err)
@@ -336,7 +361,7 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 						}
 					}
 					rows = append(rows, row)
-					t.Logf("stage=%s team=%s level=%d red_plus=%d wins=%d/%d three_stars=%d", key, formation.name, tier.Level, tierIndex, row.Wins, seeds, row.ThreeStars)
+					t.Logf("stage=%s team=%s level=%d grade=%d plus=%d wins=%d/%d three_stars=%d", key, formation.name, tier.Level, grade, priorPlus, row.Wins, seeds, row.ThreeStars)
 				}
 				require.Positive(t, threeStars, "a material source must have an observed three-star path before its own breakthrough is purchased")
 			})
@@ -348,7 +373,7 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 		require.NoError(t, os.MkdirAll(output, 0755))
 		data, err := json.MarshalIndent(map[string]any{"seeds": seeds, "seed_start": seedStart, "source_sha256": highSeasReviewHashes(),
 			"formations": highSeasReviewTeams(), "materials": len(coveredMaterials), "nodes": len(coveredStages),
-			"fixture": "legal mature investment, at the material opening level and red plus 0..4; no advanced materials granted",
+			"fixture": "legal mature investment at the material opening level, immediately before its first funded breakthrough; no advanced materials granted",
 			"rows":    rows}, "", "  ")
 		require.NoError(t, err)
 		require.NoError(t, os.WriteFile(filepath.Join(output, "high-seas-material-three-stars.json"), append(data, '\n'), 0644))

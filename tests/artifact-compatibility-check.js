@@ -60,7 +60,7 @@ test('expanded pools and icon mappings cover each new family without reusing old
  for(const band of ['offense','guard','rhythm'])assert.equal(Object.values(profile.chips_v4.families).filter(f=>!f.core&&f.band===band).length*6,24);
  const manifest=JSON.parse(fs.readFileSync('assets/ui/items/manifest.json','utf8'));
  for(const id of ['cinder','verdant','tideglass','stormglass','nightprism','nova','bastion','flux'])assert.equal(manifest.sprites[id].sheet,'expansion');
- assert.ok(fs.statSync('assets/ui/items/expansion-icons.png').size>0);
+ assert.ok(fs.statSync('assets/ui/items/expansion-icons.webp').size>0);
 });
 test('original repository families are unchanged and only expansion initial gem stats are tenfold',()=>{
  const {api}=fixture();

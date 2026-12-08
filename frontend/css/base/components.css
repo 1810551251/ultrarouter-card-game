@@ -460,7 +460,7 @@ body.in-battle #app {
   overflow: hidden;
   background:
     linear-gradient(90deg, var(--surface-1) 0%, var(--surface-1) 56%, var(--surface-1) 100%),
-    url("../../../assets/ui/stage2/mode-hero-bg.png") center / cover no-repeat;
+    url("../../../assets/ui/stage2/mode-hero-bg.webp") center / cover no-repeat;
   box-shadow: var(--shadow-glass);
 }
 .ui-mode-hero-copy {

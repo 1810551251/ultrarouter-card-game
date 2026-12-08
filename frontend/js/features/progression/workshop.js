@@ -89,7 +89,7 @@ function workshopSectionIcon(tab) {
 function workshopHeader(view,girl,own) {
   const cards = GIRLS.filter(card => SAVE.girls[card.id]?.star);
   const secIcon = workshopSectionIcon(view.tab), iconSrc = secIcon.includes(".") ? `assets/gen/ui-${secIcon}` : `assets/gen/ui-${secIcon}.webp`;
-  return `<header class="ws-head ws-commandbar"><button type="button" class="ws-command ws-return" onclick="closeModal()">‹ 返回编队</button><div class="ws-partner-switch"><button type="button" class="ws-partner-arrow" data-workshop-cycle="-1" aria-label="上一位角色" onclick="cycleWorkshopHero(-1)" ${cards.length < 2 ? "disabled" : ""}>‹</button><details class="ws-character-picker"><summary aria-label="切换培养角色"><img src="${esc(girl.img)}" alt=""><span><b>${esc(girl.name)}</b><small>${esc(girl.rarity)} · Lv.${own.level} · ${own.star}星</small></span><i>切换伙伴 ⌄</i></summary><div class="ws-character-grid" aria-label="选择已拥有角色">${cards.map(card => `<button type="button" data-workshop-hero="${card.id}" aria-pressed="${card.id === girl.id}" onclick="switchWorkshopHero('${card.id}')"><img src="${esc(card.img)}" alt="" loading="lazy"><span>${esc(card.name)}</span><small>Lv.${SAVE.girls[card.id].level}</small></button>`).join("")}</div></details><button type="button" class="ws-partner-arrow" data-workshop-cycle="1" aria-label="下一位角色" onclick="cycleWorkshopHero(1)" ${cards.length < 2 ? "disabled" : ""}>›</button></div><div class="ws-head-right"><button type="button" class="ws-command ws-loadout-btn" onclick="openQuickLoadoutSubmodal('${girl.id}')" title="一屏总览芯片、宝石、奇物、藏具与灵印"><img src="assets/gen/ui-loadout.png" alt=""><span>装配总览</span></button><span class="ws-header-seal"><img src="${iconSrc}" alt=""><span>${esc(workshopTabName(view.tab))}</span></span></div></header>`;
+  return `<header class="ws-head ws-commandbar"><button type="button" class="ws-command ws-return" onclick="closeModal()">‹ 返回编队</button><div class="ws-partner-switch"><button type="button" class="ws-partner-arrow" data-workshop-cycle="-1" aria-label="上一位角色" onclick="cycleWorkshopHero(-1)" ${cards.length < 2 ? "disabled" : ""}>‹</button><details class="ws-character-picker"><summary aria-label="切换培养角色"><img src="${esc(girl.img)}" alt=""><span><b>${esc(girl.name)}</b><small>${esc(girl.rarity)} · Lv.${own.level} · ${own.star}星</small></span><i>切换伙伴 ⌄</i></summary><div class="ws-character-grid" aria-label="选择已拥有角色">${cards.map(card => `<button type="button" data-workshop-hero="${card.id}" aria-pressed="${card.id === girl.id}" onclick="switchWorkshopHero('${card.id}')"><img src="${esc(card.img)}" alt="" loading="lazy"><span>${esc(card.name)}</span><small>Lv.${SAVE.girls[card.id].level}</small></button>`).join("")}</div></details><button type="button" class="ws-partner-arrow" data-workshop-cycle="1" aria-label="下一位角色" onclick="cycleWorkshopHero(1)" ${cards.length < 2 ? "disabled" : ""}>›</button></div><div class="ws-head-right"><button type="button" class="ws-command ws-loadout-btn" onclick="openQuickLoadoutSubmodal('${girl.id}')" title="一屏总览芯片、宝石、奇物、藏具与灵印"><img src="assets/gen/ui-loadout.webp" alt=""><span>装配总览</span></button><span class="ws-header-seal"><img src="${iconSrc}" alt=""><span>${esc(workshopTabName(view.tab))}</span></span></div></header>`;
 }
 function switchWorkshopHero(id) {
   const view=currentWorkshop();
@@ -836,14 +836,14 @@ function renderArtifactPool() {
       ...(world ? [{
         key: "world",
         label: "强者世界",
-        icon: "assets/ui/stage3/pool-world.png",
+        icon: "assets/ui/stage3/pool-world.webp",
         tag: "限定SSR",
         sub: `限定券 ×${typeof formatCurrency === "function" ? formatCurrency(SAVE?.mats?.limited_ticket || 0) : (SAVE?.mats?.limited_ticket || 0)}`,
       }] : []),
       {
         key: "heroes",
         label: "常驻角色",
-        icon: "assets/ui/stage3/pool-heroes.png",
+        icon: "assets/ui/stage3/pool-heroes.webp",
         tag: "90保底",
         sub: `招募券 ×${typeof formatCurrency === "function" ? formatCurrency(SAVE?.progression?.permits || 0) : (SAVE?.progression?.permits || 0)}`,
       },
@@ -851,14 +851,14 @@ function renderArtifactPool() {
         {
           key: "gems",
           label: "宝石星匣",
-          icon: "assets/ui/stage3/pool-gems.png",
+          icon: "assets/ui/stage3/pool-gems.webp",
           tag: gemFree ? "今日免费" : "",
           sub: `宝石券 ×${typeof formatCurrency === "function" ? formatCurrency(SAVE?.mats?.gem_ticket || 0) : (SAVE?.mats?.gem_ticket || 0)}`,
         },
         {
           key: "chips",
           label: "芯片矩阵",
-          icon: "assets/ui/stage3/pool-chips.png",
+          icon: "assets/ui/stage3/pool-chips.webp",
           tag: chipFree ? "今日免费" : "",
           sub: `芯片券 ×${typeof formatCurrency === "function" ? formatCurrency(SAVE?.mats?.chip_ticket || 0) : (SAVE?.mats?.chip_ticket || 0)}`,
         },
@@ -867,7 +867,7 @@ function renderArtifactPool() {
       ...(gold ? [{
         key: "gold",
         label: "金币抽奖",
-        icon: "assets/ui/stage3/pool-gold.png",
+        icon: "assets/ui/stage3/pool-gold.webp",
         tag: "",
         sub: Store.profile?.gold_draw ? `剩余 ${Math.max(0, Store.profile.gold_draw.daily_limit - (SAVE?.daily?.gold_draws || 0))}/${Store.profile.gold_draw.daily_limit}` : "每日轮盘",
       }] : []),
@@ -894,7 +894,7 @@ function renderArtifactPool() {
   const filters = grades ? `<fieldset class="ws-pool-qualities"><legend>品质概率</legend>${grades.qualities.map(grade=>`<button type="button" data-pool-quality="${grade.id}" aria-pressed="${grade.id===quality}" onclick="selectArtifactPoolQuality('${grade.id}')"><i aria-hidden="true"></i>${esc(grade.name)} <b>${grade.weight/100}%</b></button>`).join("")}</fieldset>` : "";
   const origin = artifactReturnOrigin();
   const ticketArt = typeof atelierItem === "function" && atelierItem(key) ? atelierIcon(key) : "";
-  body.innerHTML = `<div class="ws-draw-head"><div class="ws-draw-head-brand"><img class="ws-draw-emblem" src="assets/ui/stage3/${gems ? "pool-gems.png" : "pool-chips.png"}" alt="" aria-hidden="true"><div><small class="ws-kicker">✦ ${gems ? "GEM ASTROLABE · 宝石召唤" : "CHIP MATRIX · 芯片召唤"}</small><h2>${gems ? "宝石星匣" : "芯片矩阵"}</h2><p>专属召唤券来源：${esc(ticket.from)}</p></div></div><strong class="at-ticket-count">${ticketArt}<span>${ticket.name} <b>×${count}</b></span></strong></div><div class="ws-draw-layout"><section class="ws-draw-catalog"><h4>召唤池 <small>当前品质每${gems ? "种宝石" : "种编号芯片"} 1/${items.length}${grades ? " · 80%产出宝芯，20%强化石；下方为宝芯条件品质概率" : ""}</small></h4>${filters}${gems && Store.profile?.gems ? '<p class="art-note">先抽品质，再从该品质可出的品类中等概率抽取。新增宝石可出白、绿、蓝、紫，金色及以上仅出原有宝石。</p>' : ""}<div class="ws-artifact-grid">${items.map(item => `<div>${workshopItemIcon(item)}<b>${esc(item.name)}</b><small>${esc(item.effect)}</small>${item.quality && item.refine.grade>=4 ? `<small>${artifactGradeEffects(item.refine).filter(effect=>effect.active).map(effect=>esc(effect.name)).join(" · ")}</small>` : ""}</div>`).join("")}</div></section><section class="ws-draw-controls"><h4>召唤</h4>${artifactDrawControls(key,count)}<h4>兑换召唤券</h4><p>星锻矿 ${ore}/${price}</p><button type="button" class="ws-command" data-ticket="${key}" ${ore < price ? "disabled" : ""} onclick="convertArtifactTicket()">兑换 1 张${ticket.name}</button><div class="ws-draw-receipt" aria-live="polite"><h4>本次结果</h4>${workshopDrawReceipt(pool,items)}</div></section></div>`;
+  body.innerHTML = `<div class="ws-draw-head"><div class="ws-draw-head-brand"><img class="ws-draw-emblem" src="assets/ui/stage3/${gems ? "pool-gems.webp" : "pool-chips.webp"}" alt="" aria-hidden="true"><div><small class="ws-kicker">✦ ${gems ? "GEM ASTROLABE · 宝石召唤" : "CHIP MATRIX · 芯片召唤"}</small><h2>${gems ? "宝石星匣" : "芯片矩阵"}</h2><p>专属召唤券来源：${esc(ticket.from)}</p></div></div><strong class="at-ticket-count">${ticketArt}<span>${ticket.name} <b>×${count}</b></span></strong></div><div class="ws-draw-layout"><section class="ws-draw-catalog"><h4>召唤池 <small>当前品质每${gems ? "种宝石" : "种编号芯片"} 1/${items.length}${grades ? " · 80%产出宝芯，20%强化石；下方为宝芯条件品质概率" : ""}</small></h4>${filters}${gems && Store.profile?.gems ? '<p class="art-note">先抽品质，再从该品质可出的品类中等概率抽取。新增宝石可出白、绿、蓝、紫，金色及以上仅出原有宝石。</p>' : ""}<div class="ws-artifact-grid">${items.map(item => `<div>${workshopItemIcon(item)}<b>${esc(item.name)}</b><small>${esc(item.effect)}</small>${item.quality && item.refine.grade>=4 ? `<small>${artifactGradeEffects(item.refine).filter(effect=>effect.active).map(effect=>esc(effect.name)).join(" · ")}</small>` : ""}</div>`).join("")}</div></section><section class="ws-draw-controls"><h4>召唤</h4>${artifactDrawControls(key,count)}<h4>兑换召唤券</h4><p>星锻矿 ${ore}/${price}</p><button type="button" class="ws-command" data-ticket="${key}" ${ore < price ? "disabled" : ""} onclick="convertArtifactTicket()">兑换 1 张${ticket.name}</button><div class="ws-draw-receipt" aria-live="polite"><h4>本次结果</h4>${workshopDrawReceipt(pool,items)}</div></section></div>`;
   if (origin) {
     const label = origin.id ? `${GIRLS.find(girl => girl.id === origin.id).name}装配` : `${WORKSHOP_TABS[origin.tab]}背包`;
     body.querySelector(".ws-draw-head").insertAdjacentHTML("beforeend", `<button type="button" class="ws-command" data-draw-return onclick="returnFromArtifactDraw()">‹ 返回${esc(label)}</button>`);
