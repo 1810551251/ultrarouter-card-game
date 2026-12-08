@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 197280,
-        "sha256": "796c537619ea8807e63cffaef6b04344f417f95fa8b6557ce72f8f1ea72293c7",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1787162,
+        "sha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 柜木乌棕为主，旧绸灰蓝为辅，碎瓷浅_1796336712732-m3v5hhbptj_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 197280,
-        "sha256": "796c537619ea8807e63cffaef6b04344f417f95fa8b6557ce72f8f1ea72293c7",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1787162,
+        "sha256": "271bcb9bf809b29354b12cc327a222176a4ee4d0db33ef942fcf15ec8ef2e10f",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -397,19 +389,19 @@
     "ultimate": "self defer"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs175/card.json",
-      "sha256": "a958a1d7ba462e2f8a3e43faaac6fc9d33eec69d322ca8b1ad4f17a30180f30d"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

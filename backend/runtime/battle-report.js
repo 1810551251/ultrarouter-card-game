@@ -1,0 +1,51 @@
+/* Server replay adapter. Source combat runs only in the server Node worker. */
+(function(root){
+  'use strict';
+  const numeric=['hp','maxHp','atk','spAtk','def','spDef','spd','cr','cd','ehr','res','rage','shield','slow','slowT','stunT','silenceT','taunt','defBreak','defBreakT','atkUp','atkUpT','defUp','defUpT','dot','dotT','reflectPct','reflectT'];
+  const keep=new Set([...numeric,'uid','slot','position','side','girlId','name','img','elem','atkType','boss','monsterId','bossRole','level','awakening','branch','alive','extra','poison_layers','joinery','combatState','identity','monsterStates','healCut','healCutT','shieldCut','shieldCutT','counterCut','counterCutT']);
+  function compact(value,depth=0){
+    if(depth>5)return undefined;
+    if(Array.isArray(value)){const items=value.map(x=>compact(x,depth+1)).filter(x=>x!==undefined);return items.length?items:undefined;}
+    if(value&&typeof value==='object'){const pairs=Object.entries(value).filter(([k])=>!['once','used','turns','turn','roundHits'].includes(k)).map(([k,v])=>[k,compact(v,depth+1)]).filter(([,v])=>v!==undefined);return pairs.length?Object.fromEntries(pairs):undefined;}
+    return value===null||value===false||value===0||value===''?undefined:value;
+  }
+  function snapshot(u,round){
+    for(const k of numeric)if(u[k]!==undefined)u[k]=Math.round(u[k]);
+    if(u.slot!==undefined)u.position=u.slot;
+    for(const [kind,key]of [['heal_cut','healCut'],['shield_cut','shieldCut'],['counter_cut','counterCut']]){
+      const cut=(u.equipment?.state||u.equipment)?.cuts?.[kind],turns=cut?Math.max(0,cut.until-round+1):0;
+      u[key]=turns?Math.round(cut.value):0;u[key+'T']=turns;
+    }
+    if(u.peg!==undefined)u.joinery={peg:u.peg,cooldown:u.skillCooldown,field_until:u.fieldUntilRound,pulses:(u.pulses||[]).map(p=>({id:p.id,owner:p.owner,countdown:p.countdown,power:p.power,derived:!!p.derived})),mark:u.mark,rescue_used:!!u.rescueUsed,guard:u.rescueGuardT,reduction:Math.round(u.reduction||0),suppressed:u.suppressedT,confused:u.confusedT,bound:u.boundT,heavy:u.heavyT,heal_block:u.healBlockT,invulnerable:u.invulnerableT,nullify:u.skillNullify};
+    u.combatState={};for(const k of ['s','company','formation','dream','nightmares','dreamMarks','drowsy','sleepT','controlProtection','controlImmune']){const state=compact(u[k]);if(state!==undefined)u.combatState[k]=state;}
+    if(u.formation&&u.girlId)u.identity={girlId:u.girlId,name:u.name,img:u.img,maxHp:u.maxHp,level:u.level,elem:u.elem,atkType:u.atkType};
+    for(const k of Object.keys(u))if(!keep.has(k))delete u[k];
+    return u;
+  }
+  function normalize(b){
+    for(const u of [...b.allies,...b.waves.flat()])snapshot(u,0);
+    for(const [i,e]of b.events.entries()){
+      e.seq=i+1;e.wave=Math.max(0,e.wave||0);e.round=Math.max(0,e.round||0);e.duration_ms=Math.max(0,Math.round(e.duration_ms||0));
+      e.src||='';e.targets||=[];e.units||=[];e.skill_key||=e.skill?'skill':'normal';
+      for(const u of e.units)snapshot(u,e.round);
+      // The source can move into a fallen unit's tile. The existing player
+      // keeps six distinct DOM slots, so park only the fallen display in an
+      // unused slot; living combat positions are never changed.
+      for(const team of [b.allies,b.waves[e.wave]||[]]){
+        const ids=new Set(team.map(u=>u.uid)),group=e.units.filter(u=>ids.has(u.uid)),used=new Set(group.filter(u=>u.alive).map(u=>u.position));
+        for(const u of group.filter(u=>!u.alive)){if(used.has(u.position))u.position=[0,1,2,3,4,5].find(slot=>!used.has(slot));used.add(u.position);}
+      }
+      for(const h of e.targets){
+        for(const [from,to]of [['hpSet','hp_set'],['healthSet','hp_set'],['rageDelta','rage_delta'],['shieldRemoved','shield_removed']])if(h[from]!==undefined){h[to]=h[from];delete h[from];}
+        for(const k of ['damage','heal','shield','absorbed','hp_set','self_heal','reflected','rage_delta','shield_removed'])if(h[k]!==undefined)h[k]=Math.round(h[k]);
+        for(const k of ['blocked','cost','rescued','crit'])if(h[k]!==undefined)h[k]=!!h[k];
+      }
+    }
+    b.duration_ms=b.events.reduce((n,e)=>n+e.duration_ms,0);
+    return b;
+  }
+  root.FrostBattleReport={normalize,snapshot};
+  for(const name of ['FrostTowerServer','FrostMigrationServer'])if(root[name]){
+    const original=root[name].simulate;root[name]={simulate:input=>normalize(original(input))};
+  }
+})(typeof window==='undefined'?globalThis:window);

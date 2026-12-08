@@ -1,5 +1,7 @@
 # Game Artwork
 
+On 2026-12-06, two 16-frame UI animation sheets were generated through Magpie with `llm-lyzm-xyz-406/gpt-image-2.6`: `assets/ui/stage3/fx-summon-sheet.webp` and `assets/ui/stage3/fx-reward-sheet.png`. Runtime playback advances through a 4×4 grid for summons and confirmed loot/reward claims. The tool reported 1254×1254 output dimensions. At the user's request, no image was opened or visually analyzed; verification covers file existence, hashes, frame progression, skipping, reduced motion, and cancellation. Exact prompts and file hashes are recorded under `stage3_sequences_20261206` in `assets/PROVENANCE.json`.
+
 On 2026-12-03, the maintainer stated that all 67 card portraits and all 67 transparent battle cutouts imported from the referenced battle system were generated with GPT Image 2.6, and authorized their use in this game project. Character IDs, paths, hashes, tool attribution and permission scope are recorded in `assets/PROVENANCE.json`.
 
 Character artwork now lives alongside its definitions under `content/cards/<id>/assets/`; normal enemies use `content/enemies/` and bosses use `content/bosses/`. Shared scenes and UI artwork remain under `assets/`. See [content maintenance](content/README.md). Image bytes were preserved during the move; legacy report paths are resolved through the generated unit asset aliases.
@@ -10,11 +12,7 @@ Background and UI artwork provenance still needs confirmation. The code's AGPL l
 
 The previous asset inspection found no EXIF or XMP metadata in the 95 WebP files; animation/playback metadata is not a licensing review. The source ZIP is checked again for known private markers, including binary metadata.
 
-The 40 Strong World UI images in `assets/world/` were replaced on 2026-11-29 with original SVG compositions authored by OpenAI Codex at the maintainer's request. They use a new Starfrost Harbor / observatory design: jade, brass, constellations, harbor architecture, reward chests and control symbols. No APK bitmap, extracted geometry, tracing, third-party image, embedded font or remote resource is used in these sources. The older extracted files are absent from the current tree; historical commits are not relicensed by this replacement.
-
-The editable sources live in `assets/originals/world/`, with the exact source/output mapping in `assets/originals/manifest.json`. `scripts/render-original-art.cjs` captures the self-contained SVGs in Chromium and converts those captures to lossless WebP. `assets/PROVENANCE.json` records source hashes, output hashes and the superseded output hashes. The four original activity scenes in `assets/illustrations/` use the same palette and are captured to WebP for the runtime. These specifically identified original SVG contributions and their rendered outputs are distributed under this repository's **AGPL-3.0-only** license, permitting redistribution, modification and commercial use subject to that license. This explicit scope does not change the status of other pre-existing artwork.
-
-Ten compact harbor pictograms in `assets/ui/harbor-*.webp` are also original contributions under AGPL-3.0-only. Their editable sources are in `assets/originals/icons/`; they are captured at 96 by 96 pixels to keep controls compact. The manifest, renderer and provenance hashes cover these outputs too.
+On 2026-12-06, Starfrost Harbor's shared interface adopted Magpie-generated raster art for Strong World, activity scenes, maps, borders, and inventory. The runtime images are in `assets/gen/`, alongside the existing generated art. The SVG compositions and rendered copies from 2026-11-29 were retired. Their AGPL-3.0-only attribution and checksums are retained as historical entries in `assets/PROVENANCE.json`. The same file records the new runtime artwork, tool and hashes under `graphic_transition_20261206`.
 
 The six `xs039` runtime WebP files retain their original pixels and hashes: the card portrait, transparent battle portrait, and cast/impact images for `skill` and `xs039-skill-2`. On **2026-11-29**, the project maintainer confirmed that they personally generated all six using the tool they identify as **“GPT Image 2.6”**, and explicitly authorized **public redistribution, modification and commercial use**. Their statement was: “我本人生成，允许公开再分发、修改和商用”, followed by “使用gpt image 2.6生成”. This is the maintainer's express artwork permission for these six files, not an inferred permission from supplying files or hashes. Retain this source/permission record when redistributing them.
 
@@ -27,3 +25,29 @@ On 2026-12-04 the maintainer supplied 53 original images for 48 more characters 
 On 2026-12-04, 172 previously lossless WebP images for 86 characters were recompressed with libwebp 1.6.0, method 6, RGB quality 82, and alpha quality 100. This is **lossy RGB compression**, not pixel-identical RGBA preservation. Every image retains its original dimensions and byte-identical decoded alpha channel; nothing was stretched, cropped or redrawn. The 43 shared portrait/battle pairs still use identical image bytes and retain their original card backgrounds.
 
 The optimized files decreased from 295,912,954 to 40,692,314 bytes (86.2% smaller). The other 152 runtime WebP files were left untouched to avoid repeated lossy encoding or needless changes to compact UI art. The six `xs039` files and their permission records are unchanged. Full pre/post hashes, sizes, selected qualities and quality measurements are recorded under `runtime_webp_compression` in `assets/PROVENANCE.json`. Historical import documents describe the original lossless import, not the subsequently optimized runtime bytes. Compression does not alter the source artwork attribution or permission scope.
+
+## Item icons and quality borders (2026-12-06)
+
+`assets/ui/items/` contains three original AI-generated atlases from Magpie / 生图小站 (`llm-lyzm-xyz-406/gpt-image-2.6`), 128 fixed-grid item/family/status icon crops and 16 quality border crops. The server catalog maps 155 static items plus dynamic gems, chips, curios and currencies onto this artwork. `manifest.json` records coordinates and `PROVENANCE.json` records generation IDs. Borders use nine-slice rendering with no center fill. No input or output images were visually inspected, in accordance with the request.
+
+Rebuild metadata with `python scripts/build-item-icon-catalog.py`; reproduce crops with `python scripts/slice-item-icons.py`. Detailed local task notes and generation prompts are in `docs/物品图标优化/`.
+
+## Gold lottery (2026-12-06)
+
+`assets/ui/gold-lottery/` contains a Magpie / 生图小站 generated lottery machine and a 3×3 reward atlas (`llm-lyzm-xyz-406/gpt-image-2.6`). Ten WebP exports are used for the machine, seven reward tiers, a coin and a capsule. Exact fixed crop coordinates are recorded in its `manifest.json`; generation IDs and hashes are under `gold_lottery_20261206` in `assets/PROVENANCE.json`. No image was opened or visually analyzed. Reproduce the exports with `python scripts/slice-gold-lottery.py`. Detailed prompts and DOM-only acceptance records are in `docs/金币抽奖优化/`.
+
+## 芯片与宝石扩展系列图标（2026-12-07）
+
+`assets/ui/items/expansion-icons.png` 由 Magpie 生图小站 `llm-lyzm-xyz-406/gpt-image-2.6` 按本次用户请求生成。8 个静态图标通过 CSS 网格定位接入；名称与映射见 `docs/chips-gems-compatibility.md`，哈希和提示词摘要记录于 `assets/PROVENANCE.json`。遵照用户要求未进行读图或视觉验收。
+
+## Module reference artwork (2026-12-07)
+
+`assets/ui/module-replica/` contains the supplied adventure background and summon 4×4 animation sheet, copied unchanged for the requested UI replication. No images were generated or edited. Source purpose and hashes are recorded under `module_reference_20261207` in `assets/PROVENANCE.json`.
+
+## 2026-12-07 自选宝箱与晴风UI
+
+新增 `assets/gen/choice-chests-atlas.png`、`adventure-islands-atlas.png`、`sunlit-ui-icons-atlas.png`、`sunlit-buttons-atlas.png`，均通过Magpie生图小站 `llm-lyzm-xyz-406/gpt-image-2.6` 生成静态图集。按用户要求没有读取或视觉分析图片，直接通过CSS格位接入。完整提示词、格位和任务ID见 [docs/choice-chests-prompts.md](docs/choice-chests-prompts.md)，资产记录见 `assets/PROVENANCE.json` 的 `choice_chests_sunlit_ui_20261207`。
+
+## 2026-12-07 竞技图标与资源岛
+
+`assets/ui/final-polish/competition-icons.png` 与 `resource-islands.png` 为 Magpie 生图小站 `llm-lyzm-xyz-406/gpt-image-2.6` 生成的 1536×1024 静态图集，均使用 3×2 CSS 格位。前者包含问号、奖杯、交叉剑、赏金币、公会旗、奖励箱；后者包含六种岛屿外观，其中金矿、宝石、芯片与奇物岛接入资源群岛。全程未读取、打开或视觉分析图片。任务、提示词及无图验证记录见 `docs/最终优化/`，来源记录见 `assets/PROVENANCE.json` 的 `competition_polish_20261207`。

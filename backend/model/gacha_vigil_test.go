@@ -20,7 +20,7 @@ func TestVigilBranchesFormationAndOneShotCombat(t *testing.T) {
 		state.previousTraining = false
 		units, err := gachaSquadUnits(state, side, "f")
 		require.NoError(t, err)
-		assert.Equal(t, old[0].MaxHP-old[0].MaxHP*12/100, units[0].HP)
+		assert.Equal(t, units[0].MaxHP-units[0].MaxHP*gachaVigil.OmenHPCost/100, units[0].HP)
 		assert.Equal(t, old[0].Rage+8, units[0].Rage)
 		assert.Equal(t, old[0].Shield+units[0].MaxHP*5/100, units[0].Shield)
 		assert.InDelta(t, old[0].skillBoost+0.12, units[0].skillBoost, 0.000001)

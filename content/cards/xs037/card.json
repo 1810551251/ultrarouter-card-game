@@ -1,12 +1,12 @@
 {
   "id": "xs037",
   "name": "瞿砥潮",
+  "rarity": "SR",
   "elem": "water",
+  "role": "tank",
   "atkType": "melee",
   "fxColor": "#65c9d9",
   "desc": "瞿砥潮在牙脊渡口称人称货，曾因渡船超重，亲手把一家三口拆上两条船。倒潮后，回船上只剩孩子。他辞了账房的工，拖来一筐鱼，请渡工当面说人和鱼是不是同一个价。只有诸迎舟没笑，帮他把孩子送了回去。如今他自己掌渡，想让每个买不起整船的人也有一席，而不是在价目表的货物栏底下写个\"人\"字。",
-  "img": "content/cards/xs037/assets/portrait.webp",
-  "battleImg": "content/cards/xs037/assets/portrait-cut.webp",
   "base": {
     "hp": 2415,
     "atk": 207,
@@ -19,27 +19,142 @@
     "ehr": 0,
     "res": 30
   },
-  "rarity": "SR",
-  "role": "tank",
-  "sources": [
-    "choice"
-  ],
-  "dupGain": 15,
-  "matBonus": 0,
   "skills": {
     "normal": {
+      "atlasSkillId": "xs037-basic",
       "name": "瞿砥潮·普攻",
-      "target": "enemy",
-      "mult": 1,
-      "desc": "对一名敌人造成100%攻击伤害。"
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
     },
     "skill": {
+      "atlasSkillId": "xs037-skill-1",
       "name": "湿甲贯水",
-      "target": "allEnemies",
-      "mult": 1.4,
-      "slow": 15,
-      "slowTurns": 1,
-      "desc": "对全体敌人造成140%攻击伤害；速度降低15%。"
+      "desc": "各 140% 物攻，潮湿 2 回合；已有潮湿者再降速 15%（1 回合）。",
+      "targetDescription": "敌方前排",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 140,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 15,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs037-skill-2",
+      "name": "横潮慢步",
+      "desc": "260% 物攻；潮湿时穿防 35%；随后移除目标 1 个攻击增益。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "顺湿定潮：穿防 35% → 40%。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 260,
+          "unit": "%"
+        },
+        {
+          "value": 35,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs037-skill-3",
+        "name": "分浪肩",
+        "desc": "同列友方被普通单体攻击时，承担其最终伤害 25%，每轮最多 2 次。",
+        "targetDescription": "同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs037-skill-4",
+        "name": "压船脚",
+        "desc": "取消本场第一次敌方强制换位，取消后自身 +20 怒。",
+        "targetDescription": "我方前排",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs037/assets/portrait.webp",
+  "battleImg": "content/cards/xs037/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "palette": "海潮青与砂白为主，深棕皮革、暗银和青黑发色点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 海潮青与砂白为主，深棕皮革、暗银和_1796281406782-kde3vy7jf8_01.png",
+        "sourceSha256": "ccdae0d7531c81962e17a8cd94b01e60d994554b0cb2dcdea6e659e8e7913a7b",
+        "sha256": "62530245896c0c6ece63992722ca05bcb0d8426baddf491ceb3eeea1a308790c",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-93ed0d26-f8d6-41bd-b0aa-a1eceffdf065.png",
+        "sourceSha256": "7687aefaf1acea274b7cd8a33a419733d1814c9071bcf239931bd8c99f5ad6ac",
+        "sha256": "226bd863f2ab37623c0990f412ac4fefe041659e5c8b8e80c1c9949a9fdcfd0d",
+        "width": 1230,
+        "height": 1278,
+        "transparentFraction": 0.691903,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
     }
   },
   "atlas": {
@@ -527,64 +642,27 @@
       }
     }
   },
-  "art": {
-    "status": "delivered",
-    "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
-    "appearanceVersion": 2,
-    "palette": "海潮青与砂白为主，深棕皮革、暗银和青黑发色点缀",
-    "importedAt": "2026-12-03",
-    "deliverySource": "user-provided",
-    "assets": {
-      "portrait": {
-        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 海潮青与砂白为主，深棕皮革、暗银和_1796281406782-kde3vy7jf8_01.png",
-        "sourceSha256": "ccdae0d7531c81962e17a8cd94b01e60d994554b0cb2dcdea6e659e8e7913a7b",
-        "sha256": "9b3b8ab52d5522bd80dcb6b44a0ef483de18013889cdaf0708d46051f8bb89a5",
-        "width": 1024,
-        "height": 1536,
-        "transparentFraction": 0.0,
-        "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 234762,
-        "originalWebpSha256": "62530245896c0c6ece63992722ca05bcb0d8426baddf491ceb3eeea1a308790c",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      },
-      "cutout": {
-        "sourceFile": "image-93ed0d26-f8d6-41bd-b0aa-a1eceffdf065.png",
-        "sourceSha256": "7687aefaf1acea274b7cd8a33a419733d1814c9071bcf239931bd8c99f5ad6ac",
-        "sha256": "05d53ad363cf93ef3fd0dd55574705e38aac478b8b401b20286e9e0f393c474e",
-        "width": 1230,
-        "height": 1278,
-        "transparentFraction": 0.691903,
-        "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 215114,
-        "originalWebpSha256": "226bd863f2ab37623c0990f412ac4fefe041659e5c8b8e80c1c9949a9fdcfd0d",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      }
-    }
-  },
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs037/card.json",
-      "sha256": "9176f89805cfc42063c89278aa068c979086c20b4d0d0e1813f4df4d90175bd3",
-      "rarity": "SR"
-    },
-    "pending": [
-      "ultimate",
-      "unique-effects-and-synergies",
-      "final-character-art"
-    ],
-    "source_combat_profile": "company"
-  },
   "statProfile": "atlas-initial",
   "initialStars": 4,
-  "combatStatus": "configured"
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "front p140 wet",
+    "ultimate": "highHp p260 strip"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "湿甲贯水",
+    "target": "allEnemies",
+    "mult": 1.4,
+    "slow": 15,
+    "slowTurns": 1,
+    "desc": "对全体敌人造成140%攻击伤害；速度降低15%。"
+  },
+  "sources": [
+    "choice"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
 }

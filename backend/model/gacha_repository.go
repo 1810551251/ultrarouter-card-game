@@ -39,6 +39,10 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 		return nil, nil, ErrGachaIntent
 	}
 	var state GachaGameState
+	state.ContractFeatures, err = loadContractFeatures(tx)
+	if err != nil {
+		return nil, nil, err
+	}
 	if err := decodeGachaCipherDocument([]byte(player.State), &state); err != nil {
 		return nil, nil, err
 	}
@@ -79,7 +83,25 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	if err != nil {
 		return nil, nil, err
 	}
+	competitionMail, err := syncGachaCompetitionMailbox(tx, userID, &state, now)
+	if err != nil {
+		return nil, nil, err
+	}
+	mailChanged = mailChanged || competitionMail
+	updateMail, err := syncGachaUpdateMailbox(&state, now)
+	if err != nil {
+		return nil, nil, err
+	}
+	mailChanged = mailChanged || updateMail
+	if state.Tower != nil {
+		if err := syncGachaTower(&state, now); err != nil {
+			return nil, nil, err
+		}
+	}
 	if err := syncGachaDispatch(&state, userID, now); err != nil {
+		return nil, nil, err
+	}
+	if err := normalizeGachaFriends(&state, now); err != nil {
 		return nil, nil, err
 	}
 	if err := syncGachaCipher(&state, now); err != nil {
@@ -90,6 +112,17 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	}
 	if err := regenGachaSkillPool(&state, now); err != nil {
 		return nil, nil, err
+	}
+	for mode, ids := range state.ModeSquads {
+		in := GachaActionIntent{Choice: &mode, Squad: &ids}
+		if err := validateGachaModeSquad(in); err != nil {
+			return nil, nil, err
+		}
+		for _, id := range ids {
+			if !gachaCardOwned(state.Girls[id]) {
+				return nil, nil, ErrGachaRunState
+			}
+		}
 	}
 	if err := validateGachaBuildState(&state); err != nil {
 		return nil, nil, err
@@ -123,6 +156,15 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	if err := initializeGachaInvestments(&state); err != nil {
 		return nil, nil, err
 	}
+	if err := migrateGachaReform(&state); err != nil {
+		return nil, nil, err
+	}
+	if err := migrateGachaGems(&state, now); err != nil {
+		return nil, nil, err
+	}
+	if state.Daily.GoldDraws < 0 || state.Daily.GoldDraws > 3 {
+		return nil, nil, ErrGachaRunState
+	}
 	reconcileGachaCaptainDay(&state)
 	// Replay paths can return without storing. Persist the inbox and its outbox
 	// delivery marks in this same transaction before returning the locked player.
@@ -154,6 +196,9 @@ func storeGachaPlayer(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, n
 		return err
 	}
 	state.Power = power
+	if err := refreshGachaPowerRatings(state); err != nil {
+		return err
+	}
 	if state.cipherSeed == "" && state.Cipher != nil {
 		var prior struct {
 			Seed string `json:"cipher_seed"`

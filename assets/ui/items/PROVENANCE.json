@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-06",
+  "service": "Magpie / 生图小站",
+  "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+  "sources": [
+    {"file": "items-atlas.png", "task": "image-28108-2", "grid": [8, 8]},
+    {"file": "families-atlas.png", "task": "image-28108-3", "grid": [8, 8]},
+    {"file": "frames-atlas.png", "task": "image-28108-4", "grid": [4, 4]}
+  ],
+  "actual_dimensions": [1254, 1254],
+  "derivation": "Fixed-grid cropping; frame tiles resized to 256px; WEBP quality 92. No content recognition, no visual inspection.",
+  "mapping": "manifest.json",
+  "prompts": "docs/物品图标优化/生图记录与提示词.md"
+}

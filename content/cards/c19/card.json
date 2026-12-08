@@ -37,10 +37,6 @@
   "desc": "追风游哨，踏着溪石穿行山野，长枪与青色围巾总比报信的风先到。",
   "battleImg": "content/cards/c19/assets/portrait-cut.webp",
   "fxColor": "#4fbf7f",
-  "legacyImages": {
-    "assets/c19-lanling.webp": "content/cards/c19/assets/portrait.webp",
-    "assets/c19-lanling-cut.webp": "content/cards/c19/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -301,8 +297,20 @@
     "visualAge": "青年少女",
     "palette": "浅叶绿与米白为主，墨青发色、深蓝和银钢点缀"
   },
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "穿林双燕",
+    "mult": 4,
+    "target": "enemy",
+    "hits": 2,
+    "ignoreDefPct": 10,
+    "desc": "对单体造成两段200%攻击伤害，无视目标10%防御"
+  },
   "sources": [
-    "summon",
     "voyage"
-  ]
+  ],
+  "legacyImages": {
+    "assets/c19-lanling.webp": "content/cards/c19/assets/portrait.webp",
+    "assets/c19-lanling-cut.webp": "content/cards/c19/assets/portrait-cut.webp"
+  }
 }

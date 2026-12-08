@@ -95,7 +95,7 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 					}
 					replay, err := model.ApplyGachaAction(user.Id, command, now)
 					require.NoError(t, err)
-					require.Equal(t, receipt, replay, "network retries cannot duplicate advanced materials")
+					requireGachaWireEqual(t, receipt, replay, "network retries cannot duplicate advanced materials")
 					extra, err := model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
 					require.NoError(t, err, "ordinary material routes have no three-attempt limit")
 					require.Equal(t, 100, extra.Save.Stamina)
@@ -154,7 +154,7 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 		require.LessOrEqual(t, paid.Save.Girls["c13"].Shards-free.Save.Girls["c13"].Shards, 2)
 		retry, err := model.ApplyGachaAction(user.Id, buy, now)
 		require.NoError(t, err)
-		require.Equal(t, paid, retry)
+		requireGachaWireEqual(t, paid, retry)
 	})
 	zone := time.FixedZone("Beijing", 8*3600)
 	local := clock.In(zone)
@@ -175,6 +175,7 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 	seedGachaState(t, user.Id, state)
 	_, err = model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
 	require.ErrorIs(t, err, model.ErrGachaLocked)
+	state.Captain.Level = 60
 	state.Cleared["s1"], state.Stars[stage] = true, 2
 	seedGachaState(t, user.Id, state)
 	_, err = model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
@@ -209,7 +210,7 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 	replay, err := model.ApplyGachaAction(user.Id, one, now)
 	require.NoError(t, err)
 	assert.Equal(t, first.Revision, replay.Revision)
-	assert.Equal(t, first.Save, replay.Save)
+	assertGachaWireEqual(t, first.Save, replay.Save)
 	assert.Nil(t, ladderPublicMail(first.Save, "action:"+one.RequestID), "a completed sweep is received directly")
 	last, err := model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
 	require.NoError(t, err)
@@ -262,7 +263,7 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 	assert.Equal(t, 1_000_000_000, batch.Save.Mats[point.Prize[1].Item])
 	batchAgain, err := model.ApplyGachaAction(user.Id, batchCommand, tomorrow)
 	require.NoError(t, err)
-	assert.Equal(t, batch, batchAgain, "retry cannot charge stamina or award materials twice")
+	assertGachaWireEqual(t, batch, batchAgain, "retry cannot charge stamina or award materials twice")
 	assert.Greater(t, batch.Save.Activity.RestUntil, tomorrow.UnixMilli())
 	batch.Save.Stars["s1"] = 3
 	seedGachaState(t, user.Id, batch.Save)

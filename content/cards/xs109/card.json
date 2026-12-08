@@ -1,0 +1,671 @@
+{
+  "id": "xs109",
+  "name": "鄂夜行",
+  "rarity": "S",
+  "elem": "steel",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "猎队收养过一窝幼狼，只有鄂夜行的气味能让它们肯吃奶。他也替灰旗部队当过斥候，回来讨薪时，镇上人偏说夜里看见的是野狼，没见过能领钱的活人。粮仓执旗的陶青节真和他守了一班，亲眼看他用狼爪按过饷单，再变回人，拿笔在爪印旁签名。七夜工钱终于从\"饲料\"那栏挪了回来。他练了七年站桩，打算让赖账的人搬不动自己。妻子问：若自家的孩子越过桩跑了，谁去接？他拔了木桩，从那天学走带甲的步子。",
+  "base": {
+    "hp": 2001,
+    "atk": 192,
+    "def": 146,
+    "spd": 96,
+    "spAtk": 161,
+    "spDef": 140,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs109-basic",
+      "name": "鄂夜行·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs109-skill-1",
+      "name": "沿势狼爪",
+      "desc": "造成 180% 物攻，自己减伤 20% 持续 1 回合；首次受普攻后反击 80% 物攻，每轮限 1 次。",
+      "targetDescription": "常规单体",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "行甲衔爪：上次本人行动使用普攻，且期间行甲确实减免过物理伤害时，本次获准的反击倍率由80%提高至95%物攻。每大回合一次；不增反击次数，不由远程声响触发，也不刷新行甲。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 180,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs109-skill-2",
+      "name": "十趾合锋",
+      "desc": "造成 270% 物攻，若目标流血≥2层，再造成 50% 物攻并清除一层流血。",
+      "targetDescription": "生命最低敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 270,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        },
+        {
+          "value": 50,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs109-skill-3",
+        "name": "行甲",
+        "desc": "普攻结束后直到下次行动开始，物理减伤 +20%；小技能与必杀不刷新。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs109-skill-4",
+        "name": "佯弱",
+        "desc": "生命首次跌到 25%以下时获得佯弱2回合：最高攻击选敌计算忽略自己，同时下次攻击 +30%；固定格照常。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs109/assets/portrait.webp",
+  "battleImg": "content/cards/xs109/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs109.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs109.png",
+        "file": "portrait.webp",
+        "bytes": 383970
+      },
+      "battle": {
+        "sourceFile": "xs109.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs109.png",
+        "file": "portrait-cut.webp",
+        "bytes": 383970
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs109",
+    "number": 109,
+    "name": "鄂夜行",
+    "title": "走动的铁鬃",
+    "rarity": "S",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "远岸来信",
+    "faction": "驮址，随猎队与灰旗行营，靴底四个圆掌垫印是记号",
+    "origin": "天赋异能（行甲、沿势狼爪），可现狼形",
+    "address": "驮址，随猎队与灰旗行营，靴底四个圆掌垫印是记号",
+    "biography": "猎队收养过一窝幼狼，只有鄂夜行的气味能让它们肯吃奶。他也替灰旗部队当过斥候，回来讨薪时，镇上人偏说夜里看见的是野狼，没见过能领钱的活人。粮仓执旗的陶青节真和他守了一班，亲眼看他用狼爪按过饷单，再变回人，拿笔在爪印旁签名。七夜工钱终于从\"饲料\"那栏挪了回来。他练了七年站桩，打算让赖账的人搬不动自己。妻子问：若自家的孩子越过桩跑了，谁去接？他拔了木桩，从那天学走带甲的步子。",
+    "appearance": "鄂夜行是带着狼耳的护卫少女，烟灰长发从耳后编成两道窄辫，余发垂到背中，末端尖尖散开，像一片收拢的柔软狼鬃。她有淡蜜色肌肤和银灰眼睛，眉尾略扬，认真看人时显得凛然，唇形却很柔和。土棕短毡衣覆着灰毛肩领，乌铁护甲沿前臂排成鳞纹，束腰裙片搭配深灰长裤和厚底靴，腰后只露一截蓬松尾尖。她把一只狼耳转向细小动静，手指缓缓握住爪形护手，肩膀却向身后的人略略压低；那份警觉像一堵无声的墙，内侧始终留着温度。",
+    "event": "被他养大的狼咬死了羊，村民围在谷仓索赔。他没有借铁甲吓退牧户，而是走进人群，替狼接下第一撞，让它从腿边逃出去。失羊的人没错，狼也没再回家。夜行替那户白守了一季羊圈抵损。门口后来多出一只被狼咬死的雪兔，他没有上报猎队当作猎物的功劳，送去了失羊的那家。",
+    "abilities": [
+      {
+        "name": "行甲",
+        "description": "他不是扎定脚跟挨撞，而是一步接一步地走。两脚落地的间隔不变，肌肉间每块铁鳞便顺着上一块的边扣实，背上那条开岔也让出硬甲的位置。一旦他半步急转去追回小狼，或突然扑出去，肩下会张开几条软缝，来不及又快又硬。"
+      },
+      {
+        "name": "沿势狼爪",
+        "description": "一股近力撞上合拢的铁甲，肩背甚至不必转向来人，那股劲到头便引出一记狼爪，循着撞来的那条路返出去。旁边没有碰他的人，只会见到一道抓影掠过。谷仓外的响弹再闹，远处的声音也碰不出这一下回击。"
+      },
+      {
+        "name": "十趾合锋",
+        "description": "双爪向里并拢，护住前胸的一部分铁鳞随之松口。原本摊开的爪锋聚作短短一击，落在本就裂过的木栅上，旧裂比两旁的好木头先一步张开。他收爪之后还得重新走稳，敞开的那一片胸甲不是留在原处等他回来穿的。"
+      },
+      {
+        "name": "佯弱",
+        "description": "他任肩膀沉下去，下颚挨近毡领，把一口急喘按成几乎听不见的短气。只挑最强者的追手巡视过去，看见的像是个再也追不上队伍的疲人，可能暂且越过他。头顶松开的石块可不认这副样子，落网也能连人带毡衣一齐兜住。"
+      }
+    ],
+    "related": "陶青节（粮仓执旗人）、妻子、幼狼、失羊的牧户",
+    "skills": [
+      {
+        "id": "xs109-skill-1",
+        "name": "沿势狼爪",
+        "type": "小技能",
+        "target": "常规单体",
+        "text": "造成 180% 物攻，自己减伤 20% 持续 1 回合；首次受普攻后反击 80% 物攻，每轮限 1 次。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "行甲衔爪：上次本人行动使用普攻，且期间行甲确实减免过物理伤害时，本次获准的反击倍率由80%提高至95%物攻。每大回合一次；不增反击次数，不由远程声响触发，也不刷新行甲。",
+        "visual": "步幅一稳，背上铁鳞顺着肩线逐片扣响；近力撞到合甲处，鳞缝吐出一弧冷银，狼爪沿原来的撞击路径折返，未受碰的方向仍沉在静影里。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "沿势狼爪",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 180,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs109-skill-2",
+        "name": "十趾合锋",
+        "type": "必杀",
+        "target": "生命最低敌人",
+        "text": "造成 270% 物攻，若目标流血≥2层，再造成 50% 物攻并清除一层流血。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "双爪向里并拢，护住前胸的一部分铁鳞随之松口。原本摊开的爪锋聚作短短一击，落在本就裂过的木栅上，旧裂比两旁的好木头先一步张开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "十趾合锋",
+        "quantities": [
+          {
+            "value": 270,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs109-skill-3",
+        "name": "行甲",
+        "type": "被动",
+        "target": "自身",
+        "text": "普攻结束后直到下次行动开始，物理减伤 +20%；小技能与必杀不刷新。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他不是扎定脚跟挨撞，而是一步接一步地走。两脚落地的间隔不变，肌肉间每块铁鳞便顺着上一块的边扣实，背上那条开岔也让出硬甲的位置。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "行甲",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs109-skill-4",
+        "name": "佯弱",
+        "type": "被动",
+        "target": "自身",
+        "text": "生命首次跌到 25%以下时获得佯弱2回合：最高攻击选敌计算忽略自己，同时下次攻击 +30%；固定格照常。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他任肩膀沉下去，下颚挨近毡领，把一口急喘按成几乎听不见的短气。只挑最强者的追手巡视过去，看见的像是个再也追不上队伍的疲人，可能暂且越过他。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "佯弱",
+        "quantities": [
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs109-basic",
+      "name": "鄂夜行·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "步长走得稳了，足跟的黑铁鳞纹就一片衔一片地合到肩头，毛领还软着。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "行甲",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 2001,
+      "speed": 96,
+      "atk": 192,
+      "def": 146,
+      "spAtk": 161,
+      "spDef": 140
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与守护定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "沿势狼爪 · 专精",
+        "text": "反击添加 1 层流血。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs054",
+        "targetIds": [
+          "xs054"
+        ],
+        "name": "鄂夜行 × 卓井尺",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +12%",
+        "percent": 12,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs142",
+        "targetIds": [
+          "xs142"
+        ],
+        "name": "鄂夜行 × 叶刻湾",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +10%",
+        "percent": 10,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs114",
+        "targetIds": [
+          "xs114"
+        ],
+        "name": "鄂夜行 × 陶青节",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +9%",
+        "percent": 9,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs114",
+        "name": "陶青节",
+        "type": "生平原句",
+        "text": "粮仓执旗的陶青节真和他守了一班，亲眼看他用狼爪按过饷单，再变回人，拿笔在爪印旁签名。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Jabra",
+      "originalName": "加布拉",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "109-鄂夜行走动的铁鬃",
+      "image": "assets/characters/Jabra.jpg",
+      "face": "assets/characters/Jabra-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c24",
+      "originalSkillNames": [
+        "铁块拳法·狼牙",
+        "十指枪·狼牙",
+        "移动铁块",
+        "狼的谎言"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "固定对角绕过嘲讽；捆绑不阻止反击，眩晕会阻止。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/tank",
+        "anchorIds": [
+          "c24"
+        ],
+        "anchorNames": [
+          "雨棠"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1740,
+          "atk": 160,
+          "def": 130,
+          "spd": 96,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 2001,
+          "atk": 192,
+          "def": 143,
+          "spd": 96,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 651,
+            "speed": 31,
+            "atk": 37,
+            "def": 65,
+            "spAtk": 31,
+            "spDef": 62
+          },
+          "base": {
+            "hp": 651,
+            "atk": 37,
+            "def": 65,
+            "spd": 31
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 651,
+          "mainAttack": 37,
+          "defense": 63.5,
+          "speed": 31
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.837837838,
+          "physicalDefense": 1.023622047,
+          "specialDefense": 0.976377953
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "一旦他半步急转去追回小狼，或突然扑出去，肩下会张开几条软缝，来不及又快又硬。谷仓外的响弹再闹，远处的声音也碰不出这一下回击。",
+    "mechanic": {
+      "title": "走动的铁鬃",
+      "summary": "沿势狼爪：造成 180% 物攻，自己减伤 20% 持续 1 回合；首次受普攻后反击 80% 物攻，每轮限 1 次。 十趾合锋：造成 270% 物攻，若目标流血≥2层，再造成 50% 物攻并清除一层流血。",
+      "highlights": [
+        "行甲",
+        "沿势狼爪",
+        "十趾合锋",
+        "佯弱"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "行甲",
+        "text": "一旦他半步急转去追回小狼，或突然扑出去，肩下会张开几条软缝，来不及又快又硬。"
+      },
+      {
+        "name": "沿势狼爪",
+        "text": "谷仓外的响弹再闹，远处的声音也碰不出这一下回击。"
+      },
+      {
+        "name": "十趾合锋",
+        "text": "他收爪之后还得重新走稳，敞开的那一片胸甲不是留在原处等他回来穿的。"
+      },
+      {
+        "name": "佯弱",
+        "text": "头顶松开的石块可不认这副样子，落网也能连人带毡衣一齐兜住。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "烟灰为主，土棕为辅，乌铁黑与浅银点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs109-basic",
+          "name": "鄂夜行·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "步长走得稳了，足跟的黑铁鳞纹就一片衔一片地合到肩头，毛领还软着。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "行甲"
+        },
+        "skills": [
+          {
+            "id": "xs109-skill-1",
+            "name": "沿势狼爪",
+            "type": "小技能",
+            "target": "常规单体",
+            "text": "造成 180% 物攻，自己减伤 20% 持续 1 回合；首次受普攻后反击 80% 物攻，每轮限 1 次。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "行甲衔爪：上次本人行动使用普攻，且期间行甲确实减免过物理伤害时，本次获准的反击倍率由80%提高至95%物攻。每大回合一次；不增反击次数，不由远程声响触发，也不刷新行甲。",
+            "visual": "步幅一稳，背上铁鳞顺着肩线逐片扣响；近力撞到合甲处，鳞缝吐出一弧冷银，狼爪沿原来的撞击路径折返，未受碰的方向仍沉在静影里。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "沿势狼爪",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs109-skill-2",
+            "name": "十趾合锋",
+            "type": "必杀",
+            "target": "生命最低敌人",
+            "text": "造成 270% 物攻，若目标流血≥2层，再造成 50% 物攻并清除一层流血。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "双爪向里并拢，护住前胸的一部分铁鳞随之松口。原本摊开的爪锋聚作短短一击，落在本就裂过的木栅上，旧裂比两旁的好木头先一步张开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "十趾合锋"
+          },
+          {
+            "id": "xs109-skill-3",
+            "name": "行甲",
+            "type": "被动",
+            "target": "自身",
+            "text": "普攻结束后直到下次行动开始，物理减伤 +20%；小技能与必杀不刷新。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他不是扎定脚跟挨撞，而是一步接一步地走。两脚落地的间隔不变，肌肉间每块铁鳞便顺着上一块的边扣实，背上那条开岔也让出硬甲的位置。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "行甲"
+          },
+          {
+            "id": "xs109-skill-4",
+            "name": "佯弱",
+            "type": "被动",
+            "target": "自身",
+            "text": "生命首次跌到 25%以下时获得佯弱2回合：最高攻击选敌计算忽略自己，同时下次攻击 +30%；固定格照常。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他任肩膀沉下去，下颚挨近毡领，把一口急喘按成几乎听不见的短气。只挑最强者的追手巡视过去，看见的像是个再也追不上队伍的疲人，可能暂且越过他。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "佯弱"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p180 brace",
+    "ultimate": "weak p270 bleedBonus"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

@@ -27,6 +27,7 @@ async function resumeBattle(run, starting) {
   if (!requireGame() || (battleRunning && !starting)) return;
   let st = run.arena ? { id: "arena", name: "竞技场 · " + run.arena.name, type: run.arena.ladder ? "排名竞技" : "玩家对战", waves: 1, img: "assets/d06-observatory.webp" } : (typeof voyageStage === "function" && voyageStage(run.stage)) || STAGES.find(x => x.id === run.stage) || GACHA_RUN_MODES[run.stage];
   if (run.guild_battle) st = { id: "guild_raid", name: run.guild_battle.stage_name, type: "公会副本", waves: 1, img: "assets/d06-observatory.webp" };
+  if (run.activity_battle) st = { id: run.activity_battle.mode, name: run.activity_battle.name, type: "activity", waves: 1, img: "assets/d06-observatory.webp" };
   if (st && run.scene) {
     st = { ...st, name: run.scene.name, img: run.scene.img, starRound: run.scene.star_round };
   }
@@ -46,7 +47,7 @@ async function resumeBattle(run, starting) {
   const remaining = Math.min(report.duration_ms, Math.max(0, run.ready_at - Store.serverNow()));
   const battle = {
     stage: st, allies, waves, waveIdx: 0, log: [], rounds: 0, runId: run.id,
-    report, arena: run.arena || null, guildBattle: run.guild_battle || null, readyAt: run.ready_at, readyDeadline: performance.now() + remaining,
+    report, activityBattle: run.activity_battle || null, arena: run.arena || null, guildBattle: run.guild_battle || null, readyAt: run.ready_at, readyDeadline: performance.now() + remaining,
     elapsed: Math.max(0, report.duration_ms - remaining), epoch: Store.sessionEpoch, abort: false,
     paused: false, menuPaused: false, steps: 0, speed: 1, skip: false, eventIndex: -1, turnOrder: [],
   };
@@ -59,11 +60,13 @@ async function resumeBattle(run, starting) {
     document.getElementById("scene-bg").style.backgroundImage = "url(" + battleSceneImage(st) + ")";
     renderBattle();
     batLog("进入「" + esc(st.name) + "」，正在播放战报");
+    pauseHiddenBattleReplay();
     await playServerBattle(battle);
   } catch (e) {
     if (battleCurrent(battle)) {
       if (battle.arena) { finishArenaReplay(battle); return; }
-      if (battle.guildBattle) { finishGuildReplay(battle); return; }
+      if (battle.activityBattle) { finishActivityReplay(battle); return; }
+  if (battle.guildBattle) { finishGuildReplay(battle); return; }
       battle.playbackFailed = true;
       renderBattleControls(battle, "战报播放中断，可重新同步或重试结算");
       showBattleRecovery(battle, "战报播放中断，奖励仍由服务器结算，不会丢失或重复发放。");
@@ -84,11 +87,11 @@ function validBattleFormation(units, version = 0) {
 }
 function unitHTML(u, idx) {
   const hpPct = Math.max(0, u.hp / u.maxHp * 100);
-  const face = unitAsset(u.girl?.battleImg || u.battleImg || cutOf(u.girl ? u.girl.img : u.img));
+  const face = unitAsset(u.girl?.battleImg || u.battleImg || (u.monsterId ? u.img : cutOf(u.girl ? u.girl.img : u.img)));
   const element = ELEM[u.elem];
   const slot = u.slot ?? idx;
-  return `<div class="unit ${u.side === "enemy" ? "enemy" : ""} ${u.boss ? "boss" : ""} ${u.alive ? "" : "dead"}" id="u-${esc(u.uid)}" data-slot="${slot}" style="--bd:${-(idx * 0.9).toFixed(2)}s;--ed:${(idx * 0.09).toFixed(2)}s" title="${esc(u.name)} · 生命 ${u.hp}/${u.maxHp} · 怒气 ${u.rage}/100">
-    <span class="u-slot">${u.boss ? "BOSS · " : ""}${slot < 3 ? "前" : "后"}${slot + 1}</span>
+  return `<div class="unit ${u.side === "enemy" ? "enemy" : ""} ${u.boss ? "boss" : ""} ${u.alive ? "" : "dead"}" id="u-${esc(u.uid)}" data-slot="${slot}" ${u.monsterId?`data-monster="${esc(u.monsterId)}" data-boss-role="${esc(u.bossRole||'')}"`:''} style="--bd:${-(idx * 0.9).toFixed(2)}s;--ed:${(idx * 0.09).toFixed(2)}s" title="${esc(u.name)} · 生命 ${u.hp}/${u.maxHp} · 怒气 ${u.rage}/100">
+    <span class="u-slot">${u.bossRole==='main'?'正 BOSS · ':u.bossRole==='deputy'?'副 BOSS · ':u.boss?'BOSS · ':''}${slot < 3 ? "前" : "后"}${slot + 1}</span>
     <div class="u-body"><img class="u-face" src="${face}" alt=""></div>
     <div class="u-name">${esc(u.name)}${element ? `<span class="u-elem" style="--elem:${element.color}" title="${element.name}系">${element.name}</span>` : ""}</div>
     <div class="hp-bar" role="meter" aria-label="${esc(u.name)}生命" aria-valuemin="0" aria-valuemax="${u.maxHp}" aria-valuenow="${u.hp}"><div class="hp-fill" style="width:${hpPct}%"></div></div>
@@ -97,9 +100,18 @@ function unitHTML(u, idx) {
   </div>`;
 }
 function unitStatusMarkup(u) {
+  const state = u.combatState || {}, formation = state.formation || {};
+  const sourceStates = [
+    ...(state.company?.labels || []),
+    ...Object.entries(formation.resources || {}).filter(([,value]) => Number.isFinite(value) && value > 0).map(([name,value]) => `${name} ${value}`),
+    ...(formation.marks || []).map(mark => mark.key).filter(Boolean),
+    ...(state.dream ? [`梦息 ${state.dream}`] : []),
+    ...(state.sleepT ? [`沉眠 ${state.sleepT}`] : []),
+    ...(state.nightmares?.length ? [`梦魇 ${state.nightmares.length}`] : []),
+  ];
   const j = u.joinery;
-  const joinery = j ? `${u.girlId === "xs039" ? `<span>亮榫 ${j.peg || 0}/3</span>` : ""}${j.cooldown > 0 ? `<span>冷却 ${j.cooldown}</span>` : ""}${j.pulses?.length ? `<span class="poison-state" title="行动开始时推进，净化可移除">留震 ${j.pulses.length}</span>` : ""}${j.mark ? '<span class="shield-state">榫印</span>' : ""}${j.guard > 0 ? '<span class="shield-state">救助减伤</span>' : ""}${j.field_until > 0 ? '<span>弦场</span>' : ""}` : "";
-  return `${u.dotT > 0 ? `<span class="poison-state" title="每次行动受到侵蚀，治疗与吸血减半">侵蚀 ${u.dotT}</span>` : ""}${u.stunT > 0 ? '<span>眩晕</span>' : ""}${u.silenceT > 0 ? `<span class="poison-state" title="本次行动不能释放主动技能，怒气保留；可净化">禁魔 ${u.silenceT}</span>` : ""}${u.shield > 0 ? '<span class="shield-state">护盾</span>' : ""}${u.reflectT > 0 ? `<span class="shield-state">盾反${u.reflectPct}%</span>` : ""}${u.atkUp > 0 ? `<span>攻+${u.atkUp}%</span>` : ""}${u.defUp > 0 ? `<span>防+${u.defUp}%</span>` : ""}${u.taunt > 0 ? '<span>嘲讽</span>' : ""}${u.defBreakT > 0 ? '<span>破甲</span>' : ""}${u.slowT > 0 ? '<span>减速</span>' : ""}${u.extra ? '<span>再动</span>' : ""}${joinery}`;
+  const joinery = (j ? `${u.girlId === "xs039" ? `<span>亮榫 ${j.peg || 0}/3</span>` : ""}${j.cooldown > 0 ? `<span>冷却 ${j.cooldown}</span>` : ""}${j.pulses?.length ? `<span class="poison-state" title="行动开始时推进，净化可移除">留震 ${j.pulses.length}</span>` : ""}${j.mark ? '<span class="shield-state">榫印</span>' : ""}${j.guard > 0 ? '<span class="shield-state">救助减伤</span>' : ""}${j.field_until > 0 ? '<span>弦场</span>' : ""}` : "") + [...new Set(sourceStates)].map(label => `<span>${esc(label)}</span>`).join("");
+  return `${u.dotT > 0 ? `<span class="poison-state" title="每次行动受到侵蚀，治疗与吸血减半">侵蚀 ${u.dotT}</span>` : ""}${u.stunT > 0 ? '<span>眩晕</span>' : ""}${u.silenceT > 0 ? `<span class="poison-state" title="本次行动不能释放主动技能，怒气保留；可净化">禁魔 ${u.silenceT}</span>` : ""}${u.shield > 0 ? '<span class="shield-state">护盾</span>' : ""}${[ ["healCut","healCutT","减疗"], ["shieldCut","shieldCutT","抑盾"], ["counterCut","counterCutT","消震"] ].filter(([,clock])=>u[clock]>0).map(([key,clock,label])=>`<span class="poison-state" title="可净化；剩余${u[clock]}回合（含当前回合）">${label}${u[key]}%</span>`).join("")}${u.reflectT > 0 ? `<span class="shield-state">盾反${u.reflectPct}%</span>` : ""}${u.atkUp > 0 ? `<span>攻+${u.atkUp}%</span>` : ""}${u.defUp > 0 ? `<span>防+${u.defUp}%</span>` : ""}${u.taunt > 0 ? '<span>嘲讽</span>' : ""}${u.defBreakT > 0 ? '<span>破甲</span>' : ""}${u.slowT > 0 ? '<span>减速</span>' : ""}${u.extra ? '<span>再动</span>' : ""}${joinery}${(u.monsterStates||[]).map(s=>`<span class="monster-status" title="${esc(s.name)}">${esc(s.name)} ${s.turns>=999?'':s.turns}</span>`).join('')}`;
 }
 function assignUids(list, side) { list.forEach((u, i) => u.uid = side + i); }
 function formationHTML(list, side) {
@@ -130,6 +142,8 @@ function renderBattleTimeline(battle) {
 }
 
 function battleSceneImage(stage) {
+  const migration = globalThis.MigrationUI?.scene(stage);
+  if (migration) return migration;
   // Stage cards contain decorative frames; battlefields need a wide ground plane.
   return /(?:^|\/)d05-tide\.webp(?:[?#]|$)/.test(stage?.img || "") ? "assets/d05-tide.webp" : "assets/d06-observatory.webp";
 }
@@ -137,6 +151,7 @@ function renderBattle() {
   window.BattleMotion?.cancelBattleMotion(BAT);
   const scene = document.getElementById("battle-scene");
   document.getElementById("scene-bg").style.backgroundImage = "url(" + battleSceneImage(BAT.stage) + ")";
+  globalThis.MigrationUI?.applyScene(document.getElementById('scene-bg'), BAT.stage);
   const log = document.getElementById("battle-log");
   // Keep cached HTML shells compatible with the independent report panel.
   if (log.parentElement === scene) scene.after(log);
@@ -205,6 +220,10 @@ function renderBattleControls(battle, message) {
   if (!button) return;
   button.onclick = battleControl;
   button.disabled = Boolean(battle.settling);
+  if (battle.activityBattle) {
+    button.textContent = battle.settled ? "返回玩法" : "跳过战报";
+    return;
+  }
   if (battle.arena) {
     button.textContent = battle.settled ? "返回竞技场" : "跳过战报";
     return;
@@ -482,6 +501,13 @@ function closeBattleMenu() {
   if (!battleCurrent(BAT) || BAT.settling) return;
   dismissBattleMenu(BAT);
 }
+// Stored replays pause locally in the background; the player resumes explicitly.
+// This does not pause server matches or change settlement deadlines.
+function pauseHiddenBattleReplay() {
+  if (document.hidden && battleCurrent(BAT) && !BAT.playbackComplete && !BAT.settled &&
+      (BAT.activityBattle || BAT.guildBattle || BAT.arena) && !BAT.menuPaused) openBattleMenu();
+}
+document.addEventListener("visibilitychange", pauseHiddenBattleReplay);
 async function exitBattleFromMenu() {
   if (!battleCurrent(BAT) || !BAT.menuPaused || BAT.settling) return;
   BAT.menuError = "";
@@ -547,9 +573,16 @@ function mergeBattleEvent(battle, event) {
   let moved = false;
   for (const snapshot of event.units || []) {
     const unit = battleUnit(battle, snapshot.uid);
-    if (unit) { const slot = snapshot.position ?? unit.slot; moved ||= slot !== unit.slot; Object.assign(unit, snapshot, { slot, silenceT: snapshot.silenceT || 0 }); updateUnit(unit); }
+    if (unit) {
+      const slot = snapshot.position ?? unit.slot, girlId = snapshot.identity?.girlId ?? snapshot.girlId ?? unit.girlId;
+      const replaced = girlId !== unit.girlId;
+      moved ||= slot !== unit.slot || replaced;
+      Object.assign(unit, snapshot, snapshot.identity || {}, { slot, silenceT: snapshot.silenceT || 0, monsterStates: snapshot.monsterStates || [], healCut: snapshot.healCut || 0, healCutT: snapshot.healCutT || 0, shieldCut: snapshot.shieldCut || 0, shieldCutT: snapshot.shieldCutT || 0, counterCut: snapshot.counterCut || 0, counterCutT: snapshot.counterCutT || 0 });
+      if (replaced) unit.girl = GIRLS.find(g => g.id === girlId);
+      updateUnit(unit);
+    }
   }
-  if (moved) { renderBattle(); batLog("对榫换位 · 已按战报调整阵位"); }
+  if (moved) { renderBattle(); batLog("已按战报更新阵位与上场角色"); }
   battle.rounds = event.round;
   renderBattleTimeline(battle);
 }
@@ -571,6 +604,7 @@ function battleImpactFeedback(src, dst, target, event, color) {
     floatText(dst, "+" + target.heal, "heal");
     if (pos) spawnFx(pos.x, pos.y, "fx-heal");
   }
+  if (target.shield_removed > 0) floatText(dst, "削盾−" + target.shield_removed, "dmg");
   if (target.shield > 0) {
     shieldAnim(dst); floatText(dst, "盾+" + target.shield, "heal");
     if (pos) spawnFx(pos.x, pos.y, "fx-ring", "#6ea0ff");
@@ -607,6 +641,11 @@ async function playServerBattle(battle) {
       skipped = Boolean(battle.skip);
     }
     battle.eventIndex = index;
+    if (event.kind === "notice") {
+      batLog(esc(event.skill_name || "比赛裁定"));
+      mergeBattleEvent(battle, event);
+      continue;
+    }
     if (event.kind === "round") {
       battle.turnOrder = event.order || [];
       battle.actedUids = [];
@@ -653,7 +692,7 @@ async function playServerBattle(battle) {
           const dst = target && battleUnit(battle, target.uid);
           if (dst) { batLog(esc(src.name) + " 攻击 " + esc(dst.name)); if (!window.BattleMotion) await playStrike(src, dst, color, battle); }
         }
-        if (window.BattleMotion && !event.skipped && event.kind === "action") motion = await window.BattleMotion.beginBattleAction(battle, src, event);
+        if (window.BattleMotion && !event.skipped && !event.passive && event.kind === "action") motion = await window.BattleMotion.beginBattleAction(battle, src, event);
         if (!battleCurrent(battle)) return;
         for (const [targetIndex, target] of (event.targets || []).entries()) {
           if (!await waitBattleMenu(battle)) return;
@@ -684,7 +723,7 @@ async function playServerBattle(battle) {
   renderBattleTimeline(battle);
   renderPlaybackControls(battle);
   // Arena reports are already settled; only live dungeon runs have a server deadline.
-  while (!battle.arena && !battle.guildBattle && battleCurrent(battle) && performance.now() < battle.readyDeadline) {
+  while (!battle.arena && !battle.guildBattle && !battle.activityBattle && battleCurrent(battle) && performance.now() < battle.readyDeadline) {
     const remaining = battle.readyDeadline - performance.now();
     renderBattleControls(battle, "战报已结束，" + Math.ceil(remaining / 1000) + "秒后自动结算");
     await sleep(Math.min(1000, remaining));
@@ -704,6 +743,7 @@ function showBattleRecovery(battle, message) {
     </div>`);
 }
 function battleDropLedger(drops) {
+  if (typeof itemDropLine === "function") return drops.map(itemDropLine).join("") || "<li>无掉落</li>";
   const items = Object.entries(Store.profile?.items?.items || {});
   return drops.map(line => {
     const match = typeof line === "string" && /^(.+?)\s+[x×]\s*(\d+)$/.exec(line);
@@ -716,6 +756,7 @@ function battleDropLedger(drops) {
 async function battleEnd(battle) {
   if (!battleCurrent(battle) || battle.settling || battle.settled) return;
   if (battle.arena) { finishArenaReplay(battle); return; }
+  if (battle.activityBattle) { finishActivityReplay(battle); return; }
   if (battle.guildBattle) { finishGuildReplay(battle); return; }
   battle.settling = true;
   renderBattleControls(battle, "正在结算…");
@@ -776,6 +817,7 @@ async function recoverBattle() {
   const battle = BAT;
   if (!battleCurrent(battle) || battle.settling) return;
   if (battle.arena) { finishArenaReplay(battle); return; }
+  if (battle.activityBattle) { finishActivityReplay(battle); return; }
   if (battle.guildBattle) { finishGuildReplay(battle); return; }
   const profile = await Store.refresh();
   if (!profile || !battleCurrent(battle) || battle.settling || battle.settled) return;
@@ -787,6 +829,7 @@ async function recoverBattle() {
   else toast("已同步，本局已结算或过期");
 }
 function battleControl() {
+  if (BAT?.activityBattle) { if(BAT.settled)leaveActivityReplay();else finishActivityReplay(BAT);return; }
   if (BAT?.guildBattle) {
     if (BAT.settled) leaveGuildReplay();
     else finishGuildReplay(BAT);
@@ -805,6 +848,7 @@ async function exitBattle() {
   const battle = BAT;
   if (!battleCurrent(battle) || battle.settling) return;
   if (battle.arena) { dismissBattleMenu(battle, false); window.BattleMotion?.cancelBattleMotion(battle); leaveArenaReplay(); return true; }
+  if (battle.activityBattle) { dismissBattleMenu(battle, false); window.BattleMotion?.cancelBattleMotion(battle); leaveActivityReplay(); return true; }
   if (battle.guildBattle) { dismissBattleMenu(battle, false); window.BattleMotion?.cancelBattleMotion(battle); leaveGuildReplay(); return true; }
   if (battle.settled) {
     dismissBattleMenu(battle, false);

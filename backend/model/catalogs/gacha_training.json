@@ -1,39 +1,1379 @@
 {
   "grades": [
-    {"id":"white","name":"素白","max_plus":2,"level":1,"plus_levels":[1,5]},
-    {"id":"green","name":"青绿","max_plus":2,"level":10,"plus_levels":[5,12]},
-    {"id":"blue","name":"苍蓝","max_plus":3,"level":20,"plus_levels":[6,15,24]},
-    {"id":"purple","name":"绛紫","max_plus":3,"level":30,"plus_levels":[10,20,32]},
-    {"id":"gold","name":"鎏金","max_plus":4,"level":40,"plus_levels":[12,22,32,44]},
-    {"id":"orange","name":"焰橙","max_plus":4,"level":50,"plus_levels":[15,28,40,52]},
-    {"id":"red","name":"绯红","max_plus":5,"level":60,"plus_levels":[70,90,110,130,150]}
+    {
+      "id": "white",
+      "name": "素白",
+      "max_plus": 2,
+      "level": 1,
+      "plus_levels": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "green",
+      "name": "青绿",
+      "max_plus": 2,
+      "level": 10,
+      "plus_levels": [
+        5,
+        12
+      ]
+    },
+    {
+      "id": "blue",
+      "name": "苍蓝",
+      "max_plus": 3,
+      "level": 20,
+      "plus_levels": [
+        6,
+        15,
+        24
+      ]
+    },
+    {
+      "id": "purple",
+      "name": "绛紫",
+      "max_plus": 3,
+      "level": 30,
+      "plus_levels": [
+        10,
+        20,
+        32
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "鎏金",
+      "max_plus": 4,
+      "level": 40,
+      "plus_levels": [
+        12,
+        22,
+        32,
+        44
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "焰橙",
+      "max_plus": 4,
+      "level": 50,
+      "plus_levels": [
+        15,
+        28,
+        40,
+        52
+      ]
+    },
+    {
+      "id": "red",
+      "name": "绯红",
+      "max_plus": 5,
+      "level": 60,
+      "plus_levels": [
+        70,
+        75,
+        80,
+        85,
+        90
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "天青",
+      "level": 95,
+      "max_plus": 3,
+      "plus_levels": [
+        100,
+        105,
+        110
+      ]
+    },
+    {
+      "id": "violet",
+      "name": "星紫",
+      "level": 115,
+      "max_plus": 3,
+      "plus_levels": [
+        120,
+        125,
+        130
+      ]
+    },
+    {
+      "id": "stellar",
+      "name": "曜白",
+      "level": 135,
+      "max_plus": 3,
+      "plus_levels": [
+        140,
+        145,
+        150
+      ]
+    }
   ],
-  "break_cost":{"ink_base":8,"ink_step":4,"seal_interval":3,"gold_base":420,"gold_step":135},
-  "break_materials":[
-    {"level":70,"color":"blue","materials":{"break_blue_crystal":18,"break_blue_leaf":18,"break_blue_core":12,"break_blue_sigil":12}},
-    {"level":90,"color":"purple","materials":{"break_purple_crystal":24,"break_purple_leaf":24,"break_purple_core":16,"break_purple_sigil":16}},
-    {"level":110,"color":"gold","materials":{"break_gold_crystal":30,"break_gold_leaf":30,"break_gold_core":20,"break_gold_sigil":20}},
-    {"level":130,"color":"orange","materials":{"break_orange_crystal":36,"break_orange_leaf":36,"break_orange_core":24,"break_orange_sigil":24}},
-    {"level":150,"color":"red","materials":{"break_red_crystal":42,"break_red_leaf":42,"break_red_core":28,"break_red_sigil":28}}
+  "break_cost": {
+    "ink_base": 8,
+    "ink_step": 4,
+    "seal_interval": 3,
+    "gold_base": 420,
+    "gold_step": 135
+  },
+  "break_materials": [
+    {
+      "level": 70,
+      "color": "blue",
+      "materials": {
+        "break_blue_crystal": 18,
+        "break_blue_leaf": 18,
+        "break_blue_core": 12,
+        "break_blue_sigil": 12
+      }
+    },
+    {
+      "level": 90,
+      "color": "purple",
+      "materials": {
+        "break_purple_crystal": 24,
+        "break_purple_leaf": 24,
+        "break_purple_core": 16,
+        "break_purple_sigil": 16
+      }
+    },
+    {
+      "level": 110,
+      "color": "gold",
+      "materials": {
+        "break_gold_crystal": 30,
+        "break_gold_leaf": 30,
+        "break_gold_core": 20,
+        "break_gold_sigil": 20
+      }
+    },
+    {
+      "level": 130,
+      "color": "orange",
+      "materials": {
+        "break_orange_crystal": 36,
+        "break_orange_leaf": 36,
+        "break_orange_core": 24,
+        "break_orange_sigil": 24
+      }
+    },
+    {
+      "level": 150,
+      "color": "red",
+      "materials": {
+        "break_red_crystal": 42,
+        "break_red_leaf": 42,
+        "break_red_core": 28,
+        "break_red_sigil": 28
+      }
+    }
   ],
-  "break_percent":1,
-  "experience":{"veteran_level":60,"veteran_growth":10,"master_level":120,"master_growth":25,"materials":[{"id":"training_manual","xp":600},{"id":"field_notes","xp":1200},{"id":"expedition_atlas","xp":3600},{"id":"astral_treatise","xp":7200}],"drops":{"campaign":{"field_notes":1},"campaign_boss":{"field_notes":2},"rift":{"expedition_atlas":1},"nightmare":{"astral_treatise":1}}},
-  "effort_daily":0,
-  "effort_materials":[{"id":"effort_stone","gain_multiplier":1,"gold_multiplier":1},{"id":"effort_advanced","gain_multiplier":5,"gold_multiplier":3}],
-  "effort_gold_base":105,
-  "effort_gold_step":35,
-  "effort_knee":960,
-  "effort_stages":[
-    {"name":"整备","cap":160,"gain":10,"ink":1,"seals":0}, {"name":"扎营","cap":400,"gain":14,"ink":1,"seals":1},
-    {"name":"踏勘","cap":800,"gain":20,"ink":2,"seals":2}, {"name":"巡守","cap":1400,"gain":25,"ink":2,"seals":3},
-    {"name":"拓境","cap":2300,"gain":32,"ink":3,"seals":4}, {"name":"执旗","cap":3600,"gain":44,"ink":3,"seals":6},
-    {"name":"渡险","cap":5600,"gain":56,"ink":4,"seals":8}, {"name":"破阵","cap":8500,"gain":72,"ink":4,"seals":10},
-    {"name":"远征","cap":12500,"gain":90,"ink":5,"seals":14}, {"name":"凌霄","cap":17800,"gain":110,"ink":5,"seals":18},
-    {"name":"极境","cap":24500,"gain":130,"ink":6,"seals":23}, {"name":"摘星","cap":33000,"gain":150,"ink":6,"seals":30}
+  "break_percent": 1,
+  "experience": {
+    "veteran_level": 60,
+    "veteran_growth": 10,
+    "master_level": 120,
+    "master_growth": 25,
+    "materials": [
+      {
+        "id": "training_manual",
+        "xp": 600
+      },
+      {
+        "id": "field_notes",
+        "xp": 1200
+      },
+      {
+        "id": "expedition_atlas",
+        "xp": 3600
+      },
+      {
+        "id": "astral_treatise",
+        "xp": 7200
+      }
+    ],
+    "drops": {
+      "campaign": {
+        "field_notes": 1
+      },
+      "campaign_boss": {
+        "field_notes": 2
+      },
+      "rift": {
+        "expedition_atlas": 1
+      },
+      "nightmare": {
+        "astral_treatise": 1
+      }
+    }
+  },
+  "effort_daily": 0,
+  "effort_materials": [
+    {
+      "id": "effort_stone",
+      "gain_multiplier": 1,
+      "gold_multiplier": 1,
+      "max_loss_percent": 50
+    },
+    {
+      "id": "effort_advanced",
+      "gain_multiplier": 5,
+      "gold_multiplier": 3,
+      "max_loss_percent": 30
+    }
   ],
-  "effort_stats":[{"id":"hp","name":"生命","early_step":20,"early_gain":5,"step":20,"gain":1},{"id":"atk","name":"攻击","early_step":20,"early_gain":1,"step":120,"gain":1},{"id":"def","name":"防御","early_step":40,"early_gain":1,"step":160,"gain":1},{"id":"spd","name":"速度","early_step":160,"early_gain":1,"step":1100,"gain":1},{"id":"res","name":"抵抗","early_step":160,"early_gain":1,"step":1500,"gain":1}],
-  "skill_pool":{"capacity":20,"interval_seconds":20,"buy_gold":120,"upgrade_gold_base":65,"upgrade_gold_step":40,"normal_bps":50,"rage_bps":50,"cast_refund_every":5,"normal_rage_every":4},
-  "skill_daily":4,"skill_levels":[5,15,28,42,54],"skill_gold":[100,220,380,600,900],
-  "normal_percent":4,"rage_percent":4,"cast_refund":2,"normal_rage":3,
-  "drops":{"campaign":{"training_ink":2,"effort_stone":2},"campaign_boss":{"training_ink":4,"break_seal":1,"effort_stone":4},"rift":{"training_ink":5,"break_seal":2,"effort_stone":4,"effort_advanced":1},"nightmare":{"training_ink":8,"break_seal":3,"effort_stone":6,"effort_advanced":2}}
+  "effort_gold_base": 105,
+  "effort_gold_step": 35,
+  "effort_knee": 960,
+  "effort_stages": [
+    {
+      "name": "整备",
+      "cap": 160,
+      "gain": 10,
+      "ink": 1,
+      "seals": 0
+    },
+    {
+      "name": "扎营",
+      "cap": 400,
+      "gain": 14,
+      "ink": 1,
+      "seals": 1
+    },
+    {
+      "name": "踏勘",
+      "cap": 800,
+      "gain": 20,
+      "ink": 2,
+      "seals": 2
+    },
+    {
+      "name": "巡守",
+      "cap": 1400,
+      "gain": 25,
+      "ink": 2,
+      "seals": 3
+    },
+    {
+      "name": "拓境",
+      "cap": 2300,
+      "gain": 32,
+      "ink": 3,
+      "seals": 4
+    },
+    {
+      "name": "执旗",
+      "cap": 3600,
+      "gain": 44,
+      "ink": 3,
+      "seals": 6
+    },
+    {
+      "name": "渡险",
+      "cap": 5600,
+      "gain": 56,
+      "ink": 4,
+      "seals": 8
+    },
+    {
+      "name": "破阵",
+      "cap": 8500,
+      "gain": 72,
+      "ink": 4,
+      "seals": 10
+    },
+    {
+      "name": "远征",
+      "cap": 12500,
+      "gain": 90,
+      "ink": 5,
+      "seals": 14
+    },
+    {
+      "name": "凌霄",
+      "cap": 17800,
+      "gain": 110,
+      "ink": 5,
+      "seals": 18
+    },
+    {
+      "name": "极境",
+      "cap": 24500,
+      "gain": 130,
+      "ink": 6,
+      "seals": 23
+    },
+    {
+      "name": "摘星",
+      "cap": 33000,
+      "gain": 150,
+      "ink": 6,
+      "seals": 30
+    },
+    {
+      "name": "星途 13 阶",
+      "cap": 34200,
+      "gain": 180,
+      "ink": 7,
+      "seals": 35
+    },
+    {
+      "name": "星途 14 阶",
+      "cap": 35400,
+      "gain": 184,
+      "ink": 7,
+      "seals": 37
+    },
+    {
+      "name": "星途 15 阶",
+      "cap": 36600,
+      "gain": 188,
+      "ink": 7,
+      "seals": 39
+    },
+    {
+      "name": "星途 16 阶",
+      "cap": 37800,
+      "gain": 192,
+      "ink": 7,
+      "seals": 41
+    },
+    {
+      "name": "星途 17 阶",
+      "cap": 39000,
+      "gain": 196,
+      "ink": 7,
+      "seals": 43
+    },
+    {
+      "name": "星途 18 阶",
+      "cap": 40200,
+      "gain": 200,
+      "ink": 7,
+      "seals": 45
+    },
+    {
+      "name": "星途 19 阶",
+      "cap": 41400,
+      "gain": 204,
+      "ink": 7,
+      "seals": 47
+    },
+    {
+      "name": "星途 20 阶",
+      "cap": 42600,
+      "gain": 208,
+      "ink": 7,
+      "seals": 49
+    },
+    {
+      "name": "星途 21 阶",
+      "cap": 43800,
+      "gain": 212,
+      "ink": 7,
+      "seals": 51
+    },
+    {
+      "name": "星途 22 阶",
+      "cap": 45000,
+      "gain": 216,
+      "ink": 7,
+      "seals": 53
+    },
+    {
+      "name": "星途 23 阶",
+      "cap": 46200,
+      "gain": 220,
+      "ink": 7,
+      "seals": 55
+    },
+    {
+      "name": "星途 24 阶",
+      "cap": 47400,
+      "gain": 224,
+      "ink": 7,
+      "seals": 57
+    },
+    {
+      "name": "星途 25 阶",
+      "cap": 48600,
+      "gain": 228,
+      "ink": 8,
+      "seals": 59
+    },
+    {
+      "name": "星途 26 阶",
+      "cap": 49800,
+      "gain": 232,
+      "ink": 8,
+      "seals": 61
+    },
+    {
+      "name": "星途 27 阶",
+      "cap": 51000,
+      "gain": 236,
+      "ink": 8,
+      "seals": 63
+    },
+    {
+      "name": "星途 28 阶",
+      "cap": 52200,
+      "gain": 240,
+      "ink": 8,
+      "seals": 65
+    },
+    {
+      "name": "星途 29 阶",
+      "cap": 53400,
+      "gain": 244,
+      "ink": 8,
+      "seals": 67
+    },
+    {
+      "name": "星途 30 阶",
+      "cap": 54600,
+      "gain": 248,
+      "ink": 8,
+      "seals": 69
+    },
+    {
+      "name": "星途 31 阶",
+      "cap": 55800,
+      "gain": 252,
+      "ink": 8,
+      "seals": 71
+    },
+    {
+      "name": "星途 32 阶",
+      "cap": 57000,
+      "gain": 256,
+      "ink": 8,
+      "seals": 73
+    },
+    {
+      "name": "星途 33 阶",
+      "cap": 58200,
+      "gain": 260,
+      "ink": 8,
+      "seals": 75
+    },
+    {
+      "name": "星途 34 阶",
+      "cap": 59400,
+      "gain": 264,
+      "ink": 8,
+      "seals": 77
+    },
+    {
+      "name": "星途 35 阶",
+      "cap": 60600,
+      "gain": 268,
+      "ink": 8,
+      "seals": 79
+    },
+    {
+      "name": "星途 36 阶",
+      "cap": 61800,
+      "gain": 272,
+      "ink": 8,
+      "seals": 81
+    },
+    {
+      "name": "星途 37 阶",
+      "cap": 63000,
+      "gain": 276,
+      "ink": 9,
+      "seals": 83
+    },
+    {
+      "name": "星途 38 阶",
+      "cap": 64200,
+      "gain": 280,
+      "ink": 9,
+      "seals": 85
+    },
+    {
+      "name": "星途 39 阶",
+      "cap": 65400,
+      "gain": 284,
+      "ink": 9,
+      "seals": 87
+    },
+    {
+      "name": "星途 40 阶",
+      "cap": 66600,
+      "gain": 288,
+      "ink": 9,
+      "seals": 89
+    },
+    {
+      "name": "星途 41 阶",
+      "cap": 67800,
+      "gain": 292,
+      "ink": 9,
+      "seals": 91
+    },
+    {
+      "name": "星途 42 阶",
+      "cap": 69000,
+      "gain": 296,
+      "ink": 9,
+      "seals": 93
+    },
+    {
+      "name": "星途 43 阶",
+      "cap": 70200,
+      "gain": 300,
+      "ink": 9,
+      "seals": 95
+    },
+    {
+      "name": "星途 44 阶",
+      "cap": 71400,
+      "gain": 304,
+      "ink": 9,
+      "seals": 97
+    },
+    {
+      "name": "星途 45 阶",
+      "cap": 72600,
+      "gain": 308,
+      "ink": 9,
+      "seals": 99
+    },
+    {
+      "name": "星途 46 阶",
+      "cap": 73800,
+      "gain": 312,
+      "ink": 9,
+      "seals": 101
+    },
+    {
+      "name": "星途 47 阶",
+      "cap": 75000,
+      "gain": 316,
+      "ink": 9,
+      "seals": 103
+    },
+    {
+      "name": "星途 48 阶",
+      "cap": 76200,
+      "gain": 320,
+      "ink": 9,
+      "seals": 105
+    },
+    {
+      "name": "星途 49 阶",
+      "cap": 77400,
+      "gain": 324,
+      "ink": 10,
+      "seals": 107
+    },
+    {
+      "name": "星途 50 阶",
+      "cap": 78600,
+      "gain": 328,
+      "ink": 10,
+      "seals": 109
+    },
+    {
+      "name": "星途 51 阶",
+      "cap": 79800,
+      "gain": 332,
+      "ink": 10,
+      "seals": 111
+    },
+    {
+      "name": "星途 52 阶",
+      "cap": 81000,
+      "gain": 336,
+      "ink": 10,
+      "seals": 113
+    },
+    {
+      "name": "星途 53 阶",
+      "cap": 82200,
+      "gain": 340,
+      "ink": 10,
+      "seals": 115
+    },
+    {
+      "name": "星途 54 阶",
+      "cap": 83400,
+      "gain": 344,
+      "ink": 10,
+      "seals": 117
+    },
+    {
+      "name": "星途 55 阶",
+      "cap": 84600,
+      "gain": 348,
+      "ink": 10,
+      "seals": 119
+    },
+    {
+      "name": "星途 56 阶",
+      "cap": 85800,
+      "gain": 352,
+      "ink": 10,
+      "seals": 121
+    },
+    {
+      "name": "星途 57 阶",
+      "cap": 87000,
+      "gain": 356,
+      "ink": 10,
+      "seals": 123
+    },
+    {
+      "name": "星途 58 阶",
+      "cap": 88200,
+      "gain": 360,
+      "ink": 10,
+      "seals": 125
+    },
+    {
+      "name": "星途 59 阶",
+      "cap": 89400,
+      "gain": 364,
+      "ink": 10,
+      "seals": 127
+    },
+    {
+      "name": "星途 60 阶",
+      "cap": 90600,
+      "gain": 368,
+      "ink": 10,
+      "seals": 129
+    },
+    {
+      "name": "星途 61 阶",
+      "cap": 91800,
+      "gain": 372,
+      "ink": 11,
+      "seals": 131
+    },
+    {
+      "name": "星途 62 阶",
+      "cap": 93000,
+      "gain": 376,
+      "ink": 11,
+      "seals": 133
+    },
+    {
+      "name": "星途 63 阶",
+      "cap": 94200,
+      "gain": 380,
+      "ink": 11,
+      "seals": 135
+    },
+    {
+      "name": "星途 64 阶",
+      "cap": 95400,
+      "gain": 384,
+      "ink": 11,
+      "seals": 137
+    },
+    {
+      "name": "星途 65 阶",
+      "cap": 96600,
+      "gain": 388,
+      "ink": 11,
+      "seals": 139
+    },
+    {
+      "name": "星途 66 阶",
+      "cap": 97800,
+      "gain": 392,
+      "ink": 11,
+      "seals": 141
+    },
+    {
+      "name": "星途 67 阶",
+      "cap": 99000,
+      "gain": 396,
+      "ink": 11,
+      "seals": 143
+    },
+    {
+      "name": "星途 68 阶",
+      "cap": 100200,
+      "gain": 400,
+      "ink": 11,
+      "seals": 145
+    },
+    {
+      "name": "星途 69 阶",
+      "cap": 101400,
+      "gain": 404,
+      "ink": 11,
+      "seals": 147
+    },
+    {
+      "name": "星途 70 阶",
+      "cap": 102600,
+      "gain": 408,
+      "ink": 11,
+      "seals": 149
+    },
+    {
+      "name": "星途 71 阶",
+      "cap": 103800,
+      "gain": 412,
+      "ink": 11,
+      "seals": 151
+    },
+    {
+      "name": "星途 72 阶",
+      "cap": 105000,
+      "gain": 416,
+      "ink": 11,
+      "seals": 153
+    },
+    {
+      "name": "星途 73 阶",
+      "cap": 106200,
+      "gain": 420,
+      "ink": 12,
+      "seals": 155
+    },
+    {
+      "name": "星途 74 阶",
+      "cap": 107400,
+      "gain": 424,
+      "ink": 12,
+      "seals": 157
+    },
+    {
+      "name": "星途 75 阶",
+      "cap": 108600,
+      "gain": 428,
+      "ink": 12,
+      "seals": 159
+    },
+    {
+      "name": "星途 76 阶",
+      "cap": 109800,
+      "gain": 432,
+      "ink": 12,
+      "seals": 161
+    },
+    {
+      "name": "星途 77 阶",
+      "cap": 111000,
+      "gain": 436,
+      "ink": 12,
+      "seals": 163
+    },
+    {
+      "name": "星途 78 阶",
+      "cap": 112200,
+      "gain": 440,
+      "ink": 12,
+      "seals": 165
+    },
+    {
+      "name": "星途 79 阶",
+      "cap": 113400,
+      "gain": 444,
+      "ink": 12,
+      "seals": 167
+    },
+    {
+      "name": "星途 80 阶",
+      "cap": 114600,
+      "gain": 448,
+      "ink": 12,
+      "seals": 169
+    },
+    {
+      "name": "星途 81 阶",
+      "cap": 115800,
+      "gain": 452,
+      "ink": 12,
+      "seals": 171
+    },
+    {
+      "name": "星途 82 阶",
+      "cap": 117000,
+      "gain": 456,
+      "ink": 12,
+      "seals": 173
+    },
+    {
+      "name": "星途 83 阶",
+      "cap": 118200,
+      "gain": 460,
+      "ink": 12,
+      "seals": 175
+    },
+    {
+      "name": "星途 84 阶",
+      "cap": 119400,
+      "gain": 464,
+      "ink": 12,
+      "seals": 177
+    },
+    {
+      "name": "星途 85 阶",
+      "cap": 120600,
+      "gain": 468,
+      "ink": 13,
+      "seals": 179
+    },
+    {
+      "name": "星途 86 阶",
+      "cap": 121800,
+      "gain": 472,
+      "ink": 13,
+      "seals": 181
+    },
+    {
+      "name": "星途 87 阶",
+      "cap": 123000,
+      "gain": 476,
+      "ink": 13,
+      "seals": 183
+    },
+    {
+      "name": "星途 88 阶",
+      "cap": 124200,
+      "gain": 480,
+      "ink": 13,
+      "seals": 185
+    },
+    {
+      "name": "星途 89 阶",
+      "cap": 125400,
+      "gain": 484,
+      "ink": 13,
+      "seals": 187
+    },
+    {
+      "name": "星途 90 阶",
+      "cap": 126600,
+      "gain": 488,
+      "ink": 13,
+      "seals": 189
+    },
+    {
+      "name": "星途 91 阶",
+      "cap": 127800,
+      "gain": 492,
+      "ink": 13,
+      "seals": 191
+    },
+    {
+      "name": "星途 92 阶",
+      "cap": 129000,
+      "gain": 496,
+      "ink": 13,
+      "seals": 193
+    },
+    {
+      "name": "星途 93 阶",
+      "cap": 130200,
+      "gain": 500,
+      "ink": 13,
+      "seals": 195
+    },
+    {
+      "name": "星途 94 阶",
+      "cap": 131400,
+      "gain": 504,
+      "ink": 13,
+      "seals": 197
+    },
+    {
+      "name": "星途 95 阶",
+      "cap": 132600,
+      "gain": 508,
+      "ink": 13,
+      "seals": 199
+    },
+    {
+      "name": "星途 96 阶",
+      "cap": 133800,
+      "gain": 512,
+      "ink": 13,
+      "seals": 201
+    },
+    {
+      "name": "星途 97 阶",
+      "cap": 135000,
+      "gain": 516,
+      "ink": 14,
+      "seals": 203
+    },
+    {
+      "name": "星途 98 阶",
+      "cap": 136200,
+      "gain": 520,
+      "ink": 14,
+      "seals": 205
+    },
+    {
+      "name": "星途 99 阶",
+      "cap": 137400,
+      "gain": 524,
+      "ink": 14,
+      "seals": 207
+    },
+    {
+      "name": "星途 100 阶",
+      "cap": 138600,
+      "gain": 528,
+      "ink": 14,
+      "seals": 209
+    },
+    {
+      "name": "星途 101 阶",
+      "cap": 139800,
+      "gain": 532,
+      "ink": 14,
+      "seals": 211
+    },
+    {
+      "name": "星途 102 阶",
+      "cap": 141000,
+      "gain": 536,
+      "ink": 14,
+      "seals": 213
+    },
+    {
+      "name": "星途 103 阶",
+      "cap": 142200,
+      "gain": 540,
+      "ink": 14,
+      "seals": 215
+    },
+    {
+      "name": "星途 104 阶",
+      "cap": 143400,
+      "gain": 544,
+      "ink": 14,
+      "seals": 217
+    },
+    {
+      "name": "星途 105 阶",
+      "cap": 144600,
+      "gain": 548,
+      "ink": 14,
+      "seals": 219
+    },
+    {
+      "name": "星途 106 阶",
+      "cap": 145800,
+      "gain": 552,
+      "ink": 14,
+      "seals": 221
+    },
+    {
+      "name": "星途 107 阶",
+      "cap": 147000,
+      "gain": 556,
+      "ink": 14,
+      "seals": 223
+    },
+    {
+      "name": "星途 108 阶",
+      "cap": 148200,
+      "gain": 560,
+      "ink": 14,
+      "seals": 225
+    },
+    {
+      "name": "星途 109 阶",
+      "cap": 149400,
+      "gain": 564,
+      "ink": 15,
+      "seals": 227
+    },
+    {
+      "name": "星途 110 阶",
+      "cap": 150600,
+      "gain": 568,
+      "ink": 15,
+      "seals": 229
+    },
+    {
+      "name": "星途 111 阶",
+      "cap": 151800,
+      "gain": 572,
+      "ink": 15,
+      "seals": 231
+    },
+    {
+      "name": "星途 112 阶",
+      "cap": 153000,
+      "gain": 576,
+      "ink": 15,
+      "seals": 233
+    },
+    {
+      "name": "星途 113 阶",
+      "cap": 154200,
+      "gain": 580,
+      "ink": 15,
+      "seals": 235
+    },
+    {
+      "name": "星途 114 阶",
+      "cap": 155400,
+      "gain": 584,
+      "ink": 15,
+      "seals": 237
+    },
+    {
+      "name": "星途 115 阶",
+      "cap": 156600,
+      "gain": 588,
+      "ink": 15,
+      "seals": 239
+    },
+    {
+      "name": "星途 116 阶",
+      "cap": 157800,
+      "gain": 592,
+      "ink": 15,
+      "seals": 241
+    },
+    {
+      "name": "星途 117 阶",
+      "cap": 159000,
+      "gain": 596,
+      "ink": 15,
+      "seals": 243
+    },
+    {
+      "name": "星途 118 阶",
+      "cap": 160200,
+      "gain": 600,
+      "ink": 15,
+      "seals": 245
+    },
+    {
+      "name": "星途 119 阶",
+      "cap": 161400,
+      "gain": 604,
+      "ink": 15,
+      "seals": 247
+    },
+    {
+      "name": "星途 120 阶",
+      "cap": 162600,
+      "gain": 608,
+      "ink": 15,
+      "seals": 249
+    },
+    {
+      "name": "星途 121 阶",
+      "cap": 163800,
+      "gain": 612,
+      "ink": 16,
+      "seals": 251
+    },
+    {
+      "name": "星途 122 阶",
+      "cap": 165000,
+      "gain": 616,
+      "ink": 16,
+      "seals": 253
+    },
+    {
+      "name": "星途 123 阶",
+      "cap": 166200,
+      "gain": 620,
+      "ink": 16,
+      "seals": 255
+    },
+    {
+      "name": "星途 124 阶",
+      "cap": 167400,
+      "gain": 624,
+      "ink": 16,
+      "seals": 257
+    },
+    {
+      "name": "星途 125 阶",
+      "cap": 168600,
+      "gain": 628,
+      "ink": 16,
+      "seals": 259
+    },
+    {
+      "name": "星途 126 阶",
+      "cap": 169800,
+      "gain": 632,
+      "ink": 16,
+      "seals": 261
+    },
+    {
+      "name": "星途 127 阶",
+      "cap": 171000,
+      "gain": 636,
+      "ink": 16,
+      "seals": 263
+    },
+    {
+      "name": "星途 128 阶",
+      "cap": 172200,
+      "gain": 640,
+      "ink": 16,
+      "seals": 265
+    },
+    {
+      "name": "星途 129 阶",
+      "cap": 173400,
+      "gain": 644,
+      "ink": 16,
+      "seals": 267
+    },
+    {
+      "name": "星途 130 阶",
+      "cap": 174600,
+      "gain": 648,
+      "ink": 16,
+      "seals": 269
+    },
+    {
+      "name": "星途 131 阶",
+      "cap": 175800,
+      "gain": 652,
+      "ink": 16,
+      "seals": 271
+    },
+    {
+      "name": "星途 132 阶",
+      "cap": 177000,
+      "gain": 656,
+      "ink": 16,
+      "seals": 273
+    },
+    {
+      "name": "星途 133 阶",
+      "cap": 178200,
+      "gain": 660,
+      "ink": 17,
+      "seals": 275
+    },
+    {
+      "name": "星途 134 阶",
+      "cap": 179400,
+      "gain": 664,
+      "ink": 17,
+      "seals": 277
+    },
+    {
+      "name": "星途 135 阶",
+      "cap": 180600,
+      "gain": 668,
+      "ink": 17,
+      "seals": 279
+    },
+    {
+      "name": "星途 136 阶",
+      "cap": 181800,
+      "gain": 672,
+      "ink": 17,
+      "seals": 281
+    },
+    {
+      "name": "星途 137 阶",
+      "cap": 183000,
+      "gain": 676,
+      "ink": 17,
+      "seals": 283
+    },
+    {
+      "name": "星途 138 阶",
+      "cap": 184200,
+      "gain": 680,
+      "ink": 17,
+      "seals": 285
+    },
+    {
+      "name": "星途 139 阶",
+      "cap": 185400,
+      "gain": 684,
+      "ink": 17,
+      "seals": 287
+    },
+    {
+      "name": "星途 140 阶",
+      "cap": 186600,
+      "gain": 688,
+      "ink": 17,
+      "seals": 289
+    },
+    {
+      "name": "星途 141 阶",
+      "cap": 187800,
+      "gain": 692,
+      "ink": 17,
+      "seals": 291
+    },
+    {
+      "name": "星途 142 阶",
+      "cap": 189000,
+      "gain": 696,
+      "ink": 17,
+      "seals": 293
+    },
+    {
+      "name": "星途 143 阶",
+      "cap": 190200,
+      "gain": 700,
+      "ink": 17,
+      "seals": 295
+    },
+    {
+      "name": "星途 144 阶",
+      "cap": 191400,
+      "gain": 704,
+      "ink": 17,
+      "seals": 297
+    },
+    {
+      "name": "星途 145 阶",
+      "cap": 192600,
+      "gain": 708,
+      "ink": 18,
+      "seals": 299
+    },
+    {
+      "name": "星途 146 阶",
+      "cap": 193800,
+      "gain": 712,
+      "ink": 18,
+      "seals": 301
+    },
+    {
+      "name": "星途 147 阶",
+      "cap": 195000,
+      "gain": 716,
+      "ink": 18,
+      "seals": 303
+    },
+    {
+      "name": "星途 148 阶",
+      "cap": 196200,
+      "gain": 720,
+      "ink": 18,
+      "seals": 305
+    },
+    {
+      "name": "星途 149 阶",
+      "cap": 197400,
+      "gain": 724,
+      "ink": 18,
+      "seals": 307
+    },
+    {
+      "name": "星途 150 阶",
+      "cap": 198600,
+      "gain": 728,
+      "ink": 18,
+      "seals": 309
+    }
+  ],
+  "effort_stats": [
+    {
+      "id": "hp",
+      "name": "生命",
+      "early_step": 20,
+      "early_gain": 5,
+      "step": 20,
+      "gain": 1
+    },
+    {
+      "id": "atk",
+      "name": "攻击",
+      "early_step": 20,
+      "early_gain": 1,
+      "step": 120,
+      "gain": 1
+    },
+    {
+      "id": "def",
+      "name": "防御",
+      "early_step": 40,
+      "early_gain": 1,
+      "step": 160,
+      "gain": 1
+    },
+    {
+      "id": "spd",
+      "name": "速度",
+      "early_step": 160,
+      "early_gain": 1,
+      "step": 1100,
+      "gain": 1
+    },
+    {
+      "id": "res",
+      "name": "抵抗",
+      "early_step": 160,
+      "early_gain": 1,
+      "step": 1500,
+      "gain": 1
+    }
+  ],
+  "skill_pool": {
+    "capacity": 20,
+    "interval_seconds": 20,
+    "buy_gold": 120,
+    "upgrade_gold_base": 65,
+    "upgrade_gold_step": 40,
+    "normal_bps": 50,
+    "rage_bps": 50,
+    "cast_refund_every": 5,
+    "normal_rage_every": 4
+  },
+  "skill_daily": 4,
+  "skill_levels": [
+    5,
+    15,
+    28,
+    42,
+    54
+  ],
+  "skill_gold": [
+    100,
+    220,
+    380,
+    600,
+    900
+  ],
+  "normal_percent": 4,
+  "rage_percent": 4,
+  "cast_refund": 2,
+  "normal_rage": 3,
+  "drops": {
+    "campaign": {
+      "training_ink": 2,
+      "effort_stone": 2
+    },
+    "campaign_boss": {
+      "training_ink": 4,
+      "break_seal": 1,
+      "effort_stone": 4
+    },
+    "rift": {
+      "training_ink": 5,
+      "break_seal": 2,
+      "effort_stone": 4,
+      "effort_advanced": 1
+    },
+    "nightmare": {
+      "training_ink": 8,
+      "break_seal": 3,
+      "effort_stone": 6,
+      "effort_advanced": 2
+    }
+  }
 }

@@ -1,0 +1,40 @@
+/* Raster art only. Live labels, focus outlines and disabled states stay in the DOM. */
+.ui-icon.sunlit-icon { display:inline-block; flex:none; width:22px; height:22px; background-image:url('../../../assets/gen/sunlit-ui-icons-atlas.png'); background-size:600% 400%; background-position:var(--sunlit-x,0%) var(--sunlit-y,0%); background-repeat:no-repeat; vertical-align:middle; }
+.item-icon .item-choice-chest-symbol { display:block; background-repeat:no-repeat; }
+body[data-page="page-adventure"] #app #page-adventure .adv-isle.adv-painted-island {
+  width:98px; height:90px; left:50%; top:45%; border:0; border-radius:0; box-shadow:none;
+  transform:translate(-50%,-50%); filter:drop-shadow(0 3px 2px #25464c22);
+  background:url('../../../assets/gen/adventure-islands-atlas.png') var(--island-x,0%) var(--island-y,0%) / 500% 300% no-repeat;
+}
+body[data-page="page-adventure"] #app #page-adventure .adv-isle.adv-painted-island::before,
+body[data-page="page-adventure"] #app #page-adventure .adv-isle.adv-painted-island::after { content:none; }
+body[data-page="page-adventure"] #app #page-adventure .adv-marker > b { z-index:1; margin-top:30px; }
+body[data-page="page-adventure"] #app #page-adventure .adv-next .adv-painted-island { filter:drop-shadow(0 4px 3px #dba44455); }
+body[data-page="page-adventure"] #app #page-adventure .adv-next-flag { z-index:2; }
+#page-bag .brand-mark .sunlit-icon { width:32px; height:32px; }
+
+/* Stretch each blank enamel plate to its button; image art carries no text. */
+body #app .gbtn,body #modal-box .gbtn,
+body[data-page="page-adventure"] #app #page-adventure .adv-button,
+body[data-page="page-adventure"] #modal-box .adv-button {
+  --plate-x:0%; --plate-y:100%; position:relative; isolation:isolate;
+  background-color:#294653; color:#fff5dc; background-image:none; border-color:#a58a56;
+  text-shadow:0 1px 1px #13242c70;
+}
+body #app .gbtn::after,body #modal-box .gbtn::after,
+body[data-page="page-adventure"] #app #page-adventure .adv-button::after,
+body[data-page="page-adventure"] #modal-box .adv-button::after {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; border-radius:inherit;
+  background:url('../../../assets/gen/sunlit-buttons-atlas.png') var(--plate-x) var(--plate-y) / 200% 300% no-repeat;
+}
+body #app .gbtn-primary,body #modal-box .gbtn-primary,
+body[data-page="page-adventure"] #app #page-adventure .adv-button.adv-primary,
+body[data-page="page-adventure"] #modal-box .adv-button.adv-primary { --plate-x:0%; --plate-y:0%; background-color:#b96531; color:#fff9e7; }
+body #app .gbtn-gold,body #modal-box .gbtn-gold { --plate-x:0%; --plate-y:50%; background-color:#d7b065; color:#392813; text-shadow:0 1px #fff5; }
+body[data-page="page-adventure"] #app #page-adventure .adv-button:not(.adv-primary),
+body[data-page="page-adventure"] #modal-box .adv-button:not(.adv-primary) { --plate-x:100%; --plate-y:0%; background-color:#438779; color:#fff8e1; }
+body #app .gbtn.danger,body #modal-box .gbtn.danger { --plate-x:100%; --plate-y:100%; background-color:#a74948; }
+body #app .gbtn:disabled,body #modal-box .gbtn:disabled,
+body[data-page="page-adventure"] #app #page-adventure .adv-button:disabled,
+body[data-page="page-adventure"] #modal-box .adv-button:disabled { opacity:.6; filter:saturate(.45); cursor:default; }
+@media(prefers-reduced-motion:reduce) { .sunlit-icon,.adv-painted-island { transition:none; animation:none; } }

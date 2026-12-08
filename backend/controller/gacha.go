@@ -143,12 +143,24 @@ func writeGachaError(c *gin.Context, err error) {
 			return
 		}
 		status, code, message = http.StatusTooManyRequests, "GACHA_REST", "连续挑战过快，请稍作休整"
+	case errors.Is(err, model.ErrGachaGuildWar):
+		status, code, message = http.StatusConflict, "GACHA_GUILDWAR_CHANGED", "公会战届次、报名版本或领取额度已变化，请刷新后重试"
+	case errors.Is(err, model.ErrGachaBounty):
+		status, code, message = http.StatusConflict, "GACHA_BOUNTY_CHANGED", "比赛轮次、锁定时点或三队版本已变化，请刷新查看"
+	case errors.Is(err, model.ErrGachaTower):
+		status, code, message = http.StatusConflict, "GACHA_TOWER", "试炼轮次或进度已更新；失败后需重置，每日只能重置一次，请刷新查看"
 	case errors.Is(err, model.ErrGachaMode):
 		status, code, message = http.StatusConflict, "GACHA_MODE", "该玩法当前不可挑战，请先选择路线或等待下周刷新"
 	case errors.Is(err, model.ErrGachaModeLimit):
 		status, code, message = http.StatusConflict, "GACHA_MODE_LIMIT", "本周首领已击败或三次挑战已用完，下周一北京时间零点刷新"
 	case errors.Is(err, model.ErrGachaTalentLocked):
 		status, code, message = http.StatusConflict, "GACHA_TALENT_LOCKED", "少女升至三星后才能选择天赋"
+	case errors.Is(err, model.ErrGachaGuildNoticeConflict):
+		status, code, message = http.StatusConflict, "GACHA_GUILD_NOTICE_CONFLICT", "公告已更新，请查看最新内容后再保存；本次输入已保留"
+	case errors.Is(err, model.ErrGachaGuildNoticePermission):
+		status, code, message = http.StatusForbidden, "GACHA_GUILD_NOTICE_PERMISSION", "你的公会职务已变更，暂时无法编辑公告"
+	case errors.Is(err, model.ErrGachaGuildNoticeText):
+		status, code, message = http.StatusBadRequest, "GACHA_GUILD_NOTICE_TEXT", "请输入公告内容，最多支持500个字符（按Unicode码点计数）"
 	case errors.Is(err, model.ErrGachaGuild):
 		status, code, message = http.StatusConflict, "GACHA_GUILD", "公会不存在、邀请码无效，或你已加入公会"
 	case errors.Is(err, model.ErrGachaGuildLimit):
@@ -270,6 +282,155 @@ func GetGachaArenaQueue(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+}
+
+func GetGachaActivityReplay(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	view, err := model.GetGachaActivityReplay(userID, c.Query("request_id"))
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+}
+
+func GetGachaGuildWar(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	page := model.GachaGuildWarQuery{Filter: c.Query("filter")}
+	for key, value := range map[string]*int{"history_page": &page.History, "board_page": &page.Board, "matches_page": &page.Matches} {
+		if raw := c.Query(key); raw != "" {
+			n, err := strconv.Atoi(raw)
+			if err != nil || n < 1 || n > 100000 {
+				writeGachaError(c, model.ErrGachaIntent)
+				return
+			}
+			*value = n
+		}
+	}
+	view, err := model.GetGachaGuildWar(userID, c.Query("edition"), time.Now(), page)
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+}
+func GetGachaGuildWarReport(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	round, err := strconv.Atoi(c.Query("round"))
+	if err != nil {
+		writeGachaError(c, model.ErrGachaIntent)
+		return
+	}
+	slot, err := strconv.Atoi(c.Query("slot"))
+	if err != nil {
+		writeGachaError(c, model.ErrGachaIntent)
+		return
+	}
+	page := 1
+	if raw := c.Query("page"); raw != "" {
+		n, err := strconv.Atoi(raw)
+		if err != nil || n < 1 || n > 100000 {
+			writeGachaError(c, model.ErrGachaIntent)
+			return
+		}
+		page = n
+	}
+	view, err := model.GetGachaGuildWarReport(userID, c.Query("edition"), round, slot, time.Now(), page)
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+}
+func GetGachaGuildWarReplay(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	values := make([]int, 4)
+	for i, key := range []string{"round", "slot", "wave", "pair"} {
+		value, err := strconv.Atoi(c.Query(key))
+		if err != nil {
+			writeGachaError(c, model.ErrGachaIntent)
+			return
+		}
+		values[i] = value
+	}
+	view, err := model.GetGachaGuildWarReplay(userID, c.Query("edition"), values[0], values[1], values[2], values[3], time.Now())
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+}
+
+func GetGachaTower(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	view, err := model.GetGachaTower(userID, time.Now())
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+}
+
+func GetGachaBounty(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	view, err := model.GetGachaBounty(userID, time.Now())
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+}
+func GetGachaBountyReplay(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	bout, err := strconv.Atoi(c.Query("bout"))
+	if err != nil {
+		writeGachaError(c, model.ErrGachaIntent)
+		return
+	}
+	round, err := strconv.Atoi(c.Query("round"))
+	if err != nil {
+		writeGachaError(c, model.ErrGachaIntent)
+		return
+	}
+	view, err := model.GetGachaBountyReplay(userID, c.Query("day"), round, bout)
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+}
+func GachaPresence(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	now := time.Now()
+	if err := model.TouchGachaPresence(userID, now); err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": gin.H{"server_now": now.UnixMilli()}})
 }
 
 func GetGachaArenaRooms(c *gin.Context) {
@@ -394,4 +555,29 @@ func ActivateGachaCard(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": card})
+}
+
+func GetGachaFriends(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	view, err := model.GetGachaFriends(userID, time.Now())
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+}
+func GetGachaDualFriends(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	view, err := model.GetGachaDualFriends(userID, c.Query("week"), time.Now())
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
 }

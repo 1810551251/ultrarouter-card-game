@@ -9,10 +9,105 @@ function esc(value) {
 }
 
 /* ---------- 页面路由 ---------- */
+const PRIMARY_PAGES = new Set(["page-home", "page-squad", "page-gacha", "page-stage", "page-captain"]);
+const PRIMARY_LABELS = {
+  "page-home": "港湾",
+  "page-squad": "伙伴",
+  "page-gacha": "召唤",
+  "page-stage": "出航",
+  "page-captain": "补给",
+};
+let lastPrimaryPage = null;
+const pageReturnTrail = [];
+let returningToPage = false;
+
+const SUBPAGE_META = {
+  "page-shop": { title: "补给商店", kicker: "星霜补给站", parent: "page-home", rule: "shop", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
+  "page-arena": { title: "演武竞技场", kicker: "星霜演武场", parent: "page-stage", rule: "arena", currency: () => ["竞技币", formatCurrency(SAVE?.mats?.arena_coin ?? 0)] },
+  "page-codex": { title: "伙伴图鉴名册", kicker: "角色档案库", parent: "page-squad", rule: "codex", currency: () => ["已解锁", `${Object.values(SAVE?.girls || {}).filter(g => g?.star > 0).length}/${typeof GIRLS !== "undefined" ? GIRLS.length : 0}`] },
+  "page-adventure": { title: "冒险之路", kicker: "高难探索", parent: "page-stage", rule: "adventure", currency: () => ["冒险币", formatCurrency(SAVE?.mats?.adventure_coin ?? 0)] },
+  "page-tower": { title: "试炼之塔", kicker: "长夜登临", parent: "page-stage", rule: "tower", currency: () => ["试炼币", formatCurrency(SAVE?.mats?.trial_coin ?? 0)] },
+  "page-bounty": { title: "赏金竞技场", kicker: "三队淘汰赛", parent: "page-stage", rule: "bounty", currency: () => ["赏金币", formatCurrency(SAVE?.mats?.bounty_coin ?? 0)] },
+  "page-guildwar": { title: "公会战与资源岛", kicker: "舰队争霸", parent: "page-stage", rule: "guildwar", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
+  "page-festival": { title: "港口活动", kicker: "庆典布告栏", parent: "page-captain", rule: "festival", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
+  "page-fleet": { title: "公会驻地", kicker: "星霜公会署", parent: "page-home", rule: "fleet", currency: () => ["公会贡献", formatCurrency(SAVE?.mats?.guild_coin ?? 0)] },
+  "page-mail": { title: "邮箱与兑换码", kicker: "星霜邮务署", parent: "page-home", rule: "mail", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
+  "page-modes": { title: "远征与协作", kicker: "每周轮换首领", parent: "page-stage", rule: "modes", currency: () => ["远征币", formatCurrency(SAVE?.mats?.expedition_coin ?? 0)] },
+  "page-growth": { title: "成长与契约中心", kicker: "契约 · 觉醒 · 试炼", parent: "page-squad", rule: "growth", currency: () => ["契约印", formatCurrency(SAVE?.progression?.marks ?? 0)] },
+  "page-bag": { title: "物资背包", kicker: "后勤整备仓", parent: "page-captain", rule: "bag", currency: () => ["金币", formatCurrency(SAVE?.gold ?? 0)] },
+  "page-cases": { title: "异闻调查", kicker: "星霜调查局", parent: "page-stage", rule: "cases", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
+};
+
+function renderSubpageBar(pageId) {
+  const bar = document.getElementById("subpage-bar");
+  if (!bar) return;
+  const activePage = pageId || document.body?.dataset?.page || "page-home";
+  const isSubpage = !PRIMARY_PAGES.has(activePage) && activePage !== "page-battle";
+  bar.hidden = !isSubpage;
+  if (!isSubpage) return;
+  const meta = SUBPAGE_META[activePage] || { title: "星霜航域", kicker: "子模块", parent: "page-home", rule: "default" };
+  const targetParent = pageReturnTrail.at(-1) || (PRIMARY_PAGES.has(lastPrimaryPage) ? lastPrimaryPage : (meta.parent || "page-home"));
+  const backLabel = document.getElementById("subpage-back-label");
+  if (backLabel) backLabel.textContent = `‹ 返回${PRIMARY_LABELS[targetParent] || SUBPAGE_META[targetParent]?.title || ""}`;
+  const kicker = document.getElementById("subpage-kicker");
+  if (kicker) kicker.textContent = meta.kicker;
+  const title = document.getElementById("subpage-title");
+  if (title) title.textContent = meta.title;
+  const currencyBox = document.getElementById("subpage-currency");
+  if (currencyBox) {
+    if (SAVE && typeof meta.currency === "function") {
+      const [cLabel, cVal] = meta.currency();
+      currencyBox.hidden = false;
+      const lblEl = document.getElementById("subpage-currency-label");
+      const valEl = document.getElementById("subpage-currency-val");
+      if (lblEl) lblEl.textContent = cLabel;
+      if (valEl) valEl.textContent = cVal;
+    } else {
+      currencyBox.hidden = true;
+    }
+  }
+}
+
+function navigateBackFromSubpage() {
+  if (!requireGame() || battleRunning) return;
+  if (typeof materialReturnLabel === "function" && materialReturnLabel() && typeof returnToMaterialWorkshop === "function") return returnToMaterialWorkshop();
+  const cur = document.body?.dataset?.page || "";
+  const fallback = SUBPAGE_META[cur]?.parent || "page-home";
+  const target = pageReturnTrail.pop() || (PRIMARY_PAGES.has(lastPrimaryPage) ? lastPrimaryPage : fallback);
+  returningToPage = true;
+  try { nav(target); } finally { returningToPage = false; }
+}
+
+function quickLaunchPage(pageId) {
+  if (!requireGame() || battleRunning) return;
+  if (typeof closeGameDirectory === "function") closeGameDirectory(false);
+  nav(pageId);
+}
+
 function nav(pageId) {
-  if (!requireGame()) return;
-  if (typeof closeGameDirectory === "function") closeGameDirectory();
+  if (!requireGame() || !(PRIMARY_PAGES.has(pageId) || Object.hasOwn(SUBPAGE_META, pageId) || pageId === 'page-battle')) return;
+  if (typeof battleRunning !== 'undefined' && battleRunning && pageId !== "page-battle") return toast("战斗进行中，等结算后再离开");
+  const previous = document.body.dataset.page;
+  if (pageId !== 'page-stage') delete document.body.dataset.voyage;
+  if (!returningToPage && previous && previous !== pageId && previous !== 'page-battle' && pageId !== 'page-battle') {
+    if (PRIMARY_PAGES.has(pageId)) pageReturnTrail.length = 0;
+    else { pageReturnTrail.push(previous); if (pageReturnTrail.length > 30) pageReturnTrail.shift(); }
+  }
+  cancelSquadDrag();
+  if (typeof cancelFormationDrag === 'function') cancelFormationDrag();
   if (pageId !== "page-codex" && typeof closeCodexDialogs === "function") closeCodexDialogs(false);
+  document.querySelectorAll('dialog[open]').forEach(dialog => { dialog.close?.(); });
+  if (pageId !== 'page-battle' && document.querySelector('#modal-mask:not(.hidden)')) closeModal();
+  if (typeof stopGoldDrawView === "function") stopGoldDrawView();
+  if (document.querySelector('#modal-mask:not(.hidden) .hero-workshop, #modal-mask:not(.hidden) .harbor-duty')) closeModal();
+  if (typeof cancelUISequences === "function") cancelUISequences();
+  if (typeof stopTowerScene === 'function') stopTowerScene();
+  if (typeof stopFriendsView === 'function') stopFriendsView();
+  if (typeof stopDualWingsView === 'function') stopDualWingsView();
+  if (typeof stopBountyUpdates === 'function') stopBountyUpdates();
+  if (typeof stopGuildWarUpdates === 'function') stopGuildWarUpdates();
+  if(pageId !== 'page-battle' && typeof cancelGuildWarReplay === 'function')cancelGuildWarReplay();
+  if (typeof closeGameDirectory === "function") closeGameDirectory();
   if (typeof discardArtifactReturn === "function") discardArtifactReturn();
   stopArenaPolling();
   if (typeof stopGrowthRestTimer === "function") stopGrowthRestTimer();
@@ -26,12 +121,18 @@ function nav(pageId) {
     else button.removeAttribute("aria-current");
   });
   document.body.classList.toggle("in-battle", pageId === "page-battle");  // 横屏战斗全屏态
+  if (PRIMARY_PAGES.has(pageId)) lastPrimaryPage = pageId;
+  document.body.classList.toggle("is-subpage", !PRIMARY_PAGES.has(pageId) && pageId !== "page-battle");
   document.body.dataset.page = pageId;                                    // 供样式按页面微调
+  renderSubpageBar(pageId);
   const R = { "page-home": renderHome, "page-gacha": renderGacha,
               "page-squad": renderSquad, "page-codex": typeof renderCodex === "function" ? renderCodex : null, "page-stage": renderStage,
               "page-modes": renderModes, "page-growth": typeof renderGrowth === "function" ? renderGrowth : null,
               "page-bag": renderBag, "page-shop": renderShop, "page-arena": renderArena,
               "page-adventure": typeof renderAdventure === "function" ? renderAdventure : null,
+              "page-guildwar": typeof renderGuildWar === "function" ? renderGuildWar : null,
+              "page-bounty": typeof renderBounty === "function" ? renderBounty : null,
+              "page-tower": typeof renderTower === "function" ? renderTower : null,
               "page-captain": typeof renderCaptain === "function" ? renderCaptain : null,
               "page-festival": typeof renderFestival === "function" ? renderFestival : null,
               "page-fleet": typeof renderFleet === "function" ? renderFleet : null,
@@ -43,19 +144,110 @@ function nav(pageId) {
 }
 
 /* ---------- 顶部资源栏 ---------- */
+const currencyUnits = ["", "万", "亿", "兆", "京", "垓", "秭", "穰", "沟", "涧", "正", "载"];
+
+function formatCurrency(value) {
+  const number = Number(value), magnitude = Math.abs(number);
+  if (!Number.isFinite(number) || magnitude < 10000) return String(value);
+  let scale = 10000, unit = 1;
+  while (unit < currencyUnits.length - 1 && magnitude >= scale * 10000) {
+    scale *= 10000;
+    unit++;
+  }
+  const compact = Math.trunc(magnitude / (scale / 100)) / 100;
+  return `${number < 0 ? "−" : ""}${compact}${currencyUnits[unit]}`;
+}
+
+function currencyAmount(value, unit = "") {
+  const full = `${value}${unit}`, compact = `${formatCurrency(value)}${unit}`;
+  return full === compact ? esc(full) : `<span title="${esc(full)}">${esc(compact)}</span>`;
+}
+
 function renderTopbar() {
+  if(typeof applyContractAppearance === "function")applyContractAppearance();
   if (!SAVE) return;
   if (typeof renderHarborMailBadge === "function") renderHarborMailBadge();
   if (typeof renderCaptainSummary === "function") renderCaptainSummary();
-  document.getElementById("res-stamina").textContent = SAVE.stamina + "/" + SAVE.staminaMax;
-  document.getElementById("res-token").textContent = SAVE.token;
-  document.getElementById("res-gold").textContent = SAVE.gold;
-  document.getElementById("res-multi").textContent = "x" + SAVE.multi + (SAVE.multiOn ? "（使用中）" : "");
-  document.getElementById("res-budget").textContent = SAVE.daily.tokenGained || 0;
-  const site = document.getElementById("res-site");
-  if (site) site.textContent = (Store.serverOK && SITE_ACCOUNT)
-    ? quotaToE(SITE_ACCOUNT.quota || 0) + " E"
-    : Store.connecting ? "同步中" : "未登录";
+  if (typeof renderFestivalToday === "function") renderFestivalToday();
+  const staminaEl = document.getElementById("res-stamina");
+  if (staminaEl) staminaEl.textContent = SAVE.stamina + "/" + SAVE.staminaMax;
+  const currencyResources = [["token", "代币", SAVE.token], ["gold", "金币", SAVE.gold], ["budget", "今日战斗代币", SAVE.daily.tokenGained || 0]];
+  if (document.getElementById("res-site")) {
+    const siteBalance = Store.serverOK && SITE_ACCOUNT ? quotaToE(SITE_ACCOUNT.quota || 0) : null;
+    currencyResources.push(["site", "站点余额", siteBalance, " E"]);
+  }
+  const status = Store.connecting ? "同步中" : "未登录";
+  for (const [id, label, amount, unit = ""] of currencyResources) {
+    const value = document.getElementById(`res-${id}`);
+    if (!value) continue;
+    value.textContent = amount === null ? status : `${formatCurrency(amount)}${unit}`;
+    if (value.parentElement) value.parentElement.title = `${label} ${amount === null ? status : `${amount}${unit}`}`;
+  }
+  const multiEl = document.getElementById("res-multi");
+  if (multiEl) multiEl.textContent = "x" + SAVE.multi + (SAVE.multiOn ? "（使用中）" : "");
+
+  // Sync Captain Plaque avatar & nickname
+  if (typeof captainIdentity === "function") {
+    const identity = captainIdentity();
+    const nameEl = document.getElementById("res-captain-name");
+    if (nameEl) nameEl.textContent = identity?.name && identity.name !== "昵称待同步" ? identity.name : "船长";
+    const avatarEl = document.getElementById("topbar-captain-avatar");
+    const portraitKey = identity?.portrait?.id || "anchor";
+    if (avatarEl && avatarEl.dataset.portrait !== portraitKey) {
+      avatarEl.innerHTML = identity?.portrait ? `<img src="${esc(identity.portrait.img)}" alt="">` : '<span class="ui-art" data-art="anchor" aria-hidden="true"></span>';
+      avatarEl.dataset.portrait = portraitKey;
+    }
+  }
+
+  // Dynamic Token vs Summon Ticket Capsule on Gacha Page
+  const tokenPill = document.getElementById("res-token-pill");
+  const summonPill = document.getElementById("res-summon-pill");
+  const onGacha = document.body?.dataset?.page === "page-gacha";
+  if (tokenPill && summonPill) {
+    tokenPill.hidden = onGacha;
+    summonPill.hidden = !onGacha;
+    const activePool = document.querySelector('#gacha-pools [aria-pressed="true"]')?.dataset?.drawPool
+      || document.getElementById("artifact-draw")?.dataset?.drawPool
+      || "heroes";
+    const summonLbl = document.getElementById("res-summon-label");
+    const summonVal = document.getElementById("res-summon-val");
+    let sLabel = "招募券", sText = "", sTitle = "";
+    if (activePool === "gems") {
+      const n = SAVE.mats?.gem_ticket || 0;
+      sLabel = "宝石券"; sText = formatCurrency(n); sTitle = `宝石券 ${n}`;
+    } else if (activePool === "chips") {
+      const n = SAVE.mats?.chip_ticket || 0;
+      sLabel = "芯片券"; sText = formatCurrency(n); sTitle = `芯片券 ${n}`;
+    } else if (activePool === "curios") {
+      const n = SAVE.mats?.curio_ticket || 0;
+      sLabel = "寄存券"; sText = formatCurrency(n); sTitle = `奇物寄存券 ${n} · 星砂 ${SAVE.token || 0}`;
+    } else if (activePool === "world") {
+      const lim = SAVE.mats?.limited_ticket || 0;
+      sLabel = "限定券"; sText = `${formatCurrency(lim)} · ${formatCurrency(SAVE.token || 0)}代`; sTitle = `限定券 ${lim} · 代币 ${SAVE.token || 0}`;
+    } else {
+      const permits = SAVE.progression?.permits || 0, lim = SAVE.mats?.limited_ticket || 0;
+      sLabel = "招募券"; sText = lim > 0 ? `${formatCurrency(permits)} · 限${formatCurrency(lim)}` : formatCurrency(permits);
+      sTitle = `招募券 ${permits} · 限定券 ${lim}`;
+    }
+    if (summonLbl) summonLbl.textContent = sLabel;
+    if (summonVal) summonVal.textContent = sText;
+    summonPill.title = sTitle;
+  }
+
+  // Sync 5-Tab Supply Red-Dot
+  const supplyBadge = document.getElementById("nav-supply-badge");
+  if (supplyBadge && typeof captainJournal === "function") {
+    const journal = captainJournal();
+    const hasReady = !!(journal?.current && (
+      (typeof captainTasksReady === "function" && captainTasksReady(journal) > 0) ||
+      journal.rules.supplies?.some(slot => typeof captainSupplyState === "function" && captainSupplyState(journal, slot) === "领取体力") ||
+      journal.rules.chests?.some(chest => typeof captainChestReady === "function" && captainChestReady(journal, chest))
+    ));
+    supplyBadge.hidden = !hasReady;
+  }
+
+  renderSubpageBar(document.body?.dataset?.page);
+  if (typeof renderItemTopbar === "function") renderItemTopbar();
 }
 
 /* ---------- 通用弹窗 ---------- */
@@ -93,6 +285,12 @@ function closeModal(force) {
     toast("结算尚未确认，请重试结算或重新同步");
     return;
   }
+  if (typeof cancelFormationDrag === "function") cancelFormationDrag();
+  if (typeof closeArtifactRankPicker === 'function') closeArtifactRankPicker();
+  if (typeof closeGrowthConfirmation === 'function') closeGrowthConfirmation();
+  if (typeof closeSubmodal === 'function') closeSubmodal(false);
+  document.querySelectorAll('dialog[data-upgrade-picker]').forEach(dialog => dialog.remove());
+  if (typeof stopFriendsView === 'function') stopFriendsView();
   document.getElementById("modal-mask").classList.add("hidden");
 }
 function showPendingAction(message) {
@@ -102,8 +300,15 @@ function showPendingAction(message) {
 }
 async function retryGameAction() {
   if (!requireGame()) return;
+  if (Store.pendingAction?.body.action === 'gold_draw' && typeof drawGold === 'function' && document.body.dataset.page === 'page-gacha' && drawPoolState().id === 'gold') {
+    closeModal();
+    await drawGold();
+    return;
+  }
+  const pendingIntent = Store.pendingAction?.body;
   const result = await Store.retryPendingAction();
   if (!result) return;
+  if (typeof restoreAstralReceipt === "function") restoreAstralReceipt(pendingIntent, result);
   closeModal();
   if (battleRunning) renderTopbar();
   else nav(document.body.dataset.page || "page-home");
@@ -112,6 +317,7 @@ async function retryGameAction() {
   if (result.queue) { await Store.refresh(); renderTopbar(); }
   if (result.arena) showArenaResult(result.arena);
   if (result.adventure && document.body.dataset.page === "page-adventure") showAdventureResult(result);
+  if (result.activity_battle?.report && !battleRunning) showActivityBattle(result.activity_battle, result.save?.tower?.last_battle_id);
   if (result.ladder) {
     lastArenaResult = result.ladder; lastArenaEpoch = Store.sessionEpoch;
     watchArenaResult();
@@ -126,32 +332,401 @@ async function retryGameAction() {
 /* ---------- 轻提示 ---------- */
 function toast(msg) {
   const t = document.createElement("div");
+  t.className = "ui-toast";
+  t.setAttribute("role", "status");
   t.textContent = msg;
-  Object.assign(t.style, {
-    position:"fixed", top:"56px", left:"50%", transform:"translateX(-50%)",
-    background:"var(--panel2)", border:"1px solid var(--line)", color:"var(--text)",
-    padding:"8px 14px", borderRadius:"6px", zIndex:"200", fontSize:"13px",
-  });
   document.body.appendChild(t);
   setTimeout(() => t.remove(), 2200);
 }
 
-/* ---------- 主页 ---------- */
+/* ---------- Stage 2 通用去文字化视觉组件库 ---------- */
+function uiItemTileHTML(opts = {}) {
+  const {
+    name = "物品", count = "", need = null, owned = null,
+    rarity = "R", quality = "", iconHTML = "", img = "", art = "chest",
+    onclick = "", disabled = false, attrs = "", tag = "button",
+  } = opts;
+  const short = need !== null && owned !== null && Number(owned) < Number(need);
+  const badge = need !== null && owned !== null
+    ? `${formatCurrency(owned)}/${formatCurrency(need)}`
+    : (count !== "" && count !== null ? (typeof count === "number" ? `×${formatCurrency(count)}` : String(count)) : "");
+  const visual = iconHTML
+    || (img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy">` : `<span class="ui-art" data-art="${esc(art)}" aria-hidden="true"></span>`);
+  const elTag = tag === "div" ? "div" : "button";
+  return `<${elTag} ${elTag === "button" ? 'type="button"' : ""} class="ui-item-tile${short ? " is-short" : ""}" data-rarity="${esc(rarity)}"${quality ? ` data-quality="${esc(quality)}"` : ""}${disabled ? " disabled" : ""}${onclick ? ` onclick="${esc(onclick)}"` : ""} ${attrs} title="${esc(name)}">
+    ${short ? '<span class="ui-item-plus" aria-hidden="true">+</span>' : ""}
+    <span class="ui-item-art">${visual}</span>
+    <span class="ui-item-name">${esc(name)}</span>
+    ${badge ? `<span class="ui-item-count">${esc(badge)}</span>` : ""}
+  </${elTag}>`;
+}
+
+function uiModeHeroHTML(opts = {}) {
+  const { kicker = "STARFROST VOYAGE", title = "", pills = [], ruleKey = "", actionsHTML = "" } = opts;
+  return `<header class="ui-mode-hero">
+    <div class="ui-mode-hero-copy">
+      <span class="ui-mode-hero-kicker">✦ ${esc(kicker)}</span>
+      <h2 class="ui-mode-hero-title">${esc(title)}</h2>
+      ${pills.length ? `<div class="ui-mode-hero-pills">${pills.map(([label, val]) => `<span class="ui-mode-pill">${esc(label)}<b>${esc(val)}</b></span>`).join("")}</div>` : ""}
+    </div>
+    <div class="ui-mode-hero-actions">
+      ${actionsHTML}
+      ${ruleKey ? `<button type="button" class="ui-rule-trigger" onclick="openRuleSheet('${esc(ruleKey)}', this)"><img src="assets/ui/stage2/hud-rule-book.png" alt="" aria-hidden="true"><span>规则</span></button>` : ""}
+    </div>
+  </header>`;
+}
+
+const PAGE_RULES = {
+  shop: { title: "补给商店说明", summary: "个人专属补给货架，全服统一服务端结算扣款。", items: ["每日北京时间 09:00、14:00、21:00 自动刷新常规货架库存。", "代币、竞技币、试炼币、远征币等分舱商店各自使用对应玩法专属货币。", "购买体力补给包后可直接点击顶栏体力右侧「+」随时开启使用。"] },
+  arena: { title: "演武竞技说明", summary: "包含每日天梯排位挑战、自由余额匹配与自定义房间。", items: ["排名挑战每日享有基础挑战次数，击败高排名对手可互换名次并解锁历史最高突破奖。", "每日北京时间 21:00 按当前天梯排名结算竞技奖励并通过邮箱发放。", "匹配对战与房间切磋支持自选档位，所有战果均由服务端权威演算。"] },
+  codex: { title: "伙伴图鉴说明", summary: "查看伙伴立绘、技能、故事与碎片进度。", items: ["集齐指定数量的角色碎片即可在图鉴合成伙伴。", "获得整卡可贡献图鉴常驻属性；集齐羁绊所需整组伙伴后，为对应组员激活羁绊，无需上阵。"] },
+  adventure: { title: "冒险之路说明", summary: "节点式海域探索玩法，产出冒险币与高阶养成物资。", items: ["按航线推进探索节点，遭遇守护敌舰、随机事件与补给宝箱。", "获得的冒险币可在冒险商店兑换珍稀突破与星盘材料。"] },
+  tower: { title: "试炼之塔说明", summary: "500 层逐级攀登挑战，每 5 层设有里程碑实体宝箱。", items: ["首次开战锁定本轮攀登阵容，每通过一层立即记录最高层数。", "每日享有 1 次重置机会，重置后可对已达成扫荡条件的层数一键扫荡。", "每逢 5 的倍数层解锁突破宝箱，产出试炼币与高阶养成材料。"] },
+  bounty: { title: "赏金竞技场说明", summary: "三支队伍三局两胜制每日淘汰赛事。", items: ["北京时间每日 19:30 报名截止，20:00 首轮自动开战；三队各 6 人，18 名角色不得重复。", "每轮开战前 30 秒锁定角色、站位与队序。三局两胜，2:0 时不打第三局；败者淘汰，同轮淘汰者并列名次。", "比赛结束且到达 21:00 后以邮件发奖，第 1 名奖励 1000 赏金币。赏金商店每周一 00:00 重置限购；自选箱在背包开启。"] },
+  guildwar: { title: "公会战与资源岛说明", summary: "每周全名次排名赛，参赛成员获得独立资源岛权益。", items: ["北京时间每周一 20:00 截止报名并自动开战。每名成员保存一支最多 6 人的队伍，培养或换装后需重新保存。", "同场公会对战残血接力，阵亡成员退出；新的公会对战恢复全员。胜者争夺高名次，败者继续争夺较低名次。", "新届第 1 名每名有效参赛成员每日获得 20000 金币，初级宝石、芯片、奇物强化石各 20；后续名次按比例递减，仅一家参赛也按冠军发放。", "权益从周一 20:00 累计 168 小时，到期未领收益保留。退出或换会不影响已锁定权益，旧届按原配置结算。悬停、聚焦或轻触岛屿可查看名字与收益。"] },
+  festival: { title: "港口活动说明", summary: "周期庆典日历、每日集章与限时港口委托。", items: ["完成当日庆典指定目标即可盖章领奖，累计集章数可开启阶段大奖。", "部分常驻特色委托（如异闻调查、强者世界）也可由此快速进入。"] },
+  fleet: { title: "公会驻地说明", summary: "与伙伴共建母港，协力讨伐首领，参加每周公会战。", items: ["加入公会后可捐献、参与协力副本及公会战。公会成长会开放更多副本，已开放副本保留。", "协力副本每日共用挑战次数，伤害由成员共同累计；每周一 00:00 重置。剩余次数与阶段奖励可在副本页查看。", "个人公会币用于公会商店兑换，每日北京时间 09:00、14:00、21:00 自动补货。", "公会战需要单独编队并报名，每周一 20:00 自动开战；排名决定个人资源岛产出。成员与职位页可查看成员和管理权限。"] },
+  mail: { title: "邮箱与兑换码说明", summary: "查收竞技结算、维护补给信件，或输入礼包兑换码。", items: ["带附件的信件点击领取后直接入库，已读无附件信件可统一清理。", "在兑换码分页输入有效口令即可实时核验并发放奖励。"] },
+  modes: { title: "远征与协作说明", summary: "每周轮换首领讨伐、航线抉择与专精天赋协作。", items: ["根据每周首领特性选择路线增益与角色羁绊，挑战更高伤害评级。", "完成周常目标可获取远征币与契约成长资源。"] },
+  growth: { title: "成长与契约中心说明", summary: "汇聚经验训练、招募券契约簿、角色觉醒与双队试炼。", items: ["完成日常、周常与七宿契约可稳定获取角色招募券与契约印。", "伙伴达到指定等级后可在此开启专属技能双路线觉醒与双队试炼挑战。"] },
+  bag: { title: "物资背包说明", summary: "集中检视货币、突破材料、角色碎片及宝石/芯片/奇物库存。", items: ["点击材料或圣物可查看详细词条属性、持有数量与用途。角色装备与培养请在伙伴页面操作。", "缺少突破材料时可通过获取途径一键直达对应掉落关卡。"] },
+  cases: { title: "异闻调查说明", summary: "独立于单卡养成的港口推理解密与线索收集玩法。", items: ["每日可开启调查卷宗，搜集证物并推演真相结局以赢取代币与培养物资。"] },
+  default: { title: "星霜航务指南", summary: "所有战斗、养成与掉落均由服务端权威实时存档。", items: ["通过底部 5 大主导航可随时切换港湾、伙伴、召唤、出航与补给中心。", "点击右上角九宫格导览图标可在任意子模块间一键快跳。"] },
+};
+
+function openRuleSheet(ruleKey = "default", opener = document.activeElement) {
+  if (!requireGame()) return;
+  const spec = PAGE_RULES[ruleKey] || PAGE_RULES.default;
+  showModal(`<h3>${esc(spec.title)}</h3>
+    <section class="ui-rule-sheet" aria-label="${esc(spec.title)}">
+      <div class="ui-rule-banner">
+        <img src="assets/ui/stage2/hud-rule-book.png" alt="" aria-hidden="true">
+        <div><b>核心机制速览</b><p>${esc(spec.summary)}</p></div>
+      </div>
+      <ol class="ui-rule-list">
+        ${spec.items.map((line, idx) => `<li><i>${idx + 1}</i><span>${esc(line)}</span></li>`).join("")}
+      </ol>
+      <div class="modal-btns">
+        <button type="button" class="gbtn gbtn-sm gbtn-primary" onclick="closeModal()"><span>明白了</span></button>
+      </div>
+    </section>`);
+  const close = document.querySelector("#modal-box .mb-close");
+  if (close && opener?.focus) {
+    const epoch = Store.sessionEpoch;
+    close.addEventListener("click", () => { if (Store.sessionEpoch === epoch) opener.focus({ preventScroll: true }); }, { once: true });
+  }
+}
+
+function openCurrentPageRules(opener = document.activeElement) {
+  const page = document.body?.dataset?.page || "page-home";
+  const key = SUBPAGE_META[page]?.rule || "default";
+  openRuleSheet(key, opener);
+}
+
+function openStaminaSupplyModal(opener = document.activeElement) {
+  if (!requireGame()) return;
+  const journal = typeof captainJournal === "function" ? captainJournal() : null;
+  const supplies = journal?.rules?.supplies || [];
+  const configuredPacks = Store.profile?.market?.stamina_packs || { stamina_pack_30: 30, stamina_pack_60: 60, stamina_pack_120: 120 };
+  const packEntries = Object.entries(configuredPacks)
+    .filter(([id]) => /^stamina_pack_\d+$/.test(id))
+    .sort((a, b) => Number(a[1]) - Number(b[1]));
+
+  const mealsHTML = supplies.length
+    ? `<div class="stamina-meal-grid">${supplies.map(slot => {
+        const state = typeof captainSupplyState === "function" ? captainSupplyState(journal, slot) : "待同步";
+        const ready = state === "领取体力";
+        return `<article class="stamina-meal-card" data-ready="${ready}">
+          <small>${String(slot.start).padStart(2, "0")}:00 – ${String(slot.end).padStart(2, "0")}:00</small>
+          <b>${esc(slot.name)}</b>
+          <span>+${esc(slot.stamina)} 体力</span>
+          <button type="button" class="stamina-claim-icon" aria-label="${esc(slot.name)}：${esc(state)}，体力 +${esc(slot.stamina)}" title="${esc(state)}" ${ready ? `onclick="claimQuickGalleyMeal('${esc(slot.id)}')"` : "disabled"}>
+            <img src="assets/ui/stage2/hud-stamina-plus.png" alt=""><span>${esc(state)}</span>
+          </button>
+        </article>`;
+      }).join("")}</div>`
+    : `<p class="modal-note">今日时段餐食待同步，可前往「补给」页查看完整航务。</p>`;
+
+  const packsHTML = `<div class="ui-item-grid">${packEntries.map(([id, amount]) => {
+    const owned = SAVE?.mats?.[id] || 0;
+    const label = Store.profile?.items?.items?.[id]?.name || `${amount} 体力补给包`;
+    return uiItemTileHTML({
+      name: label,
+      count: owned,
+      rarity: Number(amount) >= 120 ? "SSR" : Number(amount) >= 60 ? "SR" : "R",
+      img: "assets/ui/stage2/hud-stamina-plus.png",
+      disabled: owned <= 0,
+      onclick: owned > 0 ? `useQuickStaminaPack('${id}')` : "",
+      attrs: `data-quick-stamina-pack="${esc(id)}"`,
+    });
+  }).join("")}</div>`;
+
+  showModal(`<h3>体力快捷补给仓</h3>
+    <section class="stamina-supply-modal" aria-label="体力快捷补给">
+      <div class="stamina-supply-meter">
+        <div>
+          <img src="assets/ui/stage2/hud-stamina-plus.png" alt="" aria-hidden="true">
+          <div>
+            <div class="modal-note">当前储备体力</div>
+            <strong>${esc(SAVE.stamina)} / ${esc(SAVE.staminaMax)}</strong>
+          </div>
+        </div>
+        <button type="button" class="gbtn gbtn-sm" onclick="closeModal();nav('page-shop')"><span>前往商店 ›</span></button>
+      </div>
+      <div class="stamina-supply-section">
+        <h4>时段营养餐盘（满体力亦可领取）</h4>
+        ${mealsHTML}
+      </div>
+      <div class="stamina-supply-section">
+        <h4>随身体力补给包（点击图标立即使用）</h4>
+        ${packsHTML}
+      </div>
+    </section>`);
+  const close = document.querySelector("#modal-box .mb-close");
+  if (close && opener?.focus) {
+    const epoch = Store.sessionEpoch;
+    close.addEventListener("click", () => { if (Store.sessionEpoch === epoch) opener.focus({ preventScroll: true }); }, { once: true });
+  }
+}
+
+async function claimQuickGalleyMeal(supplyId) {
+  if (!requireGame() || Store.mutationBusy) return;
+  const epoch = Store.sessionEpoch;
+  const journal = typeof captainJournal === "function" ? captainJournal() : null;
+  const supply = journal?.rules?.supplies?.find(rule => rule.id === supplyId);
+  if (!journal?.current || !supply || (typeof captainSupplyState === "function" && captainSupplyState(journal, supply) !== "领取体力")) return;
+  const receipt = await Store.mutate("captain_supply", { item_id: `${journal.day}:${supply.id}` });
+  if (epoch !== Store.sessionEpoch || !Store.ready()) return;
+  renderTopbar();
+  if (document.body.dataset.page === "page-captain" && typeof renderCaptain === "function") renderCaptain();
+  if (document.querySelector("#modal-mask:not(.hidden) .stamina-supply-modal")) openStaminaSupplyModal();
+  if (receipt) toast((receipt.drops || []).join(" · ") || `已领取 ${supply.name}`);
+}
+
+async function useQuickStaminaPack(packId) {
+  if (!requireGame() || Store.mutationBusy || (SAVE?.mats?.[packId] || 0) <= 0) return;
+  const epoch = Store.sessionEpoch;
+  const receipt = await Store.mutate("use_stamina_pack", { item_id: packId });
+  if (epoch !== Store.sessionEpoch || !Store.ready()) return;
+  renderTopbar();
+  if (document.body.dataset.page === "page-shop" && typeof renderShop === "function") renderShop();
+  if (document.querySelector("#modal-mask:not(.hidden) .stamina-supply-modal")) openStaminaSupplyModal();
+  if (receipt) toast((receipt.drops || []).join(" · ") || "体力已补充");
+}
+
+/* ---------- 主页（看板少女舞台 + 指挥出击区） ---------- */
+const HOME_ROLE_LABELS = { tank: "守护", sdps: "单攻", adps: "群攻", heal: "治疗", support: "辅助" };
+const HOME_ROLE_LINES = {
+  tank: [
+    "前排护盾与航道警戒已就位，船长只管下达出航指令。",
+    "星霜海风虽冷，只要站在我身后，就不会让风浪越雷池一步。",
+    "今日演武与登塔整备完毕，随时可以迎战强敌！",
+  ],
+  sdps: [
+    "航标锁定完毕——船长，指定目标吧，一击定音。",
+    "刀锋与星芒都已校准，今天也去摘下满星战果吧。",
+    "听说深海航道有新的首领出没？正合我意。",
+  ],
+  adps: [
+    "星霜夜航已就绪，船长，今晚驶向哪片星海？",
+    "漫天星辉都在回应号令，密集敌阵就交给我一扫而空。",
+    "主线海图与试炼高塔都在发光呢，一起推进新章节吧！",
+  ],
+  heal: [
+    "随船医疗与营养餐盘都准备妥当，别忘了按时领取体力补给哦。",
+    "无论远征多远，温暖的星光都会守护大家的生命线。",
+    "累了就回港湾歇一歇，整理好装备与星盘再出发吧。",
+  ],
+  support: [
+    "星盘航线与契约日程已为您梳理完毕，今天也有待领取的补给呢。",
+    "合理调配编队共鸣与双倍卡，能让每一次出航事半功倍。",
+    "星海观测台的召唤星象十分明亮，要去看看新的伙伴吗？",
+  ],
+};
+let homeMascotState = { epoch: -1, id: "", lineIdx: 0 };
+
+function homeOwnedGirls() {
+  if (typeof GIRLS === "undefined" || !Array.isArray(GIRLS) || !GIRLS.length) return [];
+  if (!SAVE?.girls) return [GIRLS[0]];
+  const squadIds = Array.isArray(SAVE.squad) ? SAVE.squad : [];
+  const orderedIds = [...new Set([...squadIds, ...GIRLS.map(g => g.id)])];
+  const owned = orderedIds
+    .filter(id => SAVE.girls[id]?.star > 0)
+    .map(id => GIRLS.find(g => g.id === id))
+    .filter(Boolean);
+  return owned.length ? owned : [GIRLS.find(g => g.id === "c04") || GIRLS[0]];
+}
+
+function currentHomeMascot() {
+  const list = homeOwnedGirls();
+  if (!list.length) return null;
+  const epoch = Store?.sessionEpoch ?? 0;
+  if (homeMascotState.epoch !== epoch) {
+    homeMascotState = { epoch, id: list[0].id, lineIdx: 0 };
+  }
+  const matched = list.find(g => g.id === homeMascotState.id);
+  if (!matched) {
+    homeMascotState.id = list[0].id;
+    homeMascotState.lineIdx = 0;
+    return list[0];
+  }
+  return matched;
+}
+
+function renderHomeMascot() {
+  const stage = document.getElementById("home-mascot-showcase");
+  if (!stage || !SAVE) return;
+  const girl = currentHomeMascot();
+  if (!girl) return;
+  const own = SAVE.girls?.[girl.id];
+  const elemName = (typeof ELEM !== "undefined" && ELEM[girl.elem]?.name) || "星";
+  const roleName = HOME_ROLE_LABELS[girl.role] || "伙伴";
+  const lines = HOME_ROLE_LINES[girl.role] || HOME_ROLE_LINES.adps;
+  stage.dataset.rarity = girl.rarity || "R";
+  stage.dataset.elem = girl.elem || "star";
+  stage.dataset.girlId = girl.id;
+  const imgEl = document.getElementById("home-mascot-img");
+  if (imgEl) {
+    const artSrc = girl.battleImg || girl.img;
+    if (imgEl.getAttribute("src") !== artSrc) imgEl.setAttribute("src", artSrc);
+    imgEl.setAttribute("alt", `${girl.name}立绘`);
+  }
+  const rarEl = document.getElementById("home-mascot-rarity");
+  if (rarEl) rarEl.textContent = girl.rarity;
+  const elemEl = document.getElementById("home-mascot-elem");
+  if (elemEl) elemEl.textContent = `${elemName}系 · ${roleName}`;
+  const nameEl = document.getElementById("home-mascot-name");
+  if (nameEl) nameEl.textContent = girl.name;
+  const statsEl = document.getElementById("home-mascot-stats");
+  if (statsEl) {
+    if (own?.star > 0) {
+      const pwr = typeof powerOf === "function" && typeof finalStats === "function" ? powerOf(girl.id) : 0;
+      statsEl.textContent = `Lv.${own.level} · ${own.star}★${pwr > 0 ? ` · 战力 ${pwr.toLocaleString("zh-CN")}` : ""}`;
+    } else {
+      statsEl.textContent = "未解锁 · 可在召唤或图鉴获取";
+    }
+  }
+  const speechEl = document.getElementById("home-mascot-speech");
+  if (speechEl) speechEl.textContent = `「${lines[homeMascotState.lineIdx % lines.length]}」`;
+  const cultBtn = document.getElementById("home-mascot-cultivate");
+  if (cultBtn) cultBtn.disabled = !(own?.star > 0);
+}
+
+function cycleHomeMascot(step = 1) {
+  if (!requireGame()) return;
+  const list = homeOwnedGirls();
+  if (list.length <= 1) {
+    cycleHomeMascotLine();
+    return;
+  }
+  const cur = currentHomeMascot();
+  const idx = Math.max(0, list.findIndex(g => g.id === cur?.id));
+  const next = list[(idx + step + list.length) % list.length];
+  homeMascotState.id = next.id;
+  homeMascotState.lineIdx = 0;
+  renderHomeMascot();
+}
+
+function cycleHomeMascotLine() {
+  if (!requireGame()) return;
+  homeMascotState.lineIdx = (homeMascotState.lineIdx + 1) % 3;
+  renderHomeMascot();
+}
+
+function selectHomeMascot(girlId) {
+  if (!requireGame()) return;
+  const list = homeOwnedGirls();
+  const target = list.find(g => g.id === girlId);
+  if (!target) return;
+  homeMascotState.id = target.id;
+  homeMascotState.lineIdx = 0;
+  closeModal();
+  renderHomeMascot();
+}
+
+function openHomeMascotPicker(opener = document.activeElement) {
+  if (!requireGame()) return;
+  const list = homeOwnedGirls();
+  const current = currentHomeMascot();
+  const leaderId = SAVE?.squad?.[0] || "";
+  showModal(`<h3>切换港湾看板少女</h3>
+    <section class="mascot-picker-sheet" aria-label="已拥有看板少女列表">
+      <p class="modal-note">点选已解锁的伙伴担任港湾主城看板，默认展示当前一队队长。</p>
+      <div class="mascot-picker-grid">
+        ${list.map(g => {
+          const own = SAVE.girls?.[g.id];
+          const active = current?.id === g.id;
+          const isLeader = leaderId === g.id;
+          return `<button type="button" class="mascot-pick-card r-${esc(g.rarity)}${active ? " is-active" : ""}" data-mascot-pick="${esc(g.id)}" aria-pressed="${active}" onclick="selectHomeMascot('${esc(g.id)}')">
+            <img src="${esc(g.img)}" alt="${esc(g.name)}" loading="lazy">
+            ${isLeader ? '<span class="mascot-pick-flag">队长</span>' : active ? '<span class="mascot-pick-flag is-cur">看板中</span>' : ""}
+            <b>${esc(g.name)}</b>
+            <small>${own?.star ? `Lv.${own.level} · ${own.star}★` : esc(g.rarity)}</small>
+          </button>`;
+        }).join("")}
+      </div>
+    </section>`);
+  const close = document.querySelector("#modal-box .mb-close");
+  if (close && opener?.focus) {
+    const epoch = Store.sessionEpoch;
+    close.addEventListener("click", () => { if (Store.sessionEpoch === epoch) opener.focus({ preventScroll: true }); }, { once: true });
+  }
+}
+
+function openHomeMascotCultivate() {
+  if (!requireGame()) return;
+  const girl = currentHomeMascot();
+  if (!girl || !(SAVE.girls?.[girl.id]?.star > 0)) return nav("page-squad");
+  if (typeof openWorkshop === "function" && typeof workshopRules === "function" && workshopRules()) {
+    return openWorkshop(girl.id);
+  }
+  if (typeof openGirl === "function") return openGirl(girl.id);
+  nav("page-squad");
+}
+
 function renderHome() {
   if (!requireGame()) return;
   const pityLeft = GACHA.pitySSR - (SAVE.pity % GACHA.pitySSR);
   const owned = Object.values(SAVE.girls).filter(g => g.star > 0).length;
-  document.getElementById("home-info").innerHTML = `
-    <div class="info-card"><div class="k">今日战斗代币（无日上限）</div><div class="v">${SAVE.daily.tokenGained || 0}</div></div>
-    <div class="info-card"><div class="k">SSR 保底</div><div class="v">还差 ${pityLeft} 抽</div></div>
-    <div class="info-card"><div class="k">已解锁少女</div><div class="v">${owned}/${GIRLS.length}</div></div>
-    <div class="info-card"><div class="k">双倍卡</div>
-      <div class="v">x2 时 x${SAVE.multi}</div>
-      <button class="ui-switch ${SAVE.multiOn ? "on" : ""}" onclick="toggleMulti()"
-        aria-pressed="${SAVE.multiOn}">
-        <img src="assets/ui/${SAVE.multiOn ? "toggle-on" : "toggle-off"}.webp" alt="">
-      </button>
-    </div>`;
+  renderHomeMascot();
+
+  const multiSlot = document.getElementById("home-multi-slot");
+  if (multiSlot) {
+    multiSlot.innerHTML = `<button type="button" class="ui-switch portal-multi-switch ${SAVE.multiOn ? "on" : ""}" onclick="toggleMulti()" aria-label="双倍卡" aria-pressed="${SAVE.multiOn}">
+      <span class="ui-art" data-art="${SAVE.multiOn ? "check" : "lock"}" aria-hidden="true"></span>
+      <span>双倍卡 ${SAVE.multiOn ? "已开启" : "未开启"} · 库存 x${esc(SAVE.multi)}</span>
+    </button>`;
+  }
+
+  const summonPityEl = document.getElementById("home-summon-pity");
+  if (summonPityEl) {
+    const permits = SAVE.progression?.permits || 0;
+    const lim = SAVE.mats?.limited_ticket || 0;
+    summonPityEl.textContent = `距 SSR 保底 ${pityLeft} 抽 · 招募券 ${formatCurrency(permits)}${lim > 0 ? ` · 限定券 ${formatCurrency(lim)}` : ""}`;
+  }
+  const summonThumbEl = document.getElementById("home-summon-thumb");
+  if (summonThumbEl && typeof GIRLS !== "undefined" && GIRLS.length) {
+    const worldHeroId = typeof currentWorldPool === "function" ? currentWorldPool()?.view?.hero : "";
+    const spotHero = GIRLS.find(g => g.id === (worldHeroId || gachaSpotlightId))
+      || GIRLS.find(g => g.rarity === "SSR")
+      || GIRLS[0];
+    if (spotHero?.img && summonThumbEl.getAttribute("src") !== spotHero.img) {
+      summonThumbEl.setAttribute("src", spotHero.img);
+      summonThumbEl.setAttribute("alt", `${spotHero.name}头像`);
+    }
+  }
+
+  const infoBox = document.getElementById("home-info");
+  if (infoBox) {
+    infoBox.innerHTML = `
+      <div class="info-card"><div class="k">今日战斗代币</div><div class="v">${currencyAmount(SAVE.daily.tokenGained || 0)}</div></div>
+      <div class="info-card"><div class="k">常驻 SSR 保底</div><div class="v">差 ${pityLeft} 抽</div></div>
+      <div class="info-card"><div class="k">伙伴收集率</div><div class="v">${owned}/${GIRLS.length}</div></div>
+      ${ multiSlot ? "" : `<div class="info-card"><div class="k">双倍卡</div><div class="v">x2 时 x${SAVE.multi}</div><button class="ui-switch ${SAVE.multiOn ? "on" : ""}" onclick="toggleMulti()" aria-label="双倍卡" aria-pressed="${SAVE.multiOn}">
+        <span class="ui-art" data-art="${SAVE.multiOn ? "check" : "lock"}" aria-hidden="true"></span>
+      </button></div>` }`;
+  }
+
   renderSiteAccount();
   if (typeof renderFestivalToday === "function") renderFestivalToday();
   if (typeof renderGrowthSummary === "function") renderGrowthSummary();
@@ -186,9 +761,9 @@ function renderSiteAccount() {
   const today = p && p.today ? p.today : null;
   box.innerHTML = `
     <div class="bind-card ok">
-      <div class="bind-h"><span id="site-account-name"></span> · ${quotaToE(SITE_ACCOUNT.quota || 0)} E</div>
+      <div class="bind-h"><span id="site-account-name"></span> · ${currencyAmount(quotaToE(SITE_ACCOUNT.quota || 0), " E")}</div>
       <div class="bind-note">${today
-        ? `今日产出 ${quotaToE(today.quota)} E · ${today.quota_limit == null ? "不设每日上限" : `上限 ${quotaToE(today.quota_limit)} E`} · 今日副本 ${today.runs}${today.run_limit == null ? " 次（不限次数）" : `/${today.run_limit} 次`}`
+        ? `今日产出 ${currencyAmount(quotaToE(today.quota), " E")} · ${today.quota_limit == null ? "不设每日上限" : `上限 ${currencyAmount(quotaToE(today.quota_limit), " E")}`} · 今日副本 ${today.runs}${today.run_limit == null ? " 次（不限次数）" : `/${today.run_limit} 次`}`
         : "已自动使用当前站点登录账号"}</div>
       <div class="bind-row">
         <button class="gbtn gbtn-sm gbtn-primary" onclick="openWarehouse()"><span>站点仓库${p && p.stored ? " · " + p.stored + " 张" : ""}</span></button>
@@ -290,7 +865,7 @@ async function refreshSite() {
   renderTopbar(); renderSiteAccount();
   if (!d) return toast(Store.lastError === "AUTH" ? "请先登录站点" : "账号同步失败，请稍后重试");
   unlockGame();
-  toast("余额 " + quotaToE(SITE_ACCOUNT.quota) + " E");
+  toast("余额 " + formatCurrency(quotaToE(SITE_ACCOUNT.quota)) + " E");
 }
 
 let lastBackgroundSync = -Infinity;
@@ -318,6 +893,8 @@ async function toggleMulti() {
 }
 
 /* ---------- 召唤页 ---------- */
+let gachaSpotlightId = "c04";
+
 function cardHTML(g, isNew, extra) {
   const r = RARITY[g.rarity];
   return `<div class="card r-${g.rarity} ${isNew ? "new" : ""} ${extra||""}">
@@ -326,69 +903,203 @@ function cardHTML(g, isNew, extra) {
   </div>`;
 }
 
+function selectGachaSpotlight(girlId) {
+  if (!requireGame()) return;
+  const target = GIRLS.find(g => g.id === girlId);
+  if (!target) return;
+  gachaSpotlightId = target.id;
+  renderGachaBanner();
+}
+
+function renderGachaBanner() {
+  if (typeof GIRLS === "undefined" || !GIRLS.length) return;
+  const ssrPool = GIRLS.filter(g => g.rarity === "SSR" && (typeof cardSources !== "function" || cardSources(g).includes("summon")));
+  const featuredList = ssrPool.length ? ssrPool : GIRLS.filter(g => g.rarity === "SSR");
+  const hero = featuredList.find(g => g.id === gachaSpotlightId) || featuredList[0] || GIRLS[0];
+  if (!hero) return;
+  gachaSpotlightId = hero.id;
+  const artEl = document.getElementById("gacha-banner-art") || document.querySelector("#gacha-banner img");
+  if (artEl) {
+    const src = hero.battleImg || hero.img;
+    if (artEl.getAttribute("src") !== src) artEl.setAttribute("src", src);
+    artEl.setAttribute("alt", `${hero.name}立绘`);
+  }
+  const titleEl = document.querySelector("#gacha-banner .gb-title");
+  if (titleEl) {
+    const elemName = (typeof ELEM !== "undefined" && ELEM[hero.elem]?.name) || "星";
+    titleEl.innerHTML = `<small class="hero-intro">与星海的旅人相遇</small><b>${esc(hero.name)}</b> <small class="gb-elem-pill">${esc(elemName)}系 SSR</small>`;
+  }
+  const rowEl = document.getElementById("gacha-featured-row");
+  if (rowEl && featuredList.length) {
+    rowEl.innerHTML = featuredList.slice(0, 6).map(g => {
+      const active = g.id === hero.id;
+      return `<button type="button" class="gb-feat-chip${active ? " is-active" : ""}" aria-pressed="${active}" onclick="selectGachaSpotlight('${esc(g.id)}')" title="预览 ${esc(g.name)}">
+        <img src="${esc(g.img)}" alt="" loading="lazy">
+        <span>${esc(g.name)}</span>
+      </button>`;
+    }).join("");
+  }
+}
+
+function openGachaRatesModal(opener = document.activeElement) {
+  if (!requireGame()) return;
+  const pct = n => (n * 100).toFixed(1) + "%";
+  const commonPool = GIRLS.filter(g => ["B","A","R","S"].includes(g.rarity) && cardSources(g).includes("summon"));
+  const poolByRarity = ["SSR", "SR", "S", "R", "A", "B"].map(rar => ({
+    rar,
+    rate: rar === "SSR" ? pct(GACHA.weightSSR) : rar === "SR" ? pct(GACHA.weightSR) : pct(GACHA.weightR * commonPool.filter(g => g.rarity === rar).length / Math.max(1, commonPool.length)),
+    girls: GIRLS.filter(girl => girl.rarity === rar && (typeof cardSources !== "function" || cardSources(girl).includes("summon"))),
+  }));
+  showModal(`<h3>常驻召唤概率与奖池一览</h3>
+    <section class="gacha-rates-modal" aria-label="常驻召唤出率与名单">
+      <div class="gacha-rate-cards">
+        ${poolByRarity.map(group => `<article class="gacha-rate-card is-${group.rar}">
+          <small>${group.rar} 基础概率</small>
+          <strong>${group.rate}</strong>
+          <span>共 ${group.girls.length} 名伙伴</span>
+        </article>`).join("")}
+      </div>
+      <ul class="ui-rule-list">
+        <li><i>1</i><span><b>硬保底机制</b>：常驻池累计最多 <b>${GACHA.pitySSR} 抽</b> 必出 SSR 整卡，出金后保底计数重置。</span></li>
+        <li><i>2</i><span><b>十连保底</b>：十连召唤固定优惠消耗 ${GACHA.cost10} 金币 + 10 张招募券，且至少必出 1 名 SR 或以上伙伴。</span></li>
+        <li><i>3</i><span><b>重复转化</b>：已拥有角色再次抽出时，按服务端规则自动转化为对应专属碎片或留存副本。</span></li>
+      </ul>
+      ${poolByRarity.map(group => `<div class="gacha-pool-group">
+        <h4><span class="rr r-${group.rar}">${group.rar}</span> 收录伙伴（${group.girls.length}）</h4>
+        <div class="gacha-pool-chips">
+          ${group.girls.map(g => `<button type="button" class="gacha-pool-hero r-${g.rar || g.rarity}" onclick="closeModal();openGirl('${esc(g.id)}')">
+            <img src="${esc(g.img)}" alt="" loading="lazy">
+            <span>${esc(g.name)}</span>
+          </button>`).join("")}
+        </div>
+      </div>`).join("")}
+    </section>`);
+  const close = document.querySelector("#modal-box .mb-close");
+  if (close && opener?.focus) {
+    const epoch = Store.sessionEpoch;
+    close.addEventListener("click", () => { if (Store.sessionEpoch === epoch) opener.focus({ preventScroll: true }); }, { once: true });
+  }
+}
+
+let standardSummon = { epoch: -1, owner: 0, busy: false, revealing: false, results: [] };
+
+function currentStandardSummon() {
+  if (standardSummon.epoch !== Store.sessionEpoch || standardSummon.owner !== Store.authUserId) {
+    standardSummon = { epoch: Store.sessionEpoch, owner: Store.authUserId, busy: false, revealing: false, results: [] };
+  }
+  return standardSummon;
+}
+
+function standardPoolVisible() {
+  return document.body.dataset.page === "page-gacha" &&
+    (typeof drawPoolState !== "function" || drawPoolState().id === "heroes");
+}
+
+function renderStandardSummonResults() {
+  const box = document.getElementById("gacha-result"), state = currentStandardSummon();
+  if (!box) return;
+  const results = state.revealing ? [] : state.results;
+  if (!results.length) {
+    box.innerHTML = "";
+    delete box.dataset.count;
+    return;
+  }
+  const ssrCount = results.filter(r => r.g.rarity === "SSR").length;
+  const srCount = results.filter(r => r.g.rarity === "SR").length;
+  box.dataset.count = String(results.length);
+  box.innerHTML = `<div class="gacha-reveal-head">
+    <div><span class="gacha-reveal-kicker">星阵揭晓</span>
+    <strong>${results.length} 名伙伴${ssrCount ? ` · <em>SSR ×${ssrCount}</em>` : srCount ? ` · SR ×${srCount}` : ""}</strong></div>
+    <small>点选查看详情</small>
+  </div>${results.map((r, i) => `<button type="button" class="card r-${esc(r.g.rarity)} flip ${r.isNew ? "new" : ""}" style="animation-delay:${i * 65}ms" onclick="openGirl('${esc(r.g.id)}')" aria-label="${esc(r.g.rarity)} ${esc(r.g.name)}${r.isNew ? '，新伙伴' : ''}">
+    <span class="tag">${esc(r.g.rarity)}</span><img src="${esc(r.g.img)}" alt="" loading="lazy">
+    ${r.dup ? `<span class="shard-n">碎片+${esc(r.shards)}</span>` : ""}
+    <span class="name">${esc(r.g.name)}</span></button>`).join("")}`;
+}
+
 function renderGacha() {
   if (!requireGame()) return;
   if (typeof renderArtifactPool === "function" && renderArtifactPool()) return;
+  renderGachaBanner();
   const pityDone = SAVE.pity % GACHA.pitySSR;
   const pityPct = Math.max(pityDone / GACHA.pitySSR, 0.04) * 100;
+  const pityDeg = Math.round((pityDone / GACHA.pitySSR) * 360);
+  const permits = SAVE.progression?.permits || 0;
   document.getElementById("gacha-pity").innerHTML = `
-    <div class="pity-row">
-      <span>累计 ${SAVE.totalPull} 抽 · 距离 SSR 硬保底还差
-        <b>${GACHA.pitySSR - pityDone}</b> 抽 · 招募券 ${SAVE.progression?.permits || 0} · 金币 ${SAVE.gold}</span>
-      <span class="pity-n">${pityDone}/${GACHA.pitySSR}</span>
-    </div>
-    <div class="pity-bar"><i style="width:${pityPct}%"></i></div>`;
-  document.getElementById("btn-gacha-1").disabled = (SAVE.progression?.permits || 0) < 1 || SAVE.gold < GACHA.cost1;
-  document.getElementById("btn-gacha-10").disabled = (SAVE.progression?.permits || 0) < 10 || SAVE.gold < GACHA.cost10;
-  document.getElementById("gacha-result").innerHTML = "";
+    <div class="pity-stage-card" style="--pity-deg:${pityDeg}deg">
+      <div class="pity-ring-box" aria-hidden="true">
+        <div class="pity-ring-dial">
+          <img src="assets/ui/stage3/pity-astrolabe.png" alt="">
+        </div>
+        <span class="pity-ring-count">差 <b>${GACHA.pitySSR - pityDone}</b> 抽</span>
+      </div>
+      <div class="pity-stage-main">
+        <div class="pity-row">
+          <span>累计已召 <b>${SAVE.totalPull}</b> 抽 · 距离 SSR 硬保底还差 <b>${GACHA.pitySSR - pityDone}</b> 抽</span>
+          <span class="pity-n">${pityDone}/${GACHA.pitySSR}</span>
+        </div>
+        <div class="pity-bar" role="progressbar" aria-label="SSR 保底进度" aria-valuemin="0" aria-valuemax="${GACHA.pitySSR}" aria-valuenow="${pityDone}"><i style="width:${pityPct}%"></i></div>
+        <div class="pity-wallet-strip">
+          <span class="pity-wallet-chip">招募券 <b>${formatCurrency(permits)}</b></span>
+          <span class="pity-wallet-chip">金币 <b>${currencyAmount(SAVE.gold)}</b></span>
+          <button type="button" class="pity-wallet-link" onclick="nav('page-growth')">前往契约领券 ›</button>
+        </div>
+      </div>
+    </div>`;
+  const summon = currentStandardSummon();
+  document.getElementById("btn-gacha-1").disabled = summon.busy || permits < 1 || SAVE.gold < GACHA.cost1;
+  document.getElementById("btn-gacha-10").disabled = summon.busy || permits < 10 || SAVE.gold < GACHA.cost10;
+  renderStandardSummonResults();
 
   const pct = n => (n * 100).toFixed(1) + "%";
-  const hist = (SAVE.history || []).slice(0, 6);
+  const hist = (SAVE.history || []).slice(0, 8);
   document.getElementById("gacha-extra").innerHTML = `
     ${typeof summonChestShelf === "function" ? summonChestShelf() : ""}
     <div class="gx-bar">
       <span class="gx-k">出率</span>
       <span class="rr r-SSR">SSR ${pct(GACHA.weightSSR)}</span>
       <span class="rr r-SR">SR ${pct(GACHA.weightSR)}</span>
-      <span class="rr r-R">R ${pct(GACHA.weightR)}</span>
+      <span class="rr r-R">B / A / R / S 合计 ${pct(GACHA.weightR)}</span>
+      <button type="button" class="gx-detail-btn" onclick="openGachaRatesModal(this)">奖池名单 ›</button>
       <span class="gx-k gx-hist-k">最近获得</span>
       <span class="gx-hist">
-        ${hist.length ? hist.map(h => `<span class="hchip r-${h.r}">${h.n}</span>`).join("")
+        ${hist.length ? hist.map(h => `<span class="hchip r-${esc(h.r)}">${esc(h.n)}</span>`).join("")
                       : `<span class="gx-empty">暂无记录</span>`}
       </span>
-    </div><details><summary>查看常驻奖池</summary>${["SSR","SR","R"].map(rarity => `<p><b>${rarity}</b> · ${GIRLS.filter(girl => girl.rarity === rarity && cardSources(girl).includes("summon")).map(girl => esc(girl.name)).join("、")}</p>`).join("")}</details><div class="growth-gacha-link"><span>招募券来自日常、周常和主线里程碑，不能用金币无限抽取。</span><button type="button" class="gbtn gbtn-sm" onclick="nav('page-growth')"><span>领取招募券</span></button></div>`;
+    </div>`;
 }
 
 async function doGacha(times) {
-  if (!requireGame()) return;
-  const outcome = await Store.mutate("gacha", { count: times });
-  if (!outcome) return;
-  const epoch = Store.sessionEpoch;
-  const results = (outcome.results || []).map(r => ({
-    g: GIRLS.find(g => g.id === r.girl_id), isNew: r.is_new, dup: r.dup, shards: r.shards,
-  })).filter(r => r.g);
-  renderGacha(); renderTopbar();
-  // 召唤法阵特效 -> 翻牌揭晓
-  const fx = document.getElementById("summon-fx");
-  const box = document.getElementById("gacha-result");
-  box.innerHTML = "";
-  fx.classList.remove("hidden");
-  const best = results.some(r => r.g.rarity === "SSR");
-  setTimeout(() => {
-    fx.classList.add("hidden");
-    if (epoch !== Store.sessionEpoch || !Store.ready()) return;
-    box.innerHTML = results.map((r, i) => `
-      <div class="card r-${r.g.rarity} flip ${r.isNew ? "new" : ""}" style="animation-delay:${i * 70}ms">
-        <img src="${r.g.img}" loading="lazy">
-        ${r.dup ? `<span class="shard-n">碎片+${r.shards}</span>` : ""}
-        <div class="name">${r.g.name}</div>
-      </div>`).join("");
-    toast(best ? "出金了！" : "召唤完成");
-  }, 950);
+  if (!requireGame() || ![1, 10].includes(times) || !standardPoolVisible()) return;
+  const state = currentStandardSummon();
+  if (state.busy) return;
+  state.busy = true;
+  renderGacha();
+  try {
+    const outcome = await Store.mutate("gacha", { count: times });
+    if (!outcome || state !== currentStandardSummon() || !Store.ready()) return;
+    state.results = (outcome.results || []).map(r => ({
+      g: GIRLS.find(g => g.id === r.girl_id), isNew: r.is_new, dup: r.dup, shards: r.shards,
+    })).filter(r => r.g);
+    renderTopbar();
+    if (!standardPoolVisible()) return;
+    state.revealing = true;
+    renderGacha();
+    const shown = typeof playCardSummonAnimation === "function" ? await playCardSummonAnimation() : true;
+    if (shown && state === currentStandardSummon() && Store.ready() && standardPoolVisible()) {
+      toast(state.results.some(r => r.g.rarity === "SSR") ? "出金了！" : "召唤完成");
+    }
+  } finally {
+    state.busy = false;
+    state.revealing = false;
+    if (state === currentStandardSummon() && Store.ready() && standardPoolVisible()) renderGacha();
+  }
 }
 
 /* ---------- 编队页 ---------- */
 function powerOf(id) {
+  if(SAVE.card_power?.[id])return SAVE.card_power[id].total;
+  if(SAVE.reform_edition===1)return 0; // Await the server rating; never invent a second reform formula.
   const s = finalStats(id, true);
   const base = s.atk * 2.2 * (1 + s.cr * s.cd / 10000) + s.hp * 0.35 + s.def * 1.6 + s.spd * 3 + s.ehr * 2 + s.res * 2;
   const own = SAVE.girls[id];
@@ -454,19 +1165,25 @@ function renderTeamTabs() {
   const teams = squadTeams(), on = teamIndex();
   bar.innerHTML = teams.map((list, i) => {
     const n = i + 1, empty = list.length === 0;
-    return `<button type="button" class="ch-tab${n === on ? " on" : ""}${empty ? " empty" : ""}"`
+    return `<button type="button" class="ch-tab team-tab-btn${n === on ? " on is-active" : ""}${empty ? " empty" : ""}" aria-pressed="${n === on}"`
       + ` data-team="${n}" title="${empty ? "空队伍，切换到该队后再放人" : "点击切换到这组队伍"}">`
-      + `<span class="cn">队伍${n}</span><span class="cp">${list.length}/${SQUAD_LIMIT}</span></button>`;
+      + `<b class="cn">预设队伍 ${n}</b><small class="cp">${list.length}/${SQUAD_LIMIT}</small></button>`;
   }).join("");
   bar.querySelectorAll(".ch-tab").forEach(btn => {
     btn.addEventListener("click", () => switchTeam(Number(btn.dataset.team)));
   });
 }
 async function switchTeam(n) {
-  if (!requireGame()) return;
+  if (!requireGame() || squadMutation?.epoch === Store.sessionEpoch) return;
   if (!Number.isSafeInteger(n) || n < 1 || n > 4 || n === teamIndex()) return;
-  if (!await Store.mutate("team_select", { count: n })) return;
-  renderSquad(); renderTopbar();
+  const mutation = squadMutation = {epoch:Store.sessionEpoch};
+  setSquadBusy(true);
+  try {
+    if (!await Store.mutate("team_select", { count: n }) || mutation.epoch !== Store.sessionEpoch || !Store.ready()) return;
+    renderSquad(); renderTopbar();
+  } finally {
+    if (squadMutation === mutation) { squadMutation = null; setSquadBusy(false); }
+  }
 }
 function renderSquad() {
   if (!requireGame()) return;
@@ -481,7 +1198,7 @@ function renderSquad() {
     const rank = i < 3 ? "前排" : "后排";
     const id = SAVE.squad[i];
     if (!id) return `<button type="button" class="team-slot empty" data-squad-slot="${i}" onclick="selectSquadSlot(${i})" aria-label="${rank}空位 ${i + 1}，将已选队员移至队尾">
-        <img class="slot-add" src="assets/ui/slot-add.webp" alt="">
+        <img class="slot-add" src="assets/gen/ui-add.webp" alt="">
         <span class="slot-lb">${rank} ${i + 1}</span></button>`;
     const g = GIRLS.find(x => x.id === id);
     const own = SAVE.girls[id];
@@ -494,14 +1211,14 @@ function renderSquad() {
       <img src="${g.img}" loading="lazy" draggable="false" alt="">
       <div class="tn-name">${g.name}</div>
       <div class="tn-sub"><span>Lv${own.level} · ${own.star}星</span>${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}</div>
-      </button><button type="button" class="ts-x" onclick="unslot(${i})" aria-label="移出${esc(g.name)}">×</button>
+      </button>${typeof growthSecondarySelector === "function" ? growthSecondarySelector(id) : ""}<button type="button" class="ts-gear" onclick="event.stopPropagation();openWorkshop('${id}')" title="培养${esc(g.name)}" aria-label="培养${esc(g.name)}">培养</button><button type="button" class="ts-x" onclick="unslot(${i})" aria-label="移出${esc(g.name)}">×</button>
     </div>`;
   }).join("");
-  bindSquadDrag(slots);
+  if (typeof formationContext !== "function") bindSquadDrag(slots);
   setSquadBusy(squadMutation?.epoch === Store.sessionEpoch);
   document.getElementById("team-count").textContent = SAVE.squad.length + "/" + SQUAD_LIMIT;
   const selection = document.getElementById("squad-selection");
-  if (selection) selection.textContent = squadSelectedId ? "已选中「" + GIRLS.find(g => g.id === squadSelectedId).name + "」，再点队友交换，点空位移至队尾；再点自身取消。" : "拖动队员交换站位，也可依次点击两位队员；拖到空位会移至队尾。";
+  if (selection) selection.textContent = squadSelectedId ? "已选中「" + GIRLS.find(g => g.id === squadSelectedId).name + "」，再点队友交换，点空位移至队尾；再点自身取消。" : "拖动队员换位；从伙伴列表拖入可上阵，拖回列表可下阵。也可点击操作。";
   document.getElementById("team-power").textContent = "队伍战力 " + (Number.isSafeInteger(SAVE.power) ? SAVE.power : power).toLocaleString();
   const n = SAVE.squad.length || 1;
   document.getElementById("team-stats").innerHTML = `
@@ -512,8 +1229,18 @@ function renderSquad() {
     <div class="bond-line"><b>上阵羁绊</b>${squadBondLabels(SAVE.squad).map(x => `<span>${esc(x)}</span>`).join("")}</div>${collectionAlbumMarkup()}`;
 
   // 编队只列出已获得的整卡；未获得英雄与碎片进度在独立图鉴中查看。
-  const order = { SSR: 0, SR: 1, R: 2 };
-  const ids = GIRLS.filter(g => SAVE.girls[g.id]?.star > 0).map(g => g.id).sort((a, b) => {
+  const order = { SSR: 0, SR: 1, S: 2, R: 3, A: 4, B: 5 };
+  const allOwnedIds = GIRLS.filter(g => SAVE.girls[g.id]?.star > 0).map(g => g.id);
+  const fState = typeof squadFilterState === "object" && squadFilterState ? squadFilterState : { rarity: "ALL", role: "ALL", query: "" };
+  const qLower = (fState.query || "").trim().toLowerCase();
+  const ids = allOwnedIds.filter(id => {
+    const g = GIRLS.find(x => x.id === id);
+    if (!g) return false;
+    if (fState.rarity && fState.rarity !== "ALL" && g.rarity !== fState.rarity) return false;
+    if (fState.role && fState.role !== "ALL" && g.role !== fState.role) return false;
+    if (qLower && !g.name.toLowerCase().includes(qLower) && !(ELEM[g.elem]?.name || "").includes(qLower)) return false;
+    return true;
+  }).sort((a, b) => {
     const ia = SAVE.squad.indexOf(a), ib = SAVE.squad.indexOf(b);
     const ina = ia >= 0, inb = ib >= 0;
     if (ina !== inb) return ina ? -1 : 1;
@@ -524,8 +1251,10 @@ function renderSquad() {
     return order[ga.rarity] - order[gb.rarity]
       || (SAVE.girls[b] ? SAVE.girls[b].level : 0) - (SAVE.girls[a] ? SAVE.girls[a].level : 0);
   });
+  document.querySelectorAll("[data-squad-rarity]").forEach(btn => btn.classList.toggle("is-on", btn.dataset.squadRarity === (fState.rarity || "ALL")));
   document.getElementById("owned-title").textContent =
-    "已拥有 " + ids.length + "/" + GIRLS.length +
+    "已拥有 " + allOwnedIds.length + "/" + GIRLS.length +
+    (ids.length !== allOwnedIds.length ? `（筛选 ${ids.length}）` : "") +
     " · 在队 " + SAVE.squad.length + " 位";
   document.getElementById("owned-list").innerHTML = ids.map(id => {
     const g = GIRLS.find(x => x.id === id);
@@ -535,21 +1264,22 @@ function renderSquad() {
     // 同一名少女只能属于一支队伍：其他预设里已上阵时标出来源队伍
     const owner = inSquad ? 0 : squadTeams().findIndex((list, i) => i !== teamIndex() - 1 && list.includes(id)) + 1;
     const elsewhere = !inSquad && owner > 0;
-    return `<div class="card r-${g.rarity} ${inSquad ? "in-team" : ""}${elsewhere ? " in-other-team" : ""}" data-id="${id}" ${typeof trainingFrame === "function" ? trainingFrame(own) : ""} data-prestige-card="${own.star >= 12 ? "crown" : own.star >= 9 ? "crimson" : own.star >= 6 ? "gold" : ""}">
+    const roleLabel = { tank: "守护", sdps: "突击", adps: "群攻", heal: "治疗", support: "辅助" }[g.role] || g.role;
+    return `<div class="card r-${g.rarity} ${inSquad ? "in-team" : ""}${elsewhere ? " in-other-team" : ""}" data-id="${id}" draggable="true" ${typeof trainingFrame === "function" ? trainingFrame(own) : ""} data-prestige-card="${own.star >= 12 ? "crown" : own.star >= 9 ? "crimson" : own.star >= 6 ? "gold" : ""}">
       <img src="${g.img}" loading="lazy">
       ${inSquad ? `<span class="team-flag">出战 ${slot + 1}</span>` : ""}
       ${elsewhere ? `<span class="team-flag team-flag-other">队伍${owner}</span>` : ""}
-      <span class="shard-n">${own.shards > 0 ? "碎片 " + own.shards : ""}</span>
+      <span class="shard-n">${ELEM[g.elem]?.name || ""}·${roleLabel} · 战力 ${formatCurrency(powerOf(id))}</span>
       ${typeof atelierCrest === "function" ? atelierCrest(own.star) : ""}
-      <div class="name">${g.name} ${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}<i>Lv${own.level} · ${own.star}星${own.talent ? ` · ${TALENTS[own.talent]?.name || "天赋"}` : ""}</i></div>
-      <span class="quick-toggle" title="${inSquad ? "移出队伍" : elsewhere ? "已在队伍" + owner : "加入队伍"}">${inSquad ? "−" : "+"}</span>
+      <div class="name">${g.name} ${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}<i>Lv${own.level} · ${own.star}星${own.talent ? ` · ${TALENTS[own.talent]?.name || "天赋"}` : ""} · 点击培养 ›</i></div>
+      <button type="button" class="quick-toggle" aria-label="${inSquad ? "移出队伍" : "加入队伍"}" ${elsewhere || squadMutation?.epoch === Store.sessionEpoch ? "disabled" : ""} title="${inSquad ? "移出队伍" : elsewhere ? "已在队伍" + owner : "加入队伍"}">${inSquad ? "−" : "+"}</button>
     </div>`;
-  }).join("") || '<p class="squad-empty">尚未获得伙伴，可前往图鉴查看获取途径。</p>';
+  }).join("") || '<p class="squad-empty">没有符合筛选条件的伙伴，可清空筛选条件或前往伙伴图鉴查看。</p>';
 
   // 事件委托：点角标快速上下阵，点卡片打开详情
   document.querySelectorAll("#owned-list .card").forEach(card => {
     card.addEventListener("click", e => {
-      if (e.target.closest(".quick-toggle")) { toggleSquad(card.dataset.id); return; }
+      if (e.target.closest(".quick-toggle")) { if (!e.target.closest(".quick-toggle").disabled) toggleSquad(card.dataset.id); return; }
       openGirl(card.dataset.id);
     });
   });
@@ -559,6 +1289,7 @@ function setSquadBusy(busy) {
   if (!slots) return;
   slots.setAttribute("aria-busy", String(busy));
   slots.querySelectorAll("button").forEach(button => { button.disabled = busy; });
+  document.querySelectorAll("#team-tabs button, .team-quick-btns button, #owned-list .quick-toggle").forEach(button => { button.disabled = busy; });
 }
 async function persistSquad(squad, epoch = Store.sessionEpoch) {
   if (!requireGame() || epoch !== Store.sessionEpoch || squadMutation?.epoch === epoch) return false;
@@ -644,15 +1375,19 @@ function bindSquadDrag(slots) {
     if (!["touch", "pen"].includes(event.pointerType) || event.isPrimary === false || event.button !== 0) return;
     if (!start(event.target.closest(".squad-pick"), "pointer", event)) return;
     squadDrag.pointerId = event.pointerId;
-    try { squadDrag.button.setPointerCapture?.(event.pointerId); } catch (_) {}
   });
   document.addEventListener("pointermove", event => {
     if (squadDrag?.kind !== "pointer" || squadDrag.pointerId !== event.pointerId) return;
     if (!validSquadDrag()) { cancelSquadDrag(); return; }
     const drag = squadDrag;
-    if (!drag.active && Math.hypot(event.clientX-drag.x, event.clientY-drag.y) < 8) return;
+    if (!drag.active) {
+      const dx = Math.abs(event.clientX-drag.x), dy = Math.abs(event.clientY-drag.y);
+      if (Math.hypot(dx,dy) < 8) return;
+      if (dy > dx) { cancelSquadDrag(); return; }
+    }
     if (!drag.active) {
       drag.active = true;
+      try { drag.button.setPointerCapture?.(event.pointerId); } catch (_) {}
       const source = drag.button.parentElement, rect = source.getBoundingClientRect();
       drag.offsetX = drag.x-rect.left; drag.offsetY = drag.y-rect.top;
       drag.ghost = source.cloneNode(true);
@@ -742,13 +1477,14 @@ function confirmShardDecompose(id, count) {
   const rate = cultivationRules()?.shards?.per_ore[g.rarity];
   if (rate) count -= count % rate;
   if (count < 1 || count > recyclableShards(g, SAVE.girls[id])) return;
-  showModal(`<h3>分解少女碎片</h3>
-    <p>分解 ${esc(g.name)} 的 ${count} 枚多余专属碎片，${rate ? `获得 ${count / rate} 枚星锻矿（每 ${rate} 碎片换 1 矿）。星锻矿不能替代任何角色的升星碎片。` : `获得 ${count} 个${g.rarity}共鸣尘。`}</p>
+  const body = `<div class="subm-body-pad"><p>分解 <b>${esc(g.name)}</b> 的 <b>${count}</b> 枚多余专属碎片，${rate ? `获得 <b>${count / rate}</b> 枚星锻矿（每 ${rate} 碎片换 1 矿）。` : `获得 ${count} 个${g.rarity}共鸣尘。`}</p>
     <p class="modal-note">系统会保留解锁或下一次升星所需的碎片。</p>
     <div class="modal-btns">
-      <button class="gbtn gbtn-sm" onclick="openGirl('${id}')"><span>取消</span></button>
+      <button class="gbtn gbtn-sm" onclick="if(typeof isSubmodalOpen==='function'&&isSubmodalOpen())closeSubmodal();else openGirl('${id}')"><span>取消</span></button>
       <button class="gbtn gbtn-sm gbtn-primary" onclick="decomposeShards('${id}',${count})"><span>确认分解</span></button>
-    </div>`);
+    </div></div>`;
+  if (typeof showSmartOverlay === "function") return showSmartOverlay("分解多余专属碎片", body);
+  showModal(`<h3>分解少女碎片</h3>${body}`);
 }
 async function decomposeShards(id, count) {
   if (!requireGame()) return;
@@ -757,9 +1493,8 @@ async function decomposeShards(id, count) {
   const epoch = Store.sessionEpoch;
   const result = await Store.mutate("shard_decompose", { girl_id: id, count });
   if (!result?.decomposition || epoch !== Store.sessionEpoch || !Store.ready()) return;
-  const page = document.body.dataset.page || "page-bag";
-  closeModal();
-  nav(page);
+  if (typeof closeSubmodal === "function") closeSubmodal();
+  refreshCultivationViews(id);
   const receipt = result.decomposition;
   toast(`分解 ${receipt.shards} 个碎片，获得 ${receipt.item_id === "forge_ore" ? receipt.quantity + " 星锻矿" : receipt.dust + " " + (receipt.rarity || "") + "共鸣尘"}`);
 }
@@ -862,18 +1597,25 @@ function sigilCard(sigil, action) {
 function sigilEquipmentMarkup(id, own) {
   const sigil = own.sigil && SAVE.sigils?.[own.sigil];
   const valid = sigil && SIGIL_FAMILIES[sigil.family] && SIGIL_QUALITY[sigil.quality];
-  return `<section class="sigil-panel"><div class="mode-card-head"><b>灵印 · 流派核心</b><span>每位少女1枚，双词条随机</span></div>${valid ? sigilCard(sigil, "") : '<p class="mode-note">未装备灵印。六系裂隙掉落，背包可打造史诗灵印。</p>'}<div class="modal-btns"><button class="gbtn gbtn-sm gbtn-primary" onclick="openSigilPicker('${id}')"><span>${valid ? "更换灵印" : "选择灵印"}</span></button>${valid ? `<button class="gbtn gbtn-sm" onclick="removeSigil('${id}')"><span>拆下</span></button>` : ""}<button class="gbtn gbtn-sm" onclick="closeModal();nav('page-bag')"><span>灵印背包</span></button></div></section>`;
+  return `<section class="sigil-panel"><div class="mode-card-head"><b>灵印 · 流派核心</b><span>每位少女1枚，双词条随机</span></div>${valid ? sigilCard(sigil, "") : '<p class="mode-note">未装备灵印。可直接打开灵印子弹窗选装或打造史诗灵印，无需离开培养舱。</p>'}<div class="modal-btns"><button class="gbtn gbtn-sm gbtn-primary" onclick="openSigilPicker('${id}')"><span>${valid ? "更换灵印" : "选择灵印"}</span></button>${valid ? `<button class="gbtn gbtn-sm" onclick="openSigilRefine('${own.sigil}')"><span>定向洗练</span></button><button class="gbtn gbtn-sm" onclick="removeSigil('${id}')"><span>拆下</span></button>` : ""}<button class="gbtn gbtn-sm" onclick="openSigilBagSubmodal('${id}')"><span>灵印打造 / 背包</span></button></div></section>`;
 }
 function openSigilPicker(girlId) {
   if (!requireGame() || !SAVE.girls[girlId]?.star) return;
   const available = ownedSigils().sort((a, b) => b.quality - a.quality);
-  showModal(`<h3>选择灵印</h3><p class="mode-note">可替换当前灵印，旧灵印保留。其他少女装备中的灵印需先拆下。</p><div class="sigil-grid">${available.length ? available.map(sigil => sigilCard(sigil, `<button class="gbtn gbtn-sm gbtn-primary" onclick="confirmSigilEquip('${girlId}','${sigil.id}')"><span>装备</span></button>`)).join("") : '<p class="social-empty">还没有灵印，去六系裂隙收集精华与灵印。</p>'}</div><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="openGirl('${girlId}')"><span>返回角色</span></button></div>`);
+  const body = `<div class="subm-body-pad"><div class="subm-inline-head"><p class="mode-note">可替换当前灵印，旧灵印自动退回背包。缺少心仪流派可直接切换至灵印工坊打造。</p><button type="button" class="ws-command" onclick="openSigilBagSubmodal('${girlId}')">⚒️ 前往打造史诗灵印 ›</button></div><div class="sigil-grid">${available.length ? available.map(sigil => {
+    const holder = sigilHolder(sigil.id);
+    return sigilCard(sigil, holder && holder !== girlId ? `<span class="art-pill-meta">${esc(GIRLS.find(g => g.id === holder)?.name || holder)}佩戴中</span>` : holder === girlId ? `<span class="art-badge is-ok">当前已佩戴</span>` : `<button class="gbtn gbtn-sm gbtn-primary" onclick="confirmSigilEquip('${girlId}','${sigil.id}')"><span>装备</span></button>`);
+  }).join("") : '<p class="social-empty">暂无灵印库存，点击右上角「前往打造史诗灵印」即可现场制作。</p>'}</div></div>`;
+  if (typeof showSmartOverlay === "function") return showSmartOverlay("选装流派灵印", body, { kind: "sigil-picker", girlId });
+  showModal(`<h3>选择灵印</h3>${body}`);
 }
 async function confirmSigilEquip(girlId, sigilId) {
   if (!requireGame()) return;
   const epoch = Store.sessionEpoch;
   if (!await Store.mutate("sigil_equip", { girl_id: girlId, item_id: sigilId }) || epoch !== Store.sessionEpoch) return;
-  openGirl(girlId); renderTopbar();
+  if (typeof isSubmodalOpen === "function" && isSubmodalOpen()) refreshCultivationViews(girlId);
+  else openGirl(girlId);
+  renderTopbar();
   if (document.body.dataset.page === "page-squad") renderSquad();
   toast("灵印已装备，属性与被动已进入实战");
 }
@@ -881,38 +1623,43 @@ async function removeSigil(girlId) {
   if (!requireGame()) return;
   const epoch = Store.sessionEpoch;
   if (!await Store.mutate("sigil_remove", { girl_id: girlId }) || epoch !== Store.sessionEpoch) return;
-  openGirl(girlId); renderTopbar();
+  if (typeof isSubmodalOpen === "function" && isSubmodalOpen()) refreshCultivationViews(girlId);
+  else openGirl(girlId);
+  renderTopbar();
   if (document.body.dataset.page === "page-squad") renderSquad();
 }
 function confirmSigilSalvage(id) {
   if (!requireGame()) return;
   const sigil = ownedSigils().find(s => s.id === id);
   if (!sigil || sigilHolder(id)) return;
-  showModal(`<h3>分解${esc(sigilName(sigil))}？</h3><p>获得 ${SIGIL_DUST[sigil.quality]} 灵印粉尘。分解后原词条不可找回，已装备的灵印不会被分解。</p><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="salvageSigils('${id}')"><span>确认分解</span></button></div>`);
+  if (!window.confirm(`确认分解 ${sigilName(sigil)}？可获得 ${SIGIL_DUST[sigil.quality]} 灵印粉尘。`)) return;
+  salvageSigils(id);
 }
 function confirmLowSigilSalvage() {
   if (!requireGame()) return;
   const amount = ownedSigils().filter(s => s.quality === 1 && !sigilHolder(s.id)).length;
   if (!amount) return toast("没有可分解的未装备普通灵印");
-  showModal(`<h3>分解未装备普通灵印？</h3><p>当前 ${amount} 枚可获得 ${amount * 2} 粉尘。已装备、稀有与史诗灵印均保留。</p><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="salvageSigils()"><span>确认分解</span></button></div>`);
+  if (!window.confirm(`确认分解 ${amount} 枚未装备普通灵印？可获得 ${amount * 2} 灵印粉尘。`)) return;
+  salvageSigils();
 }
 async function salvageSigils(id) {
   const epoch = Store.sessionEpoch;
   const result = await Store.mutate(id ? "sigil_salvage" : "sigil_salvage_low", id ? { item_id: id } : {});
   if (!result || epoch !== Store.sessionEpoch) return;
-  closeModal(); nav("page-bag");
+  refreshCultivationViews();
+  if (typeof wsSubmodalState === "object" && wsSubmodalState?.kind === "sigil-bag") openSigilBagSubmodal(wsSubmodalState.girlId);
   toast((result.drops || []).join(" · ") || "灵印已分解");
 }
 function confirmSigilCraft(familyId) {
   if (!requireGame() || !SIGIL_FAMILIES[familyId]) return;
-  const family = SIGIL_FAMILIES[familyId];
-  showModal(`<h3>打造史诗${family.name}？</h3><p>${family.effect}。固定为史诗品质，随机生成两种不同词条，数值由服务器生成。</p><p>消耗 ${family.mat} 40、灵印粉尘15、金币800，不扣站点余额。</p><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="craftSigil('${familyId}')"><span>确认打造</span></button></div>`);
+  craftSigil(familyId);
 }
 async function craftSigil(familyId) {
   const epoch = Store.sessionEpoch;
   const result = await Store.mutate("sigil_craft", { item_id: familyId });
   if (!result || epoch !== Store.sessionEpoch) return;
-  closeModal(); nav("page-bag");
+  refreshCultivationViews();
+  if (typeof wsSubmodalState === "object" && wsSubmodalState?.kind === "sigil-bag") openSigilBagSubmodal(wsSubmodalState.girlId);
   toast((result.drops || []).join(" · ") || "史诗灵印已打造");
 }
 function sigilInventoryMarkup() {
@@ -934,12 +1681,15 @@ function chooseGirlTalent(id, talent) {
   const cost = own.talent ? { gold: 1000, mat: 10 } : { gold: 500, mat: 5 };
   const rarity = GIRLS.find(g => g.id === id)?.rarity;
   const matKey = MAT_BY_RARITY[rarity];
-  showModal(`<h3>确认选择「${spec.name}」</h3><div class="social-confirm"><p>${spec.effect}</p><p>${own.talent ? "重置专精" : "首次选择"}消耗 ${cost.gold} 金币与 ${MATS[matKey].name} ${cost.mat}。</p></div><div class="modal-btns"><button class="gbtn" onclick="openGirl('${id}')"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="confirmGirlTalent('${id}','${talent}')"><span>确认</span></button></div>`);
+  const body = `<div class="subm-body-pad"><div class="social-confirm"><p><b>${esc(spec.name)}</b>：${esc(spec.effect)}</p><p>${own.talent ? "切换专精" : "首次激活"}消耗 ${cost.gold} 金币与 ${MATS[matKey].name} ×${cost.mat}。</p></div><div class="modal-btns"><button class="gbtn" onclick="if(typeof isSubmodalOpen==='function'&&isSubmodalOpen())closeSubmodal();else openGirl('${id}')"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="confirmGirlTalent('${id}','${talent}')"><span>确认激活</span></button></div></div>`;
+  if (typeof showSmartOverlay === "function") return showSmartOverlay(`确认专精「${spec.name}」`, body);
+  showModal(`<h3>确认选择「${spec.name}」</h3>${body}`);
 }
 
 async function confirmGirlTalent(id, talent) {
   if (!await Store.mutate("talent", { girl_id: id, item_id: talent })) return;
-  openGirl(id); renderTopbar();
+  if (typeof closeSubmodal === "function") closeSubmodal();
+  refreshCultivationViews(id);
   toast(`已选择${TALENTS[talent].name}专精`);
 }
 
@@ -969,6 +1719,10 @@ function cultivationOptions(id) {
     const rune = rules.engravings[choice];
     if (!rune) continue;
     options.push({ action: "weapon_engrave", choice, label: rune.name, detail: `${own.weapon_rune === choice ? "已铭刻 · " : ""}${CULTIVATION_STATS[rune.stat]} +${rune.value}${rune.stat === "spd" ? "" : "%"}`, ready: level >= rules.weapon_rune_level && ore >= rules.weapon_rune_ore && own.weapon_rune !== choice });
+  }
+  if(typeof reformUI === "function" && reformUI()) for(const option of options) {
+    const costs=option.action === "weapon_awaken" ? {awakening_alloy:20*(awake+1),awakening_prism:10*(awake+1)} : option.action === "weapon_engrave" ? {rune_matrix:5} : {};
+    for(const [key,n] of Object.entries(costs)) {option.detail+=` · ${atelierItem(key)?.name || key} ${SAVE.mats[key] || 0}/${n}`;option.ready=option.ready && (SAVE.mats[key] || 0)>=n;}
   }
   return options;
 }
@@ -1007,15 +1761,7 @@ function refreshCultivationViews(id) {
     const runes = document.querySelector("#growth-cultivation .cultivation-runes");
     if (runes) runes.open = Boolean(runesOpen);
   }
-  if (page === "page-bag") {
-    const selected = document.getElementById("manual-target")?.value;
-    renderBag();
-    const select = document.getElementById("manual-target");
-    if (select && selected && SAVE.girls[selected]?.level < cardLevelLimit()) {
-      select.value = selected;
-      updateManualTarget();
-    }
-  }
+  if (page === "page-bag") renderBag();
   if (page === "page-squad") renderSquad();
   if (page === "page-codex" && typeof renderCodex === "function") renderCodex();
   if (page === "page-captain" && typeof renderCaptain === "function") renderCaptain();
@@ -1046,20 +1792,8 @@ async function cultivateGirl(action, id, choice) {
 
 /* ---------- 少女详情 / 养成 ---------- */
 function openCardSource(id) {
-  if (!requireGame()) return;
-  const girl = GIRLS.find(entry => entry.id === id);
-  if (!girl) return;
-  const sources = cardSources(girl);
-  closeModal();
-  if (sources.includes("choice")) { nav("page-gacha"); if (typeof selectDrawPool === "function") selectDrawPool("heroes"); return; }
-  if (sources.includes("summon") || sources.includes("world")) {
-    nav("page-gacha");
-    if (typeof selectDrawPool === "function") selectDrawPool(sources.includes("summon") ? "heroes" : "world");
-  } else if (sources.includes("growth") || sources.includes("starter")) {
-    nav("page-growth");
-    const wish = document.getElementById("growth-wish");
-    if (wish && Array.from(wish.options).some(option => option.value === id)) { wish.value = id; wish.focus(); }
-  } else nav("page-stage");
+  if (!requireGame() || !GIRLS.some(girl => girl.id === id)) return;
+  openMaterialSources("shards:" + id);
 }
 
 function openGirl(id) {
@@ -1091,8 +1825,8 @@ function openGirl(id) {
       </div>
       <div class="gc-body">
         <div class="gc-stats">
-          <span>生命 <b>${s.hp}</b></span><span>攻击 <b>${s.atk}</b></span>
-          <span>防御 <b>${s.def}</b></span><span>速度 <b>${s.spd}</b></span>
+          <span>生命 <b>${s.hp}</b></span><span>物攻 <b>${s.atk}</b></span><span>特攻 <b>${s.spAtk ?? s.atk}</b></span>
+          <span>物防 <b>${s.def}</b></span><span>特防 <b>${s.spDef ?? s.def}</b></span><span>速度 <b>${s.spd}</b></span>
         </div>
         <div class="gc-skills">
           <div>普攻 · ${g.skills.normal.name}：${g.skills.normal.desc}</div>
@@ -1134,8 +1868,8 @@ function openGirl(id) {
     </div>
     <div class="gc-body">
       <div class="gc-stats">
-        <span>生命 <b>${s.hp}</b></span><span>攻击 <b>${s.atk}</b></span>
-        <span>防御 <b>${s.def}</b></span><span>速度 <b>${s.spd}</b></span>
+        <span>生命 <b>${s.hp}</b></span><span>物攻 <b>${s.atk}</b></span><span>特攻 <b>${s.spAtk ?? s.atk}</b></span>
+        <span>物防 <b>${s.def}</b></span><span>特防 <b>${s.spDef ?? s.def}</b></span><span>速度 <b>${s.spd}</b></span>
         <span>暴击 <b>${s.cr}%</b></span><span>爆伤 <b>${s.cd}%</b></span>
         <span>命中 <b>${s.ehr}</b></span><span>抵抗 <b>${s.res}</b></span>
       </div>
@@ -1184,12 +1918,11 @@ async function starUp(id) {
 /* ---------- 通用小组件 ---------- */
 /* 星级：三颗星按点亮数量渲染，尺寸由 --sz 控制 */
 function starsHTML(n, size) {
-  const one = on => `<svg viewBox="0 0 24 24" class="${on ? "on" : ""}">
-    <path d="M12 2.4l2.94 6.02 6.56.92-4.75 4.6 1.13 6.5L12 17.36 6.12 20.4l1.13-6.5L2.5 9.34l6.56-.92z"/></svg>`;
+  const one = on => `<span class="ui-art${on ? " on" : ""}" data-art="${on ? "star" : "star-empty"}" aria-hidden="true"></span>`;
   return `<span class="star-row" style="--sz:${size || 12}px">` +
     [0, 1, 2].map(i => one(i < n)).join("") + `</span>`;
 }
-const LOCK_SVG = `<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>`;
+const LOCK_ART = `<span class="ui-art" data-art="lock" aria-hidden="true"></span>`;
 
 /* ---------- 副本页：章节 / 关卡节点 / 详情 ---------- */
 let stageView = { ch: 0, sel: null };
@@ -1220,6 +1953,7 @@ function updateStageRunLimits() {
 }
 
 function stageItemReward(id, quantity, source, fallback) {
+  if (typeof itemToken === "function") return `<span class="mat" ${source ? `data-${source}-drop="${esc(id)}"` : ""}>${itemToken(id,quantity,{name:fallback})}</span>`;
   const guide = Store.profile?.items, item = guide?.items?.[id], grade = guide?.qualities?.[item?.quality];
   const paint = /^#[0-9a-f]{6}$/i.test(grade?.color || "") ? grade.color : "#818c98";
   return `<span class="mat" ${source ? `data-${source}-drop="${esc(id)}"` : ""} ${grade ? `data-reward-quality="${esc(item.quality)}" title="${esc(grade.name)}"` : ""}><i aria-hidden="true" style="--c:${paint}"></i>${esc(item?.name || fallback || id)} ${esc(quantity)}</span>`;
@@ -1250,7 +1984,7 @@ function renderStage() {
       onclick="pickStage('${id}')">
       <img src="${s.img}" alt="">
       <span class="no">${i + 1}</span>
-      ${locked ? `<span class="lock">${LOCK_SVG}</span>` : ""}
+      ${locked ? `<span class="lock">${LOCK_ART}</span>` : ""}
       <div class="nm">${s.name}</div>
       <div class="st">${starsHTML(stageStars(id), 11)}</div>
     </button>`;
@@ -1343,11 +2077,11 @@ function renderModes() {
     <article class="mode-card expedition-card"><div class="mode-card-head"><div><p class="social-kicker">每周 10 层 · 路线增益</p><h3>星穹远征</h3></div><span>${expedition.week || weekly.week || "本周"}</span></div>
       <p class="mode-note">当前第 ${Math.min(expedition.floor,10)} / 10 层 · 本周最高 ${expedition.best || 0} 层 · 消耗 ${12 + Math.min(expedition.floor,10)} 体力。${Store.profile?.market ? `逐层胜利可领远征币（本层 ${Store.profile.market.expedition_base + Store.profile.market.expedition_per_floor * Math.min(expedition.floor,10)}）。<button class="social-refresh" onclick="openGameMarket('expedition')">远征商店 ›</button>` : "胜利奖励仅限游戏内资源。"}</p>
       <div class="route-choices" role="group" aria-label="远征路线">${Object.entries(routeNames).map(([key,name]) => `<button type="button" class="route-choice ${expedition.route === key ? "selected" : ""}" aria-pressed="${expedition.route === key}" onclick="chooseExpeditionRoute('${key}')"><b>${name}</b><small>${routeEffects[key]}</small></button>`).join("")}</div>
-      <button type="button" class="gbtn gbtn-primary mode-start" onclick="startModeRun('expedition')" ${expeditionDone || !expedition.route || stamina < 12 + Math.min(expedition.floor,10) ? "disabled" : ""}><span>${expeditionDone ? "本周已通关" : !expedition.route ? "先选择本层路线" : stamina < 12 + Math.min(expedition.floor,10) ? "体力不足" : `挑战第 ${expedition.floor} 层`}</span><span class="sub">${expeditionDone ? "下周重置" : expedition.route ? routeEffects[expedition.route] : "胜利后推进一层，失败可重试"}</span></button></article>
+      ${typeof modeSquadPanel === "function" ? modeSquadPanel("expedition") : ""}<button type="button" class="gbtn gbtn-primary mode-start" onclick="startModeRun('expedition')" ${expeditionDone || !expedition.route || stamina < 12 + Math.min(expedition.floor,10) ? "disabled" : ""}><span>${expeditionDone ? "本周已通关" : !expedition.route ? "先选择本层路线" : stamina < 12 + Math.min(expedition.floor,10) ? "体力不足" : `挑战第 ${expedition.floor} 层`}</span><span class="sub">${expeditionDone ? "下周重置" : expedition.route ? routeEffects[expedition.route] : "胜利后推进一层，失败可重试"}</span></button></article>
     <article class="mode-card weekly-card"><div class="mode-card-head"><div><p class="social-kicker">每周 3 次 · 元素轮换</p><h3>星蚀巨像</h3></div><span class="boss-element" style="--element:${elem?.color || "#999"}">${elem?.name || "元素"}系</span></div>
       <p class="mode-note">本周首领 ${elem?.name || "元素"}系 · 已挑战 ${weekly.attempts || 0} / 3 次 · 最高伤害 ${(weekly.best_damage || 0).toLocaleString()}。击败可得金币与星屑，不发放站点额度。</p>
       <div class="weekly-reward"><span>击败奖励</span><b>金币 +500</b><b>星屑 ×8</b></div>
-      <button type="button" class="gbtn gbtn-primary mode-start" onclick="startModeRun('weekly_boss')" ${weekly.cleared || (weekly.attempts || 0) >= 3 || stamina < 20 ? "disabled" : ""}><span>${weekly.cleared ? "本周首领已击败" : (weekly.attempts || 0) >= 3 ? "本周次数用完" : stamina < 20 ? "体力不足" : `挑战首领 · ${3 - (weekly.attempts || 0)} 次剩余`}</span><span class="sub">每次消耗 20 体力</span></button></article>
+      ${typeof modeSquadPanel === "function" ? modeSquadPanel("weekly_boss") : ""}<button type="button" class="gbtn gbtn-primary mode-start" onclick="startModeRun('weekly_boss')" ${weekly.cleared || (weekly.attempts || 0) >= 3 || stamina < 20 ? "disabled" : ""}><span>${weekly.cleared ? "本周首领已击败" : (weekly.attempts || 0) >= 3 ? "本周次数用完" : stamina < 20 ? "体力不足" : `挑战首领 · ${3 - (weekly.attempts || 0)} 次剩余`}</span><span class="sub">每次消耗 20 体力</span></button></article>
     <article class="mode-card bond-card"><div class="mode-card-head"><div><p class="social-kicker">组合编队 · 实战生效</p><h3>队伍羁绊</h3></div><button class="gbtn gbtn-sm" onclick="nav('page-squad')"><span>调整阵容</span></button></div><div class="guild-members">${bondLabels.map(x => `<span>${esc(x)}</span>`).join("")}</div><p class="mode-note">同元素共鸣、相同定位协奏和四种元素齐备会分别强化属性；效果进入战斗与战力计算。</p></article>
   </div><p class="mode-help">每周一北京时间零点刷新远征与首领。远征与普通副本的战斗代币按实际奖励到账，不设每日上限。</p><button type="button" class="gbtn gbtn-sm" onclick="refreshModes()"><span>刷新玩法与公会</span></button>`;
 }
@@ -1384,14 +2118,18 @@ async function copyGuildCode(code) {
 function bagCultivationMarkup(includeStock = true) {
   const rules = cultivationRules();
   if (!rules) return "";
-  const targets = GIRLS.filter(girl => SAVE.girls[girl.id]?.star > 0 && SAVE.girls[girl.id].level < cardLevelLimit());
-  return `<section class="bag-cultivation"><h3>${includeStock ? "培养奇物" : "研读手记"}</h3>${includeStock ? `<div class="cultivation-stock">${Object.entries(CULTIVATION_ITEMS).map(([key, item]) => `<div><small>${item.use}</small><b>${item.name} <strong>×${SAVE.mats[key] || 0}</strong></b><span>${item.from}</span></div>`).join("")}</div>` : ""}
-    <div class="manual-choice"><label class="growth-select">历练手记 · 研读角色<select id="manual-target" onchange="updateManualTarget()"><option value="">${targets.length ? "选择角色" : "没有未满级角色"}</option>${targets.map(girl => `<option value="${girl.id}">${esc(girl.name)} · Lv${SAVE.girls[girl.id].level}</option>`).join("")}</select></label><button type="button" class="gbtn gbtn-sm" data-cultivation-action="use_manual" id="bag-use-manual" onclick="cultivateGirl('use_manual',document.getElementById('manual-target').value)" disabled><span>消耗 1 份</span><span class="sub">经验 +${rules.manual_xp}</span></button></div></section>`;
+  if (!includeStock) return '';
+  return `<section class="bag-cultivation"><h3>${includeStock ? "培养藏具" : "研读手记"}</h3>${includeStock ? `<div class="cultivation-stock">${Object.entries(CULTIVATION_ITEMS).map(([key, item]) => `<div ${typeof itemTipAttributes === "function" ? itemTipAttributes(key,`${item.use}\n${item.from}`) : ""}>${typeof itemToken === "function" ? itemToken(key,SAVE.mats[key] || 0) : `<small>${item.use}</small><b>${item.name} <strong>×${SAVE.mats[key] || 0}</strong></b><span>${item.from}</span>`}</div>`).join("")}</div>` : ""}
+    <p class="bag-usage-note">培养材料可在「伙伴」中选择角色后使用。</p></section>`;
 }
 
-function updateManualTarget() {
-  const select = document.getElementById("manual-target"), button = document.getElementById("bag-use-manual");
-  if (select && button) button.disabled = !cultivationOptions(select.value).find(option => option.action === "use_manual")?.ready;
+function showInventoryInfo(name, description, count) {
+  showModal(`<h3>${esc(name)}</h3><p>持有数量：${esc(count ?? 0)}</p><p class="inventory-description">${esc(description || '可在伙伴页面查看装备与培养用途。')}</p><div class="modal-btns"><button class="gbtn" onclick="closeModal()">返回背包</button></div>`);
+}
+
+function showShardInventory(id) {
+  const girl = GIRLS.find(g => g.id === id), own = SAVE.girls[id];
+  if (girl && own) showInventoryInfo(`${girl.name}碎片`, `用于角色合成与升星。解锁需要 ${RARITY[girl.rarity].shardToUnlock} 片，请在伙伴或图鉴中操作。`, own.shards || 0);
 }
 
 function renderBag() {
@@ -1399,8 +2137,8 @@ function renderBag() {
   if (typeof renderWorkshopBag === "function" && renderWorkshopBag()) return;
   const body = document.getElementById("bag-body");
   const mats = Object.keys(MATS).map(k => `
-    <div class="mat-cell">
-      <i class="ic" style="--c:${MATS[k].color}"></i>
+    <div class="mat-cell" ${typeof itemTipAttributes === "function" ? itemTipAttributes(k) : ""}>
+      ${typeof itemIcon === "function" ? itemIcon(k) : `<i class="ic" style="--c:${MATS[k].color}"></i>`}
       <div class="mn">${MATS[k].name}</div>
       <div class="mv">${SAVE.mats[k] || 0}</div>
       <div class="mf">${MATS[k].from}</div>
@@ -1409,7 +2147,7 @@ function renderBag() {
   const gemInventory = SAVE.gem_inventory || {};
   const gems = Object.entries(GEMS).map(([id, gem]) => `
     <div class="gem-inventory-cell" style="--gem-color:${gem.color}">
-      <span class="gem-orb">✦</span><b>${gem.name}</b><strong>×${gemInventory[id] || 0}</strong><small>${gem.effect}</small>
+      ${typeof itemIcon === "function" ? itemIcon(id) : '<span class="gem-orb">✦</span>'}<b>${gem.name}</b><strong>×${gemInventory[id] || 0}</strong><small>${gem.effect}</small>
     </div>`).join("");
 
   // 碎片：已拥有（含 0 碎片，方便看升星进度）或未解锁但在攒碎片
@@ -1426,7 +2164,7 @@ function renderBag() {
       <div class="bag-mats">${mats}</div>
       <div class="bag-side">
         <div class="side-row"><span>双倍卡</span><b>x${SAVE.multi}</b></div>
-        <div class="side-row"><span>代币余额</span><b>${SAVE.token}</b></div>
+        <div class="side-row"><span>代币余额</span><b>${currencyAmount(SAVE.token)}</b></div>
         <button class="gbtn gbtn-sm gbtn-gold" onclick="openWarehouse()">
           <span>我的仓库</span><span class="sub">站点折扣卡在这里用</span>
         </button>
@@ -1440,7 +2178,7 @@ function renderBag() {
       ${list.length ? list.map(({ g, own, n }) => {
         const need = RARITY[g.rarity].shardToUnlock;
         const unlocking = !own.star;
-        return `<div class="shard-cell r-${g.rarity}" onclick="openGirl('${g.id}')">
+        return `<div class="shard-cell r-${g.rarity}" ${typeof itemTipAttributes === "function" ? itemTipAttributes("shard:"+g.id,`持有 ${n} · ${unlocking ? "解锁需 "+need : own.star+"星"}`) : ""} tabindex="0" onclick="showShardInventory('${g.id}')">
           <img src="${g.img}" alt="" loading="lazy">
           <span class="sn">${n}</span>
           <div class="sname">${g.name}</div>
@@ -1764,7 +2502,7 @@ function paintArenaRooms() {
   } else {
     content = `${own?.status === "cancelled" || own?.status === "expired" ? '<p class="arena-refunded">房间已关闭，双方已预留的金额均已退回。</p>' : ""}${own?.match ? `<div class="arena-last"><span>上场对战 ${arenaDelta(own.match.delta_quota)}</span><button class="social-refresh" onclick="replayArena('${esc(own.match.id)}')">查看战报</button></div>` : ""}<div class="room-create"><h3>创建公开房间</h3><div class="arena-stakes" role="group" aria-label="房间对战金额">${[1,2,3,4,5].map(n => `<button type="button" aria-pressed="${roomStake === n}" class="${roomStake === n ? "selected" : ""}" onclick="setRoomStake(${n})"><b>${n}</b><span>E</span></button>`).join("")}</div><button class="gbtn gbtn-primary" ${blocked ? "disabled" : ""} onclick="createArenaRoom()"><span>${arenaLobby.queued ? "请先取消随机匹配" : !socialData?.arena_enabled ? "对战暂未开放" : !remaining ? "今日对战次数已用完" : !SAVE.squad.length ? "请先编队" : "创建 " + roomStake + " E 房间"}</span><span class="sub">创建和加入均不扣款</span></button></div><div class="arena-list-head"><h3>寻找对手 <small>· ${arenaLobby.rooms.length} 个房间</small></h3><button class="social-refresh" onclick="refreshArenaRooms()">刷新大厅</button></div><div class="arena-filters" role="group" aria-label="房间筛选">${[["all", "全部房间"], ["compatible", "战力相近"]].map(([key, label]) => `<button type="button" class="social-refresh" aria-pressed="${arenaRoomFilter === key}" onclick="setArenaRoomFilter('${key}')">${label}</button>`).join("")}</div><div class="room-list arena-opponents">${arenaRoomCards(blocked)}</div>`;
   }
-  body.innerHTML = `<div class="room-lobby"><div class="social-wallet"><span>可用余额 <b>${quotaToE(arenaLobby.quota)} E</b></span><span>今日剩余 ${remaining} / 5 场</span></div>${content}<p class="social-note">直接选择房间加入，无需房间码。战力差不超过较低方的20%；仅双方准备后对战。房间5分钟后自动关闭并退款，离开页面不会取消已确认的准备。</p></div>`;
+  body.innerHTML = `<div class="room-lobby"><div class="social-wallet"><span>可用余额 <b>${currencyAmount(quotaToE(arenaLobby.quota), " E")}</b></span><span>今日剩余 ${remaining} / 5 场</span></div>${content}<p class="social-note">直接选择房间加入，无需房间码。战力差不超过较低方的20%；仅双方准备后对战。房间5分钟后自动关闭并退款，离开页面不会取消已确认的准备。</p></div>`;
 }
 async function refreshArenaRooms() {
   clearTimeout(arenaPollTimer);

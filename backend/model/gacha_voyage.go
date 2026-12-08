@@ -21,6 +21,8 @@ type GachaVoyagePoint struct {
 	CaptainMin        int                `json:"captain_min,omitempty"`
 	DailyLimit        int                `json:"daily_limit,omitempty"`
 	ExtraSweepPrice   int                `json:"extra_sweep_price,omitempty"`
+	GroupID           string             `json:"group_id,omitempty"`
+	AttemptKey        string             `json:"attempt_key,omitempty"`
 	Prize             []GachaVoyagePrize `json:"prize,omitempty"`
 	SweepPrize        []GachaVoyagePrize `json:"sweep_prize,omitempty"`
 }
@@ -43,6 +45,7 @@ type GachaVoyageCatalog struct {
 	Chapters   []GachaVoyageChapter         `json:"chapters"`
 	Stages     map[string]*GachaVoyagePoint `json:"stages"`
 	Resources  []string                     `json:"resources"`
+	DailyGroups []GachaDailyDungeonGroup     `json:"daily_groups,omitempty"`
 	FirstClear []GachaVoyagePrize           `json:"first_clear"`
 	FirstThree []GachaVoyagePrize           `json:"first_three"`
 }
@@ -61,11 +64,14 @@ func gachaVoyageCardShardCandidates(point *GachaVoyagePoint) []*GachaGirl {
 	return candidates
 }
 
-// Hard and nightmare rewards can source any card outside permanent shop-only
-// and Strong World pools. Cards with multiple sources remain eligible.
+// High-rarity dungeon cards use the explicit voyage roster; they are excluded
+// from permanent summons. Lower rarities can also drop from the common roster.
 func gachaCardCanDropFromVoyage(girl *GachaGirl) bool {
 	if girl == nil || gachaCardHasSource(girl, "world") {
 		return false
+	}
+	if girl.Rarity == "SR" || girl.Rarity == "SSR" {
+		return gachaCardHasSource(girl, "voyage") && !gachaCardHasSource(girl, "summon")
 	}
 	return !(len(girl.Sources) == 1 && girl.Sources[0] == "shop")
 }
@@ -169,25 +175,9 @@ func buildGachaVoyage() GachaVoyageCatalog {
 		book.Chapters = append(book.Chapters, chapter)
 	}
 	addHighSeasChapters(&book)
+	configureMigration(&book)
 	configureVoyageRewards(&book)
-	resources := []struct {
-		id, name, gate, elem, mechanic, description string
-		level, waves, enemies                       int
-		prize                                       []GachaVoyagePrize
-	}{
-		{"res_manifest", "领航抄录所", "s1", "plant", "", "夺回漂流航志，为新伙伴备齐经验书。", 12, 1, 2, []GachaVoyagePrize{{"field_notes", 2}, {"training_manual", 1}}},
-		{"res_forge", "浮船锻造厂", "s5", "fire", "fury", "趁炉心过热前击退守卫，拖回强化与升星工料。", 22, 2, 2, []GachaVoyagePrize{{"gear_plate", 6}, {"gear_thread", 6}, {"gear_rivet", 3}}},
-		{"res_ink", "潮墨档案库", "s2", "water", "barrier", "破开水幕，取回训练卷宗与晋阶印章。", 30, 1, 3, []GachaVoyagePrize{{"training_ink", 5}, {"break_seal", 1}, {"effort_stone", 5}, {"effort_advanced", 1}}},
-		{"res_caravan", "星砂护商线", "s4", "time", "silence", "在静默潮带护送商队归港，回收钱箱与行旅凭证。", 38, 2, 3, []GachaVoyagePrize{{"gold", gachaCatalog.ActivityPayouts.CaravanGold}, {"route_badge", 3}}},
-		{"res_mine", "深海星锻井", "s3", "dark", "venom", "深入侵蚀矿层，打捞洗练剂与觉醒核心。", 48, 2, 2, []GachaVoyagePrize{{"forge_ore", 7}, {"weapon_core", 1}, {"iv_solvent", 1}}},
-		{"res_salvage", "棱镜打捞湾", "s6", "star", "reflection", "避开反射屏障，从沉船保险舱取出宝芯凭券。", 60, 2, 3, []GachaVoyagePrize{{"gem_ticket", 1}, {"chip_ticket", 1}}},
-	}
-	for index, supply := range resources {
-		supply.prize = append(supply.prize, GachaVoyagePrize{"dungeon_coin", gachaMarket.DungeonCoins[index]})
-		point := &GachaVoyagePoint{GachaStage: GachaStage{ID: supply.id, Name: supply.name, Img: gachaCatalog.Stages[index].Img, Cost: gachaMarket.DungeonStamina[index], EnemyLv: supply.level, Waves: supply.waves, EnemyCount: supply.enemies, StarRound: 6 + supply.waves, Exp: supply.level * 3, EnemyElem: supply.elem, Mechanic: supply.mechanic, HasBoss: index >= 4}, Kind: "resources", Description: supply.description, Requires: []string{supply.gate}, DailyLimit: 3, Prize: supply.prize}
-		book.Stages[supply.id] = point
-		book.Resources = append(book.Resources, supply.id)
-	}
+	addGachaDailyDungeons(&book)
 	for _, point := range book.Stages {
 		point.SweepPrize = gachaSweepPrizes(point)
 	}
@@ -212,7 +202,7 @@ func checkGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint) error
 	if point.ChapterGate != "" && !state.VoyagePasses[point.ID] && !state.Cleared[point.ID] && !state.Cleared[point.ChapterGate] {
 		return ErrGachaLocked
 	}
-	if point.DailyLimit > 0 && state.Daily.VoyageAttempts[point.ID] >= point.DailyLimit {
+	if point.DailyLimit > 0 && state.Daily.VoyageAttempts[gachaVoyageAttemptKey(point)] >= point.DailyLimit {
 		return ErrGachaVoyageLimit
 	}
 	return nil
@@ -326,7 +316,7 @@ func claimGachaVoyageChest(state *GachaGameState, id string, result *GachaAction
 }
 
 func awardGachaVoyageMilestones(state *GachaGameState, point *GachaVoyagePoint, stars int, result *GachaFinishResult) error {
-	if point == nil || point.Kind == "resources" {
+	if point == nil || point.Kind == "resources" || point.Kind == "rift" {
 		return nil
 	}
 	var prizes []GachaVoyagePrize

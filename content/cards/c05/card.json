@@ -1,10 +1,5 @@
 {
   "id": "c05",
-  "sources": [
-    "summon",
-    "voyage",
-    "growth"
-  ],
   "name": "霜音",
   "rarity": "SR",
   "elem": "water",
@@ -42,10 +37,11 @@
   "desc": "雪街的冰系少女，群体减速。",
   "battleImg": "content/cards/c05/assets/portrait-cut.webp",
   "fxColor": "#a8e0ff",
-  "legacyImages": {
-    "assets/c05-shuangyin.webp": "content/cards/c05/assets/portrait.webp",
-    "assets/c05-shuangyin-cut.webp": "content/cards/c05/assets/portrait-cut.webp"
-  },
+  "codexStat": "atk",
+  "sources": [
+    "voyage",
+    "growth"
+  ],
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -300,5 +296,17 @@
     "visualAge": "青年少女",
     "palette": "冰蓝与雪白为主，霜银和淡灰蓝为辅"
   },
-  "codexStat": "atk"
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "凛冬低语",
+    "mult": 1.8,
+    "target": "allEnemies",
+    "slow": 25,
+    "slowTurns": 2,
+    "desc": "对全体造成180%攻击伤害，并使目标速度降低25%，持续2回合"
+  },
+  "legacyImages": {
+    "assets/c05-shuangyin.webp": "content/cards/c05/assets/portrait.webp",
+    "assets/c05-shuangyin-cut.webp": "content/cards/c05/assets/portrait-cut.webp"
+  }
 }

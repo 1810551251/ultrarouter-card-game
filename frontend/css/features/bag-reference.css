@@ -1,0 +1,399 @@
+/* Scoped adaptation of the supplied traveler inventory reference. */
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) {
+  color-scheme: light;
+  --bg: var(--bg-canvas);
+  --panel: var(--surface-solid-1);
+  --panel-deep: var(--surface-solid-2);
+  --surface: var(--surface-solid-3);
+  --text-1: #233e40;
+  --text-2: #4d6667;
+  --text-3: #566e70;
+  --gold: #855c20;
+  --gold-bright: #79501b;
+  --teal: #216c78;
+  --line: var(--border-subtle);
+  --line-gold: var(--border-gold);
+  --font-sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-title: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+}
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) * { box-sizing: border-box; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) button,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) input,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) select { font: inherit; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) button { cursor: pointer; touch-action: manipulation; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) button,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) input,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) select { -webkit-tap-highlight-color: transparent; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) button:disabled { cursor: not-allowed; opacity: .45; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) button:focus-visible,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) input:focus-visible,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) img { display: block; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) svg { flex: 0 0 auto; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) h1,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) h2,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) h3,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) h4,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) p { margin: 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .hidden,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) [hidden] { display: none !important; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .ui-icon { width: 22px; height: 22px; vertical-align: middle; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) ::-webkit-scrollbar { width: 5px; height: 4px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) ::-webkit-scrollbar-thumb { background: #8c9fa440; border-radius: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) * { scrollbar-width: thin; scrollbar-color: #8c9fa440 transparent; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 4px 28px; flex: 0 0 auto; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-brand { display: flex; align-items: center; gap: 16px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .brand-mark { width: 56px; height: 56px; display: grid; place-items: center; border: 1px solid var(--line-gold); border-radius: 16px 4px; color: var(--gold); background: linear-gradient(145deg, #debb801a, #debb8004); transform: rotate(-5deg); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .brand-mark svg { width: 32px; height: 32px; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(5deg); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .eyebrow { color: var(--gold); font: 10px/1.5 var(--font-sans); letter-spacing: 2.2px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-brand h1 { margin-top: 3px; font: 600 30px/1.5 var(--font-title); letter-spacing: 3px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-brand h1 span { margin-left: 20px; color: var(--text-3); font: 12px/1.5 var(--font-sans); letter-spacing: 1px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-wallet { display: flex; align-items: center; gap: 28px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource { display: flex; align-items: center; gap: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource .ui-icon { width: 28px; height: 28px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource.gold { color: var(--gold); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource.energy { color: var(--teal); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource small { display: block; color: var(--text-3); font-size: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource b { color: var(--text-1); font: 600 17px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) #bag-body { flex: 1; min-height: 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-shell { height: 100%; display: grid; grid-template-columns: 106px minmax(0, 1fr) 316px; border: 1px solid var(--line-gold); border-radius: 20px; background: linear-gradient(150deg, var(--surface-solid-2), var(--surface-solid-2)); overflow: hidden; box-shadow: 0 24px 70px #030a1260, inset 0 1px 0 #ffffff08; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 12px 18px; background: var(--surface-solid-1); border-right: 1px solid var(--line); overflow-y: auto; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .nav-caption { font-size: 10px; color: var(--text-3); letter-spacing: 3px; margin-bottom: 14px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button { flex: 0 0 auto; width: 78px; min-height: 76px; padding: 11px 5px 7px; display: grid; grid-template-columns: 1fr auto 1fr; justify-items: center; align-content: center; gap: 4px 0; border: 1px solid transparent; border-radius: 12px; color: var(--text-3); background: transparent; transition: color .16s, background .16s, border-color .16s; position: relative; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button .ui-icon { grid-column: 1/-1; width: 25px; height: 25px; margin-bottom: 3px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button > span { grid-column: 2; font-size: 12px; letter-spacing: 1px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button > small { grid-column: 3; align-self: center; justify-self: start; margin-left: 4px; font-size: 9px; opacity: .6; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button:hover { color: var(--text-1); background: #ffffff05; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button[aria-pressed="true"] { color: var(--gold); border-color: var(--line-gold); background: linear-gradient(130deg, #debb801b, #debb8005); box-shadow: inset 0 1px #debb8012; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button[aria-pressed="true"]::before { content: ""; position: absolute; left: -13px; top: 24px; bottom: 24px; width: 3px; background: var(--gold); border-radius: 0 3px 3px 0; box-shadow: 0 0 12px #debb8050; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .nav-decoration { display: flex; align-items: center; flex-direction: column; gap: 14px; margin: auto 0 4px; padding-top: 26px; font-size: 16px; color: var(--accent-gold); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .nav-decoration i { width: 1px; height: 34px; background: linear-gradient(var(--line-gold), transparent); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-main { padding: 27px 26px 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 21px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading .eyebrow { color: var(--text-3); font-size: 9px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-top: 5px; font: 25px/1.4 var(--font-title); letter-spacing: 1px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) #bag-result-count { font: 11px/1.5 var(--font-sans); letter-spacing: 0; color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .usable-filter { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text-2); font-size: 11px; white-space: nowrap; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .usable-filter .ui-icon { width: 14px; height: 14px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .usable-filter[aria-pressed="true"] { border-color: #89c3b570; background: #89c3b514; color: var(--teal); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 17px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search { min-width: 110px; flex: 1; display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-solid-1); color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search:focus-within { border-color: #debb8070; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search .ui-icon { width: 17px; height: 17px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search input { width: 100%; min-width: 0; padding: 7px 0; background: transparent; border: 0; color: var(--text-1); font-size: 12px; outline: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search input::placeholder { color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search > button { background: transparent; color: var(--text-3); border: 0; min-width: 28px; height: 32px; padding: 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .select-control { display: flex; align-items: center; height: 42px; min-width: 118px; padding-left: 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-3); background: rgba(86, 146, 129, 0.18); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .select-control > span { font-size: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .select-control select { min-width: 0; width: 100%; height: 40px; padding: 0 6px; border: 0; color: var(--text-2); background: transparent; font-size: 11px; cursor: pointer; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) select option { background: var(--panel); color: var(--text-1); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .group-nav { display: flex; flex-wrap: wrap; gap: 7px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .group-nav > button { min-height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--text-3); font-size: 11px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .group-nav > button small { font-size: 9px; opacity: .7; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .group-nav > button:hover { color: var(--text-1); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .group-nav > button[aria-pressed="true"] { background: #debb8012; color: var(--gold); border-color: #debb8023; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .active-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .active-filters:empty { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .active-filters:not(:empty) { padding-top: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .active-filters button { display: flex; align-items: center; gap: 5px; max-width: 100%; min-height: 30px; border: 1px solid #89c3b52e; border-radius: 5px; padding: 3px 7px; background: #89c3b50a; color: var(--teal); font-size: 11px; overflow-wrap: anywhere; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .active-filters .ui-icon { width: 12px; height: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .craft-shortcut { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 0 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .craft-shortcut > span { display: flex; align-items: center; gap: 8px; color: var(--gold); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .craft-shortcut > span > .ui-icon { width: 18px; height: 18px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .craft-shortcut b { font-size: 12px; font-weight: 500; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .craft-shortcut small { font-size: 10px; color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .craft-shortcut .gbtn { font-size: 11px; min-height: 34px; padding: 5px 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-scroll { min-height: 0; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 20px 11px 20px 1px; margin-right: -10px; overscroll-behavior: contain; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); align-items: start; gap: 14px 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-section + .inventory-section { margin-top: 26px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 0 3px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .section-heading h3 { font-size: 12px; font-weight: 500; letter-spacing: 1px; color: var(--text-2); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .section-heading h3 > span { margin-left: 8px; font-size: 10px; color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .section-heading > button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 4px 0 4px 8px; color: var(--text-3); font-size: 10px; min-height: 28px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .section-heading > button:hover { color: var(--gold); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .section-heading > button .ui-icon { width: 14px; height: 14px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; width: 100%; padding: 4px 4px 6px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text-2); text-align: center; transition: background .15s, border-color .15s, transform .15s; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .tile-art { display: block; position: relative; width: 100%; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--quality) 30%, transparent); border-radius: 10px; background: radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--quality) 14%, transparent), transparent 75%), var(--surface-solid-1); box-shadow: inset 0 1px #ffffff08, 0 3px 8px #0002; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-tile:hover { background: #ffffff04; color: var(--text-1); transform: translateY(-2px); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-tile:hover .tile-art { border-color: color-mix(in srgb, var(--quality) 65%, transparent); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-tile[aria-pressed="true"] { border-color: #debb8070; background: #debb800a; color: var(--gold-bright); box-shadow: 0 0 16px #debb8008; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-tile[aria-pressed="true"] .tile-art { border-color: var(--gold); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-tile[aria-pressed="true"]::after { content: ""; position: absolute; top: 1px; right: 1px; width: 7px; height: 7px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); border-radius: 0 6px 0 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .tile-name { font-size: 11px; line-height: 1.65; width: 100%; height: 36px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .tile-count { position: absolute; z-index: 4; right: 4px; bottom: 4px; padding: 1px 5px; border-radius: 4px; background: var(--surface-solid-1); color: var(--text-1); font: 600 11px/1.6 var(--font-sans); font-variant-numeric: tabular-nums; text-shadow: 0 1px #000; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .tile-use-dot { position: absolute; z-index: 4; right: 5px; top: 5px; width: 6px; height: 6px; background: var(--teal); border: 1px solid #c2f5e4; border-radius: 50%; box-shadow: 0 0 6px #89c3b540; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .tile-equipped { position: absolute; z-index: 5; left: 8px; top: 9px; color: var(--teal); font-size: 9px; padding: 0 4px; background: var(--surface-solid-1); border-radius: 3px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .item-icon { --icon-size: 48px; display: inline-block; width: var(--icon-size); height: var(--icon-size); flex: 0 0 auto; position: relative; isolation: isolate; vertical-align: middle; border: 1px solid color-mix(in srgb, var(--quality) 50%, transparent); border-radius: 10px; background: var(--surface-solid-1); overflow: visible; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .item-symbol { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .item-corner { position: absolute; z-index: 3; top: 2px; left: 2px; min-width: 15px; border-radius: 3px; background: var(--surface-solid-1); padding: 0 3px; color: var(--quality); font: 600 9px/1.6 var(--font-sans); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .item-quality-marks { position: absolute; z-index: 3; left: 4px; bottom: 3px; color: var(--quality); font: 6px/1.3 var(--font-sans); letter-spacing: -1px; text-shadow: 0 1px 2px #000; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .item-level { position: absolute; z-index: 3; right: 2px; top: 2px; color: var(--text-2); background: var(--surface-solid-1); border-radius: 3px; padding: 1px 3px; font-size: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .item-state { position: absolute; z-index: 3; left: 2px; top: 1px; font-size: 10px; color: var(--gold); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .tile-art > .item-icon { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); border: 0; border-radius: 6px; background: transparent; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .portrait-tile .item-symbol { object-position: center 20%; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 10px; color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-footer > span:first-child { display: flex; gap: 6px; align-items: center; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-footer i { width: 4px; height: 4px; background: var(--teal); border-radius: 50%; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-footer > span:last-child { color: var(--accent-gold); letter-spacing: 1px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .item-detail { min-height: 0; overflow-y: auto; border-left: 1px solid var(--line); background: linear-gradient(160deg, var(--surface-solid-1), rgba(86, 146, 129, 0.25)); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-content { padding: 27px 25px 25px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-breadcrumb { display: flex; align-items: center; gap: 9px; font-size: 10px; color: var(--text-3); letter-spacing: .5px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-breadcrumb > span { color: var(--line-gold); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-hero { display: grid; place-items: center; position: relative; height: 184px; margin: 3px -6px 0; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--quality) 11%, transparent), transparent 65%); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-hero > .item-icon { --icon-size: 112px; box-shadow: 0 12px 28px #050b1550; transform: rotate(-3deg); z-index: 1; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-orbit { position: absolute; width: 159px; height: 159px; border: 1px solid color-mix(in srgb, var(--quality) 14%, transparent); border-radius: 50%; transform: rotate(25deg); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-orbit::before,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-orbit::after { content: "✦"; position: absolute; top: -9px; left: 68px; color: color-mix(in srgb, var(--quality) 40%, transparent); font-size: 12px; background: var(--surface-solid-2); padding: 0 4px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-orbit::after { top: auto; bottom: -9px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-grade { color: var(--quality); display: flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: 1px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-grade > span { width: 4px; height: 4px; background: var(--quality); transform: rotate(45deg); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-content > h2 { font: 21px/1.6 var(--font-title); letter-spacing: .6px; margin: 7px 0 19px; overflow-wrap: anywhere; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-stock { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-stock > span { color: var(--text-3); font-size: 11px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-stock > b { color: var(--gold-bright); font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-stock small { margin-left: 5px; color: var(--text-3); font-size: 10px; font-weight: normal; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-description { display: grid; gap: 16px; padding-top: 20px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-description h3 { font-size: 10px; color: var(--text-3); font-weight: 400; letter-spacing: 1px; margin-bottom: 5px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-description p { font-size: 12px; line-height: 1.9; color: var(--text-2); overflow-wrap: anywhere; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-actions { display: flex; flex-direction: column; gap: 10px; padding-top: 24px; margin-top: 2px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-actions > .gbtn { width: 100%; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .action-note { font-size: 10px; line-height: 1.8; color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-actions .action-note { text-align: center; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-affixes { display: grid; gap: 7px; padding: 15px 0 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-affixes > span { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-affixes b { color: var(--teal); font-weight: 500; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .equipped-note { font-size: 11px; text-align: center; color: var(--teal); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .gbtn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 1px solid var(--line-gold); border-radius: 8px; color: var(--gold); background: #debb8009; font-size: 12px; transition: background .16s, transform .16s, border-color .16s; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .gbtn:hover:not(:disabled) { background: #debb8017; border-color: #debb8070; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .gbtn:active:not(:disabled) { transform: translateY(1px); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .gbtn .ui-icon { width: 16px; height: 16px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .gbtn-primary { color: #30291d; border-color: #ebcf99; background: linear-gradient(110deg, #e4c18b, #cfad78); box-shadow: 0 4px 16px #0002, inset 0 1px #ffffff30; font-weight: 600; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .gbtn-primary:hover:not(:disabled) { color: #30291d; background: linear-gradient(110deg, #f0d19c, #dfbd86); border-color: var(--gold-bright); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .gbtn-sm { min-height: 38px; padding: 7px 12px; font-size: 11px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-empty,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-empty { display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; min-height: 300px; padding: 30px 12px; color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-empty > .ui-icon,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-empty > .ui-icon { width: 42px; height: 42px; color: var(--accent-gold); margin-bottom: 20px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-empty h3,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-empty h2 { font: 20px/1.6 var(--font-title); color: var(--text-2); margin-bottom: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-empty p,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-empty p { font-size: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-empty .gbtn { margin-top: 20px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-empty { min-height: 100%; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .pack-quantity { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(86, 146, 129, 0.15); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .pack-quantity label { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-2); font-size: 11px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .pack-quantity input { width: 66px; height: 34px; padding: 5px 7px; color: var(--gold); background: var(--panel-deep); border: 1px solid var(--line); border-radius: 5px; text-align: center; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .pack-quantity > div { display: flex; gap: 6px; margin-top: 9px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .pack-quantity button { flex: 1; min-height: 32px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--text-2); font-size: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .pack-quantity button:hover { color: var(--gold); border-color: var(--line-gold); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .modal-btns { display: flex; gap: 12px; margin-top: 23px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .modal-btns .gbtn { flex: 1; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-intro { display: flex; align-items: center; gap: 13px; padding: 9px 0 20px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-intro .item-icon { --icon-size: 54px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-intro b { font-size: 14px; font-weight: 500; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-intro b > span { color: var(--gold); padding-left: 8px; font-size: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-intro p { margin-top: 5px; color: var(--text-3); font-size: 11px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .summon-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; padding: 2px; margin-bottom: 18px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .summon-choices button { display: flex; flex-direction: column; align-items: center; min-width: 0; gap: 5px; padding: 6px 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-solid-1); color: var(--text-1); transition: border-color .16s, transform .16s; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .summon-choices button:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-2px); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-portrait { position: relative; width: 100%; aspect-ratio: 3/4; overflow: hidden; border-radius: 5px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-portrait > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-status { position: absolute; bottom: 0; left: 0; right: 0; padding: 4px 0; font-size: 9px; color: var(--text-2); background: var(--surface-solid-1); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-status.is-new { color: var(--gold-bright); background: var(--surface-solid-2); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .summon-choices b { font-size: 12px; font-weight: 500; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .summon-choices small { font-size: 10px; color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-confirm { display: flex; align-items: center; flex-direction: column; padding: 16px 5px 8px; text-align: center; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-confirm img { width: 126px; aspect-ratio: 3/4; object-fit: cover; object-position: top; margin-bottom: 20px; border: 1px solid #debb8070; border-radius: 8px; box-shadow: 0 14px 28px #0004; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-confirm h2 { font: 25px/1.5 var(--font-title); margin: 6px 0 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-confirm > p:last-child { font-size: 12px; color: var(--text-2); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .mode-card-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .mode-card-head h4 { font-size: 16px; font-weight: 500; margin-top: 6px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .mode-note { font-size: 12px; color: var(--text-2); line-height: 1.9; margin: 7px 0 15px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .workshop-resources { display: flex; flex-wrap: wrap; gap: 20px; padding: 13px; margin-bottom: 10px; background: rgba(86, 146, 129, 0.29); border: 1px solid var(--line); border-radius: 7px; font-size: 12px; color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .workshop-resources b { color: var(--gold); font-weight: 500; margin-left: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .sigil-recipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 3px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .sigil-recipe { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 15px; border: 1px solid var(--line); border-top: 2px solid var(--sigil); border-radius: 7px; background: rgba(86, 146, 129, 0.22); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .sigil-recipe > b { font-size: 14px; font-weight: 500; color: var(--text-1); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .sigil-recipe > small { color: var(--text-2); font-size: 11px; line-height: 1.8; flex: 1; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .sigil-recipe > span { font-size: 11px; color: var(--text-3); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .sigil-recipe .gbtn { width: 100%; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .growth-select { display: flex; flex-direction: column; gap: 7px; margin: 15px 0; color: var(--text-2); font-size: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .growth-select select { min-height: 44px; width: 100%; border: 1px solid var(--line-gold); border-radius: 7px; padding: 8px 12px; background: var(--panel-deep); color: var(--text-1); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .social-confirm > p { font-size: 13px; color: var(--text-2); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .item-tip-grade { display: block; margin-bottom: 5px; }
+@media (min-width: 1600px) {
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-header { padding-bottom: 34px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 16px; }
+}
+@media (max-width: 1200px) {
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-shell { grid-template-columns: 88px minmax(0, 1fr) 278px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav { padding-inline: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button { width: 70px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button[aria-pressed="true"]::before { left: -9px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-main { padding: 24px 18px 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-content { padding-inline: 20px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-brand h1 span { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .select-control { min-width: 99px; padding-left: 7px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .select-control > span { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .select-control select { padding-inline: 5px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-footer > span:last-child { display: none; }
+}
+@media (max-width: 900px) {
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-shell { grid-template-columns: 88px minmax(0, 1fr); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .item-detail { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-grid { grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 16px 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-footer > span:last-child { display: block; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-wallet { gap: 20px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button { min-height: 80px; }
+}
+@media (max-width: 600px) {
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-header { gap: 8px; padding: 0 2px 17px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-brand { gap: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .brand-mark { width: 41px; height: 43px; border-radius: 12px 3px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .brand-mark svg { width: 25px; height: 25px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-brand .eyebrow { font-size: 7px; letter-spacing: 1.5px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-brand h1 { font-size: 23px; letter-spacing: 2px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-wallet { gap: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource { gap: 4px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource .ui-icon { width: 18px; height: 18px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource small { font-size: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .wallet-resource b { font-size: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-shell { display: flex; flex-direction: column; border-radius: 14px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav { flex: 0 0 auto; flex-direction: row; justify-content: space-between; gap: 4px; padding: 8px 8px 6px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button { width: auto; flex: 1 0 44px; min-height: 59px; padding: 7px 3px 5px; border-radius: 7px; gap: 2px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button .ui-icon { width: 20px; height: 20px; margin: 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button > span { font-size: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button > small { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button[aria-pressed="true"]::before { left: 15px; right: 15px; top: auto; bottom: -7px; width: auto; height: 2px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .nav-caption,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .nav-decoration { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-main { flex: 1; padding: 18px 14px 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading { margin-bottom: 14px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading .eyebrow { font-size: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading h2 { font-size: 22px; gap: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) #bag-result-count { font-size: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .usable-filter { min-height: 36px; padding: 5px 8px; font-size: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-toolbar { flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search { height: 40px; flex-basis: 100%; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search input { font-size: 16px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-search input::placeholder { font-size: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .select-control { flex: 1; min-width: 0; height: 36px; padding-left: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .select-control > span { display: block; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .select-control select { font-size: 11px; height: 34px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .group-nav { flex-wrap: nowrap; overflow-x: auto; gap: 5px; padding-bottom: 12px; margin-right: -14px; padding-right: 14px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .group-nav > button { flex: 0 0 auto; min-height: 34px; padding-inline: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-scroll { padding-top: 16px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-grid { grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 12px 5px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-tile { padding-inline: 3px; gap: 7px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .tile-art { border-radius: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .tile-name { font-size: 10px; line-height: 1.7; height: 34px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .tile-count { font-size: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-footer { padding: 10px 0; font-size: 9px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-footer > span:last-child { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .craft-shortcut small { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-content > h2 { margin-bottom: 14px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-description p { font-size: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .pack-quantity input,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .growth-select select { font-size: 16px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .pack-quantity button { min-height: 38px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .summon-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-intro { gap: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-intro b { font-size: 13px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-intro p { font-size: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .choice-confirm { padding-top: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .mode-card-head { flex-wrap: wrap; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .sigil-recipes { gap: 9px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .sigil-recipe { padding: 12px 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .modal-btns { gap: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .modal-btns .gbtn { padding-inline: 10px; }
+}
+@media (max-width: 360px) {
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-header { flex-wrap: wrap; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-wallet { width: 100%; justify-content: flex-end; margin-top: -3px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading h2 { font-size: 19px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading h2 #bag-result-count { font-size: 9px; }
+}
+@media (max-height: 620px) and (min-width: 601px) {
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-header { padding-bottom: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .brand-mark { width: 42px; height: 42px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-brand h1 { font-size: 23px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav { gap: 3px; padding-top: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button { min-height: 54px; padding-block: 5px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .category-nav > button .ui-icon { width: 20px; height: 20px; margin: 0; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .nav-caption { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-main { padding-top: 15px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading { margin-bottom: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading h2 { font-size: 21px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-heading .eyebrow { display: none; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .bag-toolbar { margin-bottom: 10px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .group-nav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .group-nav > button { flex: 0 0 auto; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-scroll { padding-top: 12px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .inventory-footer { padding-block: 8px; }
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) .detail-hero { height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) *,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) *::before,
+:is(#page-bag, #modal-box:has(.bag-reference-detail), #modal-box:has(.bag-reference-workshop)) *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+body[data-page="page-bag"] #pages { padding:0; overflow:hidden; }
+body[data-page="page-bag"] #page-bag.active { display:flex; flex-direction:column; height:100%; min-height:0; padding:24px 30px; color:var(--text-1); background:radial-gradient(ellipse at 78% 0%,var(--surface-solid-2),transparent 55%),radial-gradient(ellipse at 0% 100%,var(--surface-solid-2),transparent 55%),var(--surface-solid-1); font:14px/1.6 var(--font-sans); }
+#page-bag #bag-body { flex:1; min-height:0; overflow:hidden; display:block; padding:0; }
+#page-bag .bag-shell { min-height:0; }
+#page-bag :is(h1,h2,h3,h4) { padding:0; border:0; background:none; text-shadow:none; color:inherit; }
+#page-bag .inventory-heading h2 { margin:5px 0 0; }
+#page-bag .detail-content > h2 { margin:7px 0 19px; font-size:21px; }
+#page-bag .inventory-empty h3,#page-bag .detail-empty h2 { margin:0 0 8px; }
+#page-bag .inventory-tile { aspect-ratio:auto; min-height:0; }
+#page-bag .inventory-tile[data-item-compact="true"] { width:100%; max-width:none; }
+#page-bag .inventory-tile .tile-name { display:-webkit-box; }
+#page-bag .inventory-tile .item-icon::before,#page-bag .inventory-tile .item-icon::after { display:none; }
+#page-bag .item-icon { background-image:none; }
+#page-bag .gbtn::before,#page-bag .gbtn::after { display:none; }
+#page-bag .gbtn { min-width:0; clip-path:none; background-image:none; }
+#page-bag .gbtn-primary { background:linear-gradient(110deg,#e4c18b,#cfad78); }
+#page-bag .bag-search input { box-shadow:none; }
+#page-bag .select-control select { width:100%; }
+#modal-box:has(.bag-reference-detail),#modal-box:has(.bag-reference-workshop) { color:var(--text-1); background:linear-gradient(145deg,var(--surface-solid-2),var(--surface-solid-1)); }
+#modal-box:has(.bag-reference-detail) .mb-scroll { padding:8px 14px 18px; }
+#modal-box .bag-reference-detail { padding:4px 7px 7px; }
+#modal-box .bag-reference-detail > h2 { border:0; padding:0; }
+#modal-box .bag-reference-detail .detail-hero { height:162px; }
+#modal-box .bag-reference-detail .gbtn::before,#modal-box .bag-reference-detail .gbtn::after { display:none; }
+@media(max-width:1200px) { body[data-page="page-bag"] #page-bag.active { padding:20px; } }
+@media(max-width:600px) { body[data-page="page-bag"] #page-bag.active { padding:14px 10px 12px; } #page-bag .bag-header { min-height:55px; } }
+@media(max-height:620px) { body[data-page="page-bag"] #page-bag.active { padding:10px 12px; } #page-bag .bag-header { padding-bottom:10px; } #page-bag .inventory-main { overflow-y:auto; } #page-bag .inventory-scroll { flex:1 0 130px; } }
+body[data-page="page-bag"] #page-bag h2::before,
+body[data-page="page-bag"] #page-bag h2::after,
+#modal-box .bag-reference-detail h2::before,
+#modal-box .bag-reference-detail h2::after { display:none; }
+body[data-page="page-bag"] #page-bag .select-control > span { flex:0 0 auto; white-space:nowrap; }
+body[data-page="page-bag"] #page-bag .gbtn,
+#modal-box .bag-reference-detail .gbtn { flex-direction:row; }
+@media(max-height:620px) {
+ body[data-page="page-bag"] #page-bag .inventory-main { overflow-y:auto; padding-top:8px; }
+ body[data-page="page-bag"] #page-bag .inventory-scroll { flex:1 1 auto; min-height:60px; }
+ body[data-page="page-bag"] #page-bag .inventory-heading,
+ body[data-page="page-bag"] #page-bag .inventory-footer { display:none; }
+ body[data-page="page-bag"] #page-bag .bag-toolbar { margin-bottom:6px; }
+ body[data-page="page-bag"] #page-bag .group-nav { padding-bottom:4px; }
+ body[data-page="page-bag"] #page-bag .inventory-heading,
+ body[data-page="page-bag"] #page-bag .bag-toolbar,
+ body[data-page="page-bag"] #page-bag .group-nav,
+ body[data-page="page-bag"] #page-bag .inventory-footer { flex-shrink:0; }
+}
+#modal-box:has(.bag-reference-detail) > h3,
+#modal-box:has(.bag-reference-workshop) > h3 { background:var(--surface-solid-2); color:var(--accent-gold); border-color:#debb8038; }
+#modal-box:has(.bag-reference-detail) .mb-close,
+#modal-box:has(.bag-reference-workshop) .mb-close { background:var(--surface-solid-2); color:var(--accent-gold); border-color:#debb8038; }
+#modal-box .bag-reference-detail .detail-description h3 { font:400 10px/1.6 var(--font-sans); letter-spacing:1px; text-align:left; color:var(--text-3); margin:0 0 5px; background:none; padding:0; }
+#modal-box .bag-reference-detail .detail-description p { text-align:left; }
+@media(max-height:480px) and (min-width:601px) {
+ body[data-page="page-bag"] #page-bag .bag-header { display:none; }
+ body[data-page="page-bag"] #page-bag .section-heading { margin-bottom:6px; }
+ body[data-page="page-bag"] #page-bag .inventory-scroll { padding-top:6px; }
+}

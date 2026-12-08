@@ -3,7 +3,7 @@
   "name": "黎梭音",
   "rarity": "SSR",
   "elem": "dark",
-  "role": "support",
+  "role": "control",
   "atkType": "magic",
   "fxColor": "#b39bdc",
   "desc": "黎梭音给悬天台的戏行垫过钱。早年她买下的是戏箱、帷幕和冬炭；后来改买伶人欠下的旧债，同行用哪座戏台、何时散伙，都要她点头。\n\n她请对榫匠解弦川搭新台，私下要求把跌落演员的救护费也折进终身工契。匠人收过预支，见到那张座次图却不肯动工。两人打了多年官司，翁笑函仍带着偶戏班来还垫款；直到梭音要把已经还清的人再留一个冬天。",
@@ -22,17 +22,21 @@
   "skills": {
     "normal": {
       "name": "黎梭音·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "错手活扣",
-      "desc": "对一名敌人造成150%攻击伤害。",
-      "target": "enemy",
-      "cooldown": 3,
-      "mult": 1.5
+      "desc": "【牵线】造成150%特攻，附加可净化的线标2次目标行动，并以65%基础概率混乱1次行动；目标已有捆绑时混乱基础概率提高10个百分点。无效与无敌可阻止整次牵线，控制保护仍能阻止混乱。\n【接不上也有代价】伤害成功但混乱因抵抗或控制保护失败时，目标双攻降低15%持续1次行动；不对已成功混乱者再附减攻。线标同时最多2人，新标优先替换最早的旧标，不能延长已有硬控或混乱。",
+      "target": "specialist",
+      "cooldown": 3
+    },
+    "xs141-skill-2": {
+      "name": "倒卷白幕",
+      "desc": "【白线浪潮】消耗100怒气，对敌方后排各造成190%特攻；命中线标目标时额外35%特攻，每人一次。没有后排则攻击前排，不能自由越过无敌重新找人。\n【收紧或保留】可消耗最多2线轴，使本次对线标目标在伤害前各驱散1个可驱散增益，并每消耗1线轴给主目标额外25%特攻；该驱散仍在技能无效之后。主目标为目标排最小格号的线标者，没有线标则最小格号。自动模式生命高于50%时用2线轴，低于等于50%保留给缝合。\n【一根线一次兑现】施放结束后移除本次命中的己方线标；这些移除不再给线轴。多段追加不触发新的牵线与收线。",
+      "target": "specialist"
     }
   },
   "img": "content/cards/xs141/assets/portrait.webp",
@@ -41,7 +45,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -63,13 +67,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 194794,
-        "sha256": "2255fb4cf08ddefff051881c1d0ce4d75f2a3d648c9a5639f84e5b62a672e64d",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "35f90573d6904aa6a632d15a5b863aa1a19f8d6be191bf88b67165d94f07375a",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1829628,
+        "sha256": "35f90573d6904aa6a632d15a5b863aa1a19f8d6be191bf88b67165d94f07375a",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "image-26b995db-50b5-49b0-b7ad-5e8fd901d7bd (1).png",
@@ -88,13 +88,9 @@
           1524
         ],
         "file": "portrait-cut.webp",
-        "bytes": 339520,
-        "sha256": "29bf21058356bc8d6d526763fde39a51632fbcbfaf2afae024d46fdb4c481a81",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "38e0e85d39de382bea14ab3f234074d00d5099dfcc005f4c9fc65271642aa9a9",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1127496,
+        "sha256": "38e0e85d39de382bea14ab3f234074d00d5099dfcc005f4c9fc65271642aa9a9",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -637,6 +633,7 @@
       }
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -644,23 +641,16 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "错手活扣",
+    "desc": "对一名敌人造成150%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 1.5
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs141/card.json",
-      "sha256": "6ef2c133a50565279106762efeb63e24cffc72202ae12cfd5958d1e67cdba0d6",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

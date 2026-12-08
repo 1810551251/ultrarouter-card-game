@@ -1,4 +1,38 @@
 let captainBoundaryTimer = null;
+let captainClaimBatch = null;
+
+// Reuse the dated, idempotent server claims. Stop at an uncertain receipt so retry
+// keeps the original request ID; never award resources or mark tasks locally.
+async function claimAllCaptainRewards() {
+  const journal = captainJournal(), epoch = Store.sessionEpoch, owner = captainOwner();
+  if (!journal?.current || !Store.ready() || captainClaimBatch?.epoch === epoch || Store.mutationBusy || Store.pendingAction) return;
+  const batch = captainClaimBatch = {epoch, owner, day:journal.day};
+  const tasks = journal.rules.tasks.filter(task => !journal.log.claimed[task.id] && (journal.log.progress[task.id] || 0) >= task.target);
+  const chests = (journal.rules.chests || []).filter(chest => captainChestReady(journal, chest));
+  const claims = [...tasks.map(task => ['captain_task', task.id]), ...chests.map(chest => ['captain_chest', chest.id])];
+  const feedback = typeof beginRewardReceiptBatch === 'function' ? beginRewardReceiptBatch('每日任务收获') : null;
+  let count = 0;
+  renderCaptain();
+  try {
+    for (const [action, id] of claims) {
+      const current = captainJournal();
+      if (!Store.ready() || epoch !== Store.sessionEpoch || owner !== captainOwner() || !current?.current || current.day !== batch.day || document.body.dataset.page !== 'page-captain') break;
+      if (Store.pendingAction || Store.mutationBusy) break;
+      if (action === 'captain_task' ? current.log.claimed[id] : current.log.chests?.[id]) continue;
+      const receipt = await Store.mutate(action, {item_id:`${batch.day}:${id}`});
+      if (!receipt || epoch !== Store.sessionEpoch || owner !== captainOwner()) break;
+      count++;
+    }
+  } finally {
+    if (typeof finishRewardReceiptBatch === 'function') finishRewardReceiptBatch(feedback);
+    if (captainClaimBatch === batch) captainClaimBatch = null;
+    if (epoch === Store.sessionEpoch && owner === captainOwner() && Store.ready()) {
+      if (document.body.dataset.page === 'page-captain') renderCaptain();
+      renderTopbar();
+      if (count) toast(`已领取 ${count} 项任务与宝箱奖励${count < claims.length ? '，剩余奖励可稍后继续领取' : ''}`);
+    }
+  }
+}
 
 const captainDestinations = {voyage:["page-stage","去出航"],drill:["page-growth","去训练","#growth-contracts [data-growth-run]"],wish:["page-growth","去许愿","#growth-wish"],outfit:["page-growth","去培养"],ladder:["page-arena","去挑战"],equipment:["page-growth","去强化"],skill:["page-growth","去学技能"],festival:["page-festival","去集章"]};
 Object.assign(captainDestinations, {
@@ -35,7 +69,7 @@ function captainIdentity() {
 }
 
 function captainPortrait(girl) {
-  return girl ? `<img src="${esc(girl.img)}" alt="">` : '<span aria-hidden="true">⚓</span>';
+  return girl ? `<img src="${esc(girl.img)}" alt="">` : '<span class="ui-art" data-art="anchor" aria-hidden="true"></span>';
 }
 
 function renderCaptainMast(growth) {
@@ -156,9 +190,7 @@ function captainWorkshopTarget(taskId) {
   if (ready) return ready;
   if (typeof trainingQuote === "function") for (const id of heroes) {
     if (trainingQuote(id)?.canBreak) return {id,tab:"training",panel:"breakthrough"};
-    for (const stat of Store.profile?.training?.effort_stats || []) {
-      if (trainingQuote(id,stat.id)?.canTrain) return {id,tab:"training",panel:"effort",stat:stat.id};
-    }
+    if (trainingQuote(id)?.canTrain) return {id,tab:"training",panel:"effort"};
   }
   return gear[0] || skills[0] || (heroes[0] && {id:heroes[0],tab:"overview"});
 }
@@ -214,7 +246,6 @@ function captainNavigateTask(id, journal) {
     openWorkshop(target.id,target.tab);
     if (target.slot && typeof selectAtelierGear === "function") selectAtelierGear(target.slot);
     if (target.panel && typeof selectTrainingPanel === "function") selectTrainingPanel(target.panel);
-    if (target.stat && typeof selectEffortStat === "function") selectEffortStat(target.stat);
     if (target.line) captainFocus(`[data-skill-up="${target.line}"]`);
     else if (target.tab === "weapon") captainFocus('[data-gear-action="gear_upgrade"]');
     else if (target.tab === "upgrade") captainFocus("[data-upgrade-open]");
@@ -253,14 +284,17 @@ function captainWatchBoundary(journal) {
 function renderCaptainSummary() {
   const display = document.getElementById("res-captain"), summary = document.getElementById("captain-summary");
   const journal = captainJournal(), growth = captainGrowth();
-  if (display) display.textContent = growth ? `Lv.${growth.level}` : "资料";
+  if (display) display.textContent = growth ? `Lv.${growth.level}` : "—";
   renderCaptainMast(growth);
   if (summary) {
+    const entry = summary.closest("button");
+    entry?.classList.remove("is-ready");
     if (!journal) summary.textContent = "今日航务待同步";
     else {
       const supply = journal.rules.supplies.find(slot => captainSupplyState(journal,slot) === "领取体力");
       const ready = captainTasksReady(journal), sent = journal.rules.tasks.filter(task => journal.log.claimed[task.id]).length;
       const chests = journal.rules.chests?.filter(chest => captainChestReady(journal,chest)).length || 0;
+      if (journal.current && (ready || chests || supply)) entry?.classList.add("is-ready");
       summary.textContent = !journal.current ? "新航日已到 · 同步日志" : `${ready ? `${ready} 项任务可领取` : sent ? `${sent} 项任务奖励已领取` : "今日任务已登记"}${chests ? ` · ${chests} 个宝箱可领` : ""} · ${supply ? `${supply.name}可领` : "查看三餐补给"}`;
     }
   }
@@ -278,21 +312,24 @@ function renderCaptain() {
   body.dataset.captainOwner = captainOwner();
   if (!journal) { body.innerHTML = `<p>当前服务器尚未提供今日任务和时段体力记录。</p>${syncButton}`; return; }
   const {captain,rules,log,day,current} = journal;
+  const claimable = captainTasksReady(journal) + (rules.chests || []).filter(chest => captainChestReady(journal, chest)).length;
+  const claiming = captainClaimBatch?.epoch === Store.sessionEpoch;
   const claimed = rules.tasks.filter(task => log.claimed[task.id]).length;
   const completed = rules.tasks.filter(task => (log.progress[task.id] || 0) >= task.target).length;
   body.innerHTML = `<section class="captain-passport"><div><p class="social-kicker">航籍 · ${esc(day)}</p><h3>船长 Lv.${esc(captain.level)}</h3><p>伙伴等级上限 <b>Lv.${esc(captain.level)}</b></p></div><div class="captain-xp">${captainMeter(captainGrowth())}<small>${captainXPSource}</small></div></section>
     <section class="captain-supplies" aria-labelledby="captain-galley"><header class="mode-card-head"><div><p class="social-kicker">北京时间 · 时段内直接领取 · 满体力亦可收取</p><h3 id="captain-galley">航海厨房</h3></div>${syncButton}</header>
     ${!current ? '<p role="status">已进入新的航海日，同步后可查看今日航务。</p>' : ""}<div class="captain-meals">${rules.supplies.map(slot => {
       const status = captainSupplyState(journal,slot), open = status === "领取体力";
-      return `<article class="captain-meal" data-supply-state="${open ? "ready" : "closed"}"><small>${String(slot.start).padStart(2,"0")}:00–${String(slot.end).padStart(2,"0")}:00</small><h4>${esc(slot.name)}</h4><p>体力 +${slot.stamina}</p><button type="button" class="gbtn gbtn-sm${open ? " gbtn-primary" : ""}" data-captain-supply="${esc(slot.id)}" ${open ? "" : "disabled"}><span>${status}</span></button></article>`;
+      return `<article class="captain-meal" data-supply-state="${open ? "ready" : "closed"}"><small>${String(slot.start).padStart(2,"0")}:00–${String(slot.end).padStart(2,"0")}:00</small><h4>${esc(slot.name)}</h4><p>体力 +${slot.stamina}</p><button type="button" class="stamina-claim-icon" aria-label="${esc(slot.name)}：${status}，体力 +${slot.stamina}" title="${status}" data-captain-supply="${esc(slot.id)}" ${open ? "" : "disabled"}><img src="assets/ui/stage2/hud-stamina-plus.png" alt=""><span>${status}</span></button></article>`;
     }).join("")}</div></section>${captainChests(journal)}
-    <section class="captain-duties" aria-labelledby="captain-orders"><header class="mode-card-head"><div><p class="social-kicker">已完成 ${completed}/${rules.tasks.length} · 已领奖 ${claimed}/${rules.tasks.length}</p><h3 id="captain-orders">每日任务</h3></div><span class="captain-orders-note">完成航务，领取今日补给</span></header>${rules.tasks.map(task => {
+    <section class="captain-duties" aria-labelledby="captain-orders"><header class="mode-card-head"><div><p class="social-kicker">已完成 ${completed}/${rules.tasks.length} · 已领奖 ${claimed}/${rules.tasks.length}</p><h3 id="captain-orders">每日任务</h3></div><button type="button" class="gbtn gbtn-gold" data-captain-claim-all ${claimable && !claiming ? '' : 'disabled'}><span>${claiming ? '正在领取…' : `一键领取${claimable ? `（${claimable}）` : ''}`}</span><span class="sub">已完成任务与积分宝箱</span></button></header>${rules.tasks.map(task => {
       const progress = log.progress[task.id] || 0, taken = log.claimed[task.id], ready = current && !taken && progress >= task.target;
       const destination = !ready && !taken && current && captainTaskDestination(task.id, log);
       const icons = {rollcall:"⚑",voyage:"⚓",drill:"⚔",wish:"✧",outfit:"✦",ladder:"♜",equipment:"⚒",skill:"✎",festival:"❖"};
       return `<article class="captain-duty" data-captain-duty="${esc(task.id)}" data-duty-state="${taken ? "claimed" : ready ? "ready" : "active"}"><span class="captain-duty-icon" aria-hidden="true">${icons[task.id] || "✦"}</span><div class="captain-duty-copy"><h4>${esc(task.name)} <small>${progress}/${task.target}</small></h4><p>${esc(task.goal)}</p><div class="captain-duty-rewards"><small>船长经验 +${task.xp} · 金币 +${task.gold}</small>${task.points ? `<b>积分 +${task.points}</b>` : ""}</div><progress aria-label="${esc(task.name)}进度" value="${Math.min(progress,task.target)}" max="${task.target}"></progress></div><button type="button" class="gbtn gbtn-sm${ready ? " gbtn-primary" : ""}" ${destination ? `data-captain-visit="${esc(task.id)}"` : `data-captain-task="${esc(task.id)}"`} ${ready || destination ? "" : "disabled"}><span>${taken ? "已领取" : ready ? "领取奖励" : destination ? destination[1] : current ? "进行中" : "待同步"}</span></button></article>`;
     }).join("")}</section>`;
   captainWatchBoundary(journal);
+  if (claiming) body.querySelectorAll('button').forEach(button => { button.disabled = true; });
 }
 
 async function captainJournalClick(event) {
@@ -302,6 +339,8 @@ async function captainJournalClick(event) {
   const body = button.closest("#captain-body");
   const owner = captainOwner();
   if (!body || body.dataset.captainEpoch !== String(epoch) || body.dataset.captainOwner !== owner) return;
+  if (captainClaimBatch?.epoch === epoch) return;
+  if (button.hasAttribute('data-captain-claim-all')) return claimAllCaptainRewards();
   if (button.hasAttribute("data-captain-visit")) {
     if (!journal?.current || body.dataset.captainDay !== journal.day) { renderCaptain(); return; }
     const id = button.dataset.captainVisit, task = journal.rules.tasks.find(task => task.id === id);

@@ -148,15 +148,12 @@ function assertIntentOnly(call, keys) {
   if (call.body.request_id) assert.match(call.body.request_id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
 }
 
-test("game home retains upstream attribution without linking a maintainer server", async t => {
+test("game home omits the platform footer while repository attribution and license remain", async t => {
   const h = harness(t);
   await until(() => h.count(ep.profile) > 0 && !h.game.Store.connecting);
-  const notice = h.d.querySelector("#page-home .source-notice");
-  const link = notice.querySelector("a");
-  assert.equal(link.href, "https://github.com/QuantumNous/new-api");
-  assert.equal(link.target, "_blank");
-  assert.equal(link.rel, "noopener noreferrer");
-  assert.ok(notice.textContent.includes("Frontend design and development by New API contributors."));
+  assert.equal(h.d.querySelector("#page-home .source-notice"), null);
+  assert.match(fs.readFileSync(path.join(__dirname, '../README.md'), 'utf8'), /https:\/\/github\.com\/QuantumNous\/new-api/);
+  assert.match(fs.readFileSync(path.join(__dirname, '../LICENSE'), 'utf8'), /GNU AFFERO GENERAL PUBLIC LICENSE/);
 });
 
 test("anonymous boot and deep links cannot render or use any game entry", async t => {
@@ -210,6 +207,7 @@ test("a forged display snapshot cannot unlock an anonymous session", async t => 
 
 test("tampered display assets are neither uploaded nor credited by a summon", async t => {
   const h = harness(t); await until(() => h.game.Store.ready());
+  h.game.nav("page-gacha");
   Object.assign(h.game.save, { gold: 999999999, squad: ["c04"], stars: { s6: 3 }, cleared: { s3: true } });
   h.game.save.mats.mat_r = 999999999;
   await h.game.doGacha(1);

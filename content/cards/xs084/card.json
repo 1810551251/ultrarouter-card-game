@@ -1,0 +1,659 @@
+{
+  "id": "xs084",
+  "name": "桑厘",
+  "rarity": "S",
+  "elem": "thunder",
+  "role": "caster",
+  "atkType": "magic",
+  "fxColor": "#c6adf3",
+  "desc": "桑厘先在翟详生的灯铺做伙计，后来把铺子开在老师斜对面。她乐于把旧机拆掉，试新办法，他坚持留下最早那盏铜灯给明年的学生看。两人为这一盏灯散伙。替蒲满箱试成新炉液后，她有了烧掉旧灯、重做十盏的本钱，反倒更想弄清：人们来求她做的，是更好的灯，还是特定的那一盏？",
+  "base": {
+    "hp": 1192,
+    "atk": 152,
+    "def": 73,
+    "spd": 102,
+    "spAtk": 291,
+    "spDef": 101,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 15
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs084-basic",
+      "name": "桑厘·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs084-skill-1",
+      "name": "过梁",
+      "desc": "各造成 160% 特攻 雷伤；感电目标额外失去 10 怒气。",
+      "targetDescription": "敌方一列",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "机关"
+      ],
+      "quantities": [
+        {
+          "value": 160,
+          "unit": "%"
+        },
+        {
+          "value": 10,
+          "unit": "怒气"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs084-skill-2",
+      "name": "超载束",
+      "desc": "各造成 250% 特攻 雷伤；消耗己方一只支援机时额外 70% 特攻，可选择不消耗，默认保留。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "折料定束：实际消耗支援机且主目标施放前已有感电时，仅将该主目标的额外倍率由70%提高至85%特攻。每次施放一次，不返还机关或能源；一次技能无效仍拦截全部段数。",
+      "tags": [
+        "机关"
+      ],
+      "quantities": [
+        {
+          "value": 250,
+          "unit": "%"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs084-skill-3",
+        "name": "拾电",
+        "desc": "每次己方召唤物完成行动获得 1 点能源，上限 3；下次普攻每点 +20% 特攻，随后清空。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "机关"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs084-skill-4",
+        "name": "折料",
+        "desc": "能源为 3 时小技能伤害 +20%，但施放后自己沉默 1 次行动；可净化，不把代价转给队友。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "机关"
+        ],
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "次行动"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs084/assets/portrait.webp",
+  "battleImg": "content/cards/xs084/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs084-portrait-source.png",
+        "sourceSha256": "3812a02e9778feedbbe780e1cacd64a35153a6acd09ecd49f7935aff39fed76a",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 481074,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs084-portrait-cut-source.png",
+        "sourceSha256": "b934e308479d134177e9225899cb3489617d8f906b6b0ce8d44cc7f105d2fc13",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 179108,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs084",
+    "number": 84,
+    "name": "桑厘",
+    "title": "雷满即哑",
+    "rarity": "S",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "thunder",
+    "elementLabel": "雷",
+    "color": "#c6adf3",
+    "group": "无主之地",
+    "faction": "钉址，悬天台灯铺，开在翟详生斜对面",
+    "origin": "天赋异能（拾电、超载束）",
+    "address": "钉址，悬天台灯铺，开在翟详生斜对面",
+    "biography": "桑厘先在翟详生的灯铺做伙计，后来把铺子开在老师斜对面。她乐于把旧机拆掉，试新办法，他坚持留下最早那盏铜灯给明年的学生看。两人为这一盏灯散伙。替蒲满箱试成新炉液后，她有了烧掉旧灯、重做十盏的本钱，反倒更想弄清：人们来求她做的，是更好的灯，还是特定的那一盏？",
+    "appearance": "拾电的少女利落明艳，蜜褐肤色映着鹅黄衣领，黑色短卷发一侧贴耳、一侧扎成蓬松的小马尾，轮廓像跃起的火花。她的青蓝眼瞳神采清亮，唇角有一点爱逞快的笑。鹅黄短皮褂罩在白衬衣外，蓝黑裙裤配护膝长袜与厚底短靴；右臂的深蓝隔电套一路包到手肘，腰带排着彩瓷绝缘环。她抬手把环扣转正，另一只手在空中利落地划出方向，指侧跳过一线细青电。即使忽然说不出话，眼眉仍忙着替她表达，急性子里藏不住想帮忙的热心。",
+    "event": "学舍火警中，第一盏铜灯挂在将塌的梁上。烧掉它，她能隔街打开两条路，只花手头的电，则只能开一条。她保下铜灯，把电全用来打通冒烟的门。失声后，她没法回答哪扇门能走，便挽起裤腿，亲自带孩子趟过去。铜灯修好，她连夜送还给详生。第二天，她拆出新炉的样机来练手，再没拿别人的东西充自己的试料。",
+    "abilities": [
+      {
+        "name": "拾电",
+        "description": "旁边的机关确实做完一件活，譬如吊起了原在地上的灯架，她门牙间才多一缕电，闭上唇还能把那点亮意留住。孩子搬来好看的空齿轮猛摇，看见牙根没有变化，才懂得：轴转是轴转，没给谁做成一件事。"
+      },
+      {
+        "name": "过梁",
+        "description": "她交出一缕已存的电，顺着真正连在一起的金属送过去。走到哪里，沿途铁件便一件件响，最远那台停摆的机关终于重新动起来。两段梁中间若缺了一截，电只能到缺口这边，不能把另一头也叫\"铁梁\"来算它接通。"
+      },
+      {
+        "name": "超载束",
+        "description": "齿间三缕全在，她可一口放出一束长电，把面前的阻碍一举贯穿。烟门那头先见一线亮，再见门板让开。她迟迟没有报\"可走\"，因为三缕用尽后，牙根到下颌只剩蓝纹，她得亲自走过去给人领路。"
+      },
+      {
+        "name": "折料",
+        "description": "若有真在工作的同伴机关，她能让它连同本可继续用的部件一齐作废，换得比单凭齿间存电更强的一束。灯毁后留在挂钩上的只是一摊变了形的铜，没有哪次充电能把原件装回来。看过图纸，不等于现场便有一架可折。"
+      }
+    ],
+    "related": "翟详生（旧师）、蒲满箱（新炉液）、第一盏铜灯",
+    "skills": [
+      {
+        "id": "xs084-skill-1",
+        "name": "过梁",
+        "type": "小技能",
+        "target": "敌方一列",
+        "text": "各造成 160% 特攻 雷伤；感电目标额外失去 10 怒气。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她交出一缕已存的电，顺着真正连在一起的金属送过去。走到哪里，沿途铁件便一件件响，最远那台停摆的机关终于重新动起来。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "过梁",
+        "quantities": [
+          {
+            "value": 160,
+            "unit": "%"
+          },
+          {
+            "value": 10,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs084-skill-2",
+        "name": "超载束",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "各造成 250% 特攻 雷伤；消耗己方一只支援机时额外 70% 特攻，可选择不消耗，默认保留。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "折料定束：实际消耗支援机且主目标施放前已有感电时，仅将该主目标的额外倍率由70%提高至85%特攻。每次施放一次，不返还机关或能源；一次技能无效仍拦截全部段数。",
+        "visual": "她咬开齿间三缕青电，蓝纹沿下颌同时亮透；若折去支援机，铜架便熔成一道白炽导轨，电束越梁贯出，尽头炸开层叠的蓝紫辉环。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "超载束",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 250,
+            "unit": "%"
+          },
+          {
+            "value": 70,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs084-skill-3",
+        "name": "拾电",
+        "type": "被动",
+        "target": "自身",
+        "text": "每次己方召唤物完成行动获得 1 点能源，上限 3；下次普攻每点 +20% 特攻，随后清空。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "旁边的机关确实做完一件活，譬如吊起了原在地上的灯架，她门牙间才多一缕电，闭上唇还能把那点亮意留住。孩子搬来好看的空齿轮猛摇，看见牙根没有变化，才懂得：轴转是轴转，没给谁做成一件事。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "拾电",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs084-skill-4",
+        "name": "折料",
+        "type": "被动",
+        "target": "自身",
+        "text": "能源为 3 时小技能伤害 +20%，但施放后自己沉默 1 次行动；可净化，不把代价转给队友。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "若有真在工作的同伴机关，她能让它连同本可继续用的部件一齐作废，换得比单凭齿间存电更强的一束。灯毁后留在挂钩上的只是一摊变了形的铜，没有哪次充电能把原件装回来。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "折料",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "次行动"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs084-basic",
+      "name": "桑厘·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "等三条蓝线从门牙根蔓到下颌，她手势还同平日一样干脆，张口却再没有声音，急话只好用胳膊在空中比。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "拾电",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1192,
+      "speed": 102,
+      "atk": 152,
+      "def": 73,
+      "spAtk": 291,
+      "spDef": 101
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与范围输出定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "过梁 · 专精",
+        "text": "我方存在召唤物时自身特攻 +15%。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs083",
+        "targetIds": [
+          "xs083"
+        ],
+        "name": "桑厘 × 翟详生",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs035",
+        "targetIds": [
+          "xs035"
+        ],
+        "name": "桑厘 × 蒲满箱",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +11%",
+        "percent": 11,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs037",
+        "targetIds": [
+          "xs037"
+        ],
+        "name": "桑厘 × 瞿砥潮",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +4%",
+        "percent": 4,
+        "stat": "speed"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs035",
+        "name": "蒲满箱",
+        "type": "生平原句",
+        "text": "替蒲满箱试成新炉液后，她有了烧掉旧灯、重做十盏的本钱，反倒更想弄清：人们来求她做的，是更好的灯，还是特定的那一盏？"
+      },
+      {
+        "targetId": "xs083",
+        "name": "翟详生",
+        "type": "生平原句",
+        "text": "桑厘先在翟详生的灯铺做伙计，后来把铺子开在老师斜对面。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Lilith",
+      "originalName": "莉莉丝",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "084-桑厘雷满即哑",
+      "image": "assets/characters/Lilith.jpg",
+      "face": "assets/characters/Lilith-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c05",
+      "originalSkillNames": [
+        "能源·电磁炮",
+        "电磁炮·超载",
+        "能源搜集",
+        "过载后座"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "敌方分散站位减少传导收益，后排狙击威胁启动者。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/area",
+        "anchorIds": [
+          "c05"
+        ],
+        "anchorNames": [
+          "霜音"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1080,
+          "atk": 240,
+          "def": 78,
+          "spd": 104,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 15
+        },
+        "anchorBase": {
+          "hp": 1242,
+          "atk": 288,
+          "def": 85.8,
+          "spd": 104,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 15
+        },
+        "original": {
+          "stats": {
+            "hp": 372,
+            "speed": 43,
+            "atk": 34,
+            "def": 31,
+            "spAtk": 65,
+            "spDef": 43
+          },
+          "base": {
+            "hp": 372,
+            "atk": 34,
+            "def": 31,
+            "spd": 43
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 387.5,
+          "mainAttack": 64.25,
+          "defense": 36.625,
+          "speed": 43.75
+        },
+        "factors": {
+          "hp": 0.96,
+          "mainAttack": 1.011673152,
+          "defense": 1.010238908,
+          "speed": 0.982857143
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.523076923,
+          "physicalDefense": 0.837837838,
+          "specialDefense": 1.162162162
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "孩子搬来好看的空齿轮猛摇，看见牙根没有变化，才懂得：轴转是轴转，没给谁做成一件事。两段梁中间若缺了一截，电只能到缺口这边，不能把另一头也叫\"铁梁\"来算它接通。",
+    "mechanic": {
+      "title": "雷满即哑",
+      "summary": "过梁：各造成 160% 特攻 雷伤；感电目标额外失去 10 怒气。 超载束：各造成 250% 特攻 雷伤；消耗己方一只支援机时额外 70% 特攻，可选择不消耗，默认保留。",
+      "highlights": [
+        "拾电",
+        "过梁",
+        "超载束",
+        "折料"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "拾电",
+        "text": "孩子搬来好看的空齿轮猛摇，看见牙根没有变化，才懂得：轴转是轴转，没给谁做成一件事。"
+      },
+      {
+        "name": "过梁",
+        "text": "两段梁中间若缺了一截，电只能到缺口这边，不能把另一头也叫\"铁梁\"来算它接通。"
+      },
+      {
+        "name": "超载束",
+        "text": "她迟迟没有报\"可走\"，因为三缕用尽后，牙根到下颌只剩蓝纹，她得亲自走过去给人领路。"
+      },
+      {
+        "name": "折料",
+        "text": "看过图纸，不等于现场便有一架可折。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：鹅黄与蓝黑；辅色：蜜褐；点缀：电青。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs084-basic",
+          "name": "桑厘·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "等三条蓝线从门牙根蔓到下颌，她手势还同平日一样干脆，张口却再没有声音，急话只好用胳膊在空中比。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "拾电"
+        },
+        "skills": [
+          {
+            "id": "xs084-skill-1",
+            "name": "过梁",
+            "type": "小技能",
+            "target": "敌方一列",
+            "text": "各造成 160% 特攻 雷伤；感电目标额外失去 10 怒气。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她交出一缕已存的电，顺着真正连在一起的金属送过去。走到哪里，沿途铁件便一件件响，最远那台停摆的机关终于重新动起来。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "过梁"
+          },
+          {
+            "id": "xs084-skill-2",
+            "name": "超载束",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "各造成 250% 特攻 雷伤；消耗己方一只支援机时额外 70% 特攻，可选择不消耗，默认保留。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "折料定束：实际消耗支援机且主目标施放前已有感电时，仅将该主目标的额外倍率由70%提高至85%特攻。每次施放一次，不返还机关或能源；一次技能无效仍拦截全部段数。",
+            "visual": "她咬开齿间三缕青电，蓝纹沿下颌同时亮透；若折去支援机，铜架便熔成一道白炽导轨，电束越梁贯出，尽头炸开层叠的蓝紫辉环。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "超载束",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs084-skill-3",
+            "name": "拾电",
+            "type": "被动",
+            "target": "自身",
+            "text": "每次己方召唤物完成行动获得 1 点能源，上限 3；下次普攻每点 +20% 特攻，随后清空。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "旁边的机关确实做完一件活，譬如吊起了原在地上的灯架，她门牙间才多一缕电，闭上唇还能把那点亮意留住。孩子搬来好看的空齿轮猛摇，看见牙根没有变化，才懂得：轴转是轴转，没给谁做成一件事。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "拾电"
+          },
+          {
+            "id": "xs084-skill-4",
+            "name": "折料",
+            "type": "被动",
+            "target": "自身",
+            "text": "能源为 3 时小技能伤害 +20%，但施放后自己沉默 1 次行动；可净化，不把代价转给队友。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "若有真在工作的同伴机关，她能让它连同本可继续用的部件一齐作废，换得比单凭齿间存电更强的一束。灯毁后留在挂钩上的只是一摊变了形的铜，没有哪次充电能把原件装回来。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "折料"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "col m160 shock",
+    "ultimate": "col m250 work"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

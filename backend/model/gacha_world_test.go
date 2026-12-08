@@ -71,7 +71,8 @@ func TestGachaWorldCalendarSourcesAndManualSynthesis(t *testing.T) {
 		_, err := grantGachaWholeCard(state, hero, source)
 		require.ErrorIs(t, err, ErrGachaCardSource)
 	}
-	require.True(t, gachaCardHasSource(gachaGirl("c16"), "summon"))
+	require.False(t, gachaCardHasSource(gachaGirl("c16"), "summon"), "farmable SR cards are excluded from permanent summons")
+	require.True(t, gachaCardHasSource(gachaGirl("c16"), "voyage"))
 	require.False(t, gachaCardHasSource(gachaGirl("c16"), "growth"))
 	require.ErrorIs(t, applyGachaProgressionAction(nil, 1, state, GachaActionIntent{Action: "wish", GirlID: &id}, receipt, monday), ErrGachaCardSource)
 	state.Progression.Weeks[0].Completed, state.Progression.Weeks[0].Activities = 5, []string{"training", "wish"}
@@ -189,7 +190,7 @@ func TestGachaWorldEveryProbabilityBoundaryIsOneExclusiveOutcome(t *testing.T) {
 	for _, tc := range []struct {
 		roll   int
 		rarity string
-	}{{0, "shard"}, {1799, "shard"}, {1800, "SSR"}, {1809, "SSR"}, {1810, "SR"}, {2999, "SR"}, {3000, "R"}, {9999, "R"}} {
+	}{{0, "shard"}, {1799, "shard"}, {1800, "SSR"}, {1809, "SSR"}, {1810, "SR"}, {2609, "SR"}, {2610, "S"}, {5609, "S"}, {5610, "R"}, {9999, "R"}} {
 		t.Run(fmt.Sprint(tc.roll), func(t *testing.T) {
 			state := newGachaState(now)
 			state.Mats["limited_ticket"] = 1

@@ -3,7 +3,7 @@
   "name": "宗拾夜",
   "rarity": "SSR",
   "elem": "dark",
-  "role": "adps",
+  "role": "caster",
   "atkType": "magic",
   "fxColor": "#b39bdc",
   "desc": "宗拾夜替山口旅店安抚噩梦，也曾收钱把别人最害怕的东西卖给戏班。她只隐去姓名，以为这样便没泄密。儿时闺友却一眼认出，恐吓自己女儿的戏兽，正是她小时候只告诉过拾夜的那个梦。两人绝交后，拾夜停卖新梦。此时一位老妇来敲门，请她帮忙证明：自己确实见过一种已经灭绝的兽。",
@@ -22,17 +22,22 @@
   "skills": {
     "normal": {
       "name": "宗拾夜·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "牵梦",
-      "desc": "对一名敌人造成20%攻击伤害。",
-      "target": "enemy",
-      "cooldown": 3,
-      "mult": 0.2
+      "desc": "【借梦造物】消耗2梦素，先对指定敌人施加可净化的梦源标记2次目标行动，并附加1层困倦，再生成1只与它绑定的梦魇，最多存活2个大回合；从施放当轮计时，第2个回合末攻击后消失。每名宗拾夜的梦源同时最多2人、同一人最多绑定其1只梦魇；双方施术者分别计数。若目标被无效／无敌阻止，或没有空侧翼位，不能生成；出手前已知无位置时技能不可用。\n【形态选择】猎梦兽：梦源取当前攻击最高敌人，继承20%自身最大生命、90%特攻，每轮末攻击梦源70%继承特攻，并对其同列另一人溅射20%；惊惧兽：梦源取固定对角，继承15%自身最大生命、75%特攻，每轮末对梦源造成50%继承特攻并减少8怒气。两类均不暴击、不回怒、不触发追击；默认固定对角为后排且怒气不低于50时选惊惧，否则猎梦。\n【共享位置】梦魇只占全队最多2个侧翼位，不占前三后三的6个人物格。既有梦源不能重复选；首选已绑定时，猎梦按攻击从高到低、惊惧按对角→后排4／5／6→前排1／2／3找未绑定者，无合法目标则改为普攻。",
+      "target": "dream",
+      "cooldown": 3
+    },
+    "xs078-skill-2": {
+      "name": "逐强",
+      "desc": "【游行】消耗100怒气，默认由本体对敌全体造成200%特攻伤害；现有梦魇仍留场，不因必杀额外攻击一次。\n【收梦】出手前可改为消耗全部自己的梦魇，对当前攻击最高的存活梦源所在列各造成260%特攻，每消耗1只再对主目标追加45%特攻，最多2只；无存活梦源时只能使用游行，不消耗其他角色的召唤物。默认有2只梦魇且至少1只即将本回合到期时收梦，否则游行。\n【梦醒边界】收梦立即移除梦魇并取消它的末轮攻击；自然到期则先完成当轮攻击再消失，两种消失都不返还梦素。所有伤害段对同一目标共用一次技能无效。直接伤害会按规则唤醒睡眠，不能先打醒再靠同次技能补睡眠延长失能。",
+      "mult": 2,
+      "target": "allEnemies"
     }
   },
   "img": "content/cards/xs078/assets/portrait.webp",
@@ -41,7 +46,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -63,13 +68,9 @@
           1517
         ],
         "file": "portrait-cut.webp",
-        "bytes": 301652,
-        "sha256": "f657feee92b151edb03cb10e834e185dbb7d8da3a9a083ee8a573ae3149bf81f",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "f1cee3e076b88bff907055b05f143f82030c705695e52f35a259e209853cf2ea",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1252842,
+        "sha256": "f1cee3e076b88bff907055b05f143f82030c705695e52f35a259e209853cf2ea",
+        "encoding": "lossless-webp"
       },
       "portrait": {
         "sourceFile": "image-e8a6bb7d-36da-42ca-8839-20b3344557f9.png",
@@ -88,13 +89,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 202690,
-        "sha256": "3559019fee532bbc2628b8905b013ced2e370486e32ad85bded5ec4dd27e86f8",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "5db39aa9a18838762001e90c2c05bc5941513cb64f78ba271bc0354211149605",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1773450,
+        "sha256": "5db39aa9a18838762001e90c2c05bc5941513cb64f78ba271bc0354211149605",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -650,27 +647,21 @@
       }
     }
   },
+  "combatProfile": "dream",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
   "designStatus": "complete",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "牵梦",
+    "desc": "对一名敌人造成20%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 0.2
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs078/card.json",
-      "sha256": "9673e43cd80fe5173d65e701e292324f894673a37b80434383b72c10d1b8ef14",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "dream"
-  }
+  "dupGain": 25
 }

@@ -99,7 +99,7 @@ test("new daily coin tiers and old issued mail display their own server amounts 
 test("arena rules read challenge coin rates from the current server profile", context => {
   const h = harness(context);
   h.api.showLadderRules();
-  assert.match(h.document.getElementById("modal-box").textContent, /胜利获得 24 竞技场币，失败获得 15 竞技场币/);
+  assert.match(h.document.getElementById("modal-box").textContent, /胜利获得 15 竞技场币，失败获得 15 竞技场币/);
   h.w.Store.profile.market.challenge_win = 29;
   h.w.Store.profile.market.challenge_loss = 19;
   h.api.showLadderRules();

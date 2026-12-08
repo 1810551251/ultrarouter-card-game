@@ -8447,5 +8447,288 @@
         "dimensions_preserved": true
       }
     ]
+  },
+  "stage3_sequences_20261206": {
+    "generator": "Magpie / llm-lyzm-xyz-406/gpt-image-2.6",
+    "inspection": "No images opened or visually analyzed, per user instruction. Dimensions are tool-reported; only file existence, hashes and playback logic verified.",
+    "grid": {
+      "columns": 4,
+      "rows": 4,
+      "frames": 16,
+      "order": "row-major"
+    },
+    "assets": [
+      {
+        "path": "assets/ui/stage3/fx-summon-sheet.webp",
+        "generation_id": "image-13680-1",
+        "prompt": "Create a production game VFX animation sprite sheet, exactly 4 columns by 4 rows of 16 equal square cells, transparent RGBA background, no gutters, no text, no numbers, no border, no contact sheet labels. Each cell is exactly 256x256 in a 1024x1024 sheet. Animation timeline progresses row-major left to right then top to bottom. Style: polished anime fantasy mobile card game, deep navy setting, ice-blue and champagne gold celestial light, refined and soft glow, no garish rainbow. Fixed orthographic camera and same centered scale throughout. Subject: summoning a magical collectible card. Frames 1-4: tiny blue motes gather into a thin golden astrolabe ring around a dark navy card silhouette. Frames 5-8: ring gently rotates and brightens, light trails curl inward, card rises slightly. Frames 9-12: gold card silhouette glows and opens a star-shaped slit of light, a controlled warm burst with crystal shards. Frames 13-16: the light settles into an elegant gold card outline and fading sparkles. Every drawing remains inside its own cell with ample 15 percent transparent margin, no content crosses cell edges. Consistent card proportions and ring design, centered individual sprites. This sheet will be displayed one cell at a time as an actual animation.",
+        "tool_reported_size": [
+          1254,
+          1254
+        ],
+        "bytes": 1854670,
+        "sha256": "be594d16e73bfeb390dba6494b37a73c76c53d3f9927389a5b62261cabc6910a"
+      },
+      {
+        "path": "assets/ui/stage3/fx-reward-sheet.png",
+        "generation_id": "image-13680-2",
+        "prompt": "Production sprite sheet for a reward-claim animation in an elegant anime fantasy mobile game. Exactly 4 columns and 4 rows, 16 equal 256x256 cells in a 1024x1024 image, transparent RGBA background. No gutters, labels, text, numbers, grid lines or borders. Row-major chronological animation left to right top to bottom, same camera and center in each cell. A compact ornate navy and champagne gold treasure coffer with an icy crystal clasp. Frames 1-4: the closed coffer glows and gently anticipates opening. Frames 5-8: lid opens, thin ice-blue and gold light escapes. Frames 9-12: a small tasteful arc of gold coins, a blue crystal and a star-shaped token lift upward with sparkles; no blinding flash. Frames 13-16: particles drift back down into a soft gold halo, open chest settles. Polished hand-painted anime game UI asset, crisp edges, coherent chest design, understated luminous gold, restrained blue highlights, no rainbow colors. Keep every object and glow fully within its own cell with at least 15 percent transparent padding; never cross cell boundaries. Intended for real sequential frame animation, not a single illustration.",
+        "tool_reported_size": [
+          1254,
+          1254
+        ],
+        "bytes": 2137358,
+        "sha256": "9d2a560347d04ca0a42b6b0c681409455eb77c4e02c9f8cd40335efa19af2809"
+      }
+    ],
+    "user_request": "User requested generated frame animations for summons, loot and reward claims in this game."
+  },
+  "gold_lottery_20261206": {
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "service": "Magpie 生图小站",
+    "generation_ids": [
+      "image-28108-5",
+      "image-28108-6"
+    ],
+    "visual_inspection": false,
+    "manifest": "assets/ui/gold-lottery/manifest.json",
+    "prompts": "docs/金币抽奖优化/生图记录与提示词.md",
+    "processing": "Fixed 3x3 grid crops and WebP export; no visual inspection",
+    "assets": [
+      {
+        "path": "assets/ui/gold-lottery/capsule.webp",
+        "bytes": 6826,
+        "sha256": "92844b3f1492c3d8a530df963cdc5fb14896f3f0a4c21cbdf08dc139098cd22c"
+      },
+      {
+        "path": "assets/ui/gold-lottery/coin.webp",
+        "bytes": 8386,
+        "sha256": "84f79d396b42335c4fdda2c992e93eebbe189b3ec0bbc5eae768aafab87cb0d9"
+      },
+      {
+        "path": "assets/ui/gold-lottery/machine-source.png",
+        "bytes": 2113258,
+        "sha256": "105d541551dd13e139c5e417abe9c60119370b5bbe055aa2c6c6a6cdb35f118c"
+      },
+      {
+        "path": "assets/ui/gold-lottery/machine.webp",
+        "bytes": 99506,
+        "sha256": "f03a52d5079300ae0dbd3f4d43ad31bbbc6627dd4d84763d1fc848bca440a743"
+      },
+      {
+        "path": "assets/ui/gold-lottery/reward-1.webp",
+        "bytes": 7940,
+        "sha256": "e613b69a30c34584cb11b3d26a5e47be67c5de835f114be16c3dcd44aae470ee"
+      },
+      {
+        "path": "assets/ui/gold-lottery/reward-2.webp",
+        "bytes": 5656,
+        "sha256": "3075ef0cf58f45108e7899b0b83d3e3b03880f21e4f8c7f40e910591d4d80246"
+      },
+      {
+        "path": "assets/ui/gold-lottery/reward-3.webp",
+        "bytes": 8708,
+        "sha256": "71e8cd199a0a02f4f105d48ab1555a567b37f80fbc17a5bb5a9c1eae365c90c1"
+      },
+      {
+        "path": "assets/ui/gold-lottery/reward-4.webp",
+        "bytes": 12736,
+        "sha256": "50d52adf60eb5c521316ce84be0b4125f2b1eb5e5ee0a50dfcdda369c59413f9"
+      },
+      {
+        "path": "assets/ui/gold-lottery/reward-5.webp",
+        "bytes": 13756,
+        "sha256": "92e1bb68133aa1ea07bb8b50d2d52d701c5928b6f4af9439fd75508d2abcbeef"
+      },
+      {
+        "path": "assets/ui/gold-lottery/reward-6.webp",
+        "bytes": 18288,
+        "sha256": "b389b39d596b934166d5e17902d776c155b0f0c3f6e84f2412ca0bb6b096968d"
+      },
+      {
+        "path": "assets/ui/gold-lottery/reward-7.webp",
+        "bytes": 16288,
+        "sha256": "a960695c263d46e5ab7d63e0f34496f61c0636c5cded1271f6603ef429d21a2b"
+      },
+      {
+        "path": "assets/ui/gold-lottery/rewards-source.png",
+        "bytes": 1949737,
+        "sha256": "baf2fde37eecc603f4d09e31cffd061ad705c58320f7d6705fbd77969347636a"
+      }
+    ]
+  },
+  "artifact_compatibility_icons_20261207": {
+    "path": "assets/ui/items/expansion-icons.png",
+    "generator": "Magpie / 生图小站 / llm-lyzm-xyz-406/gpt-image-2.6",
+    "method": "AI-generated static 4-column by 2-row atlas; displayed directly with CSS background positions.",
+    "generation_id": "image-35316-1",
+    "reported_size": [
+      1774,
+      887
+    ],
+    "sha256": "958875a1bb7f018a13fab26fb4171e09b4d3569f8c029b6971cf68eb07aee076",
+    "cells": [
+      "cinder",
+      "verdant",
+      "tideglass",
+      "stormglass",
+      "nightprism",
+      "nova",
+      "bastion",
+      "flux"
+    ],
+    "prompt_summary": "Premium fantasy RPG icons on deep midnight navy; 4 equal columns and 2 rows, no text or borders. Top: ember garnet with phoenix flame; emerald living roots; abyss sapphire whirlpool; cyan thunder feather. Bottom: violet fractured dusk prism; crimson-gold stellar circuit; jade-gold mountain shield circuit; blue-platinum time-vortex circuit. Detailed faceting and filigree, consistent upper-left light, restrained bloom, generous cell margins.",
+    "verification": "No images opened, decoded, visually inspected, or screenshotted, per user instruction. Only file metadata, hash, mapping and DOM checked.",
+    "permission_basis": "User requested exquisite icons for newly separated chip and gem families."
+  },
+  "module_reference_20261207": {
+    "date": "2026-12-07",
+    "purpose": "User-requested inventory, guild, adventure and summon UI replication",
+    "permission": "User supplied references for use in this game; no broader artwork license asserted",
+    "files": [
+      {
+        "path": "assets/ui/module-replica/adventure/sunlit-archipelago.png",
+        "sha256": "8426be1e27bead1cd02fb314574354b64194c9bfe2090f5dca309bc2b6c96dec",
+        "source": "User-supplied module reference artwork",
+        "method": "Copied unchanged; no new generation or editing"
+      },
+      {
+        "path": "assets/ui/module-replica/summon/astral-summon-16.png",
+        "sha256": "36388e1522464ec5f908b8606952d46f0b45459aa32650e1e601781a6379e0a7",
+        "source": "User-supplied module reference artwork",
+        "method": "Copied unchanged; no new generation or editing"
+      }
+    ]
+  },
+  "tower_controls_20261207": {
+    "date": "2026-12-07",
+    "service": "Magpie 生图小站",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "path": "assets/ui/tower/tower-actions.png",
+    "sha256": "51f515cbcda53dc5e5896cf88b6206a8cd43e1d2519f1d82a3461ec6307fe555",
+    "method": "Generated static 4-column by 2-row atlas; used directly via CSS background positions. No visual inspection; user prohibited reading images.",
+    "prompt": "A fantasy RPG UI icon atlas. No text. Exact 4 columns and 2 rows. 8 equally sized cells with uniform dark navy #111a2b background. One centered isolated icon per cell, generous padding, no overlap. Painterly luxury game item icons, antique gold and teal blue jewels, clear silhouettes. Top row left to right: closed ornate gold milestone treasure chest; open silver chest overflowing with gold coins and violet crystals; golden laurel crown on winner podium; winged glowing double fast-forward arrow. Bottom row left to right: crossed swords with ruby guards; hourglass with curved reset arrow; shop coin purse with gemstones; tall fantasy tower with golden flag. No labels, no numbers, no letters, no watermark, no cell borders."
+  },
+  "choice_chests_sunlit_ui_20261207": {
+    "date": "2026-12-07",
+    "service": "Magpie 生图小站",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "generation_ids": [
+      "image-27188-6",
+      "image-27188-2",
+      "image-27188-5",
+      "image-27188-4"
+    ],
+    "initial_chest_generation": "image-27188-1",
+    "failed_icon_request": "image-27188-3",
+    "files": [
+      "assets/gen/choice-chests-atlas.png",
+      "assets/gen/adventure-islands-atlas.png",
+      "assets/gen/sunlit-ui-icons-atlas.png",
+      "assets/gen/sunlit-buttons-atlas.png"
+    ],
+    "method": "Static sprite atlases addressed directly by CSS; no pixel reading, slicing, screenshots or visual inspection. User explicitly prohibited image reading.",
+    "prompts": "docs/choice-chests-prompts.md",
+    "inspection": false
+  },
+  "competition_polish_20261207": {
+    "generator": "Magpie / llm-lyzm-xyz-406/gpt-image-2.6",
+    "date": "2026-12-07",
+    "method": "AI-generated static sprite atlases; CSS fixed grid",
+    "image_reading": false,
+    "visual_inspection": false,
+    "files": [
+      {
+        "path": "assets/ui/final-polish/competition-icons.png",
+        "generation_id": "image-13680-1",
+        "grid": [
+          3,
+          2
+        ],
+        "dimensions_from_tool": [
+          1536,
+          1024
+        ]
+      },
+      {
+        "path": "assets/ui/final-polish/resource-islands.png",
+        "generation_id": "image-13680-3",
+        "grid": [
+          3,
+          2
+        ],
+        "dimensions_from_tool": [
+          1536,
+          1024
+        ]
+      }
+    ]
+  },
+  "graphic_transition_20261206": {
+    "record_recovered_on": "2026-12-07",
+    "source_record": "ASSETS.md: shared interface migration dated 2026-12-06",
+    "generator_attribution": "Magpie-generated raster artwork, as recorded in ASSETS.md",
+    "verification": "Existing files hashed during merge validation. No new generation or historical generation IDs asserted.",
+    "assets": {
+      "assets/gen/atlas-map.webp": "52bc5025ea38d1e9d595af729f8aaecab56e9be5d6b2f64192ca7304c96605ae",
+      "assets/gen/summon-circle.webp": "602510bc56d23346816669cfa692e61e82dc6b5d61ea5e88d1935d48cade926b",
+      "assets/gen/title-kv.webp": "996888334daa5c206604f4034070a527d19132324056558c7f13c43bb9d77f97",
+      "assets/gen/ui-add.webp": "247926b0adca5071b8f21ecc1da3f1b36ed224eb699f6b90782b8814341bcae6",
+      "assets/gen/ui-arena.webp": "e33922ddef58bfb9fc6dc2c616a494ffb3b099ff97c1d8b0ca1951f97f2b48ca",
+      "assets/gen/ui-atlas-controls.webp": "5185fcd3706e3359355511f21a8d70e693e243e8bcf0e88ccee3b61fffadf200",
+      "assets/gen/ui-atlas-families.webp": "5b17d340a8139054b978749034662f6112aa621eedb4d836380bbdd63e24b11c",
+      "assets/gen/ui-atlas-harbor.webp": "25f4a288f69e977091ef89aebbed05ce1b8e4d1830ad759bf4c55e54e0e21457",
+      "assets/gen/ui-atlas-inventory.webp": "0f76df7f542b3cc31069ff22e91576cd8ace194dcf1bc21bff39335cde1e2657",
+      "assets/gen/ui-atlas-map.webp": "4a40f74cb6c37d890036a2aa898ac40582e8afa17c12bddad130d3b2f507ffc0",
+      "assets/gen/ui-atlas-workshop.webp": "4fdb4706d69c39c903ead4ce57e0cd047d12fb5b0a266c237b05001ad4fefe85",
+      "assets/gen/ui-box-1-open.webp": "ee7083714b75bdbcbcf1c01b1581bf4adba4a8dfe837170b07c8840fee0f73d7",
+      "assets/gen/ui-box-1.webp": "daecfb88cacbdd7147a3ebfbc32fe3d03641ead602249e7b2262e98f7410f431",
+      "assets/gen/ui-box-2-open.webp": "baba889b02cd93c280f6619ff794e5a1801a19ef082a5affdb476855d3430f2f",
+      "assets/gen/ui-box-2.webp": "7e334738577cdc6c7e8646496a58287f9bf1795e7cc36792f523187d745a3406",
+      "assets/gen/ui-box-3-open.webp": "871f9f329d4b00c20cc61aefc2542c0a17241d7f6232a398d5509932ba3400fb",
+      "assets/gen/ui-box-3.webp": "ffdcfdc0020c19199c2eb522870aa9e5dc31f229a3cb46dce83e913e7c25945f",
+      "assets/gen/ui-button.webp": "cd5041686250b830072a9464f1af133ed0b5dcab8b2ddedf0390c31ac3fe10ee",
+      "assets/gen/ui-check.webp": "973259c7ee3904e7540cf3c68c79d663d8eb7211ee9146f569283f4973a9b334",
+      "assets/gen/ui-chip.webp": "58d8cf4c61f4ab747c8437d6e7f815078fb3a5db3913aa6ebdca1c7650bf79e3",
+      "assets/gen/ui-close.webp": "d3d5f0beb2cba6c260f80bc0c7b6a238d9533db1351b049446b15d21628a5483",
+      "assets/gen/ui-codex.webp": "3ed868cda0b0800424df5366c13a39cb64ced6328433f149dfbcaf70dbac21ef",
+      "assets/gen/ui-coin.webp": "a9c9638b4fa32e0a64539b59b07dc5bc50208e113fa4d85da846abf772510d98",
+      "assets/gen/ui-dragon.webp": "a7de93cf7e8bf824e2cac1828a50cb11189a55b14c1ae583319eff8c30ea5e76",
+      "assets/gen/ui-effort.webp": "5aeb88741fafea4331d011a16a0f6006238868a6a720f592d5047bcf2fcf5cc0",
+      "assets/gen/ui-festival-harbor.webp": "0f55f50ec7f9033e99bb42f00f22ac10fe5756d9d7e22109ae3e34cf6503b8d4",
+      "assets/gen/ui-festival.webp": "0a077433cd57106fffa2df9e82e9f02267b85b0589f902db06d3317627e0c26d",
+      "assets/gen/ui-frame-gold.webp": "9269d6ac3aefe6e64240101a571f325f1b590ad14152f80c7a9db537ea2e05e4",
+      "assets/gen/ui-frame-r.webp": "8abb9054439ad78acee8e88d7a4f047c6b928a7992d1cc05656488060ca4deb6",
+      "assets/gen/ui-frame-sr.webp": "a489fbf45e0d9d82f4121bd388454aa3c8ad71c25f7faff04915ea057b66d53c",
+      "assets/gen/ui-gauntlet.webp": "9ea69c3eb9777dbf7d346006ff12fc2e667ecba2534c16db34c490906a7825e3",
+      "assets/gen/ui-gear.webp": "c4d11a4e82021ace6d0917365fe92d2967ff8e4a89ddaf673ad6ea03d56314aa",
+      "assets/gen/ui-gem.webp": "9257f40b9612a53e979715669ffd83078561367812294b87a3400215ef27b17b",
+      "assets/gen/ui-gift.webp": "61a6978ffd4c8a0465f8ef800f4ee9412761dec3702d87dca67fe790c4f1156d",
+      "assets/gen/ui-growth.webp": "566e7f6ada1741a3fb3d9fc8c12226e9ae566c933cde70787ac38c3b464237d1",
+      "assets/gen/ui-guide.webp": "e08f801d468cb8c052a61598135673c82fd474ac115f23a842047feaa5281080",
+      "assets/gen/ui-guild-hall.webp": "425c2c62efeb0b045e529d6eed729849cbcc7e05f33d50cdcd9b57a06cc1ec90",
+      "assets/gen/ui-guild-raid.webp": "76b064853902f940b15cecdc120e2efb6cec86b5267afc369796ddc1f259922e",
+      "assets/gen/ui-guild.webp": "634437b817612502b35e5271337c8882e00b7dd83cbe721aa0cd9521743a9859",
+      "assets/gen/ui-guildwar-chart.webp": "fb3399fb29ac1d31f014c49ab53b8216429b93122ef4ebfb5678a989ee18bee1",
+      "assets/gen/ui-harbor.webp": "3a401338091ba7cf36ff9e65704be65b3be830982119473a1f35e20fbc692165",
+      "assets/gen/ui-islands.webp": "e74f2624189d9165050de2a0cca00a98b43ab4ce606a63ceb669b69ee8f06877",
+      "assets/gen/ui-lock.webp": "0e3d1b0b1a78d2513676efb018718fe626b502e590c184ddb86a511e51549764",
+      "assets/gen/ui-pact.webp": "6045e3233fe8e8fb875576d0f1ca58315c72b3f4a027511e862fb4b14431c2a2",
+      "assets/gen/ui-portrait-stamp.webp": "01e3d8ebae5bd364758fa1fb55b24ddb9ecb18e7f95af9758e76bd93646d13d7",
+      "assets/gen/ui-quest.webp": "d1cddca16f0d93203ee2d109e69abca9a6cd2efc91a9bcf3d1a4ba04648b3bbb",
+      "assets/gen/ui-rank.webp": "f1969f5632d00b688f604b30a62f08002549932914b6b43b87ef350d823b2fb4",
+      "assets/gen/ui-resource-voyage.webp": "afebb345a1c8588a1c538de7adf6bbafdb8599c919a45bed144d5780887321f0",
+      "assets/gen/ui-scroll.webp": "5f8e17c7af56cb7655930ca7969e047f0a0586b1bb157b1a19d9571fb78af060",
+      "assets/gen/ui-shield-badge.webp": "ffccdd732e1c69d4385bdfc0d69c52e5f89b7ae6d3a2d3d454008ec7d4cdc76c",
+      "assets/gen/ui-ship-log.webp": "c4d3fdd07f6241f682494da2dc2b38413f16773f5904bf45f977cc5438d362b2",
+      "assets/gen/ui-star-empty.webp": "0a8fd23d35fe2b4b0c668d9a93998e2d7382499e84495e362b5a619f8a35a722",
+      "assets/gen/ui-star.webp": "950e43e87c371e0f629b1609aabdfc63da16a7a8ee29d6909d3340f7fcb08df0",
+      "assets/gen/ui-tower-masonry.webp": "9644bf700cb1f4f378bf885603a42390cb36a03c4cc8aac8c27f7ec773c5bc21",
+      "assets/gen/ui-trial-wall.webp": "f0f2bf9ddd52dbf9e61d58731bd30b0b6c19ff0e1692998fa2d429bdd12d9660",
+      "assets/gen/ui-unlock.webp": "f9503aaf22d2a885379b5ddec5254252db3ed141df3657f1e90e7ac1f044a9eb",
+      "assets/gen/ui-voyage-ocean.webp": "b85ae98018764965fce2234c4e8da10ffd5a40d986db5b2ccaa0006d474a9c79",
+      "assets/gen/ui-wax-seal.webp": "a69d07195bce01b395e2b7bd627512bf6ca4f7ed1cd5406b5b4fe9b968451f54",
+      "assets/gen/ui-world-observatory.webp": "854b3b68ecee9477bdfaed88e857c4e704ef81faa5170da0cf8486fcacfe89eb"
+    }
   }
 }

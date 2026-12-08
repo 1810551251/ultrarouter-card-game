@@ -1,0 +1,671 @@
+{
+  "id": "xs117",
+  "name": "闻起蛰",
+  "rarity": "SR",
+  "elem": "water",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#65c9d9",
+  "desc": "闻起蛰在雾林给产妇接生，也在白礁的关押船照料过囚徒和看守。照顾卧病父亲那几年，她最常问的不是他愿不愿说话，而是能否让他再醒一会儿。从别人家接生回来，她发现总有亲属替床上那个人作同一个决定。她在鼓背刻出记号，让还清醒的病人先说愿意或不愿意。傅煤心来找一位老窑工，核对熔龛上的亡者姓名，听说人睡着了，还以为求她敲敲鼓就行。老窑工没留记号，两人便在院里坐了半日，等他自己拉响床边的茶铃才进去。",
+  "base": {
+    "hp": 1648,
+    "atk": 177,
+    "def": 95,
+    "spd": 103,
+    "spAtk": 298,
+    "spDef": 139,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs117-basic",
+      "name": "闻起蛰·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs117-skill-1",
+      "name": "调息拍",
+      "desc": "各恢复 140% 特攻，移除 2 个减益，免控 1 回合；目标下次行动后失去当前生命 5%（不致命）。",
+      "targetDescription": "生命最低两名友方",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "留气温拍：净化硬控时额外恢复 15% 特攻生命。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 140,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 5,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs117-skill-2",
+      "name": "借醒",
+      "desc": "净化其 1 个控制并给予一次额外行动；该人本轮已额外行动则改 +30 怒；行动后损失当前生命 15%（不致命）。",
+      "targetDescription": "己方攻击最高的另一人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 15,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs117-skill-3",
+        "name": "回调",
+        "desc": "目标下次接受治疗时，额外恢复前次借醒自损的 50%，最多 100% 特攻；每人每场两次。",
+        "targetDescription": "已接受借醒的友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs117-skill-4",
+        "name": "眨鼓",
+        "desc": "每第三次普攻改为 150% 特攻并 -15 怒。",
+        "targetDescription": "常规攻击目标",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs117/assets/portrait.webp",
+  "battleImg": "content/cards/xs117/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs117.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs117.png",
+        "file": "portrait.webp",
+        "bytes": 425260
+      },
+      "battle": {
+        "sourceFile": "xs117.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs117.png",
+        "file": "portrait-cut.webp",
+        "bytes": 425260
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs117",
+    "number": 117,
+    "name": "闻起蛰",
+    "title": "借醒人",
+    "rarity": "SR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
+    "group": "远岸来信",
+    "faction": "驮址，随病床与产房走，鼓背刻着病人自认的记号",
+    "origin": "天赋异能（调息拍、借醒）",
+    "address": "驮址，随病床与产房走，鼓背刻着病人自认的记号",
+    "biography": "闻起蛰在雾林给产妇接生，也在白礁的关押船照料过囚徒和看守。照顾卧病父亲那几年，她最常问的不是他愿不愿说话，而是能否让他再醒一会儿。从别人家接生回来，她发现总有亲属替床上那个人作同一个决定。她在鼓背刻出记号，让还清醒的病人先说愿意或不愿意。傅煤心来找一位老窑工，核对熔龛上的亡者姓名，听说人睡着了，还以为求她敲敲鼓就行。老窑工没留记号，两人便在院里坐了半日，等他自己拉响床边的茶铃才进去。",
+    "appearance": "闻起蛰是温柔有力的鼓医少女，乌黑长发编作细辫，在后脑盘成小簇，辫梢以青铜叶片收束，像春日泥土里刚舒展开的根。她的眼睛是清澈的暖褐色，眉毛偏浓，眉心稍拧便显得认真，一笑又柔成弯弯的月。姜黄对襟短衣叠着米白裙片，深青长裤收进软靴，腰间药布包缝着细小芽纹；两只青铜半月护腕并起，恰好成为一面玲珑的小鼓。她俯身把手腕缓缓靠拢，指尖轻点鼓沿，唇边留着鼓励的笑；动作一下一下放得很慢，像愿意等每个疲倦的人重新找到自己的呼吸。",
+    "event": "父亲临终，她第一次坐在床边没击鼓。老人自然醒了片刻，只说窗外的猪跑错院子，便又安睡。几年后，新生产的母亲因疲倦合眼，家属要起蛰催她听孩子的第一声。她先查鼓背，认出产妇亲自许过的记号，才轻敲一下。女人睁眼只说想喝水。起蛰把水交给她，没让一屋人借这点清醒逼她讲话。",
+    "abilities": [
+      {
+        "name": "调息拍",
+        "description": "她坐在两张铺之间，不急着催人吸气，先敲出够大家慢慢吐完的一拍。挨着坐的几个人渐渐肯放下硬撑的肩膀，伤疲和两样轻微的不适都能缓一缓。鼓声收了，原来痛的地方仍在原处。能喘着气把话说完，和病已经好全，是两回事。"
+      },
+      {
+        "name": "借醒",
+        "description": "两腕合拢，铜面被轻敲一下，昏沉者的指背便显出那圈暗青，先前僵住的指节或眼睑能重新动一动。醒来的这点劲本来就余在他自己身体里，够他多做一件事，未必要说谁想听的话。同一口气之内再敲，第二个动作借不出来。"
+      },
+      {
+        "name": "回调",
+        "description": "手上那一点借力用尽，病人的手臂可能比先前更软，刚捧过水杯的手连杯底都托不牢。起蛰在下一遍调理时把拍子放稳，替人缓去一部分后劲，仍让另一个人接着杯子。已经走掉的年月与失去的血肉，都不在鼓声能带回来的东西里。"
+      },
+      {
+        "name": "眨鼓",
+        "description": "在一间不宜出声的屋里，她抬腕让鼓面进入对方眼底，两人目光一碰，她就应着腕上的一拍眨眼。正凝神的那人喉头忽然一跳，本来要一口气说完的话，从中间岔了开来。旁边的人只听见衣袖摩擦，没接住她的目光，还能接着说自己的话。"
+      }
+    ],
+    "related": "傅煤心（来核对熔龛亡者姓名）、老窑工、卧病的父亲、产妇",
+    "skills": [
+      {
+        "id": "xs117-skill-1",
+        "name": "调息拍",
+        "type": "小技能",
+        "target": "生命最低两名友方",
+        "text": "各恢复 140% 特攻，移除 2 个减益，免控 1 回合；目标下次行动后失去当前生命 5%（不致命）。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "留气温拍：净化硬控时额外恢复 15% 特攻生命。",
+        "visual": "铜鼓一拍低过一拍，暗青圆纹从病人指背缓缓舒展；她先等紧绷的肩落下，再敲开一圈温金气浪，让重新睁开的眼和呼吸一起赶上这一拍。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "调息拍",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 140,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 5,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs117-skill-2",
+        "name": "借醒",
+        "type": "必杀",
+        "target": "己方攻击最高的另一人",
+        "text": "净化其 1 个控制并给予一次额外行动；该人本轮已额外行动则改 +30 怒；行动后损失当前生命 15%（不致命）。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "两腕合拢，铜面被轻敲一下，昏沉者的指背便显出那圈暗青，先前僵住的指节或眼睑能重新动一动。醒来的这点劲本来就余在他自己身体里，够他多做一件事，未必要说谁想听的话。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "借醒",
+        "quantities": [
+          {
+            "value": 15,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs117-skill-3",
+        "name": "回调",
+        "type": "被动",
+        "target": "已接受借醒的友方",
+        "text": "目标下次接受治疗时，额外恢复前次借醒自损的 50%，最多 100% 特攻；每人每场两次。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "手上那一点借力用尽，病人的手臂可能比先前更软，刚捧过水杯的手连杯底都托不牢。起蛰在下一遍调理时把拍子放稳，替人缓去一部分后劲，仍让另一个人接着杯子。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "回调",
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs117-skill-4",
+        "name": "眨鼓",
+        "type": "被动",
+        "target": "常规攻击目标",
+        "text": "每第三次普攻改为 150% 特攻并 -15 怒。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "在一间不宜出声的屋里，她抬腕让鼓面进入对方眼底，两人目光一碰，她就应着腕上的一拍眨眼。正凝神的那人喉头忽然一跳，本来要一口气说完的话，从中间岔了开来。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "眨鼓",
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs117-basic",
+      "name": "闻起蛰·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "借出的鼓点很轻，旁人先看到的是床上那只手的手背，有圈暗青脉纹悄悄浮出皮肤。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "调息拍",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1648,
+      "speed": 103,
+      "atk": 177,
+      "def": 95,
+      "spAtk": 298,
+      "spDef": 139
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与支援定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "调息拍 · 专精",
+        "text": "治疗时目标生命低于 25%，额外恢复 60% 特攻。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs043",
+        "targetIds": [
+          "xs043"
+        ],
+        "name": "闻起蛰 × 傅煤心",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs140",
+        "targetIds": [
+          "xs140"
+        ],
+        "name": "闻起蛰 × 荻望实",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +9%",
+        "percent": 9,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs126",
+        "targetIds": [
+          "xs126"
+        ],
+        "name": "闻起蛰 × 颜晚汀",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +10%",
+        "percent": 10,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs039",
+        "targetIds": [
+          "xs039"
+        ],
+        "name": "闻起蛰 × 解弦川",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs043",
+        "name": "傅煤心",
+        "type": "生平原句",
+        "text": "傅煤心来找一位老窑工，核对熔龛上的亡者姓名，听说人睡着了，还以为求她敲敲鼓就行。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Emporio_Ivankov",
+      "originalName": "伊万科夫",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "117-闻起蛰借醒人",
+      "image": "assets/characters/Emporio_Ivankov.jpg",
+      "face": "assets/characters/Emporio_Ivankov-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c03+c09+c16",
+      "originalSkillNames": [
+        "治愈荷尔蒙",
+        "亢奋荷尔蒙",
+        "激素回调",
+        "死亡媚眼"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "净化者本人被先手沉默时链条失效；低伤害让成长队有时间。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "anchorNames": [
+          "寻宝女王",
+          "时雨",
+          "织星"
+        ],
+        "anchorWeights": [
+          0.333333333,
+          0.333333333,
+          0.333333333
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1343.333333333,
+          "atk": 253.333333333,
+          "def": 99,
+          "spd": 114.333333333,
+          "cr": 7.666666667,
+          "cd": 151.666666667,
+          "ehr": 6.666666667,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 1544.833333333,
+          "atk": 291.333333333,
+          "def": 108.9,
+          "spd": 114.333333333,
+          "cr": 7.666666667,
+          "cd": 151.666666667,
+          "ehr": 6.666666667,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 608,
+            "speed": 57,
+            "atk": 38,
+            "def": 49,
+            "spAtk": 64,
+            "spDef": 72
+          },
+          "base": {
+            "hp": 608,
+            "atk": 38,
+            "def": 49,
+            "spd": 57
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 570,
+          "mainAttack": 62.666666667,
+          "defense": 56.333333333,
+          "speed": 64.333333333
+        },
+        "factors": {
+          "hp": 1.066666667,
+          "mainAttack": 1.021276596,
+          "defense": 1.073964497,
+          "speed": 0.9
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.59375,
+          "physicalDefense": 0.809917355,
+          "specialDefense": 1.190082645
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "能喘着气把话说完，和病已经好全，是两回事。同一口气之内再敲，第二个动作借不出来。",
+    "mechanic": {
+      "title": "借醒人",
+      "summary": "调息拍：各恢复 140% 特攻，移除 2 个减益，免控 1 回合；目标下次行动后失去当前生命 5%（不致命）。 借醒：净化其 1 个控制并给予一次额外行动；该人本轮已额外行动则改 +30 怒；行动后损失当前生命 15%（不致命）。",
+      "highlights": [
+        "调息拍",
+        "借醒",
+        "回调",
+        "眨鼓"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "调息拍",
+        "text": "能喘着气把话说完，和病已经好全，是两回事。"
+      },
+      {
+        "name": "借醒",
+        "text": "同一口气之内再敲，第二个动作借不出来。"
+      },
+      {
+        "name": "回调",
+        "text": "已经走掉的年月与失去的血肉，都不在鼓声能带回来的东西里。"
+      },
+      {
+        "name": "眨鼓",
+        "text": "旁边的人只听见衣袖摩擦，没接住她的目光，还能接着说自己的话。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "姜黄为主，青铜绿为辅，米白与墨黑点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs117-basic",
+          "name": "闻起蛰·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "借出的鼓点很轻，旁人先看到的是床上那只手的手背，有圈暗青脉纹悄悄浮出皮肤。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "调息拍"
+        },
+        "skills": [
+          {
+            "id": "xs117-skill-1",
+            "name": "调息拍",
+            "type": "小技能",
+            "target": "生命最低两名友方",
+            "text": "各恢复 140% 特攻，移除 2 个减益，免控 1 回合；目标下次行动后失去当前生命 5%（不致命）。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "留气温拍：净化硬控时额外恢复 15% 特攻生命。",
+            "visual": "铜鼓一拍低过一拍，暗青圆纹从病人指背缓缓舒展；她先等紧绷的肩落下，再敲开一圈温金气浪，让重新睁开的眼和呼吸一起赶上这一拍。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "调息拍",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs117-skill-2",
+            "name": "借醒",
+            "type": "必杀",
+            "target": "己方攻击最高的另一人",
+            "text": "净化其 1 个控制并给予一次额外行动；该人本轮已额外行动则改 +30 怒；行动后损失当前生命 15%（不致命）。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "两腕合拢，铜面被轻敲一下，昏沉者的指背便显出那圈暗青，先前僵住的指节或眼睑能重新动一动。醒来的这点劲本来就余在他自己身体里，够他多做一件事，未必要说谁想听的话。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "借醒"
+          },
+          {
+            "id": "xs117-skill-3",
+            "name": "回调",
+            "type": "被动",
+            "target": "已接受借醒的友方",
+            "text": "目标下次接受治疗时，额外恢复前次借醒自损的 50%，最多 100% 特攻；每人每场两次。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "手上那一点借力用尽，病人的手臂可能比先前更软，刚捧过水杯的手连杯底都托不牢。起蛰在下一遍调理时把拍子放稳，替人缓去一部分后劲，仍让另一个人接着杯子。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "回调"
+          },
+          {
+            "id": "xs117-skill-4",
+            "name": "眨鼓",
+            "type": "被动",
+            "target": "常规攻击目标",
+            "text": "每第三次普攻改为 150% 特攻并 -15 怒。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "在一间不宜出声的屋里，她抬腕让鼓面进入对方眼底，两人目光一碰，她就应着腕上的一拍眨眼。正凝神的那人喉头忽然一跳，本来要一口气说完的话，从中间岔了开来。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "眨鼓"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "patients heal140 cleanse immune",
+    "ultimate": "carry relay"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

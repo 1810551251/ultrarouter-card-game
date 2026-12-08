@@ -174,7 +174,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "palette": "铁灰与赭红为主，熔釉橙、铜棕发色和米白点缀",
     "importedAt": "2026-12-04",
@@ -199,13 +199,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 278248,
-        "sha256": "abd68af5a03cab8e980aa9ffd82bef1a2da712ab40898c670bf2bca461dd7dc1",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2142364,
+        "sha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 铁灰与赭红为主，熔釉橙、铜棕发色和_1796330896349-bf4wiothzvv_01.png",
@@ -225,13 +221,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 278248,
-        "sha256": "abd68af5a03cab8e980aa9ffd82bef1a2da712ab40898c670bf2bca461dd7dc1",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2142364,
+        "sha256": "96f7cfba9cd470042d373e7a891732984a619f33a808c59dd53d411fcc64a872",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -807,19 +799,16 @@
     "ultimate": "all m210 shatter"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs046/card.json",
-      "sha256": "d0b49ea27df6cd68d70a1490aa80fbe905a9af6d30fa73f4092782ca95976d84"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

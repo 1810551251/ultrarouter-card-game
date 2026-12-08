@@ -1,0 +1,576 @@
+{
+  "id": "xs111",
+  "name": "曲补春",
+  "rarity": "A",
+  "elem": "star",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#ddbf79",
+  "desc": "曲补春给天台治过骨伤，也替燕差池修过整队影偶。他曾偷偷给过世的老师做过肖像偶，连伸手要针的动作都学全了，在老师家人的饭桌旁，却不知道该把最爱吃的那道菜端给谁。那以后铺里仍挂着老师的招牌，但他不做亡者肖像，只替活人治伤、替有原件的物品复原。",
+  "base": {
+    "hp": 1092,
+    "atk": 98,
+    "def": 59,
+    "spd": 102,
+    "spAtk": 165,
+    "spDef": 87,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 15
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs111-basic",
+      "name": "曲补春·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs111-skill-1",
+      "name": "补构",
+      "desc": "修复 200% 特攻；没有召唤物时改治疗生命最低本体 100% 特攻。",
+      "targetDescription": "我方最残召唤物",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "原榫复位：修复一只当前生命比例不高于30%的存活召唤物时，本次修复倍率由200%提高至220%特攻。每大回合一次；无召唤物时的本体治疗仍为100%，不追加重建次数或复活本体。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 200,
+          "unit": "%"
+        },
+        {
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs111-skill-2",
+      "name": "领偶",
+      "desc": "恢复该召唤物 50% 继承生命，持续2回合；每只每场一次，没有记录则治疗最低生命友方 160% 特攻，不复活本体卡。",
+      "targetDescription": "一只已消失的己方普通召唤物",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 50,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 160,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs111-skill-3",
+        "name": "留构印",
+        "desc": "自己普攻命中后，下一只召唤物攻击同一目标额外 30% 继承攻击；每轮一次，所有召唤物共享一个指令。",
+        "targetDescription": "己方召唤物",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs111/assets/portrait.webp",
+  "battleImg": "content/cards/xs111/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs111.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs111.png",
+        "file": "portrait.webp",
+        "bytes": 380536
+      },
+      "battle": {
+        "sourceFile": "xs111.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs111.png",
+        "file": "portrait-cut.webp",
+        "bytes": 380536
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs111",
+    "number": 111,
+    "name": "曲补春",
+    "title": "第二次上弦",
+    "rarity": "A",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "star",
+    "elementLabel": "星",
+    "color": "#ddbf79",
+    "group": "远岸来信",
+    "faction": "钉址，悬天台修偶铺，招牌仍挂着老师的名字",
+    "origin": "天赋异能（留构印、补构）",
+    "address": "钉址，悬天台修偶铺，招牌仍挂着老师的名字",
+    "biography": "曲补春给天台治过骨伤，也替燕差池修过整队影偶。他曾偷偷给过世的老师做过肖像偶，连伸手要针的动作都学全了，在老师家人的饭桌旁，却不知道该把最爱吃的那道菜端给谁。那以后铺里仍挂着老师的招牌，但他不做亡者肖像，只替活人治伤、替有原件的物品复原。",
+    "appearance": "曲补春是神情专注的玩具匠少女，黑发中一缕奶白挑染从额前垂下，正好分开一圆一方的两片小镜片，像把严谨与好奇各留了一半。她的蜜棕眼睛透着暖光，脸颊清秀，抿唇时右侧浮出极浅的窝。桔褐短工装外套有宽大白边口袋，围裙式短裙配深棕长裤，靴面缀两枚小齿轮扣；左手戴柔软白布套，右手黄铜指环由细链相连。她将机械兔捧到眼前，侧头追着齿轮的转动，指环之间展开淡蓝细线；微蹙的眉忽然松开，像刚替一件被遗忘的玩具找回了心跳。",
+    "event": "一名母亲带来亡女做的木狗，只想听它再叫一次。补春照原构印修好，木狗只会摇尾巴。他拿出发声簧片，看见原结构里没有装簧的孔，又放下了。母亲先笑起来，说女儿生前确实没学会做会叫的狗。往后家属带来旧玩具，补春都会先问：想修好的，究竟是这件东西，还是后来没来得及做的另一件？",
+    "abilities": [
+      {
+        "name": "留构印",
+        "description": "一件造物还完整时，他用左手托住分量，右手的铜环逐一对过榫眼和转轴。蓝线在原物上合拢一次，就替他存下一份结构。若来的只是半只木偶，或一张家人想念另半张脸的口述，他能听人把话说完，环间却不会因此多出那份缺件。"
+      },
+      {
+        "name": "补构",
+        "description": "取出存过的蓝线，散在台上的腿、木销、尾巴各自沿线归位，木狗把肚皮从桌面上撑起来，短暂摇了两下尾巴。每一具只够这样站起一回。它从前没有做过的动作不会添进来，哪怕满屋子的人都正等着听一声叫。"
+      },
+      {
+        "name": "领偶",
+        "description": "一只柜子歪下来，他伸手指向柜沿，接着启动的那个偶便朝同一处伸手，把自己的推力叠在他的推力上。架上十来个偶仍各自垂着胳膊，不会因为他的一个手势统统活转。两只手接不住的分量，总还得开口请人来帮忙。"
+      },
+      {
+        "name": "分账术",
+        "description": "木箱里没有可据构印复原的东西，来的若是个活生生受伤的人，他便把黄铜指环摘到一旁，用自己的外科手艺接骨、照料伤口。白布托住伤臂时，他会停下来，等病人自己说疼在哪里。蓝线能催木狗再站一次，不能命令一条腿马上好起来。"
+      }
+    ],
+    "related": "燕差池（影偶班）、亡师、带来木狗的母亲",
+    "skills": [
+      {
+        "id": "xs111-skill-1",
+        "name": "补构",
+        "type": "小技能",
+        "target": "我方最残召唤物",
+        "text": "修复 200% 特攻；没有召唤物时改治疗生命最低本体 100% 特攻。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "原榫复位：修复一只当前生命比例不高于30%的存活召唤物时，本次修复倍率由200%提高至220%特攻。每大回合一次；无召唤物时的本体治疗仍为100%，不追加重建次数或复活本体。",
+        "visual": "黄铜指环逐一对准原件榫眼，蓝色结构线从掌下升成透明骨架；木销、折腿与旧尾各归原位，机关胸口亮起一道合拢的细缝，才试着重新站稳。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "补构",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 200,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs111-skill-2",
+        "name": "领偶",
+        "type": "必杀",
+        "target": "一只已消失的己方普通召唤物",
+        "text": "恢复该召唤物 50% 继承生命，持续2回合；每只每场一次，没有记录则治疗最低生命友方 160% 特攻，不复活本体卡。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "一只柜子歪下来，他伸手指向柜沿，接着启动的那个偶便朝同一处伸手，把自己的推力叠在他的推力上。架上十来个偶仍各自垂着胳膊，不会因为他的一个手势统统活转。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "领偶",
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 160,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs111-skill-3",
+        "name": "留构印",
+        "type": "被动",
+        "target": "己方召唤物",
+        "text": "自己普攻命中后，下一只召唤物攻击同一目标额外 30% 继承攻击；每轮一次，所有召唤物共享一个指令。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "一件造物还完整时，他用左手托住分量，右手的铜环逐一对过榫眼和转轴。蓝线在原物上合拢一次，就替他存下一份结构。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "留构印",
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs111-basic",
+      "name": "曲补春·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "他将右手悬在旧木壳上，环间会牵开一张蓝线图，线条恰好没进原有的接缝里，像工匠还没来得及擦掉的底稿。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "留构印",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1092,
+      "speed": 102,
+      "atk": 98,
+      "def": 59,
+      "spAtk": 165,
+      "spDef": 87
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与支援定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "补构 · 专精",
+        "text": "被修复召唤物攻击 +15% 持续 2 回合。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs051",
+        "targetIds": [
+          "xs051"
+        ],
+        "name": "曲补春 × 燕差池",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +13%",
+        "percent": 13,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs078",
+        "targetIds": [
+          "xs078"
+        ],
+        "name": "曲补春 × 宗拾夜",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +9%",
+        "percent": 9,
+        "stat": "spatk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs051",
+        "name": "燕差池",
+        "type": "生平原句",
+        "text": "曲补春给天台治过骨伤，也替燕差池修过整队影偶。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Dr_Hogback",
+      "originalName": "霍古巴克",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "111-曲补春第二次上弦",
+      "image": "assets/characters/Dr_Hogback.jpg",
+      "face": "assets/characters/Dr_Hogback-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c02+c20+c21",
+      "originalSkillNames": [
+        "外科·修复造物",
+        "拼接外科·再组装",
+        "医生的指令"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "梦魇、饼干兵与痛苦球共用2位；潮湿泡软饼干，净化梦源或硬控造梦者清梦魇，群攻同时处理本体和造物。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/support",
+        "anchorIds": [
+          "c02",
+          "c20",
+          "c21"
+        ],
+        "anchorNames": [
+          "小满",
+          "暖弦",
+          "柚芽"
+        ],
+        "anchorWeights": [
+          0.333333333,
+          0.333333333,
+          0.333333333
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 910,
+          "atk": 131.666666667,
+          "def": 66.666666667,
+          "spd": 102,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 15
+        },
+        "anchorBase": {
+          "hp": 1092,
+          "atk": 164.583333333,
+          "def": 73.333333333,
+          "spd": 102,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 15
+        },
+        "original": {
+          "stats": {
+            "hp": 400,
+            "speed": 37,
+            "atk": 25,
+            "def": 32,
+            "spAtk": 42,
+            "spDef": 47
+          },
+          "base": {
+            "hp": 400,
+            "atk": 25,
+            "def": 32,
+            "spd": 37
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 400,
+          "mainAttack": 42,
+          "defense": 39.5,
+          "speed": 37
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.595238095,
+          "physicalDefense": 0.810126582,
+          "specialDefense": 1.189873418
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若来的只是半只木偶，或一张家人想念另半张脸的口述，他能听人把话说完，环间却不会因此多出那份缺件。它从前没有做过的动作不会添进来，哪怕满屋子的人都正等着听一声叫。",
+    "mechanic": {
+      "title": "第二次上弦",
+      "summary": "补构：修复 200% 特攻；没有召唤物时改治疗生命最低本体 100% 特攻。 领偶：恢复该召唤物 50% 继承生命，持续2回合；每只每场一次，没有记录则治疗最低生命友方 160% 特攻，不复活本体卡。",
+      "highlights": [
+        "留构印",
+        "补构",
+        "领偶",
+        "分账术"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "留构印",
+        "text": "若来的只是半只木偶，或一张家人想念另半张脸的口述，他能听人把话说完，环间却不会因此多出那份缺件。"
+      },
+      {
+        "name": "补构",
+        "text": "它从前没有做过的动作不会添进来，哪怕满屋子的人都正等着听一声叫。"
+      },
+      {
+        "name": "领偶",
+        "text": "两只手接不住的分量，总还得开口请人来帮忙。"
+      },
+      {
+        "name": "分账术",
+        "text": "蓝线能催木狗再站一次，不能命令一条腿马上好起来。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "桔褐为主，奶油白为辅，黄铜与晴蓝点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs111-basic",
+          "name": "曲补春·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "他将右手悬在旧木壳上，环间会牵开一张蓝线图，线条恰好没进原有的接缝里，像工匠还没来得及擦掉的底稿。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "留构印"
+        },
+        "skills": [
+          {
+            "id": "xs111-skill-1",
+            "name": "补构",
+            "type": "小技能",
+            "target": "我方最残召唤物",
+            "text": "修复 200% 特攻；没有召唤物时改治疗生命最低本体 100% 特攻。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "原榫复位：修复一只当前生命比例不高于30%的存活召唤物时，本次修复倍率由200%提高至220%特攻。每大回合一次；无召唤物时的本体治疗仍为100%，不追加重建次数或复活本体。",
+            "visual": "黄铜指环逐一对准原件榫眼，蓝色结构线从掌下升成透明骨架；木销、折腿与旧尾各归原位，机关胸口亮起一道合拢的细缝，才试着重新站稳。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "补构",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs111-skill-2",
+            "name": "领偶",
+            "type": "必杀",
+            "target": "一只已消失的己方普通召唤物",
+            "text": "恢复该召唤物 50% 继承生命，持续2回合；每只每场一次，没有记录则治疗最低生命友方 160% 特攻，不复活本体卡。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "一只柜子歪下来，他伸手指向柜沿，接着启动的那个偶便朝同一处伸手，把自己的推力叠在他的推力上。架上十来个偶仍各自垂着胳膊，不会因为他的一个手势统统活转。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "领偶"
+          },
+          {
+            "id": "xs111-skill-3",
+            "name": "留构印",
+            "type": "被动",
+            "target": "己方召唤物",
+            "text": "自己普攻命中后，下一只召唤物攻击同一目标额外 30% 继承攻击；每轮一次，所有召唤物共享一个指令。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "一件造物还完整时，他用左手托住分量，右手的铜环逐一对过榫眼和转轴。蓝线在原物上合拢一次，就替他存下一份结构。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "留构印"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "patient heal100 repair",
+    "ultimate": "patient heal160 repair"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

@@ -38,7 +38,16 @@ type GachaArtifactGrowth struct {
 	LateHP         int   `json:"late_hp"`
 }
 
+type GachaArtifactExperience struct {
+	Base      int            `json:"base"`
+	Linear    int            `json:"linear"`
+	Quadratic int            `json:"quadratic"`
+	Stones    map[string]int `json:"stones"`
+	Fodder    map[string]int `json:"fodder"`
+}
+
 type GachaArtifactGradeRules struct {
+	Experience  GachaArtifactExperience        `json:"experience"`
 	LevelMax    int                            `json:"level_max"`
 	RankMax     int                            `json:"rank_max"`
 	GemDefault  string                         `json:"gem_default"`
@@ -66,7 +75,7 @@ var gachaArtifactGrades = func() GachaArtifactGradeRules {
 		panic(err)
 	}
 	ids := []string{"white", "green", "blue", "purple", "gold", "orange", "red"}
-	if len(rules.Qualities) != len(ids) || rules.LevelMax != 120 || rules.RankMax != 12 || rules.GemDefault != "blue" || rules.ChipDefault != "purple" || rules.Growth.EarlySteps != 12 || rules.Growth.LateEvery < 1 || rules.Growth.LateHP < 1 || len(rules.Growth.QualityPercent) != len(ids) || rules.LevelCost.Base < 1 || rules.LevelCost.Linear < 1 || rules.LevelCost.SquareDivisor < 1 || rules.LevelCost.OreBase < 1 || rules.LevelCost.OreEvery < 1 {
+	if len(rules.Qualities) != len(ids) || rules.LevelMax != 150 || rules.RankMax != 60 || rules.GemDefault != "blue" || rules.ChipDefault != "purple" || rules.Growth.EarlySteps != 12 || rules.Growth.LateEvery < 1 || rules.Growth.LateHP < 1 || len(rules.Growth.QualityPercent) != len(ids) || rules.LevelCost.Base < 1 || rules.LevelCost.Linear < 1 || rules.LevelCost.SquareDivisor < 1 || rules.LevelCost.OreBase < 1 || rules.LevelCost.OreEvery < 1 {
 		panic("invalid artifact progression")
 	}
 	total := 0
@@ -84,7 +93,7 @@ var gachaArtifactGrades = func() GachaArtifactGradeRules {
 			panic("invalid artifact rank costs")
 		}
 	}
-	knownEffects := []string{"rage", "rage_gain", "shield", "skill", "heal", "counter", "leech"}
+	knownEffects := []string{"atk", "hp", "def", "spd", "cr", "cd"}
 	for _, family := range []string{"ruby", "jade", "sapphire", "wind", "amethyst", "edge", "aegis", "tempo"} {
 		spec := rules.Families[family]
 		if len(spec.Base) != len(ids) || spec.Base[0] < 0 || len(spec.Rare) != 3 || spec.RankEffect.Name == "" || !slices.Contains(knownEffects, spec.RankEffect.Effect) {
@@ -105,8 +114,11 @@ var gachaArtifactGrades = func() GachaArtifactGradeRules {
 }()
 
 type gachaArtifactKey struct {
+	ChipV4                *gachaChipIdentity
+	Gem                   *gachaGemIdentity
 	Base, Family, Quality string
 	Level, Rank           int
+	XP                    int
 	Chip                  bool
 }
 
@@ -130,9 +142,18 @@ func (item gachaArtifactKey) defaultQuality() string {
 }
 
 func (item gachaArtifactKey) id() string {
+	if item.ChipV4 != nil {
+		return item.chipID()
+	}
+	if item.Gem != nil {
+		return item.gemID()
+	}
 	id := item.Base
 	if item.Quality != item.defaultQuality() {
 		id += "~" + item.Quality
+	}
+	if item.XP > 0 {
+		return fmt.Sprintf("%s!%d.%d.%d", id, item.Level, item.Rank, item.XP)
 	}
 	if item.Level == 1 && item.Rank == 1 {
 		return id
@@ -149,6 +170,12 @@ func gachaArtifactGradeIndex(quality string) int {
 }
 
 func parseGachaArtifactKey(id string) (gachaArtifactKey, bool) {
+	if strings.HasPrefix(id, "c4:") {
+		return parseGachaChipV4(id)
+	}
+	if strings.HasPrefix(id, "g2:") {
+		return parseGachaGemKey(id)
+	}
 	if len(id) == 0 || len(id) > 40 {
 		return gachaArtifactKey{}, false
 	}
@@ -184,7 +211,14 @@ func parseGachaArtifactKey(id string) (gachaArtifactKey, bool) {
 			if err != nil {
 				return gachaArtifactKey{}, false
 			}
-			item.Rank, err = strconv.Atoi(rank)
+			rankText, xpText, hasXP := strings.Cut(rank, ".")
+			if hasXP {
+				item.XP, err = strconv.Atoi(xpText)
+				if err != nil || item.XP <= 0 {
+					return gachaArtifactKey{}, false
+				}
+			}
+			item.Rank, err = strconv.Atoi(rankText)
 			if err != nil {
 				return gachaArtifactKey{}, false
 			}
@@ -194,6 +228,9 @@ func parseGachaArtifactKey(id string) (gachaArtifactKey, bool) {
 		return gachaArtifactKey{}, false
 	}
 	if item.Rank > 1 && item.Level < gachaArtifactGrades.RankLevels[item.Rank-2] && (graded || item.Rank > min(12, item.Level-1)) {
+		return gachaArtifactKey{}, false
+	}
+	if item.XP < 0 || item.Level == 150 && item.XP != 0 || item.Level < 150 && item.XP >= gachaArtifactXPNeeded(item.Level) {
 		return gachaArtifactKey{}, false
 	}
 	return item, item.id() == id
@@ -213,6 +250,12 @@ func gachaArtifactQualityAt(roll int) string {
 }
 
 func (item gachaArtifactKey) name() string {
+	if item.ChipV4 != nil {
+		return fmt.Sprintf("%s·%s·%d号", gachaChips.Qualities[chipQualityIndex(item.Quality)].Name, gachaChips.Families[item.Family].Name, item.ChipV4.Slot)
+	}
+	if item.Gem != nil {
+		return gachaGems.Qualities[gemQualityIndex(item.Quality)].Name + "·" + gachaGems.Families[item.Family].Name + "·" + gachaGems.Tendencies[item.Gem.Tendency].Name
+	}
 	return gachaArtifactGrades.Qualities[gachaArtifactGradeIndex(item.Quality)].Name + "·" + gachaItems.Items[item.Base].Name
 }
 
@@ -222,15 +265,21 @@ func gachaArtifactLevelPrice(level int) (int, int) {
 }
 
 func advanceGachaArtifact(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult) error {
+	if err := validateGachaArtifactIntent(intent); err != nil {
+		return err
+	}
 	own := state.Girls[*intent.GirlID]
 	item, ok := parseGachaArtifactKey(*intent.ItemID)
+	if ok && (item.Gem != nil || item.ChipV4 != nil) {
+		return ErrGachaIntent
+	}
 	if !ok || own == nil || own.Star < 1 {
 		return ErrGachaIntent
 	}
 	index := *intent.Count - 1
-	slots, mat, ticket := own.Gems, gachaEquipment.Refinement.GemMat, "gem_ticket"
+	slots, stock := own.Gems, state.GemInventory
 	if item.Chip {
-		slots, mat, ticket = own.Chips, gachaEquipment.Refinement.ChipMat, "chip_ticket"
+		slots, stock = own.Chips, state.ChipInventory
 		if index < 0 || index >= len(gachaCultivation.Artifacts.ChipStars) || own.Star < gachaCultivation.Artifacts.ChipStars[index] || own.ChipLocks&(1<<index) != 0 {
 			return ErrGachaCultivationLocked
 		}
@@ -240,27 +289,34 @@ func advanceGachaArtifact(state *GachaGameState, intent GachaActionIntent, resul
 	if index < 0 || index >= len(slots) || slots[index] != *intent.ItemID {
 		return ErrGachaCultivationLocked
 	}
-	second, cost, extra := "forge_ore", 0, 0
 	if strings.HasSuffix(intent.Action, "_rank") {
-		if item.Rank >= gachaArtifactGrades.RankMax || item.Level < gachaArtifactGrades.RankLevels[item.Rank-1] {
+		if item.Rank >= gachaArtifactGrades.RankMax {
 			return ErrGachaCultivationLocked
 		}
-		mat, second, cost, extra = gachaEquipment.StarMat, ticket, gachaArtifactGrades.RankRivets[item.Rank-1], gachaArtifactGrades.RankTickets[item.Rank-1]
+		fodder := item
+		fodder.Level, fodder.Rank, fodder.XP = 1, 1, 0
+		key, cost := fodder.id(), gachaArtifactGrades.RankRivets[item.Rank-1]
+		materials := intent.Materials
+		if materials == nil {
+			materials = map[string]int{key: cost}
+		}
+		for id, n := range materials {
+			if stock[id] < n {
+				return ErrGachaFunds
+			}
+		}
+		for id, n := range materials {
+			stock[id] -= n
+		}
 		item.Rank++
+		result.Drops = append(result.Drops, fmt.Sprintf("同名、同品质、同编号副本 −%d", cost))
 	} else {
-		if item.Level >= gachaArtifactGrades.LevelMax {
-			return ErrGachaCultivationLocked
+		if err := feedGachaArtifact(state, &item, intent, result); err != nil {
+			return err
 		}
-		cost, extra = gachaArtifactLevelPrice(item.Level)
-		item.Level++
 	}
-	if state.Mats[mat] < cost || state.Mats[second] < extra {
-		return ErrGachaFunds
-	}
-	state.Mats[mat] -= cost
-	state.Mats[second] -= extra
 	slots[index] = item.id()
-	result.Drops = append(result.Drops, fmt.Sprintf("%s · Lv.%d / %d阶 · %s -%d · %s -%d", item.name(), item.Level, item.Rank, gachaItems.Items[mat].Name, cost, gachaItems.Items[second].Name, extra))
+	result.Drops = append(result.Drops, fmt.Sprintf("%s · Lv.%d / %d阶 · 经验%d/%d", item.name(), item.Level, item.Rank, item.XP, gachaArtifactXPNeeded(item.Level)))
 	return nil
 }
 
@@ -274,7 +330,7 @@ func gachaEquippedArtifactGradesFor(own *GachaOwnedGirl, qualityGrowth bool) (Ga
 	for _, slots := range [][]string{own.Gems, own.Chips} {
 		for _, key := range slots {
 			item, ok := parseGachaArtifactKey(key)
-			if !ok {
+			if !ok || item.Gem != nil || item.ChipV4 != nil {
 				continue
 			}
 			spec := gachaEquipment.Refinement.Gems[item.Family]
@@ -318,7 +374,8 @@ func gachaEquippedArtifactGradesFor(own *GachaOwnedGirl, qualityGrowth bool) (Ga
 	}
 	effects := make([]GachaRefinementEffect, 0, len(strongest))
 	for _, id := range slices.Sorted(maps.Keys(strongest)) {
-		effects = append(effects, strongest[id])
+		effect := strongest[id]
+		flat.addCultivationStat(effect.Effect, effect.Value)
 	}
 	return flat, effects
 }

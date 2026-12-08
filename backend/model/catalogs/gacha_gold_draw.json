@@ -1,0 +1,15 @@
+{
+  "version": "gold-20261205-v2",
+  "cost": 5000,
+  "daily_limit": 3,
+  "timezone": "Asia/Shanghai",
+  "prizes": [
+    {"gold": 1000, "weight": 40},
+    {"gold": 2000, "weight": 25},
+    {"gold": 5000, "weight": 15},
+    {"gold": 10000, "weight": 10},
+    {"gold": 20000, "weight": 5},
+    {"gold": 50000, "weight": 3},
+    {"gold": 100000, "weight": 2}
+  ]
+}

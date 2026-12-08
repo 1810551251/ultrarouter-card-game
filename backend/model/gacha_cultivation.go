@@ -68,11 +68,12 @@ type GachaIndividualStat struct {
 }
 
 type GachaIndividualRules struct {
-	MaxValue   int                   `json:"max_value"`
-	Gold       int                   `json:"gold"`
-	Solvent    int                   `json:"solvent"`
-	LockTokens []int                 `json:"lock_tokens"`
-	Stats      []GachaIndividualStat `json:"stats"`
+	MaxValue       int                   `json:"max_value"`
+	Gold           int                   `json:"gold"`
+	Solvent        int                   `json:"solvent"`
+	SolventPerLock int                   `json:"solvent_per_lock"`
+	LockTokens     []int                 `json:"lock_tokens"`
+	Stats          []GachaIndividualStat `json:"stats"`
 }
 
 type GachaCultivationRules struct {
@@ -171,7 +172,8 @@ func applyGachaIndividualAction(state *GachaGameState, own *GachaOwnedGirl, inte
 		return ErrGachaCultivationLocked
 	}
 	tokens := rules.LockTokens[locked]
-	if state.Gold < rules.Gold || state.Token < tokens || state.Mats["iv_solvent"] < rules.Solvent {
+	solvent := rules.Solvent + locked*rules.SolventPerLock
+	if state.Gold < rules.Gold || state.Token < tokens || state.Mats["iv_solvent"] < solvent {
 		return ErrGachaFunds
 	}
 	values := make([]int, len(rules.Stats))
@@ -185,15 +187,19 @@ func applyGachaIndividualAction(state *GachaGameState, own *GachaOwnedGirl, inte
 			values[index] = value
 		}
 	}
-	state.Mats["iv_solvent"] -= rules.Solvent
+	state.Mats["iv_solvent"] -= solvent
 	state.Gold -= rules.Gold
 	state.Token -= tokens
 	own.IVValues = values
-	result.Drops = append(result.Drops, fmt.Sprintf("个体值洗练 · 金币 −%d · 洗练剂 −%d · 代币 −%d", rules.Gold, rules.Solvent, tokens))
+	result.Drops = append(result.Drops, fmt.Sprintf("个体值洗练 · 金币 −%d · 洗练剂 −%d · 代币 −%d", rules.Gold, solvent, tokens))
 	return nil
 }
 
 func gachaArtifactBonuses(own *GachaOwnedGirl, gemCounts map[string]int) GachaStats {
+	return gachaArtifactBonusesFor(own, gemCounts, true)
+}
+
+func gachaArtifactBonusesFor(own *GachaOwnedGirl, gemCounts map[string]int, reform bool) GachaStats {
 	rules := &gachaCultivation.Artifacts
 	var stats GachaStats
 	add := stats.addCultivationStat
@@ -212,6 +218,9 @@ func gachaArtifactBonuses(own *GachaOwnedGirl, gemCounts map[string]int) GachaSt
 	}
 	chipCounts := map[string]int{}
 	for _, chip := range own.Chips {
+		if item, ok := parseGachaArtifactKey(chip); ok && item.ChipV4 != nil {
+			continue
+		}
 		if family, _, ok := parseGachaChip(chip); ok {
 			chipCounts[family]++
 		}
@@ -221,7 +230,17 @@ func gachaArtifactBonuses(own *GachaOwnedGirl, gemCounts map[string]int) GachaSt
 	}
 	for index, value := range own.IVValues {
 		stat := gachaCultivation.Individual.Stats[index]
-		add(stat.Stat, value/stat.Step)
+		if !reform {
+			stat = gachaReformLegacy.Cultivation.Individual.Stats[index]
+		}
+		step := stat.Step
+		if reform {
+			step = 1
+			if stat.Stat == "cr" {
+				step = 3
+			}
+		}
+		add(stat.Stat, value/step)
 	}
 	return stats
 }
@@ -258,6 +277,8 @@ func thawGachaRoster(document GachaDocument) (*GachaGameState, error) {
 		roster.previousTraining = true
 	case 8:
 		roster.previousArtifactGrowth = true
+	case 9:
+		roster.previousReform = true
 	case gachaPowerVersion:
 	default:
 		return nil, ErrGachaRunState
@@ -269,6 +290,7 @@ type gachaCollection struct {
 	flat         GachaStats
 	bonds        map[string]GachaStats
 	legacyWeapon bool
+	reform       bool
 }
 
 func (state *GachaGameState) currentAtelierRules() bool {
@@ -285,7 +307,7 @@ func (state *GachaGameState) advancedMasteryEnabled() bool {
 
 func (state *GachaGameState) collection() gachaCollection {
 	girls := state.Girls
-	collection := gachaCollection{bonds: make(map[string]GachaStats), legacyWeapon: !state.masteryEnabled()}
+	collection := gachaCollection{bonds: make(map[string]GachaStats), reform: state.reformEnabled(), legacyWeapon: !state.masteryEnabled()}
 	for id, weapon := range gachaCultivation.Weapons {
 		if own := girls[id]; own == nil || own.Star < 1 {
 			continue
@@ -362,7 +384,9 @@ func (collection gachaCollection) stats(id string, own *GachaOwnedGirl, hp, atk,
 	if collection.legacyWeapon {
 		weaponLevel = min(weaponLevel, len(gachaCultivation.WeaponOre))
 	}
-	apply(gachaCultivation.Weapons[id].Stat, weaponLevel*gachaCultivation.WeaponPerLevel)
+	if !collection.reform {
+		apply(gachaCultivation.Weapons[id].Stat, weaponLevel*gachaCultivation.WeaponPerLevel)
+	}
 	apply("hp", own.WeaponAwake*gachaCultivation.WeaponVitalityPerAwake)
 	bond := collection.bonds[id]
 	apply("hp", bond.HP)
@@ -371,7 +395,26 @@ func (collection gachaCollection) stats(id string, own *GachaOwnedGirl, hp, atk,
 	potential := 1 + float64(own.Potential*gachaCultivation.PotentialPerNode)/100
 	hp, atk, def = hp*potential, atk*potential, def*potential
 	rune := gachaCultivation.Engravings[own.WeaponRune]
-	apply(rune.Stat, rune.Value)
+	amount := rune.Value
+	if collection.reform && own.WeaponRune != "" {
+		amount += max(0, own.RuneRank-1)
+	}
+	if collection.reform && own.WeaponRune != "" {
+		flat := max(0, own.RuneLevel-1)
+		switch rune.Stat {
+		case "atk":
+			atk += float64(flat * 3)
+		case "def":
+			def += float64(flat * 2)
+		case "spd":
+			spd += float64(flat / 5)
+		}
+	}
+	if collection.reform && rune.Stat == "spd" {
+		spd *= 1 + float64(amount)/100
+	} else {
+		apply(rune.Stat, amount)
+	}
 	return hp + float64(collection.flat.HP), atk + float64(collection.flat.Atk), def + float64(collection.flat.Def), spd
 }
 

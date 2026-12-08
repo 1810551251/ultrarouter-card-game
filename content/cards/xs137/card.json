@@ -3,7 +3,7 @@
   "name": "梅尽弦",
   "rarity": "SSR",
   "elem": "ice",
-  "role": "support",
+  "role": "control",
   "atkType": "magic",
   "fxColor": "#94d5ed",
   "desc": "梅尽弦是白旌诸堡的冻土勘验员。祠学只要她报哪天开冻，她却想知道，同一条水沟里为什么有一块泥始终冻得最迟。\n\n她把霜往自己指上加，第二层起就难以停手。领拳的蔺鹤龄让她在自己脚上试，肯一遍遍告诉她哪里开始疼。两人后来为要不要替军仓加封吵翻，尽弦仍留着老师针脚粗歪的试霜袜：她认得这只袜，才知道冻伤一个人，不是报表上一个干净的圈。",
@@ -22,17 +22,25 @@
   "skills": {
     "normal": {
       "name": "梅尽弦·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "逆梳成霜",
-      "desc": "对一名敌人造成130%攻击伤害。",
-      "target": "enemy",
-      "cooldown": 3,
-      "mult": 1.3
+      "desc": "【铺开寒意】对前排各造成130%特攻，并添加2层寒意；目标已有潮湿时按统一规则再加1层，每技能最多一次。达到3层后消耗3层，以75%基础概率冰冻1次行动；即使冻结抵抗也不返还寒意。\n【不重复封冻】已冰冻的目标不再加寒意，改为减少10怒气；有控制保护者仍可获得寒意与减速，但不能在保护期间再次冻结。一次技能无效会阻止该目标全部伤害与状态。",
+      "target": "specialist",
+      "cooldown": 3
+    },
+    "xs137-skill-2": {
+      "name": "三叠封步",
+      "desc": "【锁住威胁】消耗100怒气，主目标受到230%特攻，并以80%基础概率冰冻1次行动；同列另一人受到150%特攻与1层寒意。主目标已经冰冻时不延长控制，改为额外失去20怒气。\n【压速留路】主目标有控制保护时不判冰冻，只添加1层寒意；该追加仍遵守潮湿每技能最多加1层。冻结成功后不自动用物理追击打碎冰，给队伍留下选择破冰时机的空间。",
+      "target": "specialist"
+    },
+    "iceShell": {
+      "shieldMult": 2.2,
+      "targets": 3
     }
   },
   "img": "content/cards/xs137/assets/portrait.webp",
@@ -41,7 +49,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -63,13 +71,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 301198,
-        "sha256": "e8da8e6667f658e9a8e3adbe28e52178cbff6c6f0199305dd0a1128e171691f9",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "b6515b41d0a071515acdc14bb60f0af3af30b6973aebe9abe94dc7c92988143f",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2134920,
+        "sha256": "b6515b41d0a071515acdc14bb60f0af3af30b6973aebe9abe94dc7c92988143f",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "image-bfb357f8-46f0-4859-889e-a7808e4ccc71 (1).png",
@@ -88,13 +92,9 @@
           1530
         ],
         "file": "portrait-cut.webp",
-        "bytes": 339430,
-        "sha256": "163a96c79faf7f4554a8b03517c91b67e06eeb256b2af6df3b987a855925ad89",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "7de6ebb1251c4c4f20492776989b3b11a0c708d94afdb56332318fcacc2f590e",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1240682,
+        "sha256": "7de6ebb1251c4c4f20492776989b3b11a0c708d94afdb56332318fcacc2f590e",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -695,6 +695,7 @@
       "details": "脱壳护伤：每大回合首次成功冻结后，冰壳覆盖人数由1名提高至最多3名，单盾由80%提高至220%特攻。优先生命比例最低者；每人总盾仍以自身最大生命的50%为上限。"
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -702,23 +703,16 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "逆梳成霜",
+    "desc": "对一名敌人造成130%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 1.3
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs137/card.json",
-      "sha256": "fae648c8f8a85bf479949f9ecee22088a2115545dd44cd4672fc27fb33731f95",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

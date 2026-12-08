@@ -1,3 +1,7 @@
+// Standalone legacy fixtures may omit the harbor shell; the shipped UI always uses it.
+function cipherDutyView() { return typeof currentHarborDuty === "function" ? currentHarborDuty() : currentWorkshop(); }
+function paintCipherDuty(focus) { if (typeof paintHarborDuty === "function") paintHarborDuty(focus); else paintWorkshop(focus); }
+
 const CIPHER_SYMBOLS = [["○","月"],["△","峰"],["□","门"],["◇","镜"],["×","岔"],["≋","潮"]];
 let cipherPending = null;
 
@@ -10,7 +14,7 @@ function cipherDraft(view) {
 }
 
 function cipherView() {
-  const view = currentWorkshop();
+  const view = cipherDutyView();
   return view?.tab === "dispatch" && view.dispatchRoom === "cipher" && view.epoch === Store.sessionEpoch ? view : null;
 }
 
@@ -34,7 +38,7 @@ function cipherPick(type, number) {
     const blank = draft.code.indexOf("");
     draft.slot = blank < 0 ? (draft.slot+1)%4 : blank;
   } else return;
-  paintWorkshop(`[data-cipher-${type}="${number}"]`);
+  paintCipherDuty(`[data-cipher-${type}="${number}"]`);
 }
 
 async function cipherAction(action) {
@@ -47,10 +51,10 @@ async function cipherAction(action) {
   const token = {epoch:view.epoch};
   cipherPending = token;
   let answer;
-  try { paintWorkshop(); answer = await Store.mutate(action,fields); }
+  try { paintCipherDuty(); answer = await Store.mutate(action,fields); }
   finally {
     if (cipherPending === token) cipherPending = null;
-    if (Store.ready() && Store.sessionEpoch === token.epoch && cipherView() && document.querySelector('#modal-mask:not(.hidden) [data-cipher-panel]')) paintWorkshop();
+    if (Store.ready() && Store.sessionEpoch === token.epoch && cipherView() && document.querySelector('#modal-mask:not(.hidden) [data-cipher-panel]')) paintCipherDuty();
   }
   if (answer && Store.ready() && Store.sessionEpoch === token.epoch) toast((answer.drops || []).join(" · ") || "译台已记录");
 }

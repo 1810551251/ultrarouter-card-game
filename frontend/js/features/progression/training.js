@@ -8,13 +8,13 @@ function trainingCard(own) {
 function trainingFrame(own) {
   if (!trainingRules() || !own?.star) return "";
   const card = trainingCard(own), grade = trainingRules().grades[card.grade];
-  return `data-break-quality="${esc(grade.id)}" data-break-plus="${card.plus}"`;
+  return `data-break-quality="${esc(grade.id)}" data-break-plus="${card.plus}" data-card-stars="${own.star}" data-awakening="${own.awakening || 0}"`;
 }
 
 function trainingGradeTag(own) {
   if (!trainingRules() || !own?.star) return "";
   const card = trainingCard(own), grade = trainingRules().grades[card.grade];
-  return `<span class="tr-grade-tag" ${trainingFrame(own)}>${esc(grade.name)} +${card.plus}</span>`;
+  return `<span class="tr-grade-tag" ${typeof itemTipAttributes === "function" ? itemTipAttributes("",`${grade.name} +${card.plus} · ${own.star}星 · 觉醒 ${own.awakening || 0}阶`,"卡牌突破") : ""} tabindex="0" ${trainingFrame(own)}>${esc(grade.name)} +${card.plus}</span>`;
 }
 
 function trainingBonuses(own) {
@@ -22,7 +22,7 @@ function trainingBonuses(own) {
   if (!rules || !own?.star) return { percent:0, flat };
   const steps = rules.grades.slice(0,card.grade).reduce((total,grade) => total + grade.max_plus + 1,card.plus);
   for (const stat of rules.effort_stats) flat[stat.id] = effortBonus(rules,stat,card.effort[stat.id] || 0);
-  return { percent:steps * rules.break_percent, flat };
+  return { percent:steps * rules.break_percent + (typeof reformUI === "function" && reformUI() ? 3*reformBreakSteps(own) : 0), flat };
 }
 
 function effortBonus(rules, stat, value) {
@@ -30,7 +30,12 @@ function effortBonus(rules, stat, value) {
   return Math.floor(Math.min(value,rules.effort_knee)/stat.early_step)*stat.early_gain + Math.floor(Math.max(0,value-rules.effort_knee)/stat.step)*stat.gain;
 }
 
-function trainingQuote(id, choice = "hp", materialID = "effort_stone") {
+function effortGainBounds(stage, material) {
+  const raw = stage.gain * material.gain_multiplier;
+  return { raw, min:raw-Math.floor(raw*material.max_loss_percent/100), max:raw-1 };
+}
+
+function trainingQuote(id, materialID = "effort_stone") {
   const rules = trainingRules(), own = SAVE?.girls[id];
   if (!rules || !own?.star) return null;
   const card = trainingCard(own), grade = rules.grades[card.grade], nextGrade = rules.grades[card.grade+1];
@@ -44,17 +49,18 @@ function trainingQuote(id, choice = "hp", materialID = "effort_stone") {
   const breakSeals = cost && Math.floor((completed+1)/cost.seal_interval);
   const breakGold = cost && cost.gold_base + completed * cost.gold_step;
   const nextBreakGrade = cross ? card.grade+1 : card.grade, nextBreakPlus = cross ? 0 : card.plus+1;
-  const breakTier = nextBreakGrade === rules.grades.length-1 && nextBreakPlus > 0 ? rules.break_materials?.[nextBreakPlus-1] : null;
+  const breakTier = nextBreakGrade >= 6 ? rules.break_materials?.findLast(tier=>breakLevel>=tier.level) : null;
   const breakMaterials = breakTier?.materials || {};
   const breakMaterialsReady = Object.entries(breakMaterials).every(([id,amount]) => (SAVE.mats[id] || 0) >= amount);
-  const material = rules.effort_materials?.find(item => item.id === materialID) || {id:"effort_stone",gain_multiplier:1,gold_multiplier:1};
+  const material = rules.effort_materials?.find(item => item.id === materialID) || rules.effort_materials?.[0];
   const materialStock = SAVE.mats[material.id] || 0, materialCost = stage.ink;
-  const gain = stage.gain * material.gain_multiplier;
+  const gain = effortGainBounds(stage,material);
   const materialName = Store.profile?.items?.items?.[material.id]?.name || (material.id === "effort_advanced" ? "高级努力值" : "普通努力值");
   const effortGold = (rules.effort_gold_base + card.stage * rules.effort_gold_step) * material.gold_multiplier;
   const canBreak = !!cost && !end && own.level >= breakLevel && ink >= breakInk && seals >= breakSeals && SAVE.gold >= breakGold && breakMaterialsReady;
   const full = rules.effort_stats.every(stat => (card.effort[stat.id] || 0) === stage.cap);
-  const batch = effortGold > 0 && rules.effort_stats.some(stat => stat.id === choice) ? Math.max(0,Math.min(Math.floor(materialStock/materialCost),Math.floor(SAVE.gold/effortGold),Math.ceil((stage.cap-(card.effort[choice] || 0))/gain))) : 0;
+  const remaining = rules.effort_stats.reduce((total,stat) => total+Math.max(0,stage.cap-(card.effort[stat.id] || 0)),0);
+  const batch = Math.max(0,Math.min(Math.floor(materialStock/materialCost),Math.floor(SAVE.gold/effortGold),Math.ceil(remaining/gain.min)));
   return { card, grade, nextGrade, stage, nextStage, ink, stones, seals, cross, end, breakLevel, breakInk, breakSeals, breakGold, breakMaterials, breakTier, effortGold, canBreak, full, batch, material:material.id, materialName, materialStock, materialCost, gain,
     canTrain:batch > 0, canPromote:!!nextStage && full && seals >= nextStage.seals };
 }
@@ -62,13 +68,6 @@ function trainingQuote(id, choice = "hp", materialID = "effort_stone") {
 let pendingTrainingRequest = null;
 
 function trainingBusy() { return pendingTrainingRequest?.epoch === Store.sessionEpoch; }
-
-function selectEffortStat(stat) {
-  const view = currentWorkshop();
-  if (view?.tab !== "training" || !trainingRules()?.effort_stats.some(entry => entry.id === stat)) return;
-  view.effortChoice = stat;
-  paintWorkshop(`[data-effort-stat="${stat}"]`);
-}
 
 function trainingSources(costs) {
   return typeof cultivationCostSources === "function" ? cultivationCostSources(costs) : "";
@@ -94,12 +93,12 @@ async function actTraining(action, choice) {
   const view = currentWorkshop();
   if (view?.tab !== "training" || trainingBusy()) return;
   const train = action === "effort_train" || action === "effort_train_max";
-  const selected = train ? view.effortChoice || "hp" : choice, quote = trainingQuote(view.id,selected,view.effortMaterial);
+  const quote = trainingQuote(view.id,view.effortMaterial);
   if (!quote) return;
   const ready = {card_breakthrough:quote.canBreak, effort_train:quote.canTrain, effort_train_max:quote.canTrain, effort_promote:quote.canPromote};
   if (!Object.hasOwn(ready,action) || !ready[action] || choice !== undefined) return;
   const fields = { girl_id:view.id };
-  if (train) { fields.choice = selected; fields.item_id = quote.material; }
+  if (train) fields.item_id = quote.material;
   return submitTrainingIntent(view,action,fields);
 }
 
@@ -131,19 +130,18 @@ function trainingBreakPanel(id, quote) {
   needs.push(["金币", SAVE.gold, quote.breakGold]);
   if (breakSeals) needs.push(["晋阶章", quote.seals, breakSeals]);
   for (const [material,amount] of Object.entries(quote.breakMaterials)) needs.push([Store.profile?.items?.items?.[material]?.name || material,SAVE.mats[material] || 0,amount]);
-  return `<section class="tr-panel"><h4>卡牌突破 ${trainingGradeTag(own)}</h4><p>生命、攻击、防御 +${bonuses.percent}%</p>${end ? '<b>已达最高突破</b>' : !rules.break_cost ? '<p>请更新服务端突破规则。</p>' : `<dl class="tr-cost" data-break-cost>${needs.map(([label,stock,needed]) => `<div><dt>${esc(label)}</dt><dd>${stock} / ${needed} <small>${stock < needed ? `还差 ${needed-stock}` : '已满足'}</small></dd></div>`).join('')}</dl>${trainingSources({training_ink:breakInk,break_seal:breakSeals,gold:quote.breakGold,...quote.breakMaterials})}<button type="button" class="ws-command" data-training-action="card_breakthrough" ${quote.canBreak && !trainingPending ? '' : 'disabled'} onclick="actTraining('card_breakthrough')">${trainingPending ? '结算中…' : cross ? '突破升色' : '突破 +1'}</button>`}</section>`;
+  return `<section class="tr-panel"><h4>卡牌突破 ${trainingGradeTag(own)}</h4><p>生命、双攻、双防 +${bonuses.percent}%</p>${typeof reformUI === "function" && reformUI() ? `<p>绯红+1起每5级开放一档，并额外增加3个百分点；速度、暴击、暴伤、命中、抵抗同步获得该段额外比例。当前额外比例 ${3*reformBreakSteps(own)}%。</p>` : ""}${end ? '<b>已达最高突破</b>' : !rules.break_cost ? '<p>请更新服务端突破规则。</p>' : `<dl class="tr-cost" data-break-cost>${needs.map(([label,stock,needed]) => `<div><dt>${esc(label)}</dt><dd>${stock} / ${needed} <small>${stock < needed ? `还差 ${needed-stock}` : '已满足'}</small></dd></div>`).join('')}</dl>${trainingSources({training_ink:breakInk,break_seal:breakSeals,gold:quote.breakGold,...quote.breakMaterials})}<button type="button" class="ws-command" data-training-action="card_breakthrough" ${quote.canBreak && !trainingPending ? '' : 'disabled'} onclick="actTraining('card_breakthrough')">${trainingPending ? '结算中…' : cross ? '突破升色' : '突破 +1'}</button>`}</section>`;
 }
 
 function trainingEffortPanel(view, quote) {
   const trainingPending = trainingBusy();
-  const rules = trainingRules(), {card, stage, nextStage} = quote, choice = view.effortChoice || "hp";
-  const floor = rules.effort_stages[card.stage-1]?.cap || 0, selected = rules.effort_stats.find(stat => stat.id === choice);
-  const sessions = rules.effort_stats.reduce((amount, stat) => amount + Math.ceil((stage.cap-(card.effort[stat.id] || 0))/quote.gain),0);
+  const rules = trainingRules(), {card, stage, nextStage} = quote;
+  const floor = rules.effort_stages[card.stage-1]?.cap || 0;
   if (view.promotedStage === card.stage && card.stage > 0) return `<section class="tr-chapter" data-effort-arrival aria-live="polite"><small>努力研修 · 晋段成功</small><h4>${esc(stage.name)}</h4><p>五项各 ${floor} 点已继承，本阶段单项上限 <b>${stage.cap}</b>。</p><button type="button" class="ws-command" autofocus onclick="selectTrainingPanel('effort')">开始本阶段训练</button></section>`;
-  return `<section class="tr-panel"><h4>努力值 · ${esc(stage.name)}</h4><div class="tr-budget" data-effort-budget><b>每日训练不限次数</b><span>按所选材料与金币结算，达到本阶段上限停止</span><small>使用当前材料练满五项还需 ${sessions} 次。</small></div><div class="tr-effort-materials" aria-label="努力材料">${(rules.effort_materials || []).map(item => `<button type="button" class="ws-command" data-effort-material="${item.id}" aria-pressed="${quote.material === item.id}" onclick="selectEffortMaterial('${item.id}')">${esc(Store.profile.items?.items?.[item.id]?.name || item.id)} · 持有 ${SAVE.mats[item.id] || 0}<small>每次 +${stage.gain*item.gain_multiplier} · ${(rules.effort_gold_base+card.stage*rules.effort_gold_step)*item.gold_multiplier} 金币</small></button>`).join("")}</div><div class="tr-effort">${rules.effort_stats.map(stat => {
+  return `<section class="tr-panel"><h4>努力值 · ${esc(stage.name)}</h4>${typeof reformUI === "function" && reformUI() ? `<p>第12阶后每晋一阶额外提高生命、双攻、双防1个百分点，速度与抵抗0.2个百分点。当前累计 +${Math.max(0,card.stage-11)}%／+${(Math.max(0,card.stage-11)/5).toFixed(1)}%。</p>` : ""}<div class="tr-budget" data-effort-budget><b>每日训练不限次数</b><span>随机分配到未满属性条，五项全满后停止</span><small>普通转换最多损耗 50%，高级最多损耗 30%；每次均有损耗。</small></div><div class="tr-effort-materials" aria-label="努力材料">${(rules.effort_materials || []).map(item => {const gain=effortGainBounds(stage,item);return `<button type="button" class="ws-command" data-effort-material="${item.id}" aria-pressed="${quote.material === item.id}" onclick="selectEffortMaterial('${item.id}')">${esc(Store.profile.items?.items?.[item.id]?.name || item.id)} · 持有 ${SAVE.mats[item.id] || 0}<small>每次 +${gain.min}–${gain.max} · ${(rules.effort_gold_base+card.stage*rules.effort_gold_step)*item.gold_multiplier} 金币</small></button>`;}).join("")}</div><div class="tr-effort">${rules.effort_stats.map(stat => {
     const value = card.effort[stat.id] || 0;
-    return `<button type="button" data-effort-stat="${stat.id}" aria-pressed="${stat.id === choice}" onclick="selectEffortStat('${stat.id}')"><b>${esc(stat.name)}</b><progress aria-label="${esc(stat.name)}阶段进度" max="${stage.cap-floor}" value="${value-floor}"></progress><span>${value}/${stage.cap}</span><small>实战 +${effortBonus(rules,stat,value)}</small></button>`;
-  }).join("")}</div><p>每练${esc(selected.name)} +${quote.gain}（不超过 ${stage.cap}），耗 ${quote.materialCost} 份${esc(quote.materialName)}、${quote.effortGold} 金币。持有材料 ${quote.materialStock}、金币 ${SAVE.gold}。</p>${trainingSources({[quote.material]:quote.materialCost,gold:quote.effortGold})}<div class="tr-effort-actions"><button type="button" class="ws-command" data-training-action="effort_train" ${quote.canTrain && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_train')">培养 1 次</button><button type="button" class="ws-command" data-training-action="effort_train_max" ${quote.canTrain && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_train_max')">一键培养 · ${quote.batch} 次</button></div><div class="tr-promote"><b>${nextStage ? `下一阶段 · ${esc(nextStage.name)}` : "最终阶段"}</b><p>${nextStage ? `五项全满 ${stage.cap} 点后可晋段。已有数值保留，上限升为 ${nextStage.cap}；晋阶章 ${quote.seals}/${nextStage.seals}。` : `每项努力值最高 ${stage.cap} 点。`}</p>${nextStage ? trainingSources({break_seal:nextStage.seals}) : ""}<button type="button" class="ws-command" data-training-action="effort_promote" ${quote.canPromote && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_promote')">${nextStage ? "晋升努力阶段" : "无下一阶段"}</button></div></section>`;
+    return `<div data-effort-stat="${stat.id}"><b>${esc(stat.name)}</b><progress aria-label="${esc(stat.name)}阶段进度" max="${stage.cap-floor}" value="${value-floor}"></progress><span>${value}/${stage.cap}</span><small>实战 +${effortBonus(rules,stat,value)}</small></div>`;
+  }).join("")}</div><p>每次随机转换 +${quote.gain.min}–${quote.gain.max} 点，耗 ${quote.materialCost} 份${esc(quote.materialName)}、${quote.effortGold} 金币；单条满后剩余点数继续随机分配。五项全部满后的末次溢出不累计，一键培养按实际次数扣费。</p>${trainingSources({[quote.material]:quote.materialCost,gold:quote.effortGold})}<div class="tr-effort-actions"><button type="button" class="ws-command" data-training-action="effort_train" ${quote.canTrain && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_train')">培养 1 次</button><button type="button" class="ws-command" data-training-action="effort_train_max" ${quote.canTrain && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_train_max')">一键培养 · 最多 ${quote.batch} 次</button></div><div class="tr-promote"><b>${nextStage ? `下一阶段 · ${esc(nextStage.name)}` : "最终阶段"}</b><p>${nextStage ? `五项全满 ${stage.cap} 点后可晋段。已有数值保留，上限升为 ${nextStage.cap}；晋阶章 ${quote.seals}/${nextStage.seals}。` : `每项努力值最高 ${stage.cap} 点。`}</p>${nextStage ? trainingSources({break_seal:nextStage.seals}) : ""}<button type="button" class="ws-command" data-training-action="effort_promote" ${quote.canPromote && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_promote')">${nextStage ? "晋升努力阶段" : "无下一阶段"}</button></div></section>`;
 }
 
 function trainingSkillQuote(id, line) {
@@ -269,6 +267,6 @@ function trainingSkillPanel(id) {
 }
 
 function trainingSheet(view, girl) {
-  const quote = trainingQuote(girl.id,view.effortChoice || "hp",view.effortMaterial), tab = view.trainingPanel || "breakthrough";
+  const quote = trainingQuote(girl.id,view.effortMaterial), tab = view.trainingPanel || "breakthrough";
   return `<div class="tr-sheet" data-training-sheet="${girl.id}"><div class="ws-paper"><nav class="ws-subtabs" aria-label="研修方式">${Object.entries({breakthrough:"卡牌突破",effort:"努力值",skills:"技能加点"}).map(([key,label]) => `<button type="button" data-training-panel="${key}" aria-pressed="${key === tab}" onclick="selectTrainingPanel('${key}')">${label}</button>`).join("")}</nav>${tab === "effort" ? trainingEffortPanel(view,quote) : tab === "skills" ? trainingSkillPanel(girl.id) : trainingBreakPanel(girl.id,quote)}</div></div>`;
 }

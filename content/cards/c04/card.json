@@ -1,11 +1,5 @@
 {
   "id": "c04",
-  "sources": [
-    "summon",
-    "starter",
-    "voyage",
-    "growth"
-  ],
   "name": "龙音",
   "rarity": "SSR",
   "elem": "fire",
@@ -42,10 +36,6 @@
   "desc": "龙角的枪之主人，单体主C。",
   "battleImg": "content/cards/c04/assets/portrait-cut.webp",
   "fxColor": "#ff6e5e",
-  "legacyImages": {
-    "assets/c04-longyin.webp": "content/cards/c04/assets/portrait.webp",
-    "assets/c04-longyin-cut.webp": "content/cards/c04/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -324,5 +314,22 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "深绯红与炭黑为主，暗金属金和琥珀金点缀"
+  },
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "龙焰葬送",
+    "mult": 5.5,
+    "target": "enemy",
+    "ignoreDefPct": 20,
+    "desc": "对单体造成550%攻击伤害，无视目标20%防御"
+  },
+  "sources": [
+    "starter",
+    "voyage",
+    "growth"
+  ],
+  "legacyImages": {
+    "assets/c04-longyin.webp": "content/cards/c04/assets/portrait.webp",
+    "assets/c04-longyin-cut.webp": "content/cards/c04/assets/portrait-cut.webp"
   }
 }

@@ -236,7 +236,7 @@ func issueGachaVigil(state *GachaGameState, snapshot *GachaRunSnapshot) {
 	if snapshot.Mode != "" {
 		return
 	}
-	for _, id := range snapshot.Squad {
+	for _, id := range ownedRunSquad(snapshot) {
 		if own := state.Girls[id]; own != nil && own.Vigil != nil {
 			if snapshot.Witnesses == nil {
 				snapshot.Witnesses = map[string]GachaVigilWitness{}
@@ -252,7 +252,7 @@ func settleGachaVigil(state *GachaGameState, stage *GachaStage, snapshot *GachaR
 	}
 	point := gachaVoyage.Stages[stage.ID]
 	campaign := stage.RelicTier == 0 && (point == nil || point.Kind != "resources")
-	for _, id := range snapshot.Squad {
+	for _, id := range ownedRunSquad(snapshot) {
 		signed, ok := snapshot.Witnesses[id]
 		own := state.Girls[id]
 		if !ok || own == nil || own.Vigil == nil || signed.Path != own.Vigil.Path {
@@ -284,6 +284,9 @@ func settleGachaVigil(state *GachaGameState, stage *GachaStage, snapshot *GachaR
 func applyGachaVigilTeam(state *GachaGameState, units []*gachaCombatUnit) {
 	aspects := map[string]map[string]bool{}
 	for _, unit := range units {
+		if state.borrowUnit != nil && unit.GirlID == state.borrowUnit.GirlID {
+			continue
+		}
 		v := state.Girls[unit.GirlID].Vigil
 		if v == nil || v.Rank == 0 {
 			continue
@@ -296,6 +299,9 @@ func applyGachaVigilTeam(state *GachaGameState, units []*gachaCombatUnit) {
 		}
 	}
 	for _, unit := range units {
+		if state.borrowUnit != nil && unit.GirlID == state.borrowUnit.GirlID {
+			continue
+		}
 		v := state.Girls[unit.GirlID].Vigil
 		if v == nil || v.Rank == 0 {
 			continue
@@ -333,7 +339,7 @@ func (b *gachaCombat) invokeVigil(unit *gachaCombatUnit, allies, foes []*gachaCo
 		if id == "wick" {
 			lowest = unit
 		}
-		heal := min(lowest.MaxHP-lowest.HP, lowest.MaxHP*value/100)
+		heal := min(lowest.MaxHP-lowest.HP, equipmentHealingAmount(lowest, float64(lowest.MaxHP)*float64(value)/100))
 		lowest.HP += heal
 		targets = append(targets, GachaBattleTarget{UID: lowest.UID, Heal: heal})
 	case id == "flare" && trigger == "strike":
@@ -341,7 +347,7 @@ func (b *gachaCombat) invokeVigil(unit *gachaCombatUnit, allies, foes []*gachaCo
 		unit.Rage += gain
 		targets = append(targets, GachaBattleTarget{UID: unit.UID, RageDelta: gain})
 	case id == "anchor" && trigger == "ready":
-		shield := lowest.MaxHP * value / 100
+		shield := equipmentShieldAmount(lowest, float64(lowest.MaxHP)*float64(value)/100)
 		lowest.Shield += shield
 		targets = append(targets, GachaBattleTarget{UID: lowest.UID, Shield: shield})
 	case id == "undertow" && trigger == "cast":

@@ -1,0 +1,647 @@
+{
+  "id": "xs095",
+  "name": "斐贡珠",
+  "rarity": "S",
+  "elem": "star",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#ddbf79",
+  "desc": "盐海富商不想赴宴又怕得罪人，会雇斐贡珠穿礼服去挨骂。她肯替别人听坏消息，却绝不对孩子冒称母亲。幼年等逃债的父亲回家时，她等来的，正是个花钱雇来的\"娘\"，连她不能吃什么都不知道。穷时她与喻琥珀演过假摔，由此学会一件事：自己摔得越像，越得分清旁边的眼泪是真的还是假的。",
+  "base": {
+    "hp": 2001,
+    "atk": 192,
+    "def": 146,
+    "spd": 96,
+    "spAtk": 161,
+    "spDef": 140,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs095-basic",
+      "name": "斐贡珠·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs095-skill-1",
+      "name": "散瓷",
+      "desc": "获得 1 层技能无效 2 回合；首次受到斩击普攻时伤害降低 70%，每轮限 1 次。",
+      "targetDescription": "自身",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "蓝边归片：本次技能无效被敌方斩击主动技能实际消耗后，若自身存活，下次行动开始恢复3%最大生命。每大回合一次；到期、驱散或普通斩击减伤不触发，不生成新无效层或复活。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs095-skill-2",
+      "name": "空壳报灾",
+      "desc": "各造成 210% 物攻 爆炸伤害；命中后斐贡珠下一次普攻伤害降到 70% 物攻，体现备弹空档。",
+      "targetDescription": "敌方后排",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "机关"
+      ],
+      "quantities": [
+        {
+          "value": 210,
+          "unit": "%"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs095-skill-3",
+        "name": "回片",
+        "desc": "首次被斩击必杀命中后，留下 1 个部件，下一次行动开始恢复 10% 施放者最大生命；接触压制中不生成部件。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs095-skill-4",
+        "name": "独赴",
+        "desc": "开局使其最高攻击锁定计算时把斐贡珠当前攻击视为 200%，只改变选敌、不改变实际伤害，2 回合后结束。",
+        "targetDescription": "敌方最高攻击者",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 200,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs095/assets/portrait.webp",
+  "battleImg": "content/cards/xs095/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs095.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs095.png",
+        "file": "portrait.webp",
+        "bytes": 432192
+      },
+      "battle": {
+        "sourceFile": "xs095.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs095.png",
+        "file": "portrait-cut.webp",
+        "bytes": 432192
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs095",
+    "number": 95,
+    "name": "斐贡珠",
+    "title": "提头赴宴",
+    "rarity": "S",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "star",
+    "elementLabel": "星",
+    "color": "#ddbf79",
+    "group": "无主之地",
+    "faction": "驮址，随富商宴席走，帽筐是她的行李",
+    "origin": "天赋异能（散瓷、独赴）",
+    "address": "驮址，随富商宴席走，帽筐是她的行李",
+    "biography": "盐海富商不想赴宴又怕得罪人，会雇斐贡珠穿礼服去挨骂。她肯替别人听坏消息，却绝不对孩子冒称母亲。幼年等逃债的父亲回家时，她等来的，正是个花钱雇来的\"娘\"，连她不能吃什么都不知道。穷时她与喻琥珀演过假摔，由此学会一件事：自己摔得越像，越得分清旁边的眼泪是真的还是假的。",
+    "appearance": "赴宴的少女明丽端雅，乌黑长发烫成柔软小卷，在后脑半束，桃粉缎结像一朵开在珍珠间的花。她的灰蓝眼眸含着清甜笑意，圆润脸颊带浅浅暖粉，颈侧一圈细瓷纹如精致的蓝色花边。珍珠白与桃粉布瓣拼成修长叠裙，墨黑短披勾出纤细肩线，系带小靴稳稳托住步子；手中软帽筐铺着洁白衬布，提柄缠一缕蓝线。她一手提筐，一手轻扶领边，欠身时瓷纹闪过淡蓝亮点。礼节周到得无可挑剔，眼角却悄悄观察谁还没收到属于自己的那句问候。",
+    "event": "富商出钱求她送一颗\"人头\"到家宴，想叫债主和女儿都信他已死。她看出女儿真的要替父担债，找父亲又没有盘缠，便把自己拆下的头装盒送去。盒一开，她当着债主开口讨第二份佣金。富商的装死安排露了馅，女孩拿第二份钱自己坐船找他。斐贡珠取回了头，也失去了一个出价最高的主顾。",
+    "abilities": [
+      {
+        "name": "散瓷",
+        "description": "真有锋刃切来，沿路的蓝瓷边先打开，被劈中的那段身体分成几片，让刃从各片之间落空。正面看去，竟像衣瓣自己分开给来者让路。端托盘的人若失手拿盘底撞她额头，一样会撞出包，钝物不替她开这些缝。"
+      },
+      {
+        "name": "独赴",
+        "description": "拆下的一部分能在近旁独自行动，筐里那颗头仍会看人、讨钱、抱怨闷热，余下的身子可以在近处等着接它回来。她能让两桌相邻的客人都以为她坐过席，却不能今夜把头送去一个城，身体留下应另一个远城的宴。"
+      },
+      {
+        "name": "回片",
+        "description": "沿着蓝边，把散落的原部件一块块收齐，最后一片合上，一处伤便能随拼缝弥合。亲眼看着她拾回手指的客人，能数清一根不少。若真有一片随客船走了，拿别人打碎的瓷器往缺处填补，也不能长回原来的身体。"
+      },
+      {
+        "name": "空壳报灾",
+        "description": "她把废下的壳留作一副仿身，追来的人里最警觉的那个，会先听见一声爆响，看见相似衣形便追错方向。壳只够这样报一次灾。有人已经瞧见筐里的真脸，仍会跟着真人走，不必因她花掉废壳就陪着上当。"
+      }
+    ],
+    "related": "喻琥珀（旧搭档）、富商、债主与女儿",
+    "skills": [
+      {
+        "id": "xs095-skill-1",
+        "name": "散瓷",
+        "type": "小技能",
+        "target": "自身",
+        "text": "获得 1 层技能无效 2 回合；首次受到斩击普攻时伤害降低 70%，每轮限 1 次。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "蓝边归片：本次技能无效被敌方斩击主动技能实际消耗后，若自身存活，下次行动开始恢复3%最大生命。每大回合一次；到期、驱散或普通斩击减伤不触发，不生成新无效层或复活。",
+        "visual": "锋刃逼近，衣下蓝瓷边逐片发亮，肩、腕与颈间像礼服花瓣般错开；刀光穿过空隙，她的原部件循蓝线重新合拢，最后一道瓷缝吐出细碎星光。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "散瓷",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 70,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs095-skill-2",
+        "name": "空壳报灾",
+        "type": "必杀",
+        "target": "敌方后排",
+        "text": "各造成 210% 物攻 爆炸伤害；命中后斐贡珠下一次普攻伤害降到 70% 物攻，体现备弹空档。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "她把废下的壳留作一副仿身，追来的人里最警觉的那个，会先听见一声爆响，看见相似衣形便追错方向。壳只够这样报一次灾。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "空壳报灾",
+        "quantities": [
+          {
+            "value": 210,
+            "unit": "%"
+          },
+          {
+            "value": 70,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs095-skill-3",
+        "name": "回片",
+        "type": "被动",
+        "target": "自身",
+        "text": "首次被斩击必杀命中后，留下 1 个部件，下一次行动开始恢复 10% 施放者最大生命；接触压制中不生成部件。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "沿着蓝边，把散落的原部件一块块收齐，最后一片合上，一处伤便能随拼缝弥合。亲眼看着她拾回手指的客人，能数清一根不少。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "回片",
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs095-skill-4",
+        "name": "独赴",
+        "type": "被动",
+        "target": "敌方最高攻击者",
+        "text": "开局使其最高攻击锁定计算时把斐贡珠当前攻击视为 200%，只改变选敌、不改变实际伤害，2 回合后结束。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "拆下的一部分能在近旁独自行动，筐里那颗头仍会看人、讨钱、抱怨闷热，余下的身子可以在近处等着接它回来。她能让两桌相邻的客人都以为她坐过席，却不能今夜把头送去一个城，身体留下应另一个远城的宴。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "独赴",
+        "quantities": [
+          {
+            "value": 200,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs095-basic",
+      "name": "斐贡珠·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "从桌边欠身回礼时，她面上仍含笑，领下每道瓷缝却已亮起鲜蓝边，仔细的客人这才放下酒盏。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "散瓷",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 2001,
+      "speed": 96,
+      "atk": 192,
+      "def": 146,
+      "spAtk": 161,
+      "spDef": 140
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与守护定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "散瓷 · 专精",
+        "text": "技能无效消耗后自身 +15 怒气。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs038",
+        "targetIds": [
+          "xs038"
+        ],
+        "name": "斐贡珠 × 蓝叩",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs138",
+        "targetIds": [
+          "xs138"
+        ],
+        "name": "斐贡珠 × 晏向隅",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +10%",
+        "percent": 10,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs142",
+        "targetIds": [
+          "xs142"
+        ],
+        "name": "斐贡珠 × 叶刻湾",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +9%",
+        "percent": 9,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs088",
+        "name": "喻琥珀",
+        "type": "生平原句",
+        "text": "穷时她与喻琥珀演过假摔，由此学会一件事：自己摔得越像，越得分清旁边的眼泪是真的还是假的。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Buggy",
+      "originalName": "巴基",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "095-斐贡珠提头赴宴",
+      "image": "assets/characters/Buggy.jpg",
+      "face": "assets/characters/Buggy-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c24",
+      "originalSkillNames": [
+        "四分五裂·替身位",
+        "特制巴基弹",
+        "四分五裂·部件回收",
+        "虚张声势"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "同一人每场只允许一次救助；治疗、领域与保命共用资源，用光体力或手术点后不能免费复活。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/tank",
+        "anchorIds": [
+          "c24"
+        ],
+        "anchorNames": [
+          "雨棠"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1740,
+          "atk": 160,
+          "def": 130,
+          "spd": 96,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 2001,
+          "atk": 192,
+          "def": 143,
+          "spd": 96,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 651,
+            "speed": 31,
+            "atk": 37,
+            "def": 65,
+            "spAtk": 31,
+            "spDef": 62
+          },
+          "base": {
+            "hp": 651,
+            "atk": 37,
+            "def": 65,
+            "spd": 31
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 651,
+          "mainAttack": 37,
+          "defense": 63.5,
+          "speed": 31
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.837837838,
+          "physicalDefense": 1.023622047,
+          "specialDefense": 0.976377953
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "端托盘的人若失手拿盘底撞她额头，一样会撞出包，钝物不替她开这些缝。她能让两桌相邻的客人都以为她坐过席，却不能今夜把头送去一个城，身体留下应另一个远城的宴。",
+    "mechanic": {
+      "title": "提头赴宴",
+      "summary": "散瓷：获得 1 层技能无效 2 回合；首次受到斩击普攻时伤害降低 70%，每轮限 1 次。 空壳报灾：各造成 210% 物攻 爆炸伤害；命中后斐贡珠下一次普攻伤害降到 70% 物攻，体现备弹空档。",
+      "highlights": [
+        "散瓷",
+        "独赴",
+        "回片",
+        "空壳报灾"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "散瓷",
+        "text": "端托盘的人若失手拿盘底撞她额头，一样会撞出包，钝物不替她开这些缝。"
+      },
+      {
+        "name": "独赴",
+        "text": "她能让两桌相邻的客人都以为她坐过席，却不能今夜把头送去一个城，身体留下应另一个远城的宴。"
+      },
+      {
+        "name": "回片",
+        "text": "若真有一片随客船走了，拿别人打碎的瓷器往缺处填补，也不能长回原来的身体。"
+      },
+      {
+        "name": "空壳报灾",
+        "text": "有人已经瞧见筐里的真脸，仍会跟着真人走，不必因她花掉废壳就陪着上当。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：珍珠白与桃粉；辅色：墨黑；点缀：瓷蓝。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs095-basic",
+          "name": "斐贡珠·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "从桌边欠身回礼时，她面上仍含笑，领下每道瓷缝却已亮起鲜蓝边，仔细的客人这才放下酒盏。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "散瓷"
+        },
+        "skills": [
+          {
+            "id": "xs095-skill-1",
+            "name": "散瓷",
+            "type": "小技能",
+            "target": "自身",
+            "text": "获得 1 层技能无效 2 回合；首次受到斩击普攻时伤害降低 70%，每轮限 1 次。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "蓝边归片：本次技能无效被敌方斩击主动技能实际消耗后，若自身存活，下次行动开始恢复3%最大生命。每大回合一次；到期、驱散或普通斩击减伤不触发，不生成新无效层或复活。",
+            "visual": "锋刃逼近，衣下蓝瓷边逐片发亮，肩、腕与颈间像礼服花瓣般错开；刀光穿过空隙，她的原部件循蓝线重新合拢，最后一道瓷缝吐出细碎星光。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "散瓷",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs095-skill-2",
+            "name": "空壳报灾",
+            "type": "必杀",
+            "target": "敌方后排",
+            "text": "各造成 210% 物攻 爆炸伤害；命中后斐贡珠下一次普攻伤害降到 70% 物攻，体现备弹空档。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "她把废下的壳留作一副仿身，追来的人里最警觉的那个，会先听见一声爆响，看见相似衣形便追错方向。壳只够这样报一次灾。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "空壳报灾"
+          },
+          {
+            "id": "xs095-skill-3",
+            "name": "回片",
+            "type": "被动",
+            "target": "自身",
+            "text": "首次被斩击必杀命中后，留下 1 个部件，下一次行动开始恢复 10% 施放者最大生命；接触压制中不生成部件。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "沿着蓝边，把散落的原部件一块块收齐，最后一片合上，一处伤便能随拼缝弥合。亲眼看着她拾回手指的客人，能数清一根不少。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "回片"
+          },
+          {
+            "id": "xs095-skill-4",
+            "name": "独赴",
+            "type": "被动",
+            "target": "敌方最高攻击者",
+            "text": "开局使其最高攻击锁定计算时把斐贡珠当前攻击视为 200%，只改变选敌、不改变实际伤害，2 回合后结束。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "拆下的一部分能在近旁独自行动，筐里那颗头仍会看人、讨钱、抱怨闷热，余下的身子可以在近处等着接它回来。她能让两桌相邻的客人都以为她坐过席，却不能今夜把头送去一个城，身体留下应另一个远城的宴。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "独赴"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "self wall",
+    "ultimate": "back p210"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

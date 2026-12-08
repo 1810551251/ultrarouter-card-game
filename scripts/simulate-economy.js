@@ -78,7 +78,7 @@ function sampleWeek(seed, options = {}, prices = {}) {
     dailyPoints: points, dailyChestTokens: chest('token'), adventureCoins: 0, adventureGold: 0, adventureTokens: 0, adventureShards: 0, adventureMaterials: {},
     tokenShopPurchasesByDay: [], tokenShopStamina: 0, tokenShopSpent: 0,
     arenaTicketCoinsSpent: 0, arenaTicketRewards: 0, arenaTicketsUsed: 0, arenaTicketsUsedByDay: [],
-    materials: {}, materialPlan: {}, voyageRuns: {}, staminaUnspent: 0 };
+    materials: {}, materialPlan: {}, voyageRuns: {}, staminaUnspent: 0, solventPlan: 0, solventShortage: 0 };
   const material = (id, amount) => { if (id !== 'gold' && id !== 'token') output.materials[id] = (output.materials[id] || 0) + amount; };
   const activeSkill = policy.voyage ? policy.skill - 3 + roll([-2, 2]) : policy.skill + roll([-2, 2]);
   let nextFloor = 1, doubles = 1, ore = 0, guildCoins = 0, solvent = 0, boughtLens = false, boughtLog = false;
@@ -206,9 +206,11 @@ function sampleWeek(seed, options = {}, prices = {}) {
     }
     ore += 3 * 7;
     solvent += 3;
-    if (solvent < policy.locks.length) solvent += buy('dungeon_wash', Math.ceil((policy.locks.length - solvent) / offer('dungeon_wash').amount));
-    if (solvent < policy.locks.length) throw new Error('Insufficient weekly refining supplies');
-    solvent -= policy.locks.length;
+    const solventDemand = policy.locks.reduce((total,locks)=>total+cultivation.individual.solvent+locks*(cultivation.individual.solvent_per_lock||0),0);
+    if (solvent < solventDemand) solvent += buy('dungeon_wash', Math.ceil((solventDemand - solvent) / offer('dungeon_wash').amount));
+    output.solventPlan += solventDemand;
+    output.solventShortage += Math.max(0,solventDemand-solvent);
+    solvent = Math.max(0,solvent-solventDemand);
     if (policy.gearShopping) {
       buy('arena_effort', 1);
       buy('arena_stone_green', 1);
@@ -300,7 +302,7 @@ function sampleWeek(seed, options = {}, prices = {}) {
       addDemand('gear_plate', equipment.level_costs[gearLevel] * 3);
       addDemand('gear_thread', equipment.level_costs[gearLevel] * 2);
       addDemand('effort_stone', 10 * training.effort_stages[2].ink);
-      addDemand('iv_solvent', policy.locks.length);
+      addDemand('iv_solvent', solventDemand);
       if (day % 3 === 0) {
         addDemand('training_ink', training.break_cost.ink_base + training.break_cost.ink_step * completedBreaks + completedBreaks * (completedBreaks + 1) / 2);
         addDemand('break_seal', Math.floor((completedBreaks + 1) / training.break_cost.seal_interval));
@@ -356,6 +358,7 @@ function simulate(players = 2048, prices = {}, scenarios = profiles) {
     const feasiblePct = (goldSaved, tokensSaved) => +(100 * weeks.filter(week => weeklyGoldBudget(week, goldSaved, tokensSaved).feasible).length / players).toFixed(1);
     results[name] = { goldPerDay: mean('gold'), goldPlan: mean('goldPlan'), goldCoverage: quantiles('gold', 'goldPlan'),
       tokensPerDay: mean('tokens'), tokenPlan: mean('tokenPlan'), tokenCoverage: quantiles('tokens', 'tokenPlan'),
+      solventPlanPerDay: mean('solventPlan'), solventShortagePerDay: mean('solventShortage'),
       budgetFeasiblePct: feasiblePct(0, 0), onePolishDeferredPct: feasiblePct(cultivation.individual.gold, (prices.lockTokens || cultivation.individual.lock_tokens)[Math.max(...(policy.locks || [1, 2, 3, 3]))]), ticketsPerWeek: weeks[0].limitedTickets,
       arenaCoinsPerDay: mean('arenaCoins'), dungeonCoinsPerDay: mean('dungeonCoins'), expeditionCoinsPerDay: mean('expeditionCoins'),
       arenaTicketsUsedPerDay: mean('arenaTicketsUsed'), arenaTicketCoinsSpentPerDay: mean('arenaTicketCoinsSpent'),
@@ -468,7 +471,10 @@ function breakthroughFarming(voyage, cards = 6) {
     if (!colorChapters.length || colorChapters[0].level !== tier.level) throw new Error(`Missing breakthrough gate chapter ${tier.level}`);
     const milestones = [colorChapters[0]];
     if (colorChapters.at(-1).level !== tier.level) milestones.push(colorChapters.at(-1));
-    const completed = training.grades.slice(0, -1).reduce((sum, grade) => sum + grade.max_plus + 1, 0) + index;
+    const gradeIndex = training.grades.findIndex(grade => grade.plus_levels.includes(tier.level));
+    if (gradeIndex < 0) throw new Error(`Missing breakthrough progression gate ${tier.level}`);
+    const completed = training.grades.slice(0, gradeIndex).reduce((sum, grade) => sum + grade.max_plus + 1, 0)
+      + training.grades[gradeIndex].plus_levels.indexOf(tier.level);
     const baseCost = {
       gold: (training.break_cost.gold_base + training.break_cost.gold_step * completed) * cards,
       training_ink: (training.break_cost.ink_base + training.break_cost.ink_step * completed + completed * (completed + 1) / 2) * cards,

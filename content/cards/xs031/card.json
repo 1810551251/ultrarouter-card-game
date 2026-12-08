@@ -1,12 +1,12 @@
 {
   "id": "xs031",
   "name": "费青瓷",
+  "rarity": "S",
   "elem": "thunder",
+  "role": "caster",
   "atkType": "magic",
   "fxColor": "#c6adf3",
   "desc": "费青瓷在盐海租晒场，知道咸鱼哪一面先干，也懂一场连雨值多少盐钱。她出本钱，岑枝哨出手艺，冷暖两支听潮竹接成了一根招云杖。卖盐分红时，她却只肯付做杖的现钱，两人再没一起做过买卖。她想当盐海最阔的租主，最后经营得最好的一样东西，却是一场赔本大雨里腌出来的蛋。",
-  "img": "content/cards/xs031/assets/portrait.webp",
-  "battleImg": "content/cards/xs031/assets/portrait-cut.webp",
   "base": {
     "hp": 1192,
     "atk": 152,
@@ -19,27 +19,151 @@
     "ehr": 20,
     "res": 15
   },
-  "rarity": "S",
-  "role": "adps",
-  "sources": [
-    "voyage"
-  ],
-  "dupGain": 10,
-  "matBonus": 0,
   "skills": {
     "normal": {
+      "atlasSkillId": "xs031-basic",
       "name": "费青瓷·普攻",
-      "target": "enemy",
-      "mult": 1,
-      "desc": "对一名敌人造成100%攻击伤害。"
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
     },
     "skill": {
+      "atlasSkillId": "xs031-skill-1",
       "name": "杖顶养云",
-      "target": "allEnemies",
-      "mult": 1.2,
-      "stunChance": 0.35,
-      "stunTurns": 1,
-      "desc": "对全体敌人造成120%攻击伤害；35%概率眩晕。"
+      "desc": "各造成 120% 特攻 雷系伤害，70% 概率感电 2 回合。",
+      "targetDescription": "敌方后排",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 120,
+          "unit": "%"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs031-skill-2",
+      "name": "雷循足迹",
+      "desc": "各造成 180% 特攻 雷伤；消耗目标感电标记后再打一次 60% 特攻，不触发传导；没有感电时仅第一段。",
+      "targetDescription": "敌方后排",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "旧痕返雷：实际消耗感电标记的目标，原追加段由60%提高至70%特攻。每目标只强化原有一段，追加仍不传导，也不重新添加感电。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 180,
+          "unit": "%"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs031-skill-3",
+        "name": "三瓮记雨",
+        "desc": "每轮第一个潮湿敌人行动后，费青瓷记录 1 点天气，上限 3；下次雷伤每点增加 15% 特攻，施放后清空。",
+        "targetDescription": "敌方潮湿者",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 15,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs031-skill-4",
+        "name": "借响再雷",
+        "desc": "费青瓷成功施加感电后，同列另一位友方速度 +15% 持续 1 回合；每轮一次，避免相邻传导时可拆列。",
+        "targetDescription": "同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 15,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs031/assets/portrait.webp",
+  "battleImg": "content/cards/xs031/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "palette": "青瓷蓝与雾紫为主，珍珠白、银灰和淡铜点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 窑砖红与炭黑为主，象牙白鞋面和暖铜_1796281009729-cx9ljxet63_01.png",
+        "sourceSha256": "f586628d7873786952145a79b21314a704108239d3d7b823aafdea0031192501",
+        "sha256": "58c5f0404ccdaa5d1f2c8d5a1b843ce994a7d5f02836bfe178f0c74dc708c506",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-f94080a9-c28a-4e3c-b1ef-167ad31ac31f.png",
+        "sourceSha256": "2e424018bd4ea7a7879689a17e1f48c44ec671f58a6dea1a9ccf13a6de71bfd9",
+        "sha256": "777be1c23812686f07a4ca8d0350b78f4e0fb5c8b62a9b522e4ad74a8ba1e3bd",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.591371,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
     }
   },
   "atlas": {
@@ -510,64 +634,27 @@
       "implementation": "company-v6"
     }
   },
-  "art": {
-    "status": "delivered",
-    "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
-    "appearanceVersion": 2,
-    "palette": "青瓷蓝与雾紫为主，珍珠白、银灰和淡铜点缀",
-    "importedAt": "2026-12-03",
-    "deliverySource": "user-provided",
-    "assets": {
-      "portrait": {
-        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 窑砖红与炭黑为主，象牙白鞋面和暖铜_1796281009729-cx9ljxet63_01.png",
-        "sourceSha256": "f586628d7873786952145a79b21314a704108239d3d7b823aafdea0031192501",
-        "sha256": "951aa37914059748664f195c206f3e31c5affffa83b1ec2584446b57103e8dd2",
-        "width": 1024,
-        "height": 1536,
-        "transparentFraction": 0.0,
-        "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 238242,
-        "originalWebpSha256": "58c5f0404ccdaa5d1f2c8d5a1b843ce994a7d5f02836bfe178f0c74dc708c506",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      },
-      "cutout": {
-        "sourceFile": "image-f94080a9-c28a-4e3c-b1ef-167ad31ac31f.png",
-        "sourceSha256": "2e424018bd4ea7a7879689a17e1f48c44ec671f58a6dea1a9ccf13a6de71bfd9",
-        "sha256": "d7ea8c37fffc109176440bebc2beb333c7a811f0d40257c2a0f2e447e04b44d0",
-        "width": 1024,
-        "height": 1535,
-        "transparentFraction": 0.591371,
-        "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 287092,
-        "originalWebpSha256": "777be1c23812686f07a4ca8d0350b78f4e0fb5c8b62a9b522e4ad74a8ba1e3bd",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      }
-    }
-  },
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs031/card.json",
-      "sha256": "c12a7d402d02f687061a9ba4b989cd1ac86178172ec73a2e650f3a595f1311eb",
-      "rarity": "S"
-    },
-    "pending": [
-      "ultimate",
-      "unique-effects-and-synergies",
-      "final-character-art"
-    ],
-    "source_combat_profile": "company"
-  },
   "statProfile": "atlas-initial",
   "initialStars": 3,
-  "combatStatus": "configured"
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "back m120 shock",
+    "ultimate": "back m180 spark"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "杖顶养云",
+    "target": "allEnemies",
+    "mult": 1.2,
+    "stunChance": 0.35,
+    "stunTurns": 1,
+    "desc": "对全体敌人造成120%攻击伤害；35%概率眩晕。"
+  },
+  "sources": [
+    "voyage"
+  ],
+  "matBonus": 0,
+  "dupGain": 10
 }

@@ -38,10 +38,6 @@
   "desc": "星蝶偶师，在旧观星台修补木偶。她牵动细线，让失落的星光重新照向同伴。",
   "battleImg": "content/cards/c16/assets/portrait-cut.webp",
   "fxColor": "#9a6bff",
-  "legacyImages": {
-    "assets/c16-zhixing.webp": "content/cards/c16/assets/portrait.webp",
-    "assets/c16-zhixing-cut.webp": "content/cards/c16/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -327,8 +323,21 @@
     "visualAge": "青年少女",
     "palette": "烟玫瑰披肩与象牙白裙为主，蜜金发色、深靛蓝和黄铜点缀"
   },
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "天幕织梦",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.2,
+    "teamAtkUp": 25,
+    "buffTurns": 2,
+    "desc": "全队获得120%攻击的护盾，攻击提升25%（2回合）"
+  },
   "sources": [
-    "summon",
     "voyage"
-  ]
+  ],
+  "legacyImages": {
+    "assets/c16-zhixing.webp": "content/cards/c16/assets/portrait.webp",
+    "assets/c16-zhixing-cut.webp": "content/cards/c16/assets/portrait-cut.webp"
+  }
 }

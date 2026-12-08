@@ -6,6 +6,7 @@ import (
 	"errors"
 	"maps"
 	mrand "math/rand"
+	"slices"
 	"strconv"
 	"sync"
 	"time"
@@ -123,6 +124,11 @@ type GachaProfile struct {
 	Training       *GachaTrainingRules             `json:"training"`
 	Equipment      *GachaEquipmentRules            `json:"equipment"`
 	ArtifactGrades *GachaArtifactGradeRules        `json:"artifact_grades"`
+	Gems           *GachaGemRules                  `json:"gems"`
+	ChipsV4        *GachaChipRules                 `json:"chips_v4,omitempty"`
+	FriendsEnabled bool                            `json:"friends_enabled"`
+	Curios         *GachaCurioRules                `json:"curios,omitempty"`
+	GoldDraw       *GachaGoldDrawRules             `json:"gold_draw"`
 	Items          *GachaItemAtlas                 `json:"items"`
 	Carry          *GachaCarryRules                `json:"carry"`
 }
@@ -241,6 +247,9 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 			return err
 		}
 		day := gachaDay(now)
+		if err := touchGachaPresence(tx, userID, now); err != nil {
+			return err
+		}
 		var daily GachaDaily
 		if err := tx.Where("day = ? AND user_id = ?", day, userID).First(&daily).Error; err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 			return err
@@ -256,13 +265,20 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 		profile.Cases = &gachaCases
 		profile.Equipment = &gachaEquipment
 		profile.ArtifactGrades = &gachaArtifactGrades
+		profile.Gems = &gachaGems
+		profile.ChipsV4 = &gachaChips
+		profile.FriendsEnabled = true
+		if gachaCurios.Enabled {
+			profile.Curios = &gachaCurios
+		}
+		profile.GoldDraw = &gachaGoldDrawRules
 		profile.Carry = &gachaCarry
 		profile.Market = &gachaMarket
 		profile.AdventureRules = &gachaAdventure
 		profile.Items = &gachaItems
 		profile.Voyage = &gachaVoyage
 		profile.Difficulty = &gachaDifficulty
-		profile.Progression = GachaProgressionView{Rules: state.ProgressionRules, Branches: map[string][]GachaAwakeningBranch{},
+		profile.Progression = GachaProgressionView{DualTiers: slices.Clone(gachaDualTiers), MarkOffers: slices.Clone(gachaContractOffers), Features: maps.Clone(state.ContractFeatures), SecondaryCosts: gachaSecondaryCosts, Rules: state.ProgressionRules, Branches: map[string][]GachaAwakeningBranch{},
 			CanConfigure: user.Role >= common.RoleAdminUser, DailyBankDays: 7, WeeklyBankWeeks: 2, PowerWeights: maps.Clone(gachaAwakeningPowerWeights)}
 		for _, girl := range gachaCatalog.Girls {
 			profile.Progression.Branches[girl.ID] = GachaAwakeningBranches(girl.ID)

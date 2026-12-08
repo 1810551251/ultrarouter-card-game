@@ -102,6 +102,7 @@ type GachaProgressionWeek struct {
 	Completed       int                    `json:"completed"`
 	Claimed         bool                   `json:"claimed"`
 	RefinementsLeft int                    `json:"refinements_left"`
+	Seven           *GachaSevenLodges      `json:"seven,omitempty"`
 }
 
 type GachaDualTrialState struct {
@@ -114,6 +115,8 @@ type GachaDualTrialState struct {
 }
 
 type GachaProgressionState struct {
+	DualWings      *GachaDualWings        `json:"dual_wings,omitempty"`
+	MarkShop       *GachaContractShop     `json:"mark_shop,omitempty"`
 	Version        int                    `json:"version"`
 	StartedDay     string                 `json:"started_day"`
 	LastDay        string                 `json:"last_day"`
@@ -140,6 +143,10 @@ type GachaAwakeningBranch struct {
 }
 
 type GachaProgressionView struct {
+	DualTiers       []GachaDualTier                   `json:"dual_tiers"`
+	MarkOffers      []GachaContractOffer              `json:"mark_offers"`
+	Features        map[string]bool                   `json:"features"`
+	SecondaryCosts  [3]int                            `json:"secondary_costs"`
 	Rules           GachaProgressionConfig            `json:"rules"`
 	Branches        map[string][]GachaAwakeningBranch `json:"branches"`
 	CanConfigure    bool                              `json:"can_configure"`
@@ -154,9 +161,23 @@ var gachaAwakeningPowerWeights = map[string]float64{
 }
 
 var gachaProgressionActivities = []string{"training", "wish", "campaign", "rift", "trial", "weekly", "dual"}
-var gachaProgressionActions = []string{"daily_permits", "contract_claim", "wish", "weekly_claim", "starter_select", "shard_unlock", "mainline_claim", "awakening", "awakening_branch", "teams_save", "sigil_refine", "progression_config", "weapon_upgrade", "weapon_awaken", "weapon_engrave", "potential_unlock", "use_manual", "iv_roll", "iv_lock"}
+var gachaProgressionActions = []string{"seven_claim", "daily_permits", "contract_claim", "wish", "weekly_claim", "starter_select", "shard_unlock", "mainline_claim", "awakening", "awakening_branch", "teams_save", "sigil_refine", "progression_config", "weapon_upgrade", "weapon_awaken", "weapon_engrave", "potential_unlock", "use_manual", "iv_roll", "iv_lock"}
 
 func validateGachaProgressionIntent(intent GachaActionIntent) error {
+	if intent.Action == "seven_claim" {
+		if intent.ItemID == nil || !validGachaWeek(*intent.ItemID) || intent.Count == nil || !slices.Contains([]int{3, 5, 7}, *intent.Count) || intent.Squad != nil || intent.Choice != nil || intent.Enabled != nil || intent.Config != nil || intent.Materials != nil || intent.OpponentID != nil || intent.QueueID != nil || intent.RoomID != nil || intent.StakeE != nil {
+			return ErrGachaIntent
+		}
+		if *intent.Count == 7 {
+			if intent.GirlID == nil || !gachaCardHasSource(gachaGirl(*intent.GirlID), "growth") {
+				return ErrGachaCardSource
+			}
+		} else if intent.GirlID != nil {
+			return ErrGachaIntent
+		}
+		return nil
+	}
+
 	if (intent.Enabled != nil) != (intent.Action == "iv_lock") || intent.OpponentID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil {
 		return ErrGachaIntent
 	}
@@ -306,6 +327,9 @@ func normalizeGachaProgression(state *GachaGameState, now time.Time, rules Gacha
 	if p.Dual.Week != gachaWeekKey(now) {
 		p.Dual = GachaDualTrialState{Week: gachaWeekKey(now)}
 	}
+	if err := syncDualWings(state, now); err != nil {
+		return err
+	}
 	if p.TrialSquad == nil {
 		p.TrialSquad = append([]string{}, state.Squad...)
 	}
@@ -350,6 +374,9 @@ func normalizeGachaProgression(state *GachaGameState, now time.Time, rules Gacha
 		}
 	}
 	for id, own := range state.Girls {
+		if !validSecondary(id, own) {
+			return ErrGachaRunState
+		}
 		if own.Awakening < 0 || own.Awakening > 3 || own.Awakening == 0 && own.Branch != "" {
 			return ErrGachaRunState
 		}
@@ -357,7 +384,10 @@ func normalizeGachaProgression(state *GachaGameState, now time.Time, rules Gacha
 			return ErrGachaRunState
 		}
 	}
-	return nil
+	if err := normalizeContractShop(state, now); err != nil {
+		return err
+	}
+	return normalizeSevenLodges(p, contractFeature(state, "seven"))
 }
 
 func recordGachaProgressionActivity(state *GachaGameState, kind string, now time.Time) {
@@ -365,6 +395,7 @@ func recordGachaProgressionActivity(state *GachaGameState, kind string, now time
 	if p == nil || !slices.Contains(gachaProgressionActivities, kind) {
 		return
 	}
+	recordSevenLodges(p, kind, now)
 	for i := range p.Days {
 		d := &p.Days[i]
 		if !d.MarksClaimed && len(d.Activities) < 2 && !slices.Contains(d.Activities, kind) {
@@ -449,7 +480,11 @@ func GachaAwakeningBranches(girlID string) []GachaAwakeningBranch {
 	if g == nil {
 		return nil
 	}
-	switch g.Role {
+	role := g.Role
+	if g.CultivationRole != "" {
+		role = g.CultivationRole
+	}
+	switch role {
 	case "sdps", "adps":
 		names := [2]string{"\u7834\u52bf\u4e13\u7cbe", "\u71ce\u539f\u4e13\u7cbe"}
 		if girlID == "c04" {
@@ -478,10 +513,23 @@ func validGachaBranch(girlID, branch string) bool {
 }
 
 func gachaAwakeningSkill(girl *GachaGirl, own *GachaOwnedGirl) GachaSkill {
+	if own.UseSecondary && own.Secondary != nil {
+		copy := *own
+		copy.Awakening, copy.Branch = selectedAwakening(own)
+		copy.UseSecondary = false
+		own = &copy
+	}
 	skill := girl.Skills.Skill
 	rank := own.Awakening
 	if rank == 0 {
 		return skill
+	}
+	if girl.CultivationSkill != nil {
+		skill = *girl.CultivationSkill
+	}
+	role := girl.Role
+	if girl.CultivationRole != "" {
+		role = girl.CultivationRole
 	}
 	for _, branch := range GachaAwakeningBranches(girl.ID) {
 		if branch.ID == own.Branch {
@@ -491,7 +539,7 @@ func gachaAwakeningSkill(girl *GachaGirl, own *GachaOwnedGirl) GachaSkill {
 	switch own.Branch {
 	case "focus":
 		skill.Target, skill.Hits = "enemy", 1
-		if girl.Role == "adps" {
+		if role == "adps" {
 			skill.Mult *= 1.6
 		}
 		skill.IgnoreDefPct = min(70, max(skill.IgnoreDefPct, 20+rank*8))
@@ -501,7 +549,7 @@ func gachaAwakeningSkill(girl *GachaGirl, own *GachaOwnedGirl) GachaSkill {
 		}
 	case "sweep":
 		skill.Target, skill.Hits, skill.IgnoreDefPct, skill.StunChance, skill.DefBreak = "allEnemies", 1, 0, 0, 0
-		if girl.Role == "sdps" {
+		if role == "sdps" {
 			skill.Mult *= 0.48 + float64(rank)*0.025
 		} else {
 			skill.Mult *= 0.85
@@ -559,6 +607,8 @@ func gachaAwakeningSkill(girl *GachaGirl, own *GachaOwnedGirl) GachaSkill {
 func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState, intent GachaActionIntent, result *GachaActionResult, now time.Time) error {
 	p := state.Progression
 	switch intent.Action {
+	case "seven_claim":
+		return claimSevenLodges(state, intent, result)
 	case "weapon_upgrade", "weapon_awaken", "weapon_engrave", "potential_unlock", "use_manual", "iv_roll", "iv_lock":
 		return applyGachaCultivationAction(state, intent, result)
 	case "daily_permits", "contract_claim":
@@ -698,6 +748,9 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 				return ErrGachaFunds
 			}
 			state.Gold -= 250
+			if own.Secondary != nil && own.Secondary.Branch == *intent.Choice {
+				own.Secondary.Branch = own.Branch
+			}
 			own.Branch = *intent.Choice
 			result.Drops = append(result.Drops, "\u6280\u80fd\u8def\u7ebf\u5df2\u6539\u9009\uff0c\u89c9\u9192\u9636\u7ea7\u4fdd\u7559")
 			break
@@ -854,6 +907,12 @@ func specialGachaProgressionStage(stageID string, state *GachaGameState, now tim
 		snapshot.TrainingDay, snapshot.ProgressionVersion = day.Date, day.Rules.Version
 		snapshot.Squad = slices.Clone(state.Squad)
 	case "dual_trial":
+		if p.DualWings != nil && len(p.DualWings.Teams) > 0 && p.Dual.Phase != 1 {
+			return nil, snapshot, ErrGachaProgressionLimit
+		}
+		if !contractFeature(state, "dual") && len(p.Dual.Squads) == 0 {
+			return nil, snapshot, ErrGachaCultivationLocked
+		}
 		if !state.Cleared["s6"] || p.Dual.Cleared {
 			return nil, snapshot, ErrGachaProgressionLimit
 		}
@@ -909,16 +968,7 @@ func specialGachaProgressionStage(stageID string, state *GachaGameState, now tim
 				snapshot.Squad = append(snapshot.Squad, girl.ID)
 			}
 		}
-		stage.Name = fmt.Sprintf("%s\u4e13\u5c5e\u8bd5\u70bc\u00b7%d\u9636", girl.Name, rank)
-		stage.Cost, stage.EnemyLv, stage.HPScale = 0, 20+rank*10, 1+float64(rank)*0.25
-		stage.EnemyElem = girl.Elem
-		if rank >= 2 {
-			stage.Mechanic = map[string]string{"tank": "reflection", "heal": "venom", "support": "silence", "sdps": "barrier", "adps": "regrowth"}[girl.Role]
-			stage.EnemyCount, stage.AtkScale = 3, 1.1
-		}
-		if rank == 3 {
-			stage.Waves, stage.StarRound, stage.EnemyRes = 2, 18, 15
-		}
+		*stage = gachaPersonalTrialStage(girl, rank)
 	}
 	snapshot.ProgressionStage = stage
 	return stage, snapshot, nil

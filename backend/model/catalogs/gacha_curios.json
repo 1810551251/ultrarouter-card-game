@@ -1,0 +1,1078 @@
+{
+  "enabled": true,
+  "version": 1,
+  "qualities": [
+    {
+      "id": "white",
+      "name": "素白",
+      "base": 1,
+      "growth": 1,
+      "acceleration": 1,
+      "cost": 1,
+      "budget": 0,
+      "step": 0,
+      "lines": 0,
+      "k": 0,
+      "dust": 1,
+      "weight": 4200,
+      "rank_factor": 1,
+      "fodder": 10
+    },
+    {
+      "id": "green",
+      "name": "青绿",
+      "base": 1.4,
+      "growth": 1.5,
+      "acceleration": 1.8,
+      "cost": 1.5,
+      "budget": 0,
+      "step": 0,
+      "lines": 0,
+      "k": 0,
+      "dust": 2,
+      "weight": 2800,
+      "rank_factor": 0.8,
+      "fodder": 20
+    },
+    {
+      "id": "blue",
+      "name": "苍蓝",
+      "base": 2,
+      "growth": 2.3,
+      "acceleration": 3.1,
+      "cost": 2.2,
+      "budget": 0,
+      "step": 0,
+      "lines": 0,
+      "k": 0,
+      "dust": 4,
+      "weight": 1650,
+      "rank_factor": 0.6,
+      "fodder": 40
+    },
+    {
+      "id": "purple",
+      "name": "绛紫",
+      "base": 2.9,
+      "growth": 3.6,
+      "acceleration": 5.5,
+      "cost": 3.2,
+      "budget": 6,
+      "step": 0.15,
+      "lines": 1,
+      "k": 1,
+      "dust": 8,
+      "weight": 860,
+      "rank_factor": 0.45,
+      "fodder": 80
+    },
+    {
+      "id": "gold",
+      "name": "鎏金",
+      "base": 4.2,
+      "growth": 5.6,
+      "acceleration": 9.5,
+      "cost": 4.6,
+      "budget": 12,
+      "step": 0.3,
+      "lines": 2,
+      "k": 1.25,
+      "dust": 16,
+      "weight": 350,
+      "rank_factor": 0.3,
+      "fodder": 160
+    },
+    {
+      "id": "orange",
+      "name": "焰橙",
+      "base": 6,
+      "growth": 8.8,
+      "acceleration": 16,
+      "cost": 6.6,
+      "budget": 16,
+      "step": 0.45,
+      "lines": 2,
+      "k": 1.55,
+      "dust": 32,
+      "weight": 120,
+      "rank_factor": 0.2,
+      "fodder": 320
+    },
+    {
+      "id": "red",
+      "name": "绯红",
+      "base": 8.6,
+      "growth": 13.5,
+      "acceleration": 27,
+      "cost": 9.5,
+      "budget": 24,
+      "step": 0.65,
+      "lines": 3,
+      "k": 1.9,
+      "dust": 64,
+      "weight": 20,
+      "rank_factor": 0.12,
+      "fodder": 640
+    },
+    {
+      "id": "stellar",
+      "name": "星辉",
+      "base": 12.5,
+      "growth": 21,
+      "acceleration": 46,
+      "cost": 14,
+      "budget": 32,
+      "step": 0.9,
+      "lines": 3,
+      "k": 2.4,
+      "dust": 128,
+      "weight": 0,
+      "rank_factor": 0.12,
+      "fodder": 1280
+    },
+    {
+      "id": "galaxy",
+      "name": "银河",
+      "base": 18,
+      "growth": 33,
+      "acceleration": 80,
+      "cost": 21,
+      "budget": 45,
+      "step": 1.3,
+      "lines": 4,
+      "k": 3,
+      "dust": 256,
+      "weight": 0,
+      "rank_factor": 0.12,
+      "fodder": 2560
+    },
+    {
+      "id": "apocalypse",
+      "name": "天启",
+      "base": 26,
+      "growth": 52,
+      "acceleration": 140,
+      "cost": 31,
+      "budget": 65,
+      "step": 1.8,
+      "lines": 4,
+      "k": 3.7,
+      "dust": 512,
+      "weight": 0,
+      "rank_factor": 0.12,
+      "fodder": 5120
+    }
+  ],
+  "templates": {
+    "01": {
+      "name": "两姓门楣",
+      "kind": "guard",
+      "directed": [
+        "def",
+        "reduction"
+      ],
+      "hall": "wood",
+      "seal": "register",
+      "annex": false,
+      "cost_kind": "benefit_loss",
+      "cost": 60,
+      "effects": [
+        {
+          "kind": "def",
+          "value": 8,
+          "trigger": "round",
+          "target": "weak",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 4,
+          "trigger": "round",
+          "target": "weak",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "def",
+          "value": 4,
+          "trigger": "round",
+          "target": "team",
+          "tier": 9,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "02": {
+      "name": "咬距尺",
+      "kind": "guard",
+      "directed": [
+        "reduction",
+        "def"
+      ],
+      "hall": "port",
+      "seal": "public",
+      "annex": false,
+      "cost_kind": "rage",
+      "cost": 5,
+      "effects": [
+        {
+          "kind": "shield",
+          "value": 6,
+          "trigger": "round",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "def",
+          "value": 6,
+          "trigger": "round",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 3,
+          "trigger": "round",
+          "target": "team",
+          "tier": 9,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "counter_cut",
+          "value": 25,
+          "trigger": "normal",
+          "target": "enemy",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "03": {
+      "name": "还彩印",
+      "kind": "balance",
+      "directed": [
+        "skill",
+        "cd"
+      ],
+      "hall": "odd",
+      "seal": "wax",
+      "annex": false,
+      "cost_kind": "hp",
+      "cost": 3,
+      "effects": [
+        {
+          "kind": "repeat",
+          "value": 25,
+          "trigger": "skill",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        },
+        {
+          "kind": "rage",
+          "value": 5,
+          "trigger": "skill",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "repeat",
+          "value": 10,
+          "trigger": "skill",
+          "target": "self",
+          "tier": 9,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        }
+      ]
+    },
+    "04": {
+      "name": "报丧铃",
+      "kind": "swift",
+      "directed": [
+        "rage_gain",
+        "skill"
+      ],
+      "hall": "stage",
+      "seal": "public",
+      "annex": false,
+      "cost_kind": "hp",
+      "cost": 2,
+      "effects": [
+        {
+          "kind": "rage",
+          "value": 8,
+          "trigger": "kill",
+          "target": "team",
+          "tier": 7,
+          "every": 1,
+          "charges": 3,
+          "turns": 2
+        },
+        {
+          "kind": "atk",
+          "value": 6,
+          "trigger": "kill",
+          "target": "team",
+          "tier": 8,
+          "every": 1,
+          "charges": 3,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 3,
+          "trigger": "kill",
+          "target": "team",
+          "tier": 9,
+          "every": 1,
+          "charges": 3,
+          "turns": 2
+        }
+      ]
+    },
+    "05": {
+      "name": "月影剪",
+      "kind": "balance",
+      "directed": [
+        "reduction",
+        "rage"
+      ],
+      "hall": "odd",
+      "seal": "wax",
+      "annex": false,
+      "cost_kind": "rage",
+      "cost": 6,
+      "effects": [
+        {
+          "kind": "shield",
+          "value": 8,
+          "trigger": "hit",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        },
+        {
+          "kind": "cleanse",
+          "value": 1,
+          "trigger": "hit",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 4,
+          "trigger": "hit",
+          "target": "team",
+          "tier": 9,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        },
+        {
+          "kind": "shield_cut",
+          "value": 20,
+          "trigger": "skill",
+          "target": "enemy_shield",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "shield_strip",
+          "value": 20,
+          "trigger": "skill",
+          "target": "enemy_shield",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "06": {
+      "name": "一只还街鞋",
+      "kind": "attack",
+      "directed": [
+        "atk",
+        "cr"
+      ],
+      "hall": "sea",
+      "seal": "register",
+      "annex": false,
+      "cost_kind": "hp",
+      "cost": 2,
+      "effects": [
+        {
+          "kind": "atk",
+          "value": 8,
+          "trigger": "normal",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "rage",
+          "value": 6,
+          "trigger": "normal",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "repeat",
+          "value": 20,
+          "trigger": "normal",
+          "target": "self",
+          "tier": 9,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        }
+      ]
+    },
+    "07": {
+      "name": "寄熟瓮",
+      "kind": "blood",
+      "directed": [
+        "hp",
+        "rage"
+      ],
+      "hall": "forest",
+      "seal": "register",
+      "annex": false,
+      "cost_kind": "rage",
+      "cost": 5,
+      "effects": [
+        {
+          "kind": "heal",
+          "value": 5,
+          "trigger": "round",
+          "target": "weak",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 4,
+          "trigger": "round",
+          "target": "weak",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "heal",
+          "value": 2,
+          "trigger": "round",
+          "target": "team",
+          "tier": 9,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "08": {
+      "name": "双灶汤匙",
+      "kind": "swift",
+      "directed": [
+        "rage_gain",
+        "spd"
+      ],
+      "hall": "port",
+      "seal": "public",
+      "annex": false,
+      "handover": true,
+      "cost_kind": "hp",
+      "cost": 2,
+      "effects": [
+        {
+          "kind": "borrow",
+          "value": 8,
+          "trigger": "round",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 3,
+          "trigger": "round",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "rage",
+          "value": 4,
+          "trigger": "round",
+          "target": "team",
+          "tier": 9,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "09": {
+      "name": "双面喜帕",
+      "kind": "guard",
+      "directed": [
+        "counter",
+        "def"
+      ],
+      "hall": "stage",
+      "seal": "register",
+      "annex": false,
+      "cost_kind": "rage",
+      "cost": 4,
+      "effects": [
+        {
+          "kind": "def",
+          "value": 10,
+          "trigger": "hit",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 3,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 5,
+          "trigger": "hit",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 3,
+          "turns": 2
+        },
+        {
+          "kind": "heal",
+          "value": 3,
+          "trigger": "hit",
+          "target": "team",
+          "tier": 9,
+          "every": 1,
+          "charges": 3,
+          "turns": 2
+        }
+      ]
+    },
+    "10": {
+      "name": "返场钉",
+      "kind": "attack",
+      "directed": [
+        "atk",
+        "rage_gain"
+      ],
+      "hall": "stage",
+      "seal": "wax",
+      "annex": false,
+      "cost_kind": "rage",
+      "cost": 15,
+      "effects": [
+        {
+          "kind": "rescue",
+          "value": 20,
+          "trigger": "lethal",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 1,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 8,
+          "trigger": "lethal",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 1,
+          "turns": 2
+        },
+        {
+          "kind": "atk",
+          "value": 12,
+          "trigger": "lethal",
+          "target": "self",
+          "tier": 9,
+          "every": 1,
+          "charges": 1,
+          "turns": 2
+        }
+      ]
+    },
+    "11": {
+      "name": "咬乳围兜",
+      "kind": "blood",
+      "directed": [
+        "hp",
+        "crit_reduce"
+      ],
+      "hall": "sea",
+      "seal": "public",
+      "annex": true,
+      "cost_kind": "rage",
+      "cost": 4,
+      "effects": [
+        {
+          "kind": "heal",
+          "value": 4,
+          "trigger": "hit",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 4,
+          "trigger": "hit",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        }
+      ]
+    },
+    "12": {
+      "name": "空脚灯架",
+      "kind": "guard",
+      "directed": [
+        "def",
+        "pierce"
+      ],
+      "hall": "odd",
+      "seal": "wax",
+      "annex": true,
+      "cost_kind": "hp",
+      "cost": 3,
+      "effects": [
+        {
+          "kind": "shield",
+          "value": 7,
+          "trigger": "round",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "atk",
+          "value": 6,
+          "trigger": "round",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "heal_cut",
+          "value": 25,
+          "trigger": "skill",
+          "target": "enemy_weak",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "13": {
+      "name": "零点车票",
+      "kind": "swift",
+      "directed": [
+        "spd",
+        "rage"
+      ],
+      "hall": "odd",
+      "seal": "public",
+      "annex": true,
+      "handover": true,
+      "cost_kind": "hp",
+      "cost": 2,
+      "effects": [
+        {
+          "kind": "rage",
+          "value": 10,
+          "trigger": "start",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 1,
+          "turns": 2
+        },
+        {
+          "kind": "repeat",
+          "value": 20,
+          "trigger": "normal",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        }
+      ]
+    },
+    "14": {
+      "name": "迟雨盆",
+      "kind": "blood",
+      "directed": [
+        "hp",
+        "reduction"
+      ],
+      "hall": "forest",
+      "seal": "public",
+      "annex": true,
+      "cost_kind": "rage",
+      "cost": 5,
+      "effects": [
+        {
+          "kind": "heal",
+          "value": 4,
+          "trigger": "round",
+          "target": "team",
+          "tier": 7,
+          "every": 3,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 3,
+          "trigger": "round",
+          "target": "team",
+          "tier": 8,
+          "every": 3,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "15": {
+      "name": "垫夜枕",
+      "kind": "balance",
+      "directed": [
+        "hp",
+        "spd"
+      ],
+      "hall": "stage",
+      "seal": "public",
+      "annex": true,
+      "cost_kind": "rage",
+      "cost": 4,
+      "effects": [
+        {
+          "kind": "shield",
+          "value": 5,
+          "trigger": "round",
+          "target": "weak",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "cleanse",
+          "value": 1,
+          "trigger": "round",
+          "target": "weak",
+          "tier": 8,
+          "every": 3,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "16": {
+      "name": "复针盘",
+      "kind": "balance",
+      "directed": [
+        "heal",
+        "hp"
+      ],
+      "hall": "stage",
+      "seal": "register",
+      "annex": true,
+      "cost_kind": "hp",
+      "cost": 2,
+      "effects": [
+        {
+          "kind": "heal",
+          "value": 4,
+          "trigger": "skill",
+          "target": "weak",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 3,
+          "trigger": "skill",
+          "target": "weak",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "17": {
+      "name": "拾色瓷",
+      "kind": "guard",
+      "directed": [
+        "def",
+        "atk"
+      ],
+      "hall": "wood",
+      "seal": "public",
+      "annex": true,
+      "cost_kind": "rage",
+      "cost": 4,
+      "effects": [
+        {
+          "kind": "def",
+          "value": 8,
+          "trigger": "round",
+          "target": "team",
+          "tier": 7,
+          "every": 3,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "atk",
+          "value": 5,
+          "trigger": "round",
+          "target": "team",
+          "tier": 8,
+          "every": 3,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "18": {
+      "name": "旧缝灯",
+      "kind": "attack",
+      "directed": [
+        "atk",
+        "cd"
+      ],
+      "hall": "sea",
+      "seal": "wax",
+      "annex": true,
+      "cost_kind": "hp",
+      "cost": 3,
+      "effects": [
+        {
+          "kind": "repeat",
+          "value": 25,
+          "trigger": "normal",
+          "target": "self",
+          "tier": 7,
+          "every": 1,
+          "charges": 2,
+          "turns": 2
+        },
+        {
+          "kind": "rage",
+          "value": 5,
+          "trigger": "normal",
+          "target": "self",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "19": {
+      "name": "响纬梭",
+      "kind": "swift",
+      "directed": [
+        "spd",
+        "res"
+      ],
+      "hall": "stage",
+      "seal": "register",
+      "annex": true,
+      "cost_kind": "rage",
+      "cost": 5,
+      "effects": [
+        {
+          "kind": "cleanse",
+          "value": 1,
+          "trigger": "round",
+          "target": "self",
+          "tier": 7,
+          "every": 3,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "shield",
+          "value": 4,
+          "trigger": "round",
+          "target": "self",
+          "tier": 8,
+          "every": 3,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    },
+    "20": {
+      "name": "并窗扇",
+      "kind": "balance",
+      "directed": [
+        "hp",
+        "atk"
+      ],
+      "hall": "forest",
+      "seal": "public",
+      "annex": true,
+      "handover": true,
+      "cost_kind": "hp",
+      "cost": 2,
+      "effects": [
+        {
+          "kind": "heal",
+          "value": 3,
+          "trigger": "round",
+          "target": "weak",
+          "tier": 7,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        },
+        {
+          "kind": "atk",
+          "value": 5,
+          "trigger": "round",
+          "target": "weak",
+          "tier": 8,
+          "every": 1,
+          "charges": 0,
+          "turns": 2
+        }
+      ]
+    }
+  },
+  "bases": {
+    "guard": {
+      "hp": 2,
+      "def": 0.65
+    },
+    "attack": {
+      "atk": 0.8
+    },
+    "balance": {
+      "hp": 1.5,
+      "atk": 0.35,
+      "def": 0.25
+    },
+    "swift": {
+      "hp": 1,
+      "spd": 0.04
+    },
+    "blood": {
+      "hp": 6
+    }
+  },
+  "conversion": {
+    "atk": 0.5,
+    "hp": 0.5,
+    "def": 0.5,
+    "cr": 0.25,
+    "cd": 0.75,
+    "spd": 0.12,
+    "leech": 0.08,
+    "rage_gain": 0.25,
+    "skill": 0.25,
+    "heal": 0.3,
+    "reduction": 0.06,
+    "shield": 0.1,
+    "rage": 0.25,
+    "counter": 0.3,
+    "crit_reduce": 0.2,
+    "pierce": 0.12,
+    "res": 0.3
+  },
+  "stones": {
+    "curio_xp_1": 20,
+    "curio_xp_2": 100,
+    "curio_xp_3": 400,
+    "curio_xp_bank": 1
+  },
+  "draw_stones": {
+    "curio_xp_1": 1400,
+    "curio_xp_2": 500,
+    "curio_xp_3": 100
+  },
+  "token_cost": 100,
+  "ascend_ranks": [
+    15,
+    30,
+    45
+  ],
+  "ascend_copies": [
+    2,
+    2,
+    3
+  ],
+  "ascend_dust": [
+    500,
+    800,
+    1200
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "id": "xs094",
+  "name": "燕勒青",
+  "rarity": "A",
+  "elem": "steel",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "燕勒青在家中排行老大，给五个弟妹修了半辈子厨具。家人散居以后，他做了一件六袖长衫，把他们最常用的六把刀都带在身上。渡口人瞿砥潮送他和刀箱过过急潮，听他数落每个弟妹，最后才听明白：他不是气他们不记得回家，是根本不知道他们搬去了哪里。",
+  "base": {
+    "hp": 989,
+    "atk": 228,
+    "def": 68,
+    "spd": 97,
+    "spAtk": 141,
+    "spDef": 61,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 0,
+    "res": 10
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs094-basic",
+      "name": "燕勒青·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs094-skill-1",
+      "name": "一拍六落",
+      "desc": "造成 6 段各 30% 物攻；不会逐段触发反击与回怒。",
+      "targetDescription": "常规单体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "认缺递锋：目标施放前已有破甲，且第一段实际造成生命伤害时，后五段倍率各由30%提高至33%物攻。每次施放一次，仍共用原技能判定；不多打一段，也不增加受击回怒次数。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 30,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs094-skill-2",
+      "name": "三封门",
+      "desc": "各受 6 段 35% 物攻，六段共享一次暴击判定；不可刷六次受击怒气。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 35,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs094-skill-3",
+        "name": "认缺",
+        "desc": "每轮前三次普通攻击所受伤害分别减少 30%、20%、10%，第四次起无减伤；主动技能不计也不享受。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs094/assets/portrait.webp",
+  "battleImg": "content/cards/xs094/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs094.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs094.png",
+        "file": "portrait.webp",
+        "bytes": 347712
+      },
+      "battle": {
+        "sourceFile": "xs094.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs094.png",
+        "file": "portrait-cut.webp",
+        "bytes": 347712
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs094",
+    "number": 94,
+    "name": "燕勒青",
+    "title": "六袖空刀",
+    "rarity": "A",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "无主之地",
+    "faction": "钉址，新刀铺，地址印在运货箱上，也用来收家书",
+    "origin": "天赋异能（借袖、一拍六落）",
+    "address": "钉址，新刀铺，地址印在运货箱上，也用来收家书",
+    "biography": "燕勒青在家中排行老大，给五个弟妹修了半辈子厨具。家人散居以后，他做了一件六袖长衫，把他们最常用的六把刀都带在身上。渡口人瞿砥潮送他和刀箱过过急潮，听他数落每个弟妹，最后才听明白：他不是气他们不记得回家，是根本不知道他们搬去了哪里。",
+    "appearance": "六袖刀客是眉目俏丽的少女，烟蓝长发在脑后高高束起，发间一支葱绿色细簪轻巧醒目。她的青灰眼睛微微上挑，笑时有一股爽快的机敏。米白内衫外罩深青短袍，腰带把六片轻袖分层收拢，每个袖口各绣一枚小食材图案，深色裙裤与软底靴便于转身；刀箱贴在腰后，宽蒜刀和细弯鱼刀一左一右扣紧。她抬腕试刀时两只真手稳得很，四道烟蓝影臂才像扇面一样舒开。嘴角笑着，目光却先掠过身边人的站位，热闹里有分毫不差的细心。",
+    "event": "燕勒青把新刀铺的住址印在运货箱上，等了半年，来的竟是多年未见的老母。她从背后连拍他四下，他按旧日架势挡掉三下，第四下才听清母亲在喊开饭。那晚母亲一边把六只袖口翻出来补，一边挨个报出五个弟妹的现住址，没有要求他剪掉多余的四只。从此刀箱上的地址，既用来接生意，也用来收家书。",
+    "abilities": [
+      {
+        "name": "借袖",
+        "description": "真手让第一把刀有了起势，四条烟蓝影臂才跟着肩膀展开，把原先垂着的空袖纷纷撑实。它们可以各拿刀箱里一件真家伙，也能接过人递来的锅铲。有人把刀全借走了，他张开六只手，里面照旧没有一把。"
+      },
+      {
+        "name": "一拍六落",
+        "description": "六件刃器跟着同一个拍点先后落下，快得像厨案只响了一下。六层余劲归到同一处，坚硬的壳才可能透开。若临时看见另一只待剖的硬壳，换过去，两面都可能印满密密的刀痕，没有一边真正断开。"
+      },
+      {
+        "name": "认缺",
+        "description": "上一刃在硬壳上碰出真缺口，下一只袖的手便能循着那个缺口再入一层，看得见的是碎屑从同一条缝挤出来。假使前一刀只擦过自己影臂投下的暗痕，壳上并没发生什么，再认得准那条黑线，也接不起来。"
+      },
+      {
+        "name": "三封门",
+        "description": "六袖同时回转，迎面接连三下都可以挡，最初那下能完整截住，往后只能拨偏。等第四下到来，烟蓝手臂还在收前一轮的刀，这才是真空当。母亲那记不重的拍打就是这时落下的，没因为轻就比前三下更拦得住。"
+      }
+    ],
+    "related": "瞿砥潮（渡口人）、五个弟妹、老母",
+    "skills": [
+      {
+        "id": "xs094-skill-1",
+        "name": "一拍六落",
+        "type": "小技能",
+        "target": "常规单体",
+        "text": "造成 6 段各 30% 物攻；不会逐段触发反击与回怒。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "认缺递锋：目标施放前已有破甲，且第一段实际造成生命伤害时，后五段倍率各由30%提高至33%物攻。每次施放一次，仍共用原技能判定；不多打一段，也不增加受击回怒次数。",
+        "visual": "四条烟蓝影臂从真手的起势中展开，六袖各托一线寒锋；第一刀敲亮甲缝，后五刀沿同一点次第沉入，碎屑被刀风卷成一朵六瓣的银花。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "一拍六落",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs094-skill-2",
+        "name": "三封门",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "各受 6 段 35% 物攻，六段共享一次暴击判定；不可刷六次受击怒气。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "六袖同时回转，迎面接连三下都可以挡，最初那下能完整截住，往后只能拨偏。等第四下到来，烟蓝手臂还在收前一轮的刀，这才是真空当。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "三封门",
+        "quantities": [
+          {
+            "value": 35,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs094-skill-3",
+        "name": "认缺",
+        "type": "被动",
+        "target": "自身",
+        "text": "每轮前三次普通攻击所受伤害分别减少 30%、20%、10%，第四次起无减伤；主动技能不计也不享受。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "上一刃在硬壳上碰出真缺口，下一只袖的手便能循着那个缺口再入一层，看得见的是碎屑从同一条缝挤出来。假使前一刀只擦过自己影臂投下的暗痕，壳上并没发生什么，再认得准那条黑线，也接不起来。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "认缺",
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs094-basic",
+      "name": "燕勒青·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "头一刀一动，四条烟蓝影臂把垂布撑开，背后忽然长出一个比肩膀宽得多的扇面，六种绣纹也各得其所。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "借袖",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 989,
+      "speed": 97,
+      "atk": 228,
+      "def": 68,
+      "spAtk": 141,
+      "spDef": 61
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与单体输出定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "一拍六落 · 专精",
+        "text": "对破甲者每段额外 5% 物攻。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs037",
+        "targetIds": [
+          "xs037"
+        ],
+        "name": "燕勒青 × 瞿砥潮",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +12%",
+        "percent": 12,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs030",
+        "targetIds": [
+          "xs030"
+        ],
+        "name": "燕勒青 × 段乌青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +8%",
+        "percent": 8,
+        "stat": "atk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs037",
+        "name": "瞿砥潮",
+        "type": "生平原句",
+        "text": "渡口人瞿砥潮送他和刀箱过过急潮，听他数落每个弟妹，最后才听明白：他不是气他们不记得回家，是根本不知道他们搬去了哪里。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Hacchan",
+      "originalName": "小八",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "094-燕勒青六袖空刀",
+      "image": "assets/characters/Hacchan.jpg",
+      "face": "assets/characters/Hacchan-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c06",
+      "originalSkillNames": [
+        "六刀流·连斩",
+        "六刀·鞘足奇剑",
+        "六臂招架"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "反击与冰冻限制普攻频率；追击不能触发追击。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/single",
+        "anchorIds": [
+          "c06"
+        ],
+        "anchorNames": [
+          "铃羽"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 780,
+          "atk": 185,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "anchorBase": {
+          "hp": 936,
+          "atk": 231.25,
+          "def": 60.5,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "original": {
+          "stats": {
+            "hp": 350,
+            "speed": 37,
+            "atk": 50,
+            "def": 30,
+            "spAtk": 31,
+            "spDef": 27
+          },
+          "base": {
+            "hp": 350,
+            "atk": 50,
+            "def": 30,
+            "spd": 37
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 331.25,
+          "mainAttack": 50.75,
+          "defense": 26.625,
+          "speed": 41.875
+        },
+        "factors": {
+          "hp": 1.056603774,
+          "mainAttack": 0.985221675,
+          "defense": 1.070422535,
+          "speed": 0.9
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.62,
+          "physicalDefense": 1.052631579,
+          "specialDefense": 0.947368421
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "有人把刀全借走了，他张开六只手，里面照旧没有一把。若临时看见另一只待剖的硬壳，换过去，两面都可能印满密密的刀痕，没有一边真正断开。",
+    "mechanic": {
+      "title": "六袖空刀",
+      "summary": "一拍六落：造成 6 段各 30% 物攻；不会逐段触发反击与回怒。 三封门：各受 6 段 35% 物攻，六段共享一次暴击判定；不可刷六次受击怒气。",
+      "highlights": [
+        "借袖",
+        "一拍六落",
+        "认缺",
+        "三封门"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "借袖",
+        "text": "有人把刀全借走了，他张开六只手，里面照旧没有一把。"
+      },
+      {
+        "name": "一拍六落",
+        "text": "若临时看见另一只待剖的硬壳，换过去，两面都可能印满密密的刀痕，没有一边真正断开。"
+      },
+      {
+        "name": "认缺",
+        "text": "假使前一刀只擦过自己影臂投下的暗痕，壳上并没发生什么，再认得准那条黑线，也接不起来。"
+      },
+      {
+        "name": "三封门",
+        "text": "母亲那记不重的拍打就是这时落下的，没因为轻就比前三下更拦得住。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：深青与烟蓝；辅色：米白；点缀：葱绿。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs094-basic",
+          "name": "燕勒青·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "头一刀一动，四条烟蓝影臂把垂布撑开，背后忽然长出一个比肩膀宽得多的扇面，六种绣纹也各得其所。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "借袖"
+        },
+        "skills": [
+          {
+            "id": "xs094-skill-1",
+            "name": "一拍六落",
+            "type": "小技能",
+            "target": "常规单体",
+            "text": "造成 6 段各 30% 物攻；不会逐段触发反击与回怒。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "认缺递锋：目标施放前已有破甲，且第一段实际造成生命伤害时，后五段倍率各由30%提高至33%物攻。每次施放一次，仍共用原技能判定；不多打一段，也不增加受击回怒次数。",
+            "visual": "四条烟蓝影臂从真手的起势中展开，六袖各托一线寒锋；第一刀敲亮甲缝，后五刀沿同一点次第沉入，碎屑被刀风卷成一朵六瓣的银花。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "一拍六落",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs094-skill-2",
+            "name": "三封门",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "各受 6 段 35% 物攻，六段共享一次暴击判定；不可刷六次受击怒气。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "六袖同时回转，迎面接连三下都可以挡，最初那下能完整截住，往后只能拨偏。等第四下到来，烟蓝手臂还在收前一轮的刀，这才是真空当。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "三封门"
+          },
+          {
+            "id": "xs094-skill-3",
+            "name": "认缺",
+            "type": "被动",
+            "target": "自身",
+            "text": "每轮前三次普通攻击所受伤害分别减少 30%、20%、10%，第四次起无减伤；主动技能不计也不享受。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "上一刃在硬壳上碰出真缺口，下一只袖的手便能循着那个缺口再入一层，看得见的是碎屑从同一条缝挤出来。假使前一刀只擦过自己影臂投下的暗痕，壳上并没发生什么，再认得准那条黑线，也接不起来。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "认缺"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p30x6",
+    "ultimate": "col p35x6"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

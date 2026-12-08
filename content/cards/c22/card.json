@@ -1,10 +1,5 @@
 {
   "id": "c22",
-  "sources": [
-    "world",
-    "growth",
-    "voyage"
-  ],
   "name": "榛果",
   "rarity": "R",
   "elem": "plant",
@@ -43,10 +38,6 @@
   "desc": "扛着重锤的林间护卫，走得慢却站得稳，总把最危险的位置留给自己。",
   "battleImg": "content/cards/c22/assets/portrait-cut.webp",
   "fxColor": "#4fbf7f",
-  "legacyImages": {
-    "assets/c22-zhenguo.webp": "content/cards/c22/assets/portrait.webp",
-    "assets/c22-zhenguo-cut.webp": "content/cards/c22/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -280,5 +271,24 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "橡果棕与苔绿为主，姜黄披肩、铁灰和奶褐点缀"
+  },
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "坚果堡垒",
+    "mult": 0,
+    "target": "self",
+    "shieldMult": 2.4,
+    "taunt": true,
+    "selfDefUp": 15,
+    "desc": "自身获得240%攻击的护盾，嘲讽全体敌人并提升15%防御1回合"
+  },
+  "sources": [
+    "world",
+    "growth",
+    "voyage"
+  ],
+  "legacyImages": {
+    "assets/c22-zhenguo.webp": "content/cards/c22/assets/portrait.webp",
+    "assets/c22-zhenguo-cut.webp": "content/cards/c22/assets/portrait-cut.webp"
   }
 }

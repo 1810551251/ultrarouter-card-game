@@ -1,0 +1,370 @@
+{
+  "id": "xs185",
+  "name": "游佩桐",
+  "rarity": "SSR",
+  "elem": "plant",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#95bb80",
+  "desc": "她从前卖的是最后一张船票。有人追着船问还有没有位，她能隔水报出六个座上各坐着谁，却很少想到自己屁股下也有一张。退休来守吊篮，她不愿拿年轻人的活，却仍想要个印着自己名字的座，便带薪承了最末一班。那枚座扣是她当年卖票攒下的第一件私产。",
+  "base": {
+    "hp": 3528,
+    "atk": 324,
+    "def": 205,
+    "spd": 90,
+    "spAtk": 243,
+    "spDef": 185,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs185-basic",
+      "name": "游佩桐·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs185-skill-1",
+      "name": "认在座",
+      "desc": "登记另一名友方的受托格2轮。",
+      "targetDescription": "自己所在格和一个相邻友方格",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "榫印接坠",
+        "相邻格",
+        "预置退步",
+        "让位"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs185-skill-2",
+      "name": "付退座",
+      "desc": "若原格本体遭致命，交出本人座位、永久退场，让其以最大生命20%留场，每本体共享一次救助。",
+      "targetDescription": "预记的相邻受托位",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "榫印接坠",
+        "相邻格",
+        "预置退步",
+        "让位"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs185-skill-3",
+        "name": "落脚",
+        "desc": "只在致命结算前接住1人，以其最大生命的20%留场；后续伤害段照常。目标若已阵亡或已用过本场救助资格，就不触发此扣；不复活、不治疗。",
+        "targetDescription": "受托格内尚活且未获救助的友方本体",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "退票留名：从预记到交座双方都未换过格时，本次留场生命从20%提高到23%；仍需佩桐永久退场。",
+        "tags": [
+          "榫印接坠",
+          "相邻格",
+          "预置退步",
+          "让位"
+        ]
+      },
+      {
+        "atlasSkillId": "xs185-skill-4",
+        "name": "留岸",
+        "desc": "交座后不再行动或占人物格，全场至多交座1次，不能返场、留遗痕、借工衣替点到；别的救助不能撤销这次自愿退场。",
+        "targetDescription": "已退座的自己",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "榫印接坠",
+          "相邻格",
+          "预置退步",
+          "让位"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs185/assets/portrait.webp",
+  "battleImg": "content/cards/xs185/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "按用户提供的同名文件夹导入；仅按姓名匹配，未查看或识别图片。按用户要求，同一张图转换为 WebP 后复制为卡面和战斗图，未做抠图或透明度验收。",
+    "deliverySource": "user-named-folders",
+    "importedAt": "2026-12-05",
+    "assets": {
+      "portrait": {
+        "sourceFile": "rainflow-39c80d88942d47f0af75fc8a21d387ce.png",
+        "sourcePath": "D:\\手游\\星霜少女图片\\游佩桐\\rainflow-39c80d88942d47f0af75fc8a21d387ce.png",
+        "file": "portrait.webp",
+        "bytes": 270648
+      },
+      "battle": {
+        "sourceFile": "rainflow-39c80d88942d47f0af75fc8a21d387ce.png",
+        "sourcePath": "D:\\手游\\星霜少女图片\\游佩桐\\rainflow-39c80d88942d47f0af75fc8a21d387ce.png",
+        "file": "portrait-cut.webp",
+        "bytes": 270648
+      }
+    },
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request"
+  },
+  "atlas": {
+    "id": "xs185",
+    "number": 185,
+    "name": "游佩桐",
+    "title": "松开自己座扣的渡班手",
+    "rarity": "SSR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "守到交班",
+    "origin": "器物（退座扣）＋吊渡手艺",
+    "address": "驮址·悬天台吊床巷，过篮班末座",
+    "biography": "她从前卖的是最后一张船票。有人追着船问还有没有位，她能隔水报出六个座上各坐着谁，却很少想到自己屁股下也有一张。退休来守吊篮，她不愿拿年轻人的活，却仍想要个印着自己名字的座，便带薪承了最末一班。那枚座扣是她当年卖票攒下的第一件私产。",
+    "appearance": "渡班少女游佩桐腰背挺直，银白长发编作一束垂在胸前，发尾小片紫桐木随吊篮轻晃，总是比辫子晚半拍停。她深褐色的眼睛平视篮中相邻的乘客，一脚踩在班位上，另一只靴尖已经探到岸台边。灰披肩盖过深蓝绗衣，肩前古铜扁扣比普通纽扣大得多；她用指腹把扣翻开，让里面磨亮的旧姓名朝上。腰带压着一角窄票，空出的位子在她身侧清清楚楚。扶索的手还很稳，手腕却已经朝退步处转去。",
+    "storyAppearance": "腰背笔直的老妇，银发辫垂在胸前，辫尖绑一小片紫桐木。灰披肩上有枚比纽扣更大的扁扣，一松开便翻出内侧被手指摸亮了的旧姓名。",
+    "palette": "渡班披肩灰为主，银辫霜白为辅，紫桐木色与座扣古铜点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "佩桐打算坐完最后一班就收工，请人把那趟的票根装框。吊索回荡，最靠边的乘客探身去够掉了的奶碗。她松扣、退上岸台，看着吊篮不带自己地走完。班首把票根送来，她执意让过篮的人在背面签收，这不是她走完的一趟。票根没进框，进框的是一张退票，上面头一回印着她自己的名字。",
+    "related": "奚逢雨（159）、梅小甑（164）；负责点到的班首",
+    "storyLinks": [
+      {
+        "targetId": "xs159",
+        "name": "奚逢雨",
+        "type": "相关栏原句",
+        "text": "奚逢雨（159）、梅小甑（164）；负责点到的班首"
+      },
+      {
+        "targetId": "xs164",
+        "name": "梅小甑",
+        "type": "相关栏原句",
+        "text": "奚逢雨（159）、梅小甑（164）；负责点到的班首"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "认在座",
+        "description": "她自己先得是这一班里确实在位的人，站在岸上说让座不管用。"
+      },
+      {
+        "name": "付退座",
+        "description": "见相邻的乘客将遭致命坠落，她可以把自己的在位资格交出去，送对方一次及时的承托。"
+      },
+      {
+        "name": "落脚",
+        "description": "被救者尚活着才接得上，不能把已经坠亡的人带回；也不为救过的人再添一份资格。"
+      },
+      {
+        "name": "留岸",
+        "description": "扣一翻，她自己落在预先找好的退步处，这一班不再上回原位，也不叫工衣代她点到。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs185-skill-1",
+        "name": "认在座",
+        "type": "小技能",
+        "target": "自己所在格和一个相邻友方格",
+        "text": "登记另一名友方的受托格2轮。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "榫印接坠",
+          "相邻格",
+          "预置退步",
+          "让位"
+        ],
+        "narrativeAbility": "认在座",
+        "visual": "她自己先得是这一班里确实在位的人，站在岸上说让座不管用。",
+        "upgrade": "",
+        "designText": "须自己确在阵上，预记相邻1个有本体的格作受托位，并在场外留下一处退步，保留2轮；标记不跟人走。自己离位则预记作废，至多1席。"
+      },
+      {
+        "id": "xs185-skill-2",
+        "name": "付退座",
+        "type": "必杀",
+        "target": "预记的相邻受托位",
+        "text": "若原格本体遭致命，交出本人座位、永久退场，让其以最大生命20%留场，每本体共享一次救助。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "榫印接坠",
+          "相邻格",
+          "预置退步",
+          "让位"
+        ],
+        "narrativeAbility": "付退座",
+        "visual": "见相邻的乘客将遭致命坠落，她可以把自己的在位资格交出去，送对方一次及时的承托。",
+        "upgrade": "",
+        "designText": "将座扣翻到可退的一面，保持到自己下次行动结束，不超过原席期限。期间第一次符合条件的致命直接伤害到达时，她自己先永久退出本场，换取落脚1次。窗口内无人需要承托，就不提前退座。"
+      },
+      {
+        "id": "xs185-skill-3",
+        "name": "落脚",
+        "type": "被动",
+        "target": "受托格内尚活且未获救助的友方本体",
+        "text": "只在致命结算前接住1人，以其最大生命的20%留场；后续伤害段照常。目标若已阵亡或已用过本场救助资格，就不触发此扣；不复活、不治疗。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "榫印接坠",
+          "相邻格",
+          "预置退步",
+          "让位"
+        ],
+        "narrativeAbility": "落脚",
+        "visual": "被救者尚活着才接得上，不能把已经坠亡的人带回；也不为救过的人再添一份资格。",
+        "upgrade": "退票留名：从预记到交座双方都未换过格时，本次留场生命从20%提高到23%；仍需佩桐永久退场。",
+        "enhancementStatus": "proposal"
+      },
+      {
+        "id": "xs185-skill-4",
+        "name": "留岸",
+        "type": "被动",
+        "target": "已退座的自己",
+        "text": "交座后不再行动或占人物格，全场至多交座1次，不能返场、留遗痕、借工衣替点到；别的救助不能撤销这次自愿退场。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "榫印接坠",
+          "相邻格",
+          "预置退步",
+          "让位"
+        ],
+        "narrativeAbility": "留岸",
+        "visual": "扣一翻，她自己落在预先找好的退步处，这一班不再上回原位，也不叫工衣代她点到。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs185-basic",
+      "name": "游佩桐·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 3528,
+      "speed": 90,
+      "atk": 324,
+      "def": 205,
+      "spAtk": 243,
+      "spDef": 185
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 星墙的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "末座有名",
+        "ability": "认在座",
+        "text": "登记时受托格上确有友方本体，原席的有效期从2轮延至3轮。离开原位仍作废。"
+      },
+      {
+        "star": 11,
+        "name": "等到船开",
+        "ability": "付退座",
+        "text": "本场首次翻扣，若窗口将结束时双方仍在原座且没用过此扣，窗口可延至下次本人行动结束，仍不得超过原席期限。救助仍只发生1次，并要本人永久退场。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/183-192-守到交班.md",
+      "storyAnchor": "p185",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "榫印接坠",
+      "summary": "预留一席，以自己这场余下的全部行动换一次相邻救助。",
+      "highlights": [
+        "相邻格",
+        "预置退步",
+        "让位"
+      ]
+    },
+    "counter": "将她推出座位、绕开受托格，或等座扣窗口结束后再打致命伤。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "榫印接坠"
+      ],
+      "hook": "一生都在卖末座票，最后装进框里的却是自己的退票。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "neighbor seat",
+    "ultimate": "self buckle"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
+}

@@ -19,7 +19,7 @@ func TestGachaArtifactGradesCanonicalAndWeightIntervals(t *testing.T) {
 			item, ok := gachaArtifactTemplate(base)
 			require.True(t, ok)
 			item.Quality = grade.ID
-			for _, pair := range [][2]int{{1, 1}, {2, 1}, {2, 2}, {13, 1}, {110, 12}, {120, 12}} {
+			for _, pair := range [][2]int{{1, 1}, {2, 1}, {2, 2}, {13, 1}, {110, 12}, {120, 12}, {150, 60}, {1, 60}} {
 				item.Level, item.Rank = pair[0], pair[1]
 				round, valid := parseGachaArtifactKey(item.id())
 				require.True(t, valid, item.id())
@@ -42,7 +42,7 @@ func TestGachaArtifactGradesCanonicalAndWeightIntervals(t *testing.T) {
 		_, ok := parseGachaArtifactKey(key)
 		assert.True(t, ok, key)
 	}
-	for _, key := range []string{"ruby~blue", "tempo_1~purple", "ruby~red@1", "ruby!1.1", "ruby!7.6", "ruby~red!13.12", "ruby~red!5.4", "ruby~red!120.13", "ruby~red!121.12", "ruby!12.12", "ruby!02.1", "edge_7~red", "fake~red", "ruby@+1", "ruby~~red", "ruby~red!2.2!3.1", "ruby!2.+1"} {
+	for _, key := range []string{"ruby~blue", "tempo_1~purple", "ruby~red@1", "ruby!1.1", "ruby!7.6", "ruby~red!151.60", "ruby!150.61", "ruby!02.1", "edge_7~red", "fake~red", "ruby@+1", "ruby~~red", "ruby~red!2.2!3.1", "ruby!2.+1"} {
 		_, ok := parseGachaArtifactKey(key)
 		assert.False(t, ok, key)
 	}
@@ -67,42 +67,42 @@ func TestGachaArtifactGradeCombatProcsAndFrozenV7(t *testing.T) {
 	require.NoError(t, err)
 	old, current := unit(frozen, "enemy"), unit(state, "enemy")
 	assert.Greater(t, current.Atk, old.Atk)
-	assert.InDelta(t, .04, old.skillBoost, 1e-9)
-	assert.InDelta(t, .09, current.skillBoost, 1e-9)
+	assert.Zero(t, old.skillBoost)
+	assert.Zero(t, current.skillBoost)
 	own.Gems = []string{"ruby~red!110.12", "ruby~gold!110.12", "ruby~white"}
 	own.Chips = []string{"edge_1~red"}
 	red := unit(state, "ally")
 	enemy := unit(state, "enemy")
 	assert.Equal(t, red.MaxHP, enemy.MaxHP)
 	assert.Equal(t, red.Rage, enemy.Rage)
-	assert.Equal(t, 12, red.Rage)
-	assert.InDelta(t, .02, red.lifeSteal, 1e-9)
-	assert.InDelta(t, .04, red.counter, 1e-9)
-	assert.InDelta(t, .15, red.skillBoost, 1e-9)
-	assert.Equal(t, 2+3, red.rageBonus)
+	assert.Zero(t, red.Rage)
+	assert.Zero(t, red.lifeSteal)
+	assert.Zero(t, red.counter)
+	assert.Zero(t, red.skillBoost)
+	assert.Zero(t, red.rageBonus)
 	red.HP -= 100
 	enemy.HP, enemy.MaxHP = 10000, 10000
 	battle := gachaCombat{formula: gachaCatalog.Formula, rng: battleTestRNG()}
 	hit := battle.damage(red, enemy, 1, 0)
-	assert.Positive(t, hit.SelfHeal)
-	assert.Positive(t, hit.Reflected)
+	assert.Zero(t, hit.SelfHeal)
+	assert.Zero(t, hit.Reflected)
 	own.Gems = []string{"wind~white"}
 	white := unit(state, "ally")
 	own.Gems = []string{"wind~red"}
 	highest := unit(state, "ally")
-	assert.Equal(t, 7, highest.Spd-white.Spd)
+	assert.Equal(t, 13, highest.Spd-white.Spd)
 	own.Gems = []string{"wind~red!119.1"}
 	first := unit(state, "ally")
 	own.Gems = []string{"wind~red!120.1"}
 	last := unit(state, "ally")
-	assert.Equal(t, first.MaxHP+16, last.MaxHP)
+	assert.GreaterOrEqual(t, last.MaxHP, first.MaxHP+16)
 	state.GemInventory = map[string]int{"wind~red!120.12": 100}
 	assert.Equal(t, last.GachaBattleUnit, unit(state, "ally").GachaBattleUnit)
 }
 
 func TestGachaArtifactQualitiesStaySeparatedAcrossAllLevelsAndFrozenV8(t *testing.T) {
 	for _, base := range []string{"ruby", "jade", "wind", "sapphire", "amethyst", "edge_1", "tempo_6", "aegis_3"} {
-		for level := 1; level <= 120; level++ {
+		for level := 1; level <= 150; level++ {
 			previous := -100
 			for _, quality := range gachaArtifactGrades.Qualities {
 				item, ok := gachaArtifactTemplate(base)

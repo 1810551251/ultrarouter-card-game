@@ -6,11 +6,16 @@ import "time"
 // Validate fresh and upgrade schemas on all three supported databases first.
 func MigrateGachaTables() error {
 	if err := DB.AutoMigrate(
+		&GachaFriendLink{}, &GachaAssistDay{}, &GachaDualScore{},
 		&GachaRun{}, &GachaCard{}, &GachaDaily{}, &GachaPlayer{}, &GachaAction{},
 		&GachaArenaGate{}, &GachaArenaSeat{}, &GachaArenaDuel{},
 		&GachaArenaEntry{}, &GachaArenaRoom{},
 		&GachaLadderGate{}, &GachaLadderEntry{}, &GachaLadderMail{}, &GachaLadderBattle{},
 		&GachaWorldSeason{}, &GachaWorldEntry{},
+		&GachaCompetitionGate{}, &GachaCompetitionMail{}, &GachaTowerEntry{},
+		&GachaBountyDay{}, &GachaBountyEntry{}, &GachaBountyMatch{},
+		&GachaGuildWarEdition{}, &GachaGuildWarEntry{}, &GachaGuildWarRank{},
+		&GachaGuildWarMatch{}, &GachaGuildWarBout{}, &GachaGuildWarIsland{},
 	); err != nil {
 		return err
 	}

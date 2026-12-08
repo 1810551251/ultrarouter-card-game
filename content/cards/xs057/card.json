@@ -1,0 +1,593 @@
+{
+  "id": "xs057",
+  "name": "郦还声",
+  "rarity": "A",
+  "elem": "water",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#65c9d9",
+  "desc": "盐海有七家资格最老的葬礼老号，三家早就不肯请郦还声。她母亲过世时，水行上门讨债，她在棺前讲了十二个笑话，才从宾客那里凑齐最后半瓢水。亲自来收账的鄂细沙把扣作债据的坛盖还到她掌心，盖子往膝头一落，她才坐下来哭出第一声。后来她自己替穷人主持丧宴，开席前先问还有谁扣着丧家的坛盖。她嘴快，讣告里虚报的好名声常被她顺口戳穿。她没打算让所有人都改旧礼，只想自己死时，来送的人不必提前雇一个人替他们说\"现在可以哭了\"。",
+  "base": {
+    "hp": 1092,
+    "atk": 98,
+    "def": 59,
+    "spd": 102,
+    "spAtk": 165,
+    "spDef": 87,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 15
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs057-basic",
+      "name": "郦还声·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs057-skill-1",
+      "name": "扶起两声",
+      "desc": "各恢复 60% 特攻；最低怒气的两名友方各 +15 怒气，排除郦还声本人。",
+      "targetDescription": "我方全体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "value": 15,
+          "unit": "怒气"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs057-skill-2",
+      "name": "铜羽止争",
+      "desc": "敌人双攻 -20% 持续 1 回合；我方当前怒气最高者 +25 怒气（不含郦还声），不造成直接伤害。",
+      "targetDescription": "敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "止争余声：原定受益友方本次获得的怒气由25提高至30，仍受100怒气上限约束。仅一次，仍不包含郦还声本人，不产生任何直接伤害。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 25,
+          "unit": "怒气"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs057-skill-3",
+        "name": "借勇给席",
+        "desc": "郦还声每完成一次普攻为同列友方记录 1 点信任，上限 3；其释放必杀时消耗全部，每点恢复自身最大生命 4%。",
+        "targetDescription": "同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 4,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs057/assets/portrait.webp",
+  "battleImg": "content/cards/xs057/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs057-portrait-source.png",
+        "sourceSha256": "6fba319250f34b7731556c9649c4baca6fe1fcfda34c65f993fb87074c1f58c0",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 360120,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs057-portrait-cut-source.png",
+        "sourceSha256": "cd0382a1c93216a50de32dddff4c9b4073fc440076c5e392e50f2ee3766040b7",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 177636,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs057",
+    "number": 57,
+    "name": "郦还声",
+    "title": "借勇的丧主",
+    "rarity": "A",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
+    "group": "旧火与潮路",
+    "faction": "盐海丧宴",
+    "origin": "手艺（丧宴主持）＋器物（铜羽细链）",
+    "address": "驮址·盐海丧宴（棺到哪里，席开到哪里）",
+    "biography": "盐海有七家资格最老的葬礼老号，三家早就不肯请郦还声。她母亲过世时，水行上门讨债，她在棺前讲了十二个笑话，才从宾客那里凑齐最后半瓢水。亲自来收账的鄂细沙把扣作债据的坛盖还到她掌心，盖子往膝头一落，她才坐下来哭出第一声。后来她自己替穷人主持丧宴，开席前先问还有谁扣着丧家的坛盖。她嘴快，讣告里虚报的好名声常被她顺口戳穿。她没打算让所有人都改旧礼，只想自己死时，来送的人不必提前雇一个人替他们说\"现在可以哭了\"。",
+    "appearance": "借勇的少女温婉而挺拔，乌棕卷发盘成低髻，一支淡金铜羽簪沿耳后斜斜伸出。她的灰蓝眼瞳清亮，眼尾略弯，薄薄的唇总像要接住一句难说出口的话。雾白衬衫外罩铁灰短披肩，修长的深灰裙在行动处留出柔软褶幅，翻动时露出一点孔雀蓝内衬；双腕各绕一串轻薄铜羽，浅色手套露出指尖。她蹲低一点替人理正衣襟，铜羽就在手边轻响，像落进静水的一线光。抬头时她先笑，笑意并不热闹，却能让紧缩的肩膀慢慢松开。",
+    "event": "两姓抬棺在窄巷相撞，谁先退都被认为是认了死者低一等。郦还声压低两边怒骂，场中第一个敢说话的是个骂死者的孩子，她把余勇给了他。孩子讲清几户鱼贩还没拿到棺木钱，有人想趁风光出殡赖掉。宾客没再争先后，两副棺一块靠边，对着欠单把宴席钱拆开还债。第四家老号当晚也辞了她。孩子的母亲却是头一个按工时付她钱、不是按哭了几声付的人。",
+    "abilities": [
+      {
+        "name": "扶起两声",
+        "description": "先得有人已发出呼声，她用自己的一声应和接住它，场里最胆怯的两个人便各缓回一口气，原先抖得断成几截的话也有机会说下去。她接的是活人自己的声音，那个人若本无意开口，她再能说，也不能替对方编一句台词塞进嘴里。"
+      },
+      {
+        "name": "松喉",
+        "description": "受她应和的人中，若有人已被恐惧或旁人强加的沉默缠得发不出音，她先把声音放低，替最弱的那一个松去一层。那人喉咙能动了，讲或不讲仍是他的事。身后很多人同样说不出话，这一回也不能把所有人一起放开。"
+      },
+      {
+        "name": "铜羽止争",
+        "description": "她把两腕的细链一摇，铜羽相碰，正准备伤人的一群会发现自己的高喊忽然压低，振臂起哄的气势也矮了一截。削下去的是声音和声势，不伤嗓子也不伤身体。众人若仍决意争下去，这一点安静只够给人插进一句话的工夫。"
+      },
+      {
+        "name": "借勇给席",
+        "description": "先前几次呼应让两边有了默契，她可以把散在众人之间的那点勇气，给最敢开口的一位。旁人听不出她又说了什么，只听那人到底没把话收回去，而是撑着讲到了尾。勇气到了谁胸里，就归谁把自己的话说完，他完全可能在席间反驳她。"
+      }
+    ],
+    "related": "鄂细沙、两姓抬棺人、鱼贩",
+    "skills": [
+      {
+        "id": "xs057-skill-1",
+        "name": "扶起两声",
+        "type": "小技能",
+        "target": "我方全体",
+        "text": "各恢复 60% 特攻；最低怒气的两名友方各 +15 怒气，排除郦还声本人。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "先得有人已发出呼声，她用自己的一声应和接住它，场里最胆怯的两个人便各缓回一口气，原先抖得断成几截的话也有机会说下去。她接的是活人自己的声音，那个人若本无意开口，她再能说，也不能替对方编一句台词塞进嘴里。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "扶起两声",
+        "quantities": [
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 15,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs057-skill-2",
+        "name": "铜羽止争",
+        "type": "必杀",
+        "target": "敌方全体",
+        "text": "敌人双攻 -20% 持续 1 回合；我方当前怒气最高者 +25 怒气（不含郦还声），不造成直接伤害。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "止争余声：原定受益友方本次获得的怒气由25提高至30，仍受100怒气上限约束。仅一次，仍不包含郦还声本人，不产生任何直接伤害。",
+        "visual": "双腕细链摇响，铜羽一片片掠过张开的嘴与高举的手，喧闹化成下落的金屑；一枚更亮的铜羽只落到怒气最盛的另一位同伴肩上。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "铜羽止争",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 25,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs057-skill-3",
+        "name": "借勇给席",
+        "type": "被动",
+        "target": "同列友方",
+        "text": "郦还声每完成一次普攻为同列友方记录 1 点信任，上限 3；其释放必杀时消耗全部，每点恢复自身最大生命 4%。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "先前几次呼应让两边有了默契，她可以把散在众人之间的那点勇气，给最敢开口的一位。旁人听不出她又说了什么，只听那人到底没把话收回去，而是撑着讲到了尾。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "借勇给席",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 4,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs057-basic",
+      "name": "郦还声·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "她借勇，自己并不放声高喊，从背后望去却很容易认出那一下：一群蜷着肩的人里，有人突然能将胸口挺起来。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "扶起两声",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1092,
+      "speed": 102,
+      "atk": 98,
+      "def": 59,
+      "spAtk": 165,
+      "spDef": 87
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与支援定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "扶起两声 · 专精",
+        "text": "最低生命友方额外净化 1 个减益。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "郦还声 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +13%",
+        "percent": 13,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs050",
+        "targetIds": [
+          "xs050"
+        ],
+        "name": "郦还声 × 鄂细沙",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +10%",
+        "percent": 10,
+        "stat": "spatk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs050",
+        "name": "鄂细沙",
+        "type": "生平原句",
+        "text": "亲自来收账的鄂细沙把扣作债据的坛盖还到她掌心，盖子往膝头一落，她才坐下来哭出第一声。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Nefeltari_Vivi",
+      "originalName": "奈菲鲁塔丽·薇薇",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "057-郦还声借勇的丧主",
+      "image": "assets/characters/Nefeltari_Vivi.jpg",
+      "face": "assets/characters/Nefeltari_Vivi-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c02+c20+c21",
+      "originalSkillNames": [
+        "王女的呼唤",
+        "停战的呼喊",
+        "王国的信任"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "净化者本人被先手沉默时链条失效；低伤害让成长队有时间。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/support",
+        "anchorIds": [
+          "c02",
+          "c20",
+          "c21"
+        ],
+        "anchorNames": [
+          "小满",
+          "暖弦",
+          "柚芽"
+        ],
+        "anchorWeights": [
+          0.333333333,
+          0.333333333,
+          0.333333333
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 910,
+          "atk": 131.666666667,
+          "def": 66.666666667,
+          "spd": 102,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 15
+        },
+        "anchorBase": {
+          "hp": 1092,
+          "atk": 164.583333333,
+          "def": 73.333333333,
+          "spd": 102,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 15
+        },
+        "original": {
+          "stats": {
+            "hp": 400,
+            "speed": 37,
+            "atk": 25,
+            "def": 32,
+            "spAtk": 42,
+            "spDef": 47
+          },
+          "base": {
+            "hp": 400,
+            "atk": 25,
+            "def": 32,
+            "spd": 37
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 400,
+          "mainAttack": 42,
+          "defense": 39.5,
+          "speed": 37
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.595238095,
+          "physicalDefense": 0.810126582,
+          "specialDefense": 1.189873418
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "她接的是活人自己的声音，那个人若本无意开口，她再能说，也不能替对方编一句台词塞进嘴里。身后很多人同样说不出话，这一回也不能把所有人一起放开。",
+    "mechanic": {
+      "title": "借勇的丧主",
+      "summary": "扶起两声：各恢复 60% 特攻；最低怒气的两名友方各 +15 怒气，排除郦还声本人。 铜羽止争：敌人双攻 -20% 持续 1 回合；我方当前怒气最高者 +25 怒气（不含郦还声），不造成直接伤害。",
+      "highlights": [
+        "扶起两声",
+        "松喉",
+        "铜羽止争",
+        "借勇给席"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "扶起两声",
+        "text": "她接的是活人自己的声音，那个人若本无意开口，她再能说，也不能替对方编一句台词塞进嘴里。"
+      },
+      {
+        "name": "松喉",
+        "text": "身后很多人同样说不出话，这一回也不能把所有人一起放开。"
+      },
+      {
+        "name": "铜羽止争",
+        "text": "众人若仍决意争下去，这一点安静只够给人插进一句话的工夫。"
+      },
+      {
+        "name": "借勇给席",
+        "text": "勇气到了谁胸里，就归谁把自己的话说完，他完全可能在席间反驳她。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：铁灰与雾白；辅色：淡金；点缀：孔雀蓝。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs057-basic",
+          "name": "郦还声·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "她借勇，自己并不放声高喊，从背后望去却很容易认出那一下：一群蜷着肩的人里，有人突然能将胸口挺起来。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "扶起两声"
+        },
+        "skills": [
+          {
+            "id": "xs057-skill-1",
+            "name": "扶起两声",
+            "type": "小技能",
+            "target": "我方全体",
+            "text": "各恢复 60% 特攻；最低怒气的两名友方各 +15 怒气，排除郦还声本人。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "先得有人已发出呼声，她用自己的一声应和接住它，场里最胆怯的两个人便各缓回一口气，原先抖得断成几截的话也有机会说下去。她接的是活人自己的声音，那个人若本无意开口，她再能说，也不能替对方编一句台词塞进嘴里。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "扶起两声"
+          },
+          {
+            "id": "xs057-skill-2",
+            "name": "铜羽止争",
+            "type": "必杀",
+            "target": "敌方全体",
+            "text": "敌人双攻 -20% 持续 1 回合；我方当前怒气最高者 +25 怒气（不含郦还声），不造成直接伤害。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "止争余声：原定受益友方本次获得的怒气由25提高至30，仍受100怒气上限约束。仅一次，仍不包含郦还声本人，不产生任何直接伤害。",
+            "visual": "双腕细链摇响，铜羽一片片掠过张开的嘴与高举的手，喧闹化成下落的金屑；一枚更亮的铜羽只落到怒气最盛的另一位同伴肩上。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "铜羽止争",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs057-skill-3",
+            "name": "借勇给席",
+            "type": "被动",
+            "target": "同列友方",
+            "text": "郦还声每完成一次普攻为同列友方记录 1 点信任，上限 3；其释放必杀时消耗全部，每点恢复自身最大生命 4%。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "先前几次呼应让两边有了默契，她可以把散在众人之间的那点勇气，给最敢开口的一位。旁人听不出她又说了什么，只听那人到底没把话收回去，而是撑着讲到了尾。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "借勇给席"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "team heal60 inspire",
+    "ultimate": "all weaken"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

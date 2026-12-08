@@ -1,0 +1,499 @@
+{
+  "id": "xs062",
+  "name": "商笃",
+  "rarity": "B",
+  "elem": "steel",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "商笃从前与芮扣共开寻人行，他坐前桌开价，她在后巷接人。他记得每个走失者曾被亲人标过多少钱，偏偏没在灯市认出自己的胞姐。姐姐自己从柜上拿走小时候的画像，说：\"既然不认识活人，就别替人取这种钱。\"当时他只想得出退款，甚至没追上去问她这些年怎样过来的。现在他独自坐原来的柜台，只替过路人画那些能辨认的耳朵和旧伤。",
+  "base": {
+    "hp": 809,
+    "atk": 192,
+    "def": 60,
+    "spd": 100,
+    "spAtk": 120,
+    "spDef": 55,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 0,
+    "res": 10
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs062-basic",
+      "name": "商笃·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 25
+    },
+    "skill": {
+      "atlasSkillId": "xs062-skill-1",
+      "name": "扣头钱",
+      "desc": "造成 150% 物攻；芮扣在场时额外 30% 物攻。",
+      "targetDescription": "常规单体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 150,
+          "unit": "%"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs062-skill-2",
+      "name": "闻价签",
+      "desc": "开场为其登记悬赏标记 3 回合，商笃命中后从该目标抽取 5 怒气，每轮一次，目标不足则只抽剩余。",
+      "targetDescription": "敌方生命最高者",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "验签收息：每轮原本那一次对悬赏标记者的抽怒量由5提高至6。仍以目标现有怒气为上限，不延长标记，不增加触发次数，也不改成对全体抽取。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 3,
+          "unit": "回合"
+        },
+        {
+          "value": 5,
+          "unit": "怒气"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": []
+  },
+  "img": "content/cards/xs062/assets/portrait.webp",
+  "battleImg": "content/cards/xs062/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs062-portrait-source.png",
+        "sourceSha256": "a1aa2c9256a197297ed0755fa17100e7ba5f4c4f71da3ddbf4224393a8668106",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 281810,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs062-portrait-cut-source.png",
+        "sourceSha256": "98509530e21023a33587c8f82b967fed997d5d0cf998c0b74a0bdfde46b1ba38",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 138412,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs062",
+    "number": 62,
+    "name": "商笃",
+    "title": "闻价签",
+    "rarity": "B",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "旧火与潮路",
+    "faction": "炉京灯市寻人行",
+    "origin": "手艺（认记号、开价）＋器物（价签、短刀）",
+    "address": "钉址·炉京灯市寻人行",
+    "biography": "商笃从前与芮扣共开寻人行，他坐前桌开价，她在后巷接人。他记得每个走失者曾被亲人标过多少钱，偏偏没在灯市认出自己的胞姐。姐姐自己从柜上拿走小时候的画像，说：\"既然不认识活人，就别替人取这种钱。\"当时他只想得出退款，甚至没追上去问她这些年怎样过来的。现在他独自坐原来的柜台，只替过路人画那些能辨认的耳朵和旧伤。",
+    "appearance": "记价签的少女清秀沉静，烟褐长发中分后在颈后收成低束，鬓边两缕弯弧像搁在纸页上的细丝。她的墨绿眼睛明亮而克制，细眉下那点审慎被柔软唇线稍稍化开。米杏衬衣的领口系窄绿结，烟褐马甲衔着齐膝褶裙，深色长袜与小扣皮鞋收得整洁。胸袋插着空白价签，腰侧薄刀鞘平直如镇纸，黄铜算盘珠串绕在腕上。她抬眼之前先把一张画像扶正，指尖停在纸上的小耳朵旁；浅浅的笑意里有犹豫，也有终于肯仔细辨认一个人的耐心。",
+    "event": "来客说要寻私奔失踪的亲属，给的外貌记号和出生旧伤都对。商笃把青年标出来，却没读完夹在寻亲书里的下一页：那是追索人身的卖身契。来客的助手扣住芮扣，催他交人。他当面撕了契，退回预支，标音失效，芮扣才有机会接全刀圈放走青年。两人随后散伙。商笃如今免费画失踪者的耳朵。谁来领人，他就把凳子转向被找到的那个人，等那人自己说愿不愿回去。",
+    "abilities": [
+      {
+        "name": "闻价签",
+        "description": "先让委托人讲定一处能核实的记号，再讲定价钱，他手边那一纸价签才贴得进一个人的脚音，听起来像铜钱在随脚步轻碰。他认的是给来的记号，记号给错，脚音也会标到错人身上。价开得再高，只说明有人肯付，不证明被找的人有罪。"
+      },
+      {
+        "name": "扣头钱",
+        "description": "他第一次循着标音与对方交手，那一声贴在脚下的铜响能从对方已积的力气里扣出一点，使本发得出的劲短下一截。须有真的价、真的余力才有东西可扣，开空价不能凭空收钱，对方本已无力，也没有所谓再加一层的利息。"
+      },
+      {
+        "name": "半环协刀",
+        "description": "他听脚下标音起手，沿目标原有的甲缝留下半圆的一段刀路，后半圈的位置给芮扣。两人的动作若能衔上，合圆后的劲才顺旧缝再进一分。搭档没在近处接手，他自己的刀走到该交接的位置，就只够前半下，不能替两个人同时收圆。"
+      },
+      {
+        "name": "退契销签",
+        "description": "他亲手毁掉当初收价所依据的原契，那个人再走，鞋底便只剩平常声响，原先贴进去的标音无从追下去。要毁的是那份实据，不是口头上说退钱。价签销尽，已被他领到巷口的人仍在原处，不会随烧掉的纸一起消失。"
+      }
+    ],
+    "related": "芮扣、胞姐",
+    "skills": [
+      {
+        "id": "xs062-skill-1",
+        "name": "扣头钱",
+        "type": "小技能",
+        "target": "常规单体",
+        "text": "造成 150% 物攻；芮扣在场时额外 30% 物攻。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他第一次循着标音与对方交手，那一声贴在脚下的铜响能从对方已积的力气里扣出一点，使本发得出的劲短下一截。须有真的价、真的余力才有东西可扣，开空价不能凭空收钱，对方本已无力，也没有所谓再加一层的利息。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "扣头钱",
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs062-skill-2",
+        "name": "闻价签",
+        "type": "被动",
+        "target": "敌方生命最高者",
+        "text": "开场为其登记悬赏标记 3 回合，商笃命中后从该目标抽取 5 怒气，每轮一次，目标不足则只抽剩余。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "验签收息：每轮原本那一次对悬赏标记者的抽怒量由5提高至6。仍以目标现有怒气为上限，不延长标记，不增加触发次数，也不改成对全体抽取。",
+        "visual": "纸价签贴进约定的脚音，一枚薄铜光标在最重的脚步旁悬住；命中时铜光只沿真实剩余的怒气缩短，不从空签里变出钱声。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "闻价签",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 3,
+            "unit": "回合"
+          },
+          {
+            "value": 5,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs062-basic",
+      "name": "商笃·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "真正被点名的那个人脚跟落地，脚音里却会凭空多出一声轻微相碰的铜响，旁人靠得近也未必听得分明。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "闻价签",
+      "rageGain": 25
+    },
+    "stats": {
+      "hp": 809,
+      "speed": 100,
+      "atk": 192,
+      "def": 60,
+      "spAtk": 120,
+      "spDef": 55
+    },
+    "statNote": "1级、初始1星、未突破六维；按随机阵容对战后的B代际预算与单体输出定位校准。参照旧R基础值，生命×1、主攻击×1.05、双防均值×1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 4,
+        "name": "扣头钱 · 专精",
+        "text": "命中破甲目标时伤害 +15%。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs063",
+        "targetIds": [
+          "xs063"
+        ],
+        "name": "商笃 × 芮扣",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +10%",
+        "percent": 10,
+        "stat": "hp"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs063",
+        "name": "芮扣",
+        "type": "事件原句",
+        "text": "来客的助手扣住芮扣，催他交人。他当面撕了契，退回预支，标音失效，芮扣才有机会接全刀圈放走青年。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "东海普通关碎片；低成本功能位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Yosaku",
+      "originalName": "约瑟夫",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "062-商笃闻价签",
+      "image": "assets/characters/Yosaku.jpg",
+      "face": "assets/characters/Yosaku-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c06",
+      "originalSkillNames": [
+        "赏金猎人协击",
+        "赏金情报"
+      ],
+      "originalSkillCount": 2,
+      "originalCounter": "反击与冰冻限制普攻频率；追击不能触发追击。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "B/single",
+        "anchorIds": [
+          "c06"
+        ],
+        "anchorNames": [
+          "铃羽"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1,
+          "atk": 1.05,
+          "def": 1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 780,
+          "atk": 185,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "anchorBase": {
+          "hp": 780,
+          "atk": 194.25,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "original": {
+          "stats": {
+            "hp": 280,
+            "speed": 30,
+            "atk": 40,
+            "def": 24,
+            "spAtk": 25,
+            "spDef": 22
+          },
+          "base": {
+            "hp": 280,
+            "atk": 40,
+            "def": 24,
+            "spd": 30
+          },
+          "statNote": "原独立图鉴卡：1级、初始1星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 270,
+          "mainAttack": 40.5,
+          "defense": 22,
+          "speed": 32.5
+        },
+        "factors": {
+          "hp": 1.037037037,
+          "mainAttack": 0.987654321,
+          "defense": 1.045454545,
+          "speed": 0.923076923
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.625,
+          "physicalDefense": 1.043478261,
+          "specialDefense": 0.956521739
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 1,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "价开得再高，只说明有人肯付，不证明被找的人有罪。须有真的价、真的余力才有东西可扣，开空价不能凭空收钱，对方本已无力，也没有所谓再加一层的利息。",
+    "mechanic": {
+      "title": "闻价签",
+      "summary": "扣头钱：造成 150% 物攻；芮扣在场时额外 30% 物攻。 闻价签：开场为其登记悬赏标记 3 回合，商笃命中后从该目标抽取 5 怒气，每轮一次，目标不足则只抽剩余。",
+      "highlights": [
+        "闻价签",
+        "扣头钱",
+        "半环协刀",
+        "退契销签"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "闻价签",
+        "text": "价开得再高，只说明有人肯付，不证明被找的人有罪。"
+      },
+      {
+        "name": "扣头钱",
+        "text": "须有真的价、真的余力才有东西可扣，开空价不能凭空收钱，对方本已无力，也没有所谓再加一层的利息。"
+      },
+      {
+        "name": "半环协刀",
+        "text": "搭档没在近处接手，他自己的刀走到该交接的位置，就只够前半下，不能替两个人同时收圆。"
+      },
+      {
+        "name": "退契销签",
+        "text": "价签销尽，已被他领到巷口的人仍在原处，不会随烧掉的纸一起消失。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：烟褐与米杏；辅色：墨绿；点缀：黄铜。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 25,
+      "prior": {
+        "basic": {
+          "id": "xs062-basic",
+          "name": "商笃·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "真正被点名的那个人脚跟落地，脚音里却会凭空多出一声轻微相碰的铜响，旁人靠得近也未必听得分明。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "闻价签"
+        },
+        "skills": [
+          {
+            "id": "xs062-skill-1",
+            "name": "扣头钱",
+            "type": "小技能",
+            "target": "常规单体",
+            "text": "造成 150% 物攻；芮扣在场时额外 30% 物攻。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他第一次循着标音与对方交手，那一声贴在脚下的铜响能从对方已积的力气里扣出一点，使本发得出的劲短下一截。须有真的价、真的余力才有东西可扣，开空价不能凭空收钱，对方本已无力，也没有所谓再加一层的利息。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "扣头钱"
+          },
+          {
+            "id": "xs062-skill-2",
+            "name": "闻价签",
+            "type": "被动",
+            "target": "敌方生命最高者",
+            "text": "开场为其登记悬赏标记 3 回合，商笃命中后从该目标抽取 5 怒气，每轮一次，目标不足则只抽剩余。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "验签收息：每轮原本那一次对悬赏标记者的抽怒量由5提高至6。仍以目标现有怒气为上限，不延长标记，不增加触发次数，也不改成对全体抽取。",
+            "visual": "纸价签贴进约定的脚音，一枚薄铜光标在最重的脚步旁悬住；命中时铜光只沿真实剩余的怒气缩短，不从空签里变出钱声。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "闻价签",
+            "enhancementStatus": "proposal"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 1,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p150",
+    "ultimate": "highHp drain5"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

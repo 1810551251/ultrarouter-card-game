@@ -6,7 +6,7 @@
 
 ```text
 content/
-  cards/index.json                  # 29 张角色卡的图鉴顺序（含解弦川 xs039）
+  cards/index.json                  # 271 张角色卡的图鉴顺序
   cards/c01/card.json               # 灯里：属性、技能、介绍、图片与特效色
   cards/c01/assets/portrait.webp    # 图鉴/卡面
   cards/c01/assets/portrait-cut.webp # 战斗立绘
@@ -18,7 +18,9 @@ content/
   bosses/abyss-lord/assets/...
 ```
 
-修改角色时只编辑对应的 `card.json`；普通敌人与首领分别编辑 `enemy.json`、`boss.json`。角色 ID 保持稳定，显示名称可以修改。`img`、`battleImg` 必须指向本单位的 `assets/` 内已有 WebP；`fxColor` 是角色演出配色。原有技能、数值和图片保持不变，首领的旧版立绘另存为 `assets/legacy-cut.webp`。
+修改角色时只编辑对应的 `card.json`；普通敌人与首领分别编辑 `enemy.json`、`boss.json`。角色 ID 保持稳定，显示名称可以修改。`img`、`battleImg` 必须指向本单位的 `assets/` 内已有 WebP；`fxColor` 是角色演出配色。首领的旧版立绘另存为 `assets/legacy-cut.webp`。
+
+战斗工作台全量同步使用 `python scripts/sync-battle-source.py WORKBENCH_DIRECTORY`，再运行目录生成器。当前已接入 271 张配置完成的卡，原有 48 张预览卡已转为可获取角色。属性、职业、初始星级及技能按来源更新，独有资源和技能分支由服务端嵌入引擎执行。已有经济稀有度与获取渠道保持稳定，来源档位有差异时以 `sourceRarity` 和原图鉴档案记录；新增来源 S 映射 SR、A/B 映射 R。图片只补齐缺失文件，导入器不解码图片。
 
 维护步骤：
 

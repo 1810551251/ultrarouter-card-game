@@ -1,0 +1,574 @@
+{
+  "id": "xs092",
+  "name": "仝烟平",
+  "rarity": "A",
+  "elem": "steel",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "仝烟平饿极时，把同一盆面卖给过两家。一个买主追着要他的命，另一个往面里打了只蛋，宣称自己订的是有蛋那盆，替他解了围。后来他给田雾牙的逃兵做饭，又在邱旋踵的戏台后掌灶。那枚蛋的钱缝在腰带里整整七年，因为他总相信：开口说要还清人情，就等于不肯再做朋友。",
+  "base": {
+    "hp": 989,
+    "atk": 228,
+    "def": 68,
+    "spd": 97,
+    "spAtk": 141,
+    "spDef": 61,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 0,
+    "res": 10
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs092-basic",
+      "name": "仝烟平·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs092-skill-1",
+      "name": "试壳",
+      "desc": "造成 2 段各 90% 物攻；目标被破甲时第二段额外 30% 物攻。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "targetDescription": "常规单体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "双耳对缝：目标施放前已有破甲，且第一段实际造成生命伤害时，第二段的额外倍率由30%提高至45%物攻。每次施放只判定一次；仍为两段，不额外触发反击、回怒或饭恩。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 90,
+          "unit": "%"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs092-skill-2",
+      "name": "锅底第三响",
+      "desc": "造成 260% 物攻；若目标生命高于仝烟平当前生命比例，额外 40% 物攻。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 260,
+          "unit": "%"
+        },
+        {
+          "value": 40,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs092-skill-3",
+        "name": "饭恩",
+        "desc": "保护对象第一次被技能命中后，仝烟平下次普攻对施放者伤害 +60% 物攻；仅记忆一次攻击者，不直接护盾化。",
+        "targetDescription": "邱旋踵或同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs092/assets/portrait.webp",
+  "battleImg": "content/cards/xs092/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs092.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs092.png",
+        "file": "portrait.webp",
+        "bytes": 321834
+      },
+      "battle": {
+        "sourceFile": "xs092.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs092.png",
+        "file": "portrait-cut.webp",
+        "bytes": 321834
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs092",
+    "number": 92,
+    "name": "仝烟平",
+    "title": "双拐替客",
+    "rarity": "A",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "无主之地",
+    "faction": "驮址，邱旋踵戏班的台后灶，随戏车走",
+    "origin": "天赋异能（试壳、对缝）",
+    "address": "驮址，邱旋踵戏班的台后灶，随戏车走",
+    "biography": "仝烟平饿极时，把同一盆面卖给过两家。一个买主追着要他的命，另一个往面里打了只蛋，宣称自己订的是有蛋那盆，替他解了围。后来他给田雾牙的逃兵做饭，又在邱旋踵的戏台后掌灶。那枚蛋的钱缝在腰带里整整七年，因为他总相信：开口说要还清人情，就等于不肯再做朋友。",
+    "appearance": "双拐厨师是一位眉眼柔秀的少女，浅棕发束成低马尾，前额的细碎刘海略带自然弯，像锅边升起的一缕轻烟。她的灰绿眼睛带一点熬夜后的倦意，抬眼时仍明亮温和。柔白衬衣罩在豆绿短厨褂内，黑色窄围裙盖住同色裙裤，护腕与短靴干净利落；腰带藏着一枚铜钱形小扣，两根短拐的尾端铸成圆润锅耳。她把一根拐轻搭肩侧，另一根握在掌心试着转半圈，铜面随手势闪过暖光。神情像刚松一口气，眼角却仍留意着谁的碗还是空的。",
+    "event": "救过他的买主如今开赌棚，设套骗光了几名矿工的冬粮。矿工砸店时，他先以双拐挡住可能伤人的重击，把讨债双方分开。随后他没有替朋友守赌桌，而是当着矿工把桌子敲散，逼朋友交出藏在桌肚里的账本。他把腰带夹层里那枚钱留下，先还当年的蛋钱。至于今天的官司，朋友须自己上庭。",
+    "abilities": [
+      {
+        "name": "试壳",
+        "description": "先到的铜锅耳敲实一片硬甲，声响不大，触处却会像老锅底一样泛出一圈松纹。纹在，说明下一拐有地方可找，并不说明甲已经开了。端到灯前看，硬壳里塞着的那片干叶，很可能连动都没有动。"
+      },
+      {
+        "name": "对缝",
+        "description": "第二只拐跟着那一截橘色短影落下，只有落在头一拐留下的同圈松纹里，两股劲才会合在一起往内送，里外一齐响。谁若已把盾侧了过去，第二拐敲到的是干净一面，他听得出，那只是另一记孤零零的碰响。"
+      },
+      {
+        "name": "锅底第三响",
+        "description": "负了伤，他会在两只拐之间借着原来的回势缓出一口力。伤重时那口回力尤其明显，已收去的第一只锅耳也跟着补响，像灶后另有一双手。围观的人仔细数，拿拐的仍是两只手，哪一边没接上，就没有第三响。"
+      },
+      {
+        "name": "饭恩",
+        "description": "须亲眼见到有人真把恩人击伤，他才记得住那人的身形和出手的那一下，跟着同一个人多送一次短拐。若打人者走了，旁边还有替他叫好的看客，这份认定也不会转给他们。当年给面里添蛋的恩，不能拿旁人来还。"
+      }
+    ],
+    "related": "邱旋踵（戏班）、田雾牙（逃兵营）、当年那枚蛋钱、开赌棚的朋友",
+    "skills": [
+      {
+        "id": "xs092-skill-1",
+        "name": "试壳",
+        "type": "小技能",
+        "target": "常规单体",
+        "text": "造成 2 段各 90% 物攻；目标被破甲时第二段额外 30% 物攻。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "双耳对缝：目标施放前已有破甲，且第一段实际造成生命伤害时，第二段的额外倍率由30%提高至45%物攻。每次施放只判定一次；仍为两段，不额外触发反击、回怒或饭恩。",
+        "visual": "第一只铜锅耳敲出一圈橘金松纹，短影尚未散，第二只已追进同一个圆心；两重铜响在甲内合拍，细裂像灶火照亮的锅底纹骤然张开。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "试壳",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 90,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs092-skill-2",
+        "name": "锅底第三响",
+        "type": "必杀",
+        "target": "当前生命最高敌人",
+        "text": "造成 260% 物攻；若目标生命高于仝烟平当前生命比例，额外 40% 物攻。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "负了伤，他会在两只拐之间借着原来的回势缓出一口力。伤重时那口回力尤其明显，已收去的第一只锅耳也跟着补响，像灶后另有一双手。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "锅底第三响",
+        "quantities": [
+          {
+            "value": 260,
+            "unit": "%"
+          },
+          {
+            "value": 40,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs092-skill-3",
+        "name": "饭恩",
+        "type": "被动",
+        "target": "邱旋踵或同列友方",
+        "text": "保护对象第一次被技能命中后，仝烟平下次普攻对施放者伤害 +60% 物攻；仅记忆一次攻击者，不直接护盾化。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "须亲眼见到有人真把恩人击伤，他才记得住那人的身形和出手的那一下，跟着同一个人多送一次短拐。若打人者走了，旁边还有替他叫好的看客，这份认定也不会转给他们。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "饭恩",
+        "quantities": [
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs092-basic",
+      "name": "仝烟平·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "第二只后面才跟出一截橘色短影，恰似开灶门漏出来的一舌火。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "试壳",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 989,
+      "speed": 97,
+      "atk": 228,
+      "def": 68,
+      "spAtk": 141,
+      "spDef": 61
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与单体输出定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "试壳 · 专精",
+        "text": "自身低于 50% 生命时吸血 15%，仅本次伤害。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs033",
+        "targetIds": [
+          "xs033"
+        ],
+        "name": "仝烟平 × 邱旋踵",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +12%",
+        "percent": 12,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs030",
+        "targetIds": [
+          "xs030"
+        ],
+        "name": "仝烟平 × 段乌青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +8%",
+        "percent": 8,
+        "stat": "atk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs033",
+        "name": "邱旋踵",
+        "type": "生平原句",
+        "text": "后来他给田雾牙的逃兵做饭，又在邱旋踵的戏台后掌灶。"
+      },
+      {
+        "targetId": "xs091",
+        "name": "田雾牙",
+        "type": "生平原句",
+        "text": "后来他给田雾牙的逃兵做饭，又在邱旋踵的戏台后掌灶。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Gin",
+      "originalName": "阿金",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "092-仝烟平双拐替客",
+      "image": "assets/characters/Gin.jpg",
+      "face": "assets/characters/Gin-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c06",
+      "originalSkillNames": [
+        "鬼人双拐",
+        "鬼人·破心双拐",
+        "饭之恩情"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "反击与冰冻限制普攻频率；追击不能触发追击。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/single",
+        "anchorIds": [
+          "c06"
+        ],
+        "anchorNames": [
+          "铃羽"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 780,
+          "atk": 185,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "anchorBase": {
+          "hp": 936,
+          "atk": 231.25,
+          "def": 60.5,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "original": {
+          "stats": {
+            "hp": 350,
+            "speed": 37,
+            "atk": 50,
+            "def": 30,
+            "spAtk": 31,
+            "spDef": 27
+          },
+          "base": {
+            "hp": 350,
+            "atk": 50,
+            "def": 30,
+            "spd": 37
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 331.25,
+          "mainAttack": 50.75,
+          "defense": 26.625,
+          "speed": 41.875
+        },
+        "factors": {
+          "hp": 1.056603774,
+          "mainAttack": 0.985221675,
+          "defense": 1.070422535,
+          "speed": 0.9
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.62,
+          "physicalDefense": 1.052631579,
+          "specialDefense": 0.947368421
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "端到灯前看，硬壳里塞着的那片干叶，很可能连动都没有动。谁若已把盾侧了过去，第二拐敲到的是干净一面，他听得出，那只是另一记孤零零的碰响。",
+    "mechanic": {
+      "title": "双拐替客",
+      "summary": "试壳：造成 2 段各 90% 物攻；目标被破甲时第二段额外 30% 物攻。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 锅底第三响：造成 260% 物攻；若目标生命高于仝烟平当前生命比例，额外 40% 物攻。",
+      "highlights": [
+        "试壳",
+        "对缝",
+        "锅底第三响",
+        "饭恩"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "试壳",
+        "text": "端到灯前看，硬壳里塞着的那片干叶，很可能连动都没有动。"
+      },
+      {
+        "name": "对缝",
+        "text": "谁若已把盾侧了过去，第二拐敲到的是干净一面，他听得出，那只是另一记孤零零的碰响。"
+      },
+      {
+        "name": "锅底第三响",
+        "text": "围观的人仔细数，拿拐的仍是两只手，哪一边没接上，就没有第三响。"
+      },
+      {
+        "name": "饭恩",
+        "text": "当年给面里添蛋的恩，不能拿旁人来还。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：豆绿与柔白；辅色：炭黑；点缀：暖铜。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs092-basic",
+          "name": "仝烟平·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "第二只后面才跟出一截橘色短影，恰似开灶门漏出来的一舌火。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "试壳"
+        },
+        "skills": [
+          {
+            "id": "xs092-skill-1",
+            "name": "试壳",
+            "type": "小技能",
+            "target": "常规单体",
+            "text": "造成 2 段各 90% 物攻；目标被破甲时第二段额外 30% 物攻。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "双耳对缝：目标施放前已有破甲，且第一段实际造成生命伤害时，第二段的额外倍率由30%提高至45%物攻。每次施放只判定一次；仍为两段，不额外触发反击、回怒或饭恩。",
+            "visual": "第一只铜锅耳敲出一圈橘金松纹，短影尚未散，第二只已追进同一个圆心；两重铜响在甲内合拍，细裂像灶火照亮的锅底纹骤然张开。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "试壳",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs092-skill-2",
+            "name": "锅底第三响",
+            "type": "必杀",
+            "target": "当前生命最高敌人",
+            "text": "造成 260% 物攻；若目标生命高于仝烟平当前生命比例，额外 40% 物攻。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "负了伤，他会在两只拐之间借着原来的回势缓出一口力。伤重时那口回力尤其明显，已收去的第一只锅耳也跟着补响，像灶后另有一双手。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "锅底第三响"
+          },
+          {
+            "id": "xs092-skill-3",
+            "name": "饭恩",
+            "type": "被动",
+            "target": "邱旋踵或同列友方",
+            "text": "保护对象第一次被技能命中后，仝烟平下次普攻对施放者伤害 +60% 物攻；仅记忆一次攻击者，不直接护盾化。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "须亲眼见到有人真把恩人击伤，他才记得住那人的身形和出手的那一下，跟着同一个人多送一次短拐。若打人者走了，旁边还有替他叫好的看客，这份认定也不会转给他们。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "饭恩"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p90x2",
+    "ultimate": "highHp p260"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

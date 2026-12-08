@@ -7,6 +7,15 @@
     "keepsake_seal":   {"set":"vow","stat":"hp","value":4,"effect":{"stat":"counter","value":12},"recipe":{"route_badge":45,"gear_plate":30,"gear_rivet":4}},
     "keepsake_dial":   {"set":"vow","stat":"atk","value":4,"effect":{"stat":"leech","value":3},"recipe":{"route_badge":150,"forge_ore":75,"gear_rivet":15}}
   },
+  "fusion": {
+    "copies": 3,
+    "tiers": {
+      "green": {"gold": 1600, "outputs": ["keepsake_log", "keepsake_banner"]},
+      "blue": {"gold": 4800, "outputs": ["keepsake_seal"]},
+      "purple": {"gold": 14400, "outputs": ["keepsake_reed"]},
+      "gold": {"gold": 43200, "outputs": ["keepsake_dial"]}
+    }
+  },
   "sets": {
     "trail":{"name":"勘星手记","tiers":[{"count":2,"stat":"rage","value":6},{"count":3,"stat":"skill","value":8}]},
     "vow":{"name":"守望誓约","tiers":[{"count":2,"stat":"shield","value":4},{"count":3,"stat":"counter","value":18}]}

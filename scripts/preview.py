@@ -70,7 +70,7 @@ def preview_handler(root=ROOT):
             allowed = relative == 'index.html' or relative in FRONTEND_FILES or (
                 parts[0] == 'assets' and relative.endswith('.webp')
             ) or (
-                relative in {'assets/illustrations/guild-hall.svg', 'assets/illustrations/guild-raid.svg', 'assets/illustrations/festival-harbor.svg', 'assets/illustrations/resource-voyage.svg'}
+                (parts[:2] == ('assets', 'gen') or parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3'), ('assets', 'ui', 'module-replica')}) and relative.endswith('.png')
             ) or (
                 (len(parts) == 5 or len(parts) == 7 and parts[4] == 'fx') and parts[0] == 'content' and parts[1] in {'cards', 'enemies', 'bosses'} and parts[3] == 'assets' and relative.endswith('.webp')
             )

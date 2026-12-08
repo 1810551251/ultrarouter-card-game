@@ -3,7 +3,7 @@
   "name": "巴月琴",
   "rarity": "SR",
   "elem": "star",
-  "role": "adps",
+  "role": "caster",
   "atkType": "magic",
   "fxColor": "#ddbf79",
   "desc": "月琴卖过前排票，最恨末排人提前起身，长凳一响，前头的好戏就算白唱。后来她母亲腿不好，只肯坐离门近的那一排，她才听见戏园把最后一个字撞成了两个。她攒钱租下最差的位置，专替戏班收散掉的尾音。报酬一半要钱，一半要两张靠门的票。",
@@ -21,20 +21,76 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs148-basic",
       "name": "巴月琴·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs148-skill-1",
       "name": "扶杯",
-      "desc": "对一名敌人造成160%攻击伤害。",
-      "target": "enemy",
+      "desc": "登记已有1至2层回响的敌人。",
+      "targetDescription": "一名留有回响的敌方",
       "cooldown": 2,
-      "mult": 1.6
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "回响合鸣",
+        "回响",
+        "少层收尾"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs148-skill-2",
+      "name": "收梢",
+      "desc": "消耗该人现有1至2层回响，造成一段（150＋25×实耗层数）%特攻伤害。",
+      "targetDescription": "已扶杯的目标",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "靠门的两张票：恰好用尽2层薄响时，收梢的基础段由150%提高到165%特攻；1层与每层追伤不变。",
+      "tags": [
+        "回响合鸣",
+        "回响",
+        "少层收尾"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs148-skill-3",
+        "name": "认薄响",
+        "desc": "以施放那一刻目标的实有层数计，不记曾经的峰值。1层和2层各按实值收；异处两声不得装作同杯。",
+        "targetDescription": "扶杯的原处",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "回响合鸣",
+          "回响",
+          "少层收尾"
+        ]
+      },
+      {
+        "atlasSkillId": "xs148-skill-4",
+        "name": "让静",
+        "desc": "若决定不出尾音，可在自己行动开始时扣杯：所选旧响自然散去，不造成伤害、不返怒，每轮至多1次；扣掉的层不再结算。",
+        "targetDescription": "尚未收梢的杯",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "回响合鸣",
+          "回响",
+          "少层收尾"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs148/assets/portrait.webp",
   "battleImg": "content/cards/xs148/assets/portrait-cut.webp",
@@ -43,39 +99,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 葡萄皮紫为主，乌木褐为辅，旧黄铜与_1796281950480-e8b1a75lcos_01.png",
         "sourceSha256": "0e59d856bcf3430b24fb289f519287f4dac960896d6542f3573876e39d441560",
-        "sha256": "253e8453bfd8343f2579b3816d7e9de50e70c427249938e662d4bf41d01bddb4",
+        "sha256": "245b16568564f058df70c603a560257b65bf478381785b63a06db1d8089e01d3",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 185824,
-        "originalWebpSha256": "245b16568564f058df70c603a560257b65bf478381785b63a06db1d8089e01d3",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-d2524719-322d-4e14-a1a0-4499cdb39fcb.png",
         "sourceSha256": "789e16ab5835dad067cda64650482e565f755fb9d251482510436b7883f95067",
-        "sha256": "b896e50b2d29c6a00ffc2bbed47b236cd4c90055d0a2198a0a1bfb73e2364255",
+        "sha256": "435512e147b31708f13a1621f6cb3131a7204db100366cf4ff18a263c9bab45f",
         "width": 1024,
         "height": 1535,
         "transparentFraction": 0.62335,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 176024,
-        "originalWebpSha256": "435512e147b31708f13a1621f6cb3131a7204db100366cf4ff18a263c9bab45f",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -302,25 +348,18 @@
     "small": "thin listen",
     "ultimate": "thin thinChord"
   },
+  "combatProfile": "company",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "扶杯",
+    "desc": "对一名敌人造成160%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 1.6
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 15,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs148/card.json",
-      "sha256": "1055cc8e3b07fa29c5141a7d19ff2edc00dbe7f916fad853354b7752d52c668a",
-      "rarity": "SR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 15
 }

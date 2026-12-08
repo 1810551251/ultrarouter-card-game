@@ -285,7 +285,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(G.save.token === 25 && !G.save.market.bought.arena_pack_30 && G.save.daily.shopBought.gold === 19 && G.save.daily.shopBought.mat_r === 1, "refresh consumes tokens only for the selected market and preserves token shop purchases");
   G.nav("page-arena"); await tick();
   check(w.document.querySelector('[data-arena-tab="ladder"]').getAttribute("aria-pressed") === "true", "arena navigation opens the ladder");
-  check(w.document.querySelector('#page-home [data-arena-mode="queue"]').textContent.includes("匹配对战"), "home has an explicit matchmaking entrance");
+  check(w.document.querySelector('#page-home .portal-hall-cta[aria-controls="game-directory"]') && w.document.querySelector('#game-directory [data-arena-mode="queue"]').textContent.includes("匹配对战"), "home voyage launcher retains an explicit matchmaking entrance");
   const refresh = G.Store.refresh;
   G.Store.refresh = async () => null;
   await w.renderArena();

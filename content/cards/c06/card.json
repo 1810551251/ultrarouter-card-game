@@ -1,12 +1,5 @@
 {
   "id": "c06",
-  "sources": [
-    "crew",
-    "summon",
-    "world",
-    "voyage",
-    "growth"
-  ],
   "name": "铃羽",
   "rarity": "R",
   "elem": "plant",
@@ -42,10 +35,6 @@
   "desc": "草原弓手，怒气技对单体造成高额伤害。",
   "battleImg": "content/cards/c06/assets/portrait-cut.webp",
   "fxColor": "#a5e07a",
-  "legacyImages": {
-    "assets/c06-lingyu.webp": "content/cards/c06/assets/portrait.webp",
-    "assets/c06-lingyu-cut.webp": "content/cards/c06/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -279,5 +268,23 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "青绿与米白为主，浅赭棕皮革和羽毛白点缀"
+  },
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "贯穿之矢",
+    "mult": 3.2,
+    "target": "enemy",
+    "desc": "对单体造成320%攻击伤害"
+  },
+  "sources": [
+    "crew",
+    "summon",
+    "world",
+    "voyage",
+    "growth"
+  ],
+  "legacyImages": {
+    "assets/c06-lingyu.webp": "content/cards/c06/assets/portrait.webp",
+    "assets/c06-lingyu-cut.webp": "content/cards/c06/assets/portrait-cut.webp"
   }
 }

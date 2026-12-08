@@ -22,18 +22,22 @@
   "skills": {
     "normal": {
       "name": "苗燧白·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "凉火熨伤",
-      "desc": "为生命比例最低队友恢复220%攻击的生命。",
-      "target": "ally",
+      "desc": "【急救】消耗1点凉火体力，先净化1个重伤或周期伤害状态，优先重伤、再取剩余总伤害最高的周期状态；同名状态一次清完。随后恢复220%特攻，并留下凉火余温2次本人行动：下次周期伤害结算降低50%，随后移除；同一时点的所有周期层合计算一次。\n【有限的火焰】体力为0时只能恢复70%特攻，无净化、无余温；不因治疗落空返还体力。凉火不添加普通灼烧，不引爆毒火，余温可被驱散。自动模式优先保留2点供余烬，但有友方生命不高于35%时允许动用预留体力。",
+      "target": "specialist",
       "cooldown": 3,
-      "healMult": 2.2,
-      "mult": 0
+      "healMult": 2.2
+    },
+    "xs052-skill-2": {
+      "name": "张翼托担",
+      "desc": "【凤凰踢击】消耗100怒气，对固定对角造成240%物攻（异能、意志），65%基础概率眩晕1次行动；一次技能无效同时阻止伤害和控制。\n【两种落点】有体力时出手前选其一：追炎消耗1点，踢击后给生命比例最低友方恢复140%特攻；护航消耗2点，踢击倍率改为190%物攻，己方前排各恢复120%特攻并得到凉火余温。体力不足则仅基础踢击，没有治疗；有前排低于50%生命且体力足够时自动护航，否则追炎。\n【共享节奏】本次治疗不会回体力或重复触发再生，踢击与治疗只占一次行动。异能压制下不能变形施放本招，意志标签不让凤凰形态无视压制。",
+      "target": "specialist"
     }
   },
   "img": "content/cards/xs052/assets/portrait.webp",
@@ -42,7 +46,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -64,13 +68,9 @@
           1535
         ],
         "file": "portrait-cut.webp",
-        "bytes": 353288,
-        "sha256": "6a3add037cd0992320df9a590fd3922c0f2212a12555fc4ef3570cab59eff536",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "e8d346a71d3004665bd6b08d59d110ddf38b9acad38f7c9e0cf9108125bab368",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1266946,
+        "sha256": "e8d346a71d3004665bd6b08d59d110ddf38b9acad38f7c9e0cf9108125bab368",
+        "encoding": "lossless-webp"
       },
       "portrait": {
         "sourceFile": "image-284de5c7-0acb-4787-a7c5-0ae2dafe460c.png",
@@ -89,13 +89,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 242468,
-        "sha256": "972d15ebdce1505300b7d21ca4d6b89cf20c820d6f96b990fc127ec72d154b8a",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "954782d6ad0e75b047823ce22051e7705340401d387e02104fa6252c2f40b4ea",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1965722,
+        "sha256": "954782d6ad0e75b047823ce22051e7705340401d387e02104fa6252c2f40b4ea",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -687,6 +683,7 @@
       }
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -694,23 +691,17 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "凉火熨伤",
+    "desc": "为生命比例最低队友恢复220%攻击的生命。",
+    "target": "ally",
+    "cooldown": 3,
+    "healMult": 2.2,
+    "mult": 0
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs052/card.json",
-      "sha256": "a0bce49d0407d8d73b0ff8101985e79f8179a92b0fc4f416e9c7ee128841fbe6",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

@@ -1,0 +1,134 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const {JSDOM}=require('jsdom');
+const read=p=>fs.readFileSync(p,'utf8');
+function fixture(t){
+  const dom=new JSDOM('<body data-page="page-bounty"><div id="bounty-body"></div></body>',{pretendToBeVisual:true});t.after(()=>dom.window.close());
+  dom.window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  dom.window.HTMLDialogElement.prototype.close=function(){this.open=false;};
+  const ids=Array.from({length:18},(_,i)=>'c'+String(i+1).padStart(2,'0'));
+  const save={girls:Object.fromEntries(ids.map(id=>[id,{star:3,shards:0}])),squad:ids.slice(0,6),mats:{},bounty:{squads:[ids.slice(0,6),ids.slice(6,12),ids.slice(12)],bought:{}}};
+  const view={day:{day:'2026-12-05',status:'open',round:0,wait_seconds:300},cutoff:100000,start:200000,lock_at:170000,settlement:300000,can_edit:true,intent_choice:'2026-12-05:0',board:[],history:[],offers:[],rewards:[],me:{status:'active',round:0,version:1,squads:save.bounty.squads,power:[1,2,3]}};
+  const calls=[],reads=[],plays=[],timers=[],alerts=[],store={sessionEpoch:1,serverNow:()=>50000,ready:()=>true,api:async url=>{reads.push(url);return view;},applyState:()=>{},mutate:async(a,f)=>{calls.push([a,JSON.parse(JSON.stringify(f))]);return null;}};
+  dom.window.confirm=()=>true;
+  const ctx=vm.createContext({SAVE:save,Store:store,GIRLS:ids.map(id=>({id,name:id})),RARITY:{},SITE:{ep:{bounty:'/bounty',bountyReplay:'/bounty/replay'}},document:dom.window.document,window:dom.window,esc:String,toast:message=>alerts.push(message),requireGame:()=>true,showActivityBattle:(...args)=>plays.push(args),renderTopbar:()=>{},setTimeout:(fn,delay)=>{timers.push({fn,delay});return timers.length;},clearTimeout:()=>{}});
+  const api=vm.runInContext(read('frontend/js/features/activities/bounty.js')+';({bountyUI,bountyClick,bountyDraftLegal,bountyChange,swapBountyTeams,resetBountyDraft,paintBounty,renderBounty,bountyTick,stopBountyUpdates})',ctx);
+  api.bountyUI.view=view;api.bountyUI.epoch=1;api.resetBountyDraft(view);api.paintBounty();return {api,view,save,calls,reads,plays,timers,alerts,store,document:dom.window.document};
+}
+function nextRound(f,round=1){Object.assign(f.view.day,{round,status:'preparing'});Object.assign(f.view,{intent_choice:`2026-12-05:${round}`,can_edit:true});f.view.me.round=round;f.api.resetBountyDraft(f.view);}
+test('formation search preserves selected cards and cancelling keeps the saved draft',async t=>{
+  const {api,document,save,calls}=fixture(t);
+  await api.bountyClick({target:document.querySelector('[data-bounty-edit="0,0"]')});
+  const search=document.querySelector('[data-bounty-search]');search.value='c07';search.dispatchEvent(new document.defaultView.Event('input',{bubbles:true}));
+  assert.equal(document.querySelectorAll('[data-bounty-pick]:not([hidden])').length,1);
+  await api.bountyClick({target:document.querySelector('[data-bounty-pick="c07"]')});
+  assert.equal(document.querySelector('[data-bounty-search]').value,'c07');
+  assert.equal(document.querySelectorAll('[data-bounty-pick]:not([hidden])').length,1);
+  assert.equal(api.bountyUI.picker.teams[0][0],'c07');assert.equal(api.bountyUI.picker.teams[1][0],'c01');
+  const rarity=document.querySelector('[data-bounty-rarity]');rarity.value='SSR';await api.bountyChange({target:rarity});
+  assert.equal(document.querySelectorAll('[data-bounty-pick]:not([hidden])').length,0);assert.match(document.querySelector('.picker-grid').textContent,/没有符合条件/);
+  await api.bountyClick({target:document.querySelector('[data-bounty-close]')});
+  assert.equal(document.querySelector('dialog').open,false);assert.equal(api.bountyUI.draft[0][0],'c01');assert.equal(save.bounty.squads[0][0],'c01');assert.equal(calls.length,0);
+});
+test('opening a recorded bounty replay releases the history modal',async t=>{
+  const f=fixture(t);f.view.history=[{day:'2026-12-04',round:1,left_name:'A',right_name:'B',left_score:2,right_score:0,status:'played'}];
+  await f.api.bountyClick({target:f.document.querySelector('[data-bounty-history]')});assert.equal(f.document.querySelector('dialog').open,true);
+  f.store.api=async()=>({mode:'bounty',report:{}});
+  await f.api.bountyClick({target:f.document.querySelector('dialog [data-bounty-replay="1"]')});
+  assert.equal(f.document.querySelector('dialog').open,false);assert.equal(f.plays.length,1);assert.equal(f.calls.length,0);
+});
+test('bounty swaps entire teams without changing the save and submits the complete expected version',async t=>{
+  const {api,save,calls,document}=fixture(t);api.swapBountyTeams(0,2);assert.equal(save.bounty.squads[0][0],'c01');
+  await api.bountyClick({target:document.querySelector('[data-bounty-save]')});
+  assert.equal(calls[0][0],'bounty_save');assert.equal(calls[0][1].count,1);assert.equal(calls[0][1].choice,'2026-12-05:0');assert.equal(calls[0][1].squad[0],'c13');assert.equal(calls[0][1].squad[12],'c01');assert.equal(calls[0][1].squad.length,18);
+});
+test('bounty rejects duplicate roles and locks exactly 30 seconds before every round',t=>{
+  const f=fixture(t),{api,store,document}=f;api.bountyUI.draft[1][0]='c01';api.paintBounty();assert.equal(api.bountyDraftLegal(),false);assert.equal(document.querySelector('[data-bounty-save]').disabled,true);
+  for(const round of [1,2,3]){
+    nextRound(f,round);store.serverNow=()=>169999;api.paintBounty();assert.equal(document.querySelector('[data-bounty-save]').disabled,false);
+    store.serverNow=()=>170000;api.bountyTick();assert.equal(document.querySelector('[data-bounty-team]').disabled,true);assert.equal(document.querySelector('[data-bounty-save]').disabled,true);
+  }
+});
+test('bounty cannot newly enroll after cutoff while an enrolled player can still prepare',t=>{
+  const f=fixture(t),{api,view,store,document}=f;nextRound(f);store.serverNow=()=>100000;api.paintBounty();assert.equal(document.querySelector('[data-bounty-save]').disabled,false);
+  view.me=null;api.paintBounty();assert.equal(document.querySelector('[data-bounty-save]').disabled,true);
+});
+test('two-zero bounty result has no third replay and changing versions requires a deliberate reload',t=>{
+  const {api,view,document}=fixture(t);view.history=[{day:view.day.day,round:1,status:'played',left_name:'a',right_name:'b',left_score:2,right_score:0}];view.me.version=2;api.paintBounty();
+  assert.equal(document.querySelector('[data-bounty-replay="3"]').disabled,true);assert.equal(document.querySelector('[data-bounty-save]').disabled,true);assert.match(document.body.textContent,/服务器阵容已更新/);
+});
+test('a stale visible save or swap cannot submit after the lock even before a repaint',async t=>{
+  const f=fixture(t),{api,store,document,calls}=f;nextRound(f);store.serverNow=()=>169999;api.paintBounty();const button=document.querySelector('[data-bounty-save]');
+  store.serverNow=()=>170000;await api.bountyClick({target:button});api.swapBountyTeams(0,2);
+  assert.equal(calls.length,0);assert.equal(api.bountyUI.draft[0][0],'c01');
+});
+test('winners can edit next round while a previous-round draft requires reload',async t=>{
+  const f=fixture(t),{api,view,document,store,calls}=f;nextRound(f);api.swapBountyTeams(0,2);
+  view.day.round=2;view.intent_choice='2026-12-05:2';view.start=500000;view.lock_at=470000;store.serverNow=()=>200000;
+  await api.renderBounty();assert.equal(api.bountyUI.draft[0][0],'c13');assert.equal(document.querySelector('[data-bounty-save]').disabled,true);
+  api.resetBountyDraft(view);api.paintBounty();assert.equal(document.querySelector('[data-bounty-save]').disabled,false);
+  await api.bountyClick({target:document.querySelector('[data-bounty-save]')});assert.equal(calls[0][1].choice,'2026-12-05:2');
+});
+test('eliminated players retain their locked rank and cannot change teams',async t=>{
+  const f=fixture(t),{api,view,document,calls}=f;nextRound(f,3);view.me.status='eliminated';view.me.round=2;view.me.rank=3;view.can_edit=false;api.paintBounty();
+  assert.match(document.querySelector('[data-bounty-countdown]').textContent,/第 2 轮淘汰.*第 3 名已锁定/);assert.equal(document.querySelector('[data-bounty-save]').disabled,true);
+  api.swapBountyTeams(0,2);await api.bountyClick({target:document.querySelector('[data-bounty-save]')});assert.equal(calls.length,0);assert.equal(api.bountyUI.draft[0][0],'c01');
+});
+test('replays select the historical date and round and never request a battle start',async t=>{
+  const {api,view,document,reads,plays,calls}=fixture(t);view.history=[{day:'2026-12-04',round:3,status:'played',left_name:'a',right_name:'b',left_score:2,right_score:1}];api.paintBounty();
+  await api.bountyClick({target:document.querySelector('[data-bounty-replay="3"]')});
+  assert.equal(reads[0],'/bounty/replay?day=2026-12-04&round=3&bout=3');assert.equal(plays[0][1],'bounty-2026-12-04-3-3');assert.equal(calls.length,0);
+  assert.equal([...document.querySelectorAll('button')].some(b=>/开战|开始战斗|提前/.test(b.textContent)),false);
+});
+test('odd entrants have a bye record without a fabricated replay',t=>{
+  const {api,view,document}=fixture(t);view.history=[{day:view.day.day,round:1,status:'bye',left_name:'a',left_score:0,right_score:0}];api.paintBounty();
+  assert.match(document.body.textContent,/a 轮空晋级/);assert.equal(document.querySelector('[data-bounty-replay]'),null);
+});
+test('a late response after an account switch cannot expose the previous tournament',async t=>{
+  const {api,store}=fixture(t);let resolve;store.api=()=>new Promise(r=>resolve=r);const pending=api.renderBounty();store.sessionEpoch=2;resolve({day:{day:'old'}});await pending;
+  assert.equal(api.bountyUI.view.day.day,'2026-12-05');
+});
+test('old account controls cannot save or open its replay after a session change',async t=>{
+  const {api,store,view,document,calls,reads}=fixture(t);view.history=[{day:'2026-12-04',round:1,status:'played',left_name:'a',right_name:'b',left_score:2,right_score:0}];api.paintBounty();
+  store.sessionEpoch=2;
+  await api.bountyClick({target:document.querySelector('[data-bounty-save]')});
+  await api.bountyClick({target:document.querySelector('[data-bounty-replay]')});
+  api.swapBountyTeams(0,2);
+  assert.equal(calls.length,0);assert.equal(reads.length,0);assert.equal(api.bountyUI.draft[0][0],'c01');
+});
+test('slow bounty reads are shared across repeated refreshes',async t=>{
+  const f=fixture(t);let done;f.store.api=url=>{f.reads.push(url);return new Promise(r=>done=r);};
+  const pending=Array.from({length:20},()=>f.api.renderBounty());assert.equal(f.reads.length,1);
+  done(f.view);await Promise.all(pending);assert.equal(f.reads.length,1);assert.equal(f.timers.at(-1).delay,5000);
+});
+test('bounty failures back off without discarding drafts and reconnect restores the normal interval',async t=>{
+  const f=fixture(t);f.api.bountyUI.dirty=true;f.api.bountyUI.draft[0][0]='c18';const before=f.document.body.innerHTML;
+  f.store.api=async()=>{throw Error('offline');};
+  for(const delay of [10000,20000,30000,30000]){await f.api.renderBounty();assert.equal(f.timers.at(-1).delay,delay);}
+  assert.equal(f.alerts.length,1);assert.equal(f.document.body.innerHTML,before);assert.equal(f.api.bountyUI.draft[0][0],'c18');
+  f.store.api=async url=>{f.reads.push(url);return f.view;};f.document.defaultView.dispatchEvent(new f.document.defaultView.Event('online'));
+  await new Promise(setImmediate);assert.equal(f.reads.length,1);assert.equal(f.timers.at(-1).delay,5000);assert.equal(f.api.bountyUI.draft[0][0],'c18');
+});
+test('bounty initial failure provides retry and hidden or departed pages do not poll',async t=>{
+  const f=fixture(t);f.api.bountyUI.view=null;f.store.api=async()=>{throw Error('offline');};await f.api.renderBounty();assert.match(f.document.body.textContent,/等待重连.*重试/);
+  let reads=0;f.store.api=async()=>{reads++;return f.view;};Object.defineProperty(f.document,'hidden',{value:true,configurable:true});await f.api.renderBounty();assert.equal(reads,0);
+  Object.defineProperty(f.document,'hidden',{value:false});f.document.body.dataset.page='page-home';await f.api.renderBounty();assert.equal(reads,0);
+});
+test('bounty save invalidates an earlier read and queues one fresh server view',async t=>{
+  const f=fixture(t),responses=[];f.store.api=url=>{f.reads.push(url);return new Promise(r=>responses.push(r));};f.store.mutate=async()=>({});
+  const old=f.api.renderBounty(),save=f.api.bountyClick({target:f.document.querySelector('[data-bounty-save]')});await new Promise(setImmediate);
+  assert.equal(f.reads.length,1);responses[0]({...f.view,me:{...f.view.me,version:99}});await new Promise(setImmediate);
+  assert.equal(f.reads.length,2);assert.equal(f.api.bountyUI.version,1);responses[1]({...f.view,me:{...f.view.me,version:2}});
+  await Promise.all([old,save]);assert.equal(f.api.bountyUI.version,2);assert.equal(f.reads.length,2);
+});
+test('an old bounty read cannot release the new account read guard',async t=>{
+  const f=fixture(t),responses=[];f.store.api=url=>{f.reads.push(url);return new Promise(r=>responses.push(r));};
+  const old=f.api.renderBounty();f.store.sessionEpoch++;const current=f.api.renderBounty();responses[0](f.view);await old;
+  const duplicate=f.api.renderBounty();assert.equal(f.reads.length,2);responses[1](f.view);await Promise.all([current,duplicate]);assert.equal(f.api.bountyUI.epoch,2);
+});
+test('only the latest bounty replay can open and navigation cancels a pending replay',async t=>{
+  const f=fixture(t),responses=[];f.view.history=[{day:'2026-12-04',round:1,status:'played',left_name:'a',right_name:'b',left_score:2,right_score:1}];f.api.paintBounty();
+  f.store.api=()=>new Promise(r=>responses.push(r));
+  const first=f.api.bountyClick({target:f.document.querySelector('[data-bounty-replay="1"]')}),second=f.api.bountyClick({target:f.document.querySelector('[data-bounty-replay="2"]')});
+  responses[1]({});await second;responses[0]({});await first;assert.equal(f.plays.length,1);assert.match(f.plays[0][1],/-2$/);
+  const pending=f.api.bountyClick({target:f.document.querySelector('[data-bounty-replay="1"]')});f.api.stopBountyUpdates();f.document.body.dataset.page='page-home';responses[2]({});await pending;assert.equal(f.plays.length,1);
+});

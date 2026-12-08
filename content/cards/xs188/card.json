@@ -1,0 +1,379 @@
+{
+  "id": "xs188",
+  "name": "金粟",
+  "rarity": "SSR",
+  "elem": "time",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#9ccbc0",
+  "desc": "掌柜请她唱单，看中的是她从不吃字。可金粟有次一口气念完四十个人名，最后一个已经没气答应，竟被记作没来。她把漏发的钱垫了，此后每念五名便放下纸喝口水，留工夫给人开口。少不得有人笑她笨，半辈子没学会一气呵成。",
+  "base": {
+    "hp": 2042,
+    "atk": 342,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 456,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs188-basic",
+      "name": "金粟·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs188-skill-1",
+      "name": "候令印",
+      "desc": "给一目标挂墨印3轮，下一主动减伤15%，结算后扣至多10怒，实扣入匣。",
+      "targetDescription": "一名无墨印的敌方本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "食息转怒",
+        "墨印封令",
+        "实际怒损",
+        "回息印匣"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs188-skill-2",
+      "name": "分单",
+      "desc": "将匣中实存怒气交给另一队友，每队每轮合计至多20怒。",
+      "targetDescription": "自己以外一名存活的友方本体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "食息转怒",
+        "墨印封令",
+        "实际怒损",
+        "回息印匣"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs188-skill-3",
+        "name": "听实扣",
+        "desc": "本人施术先照常支付费用，主动伤害降低15%；耗印后从其剩余怒气实扣至多10。怒气为0仍放得出原术，不能把原技能费用也算入实扣。",
+        "targetDescription": "带自己候印且确实使术者",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "留一口应名：若带印者发的是必杀且支付后仍有余怒，这次实扣上限由10提高到12；不提高存息和全队转怒上限。",
+        "tags": [
+          "食息转怒",
+          "墨印封令",
+          "实际怒损",
+          "回息印匣"
+        ]
+      },
+      {
+        "atlasSkillId": "xs188-skill-4",
+        "name": "收余息",
+        "desc": "仅自己的候印实际扣掉的怒气进匣；最多存20，每轮全队转给同伴的怒气合计不超过20。移印不复制来源，已清印、空扣、溢出均不计。",
+        "targetDescription": "自己的回息印匣",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "食息转怒",
+          "墨印封令",
+          "实际怒损",
+          "回息印匣"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs188/assets/portrait.webp",
+  "battleImg": "content/cards/xs188/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "按用户提供的同名文件夹导入；仅按姓名匹配，未查看或识别图片。按用户要求，同一张图转换为 WebP 后复制为卡面和战斗图，未做抠图或透明度验收。",
+    "deliverySource": "user-named-folders",
+    "importedAt": "2026-12-05",
+    "assets": {
+      "portrait": {
+        "sourceFile": "rainflow-aa08139f1ce1400d8f04efedb5989710.png",
+        "sourcePath": "D:\\手游\\星霜少女图片\\金粟\\rainflow-aa08139f1ce1400d8f04efedb5989710.png",
+        "file": "portrait.webp",
+        "bytes": 379918
+      },
+      "battle": {
+        "sourceFile": "rainflow-aa08139f1ce1400d8f04efedb5989710.png",
+        "sourcePath": "D:\\手游\\星霜少女图片\\金粟\\rainflow-aa08139f1ce1400d8f04efedb5989710.png",
+        "file": "portrait-cut.webp",
+        "bytes": 379918
+      }
+    },
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request"
+  },
+  "atlas": {
+    "id": "xs188",
+    "number": 188,
+    "name": "金粟",
+    "title": "数得清那口气的唱单人",
+    "rarity": "SSR",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "time",
+    "elementLabel": "时",
+    "color": "#9ccbc0",
+    "group": "守到交班",
+    "origin": "器物（回息印匣）",
+    "address": "钉址·炉京长栈，轮工单公示窗",
+    "biography": "掌柜请她唱单，看中的是她从不吃字。可金粟有次一口气念完四十个人名，最后一个已经没气答应，竟被记作没来。她把漏发的钱垫了，此后每念五名便放下纸喝口水，留工夫给人开口。少不得有人笑她笨，半辈子没学会一气呵成。",
+    "appearance": "金粟的脸圆得像一团揉好的面，深棕眼睛随唱单的节拍轻轻眨动，两颗门牙间漏一点风，轮到「十」字便看得见舌尖抵上去。唱单少女把黑短辫束在颈后，一件短衣上罩着青布斜挎包，包带磨出与窗沿相同的浅色。她用胳膊夹住工单，摊开那只扁扁的胡桃褐印匣；匣边粟粒纹只亮起实际收到回息的那一点，其余仍是木头本色。公示窗下空出一栏未签的纸，她把匣子托正，没有代谁在白处添字。",
+    "storyAppearance": "面团似的圆脸，两颗小门牙之间漏风，唱「十」字时会下意识用舌尖抵住。青布挎包里装一只扁印匣，匣边的粟纹沾到回息才一粒一粒亮起来。",
+    "palette": "公示窗青布为主，粟穗浅金为辅，印匣胡桃褐与单纸粉白点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "麦饴捎来第十二份尚缺签的夜钱单。掌柜当众大怒，催符文开账，却正巧带着旧候印。四下听热闹的人都说该从这阵怒里取足钱，匣边一粒也没亮：掌柜昨天就花尽了可扣的气。金粟把匣打开给众人看，不肯替讨钱人造这个假证。她另外循陆路去找换班的见证者，先拿回当夜的到工时刻；该谁补签还在商议。两张挨着贴在公示窗上的纸，一张是证词，一张仍是欠单。",
+    "related": "钟麦饴（176）、谢绛（149）、桑雪泥（160）",
+    "storyLinks": [
+      {
+        "targetId": "xs176",
+        "name": "钟麦饴",
+        "type": "相关栏原句",
+        "text": "钟麦饴（176）、谢绛（149）、桑雪泥（160）"
+      },
+      {
+        "targetId": "xs149",
+        "name": "谢绛",
+        "type": "相关栏原句",
+        "text": "钟麦饴（176）、谢绛（149）、桑雪泥（160）"
+      },
+      {
+        "targetId": "xs160",
+        "name": "桑雪泥",
+        "type": "相关栏原句",
+        "text": "钟麦饴（176）、谢绛（149）、桑雪泥（160）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "候令印",
+        "description": "先给将要发令的人挂一枚候印。单是喊价或平常走动，不算动用那道令。"
+      },
+      {
+        "name": "听实扣",
+        "description": "本人带印使术，印在术发时耗去；术仍发出，只按这回真正少掉的怒气算。"
+      },
+      {
+        "name": "收余息",
+        "description": "实际扣得的那一点才入匣。对方已无怒，或印先被清掉，匣里都没有粟光。"
+      },
+      {
+        "name": "分单",
+        "description": "存下的余息只够援下一次当班人的发力；已经分出去的那一口，不会因为记名再生一份。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs188-skill-1",
+        "name": "候令印",
+        "type": "小技能",
+        "target": "一名无墨印的敌方本体",
+        "text": "给一目标挂墨印3轮，下一主动减伤15%，结算后扣至多10怒，实扣入匣。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "食息转怒",
+          "墨印封令",
+          "实际怒损",
+          "回息印匣"
+        ],
+        "narrativeAbility": "候令印",
+        "visual": "先给将要发令的人挂一枚候印。单是喊价或平常走动，不算动用那道令。",
+        "upgrade": "",
+        "designText": "放1枚候印，最多3轮；本人下次使小技能或必杀才应令。普攻、移动和被动不起印。目标已有墨印时不覆盖，每人至多1枚。"
+      },
+      {
+        "id": "xs188-skill-2",
+        "name": "分单",
+        "type": "必杀",
+        "target": "自己以外一名存活的友方本体",
+        "text": "将匣中实存怒气交给另一队友，每队每轮合计至多20怒。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "食息转怒",
+          "墨印封令",
+          "实际怒损",
+          "回息印匣"
+        ],
+        "narrativeAbility": "分单",
+        "visual": "存下的余息只够援下一次当班人的发力；已经分出去的那一口，不会因为记名再生一份。",
+        "upgrade": "",
+        "designText": "分出印匣已存的实数怒气，上限20，受方满怒不分，少的按缺口给。实给多少匣中便划掉多少；不能记两次或传给下一人。没有存息不能施放。"
+      },
+      {
+        "id": "xs188-skill-3",
+        "name": "听实扣",
+        "type": "被动",
+        "target": "带自己候印且确实使术者",
+        "text": "本人施术先照常支付费用，主动伤害降低15%；耗印后从其剩余怒气实扣至多10。怒气为0仍放得出原术，不能把原技能费用也算入实扣。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "食息转怒",
+          "墨印封令",
+          "实际怒损",
+          "回息印匣"
+        ],
+        "narrativeAbility": "听实扣",
+        "visual": "本人带印使术，印在术发时耗去；术仍发出，只按这回真正少掉的怒气算。",
+        "upgrade": "留一口应名：若带印者发的是必杀且支付后仍有余怒，这次实扣上限由10提高到12；不提高存息和全队转怒上限。",
+        "enhancementStatus": "proposal"
+      },
+      {
+        "id": "xs188-skill-4",
+        "name": "收余息",
+        "type": "被动",
+        "target": "自己的回息印匣",
+        "text": "仅自己的候印实际扣掉的怒气进匣；最多存20，每轮全队转给同伴的怒气合计不超过20。移印不复制来源，已清印、空扣、溢出均不计。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "食息转怒",
+          "墨印封令",
+          "实际怒损",
+          "回息印匣"
+        ],
+        "narrativeAbility": "收余息",
+        "visual": "实际扣得的那一点才入匣。对方已无怒，或印先被清掉，匣里都没有粟光。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs188-basic",
+      "name": "金粟·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 342,
+      "def": 115,
+      "spAtk": 456,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "把人念清",
+        "ability": "候令印",
+        "text": "自己所挂的候印若在第1轮就被原受印者使术触发，该次主动伤害的降幅由15%提高至18%；照常放出原术，不多扣怒。"
+      },
+      {
+        "star": 11,
+        "name": "下一班出力",
+        "ability": "分单",
+        "text": "本场首次实际向怒气最低的另一名友方分出至少10怒时，该人下一次普攻的原命中段提高12%伤害，限其下次行动结束前。给怒仍须从匣中如数划掉。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/183-192-守到交班.md",
+      "storyAnchor": "p188",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "食息转怒",
+      "summary": "先等对手真的动用候印，再把实扣到的怒给下一名当班人。",
+      "highlights": [
+        "墨印封令",
+        "实际怒损",
+        "回息印匣"
+      ]
+    },
+    "counter": "普攻等印过期，或用会花尽怒气的技能清印；空匣无法分给队友。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "墨印封令",
+        "食息转怒"
+      ],
+      "hook": "公示窗前人人都要一个痛快，空印匣却不能拿来作证。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highRage ink",
+    "ultimate": "carry remit"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
+}

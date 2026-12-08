@@ -1,0 +1,117 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const {JSDOM}=require('jsdom');
+const read=p=>fs.readFileSync(p,'utf8');
+function fixture(t){
+  const dom=new JSDOM('<body data-page="page-tower"><main id="tower-body"></main></body>');t.after(()=>dom.window.close());
+  const squad=['c01','c02','c03','c04','c05','c06'];
+  const save={squad,girls:Object.fromEntries(squad.map(id=>[id,{level:80}])),daily:{date:'2026-12-05'},mats:{trial_coin:200},tower:{design_version:'tower-2',path:['ward','ward'],round:2,cleared:10,best:110,sweep_target:50,sweep_available:false,failed:true,chests:{},claims:{},bought:{}}};
+  const design=JSON.parse(read('backend/model/catalogs/gacha_tower_runtime.json'));
+  const view={design,rules:JSON.parse(read('backend/model/catalogs/gacha_tower.json')),board:[],rank:0,next_stage:{mechanic:'mixed_tower'},next_trial:design.floors[10]};
+  view.history_rewards=view.rules.milestones.map(floor=>({floor,prizes:{effort_stone:floor/25,weapon_core:floor/10},claimed:false}));
+  dom.window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  dom.window.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new dom.window.Event('close'));};
+  const calls=[],store={ready:()=>true,sessionEpoch:1,api:async()=>view,applyState:()=>{},mutate:async(a,f)=>{calls.push([a,JSON.parse(JSON.stringify(f))]);return {drops:['ok']};}};
+  dom.window.confirm=()=>true;
+  const ctx=vm.createContext({Store:store,SAVE:save,GIRLS:squad.map(id=>({id,name:id})),SITE:{ep:{tower:'/tower'}},document:dom.window.document,window:dom.window,esc:s=>String(s).replaceAll('<','&lt;'),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},nav:()=>{},showModal:html=>dom.window.document.body.insertAdjacentHTML('beforeend',`<div id="modal">${html}</div>`),closeModal:()=>dom.window.document.getElementById('modal')?.remove()});
+  const api=vm.runInContext(read('frontend/js/features/activities/tower.js')+';({towerMarkup,towerClick,renderTower,towerUI,towerOpenPanel,towerHistoryMarkup,towerRankMarkup})',ctx);
+  api.towerUI.view=view;
+  return {api,save,view,store,calls,document:dom.window.document};
+}
+test('shop shows four issued heroes by default and retains a separate materials shelf',async t=>{
+  const {api,save,view,document,calls}=fixture(t);
+  const shards=save.squad.slice(0,4).map(id=>({id:`tower_shard:2026-W50:${id}`,resource:`shard:${id}`,amount:5,limit:4,price:100}));
+  view.rules.offers.push(...shards);
+  api.towerOpenPanel('shop');
+  assert.equal(document.querySelectorAll('.tower-shop-grid article').length,4);
+  assert.equal(document.querySelectorAll('.tower-shop-hero').length,4);
+  assert.match(document.querySelector('#tower-panel').textContent,/随机换一批/);
+  assert.equal(document.querySelector('[data-item="tower_gem"]'),null);
+  await api.towerClick({target:document.querySelector(`[data-item="${shards[0].id}"]`)});
+  assert.deepEqual(calls[0],['tower_shop',{choice:'2',count:1,item_id:shards[0].id}]);
+  save.tower.bought[shards[0].id]=4;
+  api.towerOpenPanel('shop');
+  assert.equal(document.querySelector(`[data-item="${shards[0].id}"]`).disabled,true);
+  assert.match(document.querySelector(`[data-item="${shards[0].id}"]`).textContent,/售罄/);
+  await api.towerClick({target:document.querySelector('[data-tower-shop-tab="materials"]')});
+  assert.equal(document.querySelectorAll('.tower-shop-hero').length,0);
+  assert.equal(document.querySelectorAll('.tower-shop-grid article').length,7);
+  save.mats.trial_coin=0;api.towerUI.shopTab='shards';api.towerOpenPanel('shop');
+  assert.ok([...document.querySelectorAll('.tower-shop-grid [data-tower-action]')].every(b=>b.disabled));
+});
+test('tower renders failure lock, current reset progress, and permanent history distinctly',async t=>{
+  const {api,save,document,calls}=fixture(t),body=document.getElementById('tower-body');body.innerHTML=api.towerMarkup(api.towerUI.view);
+  assert.equal(body.querySelector('[data-tower-action="tower_fight"]').disabled,true);
+  await api.towerClick({target:body.querySelector('[data-tower-action="tower_reset"]')});
+  assert.deepEqual(calls,[['tower_reset',{choice:'2',count:10}]]);
+  assert.equal(save.tower.best,110);assert.equal(save.tower.cleared,10);
+  api.towerOpenPanel('history');
+  assert.equal(body.querySelector('[data-count="100"]').disabled,false);
+  assert.equal(body.querySelector('[data-count="150"]').disabled,true);
+  assert.equal(body.querySelectorAll('.tower-history-chest').length,10);
+  assert.ok(body.querySelector('.tower-scene'),'map remains below the subdialog');
+  assert.deepEqual([...body.querySelectorAll('.tower-history-node')].map(n=>Number(n.dataset.floor)),[500,450,400,350,300,250,200,150,100,50]);
+  save.tower.design_version='tower-legacy';save.tower.reset_day=save.daily.date;api.towerUI.tab='climb';
+  body.innerHTML=api.towerMarkup(api.towerUI.view);
+  assert.equal(body.querySelector('[data-tower-action="tower_reset"]').disabled,false);
+  let prompt='';document.defaultView.confirm=text=>{prompt=text;return true;};
+  await api.towerClick({target:body.querySelector('[data-tower-action="tower_reset"]')});
+  assert.match(prompt,/免费重置/);assert.match(prompt,/不提供新版扫荡资格/);
+});
+test('first tower fight submits current squad; retrying a locked round cannot select a new squad',async t=>{
+  const {api,save,document,calls}=fixture(t),body=document.getElementById('tower-body');save.tower.failed=false;
+  body.innerHTML=api.towerMarkup(api.towerUI.view);await api.towerClick({target:body.querySelector('[data-tower-action="tower_fight"]')});
+  assert.equal(calls.length,0);
+  document.querySelector('.tower-preview [data-tower-action="tower_fight"]').click();await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(calls[0],['tower_fight',{choice:'2',count:11,squad:save.squad,item_id:'edge:blade'}]);
+  save.tower.locked={squad:save.squad,girls:save.girls};save.tower.blessing='edge';body.innerHTML=api.towerMarkup(api.towerUI.view);
+  await api.towerClick({target:body.querySelector('[data-tower-action="tower_fight"]')});
+  assert.equal(document.querySelector('#tower-oath').disabled,true);
+  document.querySelector('.tower-preview [data-tower-action="tower_fight"]').click();await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(calls[1],['tower_fight',{choice:'2',count:11,item_id:'edge:blade'}]);
+});
+test('node choices reflect adjacency and lock committed routes',async t=>{
+  const {api,save,document}=fixture(t),body=document.getElementById('tower-body');save.tower.failed=false;save.tower.cleared=5;save.tower.path=['blade'];
+  body.innerHTML=api.towerMarkup(api.towerUI.view);await api.towerClick({target:body.querySelector('[data-tower-action="tower_fight"]')});
+  assert.deepEqual([...document.querySelector('#tower-road').options].map(o=>o.value),['blade','ward']);
+});
+test('tower ignores a previous account response and preserves current account content',async t=>{
+  const {api,store,document}=fixture(t);let resolve;store.api=()=>new Promise(r=>resolve=r);
+  const load=api.renderTower();store.sessionEpoch++;document.getElementById('tower-body').textContent='new account';
+  resolve({});await load;assert.equal(document.getElementById('tower-body').textContent,'new account');
+});
+test('ranking rewards are expanded and show actual rank ranges and current award',t=>{
+  const {api,document}=fixture(t),body=document.getElementById('tower-body');
+  api.towerUI.view.rank=8;
+  body.innerHTML=api.towerMarkup(api.towerUI.view);api.towerOpenPanel('ranking');
+  assert.equal(body.querySelectorAll('.tower-rank-tier').length,8);
+  assert.equal(body.querySelector('#tower-panel details'),null);
+  assert.match(body.querySelector('.tower-rank-tier.is-current').textContent,/第 4–10 名/);
+  assert.match(body.querySelector('.tower-rank-current').textContent,/limited_ticket ×5/);
+  assert.match(body.textContent,/三类万能强化石等级取本轮通关层数已开放的最高等级/);
+  assert.match(body.textContent,/1–74 层初级，75–149 层中级，150–500 层高级/);
+});
+
+test('sweep remains visible in every state and only sends an eligible request',async t=>{
+  const {api,save,document,calls}=fixture(t),body=document.getElementById('tower-body');
+  for(const state of [{cleared:0,sweep_available:false},{cleared:10,sweep_available:false},{cleared:0,sweep_available:true,locked:{squad:save.squad}},{cleared:0,sweep_available:true,locked:null}]){
+    Object.assign(save.tower,state);body.innerHTML=api.towerMarkup(api.towerUI.view);
+    const sweep=body.querySelector('[data-tower-action="tower_sweep"]');assert.ok(sweep);
+    assert.equal(sweep.disabled,!!state.locked||!state.sweep_available||state.cleared>0);
+    assert.ok(body.querySelector('.tower-sweep-note').textContent.length>0);
+    await api.towerClick({target:sweep});
+  }
+  assert.deepEqual(calls,[['tower_sweep',{choice:'2',count:50}]]);
+});
+
+test('history claims preserve the dialog, use server amounts, prevent duplicate requests and do not show tickets',async t=>{
+  const {api,save,document,calls,store}=fixture(t),body=document.getElementById('tower-body');
+  api.towerUI.epoch=store.sessionEpoch;body.innerHTML=api.towerMarkup(api.towerUI.view);api.towerOpenPanel('history');
+  assert.doesNotMatch(document.querySelector('#tower-panel').textContent,/限定券|limited_ticket/);
+  let finish;store.mutate=(a,f)=>{calls.push([a,f]);return new Promise(r=>finish=r);};
+  const button=document.querySelector('[data-tower-action="tower_claim"][data-count="100"]');
+  const pending=api.towerClick({target:button});await api.towerClick({target:button});assert.equal(calls.length,1);
+  save.tower.claims[100]=true;finish({drops:['ok']});await pending;
+  assert.equal(document.querySelector('#tower-panel').open,true);
+  assert.equal(document.querySelector('[data-tower-action="tower_claim"][data-count="100"]').disabled,true);
+  assert.equal(save.tower.cleared,10,'history claim does not alter the round');
+});

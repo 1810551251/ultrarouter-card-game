@@ -3,7 +3,7 @@
   "name": "祁炊娘",
   "rarity": "SSR",
   "elem": "fire",
-  "role": "adps",
+  "role": "caster",
   "atkType": "magic",
   "fxColor": "#ee9265",
   "desc": "祁炊娘曾饿倒在赤冶窑口，邻家学烤饼的宁饼炉拿一只硬饼喂醒了她。后来她成了窑主，逢年仍收他寄来的碎饼，却不会因此把矿火白送穷邻。铸王重划矿界，她一把刀把自家那半座山从地图上剖下来，出钱请莫观岳打通新路，又请贺紬架钟对听，好让窑货能出去。她很会计算人什么时候怕她，独独算不好自己什么时候会饿。",
@@ -22,17 +22,21 @@
   "skills": {
     "normal": {
       "name": "祁炊娘·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "双窑领唱",
-      "desc": "对一名敌人造成145%攻击伤害。",
-      "target": "enemy",
-      "cooldown": 3,
-      "mult": 1.45
+      "desc": "【选择伙伴】火窑：本列各受145%特攻火伤，添加1层灼烧；雷窑：本列各受135%特攻雷伤，添加感电2次行动。一次施放只能选择一种，同名元素状态不因窑灵名字不同超出上限。\n【接续节拍】若选择的元素与上次小技能不同，且本次成功造成至少一次生命伤害，返还10怒气，每大回合最多1次；初次施放不返还。默认有潮湿目标时用雷窑，否则无灼烧时用火窑、已有灼烧时用雷窑；相同局面不会同时施放两种。",
+      "target": "specialist",
+      "cooldown": 3
+    },
+    "xs042-skill-2": {
+      "name": "借排远雷",
+      "desc": "【三重协奏】消耗100怒气，依次对本列造成80%物攻斩击、90%特攻火伤、90%特攻雷伤；火段命中已有灼烧者额外20%特攻，雷段可以触发感电传导。一次技能无效同时抵消三段及其追加，锁定后目标阵亡不会把后续伤害转到别人。\n【重唱】可在施放前消耗1气息，指定斩击／火／雷中的一段增加40%对应攻击；默认已有感电时选雷、只有灼烧时选火，否则选斩击。每次最多强化一段；重唱只提高这一段倍率，不重复添加状态或再传导。8星的扩面与重唱互斥，不能一气息支付两种效果。",
+      "target": "specialist"
     }
   },
   "img": "content/cards/xs042/assets/portrait.webp",
@@ -41,7 +45,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "palette": "茜红与暖米白为主，朱红钴蓝双面具和乌棕发色点缀",
     "importedAt": "2026-11-29",
@@ -64,13 +68,9 @@
           1508
         ],
         "file": "portrait-cut.webp",
-        "bytes": 262940,
-        "sha256": "0e2fcd8dd5b876e7074747414aecd3ac22fa388ec96e721e4f9e937af90ac616",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "78f77735b6733ae0d3eec916da69f83feb1c540b3501479648773448b10ae07e",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1066636,
+        "sha256": "78f77735b6733ae0d3eec916da69f83feb1c540b3501479648773448b10ae07e",
+        "encoding": "lossless-webp"
       },
       "portrait": {
         "sourceFile": "image-ddfa0228-459b-4d37-a43f-650db58faac4 (1).png",
@@ -89,13 +89,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 273762,
-        "sha256": "f404f75a06cb6c0dc921e61351fcb21582140bb6528e5c5d23524b2232bcc73c",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "985997bf418b68473e8f38052226c141311be72b95e19666611930fc5e9b619d",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2080906,
+        "sha256": "985997bf418b68473e8f38052226c141311be72b95e19666611930fc5e9b619d",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -648,6 +644,7 @@
       }
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -655,23 +652,16 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "双窑领唱",
+    "desc": "对一名敌人造成145%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 1.45
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs042/card.json",
-      "sha256": "566692b3b343e4139427474b7ee2c7311fdf822cb09838fe62416b49048c7bdc",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

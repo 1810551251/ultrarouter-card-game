@@ -46,27 +46,25 @@ class ReleasePrivacyTests(unittest.TestCase):
         findings, _ = self.scan()
         self.assertEqual(findings, [])
 
-    def test_original_svg_sources_allow_paths_but_reject_external_art_and_scripts(self):
-        source = 'assets/originals/world/btn_1.svg'
-        self.write(source, b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L1 1"/></svg>')
-        self.assertIn(self.root/source, self.audit.release_files())
-        for markup in (b'<svg><script>alert(1)</script></svg>', b'<svg><image href="https://example.com/a.png"/></svg>', b'<svg><path fill="url(https://example.com/a.svg)"/></svg>'):
-            with self.subTest(markup=markup):
-                self.write(source, markup)
-                with self.assertRaisesRegex(RuntimeError, 'self-contained SVG'):
+    def test_generated_pngs_are_packaged_and_svg_sources_are_rejected(self):
+        for source in ('assets/gen/icons.png', 'assets/ui/stage2/harbor.png', 'assets/ui/items/expansion-icons.png'):
+            self.write(source, b'\x89PNG\r\n\x1a\n')
+            self.assertIn(self.root/source, self.audit.release_files())
+        for source in ('assets/originals/world/btn_1.svg', 'assets/gen/script.svg', 'assets/other.png'):
+            with self.subTest(source=source):
+                path = self.write(source, b'<svg><path d="M0 0L1 1"/></svg>')
+                with self.assertRaisesRegex(RuntimeError, 'File is not card-game source'):
                     self.audit.release_files()
+                path.unlink()
 
-    def test_original_world_art_has_reproducible_sources_and_replaces_unconfirmed_pixels(self):
+    def test_generated_art_matches_provenance(self):
         provenance = json.loads((PROJECT/'assets/PROVENANCE.json').read_text(encoding='utf-8'))
-        assets = provenance['world_ui']['assets']
-        self.assertEqual(len(assets), 40)
-        self.assertEqual(provenance['world_ui']['license'], 'AGPL-3.0-only')
-        for asset in assets:
-            with self.subTest(asset=asset['output']):
-                self.assertEqual(hashlib.sha256((PROJECT/asset['source']).read_bytes()).hexdigest(), asset['source_sha256'])
-                self.assertEqual(hashlib.sha256((PROJECT/asset['output']).read_bytes()).hexdigest(), asset['sha256'])
-                self.assertNotEqual(asset['sha256'], asset['replaces_sha256'])
-                self.assertTrue(asset['source'].startswith('assets/originals/world/'))
+        assets = provenance['graphic_transition_20261206']['assets']
+        self.assertIn('assets/gen/ui-box-1.webp', assets)
+        self.assertIn('assets/gen/ui-atlas-inventory.webp', assets)
+        for output, digest in assets.items():
+            with self.subTest(asset=output):
+                self.assertEqual(hashlib.sha256((PROJECT/output).read_bytes()).hexdigest(), digest)
 
     def test_site_domain_blocks_release_without_printing_its_value(self):
         self.write('frontend/js/core/config.js', b'const apiBase = "https://INTERNAL.EXAMPLE/api";')

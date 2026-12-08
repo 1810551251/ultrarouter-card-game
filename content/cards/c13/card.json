@@ -1,10 +1,5 @@
 {
   "id": "c13",
-  "sources": [
-    "summon",
-    "voyage",
-    "growth"
-  ],
   "name": "圣愈",
   "rarity": "SR",
   "elem": "water",
@@ -41,10 +36,6 @@
   "desc": "教堂修女，群体治疗。",
   "battleImg": "content/cards/c13/assets/portrait-cut.webp",
   "fxColor": "#8fd0ff",
-  "legacyImages": {
-    "assets/c13-shengyu.webp": "content/cards/c13/assets/portrait.webp",
-    "assets/c13-shengyu-cut.webp": "content/cards/c13/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -298,5 +289,21 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "象牙白与晴蓝为主，浅金发色和金色法器点缀"
+  },
+  "cultivationRole": "heal",
+  "cultivationSkill": {
+    "name": "圣泉祷言",
+    "mult": 0,
+    "target": "team",
+    "healMult": 1.6,
+    "desc": "治疗全队（160%攻击）并解除1个负面效果"
+  },
+  "sources": [
+    "voyage",
+    "growth"
+  ],
+  "legacyImages": {
+    "assets/c13-shengyu.webp": "content/cards/c13/assets/portrait.webp",
+    "assets/c13-shengyu-cut.webp": "content/cards/c13/assets/portrait-cut.webp"
   }
 }

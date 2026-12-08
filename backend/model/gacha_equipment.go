@@ -15,6 +15,8 @@ type GachaEquipmentSlot struct {
 	ID       string `json:"id"`
 	Name     string `json:"name"`
 	Stat     string `json:"stat"`
+	FlatBase int    `json:"flat_base"`
+	FlatStep int    `json:"flat_step"`
 	PerLevel int    `json:"per_level"`
 	PerStar  int    `json:"per_star"`
 	LevelMat string `json:"level_mat"`
@@ -133,15 +135,19 @@ func applyGachaEquipmentAction(state *GachaGameState, girlID, id, action string,
 		return ErrGachaIntent
 	}
 	piece := gachaEquipmentPiece(own, id)
+	limit := len(gachaEquipment.LevelCosts)
+	if state.Captain != nil {
+		limit = min(limit, state.Captain.Level)
+	}
 	levelBefore := piece.Level
 	material, cost, markCost := slot.LevelMat, 0, 0
 	var receipt string
 	switch action {
 	case "gear_upgrade", "gear_auto", "weapon_upgrade":
-		if piece.Level >= len(gachaEquipment.LevelCosts) || action == "weapon_upgrade" && piece.Level >= len(gachaCultivation.WeaponOre) {
+		if piece.Level >= limit {
 			return ErrGachaCultivationLocked
 		}
-		for piece.Level < len(gachaEquipment.LevelCosts) {
+		for piece.Level < limit {
 			nextCost := gachaEquipment.LevelCosts[piece.Level]
 			if state.Mats[material]-cost < nextCost {
 				break
@@ -204,6 +210,10 @@ func applyGachaEquipmentAction(state *GachaGameState, girlID, id, action string,
 
 func (bonus *GachaStats) addCultivationStat(stat string, value int) {
 	switch stat {
+	case "spAtk":
+		bonus.SpAtk += value
+	case "spDef":
+		bonus.SpDef += value
 	case "hp":
 		bonus.HP += value
 	case "atk":
@@ -220,6 +230,14 @@ func (bonus *GachaStats) addCultivationStat(stat string, value int) {
 }
 
 func addGachaEquipmentBonuses(bonus *GachaStats, id string, own *GachaOwnedGirl, mastery bool) {
+	addGachaEquipmentBonusesFor(bonus, id, own, mastery, true)
+}
+
+func addGachaEquipmentBonusesFor(bonus *GachaStats, id string, own *GachaOwnedGirl, mastery, reform bool) {
+	addGachaEquipmentBonusesForStat(bonus, gachaCultivation.Weapons[id].Stat, own, mastery, reform)
+}
+
+func addGachaEquipmentBonusesForStat(bonus *GachaStats, primary string, own *GachaOwnedGirl, mastery, reform bool) {
 	if len(own.Equipment) == 0 {
 		return
 	}
@@ -230,9 +248,13 @@ func addGachaEquipmentBonuses(bonus *GachaStats, id string, own *GachaOwnedGirl,
 		}
 		stat := slot.Stat
 		if stat == "signature" {
-			stat = gachaCultivation.Weapons[id].Stat
+			stat = primary
 		}
-		bonus.addCultivationStat(stat, slot.PerLevel*piece.Level+slot.PerStar*piece.Star)
+		amount := slot.PerStar * piece.Star
+		if !reform {
+			amount += slot.PerLevel * piece.Level
+		}
+		bonus.addCultivationStat(stat, amount)
 	}
 	for _, tier := range gachaEquipment.SetTiers {
 		if !mastery && tier.Star > 5 {

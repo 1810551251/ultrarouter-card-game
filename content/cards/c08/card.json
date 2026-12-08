@@ -1,12 +1,5 @@
 {
   "id": "c08",
-  "sources": [
-    "crew",
-    "summon",
-    "world",
-    "voyage",
-    "growth"
-  ],
   "name": "小椛",
   "rarity": "R",
   "elem": "plant",
@@ -44,10 +37,6 @@
   "desc": "举着樱花木盾的少女，队伍前排。",
   "battleImg": "content/cards/c08/assets/portrait-cut.webp",
   "fxColor": "#ffb0c8",
-  "legacyImages": {
-    "assets/c08-xiaohua.webp": "content/cards/c08/assets/portrait.webp",
-    "assets/c08-xiaohua-cut.webp": "content/cards/c08/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -275,5 +264,25 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "明橘与奶油白为主，盾面蓝、皮革棕和花瓣白点缀"
+  },
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "樱花铁壁",
+    "mult": 0,
+    "target": "self",
+    "shieldMult": 2.2,
+    "taunt": true,
+    "desc": "获得相当于220%攻击的护盾并嘲讽全体敌人1回合"
+  },
+  "sources": [
+    "crew",
+    "summon",
+    "world",
+    "voyage",
+    "growth"
+  ],
+  "legacyImages": {
+    "assets/c08-xiaohua.webp": "content/cards/c08/assets/portrait.webp",
+    "assets/c08-xiaohua-cut.webp": "content/cards/c08/assets/portrait-cut.webp"
   }
 }

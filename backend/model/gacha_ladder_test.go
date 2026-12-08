@@ -149,8 +149,8 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		replay, err := model.GetGachaLadderReplay(user.Id, out.Ladder.ID)
 		require.NoError(t, err)
 		assert.Equal(t, out.Ladder.Report, replay.Report)
-		assert.Equal(t, 24, out.Ladder.ArenaCoin)
-		assert.Equal(t, 24, out.Save.Mats["arena_coin"])
+		assert.Equal(t, 15, out.Ladder.ArenaCoin)
+		assert.Equal(t, 15, out.Save.Mats["arena_coin"])
 		assert.Zero(t, replay.ArenaCoin, "historical playback is not a new payout")
 		defendedRank := 100
 		defenseBattle, err := model.ApplyGachaAction(other.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_challenge", OpponentID: &user.Id, Count: &defendedRank}, now.Add(3*time.Second))
@@ -225,7 +225,7 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		assert.Equal(t, oldToken+80, claimed.Save.Token)
 		again, err := model.ApplyGachaAction(user.Id, claim, boundary.Add(5*time.Second))
 		require.NoError(t, err)
-		assert.Equal(t, claimed, again, "claim retries do not credit twice")
+		assertGachaWireEqual(t, claimed, again, "claim retries do not credit twice")
 		claim.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, claim, boundary.Add(6*time.Second))
 		assert.ErrorIs(t, err, model.ErrGachaMailUnavailable)
@@ -296,7 +296,7 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 				assert.False(t, message.Claimed, "capacity failure leaves public attachments pending")
 			}
 		}
-		t.Log("100 NPCs; swap 101 -> 100 -> 99; replay uses 1 attempt; challenge win/loss 24/15 arena coins; rank-100 daily mail 40/20/5 + 80 tokens + 80 arena coins + 1 limited ticket; best-100 entitlement 200 tokens; 05:00 reset; concurrent public claim exactly once; E wallet unchanged")
+		t.Log("100 NPCs; swap 101 -> 100 -> 99; replay uses 1 attempt; challenge win/loss 15/15 arena coins; rank-100 daily mail 40/20/5 + 80 tokens + 80 arena coins + 1 limited ticket; best-100 entitlement 200 tokens; 05:00 reset; concurrent public claim exactly once; E wallet unchanged")
 		require.NoError(t, model.InitializeGachaLadder(later))
 		var positions []int
 		require.NoError(t, model.DB.Model(&model.GachaLadderEntry{}).Where("position > 0").Order("position ASC").Pluck("position", &positions).Error)
@@ -360,7 +360,7 @@ func runGachaLadderChallengeTickets(t *testing.T) {
 		actualJSON, err := common.Marshal(actual)
 		require.NoError(t, err)
 		require.JSONEq(t, string(expectedJSON), string(actualJSON), "every client-visible receipt field must be replayed unchanged")
-		require.Equal(t, expected.Save, actual.Save, "all saved resources, including tickets and coins, remain identical")
+		requireGachaWireEqual(t, expected.Save, actual.Save, "all saved resources, including tickets and coins, remain identical")
 		require.Equal(t, expected.Revision, actual.Revision)
 		require.Equal(t, expected.Ladder.Report, actual.Ladder.Report)
 		var storedBattle model.GachaLadderBattle
@@ -529,7 +529,7 @@ func runGachaLadderChallengeTickets(t *testing.T) {
 				}
 				state := gachaState(t, user.Id, now.Add(time.Minute))
 				require.Zero(t, state.Mats[ticket])
-				require.Equal(t, 24, state.Mats["arena_coin"], "one winning challenge pays exactly once")
+				require.Equal(t, 15, state.Mats["arena_coin"], "one winning challenge pays exactly once")
 				var seat model.GachaLadderEntry
 				require.NoError(t, model.DB.First(&seat, user.Id).Error)
 				require.Equal(t, 6, seat.Used)
@@ -753,7 +753,7 @@ func runGachaLadderMailbox(t *testing.T) {
 		assert.Equal(t, before.Mats["limited_ticket"]+2, claimed.Save.Mats["limited_ticket"])
 		again, err := model.ApplyGachaAction(user.Id, claim, now.Add(time.Second))
 		require.NoError(t, err)
-		assert.Equal(t, claimed, again, "retry returns the original receipt without another credit")
+		assertGachaWireEqual(t, claimed, again, "retry returns the original receipt without another credit")
 		claim.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, claim, now.Add(2*time.Second))
 		assert.ErrorIs(t, err, model.ErrGachaMailUnavailable)
@@ -804,7 +804,7 @@ func runGachaLadderMailbox(t *testing.T) {
 			assert.Equal(t, before.Mailbox, claimed.Save.Mailbox)
 			replay, err := model.ApplyGachaAction(user.Id, claim, now)
 			require.NoError(t, err)
-			assert.Equal(t, claimed, replay, "same request replays the exact receipt")
+			assertGachaWireEqual(t, claimed, replay, "same request replays the exact receipt")
 			claim.RequestID = uuid.NewString()
 			_, err = model.ApplyGachaAction(user.Id, claim, now)
 			assert.ErrorIs(t, err, model.ErrGachaLadder, "new requests cannot claim a tier twice")

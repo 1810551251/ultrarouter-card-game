@@ -1,12 +1,5 @@
 {
   "id": "c01",
-  "sources": [
-    "crew",
-    "summon",
-    "world",
-    "voyage",
-    "growth"
-  ],
   "name": "灯里",
   "rarity": "R",
   "elem": "fire",
@@ -42,10 +35,6 @@
   "desc": "喜欢念书的火系见习魔法师，怒气技为全体火焰。",
   "battleImg": "content/cards/c01/assets/portrait-cut.webp",
   "fxColor": "#ff8a5c",
-  "legacyImages": {
-    "assets/c01-dengli.webp": "content/cards/c01/assets/portrait.webp",
-    "assets/c01-dengli-cut.webp": "content/cards/c01/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -285,5 +274,23 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "奶油白为主，珊瑚红与橘金为辅，深棕皮革点缀"
+  },
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "crew",
+    "summon",
+    "world",
+    "voyage",
+    "growth"
+  ],
+  "legacyImages": {
+    "assets/c01-dengli.webp": "content/cards/c01/assets/portrait.webp",
+    "assets/c01-dengli-cut.webp": "content/cards/c01/assets/portrait-cut.webp"
   }
 }

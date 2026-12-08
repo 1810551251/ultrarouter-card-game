@@ -1,12 +1,233 @@
-.summon-ledger {margin:1rem 0;padding:clamp(.8rem,2.3vw,1.4rem);color:#263b4b;border:1px solid #d0bc83;border-radius:14px;background:linear-gradient(125deg,#fff9df,#fcf9f0 60%,#eaf6ed);box-shadow:0 6px 16px #52391111}
-.summon-ledger header,.summon-ledger footer {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
-.summon-ledger h3 {font-size:1.15rem;margin:0;color:#334533}.summon-ledger header span,.summon-ledger footer span {font-size:.8rem;color:#505f58}
-.summon-ledger progress {display:block;width:100%;height:8px;margin:.8rem 0;accent-color:#b58132}
-.summon-tiers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:.8rem 0}
-.summon-tiers button,.summon-choices button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.32rem;border:1px solid #b6b7a1;border-radius:.6rem;background:#fffdf7;color:#3b443f;padding:.6rem;line-height:1.35}
-.summon-tiers button:disabled,.summon-choices button:disabled {opacity:1}.summon-tiers .ready {color:#1c5239;background:#eff9ea;border:2px solid #508060;cursor:pointer}
-.summon-tiers span,.summon-tiers small,.summon-choices small {font-size:.75rem}.summon-tiers small {color:#62685a}
-.summon-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:.5rem;margin:.8rem 0;max-height:60vh;overflow:auto}
-.summon-choices img {width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}.card-salvage {display:flex;gap:.45rem;flex-wrap:wrap}.card-shop-art {width:42px;height:54px;object-fit:cover;border-radius:4px}.card.r-S {border-color:#47876c}
-@media(max-width:540px){.summon-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.summon-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ==========================================================================
+ * Stage 3 Standard Summon Milestone Ledger & SR Choice Modal
+ * ========================================================================== */
+
+.summon-ledger {
+  margin: 14px 0;
+  padding: clamp(14px, 2vw, 20px);
+  color: var(--text-1);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-panel);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(243, 201, 120, 0.14), transparent 55%),
+    linear-gradient(165deg, rgba(24, 39, 68, 0.92), rgba(14, 24, 44, 0.95));
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.summon-ledger header,
+.summon-ledger footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.summon-ledger-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.summon-ledger-ic {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 8px rgba(243, 201, 120, 0.35));
+}
+
+.summon-ledger-kicker {
+  display: block;
+  font-size: var(--fs-badge);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent-gold);
+}
+
+.summon-ledger h3 {
+  margin: 2px 0 0;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  color: var(--text-1);
+}
+
+.summon-ledger-round {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: rgba(11, 18, 32, 0.72);
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.summon-ledger-round b {
+  color: var(--accent-gold-strong);
+  font-weight: 800;
+}
+
+.summon-ledger footer > span {
+  font-size: var(--fs-sub);
+  color: var(--text-2);
+}
+
+.summon-ledger progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin: 12px 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: rgba(9, 15, 28, 0.85);
+  accent-color: var(--accent-gold);
+}
+.summon-ledger progress::-webkit-progress-bar {
+  background: rgba(9, 15, 28, 0.85);
+}
+.summon-ledger progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent-ice-strong), var(--accent-gold));
+  border-radius: var(--radius-pill);
+}
+.summon-ledger progress::-moz-progress-bar {
+  background: var(--accent-gold);
+}
+
+.summon-tiers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.summon-tiers button,
+.summon-choices button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 82px;
+  padding: 10px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: rgba(20, 33, 56, 0.82);
+  color: var(--text-1);
+  font: inherit;
+  line-height: 1.35;
+  text-align: center;
+  transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.summon-tiers button b {
+  font-size: var(--fs-body);
+  font-weight: 800;
+  color: var(--accent-gold-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.summon-tiers button:disabled,
+.summon-choices button:disabled {
+  opacity: 0.82;
+  cursor: default;
+}
+
+.summon-tiers button.ready {
+  cursor: pointer;
+  border: 1.5px solid var(--accent-gold);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(243, 201, 120, 0.28), transparent 70%),
+    linear-gradient(180deg, rgba(48, 72, 114, 0.95), rgba(26, 42, 72, 0.96));
+  box-shadow: var(--shadow-gold);
+}
+
+.summon-tiers button.ready:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-gold-strong);
+}
+
+.summon-tiers button.ready small {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #FFE09B, #DF9F3B);
+  color: #1B1408;
+  font-weight: 800;
+}
+
+.summon-tiers button.taken {
+  border-color: rgba(76, 217, 149, 0.32);
+  background: rgba(16, 28, 48, 0.65);
+}
+
+.summon-tiers button.taken small {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.summon-tiers span {
+  font-size: var(--fs-sub);
+  color: var(--text-1);
+}
+
+.summon-tiers small,
+.summon-choices small {
+  font-size: var(--fs-badge);
+  color: var(--text-2);
+}
+
+.summon-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.summon-choices button {
+  cursor: pointer;
+  padding: 8px;
+}
+
+.summon-choices button:hover:not(:disabled) {
+  border-color: var(--border-gold);
+  background: var(--surface-3);
+  transform: translateY(-2px);
+}
+
+.summon-choices img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(98, 155, 255, 0.45);
+}
+
+.card-salvage {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-shop-art {
+  width: 42px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.card.r-S {
+  border-color: #4CD995;
+}
+
+@media (max-width: 640px) {
+  .summon-tiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .summon-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 

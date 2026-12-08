@@ -230,7 +230,7 @@ func TestGachaCardLegacyRanksNeverInventColoredBreakthroughSpending(t *testing.T
 	state.Captain.Level = 150
 	own := state.Girls[id]
 	own.Level = 150
-	own.Training = &GachaCardTraining{Grade: len(gachaTraining.Grades) - 1, Plus: 5}
+	own.Training = &GachaCardTraining{Grade: 6, Plus: 5}
 	require.NoError(t, initializeGachaInvestments(state))
 	require.Positive(t, own.Investment.Paid["training_ink"], "legacy costs remain conservatively reconstructable")
 	for _, tier := range gachaTraining.BreakMaterials {
@@ -248,8 +248,14 @@ func TestGachaCardLegacyRanksNeverInventColoredBreakthroughSpending(t *testing.T
 }
 
 func TestGachaCardAdvancedBreakthroughRequiresCurrentLevelWithoutPartialSpending(t *testing.T) {
+	// The five material tiers now span red, azure, violet and stellar nodes.
+	// Keep testing each exact 70/90/110/130/150 boundary after that expansion.
+	nodes := [][2]int{{6, 0}, {6, 4}, {7, 2}, {8, 2}, {9, 2}}
+	require.Len(t, gachaTraining.BreakMaterials, len(nodes))
 	for step, tier := range gachaTraining.BreakMaterials {
 		t.Run(tier.Color, func(t *testing.T) {
+			grade, plus := nodes[step][0], nodes[step][1]
+			require.Equal(t, tier.Level, gachaTraining.Grades[grade].PlusLevels[plus])
 			state, id := newGachaState(time.Date(2026, 12, 3, 10, 0, 0, 0, gameZone)), "c01"
 			state.Captain.Level = gachaCatalog.Growth.MaxLevel
 			state.Gold, state.Token = 100_000, 321
@@ -261,7 +267,7 @@ func TestGachaCardAdvancedBreakthroughRequiresCurrentLevelWithoutPartialSpending
 			}
 			own := state.Girls[id]
 			own.Level, own.PeakLevel, own.Exp = tier.Level-1, tier.Level, 50
-			own.Training = &GachaCardTraining{Grade: len(gachaTraining.Grades) - 1, Plus: step}
+			own.Training = &GachaCardTraining{Grade: grade, Plus: plus}
 			require.True(t, validGachaCardTraining(own), "already earned breakthrough progress remains valid")
 			intent := GachaActionIntent{Action: "card_breakthrough", GirlID: &id}
 			before, err := common.Marshal(state)
@@ -276,7 +282,7 @@ func TestGachaCardAdvancedBreakthroughRequiresCurrentLevelWithoutPartialSpending
 
 			own.Level = tier.Level
 			require.NoError(t, applyGachaTrainingAction(state, intent, &GachaActionResult{}))
-			require.Equal(t, step+1, own.Training.Plus, "the exact level boundary opens this breakthrough")
+			require.Equal(t, plus+1, own.Training.Plus, "the exact level boundary opens this breakthrough")
 			require.Equal(t, tier.Level, own.Level)
 			require.Equal(t, 50, own.Exp)
 			for material := range tier.Materials {

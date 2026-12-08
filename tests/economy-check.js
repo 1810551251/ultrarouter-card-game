@@ -24,11 +24,12 @@ test('main token stamina prices allow a high doubled roll to repay its cost with
   }
 });
 
-test('new daily and adventure income gives the level-40 comparison a surplus while retaining activity tradeoffs', () => {
+test('higher IV gold and per-lock solvent costs are reflected in the level-40 budget and activity tradeoffs', () => {
   const { full, noArena, noCaravan, noGuild, noExpedition, noFestival, holdSeat, staminaFirst, noSupplyPacks, treasureSquad, cooperativeGuild, maxTokenStamina, noAdventure, partialAdventure } = simulate(512);
-  assert(full.goldCoverage[1] >= 120 && full.goldCoverage[1] <= 135, String(full.goldCoverage));
-  assert(full.tokenCoverage[1] >= 120 && full.tokenCoverage[1] <= 130, String(full.tokenCoverage));
-  assert.equal(full.budgetFeasiblePct, 100, 'expanded rewards now fund this older level-40 plan; do not call it a scarcity proof');
+  assert(full.goldCoverage[1] >= 75 && full.goldCoverage[1] <= 85, String(full.goldCoverage));
+  assert(full.tokenCoverage[1] >= 110 && full.tokenCoverage[1] <= 120, String(full.tokenCoverage));
+  assert.equal(full.solventPlanPerDay,[1,2,3,3].reduce((n,locks)=>n+cultivation.individual.solvent+locks*cultivation.individual.solvent_per_lock,0));
+  assert.equal(full.budgetFeasiblePct, 0, 'four daily locked rolls at the requested price need more gold than the old plan earns');
   assert(noArena.tokenCoverage[1] < full.tokenCoverage[1] && noCaravan.goldCoverage[1] < full.goldCoverage[1]);
   assert(noGuild.tokenCoverage[1] < full.tokenCoverage[1] && noExpedition.expeditionCoinsPerDay === 0);
   assert(noFestival.ticketsPerWeek < full.ticketsPerWeek && holdSeat.arenaCoinsPerDay < full.arenaCoinsPerDay);
@@ -37,9 +38,9 @@ test('new daily and adventure income gives the level-40 comparison a surplus whi
   assert(full.oreTicketsPerDay > 1 && full.guildTokensPerDay > market.guild.token_amount && noGuild.guildTokensPerDay === 0);
   assert(treasureSquad.goldPerDay > full.goldPerDay && cooperativeGuild.guildTokensPerDay > full.guildTokensPerDay);
   assert.equal(full.adventureTokensPerDay, 30);
-  assert.equal(full.adventureShardsPerDay, 24);
-  assert(full.adventureCoinsPerDay >= 475 && full.adventureCoinsPerDay <= 485);
-  assert(full.adventureGoldPerDay >= 775 && full.adventureGoldPerDay <= 785);
+  assert.equal(full.adventureShardsPerDay, 48);
+  assert(full.adventureCoinsPerDay >= 895 && full.adventureCoinsPerDay <= 905);
+  assert(full.adventureGoldPerDay >= 1495 && full.adventureGoldPerDay <= 1505);
   assert.equal(full.dailyPoints, 175);
   assert.equal(full.dailyChestTokens, 80);
   assert.equal(noAdventure.dailyPoints, 160);
@@ -78,9 +79,9 @@ test('adventure grants and task tiers count only the activities in the plan', ()
   const zero = adventureDay(generator(1), 0, 2), full = adventureDay(generator(1));
   assert.deepEqual(zero, {});
   assert.equal(full.token, 30);
-  assert(full.gold >= 720 && full.gold <= 840);
-  assert(full.adventure_coin >= 420 && full.adventure_coin <= 540);
-  assert.equal(Object.entries(full).filter(([key]) => key.startsWith('shard:')).reduce((sum, [, count]) => sum + count, 0), 24);
+  assert(full.gold >= 1440 && full.gold <= 1560);
+  assert(full.adventure_coin >= 840 && full.adventure_coin <= 960);
+  assert.equal(Object.entries(full).filter(([key]) => key.startsWith('shard:')).reduce((sum, [, count]) => sum + count, 0), 48);
   const all = sampleWeek(19), absent = sampleWeek(19, {adventureIslands:0});
   assert.equal(all.gold - absent.gold, all.adventureGold + 7 * 30, 'include the island grants and earned adventure task, without changing unrelated random rolls');
   assert.equal(all.tokens - absent.tokens, 7 * 30);
@@ -97,7 +98,10 @@ test('production 60–80 sweeps retain gold and token gaps while equipment remai
   const scenarios = Object.fromEntries([60,65,70,75,80].map(level => [`level${level}`, {skill:level,voyageLevel:level,voyage}]));
   const results = simulate(128, {}, scenarios);
   for (const [name, result] of Object.entries(results)) {
-    for (const coverage of [result.goldCoverage, result.tokenCoverage]) assert(coverage[1] >= 70 && coverage[1] <= 95, `${name}: ${coverage}`);
+    // The current plan includes five gold summons daily; gold has a larger gap
+    // than tokens. Preserve separate bounded budgets rather than changing payouts.
+    assert(result.goldCoverage[1] >= 55 && result.goldCoverage[1] <= 85, `${name}/gold: ${result.goldCoverage}`);
+    assert(result.tokenCoverage[1] >= 70 && result.tokenCoverage[1] <= 95, `${name}/token: ${result.tokenCoverage}`);
     assert.equal(result.budgetFeasiblePct, 0, `${name} cannot fund the full plan even by buying gold with tokens`);
     // Arena-funded stamina may leave spare equipment materials. Their surplus
     // cannot pay the separate gold/token deficit, and can fund another roster.
@@ -152,7 +156,7 @@ test('five colored breakthroughs have reachable ordinary sources and six-card fa
   assert.equal(result.reserve.resources, 177);
   assert(result.budgets.routine.usable < result.budgets.focus.usable);
   assert.deepEqual(result.tiers.map(tier => tier.milestones[0].repeatableOnly.stamina), [900,1200,1500,1800,2100]);
-  assert.deepEqual(result.tiers.map(tier => tier.baseCost.gold), [21960,22770,23580,24390,25200]);
+  assert.deepEqual(result.tiers.map(tier => tier.baseCost.gold), [21960,25200,28440,31680,34920]);
   for (const tier of result.tiers) {
     assert.equal(Object.keys(tier.demand).length, 4);
     for (const milestone of tier.milestones) {

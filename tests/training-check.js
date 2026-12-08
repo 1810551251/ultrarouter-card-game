@@ -12,7 +12,7 @@ function setup(context) {
   const dom = new JSDOM(read("index.html"),{runScripts:"outside-only"});
   context.after(() => dom.window.close());
   const source = ["config","store","data","ui","progression","atelier","training","experience","workshop","battle"].map(name => read(scriptPath(name)));
-  dom.window.eval(source.join("\n;\n") + `\nfunction requireGame(){return Store.ready()}\nwindow.trainingTest={Store,openWorkshop,selectTrainingPanel,selectEffortStat,selectEffortMaterial,trainingBaseSkill,trainingSkillValues,trainingQuote,trainingSkillQuote,updateTrainingClock,actTraining,renderSquad,atelierGrowthDossier,finalStats,paintWorkshop,cardLevelCost,openUpgradePicker,confirmUpgradeFeed,setup(state){SAVE=state}};`);
+  dom.window.eval(source.join("\n;\n") + `\nfunction requireGame(){return Store.ready()}\nwindow.trainingTest={Store,openWorkshop,selectTrainingPanel,selectEffortMaterial,effortGainBounds,trainingBaseSkill,trainingSkillValues,trainingQuote,trainingSkillQuote,updateTrainingClock,actTraining,renderSquad,atelierGrowthDossier,finalStats,paintWorkshop,cardLevelCost,openUpgradePicker,stepUpgradeFeed,presetUpgradeFeed,confirmUpgradeFeed,setup(state){SAVE=state}};`);
   const view = dom.window.trainingTest, state = {girls:{c01:{star:2,level:30,training:{plus:1}},c08:{star:1,level:30}},squad:["c01"],gold:1000,mats:{training_ink:20,effort_stone:20,effort_advanced:4,break_seal:3},daily:{}};
   view.Store.profile = {training:config("training"),cultivation:config("cultivation"),equipment:config("equipment"),items:config("items")};
   view.Store.ready = () => true;
@@ -45,7 +45,7 @@ test("all grades finish their own + tiers before crossing; card frames distingui
       own.training.plus = plus;
       const quote = view.trainingQuote("c01");
       assert.equal(quote.cross,plus === grade.max_plus);
-      assert.equal(quote.end,index === 6 && plus === grade.max_plus);
+      assert.equal(quote.end,index === 9 && plus === grade.max_plus);
       if (!quote.end) { assert.ok(quote.breakInk > previous); previous = quote.breakInk; }
     }
   }
@@ -65,22 +65,21 @@ test("all grades finish their own + tiers before crossing; card frames distingui
   assert.equal(document.querySelector(".ws-portrait[data-break-quality]"),null);
 });
 
-test("effort carries floors, exposes its selected stat, and refuses an incomplete stage", async context => {
+test("effort trains without selecting a stat, carries floors, and refuses an incomplete stage", async context => {
   const {view,state,document} = setup(context), card = state.girls.c01.training, calls = [];
   card.effort = {hp:160,atk:160,def:160,spd:160,res:150};
   view.Store.mutate = async (action,fields) => { calls.push([action,JSON.parse(JSON.stringify(fields))]); return null; };
   view.openWorkshop("c01","training"); view.selectTrainingPanel("effort");
   assert.equal(document.querySelectorAll("[data-effort-stat]").length,5);
+  assert.equal(document.querySelector('[data-effort-stat][onclick],[data-effort-stat][aria-pressed]'),null);
   assert.equal(document.querySelector('[data-effort-route]'),null);
   assert.match(document.querySelector("[data-effort-budget]").textContent,/每日训练不限次数/);
   await view.actTraining("effort_promote"); await view.actTraining("effort_train");
-  assert.deepEqual(calls,[]);
-  view.selectEffortStat("res"); await view.actTraining("effort_train");
-  assert.deepEqual(calls,[["effort_train",{girl_id:"c01",choice:"res",item_id:"effort_stone"}]]);
+  assert.deepEqual(calls,[["effort_train",{girl_id:"c01",item_id:"effort_stone"}]]);
   assert.equal(card.effort.res,150); assert.equal(state.mats.training_ink,20);
-  assert.equal(view.trainingQuote("c01","res").batch,1);
+  assert.equal(view.trainingQuote("c01").batch,2);
   await view.actTraining("effort_train_max"); assert.equal(calls.at(-1)[0],"effort_train_max");
-  state.daily.effort_spent={c01:10}; assert.equal(view.trainingQuote("c01","res").canTrain,true);
+  state.daily.effort_spent={c01:10}; assert.equal(view.trainingQuote("c01").canTrain,true);
   card.effort.res = 160; view.paintWorkshop();
   assert.equal(document.querySelector('[data-training-action="effort_train"]').disabled,true);
   assert.equal(document.querySelector('[data-training-action="effort_promote"]').disabled,false);
@@ -99,14 +98,14 @@ test("effort stones can fund training but not a breakthrough", context => {
   const {view,state,document} = setup(context);
   state.mats.training_ink = 0;
   state.mats.effort_stone = 3;
-  const quote = view.trainingQuote("c01","atk");
+  const quote = view.trainingQuote("c01");
   assert.equal(quote.canTrain, true);
   assert.equal(quote.canBreak, false);
   assert.equal(quote.batch, 3);
   view.openWorkshop("c01","training"); view.selectTrainingPanel("effort");
   assert.match(document.querySelector("[data-effort-budget]").parentElement.textContent,/普通努力值 · 持有 3/);
   state.gold = 0;
-  assert.equal(view.trainingQuote("c01","atk").canTrain, false);
+  assert.equal(view.trainingQuote("c01").canTrain, false);
 });
 
 test("late breakthroughs require four distinct chapter materials for each fixed target tier and send no price fields", async context => {
@@ -118,7 +117,8 @@ test("late breakthroughs require four distinct chapter materials for each fixed 
   view.Store.mutate=async (action,fields) => {calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;};
   for (const [index,tier] of view.Store.profile.training.break_materials.entries()) {
     own.level=tier.level;
-    own.training={grade:6,plus:index};
+    const [grade,plus]=[[6,0],[6,4],[7,2],[8,2],[9,2]][index];
+    own.training={grade,plus};
     for (const [id,count] of Object.entries(tier.materials)) state.mats[id]=count;
     const material=Object.keys(tier.materials)[0];
     state.mats[material]--;
@@ -139,7 +139,7 @@ test("late breakthroughs require four distinct chapter materials for each fixed 
     await view.actTraining("card_breakthrough");
     assert.deepEqual(calls.at(-1),["card_breakthrough",{girl_id:"c01"}]);
     assert.equal(state.mats[material],tier.materials[material]);
-    assert.equal(own.training.plus,index);
+    assert.equal(own.training.plus,plus);
   }
   own.level=150;
   own.training={grade:0,plus:0};
@@ -153,23 +153,113 @@ test("selected books quote a real multi-level gain, clamp at 150 and submit only
   assert.equal(view.cardLevelCost(0),100); assert.equal(view.cardLevelCost(120),49235); assert.equal(view.cardLevelCost(149),118400);
   view.Store.mutate = async (action,fields) => { calls.push([action,JSON.parse(JSON.stringify(fields))]); return null; };
   view.openWorkshop("c01","upgrade"); view.openUpgradePicker();
-  assert.equal(document.querySelectorAll("[data-feed-material]").length,4);
+  assert.equal(document.querySelectorAll('[data-feed-material][type="range"]').length,4);
+  assert.equal(document.querySelectorAll('[data-upgrade-picker] input[type="number"], [data-upgrade-picker] select').length,0);
+  assert.equal(document.querySelectorAll('[data-feed-check][aria-pressed="true"]').length,3);
   assert.equal(document.querySelector("[data-upgrade-submit]").disabled,false);
-  assert.equal(document.querySelectorAll('[data-feed-check]:checked').length,3);
+  assert.match(document.querySelector('[data-feed-count="field_notes"]').textContent,/×2/);
+  view.stepUpgradeFeed('field_notes',-1);
+  assert.equal(document.querySelector('[data-feed-material="field_notes"]').value,'1');
+  view.stepUpgradeFeed('field_notes',10);
+  assert.equal(document.querySelector('[data-feed-material="field_notes"]').value,'2');
   document.querySelector("[data-feed-all]").click();
   assert.equal(document.querySelector('[data-upgrade-submit]').disabled,true);
   document.querySelector('[data-feed-all]').click();
   assert.match(document.querySelector("[data-feed-preview]").textContent,/149 → Lv\.150.*601.*历练手记 ×1、斥候札记 ×1/);
   assert.doesNotMatch(document.querySelector("[data-feed-preview]").textContent,/星轨秘典/);
+  document.querySelector('[data-feed-levels="1"]').click();
+  assert.match(document.querySelector('[data-feed-preview]').textContent,/149 → Lv\.150.*历练手记 ×1、斥候札记 ×1/);
+  document.querySelector('[data-feed-levels="5"]').click();
+  assert.match(document.querySelector('[data-feed-preview]').textContent,/149 → Lv\.150/);
+  document.querySelector('[data-feed-levels="150"]').click();
+  assert.match(document.querySelector('[data-feed-preview]').textContent,/149 → Lv\.150/);
+  document.querySelector('[data-feed-check="field_notes"]').click();
+  assert.equal(document.querySelector('[data-feed-material="field_notes"]').value,'0');
+  document.querySelector('[data-feed-check="field_notes"]').click();
+  assert.equal(document.querySelector('[data-feed-material="field_notes"]').value,'2');
+  view.presetUpgradeFeed(150);
   await view.confirmUpgradeFeed();
-  assert.deepEqual(calls,[["card_feed",{girl_id:"c01",materials:{training_manual:1,field_notes:2,astral_treatise:10}}]]);
+  assert.deepEqual(calls,[["card_feed",{girl_id:"c01",materials:{training_manual:1,field_notes:1}}]]);
   assert.equal(own.level,149); assert.equal(state.mats.field_notes,2);
-  const input=document.querySelector('[data-feed-material="field_notes"]'); input.value="3"; input.oninput();
+  state.mats.field_notes=0;
+  document.querySelector('[data-feed-material="field_notes"]').oninput();
   assert.equal(document.querySelector("[data-upgrade-submit]").disabled,true); await view.confirmUpgradeFeed(); assert.equal(calls.length,1);
+  state.mats.field_notes=2;
   own.level=0; own.exp=0; own.training={grade:1}; own.peak_level=149;
   view.openWorkshop("c01","training"); assert.equal(document.querySelector('[data-break-reset]'),null);
   view.openWorkshop("c01","upgrade"); view.openUpgradePicker(); document.querySelector('[data-feed-all]').click(); document.querySelector('[data-feed-check="training_manual"]').click();
   assert.match(document.querySelector("[data-feed-preview]").textContent,/Lv\.0 → Lv\.3/);
+});
+
+test("experience sliders lock pending intents and ignore stale account responses", async context => {
+  const {view,state,document} = setup(context), calls = [];
+  state.mats.training_manual=40;
+  const before=JSON.parse(JSON.stringify(state));
+  view.Store.sessionEpoch=8;
+  let resolve;
+  view.Store.mutate=(action,fields)=>{calls.push([action,JSON.parse(JSON.stringify(fields))]);return new Promise(done=>{resolve=done;});};
+  view.openWorkshop('c01','upgrade');view.openUpgradePicker();
+  view.presetUpgradeFeed(10);
+  const input=document.querySelector('[data-feed-material="training_manual"]'),quantity=input.value;
+  const pending=view.confirmUpgradeFeed();
+  assert.equal(input.disabled,true);
+  assert.equal(document.querySelector('[data-feed-levels="10"]').disabled,true);
+  view.stepUpgradeFeed('training_manual',-1);view.presetUpgradeFeed(1);await view.confirmUpgradeFeed();
+  assert.equal(input.value,quantity);assert.equal(calls.length,1);
+  view.Store.sessionEpoch=9;
+  document.querySelector('#modal-box').innerHTML='<p data-other-account>另一账号</p>';
+  resolve({drops:['升级完成']});await pending;
+  assert.ok(document.querySelector('[data-other-account]'));
+  assert.deepEqual(state,before);
+});
+
+test("experience receipts never reopen a closed or replaced cultivation view", async context => {
+  for (const leave of ['picker','modal','page','hero','same-hero','account']) await context.test(leave,async t => {
+    const {view,state,document}=setup(t), w=document.defaultView;
+    state.mats.training_manual=5;
+    let resolve;
+    view.Store.mutate=()=>new Promise(done=>{resolve=done;});
+    view.openWorkshop('c01','upgrade');view.openUpgradePicker();
+    const picker=document.querySelector('[data-upgrade-picker]');
+    const pending=view.confirmUpgradeFeed();
+    if (leave==='picker') picker.querySelector('[data-feed-close]').click();
+    if (leave==='modal') w.closeModal(true);
+    if (leave==='page') document.body.dataset.page='page-bag';
+    if (leave==='hero') view.openWorkshop('c08','upgrade');
+    if (leave==='same-hero') { view.openWorkshop('c01','upgrade');view.openUpgradePicker(); }
+    if (leave==='account') view.Store.authUserId++;
+    let refreshes=0,repaints=0,notifications=0;
+    w.refreshCultivationViews=()=>{refreshes++;};
+    w.paintWorkshop=()=>{repaints++;};
+    w.toast=()=>{notifications++;};
+    state.girls.c01.level=31;
+    resolve({drops:['经验已到账']});await pending;
+    assert.equal(state.girls.c01.level,31,'the server-confirmed state remains available');
+    assert.equal(refreshes,0);
+    assert.equal(repaints,0);
+    assert.equal(notifications,leave==='account'?0:1);
+    if (leave==='modal') {
+      assert.equal(document.querySelector('#modal-mask').classList.contains('hidden'),true);
+      view.openUpgradePicker();
+      assert.equal(document.querySelector('[data-upgrade-picker]'),null,'a hidden workshop cannot reopen a picker');
+    }
+    if (leave==='page') assert.equal(document.body.dataset.page,'page-bag');
+    if (leave==='hero') assert.equal(document.querySelector('.hero-workshop').dataset.cultivationCard,'c08');
+    if (leave==='same-hero') assert.notEqual(document.querySelector('[data-upgrade-picker]'),picker);
+  });
+});
+
+test("an experience receipt refreshes its still-visible original cultivation view once", async context => {
+  const {view,state,document}=setup(context), w=document.defaultView;
+  state.mats.training_manual=2;
+  view.Store.mutate=async()=>({drops:[]});
+  view.openWorkshop('c01','upgrade');view.openUpgradePicker();
+  let refreshes=0,repaints=0;
+  w.refreshCultivationViews=()=>{refreshes++;};w.paintWorkshop=()=>{repaints++;};w.toast=()=>{};
+  await view.confirmUpgradeFeed();
+  assert.equal(refreshes,1);
+  assert.equal(repaints,0,'refreshCultivationViews owns the workshop repaint');
+  assert.equal(document.querySelector('[data-upgrade-picker]'),null);
 });
 
 test("book preview and submit stop at the current captain level without spending excess books", async context => {
@@ -240,18 +330,36 @@ test("ordinary and advanced effort consume explicit materials, ignore old quota,
   const {view,state,document} = setup(context), calls = [];
   state.daily.effort_spent = {c01:1000}; state.gold = 10000;
   state.mats.effort_stone = 0; state.mats.training_ink = 9999;
-  assert.equal(view.trainingQuote("c01","hp").canTrain,false);
+  assert.equal(view.trainingQuote("c01").canTrain,false);
   state.mats.effort_stone = 100;
-  assert.equal(view.trainingQuote("c01","hp").batch,16);
+  assert.equal(view.trainingQuote("c01").batch,95);
   view.openWorkshop("c01","training"); view.selectTrainingPanel("effort"); view.selectEffortMaterial("effort_advanced");
-  assert.match(document.querySelector('[data-effort-material="effort_advanced"]').textContent,/每次 \+50.*315 金币/);
+  assert.match(document.querySelector('[data-effort-material="effort_advanced"]').textContent,/每次 \+35–49.*315 金币/);
   assert.equal(document.querySelector('[data-effort-material="effort_advanced"]').getAttribute('aria-pressed'),'true');
-  const quote = view.trainingQuote("c01","hp","effort_advanced");
-  assert.equal(quote.gain,50); assert.equal(quote.batch,4);
+  const quote = view.trainingQuote("c01","effort_advanced");
+  assert.deepEqual(JSON.parse(JSON.stringify(quote.gain)),{raw:50,min:35,max:49}); assert.equal(quote.batch,4);
   view.Store.mutate = async (action,fields) => {calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;};
   await view.actTraining("effort_train_max");
-  assert.deepEqual(calls,[["effort_train_max",{girl_id:"c01",choice:"hp",item_id:"effort_advanced"}]]);
+  assert.deepEqual(calls,[["effort_train_max",{girl_id:"c01",item_id:"effort_advanced"}]]);
   assert.equal(state.mats.effort_advanced,4); assert.equal(state.mats.training_ink,9999);
+});
+
+test("conversion always loses points within each material cap, and batch quotes include all unfinished bars", context => {
+  const {view,state} = setup(context), rules = view.Store.profile.training;
+  for (const stage of rules.effort_stages) for (const material of rules.effort_materials) {
+    const gain = view.effortGainBounds(stage,material);
+    assert.ok(gain.min > 0 && gain.max < gain.raw);
+    assert.ok(gain.min >= gain.raw*(1-material.max_loss_percent/100));
+    assert.ok(gain.max >= gain.min);
+  }
+  state.gold=100000; state.mats.effort_stone=1000;
+  state.girls.c01.training.effort={hp:160,atk:160,def:160,spd:150,res:150};
+  assert.equal(view.trainingQuote('c01').batch,4);
+  assert.equal(view.trainingQuote('c01').canPromote,false);
+  state.girls.c01.training.effort.spd=160;
+  state.girls.c01.training.effort.res=160;
+  assert.equal(view.trainingQuote('c01').batch,0);
+  assert.equal(view.trainingQuote('c01').canPromote,true);
 });
 
 test("skill descriptions and exact next-rank coefficients remain visible, including awakened skills and fixed joinery effects", context => {

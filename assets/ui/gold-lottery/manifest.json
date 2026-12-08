@@ -1,0 +1,116 @@
+{
+  "service": "Magpie 生图小站",
+  "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+  "date": "2026-12-06",
+  "visual_inspection": false,
+  "exports": [
+    {
+      "file": "machine.webp",
+      "source": "machine-source.png",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "task": "image-28108-5"
+    },
+    {
+      "file": "reward-1.webp",
+      "source": "rewards-source.png",
+      "crop": [
+        0,
+        0,
+        418,
+        418
+      ],
+      "task": "image-28108-6"
+    },
+    {
+      "file": "reward-2.webp",
+      "source": "rewards-source.png",
+      "crop": [
+        418,
+        0,
+        836,
+        418
+      ],
+      "task": "image-28108-6"
+    },
+    {
+      "file": "reward-3.webp",
+      "source": "rewards-source.png",
+      "crop": [
+        836,
+        0,
+        1254,
+        418
+      ],
+      "task": "image-28108-6"
+    },
+    {
+      "file": "reward-4.webp",
+      "source": "rewards-source.png",
+      "crop": [
+        0,
+        418,
+        418,
+        836
+      ],
+      "task": "image-28108-6"
+    },
+    {
+      "file": "reward-5.webp",
+      "source": "rewards-source.png",
+      "crop": [
+        418,
+        418,
+        836,
+        836
+      ],
+      "task": "image-28108-6"
+    },
+    {
+      "file": "reward-6.webp",
+      "source": "rewards-source.png",
+      "crop": [
+        836,
+        418,
+        1254,
+        836
+      ],
+      "task": "image-28108-6"
+    },
+    {
+      "file": "reward-7.webp",
+      "source": "rewards-source.png",
+      "crop": [
+        0,
+        836,
+        418,
+        1254
+      ],
+      "task": "image-28108-6"
+    },
+    {
+      "file": "coin.webp",
+      "source": "rewards-source.png",
+      "crop": [
+        418,
+        836,
+        836,
+        1254
+      ],
+      "task": "image-28108-6"
+    },
+    {
+      "file": "capsule.webp",
+      "source": "rewards-source.png",
+      "crop": [
+        836,
+        836,
+        1254,
+        1254
+      ],
+      "task": "image-28108-6"
+    }
+  ]
+}

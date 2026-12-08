@@ -1,0 +1,714 @@
+{
+  "id": "xs135",
+  "name": "祝野杏",
+  "rarity": "SR",
+  "elem": "fire",
+  "role": "caster",
+  "atkType": "magic",
+  "fxColor": "#ee9265",
+  "desc": "盐海人要拆一条旧船，先请祝野杏上船划记号。还能做门板的舱木画圈，朽了的船肋要在原泊位烧掉，就打叉。死兽的骨不在她的叉里，那归骨仓和借官人管。\n\n她十七岁那年烧过一艘空船，回头才知道有个跑船的孩子把那儿当家。船主甘檐声带她挨家去找，找回了孩子，没找回屋顶。甘檐声死后，野杏接手了船队拆船的活。\n\n傅煤心向她学火，她没先教着火，先叫他伸手去摸旧船钉：连下午的日头留下的温度都分不出，就别在船上逞能。",
+  "base": {
+    "hp": 1479,
+    "atk": 196,
+    "def": 89,
+    "spd": 109,
+    "spAtk": 377,
+    "spDef": 125,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs135-basic",
+      "name": "祝野杏·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs135-skill-1",
+      "name": "双灯拳·押火",
+      "desc": "各 140% 特攻，+1 层灼烧；已中毒者追 40% 特攻火伤，每目标一次。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "targetDescription": "敌方前排",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 140,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 40,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "层"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs135-skill-2",
+      "name": "摘尽余烬",
+      "desc": "各 170% 特攻；消耗每名目标最多 2 层灼烧，立刻结算其剩余跳数。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "targetDescription": "敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "摘果留暖：至少消耗一层灼烧后 +5 怒。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 170,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs135-skill-3",
+        "name": "押火核",
+        "desc": "每次普攻添加一枚火核（最多 2 枚，3 回合），下次押火每枚追 50% 特攻。",
+        "targetDescription": "敌方后排最低生命者",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 3,
+            "unit": "回合"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs135-skill-4",
+        "name": "春衣",
+        "desc": "己方受到冰冻时，祝野杏可消耗 15 怒移除一次寒意，每轮一次。",
+        "targetDescription": "同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs135/assets/portrait.webp",
+  "battleImg": "content/cards/xs135/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs135.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs135.png",
+        "file": "portrait.webp",
+        "bytes": 372040
+      },
+      "battle": {
+        "sourceFile": "xs135.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs135.png",
+        "file": "portrait-cut.webp",
+        "bytes": 372040
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs135",
+    "number": 135,
+    "name": "祝野杏",
+    "title": "替火摘果的人",
+    "rarity": "SR",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "同途异人",
+    "faction": "甘檐声船队，拆船班",
+    "origin": "天赋异能",
+    "address": "驮址·甘檐声船队，拆船班（随队排班，不立钉）",
+    "biography": "盐海人要拆一条旧船，先请祝野杏上船划记号。还能做门板的舱木画圈，朽了的船肋要在原泊位烧掉，就打叉。死兽的骨不在她的叉里，那归骨仓和借官人管。\n\n她十七岁那年烧过一艘空船，回头才知道有个跑船的孩子把那儿当家。船主甘檐声带她挨家去找，找回了孩子，没找回屋顶。甘檐声死后，野杏接手了船队拆船的活。\n\n傅煤心向她学火，她没先教着火，先叫他伸手去摸旧船钉：连下午的日头留下的温度都分不出，就别在船上逞能。",
+    "appearance": "祝野杏是明媚利落的火术少女，栗色短发向后梳起，内层一点深黑从鬓边翻出，像熟杏皮下藏着的浓色果核。她的琥珀眼睛亮而亲切，左脸一枚小酒窝让微笑格外有温度。杏黄粗纹短褂缝着白色窄滚边，深靛护裙分成便于迈步的两片，阔腿长裤收进棕色短靴；红白两枚瓷指套用细棉绳扣在腕边，随手垂下也不会滑落。她先把指套捻正，再微微弯腰摊开双掌，两条细红纹沿前臂向指尖聚拢；眼神像炉边的暖光，动作却轻得很，生怕炽热碰疼了旁人。",
+    "event": "旧港的堆栈起火时，码头已拆开一条隔水带，偏有一艘小船卡在两岸中间。那是甘檐声生前的住船，舱里还放着她纳给野杏的冬被。火已沿两端的湿绳上了船；若上去拿被，火会借船身烧到住人的浮屋。\n\n野杏在船两头各按一粒种，站在岸上催尽已有的火，两截朽舷提前垮进水里。浮屋保住了。\n\n三天后，傅煤心从水线下捡到一把烧结的被絮。野杏认得师傅打的结，拆出没焦透的一层，给自己补了个仍带烟味的枕头。",
+    "abilities": [
+      {
+        "name": "押火核",
+        "description": "先要有一只真手摸到那处。她可以在摸过的两点各押下一粒小种，退到岸上，让红白瓷套轻轻一碰，两处便各亮起一点。要换地方得算清先后：第三粒按下，最早那一处就灭。没进去看过的陌生船舱，不能坐在岸上凭空给它种火。"
+      },
+      {
+        "name": "双灯拳",
+        "description": "她向前出一拳，两粒已押好的种同时往上开，在旧舷两头各立一座不高的火塔。查舱时她看的是火怎样收：漆沾过异毒，退下后还会多窜一次；淋透的冷木那里，只见一口白气。两处一同亮便于对看，只瞥见一种颜色，还不足以替货主断定舱里有什么。"
+      },
+      {
+        "name": "摘尽余烬",
+        "description": "火已在一处或两处着起来，她便对准那些地方收拢手掌，像把熟透的果子一起摘下。木头原本还要慢慢烧完的那一段，在这一下里成了灰，余火也不再留给下一刻。烧不到的铁钉和木层不会因此被烧穿，这一招不能当作临时再添一把旺火。"
+      },
+      {
+        "name": "春衣",
+        "description": "瓷套已经抬起，她也可以不出拳，只把身侧的一缕热气摊开，像披衣那样轻轻放到同伴肩上。肩头有了暖意，尚在加深的寒便不再往里积；已经冻实的手指却仍屈不回来。傅煤心记得，她头一回替人披上这件衣，比教人看炉、亮火都紧张。"
+      }
+    ],
+    "related": "甘檐声（人已亡，船队仍以她的名字排班）、傅煤心、叶刻湾（142）",
+    "skills": [
+      {
+        "id": "xs135-skill-1",
+        "name": "双灯拳·押火",
+        "type": "小技能",
+        "target": "敌方前排",
+        "text": "各 140% 特攻，+1 层灼烧；已中毒者追 40% 特攻火伤，每目标一次。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "红白瓷指套一碰，先前亲手押下的火核同时上升成两座杏金火塔；一拳挥出，两点火色前后照亮敌阵。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "押火核",
+        "quantities": [
+          {
+            "value": 140,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 40,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs135-skill-2",
+        "name": "摘尽余烬",
+        "type": "必杀",
+        "target": "敌方全体",
+        "text": "各 170% 特攻；消耗每名目标最多 2 层灼烧，立刻结算其剩余跳数。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "摘果留暖：至少消耗一层灼烧后 +5 怒。",
+        "visual": "她收掌如摘果，已燃的两处火同时卷向掌心；剩余燃烧在这一瞬化为耀白灰烬，随后只留冷透的焦边。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "摘尽余烬",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 170,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs135-skill-3",
+        "name": "押火核",
+        "type": "被动",
+        "target": "敌方后排最低生命者",
+        "text": "每次普攻添加一枚火核（最多 2 枚，3 回合），下次押火每枚追 50% 特攻。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "每次普通出手留下一个杏核般的红点，第三粒亮起时最早一粒必灭；两根前臂红线清楚标出还可催开的火。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "双灯拳",
+        "quantities": [
+          {
+            "value": 3,
+            "unit": "回合"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs135-skill-4",
+        "name": "春衣",
+        "type": "被动",
+        "target": "同列友方",
+        "text": "己方受到冰冻时，祝野杏可消耗 15 怒移除一次寒意，每轮一次。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她停住出拳，把身侧热气展开成杏色薄衣，轻轻落到同伴肩上；冷霜停止向内积，冻实的指节仍须等人救治。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "春衣",
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs135-basic",
+      "name": "祝野杏·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "线末端那点颜色越聚越透，像果肉里映出来的杏核。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "押火核",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1479,
+      "speed": 109,
+      "atk": 196,
+      "def": 89,
+      "spAtk": 377,
+      "spDef": 125
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与范围输出定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "双灯拳·押火 · 专精",
+        "text": "消耗 2 层灼烧的目标获得灰烬标记 1 回合，祝野杏下次普攻可消耗它，回 10 怒。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "祝野杏 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +16%",
+        "percent": 16,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs043",
+        "targetIds": [
+          "xs043"
+        ],
+        "name": "祝野杏 × 傅煤心",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +12%",
+        "percent": 12,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs041",
+        "targetIds": [
+          "xs041"
+        ],
+        "name": "祝野杏 × 甘檐声",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs116",
+        "targetIds": [
+          "xs116"
+        ],
+        "name": "祝野杏 × 鞠沉碧",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +12%",
+        "percent": 12,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs041",
+        "name": "甘檐声",
+        "type": "事件原句",
+        "text": "那是甘檐声生前的住船，舱里还放着她纳给野杏的冬被。"
+      },
+      {
+        "targetId": "xs043",
+        "name": "傅煤心",
+        "type": "事件原句",
+        "text": "三天后，傅煤心从水线下捡到一把烧结的被絮。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "ace",
+      "originalName": "波特卡斯·D·艾斯",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "05-同途异人.md",
+      "storyAnchor": "135-祝野杏替火摘果的人",
+      "image": "assets/characters/ace.jpg",
+      "face": "assets/characters/ace-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c15",
+      "originalSkillNames": [
+        "火拳·引燃",
+        "大炎戒·炎帝",
+        "萤火布点",
+        "炎的屏风"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "需要准备回合；引爆消耗状态；百分比伤害对 首领 有上限。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/area",
+        "anchorIds": [
+          "c15"
+        ],
+        "anchorNames": [
+          "月璃"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1340,
+          "atk": 325,
+          "def": 96,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 1541,
+          "atk": 373.75,
+          "def": 105.6,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 456,
+            "speed": 53,
+            "atk": 41,
+            "def": 38,
+            "spAtk": 79,
+            "spDef": 53
+          },
+          "base": {
+            "hp": 456,
+            "atk": 41,
+            "def": 38,
+            "spd": 53
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 475,
+          "mainAttack": 78.25,
+          "defense": 44.875,
+          "speed": 54
+        },
+        "factors": {
+          "hp": 0.96,
+          "mainAttack": 1.009584665,
+          "defense": 1.013927577,
+          "speed": 0.981481481
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.518987342,
+          "physicalDefense": 0.835164835,
+          "specialDefense": 1.164835165
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "没进去看过的陌生船舱，不能坐在岸上凭空给它种火。两处一同亮便于对看，只瞥见一种颜色，还不足以替货主断定舱里有什么。",
+    "mechanic": {
+      "title": "替火摘果的人",
+      "summary": "双灯拳·押火：各 140% 特攻，+1 层灼烧；已中毒者追 40% 特攻火伤，每目标一次。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 摘尽余烬：各 170% 特攻；消耗每名目标最多 2 层灼烧，立刻结算其剩余跳数。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "highlights": [
+        "双灯拳·押火",
+        "摘尽余烬",
+        "押火核",
+        "春衣"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "押火核",
+        "text": "没进去看过的陌生船舱，不能坐在岸上凭空给它种火。"
+      },
+      {
+        "name": "双灯拳",
+        "text": "两处一同亮便于对看，只瞥见一种颜色，还不足以替货主断定舱里有什么。"
+      },
+      {
+        "name": "摘尽余烬",
+        "text": "烧不到的铁钉和木层不会因此被烧穿，这一招不能当作临时再添一把旺火。"
+      },
+      {
+        "name": "春衣",
+        "text": "傅煤心记得，她头一回替人披上这件衣，比教人看炉、亮火都紧张。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "杏黄为主，靛青为辅，火红与瓷白点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs135-basic",
+          "name": "祝野杏·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "线末端那点颜色越聚越透，像果肉里映出来的杏核。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "押火核"
+        },
+        "skills": [
+          {
+            "id": "xs135-skill-1",
+            "name": "双灯拳·押火",
+            "type": "小技能",
+            "target": "敌方前排",
+            "text": "各 140% 特攻，+1 层灼烧；已中毒者追 40% 特攻火伤，每目标一次。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "红白瓷指套一碰，先前亲手押下的火核同时上升成两座杏金火塔；一拳挥出，两点火色前后照亮敌阵。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "押火核"
+          },
+          {
+            "id": "xs135-skill-2",
+            "name": "摘尽余烬",
+            "type": "必杀",
+            "target": "敌方全体",
+            "text": "各 170% 特攻；消耗每名目标最多 2 层灼烧，立刻结算其剩余跳数。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "摘果留暖：至少消耗一层灼烧后 +5 怒。",
+            "visual": "她收掌如摘果，已燃的两处火同时卷向掌心；剩余燃烧在这一瞬化为耀白灰烬，随后只留冷透的焦边。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "摘尽余烬",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs135-skill-3",
+            "name": "押火核",
+            "type": "被动",
+            "target": "敌方后排最低生命者",
+            "text": "每次普攻添加一枚火核（最多 2 枚，3 回合），下次押火每枚追 50% 特攻。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "每次普通出手留下一个杏核般的红点，第三粒亮起时最早一粒必灭；两根前臂红线清楚标出还可催开的火。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "双灯拳"
+          },
+          {
+            "id": "xs135-skill-4",
+            "name": "春衣",
+            "type": "被动",
+            "target": "同列友方",
+            "text": "己方受到冰冻时，祝野杏可消耗 15 怒移除一次寒意，每轮一次。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她停住出拳，把身侧热气展开成杏色薄衣，轻轻落到同伴肩上；冷霜停止向内积，冻实的指节仍须等人救治。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "春衣"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "front m140 burn",
+    "ultimate": "all m170 ignite"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

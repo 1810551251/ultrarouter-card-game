@@ -27,6 +27,13 @@ var gachaArtifactTicketNames = map[string]string{"gem_ticket": "宝石召唤券"
 func newGachaGemSlots() []string { return make([]string, len(gachaCultivation.Artifacts.GemSockets)) }
 
 func parseGachaChip(id string) (string, int, bool) {
+	if strings.HasPrefix(id, "c4:") {
+		item, ok := parseGachaChipV4(id)
+		if !ok {
+			return "", 0, false
+		}
+		return item.Family, item.ChipV4.Slot, true
+	}
 	id, _, valid := splitGachaRefinement(id)
 	if !valid {
 		return "", 0, false
@@ -41,6 +48,19 @@ func parseGachaChip(id string) (string, int, bool) {
 }
 
 func validGachaArtifactCard(own *GachaOwnedGirl) bool {
+	if own != nil {
+		if own.ChipResonance != "" && chipQualityIndex(own.ChipResonance) < 0 || len(own.ChipProtocols) > 2 {
+			return false
+		}
+		for i, id := range own.ChipProtocols {
+			if _, ok := gachaChips.Pairs[id]; !ok || slices.Contains(own.ChipProtocols[:i], id) {
+				return false
+			}
+		}
+	}
+	if own != nil && own.GemResonance != "" && gemQualityIndex(own.GemResonance) < 3 {
+		return false
+	}
 	rules := &gachaCultivation.Artifacts
 	if own == nil || own.Sockets < 0 || own.Sockets > len(rules.GemSockets) || len(own.Gems) > len(rules.GemSockets) ||
 		len(own.Chips) > len(rules.ChipStars) || own.ChipLocks < 0 || own.ChipLocks >= 1<<len(own.Chips) {
@@ -71,6 +91,9 @@ func validGachaArtifactCard(own *GachaOwnedGirl) bool {
 }
 
 func normalizeGachaArtifacts(state *GachaGameState) error {
+	if !validGachaChipForge(state) {
+		return ErrGachaRunState
+	}
 	for ticket, used := range state.Daily.ArtifactFree {
 		if !used || gachaArtifactTicketNames[ticket] == "" {
 			return ErrGachaRunState
@@ -100,10 +123,13 @@ func normalizeGachaArtifacts(state *GachaGameState) error {
 			own.Gems = append(own.Gems, make([]string, missing)...)
 		}
 	}
-	return nil
+	return migrateGachaExperienceStones(state)
 }
 
 func validateGachaArtifactIntent(intent GachaActionIntent) error {
+	if err := validateGachaArtifactFeed(intent); err != nil {
+		return err
+	}
 	drawing := intent.Action == "draw_gems" || intent.Action == "draw_chips"
 	if intent.Squad != nil || intent.Config != nil || !drawing && intent.Choice != nil || intent.RoomID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.OpponentID != nil {
 		return ErrGachaIntent
@@ -125,7 +151,7 @@ func validateGachaArtifactIntent(intent GachaActionIntent) error {
 			if _, err := gachaCalendarDay(*intent.ItemID); err != nil {
 				return ErrGachaIntent
 			}
-		} else if intent.ItemID != nil || intent.Choice != nil && *intent.Choice != "ticket" && *intent.Choice != "token" {
+		} else if intent.ItemID != nil || intent.Choice != nil && !slices.Contains([]string{"auto", "ticket", "token"}, *intent.Choice) {
 			return ErrGachaIntent
 		}
 	case "convert_tickets":
@@ -210,6 +236,9 @@ func applyGachaArtifactAction(state *GachaGameState, intent GachaActionIntent, r
 	if own.ChipLocks&bit != 0 {
 		return ErrGachaCultivationLocked
 	}
+	if state.ChipForge != nil && state.ChipForge.GirlID == *intent.GirlID && state.ChipForge.Slot == index+1 {
+		return ErrGachaCultivationLocked
+	}
 	var next string
 	if intent.Action == "chip_equip" {
 		next = *intent.ItemID
@@ -238,6 +267,40 @@ func applyGachaArtifactAction(state *GachaGameState, intent GachaActionIntent, r
 	return nil
 }
 
+// Original families remain drawable at every pool quality. Expansion families
+// stop at purple; core families are acquired outside the draw pools.
+func gachaArtifactDrawFamilyAllowed(quality string, basicOnly, core bool) bool {
+	grade := gachaArtifactGradeIndex(quality)
+	return !core && grade >= 0 && (basicOnly || grade <= 3)
+}
+
+func gachaGemDrawFamilies(quality string) []string {
+	var families []string
+	for _, id := range slices.Sorted(maps.Keys(gachaGems.Families)) {
+		family := gachaGems.Families[id]
+		if gachaArtifactDrawFamilyAllowed(quality, family.BasicOnly, family.Core) {
+			families = append(families, id)
+		}
+	}
+	return families
+}
+
+// A paid batch uses exactly one resource. An incomplete stack of tickets is
+// preserved, and daily free draws are only consumed by a separate free intent.
+func gachaArtifactBatchPayment(state *GachaGameState, ticket string, count, tokenPrice int) (GachaArtifactPayment, error) {
+	if count < 1 || count > 100 || tokenPrice < 1 || tokenPrice > gachaMaxResource/count {
+		return GachaArtifactPayment{}, ErrGachaRunState
+	}
+	if state.Mats[ticket] >= count {
+		return GachaArtifactPayment{Resource: ticket, Amount: count}, nil
+	}
+	payment := GachaArtifactPayment{Resource: "token", Amount: tokenPrice * count}
+	if state.Token < payment.Amount {
+		return GachaArtifactPayment{}, ErrGachaFunds
+	}
+	return payment, nil
+}
+
 func drawGachaArtifacts(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult) error {
 	if err := validateGachaArtifactIntent(intent); err != nil {
 		return err
@@ -252,8 +315,6 @@ func drawGachaArtifacts(state *GachaGameState, intent GachaActionIntent, result 
 				pool = append(pool, family+"_"+strconv.Itoa(index+1))
 			}
 		}
-	} else {
-		pool = slices.Sorted(maps.Keys(gachaGemSpecs))
 	}
 	payment := GachaArtifactPayment{Resource: ticket, Amount: count}
 	freeUsed := state.Daily.ArtifactFree[ticket]
@@ -263,37 +324,65 @@ func drawGachaArtifacts(state *GachaGameState, intent GachaActionIntent, result 
 			return ErrGachaArtifactFree
 		}
 		payment.Resource, payment.Amount = "free", 0
-	case !freeUsed:
-		if intent.Choice != nil || count != 1 {
-			return ErrGachaArtifactFreeFirst
-		}
+	case !freeUsed && intent.Choice == nil && count == 1:
+		// Preserve old clients' implicit free single draw without applying it
+		// to explicit paid requests or any batch.
 		payment.Resource, payment.Amount = "free", 0
-	case intent.Choice != nil && *intent.Choice == "token":
-		price := gachaCultivation.Artifacts.DrawToken
-		if price < 1 || price > gachaMaxResource/count {
-			return ErrGachaRunState
-		}
-		payment.Resource, payment.Amount = "token", price*count
-		if state.Token < payment.Amount {
-			return ErrGachaFunds
-		}
 	default:
-		if state.Mats[ticket] < count {
-			return ErrGachaFunds
-		}
-	}
-	counts := map[string]int{}
-	for range count {
-		index, err := gachaRandom(len(pool))
+		var err error
+		payment, err = gachaArtifactBatchPayment(state, ticket, count, gachaCultivation.Artifacts.DrawToken)
 		if err != nil {
 			return err
 		}
+	}
+	counts := map[string]int{}
+	rewards := map[string]int{}
+	for range count {
 		roll, err := gachaRandom(10000)
 		if err != nil {
 			return err
 		}
-		item, _ := gachaArtifactTemplate(pool[index])
-		item.Quality = gachaArtifactQualityAt(roll)
+		if roll < 2000 {
+			prefix, tier := "gem_xp_", "1"
+			if intent.Action == "draw_chips" {
+				prefix = "chip_xp_"
+			}
+			if roll < 100 {
+				tier = "3"
+			} else if roll < 600 {
+				tier = "2"
+			}
+			key := prefix + tier
+			rewards[key]++
+			if state.Mats[key] > gachaMaxResource-rewards[key] {
+				return ErrGachaCapacity
+			}
+			continue
+		}
+		// A separate roll keeps the displayed artifact quality probabilities
+		// conditional on receiving an artifact, independent of material drops.
+		roll, err = gachaRandom(10000)
+		if err != nil {
+			return err
+		}
+		var item gachaArtifactKey
+		quality := gachaArtifactQualityAt(roll)
+		if intent.Action == "draw_gems" {
+			pool = gachaGemDrawFamilies(quality)
+		}
+		index, err := gachaRandom(len(pool))
+		if err != nil {
+			return err
+		}
+		if intent.Action == "draw_gems" {
+			item, err = newGachaGem(pool[index], quality)
+			if err != nil {
+				return err
+			}
+		} else {
+			item, _ = gachaArtifactTemplate(pool[index])
+			item.Quality = quality
+		}
 		id := item.id()
 		counts[id]++
 		if inventory[id] > gachaMaxResource-counts[id] {
@@ -312,6 +401,11 @@ func drawGachaArtifacts(state *GachaGameState, intent GachaActionIntent, result 
 		state.Mats[ticket] -= payment.Amount
 	}
 	result.ArtifactPayment = &payment
+	for _, id := range slices.Sorted(maps.Keys(rewards)) {
+		state.Mats[id] += rewards[id]
+		result.ArtifactLoot = append(result.ArtifactLoot, GachaArtifactLoot{ItemID: id, Quantity: rewards[id]})
+		result.Drops = append(result.Drops, fmt.Sprintf("%s x%d", gachaItems.Items[id].Name, rewards[id]))
+	}
 	for _, id := range slices.Sorted(maps.Keys(counts)) {
 		total := counts[id]
 		inventory[id] += total

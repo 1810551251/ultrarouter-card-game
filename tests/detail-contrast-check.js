@@ -4,7 +4,11 @@ const path = require("node:path");
 const test = require("node:test");
 const { JSDOM } = require("jsdom");
 
-const css = fs.readFileSync(path.join(__dirname, "../frontend/css/base/style.css"), "utf8");
+const css = [
+  "../frontend/css/base/tokens.css",
+  "../frontend/css/base/style.css",
+  "../frontend/css/base/components.css",
+].map(file => fs.readFileSync(path.join(__dirname, file), "utf8")).join("\n");
 const markup = `<div id="modal-box"><div class="mb-scroll">
   <div class="gc-head"><div class="gc-info">
     <div class="gc-desc">Character description</div>
@@ -30,12 +34,12 @@ function contrast(foreground, background) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test("character details keep numeric values and explanations legible on cream panels", t => {
+test("character details keep numeric values and explanations legible on daylight panels", t => {
   const dom = new JSDOM(`<style>${css}</style>${markup}`);
   t.after(() => dom.window.close());
   const style = selector => dom.window.getComputedStyle(dom.window.document.querySelector(selector));
   for (const selector of [".gc-stats", ".gc-stats b", ".gc-desc", ".gc-skills", ".gc-lv", ".mat-line", ".mat-line span", ".modal-btns .sub", ".gbtn:disabled"]) {
-    for (const background of ["rgb(253, 246, 234)", "rgb(246, 231, 212)"]) {
+    for (const background of ["rgb(255, 253, 246)", "rgb(239, 247, 242)", "rgb(222, 239, 229)"]) {
       assert.ok(contrast(style(selector).color, background) >= 4.5,
         `${selector} must meet 4.5:1 contrast, got ${style(selector).color}`);
     }

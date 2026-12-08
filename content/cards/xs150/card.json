@@ -21,20 +21,80 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs150-basic",
       "name": "蒲四喜·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs150-skill-1",
       "name": "记车口",
-      "desc": "对一名敌人造成160%攻击伤害。",
-      "target": "enemy",
+      "desc": "登记已完成工作的机关。其真正损毁可留一件同类零件。",
+      "targetDescription": "一具仍在工作的友方机关",
       "cooldown": 2,
-      "mult": 1.6
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "工坊继件",
+        "登记",
+        "零件",
+        "机关"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs150-skill-2",
+      "name": "还转",
+      "desc": "支付同类旧件，机关以60%原强度工作一次。",
+      "targetDescription": "另一具同接口的在场友方机关",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "半月缺轴：若受件机关从未受过还转，本次工作强度从60%提高到68%；同一机号只验这一次。",
+      "tags": [
+        "工坊继件",
+        "登记",
+        "零件",
+        "机关"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs150-skill-3",
+        "name": "留轴",
+        "desc": "已登记机关真实损毁时才留1枚可用旧件。自然到期、主动回收、拆料、蜕散均不算；每个机号一次，全队每轮最多新得1件、最多存3件。",
+        "targetDescription": "自己登记的旧机",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "工坊继件",
+          "登记",
+          "零件",
+          "机关"
+        ]
+      },
+      {
+        "atlasSkillId": "xs150-skill-4",
+        "name": "听合",
+        "desc": "一次比对1件与1具机关；工种、接口均合才可装，原机关或已停工者不能受件。不合不扣件，装成即从仓中划掉。",
+        "targetDescription": "待装的旧件与受件机关",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "工坊继件",
+          "登记",
+          "零件",
+          "机关"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs150/assets/portrait.webp",
   "battleImg": "content/cards/xs150/assets/portrait-cut.webp",
@@ -43,39 +103,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 栗皮褐为主，烟镜灰为辅，霜白鬓发与_1796283769970-hib91dyft5q_01.png",
         "sourceSha256": "6247ccd7ac2c5bfcd5244f333d3f62642a1d59cfc9e8995e3ab1c4b3c3822eb5",
-        "sha256": "c4db8b844d402acaa7a83c05b64a1beebda07e63797cd7d831fd1eb91d5492a5",
+        "sha256": "295fe2f46e0f0484a8b4bc16e05c1c151b3f7dbd5d5a04b667c09c201d6a46f0",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 222388,
-        "originalWebpSha256": "295fe2f46e0f0484a8b4bc16e05c1c151b3f7dbd5d5a04b667c09c201d6a46f0",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-0184c824-fdbc-4378-9651-55ccfb04f6d5.png",
         "sourceSha256": "b398e32b0ab37d13e46c8634ac625e410319f453ecdc1bb266b1b14ba65a6361",
-        "sha256": "824a92c0d16042148a61efb35ebde2df5cdad48f5956b42af9b0ced7d4374bd7",
+        "sha256": "6025a7d66f56241472dcea20a9d758370a0b44d924738d9b7390c294645c0fc2",
         "width": 1234,
         "height": 1275,
         "transparentFraction": 0.70726,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 153178,
-        "originalWebpSha256": "6025a7d66f56241472dcea20a9d758370a0b44d924738d9b7390c294645c0fc2",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -315,25 +365,18 @@
     "small": "self registerMachine",
     "ultimate": "self repeatWork"
   },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "记车口",
+    "desc": "对一名敌人造成160%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 1.6
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 25,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs150/card.json",
-      "sha256": "70542dee497aafb4d9cac1ef557c27c3601b64ab8f0919b4f894005fc14cebd0",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 25
 }

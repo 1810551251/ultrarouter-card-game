@@ -1,0 +1,584 @@
+{
+  "id": "xs032",
+  "name": "岑枝哨",
+  "rarity": "A",
+  "elem": "plant",
+  "role": "sniper",
+  "atkType": "ranged",
+  "fxColor": "#95bb80",
+  "desc": "岑枝哨给雾林的行旅卖过许多假路标。她绕人去旧戏棚，让亲子意外重逢，也让不想被找到的人失去藏身处。庄钉月拿破鞋的磨损当面揭穿过她，只索了修鞋钱。此后她开价最贵的是真向导，偏偏太多人认得她，真生意最差。她还留着第一个受骗旅客寄来的信：找到儿子很高兴，但孩子把门关上了，这一笔该怎么算？",
+  "base": {
+    "hp": 848,
+    "atk": 237,
+    "def": 51,
+    "spd": 119,
+    "spAtk": 123,
+    "spDef": 58,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 0,
+    "res": 10
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs032-basic",
+      "name": "岑枝哨·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs032-skill-1",
+      "name": "噬鞋草",
+      "desc": "造成 150% 物攻，必定添加狙击标记 2 回合；已有标记时改为 70% 概率捆绑 1 回合。",
+      "targetDescription": "固定对角",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 150,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs032-skill-2",
+      "name": "拔响忘式",
+      "desc": "造成 220% 物攻，目标有狙击标记时清除标记并延长其小技能冷却 2（最高 5）。",
+      "targetDescription": "被标记敌人；没有则对角",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "拔根留声：本次实际消耗自己的狙击标记且成功造成生命伤害后，岑枝哨恢复5怒气。每次必杀一次，不再增加目标冷却，冷却上限仍为5。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 220,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs032-skill-3",
+        "name": "倒叶匿肩",
+        "desc": "本场首次被敌方必杀选中时隐匿 1 回合并减少本次伤害 50%；锁定已完成仍会命中，不回避范围控制。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs032/assets/portrait.webp",
+  "battleImg": "content/cards/xs032/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "??????????????????WebP?Alpha???????????????????????????",
+    "appearanceVersion": 2,
+    "palette": "嫩苇绿与浅米白为主，蜜棕发色、灰白种籽和杏黄点缀",
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "file": "portrait.webp",
+        "sourceFile": "output/imagegen/missing-cards-20261204/xs032-portrait-source.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 416936,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "file": "portrait-cut.webp",
+        "sourceFile": "output/imagegen/missing-cards-20261204/xs032-portrait-cut-source.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 241462,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs032",
+    "number": 32,
+    "name": "岑枝哨",
+    "title": "种靶客",
+    "rarity": "A",
+    "role": "sniper",
+    "roleLabel": "狙击",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "旧火与潮路",
+    "faction": "雾林行旅道",
+    "origin": "手艺（哨籽与叉弓）",
+    "address": "驮址·雾林行旅道（门牌常写在假路标上）",
+    "biography": "岑枝哨给雾林的行旅卖过许多假路标。她绕人去旧戏棚，让亲子意外重逢，也让不想被找到的人失去藏身处。庄钉月拿破鞋的磨损当面揭穿过她，只索了修鞋钱。此后她开价最贵的是真向导，偏偏太多人认得她，真生意最差。她还留着第一个受骗旅客寄来的信：找到儿子很高兴，但孩子把门关上了，这一笔该怎么算？",
+    "appearance": "岑枝哨是一位轻巧俏丽的种靶少女，蜜棕卷发编成三股细辫绕过额前，余发束成不对称双马尾，左边系着一枚小小草花结。她有杏绿色圆眼与略翘的鼻尖，笑容明亮，左肩抬起时又显出认真瞄准的神气。嫩绿短上衣叠着米白分片裙裤，腰带上排着窄窄种籽盒，柔皮护肩与杏黄手套留出灵活关节，棕色短靴系得齐整。她把叉杈弹弓举到颊边，细辫像草茎般轻轻颤动，目光却稳稳越过叉口；等别人还在找目标，她已把下一粒种籽悄悄握进掌心。",
+    "event": "贩奴队买到她旧日画的假近路，转回原地时逼她带路。她在领头人自己的回头印里种下哨籽，趁噬鞋草绞紧，让后排囚车从真岔道走。领头的箭已出弦，翻叶只藏住半边肩。她没死，伤好后却再画不出能卖高价的细线。如今她给路口立两块粗木牌：一块写明通到哪里，另一块只写\"有人住，不领生客\"。",
+    "abilities": [
+      {
+        "name": "种回头靶",
+        "description": "她不朝逃走的人瞄，只把一枚哨籽搭进叉弓，打进远处脚印陷得最深的泥里，长出的一点灰白让她此后仍能认准那个位置。种子记下的是人走过的地方，不是人的名字，把鞋借给别人，两人走出的印本来就难分。"
+      },
+      {
+        "name": "噬鞋草",
+        "description": "等有鞋底重新压住种过的脚印，泥里细根一齐翻上来，扣住鞋边，把旁边的草叶扯向同一处。她顺这一绊再放弹丸，丸会朝被缠住的脚落下。来人若肯把鞋留给草、拔脚走开，根仍在绞那只鞋，靶却跟丢了。"
+      },
+      {
+        "name": "拔响忘式",
+        "description": "趁根须刚往上卷、还没绞紧，她伸手连根拔掉哨籽。受标的人照常抬得起胳膊，偏是刚刚练熟的那一招一时接不下去。他没忘掉别的手艺，她也失去了这处能缠鞋的根，不能叫同一个靶做两样事。"
+      },
+      {
+        "name": "倒叶匿肩",
+        "description": "第一次被瞄准，沿路叶片在她偏肩时齐齐翻出浅色的背，把人肩和草梢叠成一条辨不清的边，打来的一下较容易擦过，落到身上的撞力也轻些。箭若已离弦，照旧直飞，她藏掉半边肩，露在外面的半边仍会受伤。"
+      }
+    ],
+    "related": "庄钉月、费青瓷、第一个受骗的旅客",
+    "skills": [
+      {
+        "id": "xs032-skill-1",
+        "name": "噬鞋草",
+        "type": "小技能",
+        "target": "固定对角",
+        "text": "造成 150% 物攻，必定添加狙击标记 2 回合；已有标记时改为 70% 概率捆绑 1 回合。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "等有鞋底重新压住种过的脚印，泥里细根一齐翻上来，扣住鞋边，把旁边的草叶扯向同一处。她顺这一绊再放弹丸，丸会朝被缠住的脚落下。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "噬鞋草",
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 70,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs032-skill-2",
+        "name": "拔响忘式",
+        "type": "必杀",
+        "target": "被标记敌人；没有则对角",
+        "text": "造成 220% 物攻，目标有狙击标记时清除标记并延长其小技能冷却 2（最高 5）。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "拔根留声：本次实际消耗自己的狙击标记且成功造成生命伤害后，岑枝哨恢复5怒气。每次必杀一次，不再增加目标冷却，冷却上限仍为5。",
+        "visual": "鞋边哨籽长成一线细根，她猛然拔起，根须拖出断续银音；目标腕上的动作光轨随最后一声哨响断开，身体仍能自由抬手。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "拔响忘式",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 220,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs032-skill-3",
+        "name": "倒叶匿肩",
+        "type": "被动",
+        "target": "自身",
+        "text": "本场首次被敌方必杀选中时隐匿 1 回合并减少本次伤害 50%；锁定已完成仍会命中，不回避范围控制。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "第一次被瞄准，沿路叶片在她偏肩时齐齐翻出浅色的背，把人肩和草梢叠成一条辨不清的边，打来的一下较容易擦过，落到身上的撞力也轻些。箭若已离弦，照旧直飞，她藏掉半边肩，露在外面的半边仍会受伤。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "倒叶匿肩",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs032-basic",
+      "name": "岑枝哨·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "弹丸还没让远人看清，那人鞋边已开了一朵细小的草花。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "种回头靶",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 848,
+      "speed": 119,
+      "atk": 237,
+      "def": 51,
+      "spAtk": 123,
+      "spDef": 58
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与单体输出定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "噬鞋草 · 专精",
+        "text": "攻击被捆绑者额外 30% 物攻。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "岑枝哨 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +10%",
+        "percent": 10,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs031",
+        "targetIds": [
+          "xs031"
+        ],
+        "name": "岑枝哨 × 费青瓷",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs064",
+        "name": "庄钉月",
+        "type": "生平原句",
+        "text": "庄钉月拿破鞋的磨损当面揭穿过她，只索了修鞋钱。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "usopp",
+      "originalName": "乌索普",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "032-岑枝哨种靶客",
+      "image": "assets/characters/usopp.jpg",
+      "face": "assets/characters/usopp-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c06",
+      "originalSkillNames": [
+        "绿星·捕食陷阱",
+        "冲击狼草",
+        "骗人的勇气"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "巴基或屏障卡放对角会吃掉关键爆发；不可智能跳过保护。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/single",
+        "anchorIds": [
+          "c06"
+        ],
+        "anchorNames": [
+          "铃羽"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 780,
+          "atk": 185,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "anchorBase": {
+          "hp": 936,
+          "atk": 231.25,
+          "def": 60.5,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "original": {
+          "stats": {
+            "hp": 300,
+            "speed": 50,
+            "atk": 52,
+            "def": 22,
+            "spAtk": 27,
+            "spDef": 25
+          },
+          "base": {
+            "hp": 300,
+            "atk": 52,
+            "def": 22,
+            "spd": 50
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 331.25,
+          "mainAttack": 50.75,
+          "defense": 26.625,
+          "speed": 41.875
+        },
+        "factors": {
+          "hp": 0.905660377,
+          "mainAttack": 1.024630542,
+          "defense": 0.9,
+          "speed": 1.1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.519230769,
+          "physicalDefense": 0.936170213,
+          "specialDefense": 1.063829787
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "种子记下的是人走过的地方，不是人的名字，把鞋借给别人，两人走出的印本来就难分。来人若肯把鞋留给草、拔脚走开，根仍在绞那只鞋，靶却跟丢了。",
+    "mechanic": {
+      "title": "种靶客",
+      "summary": "噬鞋草：造成 150% 物攻，必定添加狙击标记 2 回合；已有标记时改为 70% 概率捆绑 1 回合。 拔响忘式：造成 220% 物攻，目标有狙击标记时清除标记并延长其小技能冷却 2（最高 5）。",
+      "highlights": [
+        "种回头靶",
+        "噬鞋草",
+        "拔响忘式",
+        "倒叶匿肩"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "种回头靶",
+        "text": "种子记下的是人走过的地方，不是人的名字，把鞋借给别人，两人走出的印本来就难分。"
+      },
+      {
+        "name": "噬鞋草",
+        "text": "来人若肯把鞋留给草、拔脚走开，根仍在绞那只鞋，靶却跟丢了。"
+      },
+      {
+        "name": "拔响忘式",
+        "text": "他没忘掉别的手艺，她也失去了这处能缠鞋的根，不能叫同一个靶做两样事。"
+      },
+      {
+        "name": "倒叶匿肩",
+        "text": "箭若已离弦，照旧直飞，她藏掉半边肩，露在外面的半边仍会受伤。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "嫩苇绿与浅米白为主，蜜棕发色、灰白种籽和杏黄点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs032-basic",
+          "name": "岑枝哨·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "弹丸还没让远人看清，那人鞋边已开了一朵细小的草花。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "种回头靶"
+        },
+        "skills": [
+          {
+            "id": "xs032-skill-1",
+            "name": "噬鞋草",
+            "type": "小技能",
+            "target": "固定对角",
+            "text": "造成 150% 物攻，必定添加狙击标记 2 回合；已有标记时改为 70% 概率捆绑 1 回合。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "等有鞋底重新压住种过的脚印，泥里细根一齐翻上来，扣住鞋边，把旁边的草叶扯向同一处。她顺这一绊再放弹丸，丸会朝被缠住的脚落下。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "噬鞋草"
+          },
+          {
+            "id": "xs032-skill-2",
+            "name": "拔响忘式",
+            "type": "必杀",
+            "target": "被标记敌人；没有则对角",
+            "text": "造成 220% 物攻，目标有狙击标记时清除标记并延长其小技能冷却 2（最高 5）。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "拔根留声：本次实际消耗自己的狙击标记且成功造成生命伤害后，岑枝哨恢复5怒气。每次必杀一次，不再增加目标冷却，冷却上限仍为5。",
+            "visual": "鞋边哨籽长成一线细根，她猛然拔起，根须拖出断续银音；目标腕上的动作光轨随最后一声哨响断开，身体仍能自由抬手。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "拔响忘式",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs032-skill-3",
+            "name": "倒叶匿肩",
+            "type": "被动",
+            "target": "自身",
+            "text": "本场首次被敌方必杀选中时隐匿 1 回合并减少本次伤害 50%；锁定已完成仍会命中，不回避范围控制。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "第一次被瞄准，沿路叶片在她偏肩时齐齐翻出浅色的背，把人肩和草梢叠成一条辨不清的边，打来的一下较容易擦过，落到身上的撞力也轻些。箭若已离弦，照旧直飞，她藏掉半边肩，露在外面的半边仍会受伤。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "倒叶匿肩"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "diag p150 bind70",
+    "ultimate": "diag p220 delay"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

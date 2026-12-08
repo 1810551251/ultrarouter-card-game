@@ -14,13 +14,10 @@ import (
 )
 
 type reviewAccount struct {
-	ID            int             `json:"id"`
-	Save          json.RawMessage `json:"save"`
-	Quota         int             `json:"quota"`
-	RunID         string          `json:"run_id,omitempty"`
-	MailID        string          `json:"mail_id,omitempty"`
-	GiftDelivery  string          `json:"gift_delivery"`
-	GiftRequestID string          `json:"gift_request_id"`
+	ID    int             `json:"id"`
+	Save  json.RawMessage `json:"save"`
+	Quota int             `json:"quota"`
+	RunID string          `json:"run_id,omitempty"`
 }
 type reviewCorpus struct {
 	At       int64           `json:"at"`
@@ -104,25 +101,8 @@ func TestReviewProduceLegacy(t *testing.T) {
 					_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "shop", ItemID: &item, RequestID: uuid.NewString()}, now)
 					require.NoError(t, err)
 				}
-				record := reviewAccount{ID: user.Id, Quota: user.Quota, GiftRequestID: uuid.NewString()}
-				gift := "STARFROST2026"
-				beforeGift := gachaState(t, user.Id, now)
-				giftResult, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "redeem_code", ItemID: &gift, RequestID: record.GiftRequestID}, now)
-				require.NoError(t, err)
-				require.True(t, giftResult.Save.Mailbox.Redeemed["welcome-2026"])
-				for _, message := range giftResult.Save.Mailbox.Messages {
-					if message.ID == "gift:welcome-2026" {
-						record.MailID, record.GiftDelivery = message.ID, "mail"
-						require.False(t, message.Claimed)
-						require.Equal(t, 300, message.Resources["gold"])
-					}
-				}
-				if record.GiftDelivery == "mail" {
-					require.Equal(t, beforeGift.Gold, giftResult.Save.Gold, "the old gift remains an unclaimed attachment")
-				} else {
-					record.GiftDelivery = "direct"
-					require.Equal(t, beforeGift.Gold+300, giftResult.Save.Gold, "the newer baseline delivers the gift immediately")
-				}
+				record := reviewAccount{ID: user.Id, Quota: user.Quota}
+				var err error
 				if i%4 == 0 {
 					name := fmt.Sprintf("迁移样本%02d", i)
 					_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
@@ -146,15 +126,7 @@ func TestReviewProduceLegacy(t *testing.T) {
 			data, err := json.MarshalIndent(corpus, "", "  ")
 			require.NoError(t, err)
 			require.NoError(t, os.WriteFile(filepath.Join("/out", engine+"-legacy-corpus.json"), data, 0600))
-			mailGifts, directGifts := 0, 0
-			for _, record := range corpus.Accounts {
-				if record.GiftDelivery == "mail" {
-					mailGifts++
-				} else {
-					directGifts++
-				}
-			}
-			t.Logf("produced 96 real upstream accounts with 0/19/20 actual token-shop purchases, 24 partially damaged guilds, 12 unsettled battles, %d gift attachments and %d direct gifts: %s", mailGifts, directGifts, engine)
+			t.Logf("produced 96 real upstream accounts with 0/19/20 actual token-shop purchases, 24 partially damaged guilds and 12 unsettled battles: %s", engine)
 		})
 	}
 }
@@ -217,39 +189,6 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 						require.Equal(t, before, gachaState(t, record.ID, now.Add(2*time.Second)).Gold)
 					}
 					state = gachaState(t, record.ID, now.Add(3*time.Second))
-					switch record.GiftDelivery {
-					case "mail":
-						require.Equal(t, "gift:welcome-2026", record.MailID)
-						before := state.Gold
-						claim := model.GachaActionIntent{Action: "mail_claim", ItemID: &record.MailID, RequestID: uuid.NewString()}
-						paid, err := model.ApplyGachaAction(record.ID, claim, now.Add(3*time.Second))
-						require.NoError(t, err)
-						require.Equal(t, before+300, paid.Save.Gold)
-						replay, err := model.ApplyGachaAction(record.ID, claim, now.Add(4*time.Second))
-						require.NoError(t, err)
-						require.Equal(t, paid, replay)
-						claim.RequestID = uuid.NewString()
-						_, err = model.ApplyGachaAction(record.ID, claim, now.Add(4*time.Second))
-						require.ErrorIs(t, err, model.ErrGachaMailUnavailable)
-					case "direct":
-						require.Empty(t, record.MailID)
-						for _, message := range state.Mailbox.Messages {
-							require.NotEqual(t, "gift:welcome-2026", message.ID, "upgrade must not reissue an already delivered gift as mail")
-						}
-						mailID := "gift:welcome-2026"
-						_, err := model.ApplyGachaAction(record.ID, model.GachaActionIntent{Action: "mail_claim", ItemID: &mailID, RequestID: uuid.NewString()}, now.Add(4*time.Second))
-						require.ErrorIs(t, err, model.ErrGachaMailUnavailable)
-					default:
-						t.Fatalf("unsupported recorded gift delivery: %q", record.GiftDelivery)
-					}
-					code := "STARFROST2026"
-					beforeReplay := gachaState(t, record.ID, now.Add(4*time.Second))
-					require.NotEmpty(t, record.GiftRequestID)
-					_, err := model.ApplyGachaAction(record.ID, model.GachaActionIntent{Action: "redeem_code", ItemID: &code, RequestID: record.GiftRequestID}, now.Add(4*time.Second))
-					require.NoError(t, err, "the baseline's original gift receipt remains replayable")
-					_, err = model.ApplyGachaAction(record.ID, model.GachaActionIntent{Action: "redeem_code", ItemID: &code, RequestID: uuid.NewString()}, now.Add(4*time.Second))
-					require.ErrorIs(t, err, model.ErrGachaRedeemCode)
-					require.Equal(t, reviewAccountAssets(beforeReplay), reviewAccountAssets(gachaState(t, record.ID, now.Add(4*time.Second))), "replay and duplicate gift attempts cannot reissue assets")
 					squad := append(append([]string{}, old.Squad...), "c01", "c06")
 					require.Len(t, squad, 6)
 					out, err := model.ApplyGachaAction(record.ID, model.GachaActionIntent{Action: "squad", Squad: &squad, RequestID: uuid.NewString()}, now.Add(5*time.Second))
@@ -275,7 +214,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					}
 				})
 			}
-			t.Logf("upgraded 96 accounts; preserved inventory/wallet/stars/mail and actual same-day shop purchases; verified purchase 20/21 and replay after migration; 24 guild HP preservation checks; 12 old run replays; 96 preserved gift deliveries and baseline receipt replays; 96 six-slot formations: %s", engine)
+			t.Logf("upgraded 96 accounts; preserved inventory/wallet/stars/mail and actual same-day shop purchases; verified purchase 20/21 and replay after migration; 24 guild HP preservation checks; 12 old run replays; 96 six-slot formations: %s", engine)
 		})
 	}
 }

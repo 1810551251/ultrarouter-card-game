@@ -1,0 +1,693 @@
+{
+  "id": "xs051",
+  "name": "燕差池",
+  "rarity": "SR",
+  "elem": "dark",
+  "role": "caster",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "燕差池的灯戏班走了三名老伶人。他不愿问人为何要走，去典铺买来封印物\"空脚灯架\"，第一夜就爱上一个人站满戏台的滋味。他给影子付的工钱比真人少，却没认真问过租金是谁拿走的。葛枕秋替班里梳过戏头，看见他蹲在地板上描自己的脚影，曾向看客打过一次掩护。班主的女儿从那时起注意到：父亲明明站在灯前，脚下却不黑。",
+  "base": {
+    "hp": 1479,
+    "atk": 196,
+    "def": 89,
+    "spd": 109,
+    "spAtk": 377,
+    "spDef": 125,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs051-basic",
+      "name": "燕差池·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs051-skill-1",
+      "name": "空席起影",
+      "desc": "召唤影兵 3 回合，继承 25% 最大生命、60% 物攻，每轮末以 80% 打敌前排最低生命者；影兵消失时，对敌方最低生命者造成 30% 特攻。",
+      "targetDescription": "侧翼召唤",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 3,
+          "unit": "回合"
+        },
+        {
+          "value": 25,
+          "unit": "%"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs051-skill-2",
+      "name": "合影压台",
+      "desc": "消耗最多 2 只己方影兵，每只 +1 层战意；全体 150% 物攻，每只被消耗的影兵追 60%。",
+      "targetDescription": "自身及敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "双影落幕：追加 60% → 65%。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 150,
+          "unit": "%"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs051-skill-3",
+        "name": "换身挡光",
+        "desc": "每场第一次被固定对角技能锁定时，可消耗一只影兵，减免该次伤害 80%。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 80,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs051-skill-4",
+        "name": "追灯收租",
+        "desc": "影兵消失后，给敌方最低生命者失影标记 2 回合；被燕差池击中时额外 -15 怒。",
+        "targetDescription": "敌方最低生命者",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs051/assets/portrait.webp",
+  "battleImg": "content/cards/xs051/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "??????????????????WebP?Alpha???????????????????????????",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "file": "portrait.webp",
+        "sourceFile": "output/imagegen/missing-cards-20261204/xs051-portrait-source.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 412470,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "file": "portrait-cut.webp",
+        "sourceFile": "output/imagegen/missing-cards-20261204/xs051-portrait-cut-source.png",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 284176,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs051",
+    "number": 51,
+    "name": "燕差池",
+    "title": "借影班首",
+    "rarity": "SR",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "旧火与潮路",
+    "faction": "灯戏班的戏车",
+    "origin": "器物（封印物\"空脚灯架\"）",
+    "address": "驮址·灯戏班的戏车",
+    "biography": "燕差池的灯戏班走了三名老伶人。他不愿问人为何要走，去典铺买来封印物\"空脚灯架\"，第一夜就爱上一个人站满戏台的滋味。他给影子付的工钱比真人少，却没认真问过租金是谁拿走的。葛枕秋替班里梳过戏头，看见他蹲在地板上描自己的脚影，曾向看客打过一次掩护。班主的女儿从那时起注意到：父亲明明站在灯前，脚下却不黑。",
+    "appearance": "借影戏班的少女眉目秀长，绛红波浪发从一侧编进细辫，另一侧垂到胸前，像一幅被掀起的暗红幕布。紫灰眼睛含着若有若无的笑，白皙鼻梁下的唇色是柔和的莓红。她穿珍珠白褶领衬衣、墨紫束腰短外套与前短后长的绛色裙，银扣短靴的鞋跟细而稳。三角灯架安在乌木手杖顶端，流苏贴着握杖的黑色薄手套。她侧身让出半个台位，指尖轻挑灯罩，肩后的双影便随裙摆转开；看似处处从容，空着的那只手却始终朝搭档的位置微微张开。",
+    "event": "一名买主借戏班演弑君戏，想真伤人。燕差池决定在国君入场前震塌空御座，吓走买主，没把计划告诉后台。他收回两只影时，台上只有碎木，女儿正替父亲提灯。次晨阳光照进班房，父女两双鞋底都空空的。她离班加入封印物收容队，亲自将灯架收走，以后再没人能以班首的名义请她代提一次灯。",
+    "abilities": [
+      {
+        "name": "空席起影",
+        "description": "他借三角灯架把落地的影子慢慢养直，至多有两个影演员能从脚边站上屏面。先指给它们看要追哪一个人，它们便自行跟去，也会学原主转腕、作揖的动作。请它当面答话却有破绽：原主没说过的那句话，影无论怎样张嘴也吐不出来。"
+      },
+      {
+        "name": "换身挡光",
+        "description": "有袭击正朝某个灯位来，他可抹去站在那里的一个影演员，用整道影替自己接下一记，过后屏上少了个人，不是受了这一下还能留下来继续演。若绳头原本就套在他亲身的腕上，扯掉灯下的影只会叫台面变空，绳仍系在真人身上。"
+      },
+      {
+        "name": "合影压台",
+        "description": "两只影演员须同时收回，才有两份重量一齐压进选好的台面。空座下先传来木条吃重的呻吟，随后一片台板可能整块塌掉。影子已经把自己当成重量花出去了，此后紧跟来的第二下，班主面前没有剩下的替身，只能用自己的身子捱。"
+      },
+      {
+        "name": "追灯收租",
+        "description": "一动用灯架借影，租便记在下一个持灯者身上，收的是那个人脚下原有的整块影，不是几枚铜钱。失了影的人若又让班主碰过，气力也更容易被他耗走。三角灯架不问接手的人是否情愿，旁人看他双手腾不开，万不可随手替他提灯。"
+      }
+    ],
+    "related": "葛枕秋、班主的女儿（后入封印物收容队）",
+    "skills": [
+      {
+        "id": "xs051-skill-1",
+        "name": "空席起影",
+        "type": "小技能",
+        "target": "侧翼召唤",
+        "text": "召唤影兵 3 回合，继承 25% 最大生命、60% 物攻，每轮末以 80% 打敌前排最低生命者；影兵消失时，对敌方最低生命者造成 30% 特攻。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他借三角灯架把落地的影子慢慢养直，至多有两个影演员能从脚边站上屏面。先指给它们看要追哪一个人，它们便自行跟去，也会学原主转腕、作揖的动作。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "空席起影",
+        "quantities": [
+          {
+            "value": 3,
+            "unit": "回合"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs051-skill-2",
+        "name": "合影压台",
+        "type": "必杀",
+        "target": "自身及敌方全体",
+        "text": "消耗最多 2 只己方影兵，每只 +1 层战意；全体 150% 物攻，每只被消耗的影兵追 60%。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "双影落幕：追加 60% → 65%。",
+        "visual": "两只影演员退入台板下，肩与肩的黑影汇成一整片压台暗幕；木条的金色裂纹先亮，台面随后沉下，原先两处替身的位置完全空了。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "合影压台",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 150,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs051-skill-3",
+        "name": "换身挡光",
+        "type": "被动",
+        "target": "自身",
+        "text": "每场第一次被固定对角技能锁定时，可消耗一只影兵，减免该次伤害 80%。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "有袭击正朝某个灯位来，他可抹去站在那里的一个影演员，用整道影替自己接下一记，过后屏上少了个人，不是受了这一下还能留下来继续演。若绳头原本就套在他亲身的腕上，扯掉灯下的影只会叫台面变空，绳仍系在真人身上。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "换身挡光",
+        "quantities": [
+          {
+            "value": 80,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs051-skill-4",
+        "name": "追灯收租",
+        "type": "被动",
+        "target": "敌方最低生命者",
+        "text": "影兵消失后，给敌方最低生命者失影标记 2 回合；被燕差池击中时额外 -15 怒。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "一动用灯架借影，租便记在下一个持灯者身上，收的是那个人脚下原有的整块影，不是几枚铜钱。失了影的人若又让班主碰过，气力也更容易被他耗走。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "追灯收租",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs051-basic",
+      "name": "燕差池·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "往地上找，班主自己那双银鞋跟后面倒常缺一片黑，举手投足越庄重，越衬得那块空处扎眼。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "空席起影",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1479,
+      "speed": 109,
+      "atk": 196,
+      "def": 89,
+      "spAtk": 377,
+      "spDef": 125
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与范围输出定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "空席起影 · 专精",
+        "text": "己方召唤物消失后获得 1 层战意，每轮最多 1 层。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs068",
+        "targetIds": [
+          "xs068"
+        ],
+        "name": "燕差池 × 葛枕秋",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs036",
+        "targetIds": [
+          "xs036"
+        ],
+        "name": "燕差池 × 房晚墨",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +10%",
+        "percent": 10,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs136",
+        "targetIds": [
+          "xs136"
+        ],
+        "name": "燕差池 × 莫观岳",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +6%",
+        "percent": 6,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs078",
+        "targetIds": [
+          "xs078"
+        ],
+        "name": "燕差池 × 宗拾夜",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +12%",
+        "percent": 12,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs068",
+        "name": "葛枕秋",
+        "type": "生平原句",
+        "text": "葛枕秋替班里梳过戏头，看见他蹲在地板上描自己的脚影，曾向看客打过一次掩护。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Gecko_Moria",
+      "originalName": "月光·莫利亚",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "051-燕差池借影班首",
+      "image": "assets/characters/Gecko_Moria.jpg",
+      "face": "assets/characters/Gecko_Moria-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c15",
+      "originalSkillNames": [
+        "影子集结",
+        "影子集合地",
+        "影法师替换",
+        "失影者"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "梦魇、饼干兵与痛苦球共用2位；潮湿泡软饼干，净化梦源或硬控造梦者清梦魇，群攻同时处理本体和造物。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/area",
+        "anchorIds": [
+          "c15"
+        ],
+        "anchorNames": [
+          "月璃"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1340,
+          "atk": 325,
+          "def": 96,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 1541,
+          "atk": 373.75,
+          "def": 105.6,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 456,
+            "speed": 53,
+            "atk": 41,
+            "def": 38,
+            "spAtk": 79,
+            "spDef": 53
+          },
+          "base": {
+            "hp": 456,
+            "atk": 41,
+            "def": 38,
+            "spd": 53
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 475,
+          "mainAttack": 78.25,
+          "defense": 44.875,
+          "speed": 54
+        },
+        "factors": {
+          "hp": 0.96,
+          "mainAttack": 1.009584665,
+          "defense": 1.013927577,
+          "speed": 0.981481481
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.518987342,
+          "physicalDefense": 0.835164835,
+          "specialDefense": 1.164835165
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "请它当面答话却有破绽：原主没说过的那句话，影无论怎样张嘴也吐不出来。若绳头原本就套在他亲身的腕上，扯掉灯下的影只会叫台面变空，绳仍系在真人身上。",
+    "mechanic": {
+      "title": "借影班首",
+      "summary": "空席起影：召唤影兵 3 回合，继承 25% 最大生命、60% 物攻，每轮末以 80% 打敌前排最低生命者；影兵消失时，对敌方最低生命者造成 30% 特攻。 合影压台：消耗最多 2 只己方影兵，每只 +1 层战意；全体 150% 物攻，每只被消耗的影兵追 60%。",
+      "highlights": [
+        "空席起影",
+        "合影压台",
+        "换身挡光",
+        "追灯收租"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "空席起影",
+        "text": "请它当面答话却有破绽：原主没说过的那句话，影无论怎样张嘴也吐不出来。"
+      },
+      {
+        "name": "换身挡光",
+        "text": "若绳头原本就套在他亲身的腕上，扯掉灯下的影只会叫台面变空，绳仍系在真人身上。"
+      },
+      {
+        "name": "合影压台",
+        "text": "影子已经把自己当成重量花出去了，此后紧跟来的第二下，班主面前没有剩下的替身，只能用自己的身子捱。"
+      },
+      {
+        "name": "追灯收租",
+        "text": "三角灯架不问接手的人是否情愿，旁人看他双手腾不开，万不可随手替他提灯。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：绛红与墨紫；辅色：珍珠白；点缀：银。",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs051-basic",
+          "name": "燕差池·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "往地上找，班主自己那双银鞋跟后面倒常缺一片黑，举手投足越庄重，越衬得那块空处扎眼。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "空席起影"
+        },
+        "skills": [
+          {
+            "id": "xs051-skill-1",
+            "name": "空席起影",
+            "type": "小技能",
+            "target": "侧翼召唤",
+            "text": "召唤影兵 3 回合，继承 25% 最大生命、60% 物攻，每轮末以 80% 打敌前排最低生命者；影兵消失时，对敌方最低生命者造成 30% 特攻。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他借三角灯架把落地的影子慢慢养直，至多有两个影演员能从脚边站上屏面。先指给它们看要追哪一个人，它们便自行跟去，也会学原主转腕、作揖的动作。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "空席起影"
+          },
+          {
+            "id": "xs051-skill-2",
+            "name": "合影压台",
+            "type": "必杀",
+            "target": "自身及敌方全体",
+            "text": "消耗最多 2 只己方影兵，每只 +1 层战意；全体 150% 物攻，每只被消耗的影兵追 60%。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "双影落幕：追加 60% → 65%。",
+            "visual": "两只影演员退入台板下，肩与肩的黑影汇成一整片压台暗幕；木条的金色裂纹先亮，台面随后沉下，原先两处替身的位置完全空了。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "合影压台",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs051-skill-3",
+            "name": "换身挡光",
+            "type": "被动",
+            "target": "自身",
+            "text": "每场第一次被固定对角技能锁定时，可消耗一只影兵，减免该次伤害 80%。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "有袭击正朝某个灯位来，他可抹去站在那里的一个影演员，用整道影替自己接下一记，过后屏上少了个人，不是受了这一下还能留下来继续演。若绳头原本就套在他亲身的腕上，扯掉灯下的影只会叫台面变空，绳仍系在真人身上。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "换身挡光"
+          },
+          {
+            "id": "xs051-skill-4",
+            "name": "追灯收租",
+            "type": "被动",
+            "target": "敌方最低生命者",
+            "text": "影兵消失后，给敌方最低生命者失影标记 2 回合；被燕差池击中时额外 -15 怒。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "一动用灯架借影，租便记在下一个持灯者身上，收的是那个人脚下原有的整块影，不是几枚铜钱。失了影的人若又让班主碰过，气力也更容易被他耗走。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "追灯收租"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "self soldier",
+    "ultimate": "all p150 recall"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

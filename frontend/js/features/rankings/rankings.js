@@ -3,7 +3,7 @@ function rankingNumber(value) { return Number(value || 0).toLocaleString("zh-CN"
 
 const fleetRankKinds = {
   power: ["战斗力", "POWER", "战力", "当前上阵编队的综合战力。"], collection: ["收藏率", "COLLECTION", "收藏率", "已获得的不同整卡占图鉴总数的比例，碎片不计。"],
-  guild: ["公会排行", "UNION", "本周航绩", "参与公开招募的公会：每 100 点讨伐伤害计 1 航绩，每次共建计 2 航绩。"], arena: ["赏金竞技", "ARENA", "竞技胜场", "只计已结算的竞技胜场，平局不计。"],
+  guild: ["公会排行", "UNION", "本周航绩", "所有有效公会均可上榜，包括关闭招募和本周零航绩的公会。每 100 点讨伐伤害计 1 航绩，每次共建计 2 航绩。"], arena: ["赏金排行榜", "BOUNTY", "赛事名次", "本届赏金赛事已锁定的名次，同轮淘汰者并列排名；晋级者继续争夺更高名次。"],
   stars: ["副本星级榜", "ADVENTURE", "副本星数", "四章剧情、困难、噩梦逐关取历史最高星。同一关不重复计数；资源副本与裂隙不计。"],
 };
 const fleetRank = { mode: "", board: "power", request: 0, view: null, opener: null, detailRow: null, fromLive: false };
@@ -43,16 +43,21 @@ function fleetRankFaces(cards) {
   return cards.length ? `<span class="rank-faces">${cards.map(({girl, level}) => `<span><img src="${esc(girl.img)}" alt="${esc(girl.name)}" title="${esc(girl.name)}"><small>Lv.${rankingNumber(level)}</small></span>`).join("")}</span>` : '<span class="rank-unformed">未编队</span>';
 }
 
+function fleetBountyRows(view) {
+  const rows = view.board.map(entry => `<li class="rank-bounty-row${entry.user_id === Store.authUserId ? ' rank-mine' : ''}"><span class="rank-medal" data-medal="${entry.rank <= 3 ? entry.rank : 0}">${rankingNumber(entry.rank)}</span><span class="rank-player"><span><b>${esc(entry.name)}</b><small>${entry.user_id === Store.authUserId ? '我 · ' : ''}第 ${rankingNumber(entry.round)} 轮</small></span></span><strong class="rank-score">第 ${rankingNumber(entry.rank)} 名</strong><span>${entry.status === 'champion' ? '本届冠军' : '名次已锁定'}</span></li>`).join('');
+  return `<p class="rank-rule">${esc(view.day.day)} · ${fleetRankKinds.arena[3]} · 展示前 100 条记录</p><div class="rank-columns"><span>名次</span><span>船长</span><span>赛事名次</span><span>状态</span></div><div class="rank-scroll" tabindex="0" aria-label="赏金排行榜名单">${rows ? `<ol class="fleet-list rank-list">${rows}</ol>` : '<div class="rank-empty"><b>本届尚无锁定名次</b><p>比赛结算后将直接显示排名列表。</p></div>'}</div><footer class="fleet-standing rank-standing"><span>我的名次</span><b>${view.me?.rank ? `第 ${rankingNumber(view.me.rank)} 名` : view.me ? '尚未锁定' : '尚未参赛'}</b><span>${esc(view.me?.name || '')}</span><button type="button" data-rank-action="retry">刷新榜单</button></footer>`;
+}
+
 function fleetRankRows(view) {
   const board = view.board, guild = board === "guild", kind = fleetRankKinds[board];
   const items = view.entries.map((entry, index) => {
     const cards = fleetRankCards(entry), captain = cards[0]?.girl;
-    const caption = guild ? `${rankingNumber(entry.members)} / ${rankingNumber(view.member_limit)} 位成员` : entry.level ? `Lv.${rankingNumber(entry.level)}` : "船长";
+    const caption = guild ? `${rankingNumber(entry.members)} / ${rankingNumber(entry.member_limit || 10)} 位成员` : entry.level ? `Lv.${rankingNumber(entry.level)}` : "船长";
     const extra = board === "collection" ? `${rankingNumber(entry.value)} / ${rankingNumber(view.catalog_size)} 张整卡` : board === "stars" ? `上限 ${rankingNumber(view.star_limit)} ★` : "";
     return `<li><button type="button" class="rank-row${entry.mine ? " rank-mine" : ""}" data-rank-row="${index}" aria-haspopup="dialog"><span class="rank-medal" data-medal="${index < 3 ? index + 1 : 0}">${index + 1}</span><span class="rank-player">${captain ? `<img class="rank-avatar" src="${esc(captain.img)}" alt="">` : '<span class="rank-avatar rank-emblem" aria-hidden="true">⚓</span>'}<span><b>${esc(entry.name)}</b><small>${esc(caption)}${entry.mine ? (guild ? " · 本会" : " · 我") : ""}</small></span></span><span class="rank-score">${fleetRankScore(board, entry.value, view)}${extra ? `<small>${extra}</small>` : ""}</span>${fleetRankFaces(cards)}</button></li>`;
   }).join("");
   const standing = view.my_rank ? `第 ${rankingNumber(view.my_rank)} 名` : "暂未上榜";
-  return `<div class="rank-columns"><span>排名</span><span>${guild ? "公会" : "船长"}</span><span>${kind[2]}</span><span>${guild ? "会长编队" : "队伍"}</span></div><div class="rank-scroll" tabindex="0" aria-label="排行榜名单">${items ? `<ol class="fleet-list rank-list">${items}</ol>` : `<div class="rank-empty"><b>暂无上榜记录</b><p>${kind[3]}</p><button type="button" data-rank-action="demo">查看演示榜</button></div>`}</div><footer class="fleet-standing rank-standing"><span>${guild ? "本会名次" : "我的名次"}</span><b>${standing}</b><span>${esc(view.my_name || "")}${view.my_level ? ` · ${guild ? "会长 " : ""}Lv.${rankingNumber(view.my_level)}` : ""}</span><strong>${kind[2]}：${fleetRankScore(board, view.my_value || 0, view)}</strong></footer>`;
+  return `<div class="rank-columns"><span>排名</span><span>${guild ? "公会" : "船长"}</span><span>${kind[2]}</span><span>${guild ? "会长编队" : "队伍"}</span></div><div class="rank-scroll" tabindex="0" aria-label="排行榜名单">${items ? `<ol class="fleet-list rank-list">${items}</ol>` : `<div class="rank-empty"><b>暂无上榜记录</b><p>${kind[3]}</p><button type="button" data-rank-action="demo">查看演示榜</button></div>`}${view.next ? '<button type="button" class="rank-more" data-rank-action="more">加载更多公会</button>' : ""}</div><footer class="fleet-standing rank-standing"><span>${guild ? "本会名次" : "我的名次"}</span><b>${standing}</b><span>${esc(view.my_name || "")}${view.my_level ? ` · ${guild ? "会长 " : ""}Lv.${rankingNumber(view.my_level)}` : ""}</span><strong>${kind[2]}：${fleetRankScore(board, view.my_value || 0, view)}</strong></footer>`;
 }
 
 function fleetOpenDialog(dialog) {
@@ -118,6 +123,14 @@ async function fleetRankLoad(board) {
   const pane = hall.querySelector(".rank-content");
   pane.innerHTML = '<p class="rank-empty" role="status">正在读取榜单…</p>';
   try {
+    if (board === 'arena' && !demo) {
+      const bounty = await Store.api(SITE.ep.bounty, 'GET');
+      if (!current()) return;
+      if (!bounty?.day || !Array.isArray(bounty.board)) throw new Error('暂未取得赏金排行榜');
+      fleetRank.view = {board:'arena', entries:[], bounty};
+      pane.innerHTML = fleetBountyRows(bounty);
+      return;
+    }
     const view = demo ? fleetRankExample(board) : await Store.api(`${SITE.ep.fleet}?board=${board}&after=0`, "GET");
     if (!current()) return;
     if (!view || view.board !== board || !Array.isArray(view.entries)) throw new Error("暂未取得排行榜");
@@ -125,6 +138,26 @@ async function fleetRankLoad(board) {
   } catch (error) {
     if (current()) pane.innerHTML = `<div class="rank-empty" role="status"><b>暂未取得正式榜</b><p>${esc(error.message)}</p><button type="button" data-rank-action="retry">重新读取</button><button type="button" data-rank-action="demo">查看演示榜</button></div>`;
   }
+}
+
+async function fleetRankMore() {
+  const view = fleetRank.view, hall = document.getElementById('fleet-rank-hall');
+  if (!view?.next || view.loadingMore || fleetRank.mode !== 'live' || !Store.ready() || !hall) return;
+  const epoch = Store.sessionEpoch, request = fleetRank.request;
+  view.loadingMore = true;
+  const button = hall.querySelector('[data-rank-action="more"]');
+  if (button) { button.disabled = true; button.textContent = '正在读取…'; }
+  try {
+    const next = await Store.api(`${SITE.ep.fleet}?board=${view.board}&after=${view.next}`, 'GET');
+    if (epoch !== Store.sessionEpoch || request !== fleetRank.request || fleetRank.view !== view || !Store.ready()) return;
+    if (next?.board !== view.board || !Array.isArray(next.entries)) throw new Error('暂未取得后续排名');
+    view.entries.push(...next.entries); view.next = next.next;
+    const scroll = hall.querySelector('.rank-scroll')?.scrollTop || 0;
+    hall.querySelector('.rank-content').innerHTML = fleetRankRows(view);
+    hall.querySelector('.rank-scroll').scrollTop = scroll;
+  } catch (error) {
+    if (epoch === Store.sessionEpoch && request === fleetRank.request && button?.isConnected) button.textContent = '读取失败，点击重试';
+  } finally { view.loadingMore = false; if (button?.isConnected) button.disabled = false; }
 }
 
 function fleetRankClick(event) {
@@ -136,6 +169,7 @@ function fleetRankClick(event) {
     case "back": return closeFleetRanking();
     case "close-detail": return closeFleetRankDetail();
     case "retry": return fleetRankLoad(fleetRank.board);
+    case "more": return fleetRankMore();
     case "demo": case "source": {
       if (fleetRank.mode === "live") { fleetRank.fromLive = true; fleetRank.mode = "demo"; }
       else if (fleetRank.fromLive && Store.ready()) fleetRank.mode = "live";

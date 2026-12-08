@@ -9,7 +9,7 @@ const flush = async () => { for (let i = 0; i < 30; i++) await Promise.resolve()
 const unit = (uid, side) => ({ uid, side, slot: 0, name: uid, img: "assets/gen/enemy-wolf.webp", atkType: "melee", elem: "plant", hp: 100, maxHp: 100, rage: 0, alive: true });
 
 async function harness(context, arena = false) {
-  const dom = new JSDOM(read("index.html"), { runScripts: "outside-only", url: "https://example.invalid/gacha/" });
+  const dom = new JSDOM(read("index.html"), { runScripts: "outside-only", pretendToBeVisual: true, url: "https://example.invalid/gacha/" });
   const w = dom.window, calls = [], dialogs = [], notices = [], hits = [], frames = new Map(), waits = [];
   context.after(() => w.close());
   let time = 0, serial = 0;
@@ -32,6 +32,7 @@ async function harness(context, arena = false) {
     window.api = { openBattleMenu, closeBattleMenu, exitBattleFromMenu, cycleBattleSpeed,
       setBattleSpeed, toggleBattlePause, stepBattle, battleDelay, playServerBattle,
       get battle() { return BAT; }, get running() { return battleRunning; },
+      stopForReplay() { BAT.abort = true; battleRunning = false; },
       async capture(run) { const original = playServerBattle; playServerBattle = async () => {}; try { await resumeBattle(run); if (run.arena) lastArenaResult = run.arena; } finally { playServerBattle = original; } }
     };
   `);
@@ -86,6 +87,17 @@ test("pause opens an accessible dialog immediately, traps focus and preserves th
   for (const speed of [2, 4, 1]) { api.cycleBattleSpeed(); assert.equal(api.battle.speed, speed); }
 });
 
+test("competition timeout notices survive skipped playback and remain plain text", async context => {
+  const h = await harness(context, true), battle = h.api.battle;
+  h.w.showLadderResult = () => {};
+  battle.report.events.push({kind:"notice",skill_name:"生命比例裁定：<script>左方</script>获胜",duration_ms:0,units:[],targets:[]});
+  battle.skip=true;
+  let done=false;const playing=h.api.playServerBattle(battle).then(()=>done=true);
+  await h.until(()=>done);await playing;
+  assert.ok(h.document.body.textContent.includes("生命比例裁定：<script>左方</script>获胜"));
+  assert.equal(h.document.querySelector('#battle-log script'),null);
+});
+
 test("menu freezes a running movement and resumes from the same frame", async context => {
   const h = await harness(context), battle = h.api.battle;
   const playing = h.api.playServerBattle(battle);
@@ -108,6 +120,36 @@ test("menu freezes a running movement and resumes from the same frame", async co
   assert.deepEqual(h.hits, [20, 30]);
   assert.equal(battle.waves[0][0].hp, 50);
   assert.deepEqual(h.calls, [{ runId: "menu-test", flee: undefined }]);
+});
+
+test("hiding a competition replay freezes movement until the player resumes", async context => {
+  const h = await harness(context, true), battle = h.api.battle;
+  h.w.showLadderResult = () => {};
+  Object.defineProperty(h.document, "hidden", { configurable: true, value: false });
+  const playing = h.api.playServerBattle(battle);
+  await flush(); await h.tick(80);
+  const actor = h.document.querySelector(".bm-actor"), position = actor.style.cssText;
+  Object.defineProperty(h.document, "hidden", { configurable: true, value: true });
+  h.document.dispatchEvent(new h.w.Event("visibilitychange"));
+  assert.equal(battle.menuPaused, true);
+  const clock = h.w.battlePlaybackTime(battle);
+  await h.tick(1000); await h.tick(1000);
+  assert.equal(actor.style.cssText, position); assert.equal(h.w.battlePlaybackTime(battle), clock);
+  assert.deepEqual(h.hits, []); assert.equal(h.calls.length, 0);
+  Object.defineProperty(h.document, "hidden", { configurable: true, value: false });
+  h.document.dispatchEvent(new h.w.Event("visibilitychange"));
+  await h.tick(500); assert.equal(battle.menuPaused, true);
+  h.api.closeBattleMenu(); await h.until(() => battle.settled); await playing;
+  assert.deepEqual(h.hits, [20, 30]); assert.equal(h.calls.length, 0);
+});
+
+test("an activity replay arriving in the background starts paused", async context => {
+  const h = await harness(context), report = h.api.battle.report;
+  h.api.stopForReplay();
+  Object.defineProperty(h.document, "hidden", { configurable: true, value: true });
+  await h.api.capture({ id: "background-replay", ready_at: 1000, result: report,
+    activity_battle: { mode: "guildwar", name: "saved report", report } });
+  assert.equal(h.api.battle.menuPaused, true); assert.equal(h.calls.length, 0);
 });
 
 test("pause between hits freezes later targets and the event snapshot", async context => {

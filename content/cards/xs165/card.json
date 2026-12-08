@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 255582,
-        "sha256": "c74cd2892e81ed56b8918cc30442095d740ae29cabfb200da30c16398aa2be0d",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2041630,
+        "sha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 旧帆米灰为主，婚绫绯红为辅，暮紫梭_1796335528236-j24m8wu2ita_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 255582,
-        "sha256": "c74cd2892e81ed56b8918cc30442095d740ae29cabfb200da30c16398aa2be0d",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2041630,
+        "sha256": "46fd342734b9c70a7c8cadabb0ac1759fd7bee47640deab1743d795691b2fe6d",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -393,19 +385,19 @@
     "ultimate": "bleeding moveBleed"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs165/card.json",
-      "sha256": "23ce90c3efe226b939297f0aaba825ad0f41bfcff148fe47cb2fab5036bde858"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

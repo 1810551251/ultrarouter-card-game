@@ -45,7 +45,7 @@ function voyageHarness(context) {
 test("voyage draws navigable desktop and portrait routes, independent modes and chapter gates", context => {
   const {dom,save,api,find,all} = voyageHarness(context);
   assert.equal(all("[data-voy-point]").length,8); assert.equal(all("[data-voy-mode]").length,3); assert.equal(all("[data-voy-chest]").length,3);
-  assert.ok(find(".map-panel > .map-scroll > #seaMap .voyage-route-plane")); assert.ok(find("#seaMap .voyage-ocean .voyage-depth")); assert.ok(find("#seaMap .voyage-landmark text"));
+  assert.ok(find(".map-panel > .map-scroll > #seaMap .voyage-route-plane")); assert.ok(find("#seaMap img.voyage-ocean")); assert.ok(find("#seaMap canvas.voyage-paths"));
   assert.equal(all(".voyage-island").length,8); assert.equal(all(".voyage-route").length,7); assert.equal(all(".voyage-node-portrait img").length,8);
   assert.ok(find(".map-panel > .map-back")); assert.ok(find(".map-panel > #wallet .wallet-plus")); assert.ok(find(".map-bottom-layer > #difficultyNav")); assert.ok(find(".map-bottom-layer > #starRewards"));
   find('[data-voy-step="1"]').click(); assert.match(find(".voy-status").textContent,/完成前章/); assert.match(find(".voy-heading").textContent,/海域1/);
@@ -56,9 +56,26 @@ test("voyage draws navigable desktop and portrait routes, independent modes and 
   find('[data-voy-mode="story"]').click();
   for (const [width,height,layout,box,left,top] of [[390,844,"portrait","0 0 400 640",95/400*100,530/640*100],[844,390,"compact","0 0 820 260",95/820*100,181/260*100],[1366,900,"landscape","0 0 820 510",87/820*100,((345-124)*1.28+94)/510*100]]) {
     dom.window.innerWidth=width; dom.window.innerHeight=height; dom.window.dispatchEvent(new dom.window.Event("resize"));
-    assert.equal(find(".voyage-world").dataset.layout,layout); assert.equal(find(".voyage-chart").getAttribute("viewBox"),box);
+    assert.equal(find(".voyage-world").dataset.layout,layout); assert.equal(`0 0 ${find('.voyage-paths').width} ${find('.voyage-paths').height}`,box);
     assert.ok(Math.abs(parseFloat(find("[data-voy-point]").style.left)-left)<.0001); assert.ok(Math.abs(parseFloat(find("[data-voy-point]").style.top)-top)<.0001);
   }
+});
+
+test("migration chapter detail displays the server six-slot roster, both bosses and generated scene", context => {
+  const {dom,api,book,save,find,all}=voyageHarness(context);
+  dom.window.eval(read('frontend/js/data/migration.js'));
+  dom.window.eval(read('frontend/js/features/voyage/migration-ui.js'));
+  const c=dom.window.MigrationCatalog.chapters[0],old=book.chapters[0];
+  book.chapters[0]={...old,id:c.id,name:c.name,landmark:c.landmark,routes:{story:['v5s1','v5s2','v5s3'],hard:['v5h1','v5h2','v5h3'],nightmare:['v5n1','v5n2']}};
+  for(const [id,n]of Object.entries(c.nodes))book.stages[id]={...legacy[0],id,name:n.name,description:n.description,kind:id.includes('s')?'story':id.includes('h')?'hard':'nightmare',captain_min:60,waves:1,enemyCount:6,enemyLv:n.level,mapChapter:c.id,img:c.image,hasBoss:!!n.boss,monsterTeam:n.team,mainBoss:n.boss,subBoss:n.deputy,prize:[{item:'gold',amount:100}]};
+  save.captain.level=150;api.renderStage();
+  find('[data-voy-point="v5s3"]').click();
+  assert.equal(all('.voy-migration-enemies figure').length,6);assert.equal(all('.voy-migration-enemies .is-boss').length,2);
+  assert.match(find('.voy-detail').textContent,/正 Boss/);assert.match(find('.voy-detail').textContent,/副 Boss/);
+  assert(find('.migration-art').style.backgroundImage.includes('c5.png'));
+  assert(!find('.voy-detail').textContent.includes('深渊主宰'));
+  assert.match(find('.voy-briefing').textContent,/沿用卡牌规则/);
+  find('[data-voy-start]').click();assert.equal(dom.window.started,'v5s3');
 });
 
 test("home star rewards count unique mainline records and deep-link to a claimable tier without claiming it", context => {
@@ -73,7 +90,7 @@ test("home star rewards count unique mainline records and deep-link to a claimab
   assert.equal(find('[data-voy-mode="hard"]').getAttribute("aria-pressed"),"true");
   assert.equal(find("[data-voy-chest-detail]").dataset.voyChestDetail,"c1-hard-1"); assert.equal(find("[data-voy-claim]").disabled,false);
   assert.match(find('[data-voy-chest="c1-hard-1"]').textContent,/可领取/); assert.match(find('[data-voy-chest="c1-hard-2"]').textContent,/还差 3 星/);
-  assert.equal(all('#starRewards .chest-art img[src^="assets/world/box_"]').length,3); assert.equal(find('#starRewards progress').max,9); assert.deepEqual(calls,[]);
+  assert.equal(all('#starRewards .chest-art img[src^="assets/gen/ui-box-"]').length,3); assert.equal(find('#starRewards progress').max,9); assert.deepEqual(calls,[]);
   api.closeOnly(); save.voyage_claims['c1-hard-1']=true; api.openVoyageChests(); assert.equal(find("[data-voy-chest-detail]").dataset.voyChestDetail,"c1-story-1");
   assert.match(find("[data-voy-claim]").textContent,/还差 5 星/); assert.equal(find("[data-voy-claim]").disabled,true);
   api.closeOnly(); delete api.Store.profile.voyage; api.renderVoyageSummary(); api.openVoyageChests();
@@ -89,6 +106,48 @@ test("locked resource previews name the fixed loot and direct links issue only t
   save.daily.voyage_attempts.res_manifest=0; api.openVoyage("resources","res_manifest"); find("[data-voy-start]").click(); assert.equal(dom.window.started,"res_manifest");
   assert.equal(save.stamina,120); assert.deepEqual(save.mats,{}); assert.deepEqual(save.stars,{});
   assert.equal(api.voyageStage("res_manifest").name,"领航抄录所");
+});
+
+test('daily families expand into server tiers and require both captain level and the preceding clear', context => {
+  const {api,book,save,find,all,calls}=voyageHarness(context);
+  const base=book.stages.res_manifest;
+  const ids=['res_manifest','res_manifest_lv70','res_manifest_lv80'];
+  ids.forEach((id,index)=>book.stages[id]={...base,id,name:`领航抄录所 · Lv.${60+10*index}`,captain_min:60+10*index,requires:index?[ids[index-1]]:[],group_id:'res_manifest',attempt_key:'res_manifest',prize:[{item:'field_notes',amount:2+index}],sweep_prize:[{item:'field_notes',amount:2+index}]});
+  book.stages.r1={...legacy.find(point=>point.id==='r1'),kind:'rift',group_id:'r1',captain_min:60,requires:[],unlockStage:''};
+  book.daily_groups=[{id:'res_manifest',name:'领航抄录所',kind:'resources',stages:ids},{id:'r1',name:'灼焰地宫',kind:'rift',stages:['r1']}];
+  api.openVoyage('resources');
+  assert.equal(find('[data-resource-page="rifts"]'),null);
+  assert.doesNotMatch(find('#page-home').textContent,/元素裂缝/);
+  find('[data-resource-page="daily"]').click();
+  assert.ok(find('[data-resource-page="rifts"]'));
+  find('[data-resource-group="res_manifest"]').click();
+  assert.equal(all('[data-voy-point]').length,3);
+  assert.match(find('.menu-subtitle').textContent,/通关上一档/);
+  save.captain.level=69;save.cleared.res_manifest=true;
+  find('[data-voy-point="res_manifest_lv70"]').click();
+  assert.equal(find('[data-voy-start]').disabled,true);assert.match(find('.voy-gate').textContent,/Lv\.70/);
+  api.closeOnly();save.captain.level=70;delete save.cleared.res_manifest;
+  api.openVoyage('resources','res_manifest_lv70');
+  assert.equal(find('[data-voy-start]').disabled,true);assert.match(find('.voy-gate').textContent,/通关/);
+  save.cleared.res_manifest=true;api.openVoyage('resources','res_manifest_lv70');
+  assert.equal(find('[data-voy-start]').disabled,false);assert.match(find('.voy-detail').textContent,/斥候札记.*×3/s);
+  save.daily.voyage_attempts.res_manifest=3;api.updateStageRunLimits();
+  assert.equal(find('[data-voy-start]').disabled,true);assert.match(find('.voy-gate').textContent,/零点刷新/);
+  api.closeOnly();find('[data-resource-page="daily"]').click();find('[data-resource-page="rifts"]').click();find('[data-resource-group="r1"]').click();
+  assert.equal(find('[data-voy-point]').dataset.voyPoint,'r1');
+  api.openVoyage('rifts','r1');assert.equal(find('[data-voy-detail]').dataset.voyDetail,'r1');
+  assert.equal(find('[data-voy-sweep]'),null);assert.deepEqual(calls,[]);
+});
+
+test('dragging the daily rail suppresses accidental navigation and supports arrow browsing', context => {
+  const {dom,api,find}=voyageHarness(context);
+  api.openVoyage('resources');const rail=find('.menu-grid');
+  Object.defineProperty(rail,'clientWidth',{value:800});rail.setPointerCapture=()=>{};
+  const pointer=(type,x)=>{const e=new dom.window.Event(type,{bubbles:true,cancelable:true});Object.assign(e,{pointerId:1,pointerType:'mouse',button:0,clientX:x});rail.dispatchEvent(e);};
+  pointer('pointerdown',500);pointer('pointermove',200);pointer('pointerup',200);
+  assert.equal(rail.scrollLeft,300);
+  find('[data-resource-page="daily"]').click();assert.equal(find('[data-resource-group]'),null);
+  find('[data-resource-scroll="1"]').click();assert.equal(rail.scrollLeft,940);
 });
 
 test("chest requires stars in the selected chapter and difficulty; posts only its stable claim key", async context => {
@@ -131,6 +190,24 @@ test("sweeps require three stars, available attempts and stamina and submit only
   save.daily.voyage_attempts.res_manifest=0; api.Store.activeRun={id:"in_progress"}; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="1"]').disabled,true);
   api.Store.activeRun=null; api.openVoyage("resources","res_manifest"); await find('[data-voy-sweep="3"]').onclick();
   assert.deepEqual(calls,[["voyage_sweep",{item_id:"res_manifest",count:3,choice:"2026-11-27"}]]); assert.equal(save.stamina,120); assert.equal(save.daily.voyage_attempts.res_manifest,0);
+});
+
+test("signed contracts default to stopping when complete and disclose the full-batch opt-out",async context=>{
+  const {save,api,find,calls}=voyageHarness(context);
+  api.Store.profile.dispatch=JSON.parse(read('backend/model/catalogs/gacha_dispatch.json'));
+  save.daily.dispatch={contract:{id:'courier',progress:1,claimed:false,rule:{target:2}}};
+  save.cleared.s1=true;save.stars.s1=3;
+  api.openVoyage('story','s1');
+  assert.equal(find('[data-voy-contract-stop]').checked,true);
+  assert.match(find('.voy-sweep').textContent,/关闭后整批扣费/);
+  await find('[data-voy-sweep="3"]').onclick();
+  assert.deepEqual(calls.at(-1),['voyage_sweep',{item_id:'s1',count:3,choice:'2026-11-27',stop_on_contract:true}]);
+  api.openVoyage('story','s1');find('[data-voy-contract-stop]').checked=false;
+  await find('[data-voy-sweep="3"]').onclick();
+  assert.equal(calls.at(-1)[1].stop_on_contract,false);
+  save.daily.dispatch.contract.progress=2;api.openVoyage('story','s1');
+  assert.equal(find('[data-voy-contract-stop]'),null);
+  assert.equal(save.stamina,120);
 });
 
 test("exhausted hard stages show an explicit paid sweep price and send server consent only when funded", async context => {

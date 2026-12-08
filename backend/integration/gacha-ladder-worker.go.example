@@ -11,14 +11,24 @@ import (
 // nodes safe. Pass the host's shutdown context; never start a goroutine per user.
 // Settlement uses the 21:00 Asia/Shanghai boundary, regardless of server timezone.
 func RunGachaLadderWorker(ctx context.Context) {
-	ticker := time.NewTicker(time.Minute)
+	ticker := time.NewTicker(5 * time.Second)
 	defer ticker.Stop()
+	var nextDailyCheck time.Time
 	for {
-		if err := SettleGachaLadder(ctx, time.Now()); err != nil && ctx.Err() == nil {
-			common.SysError("ranked arena settlement failed: " + err.Error())
+		if !time.Now().Before(nextDailyCheck) {
+			if err := SettleGachaLadder(ctx, time.Now()); err != nil && ctx.Err() == nil {
+				common.SysError("ranked arena settlement failed: " + err.Error())
+			}
+			if err := SettleGachaWorld(ctx, time.Now()); err != nil && ctx.Err() == nil {
+				common.SysError("world summon settlement failed: " + err.Error())
+			}
+			nextDailyCheck = time.Now().Add(time.Minute)
 		}
-		if err := SettleGachaWorld(ctx, time.Now()); err != nil && ctx.Err() == nil {
-			common.SysError("world summon settlement failed: " + err.Error())
+		if err := SettleGachaCompetitions(ctx, time.Now()); err != nil && ctx.Err() == nil {
+			common.SysError("game competition settlement failed: " + err.Error())
+		}
+		if err := SettleGachaGuildWars(ctx, time.Now()); err != nil && ctx.Err() == nil {
+			common.SysError("guild war settlement failed: " + err.Error())
 		}
 		select {
 		case <-ctx.Done():

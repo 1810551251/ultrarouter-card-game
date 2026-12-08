@@ -2,10 +2,6 @@
   "id": "c02",
   "name": "小满",
   "rarity": "R",
-  "sources": [
-    "summon",
-    "voyage"
-  ],
   "elem": "plant",
   "role": "support",
   "atkType": "ranged",
@@ -40,10 +36,6 @@
   "desc": "菜园少女，上阵时副本材料掉落+5%。",
   "battleImg": "content/cards/c02/assets/portrait-cut.webp",
   "fxColor": "#9adf6e",
-  "legacyImages": {
-    "assets/c02-xiaoman.webp": "content/cards/c02/assets/portrait.webp",
-    "assets/c02-xiaoman-cut.webp": "content/cards/c02/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -277,5 +269,21 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "嫩叶绿与麦穗黄为主，栗棕和奶白为辅"
+  },
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "丰收祝福",
+    "mult": 0,
+    "target": "team",
+    "healMult": 0.8,
+    "desc": "治疗全队（80%攻击），并提升本次副本材料掉落"
+  },
+  "sources": [
+    "summon",
+    "voyage"
+  ],
+  "legacyImages": {
+    "assets/c02-xiaoman.webp": "content/cards/c02/assets/portrait.webp",
+    "assets/c02-xiaoman-cut.webp": "content/cards/c02/assets/portrait-cut.webp"
   }
 }

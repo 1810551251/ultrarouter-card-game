@@ -89,6 +89,27 @@ test("permanent desks open a supported workshop for the current party without a 
   } finally { dom.window.close(); }
 });
 
+test("permanent activity entries and legacy deep links open the independent harbor shell", () => {
+  const dom=festivalHarness(),w=dom.window,d=w.document,calls=[];
+  try {
+    const permanent=d.createElement('div');permanent.id='festival-permanent';d.body.append(permanent);
+    w.workshopRules=()=>({});w.workshopTabKeys=()=>['overview','upgrade'];
+    w.harborDutyTabs=()=>({vigil:'夜巡仪轨',dispatch:'密务厅'});
+    w.openHarborDuty=(...args)=>calls.push(args);
+    w.openWorkshop=()=>assert.fail('harbor activities must not return to cultivation');
+    w.Store.mutate=()=>assert.fail('navigation cannot mutate the account');
+    w.SAVE.squad=['c01'];w.SAVE.girls={c01:{star:2}};
+    w.renderPermanentActivities();
+    permanent.querySelector('[data-desk="vigil"]').click();
+    permanent.querySelector('[data-desk="dispatch"]').click();
+    w.openActivityWorkshop('dispatch');
+    assert.deepEqual(calls,[['vigil','c01'],['dispatch','c01'],['dispatch','c01']]);
+    assert.equal(d.body.dataset.page,'page-festival');
+    w.harborDutyTabs=()=>({vigil:'夜巡仪轨'});w.renderPermanentActivities();
+    assert.equal(permanent.querySelector('[data-desk="dispatch"]'),null);
+  } finally {w.close();}
+});
+
 test("an open proposal crossing Beijing midnight offers the new rotation without spending an attempt", async () => {
   const dom = festivalHarness(), window = dom.window, doc = window.document;
   try {

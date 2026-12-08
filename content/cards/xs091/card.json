@@ -1,0 +1,653 @@
+{
+  "id": "xs091",
+  "name": "田雾牙",
+  "rarity": "A",
+  "elem": "plant",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#95bb80",
+  "desc": "田雾牙原穿一件漏风的铁戏衣，在堡垒外讨生活。人们肯为机关喝彩，没人肯记演员的名字。她攒钱把戏衣改得真能护人，又招了批不愿回原军的逃兵，立规矩：谁都得戴面具。厨子仝烟平提醒她，那个最小的孩子宁肯不吃热饭，也不露脸。她夸孩子守纪，一直没问对方是被谁伤的。",
+  "base": {
+    "hp": 1770,
+    "atk": 144,
+    "def": 114,
+    "spd": 91,
+    "spAtk": 120,
+    "spDef": 109,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs091-basic",
+      "name": "田雾牙·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs091-skill-1",
+      "name": "半帘雾",
+      "desc": "各造成 100% 物攻，60% 概率添加 1 层中毒；自身获得 10% 施放者最大生命 护盾。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "targetDescription": "敌方前排",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "半帘合肩：本次至少对一名敌方本体成功施加中毒时，自身护盾由10%提高至12%最大生命。每次施放仅强化这一份护盾；毒被抵抗时不增加，不延长护盾，也不免除背甲暴露。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 10,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs091-skill-2",
+      "name": "掀背开场",
+      "desc": "各造成 100% 特攻，70% 概率中毒 2 层；自己暴露 1 回合，受直接伤害 +20%。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "targetDescription": "敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs091-skill-3",
+        "name": "三转衣",
+        "desc": "普攻依次使用枪（对后排110%物攻）、矛（对前排130%物攻）、盾撞（常规100%物攻减怒10），三轮循环，不复制异能。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 110,
+            "unit": "%"
+          },
+          {
+            "value": 130,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs091/assets/portrait.webp",
+  "battleImg": "content/cards/xs091/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs091.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs091.png",
+        "file": "portrait.webp",
+        "bytes": 288552
+      },
+      "battle": {
+        "sourceFile": "xs091.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs091.png",
+        "file": "portrait-cut.webp",
+        "bytes": 288552
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs091",
+    "number": 91,
+    "name": "田雾牙",
+    "title": "百孔铁衣",
+    "rarity": "A",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "plant",
+    "elementLabel": "森",
+    "color": "#95bb80",
+    "group": "无主之地",
+    "faction": "驮址，逃兵营，随撤离的队伍走",
+    "origin": "天赋异能（三转衣、肩承）；百孔甲为自改戏衣",
+    "address": "驮址，逃兵营，随撤离的队伍走",
+    "biography": "田雾牙原穿一件漏风的铁戏衣，在堡垒外讨生活。人们肯为机关喝彩，没人肯记演员的名字。她攒钱把戏衣改得真能护人，又招了批不愿回原军的逃兵，立规矩：谁都得戴面具。厨子仝烟平提醒她，那个最小的孩子宁肯不吃热饭，也不露脸。她夸孩子守纪，一直没问对方是被谁伤的。",
+    "appearance": "百孔甲里的少女神气鲜明，雾紫短发被黑色细带束住额前，右眉尾一小段浅痕让灵动的紫瞳多了点不肯服输的锋芒。她穿灰白立领内衫和朱红短裙裤，外覆漆黑的轻量分片甲，肩壳弧线像并拢的双翼；胸前并排三枚小转盘面具，笑脸、闭口与垂眉各自精巧，腰后的排雾孔泛着淡紫金属光。她抬肩试一试铰链，再把护甲下歪着的布补丁按平，清秀的脸上露出得意笑意。机关翻开时动作像登台谢幕，却总会先看看旁人有没有被突然的声响吓到。",
+    "event": "旧部包围逃兵，要把他们抓回去。她怕被背后的人认出真面目，迟迟不开全雾。最小的孩子摘下面具：脸上的旧疤，正是从前替她守背时留下的，今天还愿意再站在那里。她把装着真名的名牌扣在背上，彻底掀甲，一队人随雾出了谷。活下来的人，此后可以自己决定戴不戴面具。",
+    "abilities": [
+      {
+        "name": "三转衣",
+        "description": "她把胸盘转过一面，铁衣便应着面具依次摆出响铳、长矛和盾三副模样，从观众席看去，每次只有一个影子伸到灯前。轮到盾面时，响铳早已收在衣里。要请她同时举盾又扮持矛武士，得把戏分两场演。"
+      },
+      {
+        "name": "肩承",
+        "description": "有重物当面撞近，她稍屈宽甲的肩，整件铁衣便替她一同受力。那一下从肩壳传到衣角，站在后面能听见甲片响个遍，她还撑得住。甲的晃动没有收住时再来第二下，旧衣不会再白白替她接，得请守背的人照看。"
+      },
+      {
+        "name": "半帘雾",
+        "description": "背甲闭着，紫雾只能从肩侧向前吐，在铁衣面前垂成不宽的半面帘。迎面穿来的人脚步慢下去，两旁和身后却仍能正常行走。单把肩膀侧给后头的人看，雾帘也不会凭空加宽，护不到逃在后边的孩子。"
+      },
+      {
+        "name": "掀背开场",
+        "description": "整副背甲掀起，沿排孔散开的紫雾才会越过双肩，盖到两侧和身后。远看是戏衣忽然宽了一倍，她的灰帆布后背却赤裸裸朝着人。等最后一缕雾散去，沉重的甲片还要陆续归位，这段空当，只能把后背交给旁人。"
+      }
+    ],
+    "related": "仝烟平（厨子）、最小的孩子、旧部",
+    "skills": [
+      {
+        "id": "xs091-skill-1",
+        "name": "半帘雾",
+        "type": "小技能",
+        "target": "敌方前排",
+        "text": "各造成 100% 物攻，60% 概率添加 1 层中毒；自身获得 10% 施放者最大生命 护盾。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "半帘合肩：本次至少对一名敌方本体成功施加中毒时，自身护盾由10%提高至12%最大生命。每次施放仅强化这一份护盾；毒被抵抗时不增加，不延长护盾，也不免除背甲暴露。",
+        "visual": "宽铁肩先沉下去，甲片沿肩壳依次叩响，紫雾从肩侧排孔垂成半帘；前方亮起细密毒点，回卷的铜色甲影则一层层扣回她胸前。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "半帘雾",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs091-skill-2",
+        "name": "掀背开场",
+        "type": "必杀",
+        "target": "敌方全体",
+        "text": "各造成 100% 特攻，70% 概率中毒 2 层；自己暴露 1 回合，受直接伤害 +20%。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "整副背甲掀起，沿排孔散开的紫雾才会越过双肩，盖到两侧和身后。远看是戏衣忽然宽了一倍，她的灰帆布后背却赤裸裸朝着人。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "掀背开场",
+        "quantities": [
+          {
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "value": 70,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs091-skill-3",
+        "name": "三转衣",
+        "type": "被动",
+        "target": "自身",
+        "text": "普攻依次使用枪（对后排110%物攻）、矛（对前排130%物攻）、盾撞（常规100%物攻减怒10），三轮循环，不复制异能。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她把胸盘转过一面，铁衣便应着面具依次摆出响铳、长矛和盾三副模样，从观众席看去，每次只有一个影子伸到灯前。轮到盾面时，响铳早已收在衣里。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "三转衣",
+        "quantities": [
+          {
+            "value": 110,
+            "unit": "%"
+          },
+          {
+            "value": 130,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs091-basic",
+      "name": "田雾牙·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "背甲一掀，整行紫色排雾孔下，只是一件灰帆布衬衣，靠肩胛的那处补丁缝得歪歪扭扭。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "三转衣",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1770,
+      "speed": 91,
+      "atk": 144,
+      "def": 114,
+      "spAtk": 120,
+      "spDef": 109
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与守护定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "半帘雾 · 专精",
+        "text": "护盾存在时效果抵抗 +15%。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs092",
+        "targetIds": [
+          "xs092"
+        ],
+        "name": "田雾牙 × 仝烟平",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +10%",
+        "percent": 10,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs116",
+        "targetIds": [
+          "xs116"
+        ],
+        "name": "田雾牙 × 鞠沉碧",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +10%",
+        "percent": 10,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs092",
+        "name": "仝烟平",
+        "type": "生平原句",
+        "text": "厨子仝烟平提醒她，那个最小的孩子宁肯不吃热饭，也不露脸。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Don_Krieg",
+      "originalName": "克利克",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "091-田雾牙百孔铁衣",
+      "image": "assets/characters/Don_Krieg.jpg",
+      "face": "assets/characters/Don_Krieg-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c08+c22",
+      "originalSkillNames": [
+        "铠甲·毒枪",
+        "MH5·毒气弹",
+        "武器库"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "需要准备回合；引爆消耗状态；百分比伤害对 首领 有上限。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/tank",
+        "anchorIds": [
+          "c08",
+          "c22"
+        ],
+        "anchorNames": [
+          "小椛",
+          "榛果"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1475,
+          "atk": 115,
+          "def": 101.5,
+          "spd": 90.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 1770,
+          "atk": 143.75,
+          "def": 111.65,
+          "spd": 90.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 525,
+            "speed": 25,
+            "atk": 30,
+            "def": 52,
+            "spAtk": 25,
+            "spDef": 50
+          },
+          "base": {
+            "hp": 525,
+            "atk": 30,
+            "def": 52,
+            "spd": 25
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 525,
+          "mainAttack": 30,
+          "defense": 51,
+          "speed": 25
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.833333333,
+          "physicalDefense": 1.019607843,
+          "specialDefense": 0.980392157
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "要请她同时举盾又扮持矛武士，得把戏分两场演。甲的晃动没有收住时再来第二下，旧衣不会再白白替她接，得请守背的人照看。",
+    "mechanic": {
+      "title": "百孔铁衣",
+      "summary": "半帘雾：各造成 100% 物攻，60% 概率添加 1 层中毒；自身获得 10% 施放者最大生命 护盾。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 掀背开场：各造成 100% 特攻，70% 概率中毒 2 层；自己暴露 1 回合，受直接伤害 +20%。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "highlights": [
+        "三转衣",
+        "肩承",
+        "半帘雾",
+        "掀背开场"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "三转衣",
+        "text": "要请她同时举盾又扮持矛武士，得把戏分两场演。"
+      },
+      {
+        "name": "肩承",
+        "text": "甲的晃动没有收住时再来第二下，旧衣不会再白白替她接，得请守背的人照看。"
+      },
+      {
+        "name": "半帘雾",
+        "text": "单把肩膀侧给后头的人看，雾帘也不会凭空加宽，护不到逃在后边的孩子。"
+      },
+      {
+        "name": "掀背开场",
+        "text": "等最后一缕雾散去，沉重的甲片还要陆续归位，这段空当，只能把后背交给旁人。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：漆黑与朱红；辅色：帆布灰；点缀：雾紫。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs091-basic",
+          "name": "田雾牙·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "背甲一掀，整行紫色排雾孔下，只是一件灰帆布衬衣，靠肩胛的那处补丁缝得歪歪扭扭。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "三转衣"
+        },
+        "skills": [
+          {
+            "id": "xs091-skill-1",
+            "name": "半帘雾",
+            "type": "小技能",
+            "target": "敌方前排",
+            "text": "各造成 100% 物攻，60% 概率添加 1 层中毒；自身获得 10% 施放者最大生命 护盾。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "半帘合肩：本次至少对一名敌方本体成功施加中毒时，自身护盾由10%提高至12%最大生命。每次施放仅强化这一份护盾；毒被抵抗时不增加，不延长护盾，也不免除背甲暴露。",
+            "visual": "宽铁肩先沉下去，甲片沿肩壳依次叩响，紫雾从肩侧排孔垂成半帘；前方亮起细密毒点，回卷的铜色甲影则一层层扣回她胸前。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "半帘雾",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs091-skill-2",
+            "name": "掀背开场",
+            "type": "必杀",
+            "target": "敌方全体",
+            "text": "各造成 100% 特攻，70% 概率中毒 2 层；自己暴露 1 回合，受直接伤害 +20%。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "整副背甲掀起，沿排孔散开的紫雾才会越过双肩，盖到两侧和身后。远看是戏衣忽然宽了一倍，她的灰帆布后背却赤裸裸朝着人。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "掀背开场"
+          },
+          {
+            "id": "xs091-skill-3",
+            "name": "三转衣",
+            "type": "被动",
+            "target": "自身",
+            "text": "普攻依次使用枪（对后排110%物攻）、矛（对前排130%物攻）、盾撞（常规100%物攻减怒10），三轮循环，不复制异能。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她把胸盘转过一面，铁衣便应着面具依次摆出响铳、长矛和盾三副模样，从观众席看去，每次只有一个影子伸到灯前。轮到盾面时，响铳早已收在衣里。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "三转衣"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "front p100 poison",
+    "ultimate": "all m100 poison"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

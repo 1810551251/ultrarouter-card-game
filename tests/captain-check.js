@@ -35,7 +35,6 @@ function dailyNavigation(context) {
     openWorkshop:(id,tab) => destinations.push(["workshop",id,tab]),
     selectAtelierGear:slot => destinations.push(["gear",slot]),
     selectTrainingPanel:panel => destinations.push(["training",panel]),
-    selectEffortStat:stat => destinations.push(["effort",stat]),
     atelierGearQuote:() => ({levelCost:0,canUpgrade:false}),
     trainingSkillQuote:() => ({learned:5,cap:5,count:0}),
     trainingQuote:() => ({}),
@@ -95,7 +94,7 @@ test("home portrait opens a personal dossier with confirmed XP, full-card collec
   assert.equal(record["玩家 ID"],"42"); assert.equal(record["所属公会"],"纸鹤"); assert.equal(record["图鉴收藏率"],"66.7%（2/3）"); assert.equal(record["伙伴数量"],"2");
   assert.equal(record["主线副本星数"],"17 / 156"); assert.equal(record["当前体力"],"131 / 120"); assert.match(find(".captain-dossier p").textContent,/实际消耗 1 点体力.*1 点船长经验/);
   document.dispatchEvent(new document.defaultView.KeyboardEvent("keydown",{key:"Escape"})); assert.equal(document.activeElement,opener); assert.equal(find("#modal-mask").classList.contains("hidden"),true);
-  for (const [target,result] of [["story","voyage:story"],["chests","chests"],["inbox","mail:inbox"],["redeem","mail:redeem"],["journal","page-captain"]]) {
+  for (const [target,result] of [["story","voyage:story"],["chests","chests"],["inbox","mail:inbox"],["journal","page-captain"]]) {
     api.openCaptainProfile(opener); find(`[data-captain-dest="${target}"]`).click(); assert.equal(pages.at(-1),result);
   }
   state.squad=[]; api.renderCaptainSummary(); assert.equal(find("#captain-home-face img").getAttribute("src"),"assets/c01.webp"); assert.deepEqual(calls,[]);
@@ -243,9 +242,9 @@ test("cultivation duties choose a usable upgrade destination from confirmed inve
       expected:[["workshop","c01","training"],["training","breakthrough"]]
     },
     {
-      name:"effort materials select the qualified stat",
-      prepare:({window}) => { window.trainingQuote=(id,stat) => ({canTrain:id === "c01" && stat === "atk"}); },
-      expected:[["workshop","c01","training"],["training","effort"],["effort","atk"]]
+      name:"effort materials open random cultivation without a stat selection",
+      prepare:({window}) => { window.trainingQuote=id => ({canTrain:id === "c01"}); },
+      expected:[["workshop","c01","training"],["training","effort"]]
     },
     {
       name:"unaffordable progress still opens a nonmax equipment slot for inspection",

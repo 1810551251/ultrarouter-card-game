@@ -21,20 +21,80 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs183-basic",
       "name": "卓素枕·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs183-skill-1",
       "name": "找梦脚",
-      "desc": "对一名敌人造成160%攻击伤害。",
-      "target": "enemy",
+      "desc": "守候一名已有友方梦源的敌人。",
+      "targetDescription": "一名已有梦源的敌方本体",
       "cooldown": 2,
-      "mult": 1.6
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "梦源牵制",
+        "守梦",
+        "轻扰",
+        "实扣怒气"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs183-skill-2",
+      "name": "熬过更点",
+      "desc": "预定一次轮末更点，原梦仍存时实扣至多15怒。",
+      "targetDescription": "守护期间仍未醒的梦者",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "枕套里的糖：本次确实折过1次轻扰，且原梦完整守到更点时，实扣上限由15怒增至18怒；目标现有怒气仍是上限。",
+      "tags": [
+        "梦源牵制",
+        "守梦",
+        "轻扰",
+        "实扣怒气"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs183-skill-3",
+        "name": "折一声",
+        "desc": "每次守梦只可挡1次未造成直接伤害的普通声响惊扰。直接受创、救醒、净化和主动收梦照常结束梦源，不挡第二声。",
+        "targetDescription": "当前守着的梦",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "梦源牵制",
+          "守梦",
+          "轻扰",
+          "实扣怒气"
+        ]
+      },
+      {
+        "atlasSkillId": "xs183-skill-4",
+        "name": "展被",
+        "desc": "原梦或床位消失立刻清除守候、枕褶及待收的更点；解除后即使原人又入梦也算另1场，不能靠被角补梦或续床。",
+        "targetDescription": "原梦解除时",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "梦源牵制",
+          "守梦",
+          "轻扰",
+          "实扣怒气"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs183/assets/portrait.webp",
   "battleImg": "content/cards/xs183/assets/portrait-cut.webp",
@@ -43,39 +103,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 枕布米白为主，熄灯靛青为辅，田埂灰_1796282986778-6xo0j1i1qit_01.png",
         "sourceSha256": "62d0bba0988b5ab4928d0d830a41ed20f02f29005272224076bd2c207a1f42cf",
-        "sha256": "201c3a2587298c3235ca077ee93174c212347cbee59f616c560c7d2e7c2f3129",
+        "sha256": "fe13a20ac1b2d1e12eaf675240ed77c47bcd901b6575364ce218ff2330184aff",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 186038,
-        "originalWebpSha256": "fe13a20ac1b2d1e12eaf675240ed77c47bcd901b6575364ce218ff2330184aff",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-a4a99058-4b15-4b4a-9cf3-17b4e74dc1ff.png",
         "sourceSha256": "38fca45c95edcc9de2c170be70750bc31025fa20d003f3ea26bbb6b396c629fd",
-        "sha256": "2a037b53bb90be3d3638763ba3d67a45f90181881aa4b0ebab4ea7c98435768c",
+        "sha256": "a5af3a2d7bb197c152a3cb8d672ed1bd88840d00bbda004acc052eadb83c5ac0",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.616519,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 144676,
-        "originalWebpSha256": "a5af3a2d7bb197c152a3cb8d672ed1bd88840d00bbda004acc052eadb83c5ac0",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -303,25 +353,18 @@
     "small": "dream vigil",
     "ultimate": "dream nightWatch"
   },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "找梦脚",
+    "desc": "对一名敌人造成160%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 1.6
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 15,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs183/card.json",
-      "sha256": "2fb52368ffd932c2586305656943174f959e6f6958423d881f82619b971a0ece",
-      "rarity": "SR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 15
 }

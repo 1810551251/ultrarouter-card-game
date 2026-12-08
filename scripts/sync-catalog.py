@@ -50,9 +50,13 @@ def load_units(root=ROOT):
                     fail('Invalid legacy image mapping for '+identity)
                 aliases[old] = target
             if group == 'cards':
-                if unit.get('rarity') not in {'R', 'S', 'SR', 'SSR'} or not all(name in unit.get('skills', {}) for name in ('normal', 'skill')):
+                if unit.get('rarity') not in {'B', 'A', 'R', 'S', 'SR', 'SSR'} or not all(name in unit.get('skills', {}) for name in ('normal', 'skill')):
                     fail('Invalid rarity or skills for '+identity)
+                if unit.get('atlas', {}).get('rarity', unit['rarity']) != unit['rarity']:
+                    fail('Atlas/gameplay rarity mismatch for '+identity)
                 sources = unit.get('sources', ['summon'])
+                if unit['rarity'] in {'SR', 'SSR'} and 'voyage' in sources and 'summon' in sources:
+                    fail('Farmable high-rarity card cannot enter permanent summon: '+identity)
                 preview = unit.get('availability') == 'preview'
                 if unit.get('availability') not in {None, 'preview'}:
                     fail('Unknown card availability: '+identity)

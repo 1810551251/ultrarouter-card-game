@@ -1,12 +1,12 @@
 {
   "id": "xs030",
   "name": "段乌青",
+  "rarity": "SR",
   "elem": "dark",
+  "role": "assault",
   "atkType": "melee",
   "fxColor": "#b39bdc",
   "desc": "白旌诸堡的裁石人段乌青一心要拜名匠许单舟，拿不出学费，竟把家里的祖像翻过身磨平，刻出三幅摹样。许单舟收了他，头一道功课却是凭记忆把祖父刻回来。七年过去，段乌青仍拿不准祖父哪只眼小些。他切碑最拿手，却渐渐不敢接分家、刻名的活：有些石头一分两半，做得再干净也放不回原处。",
-  "img": "content/cards/xs030/assets/portrait.webp",
-  "battleImg": "content/cards/xs030/assets/portrait-cut.webp",
   "base": {
     "hp": 1693,
     "atk": 416,
@@ -19,27 +19,181 @@
     "ehr": 0,
     "res": 20
   },
-  "rarity": "SR",
-  "role": "sdps",
-  "sources": [
-    "choice"
-  ],
-  "dupGain": 15,
-  "matBonus": 0,
   "skills": {
     "normal": {
+      "atlasSkillId": "xs030-basic",
       "name": "段乌青·普攻",
-      "target": "enemy",
-      "mult": 1,
-      "desc": "对一名敌人造成100%攻击伤害。"
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
     },
     "skill": {
+      "atlasSkillId": "xs030-skill-1",
       "name": "冷壳开眼",
-      "target": "enemy",
-      "mult": 1.6,
-      "defBreak": 20,
-      "defBreakTurns": 2,
-      "desc": "对一名敌人造成160%攻击伤害；防御降低20%。"
+      "desc": "160% 物攻；+1 层釉裂；对破甲或冰冻目标追 50%（仅一次）。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "targetDescription": "敌方一列",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "器物",
+        "意志",
+        "陶"
+      ],
+      "quantities": [
+        {
+          "value": 160,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 50,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs030-skill-2",
+      "name": "九影拆面",
+      "desc": "3 段各 115% 物攻；每段 +1 层流血（上限 3）；目标有釉裂时，第三段引爆，每层 +20%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "循纹末刃：第三段 115% → 125%。",
+      "tags": [
+        "器物",
+        "意志",
+        "陶"
+      ],
+      "quantities": [
+        {
+          "value": 115,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs030-skill-3",
+        "name": "三叩同纹",
+        "desc": "连续普攻同一目标时，第二次 +50%、第三次 +90% 物攻。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "器物",
+          "陶"
+        ],
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 90,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs030-skill-4",
+        "name": "逆纹撑刃",
+        "desc": "首次生命 <30% 时获得破釜 2 回合：吸血 20%，受治疗 -30%。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术",
+          "陶"
+        ],
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs030/assets/portrait.webp",
+  "battleImg": "content/cards/xs030/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "palette": "青石灰与墨蓝为主，冷白刀锋和淡紫发梢点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "cutout": {
+        "sourceFile": "image-1e7e8358-546a-45a1-94b6-cc2374dbe1c6.png",
+        "sourceSha256": "db7f2d7679b841885792cbf205fd51f0878afc6e864b9356930564cf48a076da",
+        "sha256": "c24663361cb3ecb5154397f92057f5632cbcdeee4fbc4da95eefbf5ef16bda69",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.665271,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      },
+      "portrait": {
+        "sourceFile": "image-8ecbc31f-719f-4139-90dc-e8e023f8802a.png",
+        "sourceSha256": "dfc060330686f81bffd64226fe9393dd83f2bcf99e66deceae2b5d03939e4e6f",
+        "sha256": "4111a26774b4954bd339010ed5a63935818d53e2a54123d520f588929f291d72",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      }
     }
   },
   "atlas": {
@@ -587,64 +741,27 @@
       }
     }
   },
-  "art": {
-    "status": "delivered",
-    "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
-    "appearanceVersion": 2,
-    "palette": "青石灰与墨蓝为主，冷白刀锋和淡紫发梢点缀",
-    "importedAt": "2026-12-03",
-    "deliverySource": "user-provided",
-    "assets": {
-      "cutout": {
-        "sourceFile": "image-1e7e8358-546a-45a1-94b6-cc2374dbe1c6.png",
-        "sourceSha256": "db7f2d7679b841885792cbf205fd51f0878afc6e864b9356930564cf48a076da",
-        "sha256": "a49b48af3405aa08e7050e925eebb0be546b38621390f75cfc166e6434e0a087",
-        "width": 1024,
-        "height": 1535,
-        "transparentFraction": 0.665271,
-        "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 146852,
-        "originalWebpSha256": "c24663361cb3ecb5154397f92057f5632cbcdeee4fbc4da95eefbf5ef16bda69",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      },
-      "portrait": {
-        "sourceFile": "image-8ecbc31f-719f-4139-90dc-e8e023f8802a.png",
-        "sourceSha256": "dfc060330686f81bffd64226fe9393dd83f2bcf99e66deceae2b5d03939e4e6f",
-        "sha256": "d319ccab78e3beac3cb9a471db667df49ae2972c316711e423133c3dc44ce625",
-        "width": 1024,
-        "height": 1536,
-        "transparentFraction": 0.0,
-        "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 178998,
-        "originalWebpSha256": "4111a26774b4954bd339010ed5a63935818d53e2a54123d520f588929f291d72",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      }
-    }
-  },
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs030/card.json",
-      "sha256": "b5cac75bf70729161894d896fd01be1028479a5cc0c37663ecdd0dea15496b1d",
-      "rarity": "SR"
-    },
-    "pending": [
-      "ultimate",
-      "unique-effects-and-synergies",
-      "final-character-art"
-    ],
-    "source_combat_profile": "company"
-  },
   "statProfile": "atlas-initial",
   "initialStars": 4,
-  "combatStatus": "configured"
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "col p160 glaze",
+    "ultimate": "highHp p115x3 bleed"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "冷壳开眼",
+    "target": "enemy",
+    "mult": 1.6,
+    "defBreak": 20,
+    "defBreakTurns": 2,
+    "desc": "对一名敌人造成160%攻击伤害；防御降低20%。"
+  },
+  "sources": [
+    "choice"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
 }

@@ -224,7 +224,14 @@ func TestGachaHighSeasProgressionAndCardSources(t *testing.T) {
 					delete(state.Cleared, point.Requires[0])
 					require.ErrorIs(t, checkGachaVoyagePoint(state, point), ErrGachaLocked)
 					if tier == 2 {
-						require.NotNil(t, gachaGirl(point.Guard))
+						if len(point.MonsterTeam) > 0 {
+							require.Len(t, point.MonsterTeam, GachaSquadLimit)
+							if point.HasBoss {
+                                require.Contains(t, point.MonsterTeam, point.MainBoss)
+                                require.Contains(t, point.MonsterTeam, point.SubBoss)
+                                require.NotEqual(t, point.MainBoss, point.SubBoss)
+                            }
+						} else { require.NotNil(t, gachaGirl(point.Guard)) }
 					}
 				}
 			}

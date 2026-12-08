@@ -3,7 +3,7 @@
   "name": "段鸣铁",
   "rarity": "SSR",
   "elem": "earth",
-  "role": "sdps",
+  "role": "assault",
   "atkType": "melee",
   "fxColor": "#c6ac80",
   "desc": "段鸣铁从替人认回旧铁的小贩，做成一艘回收船的船长。失去左臂后，他用废铁给自己接上新手，最值钱的一次却是用它从沉泥里找出一把满口缺牙的菜刀。十几户都认得，那是流动伙房曾给整街人做饭的刀。他请桑阙音作副手：她负责听清船底有没有人，他决定是拿这一船铁挣钱，还是先救对方。",
@@ -22,17 +22,21 @@
   "skills": {
     "normal": {
       "name": "段鸣铁·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "断臂拾铁",
-      "desc": "对一名敌人造成140%攻击伤害。",
-      "target": "enemy",
-      "cooldown": 3,
-      "mult": 1.4
+      "desc": "【收集】默认对敌方前排各造成140%物攻；本次命中护盾的目标各让段鸣铁获得1层战意，每次最多2层；至少命中1名本体时再获得1块金属。没有护盾也能缓慢收集金属，不凭空获得战意。\n【赋予】出手前可消耗1块金属改选一列，对前后排各造成125%物攻；两个存活目标均未被技能无效／无敌挡住时，前排获北极、后排获南极，持续各自接下来2次行动。只有一人时只造成160%物攻，不产生连接，也不返还金属；该分支不获得收集分支的战意和金属。已有连接时自动收集，否则有完整敌列且有金属时自动赋予。",
+      "target": "specialist",
+      "cooldown": 3
+    },
+    "xs121-skill-2": {
+      "name": "压芯远送",
+      "desc": "【架炮】消耗100怒气；有至少2层战意时消耗2层，对本列各造成260%物攻；不足时不消耗战意，倍率改为190%物攻。本次伤害按施放前战意加成快照，施放后已消耗层数不再提供攻击。\n【金属炮芯】可在锁定前额外消耗2块金属，使主目标本次穿防增加20%，总穿防不超过60%；不增加另一目标穿防。默认保留金属供11星双发，未解锁11星则有2块即使用。炮芯与双发互斥，同一块金属不能支付两种效果。\n【后坐力】攻击结束后速度降低20%持续1次行动；各段都受数值护盾和技能无效，一次无效阻止该目标整次炮击，不自动改打另一列。",
+      "target": "specialist"
     }
   },
   "img": "content/cards/xs121/assets/portrait.webp",
@@ -41,7 +45,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -63,13 +67,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 220774,
-        "sha256": "135af80d24ca213d56327d61ba2b7b35a396f983740f92b1ea1eb7f1023efe0a",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "3a778ddcbcd7c2965d9cf8e92e7ef5c2b62eb2e98b2732fe1666f43840fe6670",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1963010,
+        "sha256": "3a778ddcbcd7c2965d9cf8e92e7ef5c2b62eb2e98b2732fe1666f43840fe6670",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "image-d4338809-b870-4931-af16-31a823d0f9c2.png",
@@ -88,13 +88,9 @@
           1506
         ],
         "file": "portrait-cut.webp",
-        "bytes": 138720,
-        "sha256": "2410cf09f81633b362ad3b007c79bf39904733b10b67783b70b912e45d47d2e0",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "3f87e450bd8a1bfd75d0d61dce965b282a45cfed14f5673324dd237336aae0a9",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1097766,
+        "sha256": "3f87e450bd8a1bfd75d0d61dce965b282a45cfed14f5673324dd237336aae0a9",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -653,6 +649,7 @@
       }
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -660,23 +657,16 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "断臂拾铁",
+    "desc": "对一名敌人造成140%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 1.4
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs121/card.json",
-      "sha256": "f0bc6383c21a546944660457eaf522cf0e4c6fd3f636b89e5a132b90fb88c043",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

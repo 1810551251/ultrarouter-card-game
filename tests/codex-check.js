@@ -36,7 +36,7 @@ function harness(context) {
   w.addEventListener("error", event => errors.push(event.message));
   w.Storage.prototype.getItem = function(key) { storage.push(["read",key]); return JSON.stringify({ acquired:["c03","c11"], stars:99 }); };
   w.Storage.prototype.setItem = function(key) { storage.push(["write",key]); };
-  w.eval(["config", "store", "data", "ui", "progression", "battle", "codex-data", "codex"].map(name => read(scriptPath(name))).join("\n;\n") + `
+  w.eval(["config", "store", "data", "ui", "workshop", "progression", "battle", "codex-data", "codex"].map(name => read(scriptPath(name))).join("\n;\n") + `
     function requireGame() { return Store.ready(); }
     renderTopbar = () => {};
     toast = () => {};
@@ -71,20 +71,17 @@ function harness(context) {
   return {w,d,api,calls,pending,storage,errors,effects,card,action,visibleIds,change,signOut(){signedIn=false;}};
 }
 
-test("preview dossiers display full source skills without acquisition or formation mutations", async context => {
-  const h=harness(context), card=h.api.CODEX_PREVIEWS.find(girl=>girl.id==="xs182");
+test("formerly preview-only dossiers now expose synced skills and server-owned acquisition", async context => {
+  const h=harness(context), card=h.api.GIRLS.find(girl=>girl.id==="xs182");
   assert.ok(card);
-  assert(!h.api.GIRLS.some(girl=>girl.id===card.id));
+  assert(!h.api.CODEX_PREVIEWS.some(girl=>girl.id===card.id));
   h.api.openCodex(card.id);
-  assert.equal(h.card(card.id).dataset.status,"preview");
-  assert.match(h.d.querySelector("#codex-detail").textContent,/图鉴预览/);
+  assert.notEqual(h.card(card.id).dataset.status,"preview");
+  assert.doesNotMatch(h.d.querySelector("#codex-detail").textContent,/专属机制尚未接入/);
   for (const skill of card.atlas.skills) includesProse(h.d.querySelector("#codex-detail"),skill.text);
-  assert.equal(h.action("unlock"),null);
-  assert.equal(h.action("workshop"),null);
-  await h.api.unlockCodexHero(card.id);
+  assert.equal(h.action("unlock").disabled,true);
   h.d.querySelector('[data-codex-tab="sources"]').click();
-  assert.match(h.d.querySelector("#codex-detail").textContent,/暂未开放获取/);
-  assert.equal(h.action("source"),null);
+  assert.ok(h.action("source"));
   assert.deepEqual(h.calls,[]);
   assert.deepEqual(h.errors,[]);
 });
@@ -99,6 +96,9 @@ test("xs039 displays imported skills, keeps design-only milestones explicit, and
   const calls=[];
   h.w.selectDrawPool=pool=>calls.push(pool);
   h.action("source").click();
+  assert.equal(h.d.body.dataset.page,"page-codex");
+  assert.deepEqual(calls,[]);
+  h.w.followMaterialSource("shards:xs039","world");
   assert.equal(h.d.body.dataset.page,"page-gacha");
   assert.deepEqual(calls,["world"]);
   h.api.openCodex("xs039");
@@ -106,19 +106,19 @@ test("xs039 displays imported skills, keeps design-only milestones explicit, and
   assert.deepEqual(h.storage,[]);
 });
 
-test("the B-grade atlas entry keeps its source quality visible while gameplay uses the lowest supported tier", async context => {
+test("B rarity is identical in the atlas, gameplay catalog and acquisition view", async context => {
   const h=harness(context), girl=h.api.GIRLS.find(entry=>entry.id==="xs097");
-  assert.equal(girl.rarity,"R");
+  assert.equal(girl.rarity,"B");
   assert.equal(girl.atlas.rarity,"B");
   h.api.openCodex("xs097");
   assert.equal(h.card("xs097").dataset.rarity,"B");
   assert.match(h.card("xs097").textContent,/B ·/);
   assert.equal(h.d.querySelector("#codex-detail .cx-badge").textContent,"B");
   h.d.querySelector("[data-codex-rarity='B']").click();
-  assert.deepEqual(h.visibleIds(),["xs097"]);
+  assert.deepEqual(h.visibleIds(),["xs062","xs063","xs088","xs089","xs097"]);
   h.api.currentCodex().tab="sources";
   h.api.renderCodex();
-  assert.match(h.d.querySelector("#codex-detail").textContent,/原档案品质为 B；当前玩法按 R 档接入/);
+  assert.doesNotMatch(h.d.querySelector("#codex-detail").textContent,/当前玩法按 R 档接入/);
   assert.deepEqual(h.errors,[]);
 });
 

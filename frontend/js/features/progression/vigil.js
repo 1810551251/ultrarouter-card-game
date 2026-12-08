@@ -1,3 +1,7 @@
+// Standalone legacy fixtures may omit the harbor shell; the shipped UI always uses it.
+function vigilView() { return typeof currentHarborDuty === "function" ? currentHarborDuty() : currentWorkshop(); }
+function paintVigil(focus) { if (typeof paintHarborDuty === "function") paintHarborDuty(focus); else paintWorkshop(focus); }
+
 const VIGIL_SIGNS = {lantern:"✧",tide:"≋",ward:"⟐"};
 let vigilPending = null;
 
@@ -33,19 +37,19 @@ function vigilQuote(id, choice, aspectID) {
 }
 
 function selectVigilPath(id) {
-  const view = currentWorkshop();
+  const view = vigilView();
   if (view?.tab !== "vigil" || SAVE.girls[view.id].vigil || !Store.profile?.vigil?.paths.some(path => path.id === id)) return;
-  view.vigilChoice = id; view.vigilAspect = ""; paintWorkshop(`[data-vigil-path="${id}"]`);
+  view.vigilChoice = id; view.vigilAspect = ""; paintVigil(`[data-vigil-path="${id}"]`);
 }
 
 function selectVigilAspect(id) {
-  const view = currentWorkshop();
+  const view = vigilView();
   if (view?.tab !== "vigil" || !vigilQuote(view.id,view.vigilChoice)?.route.aspects.some(aspect => aspect.id === id)) return;
-  view.vigilAspect = id; paintWorkshop(`[data-vigil-aspect="${id}"]`);
+  view.vigilAspect = id; paintVigil(`[data-vigil-aspect="${id}"]`);
 }
 
 async function vigilAction(action, enabled) {
-  const view = currentWorkshop();
+  const view = vigilView();
   if (view?.tab !== "vigil" || vigilPending?.epoch === view.epoch) return;
   const quote = vigilQuote(view.id,view.vigilChoice,view.vigilAspect);
   if (!quote || (action === "vigil_stance" ? typeof enabled !== "boolean" : enabled !== undefined)) return;
@@ -55,18 +59,20 @@ async function vigilAction(action, enabled) {
   if (action === "vigil_bind") fields.choice = quote.route.id;
   if (action === "vigil_refocus" || action === "vigil_ascend" && quote.rank === 1) fields.choice = quote.selected.id;
   if (action === "vigil_stance") fields.enabled = enabled;
-  const token = {epoch:view.epoch};
+  const token = {epoch:view.epoch,account:Store.authUserId};
   vigilPending = token;
   let result;
-  try { paintWorkshop(); result = await Store.mutate(action,fields); }
+  try { paintVigil(); result = await Store.mutate(action,fields); }
   finally {
     if (vigilPending === token) vigilPending = null;
-    if (Store.ready() && Store.sessionEpoch === token.epoch) {
-      if (result) refreshCultivationViews(view.id);
-      if (currentWorkshop()?.tab === "vigil" && document.querySelector('#modal-mask:not(.hidden) [data-vigil-panel]') && (!result || currentWorkshop().id !== view.id)) paintWorkshop();
+    if (Store.ready() && Store.sessionEpoch === token.epoch && Store.authUserId === token.account) {
+      if (vigilView() === view && document.querySelector('#modal-mask:not(.hidden) [data-vigil-panel]')) {
+        if (result) refreshCultivationViews(view.id);
+        paintVigil();
+      } else if (result && typeof renderTopbar === "function") renderTopbar();
     }
   }
-  if (result && Store.ready() && Store.sessionEpoch === token.epoch) toast((result.drops || []).join(" · ") || "仪轨已确认");
+  if (result && Store.ready() && Store.sessionEpoch === token.epoch && Store.authUserId === token.account) toast((result.drops || []).join(" · ") || "仪轨已确认");
 }
 
 function vigilInventory(rows) {
@@ -74,7 +80,7 @@ function vigilInventory(rows) {
 }
 
 function vigilWorkshopPanel(id, choice) {
-  const view = currentWorkshop(), quote = vigilQuote(id,choice,view?.vigilAspect);
+  const view = vigilView(), quote = vigilQuote(id,choice,view?.vigilAspect);
   if (!quote) return "";
   const {rules,route,card,selected,current,rank,next,marks,strain,base,sealStock} = quote;
   const busy = vigilPending?.epoch === Store.sessionEpoch;

@@ -1,8 +1,5 @@
 {
   "id": "c15",
-  "sources": [
-    "world"
-  ],
   "name": "月璃",
   "rarity": "SSR",
   "elem": "dark",
@@ -40,10 +37,6 @@
   "desc": "渡月伞姬，在河灯亮起时踏过古桥。伞影中的月色，能让追逐者忘记脚步。",
   "battleImg": "content/cards/c15/assets/portrait-cut.webp",
   "fxColor": "#8a93a8",
-  "legacyImages": {
-    "assets/c15-yueli.webp": "content/cards/c15/assets/portrait.webp",
-    "assets/c15-yueli-cut.webp": "content/cards/c15/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -315,5 +308,21 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "月白与柔紫为主，胭脂红腰带和深紫伞面点缀"
+  },
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "胧月千灯",
+    "mult": 2.6,
+    "target": "allEnemies",
+    "slow": 20,
+    "slowTurns": 2,
+    "desc": "对全体造成260%攻击伤害，并使目标速度降低20%，持续2回合"
+  },
+  "sources": [
+    "world"
+  ],
+  "legacyImages": {
+    "assets/c15-yueli.webp": "content/cards/c15/assets/portrait.webp",
+    "assets/c15-yueli-cut.webp": "content/cards/c15/assets/portrait-cut.webp"
   }
 }

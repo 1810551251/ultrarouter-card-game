@@ -49,6 +49,7 @@ type GachaMirrorScene struct {
 	Pool     []string `json:"pool"`
 }
 type GachaDispatchRules struct {
+	ContractsV2  GachaContractExtensions   `json:"contracts_v2"`
 	SweepReports bool                      `json:"sweep_reports"`
 	Relics       []GachaSealedRelic        `json:"relics"`
 	Symbols      map[string]string         `json:"symbols"`
@@ -91,19 +92,38 @@ var gachaDispatch = func() GachaDispatchRules {
 	if len(rules.Mirrors) == 0 || rules.ClockTries != 2 {
 		panic("invalid dispatch desks")
 	}
+	if rules.ContractsV2.Version != gachaDispatchContractVersion || !slices.Equal(rules.ContractsV2.CreditThresholds, []int{0, 100, 250, 450, 700, 1000}) || rules.ContractsV2.MaterialPercent != 25 || rules.ContractsV2.FragmentCap != 10 || len(rules.ContractsV2.Terms) != 10 {
+		panic("invalid contract extensions")
+	}
+	if rules.ContractsV2.PreviewSamples != gachaContractPreviewSamples {
+		panic("invalid contract preview sample count")
+	}
+	if rules.ContractsV2.Orders != (GachaExclusiveOrderRules{Level: 4, RerollGold: 600, FreeLevel: 5, MaterialPercent: 150, Letters: 3, Shards: 3}) {
+		panic("invalid exclusive contract initial rules")
+	}
 	return rules
 }()
 
 type GachaDispatchState struct {
-	Relics map[string]bool `json:"relics,omitempty"`
-	Active string          `json:"active,omitempty"`
-	Mosaic GachaMosaic     `json:"mosaic"`
+	SigningDay       string              `json:"signing_day,omitempty"`
+	Letters          map[string]int      `json:"letters,omitempty"`
+	LetterClaimed    map[string]bool     `json:"letter_claimed,omitempty"`
+	FreeOrderWeek    string              `json:"free_order_week,omitempty"`
+	TripleTitle      bool                `json:"triple_title,omitempty"`
+	Credit           int                 `json:"credit"`
+	ContractWeeks    []GachaContractWeek `json:"contract_weeks"`
+	PreviousDate     string              `json:"previous_date,omitempty"`
+	PreviousContract *GachaSignedClause  `json:"previous_contract,omitempty"`
+	Relics           map[string]bool     `json:"relics,omitempty"`
+	Active           string              `json:"active,omitempty"`
+	Mosaic           GachaMosaic         `json:"mosaic"`
 }
 type GachaDispatchDay struct {
-	Clock    GachaFogClock      `json:"clock"`
-	Route    GachaFogRoute      `json:"route"`
-	Mirror   GachaMirrorDesk    `json:"mirror"`
-	Contract *GachaSignedClause `json:"contract,omitempty"`
+	Order    *GachaExclusiveOrder `json:"order,omitempty"`
+	Clock    GachaFogClock        `json:"clock"`
+	Route    GachaFogRoute        `json:"route"`
+	Mirror   GachaMirrorDesk      `json:"mirror"`
+	Contract *GachaSignedClause   `json:"contract,omitempty"`
 }
 type GachaClockHint struct {
 	A  string `json:"a"`
@@ -123,11 +143,22 @@ type GachaFogRoute struct {
 	Status string   `json:"status"`
 }
 type GachaSignedClause struct {
-	ID       string   `json:"id"`
-	Leader   string   `json:"leader"`
-	Progress int      `json:"progress"`
-	Claimed  bool     `json:"claimed"`
-	Stages   []string `json:"stages,omitempty"`
+	BorrowLeader    bool                 `json:"borrow_leader,omitempty"`
+	Order           *GachaExclusiveOrder `json:"order,omitempty"`
+	Revision        int                  `json:"revision,omitempty"`
+	Started         bool                 `json:"started,omitempty"`
+	Terms           []GachaContractTerm  `json:"terms,omitempty"`
+	Week            string               `json:"week,omitempty"`
+	Affinity        bool                 `json:"affinity,omitempty"`
+	MaterialPercent int                  `json:"material_percent,omitempty"`
+	CreditSettled   bool                 `json:"credit_settled,omitempty"`
+	RuleVersion     int                  `json:"rule_version"`
+	Rule            *GachaDispatchClause `json:"rule,omitempty"`
+	ID              string               `json:"id"`
+	Leader          string               `json:"leader"`
+	Progress        int                  `json:"progress"`
+	Claimed         bool                 `json:"claimed"`
+	Stages          []string             `json:"stages,omitempty"`
 }
 type GachaMosaic struct {
 	Week    string `json:"week"`
@@ -174,7 +205,7 @@ func dispatchClause(id string) *GachaDispatchClause {
 	return nil
 }
 
-var dispatchActions = []string{"relic_bind", "relic_wear", "relic_store", "clock_align", "contract_sign", "dispatch_contract_claim", "route_step", "route_bank", "mosaic_place", "mirror_trial"}
+var dispatchActions = []string{"relic_bind", "relic_wear", "relic_store", "clock_align", "contract_sign", "contract_resign", "contract_fragment_exchange", "contract_triple_claim", "dispatch_contract_claim", "route_step", "route_bank", "mosaic_place", "mirror_trial"}
 var clockOrders = []string{"ash-moon-tide", "ash-tide-moon", "moon-ash-tide", "moon-tide-ash", "tide-ash-moon", "tide-moon-ash"}
 
 func (hint GachaClockHint) fits(order string) bool {
@@ -236,6 +267,16 @@ func syncGachaDispatch(state *GachaGameState, userID int, now time.Time) error {
 		state.Dispatch = &GachaDispatchState{}
 	}
 	book := state.Dispatch
+	book.SigningDay = contractSigningDay(state, now)
+	if book.Credit < 0 || book.Credit > gachaMaxResource || !validContractWeeks(book) {
+		return ErrGachaRunState
+	}
+	syncContractWeeks(book, now)
+	if book.PreviousContract != nil && !now.Before(dispatchDeadline(book.PreviousDate)) {
+		expireContractCredit(book, book.PreviousContract)
+		book.PreviousContract = nil
+		book.PreviousDate = ""
+	}
 	if book.Active != "" && !book.Relics[book.Active] {
 		return ErrGachaRunState
 	}
@@ -267,6 +308,9 @@ func syncGachaDispatch(state *GachaGameState, userID int, now time.Time) error {
 		state.Daily.Dispatch = &GachaDispatchDay{Clock: dispatchClock(rng), Route: GachaFogRoute{Tiles: tiles, Track: []int{}, Light: 5, Status: "open"}, Mirror: GachaMirrorDesk{Scene: scene, Roster: slices.Clone(gachaDispatch.Mirrors[scene].Pool)}}
 	}
 	day := state.Daily.Dispatch
+	if err := syncContractOrders(state, userID); err != nil {
+		return err
+	}
 	clock := day.Clock
 	solutionCount := 0
 	for _, order := range clockOrders {
@@ -287,16 +331,23 @@ func syncGachaDispatch(state *GachaGameState, userID int, now time.Time) error {
 	if solved != clock.Solved || !validDispatchRoute(day.Route) {
 		return ErrGachaRunState
 	}
-	if signed := day.Contract; signed != nil {
-		rule := dispatchClause(signed.ID)
-		if rule == nil || !gachaCardOwned(state.Girls[signed.Leader]) || signed.Progress < 0 || signed.Progress > rule.Target || signed.Claimed && signed.Progress != rule.Target || signed.ID == "choir" && len(signed.Stages) != signed.Progress {
+	for _, signed := range []*GachaSignedClause{day.Contract, book.PreviousContract} {
+		if signed == nil {
+			continue
+		}
+		snapshotDispatchRule(signed)
+		rule := signedDispatchRule(signed)
+		if !validateContractState(book, signed) {
+			return ErrGachaRunState
+		}
+		if rule == nil || !gachaCardOwned(state.Girls[signed.Leader]) && !(signed.BorrowLeader && gachaGirl(signed.Leader) != nil) || signed.Progress < 0 || signed.Progress > rule.Target || signed.Claimed && signed.Progress != rule.Target || signed.ID == "choir" && len(signed.Stages) != signed.Progress {
 			return ErrGachaRunState
 		}
 	}
 	return nil
 }
 func validateGachaDispatchIntent(intent GachaActionIntent) error {
-	if intent.Enabled != nil || intent.Materials != nil || intent.Config != nil || intent.RoomID != nil || intent.QueueID != nil || intent.StakeE != nil || intent.OpponentID != nil || intent.Action != "mirror_trial" && intent.Squad != nil || intent.Action != "contract_sign" && intent.GirlID != nil {
+	if intent.Enabled != nil || intent.Materials != nil || intent.Config != nil || intent.RoomID != nil || intent.QueueID != nil || intent.StakeE != nil || intent.OpponentID != nil || intent.Action != "mirror_trial" && intent.Squad != nil || intent.Action != "contract_sign" && intent.Action != "contract_resign" && intent.GirlID != nil {
 		return ErrGachaIntent
 	}
 	if intent.Action == "relic_store" && intent.ItemID == nil && intent.Choice == nil && intent.Count == nil {
@@ -306,6 +357,12 @@ func validateGachaDispatchIntent(intent GachaActionIntent) error {
 		return ErrGachaIntent
 	}
 	id := *intent.ItemID
+	if intent.Action == "contract_triple_claim" {
+		if validGachaWeek(id) && intent.Count == nil && intent.Choice != nil && slices.Contains([]string{"gem_ticket", "chip_ticket"}, *intent.Choice) {
+			return nil
+		}
+		return ErrGachaIntent
+	}
 	if intent.Action == "relic_bind" || intent.Action == "relic_wear" {
 		if dispatchRelic(id) != nil && intent.Choice == nil && intent.Count == nil {
 			return nil
@@ -323,8 +380,16 @@ func validateGachaDispatchIntent(intent GachaActionIntent) error {
 		return ErrGachaIntent
 	}
 	switch intent.Action {
-	case "contract_sign":
-		if intent.Choice != nil && dispatchClause(*intent.Choice) != nil && intent.Count == nil && intent.GirlID != nil && gachaGirl(*intent.GirlID) != nil {
+	case "contract_sign", "contract_resign":
+		if intent.Choice != nil && intent.GirlID != nil && gachaGirl(*intent.GirlID) != nil && (intent.Action == "contract_sign" && intent.Count == nil || intent.Action == "contract_resign" && intent.Count != nil && *intent.Count == 1) {
+			_, terms, err := contractTerms(*intent.Choice)
+			if intent.Action == "contract_resign" && len(terms) > 0 {
+				return ErrGachaIntent
+			}
+			return err
+		}
+	case "contract_fragment_exchange":
+		if intent.Count == nil && intent.Choice != nil && slices.Contains([]string{"gem_ticket", "chip_ticket"}, *intent.Choice) {
 			return nil
 		}
 	case "dispatch_contract_claim":
@@ -368,7 +433,7 @@ func grantGachaDispatch(state *GachaGameState, reward map[string]int, result *Ga
 	}
 	return nil
 }
-func applyGachaDispatch(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult) error {
+func applyGachaDispatch(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult, now time.Time) error {
 	if err := validateGachaDispatchIntent(intent); err != nil {
 		return err
 	}
@@ -417,7 +482,21 @@ func applyGachaDispatch(state *GachaGameState, intent GachaActionIntent, result 
 	if intent.Action == "mosaic_place" {
 		return applyGachaMosaic(state, intent, result)
 	}
-	if id != state.Daily.Date {
+	if intent.Action == "contract_triple_claim" {
+		return claimContractTriple(state, id, *intent.Choice, result)
+	}
+	if intent.Action == "dispatch_contract_claim" {
+		signed := dispatchContractForDay(state, id, now)
+		if signed == nil || signed.Claimed || signed.Progress != signedDispatchRule(signed).Target {
+			return ErrGachaCultivationLocked
+		}
+		return claimContractReward(state, signed, result)
+	}
+	expectedDay := state.Daily.Date
+	if intent.Action == "contract_sign" || intent.Action == "contract_resign" {
+		expectedDay = contractSigningDay(state, now)
+	}
+	if id != expectedDay {
 		return ErrGachaCultivationLocked
 	}
 	switch intent.Action {
@@ -437,21 +516,10 @@ func applyGachaDispatch(state *GachaGameState, intent GachaActionIntent, result 
 			result.Drops = append(result.Drops, "齿印未能咬合；请重新核对线索")
 		}
 		clock.Guesses = append(clock.Guesses, guess)
-	case "contract_sign":
-		if day.Contract != nil || !gachaCardOwned(state.Girls[*intent.GirlID]) {
-			return ErrGachaCultivationLocked
-		}
-		day.Contract = &GachaSignedClause{ID: *intent.Choice, Leader: *intent.GirlID}
-		result.Drops = append(result.Drops, "已立约 · "+dispatchClause(*intent.Choice).Name)
-	case "dispatch_contract_claim":
-		signed := day.Contract
-		if signed == nil || signed.Claimed || signed.Progress != dispatchClause(signed.ID).Target {
-			return ErrGachaCultivationLocked
-		}
-		if err := grantGachaDispatch(state, dispatchClause(signed.ID).Reward, result); err != nil {
-			return err
-		}
-		signed.Claimed = true
+	case "contract_sign", "contract_resign":
+		return signGachaContract(state, intent, result, now)
+	case "contract_fragment_exchange":
+		return exchangeContractFragments(state, *intent.Choice, result)
 	case "route_step", "route_bank":
 		return applyGachaRoute(state, intent, result)
 	case "mirror_trial":
@@ -466,118 +534,95 @@ func issueGachaDispatch(state *GachaGameState, stage *GachaStage, snapshot *Gach
 	if state.Daily.Dispatch == nil || stage == nil {
 		return
 	}
-	signed := state.Daily.Dispatch.Contract
-	if signed == nil || signed.Claimed || signed.Progress >= dispatchClause(signed.ID).Target {
+	signed, day := activeGachaContract(state)
+	if signed == nil || signed.Claimed || signed.Progress >= signedDispatchRule(signed).Target {
 		return
 	}
-	snapshot.ContractDay = state.Daily.Date
+	snapshot.ContractDay = day
 	snapshot.ContractID = signed.ID
+	snapshot.ContractRuleVersion = signed.RuleVersion
+	snapshot.ContractRevision = signed.Revision
+	if signed.RuleVersion == gachaDispatchContractVersion {
+		signed.Started = true
+		snapshotContractMembers(state, stage, snapshot)
+	}
 }
 
 func dispatchEntryBlock(signed *GachaSignedClause, stage *GachaStage, snapshot *GachaRunSnapshot) string {
-	if snapshot.Mode != "" {
-		return "特殊玩法不是委托航线"
-	}
-	if len(snapshot.Squad) == 0 || snapshot.Squad[0] != signed.Leader {
-		return "签约角色不在出战队伍第一位"
-	}
-	point := gachaVoyage.Stages[stage.ID]
-	campaign := point != nil && (point.Kind == "story" || point.Kind == "hard" || point.Kind == "nightmare") && stage.RelicTier == 0
-	switch signed.ID {
-	case "courier":
-		if len(snapshot.Squad) > 2 {
-			return "静默护送最多两人出战"
-		}
-		if !campaign {
-			return "须挑战主线，资源本和裂隙不计"
-		}
-	case "breach":
-		if stage.RelicTier <= 0 {
-			return "须挑战元素裂隙"
-		}
-	case "choir":
-		if !campaign {
-			return "须挑战主线，资源本和裂隙不计"
-		}
-		elements := map[string]bool{}
-		for _, id := range snapshot.Squad {
-			if girl := gachaGirl(id); girl != nil {
-				elements[girl.Elem] = true
-			}
-		}
-		if len(elements) < 3 {
-			return "出战队伍不足三种元素"
-		}
-		if slices.Contains(signed.Stages, stage.ID) {
-			return "本主线关卡已计入，须换一个关卡"
-		}
-	default:
-		return "未知委托"
+	if issues := dispatchEntryIssues(signed, stage, snapshot); len(issues) > 0 {
+		return "[" + issues[0].Code + "] " + issues[0].Text
 	}
 	return ""
 }
 
-func settleGachaDispatch(state *GachaGameState, stage *GachaStage, snapshot *GachaRunSnapshot, report *GachaBattleReport, result *GachaFinishResult) {
-	if state.Daily.Dispatch == nil || snapshot.ContractDay != state.Daily.Date || snapshot.ContractID == "" {
+func settleGachaDispatch(state *GachaGameState, stage *GachaStage, snapshot *GachaRunSnapshot, report *GachaBattleReport, result *GachaFinishResult, now time.Time) {
+	if snapshot.ContractID == "" {
 		return
 	}
-	signed := state.Daily.Dispatch.Contract
-	if signed == nil || signed.ID != snapshot.ContractID || signed.Claimed || signed.Progress >= dispatchClause(signed.ID).Target {
+	signed := dispatchContractForDay(state, snapshot.ContractDay, now)
+	if signed == nil || signed.ID != snapshot.ContractID || signed.Claimed || signed.Progress >= signedDispatchRule(signed).Target || signed.RuleVersion == gachaDispatchContractVersion && (snapshot.ContractRuleVersion != signed.RuleVersion || snapshot.ContractRevision != signed.Revision) {
 		return
 	}
-	reason := dispatchEntryBlock(signed, stage, snapshot)
-	if reason == "" {
-		switch {
-		case !result.Win:
-			reason = "本场未取胜或已退出"
-		case signed.ID == "courier" && (report.TotalN != len(snapshot.Squad) || report.AliveN != report.TotalN):
-			reason = "须让开局的全体队员存活至胜利"
-		case signed.ID == "breach" && (report.Rounds < 1 || report.Rounds > stage.StarRound):
-			reason = "未在本关速通回合内取胜"
+	if issues := dispatchBattleIssues(signed, stage, snapshot, report, result.Win); len(issues) > 0 {
+		for _, issue := range issues {
+			result.Drops = append(result.Drops, "委托未计入：["+issue.Code+"] "+issue.Text)
 		}
-	}
-	if reason != "" {
-		result.Drops = append(result.Drops, "委托未计入："+reason)
 		return
 	}
 	if signed.ID == "choir" {
 		signed.Stages = append(signed.Stages, stage.ID)
 	}
 	signed.Progress++
-	result.Drops = append(result.Drops, fmt.Sprintf("%s · 委托 %d/%d", dispatchClause(signed.ID).Name, signed.Progress, dispatchClause(signed.ID).Target))
+	for i := range signed.Terms {
+		if contractTermPassed(signed.Terms[i].ID, stage, snapshot, report) {
+			signed.Terms[i].Passed++
+		} else {
+			result.Drops = append(result.Drops, "[CLAUSE_UNMET] "+signed.Terms[i].Name+"未达标；基础进度正常计入")
+		}
+	}
+	if signed.Progress == signedDispatchRule(signed).Target {
+		completeContractCredit(state.Dispatch, signed)
+	}
+	result.Drops = append(result.Drops, fmt.Sprintf("%s · 委托 %d/%d", dispatchClause(signed.ID).Name, signed.Progress, signedDispatchRule(signed).Target))
 }
 
-func verifyGachaDispatchSweep(state *GachaGameState, point *GachaVoyagePoint, count int) ([]string, error) {
+func verifyGachaDispatchSweep(state *GachaGameState, point *GachaVoyagePoint, count int, stop bool, now time.Time) (int, []string, error) {
 	if !gachaDispatch.SweepReports {
-		return nil, nil
+		return count, nil, nil
 	}
-	snapshot := GachaRunSnapshot{Squad: slices.Clone(state.Squad)}
+	ids, source := gachaResolvedSquad(state, "voyage")
+	snapshot := GachaRunSnapshot{Squad: ids, SquadSource: source, ContractSweep: true}
+	combat := *state
+	combat.Squad = ids
 	issueGachaDispatch(state, &point.GachaStage, &snapshot)
 	if snapshot.ContractID == "" {
-		return nil, nil
+		return count, nil, nil
 	}
-	signed := state.Daily.Dispatch.Contract
+	signed := dispatchContractForDay(state, snapshot.ContractDay, now)
 	if reason := dispatchEntryBlock(signed, &point.GachaStage, &snapshot); reason != "" {
-		return []string{"委托未计入：" + reason}, nil
+		return count, []string{"委托未计入：" + reason}, nil
 	}
 	var notices []string
-	for range count {
-		report, err := SimulateGachaCombat(state, point.GachaStage)
+	for i := range count {
+		report, err := SimulateGachaCombat(&combat, point.GachaStage)
 		if err != nil {
-			return nil, err
+			return 0, nil, err
 		}
 		finish := GachaFinishResult{Win: report.Win}
 		progress := signed.Progress
-		settleGachaDispatch(state, &point.GachaStage, &snapshot, report, &finish)
+		settleGachaDispatch(state, &point.GachaStage, &snapshot, report, &finish, now)
 		notices = append(notices, finish.Drops...)
-		if signed.Progress == dispatchClause(signed.ID).Target || signed.ID == "choir" && signed.Progress > progress {
-			break
+		if signed.Progress == signedDispatchRule(signed).Target || signed.ID == "choir" && signed.Progress > progress {
+			if stop && signed.Progress == signedDispatchRule(signed).Target {
+				return i + 1, notices, nil
+			}
+			return count, notices, nil
 		}
 	}
-	return notices, nil
+	return count, notices, nil
 }
 func applyGachaSealedRelic(state *GachaGameState, units []*gachaCombatUnit) {
-	if state.Dispatch == nil || len(units) == 0 {
+	if state.Dispatch == nil || len(units) == 0 || state.borrowUnit != nil {
 		return
 	}
 	relic := dispatchRelic(state.Dispatch.Active)

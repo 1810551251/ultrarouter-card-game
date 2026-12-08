@@ -42,7 +42,7 @@ var gachaCardExchange = func() GachaCardExchangeRules {
 			panic("invalid SSR shop roster")
 		}
 	}
-	if len(rules.SummonRewards) == 0 || !slices.Contains(rules.Choice, "xs140") || !slices.Contains(rules.Choice, "xs083") {
+	if len(rules.SummonRewards) == 0 || len(rules.Choice) == 0 {
 		panic("invalid summon milestones")
 	}
 	for i, chest := range rules.SummonRewards {
@@ -55,7 +55,7 @@ var gachaCardExchange = func() GachaCardExchangeRules {
 			}
 		}
 	}
-	for _, rarity := range []string{"R", "S", "SR", "SSR"} {
+	for _, rarity := range []string{"B", "A", "R", "S", "SR", "SSR"} {
 		if rules.StoneYield[rarity] < 1 || rules.StoneYield[rarity] > gachaMaxResource {
 			panic("invalid card stone yield")
 		}
@@ -162,7 +162,14 @@ func applyGachaCardExchange(tx *gorm.DB, userID int, state *GachaGameState, i Ga
 		if *i.Count != n+1 || int64(state.TotalPull) < required {
 			return ErrGachaProgressionLimit
 		}
-		if err := grantGachaDirectResources(state, tier.Items, out, now); err != nil {
+		items := maps.Clone(tier.Items)
+		if (n/len(tiers)+1)%5 != 0 {
+			delete(items, "summon_sr_choice")
+			if len(items) == 0 {
+				items["mat_sr"] = 3
+			}
+		}
+		if err := grantGachaDirectResources(state, items, out, now); err != nil {
 			return err
 		}
 		state.SummonChests++
@@ -222,6 +229,11 @@ func gachaCardInSavedTeam(state *GachaGameState, id string) bool {
 	if slices.Contains(state.Squad, id) {
 		return true
 	}
+	for _, team := range state.ModeSquads {
+		if slices.Contains(team, id) {
+			return true
+		}
+	}
 	for _, team := range state.Teams {
 		if slices.Contains(team, id) {
 			return true
@@ -245,7 +257,7 @@ func validGachaInvestmentResource(girl *GachaGirl, resource string) bool {
 		return gachaCases.Evidence[evidence] != ""
 	}
 	switch resource {
-	case "gold", "token", "marks", "skill_credit", "training_ink", "break_seal", "weapon_core", "forge_ore", "iv_solvent":
+	case "rune_edge", "rune_ward", "rune_tempo", "gear_rivet", "awakening_alloy", "awakening_prism", "rune_ink", "rune_matrix", "gold", "token", "marks", "skill_credit", "training_ink", "break_seal", "weapon_core", "forge_ore", "iv_solvent":
 		return true
 	}
 	for _, material := range gachaTraining.Experience.Materials {
@@ -300,8 +312,11 @@ func validateGachaInvestments(state *GachaGameState) error {
 }
 
 func trackedGachaSpend(action string) bool {
+	if action == "secondary_train" || action == "secondary_branch" {
+		return true
+	}
 	switch action {
-	case "card_feed", "use_manual", "star", "talent", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "skill_point", "skill_auto", "gear_star", "gear_upgrade", "gear_auto", "awakening", "awakening_branch", "gem_socket", "potential_unlock", "weapon_engrave", "weapon_upgrade", "weapon_awaken", "iv_roll", "vigil_ascend", "vigil_refocus", "vigil_ground":
+	case "rune_feed", "rune_rank", "card_feed", "use_manual", "star", "talent", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "skill_point", "skill_auto", "gear_star", "gear_upgrade", "gear_auto", "awakening", "awakening_branch", "gem_socket", "potential_unlock", "weapon_engrave", "weapon_upgrade", "weapon_awaken", "iv_roll", "vigil_ascend", "vigil_refocus", "vigil_ground":
 		return true
 	}
 	return false
@@ -332,7 +347,7 @@ func gachaCardBalances(state *GachaGameState, id string) map[string]int {
 
 // Saves from before the ledger recorded ranks and equipment, but not book types,
 // discarded IV rolls or the mix of effort materials. Credit their retained
-// development once, using basic manuals and the current schedules.
+// development once, using basic manuals and the immutable historical schedules.
 func initializeGachaInvestments(state *GachaGameState) error {
 	if state.CardInvestmentEdition == 1 {
 		return validateGachaInvestments(state)
@@ -351,6 +366,18 @@ func initializeGachaInvestments(state *GachaGameState) error {
 		if girl == nil {
 			return ErrGachaRunState
 		}
+		if own.RuneLevel != 0 || own.RuneRank != 0 || own.RuneXP != 0 {
+			return ErrGachaRunState
+		}
+		if own.Training != nil && (own.Training.Grade > 6 || own.Training.Stage >= 12) {
+			return ErrGachaRunState
+		}
+		for _, slot := range gachaReformLegacy.Equipment.Slots {
+			piece := gachaEquipmentPiece(own, slot.ID)
+			if piece.Level > 30 || piece.Star > 15 {
+				return ErrGachaRunState
+			}
+		}
 		paid := map[string]int{}
 		add := func(key string, amount int) {
 			if amount > 0 {
@@ -362,7 +389,7 @@ func initializeGachaInvestments(state *GachaGameState) error {
 			add("shard:"+id, gachaStarShardCost(girl, star))
 			cost := gachaCatalog.MatStarCost[girl.Rarity]
 			if star >= gachaFirstAdvancedStar {
-				cost *= gachaCultivation.AdvancedMatMultiplier[star-gachaFirstAdvancedStar]
+				cost *= gachaReformLegacy.Cultivation.AdvancedMatMultiplier[star-gachaFirstAdvancedStar]
 			}
 			add(mat, cost)
 		}
@@ -370,24 +397,24 @@ func initializeGachaInvestments(state *GachaGameState) error {
 		for lv := 1; lv < own.Level; lv++ {
 			xp += gachaLevelCost(lv)
 		}
-		add("training_manual", xp/gachaTraining.Experience.Materials[0].XP)
-		for _, slot := range gachaEquipment.Slots {
+		add("training_manual", xp/gachaReformLegacy.Training.Experience.Materials[0].XP)
+		for _, slot := range gachaReformLegacy.Equipment.Slots {
 			piece := gachaEquipmentPiece(own, slot.ID)
-			for _, cost := range gachaEquipment.LevelCosts[:piece.Level] {
+			for _, cost := range gachaReformLegacy.Equipment.LevelCosts[:piece.Level] {
 				add(slot.LevelMat, cost)
 			}
-			for k, cost := range gachaEquipment.StarCosts[:piece.Star] {
-				add(gachaEquipment.StarMat, cost)
-				add(gachaEquipment.StarMarkMat, gachaEquipment.StarMarkCosts[k])
+			for k, cost := range gachaReformLegacy.Equipment.StarCosts[:piece.Star] {
+				add(gachaReformLegacy.Equipment.StarMat, cost)
+				add(gachaReformLegacy.Equipment.StarMarkMat, gachaReformLegacy.Equipment.StarMarkCosts[k])
 			}
 		}
-		for _, cost := range gachaCultivation.WeaponCores[:own.WeaponAwake] {
+		for _, cost := range gachaReformLegacy.Cultivation.WeaponCores[:own.WeaponAwake] {
 			add("weapon_core", cost)
 		}
 		if own.WeaponRune != "" {
-			add("forge_ore", gachaCultivation.WeaponRuneOre)
+			add("forge_ore", gachaReformLegacy.Cultivation.WeaponRuneOre)
 		}
-		for _, cost := range gachaCultivation.PotentialMats[:own.Potential] {
+		for _, cost := range gachaReformLegacy.Cultivation.PotentialMats[:own.Potential] {
 			add(mat, cost)
 		}
 		if own.Awakening < 0 || own.Awakening > len(state.ProgressionRules.AwakeningCosts) {
@@ -396,7 +423,7 @@ func initializeGachaInvestments(state *GachaGameState) error {
 		for _, cost := range state.ProgressionRules.AwakeningCosts[:own.Awakening] {
 			add("marks", cost)
 		}
-		for _, socket := range gachaCultivation.Artifacts.GemSockets[:own.Sockets] {
+		for _, socket := range gachaReformLegacy.Cultivation.Artifacts.GemSockets[:own.Sockets] {
 			add("gold", socket.Gold)
 			add(mat, socket.Mat)
 		}
@@ -405,8 +432,8 @@ func initializeGachaInvestments(state *GachaGameState) error {
 			add(mat, 5)
 		}
 		if len(own.IVValues) > 0 {
-			add("gold", gachaCultivation.Individual.Gold)
-			add("iv_solvent", gachaCultivation.Individual.Solvent)
+			add("gold", gachaReformLegacy.Cultivation.Individual.Gold)
+			add("iv_solvent", gachaReformLegacy.Cultivation.Individual.Solvent)
 		}
 		if vigil := own.Vigil; vigil != nil {
 			for k, rank := range gachaVigil.Ranks[:vigil.Rank] {
@@ -422,10 +449,10 @@ func initializeGachaInvestments(state *GachaGameState) error {
 		}
 		if train := own.Training; train != nil {
 			steps := train.Plus
-			for _, grade := range gachaTraining.Grades[:train.Grade] {
+			for _, grade := range gachaReformLegacy.Training.Grades[:train.Grade] {
 				steps += grade.MaxPlus + 1
 			}
-			prices := gachaTraining.BreakCost
+			prices := gachaReformLegacy.Training.BreakCost
 			for k := 0; k < steps; k++ {
 				add("gold", prices.GoldBase+prices.GoldStep*k)
 				add("training_ink", prices.InkBase+prices.InkStep*k+k*(k+1)/2)
@@ -434,21 +461,21 @@ func initializeGachaInvestments(state *GachaGameState) error {
 			// Colored breakthrough materials were introduced with this ledger.
 			// A retained legacy rank never proves payment of these new costs.
 			floor := 0
-			for k, stage := range gachaTraining.EffortStages[:train.Stage+1] {
+			for k, stage := range gachaReformLegacy.Training.EffortStages[:train.Stage+1] {
 				if k > 0 {
 					add("break_seal", stage.Seals)
 				}
-				for _, stat := range gachaTraining.EffortStats {
+				for _, stat := range gachaReformLegacy.Training.EffortStats {
 					progressed := max(0, min(stage.Cap, train.Effort[stat.ID])-floor)
 					sessions := (progressed + stage.Gain - 1) / stage.Gain
 					add("effort_stone", sessions*stage.Ink)
-					add("gold", sessions*(gachaTraining.EffortGoldBase+k*gachaTraining.EffortGoldStep))
+					add("gold", sessions*(gachaReformLegacy.Training.EffortGoldBase+k*gachaReformLegacy.Training.EffortGoldStep))
 				}
 				floor = stage.Cap
 			}
 			for _, rank := range train.Skills {
 				add("skill_credit", rank)
-				add("gold", rank*gachaTraining.SkillPool.UpgradeGoldBase+rank*(rank-1)/2*gachaTraining.SkillPool.UpgradeGoldStep)
+				add("gold", rank*gachaReformLegacy.Training.SkillPool.UpgradeGoldBase+rank*(rank-1)/2*gachaReformLegacy.Training.SkillPool.UpgradeGoldStep)
 			}
 		}
 		own.Investment = &GachaCardInvestment{Paid: paid}
@@ -540,6 +567,18 @@ func resetGachaCard(state *GachaGameState, girl *GachaGirl, own *GachaOwnedGirl,
 	if own.Carry != "" && (state.CarryInventory == nil || state.CarryInventory[own.Carry] >= gachaMaxResource) {
 		return ErrGachaCapacity
 	}
+	if own.Curio != "" {
+		item, ok := parseGachaCurio(own.Curio)
+		if !ok {
+			return ErrGachaRunState
+		}
+		if item.Open {
+			return ErrGachaCultivationLocked
+		}
+		if state.CurioInventory == nil || state.CurioInventory[own.Curio] >= gachaMaxResource {
+			return ErrGachaCapacity
+		}
+	}
 	if own.Investment != nil {
 		for _, id := range slices.Sorted(maps.Keys(own.Investment.Paid)) {
 			n := own.Investment.Paid[id]
@@ -584,6 +623,9 @@ func resetGachaCard(state *GachaGameState, girl *GachaGirl, own *GachaOwnedGirl,
 		}
 	}
 	// Sigils live in the account inventory already. Resetting its reference unequips it.
+	if own.Curio != "" {
+		state.CurioInventory[own.Curio]++
+	}
 	next := GachaOwnedGirl{Gems: newGachaGemSlots(), Shards: own.Shards, Copies: own.Copies}
 	if !dismantle {
 		next.Star, next.Level = gachaInitialStars(girl), 1

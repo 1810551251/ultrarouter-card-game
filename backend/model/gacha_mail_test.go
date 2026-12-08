@@ -18,29 +18,6 @@ func mailTestIntent(action, id string) GachaActionIntent {
 	return intent
 }
 
-func TestGachaMailGiftIsServerDefinedAndRedeemsOnce(t *testing.T) {
-	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
-	state := newGachaState(now)
-	require.NoError(t, syncGachaCaptain(state))
-	beforeGold, beforeStamina := state.Gold, state.Stamina
-	intent := mailTestIntent("redeem_code", " starfrost2026 ")
-	require.NoError(t, ValidateGachaAction(intent))
-	receipt := &GachaActionResult{}
-	require.NoError(t, applyGachaMail(state, intent, receipt, now))
-	require.Empty(t, state.Mailbox.Messages)
-	assert.ErrorIs(t, applyGachaMail(state, intent, receipt, now), ErrGachaRedeemCode)
-	assert.ErrorIs(t, applyGachaMail(state, mailTestIntent("redeem_code", "NO-SUCH-GIFT"), receipt, now), ErrGachaRedeemCode)
-	assert.ErrorIs(t, applyGachaMail(state, mailTestIntent("mail_claim", "other-user-mail"), receipt, now), ErrGachaMailUnavailable)
-	assert.Equal(t, beforeGold+300, state.Gold)
-	assert.Equal(t, beforeStamina+30, state.Stamina)
-	assert.Equal(t, 2, state.Mats["field_notes"])
-	assert.Equal(t, 1, state.Captain.Level)
-	assert.Zero(t, state.Captain.XP)
-	forged := 500
-	intent.Count = &forged
-	assert.ErrorIs(t, ValidateGachaAction(intent), ErrGachaIntent)
-}
-
 func TestGachaMailClaimAllIsAtomicAndUnreadAttachmentsCannotBeDeleted(t *testing.T) {
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
 	state := newGachaState(now)

@@ -23,7 +23,7 @@
     const sourceBody = sourceNode?.querySelector(".u-body");
     const reduced = Boolean(root.matchMedia?.("(prefers-reduced-motion: reduce)").matches) || !sourceBody?.getBoundingClientRect().width || !scene?.getBoundingClientRect().width;
     const cleanup = [], pending = new Set();
-    let cancelled = false, monitor = 0, actor = null, actorPosition = null;
+    let cancelled = false, monitor = 0, actor = null, actorPosition = null, monsterSprite = null, monsterStarted = 0;
     // Readability is a playback concern; ready_at and the report remain unchanged.
     const duration = Math.max(event.skill ? 900 : 450, Number(event.duration_ms) || 0);
     const introShare = event.skill ? .5 : .4;
@@ -54,6 +54,7 @@
     // A watcher also cleans up while the caller is between two impact calls.
     function watch() {
       if (!valid()) { cancel(); return; }
+      if (monsterSprite && !battle.menuPaused) monsterSprite.draw(Math.max(0, (typeof root.battlePlaybackTime === 'function' ? root.battlePlaybackTime(battle) : root.performance.now()) - monsterStarted));
       monitor = frame(watch);
     }
     function tween(milliseconds, draw) {
@@ -147,6 +148,15 @@
       const face = document.createElement("img");
       face.className = "bm-avatar"; face.src = image.currentSrc || image.src; face.alt = "";
       actor.appendChild(face); layer.appendChild(actor); place({ x: origin.x, y: origin.y });
+      if (source.monsterId && event.skill_key && !event.passive) {
+        monsterSprite = root.MonsterMotion?.create(source.monsterId, event.skill_key);
+        if (monsterSprite) {
+          monsterSprite.onReady(() => { face.hidden = true; });
+          actor.appendChild(monsterSprite.node);
+          monsterStarted = typeof root.battlePlaybackTime === 'function' ? root.battlePlaybackTime(battle) : root.performance.now();
+          cleanup.push(() => monsterSprite.destroy());
+        }
+      }
       const before = sourceBody.style.getPropertyValue("visibility");
       const priority = sourceBody.style.getPropertyPriority("visibility");
       sourceBody.style.setProperty("visibility", "hidden");
@@ -242,16 +252,21 @@
       if (battle.menuPaused && !await tween(0)) return false;
       onImpact?.();
       if (!layer || !dst) return true;
+      const hurtUnit = (battle.waves?.[battle.waveIdx] || []).find(u => u.uid === target.uid);
+      const hurt = attack && hurtUnit?.monsterId && root.MonsterMotion?.create(hurtUnit.monsterId, 'hurt');
+      if (hurt) { node.querySelector('.u-body')?.appendChild(hurt.node); cleanup.push(() => hurt.destroy()); }
       const pulse = owns(document.createElement("i"));
       const joineryImpact = joineryArt("impact",dst);
       pulse.className = "bm-impact" + (attack ? "" : " bm-support");
       pulse.style.left = dst.x + "px"; pulse.style.top = dst.y + "px";
       layer.appendChild(pulse);
       await tween(beat * .65, t => {
+        hurt?.draw(t * hurt.duration);
         pulse.style.opacity = String(1 - t);
         pulse.style.transform = `translate(-50%, -50%) scale(${.35 + t * 1.2}) rotate(${attack ? -24 : 0}deg)`;
       });
       pulse.remove();
+      hurt?.destroy();
       joineryImpact?.remove();
       return valid();
     }
@@ -262,8 +277,10 @@
     async function finish() {
       try {
         if (valid()) {
-          if (actor && origin) await travel({ x: origin.x, y: origin.y }, duration * .2);
-          else await tween(duration * .2);
+          const played = (typeof root.battlePlaybackTime === 'function' ? root.battlePlaybackTime(battle) : root.performance.now()) - monsterStarted;
+          const recovery = monsterSprite ? Math.max(duration * .2, monsterSprite.duration - played) : duration * .2;
+          if (actor && origin) await travel({ x: origin.x, y: origin.y }, recovery);
+          else await tween(recovery);
         }
       } finally { cancel(); }
     }

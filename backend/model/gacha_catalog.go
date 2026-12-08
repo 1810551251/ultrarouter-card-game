@@ -65,28 +65,37 @@ type GachaSkill struct {
 	LowHPShield   float64 `json:"lowHPShield,omitempty"`
 }
 type GachaSkills struct {
-	Normal          GachaSkill `json:"normal"`
-	Skill           GachaSkill `json:"skill"`
-	JoineryUltimate GachaSkill `json:"xs039-skill-2,omitempty"`
+	Normal          GachaSkill   `json:"normal"`
+	Skill           GachaSkill   `json:"skill"`
+	Ultimate        GachaSkill   `json:"ultimate,omitempty"`
+	Passives        []GachaSkill `json:"passives,omitempty"`
+	JoineryUltimate GachaSkill   `json:"xs039-skill-2,omitempty"`
 }
 type GachaGirl struct {
-	InitialStars  int         `json:"initialStars,omitempty"`
-	StatProfile   string      `json:"statProfile,omitempty"`
-	CombatProfile string      `json:"combatProfile,omitempty"`
-	ID            string      `json:"id"`
-	Sources       []string    `json:"sources,omitempty"`
-	Name          string      `json:"name"`
-	Rarity        string      `json:"rarity"`
-	Elem          string      `json:"elem"`
-	Role          string      `json:"role"`
-	AtkType       string      `json:"atkType"`
-	Img           string      `json:"img"`
-	Base          GachaStats  `json:"base"`
-	MatBonus      float64     `json:"matBonus"`
-	DupGain       int         `json:"dupGain"`
-	Skills        GachaSkills `json:"skills"`
+	CultivationRole  string      `json:"cultivationRole,omitempty"`
+	CultivationSkill *GachaSkill `json:"cultivationSkill,omitempty"`
+	InitialStars     int         `json:"initialStars,omitempty"`
+	StatProfile      string      `json:"statProfile,omitempty"`
+	CombatProfile    string      `json:"combatProfile,omitempty"`
+	ID               string      `json:"id"`
+	Sources          []string    `json:"sources,omitempty"`
+	Name             string      `json:"name"`
+	Rarity           string      `json:"rarity"`
+	Elem             string      `json:"elem"`
+	Role             string      `json:"role"`
+	AtkType          string      `json:"atkType"`
+	Img              string      `json:"img"`
+	Base             GachaStats  `json:"base"`
+	MatBonus         float64     `json:"matBonus"`
+	DupGain          int         `json:"dupGain"`
+	Skills           GachaSkills `json:"skills"`
 }
 type GachaStage struct {
+	MonsterTeam []string `json:"monsterTeam,omitempty"`
+	MainBoss    string   `json:"mainBoss,omitempty"`
+	SubBoss     string   `json:"subBoss,omitempty"`
+	MapChapter  string   `json:"mapChapter,omitempty"`
+	MapArt      int      `json:"mapArt,omitempty"`
 	difficulty  *GachaIssuedDifficulty
 	ID          string  `json:"id"`
 	Name        string  `json:"name"`
@@ -203,6 +212,12 @@ func gachaGirl(id string) *GachaGirl {
 }
 
 func gachaGem(id string) (GachaGemSpec, bool) {
+	if item, ok := parseGachaGemKey(id); ok {
+		if gachaGems.Families[item.Family].BasicOnly {
+			return GachaGemSpec{Name: gachaGems.Families[item.Family].Name, Effect: "基础属性"}, true
+		}
+		return GachaGemSpec{Name: gachaGems.Families[item.Family].Name, Effect: "倾向与词条"}, true
+	}
 	id, _, valid := splitGachaRefinement(id)
 	if !valid {
 		return GachaGemSpec{}, false

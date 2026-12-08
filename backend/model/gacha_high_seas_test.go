@@ -698,7 +698,7 @@ func TestGachaEveryHardNightmareStageAwardsFarmableCardShards(t *testing.T) {
 	}
 	choiceCard := gachaGirl("xs030")
 	require.NotNil(t, choiceCard)
-	require.True(t, gachaCardCanDropFromVoyage(choiceCard), "non-shop-only choice-box characters are eligible")
+	require.False(t, gachaCardCanDropFromVoyage(choiceCard), "SR choice cards without a voyage source stay out")
 	require.False(t, gachaCardCanDropFromVoyage(&GachaGirl{Rarity: "SR", Sources: []string{"shop"}}), "permanent shop-only cards stay out")
 	require.False(t, gachaCardCanDropFromVoyage(gachaGirl("xs040")), "Strong World cards stay out")
 }

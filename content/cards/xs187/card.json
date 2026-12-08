@@ -3,7 +3,7 @@
   "name": "艾鹤年",
   "rarity": "SR",
   "elem": "steel",
-  "role": "sdps",
+  "role": "assault",
   "atkType": "melee",
   "fxColor": "#aebfd1",
   "desc": "鹤年小时候嫌名字显老，进废轨班却是年纪最轻的。她和年纪最大的伙计抬过几十面退役铁屏，一人走里一人走外，练到后来几乎不用口令。老伙计想退休，她满口答应，仍把双份排班单送上门去，直到人家把打算带孙辈出游的火车票贴在了门环上。",
@@ -21,20 +21,76 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs187-basic",
       "name": "艾鹤年·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs187-skill-1",
       "name": "认己极",
-      "desc": "对一名敌人造成160%攻击伤害。",
-      "target": "enemy",
+      "desc": "登记以本人为一端的有效磁极。",
+      "targetDescription": "自己所处的有效磁极对",
       "cooldown": 2,
-      "mult": 1.6
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "磁极列阵",
+        "自退极",
+        "单层拆盾"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs187-skill-2",
+      "name": "舍牵",
+      "desc": "解除原极，正面目标失去至多180%本人物攻的数值盾，拆盾不会造成生命伤害。",
+      "targetDescription": "自己记录的极对与正面一名敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "磁极列阵",
+        "自退极",
+        "单层拆盾"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs187-skill-3",
+        "name": "揭盾边",
+        "desc": "只揭最外面正在承力的1层数值盾，移除量为该层剩余盾值，上限鹤年180%物攻；余量照留，不穿第二层、不破免疫壁。",
+        "targetDescription": "舍牵瞬间正面敌方的一层现存护盾",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "卸下垫片：原极在断开前真实承过1次连带，揭盾上限才从180%升至195%物攻；只揭原来的那一层。",
+        "tags": [
+          "磁极列阵",
+          "自退极",
+          "单层拆盾"
+        ]
+      },
+      {
+        "atlasSkillId": "xs187-skill-4",
+        "name": "徒手走",
+        "desc": "同1对旧极从此不再提供连带。揭盾不作一次命中，不能传伤、生成金属或重新赋极；重新同列后仍要他人重设。",
+        "targetDescription": "旧极解除后",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "磁极列阵",
+          "自退极",
+          "单层拆盾"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs187/assets/portrait.webp",
   "battleImg": "content/cards/xs187/assets/portrait-cut.webp",
@@ -43,39 +99,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 北屏煤灰为主，铁片冷白为辅，锈签棕_1796283109039-06472ywhjx6q_01.png",
         "sourceSha256": "dd9269b8cdfc265e24b045c0bf2debe6304f1ee72e3eb1fc4956a7c35c56d863",
-        "sha256": "239e50829b131064f5889f385db07b9658ff08c746b8c3c18375f10def992c87",
+        "sha256": "d5e96394ed825612333e361305669dbb689378d04b60ae3b80c4ea498a5ea192",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 223002,
-        "originalWebpSha256": "d5e96394ed825612333e361305669dbb689378d04b60ae3b80c4ea498a5ea192",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-579215e9-7685-47f9-83d1-21016c367372.png",
         "sourceSha256": "922a35b47087daedc70f18fecb2e8ff1cbc0e2d06edd7a04f021697d81f963dd",
-        "sha256": "5d3b325012fddc82ca3d19569fa079056671427011252c3ebcb7f691155583a7",
+        "sha256": "9151a12228205d9fd3bcde6a1359de9f47dc7132bca323176525158d7dfa1d20",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.678216,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 131458,
-        "originalWebpSha256": "9151a12228205d9fd3bcde6a1359de9f47dc7132bca323176525158d7dfa1d20",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -297,25 +343,18 @@
     "small": "self ownPole",
     "ultimate": "one peel"
   },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "认己极",
+    "desc": "对一名敌人造成160%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 1.6
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 15,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs187/card.json",
-      "sha256": "dbe30a9dfc060c1c134ca8366bd66234f1b363f597874a2a42c73cfee5e55e8c",
-      "rarity": "SR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 15
 }

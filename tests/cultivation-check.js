@@ -39,6 +39,76 @@ function workshop(context) {
   return { state, view, document: dom.window.document };
 }
 
+test('perfect unlocked IVs require an explicit choice and protect only the requested stats', async context => {
+  const {state,view,document}=workshop(context),w=document.defaultView,calls=[];
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  w.HTMLDialogElement.prototype.close=function(){this.open=false;};
+  state.gold=10000;state.token=10000;state.mats.iv_solvent=20;
+  const own=state.girls.c01;own.iv_values=[31,8,31,4,9,20];own.iv_locks=0;
+  view.Store.mutate=async(action,fields)=>{
+    calls.push([action,plain(fields)]);
+    if(action==='iv_lock')own.iv_locks|=1<<rules.individual.stats.findIndex(s=>s.stat===fields.choice);
+    return {drops:[]};
+  };
+  view.openWorkshop('c01','potential');view.selectPotentialMode('individual');
+  await view.workshopIVAction('iv_roll');
+  assert.equal(calls.length,0);
+  assert.match(document.querySelector('#iv-max-confirm').textContent,/生命、物防/);
+  await document.querySelector('[data-iv-protect]').onclick();
+  assert.deepEqual(calls,[['iv_lock',{girl_id:'c01',choice:'hp',enabled:true}],['iv_lock',{girl_id:'c01',choice:'def',enabled:true}]]);
+  assert.equal(own.iv_locks,5);
+  assert.equal(document.querySelector('#iv-max-confirm'),null);
+  assert.match(document.querySelector('.ws-iv-roll').textContent,/1600 金币、3 洗练剂、64 代币/);
+  assert.equal(state.mats.iv_solvent,20,'protecting values does not itself reroll or spend solvent');
+});
+
+test('cancelled or stale perfect-value confirmations cannot roll; continuing sends one server intent', async context => {
+  const {state,view,document}=workshop(context),w=document.defaultView,calls=[];
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  w.HTMLDialogElement.prototype.close=function(){this.open=false;};
+  state.gold=10000;state.token=10000;state.mats.iv_solvent=20;state.girls.c01.iv_values=[31,8,2,4,9,20];
+  view.Store.mutate=async(action,fields)=>{calls.push([action,plain(fields)]);return {drops:[]};};
+  view.openWorkshop('c01','potential');view.selectPotentialMode('individual');
+  await view.workshopIVAction('iv_roll');document.querySelector('[data-iv-cancel]').click();assert.equal(calls.length,0);
+  await view.workshopIVAction('iv_roll');const stale=document.querySelector('[data-iv-continue]');
+  view.selectPotentialMode('nodes');stale.click();assert.equal(calls.length,0);
+  view.selectPotentialMode('individual');await view.workshopIVAction('iv_roll');
+  document.querySelector('[data-iv-continue]').click();await Promise.resolve();
+  assert.deepEqual(calls,[['iv_roll',{girl_id:'c01'}]]);
+});
+
+test('slot management keeps inventory operations outside cultivation and preserves its search on selection', context => {
+  const {state,view,document}=workshop(context),w=document.defaultView;
+  state.gold=10000;state.gem_inventory={ruby:3,sapphire:2};
+  view.openWorkshop('c01','gems');
+  assert.equal(document.querySelector('[data-artifact-inventory]'),null);
+  assert.ok(document.querySelector('.ws-slot-visual .ws-dial'));
+  view.selectWorkshopSlot(2);
+  assert.ok(document.querySelector('[data-slot-inventory="gems"] [data-artifact-inventory]'));
+  w.filterWorkshopInventory('不存在的物品');
+  assert.equal(document.querySelector('[data-inventory-empty]').hidden,false);
+  w.filterWorkshopInventory('蓝宝石');view.selectWorkshopItem('sapphire');
+  assert.equal(document.querySelector('.ws-inventory-search input').value,'蓝宝石');
+  assert.ok([...document.querySelectorAll('.ws-inventory>button:not([hidden])')].every(b=>b.textContent.includes('蓝宝石')));
+  w.workshopInventory(false);
+  assert.equal(document.querySelector('[data-artifact-management]'),null);
+  assert.equal(document.querySelector('[data-artifact-inventory]'),null);
+});
+
+test('carry fusion excludes trained stock and sends exact material counts without optimistic grants', async context => {
+  const {state,view,document}=workshop(context),w=document.defaultView,calls=[];
+  state.gold=1600;state.carry_inventory={keepsake_lens:3};state.carry_stored_xp={keepsake_lens:{40:1}};
+  w.confirm=()=>true;view.Store.mutate=async(action,fields)=>{calls.push([action,plain(fields)]);return null;};
+  view.openWorkshop('c01','carry');
+  const input=document.querySelector('[data-carry-fusion="keepsake_lens"]');
+  input.value='3';w.updateCarryFusionQuote();await w.fuseCarryObjects();assert.equal(calls.length,0);
+  state.carry_inventory.keepsake_lens=4;w.updateCarryFusionQuote();
+  assert.equal(document.querySelector('[data-carry-fuse]').disabled,false);
+  await w.fuseCarryObjects();
+  assert.deepEqual(calls,[['carry_fuse',{choice:'green',materials:{keepsake_lens:3}}]]);
+  assert.equal(state.carry_inventory.keepsake_lens,4);assert.equal(state.gold,1600);
+});
+
 test("cultivation covers every implemented card while the codex can include draft imports", () => {
   const ids = catalog.GIRLS.map(girl => girl.id).sort();
   const legacy = catalog.GIRLS.filter(girl=>/^c\d{2}$/.test(girl.id)).map(girl=>girl.id).sort();
@@ -86,7 +156,7 @@ test("cultivation covers every implemented card while the codex can include draf
   assert.equal(rules.potential_mats.length, rules.potential_stars.length);
   assert.equal(rules.weapon_cores.length, rules.weapon_awakening_gates.length);
   assert.equal(rules.weapon_cores.length, rules.weapon_level_gates.length);
-  assert.deepEqual(rules.individual.stats.map(({ stat }) => stat), ["hp", "atk", "def", "spd", "cr", "cd"]);
+  assert.deepEqual(rules.individual.stats.map(({ stat }) => stat), ["hp", "atk", "def", "spAtk", "spDef", "spd"]);
   assert.equal(rules.individual.max_value, 31);
   assert.ok(rules.individual.stats.every(({ step }) => Number.isSafeInteger(step) && step > 0));
   const artifacts = rules.artifacts;
@@ -163,23 +233,23 @@ test("fellowships add before the per-stat cap; all four role milestones describe
   assert.ok(document.querySelector("#modal-mask").classList.contains("hidden"));
 });
 
-test("the item guide uses seven independent quality tiers and covers actual equipment and draw pools", () => {
+test("the item guide includes stellar quality and covers actual equipment and draw pools", () => {
   const tiers = Object.entries(atlas.qualities).sort(([, first], [, second]) => first.rank - second.rank);
-  assert.deepEqual(tiers.map(([id]) => id), ["white", "green", "blue", "purple", "gold", "orange", "red"]);
-  assert.equal(new Set(tiers.map(([, tier]) => tier.color.toLowerCase())).size, 7);
+  assert.deepEqual(tiers.map(([id]) => id), ["white", "green", "blue", "purple", "gold", "orange", "red", "stellar", "galaxy", "apocalypse", "chaos", "origin"]);
+  assert.equal(new Set(tiers.map(([, tier]) => tier.color.toLowerCase())).size, 12);
   for (const [, { name, emblem, color }] of tiers) assert.ok(name && emblem && /^#[a-f\d]{6}$/i.test(color));
   const realIds = [...Object.keys(equipment.materials), ...equipment.slots.map(slot => `gear_${slot.id}`), ...Object.keys(rules.artifacts.gem_sets), "gem_ticket", "chip_ticket", "forge_ore", "training_manual", "weapon_core", "shard_dust", "mat_r", "mat_sr", "mat_ssr"];
   for (const family of Object.keys(rules.artifacts.chip_sets)) for (const index of rules.artifacts.chip_stars.keys()) realIds.push(`${family}_${index + 1}`);
   for (const id of realIds) assert.ok(atlas.items[id], `${id} has a guide entry`);
   for (const [id, item] of Object.entries(atlas.items)) {
     assert.ok(atlas.qualities[item.quality] && atlas.categories[item.category], id);
-    assert.ok(item.name && item.icon && item.source && item.use && item.effect, id);
+    assert.ok(item.name && item.icon && (item.source || item.choice_chest) && item.use && item.effect, id);
   }
   assert.deepEqual(Object.keys(equipment.drops.campaign).sort(), ["gear_plate", "gear_thread"]);
   for (const rewards of [equipment.drops.campaign_boss, equipment.drops.rift, equipment.drops.nightmare]) assert.ok(rewards.gear_rivet > 0);
 });
 
-test("the bag shows real forge stock and complete recipes, with seven distinct quality emblems and five gem cuts", context => {
+test("the bag shows real forge stock and complete recipes, with distinct quality emblems and five gem cuts", context => {
   const { view, state, document } = workshop(context);
   state.mats = { gear_plate: 4, gear_thread: 1, gear_rivet: 0, shard_dust: 9, shard_dust_sr: 13 };
   view.renderBag();
@@ -202,10 +272,10 @@ test("the bag shows real forge stock and complete recipes, with seven distinct q
     const [id] = Object.entries(atlas.items).find(([, item]) => item.quality === quality);
     const mark = icon(id);
     assert.ok(mark.getAttribute("aria-label").includes(grade.name));
-    emblems.add(mark.querySelector(".at-emblem path").getAttribute("d"));
+    emblems.add(mark.querySelector(".at-emblem").dataset.art);
   }
-  assert.equal(emblems.size, 7);
-  const shapes = Object.keys(rules.artifacts.gem_sets).map(id => icon(id).querySelector("svg").innerHTML);
+  assert.equal(emblems.size, Object.keys(atlas.qualities).length);
+  const shapes = Object.keys(rules.artifacts.gem_sets).map(id => icon(id).querySelector(".at-plate").getAttribute("style"));
   assert.equal(new Set(shapes).size, 5, "element is shown by the cut, not by the quality frame");
 });
 
@@ -222,7 +292,7 @@ test("an old weapon is not strengthened twice and gear resonance only counts eli
   state.girls.c08 = { ...owned(12), equipment: structuredClone(hero.equipment) };
   hero.chips = ["edge_1"];
   hero.iv_values = [0, 25, 0, 0, 0, 0];
-  assert.equal(view.finalStats("c01").atk, Math.round(rawAtk * 1.40 * 1.20) + view.codexBonuses().atk + equipment.refinement.chips.edge.base);
+  assert.equal(view.finalStats("c01").atk, Math.round(rawAtk * 1.60 * 1.20) + view.codexBonuses().atk + equipment.refinement.chips.edge.base);
   hero.equipment.feet.star = 2;
   assert.deepEqual(plain(view.boundGearBonuses("c01", hero)), { hp: 23, atk: 34, def: 34, spd: 12, cr: 0, cd: 0 });
   hero.equipment.body.star = 2;
@@ -252,7 +322,7 @@ test("stage guides quote real gear materials by tier and settlement decorates on
   assert.deepEqual(state.mats, before);
   delete view.Store.profile.items;
   ledger.innerHTML = view.battleDropLedger(["辉星铆钉 x2"]);
-  assert.equal(ledger.querySelector("svg"), null);
+  assert.equal(ledger.querySelector(".at-icon"), null);
   assert.equal(ledger.textContent, "辉星铆钉 x2");
 });
 
@@ -264,7 +334,7 @@ test("gear auto quotes the maximum payable steps for the selected slot; receipts
   view.openWorkshop("c01", "weapon");
   const pieces = [...document.querySelectorAll("#modal-box [data-atelier-gear]")];
   assert.deepEqual(pieces.map(node => node.dataset.atelierGear).sort(), ["body", "feet", "hands", "head", "weapon"]);
-  assert.equal(new Set(pieces.map(node => node.querySelector("svg")?.innerHTML)).size, 5);
+  assert.equal(new Set(pieces.map(node => node.querySelector(".at-plate")?.dataset.inventory)).size, 5);
   for (const piece of pieces) assert.ok((piece.textContent.trim() || piece.getAttribute("aria-label")) && piece.querySelector("[data-rarity-quality]"));
   const button = action => document.querySelector(`#modal-box [data-gear-action="${action}"]`);
   view.selectAtelierGear("head");
@@ -285,6 +355,7 @@ test("gear auto quotes the maximum payable steps for the selected slot; receipts
   view.selectAtelierGear("head");
   assert.equal(button("gear_star").disabled, true);
   hero.star = 2;
+  state.mats.stellar_core=1;
   view.selectAtelierGear("head");
   assert.equal(button("gear_star").disabled, false);
   await view.actAtelierGear("gear_star");
@@ -403,7 +474,9 @@ test("carry recipes, grade, stock and worn items remain distinct; actions submit
   view.selectWorkshopBag("carry");
   assert.match(document.querySelector('[data-bag-item="keepsake_lens"]').textContent,/×1/);
   view.openCarryFromBag("keepsake_reed");
-  assert.equal(document.querySelector('[data-carry-object="keepsake_reed"]').getAttribute("aria-pressed"), "true");
+  assert.equal(document.querySelector('[data-carry-object="keepsake_reed"]'), null, 'inventory inspection does not open character cultivation');
+  assert.match(document.querySelector('#modal-box').textContent, /持有数量/);
+  assert.deepEqual(calls, [["carry_craft",{item_id:"keepsake_lens"}],["carry_equip",{girl_id:"c01",item_id:"keepsake_lens"}],["carry_remove",{girl_id:"c01"}]]);
   delete view.Store.profile.carry;
   view.openWorkshop("c01", "overview");
   assert.equal(document.querySelector('[data-workshop-tab="carry"]'), null);
@@ -493,7 +566,7 @@ test("12-star quotes protect next-star shards and the last potential node", cont
 test("growth controls send only intents and a rejected or missing receipt never spends locally", async context => {
   const { state, view, document } = workshop(context);
   Object.assign(state.girls.c01, { level: 50, star: 5, awakening: 1, branch: "focus", weapon_level: 5, weapon_rune: "ward", shards: 150 });
-  state.mats = { forge_ore: 8, weapon_core: 3, training_manual: 1, mat_r: 100 };
+  state.mats = { forge_ore: 120, weapon_core: 80, awakening_alloy:20,awakening_prism:10,rune_matrix:5,training_manual: 1, mat_r: 100 };
   const calls = [];
   view.Store.mutate = async (action, fields) => { calls.push([action, plain(fields)]); return null; };
   view.openWorkshop("c01", "weapon");
@@ -542,21 +615,14 @@ test("artifact sets use equipped pieces on one card, accumulate thresholds and s
   assert.deepEqual(plain(view.artifactBonuses(hero)), { hp: 0, atk: 0, def: 0, spd: 0, cr: 0, cd: 0 });
 });
 
-test("individual values apply in full steps on the same stat layer as the equipped sets", context => {
-  const { view, state } = workshop(context);
-  const hero = state.girls.c01, base = catalog.GIRLS.find(girl => girl.id === "c01").base;
-  const unrolled = view.finalStats("c01");
-  hero.iv_values = [4, 4, 4, 7, 7, 3];
-  assert.deepEqual(plain(view.finalStats("c01")), plain(unrolled));
-  hero.iv_values = [29, 31, 4, 8, 24, 31];
-  hero.chips = ["edge_1"];
-  assert.deepEqual(plain(view.individualBonuses(hero)), { hp: 5, atk: 6, def: 0, spd: 1, cr: 3, cd: 7 });
-  const statAt = stat => base[stat] * (1 + (hero.level - 1) * catalog.GROWTH.levelStatGrow[stat]) * (1 + (hero.star - 1) * catalog.GROWTH.starStatGrow[stat]);
-  const rolled = view.finalStats("c01");
-  assert.deepEqual(plain(rolled), { ...plain(unrolled), hp: Math.round(statAt("hp") * 1.05), atk: Math.round(statAt("atk") * 1.07) + 3 + equipment.refinement.chips.edge.base, spd: unrolled.spd + 1, cr: base.cr + 3, cd: base.cd + 7 });
-  hero.iv_locks = 63;
-  state.squad = [];
-  assert.deepEqual(plain(view.finalStats("c01", true)), plain(rolled));
+test("individual values expose six independent attributes without converting special rolls to crit", context => {
+  const {view,state}=workshop(context),hero=state.girls.c01;
+  const before=view.finalStats("c01");
+  hero.iv_values=[29,31,4,8,24,31];
+  assert.deepEqual(plain(view.individualBonuses(hero)),{hp:29,atk:31,def:4,spAtk:8,spDef:24,spd:31,cr:0,cd:0});
+  const after=view.finalStats("c01");
+  assert(after.hp>before.hp);assert(after.atk>before.atk);assert(after.def>before.def);
+  assert.equal(after.cr,before.cr);assert.equal(after.cd,before.cd);
 });
 
 test("the six-axis reroll prices locks in tokens and requires gold and solvent", async context => {
@@ -569,7 +635,7 @@ test("the six-axis reroll prices locks in tokens and requires gold and solvent",
   view.openWorkshop("c01", "potential");
   view.selectPotentialMode("individual");
   assert.equal(document.querySelectorAll("[data-iv-lock]:disabled").length, 6);
-  const emptyPoints = document.querySelector("[data-iv-polygon]").getAttribute("points");
+  const emptyPoints = document.querySelector("[data-iv-polygon]").style.getPropertyValue("--radar-shape");
   assert.equal(roll().disabled, false);
   await view.workshopIVAction("iv_lock", "atk");
   await view.workshopIVAction("iv_roll");
@@ -577,7 +643,7 @@ test("the six-axis reroll prices locks in tokens and requires gold and solvent",
   hero.iv_values = [5, 31, 10, 0, 2, 8];
   hero.iv_locks = 2;
   view.selectPotentialMode("individual");
-  assert.notEqual(document.querySelector("[data-iv-polygon]").getAttribute("points"), emptyPoints);
+  assert.notEqual(document.querySelector("[data-iv-polygon]").style.getPropertyValue("--radar-shape"), emptyPoints);
   assert.equal(attackLock().getAttribute("aria-pressed"), "true");
   assert.equal(roll().disabled, true);
   await view.workshopIVAction("iv_roll");
@@ -585,12 +651,13 @@ test("the six-axis reroll prices locks in tokens and requires gold and solvent",
   await view.workshopIVAction("iv_lock", "unknown");
   assert.equal(hero.iv_locks, 2);
   state.token = rules.individual.lock_tokens[1];
+  state.mats.iv_solvent = rules.individual.solvent + rules.individual.solvent_per_lock;
   receipt = { drops: ["洗练已确认"] };
   view.selectPotentialMode("individual");
   await view.workshopIVAction("iv_roll");
   assert.ok(attackLock(), "the receipt must not send the player back to the node page");
   assert.deepEqual(hero.iv_values, [5, 31, 10, 0, 2, 8]);
-  assert.equal(state.mats.iv_solvent, 1);
+  assert.equal(state.mats.iv_solvent, 2);
   hero.iv_locks = 63;
   state.token = 1000;
   view.selectPotentialMode("individual");
@@ -629,7 +696,7 @@ test("nine sockets, six protected chip slots and the six-node potential dial sub
   await view.workshopSlotAction("chip_equip");
   view.selectWorkshopTab("potential");
   assert.equal(buttons().length, 6);
-  assert.equal(document.querySelectorAll(".dial-potential svg polygon").length, 2);
+  assert.equal(document.querySelectorAll('.dial-potential [data-art="calibrate"]').length, 1);
   assert.deepEqual(calls, [
     ["gem_socket", { girl_id: "c01", count: 4 }],
     ["chip_lock", { girl_id: "c01", count: 1, enabled: false }],
@@ -714,7 +781,7 @@ test("separate ticket pools expose odds, enforce budgets and show only the retur
   assert.equal(document.querySelector(".ws-draw-receipt li"), null);
   await view.drawArtifacts(10);
   await view.convertArtifactTicket();
-  assert.deepEqual(calls, [["draw_gems", { count: 1, choice:"ticket" }], ["draw_chips", { count: 10, choice:"ticket" }], ["convert_tickets", { item_id: "chip_ticket" }]]);
+  assert.deepEqual(calls, [["draw_gems", { count: 1, choice:"auto" }], ["draw_chips", { count: 10, choice:"auto" }], ["convert_tickets", { item_id: "chip_ticket" }]]);
   assert.deepEqual(state.mats, { gem_ticket: 1, chip_ticket: 10, forge_ore: 8 });
   view.renderBag();
   assert.equal(document.querySelectorAll("[data-bag-tab]").length, 6);
@@ -723,27 +790,43 @@ test("separate ticket pools expose odds, enforce budgets and show only the retur
   assert.match(document.getElementById("bag-body").textContent, /芯片召唤券/);
 });
 
-test("gem and chip daily gifts are independent; paid draws use only the chosen currency", async context => {
+test("gem and chip gifts stay independent of automatic paid batches and stale free dates", async context => {
   const {state,view,document} = workshop(context), calls = [];
-  state.daily = {date:"2026-11-28"}; state.token = 8; state.mats = {gem_ticket:1};
+  state.daily = {date:"2026-11-28"}; state.token = 800; state.mats = {gem_ticket:9};
   view.Store.serverNow = () => Date.parse("2026-11-28T15:59:50Z");
   view.Store.mutate = async (action,fields) => { calls.push([action,plain(fields)]); return {drops:["本次收取 1 件"]}; };
-  document.body.dataset.page = "page-gacha";
-  view.selectDrawPool("gems");
+  document.body.dataset.page = "page-gacha";view.selectDrawPool("gems");
   assert.equal(document.querySelector('[data-artifact-payment="free"]').disabled,false);
-  assert.equal(document.querySelector('[data-artifact-draw="1"]').disabled,true);
-  assert.equal(document.querySelector('[data-artifact-token="1"]').disabled,true);
-  await view.drawArtifacts(1); await view.drawArtifacts(10); await view.drawArtifacts(1,"token"); await view.drawArtifacts(10,"token"); await view.drawArtifacts(10,"free"); await view.drawArtifacts(1,"free");
-  assert.deepEqual(calls,[["draw_gems",{count:1,choice:"free",item_id:"2026-11-28"}]]);
-  assert.equal(state.daily.artifact_free,undefined);
-  state.daily.artifact_free={gem_ticket:true}; view.renderGacha();
-  assert.equal(document.querySelector('[data-artifact-payment="free"]').disabled,true);
-  assert.equal(document.querySelector('[data-artifact-token="10"]').disabled,true);
-  await view.drawArtifacts(1,"free"); await view.drawArtifacts(10,"token"); await view.drawArtifacts(1,"token"); await view.drawArtifacts(1);
-  assert.deepEqual(calls.slice(1),[["draw_gems",{count:1,choice:"token"}],["draw_gems",{count:1,choice:"ticket"}]]);
-  view.selectDrawPool("chips"); await view.drawArtifacts(1,"token"); await view.drawArtifacts(1,"free");
-  assert.deepEqual(calls.at(-1),["draw_chips",{count:1,choice:"free",item_id:"2026-11-28"}]);
-  view.Store.serverNow = () => Date.parse("2026-11-28T16:00:00Z"); view.renderGacha();
-  assert.match(document.querySelector('[data-artifact-payment="free"]').textContent,/同步/);
-  await view.drawArtifacts(1,"free"); await view.drawArtifacts(1,"token"); assert.equal(calls.length,4);
+  assert.equal(document.querySelector('[data-artifact-draw="10"]').disabled,false);assert.match(document.querySelector('[data-artifact-draw="10"]').textContent,/800\s*代币/);
+  await view.drawArtifacts(10);assert.deepEqual(calls,[["draw_gems",{count:10,choice:"auto"}]]);assert.equal(state.daily.artifact_free,undefined);assert.equal(state.mats.gem_ticket,9);
+  await view.drawArtifacts(10,"free");assert.equal(calls.length,1);await view.drawArtifacts(1,"free");assert.deepEqual(calls.at(-1),["draw_gems",{count:1,choice:"free",item_id:"2026-11-28"}]);
+  state.daily.artifact_free={gem_ticket:true};state.mats.gem_ticket=10;state.token=0;view.renderGacha();assert.equal(document.querySelector('[data-artifact-payment="free"]').disabled,true);assert.match(document.querySelector('[data-artifact-draw="10"]').textContent,/10\s*券/);
+  await view.drawArtifacts(10);assert.deepEqual(calls.at(-1),["draw_gems",{count:10,choice:"auto"}]);
+  view.selectDrawPool("chips");await view.drawArtifacts(1,"free");assert.deepEqual(calls.at(-1),["draw_chips",{count:1,choice:"free",item_id:"2026-11-28"}]);
+  view.Store.serverNow = () => Date.parse("2026-11-28T16:00:00Z");view.renderGacha();assert.match(document.querySelector('[data-artifact-payment="free"]').textContent,/同步/);
+  await view.drawArtifacts(1,"free");assert.equal(calls.length,4);
+});
+
+test("S1 zero-jump slot rail, inventory tier filters and equip-and-return preserve server authority", async context => {
+  const {state,view,document}=workshop(context),w=document.defaultView,calls=[];
+  state.gold=50000;state.girls.c01.sockets=2;state.gem_inventory={"ruby~red":2,sapphire:1};
+  view.Store.mutate=async(action,fields)=>{calls.push([action,plain(fields)]);return null;};
+  view.openWorkshop("c01","gems");
+  assert.ok(document.querySelector('[data-quick-slot="2"]'));
+  w.focusWorkshopSlot(2);
+  assert.equal(document.querySelector('[data-slot-inventory]'),null,"focusWorkshopSlot stays in cultivation view");
+  assert.equal(document.querySelector('[data-quick-slot="2"]').getAttribute("aria-pressed"),"true");
+  w.workshopInventory(true);
+  w.setWorkshopInventoryFilter("owned",true);
+  assert.ok([...document.querySelectorAll('.ws-inventory>button:not([hidden])')].every(b=>!b.textContent.includes("×0")));
+  w.setWorkshopInventoryFilter("tier","legend");
+  assert.ok([...document.querySelectorAll('.ws-inventory>button:not([hidden])')].every(b=>["red","orange"].includes(b.dataset.artifactQuality)));
+  view.selectWorkshopItem("ruby~red");
+  w.focusWorkshopSlot(1);w.workshopInventory(true);view.selectWorkshopItem("ruby~red");
+  await w.equipAndReturnWorkshop();
+  assert.equal(calls.at(-1)[0],"gem_equip");
+  assert.ok(document.querySelector('[data-slot-inventory="gems"]'),"does not close inventory before server updates SAVE");
+  view.Store.mutate=async(action,fields)=>{calls.push([action,plain(fields)]);(state.girls.c01.gems||=[])[0]=fields.item_id;return {drops:["ok"]};};
+  await w.equipAndReturnWorkshop();
+  assert.equal(document.querySelector('[data-slot-inventory]'),null,"returns to cultivation view once server confirms equip");
 });

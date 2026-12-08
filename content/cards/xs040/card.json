@@ -3,7 +3,7 @@
   "name": "班蚀",
   "rarity": "SSR",
   "elem": "dark",
-  "role": "support",
+  "role": "control",
   "atkType": "magic",
   "fxColor": "#b39bdc",
   "desc": "赤冶斗场曾准富客花钱让穷人代受惩罚。班蚀在垫子上挨过几年，甘檐声用第一个月的船钱赎她出场，她也随船做过工。可她记得最牢的不是开门的瞬间，而是昔日雇主坐在软椅上数钱的样子。两年后她攒够本钱，把斗场盘回自己手里。有人因此要甘檐声将她从旧船员簿上抹掉，甘檐声没肯：干过的活是真的，后来做过的坏事也是真的。",
@@ -22,17 +22,21 @@
   "skills": {
     "normal": {
       "name": "班蚀·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "暗井挽人",
-      "desc": "对一名敌人造成200%攻击伤害。",
-      "target": "enemy",
-      "cooldown": 3,
-      "mult": 2.0
+      "desc": "【接触顺序】先判一次技能无效，再驱散目标1个可驱散增益，然后造成200%特攻暗系伤害；命中且班蚀未被硬控或异能压制时建立暗水连接。若伤害被无敌阻止则不建立。新连接替换旧连接，不同时锁两人。\n【被吸引】连接中目标不能换位，受到班蚀的直接伤害提高15%；若为异能持有者，其异能技能、元素化和异能再生暂停，武器／意志／体术与独立召唤物保留，混合技能只暂停异能段。连接最长覆盖目标2次行动，并在班蚀下一次实际行动结束时终止，以先发生者为准；被控跳过不算实际行动，但硬控本身会断链。\n【吞纳或解放】出手前选择：吞纳保留全部暗储；解放消耗当前暗储一半，对同一目标追加等额特殊伤害，再受特防与减伤结算。默认暗储达到10%施放者最大生命时解放，否则吞纳。付费与锁定后不因被无效返还暗储，追加不能产生新暗储。",
+      "target": "specialist",
+      "cooldown": 3
+    },
+    "xs040-skill-2": {
+      "name": "裂墙放痛",
+      "desc": "【震裂】消耗100怒气，对敌方全体各造成220%物攻；用于吸收本次伤害的数值护盾额外损失60%吸收量，额外损失不转成溢出生命伤害。仍处于暗水连接的目标追加65%物攻，并获得双防降低20%，持续2次行动；无连接时没有追加与破甲。\n【双异能抉择】可选择崩裂：施放时清空暗储，向连接目标追加相当于已消耗暗储60%的特殊伤害，再向该目标同列另一人追加30%；没有连接时只能对常规主目标追加60%，没有列溅射。两段均正常计算特防与减伤、不再触发反击／追击／暗储。保留分支不消耗暗储也无这两段；自动模式有连接时崩裂，否则保留。\n【共同边界】两种异能共用一次行动；所有段对同一目标只判一次技能无效。班蚀自己被异能压制时不能使用空震；无效不会返还100怒气或已付暗储。",
+      "target": "specialist"
     }
   },
   "img": "content/cards/xs040/assets/portrait.webp",
@@ -41,7 +45,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "palette": "墨黑与深烟紫为主，淡银、冰蓝眼色和旧铜点缀",
     "importedAt": "2026-11-29",
@@ -64,13 +68,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 212436,
-        "sha256": "4333419e539dd3164583110bae86d9fc68901080fe43999fec2e55a16d9ee00c",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "06bc216cdbcab309b340410b79d0dae469b007facb589556e9c4059e0e8542b2",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1826194,
+        "sha256": "06bc216cdbcab309b340410b79d0dae469b007facb589556e9c4059e0e8542b2",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "image-e6b5ea2d-08c0-4d58-9cdd-9ffc7a1861bf.png",
@@ -89,13 +89,9 @@
           1522
         ],
         "file": "portrait-cut.webp",
-        "bytes": 121506,
-        "sha256": "13c96b69fc2c68d372c35cad25f271f23636ca7035bbf42b460502d6be6f1468",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "45f9ed04a47371b29e38364b751641523bf99d9a149e817923793c5537360324",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1000772,
+        "sha256": "45f9ed04a47371b29e38364b751641523bf99d9a149e817923793c5537360324",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -665,6 +661,7 @@
       }
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -672,23 +669,16 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "暗井挽人",
+    "desc": "对一名敌人造成200%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 2.0
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs040/card.json",
-      "sha256": "8d04dc184693138ef8a08e376868eaeb527bdf51cecd57c08d98e1acdf52ed65",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

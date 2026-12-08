@@ -85,6 +85,41 @@ func syncGachaMailbox(state *GachaGameState) error {
 	return nil
 }
 
+// Deliver the update announcement to every account on its next server sync.
+// The namespaced receipt survives inbox cleanup, so a claimed/deleted message
+// cannot be delivered again. The caller holds the player lock and persists both
+// the message and this receipt in the same transaction.
+func syncGachaUpdateMailbox(state *GachaGameState, now time.Time) (bool, error) {
+	const id = "system:update:2026-12-08"
+	if gachaDay(now) < "2026-12-08" {
+		return false, nil
+	}
+	if err := syncGachaMailbox(state); err != nil {
+		return false, err
+	}
+	if state.Mailbox.Redeemed[id] {
+		return false, nil
+	}
+	for _, message := range state.Mailbox.Messages {
+		if message.ID == id {
+			state.Mailbox.Redeemed[id] = true
+			return true, nil
+		}
+	}
+	const title = "版本更新公告与全服好礼"
+	const body = "亲爱的船长，本次游戏更新已完成！新增试炼之塔、公会战与赏金竞技场，扩展冒险之路与「百骸迁居录」副本内容，新增伙伴卡牌，并更新主页、公会、编队与培养等界面。试炼商店每周提供4位随机英雄的精选碎片，培养物资独立展示。已修复部分页面无法拖动或滚动、抽奖与领取奖励后不显示结果，以及缺失战斗函数导致对战卡死、异常判为平局的问题。感谢各位船长的支持！现向全体玩家赠送：限定券×5、120体力礼包×1、代币×300。请领取邮件附件，体力礼包领取后保存在背包中，可按需使用。祝各位船长冒险顺利！"
+	resources := map[string]int{"limited_ticket": 5, "stamina_pack_120": 1, "token": 300}
+	if err := sendGachaMail(state, id, title, body, resources, 0, now); err != nil {
+		if errors.Is(err, ErrGachaMailboxFull) {
+			// Preserve the announcement and retry after the player frees space.
+			return false, nil
+		}
+		return false, err
+	}
+	state.Mailbox.Redeemed[id] = true
+	return true, nil
+}
+
 func gachaMailResource(state *GachaGameState, id string) (int, bool) {
 	if strings.HasPrefix(id, "shard:") {
 		return 0, false
@@ -251,13 +286,13 @@ func validateGachaMailIntent(intent GachaActionIntent) error {
 		}
 		return ErrGachaIntent
 	}
-	if intent.ItemID == nil || len(*intent.ItemID) < 1 || len(*intent.ItemID) > 100 {
+	if intent.ItemID == nil || len(*intent.ItemID) < 1 {
 		return ErrGachaIntent
 	}
-	if intent.Action == "mail_read" || intent.Action == "mail_claim" {
+	if (intent.Action == "mail_read" || intent.Action == "mail_claim") && len(*intent.ItemID) <= 100 {
 		return nil
 	}
-	if intent.Action == "redeem_code" && len(*intent.ItemID) <= 40 {
+	if intent.Action == "redeem_code" && len(*intent.ItemID) <= gachaRedeemCodeLimit {
 		return nil
 	}
 	return ErrGachaIntent

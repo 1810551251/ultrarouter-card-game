@@ -42,7 +42,7 @@ func awardGachaGameRewards(state *GachaGameState, stage *GachaStage, snapshot *G
 	}
 	state.Gold += gold
 	result.Drops = append(result.Drops, fmt.Sprintf("金币 x%d", gold))
-	if err := awardGachaExperience(state, snapshot.Squad, stage.Exp, &result.Drops); err != nil {
+	if err := awardGachaExperience(state, ownedRunSquad(snapshot), stage.Exp, &result.Drops); err != nil {
 		return err
 	}
 	material, err := gachaRandomRange(stage.Mat)
@@ -73,11 +73,16 @@ func awardGachaGameRewards(state *GachaGameState, stage *GachaStage, snapshot *G
 			return err
 		}
 		gemID := gemIDs[gemIndex]
+		item, err := newGachaGem(gemID, gachaArtifactGrades.GemDefault)
+		if err != nil {
+			return err
+		}
+		gemID = item.id()
 		if state.GemInventory[gemID] >= gachaMaxResource {
 			return ErrGachaFunds
 		}
 		state.GemInventory[gemID]++
-		result.Drops = append(result.Drops, gachaGemSpecs[gemID].Name+" x1")
+		result.Drops = append(result.Drops, item.name()+" x1")
 	}
 	for _, drop := range []struct {
 		rarity string

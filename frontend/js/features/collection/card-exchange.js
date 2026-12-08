@@ -20,14 +20,14 @@ function summonChestShelf() {
   const round = Math.floor(claimed / tiers.length), cycle = tiers.at(-1).points;
   const points = Math.max(0, SAVE.totalPull - round * cycle);
   const boxes = SAVE.mats?.summon_sr_choice || 0;
-  return `<section class="summon-ledger"><header><h3>常驻招募积分</h3><span>第 ${round+1} 轮 · ${Math.min(points,cycle)} / ${cycle} 分</span></header>
+  return `<section class="summon-ledger"><header><div class="summon-ledger-brand"><img class="summon-ledger-ic" src="assets/ui/stage3/milestone-chest.png" alt="" aria-hidden="true"><div><small class="summon-ledger-kicker">✦ MILESTONE REWARDS</small><h3>常驻招募积分礼匣</h3></div></div><span class="summon-ledger-round">第 ${round+1} 轮 · <b>${Math.min(points,cycle)}</b> / ${cycle} 分</span></header>
     <progress value="${Math.min(points,cycle)}" max="${cycle}" aria-label="本轮招募积分"></progress>
     <div class="summon-tiers">${tiers.map((tier,index) => {
       const order = round*tiers.length+index+1, taken = order<=claimed;
       const ready = order===claimed+1 && points>=tier.points;
-      return `<button type="button" class="${ready ? "ready" : ""}" onclick="claimSummonChest(${order})" ${ready ? "" : "disabled"}>
-        <b>${tier.points} 分</b><span>${esc(exchangeRewardText(tier.items))}</span><small>${taken ? "已领取" : ready ? "领取" : "待领取"}</small></button>`;
-    }).join("")}</div><footer><span>每次常驻角色召唤积 1 分</span><button type="button" class="social-refresh" onclick="openSummonChoice()">${boxes ? "打开自选箱 ×"+boxes : "查看自选名单"}</button></footer></section>`;
+      return `<button type="button" class="${ready ? "ready" : taken ? "taken" : ""}" onclick="claimSummonChest(${order})" ${ready ? "" : "disabled"}>
+        <b>${tier.points} 分</b><span>${esc(exchangeRewardText((round+1)%5===0 || !tier.items.summon_sr_choice ? tier.items : {mat_sr:3}))}</span><small>${taken ? "✓ 已领取" : ready ? "⚡ 点击领取" : "待达成"}</small></button>`;
+    }).join("")}</div><footer><span>每次常驻角色召唤积 1 分 · 每 500 抽终档加赠 SR 自选箱</span><button type="button" class="gbtn gbtn-sm ${boxes ? "gbtn-gold" : ""}" onclick="openSummonChoice()"><span>${boxes ? "打开自选箱 ×"+boxes : "查看自选名单"}</span></button></footer></section>`;
 }
 
 let exchangePending = null;
@@ -95,7 +95,7 @@ function previewCardReset(id, mode) {
   if (!rules || !girl || !own?.star || !["rebirth","copy","owned"].includes(mode)) return;
   const rebirth = mode === "rebirth", copy = mode === "copy";
   const items = exchangeRewardText(own.investment?.paid);
-  const info = copy ? "消耗 1 张留存副本。" : rebirth ? "伙伴回到初始星级、等级 1。已装宝石、芯片、奇物和灵印回到背包。" : "分解后失去该整卡，保留碎片，配装回到背包。";
+  const info = copy ? "消耗 1 张留存副本。" : rebirth ? "伙伴回到初始星级、等级 1。已装宝石、芯片、藏具和灵印回到背包。" : "分解后失去该整卡，保留碎片，配装回到背包。";
   const stone = rebirth ? "" : `<p>获得 <b>${rules.stone_yield[girl.rarity]} 枚 ${girl.rarity} 万能石</b></p>`;
   showModal(`<h3>${rebirth ? "重生" : "分解"} · ${esc(girl.name)}</h3><p>${info}</p>${stone}${copy ? "" : "<p>返还培养资源 · "+esc(items || "无可返还材料")+"</p>"}
     <div class="modal-btns"><button class="gbtn" onclick="openWorkshop('${id}')"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="commitCardReset('${id}','${mode}')"><span>确认${rebirth ? "重生" : "分解"}</span></button></div>`);
@@ -110,13 +110,4 @@ function commitCardReset(id,mode) {
     if (SAVE.girls[id]?.star) openWorkshop(id);
     toast((result.drops || []).join(" · ") || "已重生");
   });
-}
-
-let summonAnimationTimer;
-function playCardSummonAnimation() {
-  const fx = document.getElementById("summon-fx");
-  if (!fx || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-  clearTimeout(summonAnimationTimer);
-  fx.classList.remove("hidden");
-  summonAnimationTimer = setTimeout(() => fx.classList.add("hidden"),950);
 }

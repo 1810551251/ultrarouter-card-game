@@ -76,7 +76,7 @@ func runGachaIssue6Matrix(t *testing.T, clock time.Time) {
 			require.Equal(t, 3, finish(prior, false, 0).Stars, "earn the three stars for the later sweep")
 			finish(start("res_manifest"), false, 0)
 			finish(start("training"), false, 0)
-			sweep := func(want int, notice string) {
+			sweep := func(want, executed int, notice string) {
 				t.Helper()
 				stage, count := "v1s1", 3
 				intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "voyage_sweep", ItemID: &stage, Count: &count, Choice: &day}
@@ -85,7 +85,17 @@ func runGachaIssue6Matrix(t *testing.T, clock time.Time) {
 				require.NoError(t, err)
 				require.Equal(t, want, out.Save.Daily.Dispatch.Contract.Progress)
 				require.Contains(t, strings.Join(out.Drops, " · "), notice)
-				require.Equal(t, before.Stamina-count*profile.Voyage.Stages[stage].Cost, out.Save.Stamina)
+				require.Equal(t, before.Stamina-executed*profile.Voyage.Stages[stage].Cost, out.Save.Stamina)
+				if executed < count {
+					require.Contains(t, strings.Join(out.Drops, " · "), "密约已达成，执行1/3场；未执行场次不扣体力和次数、不发奖励")
+				}
+				for _, prize := range profile.Voyage.Stages[stage].SweepPrize {
+					if prize.Item == "gold" {
+						require.Equal(t, before.Gold+executed*prize.Amount, out.Save.Gold)
+					} else {
+						require.Equal(t, before.Mats[prize.Item]+executed*prize.Amount, out.Save.Mats[prize.Item], "only executed sweeps award %s", prize.Item)
+					}
+				}
 				replay, err := model.ApplyGachaAction(user.Id, intent, now)
 				require.NoError(t, err)
 				require.Equal(t, out.Revision, replay.Revision)
@@ -96,12 +106,12 @@ func runGachaIssue6Matrix(t *testing.T, clock time.Time) {
 				now = now.Add(5 * time.Minute)
 			}
 			setTeam([]string{"c07", leader})
-			sweep(0, "签约角色不在出战队伍第一位")
+			sweep(0, 3, "签约角色不在出战队伍第一位")
 			switch clause {
 			case "courier":
 				finish(start("v1s1"), false, 0, "签约角色不在出战队伍第一位")
 				setTeam(trio)
-				finish(start("v1s1"), false, 0, "静默护送最多两人出战")
+				finish(start("v1s1"), false, 0, "[OVER_SIZE]", "静默护送最多2人出战")
 				setTeam(duo)
 				finish(start("v1s1"), true, 0, "本场未取胜或已退出")
 				issued := start("v1s1")
@@ -110,19 +120,19 @@ func runGachaIssue6Matrix(t *testing.T, clock time.Time) {
 				require.Equal(t, 2, first.TotalN)
 				require.Equal(t, first.TotalN, first.AliveN)
 				setTeam(duo)
-				sweep(2, "委托 2/2")
+				sweep(2, 1, "委托 2/2")
 			case "choir":
 				setTeam(duo)
 				finish(start("s1"), false, 0, "出战队伍不足三种元素")
 				setTeam(trio)
-				sweep(1, "委托 1/3")
-				sweep(1, "本主线关卡已计入")
+				sweep(1, 3, "委托 1/3")
+				sweep(1, 3, "本主线关卡已计入")
 				finish(start("v1h1"), false, 2)
 				out := finish(start("v1n1"), false, 3)
 				require.Equal(t, []string{"v1s1", "v1h1", "v1n1"}, out.Save.Daily.Dispatch.Contract.Stages)
 			case "breach":
 				setTeam([]string{leader, "c07", "c09", "c03"})
-				sweep(0, "须挑战元素裂隙")
+				sweep(0, 3, "须挑战元素裂隙")
 				finish(start("v1s1"), false, 0)
 				finish(start("r1"), true, 0)
 				require.True(t, finish(start("r1"), false, 1).Fast)
@@ -135,6 +145,9 @@ func runGachaIssue6Matrix(t *testing.T, clock time.Time) {
 			for _, rule := range profile.Dispatch.Contracts {
 				if rule.ID == clause {
 					for item, amount := range rule.Reward {
+						if clause == "choir" && claimed.Save.Daily.Dispatch.Contract.Affinity && item == "training_ink" {
+							amount++
+						}
 						require.Equal(t, before.Mats[item]+amount, claimed.Save.Mats[item])
 					}
 				}
@@ -154,7 +167,7 @@ func runGachaIssue6Matrix(t *testing.T, clock time.Time) {
 				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "contract_sign", ItemID: &day, GirlID: &weak, Choice: &clause}, now)
 				require.NoError(t, err)
 				require.Equal(t, 3, gachaState(t, user.Id, now).Stars["v1s1"])
-				sweep(0, "本场未取胜或已退出")
+				sweep(0, 3, "本场未取胜或已退出")
 			}
 		})
 	}

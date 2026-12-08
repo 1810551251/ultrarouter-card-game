@@ -1,0 +1,150 @@
+{
+  "min_level": 60,
+  "max_level": 150,
+  "level_step": 10,
+  "reward_step_percent": 25,
+  "resources": [
+    {
+      "id": "res_manifest",
+      "name": "领航抄录所",
+      "enemyElem": "plant",
+      "mechanic": "",
+      "waves": 1,
+      "enemyCount": 2,
+      "starRound": 7,
+      "hasBoss": false,
+      "description": "夺回漂流航志，为新伙伴备齐经验书。",
+      "prize": [
+        {
+          "item": "field_notes",
+          "amount": 2
+        },
+        {
+          "item": "training_manual",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "res_forge",
+      "name": "浮船锻造厂",
+      "enemyElem": "fire",
+      "mechanic": "fury",
+      "waves": 2,
+      "enemyCount": 2,
+      "starRound": 8,
+      "hasBoss": false,
+      "description": "趁炉心过热前击退守卫，拖回强化与升星工料。",
+      "prize": [
+        {
+          "item": "gear_plate",
+          "amount": 6
+        },
+        {
+          "item": "gear_thread",
+          "amount": 6
+        },
+        {
+          "item": "gear_rivet",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "res_ink",
+      "name": "潮墨档案库",
+      "enemyElem": "water",
+      "mechanic": "barrier",
+      "waves": 1,
+      "enemyCount": 3,
+      "starRound": 7,
+      "hasBoss": false,
+      "description": "破开水幕，取回训练卷宗与晋阶印章。",
+      "prize": [
+        {
+          "item": "training_ink",
+          "amount": 5
+        },
+        {
+          "item": "break_seal",
+          "amount": 1
+        },
+        {
+          "item": "effort_stone",
+          "amount": 5
+        },
+        {
+          "item": "effort_advanced",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "res_caravan",
+      "name": "星砂护商线",
+      "enemyElem": "time",
+      "mechanic": "silence",
+      "waves": 2,
+      "enemyCount": 3,
+      "starRound": 8,
+      "hasBoss": false,
+      "description": "在静默潮带护送商队归港，回收钱箱与行旅凭证。",
+      "prize": [
+        {
+          "item": "gold",
+          "amount": 1200
+        },
+        {
+          "item": "route_badge",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "res_mine",
+      "name": "深海星锻井",
+      "enemyElem": "dark",
+      "mechanic": "venom",
+      "waves": 2,
+      "enemyCount": 2,
+      "starRound": 8,
+      "hasBoss": true,
+      "description": "深入侵蚀矿层，打捞洗练剂与觉醒核心。",
+      "prize": [
+        {
+          "item": "forge_ore",
+          "amount": 7
+        },
+        {
+          "item": "weapon_core",
+          "amount": 1
+        },
+        {
+          "item": "iv_solvent",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "res_salvage",
+      "name": "棱镜打捞湾",
+      "enemyElem": "star",
+      "mechanic": "reflection",
+      "waves": 2,
+      "enemyCount": 3,
+      "starRound": 8,
+      "hasBoss": true,
+      "description": "避开反射屏障，从沉船保险舱取出宝芯凭券。",
+      "prize": [
+        {
+          "item": "gem_ticket",
+          "amount": 1
+        },
+        {
+          "item": "chip_ticket",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

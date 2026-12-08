@@ -43,7 +43,7 @@ func runGachaExchangeDailyMatrix(t *testing.T) {
 		for _, err := range errs {
 			require.NoError(t, err, "single and cumulative exchanges may both exceed 100")
 		}
-		require.Equal(t, replies[0], replies[1])
+		requireGachaWireEqual(t, replies[0], replies[1])
 		full := replies[0]
 		require.Equal(t, before.Token+250, full.Save.Token)
 		require.Equal(t, before.Daily.ShopBought, full.Save.Daily.ShopBought)
@@ -69,7 +69,7 @@ func runGachaExchangeDailyMatrix(t *testing.T) {
 		tomorrow := now.Add(time.Second)
 		replay, err := model.ApplyGachaAction(user.Id, duplicate, tomorrow)
 		require.NoError(t, err)
-		require.Equal(t, full, replay, "a replay remains the original receipt across midnight")
+		requireGachaWireEqual(t, full, replay, "a replay remains the original receipt across midnight")
 		profile, err = model.GetGachaProfile(user.Id, tomorrow)
 		require.NoError(t, err)
 		require.Equal(t, before.Token+350, profile.Save.Token)

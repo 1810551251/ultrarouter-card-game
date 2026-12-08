@@ -37,10 +37,6 @@
   "desc": "持有怀表的时之少女，让队友再动。",
   "battleImg": "content/cards/c09/assets/portrait-cut.webp",
   "fxColor": "#c9a2ff",
-  "legacyImages": {
-    "assets/c09-shiyu.webp": "content/cards/c09/assets/portrait.webp",
-    "assets/c09-shiyu-cut.webp": "content/cards/c09/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -327,8 +323,20 @@
     "visualAge": "青年少女",
     "palette": "深湖绿与象牙白为主，灰银发色、古金和棕皮革点缀"
   },
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "回溯指针",
+    "mult": 0,
+    "target": "ally",
+    "extraTurn": true,
+    "healMult": 1,
+    "desc": "使攻击最高的队友立即再次行动，并恢复其（100%攻击）生命"
+  },
   "sources": [
-    "summon",
     "voyage"
-  ]
+  ],
+  "legacyImages": {
+    "assets/c09-shiyu.webp": "content/cards/c09/assets/portrait.webp",
+    "assets/c09-shiyu-cut.webp": "content/cards/c09/assets/portrait-cut.webp"
+  }
 }

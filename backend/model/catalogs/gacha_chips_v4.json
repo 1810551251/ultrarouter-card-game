@@ -1,0 +1,2997 @@
+{
+  "version": 4,
+  "enabled": true,
+  "qualities": [
+    {
+      "base": 1.0,
+      "growth": 1.0,
+      "acceleration": 1.0,
+      "cost": 1.0,
+      "budget": 3.6,
+      "rank_budget": 0.12,
+      "frequencies": 1,
+      "frequency_power": 1.5,
+      "modules": 0,
+      "module_power": 1.0,
+      "program_power": 0.3,
+      "k": 0.4,
+      "effects": 0,
+      "id": "white",
+      "name": "素白",
+      "dust": 1
+    },
+    {
+      "base": 1.4,
+      "growth": 1.5,
+      "acceleration": 1.8,
+      "cost": 1.5,
+      "budget": 5.0,
+      "rank_budget": 0.18,
+      "frequencies": 1,
+      "frequency_power": 2.1,
+      "modules": 1,
+      "module_power": 1.4,
+      "program_power": 0.45,
+      "k": 0.5,
+      "effects": 0,
+      "id": "green",
+      "name": "青绿",
+      "dust": 2
+    },
+    {
+      "base": 2.0,
+      "growth": 2.3,
+      "acceleration": 3.1,
+      "cost": 2.2,
+      "budget": 7.0,
+      "rank_budget": 0.26,
+      "frequencies": 1,
+      "frequency_power": 2.9,
+      "modules": 1,
+      "module_power": 1.9,
+      "program_power": 0.7,
+      "k": 0.7,
+      "effects": 0,
+      "id": "blue",
+      "name": "苍蓝",
+      "dust": 4
+    },
+    {
+      "base": 2.9,
+      "growth": 3.6,
+      "acceleration": 5.5,
+      "cost": 3.2,
+      "budget": 9.6,
+      "rank_budget": 0.38,
+      "frequencies": 2,
+      "frequency_power": 4.0,
+      "modules": 2,
+      "module_power": 2.6,
+      "program_power": 1.0,
+      "k": 1.0,
+      "effects": 1,
+      "id": "purple",
+      "name": "绛紫",
+      "dust": 8
+    },
+    {
+      "base": 4.2,
+      "growth": 5.6,
+      "acceleration": 9.5,
+      "cost": 4.6,
+      "budget": 13.2,
+      "rank_budget": 0.58,
+      "frequencies": 2,
+      "frequency_power": 5.5,
+      "modules": 3,
+      "module_power": 3.5,
+      "program_power": 1.5,
+      "k": 1.25,
+      "effects": 2,
+      "id": "gold",
+      "name": "鎏金",
+      "dust": 16
+    },
+    {
+      "base": 6.0,
+      "growth": 8.8,
+      "acceleration": 16.0,
+      "cost": 6.6,
+      "budget": 18.0,
+      "rank_budget": 0.86,
+      "frequencies": 2,
+      "frequency_power": 7.5,
+      "modules": 3,
+      "module_power": 4.8,
+      "program_power": 2.0,
+      "k": 1.55,
+      "effects": 3,
+      "id": "orange",
+      "name": "焰橙",
+      "dust": 32
+    },
+    {
+      "base": 8.6,
+      "growth": 13.5,
+      "acceleration": 27.0,
+      "cost": 9.5,
+      "budget": 24.0,
+      "rank_budget": 1.32,
+      "frequencies": 3,
+      "frequency_power": 10.0,
+      "modules": 4,
+      "module_power": 6.5,
+      "program_power": 2.5,
+      "k": 1.9,
+      "effects": 4,
+      "id": "red",
+      "name": "绯红",
+      "dust": 64
+    },
+    {
+      "base": 12.5,
+      "growth": 21.0,
+      "acceleration": 46.0,
+      "cost": 14.0,
+      "budget": 32.4,
+      "rank_budget": 1.92,
+      "frequencies": 3,
+      "frequency_power": 13.5,
+      "modules": 5,
+      "module_power": 9.0,
+      "program_power": 3.0,
+      "k": 2.4,
+      "effects": 5,
+      "id": "stellar",
+      "name": "星辉",
+      "dust": 128
+    },
+    {
+      "base": 18.0,
+      "growth": 33.0,
+      "acceleration": 80.0,
+      "cost": 21.0,
+      "budget": 43.0,
+      "rank_budget": 2.6,
+      "frequencies": 3,
+      "frequency_power": 18.0,
+      "modules": 5,
+      "module_power": 11.0,
+      "program_power": 3.6,
+      "k": 3.0,
+      "effects": 6,
+      "id": "galaxy",
+      "name": "银河",
+      "dust": 256
+    },
+    {
+      "base": 26.0,
+      "growth": 52.0,
+      "acceleration": 140.0,
+      "cost": 31.0,
+      "budget": 56.0,
+      "rank_budget": 3.4,
+      "frequencies": 4,
+      "frequency_power": 24.0,
+      "modules": 6,
+      "module_power": 13.0,
+      "program_power": 4.3,
+      "k": 3.7,
+      "effects": 7,
+      "id": "apocalypse",
+      "name": "天启",
+      "dust": 512
+    },
+    {
+      "base": 38.0,
+      "growth": 82.0,
+      "acceleration": 250.0,
+      "cost": 46.0,
+      "budget": 72.0,
+      "rank_budget": 4.4,
+      "frequencies": 4,
+      "frequency_power": 31.0,
+      "modules": 6,
+      "module_power": 15.0,
+      "program_power": 5.1,
+      "k": 4.5,
+      "effects": 8,
+      "id": "chaos",
+      "name": "混沌",
+      "dust": 1024
+    },
+    {
+      "base": 55.0,
+      "growth": 130.0,
+      "acceleration": 450.0,
+      "cost": 70.0,
+      "budget": 92.0,
+      "rank_budget": 5.6,
+      "frequencies": 4,
+      "frequency_power": 40.0,
+      "modules": 6,
+      "module_power": 17.0,
+      "program_power": 6.0,
+      "k": 5.5,
+      "effects": 9,
+      "id": "origin",
+      "name": "太初",
+      "dust": 2048
+    }
+  ],
+  "conversion": {
+    "atk": 1,
+    "hp": 1,
+    "defense": 1,
+    "spd": 0.25,
+    "cr": 0.5,
+    "cd": 1.5,
+    "skill": 0.5,
+    "pierce": 0.3,
+    "leech": 0.15,
+    "reduction": 0.12,
+    "counter": 0.5,
+    "rage": 0.3,
+    "rage_gain": 0.5,
+    "heal": 0.6,
+    "shield": 0.2,
+    "burn": 0.6,
+    "res": 0.8,
+    "crit_guard": 0.5,
+    "skill_guard": 0.15,
+    "regen": 0.04,
+    "first_action": 0.8,
+    "kill_rage": 0.2,
+    "normal_extra": 0.6,
+    "all": 0.5,
+    "team_all": 0.15
+  },
+  "families": {
+    "edge": {
+      "name": "破阵",
+      "band": "offense",
+      "programs": [
+        "edge_1",
+        "edge_2",
+        "edge_3"
+      ],
+      "theme": "",
+      "link": {},
+      "milestones": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "quality": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "core": false,
+      "milestone_descriptions": [],
+      "quality_descriptions": [],
+      "basic_only": true
+    },
+    "rift": {
+      "name": "裂隙",
+      "band": "offense",
+      "programs": [
+        "rift_1",
+        "rift_2",
+        "rift_3"
+      ],
+      "theme": "cd",
+      "link": {
+        "cd": 3
+      },
+      "milestones": [
+        {
+          "vulnerable": 4
+        },
+        {
+          "crit_next_normal": 1
+        },
+        {
+          "crit_overflow": 1.5
+        },
+        {
+          "round_crit_extra": 50,
+          "crit_round_rage": 5
+        }
+      ],
+      "quality": [
+        {
+          "cr": 4
+        },
+        {
+          "every2crit_rage": 3
+        },
+        {
+          "vulnerable3": 6
+        },
+        {
+          "cd": 50,
+          "crit_follow": 60
+        }
+      ],
+      "core": false,
+      "milestone_descriptions": [
+        "破绽：暴击使目标受伤 +4%（2 回合）",
+        "共振：暴击后下一次普攻必暴",
+        "裂界：暴击率超过 100% 的部分，每 1% 转 1.5 点暴伤",
+        "终焉裂隙：每回合首次暴击追加一次 50% 攻击的伤害并回怒 +5"
+      ],
+      "quality_descriptions": [
+        "锐化：暴击 +4%",
+        "叠加态：每第 2 次暴击回怒 +3",
+        "观测者：暴击使目标受伤 +6%（3 回合）",
+        "奇点：暴伤 +50 点，暴击后下一次普攻追加 60% 攻击"
+      ]
+    },
+    "melt": {
+      "name": "熔核",
+      "band": "offense",
+      "programs": [
+        "melt_1",
+        "melt_2",
+        "melt_3",
+        "melt_4"
+      ],
+      "theme": "burn",
+      "link": {
+        "burn": 1.5
+      },
+      "milestones": [
+        {
+          "burn": 20
+        },
+        {
+          "burn_damage": 6
+        },
+        {
+          "burn_explode": 100
+        },
+        {
+          "burn_layers": 4,
+          "burn_layer_defense": 4
+        }
+      ],
+      "quality": [
+        {
+          "burn_duration": 1
+        },
+        {
+          "burn_power": 20
+        },
+        {
+          "burn_heal_block": 30
+        },
+        {
+          "burn_target_hp": 2
+        }
+      ],
+      "core": false,
+      "milestone_descriptions": [
+        "引燃：怒气技能附灼烧（3 回合，每回合 20% 攻击，最多 2 层）",
+        "助燃：灼烧目标受到的伤害 +6%",
+        "爆燃：灼烧目标死亡时引爆，对其余敌人造成累计灼烧伤害的 100%",
+        "熔毁：灼烧最多 4 层，每层使目标防御 −4%"
+      ],
+      "quality_descriptions": [
+        "余烬：灼烧持续 +1 回合",
+        "炽流：灼烧强度 ×1.2",
+        "熔岩池：灼烧目标受到的治疗 −30%",
+        "恒星：灼烧每回合额外造成目标最大生命 2% 的伤害"
+      ]
+    },
+    "aegis": {
+      "name": "壁垒",
+      "band": "guard",
+      "programs": [
+        "aegis_1",
+        "aegis_2",
+        "aegis_3"
+      ],
+      "theme": "",
+      "link": {},
+      "milestones": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "quality": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "core": false,
+      "milestone_descriptions": [],
+      "quality_descriptions": [],
+      "basic_only": true
+    },
+    "regen": {
+      "name": "再生",
+      "band": "guard",
+      "programs": [
+        "regen_1",
+        "regen_2",
+        "regen_3"
+      ],
+      "theme": "heal",
+      "link": {
+        "heal": 2
+      },
+      "milestones": [
+        {
+          "regen": 1
+        },
+        {
+          "second_heal": 40
+        },
+        {
+          "heal_cleanse": 1
+        },
+        {
+          "rescue_heal": 30
+        }
+      ],
+      "quality": [
+        {
+          "heal": 5
+        },
+        {
+          "leech": 2,
+          "overflow": 20
+        },
+        {
+          "regen": 1.5,
+          "ally_shield": 3
+        },
+        {
+          "rescue_one": 1
+        }
+      ],
+      "core": false,
+      "milestone_descriptions": [
+        "涌泉：每回合开始回复最大生命 1%",
+        "共生：治疗时对第二低生命友方提供 40% 效果",
+        "净流：治疗时清除 1 个减益",
+        "生命之环：每战一次，友方致命伤时以 30% 生命复活（全队只算 1 次）"
+      ],
+      "quality_descriptions": [
+        "浸润：治疗护盾 +5%",
+        "还春：吸血 2%，治疗溢出 20% 转护盾",
+        "万木：每回合回复 1.5% 并给最低友方 3% 护盾",
+        "长生：友方致命伤时保留 1 点生命（每战 1 次，全队同类只算 1 次）"
+      ]
+    },
+    "prism": {
+      "name": "棱镜",
+      "band": "guard",
+      "programs": [
+        "prism_1",
+        "prism_2",
+        "prism_3"
+      ],
+      "theme": "shield",
+      "link": {
+        "shield": 0.8
+      },
+      "milestones": [
+        {
+          "shield": 4
+        },
+        {
+          "broken_counter": 4
+        },
+        {
+          "shield_team_atk": 8
+        },
+        {
+          "period_team_shield": 6
+        }
+      ],
+      "quality": [
+        {
+          "shield": 3
+        },
+        {
+          "shield_break": 4
+        },
+        {
+          "shield_team_reduction": 6
+        },
+        {
+          "broken_counter": 6
+        }
+      ],
+      "core": false,
+      "milestone_descriptions": [
+        "折光：开场护盾 +4%",
+        "晶壁：护盾被击破时对攻击者反伤最大生命 4%",
+        "聚光：持盾时全队攻击 +8%",
+        "光谱：每 3 回合为全队补充最大生命 6% 护盾"
+      ],
+      "quality_descriptions": [
+        "折光：开场护盾 3%",
+        "补偿：护盾被击破时回复最大生命 4%",
+        "晶化：持盾时全队受伤 −6%",
+        "全反射：护盾被击破时对攻击者反伤最大生命 6%"
+      ]
+    },
+    "tempo": {
+      "name": "流光",
+      "band": "rhythm",
+      "programs": [
+        "tempo_1",
+        "tempo_2",
+        "tempo_3"
+      ],
+      "theme": "",
+      "link": {},
+      "milestones": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "quality": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "core": false,
+      "milestone_descriptions": [],
+      "quality_descriptions": [],
+      "basic_only": true
+    },
+    "dash": {
+      "name": "迅驰",
+      "band": "rhythm",
+      "programs": [
+        "dash_1",
+        "dash_2",
+        "dash_3",
+        "dash_4"
+      ],
+      "theme": "spd",
+      "link": {
+        "spd": 0.8
+      },
+      "milestones": [
+        {
+          "first_speed": 12
+        },
+        {
+          "first_action": 25
+        },
+        {
+          "speed_stack5": 4
+        },
+        {
+          "extra_action": 1
+        }
+      ],
+      "quality": [
+        {
+          "first_speed": 4
+        },
+        {
+          "speed_stack10": 1
+        },
+        {
+          "first_round_guard": 20
+        },
+        {
+          "faster_damage": 15
+        }
+      ],
+      "core": false,
+      "milestone_descriptions": [
+        "抢拍：首回合速度 +12%",
+        "先手：首次行动伤害 +25%",
+        "连驰：每回合速度 +4%，最多 5 层",
+        "光速：每战一次，怒气技能释放后立即再行动一次"
+      ],
+      "quality_descriptions": [
+        "起跑：首回合速度 +4%",
+        "加速：每回合速度 +1%，最多 10 层",
+        "残像：首回合受伤 −20%",
+        "破障：速度高于目标时伤害 +15%"
+      ]
+    },
+    "beacon": {
+      "name": "信标",
+      "band": "rhythm",
+      "programs": [
+        "beacon_1",
+        "beacon_2",
+        "beacon_3"
+      ],
+      "theme": "team_all",
+      "link": {
+        "team_atk": 0.6,
+        "team_hp": 0.6
+      },
+      "milestones": [
+        {
+          "team_rage": 4
+        },
+        {
+          "team_atk": 6
+        },
+        {
+          "team_cast_rage": 3
+        },
+        {
+          "weak_rage": 10,
+          "weak_next_damage": 20
+        }
+      ],
+      "quality": [
+        {
+          "team_rage": 2
+        },
+        {
+          "team_first_speed": 5
+        },
+        {
+          "team_rage_gain": 15,
+          "random_rage": 4
+        },
+        {
+          "team_damage": 8,
+          "team_reduction": 4
+        }
+      ],
+      "core": false,
+      "milestone_descriptions": [
+        "信号：全队开场怒气 +4",
+        "灯塔：全队攻击 +6%",
+        "导航：技能释放后全队回怒 +3",
+        "星标：每回合开始，全队怒气最低者回怒 +10，并使其下次伤害 +20%"
+      ],
+      "quality_descriptions": [
+        "广播：全队开场怒气 +2",
+        "授时：全队首回合速度 +5%",
+        "总线：全队怒气获取 +15%，每回合开始随机队友回怒 +4",
+        "主权：全队伤害 +8%、受伤 −4%"
+      ]
+    },
+    "quantum": {
+      "name": "量子",
+      "band": "offense",
+      "programs": [
+        "quantum_1"
+      ],
+      "theme": "skill",
+      "link": {
+        "skill": 1.2
+      },
+      "milestones": [
+        {
+          "pulse": 12
+        },
+        {
+          "skill_kill_once_rage": 10
+        },
+        {
+          "successive_skill": 20
+        },
+        {
+          "round_first_skill": 30,
+          "pierce": 10
+        }
+      ],
+      "quality": [
+        {
+          "skill": 4
+        },
+        {
+          "leech": 2,
+          "normal_rage": 2
+        },
+        {
+          "kill_splash": 30
+        },
+        {
+          "skill": 15,
+          "first_cast_crit": 1
+        }
+      ],
+      "core": true,
+      "milestone_descriptions": [
+        "脉冲链：每 3 回合怒气技能伤害 +12%",
+        "连锁：技能击杀后返还 10 怒气（每回合 1 次）",
+        "过热：连续两回合释放怒气技能时，第二次伤害 +20%",
+        "极限超频：每回合首次怒气技能伤害 +30%，无视防御 10%"
+      ],
+      "quality_descriptions": [
+        "校频：技伤 +4%",
+        "汲能：吸血 2%、普攻回怒 +2",
+        "熔毁协议：怒气技能击杀时溅射 30% 攻击",
+        "超限爆发：怒气技能伤害 +15%，每战首次怒气技能必暴"
+      ]
+    },
+    "phase": {
+      "name": "相位",
+      "band": "guard",
+      "programs": [
+        "phase_1"
+      ],
+      "theme": "reduction",
+      "link": {
+        "reduction": 0.8
+      },
+      "milestones": [
+        {
+          "hit_shield": 3
+        },
+        {
+          "counter": 8
+        },
+        {
+          "shield_reduction": 8
+        },
+        {
+          "immortal": 25
+        }
+      ],
+      "quality": [
+        {
+          "shield": 3
+        },
+        {
+          "counter": 6
+        },
+        {
+          "team_first_guard": 25
+        },
+        {
+          "crit_guard": 25,
+          "reduction": 4
+        }
+      ],
+      "core": true,
+      "milestone_descriptions": [
+        "稳压：每受击 3 次获得最大生命 3% 护盾（每战最多 3 次）",
+        "回响：受击后反震 +8% 防御",
+        "壁障：持盾时受伤 −8%",
+        "不动要塞：每战一次致命伤保留 1 点生命并获得 25% 护盾（全队同类只算 1 次）"
+      ],
+      "quality_descriptions": [
+        "护壁：开场护盾 3%",
+        "折返：反震 +6% 防御",
+        "屏障矩阵：全队首次受击减伤 25%",
+        "铁壁：受暴击伤害 −25%、受伤 −4%"
+      ]
+    },
+    "protocol": {
+      "name": "协议",
+      "band": "rhythm",
+      "programs": [
+        "protocol_1"
+      ],
+      "theme": "rage_gain",
+      "link": {
+        "rage_gain": 2
+      },
+      "milestones": [
+        {
+          "low30_rage": 3
+        },
+        {
+          "four_cast_rage": 15
+        },
+        {
+          "rage_store": 50
+        },
+        {
+          "cast_reset40": 2
+        }
+      ],
+      "quality": [
+        {
+          "rage": 4
+        },
+        {
+          "low50_rage": 2
+        },
+        {
+          "cast_reset50": 1
+        },
+        {
+          "first_round_gain": 3
+        }
+      ],
+      "core": true,
+      "milestone_descriptions": [
+        "补能：回合开始怒气 <30 时 +3",
+        "回环：每 4 回合怒气技能后返还 15 怒气",
+        "超载：怒气溢出 50% 转存",
+        "永动：每战 2 次，怒气技能释放后怒气回到 40"
+      ],
+      "quality_descriptions": [
+        "超前：开场怒气 +4",
+        "同拍：回合开始怒气 <50 时 +2",
+        "回溯：每战一次，怒气技能后怒气回到 50",
+        "永动：每回合首次获得怒气时额外 +3"
+      ]
+    },
+    "nova": {
+      "name": "燎星",
+      "band": "offense",
+      "programs": [
+        "nova_1",
+        "nova_2",
+        "nova_3",
+        "nova_4"
+      ],
+      "theme": "skill",
+      "link": {
+        "skill": 1.2
+      },
+      "milestones": [
+        {
+          "pulse": 12
+        },
+        {
+          "skill_kill_once_rage": 10
+        },
+        {
+          "successive_skill": 20
+        },
+        {
+          "round_first_skill": 30,
+          "pierce": 10
+        }
+      ],
+      "quality": [
+        {
+          "skill": 4
+        },
+        {
+          "leech": 2,
+          "normal_rage": 2
+        },
+        {
+          "kill_splash": 30
+        },
+        {
+          "skill": 15,
+          "first_cast_crit": 1
+        }
+      ],
+      "core": false,
+      "milestone_descriptions": [
+        "脉冲链：每 3 回合怒气技能伤害 +12%",
+        "连锁：技能击杀后返还 10 怒气（每回合 1 次）",
+        "过热：连续两回合释放怒气技能时，第二次伤害 +20%",
+        "极限超频：每回合首次怒气技能伤害 +30%，无视防御 10%"
+      ],
+      "quality_descriptions": [
+        "校频：技伤 +4%",
+        "汲能：吸血 2%、普攻回怒 +2",
+        "熔毁协议：怒气技能击杀时溅射 30% 攻击",
+        "超限爆发：怒气技能伤害 +15%，每战首次怒气技能必暴"
+      ]
+    },
+    "bastion": {
+      "name": "镇岳",
+      "band": "guard",
+      "programs": [
+        "bastion_1",
+        "bastion_2",
+        "bastion_3"
+      ],
+      "theme": "reduction",
+      "link": {
+        "reduction": 0.8
+      },
+      "milestones": [
+        {
+          "hit_shield": 3
+        },
+        {
+          "counter": 8
+        },
+        {
+          "shield_reduction": 8
+        },
+        {
+          "immortal": 25
+        }
+      ],
+      "quality": [
+        {
+          "shield": 3
+        },
+        {
+          "counter": 6
+        },
+        {
+          "team_first_guard": 25
+        },
+        {
+          "crit_guard": 25,
+          "reduction": 4
+        }
+      ],
+      "core": false,
+      "milestone_descriptions": [
+        "稳压：每受击 3 次获得最大生命 3% 护盾（每战最多 3 次）",
+        "回响：受击后反震 +8% 防御",
+        "壁障：持盾时受伤 −8%",
+        "不动要塞：每战一次致命伤保留 1 点生命并获得 25% 护盾（全队同类只算 1 次）"
+      ],
+      "quality_descriptions": [
+        "护壁：开场护盾 3%",
+        "折返：反震 +6% 防御",
+        "屏障矩阵：全队首次受击减伤 25%",
+        "铁壁：受暴击伤害 −25%、受伤 −4%"
+      ]
+    },
+    "flux": {
+      "name": "时隙",
+      "band": "rhythm",
+      "programs": [
+        "flux_1",
+        "flux_2",
+        "flux_3"
+      ],
+      "theme": "rage_gain",
+      "link": {
+        "rage_gain": 2
+      },
+      "milestones": [
+        {
+          "low30_rage": 3
+        },
+        {
+          "four_cast_rage": 15
+        },
+        {
+          "rage_store": 50
+        },
+        {
+          "cast_reset40": 2
+        }
+      ],
+      "quality": [
+        {
+          "rage": 4
+        },
+        {
+          "low50_rage": 2
+        },
+        {
+          "cast_reset50": 1
+        },
+        {
+          "first_round_gain": 3
+        }
+      ],
+      "core": false,
+      "milestone_descriptions": [
+        "补能：回合开始怒气 <30 时 +3",
+        "回环：每 4 回合怒气技能后返还 15 怒气",
+        "超载：怒气溢出 50% 转存",
+        "永动：每战 2 次，怒气技能释放后怒气回到 40"
+      ],
+      "quality_descriptions": [
+        "超前：开场怒气 +4",
+        "同拍：回合开始怒气 <50 时 +2",
+        "回溯：每战一次，怒气技能后怒气回到 50",
+        "永动：每回合首次获得怒气时额外 +3"
+      ]
+    }
+  },
+  "programs": {
+    "edge_1": {
+      "family": "edge",
+      "name": "超频",
+      "shares": {},
+      "directed": [],
+      "effects": {},
+      "description": "基础系列，仅提供固定属性与基础套装。"
+    },
+    "edge_2": {
+      "family": "edge",
+      "name": "穿刺",
+      "shares": {},
+      "directed": [],
+      "effects": {},
+      "description": "基础系列，仅提供固定属性与基础套装。"
+    },
+    "edge_3": {
+      "family": "edge",
+      "name": "汲能",
+      "shares": {},
+      "directed": [],
+      "effects": {},
+      "description": "基础系列，仅提供固定属性与基础套装。"
+    },
+    "rift_1": {
+      "family": "rift",
+      "name": "暴走",
+      "shares": {
+        "cr": 60.0,
+        "cd": 40.0
+      },
+      "directed": [
+        "assault",
+        "opener"
+      ],
+      "effects": {
+        "crit_next_skill": 6
+      },
+      "description": "狂热：暴击后下一次怒气技能伤害 +6%"
+    },
+    "rift_2": {
+      "family": "rift",
+      "name": "洞悉",
+      "shares": {
+        "cr": 60.0,
+        "pierce": 40.0
+      },
+      "directed": [
+        "breach",
+        "slice"
+      ],
+      "effects": {
+        "conditional_crit": 5
+      },
+      "description": "识破：对持盾或生命 >70% 的目标暴击率 +5%"
+    },
+    "rift_3": {
+      "family": "rift",
+      "name": "噬魂",
+      "shares": {
+        "cr": 60.0,
+        "leech": 40.0
+      },
+      "directed": [
+        "drain",
+        "recycle"
+      ],
+      "effects": {
+        "double_crit_leech": 1
+      },
+      "description": "汲魂：暴击时吸血翻倍"
+    },
+    "melt_1": {
+      "family": "melt",
+      "name": "余烬",
+      "shares": {
+        "atk": 50.0,
+        "burn": 50.0
+      },
+      "directed": [
+        "scorch",
+        "echo"
+      ],
+      "effects": {
+        "burn_repeat": 20
+      },
+      "description": "复燃：普攻命中灼烧目标时，立即结算一次 20% 灼烧伤害"
+    },
+    "melt_2": {
+      "family": "melt",
+      "name": "熔穿",
+      "shares": {
+        "atk": 60.0,
+        "pierce": 40.0
+      },
+      "directed": [
+        "scorch",
+        "slice"
+      ],
+      "effects": {
+        "burn_defense": 3
+      },
+      "description": "熔蚀：灼烧目标防御 −3%"
+    },
+    "melt_3": {
+      "family": "melt",
+      "name": "炽心",
+      "shares": {
+        "atk": 50.0,
+        "skill": 50.0
+      },
+      "directed": [
+        "scorch",
+        "pulse"
+      ],
+      "effects": {
+        "burn_leech": 30
+      },
+      "description": "炽心：灼烧伤害的 30% 转为自身治疗"
+    },
+    "aegis_1": {
+      "family": "aegis",
+      "name": "恒压",
+      "shares": {},
+      "directed": [],
+      "effects": {},
+      "description": "基础系列，仅提供固定属性与基础套装。"
+    },
+    "aegis_2": {
+      "family": "aegis",
+      "name": "反冲",
+      "shares": {},
+      "directed": [],
+      "effects": {},
+      "description": "基础系列，仅提供固定属性与基础套装。"
+    },
+    "aegis_3": {
+      "family": "aegis",
+      "name": "铁幕",
+      "shares": {},
+      "directed": [],
+      "effects": {},
+      "description": "基础系列，仅提供固定属性与基础套装。"
+    },
+    "regen_1": {
+      "family": "regen",
+      "name": "谐振",
+      "shares": {
+        "hp": 50.0,
+        "heal": 50.0
+      },
+      "directed": [
+        "overflow",
+        "recycle"
+      ],
+      "effects": {
+        "support_rage": 1
+      },
+      "description": "共鸣腔：治疗／护盾生效时目标回怒 +1（每回合最多 2 次）"
+    },
+    "regen_2": {
+      "family": "regen",
+      "name": "滋养",
+      "shares": {
+        "hp": 60.0,
+        "regen": 40.0
+      },
+      "directed": [
+        "nourish",
+        "overflow"
+      ],
+      "effects": {
+        "share_regen": 20
+      },
+      "description": "滋养：每回合回复的 20% 同时给生命最低的友方"
+    },
+    "regen_3": {
+      "family": "regen",
+      "name": "复苏",
+      "shares": {
+        "hp": 60.0,
+        "res": 40.0
+      },
+      "directed": [
+        "resist",
+        "nourish"
+      ],
+      "effects": {
+        "debuff_immune": 30
+      },
+      "description": "净化：受到减益时 30% 概率免疫"
+    },
+    "prism_1": {
+      "family": "prism",
+      "name": "冗余",
+      "shares": {
+        "hp": 60.0,
+        "shield": 40.0
+      },
+      "directed": [
+        "shield",
+        "resist"
+      ],
+      "effects": {
+        "broken_new_shield": 2
+      },
+      "description": "备用电源：护盾被击破时获得最大生命 2% 的新护盾（每战 2 次）"
+    },
+    "prism_2": {
+      "family": "prism",
+      "name": "晶墙",
+      "shares": {
+        "defense": 60.0,
+        "shield": 40.0
+      },
+      "directed": [
+        "shield",
+        "stabilize"
+      ],
+      "effects": {
+        "shield_power": 5,
+        "shield_reduction": 1.5
+      },
+      "description": "晶墙：护盾量 +5%，持盾时受伤 −1.5%"
+    },
+    "prism_3": {
+      "family": "prism",
+      "name": "折射",
+      "shares": {
+        "hp": 50.0,
+        "counter": 50.0
+      },
+      "directed": [
+        "conduct",
+        "shield"
+      ],
+      "effects": {
+        "broken_counter": 2
+      },
+      "description": "折射：护盾被击破时对攻击者反伤最大生命 2%"
+    },
+    "tempo_1": {
+      "family": "tempo",
+      "name": "校时",
+      "shares": {},
+      "directed": [],
+      "effects": {},
+      "description": "基础系列，仅提供固定属性与基础套装。"
+    },
+    "tempo_2": {
+      "family": "tempo",
+      "name": "储能",
+      "shares": {},
+      "directed": [],
+      "effects": {},
+      "description": "基础系列，仅提供固定属性与基础套装。"
+    },
+    "tempo_3": {
+      "family": "tempo",
+      "name": "谐波",
+      "shares": {},
+      "directed": [],
+      "effects": {},
+      "description": "基础系列，仅提供固定属性与基础套装。"
+    },
+    "dash_1": {
+      "family": "dash",
+      "name": "疾驰",
+      "shares": {
+        "spd": 100.0
+      },
+      "directed": [
+        "accelerate",
+        "opener"
+      ],
+      "effects": {
+        "first_speed": 4
+      },
+      "description": "冲刺：首回合速度 +4%"
+    },
+    "dash_2": {
+      "family": "dash",
+      "name": "狙击",
+      "shares": {
+        "spd": 50.0,
+        "skill": 50.0
+      },
+      "directed": [
+        "opener",
+        "pulse"
+      ],
+      "effects": {
+        "faster_skill": 4
+      },
+      "description": "先机：速度高于目标时怒气技能伤害 +4%"
+    },
+    "dash_3": {
+      "family": "dash",
+      "name": "突袭",
+      "shares": {
+        "spd": 50.0,
+        "cr": 50.0
+      },
+      "directed": [
+        "accelerate",
+        "breach"
+      ],
+      "effects": {
+        "first_crit": 15
+      },
+      "description": "突袭：首次行动暴击率 +15%"
+    },
+    "beacon_1": {
+      "family": "beacon",
+      "name": "信号",
+      "shares": {
+        "atk": 50.0,
+        "rage": 50.0
+      },
+      "directed": [
+        "aura",
+        "relay"
+      ],
+      "effects": {
+        "team_atk": 3
+      },
+      "description": "广播：全队攻击 +3%"
+    },
+    "beacon_2": {
+      "family": "beacon",
+      "name": "灯塔",
+      "shares": {
+        "hp": 60.0,
+        "heal": 40.0
+      },
+      "directed": [
+        "nourish",
+        "aura"
+      ],
+      "effects": {
+        "team_heal_received": 4
+      },
+      "description": "照护：全队受到的治疗 +4%"
+    },
+    "beacon_3": {
+      "family": "beacon",
+      "name": "领航",
+      "shares": {
+        "defense": 50.0,
+        "spd": 50.0
+      },
+      "directed": [
+        "accelerate",
+        "aura"
+      ],
+      "effects": {
+        "team_first_speed": 3
+      },
+      "description": "导航：全队首回合速度 +3%"
+    },
+    "quantum_1": {
+      "family": "quantum",
+      "name": "量子核心",
+      "shares": {
+        "atk": 60.0,
+        "skill": 40.0
+      },
+      "directed": [
+        "pulse",
+        "echo"
+      ],
+      "effects": {
+        "pulse": 8
+      },
+      "description": "过载脉冲：每 3 回合，下一次怒气技能伤害 +8%（核心系实现初值）"
+    },
+    "phase_1": {
+      "family": "phase",
+      "name": "相位核心",
+      "shares": {
+        "defense": 60.0,
+        "reduction": 40.0
+      },
+      "directed": [
+        "stabilize",
+        "fuse"
+      ],
+      "effects": {
+        "hit_guard": 0.5
+      },
+      "description": "稳压阀：每被攻击一次受伤 −0.5%，最多 6 层，回合开始重置（核心系实现初值）"
+    },
+    "protocol_1": {
+      "family": "protocol",
+      "name": "协议核心",
+      "shares": {
+        "spd": 60.0,
+        "rage": 40.0
+      },
+      "directed": [
+        "opener",
+        "cache"
+      ],
+      "effects": {
+        "first_rage_gain": 20
+      },
+      "description": "校准：首回合怒气获取 +20%（核心系实现初值）"
+    },
+    "nova_1": {
+      "family": "nova",
+      "name": "超频",
+      "shares": {
+        "atk": 60.0,
+        "skill": 40.0
+      },
+      "directed": [
+        "pulse",
+        "echo"
+      ],
+      "effects": {
+        "pulse": 8
+      },
+      "description": "过载脉冲：每 3 回合，下一次怒气技能伤害 +8%"
+    },
+    "nova_2": {
+      "family": "nova",
+      "name": "穿刺",
+      "shares": {
+        "atk": 60.0,
+        "pierce": 40.0
+      },
+      "directed": [
+        "slice",
+        "opener"
+      ],
+      "effects": {
+        "shield_damage": 5
+      },
+      "description": "破盾：对持盾目标伤害 +5%"
+    },
+    "nova_3": {
+      "family": "nova",
+      "name": "汲能",
+      "shares": {
+        "atk": 60.0,
+        "leech": 40.0
+      },
+      "directed": [
+        "drain",
+        "recycle"
+      ],
+      "effects": {
+        "leech_overflow": 40,
+        "leech_overflow_cap": 3
+      },
+      "description": "回路：吸血溢出的 40% 转护盾（上限最大生命 3%）"
+    },
+    "bastion_1": {
+      "family": "bastion",
+      "name": "恒压",
+      "shares": {
+        "defense": 60.0,
+        "reduction": 40.0
+      },
+      "directed": [
+        "stabilize",
+        "fuse"
+      ],
+      "effects": {
+        "hit_guard": 0.5
+      },
+      "description": "稳压阀：每被攻击一次受伤 −0.5%，最多 6 层，回合开始重置"
+    },
+    "bastion_2": {
+      "family": "bastion",
+      "name": "反冲",
+      "shares": {
+        "defense": 60.0,
+        "counter": 40.0
+      },
+      "directed": [
+        "conduct",
+        "resist"
+      ],
+      "effects": {
+        "hit_normal_defense": 10
+      },
+      "description": "逆流：受击后下一次普攻追加 10% 防御的伤害"
+    },
+    "bastion_3": {
+      "family": "bastion",
+      "name": "铁幕",
+      "shares": {
+        "defense": 50.0,
+        "skill_guard": 50.0
+      },
+      "directed": [
+        "stabilize",
+        "resist"
+      ],
+      "effects": {
+        "skill_guard": 3
+      },
+      "description": "铁幕：受到的怒气技能伤害 −3%"
+    },
+    "flux_1": {
+      "family": "flux",
+      "name": "校时",
+      "shares": {
+        "spd": 60.0,
+        "rage": 40.0
+      },
+      "directed": [
+        "opener",
+        "cache"
+      ],
+      "effects": {
+        "first_rage_gain": 20
+      },
+      "description": "校准：首回合怒气获取 +20%"
+    },
+    "flux_2": {
+      "family": "flux",
+      "name": "储能",
+      "shares": {
+        "rage_gain": 50.0,
+        "skill": 50.0
+      },
+      "directed": [
+        "cache",
+        "pulse"
+      ],
+      "effects": {
+        "charged_skill": 6
+      },
+      "description": "电容：怒气超过 80 时怒气技能伤害 +6%"
+    },
+    "flux_3": {
+      "family": "flux",
+      "name": "谐波",
+      "shares": {
+        "rage_gain": 50.0,
+        "rage": 50.0
+      },
+      "directed": [
+        "relay",
+        "cache"
+      ],
+      "effects": {
+        "wind_rage": 2
+      },
+      "description": "谐波：普攻后 15% 概率再回怒 +2"
+    },
+    "nova_4": {
+      "family": "nova",
+      "name": "拆壁",
+      "shares": {
+        "atk": 60,
+        "pierce": 40
+      },
+      "directed": [
+        "sunder",
+        "dampener"
+      ],
+      "effects": {
+        "shield_strip": 8,
+        "shield_cut": 10
+      },
+      "description": "拆壁：直接攻击命中时先削除目标当前护盾的8%，并使其获得的护盾降低10%（2回合）；每目标每回合一次，随程序强度成长。"
+    },
+    "melt_4": {
+      "family": "melt",
+      "name": "断愈",
+      "shares": {
+        "atk": 50,
+        "skill": 50
+      },
+      "directed": [
+        "wound",
+        "scorch"
+      ],
+      "effects": {
+        "heal_cut": 12
+      },
+      "description": "断愈：直接攻击命中时使目标受到的治疗与吸血降低12%（2回合）；每目标每回合一次，随程序强度成长，与灼烧减疗取较强值。"
+    },
+    "dash_4": {
+      "family": "dash",
+      "name": "静默突入",
+      "shares": {
+        "spd": 60,
+        "atk": 40
+      },
+      "directed": [
+        "silencer",
+        "accelerate"
+      ],
+      "effects": {
+        "counter_cut": 15
+      },
+      "description": "静默突入：直接攻击命中时使目标的反震、反伤与破盾反伤降低15%（2回合）；每目标每回合一次，当次反伤即可受到压制。"
+    }
+  },
+  "modules": {
+    "pulse": {
+      "name": "脉冲",
+      "effect": "skill",
+      "value": 1,
+      "weight": 4,
+      "special": false
+    },
+    "echo": {
+      "name": "余震",
+      "effect": "normal_extra",
+      "value": 1.2,
+      "weight": 4,
+      "special": false
+    },
+    "slice": {
+      "name": "切片",
+      "effect": "pierce",
+      "value": 0.4,
+      "weight": 4,
+      "special": false
+    },
+    "opener": {
+      "name": "先发",
+      "effect": "first_action",
+      "value": 1.2,
+      "weight": 4,
+      "special": false
+    },
+    "drain": {
+      "name": "回流",
+      "effect": "leech",
+      "value": 0.3,
+      "weight": 4,
+      "special": false
+    },
+    "recycle": {
+      "name": "回收",
+      "effect": "kill_rage",
+      "value": 0.5,
+      "weight": 4,
+      "special": false
+    },
+    "stabilize": {
+      "name": "稳压",
+      "effect": "skill_guard",
+      "value": 0.4,
+      "weight": 4,
+      "special": false
+    },
+    "fuse": {
+      "name": "熔断",
+      "effect": "low_guard",
+      "value": 0.8,
+      "weight": 4,
+      "special": false
+    },
+    "conduct": {
+      "name": "导流",
+      "effect": "shield_counter",
+      "value": 0.6,
+      "weight": 4,
+      "special": false
+    },
+    "resist": {
+      "name": "抗扰",
+      "effect": "res",
+      "value": 1.2,
+      "weight": 4,
+      "special": false
+    },
+    "overflow": {
+      "name": "溢流",
+      "effect": "overflow",
+      "value": 3,
+      "weight": 4,
+      "special": false
+    },
+    "cache": {
+      "name": "缓存",
+      "effect": "rage_store",
+      "value": 1.5,
+      "weight": 4,
+      "special": false
+    },
+    "scorch": {
+      "name": "焦灼",
+      "effect": "burn",
+      "value": 1,
+      "weight": 4,
+      "special": false
+    },
+    "assault": {
+      "name": "暴袭",
+      "effect": "crit_extra",
+      "value": 1.2,
+      "weight": 4,
+      "special": false
+    },
+    "breach": {
+      "name": "破绽",
+      "effect": "vulnerable_short",
+      "value": 0.3,
+      "weight": 4,
+      "special": false
+    },
+    "aura": {
+      "name": "光环",
+      "effect": "team_atk",
+      "value": 0.3,
+      "weight": 4,
+      "special": false
+    },
+    "relay": {
+      "name": "导能",
+      "effect": "team_cast_rage",
+      "value": 0.3,
+      "weight": 4,
+      "special": false
+    },
+    "accelerate": {
+      "name": "加速",
+      "effect": "first_speed",
+      "value": 0.5,
+      "weight": 4,
+      "special": false
+    },
+    "shield": {
+      "name": "固盾",
+      "effect": "shield_absorb",
+      "value": 0.8,
+      "weight": 4,
+      "special": false
+    },
+    "nourish": {
+      "name": "反哺",
+      "effect": "weak_support",
+      "value": 1,
+      "weight": 4,
+      "special": false
+    },
+    "attack": {
+      "name": "攻击",
+      "effect": "atk",
+      "value": 1,
+      "weight": 1,
+      "special": false
+    },
+    "health": {
+      "name": "生命",
+      "effect": "hp",
+      "value": 1,
+      "weight": 1,
+      "special": false
+    },
+    "defense": {
+      "name": "防御",
+      "effect": "defense",
+      "value": 1,
+      "weight": 1,
+      "special": false
+    },
+    "killheal": {
+      "name": "击杀回血",
+      "effect": "kill_heal",
+      "value": 3,
+      "weight": 4,
+      "special": true
+    },
+    "firstguard": {
+      "name": "首次受击减伤",
+      "effect": "first_guard",
+      "value": 15,
+      "weight": 4,
+      "special": true
+    },
+    "critrage": {
+      "name": "暴击回怒",
+      "effect": "crit_rage",
+      "value": 1,
+      "weight": 4,
+      "special": true
+    },
+    "regenerate": {
+      "name": "每回合回复",
+      "effect": "regen",
+      "value": 0.5,
+      "weight": 4,
+      "special": true
+    },
+    "sunder": {
+      "name": "削盾刃",
+      "effect": "shield_strip",
+      "value": 1.5,
+      "weight": 4,
+      "special": false
+    },
+    "dampener": {
+      "name": "抑盾器",
+      "effect": "shield_cut",
+      "value": 2,
+      "weight": 4,
+      "special": false
+    },
+    "wound": {
+      "name": "断愈针",
+      "effect": "heal_cut",
+      "value": 2,
+      "weight": 4,
+      "special": false
+    },
+    "silencer": {
+      "name": "消震环",
+      "effect": "counter_cut",
+      "value": 2.5,
+      "weight": 4,
+      "special": false
+    }
+  },
+  "frequencies": [
+    [
+      "atk",
+      "cr",
+      "cd",
+      "skill",
+      "pierce",
+      "first_action",
+      "execute",
+      "first_cast_crit"
+    ],
+    [
+      "hp",
+      "heal",
+      "shield",
+      "res",
+      "regen",
+      "crit_guard",
+      "low_guard",
+      "rescue_heal"
+    ],
+    [
+      "defense",
+      "reduction",
+      "counter",
+      "skill_guard",
+      "crit_guard",
+      "shield",
+      "rock_guard",
+      "double_counter"
+    ],
+    [
+      "spd",
+      "rage_gain",
+      "cr",
+      "skill",
+      "rage",
+      "normal_extra",
+      "first_speed",
+      "rage_store"
+    ],
+    [
+      "cd",
+      "skill",
+      "leech",
+      "pierce",
+      "kill_rage",
+      "normal_extra",
+      "low_double_leech",
+      "ally_crit_rage"
+    ],
+    [
+      "all",
+      "reduction",
+      "heal",
+      "rage_gain",
+      "spd",
+      "cd",
+      "team_atk",
+      "random_rage"
+    ]
+  ],
+  "traits": {
+    "execute": 0.8,
+    "first_cast_crit": 0,
+    "low_guard": 0.08,
+    "rescue_heal": 1,
+    "rock_guard": 0.02,
+    "double_counter": 0,
+    "first_speed": 0.8,
+    "rage_store": 0,
+    "low_double_leech": 0,
+    "ally_crit_rage": 0,
+    "team_atk": 0.2,
+    "random_rage": 0.3
+  },
+  "sets": {
+    "edge": [
+      {
+        "bonus": {
+          "cr": 3
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "atk": 5
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "cd": 12
+        },
+        "mechanics": {}
+      }
+    ],
+    "rift": [
+      {
+        "bonus": {
+          "cr": 5,
+          "cd": 10
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "cd": 20,
+          "atk": 5
+        },
+        "mechanics": {
+          "vulnerable": [
+            3,
+            5,
+            8
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "cr": 6,
+          "cd": 30
+        },
+        "mechanics": {
+          "round_crit_extra": [
+            40,
+            70,
+            110
+          ]
+        }
+      }
+    ],
+    "melt": [
+      {
+        "bonus": {
+          "atk": 5,
+          "pierce": 3
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "skill": 6,
+          "pierce": 3
+        },
+        "mechanics": {
+          "burn": [
+            25,
+            40,
+            60
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "atk": 6,
+          "skill": 8
+        },
+        "mechanics": {
+          "burn_explode": [
+            60,
+            100,
+            150
+          ]
+        }
+      }
+    ],
+    "aegis": [
+      {
+        "bonus": {
+          "hp": 4
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "def": 6
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "hp": 8
+        },
+        "mechanics": {}
+      }
+    ],
+    "regen": [
+      {
+        "bonus": {
+          "hp": 6,
+          "heal": 6
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "regen": 0.6
+        },
+        "mechanics": {
+          "overflow": [
+            30,
+            50,
+            80
+          ],
+          "overflow_cap": [
+            8,
+            12,
+            20
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "hp": 8,
+          "heal": 8
+        },
+        "mechanics": {
+          "weak_heal": [
+            2,
+            3.5,
+            5
+          ],
+          "weak_cleanse": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "prism": [
+      {
+        "bonus": {
+          "hp": 5,
+          "shield": 3
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "shield": 3,
+          "defense": 5
+        },
+        "mechanics": {
+          "shield_break": [
+            4,
+            6,
+            10
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "shield": 4,
+          "reduction": 3
+        },
+        "mechanics": {
+          "period_team_shield": [
+            3,
+            5,
+            8
+          ]
+        }
+      }
+    ],
+    "tempo": [
+      {
+        "bonus": {
+          "cr": 2
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "spd": 3
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "atk": 6
+        },
+        "mechanics": {}
+      }
+    ],
+    "dash": [
+      {
+        "bonus": {
+          "spd": 5,
+          "first_action": 5
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "spd": 4,
+          "first_action": 10
+        },
+        "mechanics": {
+          "first_speed": [
+            15,
+            25,
+            40
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "spd": 5,
+          "atk": 6
+        },
+        "mechanics": {
+          "extra_normal": [
+            40,
+            60,
+            100
+          ],
+          "extra_normal_limit": [
+            4,
+            5,
+            6
+          ]
+        }
+      }
+    ],
+    "beacon": [
+      {
+        "bonus": {
+          "team_atk": 2,
+          "hp": 2
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "team_defense": 3,
+          "spd": 2
+        },
+        "mechanics": {
+          "team_rage": [
+            3,
+            5,
+            8
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "team_atk": 4,
+          "hp": 4
+        },
+        "mechanics": {
+          "weak_rage": [
+            4,
+            6,
+            10
+          ],
+          "team_next_damage": [
+            10,
+            15,
+            25
+          ]
+        }
+      }
+    ],
+    "quantum": [
+      {
+        "bonus": {
+          "atk": 5,
+          "skill": 4
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "atk": 6,
+          "cr": 4
+        },
+        "mechanics": {
+          "pulse": [
+            25,
+            40,
+            60
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "cd": 24,
+          "skill": 8
+        },
+        "mechanics": {
+          "skill_crit_extra": [
+            30,
+            50,
+            80
+          ],
+          "skill_crit_rage": [
+            3,
+            4,
+            6
+          ]
+        }
+      }
+    ],
+    "phase": [
+      {
+        "bonus": {
+          "defense": 6,
+          "hp": 5
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "reduction": 3,
+          "defense": 5
+        },
+        "mechanics": {
+          "hit_shield": [
+            3,
+            5,
+            8
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "hp": 8,
+          "reduction": 3
+        },
+        "mechanics": {
+          "shield_counter": [
+            25,
+            40,
+            70
+          ],
+          "immortal": [
+            15,
+            25,
+            40
+          ]
+        }
+      }
+    ],
+    "protocol": [
+      {
+        "bonus": {
+          "rage": 4,
+          "spd": 3
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "rage_gain": 10,
+          "spd": 3
+        },
+        "mechanics": {
+          "low50_rage": [
+            2,
+            3,
+            5
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "spd": 4,
+          "rage_gain": 10
+        },
+        "mechanics": {
+          "four_cast_rage": [
+            15,
+            25,
+            40
+          ],
+          "next_team_speed": [
+            8,
+            12,
+            18
+          ]
+        }
+      }
+    ],
+    "nova": [
+      {
+        "bonus": {
+          "atk": 5,
+          "skill": 4
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "atk": 6,
+          "cr": 4
+        },
+        "mechanics": {
+          "pulse": [
+            25,
+            40,
+            60
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "cd": 24,
+          "skill": 8
+        },
+        "mechanics": {
+          "skill_crit_extra": [
+            30,
+            50,
+            80
+          ],
+          "skill_crit_rage": [
+            3,
+            4,
+            6
+          ]
+        }
+      }
+    ],
+    "bastion": [
+      {
+        "bonus": {
+          "defense": 6,
+          "hp": 5
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "reduction": 3,
+          "defense": 5
+        },
+        "mechanics": {
+          "hit_shield": [
+            3,
+            5,
+            8
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "hp": 8,
+          "reduction": 3
+        },
+        "mechanics": {
+          "shield_counter": [
+            25,
+            40,
+            70
+          ],
+          "immortal": [
+            15,
+            25,
+            40
+          ]
+        }
+      }
+    ],
+    "flux": [
+      {
+        "bonus": {
+          "rage": 4,
+          "spd": 3
+        },
+        "mechanics": {}
+      },
+      {
+        "bonus": {
+          "rage_gain": 10,
+          "spd": 3
+        },
+        "mechanics": {
+          "low50_rage": [
+            2,
+            3,
+            5
+          ]
+        }
+      },
+      {
+        "bonus": {
+          "spd": 4,
+          "rage_gain": 10
+        },
+        "mechanics": {
+          "four_cast_rage": [
+            15,
+            25,
+            40
+          ],
+          "next_team_speed": [
+            8,
+            12,
+            18
+          ]
+        }
+      }
+    ]
+  },
+  "pairs": {
+    "blast": {
+      "name": "爆裂",
+      "families": [
+        "nova",
+        "rift"
+      ],
+      "bonus": {
+        "cr": 6,
+        "skill": 8
+      },
+      "effects": {
+        "crit_next_skill": 12
+      }
+    },
+    "flame": {
+      "name": "烈焰",
+      "families": [
+        "nova",
+        "melt"
+      ],
+      "bonus": {
+        "atk": 6,
+        "skill": 6
+      },
+      "effects": {
+        "burn_skill": 10
+      }
+    },
+    "soul": {
+      "name": "焚魂",
+      "families": [
+        "rift",
+        "melt"
+      ],
+      "bonus": {
+        "cd": 20,
+        "pierce": 4
+      },
+      "effects": {
+        "crit_burn_boost": 30
+      }
+    },
+    "defend": {
+      "name": "坚护",
+      "families": [
+        "bastion",
+        "regen"
+      ],
+      "bonus": {
+        "reduction": 3,
+        "heal": 6
+      },
+      "effects": {
+        "healed_guard": 3
+      }
+    },
+    "fort": {
+      "name": "堡垒",
+      "families": [
+        "bastion",
+        "prism"
+      ],
+      "bonus": {
+        "defense": 6,
+        "shield": 3
+      },
+      "effects": {
+        "shield_counter": 15
+      }
+    },
+    "life": {
+      "name": "生息",
+      "families": [
+        "regen",
+        "prism"
+      ],
+      "bonus": {
+        "hp": 6,
+        "heal": 6
+      },
+      "effects": {
+        "overflow": 30
+      }
+    },
+    "flow": {
+      "name": "疾流",
+      "families": [
+        "flux",
+        "dash"
+      ],
+      "bonus": {
+        "spd": 4,
+        "rage_gain": 8
+      },
+      "effects": {
+        "first_skill": 10
+      }
+    },
+    "loop": {
+      "name": "回路",
+      "families": [
+        "flux",
+        "beacon"
+      ],
+      "bonus": {
+        "rage_gain": 8,
+        "team_rage": 3
+      },
+      "effects": {
+        "team_cast_rage": 1
+      }
+    },
+    "lead": {
+      "name": "先导",
+      "families": [
+        "dash",
+        "beacon"
+      ],
+      "bonus": {
+        "spd": 4,
+        "team_first_speed": 5
+      },
+      "effects": {
+        "team_first_action": 8
+      }
+    }
+  },
+  "triples": {
+    "offense": {
+      "name": "炎裂风暴",
+      "bonus": {
+        "atk": 10,
+        "skill": 12,
+        "cr": 6
+      },
+      "effects": {
+        "first_cast_extra": 60
+      }
+    },
+    "guard": {
+      "name": "不落堡垒",
+      "bonus": {
+        "hp": 10,
+        "defense": 10,
+        "reduction": 5
+      },
+      "effects": {
+        "immortal": 15
+      }
+    },
+    "rhythm": {
+      "name": "无尽回路",
+      "bonus": {
+        "spd": 8,
+        "rage_gain": 15,
+        "rage": 10
+      },
+      "effects": {
+        "cast_refund": 10
+      }
+    },
+    "harmony": {
+      "name": "三频合谐",
+      "bonus": {
+        "atk": 8,
+        "hp": 8,
+        "defense": 8,
+        "cr": 4
+      },
+      "effects": {
+        "first_cast": 30,
+        "first_refund": 20
+      }
+    }
+  },
+  "resonances": {
+    "white": [
+      {
+        "bonus": {
+          "atk": 1,
+          "hp": 1,
+          "defense": 1
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 2,
+          "leech": 0,
+          "reduction": 0,
+          "atk": 2,
+          "hp": 2,
+          "defense": 2
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 3
+        },
+        "effects": {}
+      }
+    ],
+    "green": [
+      {
+        "bonus": {
+          "atk": 2,
+          "hp": 2,
+          "defense": 2
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 3,
+          "leech": 0,
+          "reduction": 0,
+          "atk": 3,
+          "hp": 3,
+          "defense": 3
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 5,
+          "reduction": 1
+        },
+        "effects": {}
+      }
+    ],
+    "blue": [
+      {
+        "bonus": {
+          "atk": 2.5,
+          "hp": 2.5,
+          "defense": 2.5
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 3,
+          "leech": 1,
+          "reduction": 0
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 6,
+          "reduction": 2
+        },
+        "effects": {}
+      }
+    ],
+    "purple": [
+      {
+        "bonus": {
+          "atk": 4,
+          "hp": 4,
+          "defense": 4
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 4,
+          "leech": 2,
+          "reduction": 2
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 10
+        },
+        "effects": {}
+      }
+    ],
+    "gold": [
+      {
+        "bonus": {
+          "atk": 6,
+          "hp": 6,
+          "defense": 6
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 6,
+          "leech": 3,
+          "reduction": 3
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 15
+        },
+        "effects": {}
+      }
+    ],
+    "orange": [
+      {
+        "bonus": {
+          "atk": 9,
+          "hp": 9,
+          "defense": 9
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 8,
+          "leech": 4,
+          "reduction": 4
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 22
+        },
+        "effects": {}
+      }
+    ],
+    "red": [
+      {
+        "bonus": {
+          "atk": 13,
+          "hp": 13,
+          "defense": 13
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 10,
+          "leech": 6,
+          "reduction": 6
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 30
+        },
+        "effects": {}
+      }
+    ],
+    "stellar": [
+      {
+        "bonus": {
+          "atk": 17,
+          "hp": 17,
+          "defense": 17
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 13,
+          "leech": 8,
+          "reduction": 8
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 40
+        },
+        "effects": {}
+      }
+    ],
+    "galaxy": [
+      {
+        "bonus": {
+          "atk": 22,
+          "hp": 22,
+          "defense": 22,
+          "cr": 8,
+          "spd": 8
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 16,
+          "leech": 10,
+          "reduction": 11
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 55
+        },
+        "effects": {
+          "round_cast_extra": 70,
+          "cast_refund": 5
+        }
+      }
+    ],
+    "apocalypse": [
+      {
+        "bonus": {
+          "atk": 28,
+          "hp": 28,
+          "defense": 28,
+          "cr": 10,
+          "spd": 10
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 20,
+          "leech": 13,
+          "reduction": 14
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 70
+        },
+        "effects": {
+          "team_low_rescue": 35,
+          "team_low_shield": 20
+        }
+      }
+    ],
+    "chaos": [
+      {
+        "bonus": {
+          "atk": 35,
+          "hp": 35,
+          "defense": 35,
+          "cr": 12,
+          "spd": 12
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 25,
+          "leech": 16,
+          "reduction": 17
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 90
+        },
+        "effects": {
+          "random_next_damage": 40
+        }
+      }
+    ],
+    "origin": [
+      {
+        "bonus": {
+          "atk": 45,
+          "hp": 45,
+          "defense": 45,
+          "cr": 15,
+          "spd": 15
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "rage": 30,
+          "leech": 20,
+          "reduction": 20
+        },
+        "effects": {}
+      },
+      {
+        "bonus": {
+          "skill": 120
+        },
+        "effects": {
+          "repeat_skill": 50
+        }
+      }
+    ]
+  },
+  "stones": {
+    "chip_xp_1": 20,
+    "chip_xp_2": 100,
+    "chip_xp_3": 400,
+    "chip_xp_bank": 1
+  },
+  "rank_factors": [
+    1,
+    0.8,
+    0.6,
+    0.45,
+    0.3,
+    0.2,
+    0.12
+  ],
+  "ascend_ranks": [
+    30,
+    40,
+    50,
+    55,
+    60
+  ],
+  "ascend_copies": [
+    2,
+    2,
+    3,
+    3,
+    4
+  ],
+  "ascend_shards": [
+    500,
+    800,
+    1200,
+    1800,
+    2500
+  ],
+  "effect_names": {
+    "atk": "攻击",
+    "hp": "生命",
+    "def": "防御",
+    "defense": "防御",
+    "spd": "速度",
+    "cr": "暴击",
+    "cd": "暴伤",
+    "skill": "怒气技伤",
+    "pierce": "无视防御",
+    "leech": "吸血",
+    "reduction": "减伤",
+    "counter": "反震",
+    "rage": "开场怒气",
+    "rage_gain": "怒气获取",
+    "heal": "治疗护盾",
+    "shield": "开场护盾",
+    "burn": "灼烧强度",
+    "res": "减益抵抗",
+    "crit_guard": "受暴击减伤",
+    "skill_guard": "受技能减伤",
+    "regen": "每回合回复",
+    "first_action": "首次行动伤害",
+    "kill_rage": "击杀回怒",
+    "normal_extra": "普攻追加",
+    "all": "全属性",
+    "team_all": "全队攻生防",
+    "execute": "低血斩首",
+    "first_cast_crit": "首次怒气技必暴",
+    "low_guard": "低血减伤",
+    "rescue_heal": "一次保命回复",
+    "rescue_one": "致命伤保留1点生命",
+    "rock_guard": "磐石层数减伤",
+    "double_counter": "持盾反震翻倍",
+    "first_speed": "首回合速度",
+    "rage_store": "怒气溢出转存",
+    "low_double_leech": "低血吸血翻倍",
+    "ally_crit_rage": "队友暴击回怒",
+    "team_atk": "全队攻击",
+    "random_rage": "随机队友回怒",
+    "shield_strip": "命中削除当前护盾",
+    "shield_cut": "命中降低目标受盾",
+    "heal_cut": "命中降低目标受治疗",
+    "counter_cut": "命中压制目标反伤"
+  }
+}

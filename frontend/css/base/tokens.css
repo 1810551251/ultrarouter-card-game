@@ -1,0 +1,109 @@
+/* ==========================================================================
+ * Starfrost Design System Tokens — 「晴日港湾 · 海盐暖金」
+ * Single authoritative CSS variable source across all game views & modals.
+ * ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* 1. Core Surface & Canvas Palette */
+  --bg-void: #F5F8EF;
+  --bg-canvas: #EDF6F5;
+  --surface-1: rgba(255, 253, 246, 0.94);
+  --surface-2: rgba(239, 247, 242, 0.96);
+  --surface-3: rgba(222, 239, 229, 0.98);
+  --surface-solid-1: #FFFDF6;
+  --surface-solid-2: #EFF7F2;
+  --surface-solid-3: #DEEFE5;
+
+  /* 2. Borders & Hairlines */
+  --border-subtle: rgba(58, 104, 94, 0.20);
+  --border-strong: rgba(58, 104, 94, 0.42);
+  --border-gold: rgba(153, 107, 34, 0.42);
+  --border-ice: rgba(30, 112, 124, 0.44);
+
+  /* 3. High-Contrast Typography Hierarchy (WCAG AA/AAA on Deep-Sea Glass) */
+  --text-1: #233E40;
+  --text-2: #4D6667;
+  --text-3: #566E70;
+
+  /* 4. Brand & Semantic Accents */
+  --accent-ice: #216C78;
+  --accent-ice-strong: #225E69;
+  --accent-gold: #855C20;
+  --accent-gold-strong: #79501B;
+  --ok: #286A4B;
+  --warn: #875616;
+  --danger: #AD3848;
+
+  /* 5. Standard Rarity Palette */
+  --rar-r: #526C7C;
+  --rar-sr: #3863A5;
+  --rar-ssr: #8A611E;
+
+  /* 6. Typography Scale & Font Stack (No Serif Officialese) */
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --fs-h1: 22px;
+  --fs-h2: 17px;
+  --fs-body: 14px;
+  --fs-sub: 12px;
+  --fs-badge: 11px;
+
+  /* 7. Radii, Hit Targets, Layout & Elevation */
+  --radius-panel: 16px;
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --hit-min: 44px;
+  --shell-max: 1360px;
+  --blur-glass: blur(14px);
+  --shadow-glass: 0 14px 36px rgba(50, 83, 74, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-card: 0 8px 22px rgba(50, 83, 74, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-gold: 0 8px 24px rgba(243, 201, 120, 0.24), inset 0 1px 0 rgba(255, 242, 204, 0.36);
+
+  /* 8. Unified Legacy Token Bridge (eliminates multi-generation skin clashes) */
+  --bg1: var(--bg-void);
+  --bg2: var(--bg-canvas);
+  --panel: var(--surface-1);
+  --panel2: var(--surface-solid-2);
+  --line: var(--border-subtle);
+  --text: var(--text-1);
+  --sub: var(--text-2);
+  --blue: var(--accent-ice-strong);
+  --blue2: var(--accent-ice);
+  --gold: var(--accent-gold);
+  --gold-d: #C9963B;
+  --purple: #76519B;
+  --red: var(--danger);
+  --green: var(--ok);
+  --r-R: var(--rar-r);
+  --r-SR: var(--rar-sr);
+  --r-SSR: var(--rar-ssr);
+
+  /* Legacy parchment aliases share the same daylight palette. */
+  --paper: var(--surface-solid-1);
+  --paper-2: var(--surface-solid-2);
+  --paper-3: var(--surface-solid-3);
+  --ink: var(--text-1);
+  --ink-2: var(--text-2);
+  --ink-3: var(--text-3);
+  --hair: var(--border-subtle);
+  --navy: #284B56;
+  --navy-2: #233E40;
+  --coral: var(--accent-ice);
+  --coral-2: var(--accent-gold);
+  --teal: var(--accent-ice);
+  --teal-2: #276B70;
+  --violet: #76519B;
+  --goldchip: rgba(243, 201, 120, 0.22);
+}
+
+/* Tabular numbers across all live counters, power readouts, and timers */
+.res-val,
+.pity-n,
+.ui-num,
+.ui-item-count,
+.subpage-currency-val,
+#team-power,
+#team-count {
+  font-variant-numeric: tabular-nums;
+}

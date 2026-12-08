@@ -423,7 +423,7 @@ func gachaLadderPublic(entry *GachaLadderEntry) error {
 	entry.Squad = []GachaPublicGirl{}
 	for _, id := range state.Squad {
 		if girl := state.Girls[id]; girl != nil {
-			entry.Squad = append(entry.Squad, GachaPublicGirl{ID: id, Level: girl.Level, Star: girl.Star})
+			entry.Squad = append(entry.Squad, gachaPublicGirl(id, girl))
 		}
 	}
 	return nil

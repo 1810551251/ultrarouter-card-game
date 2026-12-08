@@ -58,7 +58,7 @@ test("player sees the featured pool, can only spend tickets, and receives confir
   assert.match(api.cardSourceDescription(exclusive),/强者世界/);
   assert(!api.growthHeroOptions("c03").includes('value="c03"'));
   assert(api.growthHeroOptions("c01").includes('value="c01"'));
-  assert.equal(api.cardSourceDescription(all.find(card => card.id === "c16")),"常驻召唤、副本碎片");
+  assert.equal(api.cardSourceDescription(all.find(card => card.id === "c16")),"副本碎片");
 });
 
 test("weekend disables pulling while past-week claims remain reachable; previous account responses are discarded", async context => {
@@ -225,13 +225,13 @@ test("an expired activity refreshes instead of sending a draw from stale open co
 test("new world rules disclose mutually exclusive 18 percent fragments and the ordinary-card pool", async context => {
   const {api,document,view} = setup(context);
   view.hero = "xs039"; view.shard_percent = 18; view.rotation = ["xs039"]; view.next_hero = "xs039";
-  view.card_odds = [{rarity:"SSR",basis_points:10},{rarity:"SR",basis_points:1190},{rarity:"R",basis_points:7000}];
+  view.card_odds = JSON.parse(read("backend/model/catalogs/gacha_world.json")).editions[2].cards;
   view.tiers[0].shards = 80;
   api.start(); await tick();
   document.querySelector('[data-world-action="rules"]').click();
   const dialog = document.querySelector('[role="dialog"]');
   assert.match(dialog.textContent,/18%/); assert.match(dialog.textContent,/SSR 整卡 0.1%/);
-  assert.match(dialog.textContent,/SR 整卡 11.9%/); assert.match(dialog.textContent,/R 整卡 70%/);
+  assert.match(dialog.textContent,/SR 整卡 8%/); assert.match(dialog.textContent,/S 整卡 30%/); assert.match(dialog.textContent,/B \/ A \/ R 合计 整卡 43.9%/);
   assert.match(dialog.textContent,/每次只获得上述一种结果/);
   assert.equal(dialog.querySelector('[data-world-rotation]').textContent,"解弦川");
   assert(!dialog.querySelector('details').textContent.includes("解弦川"),"limited hero cannot be granted as a whole card");
@@ -245,6 +245,7 @@ function setupExchange(context) {
   const calls = [], pending = [];
   const store = {sessionEpoch:3,ready:()=>true,serverNow:()=>now,profile:{market:{offers:[],packs:{},refresh_price:45,token_daily_limit:20,restock_shops:['arena','dungeon','expedition','guild']},token_exchange:{enabled:true,quota_per_token:500000,max_count:1000000000}},
     mutate:async(action,fields)=>{calls.push([action,structuredClone(fields)]);return new Promise(resolve=>pending.push(resolve));}};
+  w.eval(read("frontend/js/shared/ui.js"));
   Object.assign(w,{SAVE:save,Store:store,SITE_ACCOUNT:{quota:250000000},esc:value=>String(value),quotaToE:value=>String(value/500000),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},closeModal:()=>{w.document.querySelector('#modal-box').innerHTML="";},showModal:html=>{w.document.querySelector('#modal-box').innerHTML=html;}});
   w.eval(read("frontend/js/features/economy/market.js")+";window.exchangeTest={paintShop,tokenExchangeMax,exchangeTokens,confirmTokenExchange,updateTokenExchange};");
   w.exchangeTest.paintShop();

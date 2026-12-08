@@ -1,0 +1,576 @@
+{
+  "id": "xs105",
+  "name": "柳黛舟",
+  "rarity": "A",
+  "elem": "dark",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "赤冶画师柳黛舟替刑场画过凯旋图，也跟房绡生摆过蜡像棚：他塑一张脸，她调出能叫人信任那张脸的颜色。生意散了以后，她在同一排看客中见过上午为赦免欢呼、下午又喊着行刑的人，逐渐不再相信情绪强烈就等于主张公正。她教失去亲人的小孩画画，只说眼下看见的东西，不替他们规定该不该哭。",
+  "base": {
+    "hp": 1092,
+    "atk": 111,
+    "def": 65,
+    "spd": 102,
+    "spAtk": 165,
+    "spDef": 81,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 15
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs105-basic",
+      "name": "柳黛舟·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs105-skill-1",
+      "name": "疑黑",
+      "desc": "造成 80% 特攻，75% 概率混乱 1 回合。",
+      "targetDescription": "当前攻击最高敌人",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 75,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs105-skill-2",
+      "name": "止争绿",
+      "desc": "移除其最多 2 个攻击增益，造成 100% 特攻；若没有可驱散增益则减怒 25。",
+      "targetDescription": "攻击最高敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "留白看清：本次实际驱散至少1个攻击增益后，目标下一次对柳黛舟的主动直接伤害降低5%，触发即消耗，1回合内有效。每大回合一次，同名不叠加；不新增混乱或延长已有控制。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs105-skill-3",
+        "name": "淡洗",
+        "desc": "混乱结束后该目标免疫柳黛舟再次混乱 2 次行动；柳黛舟获得 20 怒气，鼓励转火而非无限控。",
+        "targetDescription": "被自己的颜色影响者",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "次行动"
+          },
+          {
+            "value": 20,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs105/assets/portrait.webp",
+  "battleImg": "content/cards/xs105/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs105.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs105.png",
+        "file": "portrait.webp",
+        "bytes": 417040
+      },
+      "battle": {
+        "sourceFile": "xs105.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs105.png",
+        "file": "portrait-cut.webp",
+        "bytes": 417040
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs105",
+    "number": 105,
+    "name": "柳黛舟",
+    "title": "退色画师",
+    "rarity": "A",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "远岸来信",
+    "faction": "钉址，市口画棚，一方孔雀绿帆布为幕",
+    "origin": "天赋异能（疑黑、止争绿）",
+    "address": "钉址，市口画棚，一方孔雀绿帆布为幕",
+    "biography": "赤冶画师柳黛舟替刑场画过凯旋图，也跟房绡生摆过蜡像棚：他塑一张脸，她调出能叫人信任那张脸的颜色。生意散了以后，她在同一排看客中见过上午为赦免欢呼、下午又喊着行刑的人，逐渐不再相信情绪强烈就等于主张公正。她教失去亲人的小孩画画，只说眼下看见的东西，不替他们规定该不该哭。",
+    "appearance": "柳黛舟是带着书卷气的画师少女，灰紫短发蓬松地贴到下颌，一枚长黄铜夹压住翘起的发梢，像给不肯安静的笔锋添了镇纸。她的墨绿眼睛清澈，眉峰柔和，唇角留着一抹来不及擦去的蓝色颜料。孔雀绿披肩覆盖米白衬衣，土黄袖套扎在手肘，灰裙前叠一层沾着细小色点的帆布围片，短靴上系着干净绿带；左右各背一块窄画板，腰间画笔按粗细排开。她将笔尖悬在半空，先抬眼观察来人的表情，再轻轻抹掉太浓的一笔，温柔里透着不肯草率下判断的固执。",
+    "event": "市口有人围殴一名摊贩。黛舟刷了整面止争绿，斗殴果真停下，凶手也趁所有人平静走了。事情再次开审时，伤者的女儿请求她别画。她放下笔，亲自站在摊主身边，陪孩子叫出肯作证的人。后来女孩来画棚当学徒，第一面墙选了白底，只让证人自己签名。黛舟没替任何人添一笔。",
+    "abilities": [
+      {
+        "name": "疑黑",
+        "description": "黛舟抬起黑板，最湿的一笔还在淌。盯着它的人转头看见同伴伸手来拉，可能误以为对方要抢怀里的孩子，一把将人推开。她涂黑的是眼前这次判断，不是把同伴换了个心肠。用衣襟挡住那面板，或索性闭眼，黑就无处可入。"
+      },
+      {
+        "name": "止争绿",
+        "description": "她拿宽刷端平横扫，让灰绿在人群面前连成一片。已经举起来的拳头还攥着，手肘却慢慢落到胸前，不再追着眼前的人打。袖里藏的刀并未因此掉出来。站在墙头看众人一同低手，也分不出哪个先来伤人，哪个原是在挡。"
+      },
+      {
+        "name": "淡洗",
+        "description": "她把碗里的水泼过自己的画，浓黑稀成一道道墨脚，从板沿滴下。受迷惑的人眨眼，眼前仍是刚才那张脸，这才看懂那只手原是来扶他的。颜色能洗掉，衣领上被他扯断的两颗扣子仍在地上，她没办法替他把这段事也洗去。"
+      },
+      {
+        "name": "留白窗",
+        "description": "两道湿色之间，刷毛故意错开一指，留下窄得只够看见一线帆布纹理的白。有人肯从黑面把眼神挪到这里，胸中那阵猜疑便能暂时松一松，死盯原处的人仍受影响。待整幅都干透，把旧画举上去，也接不住昨天的效力。"
+      }
+    ],
+    "related": "房绡生（旧搭档，蜡像棚）、赤冶刑场、伤者的女儿",
+    "skills": [
+      {
+        "id": "xs105-skill-1",
+        "name": "疑黑",
+        "type": "小技能",
+        "target": "当前攻击最高敌人",
+        "text": "造成 80% 特攻，75% 概率混乱 1 回合。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "黛舟抬起黑板，最湿的一笔还在淌。盯着它的人转头看见同伴伸手来拉，可能误以为对方要抢怀里的孩子，一把将人推开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "疑黑",
+        "quantities": [
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 75,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs105-skill-2",
+        "name": "止争绿",
+        "type": "必杀",
+        "target": "攻击最高敌人",
+        "text": "移除其最多 2 个攻击增益，造成 100% 特攻；若没有可驱散增益则减怒 25。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "留白看清：本次实际驱散至少1个攻击增益后，目标下一次对柳黛舟的主动直接伤害降低5%，触发即消耗，1回合内有效。每大回合一次，同名不叠加；不新增混乱或延长已有控制。",
+        "visual": "宽刷横扫出一整面湿灰绿，举起的拳影逐层沉下；她在两道浓色之间留一指白，旧帆布的纹理亮成细窗，最后一缕黑墨从目标眼前剥落。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "止争绿",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs105-skill-3",
+        "name": "淡洗",
+        "type": "被动",
+        "target": "被自己的颜色影响者",
+        "text": "混乱结束后该目标免疫柳黛舟再次混乱 2 次行动；柳黛舟获得 20 怒气，鼓励转火而非无限控。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她把碗里的水泼过自己的画，浓黑稀成一道道墨脚，从板沿滴下。受迷惑的人眨眼，眼前仍是刚才那张脸，这才看懂那只手原是来扶他的。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "淡洗",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "次行动"
+          },
+          {
+            "value": 20,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs105-basic",
+      "name": "柳黛舟·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "她收笔时刷毛已经静了，湿颜料还能贴着毛根往手那头爬，夹在当中的一粒旧干漆却分毫不动。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "疑黑",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1092,
+      "speed": 102,
+      "atk": 111,
+      "def": 65,
+      "spAtk": 165,
+      "spDef": 81
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与控制定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "疑黑 · 专精",
+        "text": "混乱未命中时仍减少 10 怒气。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs101",
+        "targetIds": [
+          "xs101"
+        ],
+        "name": "柳黛舟 × 房绡生",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +4%",
+        "percent": 4,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs049",
+        "targetIds": [
+          "xs049"
+        ],
+        "name": "柳黛舟 × 莫垂星",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +9%",
+        "percent": 9,
+        "stat": "spatk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs101",
+        "name": "房绡生",
+        "type": "生平原句",
+        "text": "赤冶画师柳黛舟替刑场画过凯旋图，也跟房绡生摆过蜡像棚：他塑一张脸，她调出能叫人信任那张脸的颜色。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Ms_Goldenweek",
+      "originalName": "黄金周",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "105-柳黛舟退色画师",
+      "image": "assets/characters/Ms_Goldenweek.jpg",
+      "face": "assets/characters/Ms_Goldenweek-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c02+c20+c21",
+      "originalSkillNames": [
+        "色彩陷阱·背叛之黑",
+        "色彩调配·平静之绿",
+        "颜料会褪色"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "捆绑允许普攻反打；驱散重力场不会产生流星，反复逼藤虎守护可延迟三场成组。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/control",
+        "anchorIds": [
+          "c02",
+          "c20",
+          "c21"
+        ],
+        "anchorNames": [
+          "小满",
+          "暖弦",
+          "柚芽"
+        ],
+        "anchorWeights": [
+          0.333333333,
+          0.333333333,
+          0.333333333
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 910,
+          "atk": 131.666666667,
+          "def": 66.666666667,
+          "spd": 102,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 15
+        },
+        "anchorBase": {
+          "hp": 1092,
+          "atk": 164.583333333,
+          "def": 73.333333333,
+          "spd": 102,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 15
+        },
+        "original": {
+          "stats": {
+            "hp": 325,
+            "speed": 52,
+            "atk": 27,
+            "def": 28,
+            "spAtk": 40,
+            "spDef": 35
+          },
+          "base": {
+            "hp": 325,
+            "atk": 27,
+            "def": 28,
+            "spd": 52
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 325,
+          "mainAttack": 40,
+          "defense": 31.5,
+          "speed": 52
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.675,
+          "physicalDefense": 0.888888889,
+          "specialDefense": 1.111111111
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "用衣襟挡住那面板，或索性闭眼，黑就无处可入。站在墙头看众人一同低手，也分不出哪个先来伤人，哪个原是在挡。",
+    "mechanic": {
+      "title": "退色画师",
+      "summary": "疑黑：造成 80% 特攻，75% 概率混乱 1 回合。 止争绿：移除其最多 2 个攻击增益，造成 100% 特攻；若没有可驱散增益则减怒 25。",
+      "highlights": [
+        "疑黑",
+        "止争绿",
+        "淡洗",
+        "留白窗"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "疑黑",
+        "text": "用衣襟挡住那面板，或索性闭眼，黑就无处可入。"
+      },
+      {
+        "name": "止争绿",
+        "text": "站在墙头看众人一同低手，也分不出哪个先来伤人，哪个原是在挡。"
+      },
+      {
+        "name": "淡洗",
+        "text": "颜色能洗掉，衣领上被他扯断的两颗扣子仍在地上，她没办法替他把这段事也洗去。"
+      },
+      {
+        "name": "留白窗",
+        "text": "待整幅都干透，把旧画举上去，也接不住昨天的效力。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "孔雀绿为主，土黄为辅，灰紫与墨黑点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs105-basic",
+          "name": "柳黛舟·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "她收笔时刷毛已经静了，湿颜料还能贴着毛根往手那头爬，夹在当中的一粒旧干漆却分毫不动。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "疑黑"
+        },
+        "skills": [
+          {
+            "id": "xs105-skill-1",
+            "name": "疑黑",
+            "type": "小技能",
+            "target": "当前攻击最高敌人",
+            "text": "造成 80% 特攻，75% 概率混乱 1 回合。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "黛舟抬起黑板，最湿的一笔还在淌。盯着它的人转头看见同伴伸手来拉，可能误以为对方要抢怀里的孩子，一把将人推开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "疑黑"
+          },
+          {
+            "id": "xs105-skill-2",
+            "name": "止争绿",
+            "type": "必杀",
+            "target": "攻击最高敌人",
+            "text": "移除其最多 2 个攻击增益，造成 100% 特攻；若没有可驱散增益则减怒 25。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "留白看清：本次实际驱散至少1个攻击增益后，目标下一次对柳黛舟的主动直接伤害降低5%，触发即消耗，1回合内有效。每大回合一次，同名不叠加；不新增混乱或延长已有控制。",
+            "visual": "宽刷横扫出一整面湿灰绿，举起的拳影逐层沉下；她在两道浓色之间留一指白，旧帆布的纹理亮成细窗，最后一缕黑墨从目标眼前剥落。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "止争绿",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs105-skill-3",
+            "name": "淡洗",
+            "type": "被动",
+            "target": "被自己的颜色影响者",
+            "text": "混乱结束后该目标免疫柳黛舟再次混乱 2 次行动；柳黛舟获得 20 怒气，鼓励转火而非无限控。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她把碗里的水泼过自己的画，浓黑稀成一道道墨脚，从板沿滴下。受迷惑的人眨眼，眼前仍是刚才那张脸，这才看懂那只手原是来扶他的。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "淡洗"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highAtk m80 confuse75",
+    "ultimate": "highAtk strip m100 drain25"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

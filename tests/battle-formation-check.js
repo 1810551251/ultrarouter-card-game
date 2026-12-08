@@ -88,6 +88,28 @@ function run(version = 2) {
   } };
 }
 
+test("server replacement identity refreshes the cached card and portrait path", async t => {
+  const h = harness(t);
+  await h.api.capture(run());
+  h.api.mergeBattleEvent(h.api.battle, {round:1, units:[{uid:"a0", identity:{girlId:"xs271", name:"替补验证"}}]});
+  const replacement = h.api.battle.allies[0];
+  assert.equal(replacement.girl.id, "xs271");
+  assert.equal(h.document.querySelector("#u-a0 .u-face").getAttribute("src"), replacement.girl.battleImg || replacement.girl.img);
+});
+
+test("monster status expiry clears omitted status snapshots and dual bosses keep their portraits",async t=>{
+  const h=harness(t);
+  const m={...unit(0,'enemy'),monsterId:'m060',bossRole:'main',boss:true,img:'content/monsters/m060/portrait.png',monsterStates:[{id:'blind',name:'盲目',turns:2}]};
+  const container=h.document.createElement('div');container.innerHTML=h.api.formationHTML([m],'enemy');
+  assert.match(container.textContent,/正 BOSS/);assert.match(container.textContent,/盲目 2/);
+  assert.equal(container.querySelector('.u-face').getAttribute('src'),m.img);
+  await h.api.capture(run());
+  h.api.mergeBattleEvent(h.api.battle,{round:1,units:[{uid:'a0',monsterStates:[{id:'blind',name:'盲目',turns:2}]}]});
+  assert.match(h.document.querySelector('#u-a0 .u-states').textContent,/盲目/);
+  h.api.mergeBattleEvent(h.api.battle,{round:2,units:[{uid:'a0'}]});
+  assert.doesNotMatch(h.document.querySelector('#u-a0 .u-states').textContent,/盲目/);
+});
+
 test("six-member roster is server-confirmed and a seventh member sends no intent", async t => {
   const h = harness(t), before = clone(h.api.save.squad);
   const addition = h.api.toggleSquad(ids[5]);

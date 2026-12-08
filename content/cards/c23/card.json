@@ -1,10 +1,5 @@
 {
   "id": "c23",
-  "sources": [
-    "summon",
-    "voyage",
-    "growth"
-  ],
   "name": "夜萤",
   "rarity": "SR",
   "elem": "dark",
@@ -41,10 +36,6 @@
   "desc": "巡行夜巷的双刃斥候，以萤火为暗号，在敌人察觉前结束交锋。",
   "battleImg": "content/cards/c23/assets/portrait-cut.webp",
   "fxColor": "#8a93a8",
-  "legacyImages": {
-    "assets/c23-yeying.webp": "content/cards/c23/assets/portrait.webp",
-    "assets/c23-yeying-cut.webp": "content/cards/c23/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -310,5 +301,21 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "夜靛蓝与炭灰为主，薄荷青系带、哑棕皮革和冷银点缀"
+  },
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "双萤逐夜",
+    "mult": 4.3,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段215%攻击伤害"
+  },
+  "sources": [
+    "voyage",
+    "growth"
+  ],
+  "legacyImages": {
+    "assets/c23-yeying.webp": "content/cards/c23/assets/portrait.webp",
+    "assets/c23-yeying-cut.webp": "content/cards/c23/assets/portrait-cut.webp"
   }
 }

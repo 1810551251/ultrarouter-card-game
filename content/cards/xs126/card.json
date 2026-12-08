@@ -1,0 +1,698 @@
+{
+  "id": "xs126",
+  "name": "颜晚汀",
+  "rarity": "S",
+  "elem": "water",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#65c9d9",
+  "desc": "绿瓷坞颜家的长女一出生，肩后便有两片透明薄翼，能把窑里沾在人身上的活釉吸走。家人夸她是个好胎，把不能养釉的小儿子送出家门。祖母临终前留给她一只压在绒盒里的死白蝶。她长大才看明白，蝶翼上整齐的小圆眼，是颜家历次试色留下的孔。她不再替家里给新釉取吉利名字，跟窑头鞠沉碧一起去候审窑救过人，也一直在找离家的弟弟。",
+  "base": {
+    "hp": 1346,
+    "atk": 148,
+    "def": 79,
+    "spd": 109,
+    "spAtk": 249,
+    "spDef": 115,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 23
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs126-basic",
+      "name": "颜晚汀·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs126-skill-1",
+      "name": "揭活釉",
+      "desc": "移除所有中毒层，每层恢复 45% 特攻，最多 225% 特攻；无中毒者时治疗最低生命者 100% 特攻。",
+      "targetDescription": "中毒层数最多友方",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "白翼留净：本次从同一目标实际移除至少3层中毒时，每层治疗由45%提高至50%特攻，总治疗上限仍为225%。每次施放一次；不额外增加毒储，重伤照常影响治疗，空毒目标不享受增量。",
+      "tags": [
+        "机关"
+      ],
+      "quantities": [
+        {
+          "value": 45,
+          "unit": "%"
+        },
+        {
+          "value": 225,
+          "unit": "%"
+        },
+        {
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs126-skill-2",
+      "name": "返色蝶",
+      "desc": "各造成180%特攻；消耗最多3点毒储，每点给主目标中毒1层，无毒储时不添加毒。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "机关"
+      ],
+      "quantities": [
+        {
+          "value": 180,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "点"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs126-skill-3",
+        "name": "白蝶存色",
+        "desc": "每从友方移除1层毒获得1点毒储，上限5；自身受毒时改为获得1点毒储，每轮最多2点，不同时受到毒伤。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "机关"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 2,
+            "unit": "点"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs126-skill-4",
+        "name": "合翼续命",
+        "desc": "行动开始若毒储≥4，可消耗2点净化同列友方重伤；默认优先保人，剩余毒储才用于攻击，异能封锁不禁用这项改造体质。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "机关"
+        ],
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "点"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs126/assets/portrait.webp",
+  "battleImg": "content/cards/xs126/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs126.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs126.png",
+        "file": "portrait.webp",
+        "bytes": 364572
+      },
+      "battle": {
+        "sourceFile": "xs126.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs126.png",
+        "file": "portrait-cut.webp",
+        "bytes": 364572
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs126",
+    "number": 126,
+    "name": "颜晚汀",
+    "title": "养毒的白蝶",
+    "rarity": "S",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
+    "group": "远岸来信",
+    "faction": "钉址，绿瓷坞诊间，窑门外的布帘",
+    "origin": "天赋异能（揭活釉、白蝶存色）；肩后两片透明薄翼为生来所有",
+    "address": "钉址，绿瓷坞诊间，窑门外的布帘",
+    "biography": "绿瓷坞颜家的长女一出生，肩后便有两片透明薄翼，能把窑里沾在人身上的活釉吸走。家人夸她是个好胎，把不能养釉的小儿子送出家门。祖母临终前留给她一只压在绒盒里的死白蝶。她长大才看明白，蝶翼上整齐的小圆眼，是颜家历次试色留下的孔。她不再替家里给新釉取吉利名字，跟窑头鞠沉碧一起去候审窑救过人，也一直在找离家的弟弟。",
+    "appearance": "颜晚汀是气质清透的蝶翼少女，肩后两片乳白薄翼舒展时像刚翻开的瓷书，翼缘点着浅青眼纹，薄光能透出细细脉络。她留着齐耳的雾银短发，珍珠白肤色映着淡淡粉意，左眼下一颗粉褐小痣衬着柔长睫毛，碧青眼睛清亮安静。浅青交领窑衣以白绳束腰，后背为翼根留出整齐开口，及膝叠裙内搭浅灰长裤，短靴边绣着小蝶；腰侧垂一支封釉细瓶。她合起双翼让指尖轻触翼缘，低头时一缕短发贴住脸颊；动作轻得像怕落下蝶粉，目光却始终护着掌中的那点颜色。",
+    "event": "两名窑童在上色间相继倒下，押货人却正带着涉案的试色师出门。晚汀翼上有五枚旧色，她原本赶得及在码头放蝶拦人。她留下，先烧掉两枚合住第一个孩子的肩伤。翼上空出两处，恰好能取净两人身上的新釉。等她再烧两枚，第二个孩子也能被抱走时，试色师早已过河。翌日一名搬匣工来到诊间，是多年未见的弟弟。他当年逃走时带着记录试色孩子姓名的旧账，今天才肯交给姐姐。两人拿账去对窑工户簿，找到了另外三户还在等孩子回家的父母。",
+    "abilities": [
+      {
+        "name": "揭活釉",
+        "description": "窑童手背上的青花在缓缓游动，她用两手一覆，再揭开，花纹跟着她的手走了，那孩子终于松开紧咬的牙，喘进一大口气。旁边真正烫破的那块皮却原样留着。她认的是还在游走的窑毒，不能拿这双手替人拔走一场寻常的病。"
+      },
+      {
+        "name": "白蝶存色",
+        "description": "一份活釉离了人身，便在她的白翼上慢慢睁成一只眼。收满五份，两翼一合，五只花色各异的眼仍看得清。她自己沾上同类活釉也能暂时往翼里收。若已数到第五只，新来的一缕颜色仍停在指背上，须先腾出一处空白。"
+      },
+      {
+        "name": "返色蝶",
+        "description": "她抖开双翼，挑至多三枚现成的眼纹从翼上脱落。离肩时还是圆斑，一拐弯便像三只侧着飞的彩蝶。谁碰着哪一点蝶光，哪一份异毒就回到谁身上。若翼上一枚色也没存，她只能把一团光送上掌心，任人碰也不碍事。"
+      },
+      {
+        "name": "合翼续命",
+        "description": "她伏在重伤者身边，回头数自己的翼：起初至少要有四枚眼纹，才够她合翼烧去两枚。两点颜色一暗，那人将要崩开的伤口便合拢，终于经得起被人抬走。两枚只救得眼前这一个。再把翼展开，原处已是一块白，再也放不出方才那两只追人的蝶。"
+      }
+    ],
+    "related": "鞠沉碧（窑头）、离家的弟弟、颜家试色师、被取净活釉的窑童",
+    "skills": [
+      {
+        "id": "xs126-skill-1",
+        "name": "揭活釉",
+        "type": "小技能",
+        "target": "中毒层数最多友方",
+        "text": "移除所有中毒层，每层恢复 45% 特攻，最多 225% 特攻；无中毒者时治疗最低生命者 100% 特攻。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "白翼留净：本次从同一目标实际移除至少3层中毒时，每层治疗由45%提高至50%特攻，总治疗上限仍为225%。每次施放一次；不额外增加毒储，重伤照常影响治疗，空毒目标不享受增量。",
+        "visual": "双手覆住游动的青花再慢慢揭开，毒纹像活釉丝带从皮肤脱离；白翼依次睁开细小彩眼，每收走一份，伤者身上的浊色便退进翼面的一圈清光。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "揭活釉",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 45,
+            "unit": "%"
+          },
+          {
+            "value": 225,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs126-skill-2",
+        "name": "返色蝶",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "各造成180%特攻；消耗最多3点毒储，每点给主目标中毒1层，无毒储时不添加毒。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "她抖开双翼，挑至多三枚现成的眼纹从翼上脱落。离肩时还是圆斑，一拐弯便像三只侧着飞的彩蝶。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "返色蝶",
+        "quantities": [
+          {
+            "value": 180,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "点"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs126-skill-3",
+        "name": "白蝶存色",
+        "type": "被动",
+        "target": "自身",
+        "text": "每从友方移除1层毒获得1点毒储，上限5；自身受毒时改为获得1点毒储，每轮最多2点，不同时受到毒伤。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "一份活釉离了人身，便在她的白翼上慢慢睁成一只眼。收满五份，两翼一合，五只花色各异的眼仍看得清。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "白蝶存色",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 2,
+            "unit": "点"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs126-skill-4",
+        "name": "合翼续命",
+        "type": "被动",
+        "target": "自身",
+        "text": "行动开始若毒储≥4，可消耗2点净化同列友方重伤；默认优先保人，剩余毒储才用于攻击，异能封锁不禁用这项改造体质。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她伏在重伤者身边，回头数自己的翼：起初至少要有四枚眼纹，才够她合翼烧去两枚。两点颜色一暗，那人将要崩开的伤口便合拢，终于经得起被人抬走。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "机关"
+        ],
+        "narrativeAbility": "合翼续命",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "点"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs126-basic",
+      "name": "颜晚汀·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "放走一枚时，旁人常伸手去接，以为是掉了蝶粉，哪知掌心干干净净，那点颜色已经拐过指尖。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "揭活釉",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1346,
+      "speed": 109,
+      "atk": 148,
+      "def": 79,
+      "spAtk": 249,
+      "spDef": 115
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与支援定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "揭活釉 · 专精",
+        "text": "每吸收 2 层毒向最高生命敌人施加 1 层毒，每次最多 2 层。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs033",
+        "targetIds": [
+          "xs033"
+        ],
+        "name": "颜晚汀 × 邱旋踵",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +13%",
+        "percent": 13,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs140",
+        "targetIds": [
+          "xs140"
+        ],
+        "name": "颜晚汀 × 荻望实",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +8%",
+        "percent": 8,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs117",
+        "targetIds": [
+          "xs117"
+        ],
+        "name": "颜晚汀 × 闻起蛰",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +10%",
+        "percent": 10,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs116",
+        "name": "鞠沉碧",
+        "type": "生平原句",
+        "text": "她不再替家里给新釉取吉利名字，跟窑头鞠沉碧一起去候审窑救过人，也一直在找离家的弟弟。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Reiju",
+      "originalName": "蕾玖",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "126-颜晚汀养毒的白蝶",
+      "image": "assets/characters/Reiju.jpg",
+      "face": "assets/characters/Reiju-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c18+c26",
+      "originalSkillNames": [
+        "粉红·吸毒",
+        "剧毒粉蝶",
+        "毒素储罐",
+        "粉红的选择"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "净化者本人被先手沉默时链条失效；低伤害让成长队有时间。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/support",
+        "anchorIds": [
+          "c18",
+          "c26"
+        ],
+        "anchorNames": [
+          "朱笺",
+          "铃绡"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1170,
+          "atk": 207.5,
+          "def": 88,
+          "spd": 108.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 22.5
+        },
+        "anchorBase": {
+          "hp": 1345.5,
+          "atk": 249,
+          "def": 96.8,
+          "spd": 108.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 22.5
+        },
+        "original": {
+          "stats": {
+            "hp": 496,
+            "speed": 46,
+            "atk": 31,
+            "def": 40,
+            "spAtk": 52,
+            "spDef": 58
+          },
+          "base": {
+            "hp": 496,
+            "atk": 31,
+            "def": 40,
+            "spd": 46
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 496,
+          "mainAttack": 52,
+          "defense": 49,
+          "speed": 46
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.596153846,
+          "physicalDefense": 0.816326531,
+          "specialDefense": 1.183673469
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "她认的是还在游走的窑毒，不能拿这双手替人拔走一场寻常的病。若已数到第五只，新来的一缕颜色仍停在指背上，须先腾出一处空白。",
+    "mechanic": {
+      "title": "养毒的白蝶",
+      "summary": "揭活釉：移除所有中毒层，每层恢复 45% 特攻，最多 225% 特攻；无中毒者时治疗最低生命者 100% 特攻。 返色蝶：各造成180%特攻；消耗最多3点毒储，每点给主目标中毒1层，无毒储时不添加毒。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "highlights": [
+        "揭活釉",
+        "白蝶存色",
+        "返色蝶",
+        "合翼续命"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "揭活釉",
+        "text": "她认的是还在游走的窑毒，不能拿这双手替人拔走一场寻常的病。"
+      },
+      {
+        "name": "白蝶存色",
+        "text": "若已数到第五只，新来的一缕颜色仍停在指背上，须先腾出一处空白。"
+      },
+      {
+        "name": "返色蝶",
+        "text": "若翼上一枚色也没存，她只能把一团光送上掌心，任人碰也不碍事。"
+      },
+      {
+        "name": "合翼续命",
+        "text": "再把翼展开，原处已是一块白，再也放不出方才那两只追人的蝶。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "乳白为主，浅青为辅，珍珠粉与淡墨绿点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs126-basic",
+          "name": "颜晚汀·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "放走一枚时，旁人常伸手去接，以为是掉了蝶粉，哪知掌心干干净净，那点颜色已经拐过指尖。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "揭活釉"
+        },
+        "skills": [
+          {
+            "id": "xs126-skill-1",
+            "name": "揭活釉",
+            "type": "小技能",
+            "target": "中毒层数最多友方",
+            "text": "移除所有中毒层，每层恢复 45% 特攻，最多 225% 特攻；无中毒者时治疗最低生命者 100% 特攻。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "白翼留净：本次从同一目标实际移除至少3层中毒时，每层治疗由45%提高至50%特攻，总治疗上限仍为225%。每次施放一次；不额外增加毒储，重伤照常影响治疗，空毒目标不享受增量。",
+            "visual": "双手覆住游动的青花再慢慢揭开，毒纹像活釉丝带从皮肤脱离；白翼依次睁开细小彩眼，每收走一份，伤者身上的浊色便退进翼面的一圈清光。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "揭活釉",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs126-skill-2",
+            "name": "返色蝶",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "各造成180%特攻；消耗最多3点毒储，每点给主目标中毒1层，无毒储时不添加毒。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "她抖开双翼，挑至多三枚现成的眼纹从翼上脱落。离肩时还是圆斑，一拐弯便像三只侧着飞的彩蝶。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "返色蝶"
+          },
+          {
+            "id": "xs126-skill-3",
+            "name": "白蝶存色",
+            "type": "被动",
+            "target": "自身",
+            "text": "每从友方移除1层毒获得1点毒储，上限5；自身受毒时改为获得1点毒储，每轮最多2点，不同时受到毒伤。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "一份活釉离了人身，便在她的白翼上慢慢睁成一只眼。收满五份，两翼一合，五只花色各异的眼仍看得清。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "白蝶存色"
+          },
+          {
+            "id": "xs126-skill-4",
+            "name": "合翼续命",
+            "type": "被动",
+            "target": "自身",
+            "text": "行动开始若毒储≥4，可消耗2点净化同列友方重伤；默认优先保人，剩余毒储才用于攻击，异能封锁不禁用这项改造体质。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她伏在重伤者身边，回头数自己的翼：起初至少要有四枚眼纹，才够她合翼烧去两枚。两点颜色一暗，那人将要崩开的伤口便合拢，终于经得起被人抬走。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "机关"
+            ],
+            "narrativeAbility": "合翼续命"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "patient detox",
+    "ultimate": "col m180 venom"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

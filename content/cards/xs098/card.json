@@ -1,0 +1,563 @@
+{
+  "id": "xs098",
+  "name": "万同纸",
+  "rarity": "A",
+  "elem": "steel",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "万同纸没有钱买剑谱，替刀客缝布套时，就把袋口磨损的位置画下来。其后岑渐白领她到旧器行登记，她一日内认错三把名刀：大匠印的是自己的名字，袋子却是各家学徒代缝的。三张错单至今钉在她的案头。现在有人请她辨刃，她只说自己见过什么，不替别人作证。",
+  "base": {
+    "hp": 989,
+    "atk": 228,
+    "def": 68,
+    "spd": 97,
+    "spAtk": 141,
+    "spDef": 61,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 0,
+    "res": 10
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs098-basic",
+      "name": "万同纸·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "器物",
+        "意志"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs098-skill-1",
+      "name": "留刃样",
+      "desc": "造成 160% 物攻，驱散 1 个攻击增益；未驱散则双攻 -10% 持续 2 回合。",
+      "targetDescription": "当前攻击最高敌人",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "旧样挑彩：自身已记录该敌人的斩击样纹，且本次实际驱散攻击增益时，回复5怒气。每大回合最多一次；不凭空生成样纹，不把记录转给其他敌人，也不扩大可驱散的增益种类。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 160,
+          "unit": "%"
+        },
+        {
+          "value": 10,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs098-skill-2",
+      "name": "沿针透隙",
+      "desc": "造成 250% 物攻并移除其 1 个物攻增益；若成功，自己的下次普攻改为对角。",
+      "targetDescription": "敌方物攻最高者",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 250,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs098-skill-3",
+        "name": "识袋",
+        "desc": "受到斩击伤害后下次对同一敌人攻击无视 20% 物防，命中后消耗；其他敌人不会吃到这一层判断。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs098/assets/portrait.webp",
+  "battleImg": "content/cards/xs098/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs098.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs098.png",
+        "file": "portrait.webp",
+        "bytes": 307004
+      },
+      "battle": {
+        "sourceFile": "xs098.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs098.png",
+        "file": "portrait-cut.webp",
+        "bytes": 307004
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs098",
+    "number": 98,
+    "name": "万同纸",
+    "title": "专挑好刀的裁缝",
+    "rarity": "A",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "无主之地",
+    "faction": "钉址，旧器行靠窗的验袋案",
+    "origin": "天赋异能（识袋、留刃样）",
+    "address": "钉址，旧器行靠窗的验袋案",
+    "biography": "万同纸没有钱买剑谱，替刀客缝布套时，就把袋口磨损的位置画下来。其后岑渐白领她到旧器行登记，她一日内认错三把名刀：大匠印的是自己的名字，袋子却是各家学徒代缝的。三张错单至今钉在她的案头。现在有人请她辨刃，她只说自己见过什么，不替别人作证。",
+    "appearance": "万同纸是眉眼秀雅的裁缝少女，乌黑长发盘在一柄细木裁尺上，尺尾从耳后斜斜探出，像替发髻量好了一道弧。她的灰蓝眼瞳映着细碎光点，左眼尾一颗淡褐小痣藏在睫毛影里。烟紫立领短褂贴合肩线，麻白护袖沿腕口排着细密的蓝针脚，层叠裙摆一长一短，黑色短靴干净利落；腰间并挂小剪和薄刀，刀鞘上缀一枚布纽。她俯身捏起一角衣料，另一手用指背轻触刀脊，神情像在挑一匹难得的好绸；嘴角浅浅一抿，便把锋芒藏回了温柔的手势里。",
+    "event": "师父指控孤女偷学祖传刀袋的缝法，拔祖刀想割毁证物。同纸借袖接刃，下一合挑掉了刀上的护锋，让袋口得以保存。袋口和孤女母亲遗物的缝法相同，她却没有当场反控师父，而是另请来染线婆和当年买袋的脚夫，二人都记得原匠是谁。孤女凭证人领回母亲的工钱，旧器行也首次把制套者，列在与铸刀者相同的位置。",
+    "abilities": [
+      {
+        "name": "识袋",
+        "description": "把空刀袋翻出旧磨口，她沿布纤维磨倒的方向慢慢摸，手里能比出常年从这里进出的刀锋是直是弯、哪一边宽。若有人在布上另印一位名匠的印，她摸出的仍是原来那把刀的形状，不会连握过它的人的姓名也报出来。"
+      },
+      {
+        "name": "留刃样",
+        "description": "麻袖得确实挨过那一刃，蓝白细线才沿被碰到的位置现出，只留下这把刀的异力样纹。她记下来的不是兵器主人自报的门派。把再漂亮的剑谱在袖管上誊满一遍，遇到第一下时，仍得肯拿那截布去接。"
+      },
+      {
+        "name": "挑彩",
+        "description": "同一把刀第二次迎面过来，她能从旧样纹里挑起最紧的一股，把附在刀上的最强一层护持掀开。师父当初怕的，正是宝刀少掉这层光。挑去的是后来加上去的好处，钢刃本来就有的锋利不会跟着消失。"
+      },
+      {
+        "name": "沿针透隙",
+        "description": "认过样的袖口为她留着上回受阻的角度，她依那条线送出自己的薄刃，能穿过先前同一把刀撑住的那层护面。若对方已把刀换给徒弟、自己拿起另一柄，布上仍只有旧纹。拿旧角度去试新护面，照样会被拦下。"
+      }
+    ],
+    "related": "岑渐白（带她登记）、孤女、染线婆与脚夫",
+    "skills": [
+      {
+        "id": "xs098-skill-1",
+        "name": "留刃样",
+        "type": "小技能",
+        "target": "当前攻击最高敌人",
+        "text": "造成 160% 物攻，驱散 1 个攻击增益；未驱散则双攻 -10% 持续 2 回合。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "旧样挑彩：自身已记录该敌人的斩击样纹，且本次实际驱散攻击增益时，回复5怒气。每大回合最多一次；不凭空生成样纹，不把记录转给其他敌人，也不扩大可驱散的增益种类。",
+        "visual": "麻袖旧刀痕浮起蓝白细线，布纹顺着来刃的角度绷成窄弧；她以针尖挑住最亮的一股，敌刃表面的护色便如断开的彩绸，沿袖口一寸寸脱落。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "留刃样",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 160,
+            "unit": "%"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs098-skill-2",
+        "name": "沿针透隙",
+        "type": "必杀",
+        "target": "敌方物攻最高者",
+        "text": "造成 250% 物攻并移除其 1 个物攻增益；若成功，自己的下次普攻改为对角。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "认过样的袖口为她留着上回受阻的角度，她依那条线送出自己的薄刃，能穿过先前同一把刀撑住的那层护面。若对方已把刀换给徒弟、自己拿起另一柄，布上仍只有旧纹。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "沿针透隙",
+        "quantities": [
+          {
+            "value": 250,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs098-skill-3",
+        "name": "识袋",
+        "type": "被动",
+        "target": "自身",
+        "text": "受到斩击伤害后下次对同一敌人攻击无视 20% 物防，命中后消耗；其他敌人不会吃到这一层判断。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "把空刀袋翻出旧磨口，她沿布纤维磨倒的方向慢慢摸，手里能比出常年从这里进出的刀锋是直是弯、哪一边宽。若有人在布上另印一位名匠的印，她摸出的仍是原来那把刀的形状，不会连握过它的人的姓名也报出来。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "识袋",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs098-basic",
+      "name": "万同纸·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "轮到辨刃，麻袖表面浮出蓝白线，正好贴合布袋的旧磨痕，和裁缝后来补上的一行行整齐针脚不相混。",
+      "tags": [
+        "器物",
+        "意志"
+      ],
+      "narrativeAbility": "识袋",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 989,
+      "speed": 97,
+      "atk": 228,
+      "def": 68,
+      "spAtk": 141,
+      "spDef": 61
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与单体输出定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "留刃样 · 专精",
+        "text": "成功驱散后自身 +15 怒气。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs099",
+        "targetIds": [
+          "xs099"
+        ],
+        "name": "万同纸 × 岑渐白",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +12%",
+        "percent": 12,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs040",
+        "targetIds": [
+          "xs040"
+        ],
+        "name": "万同纸 × 班蚀",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +9%",
+        "percent": 9,
+        "stat": "atk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs099",
+        "name": "岑渐白",
+        "type": "生平原句",
+        "text": "其后岑渐白领她到旧器行登记，她一日内认错三把名刀：大匠印的是自己的名字，袋子却是各家学徒代缝的。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "tashigi",
+      "originalName": "达斯琪",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "098-万同纸专挑好刀的裁缝",
+      "image": "assets/characters/tashigi.jpg",
+      "face": "assets/characters/tashigi-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c06",
+      "originalSkillNames": [
+        "时雨·缴械",
+        "时雨·斩时雨",
+        "名刀辨识"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "连接同时只有1条，硬控或净化能断开；黑胡子有15%承伤代价，体术、武器与独立召唤物不会被暗水一并封禁。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/single",
+        "anchorIds": [
+          "c06"
+        ],
+        "anchorNames": [
+          "铃羽"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 780,
+          "atk": 185,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "anchorBase": {
+          "hp": 936,
+          "atk": 231.25,
+          "def": 60.5,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "original": {
+          "stats": {
+            "hp": 350,
+            "speed": 37,
+            "atk": 50,
+            "def": 30,
+            "spAtk": 31,
+            "spDef": 27
+          },
+          "base": {
+            "hp": 350,
+            "atk": 50,
+            "def": 30,
+            "spd": 37
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 331.25,
+          "mainAttack": 50.75,
+          "defense": 26.625,
+          "speed": 41.875
+        },
+        "factors": {
+          "hp": 1.056603774,
+          "mainAttack": 0.985221675,
+          "defense": 1.070422535,
+          "speed": 0.9
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.62,
+          "physicalDefense": 1.052631579,
+          "specialDefense": 0.947368421
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若有人在布上另印一位名匠的印，她摸出的仍是原来那把刀的形状，不会连握过它的人的姓名也报出来。把再漂亮的剑谱在袖管上誊满一遍，遇到第一下时，仍得肯拿那截布去接。",
+    "mechanic": {
+      "title": "专挑好刀的裁缝",
+      "summary": "留刃样：造成 160% 物攻，驱散 1 个攻击增益；未驱散则双攻 -10% 持续 2 回合。 沿针透隙：造成 250% 物攻并移除其 1 个物攻增益；若成功，自己的下次普攻改为对角。",
+      "highlights": [
+        "识袋",
+        "留刃样",
+        "挑彩",
+        "沿针透隙"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "识袋",
+        "text": "若有人在布上另印一位名匠的印，她摸出的仍是原来那把刀的形状，不会连握过它的人的姓名也报出来。"
+      },
+      {
+        "name": "留刃样",
+        "text": "把再漂亮的剑谱在袖管上誊满一遍，遇到第一下时，仍得肯拿那截布去接。"
+      },
+      {
+        "name": "挑彩",
+        "text": "挑去的是后来加上去的好处，钢刃本来就有的锋利不会跟着消失。"
+      },
+      {
+        "name": "沿针透隙",
+        "text": "拿旧角度去试新护面，照样会被拦下。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "烟紫为主，麻白为辅，冰蓝与暗银点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs098-basic",
+          "name": "万同纸·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "轮到辨刃，麻袖表面浮出蓝白线，正好贴合布袋的旧磨痕，和裁缝后来补上的一行行整齐针脚不相混。",
+          "tags": [
+            "器物",
+            "意志"
+          ],
+          "narrativeAbility": "识袋"
+        },
+        "skills": [
+          {
+            "id": "xs098-skill-1",
+            "name": "留刃样",
+            "type": "小技能",
+            "target": "当前攻击最高敌人",
+            "text": "造成 160% 物攻，驱散 1 个攻击增益；未驱散则双攻 -10% 持续 2 回合。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "旧样挑彩：自身已记录该敌人的斩击样纹，且本次实际驱散攻击增益时，回复5怒气。每大回合最多一次；不凭空生成样纹，不把记录转给其他敌人，也不扩大可驱散的增益种类。",
+            "visual": "麻袖旧刀痕浮起蓝白细线，布纹顺着来刃的角度绷成窄弧；她以针尖挑住最亮的一股，敌刃表面的护色便如断开的彩绸，沿袖口一寸寸脱落。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "留刃样",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs098-skill-2",
+            "name": "沿针透隙",
+            "type": "必杀",
+            "target": "敌方物攻最高者",
+            "text": "造成 250% 物攻并移除其 1 个物攻增益；若成功，自己的下次普攻改为对角。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "认过样的袖口为她留着上回受阻的角度，她依那条线送出自己的薄刃，能穿过先前同一把刀撑住的那层护面。若对方已把刀换给徒弟、自己拿起另一柄，布上仍只有旧纹。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "沿针透隙"
+          },
+          {
+            "id": "xs098-skill-3",
+            "name": "识袋",
+            "type": "被动",
+            "target": "自身",
+            "text": "受到斩击伤害后下次对同一敌人攻击无视 20% 物防，命中后消耗；其他敌人不会吃到这一层判断。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "把空刀袋翻出旧磨口，她沿布纤维磨倒的方向慢慢摸，手里能比出常年从这里进出的刀锋是直是弯、哪一边宽。若有人在布上另印一位名匠的印，她摸出的仍是原来那把刀的形状，不会连握过它的人的姓名也报出来。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "识袋"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "highAtk strip p160",
+    "ultimate": "highAtk strip p250"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

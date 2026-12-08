@@ -1,8 +1,5 @@
 {
   "id": "c03",
-  "sources": [
-    "world"
-  ],
   "name": "寻宝女王",
   "rarity": "SSR",
   "elem": "water",
@@ -41,10 +38,6 @@
   "desc": "探险家女王，上阵时材料掉落+15%。",
   "battleImg": "content/cards/c03/assets/portrait-cut.webp",
   "fxColor": "#6ec6ff",
-  "legacyImages": {
-    "assets/c03-queen.webp": "content/cards/c03/assets/portrait.webp",
-    "assets/c03-queen-cut.webp": "content/cards/c03/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -336,5 +329,22 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "深海军蓝与象牙白为主，黄铜金、酒红和浅栗棕点缀"
+  },
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "world"
+  ],
+  "legacyImages": {
+    "assets/c03-queen.webp": "content/cards/c03/assets/portrait.webp",
+    "assets/c03-queen-cut.webp": "content/cards/c03/assets/portrait-cut.webp"
   }
 }

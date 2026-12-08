@@ -95,6 +95,19 @@ func validGachaSigil(sigil *GachaSigil) bool {
 }
 
 func validateGachaBuildState(state *GachaGameState) error {
+	for slot, preset := range state.AwakeningPresets {
+		if len(preset) > len(gachaCatalog.Girls) {
+			return ErrGachaRunState
+		}
+		for id := range preset {
+			if gachaGirl(id) == nil {
+				return ErrGachaRunState
+			}
+			if len(state.Teams) <= slot || !slices.Contains(state.Teams[slot], id) || state.Girls[id] == nil || state.Girls[id].Secondary == nil {
+				delete(preset, id)
+			}
+		}
+	}
 	for id, marks := range state.Daily.VigilMarks {
 		if gachaGirl(id) == nil || state.Girls[id] == nil || marks < 0 || marks > gachaVigil.DailyLimit {
 			return ErrGachaRunState
@@ -111,6 +124,12 @@ func validateGachaBuildState(state *GachaGameState) error {
 	}
 	if !validGachaCarryState(state) {
 		return ErrGachaRunState
+	}
+	if !validGachaCurioState(state) {
+		return ErrGachaRunState
+	}
+	if state.CurioInventory == nil {
+		state.CurioInventory = map[string]int{}
 	}
 	if state.CarryInventory == nil {
 		state.CarryInventory = map[string]int{}
@@ -197,7 +216,7 @@ func validGachaCultivationStateFor(own *GachaOwnedGirl, advanced bool) bool {
 		return false
 	}
 	if own.Star == 0 {
-		return own.WeaponLevel == 0 && own.WeaponAwake == 0 && own.WeaponRune == "" && own.Potential == 0
+		return own.RuneLevel == 0 && own.RuneRank == 0 && own.RuneXP == 0 && own.WeaponLevel == 0 && own.WeaponAwake == 0 && own.WeaponRune == "" && own.Potential == 0
 	}
 	if !gachaCardOwned(own) || !advanced && (own.Level < 1 || own.Level > 60) || own.Star >= gachaFirstAdvancedStar && own.Awakening < gachaCultivation.AdvancedAwakening[own.Star-gachaFirstAdvancedStar] {
 		return false
@@ -207,6 +226,9 @@ func validGachaCultivationStateFor(own *GachaOwnedGirl, advanced bool) bool {
 		if own.WeaponLevel < gachaCultivation.WeaponLevelGates[tier] || own.Awakening < gachaCultivation.WeaponAwakeningGates[tier] {
 			return false
 		}
+	}
+	if own.RuneLevel < 0 || own.RuneLevel > 150 || own.RuneRank < 0 || own.RuneRank > 60 || own.RuneXP < 0 || own.RuneLevel == 150 && own.RuneXP != 0 || own.RuneLevel < 150 && own.RuneXP >= gachaArtifactXPNeeded(max(1, own.RuneLevel)) || own.WeaponRune == "" && (own.RuneLevel != 0 || own.RuneRank != 0 || own.RuneXP != 0) {
+		return false
 	}
 	if own.WeaponRune != "" {
 		if _, ok := gachaCultivation.Engravings[own.WeaponRune]; !ok || own.WeaponLevel < gachaCultivation.WeaponRuneLevel {
@@ -252,6 +274,12 @@ func applyGachaCultivationAction(state *GachaGameState, intent GachaActionIntent
 	default:
 		return ErrGachaIntent
 	}
+	extra := gachaWeaponExtraCost(own, intent)
+	for id, amount := range extra {
+		if state.Mats[id] < amount {
+			return ErrGachaFunds
+		}
+	}
 	if state.Mats[material] < cost {
 		return ErrGachaFunds
 	}
@@ -266,6 +294,9 @@ func applyGachaCultivationAction(state *GachaGameState, intent GachaActionIntent
 	case "potential_unlock":
 		own.Potential++
 		description = fmt.Sprintf("潜能 %d 阶", own.Potential)
+	}
+	for id, amount := range extra {
+		state.Mats[id] -= amount
 	}
 	state.Mats[material] -= cost
 	result.Drops = append(result.Drops, girl.Name+" · "+description)

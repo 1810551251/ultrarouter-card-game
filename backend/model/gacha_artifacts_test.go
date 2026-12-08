@@ -1,12 +1,14 @@
 package model_test
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
+	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/model"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
@@ -17,6 +19,17 @@ func artifactSlot(action, girl string, slot int) model.GachaActionIntent {
 	intent := cultivationIntent(action, girl)
 	intent.Count = &slot
 	return intent
+}
+
+func requireArtifactReceiptReplay(t *testing.T, first, replay *model.GachaActionResult) {
+	t.Helper()
+	// Receipts persist the public JSON protocol; runtime-only feature flags and
+	// omitted empty maps are not part of the receipt's replay contract.
+	want, err := common.Marshal(first)
+	require.NoError(t, err)
+	got, err := common.Marshal(replay)
+	require.NoError(t, err)
+	require.JSONEq(t, string(want), string(got))
 }
 
 func TestGachaArtifactIntentBoundaries(t *testing.T) {
@@ -89,8 +102,17 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 				choice *string
 				count  *int
 			}{{nil, &ten}, {&ticket, &one}, {&ticket, &ten}, {&token, &one}, {&token, &ten}} {
-				_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: action, Count: cost.count, Choice: cost.choice}, now)
-				require.ErrorIs(t, err, model.ErrGachaArtifactFreeFirst)
+				out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: action, Count: cost.count, Choice: cost.choice}, now)
+				require.NoError(t, err)
+				require.Empty(t, out.Save.Daily.ArtifactFree, "paid requests preserve both free draws")
+				if action == "draw_gems" && *cost.count == 1 {
+					require.Equal(t, &model.GachaArtifactPayment{Resource: "gem_ticket", Amount: 1}, out.ArtifactPayment)
+					require.Equal(t, state.Token, out.Save.Token)
+				} else {
+					require.Equal(t, &model.GachaArtifactPayment{Resource: "token", Amount: price * *cost.count}, out.ArtifactPayment)
+					require.Equal(t, state.Mats["gem_ticket"], out.Save.Mats["gem_ticket"])
+				}
+				seedGachaState(t, user.Id, state)
 			}
 		}
 		unchanged := gachaState(t, user.Id, now)
@@ -128,10 +150,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, 1, out.Save.Mats["gem_ticket"])
 		replay, err := model.ApplyGachaAction(user.Id, commands[winner], now)
 		require.NoError(t, err)
-		require.Equal(t, out, replay)
-		chipPaid := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "draw_chips", Count: &one, Choice: &token}
-		_, err = model.ApplyGachaAction(user.Id, chipPaid, now)
-		require.ErrorIs(t, err, model.ErrGachaArtifactFreeFirst)
+		requireArtifactReceiptReplay(t, out, replay)
 		first.Action = "draw_chips"
 		out, err = model.ApplyGachaAction(user.Id, first, now)
 		require.NoError(t, err)
@@ -144,25 +163,25 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, 1, out.Save.Mats["gem_ticket"])
 		paidBatch, batchReceipt := paid, out
 		paid.Count, paid.RequestID = &one, uuid.NewString()
-		_, err = model.ApplyGachaAction(user.Id, paid, now)
-		require.ErrorIs(t, err, model.ErrGachaFunds)
-		paid.Choice = nil
 		out, err = model.ApplyGachaAction(user.Id, paid, now)
 		require.NoError(t, err)
 		require.Equal(t, &model.GachaArtifactPayment{Resource: "gem_ticket", Amount: 1}, out.ArtifactPayment)
 		require.Zero(t, out.Save.Mats["gem_ticket"])
+		paid.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(user.Id, paid, now)
+		require.ErrorIs(t, err, model.ErrGachaFunds)
 		tomorrow := now.AddDate(0, 0, 1)
 		fresh := gachaState(t, user.Id, tomorrow)
 		require.Empty(t, fresh.Daily.ArtifactFree)
 		replay, err = model.ApplyGachaAction(user.Id, paidBatch, tomorrow)
 		require.NoError(t, err)
-		require.Equal(t, batchReceipt, replay)
+		requireArtifactReceiptReplay(t, batchReceipt, replay)
 		replay, err = model.ApplyGachaAction(user.Id, commands[winner], tomorrow)
 		require.NoError(t, err)
-		require.Equal(t, outputs[winner], replay)
+		requireArtifactReceiptReplay(t, outputs[winner], replay)
 		paidBatch.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, paidBatch, tomorrow)
-		require.ErrorIs(t, err, model.ErrGachaArtifactFreeFirst)
+		require.ErrorIs(t, err, model.ErrGachaFunds)
 		require.Empty(t, gachaState(t, user.Id, tomorrow).Daily.ArtifactFree)
 		first.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, first, tomorrow)
@@ -177,10 +196,63 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, &model.GachaArtifactPayment{Resource: "free"}, out.ArtifactPayment)
 		replay, err = model.ApplyGachaAction(user.Id, legacySingle, tomorrow)
 		require.NoError(t, err)
-		require.Equal(t, out, replay)
+		requireArtifactReceiptReplay(t, out, replay)
 		legacySingle.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, legacySingle, tomorrow)
 		require.ErrorIs(t, err, model.ErrGachaFunds)
+	})
+	t.Run("automatic_batches_preserve_partial_tickets_and_free_quota", func(t *testing.T) {
+		for _, action := range []string{"draw_gems", "draw_chips", "chip4_draw", "curio_draw"} {
+			t.Run(action, func(t *testing.T) {
+				user := gachaUser(t)
+				profile, err := model.GetGachaProfile(user.Id, now)
+				require.NoError(t, err)
+				state := profile.Save
+				ticket, price := "gem_ticket", profile.Cultivation.Artifacts.DrawToken
+				count, choice, item := 10, "auto", state.Daily.Date
+				in := model.GachaActionIntent{RequestID: uuid.NewString(), Action: action, Count: &count, Choice: &choice}
+				switch action {
+				case "draw_chips":
+					ticket = "chip_ticket"
+				case "chip4_draw":
+					ticket, choice, in.ItemID = "chip_ticket", "all:auto", &item
+				case "curio_draw":
+					ticket, price, choice, item = "curio_ticket", profile.Curios.TokenCost, "all", "auto"
+					in.ItemID = &item
+				}
+				state.Mats[ticket], state.Token = 9, price*10-1
+				seedGachaState(t, user.Id, state)
+				_, err = model.ApplyGachaAction(user.Id, in, now)
+				require.ErrorIs(t, err, model.ErrGachaFunds)
+				unchanged := gachaState(t, user.Id, now)
+				require.Equal(t, state.Token, unchanged.Token)
+				require.Equal(t, state.Mats, unchanged.Mats)
+				require.Empty(t, unchanged.Daily.ArtifactFree)
+				require.Equal(t, state.GemInventory, unchanged.GemInventory)
+				require.Equal(t, state.ChipInventory, unchanged.ChipInventory)
+				require.Equal(t, state.CurioInventory, unchanged.CurioInventory)
+				state.Token++
+				seedGachaState(t, user.Id, state)
+				paid, err := model.ApplyGachaAction(user.Id, in, now)
+				require.NoError(t, err)
+				require.Equal(t, &model.GachaArtifactPayment{Resource: "token", Amount: price * 10}, paid.ArtifactPayment)
+				require.Zero(t, paid.Save.Token)
+				require.Equal(t, 9, paid.Save.Mats[ticket])
+				require.Empty(t, paid.Save.Daily.ArtifactFree)
+				replay, err := model.ApplyGachaAction(user.Id, in, now)
+				require.NoError(t, err)
+				requireArtifactReceiptReplay(t, paid, replay)
+				paid.Save.Mats[ticket] = 10
+				seedGachaState(t, user.Id, paid.Save)
+				in.RequestID = uuid.NewString()
+				withTickets, err := model.ApplyGachaAction(user.Id, in, now)
+				require.NoError(t, err)
+				require.Equal(t, &model.GachaArtifactPayment{Resource: ticket, Amount: 10}, withTickets.ArtifactPayment)
+				require.Zero(t, withTickets.Save.Token)
+				require.Zero(t, withTickets.Save.Mats[ticket])
+				require.Empty(t, withTickets.Save.Daily.ArtifactFree)
+			})
+		}
 	})
 	t.Run("captain_upgrade_counters_and_chest_are_committed_with_the_paid_actions", func(t *testing.T) {
 		user := gachaUser(t)
@@ -208,7 +280,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, 5, out.Save.Daily.CaptainLog.Progress["skill"])
 		replay, err := model.ApplyGachaAction(user.Id, skill, now)
 		require.NoError(t, err)
-		require.Equal(t, out, replay)
+		requireGachaWireEqual(t, out, replay)
 		chestID := state.Daily.Date + ":25"
 		chest := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "captain_chest", ItemID: &chestID}
 		out, err = model.ApplyGachaAction(user.Id, chest, now)
@@ -218,7 +290,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		require.Empty(t, out.Save.Daily.CaptainLog.Claimed)
 		replay, err = model.ApplyGachaAction(user.Id, chest, now)
 		require.NoError(t, err)
-		require.Equal(t, out, replay)
+		requireGachaWireEqual(t, out, replay)
 		chest.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, chest, now)
 		require.ErrorIs(t, err, model.ErrGachaCaptainClaim)
@@ -227,47 +299,49 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
 		first, other := "c01", "c08"
-		base := "ruby~red!119.11"
+		base := "g2:ruby:red:blaze:149:59:433408::0"
 		state.Girls[first].Sockets, state.Girls[other].Sockets = 1, 1
 		state.Girls[first].Gems[0] = base
-		state.Mats["gear_thread"], state.Mats["forge_ore"], state.Mats["gear_rivet"], state.Mats["gem_ticket"] = 378, 5, 150, 15
+		state.Mats["gem_xp_1"], state.GemInventory["g2:ruby:red:blaze:1:1:0::0"] = 0, 53
 		seedGachaState(t, user.Id, state)
-		level := refinementIntent("gem_level", first, base, 1)
+		level := refinementIntent("gem2_feed", first, base, 1)
+        level.Materials = map[string]int{"gem_xp_1": 1}
 		_, err := model.ApplyGachaAction(user.Id, level, now)
 		require.ErrorIs(t, err, model.ErrGachaFunds)
 		state = gachaState(t, user.Id, now)
-		assert.Equal(t, 378, state.Mats["gear_thread"])
+		assert.Zero(t, state.Mats["gem_xp_1"])
 		assert.Equal(t, base, state.Girls[first].Gems[0])
-		state.Mats["forge_ore"] = 6
+		state.Mats["gem_xp_1"] = 1
 		seedGachaState(t, user.Id, state)
 		out, err := model.ApplyGachaAction(user.Id, level, now)
 		require.NoError(t, err)
-		atMax := "ruby~red!120.11"
+		atMax := "g2:ruby:red:blaze:150:59:0::0"
 		assert.Equal(t, atMax, out.Save.Girls[first].Gems[0])
-		assert.Zero(t, out.Save.Mats["gear_thread"])
+		assert.Zero(t, out.Save.Mats["gem_xp_1"])
 		replayed, err := model.ApplyGachaAction(user.Id, level, now)
 		require.NoError(t, err)
-		assert.Equal(t, out, replayed)
-		_, err = model.ApplyGachaAction(user.Id, refinementIntent("gem_level", first, atMax, 1), now)
+		assertGachaWireEqual(t, out, replayed)
+		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "gem2_feed", GirlID: &first, ItemID: &atMax, Count: ptrTo(1), Materials: map[string]int{"gem_xp_1": 1}}, now)
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
-		rank := refinementIntent("gem_rank", first, atMax, 1)
+		rank := refinementIntent("gem2_rank", first, atMax, 1)
+        rank.Materials = map[string]int{"g2:ruby:red:blaze:1:1:0::0": 54}
 		_, err = model.ApplyGachaAction(user.Id, rank, now)
 		require.ErrorIs(t, err, model.ErrGachaFunds)
 		state = gachaState(t, user.Id, now)
-		assert.Equal(t, 150, state.Mats["gear_rivet"])
-		state.Mats["gem_ticket"] = 16
+		assert.Equal(t, 53, state.GemInventory["g2:ruby:red:blaze:1:1:0::0"])
+		state.GemInventory["g2:ruby:red:blaze:1:1:0::0"] = 54
 		seedGachaState(t, user.Id, state)
 		out, err = model.ApplyGachaAction(user.Id, rank, now)
 		require.NoError(t, err)
-		final := "ruby~red!120.12"
+		final := "g2:ruby:red:blaze:150:60:0::0"
 		assert.Equal(t, final, out.Save.Girls[first].Gems[0])
-		assert.Zero(t, out.Save.Mats["gear_rivet"])
-		assert.Zero(t, out.Save.Mats["gem_ticket"])
+		assert.Zero(t, out.Save.GemInventory["g2:ruby:red:blaze:1:1:0::0"])
+		assert.Zero(t, out.Save.Mats["gem_xp_1"])
 		assert.Zero(t, out.Save.GemInventory[final])
 		replayed, err = model.ApplyGachaAction(user.Id, rank, now)
 		require.NoError(t, err)
-		assert.Equal(t, out, replayed)
-		_, err = model.ApplyGachaAction(user.Id, refinementIntent("gem_rank", first, final, 1), now)
+		assertGachaWireEqual(t, out, replayed)
+		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "gem2_rank", GirlID: &first, ItemID: &final, Count: ptrTo(1), Materials: map[string]int{"g2:ruby:red:blaze:1:1:0::0": 1}}, now)
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
 		out, err = model.ApplyGachaAction(user.Id, artifactSlot("gem_remove", first, 1), now)
 		require.NoError(t, err)
@@ -300,7 +374,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, err)
 		dup, err := model.ApplyGachaAction(user.Id, move, now)
 		require.NoError(t, err)
-		assert.Equal(t, first, dup)
+		assertGachaWireEqual(t, first, dup)
 		move.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, move, now)
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
@@ -310,7 +384,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, err)
 		dup, err = model.ApplyGachaAction(user.Id, close, now)
 		require.NoError(t, err)
-		assert.Equal(t, out, dup)
+		assertGachaWireEqual(t, out, dup)
 		assert.Equal(t, 2, out.Save.Casebook.Evidence["echo"])
 		assert.Equal(t, 1, out.Save.Casebook.Endings[id]["filed"])
 		other := "glass_clock"
@@ -335,7 +409,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		seedGachaState(t, user.Id, state)
 		state = gachaState(t, user.Id, now)
 		require.Len(t, state.Girls[id].Gems, 9)
-		assert.Equal(t, []string{"ruby", "", "jade", "", "", "", "", "", ""}, state.Girls[id].Gems)
+		assert.Equal(t, []string{"g2:ruby:blue:blaze:1:1:0::0", "", "g2:jade:blue:vital:1:1:0::0", "", "", "", "", "", ""}, state.Girls[id].Gems)
 		assert.Equal(t, 3, state.Girls[id].Sockets)
 		_, err := model.ApplyGachaAction(user.Id, artifactSlot("gem_socket", id, 4), now)
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
@@ -356,7 +430,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 			assert.Equal(t, slot, out.Save.Girls[id].Sockets)
 		}
 		equip := artifactSlot("gem_equip", id, 9)
-		wind := "wind"
+		wind := "g2:wind:blue:swift:1:1:0::0"
 		equip.ItemID = &wind
 		out, err := model.ApplyGachaAction(user.Id, equip, now)
 		require.NoError(t, err)
@@ -366,8 +440,8 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, err)
 		assert.Equal(t, 1, out.Save.GemInventory[wind])
 		assert.Empty(t, out.Save.Girls[id].Gems[8])
-		assert.Equal(t, "ruby", out.Save.Girls[id].Gems[0])
-		assert.Equal(t, "jade", out.Save.Girls[id].Gems[2])
+		assert.Equal(t, "g2:ruby:blue:blaze:1:1:0::0", out.Save.Girls[id].Gems[0])
+		assert.Equal(t, "g2:jade:blue:vital:1:1:0::0", out.Save.Girls[id].Gems[2])
 	})
 
 	t.Run("artifacts_chip_slot_locks_replacement_and_capacity", func(t *testing.T) {
@@ -439,7 +513,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 			assert.Equal(t, 10, out.Save.Mats[entry.ticket])
 			replay, err := model.ApplyGachaAction(user.Id, convert, now)
 			require.NoError(t, err)
-			assert.Equal(t, out, replay)
+			requireArtifactReceiptReplay(t, out, replay)
 			count := 10
 			draw := model.GachaActionIntent{RequestID: uuid.NewString(), Action: entry.action, Count: &count}
 			out, err = model.ApplyGachaAction(user.Id, draw, now)
@@ -449,15 +523,18 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 				inventory = out.Save.ChipInventory
 			}
 			assert.Zero(t, out.Save.Mats[entry.ticket])
-			assert.Len(t, out.Drops, len(inventory))
-			assert.Len(t, out.ArtifactLoot, len(inventory))
+			assert.Len(t, out.Drops, len(out.ArtifactLoot))
 			for _, item := range out.ArtifactLoot {
-				assert.Equal(t, inventory[item.ItemID], item.Quantity)
+				held := inventory[item.ItemID]
+				if strings.Contains(item.ItemID, "_xp_") {
+					held = out.Save.Mats[item.ItemID]
+				}
+				assert.Equal(t, held, item.Quantity)
 				assert.Positive(t, item.Quantity)
 			}
 			receiptTotal, itemTotal := 0, 0
-			for _, quantity := range inventory {
-				itemTotal += quantity
+			for _, item := range out.ArtifactLoot {
+				itemTotal += item.Quantity
 			}
 			for _, receipt := range out.Drops {
 				_, quantity, found := strings.Cut(receipt, " x")
@@ -470,7 +547,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 			assert.Equal(t, itemTotal, receiptTotal)
 			replay, err = model.ApplyGachaAction(user.Id, draw, now)
 			require.NoError(t, err)
-			assert.Equal(t, out, replay)
+			requireArtifactReceiptReplay(t, out, replay)
 			draw.RequestID = uuid.NewString()
 			_, err = model.ApplyGachaAction(user.Id, draw, now)
 			require.ErrorIs(t, err, model.ErrGachaFunds)
@@ -482,15 +559,30 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		var wallet model.User
 		require.NoError(t, model.DB.Select("id", "quota").First(&wallet, user.Id).Error)
 		assert.Equal(t, user.Quota, wallet.Quota)
-		for _, gem := range []string{"ruby", "jade", "sapphire", "wind", "amethyst"} {
-			for _, quality := range []string{"~white", "~green", "", "~purple", "~gold", "~orange", "~red"} {
-				state.GemInventory[gem+quality] = 1_000_000_000
+		profile, err := model.GetGachaProfile(user.Id, now)
+		require.NoError(t, err)
+		state.GemInventory = map[string]int{}
+		for family, rule := range profile.Gems.Families {
+			if rule.Core {
+				continue
 			}
+			for grade, quality := range profile.Gems.Qualities {
+				if grade > 6 || !rule.BasicOnly && grade > 3 {
+					continue
+				}
+				for _, tendency := range rule.Tendencies {
+					key := fmt.Sprintf("g2:%s:%s:%s:1:1:0::0", family, quality.ID, tendency)
+					state.GemInventory[key] = 1_000_000_000
+				}
+			}
+		}
+		for _, id := range []string{"gem_xp_1", "gem_xp_2", "gem_xp_3"} {
+			state.Mats[id] = 1_000_000_000
 		}
 		state.Mats["gem_ticket"] = 1
 		seedGachaState(t, user.Id, state)
 		one := 1
-		_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "draw_gems", Count: &one}, now)
+		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "draw_gems", Count: &one}, now)
 		require.ErrorIs(t, err, model.ErrGachaCapacity)
 		after := gachaState(t, user.Id, now)
 		assert.Equal(t, 1, after.Mats["gem_ticket"])

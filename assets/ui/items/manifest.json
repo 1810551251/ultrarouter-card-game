@@ -1,0 +1,843 @@
+{
+  "columns": 8,
+  "sprites": {
+    "gold": {
+      "sheet": "items",
+      "cell": 0
+    },
+    "token": {
+      "sheet": "items",
+      "cell": 1
+    },
+    "stamina": {
+      "sheet": "items",
+      "cell": 2
+    },
+    "permits": {
+      "sheet": "items",
+      "cell": 3
+    },
+    "guild_coin": {
+      "sheet": "items",
+      "cell": 4
+    },
+    "arena_coin": {
+      "sheet": "items",
+      "cell": 5
+    },
+    "dungeon_coin": {
+      "sheet": "items",
+      "cell": 6
+    },
+    "expedition_coin": {
+      "sheet": "items",
+      "cell": 7
+    },
+    "trial_coin": {
+      "sheet": "items",
+      "cell": 8
+    },
+    "adventure_coin": {
+      "sheet": "items",
+      "cell": 9
+    },
+    "bounty_coin": {
+      "sheet": "items",
+      "cell": 10
+    },
+    "marks": {
+      "sheet": "items",
+      "cell": 11
+    },
+    "skill_credit": {
+      "sheet": "items",
+      "cell": 12
+    },
+    "multi": {
+      "sheet": "items",
+      "cell": 13
+    },
+    "summon_sr_choice": {
+      "sheet": "items",
+      "cell": 14
+    },
+    "chest": {
+      "sheet": "items",
+      "cell": 15
+    },
+    "crystal": {
+      "sheet": "items",
+      "cell": 16
+    },
+    "leaf": {
+      "sheet": "items",
+      "cell": 17
+    },
+    "core": {
+      "sheet": "items",
+      "cell": 18
+    },
+    "seal": {
+      "sheet": "items",
+      "cell": 19
+    },
+    "ore": {
+      "sheet": "items",
+      "cell": 20
+    },
+    "dust": {
+      "sheet": "items",
+      "cell": 21
+    },
+    "essence": {
+      "sheet": "items",
+      "cell": 22
+    },
+    "training_ink": {
+      "sheet": "items",
+      "cell": 23
+    },
+    "weapon": {
+      "sheet": "items",
+      "cell": 24
+    },
+    "helm": {
+      "sheet": "items",
+      "cell": 25
+    },
+    "gauntlet": {
+      "sheet": "items",
+      "cell": 26
+    },
+    "armor": {
+      "sheet": "items",
+      "cell": 27
+    },
+    "boots": {
+      "sheet": "items",
+      "cell": 28
+    },
+    "ingot": {
+      "sheet": "items",
+      "cell": 29
+    },
+    "thread": {
+      "sheet": "items",
+      "cell": 30
+    },
+    "rivet": {
+      "sheet": "items",
+      "cell": 31
+    },
+    "training_manual": {
+      "sheet": "items",
+      "cell": 32
+    },
+    "field_notes": {
+      "sheet": "items",
+      "cell": 33
+    },
+    "expedition_atlas": {
+      "sheet": "items",
+      "cell": 34
+    },
+    "astral_treatise": {
+      "sheet": "items",
+      "cell": 35
+    },
+    "lens": {
+      "sheet": "items",
+      "cell": 36
+    },
+    "reed": {
+      "sheet": "items",
+      "cell": 37
+    },
+    "banner": {
+      "sheet": "items",
+      "cell": 38
+    },
+    "stamp": {
+      "sheet": "items",
+      "cell": 39
+    },
+    "dial": {
+      "sheet": "items",
+      "cell": 40
+    },
+    "waymark": {
+      "sheet": "items",
+      "cell": 41
+    },
+    "iv_solvent": {
+      "sheet": "items",
+      "cell": 42
+    },
+    "effort_stone": {
+      "sheet": "items",
+      "cell": 43
+    },
+    "card_stone": {
+      "sheet": "items",
+      "cell": 44
+    },
+    "ticket": {
+      "sheet": "items",
+      "cell": 45
+    },
+    "gem_ticket": {
+      "sheet": "items",
+      "cell": 46
+    },
+    "chip_ticket": {
+      "sheet": "items",
+      "cell": 47
+    },
+    "ruby": {
+      "sheet": "items",
+      "cell": 48
+    },
+    "jade": {
+      "sheet": "items",
+      "cell": 49
+    },
+    "sapphire": {
+      "sheet": "items",
+      "cell": 50
+    },
+    "wind": {
+      "sheet": "items",
+      "cell": 51
+    },
+    "amethyst": {
+      "sheet": "items",
+      "cell": 52
+    },
+    "amber": {
+      "sheet": "items",
+      "cell": 53
+    },
+    "obsidian": {
+      "sheet": "items",
+      "cell": 54
+    },
+    "moon": {
+      "sheet": "items",
+      "cell": 55
+    },
+    "garnet": {
+      "sheet": "items",
+      "cell": 56
+    },
+    "orbit": {
+      "sheet": "items",
+      "cell": 57
+    },
+    "curio_guard": {
+      "sheet": "items",
+      "cell": 58
+    },
+    "curio_attack": {
+      "sheet": "items",
+      "cell": 59
+    },
+    "curio_balance": {
+      "sheet": "items",
+      "cell": 60
+    },
+    "curio_swift": {
+      "sheet": "items",
+      "cell": 61
+    },
+    "curio_blood": {
+      "sheet": "items",
+      "cell": 62
+    },
+    "shard": {
+      "sheet": "items",
+      "cell": 63
+    },
+    "edge": {
+      "sheet": "families",
+      "cell": 0
+    },
+    "rift": {
+      "sheet": "families",
+      "cell": 1
+    },
+    "melt": {
+      "sheet": "families",
+      "cell": 2
+    },
+    "aegis": {
+      "sheet": "families",
+      "cell": 3
+    },
+    "regen": {
+      "sheet": "families",
+      "cell": 4
+    },
+    "prism": {
+      "sheet": "families",
+      "cell": 5
+    },
+    "tempo": {
+      "sheet": "families",
+      "cell": 6
+    },
+    "dash": {
+      "sheet": "families",
+      "cell": 7
+    },
+    "beacon": {
+      "sheet": "families",
+      "cell": 8
+    },
+    "quantum": {
+      "sheet": "families",
+      "cell": 9
+    },
+    "phase": {
+      "sheet": "families",
+      "cell": 10
+    },
+    "protocol": {
+      "sheet": "families",
+      "cell": 11
+    },
+    "essence_ember": {
+      "sheet": "families",
+      "cell": 12
+    },
+    "essence_tide": {
+      "sheet": "families",
+      "cell": 13
+    },
+    "essence_grove": {
+      "sheet": "families",
+      "cell": 14
+    },
+    "essence_astral": {
+      "sheet": "families",
+      "cell": 15
+    },
+    "essence_umbra": {
+      "sheet": "families",
+      "cell": 16
+    },
+    "essence_chrono": {
+      "sheet": "families",
+      "cell": 17
+    },
+    "curio_01": {
+      "sheet": "families",
+      "cell": 18
+    },
+    "curio_02": {
+      "sheet": "families",
+      "cell": 19
+    },
+    "curio_03": {
+      "sheet": "families",
+      "cell": 20
+    },
+    "curio_04": {
+      "sheet": "families",
+      "cell": 21
+    },
+    "curio_05": {
+      "sheet": "families",
+      "cell": 22
+    },
+    "curio_06": {
+      "sheet": "families",
+      "cell": 23
+    },
+    "curio_07": {
+      "sheet": "families",
+      "cell": 24
+    },
+    "curio_08": {
+      "sheet": "families",
+      "cell": 25
+    },
+    "curio_09": {
+      "sheet": "families",
+      "cell": 26
+    },
+    "curio_10": {
+      "sheet": "families",
+      "cell": 27
+    },
+    "curio_11": {
+      "sheet": "families",
+      "cell": 28
+    },
+    "curio_12": {
+      "sheet": "families",
+      "cell": 29
+    },
+    "curio_13": {
+      "sheet": "families",
+      "cell": 30
+    },
+    "curio_14": {
+      "sheet": "families",
+      "cell": 31
+    },
+    "curio_15": {
+      "sheet": "families",
+      "cell": 32
+    },
+    "curio_16": {
+      "sheet": "families",
+      "cell": 33
+    },
+    "curio_17": {
+      "sheet": "families",
+      "cell": 34
+    },
+    "curio_18": {
+      "sheet": "families",
+      "cell": 35
+    },
+    "curio_19": {
+      "sheet": "families",
+      "cell": 36
+    },
+    "curio_20": {
+      "sheet": "families",
+      "cell": 37
+    },
+    "curio_ticket": {
+      "sheet": "families",
+      "cell": 38
+    },
+    "curio_stub": {
+      "sheet": "families",
+      "cell": 39
+    },
+    "gem_xp": {
+      "sheet": "families",
+      "cell": 40
+    },
+    "chip_xp": {
+      "sheet": "families",
+      "cell": 41
+    },
+    "curio_xp": {
+      "sheet": "families",
+      "cell": 42
+    },
+    "stellar_core": {
+      "sheet": "families",
+      "cell": 43
+    },
+    "awakening_alloy": {
+      "sheet": "families",
+      "cell": 44
+    },
+    "awakening_prism": {
+      "sheet": "families",
+      "cell": 45
+    },
+    "rune_ink": {
+      "sheet": "families",
+      "cell": 46
+    },
+    "rune_matrix": {
+      "sheet": "families",
+      "cell": 47
+    },
+    "rune_edge": {
+      "sheet": "families",
+      "cell": 48
+    },
+    "rune_ward": {
+      "sheet": "families",
+      "cell": 49
+    },
+    "rune_tempo": {
+      "sheet": "families",
+      "cell": 50
+    },
+    "locked": {
+      "sheet": "families",
+      "cell": 51
+    },
+    "open": {
+      "sheet": "families",
+      "cell": 52
+    },
+    "equipped": {
+      "sheet": "families",
+      "cell": 53
+    },
+    "bound": {
+      "sheet": "families",
+      "cell": 54
+    },
+    "awakened": {
+      "sheet": "families",
+      "cell": 55
+    },
+    "star": {
+      "sheet": "families",
+      "cell": 56
+    },
+    "crown": {
+      "sheet": "families",
+      "cell": 57
+    },
+    "crimson": {
+      "sheet": "families",
+      "cell": 58
+    },
+    "zenith": {
+      "sheet": "families",
+      "cell": 59
+    },
+    "gem_ticket_fragment": {
+      "sheet": "families",
+      "cell": 60
+    },
+    "chip_ticket_fragment": {
+      "sheet": "families",
+      "cell": 61
+    },
+    "sealed": {
+      "sheet": "families",
+      "cell": 62
+    },
+    "active": {
+      "sheet": "families",
+      "cell": 63
+    },
+    "cinder": {
+      "sheet": "expansion",
+      "cell": 0
+    },
+    "verdant": {
+      "sheet": "expansion",
+      "cell": 1
+    },
+    "tideglass": {
+      "sheet": "expansion",
+      "cell": 2
+    },
+    "stormglass": {
+      "sheet": "expansion",
+      "cell": 3
+    },
+    "nightprism": {
+      "sheet": "expansion",
+      "cell": 4
+    },
+    "nova": {
+      "sheet": "expansion",
+      "cell": 5
+    },
+    "bastion": {
+      "sheet": "expansion",
+      "cell": 6
+    },
+    "flux": {
+      "sheet": "expansion",
+      "cell": 7
+    },
+    "gem_choice_chest_purple": {
+      "sheet": "choice-chests",
+      "cell": 0
+    },
+    "gem_choice_chest_gold": {
+      "sheet": "choice-chests",
+      "cell": 1
+    },
+    "gem_choice_chest_orange": {
+      "sheet": "choice-chests",
+      "cell": 2
+    },
+    "gem_choice_chest_red": {
+      "sheet": "choice-chests",
+      "cell": 3
+    },
+    "gem_choice_chest_stellar": {
+      "sheet": "choice-chests",
+      "cell": 4
+    },
+    "chip_choice_chest_gold": {
+      "sheet": "choice-chests",
+      "cell": 5
+    },
+    "chip_choice_chest_orange": {
+      "sheet": "choice-chests",
+      "cell": 6
+    },
+    "chip_choice_chest_red": {
+      "sheet": "choice-chests",
+      "cell": 7
+    },
+    "chip_choice_chest_stellar": {
+      "sheet": "choice-chests",
+      "cell": 8
+    },
+    "chip_choice_chest_galaxy": {
+      "sheet": "choice-chests",
+      "cell": 9
+    },
+    "chip_choice_chest_apocalypse": {
+      "sheet": "choice-chests",
+      "cell": 10
+    },
+    "chip_choice_chest_chaos": {
+      "sheet": "choice-chests",
+      "cell": 11
+    },
+    "chip_choice_chest_origin": {
+      "sheet": "choice-chests",
+      "cell": 12
+    },
+    "curio_choice_chest_orange": {
+      "sheet": "choice-chests",
+      "cell": 13
+    },
+    "curio_choice_chest_red": {
+      "sheet": "choice-chests",
+      "cell": 14
+    },
+    "curio_choice_chest_stellar": {
+      "sheet": "choice-chests",
+      "cell": 15
+    },
+    "curio_choice_chest_galaxy": {
+      "sheet": "choice-chests",
+      "cell": 16
+    },
+    "curio_choice_chest_apocalypse": {
+      "sheet": "choice-chests",
+      "cell": 17
+    }
+  },
+  "frames": {
+    "white": 0,
+    "green": 1,
+    "blue": 2,
+    "purple": 3,
+    "gold": 4,
+    "orange": 5,
+    "red": 6,
+    "azure": 7,
+    "violet": 8,
+    "stellar": 9,
+    "galaxy": 10,
+    "apocalypse": 11,
+    "chaos": 12,
+    "origin": 13,
+    "locked": 14,
+    "selected": 15
+  },
+  "items": {
+    "bounty_coin": "bounty_coin",
+    "constellation_badge": "seal",
+    "trial_coin": "trial_coin",
+    "break_blue_crystal": "crystal",
+    "break_blue_leaf": "leaf",
+    "break_blue_core": "core",
+    "break_blue_sigil": "seal",
+    "break_purple_crystal": "crystal",
+    "break_purple_leaf": "leaf",
+    "break_purple_core": "core",
+    "break_purple_sigil": "seal",
+    "break_gold_crystal": "crystal",
+    "break_gold_leaf": "leaf",
+    "break_gold_core": "core",
+    "break_gold_sigil": "seal",
+    "break_orange_crystal": "crystal",
+    "break_orange_leaf": "leaf",
+    "break_orange_core": "core",
+    "break_orange_sigil": "seal",
+    "break_red_crystal": "crystal",
+    "break_red_leaf": "leaf",
+    "break_red_core": "core",
+    "break_red_sigil": "seal",
+    "card_stone_r": "card_stone",
+    "card_stone_s": "card_stone",
+    "card_stone_sr": "card_stone",
+    "card_stone_ssr": "card_stone",
+    "summon_sr_choice": "summon_sr_choice",
+    "skill_credit": "skill_credit",
+    "adventure_coin": "adventure_coin",
+    "arena_coin": "arena_coin",
+    "arena_challenge_ticket": "ticket",
+    "dungeon_coin": "dungeon_coin",
+    "expedition_coin": "expedition_coin",
+    "stamina_pack_30": "stamina",
+    "stamina_pack_60": "stamina",
+    "stamina_pack_120": "stamina",
+    "carry_stone_green": "ore",
+    "carry_stone_blue": "ore",
+    "carry_stone_purple": "ore",
+    "iv_solvent": "iv_solvent",
+    "limited_ticket": "ticket",
+    "ember": "stamp",
+    "echo": "dial",
+    "key": "seal",
+    "effort_stone": "effort_stone",
+    "effort_advanced": "ore",
+    "training_ink": "training_ink",
+    "break_seal": "seal",
+    "route_badge": "waymark",
+    "keepsake_lens": "lens",
+    "keepsake_log": "training_manual",
+    "keepsake_reed": "reed",
+    "keepsake_banner": "banner",
+    "keepsake_seal": "stamp",
+    "keepsake_dial": "dial",
+    "mat_r": "crystal",
+    "mat_sr": "crystal",
+    "mat_ssr": "crystal",
+    "training_manual": "training_manual",
+    "field_notes": "field_notes",
+    "expedition_atlas": "expedition_atlas",
+    "astral_treatise": "astral_treatise",
+    "forge_ore": "ore",
+    "weapon_core": "core",
+    "gear_plate": "ingot",
+    "gear_thread": "thread",
+    "gear_rivet": "rivet",
+    "gear_weapon": "weapon",
+    "gear_head": "helm",
+    "gear_hands": "gauntlet",
+    "gear_body": "armor",
+    "gear_feet": "boots",
+    "gem_ticket": "gem_ticket",
+    "chip_ticket": "chip_ticket",
+    "sigil_dust": "dust",
+    "essence_ember": "essence_ember",
+    "essence_tide": "essence_tide",
+    "essence_grove": "essence_grove",
+    "essence_astral": "essence_astral",
+    "essence_umbra": "essence_umbra",
+    "essence_chrono": "essence_chrono",
+    "shard_dust": "dust",
+    "shard_dust_r": "dust",
+    "shard_dust_sr": "dust",
+    "shard_dust_ssr": "dust",
+    "ruby": "ruby",
+    "jade": "jade",
+    "sapphire": "sapphire",
+    "wind": "wind",
+    "amethyst": "amethyst",
+    "edge_1": "edge",
+    "edge_2": "edge",
+    "edge_3": "edge",
+    "edge_4": "edge",
+    "edge_5": "edge",
+    "edge_6": "edge",
+    "aegis_1": "aegis",
+    "aegis_2": "aegis",
+    "aegis_3": "aegis",
+    "aegis_4": "aegis",
+    "aegis_5": "aegis",
+    "aegis_6": "aegis",
+    "tempo_1": "tempo",
+    "tempo_2": "tempo",
+    "tempo_3": "tempo",
+    "tempo_4": "tempo",
+    "tempo_5": "tempo",
+    "tempo_6": "tempo",
+    "gem_xp_1": "gem_xp",
+    "gem_xp_2": "gem_xp",
+    "gem_xp_3": "gem_xp",
+    "chip_xp_1": "chip_xp",
+    "chip_xp_2": "chip_xp",
+    "chip_xp_3": "chip_xp",
+    "stellar_core": "stellar_core",
+    "awakening_alloy": "awakening_alloy",
+    "awakening_prism": "awakening_prism",
+    "rune_ink": "rune_ink",
+    "rune_matrix": "rune_matrix",
+    "rune_edge": "rune_edge",
+    "rune_ward": "rune_ward",
+    "rune_tempo": "rune_tempo",
+    "gem_ticket_fragment": "gem_ticket_fragment",
+    "chip_ticket_fragment": "chip_ticket_fragment",
+    "amber": "amber",
+    "obsidian": "obsidian",
+    "moon": "moon",
+    "garnet": "garnet",
+    "orbit": "orbit",
+    "gem_dust": "dust",
+    "gem_shard": "shard",
+    "gem_stellar_core": "stellar_core",
+    "gem_xp_bank": "gem_xp",
+    "chip_xp_bank": "chip_xp",
+    "curio_stub": "curio_stub",
+    "curio_ticket": "curio_ticket",
+    "curio_xp_1": "curio_xp",
+    "curio_xp_2": "curio_xp",
+    "curio_xp_3": "curio_xp",
+    "curio_xp_bank": "curio_xp",
+    "chip_dust": "dust",
+    "chip_shard": "shard",
+    "chip_core_stellar": "stellar_core",
+    "chip_core_galaxy": "stellar_core",
+    "chip_core_apocalypse": "stellar_core",
+    "chip_core_chaos": "stellar_core",
+    "chip_core_origin": "stellar_core",
+    "cinder": "cinder",
+    "verdant": "verdant",
+    "tideglass": "tideglass",
+    "stormglass": "stormglass",
+    "nightprism": "nightprism",
+    "nova_1": "nova",
+    "nova_2": "nova",
+    "nova_3": "nova",
+    "nova_4": "nova",
+    "nova_5": "nova",
+    "nova_6": "nova",
+    "bastion_1": "bastion",
+    "bastion_2": "bastion",
+    "bastion_3": "bastion",
+    "bastion_4": "bastion",
+    "bastion_5": "bastion",
+    "bastion_6": "bastion",
+    "flux_1": "flux",
+    "flux_2": "flux",
+    "flux_3": "flux",
+    "flux_4": "flux",
+    "flux_5": "flux",
+    "flux_6": "flux",
+    "card_stone_b": "card_stone",
+    "card_stone_a": "card_stone",
+    "gem_choice_chest_purple": "gem_choice_chest_purple",
+    "gem_choice_chest_gold": "gem_choice_chest_gold",
+    "gem_choice_chest_orange": "gem_choice_chest_orange",
+    "gem_choice_chest_red": "gem_choice_chest_red",
+    "gem_choice_chest_stellar": "gem_choice_chest_stellar",
+    "chip_choice_chest_gold": "chip_choice_chest_gold",
+    "chip_choice_chest_orange": "chip_choice_chest_orange",
+    "chip_choice_chest_red": "chip_choice_chest_red",
+    "chip_choice_chest_stellar": "chip_choice_chest_stellar",
+    "chip_choice_chest_galaxy": "chip_choice_chest_galaxy",
+    "chip_choice_chest_apocalypse": "chip_choice_chest_apocalypse",
+    "chip_choice_chest_chaos": "chip_choice_chest_chaos",
+    "chip_choice_chest_origin": "chip_choice_chest_origin",
+    "curio_choice_chest_orange": "curio_choice_chest_orange",
+    "curio_choice_chest_red": "curio_choice_chest_red",
+    "curio_choice_chest_stellar": "curio_choice_chest_stellar",
+    "curio_choice_chest_galaxy": "curio_choice_chest_galaxy",
+    "curio_choice_chest_apocalypse": "curio_choice_chest_apocalypse",
+    "gold": "gold",
+    "token": "token",
+    "stamina": "stamina",
+    "permits": "permits",
+    "guild_coin": "guild_coin",
+    "marks": "marks",
+    "multi": "multi",
+    "captain_xp": "training_manual",
+    "guild_xp": "field_notes",
+    "site": "gold"
+  },
+  "source_count": 191
+}

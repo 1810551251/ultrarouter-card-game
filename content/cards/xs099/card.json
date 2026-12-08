@@ -1,0 +1,715 @@
+{
+  "id": "xs099",
+  "name": "岑渐白",
+  "rarity": "S",
+  "elem": "dark",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "炉京窑工岑渐白年轻时放走过一个偷罐的小孩，受罚在尚有余温的烟道里坐了半宿。此后他的身体能随白烟拉长。做了查验旧器的行员，他带裁缝万同纸查过上百个窑印。窑罐既能装私酒，也能装骨灰，所以他追的是哪一只罐从哪儿出来，不再凭一双脏手先给人定罪。",
+  "base": {
+    "hp": 1300,
+    "atk": 181,
+    "def": 83,
+    "spd": 107,
+    "spAtk": 261,
+    "spDef": 102,
+    "cr": 6,
+    "cd": 150,
+    "ehr": 33,
+    "res": 18
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs099-basic",
+      "name": "岑渐白·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs099-skill-1",
+      "name": "白索",
+      "desc": "造成 150% 特攻，80% 概率捆绑 1 回合；岑渐白自身获得烟雾化 1 回合。该技能标记 异能，受异能压制时无法施放。",
+      "targetDescription": "当前攻击最高敌人",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "白索回身：本次捆绑成功后，烟雾化期间首次承受的非意志、非沉声石、非接触物理主动伤害，减伤额外提高5个百分点。每次施放仅一次，范围仍用范围基准，特殊伤害不享受。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 150,
+          "unit": "%"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs099-skill-2",
+      "name": "叉杖镇息",
+      "desc": "先以烟雾突进造成 100% 特攻（异能），再用沉声石叉杖造成 170% 物攻（武器、沉声石）。第二段命中异能持有者后施加沉声石束缚 1 次行动：暂停 异能 技能、元素化和再生，不禁止体术／武器。若岑渐白被异能压制，本次仅允许叉杖段，消耗仍为 100 怒气。",
+      "targetDescription": "固定对角",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "复合",
+        "异能",
+        "器物",
+        "沉声石"
+      ],
+      "quantities": [
+        {
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "value": 170,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "次行动"
+        },
+        {
+          "value": 100,
+          "unit": "怒气"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs099-skill-3",
+        "name": "拆烟身",
+        "desc": "开战获得烟雾化 1 回合。烟雾化期间，无 意志／沉声石／接触 标签的物理主动直接伤害降低 65%；范围攻击只降低 35%。意志、沉声石、暗水接触绕过该减伤。特殊伤害和周期伤害照常结算。烟雾化受异能压制时暂停，控制期间不刷新。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能",
+          "元素"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 65,
+            "unit": "%"
+          },
+          {
+            "value": 35,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs099-skill-4",
+        "name": "护尾路",
+        "desc": "每轮第一次烟雾化减免伤害后，为同列另一名友方布烟幕1次行动：其下次受到非意志、非沉声石远程物理直接伤害降低30%，随后烟幕消失。岑渐白获得10怒气；近战与范围特攻不消耗烟幕。",
+        "targetDescription": "同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "次行动"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 10,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs099/assets/portrait.webp",
+  "battleImg": "content/cards/xs099/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs099.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs099.png",
+        "file": "portrait.webp",
+        "bytes": 313814
+      },
+      "battle": {
+        "sourceFile": "xs099.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs099.png",
+        "file": "portrait-cut.webp",
+        "bytes": 313814
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs099",
+    "number": 99,
+    "name": "岑渐白",
+    "title": "走在自己烟后面",
+    "rarity": "S",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "无主之地",
+    "faction": "钉址，炉京旧窑，查验口的叉杖架",
+    "origin": "天赋异能（拆烟身、白索）；叉杖头嵌镇异铁",
+    "address": "钉址，炉京旧窑，查验口的叉杖架",
+    "biography": "炉京窑工岑渐白年轻时放走过一个偷罐的小孩，受罚在尚有余温的烟道里坐了半宿。此后他的身体能随白烟拉长。做了查验旧器的行员，他带裁缝万同纸查过上百个窑印。窑罐既能装私酒，也能装骨灰，所以他追的是哪一只罐从哪儿出来，不再凭一双脏手先给人定罪。",
+    "appearance": "岑渐白是气质清冷的巡窑少女，一头灰白长发向后束成松散高辫，发尾渐淡，像将一缕薄烟系住了。她的眉线细直，浅紫眼睛半掩在碎刘海下，鼻梁旁一颗黑痣衬得面容格外分明。雾白长罩衣开着利落侧衩，里面是墨蓝高领短衣与修身长裤，腰带以乌银扣收紧，绑靴沿侧面排着窄带；双齿叉杖背在左肩，杖柄缠一截白布。她将叉杖横到身前，指尖轻敲杖身，回眸时衣角已先向另一侧飘开；表情淡得像不愿争辩，脚步却总停在烟尘最浓的那一处。",
+    "event": "当年被放走的小孩，后来做了收窑执事，拿着镇异铁来封窑。门闩一遍遍落下，点工册却写着全员已离岗。岑渐白敲杖问话，这才听见两名临时替班工困在里面。收门师傅的窑衣挂在骨面上，交班时无人来接，接班蜕便一直走着师傅的老路。认出一份活儿，不等于认出做活的人。渐白挑起闩，把人放出来。两人接手，把原该做的那趟查炉、收牌、落闩一件件做完，空衣这才掉下。执事没有把这段时间写成停工。两名迟出了半个时辰的人，第一次领到了这一班的工钱。",
+    "abilities": [
+      {
+        "name": "拆烟身",
+        "description": "前襟起白烟，原来是肉身的地方便松散开来，寻常的投石穿过那团白气，只在后墙上留个坑。烟心却仍是他自己的要紧处。一旦真碰上镇异铁，烟丝会一齐往回卷，门缝里再也过不得一个有肩膀、有靴子的人。"
+      },
+      {
+        "name": "白索",
+        "description": "分出一缕烟头回绕一周，不用打结也能束住一名紧追来的人。远处看见的像是衣袍外添了条白带，腕脚实际上已被牵住。若穿堂风忽然变硬，把中间连着的那条烟吹断，两截白气还留在空中，人却已能继续跑。"
+      },
+      {
+        "name": "护尾路",
+        "description": "他留一截烟贴在同伴背上，让人循着烟身已经让开的地方，换到一处安全位置，不必独自去辨窑里哪条岔道能走。换位并没有叫人也变成烟。对方若拿整片塌落的碎物守住原地，在人脱开之前，照样碰得着他。"
+      },
+      {
+        "name": "叉杖镇息",
+        "description": "乌叉最前有一小块镇异铁，真挨上使用者，才能把正起作用的一种本土异能压住。手感同杖头敲到实物一样，所以隔着一道窑门便不作数。把铁块举到堂前，只能叫人看见他带着什么，不能叫整屋人的本领一齐哑掉。"
+      }
+    ],
+    "related": "万同纸（同行）、收窑执事（当年被放走的小孩）、接班蜕、两名替班工",
+    "skills": [
+      {
+        "id": "xs099-skill-1",
+        "name": "白索",
+        "type": "小技能",
+        "target": "当前攻击最高敌人",
+        "text": "造成 150% 特攻，80% 概率捆绑 1 回合；岑渐白自身获得烟雾化 1 回合。该技能标记 异能，受异能压制时无法施放。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "白索回身：本次捆绑成功后，烟雾化期间首次承受的非意志、非沉声石、非接触物理主动伤害，减伤额外提高5个百分点。每次施放仅一次，范围仍用范围基准，特殊伤害不享受。",
+        "visual": "白烟从前襟拆开成细长索线，绕目标腕脚旋成闭环；回返的烟尾掠过同伴肩后，再融进他的空袖，烟心一亮，来物便沿空出的轮廓穿过。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "白索",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs099-skill-2",
+        "name": "叉杖镇息",
+        "type": "必杀",
+        "target": "固定对角",
+        "text": "先以烟雾突进造成 100% 特攻（异能），再用沉声石叉杖造成 170% 物攻（武器、沉声石）。第二段命中异能持有者后施加沉声石束缚 1 次行动：暂停 异能 技能、元素化和再生，不禁止体术／武器。若岑渐白被异能压制，本次仅允许叉杖段，消耗仍为 100 怒气。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "乌叉最前有一小块镇异铁，真挨上使用者，才能把正起作用的一种本土异能压住。手感同杖头敲到实物一样，所以隔着一道窑门便不作数。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "复合",
+          "异能",
+          "器物",
+          "沉声石"
+        ],
+        "narrativeAbility": "叉杖镇息",
+        "quantities": [
+          {
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "value": 170,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "次行动"
+          },
+          {
+            "value": 100,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs099-skill-3",
+        "name": "拆烟身",
+        "type": "被动",
+        "target": "自身",
+        "text": "开战获得烟雾化 1 回合。烟雾化期间，无 意志／沉声石／接触 标签的物理主动直接伤害降低 65%；范围攻击只降低 35%。意志、沉声石、暗水接触绕过该减伤。特殊伤害和周期伤害照常结算。烟雾化受异能压制时暂停，控制期间不刷新。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "前襟起白烟，原来是肉身的地方便松散开来，寻常的投石穿过那团白气，只在后墙上留个坑。烟心却仍是他自己的要紧处。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能",
+          "元素"
+        ],
+        "narrativeAbility": "拆烟身",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 65,
+            "unit": "%"
+          },
+          {
+            "value": 35,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs099-skill-4",
+        "name": "护尾路",
+        "type": "被动",
+        "target": "同列友方",
+        "text": "每轮第一次烟雾化减免伤害后，为同列另一名友方布烟幕1次行动：其下次受到非意志、非沉声石远程物理直接伤害降低30%，随后烟幕消失。岑渐白获得10怒气；近战与范围特攻不消耗烟幕。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他留一截烟贴在同伴背上，让人循着烟身已经让开的地方，换到一处安全位置，不必独自去辨窑里哪条岔道能走。换位并没有叫人也变成烟。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "护尾路",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "次行动"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 10,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs099-basic",
+      "name": "岑渐白·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "人眼看已经绕过门，靴面却还留在门槛上，直到最后一缕才真正走完。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "拆烟身",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1300,
+      "speed": 107,
+      "atk": 181,
+      "def": 83,
+      "spAtk": 261,
+      "spDef": 102
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与控制定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "烟路延伸",
+        "text": "白蛇命中后可在同列前后排间留下1条烟路2回合；队友沿烟路换位后其下一次普通攻击忽略常规嘲讽，沉声石压制时烟路消失。"
+      },
+      {
+        "star": 11,
+        "name": "白索封港",
+        "text": "本场首次叉杖成功接触时将目标标为追缉3回合；其每次换位后岑渐白以90%物攻追击，每轮一次，追击不追加沉声石，沉默不禁用实体叉杖但硬控会阻止追击。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs098",
+        "targetIds": [
+          "xs098"
+        ],
+        "name": "岑渐白 × 万同纸",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs049",
+        "targetIds": [
+          "xs049"
+        ],
+        "name": "岑渐白 × 莫垂星",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +10%",
+        "percent": 10,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs034",
+        "targetIds": [
+          "xs034"
+        ],
+        "name": "岑渐白 × 雁十指",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +12%",
+        "percent": 12,
+        "stat": "hp"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs098",
+        "name": "万同纸",
+        "type": "生平原句",
+        "text": "做了查验旧器的行员，他带裁缝万同纸查过上百个窑印。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "smoker",
+      "originalName": "斯摩格",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "099-岑渐白走在自己烟后面",
+      "image": "assets/characters/smoker.jpg",
+      "face": "assets/characters/smoker-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c14+c25",
+      "originalSkillNames": [
+        "白蛇·烟雾拘束",
+        "白色疾风·十手接触",
+        "烟雾化·有形与无形",
+        "白猎·保护部下"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "霸气近战、海楼石接触与暗水绕过雾化；特殊范围与周期伤害可持续施压。雾化没有阻止全部状态。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/control",
+        "anchorIds": [
+          "c14",
+          "c25"
+        ],
+        "anchorNames": [
+          "缚锁",
+          "苏兰"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1130,
+          "atk": 217.5,
+          "def": 84.5,
+          "spd": 107,
+          "cr": 5.5,
+          "cd": 150,
+          "ehr": 32.5,
+          "res": 17.5
+        },
+        "anchorBase": {
+          "hp": 1299.5,
+          "atk": 261,
+          "def": 92.95,
+          "spd": 107,
+          "cr": 5.5,
+          "cd": 150,
+          "ehr": 32.5,
+          "res": 17.5
+        },
+        "original": {
+          "stats": {
+            "hp": 403,
+            "speed": 65,
+            "atk": 34,
+            "def": 35,
+            "spAtk": 49,
+            "spDef": 43
+          },
+          "base": {
+            "hp": 403,
+            "atk": 34,
+            "def": 35,
+            "spd": 65
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 403,
+          "mainAttack": 49,
+          "defense": 39,
+          "speed": 65
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.693877551,
+          "physicalDefense": 0.897435897,
+          "specialDefense": 1.102564103
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "一旦真碰上镇异铁，烟丝会一齐往回卷，门缝里再也过不得一个有肩膀、有靴子的人。若穿堂风忽然变硬，把中间连着的那条烟吹断，两截白气还留在空中，人却已能继续跑。",
+    "mechanic": {
+      "title": "走在自己烟后面",
+      "summary": "白索：造成 150% 特攻，80% 概率捆绑 1 回合；岑渐白自身获得烟雾化 1 回合。该技能标记 异能，受异能压制时无法施放。 叉杖镇息：先以烟雾突进造成 100% 特攻（异能），再用沉声石叉杖造成 170% 物攻（武器、沉声石）。第二段命中异能持有者后施加沉声石束缚 1 次行动：暂停 异能 技能、元素化和再生，不禁止体术／武器。若岑渐白被异能压制，本次仅允许叉杖段，消耗仍为 100 怒气。",
+      "highlights": [
+        "拆烟身",
+        "白索",
+        "护尾路",
+        "叉杖镇息"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "拆烟身",
+        "text": "一旦真碰上镇异铁，烟丝会一齐往回卷，门缝里再也过不得一个有肩膀、有靴子的人。"
+      },
+      {
+        "name": "白索",
+        "text": "若穿堂风忽然变硬，把中间连着的那条烟吹断，两截白气还留在空中，人却已能继续跑。"
+      },
+      {
+        "name": "护尾路",
+        "text": "对方若拿整片塌落的碎物守住原地，在人脱开之前，照样碰得着他。"
+      },
+      {
+        "name": "叉杖镇息",
+        "text": "把铁块举到堂前，只能叫人看见他带着什么，不能叫整屋人的本领一齐哑掉。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "雾白为主，墨蓝为辅，烟紫与乌银点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs099-basic",
+          "name": "岑渐白·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "人眼看已经绕过门，靴面却还留在门槛上，直到最后一缕才真正走完。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "拆烟身"
+        },
+        "skills": [
+          {
+            "id": "xs099-skill-1",
+            "name": "白索",
+            "type": "小技能",
+            "target": "当前攻击最高敌人",
+            "text": "造成 150% 特攻，80% 概率捆绑 1 回合；岑渐白自身获得烟雾化 1 回合。该技能标记 异能，受异能压制时无法施放。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "白索回身：本次捆绑成功后，烟雾化期间首次承受的非意志、非沉声石、非接触物理主动伤害，减伤额外提高5个百分点。每次施放仅一次，范围仍用范围基准，特殊伤害不享受。",
+            "visual": "白烟从前襟拆开成细长索线，绕目标腕脚旋成闭环；回返的烟尾掠过同伴肩后，再融进他的空袖，烟心一亮，来物便沿空出的轮廓穿过。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "白索",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs099-skill-2",
+            "name": "叉杖镇息",
+            "type": "必杀",
+            "target": "固定对角",
+            "text": "先以烟雾突进造成 100% 特攻（异能），再用沉声石叉杖造成 170% 物攻（武器、沉声石）。第二段命中异能持有者后施加沉声石束缚 1 次行动：暂停 异能 技能、元素化和再生，不禁止体术／武器。若岑渐白被异能压制，本次仅允许叉杖段，消耗仍为 100 怒气。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "乌叉最前有一小块镇异铁，真挨上使用者，才能把正起作用的一种本土异能压住。手感同杖头敲到实物一样，所以隔着一道窑门便不作数。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "复合",
+              "异能",
+              "器物",
+              "沉声石"
+            ],
+            "narrativeAbility": "叉杖镇息"
+          },
+          {
+            "id": "xs099-skill-3",
+            "name": "拆烟身",
+            "type": "被动",
+            "target": "自身",
+            "text": "开战获得烟雾化 1 回合。烟雾化期间，无 意志／沉声石／接触 标签的物理主动直接伤害降低 65%；范围攻击只降低 35%。意志、沉声石、暗水接触绕过该减伤。特殊伤害和周期伤害照常结算。烟雾化受异能压制时暂停，控制期间不刷新。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "前襟起白烟，原来是肉身的地方便松散开来，寻常的投石穿过那团白气，只在后墙上留个坑。烟心却仍是他自己的要紧处。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能",
+              "元素"
+            ],
+            "narrativeAbility": "拆烟身"
+          },
+          {
+            "id": "xs099-skill-4",
+            "name": "护尾路",
+            "type": "被动",
+            "target": "同列友方",
+            "text": "每轮第一次烟雾化减免伤害后，为同列另一名友方布烟幕1次行动：其下次受到非意志、非沉声石远程物理直接伤害降低30%，随后烟幕消失。岑渐白获得10怒气；近战与范围特攻不消耗烟幕。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他留一截烟贴在同伴背上，让人循着烟身已经让开的地方，换到一处安全位置，不必独自去辨窑里哪条岔道能走。换位并没有叫人也变成烟。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "护尾路"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highAtk m150 bind80",
+    "ultimate": "diag m100 p170 bind70"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

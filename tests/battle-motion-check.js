@@ -78,6 +78,22 @@ test("ranged skill stays in its slot and safely renders a portrait before the pr
   assert.equal(document.querySelector(".bm-shade"), null);
 });
 
+test("monster skill sheet follows the replay clock, freezes with the menu and releases on skip", async context => {
+  const {w,document,battle,src,event,tick,settle,callbacks}=setup(context);
+  w.eval(fs.readFileSync(path.join(__dirname,'../frontend/js/data/monster-sequences.js'),'utf8'));
+  w.eval(fs.readFileSync(path.join(__dirname,'../frontend/js/features/battle/monster-motion.js'),'utf8'));
+  let clock=0,previous=0;
+  w.battlePlaybackTime=()=>{const now=w.performance.now();if(!battle.menuPaused)clock+=(now-previous)*battle.speed;previous=now;return clock;};
+  src.monsterId='m060';event.skill_key='m060-s3';event.skill=true;event.duration_ms=1680;
+  const starting=w.BattleMotion.beginBattleAction(battle,src,event);
+  await tick(100);const sheet=document.querySelector('.monster-sequence');assert(sheet);
+  const before=sheet.dataset.frame;battle.menuPaused=true;
+  await tick(3000);assert.equal(sheet.dataset.frame,before);
+  battle.menuPaused=false;battle.speed=4;await tick(200);assert(+sheet.dataset.frame>+before);
+  battle.skip=true;await settle(starting);
+  assert.equal(document.querySelector('.monster-sequence'),null);assert.equal(document.querySelector('.bm-actor'),null);assert.equal(callbacks.size,0);
+});
+
 test("speed changes affect running motion and skip resolves promises with complete cleanup", async context => {
   const { w, document, battle, src, event, tick, settle, callbacks } = setup(context);
   const starting = w.BattleMotion.beginBattleAction(battle, src, event);

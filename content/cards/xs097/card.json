@@ -1,9 +1,9 @@
 {
   "id": "xs097",
   "name": "尹螺红",
-  "rarity": "R",
+  "rarity": "B",
   "elem": "steel",
-  "role": "sdps",
+  "role": "sniper",
   "atkType": "ranged",
   "fxColor": "#aebfd1",
   "desc": "螺红的父亲是卖贝货的瘸腿商人，给女儿两把长短不同的刀切船绳。她随勒天应学武，为救故园的枣树，破了师父的头斧，被逐出门。冬天收到一双软底鞋和备用的补鞋麻线，她才知道老师虽气她，仍肯护她。此后她与梁荻青搭伴，盼着靠自己的脚赢一回登塔赛，不戴谁家师门的颜色。",
@@ -21,20 +21,61 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs097-basic",
       "name": "尹螺红·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复25怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
-      "rageGain": 25,
-      "mult": 1
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 25
     },
     "skill": {
+      "atlasSkillId": "xs097-skill-1",
       "name": "侧切",
-      "desc": "对一名敌人造成140%攻击伤害。",
-      "target": "enemy",
+      "desc": "造成 140% 物攻；梁荻青在场时伤害 +20%。",
+      "targetDescription": "敌方后排最低生命者",
       "cooldown": 2,
-      "mult": 1.4
-    }
+      "rage": 0,
+      "upgrade": "接得上的右手：梁荻青本大回合已经主动命中过同一目标时，本次基础倍率由140%提高至155%物攻，在场加成另按原规则计算。每大回合一次；只接实际命中，不储存到下一回合或追加行动。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 140,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs097-skill-2",
+      "name": "接右手",
+      "desc": "此人完成小技能后，尹螺红下次普攻附带 20% 物攻；上限一次，不叠成永久增攻。",
+      "targetDescription": "梁荻青或同列友方",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": []
   },
   "img": "content/cards/xs097/assets/portrait.webp",
   "battleImg": "content/cards/xs097/assets/portrait-cut.webp",
@@ -42,7 +83,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "appearanceVersion": 2,
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
@@ -50,32 +91,22 @@
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 靛蓝为主，朱红为辅，银灰点缀 【外貌_1796284419769-ggq3e0tbwvn_01 (2).png",
         "sourceSha256": "1f2ec70488b49f116bb6831db635d94f75af017050b0fde95501afd576378865",
-        "sha256": "aef1c191d9e0a04cb821303078fa7b532f8a92abd18bfe181852814c21cf5827",
+        "sha256": "4c4b3f2fe9b0089a5ec3643d58496a7740ba24fd1dabf6ad39383fea7194cbbd",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 243096,
-        "originalWebpSha256": "4c4b3f2fe9b0089a5ec3643d58496a7740ba24fd1dabf6ad39383fea7194cbbd",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-8320d424-856d-408b-afa7-b85bf71f821b.png",
         "sourceSha256": "e9692ef5fe3282f4aad4913abe99c2f54e064db013f81c43d38d4e49ebb3c0f2",
-        "sha256": "503f7c1f2a496bbd81e564c7c895dcedfaaf5bb7b5f97988674052dbcf10e2db",
+        "sha256": "e300ea69dcabe3f11e02f9bb0b031874a8316e0e59cc2513ed9c5b6fcd66f34c",
         "width": 1024,
         "height": 1535,
         "transparentFraction": 0.59905,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 273680,
-        "originalWebpSha256": "e300ea69dcabe3f11e02f9bb0b031874a8316e0e59cc2513ed9c5b6fcd66f34c",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -445,29 +476,19 @@
     "small": "back p140",
     "ultimate": "partner inspire"
   },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "侧切",
+    "desc": "对一名敌人造成140%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 1.4
+  },
   "sources": [
     "growth",
     "voyage"
   ],
-  "dupGain": 10,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs097/card.json",
-      "sha256": "8e8d79efed85fbd85ac6c4bbddc232df65f4a23cc96289968aa5b3ebf978b41f",
-      "rarity": "B"
-    },
-    "gameplay_rarity": "R",
-    "gameplay_rarity_override_reason": "?????? B???????? R?S?SR?SSR???? R ?????????? B ?????????? R ???",
-    "source_combat_profile": "company",
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_rarity": "B",
-    "gameplay_rarity_mapping_reason": "?? atlas.rarity ? B????? rarity ???? R?????????????????"
-  }
+  "dupGain": 10
 }

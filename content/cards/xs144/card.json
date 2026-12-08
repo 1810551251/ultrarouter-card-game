@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 229934,
-        "sha256": "9b3c1d57483ff82222a8240c505a7a1bc1c31f0fd9e1f6d48f6a4f132b3a0649",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1894884,
+        "sha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 生麻白为主，熟杏黄为辅，橘皮棕与墨_1796334599820-0hae399hq1v_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 229934,
-        "sha256": "9b3c1d57483ff82222a8240c505a7a1bc1c31f0fd9e1f6d48f6a4f132b3a0649",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1894884,
+        "sha256": "89b2ea4a9016731463e0637a99d2840bf231bc421bc4377f3b99e8ea8a6a0474",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -393,19 +385,19 @@
     "ultimate": "self stitch"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs144/card.json",
-      "sha256": "b2a581f5bfd60152e2c200b0c9c77aebea9bce840cf539f97f06b0e31fa5b0a7"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

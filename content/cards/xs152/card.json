@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 248448,
-        "sha256": "8b40c181e54e50221f2d05c697d11db406fc2c7aae14ba5068aa5eb57d23f186",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1934356,
+        "sha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 榉木黄为主，尺带灰为辅，墨蓝袖缘与_1796334860299-z8i4iaaqj7_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 248448,
-        "sha256": "8b40c181e54e50221f2d05c697d11db406fc2c7aae14ba5068aa5eb57d23f186",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1934356,
+        "sha256": "c06e079ca6b67d629e0d79bebccf56d6f5a59b5aa85d61ffd14f599278aef5c6",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -400,19 +392,17 @@
     "ultimate": "self repairTrace"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs152/card.json",
-      "sha256": "783894b39dd27d5e79812cf3d24b2de6028a44d76c24063625f081eac765c4dc"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "heal",
+  "cultivationSkill": {
+    "name": "丰收祝福",
+    "mult": 0,
+    "target": "team",
+    "healMult": 0.8,
+    "desc": "治疗全队（80%攻击），并提升本次副本材料掉落"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

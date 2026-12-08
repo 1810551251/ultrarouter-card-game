@@ -3,7 +3,7 @@
   "name": "秦楝",
   "rarity": "SSR",
   "elem": "plant",
-  "role": "adps",
+  "role": "caster",
   "atkType": "magic",
   "fxColor": "#95bb80",
   "desc": "秦楝年幼时腕上生着褐斑，外人不肯碰她烧过的碗。阿娘索性拿那只碗给她开了一间一客茶铺：谁愿意坐下，就只烧那一个人的茶。这铺子后来阔到六个座，秦楝却宁愿跑去窑边，想看那点令人皱眉的褐色能不能浇出比茶更好看的釉。",
@@ -21,20 +21,80 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs168-basic",
       "name": "秦楝·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs168-skill-1",
       "name": "投斑",
-      "desc": "对一名敌人造成20%攻击伤害。",
-      "target": "enemy",
+      "desc": "普攻每轮首次留楝斑，每跳20%特攻，共2跳。向有硬壳的原目标交一斑添一纹。",
+      "targetDescription": "同时有本人楝斑和硬釉的敌方",
       "cooldown": 2,
-      "mult": 0.2
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "釉裂破甲",
+        "毒蚀",
+        "私有楝斑",
+        "提前开片"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs168-skill-2",
+      "name": "抢开",
+      "desc": "消耗原目标的一斑及一至两纹，打110%特攻，双防降低12%一次目标行动。",
+      "targetDescription": "带本人旧斑且仅有1或2道釉纹的敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "只开一只样：用尽恰好2道纹抢开时，浅口双防削减由12%提高至15%，仍仅1次行动，不追加满纹效果。",
+      "tags": [
+        "釉裂破甲",
+        "毒蚀",
+        "私有楝斑",
+        "提前开片"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs168-skill-3",
+        "name": "认楝色",
+        "desc": "每轮首次普攻接触时可留下1层自己的楝斑，每次目标行动末造成20%特攻毒伤，持续2跳，同来源最多2层。仅此种仍在目标身上的旧斑可投；邻园梨斑和他人毒层不作数。",
+        "targetDescription": "本人直接普攻命中的目标",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "釉裂破甲",
+          "毒蚀",
+          "私有楝斑",
+          "提前开片"
+        ]
+      },
+      {
+        "atlasSkillId": "xs168-skill-4",
+        "name": "淘盏",
+        "desc": "同1次出手只能投斑或抢开，被净化、已碎落的层都不返还。浅口持续期间不能从同一层壳再走三纹开片。",
+        "targetDescription": "用掉或被清的楝斑与釉纹",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "釉裂破甲",
+          "毒蚀",
+          "私有楝斑",
+          "提前开片"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs168/assets/portrait.webp",
   "battleImg": "content/cards/xs168/assets/portrait-cut.webp",
@@ -43,39 +103,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 梨木茶褐为主，薄釉淡青为辅，楝花艳_1796284728553-gch2xub541n_01.png",
         "sourceSha256": "dd0595a83f64fd8207911e54fae28dae5d782d753914df183d0433085412c7a4",
-        "sha256": "ff84e20f28e326feead4699efcf32da3d0825dc8e4d884eca90576c4cc190978",
+        "sha256": "d75a0be0a98df9c3bc355d43ff1c5ca645e3ee45035abb293b68ce552d31ff89",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 203722,
-        "originalWebpSha256": "d75a0be0a98df9c3bc355d43ff1c5ca645e3ee45035abb293b68ce552d31ff89",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-1b98fb4a-53a1-41d1-af13-f08d60bc652f.png",
         "sourceSha256": "25757063836508e18d55838047f321e81c7287f28bc75ba722b7529767feb3ad",
-        "sha256": "42f771e142810042c6f24fd730fa48765daa2b1faefb1aeecac81d417c49f13b",
+        "sha256": "7156c3c962f8f02db8b9a9d04c6e869305dd1e0da07512dc8080904b78df57e0",
         "width": 1233,
         "height": 1275,
         "transparentFraction": 0.551407,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 216026,
-        "originalWebpSha256": "7156c3c962f8f02db8b9a9d04c6e869305dd1e0da07512dc8080904b78df57e0",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -314,25 +364,18 @@
     "small": "ownBlot feedGlaze",
     "ultimate": "ownBlot shallow"
   },
+  "combatProfile": "company",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "投斑",
+    "desc": "对一名敌人造成20%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 0.2
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 25,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs168/card.json",
-      "sha256": "864d5436748af08122a8c5d0fbf8678be2b2c98431aa66c51c6ca041dd0272fe",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 25
 }

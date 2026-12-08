@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 253602,
-        "sha256": "2da57b43c3875bb4190c9f66fddf0ca22994988b1fd9225184bd1c87983023b2",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2024810,
+        "sha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 井石青为主，谷壳黄为辅，煤黑鞋面与_1796334673025-adxnl56vmgo_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 253602,
-        "sha256": "2da57b43c3875bb4190c9f66fddf0ca22994988b1fd9225184bd1c87983023b2",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2024810,
+        "sha256": "10ce9a2c9c2aca2ef27c45db4d36df960e56b2180c450bbbea100e35b90203f4",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -391,19 +383,19 @@
     "ultimate": "self rootPair"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs145/card.json",
-      "sha256": "cecfe62684cc4ea4f9b845f14df7b0669527a43fbff6d7814d15b43b8f53c991"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }
