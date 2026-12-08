@@ -27,6 +27,17 @@ type reviewCorpus struct {
 	Accounts []reviewAccount `json:"accounts"`
 }
 
+// Persisted receipts contain the public JSON contract. Runtime-only flags and
+// omitted empty maps are reconstructed separately when a profile is loaded.
+func reviewRequireReceiptEqual(t *testing.T, expected, actual any) {
+	t.Helper()
+	left, err := json.Marshal(expected)
+	require.NoError(t, err)
+	right, err := json.Marshal(actual)
+	require.NoError(t, err)
+	require.JSONEq(t, string(left), string(right), "replay preserves every serialized receipt field")
+}
+
 func reviewOpenUpgrade(t *testing.T, engine string) {
 	t.Helper()
 	switch engine {
@@ -297,7 +308,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 						require.False(t, result.Win)
 						replay, err := model.FinishGachaRun(record.ID, record.RunID, true, now.Add(2*time.Second))
 						require.NoError(t, err)
-						require.Equal(t, result, replay)
+						reviewRequireReceiptEqual(t, result, replay)
 						require.Equal(t, before, gachaState(t, record.ID, now.Add(2*time.Second)).Gold)
 					}
 					state = gachaState(t, record.ID, now.Add(3*time.Second))
@@ -311,7 +322,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 						require.Equal(t, before+300, paid.Save.Gold)
 						replay, err := model.ApplyGachaAction(record.ID, claim, now.Add(4*time.Second))
 						require.NoError(t, err)
-						require.Equal(t, paid, replay)
+						reviewRequireReceiptEqual(t, paid, replay)
 						claim.RequestID = uuid.NewString()
 						_, err = model.ApplyGachaAction(record.ID, claim, now.Add(4*time.Second))
 						require.ErrorIs(t, err, model.ErrGachaMailUnavailable)
@@ -347,7 +358,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 							require.NoError(t, err)
 							replay, err := model.ApplyGachaAction(record.ID, purchase, now.Add(7*time.Second))
 							require.NoError(t, err)
-							require.Equal(t, twentieth, replay, "replay cannot spend a second purchase")
+							reviewRequireReceiptEqual(t, twentieth, replay)
 							purchase.RequestID = uuid.NewString()
 						}
 						before := gachaState(t, record.ID, now.Add(8*time.Second))
