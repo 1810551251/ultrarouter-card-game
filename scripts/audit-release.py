@@ -126,6 +126,10 @@ SCOPED_FILES = {
         'scripts/build-item-icon-catalog.py',
     },
     'tests': {
+        'tests/database/ci.sh', 'tests/database/run.sh', 'tests/database/setup.py',
+        'tests/database/adapter.go.example', 'tests/database/common.go.example',
+        'tests/database/session.go.example', 'tests/database/go.mod.example',
+        'tests/database/upgrade_test.go.example', 'tests/test_database_harness.py',
         'tests/choice-chests-browser.cjs', 'tests/choice-chests-check.js', 'tests/feed-controls-check.js',
         'tests/final-polish-browser.cjs', 'tests/formation-cultivation-browser.cjs',
         'tests/formation-cultivation-reference-check.js', 'tests/gold-draw-browser.cjs',
