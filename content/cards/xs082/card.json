@@ -22,17 +22,23 @@
   "skills": {
     "normal": {
       "name": "费无恙·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "卸痛",
-      "desc": "对一名敌人造成70%攻击伤害。",
-      "target": "enemy",
+      "desc": "【弹出伤势】冷却2次行动。先净化目标1个重伤或流血，优先重伤；再恢复其已损生命70%，上限400%特攻。治疗仍受剩余重伤影响，满血不会凭空产生痛苦。\n【承载痛苦】若本次有实际治疗且侧翼有空位，生成1个痛苦球，记录实际治疗量，上限200%特攻；继承10%自身最大生命作为生命，最多持续到下一个大回合结束，不攻击、不回怒。费无恙同时只能有1球，新治疗给旧球补充记录量至上限，但不恢复球生命或刷新时限。\n【可被清除】痛苦球受到范围攻击和明确针对召唤物的攻击；被击破、自然到期或费无恙异能压制／阵亡时直接消失，不返还治疗、不造成免费爆炸。侧翼已满时只有治疗，不凭空生成第三个造物。",
+      "target": "specialist",
       "cooldown": 2,
-      "mult": 0.7
+      "missingHpRatio": 0.7,
+      "healCapMult": 4
+    },
+    "xs082-skill-2": {
+      "name": "压球",
+      "desc": "【蓄力冲击】消耗100怒气，本次行动蓄力，下一次本人可以实际行动时释放，对敌全体各造成320%特攻；这次释放占用该次行动，不再同时普攻或施放小技能。期间被硬控或异能压制立即打断，只返还30怒气；到释放机会仍被沉默／捆绑时，同样取消并返还30怒气，该次行动按规则普攻。一次蓄力最多返还一次，不提前放出免费冲击。\n【压缩痛苦】若有痛苦球，可在出手前改为消耗球，立即对常规主目标所在列各造成240%特攻，并对主目标追加相当于球记录量60%的特殊伤害，上限120%特攻；追加仍计算特防与减伤。无需蓄力，但放弃全体伤害与该球后续回纳。\n【自动选择】自己或任一友方生命低于40%且有球时优先即时压缩；否则蓄力。一次技能无效阻止该目标全部段数，已消费的球和怒气不返还。",
+      "target": "specialist"
     }
   },
   "img": "content/cards/xs082/assets/portrait.webp",
@@ -41,7 +47,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -63,13 +69,9 @@
           1536
         ],
         "file": "portrait-cut.webp",
-        "bytes": 238968,
-        "sha256": "8abeee8ad9da358c17c7fb1f0fe63bde3f06b28ecd231cd4897ea3db5040cce0",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "136af78d0d3fa16a6ef1d49c0122fde056516fec9ebe8b2b78bd70b5c4f7cf09",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1434982,
+        "sha256": "136af78d0d3fa16a6ef1d49c0122fde056516fec9ebe8b2b78bd70b5c4f7cf09",
+        "encoding": "lossless-webp"
       },
       "portrait": {
         "sourceFile": "image-b5386e76-bc5a-4ca6-86fd-f1584ee579b5.png",
@@ -88,13 +90,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 223420,
-        "sha256": "b40a01129d00d2f4e29cc6ce98b07fcae7f1b363eba55dbe375a3ec8b3fe9d33",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "426ca070538d8c6bbebfc34f73da60a610bb6331124b4c4f4476974ab16bb722",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1902340,
+        "sha256": "426ca070538d8c6bbebfc34f73da60a610bb6331124b4c4f4476974ab16bb722",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -649,6 +647,7 @@
       "details": "卸痛：恢复已损生命的比例由40%提高至70%，单次治疗上限由240%提高至400%特攻，冷却由3次行动缩短至2次。痛苦球记录上限仍为200%特攻。"
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -656,23 +655,16 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "卸痛",
+    "desc": "对一名敌人造成70%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 0.7
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs082/card.json",
-      "sha256": "c7fb0ea5dd85f0760084c0415b5d7c43bc06ab4ac824564012da004b65aba59a",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

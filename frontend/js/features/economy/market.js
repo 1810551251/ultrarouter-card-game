@@ -71,7 +71,7 @@ async function loadGameMarket() {
 function staminaPackShelf() {
   const packs = Store.profile?.market?.packs;
   if (!packs) return "";
-  return `<div class="social-wallet"><b>我的体力礼包</b>${Object.entries(packs).filter(([id]) => /^stamina_pack_\d+$/.test(id)).sort((first,second) => first[1]-second[1]).map(([id,amount]) => `<button type="button" class="social-refresh" onclick="openStaminaPack('${id}',${Store.sessionEpoch})" ${(SAVE.mats[id] || 0) > 0 ? "" : "disabled"}>使用 ${amount} 体力礼包（${SAVE.mats[id] || 0}）</button>`).join("")}</div>`;
+  return `<div class="social-wallet"><b>我的体力礼包</b>${Object.entries(packs).filter(([id]) => /^stamina_pack_\d+$/.test(id)).sort((first,second) => first[1]-second[1]).map(([id,amount]) => `<button type="button" class="social-refresh" onclick="openStaminaPack('${id}',${Store.sessionEpoch})" ${(SAVE.mats[id] || 0) > 0 ? "" : "disabled"}>${typeof itemToken === "function" ? `${itemToken(id,SAVE.mats[id] || 0)} 使用` : `使用 ${amount} 体力礼包（${SAVE.mats[id] || 0}）`}</button>`).join("")}</div>`;
 }
 function paintShop() {
   const rules = Store.profile.market, currency = GAME_MARKETS[marketTab][1];
@@ -84,14 +84,14 @@ function paintShop() {
     ? `所有商品每天共用 ${rules.token_daily_limit} 次购买，北京时间零点重置；不设单品库存，不提供付费补货。`
     : "库存独立，北京时间 09:00、14:00、21:00 免费补满；本店购买与刷新不影响代币商店的每日购买次数。";
   document.getElementById("shop-body").innerHTML = `<nav class="arena-filters" aria-label="补给商店">${Object.entries(GAME_MARKETS).map(([key,[name]]) => `<button type="button" class="social-refresh" aria-pressed="${key === marketTab}" onclick="openGameMarket('${key}')">${name}</button>`).join("")}</nav>
-    <div class="social-wallet"><span>${marketTab === "card" ? ["R","S","SR","SSR"].map(r=>r+" 石 <b>"+(SAVE.mats?.["card_stone_"+r.toLowerCase()] || 0)+"</b>").join(" · ") : "我的"+currency+" <b>"+shopBalance(marketTab).toLocaleString()+"</b>"}</span>${availability}</div>
+    <div class="social-wallet"><span>${marketTab === "card" ? ["R","S","SR","SSR"].map(r=>r+" 石 <b>"+currencyAmount(SAVE.mats?.["card_stone_"+r.toLowerCase()] || 0)+"</b>").join(" · ") : "我的"+currency+" <b>"+currencyAmount(shopBalance(marketTab))+"</b>"}</span>${availability}</div>
     ${tokenShop ? tokenExchangeMarkup() : ""}
     <p class="social-note">${GAME_MARKETS[marketTab][2]} ${stockRule}</p><div class="shop-grid">${items.map(item => {
       const reason = shopBlockReason(item), design = Store.profile.items?.items?.[item.resource];
       const girl = item.shop === "card" && GIRLS.find(g => g.id === item.resource);
       const detail = girl ? "首次兑换获得整卡，重复获得 "+girl.dupGain+" 枚同卡碎片。" : design?.use || { gold:"用于角色培养与招募", stamina:"直接恢复，不能超过自然恢复上限", multi:"主页开启后用于下一次普通副本" }[item.resource] || "培养补给";
-      const icon = girl ? `<img class="card-shop-art" src="${esc(girl.img)}" alt="">` : design && typeof atelierIcon === "function" ? atelierIcon(item.resource) : "◆";
-      return `<article class="shop-item shop-${esc(item.resource)}"><span class="shop-mark" aria-hidden="true">${icon}</span><div><h3>${esc(shopItemName(item))} <b>×${item.amount}</b></h3><p>${esc(detail)}</p></div><div class="shop-stock">${tokenShop ? `全店今日共剩 ${shopRemaining(item)} / ${rules.token_daily_limit} 次` : `个人剩余 ${shopRemaining(item)} / ${item.limit}`}</div><button class="gbtn gbtn-sm gbtn-primary" onclick="confirmShopItem('${item.id}')" ${reason ? "disabled" : ""}><span>${reason || '兑换'}</span><span class="sub">${item.price} ${esc(shopCurrencyName(item))}</span></button></article>`;
+      const icon = typeof itemIcon === "function" ? itemIcon(girl ? "shard:"+girl.id : item.resource,{name:shopItemName(item)}) : girl ? `<img class="card-shop-art" src="${esc(girl.img)}" alt="">` : design && typeof atelierIcon === "function" ? atelierIcon(item.resource) : "◆";
+      return `<article class="shop-item shop-${esc(item.resource)}" data-item-quantity="${item.amount}"><span class="shop-mark" aria-hidden="true">${icon}</span><div><h3>${esc(shopItemName(item))} <b>×${item.amount}</b></h3><p>${esc(detail)}</p></div><div class="shop-stock">${tokenShop ? `全店今日共剩 ${shopRemaining(item)} / ${rules.token_daily_limit} 次` : `个人剩余 ${shopRemaining(item)} / ${item.limit}`}</div><button class="gbtn gbtn-sm gbtn-primary" onclick="confirmShopItem('${item.id}')" ${reason ? "disabled" : ""}><span>${reason || '兑换'}</span><span class="sub">${typeof itemToken === "function" ? itemToken(item.currency || (item.shop === "token" ? "token" : item.shop+"_coin"),item.price) : `${item.price} ${esc(shopCurrencyName(item))}`}</span></button></article>`;
     }).join("")}</div>${staminaPackShelf()}`;
   updateTokenExchange();
 }
@@ -146,7 +146,7 @@ function tokenExchangeMarkup() {
   const rules = Store.profile?.token_exchange;
   if (!rules) return "";
   const maximum = tokenExchangeMax();
-  return `<section class="token-exchange" aria-labelledby="token-exchange-title"><div><h3 id="token-exchange-title">站点余额兑换代币</h3><p>1 E = 1 代币 · 站点余额 <strong>${quotaToE(SITE_ACCOUNT?.quota || 0)} E</strong></p><p>按当前余额与代币容量可兑换 <strong data-exchange-remaining>${maximum}</strong> 代币；余额兑换不设每日限额，不占商店购买次数。</p></div><div class="token-exchange-controls"><label for="token-exchange-count">兑换数量（整数）</label><input id="token-exchange-count" type="number" inputmode="numeric" min="1" max="${maximum}" step="1" value="${Math.max(1,Math.min(10,maximum))}" oninput="updateTokenExchange()" aria-describedby="token-exchange-cost" ${maximum ? "" : "disabled"}><p id="token-exchange-cost" aria-live="polite"></p><button id="token-exchange-submit" class="gbtn gbtn-sm gbtn-primary" onclick="confirmTokenExchange()"><span>兑换代币</span></button><button type="button" class="social-refresh" onclick="renderShop()">同步余额</button></div></section>`;
+  return `<section class="token-exchange" aria-labelledby="token-exchange-title"><div><h3 id="token-exchange-title">站点余额兑换代币</h3><p>1 E = 1 代币 · 站点余额 <strong>${currencyAmount(quotaToE(SITE_ACCOUNT?.quota || 0), " E")}</strong></p><p>按当前余额与代币容量可兑换 <strong data-exchange-remaining>${maximum}</strong> 代币；余额兑换不设每日限额，不占商店购买次数。</p></div><div class="token-exchange-controls"><label for="token-exchange-count">兑换数量（整数）</label><input id="token-exchange-count" type="number" inputmode="numeric" min="1" max="${maximum}" step="1" value="${Math.max(1,Math.min(10,maximum))}" oninput="updateTokenExchange()" aria-describedby="token-exchange-cost" ${maximum ? "" : "disabled"}><p id="token-exchange-cost" aria-live="polite"></p><button id="token-exchange-submit" class="gbtn gbtn-sm gbtn-primary" onclick="confirmTokenExchange()"><span>兑换代币</span></button><button type="button" class="social-refresh" onclick="renderShop()">同步余额</button></div></section>`;
 }
 function updateTokenExchange() {
   const input = document.getElementById("token-exchange-count");

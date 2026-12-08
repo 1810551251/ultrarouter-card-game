@@ -20,10 +20,50 @@ ROOT_DIRECTORIES = {'backend', 'frontend', 'assets', 'content', 'tests', 'script
 NON_GAME_ROOT_FILES = {'Dockerfile', 'compose.yml', 'compose.yaml', 'docker-compose.yml', 'docker-compose.yaml'}
 SCOPED_FILES = {
     'backend': {
+        'backend/model/gacha_balance_sync_test.go',
+        'backend/model/gacha_carry_fusion_test.go', 'backend/model/gacha_choice_chests.go',
+        'backend/model/gacha_choice_chests_test.go', 'backend/model/gacha_daily_dungeons.go',
+        'backend/model/gacha_daily_dungeons_test.go', 'backend/model/gacha_draw_batch_test.go',
+        'backend/model/gacha_equipment_effects_test.go', 'backend/model/gacha_fleet_visibility_test.go',
+        'backend/model/gacha_review_regression_test.go', 'backend/model/gacha_tower_runtime.go',
+        'backend/model/catalogs/gacha_daily_dungeons.json', 'backend/model/catalogs/gacha_tower_runtime.json',
+        'backend/model/gacha_tower_shop_test.go', 'backend/model/gacha_tower_shop_database_test.go',
+        'backend/model/gacha_battle_runtime.go', 'backend/model/gacha_battle_runtime_test.go',
+        'backend/runtime/combat.js', 'backend/runtime/battle-report.js', 'backend/runtime/cultivation.js',
+        'backend/COUNTERPLAY.md', 'backend/model/gacha_counterplay.go', 'backend/model/gacha_counterplay_test.go',
+        'backend/runtime/equipment-counterplay.js',
+        'backend/model/gacha_curios.go', 'backend/model/gacha_curio_actions.go',
+        'backend/model/gacha_curio_combat.go', 'backend/model/gacha_curio_combat_test.go',
+        'backend/model/gacha_guild_war_views.go',
+        'backend/model/gacha_secondary.go', 'backend/model/gacha_secondary_test.go',
+        'backend/model/gacha_contract_shop.go', 'backend/model/gacha_contract_shop_test.go',
+        'backend/model/gacha_curios_test.go', 'backend/model/catalogs/gacha_curios.json',
+        'backend/model/gacha_gems.go', 'backend/model/catalogs/gacha_gems.json',
+        'backend/model/gacha_gem_actions.go', 'backend/model/gacha_gem_combat.go',
+        'backend/model/gacha_gems_test.go',
+        'backend/model/gacha_artifact_compatibility_test.go',
+        'backend/model/gacha_artifact_experience.go', 'backend/model/gacha_artifact_experience_test.go',
+        'backend/model/gacha_gold_draw.go', 'backend/model/catalogs/gacha_gold_draw.json',
+        'backend/model/gacha_guild_notice.go', 'backend/model/gacha_expansion_test.go',
+        'backend/model/gacha_competitions.go', 'backend/model/gacha_competition_combat.go',
+        'backend/model/gacha_tower.go', 'backend/model/gacha_tower_test.go', 'backend/model/catalogs/gacha_tower.json',
+        'backend/model/gacha_contracts_v2.go', 'backend/model/gacha_contracts_v2_test.go',
+        'backend/model/gacha_contract_preview.go', 'backend/model/gacha_contract_preview_test.go',
+        'backend/model/gacha_contract_orders.go', 'backend/model/gacha_contract_orders_test.go',
+        'backend/model/gacha_contract_diagnosis.go',
+        'backend/model/gacha_contract_terms.go', 'backend/model/gacha_contract_terms_test.go', 'backend/model/gacha_contract_terms_database_test.go',
+        'backend/model/gacha_bounty.go', 'backend/model/gacha_bounty_tournament.go', 'backend/model/catalogs/gacha_bounty.json',
+        'backend/model/gacha_bounty_test.go', 'backend/model/gacha_bounty_database_test.go',
+        'backend/model/gacha_guild_war.go', 'backend/model/gacha_guild_war_tournament.go',
+        'backend/model/gacha_guild_war_test.go', 'backend/model/gacha_guild_war_database_test.go',
+        'backend/model/gacha_chips_v4_test.go', 'backend/model/gacha_chip_combat.go', 'backend/model/gacha_chips_v4.go', 'backend/model/gacha_chip_actions.go', 'backend/model/catalogs/gacha_chips_v4.json',
+        'backend/model/gacha_friends.go', 'backend/model/gacha_dual_friends.go', 'backend/model/gacha_friends_test.go', 'backend/model/gacha_friends_database_test.go', 'backend/model/gacha_dual_wings.go', 'backend/model/gacha_dual_wings_test.go',
+        'backend/model/gacha_awakening_preview.go', 'backend/model/gacha_awakening_preview_test.go',
         'backend/model/gacha_adventure.go', 'backend/model/catalogs/gacha_adventure.json',
         'backend/model/gacha_adventure_test.go', 'backend/model/gacha_adventure_database_test.go',
         'backend/model/gacha_card_exchange.go', 'backend/model/catalogs/gacha_card_exchange.json',
         'backend/model/gacha_card_exchange_test.go', 'backend/model/gacha_card_exchange_database_test.go',
+        'backend/model/gacha_migration.go', 'backend/model/gacha_migration_test.go', 'backend/model/catalogs/gacha_migration.json', 'backend/model/catalogs/gacha_migration_runtime.json', 'backend/runtime/migration.js',
         'backend/model/gacha_high_seas.go', 'backend/model/catalogs/gacha_high_seas.json', 'backend/model/catalogs/gacha_high_seas_scale.json',
         'backend/model/gacha_high_seas_test.go',
         'backend/model/gacha_high_seas_playable_test.go',
@@ -47,6 +87,7 @@ SCOPED_FILES = {
         'backend/model/gacha_cultivation.go', 'backend/model/catalogs/gacha_cultivation.json',
         'backend/model/gacha_cultivation_test.go', 'backend/model/gacha_artifacts.go', 'backend/model/gacha_artifacts_test.go',
         'backend/model/gacha_items.go', 'backend/model/catalogs/gacha_items.json',
+        'backend/model/gacha_power.go', 'backend/model/gacha_power_test.go', 'backend/model/gacha_reform.go', 'backend/model/catalogs/gacha_reform_legacy.json', 'backend/model/gacha_reform_test.go', 'backend/model/gacha_reform_database_test.go',
         'backend/model/gacha_equipment.go', 'backend/model/catalogs/gacha_equipment.json', 'backend/model/gacha_equipment_test.go',
         'backend/model/gacha_training.go', 'backend/model/catalogs/gacha_training.json', 'backend/model/gacha_training_test.go',
         'backend/model/gacha_carry.go', 'backend/model/catalogs/gacha_carry.json', 'backend/model/gacha_carry_test.go',
@@ -70,24 +111,49 @@ SCOPED_FILES = {
         'backend/model/gacha_guild_weekly_cooperation_test.go',
         'backend/model/gacha_festival.go', 'backend/model/catalogs/gacha_festival.json', 'backend/model/gacha_festival_test.go',
         'backend/model/gacha_mail.go', 'backend/model/catalogs/gacha_mail.json', 'backend/model/gacha_mail_test.go', 'backend/model/gacha_mail_database_test.go',
+        'backend/model/gacha_sealed_gift.go', 'backend/model/gacha_sealed_gift_test.go',
         'backend/controller/gacha.go', 'backend/controller/gacha_authority_test.go',
         'backend/integration/gacha-routes.go.example', 'backend/integration/gacha-database.go.example',
         'backend/integration/gacha-ladder-worker.go.example',
     },
     'scripts': {
+        'scripts/slice-gold-lottery.py', 'scripts/slice-item-icons.py',
+        'scripts/sync-battle-source.py',
         'scripts/audit-release.py', 'scripts/package-release.py',
-        'scripts/build-half-cpu.sh', 'scripts/preview.py', 'scripts/sync-catalog.py',
-        'scripts/simulate-economy.js',
-        'scripts/render-original-art.cjs',
+        'scripts/build-half-cpu.sh', 'scripts/preview.py', 'scripts/sync-catalog.py', 'scripts/sync-migration.cjs', 'scripts/sync-counterplay-runtime.py',
+        'scripts/simulate-economy.js', 'scripts/analyze-expansion-evidence.py',
+        'scripts/build-item-icon-catalog.py',
     },
     'tests': {
-        'tests/navigation-check.js', 'tests/helpers/game-source.cjs', 'tests/layout-check.js',
+        'tests/database/ci.sh', 'tests/database/run.sh', 'tests/database/setup.py',
+        'tests/database/adapter.go.example', 'tests/database/common.go.example',
+        'tests/database/session.go.example', 'tests/database/go.mod.example',
+        'tests/database/upgrade_test.go.example', 'tests/test_database_harness.py',
+        'tests/choice-chests-browser.cjs', 'tests/choice-chests-check.js', 'tests/feed-controls-check.js',
+        'tests/final-polish-browser.cjs', 'tests/formation-cultivation-browser.cjs',
+        'tests/formation-cultivation-reference-check.js', 'tests/gold-draw-browser.cjs',
+        'tests/gold-draw-check.js', 'tests/harbor-duty-check.js', 'tests/item-icons-browser.cjs',
+        'tests/optimization-check.js', 'tests/summon-reference-browser.cjs',
+        'tests/tower-formation-browser.cjs', 'tests/tower-runtime-check.js',
+        'tests/tower-simulation-check.cjs', 'tests/workshop-browser.cjs', 'tests/workshop-shell-check.js',
+        'tests/bag-reference-check.js', 'tests/adventure-reference-check.js', 'tests/summon-reference-check.js',
+        'tests/player-feedback-check.js',
+        'tests/battle-source-sync-check.js', 'tests/battle-balance-sync-check.js',
+        'tests/counterplay-check.js',
+        'tests/artifact-rank-picker-check.js', 'tests/migration-check.js',
+        'tests/tower-check.js', 'tests/bounty-check.js', 'tests/guildwar-check.js',
+        'tests/chips-v4-check.js', 'tests/awakening-preview-check.js', 'tests/dual-wings-check.js', 'tests/friends-check.js',
+        'tests/gems-check.js',
+        'tests/artifact-compatibility-check.js', 'tests/item-icons-check.js', 'tests/artifact-controls-check.js',
+        'tests/curios-check.js',
+        'tests/reform-check.js',
+        'tests/navigation-check.js', 'tests/helpers/game-source.cjs', 'tests/layout-check.js', 'tests/stage3-check.js',
         'tests/market-check.js',
         'tests/server-ui-check.js', 'tests/server-authority-check.js',
         'tests/detail-contrast-check.js', 'tests/cultivation-check.js',
         'tests/refinement-check.js', 'tests/training-check.js',
         'tests/artifact-grades-check.js', 'tests/cases-check.js', 'tests/vigil-check.js', 'tests/dispatch-check.js', 'tests/cipher-check.js',
-        'tests/test_release_privacy.py', 'tests/test_preview.py',
+        'tests/test_release_privacy.py', 'tests/test_preview.py', 'tests/test_expansion_evidence.py',
         'tests/festival-check.js', 'tests/captain-check.js', 'tests/voyage-check.js', 'tests/fleet-check.js', 'tests/mail-check.js',
         'tests/ladder-rewards-check.js', 'tests/squad-drag-check.js', 'tests/guild-growth-check.js',
         'tests/unit-catalog-check.js', 'tests/battle-formation-check.js', 'tests/battle-motion-check.js', 'tests/battle-menu-check.js',
@@ -130,21 +196,29 @@ def release_files():
         if allowed is not None and relative.as_posix() not in allowed:
             raise RuntimeError('File is not card-game source: '+relative.as_posix())
         if relative.parts[0] == 'assets' and path.suffix.lower() != '.webp':
-            original = re.fullmatch(r'assets/originals/(?:world|icons)/[a-z0-9_@-]+\.svg', relative.as_posix())
-            illustration = relative.as_posix() in {
-                'assets/illustrations/guild-hall.svg', 'assets/illustrations/guild-raid.svg',
-                'assets/illustrations/festival-harbor.svg', 'assets/illustrations/resource-voyage.svg',
-            }
-            metadata = relative.as_posix() in {'assets/PROVENANCE.json', 'assets/originals/manifest.json'}
-            if not (original or illustration or metadata):
+            generated_png = path.suffix == '.png' and (
+                relative.parts[:2] == ('assets', 'gen')
+                or relative.parts[:3] == ('assets', 'maps', 'migration')
+                or relative.parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3')}
+                or relative.as_posix() == 'assets/ui/items/expansion-icons.webp'
+                or relative.as_posix() in {'assets/ui/module-replica/adventure/sunlit-archipelago.webp', 'assets/ui/module-replica/summon/astral-summon-16.webp'}
+                or relative.as_posix() in {
+                    'assets/ui/feedback/sunlit-reward-sheet.webp', 'assets/ui/feedback/sunlit-summon-sheet.webp',
+                    'assets/ui/final-polish/competition-icons.webp', 'assets/ui/final-polish/resource-islands.webp',
+                    'assets/ui/gold-lottery/machine-source.webp', 'assets/ui/gold-lottery/rewards-source.webp',
+                    'assets/ui/items/families-atlas.webp', 'assets/ui/items/frames-atlas.webp', 'assets/ui/items/items-atlas.webp',
+                    'assets/ui/tower/tower-actions.webp',
+                }
+            )
+            if not (generated_png or relative.as_posix() in {'assets/PROVENANCE.json', 'assets/ui/items/manifest.json', 'assets/ui/items/PROVENANCE.json', 'assets/ui/gold-lottery/manifest.json'}):
                 raise RuntimeError('File is not card-game source: '+relative.as_posix())
-            if path.suffix == '.svg' and re.search(r'<(?:script|image|foreignObject)\b|(?:href|src)\s*=|url\(\s*(?!#)', path.read_text(encoding='utf-8'), re.I):
-                raise RuntimeError('Original artwork must use self-contained SVG paths: '+relative.as_posix())
         if relative.parts[0] == 'content':
             unit_source = re.fullmatch(r'content/(cards|enemies|bosses)/[a-z][a-z0-9-]*/(card|enemy|boss)\.json', relative.as_posix())
             unit_art = re.fullmatch(r'content/(cards|enemies|bosses)/[a-z][a-z0-9-]*/assets/(?:fx/[a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*\.webp', relative.as_posix())
             unit_index = relative.as_posix() in {'content/README.md', 'content/ART-SPEC.md', 'content/cards/index.json', 'content/enemies/index.json', 'content/bosses/index.json'}
-            if not (unit_source or unit_art or unit_index):
+            monster_art = re.fullmatch(r'content/monsters/m\d{3}/(?:portrait\.(?:png|webp)|sequence/actions\.(?:png|webp))', relative.as_posix())
+            monster_index = relative.as_posix() in {'content/monsters/catalog.js', 'content/monsters/sequences.js'}
+            if not (unit_source or unit_art or unit_index or monster_art or monster_index):
                 raise RuntimeError('File is not card-game content: '+relative.as_posix())
         if path.suffix.lower() in PRIVATE_SUFFIXES or '.bak' in path.name:
             raise RuntimeError('Private or backup file in a source directory: '+relative.as_posix())

@@ -110,7 +110,7 @@ func difficultyScene(t *testing.T, key string, team []string, week time.Time) (*
 
 func TestGachaDifficultyCatalogAndFrozenReports(t *testing.T) {
 	require.NoError(t, gachaDifficulty.validate())
-	require.Len(t, gachaDifficulty.Stages, 241)
+	require.Len(t, gachaDifficulty.Stages, 343)
 	bad := gachaDifficulty
 	bad.Stages = maps.Clone(bad.Stages)
 	delete(bad.Stages, "res_forge")
@@ -229,6 +229,18 @@ func TestGachaDifficultySeededClearability(t *testing.T) {
 						require.Len(t, report.Allies, GachaSquadLimit)
 						point := gachaVoyage.Stages[key]
 						if point.Kind == "nightmare" {
+							if len(point.MonsterTeam) > 0 {
+                                require.Len(t, report.Waves, 1)
+                                require.Len(t, report.Waves[0], GachaSquadLimit)
+                                for _, monster := range point.MonsterTeam {
+                                    require.True(t, slices.ContainsFunc(report.Waves[0], func(u GachaBattleUnit) bool { return u.MonsterID == monster }), "configured monster missing: %s", monster)
+                                }
+                                if point.HasBoss {
+                                    require.Contains(t, point.MonsterTeam, point.MainBoss)
+                                    require.Contains(t, point.MonsterTeam, point.SubBoss)
+                                    require.NotEqual(t, point.MainBoss, point.SubBoss)
+                                }
+                            } else {
 							guard := gachaGirl(point.Guard)
 							require.NotNil(t, guard, "nightmare must retain its named special-card defender")
 							lastWave := report.Waves[len(report.Waves)-1]
@@ -245,6 +257,7 @@ func TestGachaDifficultySeededClearability(t *testing.T) {
 									}
 								}
 							}
+                            }
 						}
 					}
 					if report.Win {
@@ -257,6 +270,7 @@ func TestGachaDifficultySeededClearability(t *testing.T) {
 			require.Positive(t, wins, "no reachable win observed for capped candidate teams; inspect balance")
 		})
 	}
+	t.Run("weekly_rotations", func(t *testing.T) {
 	rotations := map[string]bool{}
 	for offset := 0; len(rotations) < 6 && offset < 53; offset++ {
 		week := difficultyTestDay.AddDate(0, 0, offset*7)
@@ -282,6 +296,7 @@ func TestGachaDifficultySeededClearability(t *testing.T) {
 		require.Positive(t, wins)
 	}
 	require.Len(t, rotations, 6)
+	})
 }
 
 func difficultyCounterWithSupport(t *testing.T, stage GachaStage) []string {

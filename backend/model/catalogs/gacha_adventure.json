@@ -1,23 +1,146 @@
 {
-  "islands": ["晴帆港","鸥羽浅滩","珊枝灯岛","青柚沙洲","云桥群礁","潮钟堡","萤光滩","翠浪屿","玻璃海湾","南风瞭台","晨雾礁","金翼岛","碧穹海峡","白鲸岬","日冕灯塔"],
+  "islands": [
+    "晴帆港",
+    "鸥羽浅滩",
+    "珊枝灯岛",
+    "青柚沙洲",
+    "云桥群礁",
+    "潮钟堡",
+    "萤光滩",
+    "翠浪屿",
+    "玻璃海湾",
+    "南风瞭台",
+    "晨雾礁",
+    "金翼岛",
+    "碧穹海峡",
+    "白鲸岬",
+    "日冕灯塔"
+  ],
   "shards": {
-    "3":  {"rarity":"S","amount":2,"cards":["xs031","xs035"]},
-    "6":  {"rarity":"S","amount":3,"cards":["xs031","xs035"]},
-    "9":  {"rarity":"SR","amount":2,"cards":["c05","c13","c17","c23"]},
-    "12": {"rarity":"SR","amount":3,"cards":["c05","c13","c17","c23"]},
-    "15": {"rarity":"SSR","amount":2,"cards":["c04","c07"]}
+    "3": {
+      "rarity": "S",
+      "amount": 4,
+      "cards": [
+        "xs031",
+        "xs035"
+      ]
+    },
+    "6": {
+      "rarity": "S",
+      "amount": 6,
+      "cards": [
+        "xs031",
+        "xs035"
+      ]
+    },
+    "9": {
+      "rarity": "SR",
+      "amount": 4,
+      "cards": [
+        "c05",
+        "c13",
+        "c17",
+        "c23"
+      ]
+    },
+    "12": {
+      "rarity": "SR",
+      "amount": 6,
+      "cards": [
+        "c05",
+        "c13",
+        "c17",
+        "c23"
+      ]
+    },
+    "15": {
+      "rarity": "SSR",
+      "amount": 4,
+      "cards": [
+        "c04",
+        "c07"
+      ]
+    }
   },
-  "materials": ["training_ink","forge_ore","effort_stone","field_notes"],
-  "rewards": {"coin_base":6,"coin_per_island":1,"random_range":5,"gold_base":8,"gold_per_island":2,"token_every":5,"material_every":4,"book_every":8},
+  "materials": [
+    "training_ink",
+    "forge_ore",
+    "effort_stone",
+    "field_notes"
+  ],
+  "rewards": {
+    "coin_base": 12,
+    "coin_per_island": 2,
+    "random_range": 5,
+    "gold_base": 16,
+    "gold_per_island": 4,
+    "token_every": 5,
+    "material_every": 4,
+    "book_every": 8
+  },
   "offers": [
-    {"id":"rain","resource":"card:c24","amount":1,"price":1450,"limit":1},
-    {"id":"wind","resource":"card:c19","amount":1,"price":1100,"limit":1},
-    {"id":"dragon","resource":"shard:c04","amount":2,"price":130,"limit":1},
-    {"id":"wall","resource":"shard:c07","amount":2,"price":130,"limit":1},
-    {"id":"ink","resource":"training_ink","amount":8,"price":36,"limit":3},
-    {"id":"seal","resource":"break_seal","amount":2,"price":50,"limit":2},
-    {"id":"effort","resource":"effort_advanced","amount":2,"price":48,"limit":2},
-    {"id":"wash","resource":"iv_solvent","amount":2,"price":36,"limit":2},
-    {"id":"book","resource":"expedition_atlas","amount":1,"price":40,"limit":2}
+    {
+      "id": "rain",
+      "resource": "card:c24",
+      "amount": 1,
+      "price": 1450,
+      "limit": 1
+    },
+    {
+      "id": "wind",
+      "resource": "card:c19",
+      "amount": 1,
+      "price": 1100,
+      "limit": 1
+    },
+    {
+      "id": "dragon",
+      "resource": "shard:c04",
+      "amount": 2,
+      "price": 130,
+      "limit": 1
+    },
+    {
+      "id": "wall",
+      "resource": "shard:c07",
+      "amount": 2,
+      "price": 130,
+      "limit": 1
+    },
+    {
+      "id": "ink",
+      "resource": "training_ink",
+      "amount": 8,
+      "price": 36,
+      "limit": 3
+    },
+    {
+      "id": "seal",
+      "resource": "break_seal",
+      "amount": 2,
+      "price": 50,
+      "limit": 2
+    },
+    {
+      "id": "effort",
+      "resource": "effort_advanced",
+      "amount": 2,
+      "price": 48,
+      "limit": 2
+    },
+    {
+      "id": "wash",
+      "resource": "iv_solvent",
+      "amount": 2,
+      "price": 36,
+      "limit": 2
+    },
+    {
+      "id": "book",
+      "resource": "expedition_atlas",
+      "amount": 1,
+      "price": 40,
+      "limit": 2
+    }
   ]
 }

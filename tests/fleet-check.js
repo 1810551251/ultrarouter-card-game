@@ -5,7 +5,7 @@ const path = require("node:path");
 const { JSDOM } = require("jsdom");
 
 function setup(context, guild = null, hash = "") {
-  const dom = new JSDOM('<body data-page="page-fleet"><button id="opener" data-rank-demo-launch>打开</button><div id="fleet-body"></div></body>', { runScripts: "outside-only", url: `https://example.invalid/gacha/${hash}` });
+  const dom = new JSDOM('<body data-page="page-fleet"><button id="opener" data-rank-demo-launch>打开</button><div id="fleet-body"></div><div id="modal-box"></div></body>', { runScripts: "outside-only", url: `https://example.invalid/gacha/${hash}` });
   context.after(() => dom.window.close());
   const calls = [], reads = [], notices = [];
   const store = {
@@ -30,6 +30,8 @@ function setup(context, guild = null, hash = "") {
   window.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/harbor/fleet.js"), "utf8"));
   window.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/rankings/rankings.js"), "utf8"));
   const document = window.document;
+  window.showModal=html=>document.getElementById("modal-box").innerHTML=html;
+  window.closeModal=()=>document.getElementById("modal-box").innerHTML="";
   const click = selector => {
     const target = document.querySelector(selector);
     assert.ok(target, selector);
@@ -43,7 +45,7 @@ test("directory shows safe public entries, pages by cursor, and posts only the j
   await window.renderFleet();
   assert.deepEqual(reads, [["directory", 0]]);
   assert.equal(document.querySelector('#fleet-body img[src="x"]'), null);
-  assert.ok(document.querySelector('#fleet-body img[src="assets/illustrations/guild-hall.webp"]').hasAttribute("alt"));
+  assert.ok(document.querySelector('#fleet-body img[src="assets/gen/ui-guild-hall.webp"]').hasAttribute("alt"));
   assert.ok(document.getElementById("fleet-pane").textContent.includes("<img src=x>"));
   await click('[data-fleet-act="next"]');
   assert.deepEqual(reads.at(-1), ["directory", 12]);
@@ -179,14 +181,16 @@ test("guild tabs expose capacity, server shop eligibility and exact appointment 
   const guild = upgradedGuild();
   const { window, document, click, calls } = setup(context, guild);
   await window.renderFleet();
-  assert.match(document.querySelector(".guild-hero").textContent, /2 \/ 20/);
+  assert.match(document.querySelector(".guild-banner").textContent, /2 \/ 20/);
   await click('[data-fleet-tab="shop"]');
   await click('[data-fleet-act="shop"]');
   assert.deepEqual(calls.at(-1), ["guild_shop", { item_id: "tokens" }]);
   assert.equal(guild.coins, 160, "no optimistic debit");
   await click('[data-fleet-tab="members"]');
   assert.equal(document.querySelector(".guild-member-list img"), null);
+  await click('[data-fleet-act="member"][data-value="22"]');
   await click('[data-fleet-act="role"][data-value="22:deputy"]');
+  window.closeModal();
   assert.deepEqual(calls.at(-1), ["guild_role", { opponent_id: 22, item_id: "deputy" }]);
   guild.can_assign = false; guild.can_manage = false; guild.role = "member";
   await window.fleetLoad();

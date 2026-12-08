@@ -55,15 +55,18 @@ type GachaWeeklyBossState struct {
 }
 
 type GachaGuildMember struct {
-	UserID  int    `json:"user_id"`
-	Name    string `json:"name"`
-	Role    string `json:"role,omitempty"`
-	CanKick bool   `json:"can_kick,omitempty"`
+	LastSeenAt int64  `json:"last_seen_at,omitempty"`
+	Online     bool   `json:"online"`
+	UserID     int    `json:"user_id"`
+	Name       string `json:"name"`
+	Role       string `json:"role,omitempty"`
+	CanKick    bool   `json:"can_kick,omitempty"`
 }
 
 // The founder's locked player row owns the roster and shared boss. Other players
 // store membership and personal contribution only. Invite codes are public IDs.
 type GachaGuildState struct {
+	Notice           *GachaGuildNotice                          `json:"notice,omitempty"`
 	XP               int                                        `json:"xp,omitempty"`
 	GrowthVersion    int                                        `json:"growth_version,omitempty"`
 	GrowthRepair     *GachaGuildGrowthRepair                    `json:"growth_repair,omitempty"`
@@ -88,6 +91,8 @@ type GachaGuildState struct {
 }
 
 type GachaGuildView struct {
+	Notice            *GachaGuildNotice       `json:"notice,omitempty"`
+	ServerNow         int64                   `json:"server_now"`
 	Level             int                     `json:"level"`
 	XP                int                     `json:"xp"`
 	NextXP            int                     `json:"next_xp"`
@@ -314,11 +319,16 @@ func settleGachaMode(state *GachaGameState, stage *GachaStage, snapshot *GachaRu
 			return err
 		}
 		gemID := gemIDs[index]
+		item, err := newGachaGem(gemID, gachaArtifactGrades.GemDefault)
+		if err != nil {
+			return err
+		}
+		gemID = item.id()
 		if state.GemInventory[gemID] >= gachaMaxResource {
 			return ErrGachaFunds
 		}
 		state.GemInventory[gemID]++
-		result.Drops = append(result.Drops, gachaGemSpecs[gemID].Name+" x1 · 远征全通")
+		result.Drops = append(result.Drops, item.name()+" x1 · 远征全通")
 	}
 	return nil
 }
@@ -457,11 +467,14 @@ func getGachaGuildView(tx *gorm.DB, userID int, state *GachaGameState, now time.
 		nextXP = guildLevelXP[level]
 	}
 	members := slices.Clone(owner.Members)
+	if err := guildMemberPresence(tx, members, now); err != nil {
+		return nil, err
+	}
 	for i := range members {
 		members[i].Role = guildRole(owner, members[i].UserID)
 		members[i].CanKick = guildCanKick(owner, userID, members[i].UserID)
 	}
-	return &GachaGuildView{Code: owner.Code, Name: owner.Name, LeaderID: owner.LeaderID, Members: members,
+	return &GachaGuildView{Notice: owner.Notice, ServerNow: now.UnixMilli(), Code: owner.Code, Name: owner.Name, LeaderID: owner.LeaderID, Members: members,
 		Level: level, XP: owner.XP, NextXP: nextXP, MemberLimit: guildCapacity(owner), Role: guildRole(owner, userID),
 		CanManage: guildCanManage(owner, userID), CanAssign: owner.LeaderID == userID,
 		Activity:          guildActivityView(state, owner, now),
@@ -506,6 +519,9 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 	result := &GachaActionResult{}
 	err = gachaTransaction(func(tx *gorm.DB) error {
 		var ownerPlayer GachaPlayer
+		if err := lockDueGachaGuildWars(tx, now); err != nil {
+			return err
+		}
 		var ownerState GachaGameState
 		var ownerMissing bool
 		loadOwner := func() error {
@@ -596,6 +612,9 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 			state.Guild = &GachaGuildState{Code: code, Name: owner.Guild.Name, LeaderID: leaderID, ContributionWeek: week}
 			ownerChanged = true
 		case "guild_leave":
+			if err := invalidateGuildWarRegistration(tx, userID, now); err != nil {
+				return err
+			}
 			if state.Guild == nil {
 				return ErrGachaGuild
 			}
@@ -609,13 +628,19 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 				}
 			}
 			state.Guild = nil
-		case "guild_attack", "guild_claim", "guild_listing", "guild_supply", "guild_supply_claim", "guild_shop", "guild_role", "guild_checkin", "guild_activity_claim", "guild_mission_claim":
+		case "guild_notice", "guild_attack", "guild_claim", "guild_listing", "guild_supply", "guild_supply_claim", "guild_shop", "guild_role", "guild_checkin", "guild_activity_claim", "guild_mission_claim":
 			if state.Guild == nil || ownerMissing || !validGachaGuildOwner(owner.Guild, leaderID, state.Guild.Code) ||
 				!slices.ContainsFunc(owner.Guild.Members, func(member GachaGuildMember) bool { return member.UserID == userID }) {
 				return ErrGachaGuild
 			}
 			resetGuildBoss(owner.Guild, now)
 			switch intent.Action {
+			case "guild_notice":
+				if err := applyGuildNotice(owner.Guild, userID, intent, now); err != nil {
+					return err
+				}
+				ownerChanged = true
+				result.Drops = append(result.Drops, "公会公告已更新")
 			case "guild_checkin", "guild_activity_claim", "guild_mission_claim":
 				if err := applyGuildActivity(state, owner.Guild, intent, result, now); err != nil {
 					return err
@@ -708,6 +733,9 @@ func applyGachaGuildKickAction(userID int, intent GachaActionIntent, now time.Ti
 	result := &GachaActionResult{}
 	err = gachaTransaction(func(tx *gorm.DB) error {
 		players := map[int]*GachaPlayer{}
+		if err := lockDueGachaGuildWars(tx, now); err != nil {
+			return err
+		}
 		for _, id := range ids {
 			player := &GachaPlayer{}
 			if err := lockForUpdate(tx).Where("user_id = ?", id).First(player).Error; err != nil {
@@ -753,6 +781,9 @@ func applyGachaGuildKickAction(userID int, intent GachaActionIntent, now time.Ti
 		}
 		resetGuildBoss(owner, now)
 		if err := applyGuildKick(owner, userID, targetID, states[targetID]); err != nil {
+			return err
+		}
+		if err := invalidateGuildWarRegistration(tx, targetID, now); err != nil {
 			return err
 		}
 		for _, id := range ids {

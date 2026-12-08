@@ -26,6 +26,9 @@ class GamePreviewTests(unittest.TestCase):
             'frontend/css/features/fleet.css': b'.fleet-board {}',
             'frontend/js/core/config.js': b'const apiBase = "";',
             'assets/portrait.webp': b'RIFF',
+            'assets/ui/module-replica/adventure/sunlit-archipelago.webp': b'RIFF',
+            'assets/ui/stage3/harbor-stage-bg.webp': b'RIFF',
+            'assets/ui/stage3/fx-summon-sheet.png': b'\x89PNG\r\n\x1a\n',
             'content/cards/c01/assets/portrait.webp': b'RIFF-card',
             'content/enemies/wolf/assets/portrait-cut.webp': b'RIFF-enemy',
             'content/bosses/abyss-lord/assets/portrait.webp': b'RIFF-boss',
@@ -80,6 +83,20 @@ class GamePreviewTests(unittest.TestCase):
                 self.assertNotIn('access_token', response)
         after = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in self.root.rglob('*') if path.is_file()}
         self.assertEqual(after, before)
+
+    def test_stage_three_scenes_and_sequences_are_served_as_images(self):
+        for name in ('harbor-stage-bg.webp', 'fx-summon-sheet.png'):
+            with self.subTest(name=name):
+                status, headers, content = self.request('/gacha/assets/ui/stage3/' + name)
+                self.assertEqual(status, 200)
+                self.assertEqual(headers['Content-Type'], 'image/webp' if name.endswith('.webp') else 'image/png')
+                self.assertTrue(content.startswith(b'RIFF' if name.endswith('.webp') else b'\x89PNG'))
+
+    def test_module_reference_webp_is_served(self):
+        status, headers, content = self.request('/gacha/assets/ui/module-replica/adventure/sunlit-archipelago.webp')
+        self.assertEqual(status, 200)
+        self.assertEqual(headers['Content-Type'], 'image/webp')
+        self.assertTrue(content.startswith(b'RIFF'))
 
     def test_source_environment_database_and_dev_files_are_not_served(self):
         for path in ('/gacha/.env', '/gacha/backend/model/gacha.go', '/gacha/scripts/preview.py', '/gacha/.local/data/game.db', '/backend/model/gacha.go', '/gacha/content/cards/c01/card.json'):

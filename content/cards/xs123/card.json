@@ -3,7 +3,7 @@
   "name": "封砚秋",
   "rarity": "SSR",
   "elem": "star",
-  "role": "support",
+  "role": "control",
   "atkType": "magic",
   "fxColor": "#ddbf79",
   "desc": "长栈粮家的长子封砚秋，八岁就知道哪个兄弟会在桌边打翻汤。他总抢先接住碗，家里人渐渐养成习惯，出错先问他为什么没管。一次卸粮，他提早躲过松脱的滑轮，两袋米仍泼进了水里。他怕脚夫被扣工钱，偷偷赔了米。船长叶刻湾次日把钱送还给他，账上清清楚楚：\"绳是我漏换的。\"成人后他宁愿给粮行养马，关了门给瘸马缝软蹄垫，吃会粘到嘴角的糯糕。试钟匠贺紬来比手脚，两人打了半日，贺紬忽然笑他嘴上还带着糖粉。他自己也笑得失了准头，两人便算打和。",
@@ -22,17 +22,21 @@
   "skills": {
     "normal": {
       "name": "封砚秋·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "糯壁",
-      "desc": "对一名敌人造成200%攻击伤害。",
-      "target": "enemy",
-      "cooldown": 3,
-      "mult": 2.0
+      "desc": "【糯团迎击】对敌方当前攻击最高者造成200%物攻；施放前可消耗1冷静，为自身获得1层技能无效，持续2次本人行动。已有技能无效则默认不再花冷静；无冷静时仍可攻击但没有保护。\n【识破破绽】糯壁的技能无效被敌方主动消耗时，给该施放者1枚可净化破绽，持续2次其行动；封砚秋下次主动直接攻击命中该人时额外50%物攻并消耗破绽，每大回合最多1次。过期、驱散或覆盖糯壁不生成破绽；附加段与原攻击共同受一次技能无效。",
+      "target": "specialist",
+      "cooldown": 3
+    },
+    "xs123-skill-2": {
+      "name": "压糕斩",
+      "desc": "【终结】消耗100怒气，对固定对角造成340%物攻；若该人在本次攻击前已经被捆绑，追加50%物攻并解除该捆绑。主攻击与破绽追加最多各兑现一次，不会把一次预判复制成多段反击。\n【压进的代价】可额外消耗1冷静，将本次伤害提高15%；默认冷静为2且目标生命比例不高于40%时使用，否则保留。追加伤害仍不能绕过护盾、无敌或技能无效；若没能击杀，失去的冷静也不返还。",
+      "target": "specialist"
     }
   },
   "img": "content/cards/xs123/assets/portrait.webp",
@@ -41,7 +45,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -63,13 +67,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 221804,
-        "sha256": "86dda36b71b869d7139f2d37dfbb1cd8932493fa597d4fbd10451fb6059d7cf2",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "e1613e3c084b28fea5df6bec82ab007ffc7ee5b3f0fa48813dd50b9e80f976dc",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1884802,
+        "sha256": "e1613e3c084b28fea5df6bec82ab007ffc7ee5b3f0fa48813dd50b9e80f976dc",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "image-e6931466-b372-4805-af7a-8ea14dc8513a.png",
@@ -88,13 +88,9 @@
           1530
         ],
         "file": "portrait-cut.webp",
-        "bytes": 202288,
-        "sha256": "c30773de2f1ba49722c616fba68b4bdcc18f9f6898ef6402fc38e196f859d772",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "2acc9d31b49abb978a77c214cc7777cd5bde09bcc906ff647612280bff1e4063",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1286526,
+        "sha256": "2acc9d31b49abb978a77c214cc7777cd5bde09bcc906ff647612280bff1e4063",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -626,6 +622,7 @@
       }
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -633,23 +630,16 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "糯壁",
+    "desc": "对一名敌人造成200%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 2.0
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs123/card.json",
-      "sha256": "f91d371d35dc9b891579390708e9ec2b0bafe2d7ffc437d16656669ef6dea558",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

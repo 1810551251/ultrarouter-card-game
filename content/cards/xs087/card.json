@@ -1,0 +1,672 @@
+{
+  "id": "xs087",
+  "name": "薛耳石",
+  "rarity": "S",
+  "elem": "earth",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#c6ac80",
+  "desc": "薛耳石办了个七人合唱班，自己五音不全，却能从儿童的口形认出谁唱到一半没吃饱。他背过一箱遭禁的歌本，其中一首只剩上半页，七个孩子各回家问祖辈，才凑齐尾句。雁十指幼年口吃，来学念词，耳石故意把那一句空给她，从未替她说完。护住别人开口的机会，是他愿意守在台前的原因。",
+  "base": {
+    "hp": 2001,
+    "atk": 192,
+    "def": 146,
+    "spd": 96,
+    "spAtk": 161,
+    "spDef": 140,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs087-basic",
+      "name": "薛耳石·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs087-skill-1",
+      "name": "摊山掌",
+      "desc": "造成160%物攻，减少20怒气；若其正在蓄力再减少10怒气，不自动免疫下一次攻击。",
+      "targetDescription": "敌方最高攻击者",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 160,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "怒气"
+        },
+        {
+          "value": 10,
+          "unit": "怒气"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs087-skill-2",
+      "name": "扶尾音",
+      "desc": "后排各净化沉默，下一次受到固定对角技能时伤害 -50%，持续 2 回合；仅减伤，不阻止状态。",
+      "targetDescription": "我方后排",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "还给你半句：本次真正解除沉默的后排友方，各额外回复5怒气，每人每大回合最多一次。未解除沉默者不获得怒气；固定对角减伤仍只消耗一次，不新增免控或缩短真实冷却。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 50,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs087-skill-3",
+        "name": "搬歌箱",
+        "desc": "指定目标本场第一次低于 30% 时，薛耳石给出 25 怒气，自己损失当前生命 10%（不致命）。",
+        "targetDescription": "雁十指或后排最低生命者",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "怒气"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs087-skill-4",
+        "name": "还声",
+        "desc": "本场第一次有友方解除混乱时，全体效果抵抗 +15% 持续 2 回合；不再反复刷新。",
+        "targetDescription": "我方全体",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 15,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs087/assets/portrait.webp",
+  "battleImg": "content/cards/xs087/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs087-portrait-source.png",
+        "sourceSha256": "2aebcafa4d2e0ad1c383b75b7abeab78d7ac86e0d954620e21e85dd52a4b70d6",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 280492,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs087-portrait-cut-source.png",
+        "sourceSha256": "f86aab62b566b0ddaec5922810d98d7134c8135db377c29b2b06c78b63085d6a",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 215936,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs087",
+    "number": 87,
+    "name": "薛耳石",
+    "title": "出声的山墙",
+    "rarity": "S",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "earth",
+    "elementLabel": "岩",
+    "color": "#c6ac80",
+    "group": "无主之地",
+    "faction": "钉址，排练谷口，黄漆歌箱放下的地方",
+    "origin": "天赋异能（摊山掌、还声）",
+    "address": "钉址，排练谷口，黄漆歌箱放下的地方",
+    "biography": "薛耳石办了个七人合唱班，自己五音不全，却能从儿童的口形认出谁唱到一半没吃饱。他背过一箱遭禁的歌本，其中一首只剩上半页，七个孩子各回家问祖辈，才凑齐尾句。雁十指幼年口吃，来学念词，耳石故意把那一句空给她，从未替她说完。护住别人开口的机会，是他愿意守在台前的原因。",
+    "appearance": "护歌的少女高挑端正，银灰长发从绛红软毡帽下垂落，帽侧一片窄耳翼轻遮左耳，像为听来的声音留着一个温柔的角落。她的蓝紫眼睛明净，笑时下眼睑弯得很浅。麻白衬衫配绀蓝背带长裙，短护肩和皮靴收出利落线条，背后的黄木歌箱以交叉肩带固定，箱角磨出了浅浅木色。她张开戴薄手套的双掌，五道淡金音梁缓缓撑起，视线却先落向最小声的那个人。即使手势有如展开一道屏障，眉目仍柔和得像在提醒大家，可以放心开口。",
+    "event": "排练谷里闯进一头被夹住腿的山兽，吼声压过了七个孩子的呼救。耳石没有照猎人的意思推倒兽，而是先举掌把孩子的声音送出来，听见他们喊\"夹子在后腿\"。他解了夹，兽脱身时撞伤他的左耳。新歌首演，七个孩子一起把节拍轻敲在木地板上，他坐在台口，终于也跟准了一整首。",
+    "abilities": [
+      {
+        "name": "摊山掌",
+        "description": "迎面来势汹汹，他把宽掌摊开，音梁先接正面最重的那一下。挡在他背后的孩子可以继续发声，看得见老人的脚跟已往下陷。掌的侧面没有第二堵墙，从边上擦来的东西，照样会碰伤他的耳朵和手臂。"
+      },
+      {
+        "name": "还声",
+        "description": "有人真在喊，只是声音被吼声或外力压下去，掌后那几道音梁会把原来的话重新递到前排。山兽号叫里于是可能冒出一句清清楚楚的\"在后腿\"。孩子如果只张嘴没能出声，梁下仍旧空着，他不能替孩子编完。"
+      },
+      {
+        "name": "扶尾音",
+        "description": "听见有人一句话将尽、还有半句要说，他把一条音梁的余力送到那人气息里，帮对方再换一口气，说完自己想说的词。他掌前会少一道可挡冲撞的梁。听者多听到一句，正因为有人肯拿自己眼前的一点遮挡去换。"
+      },
+      {
+        "name": "搬歌箱",
+        "description": "掌面撑开时，他可以慢慢挪步，让孩子们贴着他的背一同离开，庇护并非只能立在台口不动。若要自己弯腰用双手搬黄歌箱，掌得先收拢，透明音梁也会一起散开。因此散场搬箱和带人出门，他得分成两趟。"
+      }
+    ],
+    "related": "雁十指（幼年口吃的学生）、七个孩子、被夹腿的山兽",
+    "skills": [
+      {
+        "id": "xs087-skill-1",
+        "name": "摊山掌",
+        "type": "小技能",
+        "target": "敌方最高攻击者",
+        "text": "造成160%物攻，减少20怒气；若其正在蓄力再减少10怒气，不自动免疫下一次攻击。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "迎面来势汹汹，他把宽掌摊开，音梁先接正面最重的那一下。挡在他背后的孩子可以继续发声，看得见老人的脚跟已往下陷。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "摊山掌",
+        "quantities": [
+          {
+            "value": 160,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "怒气"
+          },
+          {
+            "value": 10,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs087-skill-2",
+        "name": "扶尾音",
+        "type": "必杀",
+        "target": "我方后排",
+        "text": "后排各净化沉默，下一次受到固定对角技能时伤害 -50%，持续 2 回合；仅减伤，不阻止状态。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "还给你半句：本次真正解除沉默的后排友方，各额外回复5怒气，每人每大回合最多一次。未解除沉默者不获得怒气；固定对角减伤仍只消耗一次，不新增免控或缩短真实冷却。",
+        "visual": "宽掌后一道道透明音梁倾向后排，梁里封住的半句话依次亮起；他主动卸去掌前一条护梁，把金色尾音递过众人肩头，让压低的声音重新抬起。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "扶尾音",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs087-skill-3",
+        "name": "搬歌箱",
+        "type": "被动",
+        "target": "雁十指或后排最低生命者",
+        "text": "指定目标本场第一次低于 30% 时，薛耳石给出 25 怒气，自己损失当前生命 10%（不致命）。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "掌面撑开时，他可以慢慢挪步，让孩子们贴着他的背一同离开，庇护并非只能立在台口不动。若要自己弯腰用双手搬黄歌箱，掌得先收拢，透明音梁也会一起散开。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "搬歌箱",
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "怒气"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs087-skill-4",
+        "name": "还声",
+        "type": "被动",
+        "target": "我方全体",
+        "text": "本场第一次有友方解除混乱时，全体效果抵抗 +15% 持续 2 回合；不再反复刷新。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "有人真在喊，只是声音被吼声或外力压下去，掌后那几道音梁会把原来的话重新递到前排。山兽号叫里于是可能冒出一句清清楚楚的\"在后腿\"。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "还声",
+        "quantities": [
+          {
+            "value": 15,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs087-basic",
+      "name": "薛耳石·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "孩子身高各异，偏能从梁与梁之间，看见他们嘴唇在动。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "摊山掌",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 2001,
+      "speed": 96,
+      "atk": 192,
+      "def": 146,
+      "spAtk": 161,
+      "spDef": 140
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与守护定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "摊山掌 · 专精",
+        "text": "后排首个硬控制被净化时全队 +10 怒气，每场限 1 次。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs034",
+        "targetIds": [
+          "xs034"
+        ],
+        "name": "薛耳石 × 雁十指",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs137",
+        "targetIds": [
+          "xs137"
+        ],
+        "name": "薛耳石 × 梅尽弦",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +12%",
+        "percent": 12,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs138",
+        "targetIds": [
+          "xs138"
+        ],
+        "name": "薛耳石 × 晏向隅",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +10%",
+        "percent": 10,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs034",
+        "name": "雁十指",
+        "type": "生平原句",
+        "text": "雁十指幼年口吃，来学念词，耳石故意把那一句空给她，从未替她说完。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Jaguar_D_Saul",
+      "originalName": "哈古瓦尔·D·萨乌罗",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "087-薛耳石出声的山墙",
+      "image": "assets/characters/Jaguar_D_Saul.jpg",
+      "face": "assets/characters/Jaguar_D_Saul-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c24",
+      "originalSkillNames": [
+        "巨手·拦截",
+        "文献守护·掩护撤离",
+        "活下去的约定",
+        "巨人的笑声"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "同一人每场只允许一次救助；治疗、领域与保命共用资源，用光体力或手术点后不能免费复活。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/tank",
+        "anchorIds": [
+          "c24"
+        ],
+        "anchorNames": [
+          "雨棠"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1740,
+          "atk": 160,
+          "def": 130,
+          "spd": 96,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 2001,
+          "atk": 192,
+          "def": 143,
+          "spd": 96,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 651,
+            "speed": 31,
+            "atk": 37,
+            "def": 65,
+            "spAtk": 31,
+            "spDef": 62
+          },
+          "base": {
+            "hp": 651,
+            "atk": 37,
+            "def": 65,
+            "spd": 31
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 651,
+          "mainAttack": 37,
+          "defense": 63.5,
+          "speed": 31
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.837837838,
+          "physicalDefense": 1.023622047,
+          "specialDefense": 0.976377953
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "掌的侧面没有第二堵墙，从边上擦来的东西，照样会碰伤他的耳朵和手臂。孩子如果只张嘴没能出声，梁下仍旧空着，他不能替孩子编完。",
+    "mechanic": {
+      "title": "出声的山墙",
+      "summary": "摊山掌：造成160%物攻，减少20怒气；若其正在蓄力再减少10怒气，不自动免疫下一次攻击。 扶尾音：后排各净化沉默，下一次受到固定对角技能时伤害 -50%，持续 2 回合；仅减伤，不阻止状态。",
+      "highlights": [
+        "摊山掌",
+        "还声",
+        "扶尾音",
+        "搬歌箱"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "摊山掌",
+        "text": "掌的侧面没有第二堵墙，从边上擦来的东西，照样会碰伤他的耳朵和手臂。"
+      },
+      {
+        "name": "还声",
+        "text": "孩子如果只张嘴没能出声，梁下仍旧空着，他不能替孩子编完。"
+      },
+      {
+        "name": "扶尾音",
+        "text": "听者多听到一句，正因为有人肯拿自己眼前的一点遮挡去换。"
+      },
+      {
+        "name": "搬歌箱",
+        "text": "因此散场搬箱和带人出门，他得分成两趟。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：绀蓝与麻白；辅色：绛红；点缀：黄木金。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs087-basic",
+          "name": "薛耳石·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "孩子身高各异，偏能从梁与梁之间，看见他们嘴唇在动。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "摊山掌"
+        },
+        "skills": [
+          {
+            "id": "xs087-skill-1",
+            "name": "摊山掌",
+            "type": "小技能",
+            "target": "敌方最高攻击者",
+            "text": "造成160%物攻，减少20怒气；若其正在蓄力再减少10怒气，不自动免疫下一次攻击。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "迎面来势汹汹，他把宽掌摊开，音梁先接正面最重的那一下。挡在他背后的孩子可以继续发声，看得见老人的脚跟已往下陷。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "摊山掌"
+          },
+          {
+            "id": "xs087-skill-2",
+            "name": "扶尾音",
+            "type": "必杀",
+            "target": "我方后排",
+            "text": "后排各净化沉默，下一次受到固定对角技能时伤害 -50%，持续 2 回合；仅减伤，不阻止状态。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "还给你半句：本次真正解除沉默的后排友方，各额外回复5怒气，每人每大回合最多一次。未解除沉默者不获得怒气；固定对角减伤仍只消耗一次，不新增免控或缩短真实冷却。",
+            "visual": "宽掌后一道道透明音梁倾向后排，梁里封住的半句话依次亮起；他主动卸去掌前一条护梁，把金色尾音递过众人肩头，让压低的声音重新抬起。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "扶尾音",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs087-skill-3",
+            "name": "搬歌箱",
+            "type": "被动",
+            "target": "雁十指或后排最低生命者",
+            "text": "指定目标本场第一次低于 30% 时，薛耳石给出 25 怒气，自己损失当前生命 10%（不致命）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "掌面撑开时，他可以慢慢挪步，让孩子们贴着他的背一同离开，庇护并非只能立在台口不动。若要自己弯腰用双手搬黄歌箱，掌得先收拢，透明音梁也会一起散开。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "搬歌箱"
+          },
+          {
+            "id": "xs087-skill-4",
+            "name": "还声",
+            "type": "被动",
+            "target": "我方全体",
+            "text": "本场第一次有友方解除混乱时，全体效果抵抗 +15% 持续 2 回合；不再反复刷新。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "有人真在喊，只是声音被吼声或外力压下去，掌后那几道音梁会把原来的话重新递到前排。山兽号叫里于是可能冒出一句清清楚楚的\"在后腿\"。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "还声"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "highAtk p160 drain20",
+    "ultimate": "rearTeam cleanse brace"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

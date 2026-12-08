@@ -1,0 +1,163 @@
+"""Import the battle workbench's text rules and cards; never decode images.
+
+Acquisition policy and legacy asset aliases belong to this game. Back up a
+working tree before importing; --check compares without modifying anything.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+DOC = ROOT/'docs/2026-12-08-battle-balance-sync'
+SCRIPTS = ['content/cards/catalog.js', 'content/monsters/catalog.js',
+           'roster/roster.js', 'battle/growth.js', 'battle/specialists.js',
+           'battle/company.js', 'battle/escort.js', 'battle/formation-actions.js',
+           'battle/formation-hooks.js', 'battle/formations.js',
+           'battle/equipment/catalog.js', 'battle/equipment/rules.js',
+           'battle/equipment/combat.js', 'battle/engine.js',
+           'battle/monsters/rules.js', 'battle/monsters/combat.js',
+           'battle/tower/mixed.js', 'battle/tower/catalog.js',
+           'battle/tower/core.js', 'battle/tower/server.js']
+
+
+def read(path):
+    return path.read_text(encoding='utf-8-sig')
+
+
+def load(path):
+    return json.loads(read(path))
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)+'\n'
+
+
+def patch(text, old, new):
+    if text.count(old) != 1:
+        raise ValueError('Source anchor changed: '+old[:100])
+    return text.replace(old, new)
+
+
+def sync(source, check=False, text_only=False):
+    changes, assets, report, hashes = {}, [], [], {}
+    cultivation = load(ROOT/'backend/model/catalogs/gacha_cultivation.json')
+    roles = {'assault': 'sdps', 'sniper': 'sdps', 'caster': 'adps', 'control': 'support', 'healer': 'heal'}
+    templates = {role: load(source/f'content/cards/{identity}/card.json')['skills']['skill'] for role, identity in [('sdps', 'c11'), ('adps', 'c01'), ('tank', 'c07'), ('heal', 'c02'), ('support', 'c03')]}
+    ids = load(source/'content/cards/index.json')['ids']
+    local_ids = load(ROOT/'content/cards/index.json')['ids']
+    for identity in ids:
+        rel = Path('content/cards')/identity/'card.json'
+        card, old = load(source/rel), load(ROOT/rel) if (ROOT/rel).exists() else {}
+        if card['id'] != identity or card.get('combatStatus') != 'configured':
+            raise ValueError('Incomplete source card: '+identity)
+        hashes[rel.as_posix()] = hashlib.sha256((source/rel).read_bytes()).hexdigest()
+        # Preserve the source rarity throughout gameplay and the atlas.
+        source_rarity = card['rarity']
+        card.pop('sourceRarity', None)
+        role = roles.get(card['role'], card['role'])
+        card['cultivationRole'] = old.get('cultivationRole', old.get('role', role))
+        card['cultivationRole'] = roles.get(card['cultivationRole'], card['cultivationRole'])
+        legacy_skill = old.get('skills', {}).get('skill', {})
+        if old.get('availability') == 'preview' or not any(legacy_skill.get(k) for k in ['mult', 'healMult', 'shieldMult', 'teamAtkUp']):
+            legacy_skill = templates[card['cultivationRole']]
+        card['cultivationSkill'] = old.get('cultivationSkill', legacy_skill)
+        cultivation['weapons'].setdefault(identity, {'name': card['name']+'·随身器具', 'stat': {'tank': 'def', 'heal': 'hp'}.get(card['cultivationRole'], 'atk')})
+        if card['role'] not in cultivation['milestones']:
+            cultivation['milestones'][card['role']] = cultivation['milestones'][role]
+        for key in ['sources', 'legacyImages', 'matBonus', 'dupGain', 'milestone']:
+            if key in old and (key != 'sources' or old[key]):
+                card[key] = old[key]
+        card.setdefault('sources', ['summon'])
+        card.setdefault('dupGain', {'B': 8, 'A': 8, 'R': 8, 'SR': 15, 'S': 15, 'SSR': 25}[card['rarity']])
+        if card['rarity'] in {'SR', 'SSR'} and 'voyage' in card.get('sources', []):
+            card['sources'] = [s for s in card['sources'] if s != 'summon']
+        card.setdefault('matBonus', 0)
+        for field in ['img', 'battleImg']:
+            relasset = Path(card[field])
+            if not relasset.is_relative_to(Path('content/cards')/identity/'assets') or '..' in relasset.parts or relasset.suffix != '.webp':
+                raise ValueError('Unscoped art path: '+str(relasset))
+            if not (source/relasset).is_file():
+                raise ValueError('Missing source asset: '+str(relasset))
+            # Existing art belongs to the working tree. Copy missing files only.
+            if not (ROOT/relasset).exists():
+                if text_only:
+                    raise ValueError('Text-only sync requires an existing asset: '+str(relasset))
+                assets.append(relasset)
+        fields = sorted(k for k in card.keys() | old.keys() if card.get(k) != old.get(k))
+        changes[rel] = encode(card)
+        report.append({'id': identity, 'name': card['name'], 'new': not old,
+                       'changedFields': fields, 'promoted': old.get('availability') == 'preview',
+                       'profile': card.get('combatProfile', 'legacy'), 'sources': card['sources'],
+                       'sourceRarity': source_rarity, 'gameRarity': card['rarity']})
+    changes[Path('content/cards/index.json')] = encode({'schemaVersion': 1, 'ids': ids+[i for i in local_ids if i not in ids]})
+    changes[Path('backend/model/catalogs/gacha_cultivation.json')] = encode(cultivation)
+    scripts = [read(source/f) for f in SCRIPTS]
+    for f, text in zip(SCRIPTS, scripts):
+        hashes[f] = hashlib.sha256(text.encode()).hexdigest()
+    # Keep the live server equipment economy and the source's legacy base map.
+    catalogs = {key: load(ROOT/f'backend/model/catalogs/gacha_{file}.json') for key, file in [('chips', 'chips_v4'), ('gems', 'gems'), ('curios', 'curios')]}
+    scripts[10] += '\nObject.assign(globalThis.FrostEquipmentCatalog,'+json.dumps(catalogs, ensure_ascii=False, separators=(',', ':'))+');\n'
+    scripts[12] = patch(scripts[12], 'ctx.equipmentCounterplayHit=', "ctx.equipmentCut=cut;ctx.equipmentStrip=strip;ctx.equipmentCounterFactor=u=>1-cutValue(u,'counter_cut')/100;\n    ctx.equipmentCounterplayHit=")
+    # Match-wide equipment counters survive consecutive tournament bouts.
+    scripts[12] = patch(scripts[12], 'const immortalUsed={},teamRescueUsed={};', "const immortalUsed={},teamRescueUsed={};for(const u of initialUnits){immortalUsed[u.side]||=!!u.native?.carry?.teamImmortalUsed;teamRescueUsed[u.side]||=!!u.native?.carry?.teamRescueUsed;}\n    ctx.serverEquipmentCarry=u=>({teamImmortalUsed:!!immortalUsed[u.side],teamRescueUsed:!!teamRescueUsed[u.side]});")
+    scripts[12] = scripts[12].replace('h.shieldRemoved=strip(t,value)', 'h.shield_removed=strip(t,value)')
+    # Periodic damage cannot repeatedly trigger offensive equipment counters.
+    scripts[13] = patch(scripts[13], '{special:true, power:pulse.power, noCrit:true}', '{special:true, power:pulse.power, noCrit:true, periodic:true}')
+    # Serialise the actual formation slot even when no joinery unit is present.
+    scripts[13] = patch(scripts[13], 'if(unit.equipment)result.equipment=', 'result.position=unit.slot;result.poison_layers=unit.dotT>0?(unit.poison_layers||0):0;\n    if(unit.status)result.monsterStates=Object.entries(unit.status).map(([id,s])=>({id,name:globalThis.FrostMonsterCombat?.labels?.[id]||id,turns:Math.max(0,Math.round(s.turns||0))}));\n    if(unit.equipment)result.equipment=')
+    scripts[13] = patch(scripts[13], 'host.FrostEngine = api;', 'host.FrostEngine = api;\n  host.FrostServerCombatCore=Object.freeze({createCombat,act,initial,snapshot,initialUnit,impact,damage,tickStatuses,normalTarget,effectiveAttack,effectiveSpecial,seededRandom});')
+    # Native PvE waves can contain a named card defender too. Initialise the
+    # source modules when either side needs them, while retaining wave scopes.
+    scripts[13] = patch(scripts[13], "const company=allies.some", "const participants=[...allies,...waves.flat()];\n    const company=participants.some")
+    scripts[13] = patch(scripts[13], "!allies.some(u=>u.pvp||", "!participants.some(u=>u.pvp||")
+    scripts[13] = patch(scripts[13], "if(allies.some(u=>u.card?.combatProfile==='formation'))", "if(participants.some(u=>u.card?.combatProfile==='formation'))")
+    scripts[13] = patch(scripts[13], 'function createCombat(allies,waves,rng,options={}) {', 'function createCombat(allies,waves,rng,options={}) {\n    for(const u of [...allies,...waves.flat()]){u.serverInitialRage=u.rage;u.rage=0;}')
+    scripts[13] = patch(scripts[13], 'function equipCombat(context,allies,waves,rng){', 'function equipCombat(context,allies,waves,rng){\n    for(const u of [...allies,...waves.flat()]){u.sourceOpeningRage=u.rage;u.rage=Math.min(100,(u.serverInitialRage||0)+(u.native?.carry?.continuing?0:u.sourceOpeningRage));delete u.serverInitialRage;}')
+    # Paid awakening routes also apply when every equipment slot is empty.
+    scripts[13] = patch(scripts[13], 'if(![...allies,...waves.flat()].some(u=>u.equipment))return context;', '')
+    scripts[16] = patch(scripts[16], 'let insideMonster=false;', 'let insideMonster=false;let activeMonsterSkill=null;')
+    scripts[16] = patch(scripts[16], 'monster:true,detail:e', "skill_key:activeMonsterSkill?.id||e.skill||'',monster:true,detail:e")
+    scripts[16] = patch(scripts[16], 'passive:true,targets:[hit],monster:true', "passive:true,skill_key:activeMonsterSkill?.id||'',targets:[hit],monster:true")
+    scripts[16] = patch(scripts[16], 'const chosen=b.choose(u);const success=chosen&&b.cast(u,chosen.id);', 'const chosen=b.choose(u);let success;activeMonsterSkill=chosen;try{success=chosen&&b.cast(u,chosen.id);}finally{activeMonsterSkill=null;}')
+    scripts[16] = patch(scripts[16], "skill:chosen?.type==='主动',skill_name", "skill_key:chosen?.id,skill:chosen?.type==='主动',skill_name")
+    scripts[16] = patch(scripts[16], 'const n=R.shareDamage(b,a,t,Math.round(amount*(o.scaled?1:b.copyScale??1)),o);', 'const n=R.shareDamage(b,a,t,Math.round(amount*(o.scaled?1:b.copyScale??1)*(o.counter||o.reflection?(ctx.equipmentCounterFactor?.(a)??1):1)),o);')
+    scripts[18] = patch(scripts[18], "if(a.girlId.startsWith('xs'))v*=", "if(a.girlId.startsWith('xs')&&!o.hostAwakening)v*=")
+    scripts[18] = patch(scripts[18], "if(u.maxHp<1)throw Error('服务器生命无效');", "u.rage=Math.min(100,u.rage+(u.sourceOpeningRage||0));if(u.maxHp<1)throw Error('服务器生命无效');")
+    # A server-owned adapter is appended after source rules in every runtime.
+    adapters = [read(ROOT/'backend/runtime/battle-report.js'), read(ROOT/'backend/runtime/combat.js'), read(ROOT/'backend/runtime/cultivation.js'), read(ROOT/'backend/runtime/equipment-counterplay.js')]
+    for kind in ['tower', 'migration']:
+        rel = Path(f'backend/model/catalogs/gacha_{kind}_runtime.json')
+        bundle = load(ROOT/rel)
+        bundle['sourceCombatVersion'] = 'workbench-20261208'
+        bundle['hashes'] = {f: hashes[f] for f in SCRIPTS[:20 if kind == 'tower' else 17]}
+        bundle['scripts'] = (scripts[:] if kind == 'tower' else scripts[:17]+[read(ROOT/'backend/runtime/migration.js')])+adapters
+        bundle['scriptHashes'] = [hashlib.sha256(text.encode()).hexdigest() for text in bundle['scripts']]
+        changes[rel] = encode(bundle)
+    changed = [str(p) for p, value in changes.items() if not (ROOT/p).exists() or read(ROOT/p) != value]
+    if check:
+        if changed or assets:
+            raise ValueError('Battle import out of date: '+', '.join(changed+list(map(str, assets))))
+        print('Battle source, cards and embedded engines verified.')
+        return
+    for p, value in changes.items():
+        if (ROOT/p).exists() and read(ROOT/p) == value:
+            continue
+        (ROOT/p).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT/p).write_text(value, encoding='utf-8')
+    for p in assets:
+        (ROOT/p).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source/p, ROOT/p)
+    DOC.mkdir(parents=True, exist_ok=True)
+    (DOC/'comparison.json').write_text(encode({'sourceCount': len(ids), 'previousCount': len(local_ids), 'newCount': sum(c['new'] for c in report), 'promotedCount': sum(c['promoted'] for c in report), 'imagesInspected': False, 'cards': report, 'sourceHashes': hashes}), encoding='utf-8')
+    print(f'Synchronized {len(ids)} cards; copied {len(assets)} missing opaque assets; updated both embedded engines.')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('--check', action='store_true')
+    parser.add_argument('--text-only', action='store_true', help='Never read or copy image bytes; fail if an asset is missing.')
+    args = parser.parse_args()
+    sync(args.source.resolve(), args.check, args.text_only)

@@ -37,10 +37,6 @@
   "desc": "锁链使，控制敌方关键单位。",
   "battleImg": "content/cards/c14/assets/portrait-cut.webp",
   "fxColor": "#9a7aff",
-  "legacyImages": {
-    "assets/c14-fusuo.webp": "content/cards/c14/assets/portrait.webp",
-    "assets/c14-fusuo-cut.webp": "content/cards/c14/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -301,8 +297,20 @@
     "visualAge": "青年少女",
     "palette": "墨紫与深黑为主，银链、亮紫晶石和灰紫条纹点缀"
   },
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "禁锢之链",
+    "mult": 1.2,
+    "target": "enemy",
+    "stunChance": 0.6,
+    "stunTurns": 1,
+    "desc": "对单体造成120%攻击伤害，60%概率使其眩晕1回合（受效果命中影响）"
+  },
   "sources": [
-    "summon",
     "voyage"
-  ]
+  ],
+  "legacyImages": {
+    "assets/c14-fusuo.webp": "content/cards/c14/assets/portrait.webp",
+    "assets/c14-fusuo-cut.webp": "content/cards/c14/assets/portrait-cut.webp"
+  }
 }

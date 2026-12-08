@@ -1,12 +1,5 @@
 {
   "id": "c12",
-  "sources": [
-    "crew",
-    "summon",
-    "world",
-    "voyage",
-    "growth"
-  ],
   "name": "苺",
   "rarity": "R",
   "elem": "plant",
@@ -43,10 +36,14 @@
   "desc": "庭院草药少女，单体急救。",
   "battleImg": "content/cards/c12/assets/portrait-cut.webp",
   "fxColor": "#8ff0b6",
-  "legacyImages": {
-    "assets/c12-mei.webp": "content/cards/c12/assets/portrait.webp",
-    "assets/c12-mei-cut.webp": "content/cards/c12/assets/portrait-cut.webp"
-  },
+  "codexStat": "hp",
+  "sources": [
+    "crew",
+    "summon",
+    "world",
+    "voyage",
+    "growth"
+  ],
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -281,5 +278,16 @@
     "visualAge": "青年少女",
     "palette": "草莓粉与奶油白为主，嫩叶绿、莓红与柔棕点缀"
   },
-  "codexStat": "hp"
+  "cultivationRole": "heal",
+  "cultivationSkill": {
+    "name": "生命花束",
+    "mult": 0,
+    "target": "ally",
+    "healMult": 2.6,
+    "desc": "治疗当前生命最低的队友（260%攻击）"
+  },
+  "legacyImages": {
+    "assets/c12-mei.webp": "content/cards/c12/assets/portrait.webp",
+    "assets/c12-mei-cut.webp": "content/cards/c12/assets/portrait-cut.webp"
+  }
 }

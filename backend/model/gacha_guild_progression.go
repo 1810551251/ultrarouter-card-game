@@ -635,6 +635,9 @@ func syncGachaGuildProgress(state *GachaGameState, now time.Time) error {
 }
 
 func validateGachaGuildIntent(intent GachaActionIntent) error {
+	if intent.Action == "guild_notice" {
+		return validateGuildNoticeIntent(intent)
+	}
 	if slices.Contains([]string{"guild_checkin", "guild_activity_claim", "guild_mission_claim"}, intent.Action) {
 		return validateGuildActivityIntent(intent)
 	}
@@ -876,7 +879,7 @@ func simulateGuildRaid(state *GachaGameState, owner *GachaGuildState, index int,
 		allies: allies, waves: [][]*gachaCombatUnit{{boss}}, rng: rng, formula: gachaCatalog.Formula, report: report,
 		mechanic: rule.Mechanic, guildAfflictions: slices.Clone(rule.Afflictions), roundLimit: 20,
 	}
-	return battle.fight(20), nil
+	return battle.run(20)
 }
 
 func guildRaidDamage(report *GachaBattleReport) int {

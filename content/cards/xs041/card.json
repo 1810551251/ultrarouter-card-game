@@ -3,7 +3,7 @@
   "name": "甘檐声",
   "rarity": "SSR",
   "elem": "fire",
-  "role": "sdps",
+  "role": "assault",
   "atkType": "melee",
   "fxColor": "#ee9265",
   "desc": "甘檐声头一条船被官差征走时，她躲在床底，听他们喊船名也没敢答。干儿子苗燧白把剩饭端到床下，两人约定：以后自家船上，胆小的人也有位置。她后来牵头阻止征船，赎过斗场工人班蚀，把祝野杏视若家人，也罚过拿一船鸡蛋打赌的叶刻湾。这支船队的人未必都赞同她，却都记得一条：上过她的船，干活的日子就不会被从工钱簿上划去。",
@@ -21,20 +21,140 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs041-basic",
       "name": "甘檐声·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
-      "rageGain": 35,
-      "mult": 1
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
     },
     "skill": {
+      "atlasSkillId": "xs041-skill-1",
       "name": "敲骨海震",
-      "desc": "对一名敌人造成170%攻击伤害。",
-      "target": "enemy",
+      "desc": "170% 物攻；前排 +60%，并有 70% 概率破甲 2 回合；全体附潮湿 1 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "targetDescription": "敌方全体",
       "cooldown": 3,
-      "mult": 1.7
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 170,
+          "unit": "%"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs041-skill-2",
+      "name": "裂响递手·断舷",
+      "desc": "220% 物攻；护盾额外损失 100% 物攻的吸收量（溢出不转生命）；前排破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "targetDescription": "敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "裂响递手：实际击破至少一份护盾后，攻击最高的另一名友方获得余响（下次主动攻击伤害 +5%，1 回合）。每次施放仅一份。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 220,
+          "unit": "%"
+        },
+        {
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs041-skill-3",
+        "name": "以背代舷",
+        "desc": "每名后排本场第一次降至 40% 以下时，甘檐声获得 1 层怒涛（双攻 +10%，上限 3），该后排获得 8% 甘檐声最大生命的护盾。",
+        "targetDescription": "我方后排",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 40,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 8,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs041-skill-4",
+        "name": "木记末锤",
+        "desc": "首次致命伤时，先以 150% 物攻震动敌方全体再阵亡；不复活，每场一次。",
+        "targetDescription": "敌方全体",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
   },
   "img": "content/cards/xs041/assets/portrait.webp",
   "battleImg": "content/cards/xs041/assets/portrait-cut.webp",
@@ -42,7 +162,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "appearanceVersion": 2,
     "palette": "炭黑与铁锈红为主，雾银发色、哑金和船木棕点缀",
     "importedAt": "2026-12-03",
@@ -51,32 +171,22 @@
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 炭黑与铁锈红为主，雾银发色、哑金和_1796283927622-q203o6cnukp_01.png",
         "sourceSha256": "0c6854115282d0eea5072efccb30e41823c0920d128f2a1856ee3215c712d92b",
-        "sha256": "9be9c6400b539209ab369135fc488288e7855ecc3e443d06012fec4283c5e955",
+        "sha256": "bc5a0abaa67043a9d516fac0bda79b38685b221ea0757c55b510beff8c7807cd",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 241826,
-        "originalWebpSha256": "bc5a0abaa67043a9d516fac0bda79b38685b221ea0757c55b510beff8c7807cd",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-508db10d-d694-4ea5-84dd-baf1f8f56605.png",
         "sourceSha256": "5568866867c7f3b9f6c4121eb5546feb1063bdaac798140a78c11c49317c55b0",
-        "sha256": "8e94dbdca9c9e6711e5bdb26d84de4633ac275a05a852ba599b2d68a5105a30a",
+        "sha256": "885034d09f57a75dbcbda5e1acdb42baddb3cb5a05ac30190e3113018dfc6f11",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.642186,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 161322,
-        "originalWebpSha256": "885034d09f57a75dbcbda5e1acdb42baddb3cb5a05ac30190e3113018dfc6f11",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -641,25 +751,18 @@
     "small": "all p170 wet",
     "ultimate": "all p220 armor"
   },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "敲骨海震",
+    "desc": "对一名敌人造成170%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 1.7
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 25,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs041/card.json",
-      "sha256": "d2eaa71319a0b7285bb7e477a8faf0250a8764f47eeeda87296d6927a6a354a7",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 25
 }

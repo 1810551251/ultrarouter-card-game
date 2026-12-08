@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "separate-cutout",
@@ -125,13 +125,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 167960,
-        "sha256": "7aa039c2252c67d7cdf27c9e021a19e4ba82734acfc5d17f5404e9d4005535f2",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "14fa11db29b2198e803104a6741d4b0bdf3bb1b3395d6a9e9db18bd5159e4ab5",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1670190,
+        "sha256": "14fa11db29b2198e803104a6741d4b0bdf3bb1b3395d6a9e9db18bd5159e4ab5",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "image-288b13f5-2861-4858-a8db-62dd25e0e7fa.png",
@@ -150,13 +146,9 @@
           1527
         ],
         "file": "portrait-cut.webp",
-        "bytes": 181292,
-        "sha256": "0e4d5bcae4202494e5ef631f742a76f8894eaaa05a345943dd6eb9463fc48ae7",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "25ec05bf3d79a29fcda5085b842bfb87185e0b235430eddc72d5d21ff42d06b0",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1219460,
+        "sha256": "25ec05bf3d79a29fcda5085b842bfb87185e0b235430eddc72d5d21ff42d06b0",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -385,19 +377,19 @@
     "ultimate": "marked transferInk"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs149/card.json",
-      "sha256": "2546c582994080e63b5d28efe821e06c5458c0420991a10de6de3cd4bf5c34a3"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
 }

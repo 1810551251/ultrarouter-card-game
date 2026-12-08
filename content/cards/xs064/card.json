@@ -1,0 +1,591 @@
+{
+  "id": "xs064",
+  "name": "庄钉月",
+  "rarity": "A",
+  "elem": "dark",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "庄钉月替雾林人做葬鞋，却最爱修活孩子的旧鞋底。富人给长辈选从未踩地的新底，她看的则是鞋内侧磨损：这人爱走快路、常抱孩子，还是总拖着一只病脚。因为身量矮，她能从架空屋底穿街。她拿一双破鞋的磨痕当面拆穿过岑枝哨卖的假路图，没有收封口费，让对方把修鞋钱照价付给走了冤路的旅客。",
+  "base": {
+    "hp": 1092,
+    "atk": 111,
+    "def": 65,
+    "spd": 102,
+    "spAtk": 165,
+    "spDef": 81,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 15
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs064-basic",
+      "name": "庄钉月·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs064-skill-1",
+      "name": "沿影缝底",
+      "desc": "造成 100% 特攻，80% 概率捆绑 1 回合。",
+      "targetDescription": "当前攻击最高敌人",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs064-skill-2",
+      "name": "同线拖步",
+      "desc": "主目标受 150% 特攻 并捆绑 1 回合；同列伙伴仅受减速 30% 1 回合，避免一技双封全部行动。",
+      "targetDescription": "最高攻击敌人与其同列伙伴",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "主针回光：本次主目标成功被捆绑后，庄钉月恢复5怒气。每次施放一次；同列减速不重复触发，不把第二个目标也改成捆绑。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 150,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs064-skill-3",
+        "name": "架底潜行",
+        "desc": "不被最高生命锁定规则选中，除非只剩庄钉月一人；固定对角和范围仍能命中，不能当作全面隐匿。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs064/assets/portrait.webp",
+  "battleImg": "content/cards/xs064/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs064-portrait-source.png",
+        "sourceSha256": "c5d4771c74468e2a67ef4090f7d543b4eee74d9e511d1eab11ff54640b52f34a",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 326456,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs064-portrait-cut-source.png",
+        "sourceSha256": "f6e06ab5eec70afb26cd1b3487913ed46ad597ee9d1c809bc25188d53faee9a7",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 193380,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs064",
+    "number": 64,
+    "name": "庄钉月",
+    "title": "给影子缝底的人",
+    "rarity": "A",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "旧火与潮路",
+    "faction": "雾林架空屋底",
+    "origin": "手艺（补鞋）＋器物（银针）",
+    "address": "钉址·雾林架空屋底（葬鞋铺）",
+    "biography": "庄钉月替雾林人做葬鞋，却最爱修活孩子的旧鞋底。富人给长辈选从未踩地的新底，她看的则是鞋内侧磨损：这人爱走快路、常抱孩子，还是总拖着一只病脚。因为身量矮，她能从架空屋底穿街。她拿一双破鞋的磨痕当面拆穿过岑枝哨卖的假路图，没有收封口费，让对方把修鞋钱照价付给走了冤路的旅客。",
+    "appearance": "缝影的少女娇小秀丽，灰紫卷发拢成高高的团髻，几缕软发沿脸侧垂落，发间一枚月白线轴簪像小小的满月。她的棕紫眼睛微微上挑，专注时睫毛几乎掠到脸颊。月白泡袖衬衣配栗棕围裙裙，腰侧针袋用深紫滚边，膝前缝着柔软皮护片，圆头靴上各扣一颗银星。她跪下一边膝，指尖把银线轻轻拉直，细针落向影边时像挑起一圈轻雾。看见旁人的鞋底磨破，她先抿唇笑一下，再把最厚的补片往手边挪，计较的总是别人走路疼不疼。",
+    "event": "一名贵客本雇她守婚宴的礼钱箱，见新妇离开，改叫她把人钉住，说只想请她吃完这席饭。庄钉月从屋底看得明白，贵客的副手手里备了捆人的绳。她反手把主针落在追赶者的影里，新妇走掉，副手只是慢了半拍，趁乱把礼钱箱拖走了。账面上她确实收过守箱钱，便拿半间铺子抵了债。另一半挂着双旧鞋，仍肯给想自己走远路的人补底。",
+    "abilities": [
+      {
+        "name": "沿影缝底",
+        "description": "她得有一块下得去实针的泥地，也得看得见与那个人连在一起的影。银针顺影边穿进土里，线一收，本人的鞋没有被碰过，脚却迈不开。出来的是一条真线，不是一道无物可解的禁令，割断它，那人的下一个步子仍归自己。"
+      },
+      {
+        "name": "同线拖步",
+        "description": "主针已缝住一枚影边，她可用同一根线从另一人的影旁带过。那个人再往前走，会像鞋底拖着一小截没剪净的线头，脚步慢下去，仍然能动。第一处主针和后来带上的活线轻重不同，不能因为两人都在一根线上，就说两人都被钉牢。"
+      },
+      {
+        "name": "重影稳针",
+        "description": "对方脚边已有重物压实，或人因别的缘故暂时不能动，灰影的边就停得稳，她的第一针更容易落准。但让针脚成立的是人与这片影仍相连，若把照明的灯挪走，影子换向，地上纵然留下一排极漂亮的针孔，也已留不住那双脚。"
+      },
+      {
+        "name": "架底潜行",
+        "description": "她俯身沿架空屋下的柱影走，低矮的轮廓几乎与横梁下面的一截灰暗并在一起。只留神窗台和栏杆的人，很难在满地柱影里选中她，给了她贴地穿行的机会。到了开阔处没有柱子，或屋底屋顶都被照得通亮，她仍是原来那个人，一眼就看得见。"
+      }
+    ],
+    "related": "岑枝哨、莫垂星、新妇、贵客",
+    "skills": [
+      {
+        "id": "xs064-skill-1",
+        "name": "沿影缝底",
+        "type": "小技能",
+        "target": "当前攻击最高敌人",
+        "text": "造成 100% 特攻，80% 概率捆绑 1 回合。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她得有一块下得去实针的泥地，也得看得见与那个人连在一起的影。银针顺影边穿进土里，线一收，本人的鞋没有被碰过，脚却迈不开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "沿影缝底",
+        "quantities": [
+          {
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs064-skill-2",
+        "name": "同线拖步",
+        "type": "必杀",
+        "target": "最高攻击敌人与其同列伙伴",
+        "text": "主目标受 150% 特攻 并捆绑 1 回合；同列伙伴仅受减速 30% 1 回合，避免一技双封全部行动。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "主针回光：本次主目标成功被捆绑后，庄钉月恢复5怒气。每次施放一次；同列减速不重复触发，不把第二个目标也改成捆绑。",
+        "visual": "主针钉住最强者的影边，银线从同列另一道影子旁轻轻带过；主影在针脚处收紧，旁影只拖起一截松线，仍留着能迈出的脚步。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "同线拖步",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 150,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs064-skill-3",
+        "name": "架底潜行",
+        "type": "被动",
+        "target": "自身",
+        "text": "不被最高生命锁定规则选中，除非只剩庄钉月一人；固定对角和范围仍能命中，不能当作全面隐匿。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她俯身沿架空屋下的柱影走，低矮的轮廓几乎与横梁下面的一截灰暗并在一起。只留神窗台和栏杆的人，很难在满地柱影里选中她，给了她贴地穿行的机会。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "架底潜行",
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs064-basic",
+      "name": "庄钉月·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "等针尖落向泥地，人的影边却忽然翘出纤细的一线白，像真有一层软皮在那里等她落针。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "沿影缝底",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1092,
+      "speed": 102,
+      "atk": 111,
+      "def": 65,
+      "spAtk": 165,
+      "spDef": 81
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与控制定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "沿影缝底 · 专精",
+        "text": "目标已有重压时捆绑基础概率 +10%。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs032",
+        "targetIds": [
+          "xs032"
+        ],
+        "name": "庄钉月 × 岑枝哨",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +4%",
+        "percent": 4,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "庄钉月 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +10%",
+        "percent": 10,
+        "stat": "spatk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs032",
+        "name": "岑枝哨",
+        "type": "生平原句",
+        "text": "她拿一双破鞋的磨痕当面拆穿过岑枝哨卖的假路图，没有收封口费，让对方把修鞋钱照价付给走了冤路的旅客。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "leo",
+      "originalName": "雷欧",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "064-庄钉月给影子缝底的人",
+      "image": "assets/characters/leo.jpg",
+      "face": "assets/characters/leo-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c02+c20+c21",
+      "originalSkillNames": [
+        "缝缝·缝止",
+        "缝缝·固定线",
+        "小人潜入"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "捆绑允许普攻反打；驱散重力场不会产生流星，反复逼藤虎守护可延迟三场成组。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/control",
+        "anchorIds": [
+          "c02",
+          "c20",
+          "c21"
+        ],
+        "anchorNames": [
+          "小满",
+          "暖弦",
+          "柚芽"
+        ],
+        "anchorWeights": [
+          0.333333333,
+          0.333333333,
+          0.333333333
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 910,
+          "atk": 131.666666667,
+          "def": 66.666666667,
+          "spd": 102,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 15
+        },
+        "anchorBase": {
+          "hp": 1092,
+          "atk": 164.583333333,
+          "def": 73.333333333,
+          "spd": 102,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 15
+        },
+        "original": {
+          "stats": {
+            "hp": 325,
+            "speed": 52,
+            "atk": 27,
+            "def": 28,
+            "spAtk": 40,
+            "spDef": 35
+          },
+          "base": {
+            "hp": 325,
+            "atk": 27,
+            "def": 28,
+            "spd": 52
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 325,
+          "mainAttack": 40,
+          "defense": 31.5,
+          "speed": 52
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.675,
+          "physicalDefense": 0.888888889,
+          "specialDefense": 1.111111111
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "出来的是一条真线，不是一道无物可解的禁令，割断它，那人的下一个步子仍归自己。第一处主针和后来带上的活线轻重不同，不能因为两人都在一根线上，就说两人都被钉牢。",
+    "mechanic": {
+      "title": "给影子缝底的人",
+      "summary": "沿影缝底：造成 100% 特攻，80% 概率捆绑 1 回合。 同线拖步：主目标受 150% 特攻 并捆绑 1 回合；同列伙伴仅受减速 30% 1 回合，避免一技双封全部行动。",
+      "highlights": [
+        "沿影缝底",
+        "同线拖步",
+        "重影稳针",
+        "架底潜行"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "沿影缝底",
+        "text": "出来的是一条真线，不是一道无物可解的禁令，割断它，那人的下一个步子仍归自己。"
+      },
+      {
+        "name": "同线拖步",
+        "text": "第一处主针和后来带上的活线轻重不同，不能因为两人都在一根线上，就说两人都被钉牢。"
+      },
+      {
+        "name": "重影稳针",
+        "text": "但让针脚成立的是人与这片影仍相连，若把照明的灯挪走，影子换向，地上纵然留下一排极漂亮的针孔，也已留不住那双脚。"
+      },
+      {
+        "name": "架底潜行",
+        "text": "到了开阔处没有柱子，或屋底屋顶都被照得通亮，她仍是原来那个人，一眼就看得见。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：栗棕与月白；辅色：暗紫；点缀：银。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs064-basic",
+          "name": "庄钉月·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "等针尖落向泥地，人的影边却忽然翘出纤细的一线白，像真有一层软皮在那里等她落针。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "沿影缝底"
+        },
+        "skills": [
+          {
+            "id": "xs064-skill-1",
+            "name": "沿影缝底",
+            "type": "小技能",
+            "target": "当前攻击最高敌人",
+            "text": "造成 100% 特攻，80% 概率捆绑 1 回合。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她得有一块下得去实针的泥地，也得看得见与那个人连在一起的影。银针顺影边穿进土里，线一收，本人的鞋没有被碰过，脚却迈不开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "沿影缝底"
+          },
+          {
+            "id": "xs064-skill-2",
+            "name": "同线拖步",
+            "type": "必杀",
+            "target": "最高攻击敌人与其同列伙伴",
+            "text": "主目标受 150% 特攻 并捆绑 1 回合；同列伙伴仅受减速 30% 1 回合，避免一技双封全部行动。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "主针回光：本次主目标成功被捆绑后，庄钉月恢复5怒气。每次施放一次；同列减速不重复触发，不把第二个目标也改成捆绑。",
+            "visual": "主针钉住最强者的影边，银线从同列另一道影子旁轻轻带过；主影在针脚处收紧，旁影只拖起一截松线，仍留着能迈出的脚步。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "同线拖步",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs064-skill-3",
+            "name": "架底潜行",
+            "type": "被动",
+            "target": "自身",
+            "text": "不被最高生命锁定规则选中，除非只剩庄钉月一人；固定对角和范围仍能命中，不能当作全面隐匿。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她俯身沿架空屋下的柱影走，低矮的轮廓几乎与横梁下面的一截灰暗并在一起。只留神窗台和栏杆的人，很难在满地柱影里选中她，给了她贴地穿行的机会。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "架底潜行"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highAtk m100 bind80",
+    "ultimate": "col m150 slow"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

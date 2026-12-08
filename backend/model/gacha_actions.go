@@ -16,8 +16,62 @@ func validateGachaUUID(id string) bool {
 	return err == nil && len(id) == 36 && parsed != uuid.Nil && parsed.String() == strings.ToLower(id)
 }
 func ValidateGachaAction(intent GachaActionIntent) error {
-	if !validateGachaUUID(intent.RequestID) || intent.Action != "card_feed" && intent.Materials != nil {
+	if !validateGachaUUID(intent.RequestID) || intent.Action != "voyage_sweep" && intent.StopOnContract != nil || intent.Action != "carry_fuse" && intent.Action != "card_feed" && !gachaArtifactFeedAction(intent.Action) && !gachaArtifactRankAction(intent.Action) && !isGachaGemAction(intent.Action) && !isGachaCurioAction(intent.Action) && !isGachaChipAction(intent.Action) && intent.Materials != nil {
 		return ErrGachaIntent
+	}
+	if intent.Action == "choice_chest_open" {
+		return validateGachaChoiceChestIntent(intent)
+	}
+	if isGachaChipAction(intent.Action) {
+		return validateGachaChipIntent(intent)
+	}
+	if strings.HasPrefix(intent.Action, "friend_") {
+		return validateGachaFriendIntent(intent)
+	}
+	if isGachaGemAction(intent.Action) {
+		return validateGachaGemIntent(intent)
+	}
+	if strings.HasPrefix(intent.Action, "dual_") {
+		return validateDualWingsIntent(intent)
+	}
+	if intent.Action == "contract_shop" || intent.Action == "contract_style" {
+		return validateContractShopIntent(intent)
+	}
+	if isGachaCurioAction(intent.Action) {
+		return validateGachaCurioIntent(intent)
+	}
+	if intent.Action == "awakening_preview" {
+		return validateAwakeningPreview(intent)
+	}
+	if intent.Action == "trial_diagnosis" {
+		return validateTrialDiagnosis(intent)
+	}
+	if isSecondaryAction(intent.Action) {
+		return validateSecondaryIntent(intent)
+	}
+	if intent.Action == "contract_preview" {
+		return validateContractPreview(intent)
+	}
+	if slices.Contains([]string{"contract_exclusive_sign", "contract_order_reroll", "contract_letter_claim"}, intent.Action) {
+		return validateContractOrderIntent(intent)
+	}
+	if strings.HasPrefix(intent.Action, "rune_") {
+		return validateGachaRuneIntent(intent)
+	}
+	if intent.Action == "mode_squad" {
+		return validateGachaModeSquad(intent)
+	}
+	if intent.Action == "gold_draw" {
+		return validateGachaGoldDraw(intent)
+	}
+	if strings.HasPrefix(intent.Action, "guildwar_") {
+		return validateGachaGuildWarIntent(intent)
+	}
+	if strings.HasPrefix(intent.Action, "bounty_") {
+		return validateGachaBountyIntent(intent)
+	}
+	if strings.HasPrefix(intent.Action, "tower_") {
+		return validateGachaTowerIntent(intent)
 	}
 	if strings.HasPrefix(intent.Action, "adventure_") {
 		return validateGachaAdventureIntent(intent)
@@ -195,6 +249,18 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 	if err := ValidateGachaAction(intent); err != nil {
 		return nil, err
 	}
+	if strings.HasPrefix(intent.Action, "friend_") {
+		return applyGachaFriendAction(userID, intent, now)
+	}
+	if strings.HasPrefix(intent.Action, "guildwar_") {
+		return applyGachaGuildWarAction(userID, intent, now)
+	}
+	if strings.HasPrefix(intent.Action, "bounty_") {
+		return applyGachaBountyAction(userID, intent, now)
+	}
+	if strings.HasPrefix(intent.Action, "tower_") {
+		return applyGachaTowerAction(userID, intent, now)
+	}
 	if strings.HasPrefix(intent.Action, "ladder_") {
 		return applyGachaLadderAction(userID, intent, now)
 	}
@@ -217,6 +283,13 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 	walletDelta := 0
 	err = gachaTransaction(func(tx *gorm.DB) error {
 		walletDelta = 0
+		if intent.Action == "dual_fight" {
+			// Freeze the ranking circle under the same gate as friend changes.
+			// Acquire it before the player row, matching all friend readers.
+			if _, err := lockGachaCompetition(tx, "friends", now); err != nil {
+				return err
+			}
+		}
 		player, state, err := loadGachaPlayer(tx, userID, now)
 		if err != nil {
 			return err
@@ -225,8 +298,78 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			return err
 		}
 		*result = GachaActionResult{}
+		if !allowContractAction(state, intent) {
+			return ErrGachaCultivationLocked
+		}
 		investment := beginGachaCardSpend(state, intent)
 		switch intent.Action {
+		case "choice_chest_open":
+			if err := applyGachaChoiceChest(state, intent, result); err != nil {
+				return err
+			}
+		case "dual_prepare", "dual_replace", "dual_fight":
+			if err := requireGachaRunIdle(tx, userID, now); err != nil {
+				return err
+			}
+			if err := applyDualWings(state, intent, result, now); err != nil {
+				return err
+			}
+			if intent.Action == "dual_fight" && result.ActivityBattle != nil && result.ActivityBattle.Report.Win {
+				if err := recordGachaDualScore(tx, userID, state); err != nil {
+					return err
+				}
+			}
+		case "contract_shop", "contract_style":
+			if err := applyContractShop(state, intent, result, now); err != nil {
+				return err
+			}
+		case "curio_draw", "curio_equip", "curio_remove", "curio_feed", "curio_rank", "curio_ascend", "curio_reforge", "curio_choose", "curio_salvage", "curio_transcode", "curio_unseal", "curio_reseal", "curio_resonate", "curio_handover":
+			if !gachaCurios.Enabled {
+				return ErrGachaCultivationLocked
+			}
+			if err := applyGachaCurioAction(state, intent, result); err != nil {
+				return err
+			}
+		case "chip4_feed", "chip4_rank", "chip4_program", "chip4_frequency", "chip4_reforge", "chip4_choose", "chip4_ascend", "chip4_protocol", "chip4_resonate", "chip4_salvage", "chip4_aggregate", "chip4_transcode", "chip4_convert", "chip4_cancel", "chip4_exchange", "chip4_draw":
+			if err := applyGachaChipAction(state, intent, result); err != nil {
+				return err
+			}
+		case "gem2_feed", "gem2_rank", "gem2_tune", "gem2_reforge", "gem2_salvage", "gem2_smelt", "gem2_ascend", "gem2_resonate", "gem2_exchange":
+			if err := applyGachaGemAction(state, intent, result); err != nil {
+				return err
+			}
+		case "awakening_preview":
+			if err := applyAwakeningPreview(state, intent, result); err != nil {
+				return err
+			}
+		case "trial_diagnosis":
+			if err := applyTrialDiagnosis(state, intent, result); err != nil {
+				return err
+			}
+		case "secondary_train", "secondary_branch", "secondary_select":
+			if err := applySecondaryAction(state, intent, result); err != nil {
+				return err
+			}
+		case "contract_preview":
+			if err := applyContractPreview(state, intent, result, now); err != nil {
+				return err
+			}
+		case "contract_exclusive_sign", "contract_order_reroll", "contract_letter_claim":
+			if err := applyContractOrder(state, userID, intent, result, now); err != nil {
+				return err
+			}
+		case "rune_craft", "rune_feed", "rune_rank":
+			if err := applyGachaRune(state, intent, result); err != nil {
+				return err
+			}
+		case "mode_squad":
+			if err := applyGachaModeSquad(state, intent); err != nil {
+				return err
+			}
+		case "gold_draw":
+			if err := applyGachaGoldDraw(state, intent, result); err != nil {
+				return err
+			}
 		case "card_rebirth", "card_dismantle", "summon_chest", "summon_choice":
 			if err := applyGachaCardExchange(tx, userID, state, intent, result, now); err != nil {
 				return err
@@ -250,7 +393,11 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				return err
 			}
 		case "mail_read", "mail_claim", "mail_all", "mail_delete_read", "redeem_code":
-			if err := applyGachaMail(state, intent, result, now); err != nil {
+			if intent.Action == "redeem_code" && strings.HasPrefix(strings.TrimSpace(*intent.ItemID), gachaSealedGiftPrefix) {
+				if err := applyGachaSealedGift(userID, state, strings.TrimSpace(*intent.ItemID), result, now); err != nil {
+					return err
+				}
+			} else if err := applyGachaMail(state, intent, result, now); err != nil {
 				return err
 			}
 		case "contract_claim", "daily_contract_claim":
@@ -279,8 +426,8 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaFestival(state, intent, result, now); err != nil {
 				return err
 			}
-		case "relic_bind", "relic_wear", "relic_store", "clock_align", "contract_sign", "dispatch_contract_claim", "route_step", "route_bank", "mosaic_place", "mirror_trial":
-			if err := applyGachaDispatch(state, intent, result); err != nil {
+		case "relic_bind", "relic_wear", "relic_store", "clock_align", "contract_sign", "contract_resign", "contract_fragment_exchange", "contract_triple_claim", "dispatch_contract_claim", "route_step", "route_bank", "mosaic_place", "mirror_trial":
+			if err := applyGachaDispatch(state, intent, result, now); err != nil {
 				return err
 			}
 		case "vigil_bind", "vigil_ascend", "vigil_refocus", "vigil_ground", "vigil_stance":
@@ -484,7 +631,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaEquipmentAction(state, *intent.GirlID, *intent.ItemID, intent.Action, result); err != nil {
 				return err
 			}
-		case "carry_craft", "carry_equip", "carry_remove", "carry_enhance":
+		case "carry_craft", "carry_equip", "carry_remove", "carry_enhance", "carry_fuse":
 			if err := applyGachaCarryAction(state, intent, result); err != nil {
 				return err
 			}
@@ -552,6 +699,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			}
 			state.TeamOn = *intent.Count
 			state.Squad = slices.Clone(next)
+			restoreSecondaryPreset(state)
 		case "multi":
 			if *intent.Enabled && state.Multi <= 0 {
 				return ErrGachaFunds

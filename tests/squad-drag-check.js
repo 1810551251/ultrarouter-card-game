@@ -135,6 +135,17 @@ test("touch dragging shows a following card and target, submits once, and suppre
   assert.deepEqual(h.errors, []);
 });
 
+test("vertical touch movement scrolls instead of moving a squad card", context => {
+  const h = harness(context);
+  h.w.document.elementFromPoint = () => h.pick(4);
+  h.pointer(h.pick(0), "pointerdown", 20, 150);
+  const moved = h.pointer(h.w.document, "pointermove", 23, 30);
+  assert.equal(moved.defaultPrevented, false);
+  assert.equal(h.w.document.querySelector(".squad-drag-ghost"), null);
+  h.pointer(h.w.document, "pointerup", 23, 30);
+  assert.equal(h.calls.length, 0, "scrolling must not submit a formation edit");
+});
+
 test("touch tap preserves click selection while cancel, outside drop and secondary fingers never write", async context => {
   const h = harness(context);
   h.w.document.elementFromPoint = () => null;

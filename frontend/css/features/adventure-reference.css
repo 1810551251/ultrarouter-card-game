@@ -1,0 +1,1020 @@
+body[data-page="page-adventure"]{
+  
+  --a: 185, 166, 255; 
+  --g: 255, 212, 121; 
+  --c: 255, 129, 140; 
+
+  --sf-accent: rgb(var(--a));
+  --sf-gold: rgb(var(--g));
+  --sf-coral: rgb(var(--c));
+  --sf-gold-deep: #e8a23d;
+  --sf-on-gold: #3b2305;
+
+  --sf-night: #110c24;
+  --sf-deep: #1c1540;
+  --sf-panel: rgba(34, 26, 70, 0.78);
+  --sf-ink: #fbf3f0;
+  --sf-mute: #a99dc6;
+  --sf-frost: #ddd2fa;
+  --sf-line: rgba(221, 210, 250, 0.2);
+  --sf-line-strong: rgba(221, 210, 250, 0.4);
+
+  
+  --sea-1: #3a2c70;
+  --sea-2: #150f2e;
+  --land: #5b4476;
+  --land-edge: #e7a9b5;
+  --land-shadow: #0b0720;
+  --land-detail: #f3c9b8;
+
+  --sf-serif:
+    "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun",
+    serif;
+  --sf-ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+body[data-page="page-adventure"] #app{
+  padding-bottom: 110px;
+}
+body[data-page="page-adventure"] #app #adventure-body{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: 18px;
+  align-items: start;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 6px 18px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+@media  (max-width: 1040px) {body[data-page="page-adventure"] #app #adventure-body{
+    grid-template-columns: minmax(0, 1fr);
+  }}
+body[data-page="page-adventure"] #app .adv-panel,body[data-page="page-adventure"] #app .adv-crew{
+  border-radius: 24px;
+  border: 1px solid var(--sf-line-strong);
+  color: var(--sf-ink);
+  background: linear-gradient(
+    165deg,
+    rgba(46, 34, 92, 0.9),
+    rgba(17, 12, 36, 0.94)
+  );
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+body[data-page="page-adventure"] #app .adv-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px 4px;
+}
+body[data-page="page-adventure"] #app .adv-head h2{
+  margin: 0;
+  font-family: var(--sf-serif);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  background: linear-gradient(180deg, #fff, var(--sf-frost) 60%, #b19be8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body[data-page="page-adventure"] #app .adv-head p{
+  margin: 4px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-purse{
+  gap: 2px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--sf-mute);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--g), 0.18),
+    rgba(255, 255, 255, 0.04)
+  );
+  border: 1px solid rgba(var(--g), 0.45);
+  transition:
+    transform 0.25s var(--sf-ease),
+    box-shadow 0.25s;
+}
+body[data-page="page-adventure"] #app .adv-purse b{
+  color: var(--sf-gold);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="page-adventure"] #app .adv-purse:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(var(--g), 0.35);
+}
+body[data-page="page-adventure"] #app .adv-summary{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px 22px 14px;
+}
+@media  (max-width: 720px) {body[data-page="page-adventure"] #app .adv-summary{
+    grid-template-columns: 1fr;
+    padding: 12px 14px;
+  }}
+body[data-page="page-adventure"] #app .adv-progress{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--sf-line);
+  background: linear-gradient(
+    120deg,
+    rgba(var(--a), 0.16),
+    rgba(255, 255, 255, 0.03)
+  );
+}
+body[data-page="page-adventure"] #app .adv-ring{
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  background: conic-gradient(
+    var(--sf-gold) calc(var(--v) / var(--n) * 360deg),
+    rgba(255, 255, 255, 0.12) 0
+  );
+  box-shadow: 0 0 18px rgba(var(--g), 0.25);
+}
+body[data-page="page-adventure"] #app .adv-ring::before{
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--sf-deep);
+}
+body[data-page="page-adventure"] #app .adv-ring b{
+  position: relative;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--sf-gold);
+}
+body[data-page="page-adventure"] #app .adv-ring small{
+  position: relative;
+  font-size: 10px;
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-progress-txt{
+  flex: 1;
+  min-width: 0;
+}
+body[data-page="page-adventure"] #app .adv-progress-txt strong{
+  display: block;
+  font-family: var(--sf-serif);
+  letter-spacing: 0.14em;
+  color: var(--sf-accent);
+}
+body[data-page="page-adventure"] #app .adv-progress-txt small{
+  font-size: 12px;
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-meter{
+  height: 6px;
+  margin: 7px 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+body[data-page="page-adventure"] #app .adv-meter i{
+  display: block;
+  height: 100%;
+  width: calc(var(--v) / var(--n) * 100%);
+  border-radius: 9px;
+  background: linear-gradient(
+    90deg,
+    var(--sf-accent),
+    var(--sf-coral),
+    var(--sf-gold)
+  );
+  box-shadow: 0 0 10px rgba(var(--g), 0.6);
+}
+body[data-page="page-adventure"] #app .adv-target{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--g), 0.45);
+  background: linear-gradient(
+    120deg,
+    rgba(var(--g), 0.16),
+    rgba(255, 255, 255, 0.03)
+  );
+  box-shadow: 0 0 24px rgba(var(--g), 0.12);
+}
+body[data-page="page-adventure"] #app .adv-target img{
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--sf-gold);
+  box-shadow: 0 0 16px rgba(var(--g), 0.5);
+}
+body[data-page="page-adventure"] #app .adv-target > div{
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+body[data-page="page-adventure"] #app .adv-target small{
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--sf-gold);
+}
+body[data-page="page-adventure"] #app .adv-target b{
+  font-family: var(--sf-serif);
+  font-size: 17px;
+}
+body[data-page="page-adventure"] #app .adv-target span{
+  font-size: 12px;
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-go{
+  position: relative;
+  overflow: hidden;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--sf-serif);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--sf-on-gold);
+  background: linear-gradient(
+    135deg,
+    #fff0c0,
+    var(--sf-gold) 45%,
+    var(--sf-gold-deep)
+  );
+  box-shadow:
+    0 6px 18px rgba(232, 162, 61, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.25s var(--sf-ease);
+}
+body[data-page="page-adventure"] #app .adv-go:hover{
+  transform: translateY(-2px) scale(1.04);
+}
+body[data-page="page-adventure"] #app .adv-scroll{
+  margin: 0 22px;
+  width: auto;
+  height: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--sf-line);
+  outline: none;
+}
+@media  (max-width: 720px) {body[data-page="page-adventure"] #app .adv-scroll{
+    margin: 0 14px;
+  }}
+body[data-page="page-adventure"] #app .adv-chart{
+  --md: 76px;
+  --pt: 26px;
+  --cell: 184px;
+  --bulge: 18px;
+  --cy: calc(var(--pt) + var(--md) / 2);
+  --inset: calc(var(--md) / 2 + 9px);
+  position: relative;
+  display: grid;
+  width: auto !important;
+  height: auto;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 20px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: var(--cell);
+  padding: 14px 28px 8px;
+  background:
+    radial-gradient(circle 7px at 94% 8%, #fff6dc 96%, transparent),
+    radial-gradient(
+      circle 70px at 94% 8%,
+      rgba(255, 236, 200, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(60% 40% at 50% 118%, rgba(var(--c), 0.28), transparent 70%),
+    radial-gradient(50% 40% at 4% 0%, rgba(var(--a), 0.26), transparent 70%),
+    radial-gradient(1.5px 1.5px at 18% 9%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 42% 5%, #ffe9c2 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 66% 11%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 30%, #e6dcff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 48%, #ffe9c2 50%, transparent 51%),
+    linear-gradient(180deg, var(--sea-1), var(--sea-2));
+}
+body[data-page="page-adventure"] #app .adv-chart::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(221, 210, 250, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(221, 210, 250, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    #000 35%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 100%);
+}
+@media  (max-width: 640px) {body[data-page="page-adventure"] #app .adv-chart{
+    --md: 64px;
+    --cell: 170px;
+    --bulge: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 12px 16px 6px;
+  }}
+body[data-page="page-adventure"] #app .adv-island,body[data-page="page-adventure"] #app .adv-island *{
+  all: unset;
+}
+body[data-page="page-adventure"] #app .adv-island{
+  --ring: rgba(221, 210, 250, 0.45);
+  --turf: #4b3b6e;
+  --turf-edge: #8672ad;
+  --cliff: #251a45;
+  --ln: rgba(221, 210, 250, 0.32);
+  --ls: dotted;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: var(--pt);
+  cursor: pointer;
+  text-align: center;
+  color: var(--sf-ink);
+  grid-row: var(--r5);
+  grid-column: var(--c5);
+}
+@media  (max-width: 640px) {body[data-page="page-adventure"] #app .adv-island{
+    grid-row: var(--r3);
+    grid-column: var(--c3);
+  }}
+body[data-page="page-adventure"] #app .adv-island::before{
+  content: none;
+}
+body[data-page="page-adventure"] #app .adv-island::after{
+  content: none;
+}
+body[data-page="page-adventure"] #app .adv-island.adv-done{
+  --ring: var(--sf-accent);
+  --turf: #7d66d1;
+  --turf-edge: #d8ccff;
+  --cliff: #33256f;
+  --ln: var(--sf-accent);
+  --ls: solid;
+}
+body[data-page="page-adventure"] #app .adv-island.adv-next{
+  --ring: var(--sf-gold);
+  --turf: #f0bf55;
+  --turf-edge: #fff1c4;
+  --cliff: #8a5a1c;
+}
+body[data-page="page-adventure"] #app .adv-island.adv-reward:not(.adv-done):not(.adv-next){
+  --ring: #ffb3c1;
+  --turf: #b9617f;
+  --turf-edge: #ffd0da;
+  --cliff: #5b2140;
+}
+body[data-page="page-adventure"] #app .adv-island.adv-finale{
+  --ring: var(--sf-coral);
+}
+body[data-page="page-adventure"] #app .adv-island .adv-isle{
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  display: block;
+  pointer-events: none;
+  left: 50%;
+  top: calc(var(--pt) + var(--md) - 20px);
+  width: calc(var(--md) + 48px);
+  height: 38px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--turf);
+  border: 3px solid var(--turf-edge);
+  box-shadow:
+    0 7px 0 var(--cliff),
+    0 14px 18px rgba(0, 0, 0, 0.45),
+    0 0 0 7px rgba(255, 255, 255, 0.05),
+    0 0 0 15px rgba(255, 255, 255, 0.03);
+}
+body[data-page="page-adventure"] #app .adv-island .adv-isle::before,body[data-page="page-adventure"] #app .adv-island .adv-isle::after{
+  content: "";
+  position: absolute;
+  bottom: 48%;
+  width: 12px;
+  height: 18px;
+  background: var(--turf-edge);
+  opacity: 0.9;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+body[data-page="page-adventure"] #app .adv-island .adv-isle::before{
+  left: 9%;
+}
+body[data-page="page-adventure"] #app .adv-island .adv-isle::after{
+  right: 11%;
+  width: 10px;
+  height: 14px;
+}
+body[data-page="page-adventure"] #app .adv-island .adv-marker{
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: block;
+  width: var(--md);
+  height: var(--md);
+  border-radius: 50%;
+  border: 3px solid var(--ring);
+  background: var(--sf-deep);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.55),
+    0 0 18px color-mix(in srgb, var(--ring) 45%, transparent);
+  transition: transform 0.35s var(--sf-ease);
+}
+body[data-page="page-adventure"] #app .adv-island .adv-marker img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+}
+body[data-page="page-adventure"] #app .adv-island .adv-marker b{
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  box-sizing: border-box;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--sf-ink);
+  background: var(--sf-night);
+  border: 2px solid var(--ring);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+body[data-page="page-adventure"] #app .adv-island:hover .adv-marker{
+  transform: translateY(-3px) scale(1.07);
+}
+body[data-page="page-adventure"] #app .adv-island:focus-visible .adv-marker{
+  outline: 2px solid var(--sf-gold);
+  outline-offset: 5px;
+}
+body[data-page="page-adventure"] #app .adv-island strong{
+  position: relative;
+  z-index: 2;
+  margin-top: 26px;
+  padding: 2px 11px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-family: var(--sf-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sf-ink);
+  background: rgba(17, 12, 36, 0.72);
+  border: 1px solid var(--sf-line);
+  text-shadow: 0 1px 3px #000;
+}
+body[data-page="page-adventure"] #app .adv-island small{
+  position: relative;
+  z-index: 2;
+  margin-top: 5px;
+  padding: 1px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--sf-mute);
+  background: rgba(17, 12, 36, 0.55);
+  border: 1px solid var(--sf-line);
+}
+body[data-page="page-adventure"] #app .adv-island.adv-reward small{
+  color: var(--sf-gold);
+  border-color: rgba(var(--g), 0.45);
+  background: rgba(var(--g), 0.1);
+}
+body[data-page="page-adventure"] #app .adv-island.adv-reward small::before{
+  content: "◆ ";
+  font-size: 8px;
+}
+body[data-page="page-adventure"] #app .adv-island.adv-done .adv-marker b{
+  background: linear-gradient(135deg, #8d77f0, #5b45c4);
+  color: #fff;
+}
+body[data-page="page-adventure"] #app .adv-island.adv-done strong{
+  border-color: rgba(var(--a), 0.4);
+}
+body[data-page="page-adventure"] #app .adv-island.adv-next::before{
+  content: "下一站";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 10px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--sf-on-gold);
+  background: linear-gradient(135deg, #ffe7a8, var(--sf-gold-deep));
+  box-shadow: 0 0 14px rgba(var(--g), 0.7);
+}
+body[data-page="page-adventure"] #app .adv-island.adv-next .adv-marker b{
+  background: var(--sf-gold);
+  color: var(--sf-on-gold);
+  border-color: #fff3cf;
+}
+body[data-page="page-adventure"] #app .adv-island.adv-next .adv-marker::before{
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 2px solid var(--sf-gold);
+  opacity: 0;
+  animation: adv-pulse 2s ease-out infinite;
+}
+body[data-page="page-adventure"] #app .adv-island.adv-next strong{
+  color: var(--sf-gold);
+  border-color: rgba(var(--g), 0.55);
+}
+@keyframes  adv-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+body[data-page="page-adventure"] #app .adv-island.adv-finale::before{
+  content: "终点";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 10px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--sf-coral);
+  background: rgba(48, 10, 28, 0.9);
+  border: 1px solid rgba(var(--c), 0.6);
+}
+body[data-page="page-adventure"] #app .adv-island.adv-finale .adv-marker{
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(var(--c), 0.6),
+    0 0 0 4px rgba(var(--g), 0.3);
+}
+body[data-page="page-adventure"] #app .adv-island.adv-locked .adv-marker img{
+  filter: grayscale(0.9) brightness(0.5);
+}
+body[data-page="page-adventure"] #app .adv-island.adv-locked .adv-isle{
+  opacity: 0.7;
+}
+body[data-page="page-adventure"] #app .adv-island.adv-locked strong{
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-island[data-f5]:not([data-f5="end"])::after{
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border: 0 var(--ls) var(--ln);
+  top: calc(var(--cy) - 1.5px);
+}
+body[data-page="page-adventure"] #app .adv-island.adv-done[data-f5]::after{
+  filter: drop-shadow(0 0 4px rgba(var(--a), 0.85));
+}
+body[data-page="page-adventure"] #app .adv-island[data-f5="e"]::after{
+  left: calc(50% + var(--inset));
+  width: calc(100% - 2 * var(--inset));
+  border-top-width: 3px;
+}
+body[data-page="page-adventure"] #app .adv-island[data-f5="w"]::after{
+  right: calc(50% + var(--inset));
+  width: calc(100% - 2 * var(--inset));
+  border-top-width: 3px;
+}
+body[data-page="page-adventure"] #app .adv-island[data-f5="se"]::after{
+  left: calc(50% + var(--inset));
+  width: calc(50% - var(--inset) + var(--bulge));
+  height: calc(var(--cell) + 3px);
+  border-width: 3px 3px 3px 0;
+  border-radius: 0 999px 999px 0;
+  box-sizing: border-box;
+}
+body[data-page="page-adventure"] #app .adv-island[data-f5="sw"]::after{
+  right: calc(50% + var(--inset));
+  width: calc(50% - var(--inset) + var(--bulge));
+  height: calc(var(--cell) + 3px);
+  border-width: 3px 0 3px 3px;
+  border-radius: 999px 0 0 999px;
+  box-sizing: border-box;
+}
+@media  (max-width: 640px) {body[data-page="page-adventure"] #app .adv-island[data-f5]::after{
+    content: none;
+  }
+body[data-page="page-adventure"] #app .adv-island[data-f3]:not([data-f3="end"])::after{
+    content: "";
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    border: 0 var(--ls) var(--ln);
+    top: calc(var(--cy) - 1.5px);
+  }
+body[data-page="page-adventure"] #app .adv-island.adv-done[data-f3]::after{
+    filter: drop-shadow(0 0 4px rgba(var(--a), 0.85));
+  }
+body[data-page="page-adventure"] #app .adv-island[data-f3="e"]::after{
+    left: calc(50% + var(--inset));
+    right: auto;
+    width: calc(100% - 2 * var(--inset));
+    border-top-width: 3px;
+  }
+body[data-page="page-adventure"] #app .adv-island[data-f3="w"]::after{
+    right: calc(50% + var(--inset));
+    left: auto;
+    width: calc(100% - 2 * var(--inset));
+    border-top-width: 3px;
+  }
+body[data-page="page-adventure"] #app .adv-island[data-f3="se"]::after{
+    left: calc(50% + var(--inset));
+    width: calc(50% - var(--inset) + var(--bulge));
+    height: calc(var(--cell) + 3px);
+    border-width: 3px 3px 3px 0;
+    border-radius: 0 999px 999px 0;
+    box-sizing: border-box;
+  }
+body[data-page="page-adventure"] #app .adv-island[data-f3="sw"]::after{
+    right: calc(50% + var(--inset));
+    width: calc(50% - var(--inset) + var(--bulge));
+    height: calc(var(--cell) + 3px);
+    border-width: 3px 0 3px 3px;
+    border-radius: 999px 0 0 999px;
+    box-sizing: border-box;
+  }}
+body[data-page="page-adventure"] #app .adv-dock{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 22px 18px;
+}
+body[data-page="page-adventure"] #app .adv-actions,body[data-page="page-adventure"] #app .adv-pan{
+  display: flex;
+  gap: 8px;
+}
+body[data-page="page-adventure"] #app .adv-legend{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-legend li{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+body[data-page="page-adventure"] #app .adv-legend li::before{
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sf-accent);
+  box-shadow: 0 0 8px var(--sf-accent);
+}
+body[data-page="page-adventure"] #app .adv-legend .lg-next::before{
+  background: var(--sf-gold);
+  box-shadow: 0 0 8px var(--sf-gold);
+}
+body[data-page="page-adventure"] #app .adv-legend .lg-reward::before{
+  border-radius: 2px;
+  transform: rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: #ffb3c1;
+  box-shadow: 0 0 8px #ffb3c1;
+}
+body[data-page="page-adventure"] #app .adv-button{
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--sf-ink);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--sf-line-strong);
+  transition:
+    transform 0.25s var(--sf-ease),
+    border-color 0.25s,
+    color 0.25s,
+    background 0.25s;
+}
+body[data-page="page-adventure"] #app .adv-button:hover{
+  transform: translateY(-1px);
+  border-color: var(--sf-gold);
+  color: var(--sf-gold);
+  background: rgba(var(--g), 0.1);
+}
+body[data-page="page-adventure"] #app .adv-button[data-adv="confirm-reset"]{
+  color: var(--sf-coral);
+  border-color: rgba(var(--c), 0.4);
+}
+body[data-page="page-adventure"] #app .adv-button[data-adv="confirm-reset"]:hover{
+  background: rgba(var(--c), 0.14);
+  border-color: var(--sf-coral);
+  color: var(--sf-coral);
+}
+body[data-page="page-adventure"] #app .adv-crew{
+  position: sticky;
+  top: 12px;
+  padding: 16px;
+}
+body[data-page="page-adventure"] #app .adv-formation{margin:0;padding:0;background:none;border:0;color:inherit}
+body[data-page="page-adventure"] #app .adv-formation .adv-slot{padding:0;min-width:0;color:inherit;font:inherit}
+body[data-page="page-adventure"] #app .adv-formation .adv-bench{max-height:250px;overflow:auto;margin-bottom:14px}
+@media  (max-width: 1040px) {body[data-page="page-adventure"] #app .adv-crew{
+    position: static;
+  }}
+body[data-page="page-adventure"] #app .adv-crew-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+body[data-page="page-adventure"] #app .adv-crew-head h3{
+  margin: 0;
+  font-family: var(--sf-serif);
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  color: var(--sf-gold);
+}
+body[data-page="page-adventure"] #app .adv-crew-head h3::before{
+  content: "◆ ";
+  font-size: 9px;
+}
+body[data-page="page-adventure"] #app .adv-crew-tools{
+  display: flex;
+  gap: 6px;
+}
+body[data-page="page-adventure"] #app .adv-crew-tools .adv-button{
+  padding: 5px 12px;
+  font-size: 12px;
+}
+body[data-page="page-adventure"] #app .adv-crew-msg{
+  min-height: 2.9em;
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sf-frost);
+  background: rgba(var(--a), 0.1);
+  border: 1px solid rgba(var(--a), 0.3);
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+body[data-page="page-adventure"] #app .adv-crew-msg[data-tone="ok"]{
+  background: rgba(var(--g), 0.1);
+  border-color: rgba(var(--g), 0.4);
+  color: var(--sf-gold);
+}
+body[data-page="page-adventure"] #app .adv-crew-msg[data-tone="warn"]{
+  background: rgba(var(--c), 0.12);
+  border-color: rgba(var(--c), 0.45);
+  color: var(--sf-coral);
+}
+body[data-page="page-adventure"] #app .adv-row-head{
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 14px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--sf-gold);
+}
+body[data-page="page-adventure"] #app .adv-row-head small{
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-slots{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+body[data-page="page-adventure"] #app .adv-bench{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+body[data-page="page-adventure"] #app .adv-slot{
+  position: relative;
+  display: grid;
+  min-height: 132px;
+  border-radius: 16px;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 1.5px dashed var(--sf-line-strong);
+  background: rgba(255, 255, 255, 0.04);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    transform 0.25s var(--sf-ease);
+}
+body[data-page="page-adventure"] #app .adv-slot[data-zone="front"]{
+  border-color: rgba(var(--c), 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(var(--c), 0.09),
+    rgba(255, 255, 255, 0.03)
+  );
+}
+body[data-page="page-adventure"] #app .adv-slot[data-zone="back"]{
+  border-color: rgba(var(--a), 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(var(--a), 0.1),
+    rgba(255, 255, 255, 0.03)
+  );
+}
+body[data-page="page-adventure"] #app .adv-bench .adv-slot{
+  min-height: 108px;
+}
+body[data-page="page-adventure"] #app .adv-slot:hover{
+  border-color: var(--sf-gold);
+}
+body[data-page="page-adventure"] #app .adv-slot:focus-visible{
+  outline: 2px solid var(--sf-gold);
+  outline-offset: 2px;
+}
+body[data-page="page-adventure"] #app .adv-slot[aria-pressed="true"]{
+  border-style: solid;
+  border-color: var(--sf-gold);
+  background: rgba(var(--g), 0.14);
+  box-shadow: 0 0 20px rgba(var(--g), 0.45);
+  transform: translateY(-2px);
+}
+body[data-page="page-adventure"] #app .adv-slot.is-over{
+  border-style: solid;
+  border-color: var(--sf-accent);
+  background: rgba(var(--a), 0.22);
+  box-shadow: 0 0 18px rgba(var(--a), 0.5);
+}
+body[data-page="page-adventure"] #app .adv-slot.is-invalid{
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+body[data-page="page-adventure"] #app .adv-slot.is-empty{
+  place-items: center;
+  font-size: 11px;
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-slot.is-empty::after{
+  content: attr(data-empty);
+}
+body[data-page="page-adventure"] #app .adv-unit{
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  padding: 10px 6px 9px;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body[data-page="page-adventure"] #app .adv-unit:active{
+  cursor: grabbing;
+}
+body[data-page="page-adventure"] #app .adv-unit.is-dragging{
+  opacity: 0.35;
+}
+body[data-page="page-adventure"] #app .adv-unit img{
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  border: 2px solid var(--sf-frost);
+  background: var(--sf-deep);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.5);
+}
+body[data-page="page-adventure"] #app .adv-bench .adv-unit img{
+  width: 42px;
+  height: 42px;
+}
+body[data-page="page-adventure"] #app .adv-unit b{
+  font-family: var(--sf-serif);
+  font-size: 13px;
+  color: var(--sf-ink);
+}
+body[data-page="page-adventure"] #app .adv-unit small{
+  font-size: 10px;
+  color: var(--sf-mute);
+  white-space: nowrap;
+}
+body[data-page="page-adventure"] #app .adv-unit progress{
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80%;
+  height: 6px;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+body[data-page="page-adventure"] #app .adv-unit progress::-webkit-progress-bar{
+  background: rgba(255, 255, 255, 0.12);
+}
+body[data-page="page-adventure"] #app .adv-unit progress::-webkit-progress-value{
+  border-radius: 9px;
+  background: linear-gradient(90deg, #5fd39a, #b7f0c8);
+}
+body[data-page="page-adventure"] #app .adv-unit progress::-moz-progress-bar{
+  border-radius: 9px;
+  background: linear-gradient(90deg, #5fd39a, #b7f0c8);
+}
+body[data-page="page-adventure"] #app .adv-state{
+  display: none;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(214, 41, 62, 0.9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+body[data-page="page-adventure"] #app .adv-unit.is-down .adv-state{
+  display: block;
+}
+body[data-page="page-adventure"] #app .adv-state::before{
+  content: "倒下";
+}
+body[data-page="page-adventure"] #app .adv-slot[data-zone="bench"] .adv-unit.is-down .adv-state::before{
+  content: "退场";
+}
+body[data-page="page-adventure"] #app .adv-unit.is-down img{
+  filter: grayscale(1) brightness(0.5);
+  border-color: rgba(var(--c), 0.55);
+}
+body[data-page="page-adventure"] #app .adv-unit.is-down b{
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-slot[data-zone="bench"] .adv-unit.is-down{
+  cursor: not-allowed;
+}
+body[data-page="page-adventure"] #app .adv-crew-note{
+  margin: 14px 2px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sf-mute);
+}
+body[data-page="page-adventure"] #app .adv-crew-note::before{
+  content: "✦ ";
+  color: var(--sf-gold);
+}

@@ -57,7 +57,7 @@ func validGachaCardDefinitions(girls []GachaGirl) bool {
 			return false
 		}
 		seen[girl.ID] = true
-		if girl.CombatProfile != "" && girl.CombatProfile != "joinery" {
+		if !slices.Contains([]string{"", "joinery", "dream", "specialist", "company", "formation"}, girl.CombatProfile) {
 			return false
 		}
 		if girl.CombatProfile == "joinery" && (girl.ID != "xs039" || girl.InitialStars != 5 || girl.StatProfile != "atlas-initial" || girl.Base.SpAtk <= 0 || girl.Base.SpDef <= 0 || girl.Skills.Skill.Cooldown != 2 || girl.Skills.Skill.RescueHPRatio <= 0 || girl.Skills.Skill.RescueHPRatio > 1 || girl.Skills.JoineryUltimate.Name == "") {
@@ -198,6 +198,7 @@ func (b *gachaCombat) joineryCleanse(u *gachaCombatUnit, count int) {
 		}
 	}
 	if u.DotT == 0 {
+		u.PoisonLayers = 0
 		u.Dot = 0
 	}
 	if u.SlowT == 0 {
@@ -210,9 +211,21 @@ func (b *gachaCombat) joineryCleanse(u *gachaCombatUnit, count int) {
 		j.Pulses = j.Pulses[1:]
 		count--
 	}
+	for count > 0 && b.cleanseEquipmentDebuff(u) {
+		count--
+	}
 }
 
 func (b *gachaCombat) joineryLethal(u *gachaCombatUnit) bool {
+	if b.curioLethal(u) {
+		return true
+	}
+	if b.gemLethal(u) {
+		return true
+	}
+	if u.gem != nil && u.gem.Rescued {
+		return false
+	}
 	j := u.Joinery
 	if u.HP > 0 || j == nil || j.Mark == nil || j.RescueUsed {
 		return false
@@ -236,7 +249,7 @@ func (b *gachaCombat) joineryLethal(u *gachaCombatUnit) bool {
 
 func (b *gachaCombat) joineryReduction(u *gachaCombatUnit) float64 {
 	if u.Joinery == nil {
-		return 1
+		return b.gemReduction(u)
 	}
 	j := u.Joinery
 	if j.Invulnerable > 0 {
@@ -249,7 +262,7 @@ func (b *gachaCombat) joineryReduction(u *gachaCombatUnit) float64 {
 	if j.FieldUntil > 0 && j.FieldUntil >= b.rounds {
 		reduction -= 10
 	}
-	return 1 - float64(min(100, max(0, reduction)))/100
+	return (1 - float64(min(100, max(0, reduction)))/100) * b.gemReduction(u)
 }
 
 func (b *gachaCombat) joineryImplant(owner, target *gachaCombatUnit, power float64, derived bool) bool {
@@ -267,12 +280,18 @@ func (b *gachaCombat) joineryImplant(owner, target *gachaCombatUnit, power float
 	if count >= 4 {
 		return false
 	}
+	if !b.chipDebuffAllowed(target) {
+		return false
+	}
 	b.pulseSequence++
 	target.Joinery.Pulses = append(target.Joinery.Pulses, GachaJoineryPulse{ID: b.pulseSequence, Owner: owner.UID, Countdown: 2, Power: power, Derived: derived})
 	return true
 }
 
 func (b *gachaCombat) joineryDetonate(target *gachaCombatUnit, id int) {
+	previous := b.counterplayDerived
+	b.counterplayDerived = true
+	defer func() { b.counterplayDerived = previous }()
 	index := slices.IndexFunc(target.Joinery.Pulses, func(p GachaJoineryPulse) bool { return p.ID == id })
 	if index < 0 {
 		return
@@ -445,17 +464,24 @@ func (b *gachaCombat) joineryEndRound() {
 }
 
 func (b *gachaCombat) actJoinery(u *gachaCombatUnit, team, foes []*gachaCombatUnit) GachaBattleEvent {
+	return b.castJoinery(u, team, foes, nil)
+}
+func (b *gachaCombat) castJoinery(u *gachaCombatUnit, team, foes []*gachaCombatUnit, repeated *GachaBattleEvent) GachaBattleEvent {
 	j := u.Joinery
 	usable := joineryActive(u)
 	e := GachaBattleEvent{Kind: "action", Wave: b.wave, Round: b.rounds, Src: u.UID, Targets: []GachaBattleTarget{}}
 	switch {
-	case usable && u.SilenceT == 0 && u.Rage >= 100:
+	case repeated != nil && repeated.SkillKey == "xs039-skill-2" || repeated == nil && usable && u.SilenceT == 0 && u.Rage >= 100:
 		skill := u.girl.Skills.JoineryUltimate
-		u.Rage = min(100, u.castRefund)
+		if repeated == nil {
+			u.Rage = min(100, u.castRefund)
+		}
 		e.Skill, e.SkillKey, e.SkillName, e.DurationMS = true, "xs039-skill-2", skill.Name, 2520
 		e.Variant = "pierce"
-		if j.Peg == 3 {
-			j.Peg -= 2
+		if repeated != nil && repeated.Variant == "field" || repeated == nil && j.Peg == 3 {
+			if repeated == nil {
+				j.Peg -= 2
+			}
 			j.FieldUntil = b.rounds + 1
 			e.Variant = "field"
 		}
@@ -477,15 +503,20 @@ func (b *gachaCombat) actJoinery(u *gachaCombatUnit, team, foes []*gachaCombatUn
 				e.Targets = append(e.Targets, b.damageOptions(u, target, mult*(1+u.skillBoost), int(math.Round(skill.IgnoreSpDef*100)), true, 0, false, true))
 			}
 		}
-	case usable && u.SilenceT == 0 && j.Peg > 0 && j.Cooldown == 0:
+	case repeated != nil && repeated.SkillKey == "skill" || repeated == nil && usable && u.SilenceT == 0 && j.Peg > 0 && j.Cooldown == 0:
 		skill := u.girl.Skills.Skill
-		j.Peg--
-		j.Cooldown = skill.Cooldown
+		if repeated == nil {
+			j.Peg--
+			j.Cooldown = skill.Cooldown
+		}
 		e.Skill, e.SkillKey, e.SkillName, e.DurationMS = true, "skill", skill.Name, 1830
 		patient := joineryWeakest(team)
 		rescue := float64(patient.HP) <= float64(patient.MaxHP)*skill.RescueHPRatio
 		for _, friend := range team {
 			rescue = rescue || friend.StunT > 0 || friend.Joinery.Confused > 0
+		}
+		if repeated != nil {
+			rescue = repeated.Variant == "rescue"
 		}
 		if rescue {
 			e.Variant = "rescue"
@@ -499,22 +530,29 @@ func (b *gachaCombat) actJoinery(u *gachaCombatUnit, team, foes []*gachaCombatUn
 			if patient.Joinery.HealBlock > 0 {
 				heal /= 2
 			}
-			heal = min(patient.MaxHP-patient.HP, heal)
-			patient.HP += heal
+			healResult := GachaBattleTarget{UID: patient.UID}
+			b.gemSupport(u, patient, heal, &healResult)
 			b.joineryCleanse(patient, 1)
-			e.Targets = append(e.Targets, GachaBattleTarget{UID: patient.UID, Heal: heal})
+			e.Targets = append(e.Targets, healResult)
 		} else {
 			e.Variant = "cut"
 			target := joineryStrongest(foes)
 			hit := b.damageOptions(u, target, skill.Mult*(1+u.skillBoost), 0, true, 0, false, true)
 			if !hit.Blocked && joineryActive(u) {
-				b.joineryImplant(u, target, u.effectiveSpecial(), false)
+				power := u.effectiveSpecial()
+				if u.chip != nil && u.chip.RepeatScale > 0 {
+					power *= u.chip.RepeatScale
+				}
+				b.joineryImplant(u, target, power, false)
 			}
 			e.Targets = append(e.Targets, hit)
 		}
 	default:
+		if u.chip != nil {
+			u.chip.NormalCrit = false
+		}
 		e.SkillKey, e.SkillName, e.DurationMS = "normal", u.girl.Skills.Normal.Name, 680
-		u.Rage = min(100, u.Rage+u.girl.Skills.Normal.RageGain+u.rageBonus)
+		b.gemGainRage(u, u.girl.Skills.Normal.RageGain+u.rageBonus)
 		target := gachaFormationTarget(u, foes)
 		for _, foe := range foes {
 			if foe.Taunt > 0 {

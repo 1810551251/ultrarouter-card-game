@@ -23,11 +23,22 @@ type GachaCarrySet struct {
 }
 
 type GachaCarryRules struct {
+	Fusion  GachaCarryFusionRules     `json:"fusion"`
 	Items   map[string]GachaCarryItem `json:"items"`
 	Sets    map[string]GachaCarrySet  `json:"sets"`
 	Drops   map[string]int            `json:"drops"`
 	LevelXP []int                     `json:"level_xp"`
 	Stones  map[string]int            `json:"stones"`
+}
+
+type GachaCarryFusionTier struct {
+	Gold    int      `json:"gold"`
+	Outputs []string `json:"outputs"`
+}
+
+type GachaCarryFusionRules struct {
+	Copies int                             `json:"copies"`
+	Tiers  map[string]GachaCarryFusionTier `json:"tiers"`
 }
 
 //go:embed catalogs/gacha_carry.json
@@ -37,6 +48,23 @@ var gachaCarry = func() GachaCarryRules {
 	var rules GachaCarryRules
 	if err := common.Unmarshal(gachaCarryJSON, &rules); err != nil {
 		panic(err)
+	}
+	if rules.Fusion.Copies < 2 || rules.Fusion.Copies > 100 {
+		panic("invalid carry fusion copies")
+	}
+	for quality, tier := range rules.Fusion.Tiers {
+		grade, ok := gachaItems.Qualities[quality]
+		if !ok || tier.Gold < 1 || tier.Gold > gachaMaxResource || len(tier.Outputs) == 0 {
+			panic("invalid carry fusion tier")
+		}
+		seen := map[string]bool{}
+		for _, id := range tier.Outputs {
+			_, exists := rules.Items[id]
+			if !exists || seen[id] || gachaItems.Qualities[gachaItems.Items[id].Quality].Rank <= grade.Rank {
+				panic("invalid carry fusion output")
+			}
+			seen[id] = true
+		}
 	}
 	return rules
 }()
@@ -104,6 +132,9 @@ func grantGachaCarry(state *GachaGameState, id string, amount int) error {
 }
 
 func validateGachaCarryIntent(intent GachaActionIntent) error {
+	if intent.Action == "carry_fuse" {
+		return validateGachaCarryFusionIntent(intent)
+	}
 	if intent.Count != nil || intent.Enabled != nil || intent.Choice != nil || intent.Squad != nil || intent.Config != nil || intent.QueueID != nil || intent.RoomID != nil || intent.OpponentID != nil || intent.StakeE != nil {
 		return ErrGachaIntent
 	}
@@ -133,6 +164,9 @@ func validateGachaCarryIntent(intent GachaActionIntent) error {
 }
 
 func applyGachaCarryAction(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult) error {
+	if intent.Action == "carry_fuse" {
+		return applyGachaCarryFusion(state, intent, result)
+	}
 	if state.CarryInventory == nil {
 		state.CarryInventory = map[string]int{}
 	}
@@ -213,6 +247,61 @@ func applyGachaCarryAction(state *GachaGameState, intent GachaActionIntent, resu
 		result.Drops = append(result.Drops, "已携带 · "+gachaItems.Items[next].Name)
 	}
 	own.Carry = next
+	return nil
+}
+
+func validateGachaCarryFusionIntent(intent GachaActionIntent) error {
+	if intent.GirlID != nil || intent.ItemID != nil || intent.Count != nil || intent.Enabled != nil || intent.Squad != nil || intent.Config != nil || intent.QueueID != nil || intent.RoomID != nil || intent.OpponentID != nil || intent.StakeE != nil || intent.Choice == nil || len(intent.Materials) == 0 || len(intent.Materials) > len(gachaCarry.Items) {
+		return ErrGachaIntent
+	}
+	if _, ok := gachaCarry.Fusion.Tiers[*intent.Choice]; !ok {
+		return ErrGachaIntent
+	}
+	total := 0
+	for id, count := range intent.Materials {
+		if _, ok := gachaCarry.Items[id]; !ok || gachaItems.Items[id].Quality != *intent.Choice || count < 1 || count > gachaCarry.Fusion.Copies {
+			return ErrGachaIntent
+		}
+		total += count
+	}
+	if total != gachaCarry.Fusion.Copies {
+		return ErrGachaIntent
+	}
+	return nil
+}
+
+func applyGachaCarryFusion(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult) error {
+	if err := validateGachaCarryFusionIntent(intent); err != nil {
+		return err
+	}
+	tier := gachaCarry.Fusion.Tiers[*intent.Choice]
+	if state.Gold < tier.Gold {
+		return ErrGachaFunds
+	}
+	for id, count := range intent.Materials {
+		available := state.CarryInventory[id]
+		for _, trained := range state.CarryStoredXP[id] {
+			available -= trained
+		}
+		if available < count {
+			return ErrGachaFunds
+		}
+	}
+	// The server draws only after all inputs are validated. Equipped and trained
+	// copies are excluded; the action transaction also persists the replay receipt.
+	index, err := gachaRandom(len(tier.Outputs))
+	if err != nil {
+		return err
+	}
+	id := tier.Outputs[index]
+	if err := grantGachaCarry(state, id, 1); err != nil {
+		return err
+	}
+	for key, count := range intent.Materials {
+		state.CarryInventory[key] -= count
+	}
+	state.Gold -= tier.Gold
+	result.Drops = append(result.Drops, fmt.Sprintf("藏具合成 · %s x1 · 金币 −%d", gachaItems.Items[id].Name, tier.Gold))
 	return nil
 }
 

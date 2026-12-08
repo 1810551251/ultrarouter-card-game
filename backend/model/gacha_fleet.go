@@ -12,7 +12,7 @@ import (
 
 const fleetBoardLimit = 50
 const fleetDirectoryLimit = 12
-const fleetEdition = 3
+const fleetEdition = 4
 const fleetNeedsIndex = "(fleet_indexed = ? OR fleet_indexed IS NULL OR fleet_edition < ? OR fleet_edition IS NULL)"
 
 var fleetStoryPoints = func() map[string]bool {
@@ -205,7 +205,7 @@ func gachaFleetIndex(userID int, state *GachaGameState) (map[string]any, error) 
 			break
 		}
 		if card := state.Girls[id]; gachaGirl(id) != nil && gachaCardOwned(card) && !slices.Contains(state.Squad[:index], id) {
-			portrait.Team = append(portrait.Team, GachaPublicGirl{ID: id, Level: card.Level, Star: card.Star})
+			portrait.Team = append(portrait.Team, gachaPublicGirl(id, card))
 		}
 	}
 	encoded, err := common.Marshal(portrait)
@@ -216,7 +216,7 @@ func gachaFleetIndex(userID int, state *GachaGameState) (map[string]any, error) 
 		"fleet_members": 0, "fleet_week": "", "fleet_score": 0, "fleet_name": ""}
 	if guild := state.Guild; guild != nil {
 		columns["fleet_leader"] = guild.LeaderID
-		if guild.Listed && validGachaGuildOwner(guild, userID, fmt.Sprintf("%08X", userID)) {
+		if validGachaGuildOwner(guild, userID, fmt.Sprintf("%08X", userID)) {
 			columns["fleet_members"], columns["fleet_name"] = len(guild.Members), guild.Name
 			columns["fleet_week"], columns["fleet_score"] = guild.Week, fleetScore(guild)
 		}
@@ -283,11 +283,12 @@ func fleetEligible() *gorm.DB {
 }
 
 func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFleetBoard, error) {
-	if userID < 1 || after < 0 || board != "directory" && after != 0 {
+	if userID < 1 || after < 0 || board != "directory" && board != "guild" && after != 0 {
 		return nil, ErrGachaIntent
 	}
 	week := gachaWeekKey(now)
 	column, name := "", "COALESCE(users.display_name, '')"
+	var columnArgs []any
 	criteria := func() *gorm.DB { return fleetEligible() }
 	switch board {
 	case "directory":
@@ -296,9 +297,10 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 			return fleetEligible().Where("gacha_players.fleet_members BETWEEN 1 AND ?", 54)
 		}
 	case "guild":
-		column, name = "gacha_players.fleet_score", "gacha_players.fleet_name"
+		column, name = "CASE WHEN gacha_players.fleet_week = ? THEN gacha_players.fleet_score ELSE 0 END", "gacha_players.fleet_name"
+		columnArgs = []any{week}
 		criteria = func() *gorm.DB {
-			return fleetEligible().Where("gacha_players.fleet_week = ? AND gacha_players.fleet_members > 0", week)
+			return fleetEligible().Where("gacha_players.fleet_members > 0")
 		}
 	case "collection":
 		column = "gacha_players.collection_count"
@@ -374,6 +376,14 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 				break
 			}
 		}
+	} else if board == "guild" {
+		if err := criteria().Select(projection, columnArgs...).Order("value DESC, gacha_players.user_id ASC").Offset(after).Limit(fleetBoardLimit + 1).Scan(&rows).Error; err != nil {
+			return nil, err
+		}
+		if len(rows) > fleetBoardLimit {
+			view.Next = after + fleetBoardLimit
+			rows = rows[:fleetBoardLimit]
+		}
 	} else {
 		if err := criteria().Select(projection).Where(column + " > 0").
 			Order(column + " DESC, gacha_players.user_id ASC").Limit(fleetBoardLimit).Scan(&rows).Error; err != nil {
@@ -410,6 +420,9 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 		}
 		if entry.Mine && board != "directory" {
 			view.MyRank, view.MyValue, view.MyName, view.MyLevel = int64(index+1), entry.Value, entry.Name, entry.Level
+			if board == "guild" {
+				view.MyRank += int64(after)
+			}
 		}
 		view.Entries = append(view.Entries, entry)
 	}
@@ -422,11 +435,12 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 			Value          int
 			Name, Portrait string
 		}
-		if err := criteria().Select(fields).Where("gacha_players.user_id = ?", ownerID).Limit(1).Scan(&standing).Error; err != nil {
-			return nil, err
+		standingQuery := criteria().Select(fields, columnArgs...).Where("gacha_players.user_id = ?", ownerID).Limit(1).Scan(&standing)
+		if standingQuery.Error != nil {
+			return nil, standingQuery.Error
 		}
 		view.MyValue = standing.Value
-		if view.MyValue > 0 {
+		if view.MyValue > 0 || board == "guild" && standingQuery.RowsAffected > 0 {
 			if board == "guild" {
 				view.MyName = standing.Name
 				var portrait GachaFleetPortrait
@@ -434,7 +448,9 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 					view.MyLevel = portrait.Level
 				}
 			}
-			if err := criteria().Where("("+column+" > ? OR ("+column+" = ? AND gacha_players.user_id < ?))", view.MyValue, view.MyValue, ownerID).Count(&view.MyRank).Error; err != nil {
+			args := append(append(append([]any{}, columnArgs...), view.MyValue), columnArgs...)
+			args = append(args, view.MyValue, ownerID)
+			if err := criteria().Where("("+column+" > ? OR ("+column+" = ? AND gacha_players.user_id < ?))", args...).Count(&view.MyRank).Error; err != nil {
 				return nil, err
 			}
 			view.MyRank++

@@ -32,31 +32,56 @@ test("home tools are ordered, uniquely placed, labelled and dispatch independent
   t.after(() => dom.window.close());
   const w = dom.window, doc = w.document, calls = [];
   Object.assign(w, {
-    Store: { ready: () => true, connecting: false }, BAT: null, battleRunning: false,
+    Store: { ready: () => true, connecting: false }, BAT: null, battleRunning: false, pageReturnTrail: [],
     nav: page => calls.push(page), syncSiteAccount() {}, doGacha() {}, toast() {},
     openFleetRanking: async (board, opener) => calls.push([board, opener.getAttribute("aria-label")]),
+    openHarborMail: tab => calls.push(["mail", tab]),
+    openGameFriends: opener => calls.push(["friends", opener.getAttribute("aria-label")]),
   });
   w.eval(read(scriptPath("main")).replace(/boot\(\);\s*$/, ""));
   const buttons = [...doc.querySelectorAll("#home-tools > button")];
-  assert.deepEqual(buttons.map(button => button.getAttribute("aria-label")), ["商店", "公会", "排行榜"]);
+  assert.deepEqual(buttons.map(button => button.getAttribute("aria-label")), ["商店", "公会", "排行榜", "邮箱", "好友"]);
   for (const button of buttons) {
     assert.equal(doc.getElementById(button.getAttribute("aria-describedby")).textContent, button.getAttribute("aria-label"));
-    assert.ok(button.querySelector('svg[aria-hidden="true"]'));
+    const icon = button.querySelector('img.tool-ic[aria-hidden="true"]');
+    assert.ok(icon);
+    assert.ok(fs.existsSync(path.join(root, icon.getAttribute("src"))));
     button.click();
   }
-  assert.deepEqual(calls, ["page-shop", "page-fleet", ["power", "排行榜"]]);
+  assert.deepEqual(calls, ["page-shop", "page-fleet", ["power", "排行榜"], ["mail", "inbox"], ["friends", "好友"]]);
   for (const page of ["page-shop", "page-fleet"]) assert.equal(doc.querySelectorAll(`[data-nav="${page}"]`).length, 1);
   assert.equal(doc.querySelectorAll("[data-home-ranking]").length, 1);
-  assert.equal(doc.querySelector("#page-home #home-tools")?.id, "home-tools");
+  assert.equal(doc.querySelector("#page-home > #home-tools")?.id, "home-tools", "home tools belong exclusively to the home page");
   assert.doesNotMatch(doc.querySelector("#page-fleet").textContent, /排行榜|风云榜/);
   w.battleRunning = true;
   buttons[2].click();
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 5);
   w.battleRunning = false;
   w.Store.ready = () => false;
   buttons[2].click();
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 5);
   assert.ok(doc.querySelector("#app").classList.contains("hidden"));
+});
+
+test("home currency uses four-digit units and preserves the full amount", t => {
+  const dom = new JSDOM(read("index.html"), { runScripts: "outside-only" });
+  t.after(() => dom.window.close());
+  const w = dom.window, doc = w.document;
+  Object.assign(w, {
+    SAVE: { stamina: 10, staminaMax: 60, token: 12345, gold: 100000000, multi: 1, daily: {tokenGained: 99999999} },
+    Store: { serverOK: true }, SITE_ACCOUNT: { quota: 1 }, quotaToE: () => "1000000000000.0000",
+  });
+  w.eval(read(scriptPath("ui")));
+  assert.deepEqual([9999, 10000, 12345, 99999999, 100000000, 1e12, 1e16].map(w.formatCurrency),
+    ["9999", "1万", "1.23万", "9999.99万", "1亿", "1兆", "1京"]);
+  w.renderTopbar();
+  for (const [id, amount, title] of [["token", "1.23万", "代币 12345"], ["gold", "1亿", "金币 100000000"],
+    ["budget", "9999.99万", "今日战斗代币 99999999"], ["site", "1兆 E", "站点余额 1000000000000.0000 E"]]) {
+    const value = doc.getElementById(`res-${id}`);
+    assert.equal(value.textContent, amount);
+    assert.equal(value.parentElement.title, title);
+  }
+  assert.equal(w.SAVE.gold, 100000000);
 });
 
 test("leaderboards run without loading the guild module and restore toolbar focus", async t => {

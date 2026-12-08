@@ -263,7 +263,7 @@ func configureVoyageRewards(book *GachaVoyageCatalog) {
 }
 
 func voyageCardShardRarities(level int) []string {
-	rarities := []string{"R", "S"}
+	rarities := []string{"B", "A", "R", "S"}
 	if level >= 60 {
 		rarities = append(rarities, "SR")
 	}

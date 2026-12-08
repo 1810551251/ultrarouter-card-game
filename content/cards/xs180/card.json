@@ -21,20 +21,80 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs180-basic",
       "name": "路眉初·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs180-skill-1",
       "name": "立纸",
-      "desc": "对一名敌人造成160%攻击伤害。",
-      "target": "enemy",
+      "desc": "给对角友方立纸壁，拦一次符合条件的单体异能，维持至下轮末。",
+      "targetDescription": "与本人构成对角的一格友方位置",
       "cooldown": 2,
-      "mult": 1.6
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "偏转护壁",
+        "对角",
+        "一次异能",
+        "固定格"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs180-skill-2",
+      "name": "对角",
+      "desc": "将未耗纸壁移到新的对角占位者，保留原期限。",
+      "targetDescription": "旧壁与另一处可见的己方对角格",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "横座半尺：若转折时新格站着生命不足一半的友方，旧纸剩余期限延长1次本人行动，但不超过初始2次，仍只挡1招。",
+      "tags": [
+        "偏转护壁",
+        "对角",
+        "一次异能",
+        "固定格"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs180-skill-3",
+        "name": "吃一招",
+        "desc": "挡下时只为这个目标使这1个技能的全部段无效，并立即耗壁。技能对别处的伤害、普通体术与环境伤害照常；不反弹也不额外给行动。",
+        "targetDescription": "格内已被指向的友方本体",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "偏转护壁",
+          "对角",
+          "一次异能",
+          "固定格"
+        ]
+      },
+      {
+        "atlasSkillId": "xs180-skill-4",
+        "name": "破窗",
+        "desc": "再轻的1次合格单体异能都能先挑掉它。普攻、体术与固定格范围不帮它耗层也不被挡；墙到期、被拆或场上无合法对角即失效。",
+        "targetDescription": "有纸壁的原格",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "偏转护壁",
+          "对角",
+          "一次异能",
+          "固定格"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs180/assets/portrait.webp",
   "battleImg": "content/cards/xs180/assets/portrait-cut.webp",
@@ -43,39 +103,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 折纸灰白为主，窗框雁灰为辅，眉尖浅_1796282909797-ph7alc3oaus_01.png",
         "sourceSha256": "e4e5f2b9b6e1357497ba7f74df4a060245c539d1b02f5a03e0f8ffbfc29a33c8",
-        "sha256": "58a0b12c81e1bb95c2b7b9c5d81a6922ec45f75f6c5883d7f62114a9965d3e8c",
+        "sha256": "cb7366cec706aa2ccdf32841985aa8a2d6cafd322eed1adb54d07f7f63c62b18",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 187458,
-        "originalWebpSha256": "cb7366cec706aa2ccdf32841985aa8a2d6cafd322eed1adb54d07f7f63c62b18",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-f61cde91-a9be-43f4-bfd3-75b9b58d2f02.png",
         "sourceSha256": "6650c956f5d7e97d886cc473416cef0aae50b2ba73ea41d983fe95db39d0e322",
-        "sha256": "e60c4fe650feed9b13a496dc36f4d4027b614286c272a80fc237d9b163b9d6a5",
+        "sha256": "8b5390834201a38a60358f41f0ef948716520a0b4c80798e0527df9cd1b7a2ed",
         "width": 1254,
         "height": 1254,
         "transparentFraction": 0.747854,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 143292,
-        "originalWebpSha256": "8b5390834201a38a60358f41f0ef948716520a0b4c80798e0527df9cd1b7a2ed",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -301,25 +351,18 @@
     "small": "ownDiag paper",
     "ultimate": "self fold"
   },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "立纸",
+    "desc": "对一名敌人造成160%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 1.6
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 15,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs180/card.json",
-      "sha256": "d77e39bfc8c51e329a9f140a75e3c95240dce3a17e9144bcdbe80815edababba",
-      "rarity": "SR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 15
 }

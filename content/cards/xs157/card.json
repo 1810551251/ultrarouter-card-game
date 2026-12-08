@@ -3,7 +3,7 @@
   "name": "何满瓯",
   "rarity": "SSR",
   "elem": "fire",
-  "role": "heal",
+  "role": "healer",
   "atkType": "magic",
   "fxColor": "#ee9265",
   "desc": "她从小替舅舅吹玻璃葫芦，一只总比另一只小，工账上于是写「小满瓯」，叫久了便成了乳名。她的珠子能盛下人缓过来的那一点疼，客人总想订一串，好证明家里把病人照料得很周到。她只接一颗的活，宁可每年只够买一匹花布。",
@@ -21,20 +21,80 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs157-basic",
       "name": "何满瓯·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs157-skill-1",
       "name": "量松口",
-      "desc": "对一名敌人造成38%攻击伤害。",
-      "target": "enemy",
+      "desc": "恢复最低血线者已损生命的38%，封顶220%特攻，仅实际治疗入空球，封顶180%特攻、保存2轮。",
+      "targetDescription": "一名受伤的友方本体",
       "cooldown": 3,
-      "mult": 0.38
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "卸痛回纳",
+        "实际治疗",
+        "单球",
+        "回护"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs157-skill-2",
+      "name": "压瓯",
+      "desc": "消耗痛球，对敌列各造成120%特攻伤害，主目标另承受球内实量65%的定值伤害。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "卸痛回纳",
+        "实际治疗",
+        "单球",
+        "回护"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs157-skill-3",
+        "name": "盛实量",
+        "desc": "仅本人量松口的有效治疗可入球，上限本人180%特攻，保存2轮。只有1个球位，已有球时不能另造或重填；护盾、救助设血、其他人的治疗都不入球。",
+        "targetDescription": "自己的单球位",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "卸痛回纳",
+          "实际治疗",
+          "单球",
+          "回护"
+        ]
+      },
+      {
+        "atlasSkillId": "xs157-skill-4",
+        "name": "留圆",
+        "desc": "持球时可在本人行动开始选择留圆，放弃本次压瓯，将球中实量的80%作为一次治疗还给原人并消球。到期或球被击破只清空，不爆、不补疗。",
+        "targetDescription": "最初接受理气的友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "胸前留一口：若原人回护前生命低于40%，回护比例由80%提升至88%；仍受禁疗、重伤和溢出限制。",
+        "tags": [
+          "卸痛回纳",
+          "实际治疗",
+          "单球",
+          "回护"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs157/assets/portrait.webp",
   "battleImg": "content/cards/xs157/assets/portrait-cut.webp",
@@ -43,39 +103,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 吹炉靛蓝为主，琉璃水青为辅，双颊炉_1796284283940-ossg5jgmnq_01.png",
         "sourceSha256": "ad6a1e8928440eabec2efc5a2bcd4a17e4d104466ea558356359ef0ceec75460",
-        "sha256": "bab0c331d4c93eab5654bafb968174a920483796efe9f866fc7accf6920f6159",
+        "sha256": "3730911dcc38d53a15072665264e05b9a463ee2ba06bef85ff5064e938a3a5da",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 250612,
-        "originalWebpSha256": "3730911dcc38d53a15072665264e05b9a463ee2ba06bef85ff5064e938a3a5da",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-b4726341-ec55-47bd-b0ad-2f3ceff192ef.png",
         "sourceSha256": "1af14eecc5cb13b87944073d81502d81cd491f1cc78050adf534321cfc4f83f9",
-        "sha256": "e344e9ca635ba92dcc8ca3e28ef8dfb9842656ea56ef75547a1cf72a74b7f133",
+        "sha256": "bf94fe072c2529aeada7c773c48ddec7a1337838a6c7b61204564f81a9e4b144",
         "width": 1024,
         "height": 1535,
         "transparentFraction": 0.691002,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 171312,
-        "originalWebpSha256": "bf94fe072c2529aeada7c773c48ddec7a1337838a6c7b61204564f81a9e4b144",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -303,25 +353,18 @@
     "small": "patient cupHeal",
     "ultimate": "col crushCup"
   },
+  "combatProfile": "company",
+  "cultivationRole": "heal",
+  "cultivationSkill": {
+    "name": "量松口",
+    "desc": "对一名敌人造成38%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 0.38
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 25,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs157/card.json",
-      "sha256": "9e4d3bbad27cb46fa5e196e087c4b7d9f1d51413d51f9225cbeaa78bc64b8221",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 25
 }

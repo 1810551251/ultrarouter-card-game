@@ -1,0 +1,97 @@
+/* Generated competition sprites, with no image-based runtime interpretation. */
+.competition-icon {
+  display:inline-block; flex:0 0 auto; width:34px; height:34px; vertical-align:middle;
+  background-image:url('../../../assets/ui/final-polish/competition-icons.webp');
+  background-size:300% 200%; background-repeat:no-repeat; background-position:0 0;
+}
+.competition-icon[data-competition-icon="1"] { background-position:50% 0; }
+.competition-icon[data-competition-icon="2"] { background-position:100% 0; }
+.competition-icon[data-competition-icon="3"] { background-position:0 100%; }
+.competition-icon[data-competition-icon="4"] { background-position:50% 100%; }
+.competition-icon[data-competition-icon="5"] { background-position:100% 100%; }
+#page-bounty .competition-icon.bounty-icon { width:32px; height:32px; }
+#page-bounty .competition-help,#page-guildwar .competition-help,
+:is(#page-fleet,#page-guildwar) .guild-topbar .guild-harbor-rules {
+  display:inline-flex; align-items:center; justify-content:center; padding:2px;
+  min-width:44px; width:44px; min-height:44px; height:44px; border-radius:50%;
+  border:1px solid var(--border-gold); background:var(--surface-solid-1); cursor:pointer;
+}
+#page-bounty .competition-help .competition-icon { width:40px; height:40px; }
+.competition-help:focus-visible,.resource-island-focus:focus-visible { outline:3px solid var(--accent-ice); outline-offset:3px; }
+#page-bounty .bounty-shop-filters { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+#page-bounty .bounty-shop-filters [aria-pressed="true"] { background:#235e63; color:#fffdf6; }
+#page-bounty .bounty-offer .shop-portrait { display:flex; align-items:center; justify-content:center; background:var(--surface-solid-2); width:100%; height:110px; min-height:110px; }
+#page-bounty .bounty-offer .shop-portrait::after { display:none; }
+#page-bounty .bounty-offer .shop-portrait>.item-icon { position:relative; top:auto; left:auto; padding:0; border:2px solid var(--quality); background:var(--surface-solid-1); font:inherit; }
+#page-bounty .bounty-offer .shop-portrait .item-icon { --icon-size:62px; }
+#page-bounty .bounty-offer .shop-portrait .item-icon .item-symbol { width:100%; height:100%; }
+#page-bounty .bounty-offer .shop-portrait .item-quality-marks { position:absolute; }
+#page-bounty .bounty-offer .shop-body { min-width:0; }
+#page-bounty .bounty-offer h3 { line-height:1.5; overflow-wrap:anywhere; }
+#page-bounty .bounty-offer h3 small { display:block; }
+#page-bounty .content-heading h2 { display:flex; align-items:center; gap:8px; }
+#page-bounty .mini-reward .item-token { justify-content:center; }
+#page-guildwar .war-tabs button { display:inline-flex; gap:6px; align-items:center; }
+#page-guildwar .war-journey>span { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+#page-guildwar .war-journey>span>small { width:100%; }
+#page-guildwar .war-island-summary h3 { display:flex; align-items:center; gap:8px; }
+#page-guildwar .war-islands.resource-archipelago {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding:24px 12px;
+  overflow:visible; border:1px solid #80b5b866; border-radius:22px;
+  background:radial-gradient(ellipse at 30% 40%,#fffdf688,transparent 55%),linear-gradient(145deg,#b8dfd5,#d3eeea 50%,#a9d6dc);
+}
+#page-guildwar .resource-island {
+  display:block; position:relative; min-width:0; overflow:visible; background:none;
+  border:0; box-shadow:none; padding:0; min-height:0; border-radius:18px;
+}
+#page-guildwar .resource-island-focus { position:relative; display:block; width:100%; padding:0 0 12px; border:0; background:none; color:var(--text-1); cursor:pointer; border-radius:18px; }
+#page-guildwar .resource-island-art {
+  display:block; width:100%; aspect-ratio:1; background-image:url('../../../assets/ui/final-polish/resource-islands.webp');
+  background-size:300% 200%; background-repeat:no-repeat; filter:drop-shadow(0 10px 6px #2c697740);
+  transition:transform .2s ease;
+}
+#page-guildwar [data-island-cell="0"] { background-position:0 0; }
+#page-guildwar [data-island-cell="1"] { background-position:50% 0; }
+#page-guildwar [data-island-cell="2"] { background-position:100% 0; }
+#page-guildwar [data-island-cell="3"] { background-position:0 100%; }
+#page-guildwar [data-island-cell="4"] { background-position:50% 100%; }
+#page-guildwar [data-island-cell="5"] { background-position:100% 100%; }
+#page-guildwar .resource-island-stock { display:inline-flex; align-items:center; gap:7px; padding:3px 12px 3px 5px; background:#fffdf6ed; border:1px solid #81a9a5; border-radius:24px; font-size:15px; }
+#page-guildwar .resource-island-stock .item-icon { --icon-size:30px; }
+#page-guildwar .resource-island-detail {
+  position:absolute; top:75%; left:0; right:0; z-index:25; display:flex; flex-direction:column; gap:8px;
+  visibility:hidden; opacity:0; pointer-events:none; padding:14px; border:1px solid #789e98;
+  border-radius:12px; background:#fffdf6; color:#233e40; box-shadow:0 8px 22px #163b4c33;
+}
+#page-guildwar .resource-island-detail h3,#page-guildwar .resource-island-detail p { margin:0; color:#233e40; }
+#page-guildwar .resource-island-detail small,#page-guildwar .resource-island-detail .war-rate { color:#4d6667; font-size:12px; }
+#page-guildwar .resource-island:is(:focus-within,.is-expanded) { z-index:30; }
+#page-guildwar .resource-island:is(:focus-within,.is-expanded) .resource-island-detail { visibility:visible; opacity:1; pointer-events:auto; }
+@media(hover:hover) {
+  #page-guildwar .resource-island:hover { z-index:30; }
+  #page-guildwar .resource-island:hover .resource-island-detail { visibility:visible; opacity:1; pointer-events:auto; }
+  #page-guildwar .resource-island:hover .resource-island-art { transform:translateY(-5px); }
+}
+#page-guildwar .war-resource-actions .g-button { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+#page-guildwar .war-wallet #war-wallet { display:flex; flex-wrap:wrap; gap:14px; }
+#page-guildwar .war-quick-rules>div { display:flex; flex-wrap:wrap; gap:8px; }
+#page-guildwar .war-quick-rules button { display:flex; flex:1; flex-direction:column; align-items:center; gap:5px; min-height:66px; padding:7px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--surface-solid-2); color:var(--text-1); cursor:pointer; font:12px var(--font-sans); }
+#page-guildwar .war-income-rules { display:flex; align-items:center; gap:5px; margin:12px 0; }
+/* Keep chapter controls at their respective map edges at every breakpoint. */
+.map-screen .map-chapter-controls { left:calc(8px + env(safe-area-inset-left)); right:calc(8px + env(safe-area-inset-right)); top:48%; height:0; display:block; transform:none; pointer-events:none; }
+.map-screen .map-chapter-controls .chapter-step { position:absolute; top:0; transform:translateY(-50%); pointer-events:auto; }
+.map-screen .map-chapter-controls .chapter-step-next { right:0; left:auto; }
+.map-screen .map-chapter-controls .chapter-step-prev { left:0; right:auto; }
+@media(max-width:900px) {
+  #page-guildwar .war-islands.resource-archipelago { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #page-guildwar .resource-island-detail { top:60%; }
+  #page-guildwar .war-tabs .competition-icon { width:26px; height:26px; }
+}
+@media(max-width:520px) {
+  #page-guildwar .war-islands.resource-archipelago { gap:4px; padding:12px 4px; }
+  #page-guildwar .resource-island-detail { padding:10px; font-size:12px; }
+  #page-guildwar .war-journey small { display:none; }
+  #page-bounty .bounty-offer .shop-portrait { height:90px; min-height:90px; }
+  #page-bounty .bounty-offer .shop-portrait .item-icon { --icon-size:54px; }
+}
+@media(prefers-reduced-motion:reduce) { #page-guildwar .resource-island-art { transition:none; } }

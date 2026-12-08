@@ -26,6 +26,9 @@ func validGachaCardSources(girls []GachaGirl) bool {
 	crew := []string{"c01", "c06", "c08", "c12"}
 	pools := map[string]int{}
 	for _, girl := range girls {
+		if (girl.Rarity == "SR" || girl.Rarity == "SSR") && gachaCardHasSource(&girl, "voyage") && gachaCardHasSource(&girl, "summon") {
+			return false
+		}
 		if girl.Sources != nil && len(girl.Sources) == 0 || slices.Contains(crew, girl.ID) != gachaCardHasSource(&girl, "crew") {
 			return false
 		}
@@ -44,10 +47,16 @@ func validGachaCardSources(girls []GachaGirl) bool {
 }
 
 func pickGachaSourceGirl(rarity, source, element string, random func(int) (int, error)) (*GachaGirl, error) {
+	return pickGachaSourceGirlWithCommon(rarity, source, element, []string{"B", "A", "S"}, random)
+}
+
+func pickGachaSourceGirlWithCommon(rarity, source, element string, common []string, random func(int) (int, error)) (*GachaGirl, error) {
 	var pool, preferred []*GachaGirl
 	for index := range gachaCatalog.Girls {
 		girl := &gachaCatalog.Girls[index]
-		if girl.Rarity == rarity && gachaCardHasSource(girl, source) {
+		// The legacy R probability bucket contains all four common rarities.
+		matches := girl.Rarity == rarity || source == "summon" && rarity == "R" && slices.Contains(common, girl.Rarity)
+		if matches && gachaCardHasSource(girl, source) {
 			pool = append(pool, girl)
 			if element != "" && girl.Elem == element {
 				preferred = append(preferred, girl)
@@ -221,7 +230,7 @@ var gachaWorldBook = func() gachaWorldRulebook {
 			total := rules.ShardPercent * 100
 			seen := map[string]bool{}
 			for _, card := range rules.Cards {
-				if card.BasisPoints <= 0 || card.BasisPoints > 10000 || seen[card.Rarity] || !slices.Contains([]string{"SSR", "SR", "R"}, card.Rarity) {
+				if card.BasisPoints <= 0 || card.BasisPoints > 10000 || seen[card.Rarity] || !slices.Contains([]string{"SSR", "SR", "S", "R"}, card.Rarity) {
 					panic("invalid world card odds")
 				}
 				seen[card.Rarity] = true
@@ -408,7 +417,12 @@ func (rules gachaWorldRules) roll(state *GachaGameState, hero *GachaGirl, count 
 				}
 			}
 		}
-		girl, err := pickGachaSourceGirl(rarity, source, "", random)
+		// S has its own probability band; it must not also appear in the common band.
+		common := []string{"B", "A", "S"}
+		for _, odds := range rules.Cards {
+			if odds.Rarity == "S" { common = []string{"B", "A"}; break }
+		}
+		girl, err := pickGachaSourceGirlWithCommon(rarity, source, "", common, random)
 		if err != nil {
 			return err
 		}

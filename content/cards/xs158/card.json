@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 223908,
-        "sha256": "dac0eaf31220f8ae5bfba9a802038337a2dc9e1f19a5918cc569c7f515ea9c7a",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1812398,
+        "sha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 退墨蓝为主，灰白帆布为辅，铜钱暗绿_1796335063251-snziwqxbjkh_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 223908,
-        "sha256": "dac0eaf31220f8ae5bfba9a802038337a2dc9e1f19a5918cc569c7f515ea9c7a",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1812398,
+        "sha256": "15ed321f9fcf60ac7101e262099f4b659fac56b7b4adffc9647e611fc7fbe0fd",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -391,19 +383,16 @@
     "ultimate": "self stone"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs158/card.json",
-      "sha256": "5a6ba2629ff52635c820b09f4de89813c3076c73e2657a64c0632b78c3d5dd78"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

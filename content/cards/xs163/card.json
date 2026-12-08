@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 217062,
-        "sha256": "072d20b12c49a99b37f44df582269e5f5e88e54d42f99d3a352ab9535f2b8628",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1911388,
+        "sha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 烤饼麦金为主，公炉砖红为辅，桂木暖_1796335309226-7oy4z7m7u7i_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 217062,
-        "sha256": "072d20b12c49a99b37f44df582269e5f5e88e54d42f99d3a352ab9535f2b8628",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1911388,
+        "sha256": "2bae9467c1159f9a97fd695250fb332f4a258bff79c7625a4b8b93f2349adb69",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -397,19 +389,16 @@
     "ultimate": "burned settleFire"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs163/card.json",
-      "sha256": "f7123c7cee5acb2caa0c3789ea3e9a7475c53152211f0d26eb29e5778e6f9935"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

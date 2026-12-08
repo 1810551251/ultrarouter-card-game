@@ -1,0 +1,563 @@
+{
+  "id": "xs101",
+  "name": "房绡生",
+  "rarity": "A",
+  "elem": "star",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#ddbf79",
+  "desc": "盐海的房绡生替遗属制守灵烛，穷户用的两头烛，烧完一端就可以换班歇息。年轻时他和画师柳黛舟搭过蜡像棚，有客人对着上了色的假脸喊出亲人的名字，他便顺势谎称蜡能存魂。借官只借死兽留在地上的器官，从不役使灵魂，他心里一直清楚。一名丧子的母亲卖掉家当，捧来整屋的蜡，要孩子回来，他才承认办不到。卖出的烛，他逐户退款，却赔不回人家相信过的那些日子。",
+  "base": {
+    "hp": 1770,
+    "atk": 144,
+    "def": 114,
+    "spd": 91,
+    "spAtk": 120,
+    "spDef": 109,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs101-basic",
+      "name": "房绡生·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs101-skill-1",
+      "name": "起蜡墙",
+      "desc": "建立共用蜡壁：吸收240%特攻伤害、持续2回合；毒伤打墙时消耗减半，火伤打墙时消耗翻倍。蜡壁不是两份独立生命护盾。",
+      "targetDescription": "同列两名友方",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "隔雾回蜡：共用蜡壁首次承受毒伤且未破裂时，补充15%特攻吸收量，不超过本次初始上限。每次施放仅一次，不延长持续时间或另造第二份墙；火伤消耗翻倍仍照常生效。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 240,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs101-skill-2",
+      "name": "夹烛笼",
+      "desc": "造成 160% 特攻，80% 概率捆绑1回合；该目标受火系直接攻击后捆绑立即解除。",
+      "targetDescription": "生命最高敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 160,
+          "unit": "%"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs101-skill-3",
+        "name": "攒泪作匙",
+        "desc": "每第三次本人行动结束，解除同列友方的捆绑或沉声石束缚 1 个，优先沉声石；自己异能压制时不能造钥匙。",
+        "targetDescription": "同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs101/assets/portrait.webp",
+  "battleImg": "content/cards/xs101/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs101.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs101.png",
+        "file": "portrait.webp",
+        "bytes": 336742
+      },
+      "battle": {
+        "sourceFile": "xs101.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs101.png",
+        "file": "portrait-cut.webp",
+        "bytes": 336742
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs101",
+    "number": 101,
+    "name": "房绡生",
+    "title": "共一盏蜡",
+    "rarity": "A",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "star",
+    "elementLabel": "星",
+    "color": "#ddbf79",
+    "group": "无主之地",
+    "faction": "钉址，盐海烛铺，守灵烛架下",
+    "origin": "天赋异能（起蜡墙、夹烛笼）",
+    "address": "钉址，盐海烛铺，守灵烛架下",
+    "biography": "盐海的房绡生替遗属制守灵烛，穷户用的两头烛，烧完一端就可以换班歇息。年轻时他和画师柳黛舟搭过蜡像棚，有客人对着上了色的假脸喊出亲人的名字，他便顺势谎称蜡能存魂。借官只借死兽留在地上的器官，从不役使灵魂，他心里一直清楚。一名丧子的母亲卖掉家当，捧来整屋的蜡，要孩子回来，他才承认办不到。卖出的烛，他逐户退款，却赔不回人家相信过的那些日子。",
+    "appearance": "房绡生是安静温婉的制烛少女，浅褐卷发挽成低低的环髻，一缕弯发垂在耳侧，像没有燃尽的柔软烛芯。她的琥珀色眼睛清亮而温和，细眉一高一低，专心时便有了认真倾听的神气。蜡白高领长衫外束鸢紫围裙式裙片，衣褶从腰间轻轻垂落，腕口系着细丝带；三节铁芯烛模挂在腰侧，拇指戴一枚半透明的琥珀蜡戒。她将双手稍稍分开，指间白蜡展成洁净花瓣，随即又拢进掌心，侧身让出一条路；那一点克制的笑，像怕自己的光也会惊扰别人。",
+    "event": "毒雾闯进丧屋，他和死者的母亲隔着一道上锁的门。她在外面不肯走，不是还相信蜡能招魂，而是儿子葬礼用的那根烛仍在门内。他把护墙熔薄，抽出最后一把蜡匙，开门让她进来，两人一人扶墙、一人抱烛，走到通风处。第二天，他陪她挑了一支普通白烛，没有收第二次钱。",
+    "abilities": [
+      {
+        "name": "起蜡墙",
+        "description": "双手指间流出的蜡找到现成的墙脚，才会向上层叠，在并肩两人前面合到一处，做成他们共用的一堵墙。从一角敲，另一位护在里头的人也会听见。若两人分开各去一扇门，不能把同一堵整墙在两处各算一遍。"
+      },
+      {
+        "name": "夹烛笼",
+        "description": "蜡得先浇到对方脚边，两侧的白边一点点升起来合拢，才算把人留在烛笼里，未合住就还有空当。留在里边的人若有火，也能让笼壁从里往外软化，看着脚面上那层蜡退下去，并非非等制烛人回来才有路。"
+      },
+      {
+        "name": "隔雾",
+        "description": "异毒贴着蜡墙过来，只能一层层耗薄蜡面，守在里面尚来得及等人。真火碰上去却会快得多，一串烛泪转眼便流到鞋上。他的两只手给墙的一面补蜡，另一面就没有同一份蜡可补，门外的家属也得算进要护的人数。"
+      },
+      {
+        "name": "攒泪作匙",
+        "description": "他实实在在做完三次活，手上留下的烛泪才够攒成一把蜡匙，空比划手势积不起来。拣一处形状能相合的锁，钥匙用过就软了，开第二扇还得另攒。丧家无论送他多少空烛模，这把匙也只认锁，不认死者的名字。"
+      }
+    ],
+    "related": "柳黛舟（旧搭档，画师）、丧子的母亲",
+    "skills": [
+      {
+        "id": "xs101-skill-1",
+        "name": "起蜡墙",
+        "type": "小技能",
+        "target": "同列两名友方",
+        "text": "建立共用蜡壁：吸收240%特攻伤害、持续2回合；毒伤打墙时消耗减半，火伤打墙时消耗翻倍。蜡壁不是两份独立生命护盾。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "隔雾回蜡：共用蜡壁首次承受毒伤且未破裂时，补充15%特攻吸收量，不超过本次初始上限。每次施放仅一次，不延长持续时间或另造第二份墙；火伤消耗翻倍仍照常生效。",
+        "visual": "蜡流沿两人脚前同一条墙根攀起，温白层纹在中央接成一堵通透烛壁；毒雾压来，外层浮出细密黑晶，里面一线暖烛仍连着两个人的影子。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "起蜡墙",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 240,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs101-skill-2",
+        "name": "夹烛笼",
+        "type": "必杀",
+        "target": "生命最高敌人",
+        "text": "造成 160% 特攻，80% 概率捆绑1回合；该目标受火系直接攻击后捆绑立即解除。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "蜡得先浇到对方脚边，两侧的白边一点点升起来合拢，才算把人留在烛笼里，未合住就还有空当。留在里边的人若有火，也能让笼壁从里往外软化，看着脚面上那层蜡退下去，并非非等制烛人回来才有路。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "夹烛笼",
+        "quantities": [
+          {
+            "value": 160,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs101-skill-3",
+        "name": "攒泪作匙",
+        "type": "被动",
+        "target": "同列友方",
+        "text": "每第三次本人行动结束，解除同列友方的捆绑或沉声石束缚 1 个，优先沉声石；自己异能压制时不能造钥匙。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他实实在在做完三次活，手上留下的烛泪才够攒成一把蜡匙，空比划手势积不起来。拣一处形状能相合的锁，钥匙用过就软了，开第二扇还得另攒。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "攒泪作匙",
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs101-basic",
+      "name": "房绡生·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "他给活人让路时先收手，等那几瓣合回去，才把门把递过去。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "起蜡墙",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1770,
+      "speed": 91,
+      "atk": 144,
+      "def": 114,
+      "spAtk": 120,
+      "spDef": 109
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与守护定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "起蜡墙 · 专精",
+        "text": "蜡壁成功承受中毒伤害后，保护的同列友方下次中毒伤害降低20%，每轮一次；蜡壁被火击破时这项减伤失效。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs105",
+        "targetIds": [
+          "xs105"
+        ],
+        "name": "房绡生 × 柳黛舟",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +11%",
+        "percent": 11,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs138",
+        "targetIds": [
+          "xs138"
+        ],
+        "name": "房绡生 × 晏向隅",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +9%",
+        "percent": 9,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs105",
+        "name": "柳黛舟",
+        "type": "生平原句",
+        "text": "年轻时他和画师柳黛舟搭过蜡像棚，有客人对着上了色的假脸喊出亲人的名字，他便顺势谎称蜡能存魂。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Galdino",
+      "originalName": "Mr.3",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "101-房绡生共一盏蜡",
+      "image": "assets/characters/Galdino.jpg",
+      "face": "assets/characters/Galdino-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c08+c22",
+      "originalSkillNames": [
+        "蜡蜡·防毒壁",
+        "冠军蜡烛·拘束",
+        "蜡钥匙"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "同一人每场只允许一次救助；治疗、领域与保命共用资源，用光体力或手术点后不能免费复活。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/tank",
+        "anchorIds": [
+          "c08",
+          "c22"
+        ],
+        "anchorNames": [
+          "小椛",
+          "榛果"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1475,
+          "atk": 115,
+          "def": 101.5,
+          "spd": 90.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 1770,
+          "atk": 143.75,
+          "def": 111.65,
+          "spd": 90.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 525,
+            "speed": 25,
+            "atk": 30,
+            "def": 52,
+            "spAtk": 25,
+            "spDef": 50
+          },
+          "base": {
+            "hp": 525,
+            "atk": 30,
+            "def": 52,
+            "spd": 25
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 525,
+          "mainAttack": 30,
+          "defense": 51,
+          "speed": 25
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.833333333,
+          "physicalDefense": 1.019607843,
+          "specialDefense": 0.980392157
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若两人分开各去一扇门，不能把同一堵整墙在两处各算一遍。留在里边的人若有火，也能让笼壁从里往外软化，看着脚面上那层蜡退下去，并非非等制烛人回来才有路。",
+    "mechanic": {
+      "title": "共一盏蜡",
+      "summary": "起蜡墙：建立共用蜡壁：吸收240%特攻伤害、持续2回合；毒伤打墙时消耗减半，火伤打墙时消耗翻倍。蜡壁不是两份独立生命护盾。 夹烛笼：造成 160% 特攻，80% 概率捆绑1回合；该目标受火系直接攻击后捆绑立即解除。",
+      "highlights": [
+        "起蜡墙",
+        "夹烛笼",
+        "隔雾",
+        "攒泪作匙"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "起蜡墙",
+        "text": "若两人分开各去一扇门，不能把同一堵整墙在两处各算一遍。"
+      },
+      {
+        "name": "夹烛笼",
+        "text": "留在里边的人若有火，也能让笼壁从里往外软化，看着脚面上那层蜡退下去，并非非等制烛人回来才有路。"
+      },
+      {
+        "name": "隔雾",
+        "text": "他的两只手给墙的一面补蜡，另一面就没有同一份蜡可补，门外的家属也得算进要护的人数。"
+      },
+      {
+        "name": "攒泪作匙",
+        "text": "丧家无论送他多少空烛模，这把匙也只认锁，不认死者的名字。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "蜡白为主，鸢紫为辅，琥珀金点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs101-basic",
+          "name": "房绡生·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "他给活人让路时先收手，等那几瓣合回去，才把门把递过去。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "起蜡墙"
+        },
+        "skills": [
+          {
+            "id": "xs101-skill-1",
+            "name": "起蜡墙",
+            "type": "小技能",
+            "target": "同列两名友方",
+            "text": "建立共用蜡壁：吸收240%特攻伤害、持续2回合；毒伤打墙时消耗减半，火伤打墙时消耗翻倍。蜡壁不是两份独立生命护盾。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "隔雾回蜡：共用蜡壁首次承受毒伤且未破裂时，补充15%特攻吸收量，不超过本次初始上限。每次施放仅一次，不延长持续时间或另造第二份墙；火伤消耗翻倍仍照常生效。",
+            "visual": "蜡流沿两人脚前同一条墙根攀起，温白层纹在中央接成一堵通透烛壁；毒雾压来，外层浮出细密黑晶，里面一线暖烛仍连着两个人的影子。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "起蜡墙",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs101-skill-2",
+            "name": "夹烛笼",
+            "type": "必杀",
+            "target": "生命最高敌人",
+            "text": "造成 160% 特攻，80% 概率捆绑1回合；该目标受火系直接攻击后捆绑立即解除。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "蜡得先浇到对方脚边，两侧的白边一点点升起来合拢，才算把人留在烛笼里，未合住就还有空当。留在里边的人若有火，也能让笼壁从里往外软化，看着脚面上那层蜡退下去，并非非等制烛人回来才有路。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "夹烛笼"
+          },
+          {
+            "id": "xs101-skill-3",
+            "name": "攒泪作匙",
+            "type": "被动",
+            "target": "同列友方",
+            "text": "每第三次本人行动结束，解除同列友方的捆绑或沉声石束缚 1 个，优先沉声石；自己异能压制时不能造钥匙。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他实实在在做完三次活，手上留下的烛泪才够攒成一把蜡匙，空比划手势积不起来。拣一处形状能相合的锁，钥匙用过就软了，开第二扇还得另攒。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "攒泪作匙"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "ownCol shield120",
+    "ultimate": "highHp m160 bind80"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

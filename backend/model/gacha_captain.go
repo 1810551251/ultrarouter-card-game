@@ -271,6 +271,10 @@ func advanceGachaCaptainTaskBy(state *GachaGameState, id string, amount int) {
 
 func gachaCaptainMastery(state *GachaGameState) (bool, bool) {
 	owned, gear, skills := false, true, true
+	gearCap := len(gachaEquipment.LevelCosts)
+	if state.Captain != nil {
+		gearCap = min(gearCap, state.Captain.Level)
+	}
 	for _, girl := range state.Girls {
 		if !gachaCardOwned(girl) {
 			continue
@@ -278,7 +282,7 @@ func gachaCaptainMastery(state *GachaGameState) (bool, bool) {
 		owned = true
 		if gear {
 			for _, slot := range gachaEquipment.Slots {
-				if gachaEquipmentPiece(girl, slot.ID).Level < len(gachaEquipment.LevelCosts) {
+				if gachaEquipmentPiece(girl, slot.ID).Level < gearCap {
 					gear = false
 					break
 				}

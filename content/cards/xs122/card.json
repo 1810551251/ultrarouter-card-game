@@ -1,0 +1,722 @@
+{
+  "id": "xs122",
+  "name": "桑阙音",
+  "rarity": "SR",
+  "elem": "steel",
+  "role": "sniper",
+  "atkType": "ranged",
+  "fxColor": "#aebfd1",
+  "desc": "盐海采珠人敲壳听实心，桑阙音只问空壳里有没有呼吸。试戴损坏的响面具以后，她一遇疼痛反会笑出声，街坊当她天生轻薄。段鸣铁失掉左臂那晚，她对着空袖口笑得满脸是泪。他没有骂她，只问哪里痛。回收船从此多了个副手。两人一人敲舷、一人听底，能不说话就让落水者找着船。",
+  "base": {
+    "hp": 1480,
+    "atk": 433,
+    "def": 96,
+    "spd": 130,
+    "spAtk": 225,
+    "spDef": 107,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs122-basic",
+      "name": "桑阙音·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs122-skill-1",
+      "name": "内旋刃",
+      "desc": "210% 物攻，无视 25% 物防；目标捆绑时 +1 层流血。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "targetDescription": "常规单体",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术",
+        "文"
+      ],
+      "quantities": [
+        {
+          "value": 210,
+          "unit": "%"
+        },
+        {
+          "value": 25,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs122-skill-2",
+      "name": "深切",
+      "desc": "300% 物攻，无视 40% 物防；自身损失当前生命 8%（不致命）。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "听空入深：主目标持有数值护盾时，穿防 40% → 45%。",
+      "tags": [
+        "体术",
+        "文"
+      ],
+      "quantities": [
+        {
+          "value": 300,
+          "unit": "%"
+        },
+        {
+          "value": 40,
+          "unit": "%"
+        },
+        {
+          "value": 8,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs122-skill-3",
+        "name": "听壳",
+        "desc": "普攻附加目标护盾吸收量 15% 的伤害，上限 40% 物攻。",
+        "targetDescription": "自己的普攻目标",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术",
+          "文"
+        ],
+        "quantities": [
+          {
+            "value": 15,
+            "unit": "%"
+          },
+          {
+            "value": 40,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs122-skill-4",
+        "name": "循静还击",
+        "desc": "段鸣铁或同列友方本轮首次被沉默后，桑阙音下次普攻追打施放者 60% 物攻；并给施放者施加墨印。",
+        "targetDescription": "段鸣铁或同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术",
+          "文"
+        ],
+        "quantities": [
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs122/assets/portrait.webp",
+  "battleImg": "content/cards/xs122/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs122.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs122.png",
+        "file": "portrait.webp",
+        "bytes": 369778
+      },
+      "battle": {
+        "sourceFile": "xs122.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs122.png",
+        "file": "portrait-cut.webp",
+        "bytes": 369778
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs122",
+    "number": 122,
+    "name": "桑阙音",
+    "title": "听壳人",
+    "rarity": "SR",
+    "role": "sniper",
+    "roleLabel": "狙击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "远岸来信",
+    "faction": "驮址，盐海回收船，舷边的敲击声是她的门铃",
+    "origin": "天赋异能（听壳、内旋刃）；笑疼之症起于一副损坏的响面具（奇物余响）",
+    "address": "驮址，盐海回收船，舷边的敲击声是她的门铃",
+    "biography": "盐海采珠人敲壳听实心，桑阙音只问空壳里有没有呼吸。试戴损坏的响面具以后，她一遇疼痛反会笑出声，街坊当她天生轻薄。段鸣铁失掉左臂那晚，她对着空袖口笑得满脸是泪。他没有骂她，只问哪里痛。回收船从此多了个副手。两人一人敲舷、一人听底，能不说话就让落水者找着船。",
+    "appearance": "桑阙音是眉目明艳的潜水少女，麦金色卷发在颈后扎成松辫，一侧耳朵露在兜帽外，发梢像晒干后仍带浪纹的细绳。她有温暖深褐肤色，金绿眼睛清亮，唇角天生微微上扬。靛黑高领潜水衣外披短斗篷，贴身长裤沿侧线镶浅银条，铜绿腰带挂着小听壳筒，软底防滑靴收得整齐；两只腕环各嵌一弯月牙刃，刃口分别朝向两侧。她将指尖贴近听筒，偏过脸安静聆听，另一只手轻轻转正腕环；明明笑容像海风一样开阔，听到细微响动时，整个人却比一片沉下的羽毛还稳。",
+    "event": "她接单开一只有怪声的巨蚌，已试出第一道内缝，忽然有人敲出预先约定的\"别开\"。雇主以为是续句蚌学话，催她下刃。阙音没有拿一句辨得出来的话作证，另敲\"两短一长\"约里面续拍，对方纠正了她故意敲错的第三拍。她等到退潮，里面爬出一个盗珠人。此人后来同她探滩，至今仍跟她讨那第一刀切坏藏身处的赔偿。",
+    "abilities": [
+      {
+        "name": "听壳",
+        "description": "她用指骨叩一下蚌壳或船板，贴耳听。跟着她原样回来的，是空腔。等她的手已经抬走，又从里头急急敲出来的一下，才是有人在应。隔着那么厚的壳，回声顶多让她说一句\"里面有人\"，不能替对方报姓名。"
+      },
+      {
+        "name": "内旋刃",
+        "description": "两只腕环背着彼此转，左边弯月才升起，右边已经沉下。厚壳表面连漆都没花，耳朵贴上去，却能听见最里面一层先发出细细的裂瓷声。等她把手放下来，第一小片是往壳里落的。躲得厚不等于躲得住这一下。"
+      },
+      {
+        "name": "深切",
+        "description": "她不等第一道回震出来，将它再往里压一层，才够得着更厚的内壁。与此同时，腕环也在自己骨头上跳动，鼻梁深处一阵发酸，擦下来的不是海水。即便壳还横在那里，她也得松腕。一味往下压，最先扶不牢船帮的是自己的手。"
+      },
+      {
+        "name": "循静还击",
+        "description": "她惯听船长的节拍。若有人硬生生封住他的声音，船舷上那一下该响却没响全的顿挫，会引着腕间的震动倒走一趟，直抵封声的出处。她只得这一次。若出手的人已离开原位，空处响了一声，船上再没人替她指出下一处。"
+      }
+    ],
+    "related": "段鸣铁（船长）、邰九禾（摊前受伤）、盗珠人",
+    "skills": [
+      {
+        "id": "xs122-skill-1",
+        "name": "内旋刃",
+        "type": "小技能",
+        "target": "常规单体",
+        "text": "210% 物攻，无视 25% 物防；目标捆绑时 +1 层流血。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "两只腕环背着彼此转，左边弯月才升起，右边已经沉下。厚壳表面连漆都没花，耳朵贴上去，却能听见最里面一层先发出细细的裂瓷声。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术",
+          "文"
+        ],
+        "narrativeAbility": "内旋刃",
+        "quantities": [
+          {
+            "value": 210,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs122-skill-2",
+        "name": "深切",
+        "type": "必杀",
+        "target": "当前生命最高敌人",
+        "text": "300% 物攻，无视 40% 物防；自身损失当前生命 8%（不致命）。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "听空入深：主目标持有数值护盾时，穿防 40% → 45%。",
+        "visual": "两只腕环背向转成一升一沉的银月，壳面漆色仍完整，最深处却先亮起破瓷细纹；她把回震再压一层，血色沿腕环渗亮，整圈冷月在内部合刃。",
+        "tags": [
+          "体术",
+          "文"
+        ],
+        "narrativeAbility": "深切",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 300,
+            "unit": "%"
+          },
+          {
+            "value": 40,
+            "unit": "%"
+          },
+          {
+            "value": 8,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs122-skill-3",
+        "name": "听壳",
+        "type": "被动",
+        "target": "自己的普攻目标",
+        "text": "普攻附加目标护盾吸收量 15% 的伤害，上限 40% 物攻。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她用指骨叩一下蚌壳或船板，贴耳听。跟着她原样回来的，是空腔。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术",
+          "文"
+        ],
+        "narrativeAbility": "听壳",
+        "quantities": [
+          {
+            "value": 15,
+            "unit": "%"
+          },
+          {
+            "value": 40,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs122-skill-4",
+        "name": "循静还击",
+        "type": "被动",
+        "target": "段鸣铁或同列友方",
+        "text": "段鸣铁或同列友方本轮首次被沉默后，桑阙音下次普攻追打施放者 60% 物攻；并给施放者施加墨印。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她惯听船长的节拍。若有人硬生生封住他的声音，船舷上那一下该响却没响全的顿挫，会引着腕间的震动倒走一趟，直抵封声的出处。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术",
+          "文"
+        ],
+        "narrativeAbility": "循静还击",
+        "quantities": [
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs122-basic",
+      "name": "桑阙音·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "船员辨她要不要人扶，从不看她笑得多厉害，只看她用手背擦过鼻子，袖上有没有留下一线红。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "听壳",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1480,
+      "speed": 130,
+      "atk": 433,
+      "def": 96,
+      "spAtk": 225,
+      "spDef": 107
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与单体输出定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "内旋刃 · 专精",
+        "text": "同伴普攻标记者后追击 50% 物攻，每轮一次。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs121",
+        "targetIds": [
+          "xs121"
+        ],
+        "name": "桑阙音 × 段鸣铁",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +13%",
+        "percent": 13,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs030",
+        "targetIds": [
+          "xs030"
+        ],
+        "name": "桑阙音 × 段乌青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs094",
+        "targetIds": [
+          "xs094"
+        ],
+        "name": "桑阙音 × 燕勒青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +11%",
+        "percent": 11,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs092",
+        "targetIds": [
+          "xs092"
+        ],
+        "name": "桑阙音 × 仝烟平",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +9%",
+        "percent": 9,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs121",
+        "name": "段鸣铁",
+        "type": "生平原句",
+        "text": "段鸣铁失掉左臂那晚，她对着空袖口笑得满脸是泪。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "killer",
+      "originalName": "基拉",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "122-桑阙音听壳人",
+      "image": "assets/characters/killer.jpg",
+      "face": "assets/characters/killer-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c04+c27",
+      "originalSkillNames": [
+        "镰刃·内旋",
+        "镰刃·音速内切",
+        "旋刃穿透",
+        "船长的左右手"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "反击与冰冻限制普攻频率；追击不能触发追击。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "anchorNames": [
+          "龙音",
+          "雪翎"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1430,
+          "atk": 365,
+          "def": 102.5,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 1644.5,
+          "atk": 419.75,
+          "def": 112.75,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 456,
+            "speed": 76,
+            "atk": 79,
+            "def": 34,
+            "spAtk": 41,
+            "spDef": 38
+          },
+          "base": {
+            "hp": 456,
+            "atk": 79,
+            "def": 34,
+            "spd": 76
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 516.8,
+          "mainAttack": 76.6,
+          "defense": 41.6,
+          "speed": 60.8
+        },
+        "factors": {
+          "hp": 0.9,
+          "mainAttack": 1.031331593,
+          "defense": 0.9,
+          "speed": 1.1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.518987342,
+          "physicalDefense": 0.944444444,
+          "specialDefense": 1.055555556
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "隔着那么厚的壳，回声顶多让她说一句\"里面有人\"，不能替对方报姓名。躲得厚不等于躲得住这一下。",
+    "mechanic": {
+      "title": "听壳人",
+      "summary": "内旋刃：210% 物攻，无视 25% 物防；目标捆绑时 +1 层流血。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 深切：300% 物攻，无视 40% 物防；自身损失当前生命 8%（不致命）。",
+      "highlights": [
+        "内旋刃",
+        "深切",
+        "听壳",
+        "循静还击"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "听壳",
+        "text": "隔着那么厚的壳，回声顶多让她说一句\"里面有人\"，不能替对方报姓名。"
+      },
+      {
+        "name": "内旋刃",
+        "text": "躲得厚不等于躲得住这一下。"
+      },
+      {
+        "name": "深切",
+        "text": "一味往下压，最先扶不牢船帮的是自己的手。"
+      },
+      {
+        "name": "循静还击",
+        "text": "若出手的人已离开原位，空处响了一声，船上再没人替她指出下一处。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "靛黑为主，麦金为辅，铜绿与月银点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": [
+        {
+          "id": "ink",
+          "name": "墨印",
+          "tag": "文",
+          "maxStacks": 1,
+          "duration": 3,
+          "durationUnit": "回合",
+          "damageReduction": 0.15,
+          "rageLoss": 10,
+          "text": "敌方每人1枚，持续3回合。敌人下一次释放小技能或必杀时，伤害降低15%，自身怒气减少10，随后移除。"
+        }
+      ]
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs122-basic",
+          "name": "桑阙音·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "船员辨她要不要人扶，从不看她笑得多厉害，只看她用手背擦过鼻子，袖上有没有留下一线红。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "听壳"
+        },
+        "skills": [
+          {
+            "id": "xs122-skill-1",
+            "name": "内旋刃",
+            "type": "小技能",
+            "target": "常规单体",
+            "text": "210% 物攻，无视 25% 物防；目标捆绑时 +1 层流血。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "两只腕环背着彼此转，左边弯月才升起，右边已经沉下。厚壳表面连漆都没花，耳朵贴上去，却能听见最里面一层先发出细细的裂瓷声。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术",
+              "文"
+            ],
+            "narrativeAbility": "内旋刃"
+          },
+          {
+            "id": "xs122-skill-2",
+            "name": "深切",
+            "type": "必杀",
+            "target": "当前生命最高敌人",
+            "text": "300% 物攻，无视 40% 物防；自身损失当前生命 8%（不致命）。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "听空入深：主目标持有数值护盾时，穿防 40% → 45%。",
+            "visual": "两只腕环背向转成一升一沉的银月，壳面漆色仍完整，最深处却先亮起破瓷细纹；她把回震再压一层，血色沿腕环渗亮，整圈冷月在内部合刃。",
+            "tags": [
+              "体术",
+              "文"
+            ],
+            "narrativeAbility": "深切",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs122-skill-3",
+            "name": "听壳",
+            "type": "被动",
+            "target": "自己的普攻目标",
+            "text": "普攻附加目标护盾吸收量 15% 的伤害，上限 40% 物攻。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她用指骨叩一下蚌壳或船板，贴耳听。跟着她原样回来的，是空腔。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术",
+              "文"
+            ],
+            "narrativeAbility": "听壳"
+          },
+          {
+            "id": "xs122-skill-4",
+            "name": "循静还击",
+            "type": "被动",
+            "target": "段鸣铁或同列友方",
+            "text": "段鸣铁或同列友方本轮首次被沉默后，桑阙音下次普攻追打施放者 60% 物攻；并给施放者施加墨印。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她惯听船长的节拍。若有人硬生生封住他的声音，船舷上那一下该响却没响全的顿挫，会引着腕间的震动倒走一趟，直抵封声的出处。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术",
+              "文"
+            ],
+            "narrativeAbility": "循静还击"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one pierce25 p210 bleed",
+    "ultimate": "highHp pierce40 p300 cost8"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

@@ -1,12 +1,12 @@
 {
   "id": "xs140",
   "name": "荻望实",
+  "rarity": "S",
   "elem": "water",
+  "role": "support",
   "atkType": "magic",
   "fxColor": "#65c9d9",
   "desc": "荻望实学的是盐海兽医。她的第一位人类病人，是个带驮兽排队的小伙：他整夜没给自己拴伤臂，只因替牲口看伤比替人便宜。\n\n她从此坚持人和兽共用一条矮柜台：能自己说话的先说，其余的她蹲下来听。她和轮值的医者苗燧白互相记得谁爱逞强，常赌今天谁能先让病号吃完半碗饭。问诊第一句话总是\"哪里难受\"，从不问\"你怎么又把自己弄成这样\"。",
-  "img": "content/cards/xs140/assets/portrait.webp",
-  "battleImg": "content/cards/xs140/assets/portrait-cut.webp",
   "base": {
     "hp": 1346,
     "atk": 148,
@@ -19,26 +19,146 @@
     "ehr": 0,
     "res": 23
   },
-  "rarity": "SR",
-  "role": "heal",
-  "sources": [
-    "choice"
-  ],
-  "dupGain": 15,
-  "matBonus": 0,
   "skills": {
     "normal": {
+      "atlasSkillId": "xs140-basic",
       "name": "荻望实·普攻",
-      "target": "enemy",
-      "mult": 1,
-      "desc": "对一名敌人造成100%攻击伤害。"
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
     },
     "skill": {
+      "atlasSkillId": "xs140-skill-1",
       "name": "两扣解结",
-      "target": "ally",
-      "healMult": 1.8,
-      "cleanse": 2,
-      "desc": "为生命比例最低队友恢复180%攻击的生命；净化2项负面。"
+      "desc": "恢复 180% 特攻 生命，移除 1 个硬控制与 1 个周期伤害状态；同名周期状态一次移除全部层数。 费无恙或何满瓯的小技能实际治疗并持有痛球时，每轮首次按球当前记录量给伤者护盾，给持球者回30怒、小技能冷却减1；另给主攻最高的可行动队友25怒，预备一次额外行动。",
+      "targetDescription": "生命比例最低友方",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "分脉稳手：本次实际移除了硬控制时，治疗倍率由180%提高至195%特攻。只强化同一次单体治疗，不多净化一个状态，不因巨身而再次翻倍。",
+      "tags": [
+        "医术"
+      ],
+      "quantities": [
+        {
+          "value": 180,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs140-skill-2",
+      "name": "两步巨身",
+      "desc": "变形 2 次行动：最大生命临时 +30%并同步增加等额当前生命，普攻变为前排各 120% 物攻；到期扣回额外当前生命但至少留 1。",
+      "targetDescription": "自身",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 2,
+          "unit": "次行动"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 120,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs140-skill-3",
+        "name": "显缝",
+        "desc": "每次两扣解结后，给当前生命最高敌人显缝标记 2 回合；下一次友方攻击它无视 25% 对应防御，随后消耗标记。",
+        "targetDescription": "生命最高敌人",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "医术"
+        ],
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs140-skill-4",
+        "name": "分脉·复诊",
+        "desc": "两步巨身结束后进入疲劳 1 次行动，只能普攻；该次普攻后回复 20 怒气。治疗量不会因变形体型自动翻倍。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "规则"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "次行动"
+          },
+          {
+            "value": 20,
+            "unit": "怒气"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs140/assets/portrait.webp",
+  "battleImg": "content/cards/xs140/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 浅水蓝为主，草绿为辅，烟灰与乳白点_1796280152803-qgfx1p47sj_01.png",
+        "sourceSha256": "af4fc64f7f4087456e1a845519a939d56a235bc2c7a118550e4108bce6181c75",
+        "sha256": "e820e4035497291b0bc3ade51f93b9092258afd9f50ef5d805cdd5371fca2732",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-f87704b3-96cd-44e1-89f8-5fdb524127fd.png",
+        "sourceSha256": "3c57c47e279e51e370d3f3d7d05e871c98492ed0fb8e2369c71f558305b72fcb",
+        "sha256": "74142b3396ecb8f446a686602bf174d21cafc214ee50a2ed86df471f5554ce1e",
+        "width": 1024,
+        "height": 1535,
+        "transparentFraction": 0.676461,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
     }
   },
   "atlas": {
@@ -510,66 +630,27 @@
       "specialization": "费无恙或何满瓯的小技能实际治疗并持有痛球时，每轮首次按球当前记录量给伤者护盾，给持球者回30怒、小技能冷却减1；另给主攻最高的可行动队友25怒，预备一次额外行动。"
     }
   },
-  "art": {
-    "status": "delivered",
-    "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
-    "appearanceVersion": 2,
-    "importedAt": "2026-12-03",
-    "deliverySource": "user-provided",
-    "assets": {
-      "portrait": {
-        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 浅水蓝为主，草绿为辅，烟灰与乳白点_1796280152803-qgfx1p47sj_01.png",
-        "sourceSha256": "af4fc64f7f4087456e1a845519a939d56a235bc2c7a118550e4108bce6181c75",
-        "sha256": "002ae7d00f39a19ed2dd4bb8762bed850c1a9887e559822f852bf84b231b357c",
-        "width": 1024,
-        "height": 1536,
-        "transparentFraction": 0.0,
-        "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 276262,
-        "originalWebpSha256": "e820e4035497291b0bc3ade51f93b9092258afd9f50ef5d805cdd5371fca2732",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      },
-      "cutout": {
-        "sourceFile": "image-f87704b3-96cd-44e1-89f8-5fdb524127fd.png",
-        "sourceSha256": "3c57c47e279e51e370d3f3d7d05e871c98492ed0fb8e2369c71f558305b72fcb",
-        "sha256": "f2ad70aeaf7221e685162ef314d9a3cc1aacf5c82b3cc6e2cb1861ff3a0efa7b",
-        "width": 1024,
-        "height": 1535,
-        "transparentFraction": 0.676461,
-        "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 172690,
-        "originalWebpSha256": "74142b3396ecb8f446a686602bf174d21cafc214ee50a2ed86df471f5554ce1e",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      }
-    }
-  },
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs140/card.json",
-      "sha256": "6557d12fa08529922f5f790d6e959e82a575a5d658c3fe8358c79953c8c868ea",
-      "rarity": "S"
-    },
-    "pending": [
-      "ultimate",
-      "unique-effects-and-synergies",
-      "final-character-art"
-    ],
-    "rarityDecision": "用户要求纳入SR自选箱，参考资料原为S；本次测试适配按SR接入，正式制卡仍需复核强度。",
-    "source_rarity_override": "S",
-    "gameplay_rarity_override_reason": "?????? SR ???? SR ??????????? atlas.rarity?",
-    "source_combat_profile": "company"
-  },
   "statProfile": "atlas-initial",
   "initialStars": 3,
-  "combatStatus": "configured"
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "patient heal180 cleanse",
+    "ultimate": "self brace",
+    "specialization": "费无恙或何满瓯的小技能实际治疗并持有痛球时，每轮首次按球当前记录量给伤者护盾，给持球者回30怒、小技能冷却减1；另给主攻最高的可行动队友25怒，预备一次额外行动。"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "heal",
+  "cultivationSkill": {
+    "name": "两扣解结",
+    "target": "ally",
+    "healMult": 1.8,
+    "cleanse": 2,
+    "desc": "为生命比例最低队友恢复180%攻击的生命；净化2项负面。"
+  },
+  "sources": [
+    "voyage"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
 }

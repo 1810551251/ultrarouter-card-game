@@ -1,0 +1,31 @@
+/* 百骸迁居录: scene art, readable paths and six-slot encounter intelligence. */
+.migration-backdrop,.migration-art,.migration-scene{background-size:cover!important;background-position:center!important;background-repeat:no-repeat;background-color:#253e43}
+.migration-backdrop{position:absolute;inset:0;filter:saturate(.82)}
+.voyage-world.is-migration .voyage-atmosphere{background:linear-gradient(180deg,#101c2c99,transparent 32%,#12232c33 65%,#101c2ce6);box-shadow:inset 0 0 100px #081723aa}
+.is-migration .voyage-island,.is-migration .voyage-ship{display:none}
+.is-migration .voyage-node-label{font-size:12px;color:#fff0ce;border-color:#d8c29b80;background:#152c34f2;padding:7px 12px;box-shadow:0 3px 15px #05151bc2}
+.is-migration .voyage-node-portrait{width:70px;height:70px;border:2px solid #cbbf95;box-shadow:0 0 0 5px #122831bd,0 8px 28px #0009}
+.is-migration .voyage-node.is-boss .voyage-node-portrait{width:86px;height:76px}
+.voyage-node-duo{display:grid!important;grid-template-columns:1fr 1fr;overflow:hidden}
+.voyage-node-duo>img{width:100%;height:100%;border-radius:0;object-fit:cover;min-width:0}
+.migration-journal{position:absolute;right:24px;top:calc(var(--map-safe-top,88px) + 8px);z-index:6;max-width:min(280px,60%);color:#eee6d2;background:#132932ec;border:1px solid #c2b49355;border-radius:6px;padding:10px 14px;box-shadow:0 4px 18px #06151c66}
+.migration-journal summary{cursor:pointer;list-style:none;font:600 12px/1.5 'Microsoft YaHei',sans-serif;letter-spacing:1px}
+.migration-journal summary small{display:block;color:#b9c5b8;font:10px/1.7 'Microsoft YaHei',sans-serif;letter-spacing:1px}
+.migration-journal p{font-size:12px;line-height:1.8;margin:12px 0 0;max-height:23vh;overflow:auto}
+.migration-journal .migration-theme{color:#efcc89}
+.migration-art{display:block;width:100%;min-height:220px;border-radius:10px;box-shadow:inset 0 0 45px #10263155}
+.voy-migration-enemies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.voy-migration-enemies figure{margin:0;padding:9px 5px;text-align:center;background:var(--surface-solid-2);border:1px solid var(--border-subtle);border-radius:8px;color:var(--text-1)}
+.voy-migration-enemies figure.is-boss{border-color:var(--border-gold);background:var(--surface-solid-3)}
+.voy-migration-enemies img{width:64px;height:64px;object-fit:contain;max-width:100%;border-radius:6px}
+.voy-migration-enemies figcaption{font-size:12px;font-weight:700;line-height:1.6}
+.voy-migration-enemies small{display:block;font-size:10px;color:var(--text-2)}
+.voy-migration-skills{margin:12px 0;border-top:1px solid #b9b39e66;padding-top:12px}
+.voy-migration-skills summary{cursor:pointer;font-weight:600}
+.voy-migration-skills p{line-height:1.7;font-size:12px;white-space:pre-line}
+.monster-sequence{position:absolute;inset:0;display:block;background-repeat:no-repeat;pointer-events:none;image-rendering:auto}
+.bm-actor .monster-sequence{inset:-15% -20% -5%;z-index:2}
+.unit[data-monster] .u-slot{color:#ffe4a9}.unit[data-boss-role="deputy"] .u-slot{color:#bce7f0}
+.monster-status{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:699px){.migration-journal{right:12px;padding:6px 9px;max-width:55%}.is-migration .voyage-node-portrait{width:60px;height:60px}.is-migration .voyage-node.is-boss .voyage-node-portrait{width:76px;height:65px}.migration-art{min-height:175px}}
+@media(max-height:600px){.migration-journal{top:70px;max-width:220px}.migration-journal p{max-height:120px}.is-migration .voyage-node-portrait{width:48px;height:48px}.is-migration .voyage-node.is-boss .voyage-node-portrait{width:62px;height:52px}}

@@ -8,11 +8,21 @@ const SITE = {
   ep: {
     session:   "/api/user/auth/refresh",       // POST  复用站点 HttpOnly 登录 Cookie
     profile:   "/api/user/gacha/profile",      // GET  账号 + 今日产出
+    presence:  "/api/user/gacha/presence",     // POST 当前前台会话的在线心跳
+    guildwar: "/api/user/gacha/guildwar",
+    guildwarReport: "/api/user/gacha/guildwar/report",
+    guildwarReplay: "/api/user/gacha/guildwar/replay",
+    bounty: "/api/user/gacha/bounty",
+    bountyReplay: "/api/user/gacha/bounty/replay",
+    tower:     "/api/user/gacha/tower",
+    activityReplay: "/api/user/gacha/competition/replay",
     action:    "/api/user/gacha/action",       // POST 操作意图，服务端计算并写入数据库
     start:     "/api/user/gacha/run/start",    // POST {stage, request_id} -> 服务器战报
     finish:    "/api/user/gacha/run/finish",   // POST {run_id, abandon?}，不上传星级或奖励
     warehouse: "/api/user/gacha/warehouse",    // GET  倍率卡仓库
     activate:  "/api/user/gacha/card/activate",// POST {card_id}
+    friends: "/api/user/gacha/friends",
+    dualFriends: "/api/user/gacha/dual/friends",
     social:    "/api/user/gacha/social",      // GET rankings and opponents
     fleet:     "/api/user/gacha/fleet",
     world:     "/api/user/gacha/world",

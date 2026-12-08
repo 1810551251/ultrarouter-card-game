@@ -96,7 +96,7 @@ func runGachaGuildRaidV4Matrix(t *testing.T, now time.Time) {
 		require.Equal(t, oldReward.Coins, claim.Save.GuildProgress.Coins-memberProfile.Save.GuildProgress.Coins)
 		replay, err := model.ApplyGachaAction(member.Id, claimIntent, now)
 		require.NoError(t, err)
-		require.Equal(t, claim, replay)
+		requireGachaWireEqual(t, claim, replay)
 		claimIntent.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(member.Id, claimIntent, now)
 		require.ErrorIs(t, err, model.ErrGachaGuildLimit)
@@ -111,7 +111,7 @@ func runGachaGuildRaidV4Matrix(t *testing.T, now time.Time) {
 		require.Equal(t, (1<<1)|(1<<5), attack.Save.GuildProgress.Participation[code])
 		attackReplay, err := model.ApplyGachaAction(member.Id, attackIntent, now)
 		require.NoError(t, err)
-		require.Equal(t, attack, attackReplay)
+		requireGachaWireEqual(t, attack, attackReplay)
 		ownerAfter := gachaState(t, leader.Id, now)
 		for stage, hp := range beforeHP {
 			if stage == 6 {

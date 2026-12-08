@@ -1,0 +1,496 @@
+{
+  "id": "xs088",
+  "name": "喻琥珀",
+  "rarity": "B",
+  "elem": "water",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#65c9d9",
+  "desc": "盐甸摔跤手喻琥珀第一次表演不是在台上。小时候她掉进冰窟，父亲三次抓她，都从手中滑脱，她终于自己爬了出来，从此最厌听人喊\"抓紧\"。后来她和斐贡珠搭班卖假摔，谁真心想帮忙、谁打算掏走耳环，都能借着扶她一把的动作藏起来。向她求婚的船匠，愿意连续两年照买门票，只为证明自己不占她的便宜。",
+  "base": {
+    "hp": 1475,
+    "atk": 121,
+    "def": 104,
+    "spd": 91,
+    "spAtk": 101,
+    "spDef": 99,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs088-basic",
+      "name": "喻琥珀·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 25
+    },
+    "skill": {
+      "atlasSkillId": "xs088-skill-1",
+      "name": "走珠",
+      "desc": "获得一次物理主动伤害减免 80%，2 回合内消耗；不能免疫状态。",
+      "targetDescription": "自身",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "收光借势：本次减伤被实际消耗后，若自身未被捆绑，下一次普攻额外造成15%物攻，2次本人行动内有效。每大回合一次，同名不叠加；不延长珠光，不免除原攻击附带状态。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs088-skill-2",
+      "name": "回潮摔",
+      "desc": "受到普通物理攻击后下次常规普攻改打同列后排，造成 120% 物攻，每轮一次；不能把对角攻击滑给无关友方。",
+      "targetDescription": "自身",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 120,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": []
+  },
+  "img": "content/cards/xs088/assets/portrait.webp",
+  "battleImg": "content/cards/xs088/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs088-portrait-source.png",
+        "sourceSha256": "43946ff2fa03877cef4e64ee2de0be71b1908c822591f67e5f9fc20906c6adcd",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 278550,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs088-portrait-cut-source.png",
+        "sourceSha256": "a7b27abd78731393b273d80bf24ae4798064e84da7a0cdc172d4ad975e19d6e4",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 149880,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs088",
+    "number": 88,
+    "name": "喻琥珀",
+    "title": "滑不出怀抱的人",
+    "rarity": "B",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
+    "group": "无主之地",
+    "faction": "钉址，盐甸擂台，台板缝里积着盐尘",
+    "origin": "天赋异能（走珠、沿肩过）",
+    "address": "钉址，盐甸擂台，台板缝里积着盐尘",
+    "biography": "盐甸摔跤手喻琥珀第一次表演不是在台上。小时候她掉进冰窟，父亲三次抓她，都从手中滑脱，她终于自己爬了出来，从此最厌听人喊\"抓紧\"。后来她和斐贡珠搭班卖假摔，谁真心想帮忙、谁打算掏走耳环，都能借着扶她一把的动作藏起来。向她求婚的船匠，愿意连续两年照买门票，只为证明自己不占她的便宜。",
+    "appearance": "擂台上的少女矫健秀美，蜜褐肤色有着温暖光泽，浓黑卷发贴着发根编成扇面，余发在脑后拢起，像一把收好的小折扇。她的琥珀眼睛明亮，厚薄适中的唇微翘，笑意自信却不张扬。石榴紫收腰短褂配贝白内衫和宽松黑色跤裤，膝踝用白布整齐包护，软底鞋让落脚清晰稳当；腕间只有一对细银扣护带。她抬肩轻轻试探来力，皮肤浮起贝壳内侧般的浅虹彩，随即转腕把对方扶稳。目光总先看向伸来的手，像比胜负更在意这一回能否相互信任。",
+    "event": "最后一场擂台，赌客赌她仍会站到散场。船匠在台边张开手，没有去抓她。她借对手一记猛推滑来，若不停，便能绕回去轻松取胜。她却自己收光，安稳躺进船匠怀里。裁判照规矩判她落地，半座摔场的收入归了赌客。她没有说是被未婚夫绊倒，因为那是成年后第一回，她亲自选择由谁扶住自己。",
+    "abilities": [
+      {
+        "name": "走珠",
+        "description": "珠光从肩膀泛到身上，真撞来的第一股力沿皮肤滑开，像水滴摸到盐田里一颗磨圆的石子。看台会先看见对手的手落空，才见她移开。珠光只吃这一下，接着又一记推搡到来，她并不能站着当什么也没发生。"
+      },
+      {
+        "name": "沿肩过",
+        "description": "刚才卸掉的劲并不立刻消失，她侧过肩，让那股惯性领着自己，从来人的腋边滑到背后。站在台沿的船匠若只是张开手掌等她，一点没推，她也就没有那股劲可借，没法假装是人家把她送到了台下。"
+      },
+      {
+        "name": "回潮摔",
+        "description": "滑过台面时，若能抓住一个实在的支点，她便可以把自身余势从那里折回，反送给刚推过来的摔手，让两人的落点换个方向。自己偏要松手，劲便没处折回去。她和腰间那点汗光，都得滑到这一程的尽头。"
+      },
+      {
+        "name": "收光",
+        "description": "她愿意时，可叫珠光从皮肤上退去，掌心又能紧紧握住旁人的手，脚底也能在台边停稳。那是她重新肯同什么东西挨紧，并非身上所有牵绊都散了。赛前若有绳圈真正扣牢她的腕子，收光后绳结依然要解。"
+      }
+    ],
+    "related": "斐贡珠（旧搭档）、船匠（求婚者）",
+    "skills": [
+      {
+        "id": "xs088-skill-1",
+        "name": "走珠",
+        "type": "小技能",
+        "target": "自身",
+        "text": "获得一次物理主动伤害减免 80%，2 回合内消耗；不能免疫状态。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "收光借势：本次减伤被实际消耗后，若自身未被捆绑，下一次普攻额外造成15%物攻，2次本人行动内有效。每大回合一次，同名不叠加；不延长珠光，不免除原攻击附带状态。",
+        "visual": "珠光从肩头淌成一层极薄的虹壳，迎面的劲沿弧面滑出半圈；她贴着来人的腋侧转身，脚尖收住一道潮白亮痕，掌心重新显出能握紧的纹路。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "走珠",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs088-skill-2",
+        "name": "回潮摔",
+        "type": "被动",
+        "target": "自身",
+        "text": "受到普通物理攻击后下次常规普攻改打同列后排，造成 120% 物攻，每轮一次；不能把对角攻击滑给无关友方。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "滑过台面时，若能抓住一个实在的支点，她便可以把自身余势从那里折回，反送给刚推过来的摔手，让两人的落点换个方向。自己偏要松手，劲便没处折回去。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "回潮摔",
+        "quantities": [
+          {
+            "value": 120,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs088-basic",
+      "name": "喻琥珀·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "要卸劲时，肩皮浮出彩贝内侧的珠光，汗珠不往下滴，忽然侧着滑过一道，落在原该空着的台角。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "走珠",
+      "rageGain": 25
+    },
+    "stats": {
+      "hp": 1475,
+      "speed": 91,
+      "atk": 121,
+      "def": 104,
+      "spAtk": 101,
+      "spDef": 99
+    },
+    "statNote": "1级、初始1星、未突破六维；按随机阵容对战后的B代际预算与守护定位校准。参照旧R基础值，生命×1、主攻击×1.05、双防均值×1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 4,
+        "name": "走珠 · 专精",
+        "text": "成功卸力后下次普攻 +30% 物攻。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs095",
+        "targetIds": [
+          "xs095"
+        ],
+        "name": "喻琥珀 × 斐贡珠",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +11%",
+        "percent": 11,
+        "stat": "hp"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs095",
+        "name": "斐贡珠",
+        "type": "生平原句",
+        "text": "后来她和斐贡珠搭班卖假摔，谁真心想帮忙、谁打算掏走耳环，都能借着扶她一把的动作藏起来。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "东海普通关碎片；低成本功能位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Alvida",
+      "originalName": "亚尔丽塔",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "088-喻琥珀滑不出怀抱的人",
+      "image": "assets/characters/Alvida.jpg",
+      "face": "assets/characters/Alvida-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c08+c22",
+      "originalSkillNames": [
+        "滑滑·卸力",
+        "滑行轨迹"
+      ],
+      "originalSkillCount": 2,
+      "originalCounter": "同一人每场只允许一次救助；治疗、领域与保命共用资源，用光体力或手术点后不能免费复活。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "B/tank",
+        "anchorIds": [
+          "c08",
+          "c22"
+        ],
+        "anchorNames": [
+          "小椛",
+          "榛果"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1,
+          "atk": 1.05,
+          "def": 1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1475,
+          "atk": 115,
+          "def": 101.5,
+          "spd": 90.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 1475,
+          "atk": 120.75,
+          "def": 101.5,
+          "spd": 90.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 420,
+            "speed": 20,
+            "atk": 24,
+            "def": 42,
+            "spAtk": 20,
+            "spDef": 40
+          },
+          "base": {
+            "hp": 420,
+            "atk": 24,
+            "def": 42,
+            "spd": 20
+          },
+          "statNote": "原独立图鉴卡：1级、初始1星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 420,
+          "mainAttack": 24,
+          "defense": 41,
+          "speed": 20
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.833333333,
+          "physicalDefense": 1.024390244,
+          "specialDefense": 0.975609756
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 1,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "珠光只吃这一下，接着又一记推搡到来，她并不能站着当什么也没发生。站在台沿的船匠若只是张开手掌等她，一点没推，她也就没有那股劲可借，没法假装是人家把她送到了台下。",
+    "mechanic": {
+      "title": "滑不出怀抱的人",
+      "summary": "走珠：获得一次物理主动伤害减免 80%，2 回合内消耗；不能免疫状态。 回潮摔：受到普通物理攻击后下次常规普攻改打同列后排，造成 120% 物攻，每轮一次；不能把对角攻击滑给无关友方。",
+      "highlights": [
+        "走珠",
+        "沿肩过",
+        "回潮摔",
+        "收光"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "走珠",
+        "text": "珠光只吃这一下，接着又一记推搡到来，她并不能站着当什么也没发生。"
+      },
+      {
+        "name": "沿肩过",
+        "text": "站在台沿的船匠若只是张开手掌等她，一点没推，她也就没有那股劲可借，没法假装是人家把她送到了台下。"
+      },
+      {
+        "name": "回潮摔",
+        "text": "她和腰间那点汗光，都得滑到这一程的尽头。"
+      },
+      {
+        "name": "收光",
+        "text": "赛前若有绳圈真正扣牢她的腕子，收光后绳结依然要解。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：石榴紫与贝白；辅色：墨黑；点缀：虹彩。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 25,
+      "prior": {
+        "basic": {
+          "id": "xs088-basic",
+          "name": "喻琥珀·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "要卸劲时，肩皮浮出彩贝内侧的珠光，汗珠不往下滴，忽然侧着滑过一道，落在原该空着的台角。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "走珠"
+        },
+        "skills": [
+          {
+            "id": "xs088-skill-1",
+            "name": "走珠",
+            "type": "小技能",
+            "target": "自身",
+            "text": "获得一次物理主动伤害减免 80%，2 回合内消耗；不能免疫状态。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "收光借势：本次减伤被实际消耗后，若自身未被捆绑，下一次普攻额外造成15%物攻，2次本人行动内有效。每大回合一次，同名不叠加；不延长珠光，不免除原攻击附带状态。",
+            "visual": "珠光从肩头淌成一层极薄的虹壳，迎面的劲沿弧面滑出半圈；她贴着来人的腋侧转身，脚尖收住一道潮白亮痕，掌心重新显出能握紧的纹路。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "走珠",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs088-skill-2",
+            "name": "回潮摔",
+            "type": "被动",
+            "target": "自身",
+            "text": "受到普通物理攻击后下次常规普攻改打同列后排，造成 120% 物攻，每轮一次；不能把对角攻击滑给无关友方。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "滑过台面时，若能抓住一个实在的支点，她便可以把自身余势从那里折回，反送给刚推过来的摔手，让两人的落点换个方向。自己偏要松手，劲便没处折回去。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "回潮摔"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 1,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "self brace",
+    "ultimate": "self empower"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

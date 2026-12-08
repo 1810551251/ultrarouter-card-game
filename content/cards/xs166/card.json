@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 224972,
-        "sha256": "98b67f465d72b14007060cd3a226beea1de498058012dba500ae66c1058c1415",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1864462,
+        "sha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 墨绿裙布为主，榆木浅褐为辅，齿痕绛_1796335576290-4vxivzj3gvi_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 224972,
-        "sha256": "98b67f465d72b14007060cd3a226beea1de498058012dba500ae66c1058c1415",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1864462,
+        "sha256": "2df5ae450ee13cad22c8a1d04ace92c2ecb02884a16ee9bcfbb52cf14b27e0fe",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -392,19 +384,17 @@
     "ultimate": "one p235 cutBleed"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs166/card.json",
-      "sha256": "7a1db17ec84abf0a8cbb47bbbc3dd31b576a813d7db810cc88738503036d5b7c"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

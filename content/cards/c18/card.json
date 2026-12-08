@@ -38,10 +38,6 @@
   "desc": "雨廊符师，寡言却细心。她把守护的约定，一枚一枚盖进朱红符印。",
   "battleImg": "content/cards/c18/assets/portrait-cut.webp",
   "fxColor": "#8a93a8",
-  "legacyImages": {
-    "assets/c18-zhujian.webp": "content/cards/c18/assets/portrait.webp",
-    "assets/c18-zhujian-cut.webp": "content/cards/c18/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -296,8 +292,21 @@
     "visualAge": "青年少女",
     "palette": "米白与炭灰为主，朱红绳结和淡紫眼色点缀"
   },
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "四方镇印",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.6,
+    "teamAtkUp": 10,
+    "buffTurns": 2,
+    "desc": "全队获得160%攻击的护盾，攻击提升10%（2回合）"
+  },
   "sources": [
-    "summon",
     "voyage"
-  ]
+  ],
+  "legacyImages": {
+    "assets/c18-zhujian.webp": "content/cards/c18/assets/portrait.webp",
+    "assets/c18-zhujian-cut.webp": "content/cards/c18/assets/portrait-cut.webp"
+  }
 }

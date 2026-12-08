@@ -1,0 +1,377 @@
+{
+  "id": "xs189",
+  "name": "康千叶",
+  "rarity": "SSR",
+  "elem": "steel",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "卸景班最怕两个人各撑一头，各自都说「还能撑」，谁先倒下谁就得罪另一人。千叶和前搭档曾这样挨坏同一只肩，分开后十年没再说过话。她如今替班里的小辈定规矩：手出了血就系一条红布，下面看得见的人得过去接，不能等撑东西的人先求。",
+  "base": {
+    "hp": 2402,
+    "atk": 657,
+    "def": 131,
+    "spd": 113,
+    "spAtk": 493,
+    "spDef": 119,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs189-basic",
+      "name": "康千叶·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs189-skill-1",
+      "name": "各验一红",
+      "desc": "连接两个各有伤线的敌人2轮，直接损血牵连25%，封顶80%本人物攻。",
+      "targetDescription": "两名各有活动伤线的敌方本体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "裂伤流血",
+        "丝线共担",
+        "双伤",
+        "断带追击"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs189-skill-2",
+      "name": "择时剪",
+      "desc": "预置剪口，在目标下一次行动开始检查旧线与旧伤，断线追200%物攻。",
+      "targetDescription": "双红带中即将行动的一端",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "同喊松手：被剪的这组带此前已实际传过1次损血时，此追从200%提高到215%物攻；仍不生伤也不再追。",
+      "tags": [
+        "裂伤流血",
+        "丝线共担",
+        "双伤",
+        "断带追击"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs189-skill-3",
+        "name": "连一下",
+        "desc": "带未断时一端受直接打击而损血，另一端承受实损的25%，上限千叶80%物攻，一组总共传1次。周期、反击与牵连不再传。",
+        "targetDescription": "另一端系红带的人",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "双伤",
+          "断带追击"
+        ]
+      },
+      {
+        "atlasSkillId": "xs189-skill-4",
+        "name": "让两头歇",
+        "desc": "追击不添裂伤、不重接带、不触发另1次追加。任一端伤线耗尽或人退场，旧带立即解除，不补发追击。",
+        "targetDescription": "剪带产生的那一次追击",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "双伤",
+          "断带追击"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs189/assets/portrait.webp",
+  "battleImg": "content/cards/xs189/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs189.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs189.png",
+        "file": "portrait.webp",
+        "bytes": 315502
+      },
+      "battle": {
+        "sourceFile": "xs189.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs189.png",
+        "file": "portrait-cut.webp",
+        "bytes": 315502
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs189",
+    "number": 189,
+    "name": "康千叶",
+    "title": "剪红绳报第二步的人",
+    "rarity": "SSR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "守到交班",
+    "origin": "手艺＋器物（双红带）",
+    "address": "驮址·盐海巡演船，卸景班",
+    "biography": "卸景班最怕两个人各撑一头，各自都说「还能撑」，谁先倒下谁就得罪另一人。千叶和前搭档曾这样挨坏同一只肩，分开后十年没再说过话。她如今替班里的小辈定规矩：手出了血就系一条红布，下面看得见的人得过去接，不能等撑东西的人先求。",
+    "appearance": "巡演船的康千叶身材修长，鼻梁略歪向左，侧过脸时连眼神也像朝同一边倾过去。少女把黑发扎成一条紧辫甩到背后，墨蓝工作衣在胸前缝一袢麻布，刚好挂住钝头银剪；剪柄缠的红白布带，一条磨软，一条还留着织纹。她的左右手各验一端，等两边原有的伤线都接牢了，布带才分别贴向两个脉搏。她盯住即将落下的下一步，指尖张开剪口。空出来给两端歇息的板凳仍放在幕布后头。",
+    "storyAppearance": "身材修长，脸上鼻梁最显眼，微歪向左。一把钝头银剪挂在胸前，剪柄缠着红白布带；两条活伤真连上了，布带会各自贴向一个人的脉搏。",
+    "palette": "幕后台墨蓝为主，标带朱红为辅，银剪冷白与本布麻色点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "戏船归港遇大风，两块布景挨在一起，撑景的恰是她的前搭档和一个新人，都伤了手。照旧规可等新人先喊疼再换他下来。千叶自己先喊「我撑不住」，断带紧跟着跨上台阶，把偏走的景脚顶进空槽，请两人同时松手。她因没等领班叫号，被扣了这一场的班头钱。十年不说话的那个人在散班后追来，只补完当年那句话：「那一次，我其实也撑不住。」",
+    "related": "涂白榆（166）、贝锦鲤（172）、马双星（171）",
+    "storyLinks": [
+      {
+        "targetId": "xs166",
+        "name": "涂白榆",
+        "type": "相关栏原句",
+        "text": "涂白榆（166）、贝锦鲤（172）、马双星（171）"
+      },
+      {
+        "targetId": "xs172",
+        "name": "贝锦鲤",
+        "type": "相关栏原句",
+        "text": "涂白榆（166）、贝锦鲤（172）、马双星（171）"
+      },
+      {
+        "targetId": "xs171",
+        "name": "马双星",
+        "type": "相关栏原句",
+        "text": "涂白榆（166）、贝锦鲤（172）、马双星（171）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "各验一红",
+        "description": "两名本体都已有正在发作的伤线，她才挂得上带；陈年旧疤和道具血都骗不过剪子。"
+      },
+      {
+        "name": "连一下",
+        "description": "两伤之间留一组牵连，直接受力可传出有限一下，旧伤按时发疼不会来回扯人。"
+      },
+      {
+        "name": "择时剪",
+        "description": "听准下一步将落时断旧带，换对一头的一次紧跟出手；未断就没有这一追。"
+      },
+      {
+        "name": "让两头歇",
+        "description": "跟完线尽，那一下不再添血、接线或起第二追。要照料伤口得两边各去一个人。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs189-skill-1",
+        "name": "各验一红",
+        "type": "小技能",
+        "target": "两名各有活动伤线的敌方本体",
+        "text": "连接两个各有伤线的敌人2轮，直接损血牵连25%，封顶80%本人物攻。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "双伤",
+          "断带追击"
+        ],
+        "narrativeAbility": "各验一红",
+        "visual": "两名本体都已有正在发作的伤线，她才挂得上带；陈年旧疤和道具血都骗不过剪子。",
+        "upgrade": "",
+        "designText": "查验两人各自至少1层尚未到期的裂伤，挂一组双红带，至多2轮。没有伤线的本体、道具与假身不能凑数。与其他丝线合计至多1组，不覆盖现有线。"
+      },
+      {
+        "id": "xs189-skill-2",
+        "name": "择时剪",
+        "type": "必杀",
+        "target": "双红带中即将行动的一端",
+        "text": "预置剪口，在目标下一次行动开始检查旧线与旧伤，断线追200%物攻。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "双伤",
+          "断带追击"
+        ],
+        "narrativeAbility": "择时剪",
+        "visual": "听准下一步将落时断旧带，换对一头的一次紧跟出手；未断就没有这一追。",
+        "upgrade": "同喊松手：被剪的这组带此前已实际传过1次损血时，此追从200%提高到215%物攻；仍不生伤也不再追。",
+        "enhancementStatus": "proposal",
+        "designText": "选一端预置剪口。该人下次行动开始时两端仍存活、带仍在且两人仍有裂伤才先断带、再追击1次，造成200%物攻伤害。带先散则不追，最多等到原带到期。"
+      },
+      {
+        "id": "xs189-skill-3",
+        "name": "连一下",
+        "type": "被动",
+        "target": "另一端系红带的人",
+        "text": "带未断时一端受直接打击而损血，另一端承受实损的25%，上限千叶80%物攻，一组总共传1次。周期、反击与牵连不再传。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "双伤",
+          "断带追击"
+        ],
+        "narrativeAbility": "连一下",
+        "visual": "两伤之间留一组牵连，直接受力可传出有限一下，旧伤按时发疼不会来回扯人。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs189-skill-4",
+        "name": "让两头歇",
+        "type": "被动",
+        "target": "剪带产生的那一次追击",
+        "text": "追击不添裂伤、不重接带、不触发另1次追加。任一端伤线耗尽或人退场，旧带立即解除，不补发追击。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "裂伤流血",
+          "丝线共担",
+          "双伤",
+          "断带追击"
+        ],
+        "narrativeAbility": "让两头歇",
+        "visual": "跟完线尽，那一下不再添血、接线或起第二追。要照料伤口得两边各去一个人。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs189-basic",
+      "name": "康千叶·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 2402,
+      "speed": 113,
+      "atk": 657,
+      "def": 131,
+      "spAtk": 493,
+      "spDef": 119
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 龙音、雪翎的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "双伤同验",
+        "ability": "各验一红",
+        "text": "挂带时两名本体均带至少2层裂伤，则本组红带的期限由2轮延至3轮。任一人失去伤线仍当即解带。"
+      },
+      {
+        "star": 11,
+        "name": "托住景脚",
+        "ability": "连一下",
+        "text": "若两头从验红至今都在原格，唯一一次传力的上限由千叶80%物攻提高至95%物攻；仍只取实际损血的25%，不靠持续伤引发。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/183-192-守到交班.md",
+      "storyAnchor": "p189",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "裂伤流血",
+      "summary": "两人都先有伤才肯接线，等谁迈步由她选；要追这一刀就得真的剪断。",
+      "highlights": [
+        "丝线共担",
+        "双伤",
+        "断带追击"
+      ]
+    },
+    "counter": "先净化一端裂伤，或在目标行动前解线。持续伤害不会触发牵连。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "裂伤流血",
+        "丝线共担"
+      ],
+      "hook": "两位撑景人都不肯说撑不住，她替他们先喊出那句话。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "bleeding redBand",
+    "ultimate": "self snip"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
+}

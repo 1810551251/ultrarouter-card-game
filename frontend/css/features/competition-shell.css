@@ -1,0 +1,153 @@
+/* Host integration for the two supplied competition layouts. */
+body[data-page="page-bounty"] #app{max-width:none}
+body[data-page="page-bounty"] #topbar,body[data-page="page-bounty"] #navbar{display:none}
+body[data-page="page-bounty"] #pages{padding:0;overflow:auto;background:var(--bg-void)}
+#page-bounty{padding:0;height:auto;min-height:100%;overflow:visible;background:var(--bg-void);--bg:var(--bg-void);--panel:var(--surface-solid-1);--panel2:var(--surface-solid-2);--line:var(--border-subtle);--gold:var(--accent-gold);--muted:var(--text-2);--text:var(--text-1);--green:var(--ok);--red:var(--danger);--font:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+#page-bounty #bounty-body{max-width:none;width:100%;margin:0}
+#page-bounty [hidden],#page-guildwar [hidden]{display:none!important}
+#page-bounty .brand{padding:0;text-align:left}
+#page-bounty h2{display:block;letter-spacing:normal;color:inherit}
+#page-bounty .account-avatar{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--border-gold);border-radius:50%;color:var(--gold)}
+#page-bounty .picker-grid .empty{grid-column:1/-1}
+#page-bounty main{width:100%;min-width:0}
+#page-bounty h1,#page-bounty h2,#page-bounty h3{background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+#page-bounty h1:before,#page-bounty h2:before,#page-bounty h3:before{display:none}
+#page-bounty .empty-portrait{display:grid;place-items:center;aspect-ratio:.78;color:#b8aa7c;background:linear-gradient(140deg,#33382a,#1b2017);font:32px var(--font-sans);width:100%}
+#page-bounty .bounty-opponent{padding-top:12px;color:var(--muted);font-size:11px}
+#page-bounty .bounty-opponent .card-row{margin-top:8px}
+#page-bounty .bounty-opponent .unit-card{pointer-events:none}
+#page-bounty .bounty-history{border:1px solid var(--line);padding:16px;margin-top:18px;background:var(--panel)}
+#page-bounty .bounty-history summary{cursor:pointer;color:var(--gold)}
+#page-bounty .guild-task{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:3px;padding:14px;margin-top:12px}
+#page-bounty .guild-task h4{color:var(--gold);margin:0 0 8px}
+#page-bounty .guild-task p{color:var(--muted);font-size:12px}
+#page-bounty .fleet-button{background:#242a1c;color:var(--gold);border:1px solid var(--border-subtle);min-height:34px;padding:7px 12px;border-radius:3px;font-size:11px}
+#page-bounty dialog{position:fixed;inset:0;margin:auto;max-width:min(850px,calc(100vw - 30px));max-height:85dvh;overflow:auto}
+#page-bounty .modal-team>div{min-width:0;width:calc((100% - 50px)/6)}
+#page-bounty .modal-team>div .unit-card{width:100%}
+#page-bounty .modal-team>div.selected{outline:2px solid var(--gold);outline-offset:3px}
+#page-bounty .modal-footer{flex-wrap:wrap}
+#page-bounty .modal-footer>span{flex:1;min-width:140px}
+#page-bounty .picker-grid .unit-card{min-height:120px}
+#page-bounty .registration [data-bounty-countdown]{line-height:1.9;color:var(--gold)}
+#page-bounty .unit-card:disabled{opacity:.75}
+body[data-page="page-guildwar"] #app{max-width:none}
+body[data-page="page-guildwar"] #topbar{display:none}
+body[data-page="page-guildwar"] #pages{background:var(--surface-solid-1);padding:0;overflow:auto;scrollbar-gutter:stable}
+body[data-page="page-guildwar"] #topbar{background:#254748;color:#e8ebdf;border-color:var(--border-subtle)}
+body[data-page="page-guildwar"] #topbar .res{background:transparent;color:inherit;box-shadow:none;border:0}
+body[data-page="page-guildwar"] #topbar .res-label{color:#bdcfc6}
+body[data-page="page-guildwar"] #topbar .res-val{color:#f4e7c7}
+#page-guildwar{--g-ink:var(--text-1);--g-muted:var(--text-2);--g-teal:var(--accent-ice);--g-line:var(--border-subtle);--g-paper:var(--surface-solid-1);--war-gold:var(--accent-gold);--war-muted:var(--text-2);background:var(--surface-solid-1);color:var(--text-1);padding:0;font:14px/normal "Microsoft YaHei","PingFang SC",sans-serif;overflow:visible;height:auto}
+#page-guildwar #guildwar-body{max-width:none;width:100%;margin:0}
+#page-guildwar .guildwar-content{width:min(100%,1196px);margin:auto;padding:30px 28px 106px}
+#page-guildwar .competition-guild-topbar{display:flex;align-items:center;min-height:72px;padding:12px max(24px,calc((100vw - 1220px)/2));gap:28px;color:#e8ebdf;background:#254748;box-shadow:0 2px 12px #1a3b3b12}
+#page-guildwar .guild-brand{display:flex;align-items:center;gap:10px;flex-shrink:0;letter-spacing:3px;font-weight:700;font-size:17px;background:none;border:0;color:inherit;padding:0;text-align:left}
+#page-guildwar .guild-brand>.g-icon{width:34px;height:34px;color:#e1c38c}
+#page-guildwar .guild-brand small{display:block;font:8px/1.8 var(--font-sans);letter-spacing:3.4px;color:#c7cdb8}
+#page-guildwar .guild-resources{display:flex;gap:26px;flex:1;justify-content:center}
+#page-guildwar .guild-resources>span{display:flex;align-items:baseline;gap:12px;color:#bdcfc6;font-size:11px;white-space:nowrap}
+#page-guildwar .guild-resources b{color:#f4e7c7;font-size:15px;font-variant-numeric:tabular-nums}
+#page-guildwar .guild-resources small{font-size:11px;color:#a8bfb5}
+#page-guildwar .guild-home-link{border:0;background:none;color:#d5ded3;font-size:11px;white-space:nowrap}
+#page-guildwar *,#page-guildwar *:before,#page-guildwar *:after{box-sizing:border-box}
+#page-guildwar h1,#page-guildwar h2,#page-guildwar h3,#page-guildwar h4,#page-guildwar p{margin:0;background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
+#page-guildwar h2:before,#page-guildwar h3:before{display:none}
+#page-guildwar button{cursor:pointer;font:inherit}
+#page-guildwar button:disabled{opacity:.5;cursor:not-allowed}
+#page-guildwar :is(button,select,summary):focus-visible{outline:3px solid var(--border-gold);outline-offset:3px}
+#page-guildwar .harbor-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;border:0;padding:0}
+#page-guildwar .harbor-heading p{color:var(--text-2);font-size:9px;letter-spacing:2.4px;margin-bottom:9px}
+#page-guildwar .harbor-heading h1{font-size:28px;letter-spacing:3px;font-weight:650;display:flex;gap:20px;align-items:center}
+#page-guildwar .harbor-heading h1 span{color:var(--text-2);font-size:12px;font-weight:400;letter-spacing:2px;border-left:1px solid var(--border-subtle);padding-left:20px}
+#page-guildwar .g-button,#page-guildwar .g-text-button,#page-guildwar .g-icon-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--g-teal);background:transparent;border:0}
+#page-guildwar .g-button{min-height:38px;border:1px solid var(--border-subtle);background:var(--surface-solid-1);padding:8px 13px;border-radius:7px;font-size:12px;font-weight:600;white-space:nowrap}
+#page-guildwar .g-button:hover{background:var(--surface-solid-1)}
+#page-guildwar .g-button-primary{color:#fff9e8;background:#286CC6;border-color:var(--g-teal)}
+#page-guildwar .g-button-primary:hover{background:#244f4b}
+#page-guildwar .g-text-button{font-size:12px;min-height:32px}
+#page-guildwar .g-danger{color:var(--accent-gold)}
+#page-guildwar .guild-tabs{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-subtle);margin-bottom:22px}
+#page-guildwar .guild-tabs>div{display:flex;gap:32px;overflow-x:auto;min-width:0;scrollbar-width:none}
+#page-guildwar .guild-tabs>div button{flex-shrink:0;white-space:nowrap;padding:4px 4px 15px;border-bottom:3px solid transparent;color:var(--text-2);font-size:13px;border-radius:0;margin-bottom:-1px}
+#page-guildwar .guild-tabs>div [aria-current]{color:var(--g-teal);border-bottom-color:var(--g-teal);font-weight:700}
+#page-guildwar .g-panel{background:var(--g-paper);border:1px solid var(--g-line);border-radius:10px;overflow:hidden}
+#page-guildwar .g-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px 18px}
+#page-guildwar .g-panel h3{font-size:16px;letter-spacing:1px;font-weight:650;color:var(--text-1)}
+#page-guildwar .g-overline{display:block;font:8px/1.7 Arial,sans-serif;letter-spacing:2px;color:var(--text-2);margin-bottom:5px}
+#page-guildwar .g-count{font:12px var(--font-sans);color:var(--text-2);margin-left:5px}
+#page-guildwar .guild-avatar{width:35px;height:35px;object-fit:cover;object-position:50% 22%;border:2px solid var(--border-subtle);border-radius:50%;background:var(--surface-solid-2);flex-shrink:0}
+#page-guildwar .war-avatar-fallback{display:grid;place-items:center;color:var(--text-2)}
+#page-guildwar .war-character{border:0;background:none;padding:0;font:inherit}
+#page-guildwar .war-team-tools{display:flex;justify-content:space-between;padding:0 24px 15px;gap:12px}
+#page-guildwar .war-panel-hint{margin:0 24px 20px}
+#page-guildwar .war-empty{padding:20px 24px;color:var(--text-2);font-size:12px}
+#page-guildwar .war-team-dialog .war-team{margin:24px 0}
+#page-guildwar .guild-page-footer{margin:30px auto 0;text-align:center;color:#a5aa92;font-size:10px;letter-spacing:3px}
+#page-guildwar .guild-dialog{position:fixed;inset:0;margin:auto;background:var(--surface-solid-1);color:var(--g-ink);border:1px solid var(--border-subtle);border-radius:12px;padding:28px;max-width:calc(100vw - 28px);max-height:88dvh;overflow:auto;box-shadow:0 24px 90px #193d3b44}
+#page-guildwar .guild-dialog::backdrop{background:#16333499;backdrop-filter:blur(4px)}
+#page-guildwar .g-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px}
+#page-guildwar .g-dialog-heading h2{font-size:21px}
+#page-guildwar .g-icon-button{font-size:24px;width:36px;height:36px;flex-shrink:0;border-radius:6px}
+#page-guildwar .g-dialog-actions{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--border-subtle)}
+#page-guildwar .g-dialog-actions>span{margin-right:auto;font-size:11px;color:var(--text-2)}
+#page-guildwar #guildwar-report:not(:empty){border-top:1px solid var(--g-line);padding:24px;font-size:12px;line-height:1.9}
+#page-guildwar #guildwar-report h4{font-size:17px;color:var(--text-1)}
+#page-guildwar #guildwar-report li{padding:12px 0;border-bottom:1px solid var(--border-subtle)}
+#page-guildwar .fleet-button{background:var(--surface-solid-1);color:var(--text-2);border:1px solid var(--border-subtle);font:12px inherit;padding:8px 13px;border-radius:5px}
+#page-guildwar .war-rules-content{padding:0 6px 15px}
+#page-guildwar .competition-guild-topbar{position:sticky;top:0;z-index:5}
+#page-guildwar .war-tips li{margin:0 0 18px;line-height:normal}
+#page-guildwar .harbor-heading{color:var(--text-1)}
+#page-guildwar #guildwar-report .war-judgment{margin:20px 0 0}
+#page-guildwar #guildwar-report .guildwar-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+#page-guildwar #guildwar-report .guildwar-stats>section{min-width:0}
+#page-guildwar #guildwar-report .guildwar-stats h5{font-size:13px;margin:0 0 10px;color:var(--text-2)}
+#page-guildwar #guildwar-report .guildwar-stats p{margin:8px 0;font-size:11px}
+@media(min-width:1500px){#page-guildwar .guildwar-content{padding-top:38px}}
+@media(max-width:1000px){
+  #page-guildwar .competition-guild-topbar{gap:18px;padding-inline:24px}
+  #page-guildwar .guild-resources{gap:16px}
+  #page-guildwar .guild-resources>span{gap:6px}
+  #page-guildwar .guildwar-content{padding-inline:22px}
+}
+@media(max-width:760px){
+  #page-guildwar .guildwar-content{padding:24px 16px 100px}
+  #page-guildwar .competition-guild-topbar{padding:13px 16px;gap:16px;min-height:64px;flex-wrap:wrap}
+  #page-guildwar .guild-brand{font-size:15px}
+  #page-guildwar .guild-brand>.g-icon{width:27px;height:27px}
+  #page-guildwar .guild-resources{order:3;width:100%;flex:auto;flex-wrap:wrap;row-gap:8px;justify-content:space-between;border-top:1px solid #b5c9aa22;padding-top:11px}
+  #page-guildwar .guild-home-link{margin-left:auto}
+  #page-guildwar .harbor-heading{margin-bottom:21px}
+  #page-guildwar .harbor-heading p{font-size:8px;letter-spacing:1.5px}
+  #page-guildwar .harbor-heading>.g-text-button{font-size:10px}
+  #page-guildwar .harbor-heading h1{font-size:25px;gap:12px}
+  #page-guildwar .harbor-heading h1 span{font-size:10px;padding-left:12px;letter-spacing:1px}
+  #page-guildwar .guild-tabs{margin-bottom:18px}
+  #page-guildwar .guild-tabs>div{gap:23px}
+  #page-guildwar .guild-tabs>div button{font-size:12px;padding-inline:1px}
+  #page-guildwar .g-panel-heading{padding:20px 18px 16px}
+  #page-guildwar .war-panel-hint{margin-inline:18px}
+  #page-guildwar .war-team-tools{padding-inline:18px}
+  #page-guildwar .guild-dialog{padding:20px}
+  #page-guildwar .war-rank-row>div{min-width:0;overflow-wrap:anywhere}
+  #page-guildwar #guildwar-report .guildwar-stats{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+  #page-guildwar .harbor-heading h1 span{display:none}
+  #page-guildwar .guild-resources{gap:7px}
+  #page-guildwar .guild-resources>span{font-size:10px;gap:5px}
+  #page-guildwar .guild-resources b{font-size:12px}
+  #page-guildwar .g-panel h3{font-size:15px}
+  #page-guildwar .g-overline{font-size:7px;letter-spacing:1.3px}
+  #page-guildwar .g-button{padding:8px 10px;font-size:11px}
+  #page-guildwar .guild-tabs>div{gap:17px}
+  #page-guildwar .guild-tabs>div button{font-size:11px}
+}
+@media(max-width:600px){
+  #page-bounty dialog{max-width:calc(100vw - 22px);max-height:90dvh}
+  #page-bounty .modal-team>div{width:calc((100% - 35px)/6)}
+  #page-bounty .breadcrumb{gap:8px;font-size:10px}
+  #page-bounty .picker-grid .unit-card{min-height:100px}
+  #page-bounty .topbar{gap:10px;padding-inline:16px}
+}

@@ -3,7 +3,7 @@
   "name": "苗白檐",
   "rarity": "S",
   "elem": "ice",
-  "role": "support",
+  "role": "control",
   "atkType": "magic",
   "fxColor": "#94d5ed",
   "desc": "雪线小店收房钱的方式特别：在炉边讲一个你愿意说的梦。房东白檐曾受人指派，替造雾人郗无烛记试验数据，却把矿工无意说出的睡话夹进数表。那些话让一张张编号重新成了具体的人。她带着笔记离开，办成了这家不必报本名的客店。她自己越来越难入睡，最盼的是还有人记得，故事里的人后来怎么样了。",
@@ -21,20 +21,116 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs115-basic",
       "name": "苗白檐·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复30怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
-      "rageGain": 30,
-      "mult": 1
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
     },
     "skill": {
+      "atlasSkillId": "xs115-skill-1",
       "name": "迷门",
-      "desc": "对一名敌人造成200%攻击伤害。",
-      "target": "enemy",
+      "desc": "小技能给敌前排沾湿2次目标行动。沾湿后，梅尽弦（否则孟凫青）回50怒、清小技能冷却并预备额外行动。两人之一新冻住敌人时，每轮首次给施冻者回35怒、冷却减2，己方前排各得200%苗白檐特攻盾，另一位主攻最高的可行动队友预备额外行动。",
+      "targetDescription": "敌方前排",
       "cooldown": 3,
-      "mult": 2.0
-    }
+      "rage": 0,
+      "upgrade": "第三道门环：本次寒意实际触发冰冻时，使成功冰冻者中施放前速度最高的一名额外失去5怒气，并列取最小格号。每次施放一次；抵抗或控制保护下不触发，不增加冰冻时长或寒意层数。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 110,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs115-skill-2",
+      "name": "雪宿",
+      "desc": "各造成 170% 特攻并加2层寒意；目标已冰冻时不加层，改减怒15。",
+      "targetDescription": "敌方后排",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 170,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs115-skill-3",
+        "name": "入墙",
+        "desc": "有寒意的敌人对苗白檐暴击率 -20个百分点；受到火系主动伤害后此效果暂停到下次行动开始。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "个百分点"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs115-skill-4",
+        "name": "收客雪",
+        "desc": "每轮第一个敌人解除寒意时获得1点雪，上限3；普攻消耗全部，每点给目标1层寒意，但只判定一次冻结。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
   },
   "img": "content/cards/xs115/assets/portrait.webp",
   "battleImg": "content/cards/xs115/assets/portrait-cut.webp",
@@ -42,7 +138,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "appearanceVersion": 2,
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
@@ -50,32 +146,22 @@
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 雪白为主，灰绿为辅，淡杏黄与冰蓝点_1796281715025-axxqt9c586u_01.png",
         "sourceSha256": "9aae5cae5e382dccc636f2889b7b49417352a7101d6396a04ea94352b7666e52",
-        "sha256": "66cd04c17ac7795fc65cfd142955c3f8e51da2cc9511c23cabc8821dfe546892",
+        "sha256": "62170977f1e1a6d965416fe405c24ecc4e0ac89a8b7fb2eb9c462f9fc0a4cd73",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 292730,
-        "originalWebpSha256": "62170977f1e1a6d965416fe405c24ecc4e0ac89a8b7fb2eb9c462f9fc0a4cd73",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-54285817-e988-4cf7-a5f5-b10d541ea8e2.png",
         "sourceSha256": "289e774482ac9becd391b774c4451ce28a40c21c9dd18b8a07b28f931d588e08",
-        "sha256": "bb7b0fcddacc9fc8369a31cebc1be4cc52bf914423a616c3050c0f642db3e49b",
+        "sha256": "f74b9c17c7b4e0b00edd276c1d981d2741f24f6076be24d518da63d0ecd21fe7",
         "width": 1024,
         "height": 1535,
         "transparentFraction": 0.554327,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 247300,
-        "originalWebpSha256": "f74b9c17c7b4e0b00edd276c1d981d2741f24f6076be24d518da63d0ecd21fe7",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -562,25 +648,19 @@
     "ultimate": "back m170 chill2",
     "specialization": "小技能给敌前排沾湿2次目标行动。沾湿后，梅尽弦（否则孟凫青）回50怒、清小技能冷却并预备额外行动。两人之一新冻住敌人时，每轮首次给施冻者回35怒、冷却减2，己方前排各得200%苗白檐特攻盾，另一位主攻最高的可行动队友预备额外行动。"
   },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "迷门",
+    "desc": "对一名敌人造成200%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 2.0
+  },
   "sources": [
     "growth",
     "voyage"
   ],
-  "dupGain": 10,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs115/card.json",
-      "sha256": "5022cd487d8754c18975a8d2094842c536ca8ed4d23f8be153015cd54eb361b8",
-      "rarity": "S"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 10
 }

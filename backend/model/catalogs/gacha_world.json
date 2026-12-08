@@ -120,11 +120,15 @@
         },
         {
           "rarity": "SR",
-          "basis_points": 1190
+          "basis_points": 800
+        },
+        {
+          "rarity": "S",
+          "basis_points": 3000
         },
         {
           "rarity": "R",
-          "basis_points": 7000
+          "basis_points": 4390
         }
       ]
     }

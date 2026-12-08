@@ -1,0 +1,606 @@
+{
+  "id": "xs102",
+  "name": "余映棠",
+  "rarity": "S",
+  "elem": "star",
+  "role": "support",
+  "atkType": "magic",
+  "fxColor": "#ddbf79",
+  "desc": "盐海的长堤不许遗属独行。余映棠靠陪人走完葬礼谋生，有时受雇扮演没能归乡的儿女。她曾因这门生意和母亲吵翻。晋升占卜家途径的\"无面人\"，起初只是想顶着一张不招母亲生气的脸回家，别人的脸穿得越久，药也消化得越快。在监船上，她靠三下舞步同囚禁的钟匠贺紬搭上话。第一次有人明确地问她：愿不愿意替自己换一次脸。",
+  "base": {
+    "hp": 1346,
+    "atk": 148,
+    "def": 79,
+    "spd": 109,
+    "spAtk": 249,
+    "spDef": 115,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 23
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs102-basic",
+      "name": "余映棠·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs102-skill-1",
+      "name": "堤上换名",
+      "desc": "复制该友方外观1回合：敌方下一次最高攻击或最低生命锁定改选余映棠，消耗伪装；固定对角和范围不改写。",
+      "targetDescription": "自身及最低生命友方",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs102-skill-2",
+      "name": "鹤踵",
+      "desc": "造成 240% 物攻；复制目标当前一个可复制的速度／双防增益给自己，持续 2 回合，不能复制无敌或致命救助。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "学跛稳踵：本次实际复制物防或特防增益时，自身下一次行动开始前受到的第一段直接伤害降低5%。每次施放仅一次，同名不叠加；只复制速度时不触发，不延长伪装或新增锁定改写。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 240,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs102-skill-3",
+        "name": "借面",
+        "desc": "每次小技能后，下一次敌方最高攻击锁定忽略余映棠（只剩自己时除外）；固定格和范围照常。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs102-skill-4",
+        "name": "学跛",
+        "desc": "阵亡时使同列友方下一次小技能不进入冷却，每场每队一次；仍耗行动、怒气，不恢复已阵亡者。",
+        "targetDescription": "同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs102/assets/portrait.webp",
+  "battleImg": "content/cards/xs102/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs102.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs102.png",
+        "file": "portrait.webp",
+        "bytes": 380780
+      },
+      "battle": {
+        "sourceFile": "xs102.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs102.png",
+        "file": "portrait-cut.webp",
+        "bytes": 380780
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs102",
+    "number": 102,
+    "name": "余映棠",
+    "title": "替人赴约者",
+    "rarity": "S",
+    "role": "support",
+    "roleLabel": "支援",
+    "element": "star",
+    "elementLabel": "星",
+    "color": "#ddbf79",
+    "group": "远岸来信",
+    "faction": "驮址，盐海长堤葬列，鹤羽白裤脚比人先进雾",
+    "origin": "非凡途径（占卜家途径·无面人）；魔药靠\"扮演\"消化",
+    "address": "驮址，盐海长堤葬列，鹤羽白裤脚比人先进雾",
+    "biography": "盐海的长堤不许遗属独行。余映棠靠陪人走完葬礼谋生，有时受雇扮演没能归乡的儿女。她曾因这门生意和母亲吵翻。晋升占卜家途径的\"无面人\"，起初只是想顶着一张不招母亲生气的脸回家，别人的脸穿得越久，药也消化得越快。在监船上，她靠三下舞步同囚禁的钟匠贺紬搭上话。第一次有人明确地问她：愿不愿意替自己换一次脸。",
+    "appearance": "余映棠是一位姿态优雅的易容少女，最动人的是左颊那枚很浅的梨涡，笑意尚未展开，它便先像水中落下一瓣海棠。乌黑长发在后颈盘成光洁的小髻，银灰细带垂过肩头；细长的茶褐眼清亮，眼尾一点淡粉让疏离的神情柔和起来。鹤羽白立领短袍叠着浅灰缎披肩，窄腰束银扣带，裙侧开衩露出同色长裤，鞋跟各悬一枚细小无舌铃。她用露出本色的小指轻抿唇角，另一手拢住袖中粉刷，身体微微转向来人；衣饰无声，眼神却先替她问了一句，对方今日想见谁。",
+    "event": "贺紬为放欠债人出舱而遭扣押。她顶着钟匠的脸吸引追兵下船，真钟匠随船逃走。母亲葬礼上，讨债人向妹妹打出索债印，映棠又借妹妹的脸挡了一次。妹妹却说：\"他请你救他，我只请你陪我。\"于是回程的长堤上不再有两个一模一样的妹妹，只有一对用自己面孔走路的姐妹。那晚她终于获准回家吃饭。",
+    "abilities": [
+      {
+        "name": "借面",
+        "description": "无面人的魔药一动，左颊的小窝先填平，鼻梁、眼尾随后移到新位置，灰缎肩头也随骨架慢慢撑宽。她可以顶着钟匠的脸从守卫面前走过。若有人把他没铸完的钟递来，她既不知道缺的那一声是什么，也使不出他的本领。"
+      },
+      {
+        "name": "学跛",
+        "description": "和人握手时，她不抢先松开，等那人的分量由一条腿移到另一条腿，指间便记住这一倾。放手后，她能带着同样高低的肩走过一段堤，连鞋跟轻重都像。至于那人回到无人处会先踢掉哪只鞋，握得再久也得另行观察。"
+      },
+      {
+        "name": "堤上换名",
+        "description": "她借妹妹的脸，侧步站进妹妹刚留下的两枚脚印。原本指名追着妹妹的索债印飞到半空，折了一折，贴在她自己的衣襟上。两人只能这样换受一次。若泼来的是盖满一段长堤的黑雨，雨点会同时落上两张相同的脸。"
+      },
+      {
+        "name": "鹤踵",
+        "description": "对面的人旋身，她随那一下沉肩换脚，把将落未落的分量带进自己的鞋跟，侧踢开横在路上的芦筐。脚下还留着对方那几步稳劲，两枚哑铃落定时几乎碰不到一处。筐后若另有异术袭来，她有那人的站姿，却没有那人身上的护法。"
+      }
+    ],
+    "related": "贺紬（钟匠，监船上结识）、妹妹、讨债人",
+    "skills": [
+      {
+        "id": "xs102-skill-1",
+        "name": "堤上换名",
+        "type": "小技能",
+        "target": "自身及最低生命友方",
+        "text": "复制该友方外观1回合：敌方下一次最高攻击或最低生命锁定改选余映棠，消耗伪装；固定对角和范围不改写。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她借妹妹的脸，侧步站进妹妹刚留下的两枚脚印。原本指名追着妹妹的索债印飞到半空，折了一折，贴在她自己的衣襟上。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "堤上换名",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs102-skill-2",
+        "name": "鹤踵",
+        "type": "必杀",
+        "target": "常规单体",
+        "text": "造成 240% 物攻；复制目标当前一个可复制的速度／双防增益给自己，持续 2 回合，不能复制无敌或致命救助。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "学跛稳踵：本次实际复制物防或特防增益时，自身下一次行动开始前受到的第一段直接伤害降低5%。每次施放仅一次，同名不叠加；只复制速度时不触发，不延长伪装或新增锁定改写。",
+        "visual": "她侧身换步，灰缎肩线与借来的身影短暂重叠，两枚哑铃在脚边画出淡银弧；踵尖沿对方重心落下，旧轮廓褪去，稳劲却留在她自己的鞋底。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "鹤踵",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 240,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs102-skill-3",
+        "name": "借面",
+        "type": "被动",
+        "target": "自身",
+        "text": "每次小技能后，下一次敌方最高攻击锁定忽略余映棠（只剩自己时除外）；固定格和范围照常。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "无面人的魔药一动，左颊的小窝先填平，鼻梁、眼尾随后移到新位置，灰缎肩头也随骨架慢慢撑宽。她可以顶着钟匠的脸从守卫面前走过。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "借面",
+        "quantities": [],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs102-skill-4",
+        "name": "学跛",
+        "type": "被动",
+        "target": "同列友方",
+        "text": "阵亡时使同列友方下一次小技能不进入冷却，每场每队一次；仍耗行动、怒气，不恢复已阵亡者。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "和人握手时，她不抢先松开，等那人的分量由一条腿移到另一条腿，指间便记住这一倾。放手后，她能带着同样高低的肩走过一段堤，连鞋跟轻重都像。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "学跛",
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs102-basic",
+      "name": "余映棠·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "两颊的浅纹开始往鬓角走时，她就用这根手指抿一下自己的嘴角。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "借面",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1346,
+      "speed": 109,
+      "atk": 148,
+      "def": 79,
+      "spAtk": 249,
+      "spDef": 115
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与支援定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "堤上换名 · 专精",
+        "text": "本次施放后余映棠获得免控 1 回合。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "余映棠 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs138",
+        "targetIds": [
+          "xs138"
+        ],
+        "name": "余映棠 × 晏向隅",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +9%",
+        "percent": 9,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs142",
+        "targetIds": [
+          "xs142"
+        ],
+        "name": "余映棠 × 叶刻湾",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +9%",
+        "percent": 9,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs029",
+        "name": "贺紬",
+        "type": "事件原句",
+        "text": "贺紬为放欠债人出舱而遭扣押。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Bon_Clay_Mr2",
+      "originalName": "冯·克雷",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "102-余映棠替人赴约者",
+      "image": "assets/characters/Bon_Clay_Mr2.jpg",
+      "face": "assets/characters/Bon_Clay_Mr2-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c18+c26",
+      "originalSkillNames": [
+        "模仿·替身掩护",
+        "人妖拳法·天鹅舞",
+        "模仿脸孔",
+        "友情不散"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "同一人每场只允许一次救助；治疗、领域与保命共用资源，用光体力或手术点后不能免费复活。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/support",
+        "anchorIds": [
+          "c18",
+          "c26"
+        ],
+        "anchorNames": [
+          "朱笺",
+          "铃绡"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1170,
+          "atk": 207.5,
+          "def": 88,
+          "spd": 108.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 22.5
+        },
+        "anchorBase": {
+          "hp": 1345.5,
+          "atk": 249,
+          "def": 96.8,
+          "spd": 108.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 22.5
+        },
+        "original": {
+          "stats": {
+            "hp": 496,
+            "speed": 46,
+            "atk": 31,
+            "def": 40,
+            "spAtk": 52,
+            "spDef": 58
+          },
+          "base": {
+            "hp": 496,
+            "atk": 31,
+            "def": 40,
+            "spd": 46
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 496,
+          "mainAttack": 52,
+          "defense": 49,
+          "speed": 46
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.596153846,
+          "physicalDefense": 0.816326531,
+          "specialDefense": 1.183673469
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若有人把他没铸完的钟递来，她既不知道缺的那一声是什么，也使不出他的本领。至于那人回到无人处会先踢掉哪只鞋，握得再久也得另行观察。",
+    "mechanic": {
+      "title": "替人赴约者",
+      "summary": "堤上换名：复制该友方外观1回合：敌方下一次最高攻击或最低生命锁定改选余映棠，消耗伪装；固定对角和范围不改写。 鹤踵：造成 240% 物攻；复制目标当前一个可复制的速度／双防增益给自己，持续 2 回合，不能复制无敌或致命救助。",
+      "highlights": [
+        "借面",
+        "学跛",
+        "堤上换名",
+        "鹤踵"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "借面",
+        "text": "若有人把他没铸完的钟递来，她既不知道缺的那一声是什么，也使不出他的本领。"
+      },
+      {
+        "name": "学跛",
+        "text": "至于那人回到无人处会先踢掉哪只鞋，握得再久也得另行观察。"
+      },
+      {
+        "name": "堤上换名",
+        "text": "若泼来的是盖满一段长堤的黑雨，雨点会同时落上两张相同的脸。"
+      },
+      {
+        "name": "鹤踵",
+        "text": "筐后若另有异术袭来，她有那人的站姿，却没有那人身上的护法。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "鹤羽白为主，浅银灰为辅，海棠粉点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs102-basic",
+          "name": "余映棠·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "两颊的浅纹开始往鬓角走时，她就用这根手指抿一下自己的嘴角。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "借面"
+        },
+        "skills": [
+          {
+            "id": "xs102-skill-1",
+            "name": "堤上换名",
+            "type": "小技能",
+            "target": "自身及最低生命友方",
+            "text": "复制该友方外观1回合：敌方下一次最高攻击或最低生命锁定改选余映棠，消耗伪装；固定对角和范围不改写。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她借妹妹的脸，侧步站进妹妹刚留下的两枚脚印。原本指名追着妹妹的索债印飞到半空，折了一折，贴在她自己的衣襟上。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "堤上换名"
+          },
+          {
+            "id": "xs102-skill-2",
+            "name": "鹤踵",
+            "type": "必杀",
+            "target": "常规单体",
+            "text": "造成 240% 物攻；复制目标当前一个可复制的速度／双防增益给自己，持续 2 回合，不能复制无敌或致命救助。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "学跛稳踵：本次实际复制物防或特防增益时，自身下一次行动开始前受到的第一段直接伤害降低5%。每次施放仅一次，同名不叠加；只复制速度时不触发，不延长伪装或新增锁定改写。",
+            "visual": "她侧身换步，灰缎肩线与借来的身影短暂重叠，两枚哑铃在脚边画出淡银弧；踵尖沿对方重心落下，旧轮廓褪去，稳劲却留在她自己的鞋底。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "鹤踵",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs102-skill-3",
+            "name": "借面",
+            "type": "被动",
+            "target": "自身",
+            "text": "每次小技能后，下一次敌方最高攻击锁定忽略余映棠（只剩自己时除外）；固定格和范围照常。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "无面人的魔药一动，左颊的小窝先填平，鼻梁、眼尾随后移到新位置，灰缎肩头也随骨架慢慢撑宽。她可以顶着钟匠的脸从守卫面前走过。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "借面"
+          },
+          {
+            "id": "xs102-skill-4",
+            "name": "学跛",
+            "type": "被动",
+            "target": "同列友方",
+            "text": "阵亡时使同列友方下一次小技能不进入冷却，每场每队一次；仍耗行动、怒气，不恢复已阵亡者。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "和人握手时，她不抢先松开，等那人的分量由一条腿移到另一条腿，指间便记住这一倾。放手后，她能带着同样高低的肩走过一段堤，连鞋跟轻重都像。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "学跛"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "self mask",
+    "ultimate": "one p240 brace"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

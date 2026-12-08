@@ -150,7 +150,7 @@ func TestJoineryRescueBranchTargetsSwapHealAndCleanse(t *testing.T) {
 			}
 			e := b.actJoinery(u, gachaLivingUnits(b.allies), gachaLivingUnits(b.waves[0]))
 			require.Equal(t, "rescue", e.Variant)
-			require.Equal(t, 1270, patient.HP)
+			require.Equal(t, 1135, patient.HP, "ongoing poison halves the 270-point rescue heal")
 			require.Zero(t, patient.StunT)
 			require.Equal(t, 2, patient.DotT)
 			require.Equal(t, 1, u.Joinery.Peg)

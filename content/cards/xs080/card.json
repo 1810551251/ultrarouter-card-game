@@ -3,7 +3,7 @@
   "name": "佘藏晦",
   "rarity": "SSR",
   "elem": "dark",
-  "role": "support",
+  "role": "control",
   "atkType": "magic",
   "fxColor": "#b39bdc",
   "desc": "佘藏晦曾给铸王做过一把能借影的软椅，后来把它留在自己堂屋，替人调解婚事。一次替将死的父亲取证，她借儿子的嘴许诺\"妹妹永远有门可进\"，儿子本人却在雪夜把门锁死。她为冻伤的妹妹做过指套，却仍相信有些好意，值得替人决定。直到自己的女儿带着未婚夫，坐进了堂屋。",
@@ -22,17 +22,21 @@
   "skills": {
     "normal": {
       "name": "佘藏晦·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "借身",
-      "desc": "对一名敌人造成150%攻击伤害。",
-      "target": "enemy",
-      "cooldown": 3,
-      "mult": 1.5
+      "desc": "【约印】造成150%特攻，并留下可净化约印2次目标行动；同时最多标记1人，新印替换旧印。随后以60%基础概率混乱1次行动；与所有硬控共用控制保护，不延长已有混乱。\n【契约加注】出手前可消耗1契约点，使本次混乱基础概率增加15个百分点，仍受95%成功率上限；默认目标怒气不低于75且没有控制保护时加注。没有契约仍能使用基础技能，一次技能无效会阻止伤害、约印和混乱，不退已付契约。\n【提案来源】本版用特殊能力标签管理契约，不因未证实的异能分类自动套用元素化免疫；可被净化的约印、控制保护与意志反制是明确的游戏规则。",
+      "target": "specialist",
+      "cooldown": 3
+    },
+    "xs080-skill-2": {
+      "name": "转令",
+      "desc": "【敕令】消耗100怒气，主目标受到220%特攻，并以75%基础概率混乱1次行动；同列另一人只受到100%特攻与双攻降低15%持续1次行动，不额外混乱。选择在伤害前锁定，不因第一段掉血改选另一位最高攻击者。\n【既有约印】若主目标原先带有本人的约印，施放后消耗该约印；混乱成功时佘藏晦获得10怒气，因抵抗或控制保护失败时改为令该目标减少15怒气。技能无效或无敌挡住时，两种结果均不产生。\n【支配边界】混乱只替换下一次行动，不改变卡牌所有权、出战阵营、羁绊与永久养成；首领按削韧处理。不能把借体、混乱、召唤拼成额外的免费行动。",
+      "target": "specialist"
     }
   },
   "img": "content/cards/xs080/assets/portrait.webp",
@@ -41,7 +45,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -63,13 +67,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 218474,
-        "sha256": "f075186ec0a12f878d6745c05015b9c97e379e828a688db159db39ef06ae2b85",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "8a669dab0144efe347e749013d8381311369bb4e904c1cf11eb9daf5ec5057f6",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1855562,
+        "sha256": "8a669dab0144efe347e749013d8381311369bb4e904c1cf11eb9daf5ec5057f6",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "image-d4b57721-b631-4592-b8cc-4ac05d2ee9a6.png",
@@ -88,13 +88,9 @@
           1517
         ],
         "file": "portrait-cut.webp",
-        "bytes": 259670,
-        "sha256": "9b6ba6c36e0a05593b6f90f5b7c48a9d63d6222e2b5bb774d01b7a6348f22199",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "4ce5f8aae93505b04760952a0caa867132b11e70183509577484fe402994c053",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1459830,
+        "sha256": "4ce5f8aae93505b04760952a0caa867132b11e70183509577484fe402994c053",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -656,6 +652,7 @@
       }
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -663,23 +660,16 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "借身",
+    "desc": "对一名敌人造成150%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 1.5
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs080/card.json",
-      "sha256": "f397ce35fc09222a60b3b2b829dc8d3fc2d1b436a6c8a73cfab12b1cd6c82a0b",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

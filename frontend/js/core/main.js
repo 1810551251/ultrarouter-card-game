@@ -9,6 +9,18 @@ function boot() {
 }
 
 function lockGame(message) {
+  if (typeof cancelFormationDrag === "function") cancelFormationDrag();
+  if (typeof closeSubmodal === "function") closeSubmodal(false);
+  pageReturnTrail.length = 0;
+  lastPrimaryPage = null;
+  if (typeof stopGoldDrawView === "function") stopGoldDrawView();
+  document.querySelectorAll('dialog[data-upgrade-picker], dialog[data-workshop-confirm], dialog#tower-panel').forEach(dialog => dialog.remove());
+  if (typeof cancelUISequences === "function") cancelUISequences();
+  if(typeof stopFriendsView==='function')stopFriendsView();
+  if(typeof stopDualWingsView==='function')stopDualWingsView();
+  if(typeof cancelGuildWarReplay==='function')cancelGuildWarReplay();
+  document.body.classList.remove('contract-star-frame','contract-star-effect','dual-friend-frame');
+  document.querySelectorAll('[data-contract-title]').forEach(e=>e.remove());
   if (typeof closeCodexDialogs === "function") closeCodexDialogs(false);
   if (typeof closeFleetOfficial === "function") closeFleetOfficial();
   closeGameDirectory();
@@ -35,6 +47,17 @@ function openHomeRanking(opener) {
   return openFleetRanking("power", opener);
 }
 
+function openHomeMail(tab = "inbox") {
+  if (!requireGame() || battleRunning) return;
+  if (typeof openHarborMail === "function") return openHarborMail(tab);
+  nav("page-mail");
+}
+
+function openHomeFriends(opener) {
+  if (!requireGame() || battleRunning) return;
+  if (typeof openGameFriends === "function") return openGameFriends(opener);
+}
+
 function unlockGame() {
   if (!Store.ready()) return;
   const alreadyOpen = !document.getElementById("app").classList.contains("hidden");
@@ -46,7 +69,10 @@ function unlockGame() {
     const page = document.body.dataset.page;
     if (page === "page-captain" && typeof renderCaptain === "function") renderCaptain();
     if (page === "page-festival" && typeof festivalView !== "undefined" && festivalView?.date !== SAVE.daily.date) renderFestival();
-    if (page === "page-home" && typeof renderFestivalToday === "function") renderFestivalToday();
+    if (page === "page-home") {
+      if (typeof renderHome === "function") renderHome();
+      else if (typeof renderFestivalToday === "function") renderFestivalToday();
+    }
     if (page === "page-codex" && typeof renderCodex === "function") renderCodex();
     return;
   }
@@ -87,6 +113,17 @@ document.querySelectorAll("[data-nav]").forEach(el => {
 /* 召唤按钮 */
 document.getElementById("btn-gacha-1").addEventListener("click", () => doGacha(1));
 document.getElementById("btn-gacha-10").addEventListener("click", () => doGacha(10));
+document.getElementById("gacha-pools")?.addEventListener("click", () => {
+  if (typeof renderTopbar === "function") renderTopbar();
+});
+
+if (typeof quickLaunchPage !== "function") {
+  window.quickLaunchPage = function (pageId) {
+    if (!requireGame() || battleRunning) return;
+    closeGameDirectory(false);
+    nav(pageId);
+  };
+}
 
 /* 点遮罩关弹窗 */
 document.getElementById("modal-mask").addEventListener("click", e => {
@@ -125,22 +162,44 @@ if (typeof BroadcastChannel !== "undefined") {
   });
 }
 
+let directoryOpener = null;
 function closeGameDirectory(restoreFocus = false) {
   const panel = document.getElementById("game-directory"), toggle = document.getElementById("directory-toggle");
   if (!panel || !toggle) return;
-  panel.hidden = true; toggle.setAttribute("aria-expanded", "false");
-  if (restoreFocus) toggle.focus();
+  panel.hidden = true;
+  toggle.setAttribute("aria-expanded", "false");
+  if (directoryOpener && directoryOpener !== toggle) directoryOpener.setAttribute("aria-expanded", "false");
+  if (restoreFocus) {
+    const target = (directoryOpener && directoryOpener.isConnected && !directoryOpener.closest("[hidden]")) ? directoryOpener : toggle;
+    target.focus();
+  }
 }
-function toggleGameDirectory() {
+function toggleGameDirectory(opener) {
   if (!requireGame() || battleRunning) return;
   const panel = document.getElementById("game-directory"), toggle = document.getElementById("directory-toggle");
+  if (!panel || !toggle) return;
   if (!panel.hidden) return closeGameDirectory(true);
+  directoryOpener = (opener && opener.nodeType === 1) ? opener : toggle;
   panel.querySelectorAll("details").forEach(node => { node.open = false; });
-  panel.hidden = false; toggle.setAttribute("aria-expanded", "true");
-  panel.querySelector("summary").focus();
+  panel.hidden = false;
+  toggle.setAttribute("aria-expanded", "true");
+  if (directoryOpener !== toggle) directoryOpener.setAttribute("aria-expanded", "true");
+  (panel.querySelector(".ql-tile") || panel.querySelector("summary"))?.focus();
 }
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !document.getElementById("game-directory").hidden) closeGameDirectory(true);
 });
+
+let presenceBusy = false;
+setInterval(async () => {
+  if(presenceBusy || document.visibilityState !== "visible" || !Store.ready()) return;
+  presenceBusy = true;
+  const epoch=Store.sessionEpoch;
+  try {
+    await Store.api(SITE.ep.presence,"POST",{});
+    if(epoch===Store.sessionEpoch && document.body.dataset.page==="page-fleet" && !Store.mutationBusy) await refreshFleetPresence();
+  } catch (_) { /* A failed heartbeat never fabricates offline roster entries. */ }
+  finally { presenceBusy=false; }
+},60000);
 
 boot();

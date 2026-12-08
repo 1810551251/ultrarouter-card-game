@@ -92,6 +92,7 @@ const Store = {
   },
 
   clearSession() {
+    if (typeof stopGoldDrawView === "function") stopGoldDrawView();
     this.sessionEpoch++;
     this.accessToken = "";
     this.accessExpiresAt = 0;
@@ -296,6 +297,7 @@ const Store = {
   },
 
   async finishRun(runId, abandon) {
+    const receiptPage = document.body.dataset.page;
     if (runId && this.runSessions.get(runId) !== this.sessionId) {
       this.lastError = "AUTH_SESSION_CHANGED";
       return null;
@@ -305,12 +307,16 @@ const Store = {
       const body = { run_id: runId };
       if (abandon === true) body.abandon = true;
       const d = await this.api(SITE.ep.finish, "POST", body);
+      const previous = SAVE;
       const accepted = this.applyState(d);
       if (accepted && SITE_ACCOUNT && Number.isSafeInteger(d.wallet_quota)) {
         SITE_ACCOUNT.quota = d.wallet_quota;
       }
       this.runSessions.delete(runId);
       this.activeRun = null;
+      if (accepted && abandon !== true && typeof playRewardReceipt === "function") {
+        try { playRewardReceipt("battle_loot", d, {previous, page:receiptPage}); } catch (_) { /* Presentation must not change an accepted receipt. */ }
+      }
       return d;
     } catch (e) {
       this.lastError = e.message;
@@ -353,9 +359,11 @@ const Store = {
   async retryPendingAction() {
     if (!this.ready() || this.mutationBusy || !this.pendingAction) return null;
     const pending = this.pendingAction;
+    const receiptPage = document.body.dataset.page;
     this.mutationBusy = true;
     try {
       const d = await this.api(SITE.ep.action, "POST", pending.body);
+      const previous = SAVE;
       const accepted = this.applyState(d);
       if (accepted && pending.body.action.startsWith("guild_") && this.profile) {
         this.profile.guild = d.guild || null;
@@ -365,6 +373,9 @@ const Store = {
         if (this.profile) this.profile.quota = d.exchange.wallet_quota;
       }
       this.pendingAction = null;
+      if (accepted && typeof playRewardReceipt === "function") {
+        try { playRewardReceipt(pending.body.action, d, {previous, page:receiptPage}); } catch (_) { /* Presentation must not change an accepted receipt. */ }
+      }
       return d;
     } catch (e) {
       if (e.status && e.status < 500 && e.code !== "GACHA_STATE_CONFLICT") this.pendingAction = null;

@@ -38,10 +38,6 @@
   "desc": "花房里的见习药剂师，将晨露与草叶调成清甜药剂，为同伴恢复精神。",
   "battleImg": "content/cards/c21/assets/portrait-cut.webp",
   "fxColor": "#4fbf7f",
-  "legacyImages": {
-    "assets/c21-youya.webp": "content/cards/c21/assets/portrait.webp",
-    "assets/c21-youya-cut.webp": "content/cards/c21/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -276,8 +272,22 @@
     "visualAge": "青年少女",
     "palette": "鼠尾草绿与陶土红为主，蜂蜜金、奶油白和透明琥珀点缀"
   },
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "晴叶调剂",
+    "mult": 0,
+    "target": "team",
+    "healMult": 1,
+    "teamAtkUp": 8,
+    "buffTurns": 2,
+    "desc": "治疗全队（100%攻击），全队攻击提升8%（2回合）"
+  },
   "sources": [
     "summon",
     "voyage"
-  ]
+  ],
+  "legacyImages": {
+    "assets/c21-youya.webp": "content/cards/c21/assets/portrait.webp",
+    "assets/c21-youya-cut.webp": "content/cards/c21/assets/portrait-cut.webp"
+  }
 }

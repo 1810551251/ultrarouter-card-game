@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 283666,
-        "sha256": "6d1a9928926b14dada200c9f41a24132759b6dbaa2c257bec7e56c2411b7ad5a",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2117022,
+        "sha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 彩面赭石为主，桐木淡黄为辅，眉梢烟_1796336648676-isp43w2qohn_01 (1).png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 283666,
-        "sha256": "6d1a9928926b14dada200c9f41a24132759b6dbaa2c257bec7e56c2411b7ad5a",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2117022,
+        "sha256": "5524cac6fac946fecd50b47f726fc90346248e09bda69100d15c4f828a16e6ff",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -392,19 +384,19 @@
     "ultimate": "self dressMachine"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs174/card.json",
-      "sha256": "99c6ab39dc57b5a0344e61a7f5512796cba75e11a9a591912d73280db97bc3ee"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

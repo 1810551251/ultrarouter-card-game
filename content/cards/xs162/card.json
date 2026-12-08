@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 225152,
-        "sha256": "e26492764a4f4bae5c56076c2064239862a10221e861c6b02765c544f3dceb50",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1899672,
+        "sha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 炭盆焦黑为主，花叶釉青为辅，掌心暖_1796335300050-2xcza2lwmby_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 225152,
-        "sha256": "e26492764a4f4bae5c56076c2064239862a10221e861c6b02765c544f3dceb50",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1899672,
+        "sha256": "c5a22e99b28433b76858ce340add08e409206814aac3296a048ca22730ea7670",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -394,19 +386,19 @@
     "ultimate": "self transplant"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs162/card.json",
-      "sha256": "434f954bf1d94b77556b28e5487a7dad00fd3b53f04c15f8adb7b4d1cb69fc35"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

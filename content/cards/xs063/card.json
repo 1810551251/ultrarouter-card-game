@@ -1,0 +1,497 @@
+{
+  "id": "xs063",
+  "name": "芮扣",
+  "rarity": "B",
+  "elem": "steel",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "芮扣幼时被一户好心人领错回家，衣饭都有，她还是当夜翻窗离开，因为没一个人问过她愿不愿留。长大后她做寻人行的接应者，总嫌搭档商笃把\"找到谁\"和\"交给谁\"写在同一张纸上。行号散了，她专帮不想露面的人给家里送一句平安，也把母亲回的话送回来。送信费按路远近算，不按陪她走进门的是不是亲生母女算。",
+  "base": {
+    "hp": 809,
+    "atk": 192,
+    "def": 60,
+    "spd": 100,
+    "spAtk": 120,
+    "spDef": 55,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 0,
+    "res": 10
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs063-basic",
+      "name": "芮扣·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 25
+    },
+    "skill": {
+      "atlasSkillId": "xs063-skill-1",
+      "name": "双环破甲",
+      "desc": "造成 140% 物攻，50% 概率破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "targetDescription": "常规单体",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 140,
+          "unit": "%"
+        },
+        {
+          "value": 50,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs063-skill-2",
+      "name": "初缚解扣",
+      "desc": "该友方本场第一次被捆绑时，芮扣在自己行动结束后解除它；芮扣被硬控则等到恢复行动，不能场外救人。",
+      "targetDescription": "商笃或同列友方",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "解扣定心：本场第一次实际按原条件解除友方捆绑后，该受益者获得5怒气。全场一次，仍等待芮扣自己的行动完成，不绕过其硬控制，不额外解除其他减益。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [],
+      "numericStatus": "specified"
+    },
+    "passives": []
+  },
+  "img": "content/cards/xs063/assets/portrait.webp",
+  "battleImg": "content/cards/xs063/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs063-portrait-source.png",
+        "sourceSha256": "0bd01b7d6028a99f3241c7fabb2a9df2e11a14769a1986381440c09765a0c63c",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 292620,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs063-portrait-cut-source.png",
+        "sourceSha256": "5499cd8786813d84f23ed19541cbe04c27234dd2b4ed8bf00224aebe9eac08cd",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 140466,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs063",
+    "number": 63,
+    "name": "芮扣",
+    "title": "等半拍的人",
+    "rarity": "B",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "旧火与潮路",
+    "faction": "后巷与渡口",
+    "origin": "手艺（听声接应）＋器物（空实两柄短刀、对音扣）",
+    "address": "驮址·后巷与渡口（送信者）",
+    "biography": "芮扣幼时被一户好心人领错回家，衣饭都有，她还是当夜翻窗离开，因为没一个人问过她愿不愿留。长大后她做寻人行的接应者，总嫌搭档商笃把\"找到谁\"和\"交给谁\"写在同一张纸上。行号散了，她专帮不想露面的人给家里送一句平安，也把母亲回的话送回来。送信费按路远近算，不按陪她走进门的是不是亲生母女算。",
+    "appearance": "听半拍的少女身形轻巧，铜褐短发一侧削短、另一侧斜垂过耳，露出的耳廓上扣着半环银饰。她的蓝灰眼睛狭长清亮，嘴角常有一点安静的笑。浅灰贴身短马甲罩在白色衬衣外，深蓝裙裤与规整绑腿接到软底靴，肩头小披巾只垂一边，像刻意为别人空出的位置。两柄短刀的护手一空一实，收在腰后交错的小鞘里。她偏头听声，拇指扶住刀柄，却先侧开半步；脚下明明已经稳住，目光仍等着身旁的人，像一句不肯抢在对方前面的回答。",
+    "event": "错认的逃婚青年被堵在后巷时，芮扣已看出他怕的不是回不了家，而是柜台前那个出钱人。她先去割绳，双手却被助手反扣在门栓上，一时使不了解扣的本领。商笃撕契后，看守回头抢碎纸，她才腾出一只手接上商笃留下的半环，让青年走。右掌有一指从此僵住。商笃后来递来新合伙契，改过许多措辞，她没签，另取一张纸，把青年的平安话带回他指定的人那里。",
+    "abilities": [
+      {
+        "name": "听半环",
+        "description": "她用空柄刀先敲出一截不完整的响声，若另一人的刀从正确的方向走来，缺的那半声便接上。即使隔着人肩或巷中昏暗，她也能听出该往哪边接应。若对方根本没出刀，她自己再换位置去听，也只能听到最初那一半空响。"
+      },
+      {
+        "name": "双环破甲",
+        "description": "她把刀光送向搭档留下的开口，两人的刃路相续，围在其中的甲壳才沿接缝松开片刻，好叫受困的人从松处脱开。商笃听准标音时，两人的圆最稳。不论少的是她这一边还是同伴那一边，只剩半段亮弧，便没有可松甲的整圈。"
+      },
+      {
+        "name": "初缚解扣",
+        "description": "首次亲眼见同行者遭缚，她可借自己手头一个动作刚刚做完的收势，替那人解开一个结。她的手得能把这个动作做完，结才有跟着松开的时机。若先被扣死的是她自己两手，认得再清楚，也得等手能动才有收尾可借。"
+      },
+      {
+        "name": "引路留扣",
+        "description": "有人明白表示愿意同行，她才在对方袖上留一只对音扣。两人在人堆里走散，刀与扣能彼此应响，报出各自还在这里，走散的人不必被她拖着走。要是不再愿意，自己将扣摘下，声音就停，她没有一张能跟着拒绝者追遍全城的路图。"
+      }
+    ],
+    "related": "商笃、逃婚青年、被送信的母亲",
+    "skills": [
+      {
+        "id": "xs063-skill-1",
+        "name": "双环破甲",
+        "type": "小技能",
+        "target": "常规单体",
+        "text": "造成 140% 物攻，50% 概率破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她把刀光送向搭档留下的开口，两人的刃路相续，围在其中的甲壳才沿接缝松开片刻，好叫受困的人从松处脱开。商笃听准标音时，两人的圆最稳。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "双环破甲",
+        "quantities": [
+          {
+            "value": 140,
+            "unit": "%"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs063-skill-2",
+        "name": "初缚解扣",
+        "type": "被动",
+        "target": "商笃或同列友方",
+        "text": "该友方本场第一次被捆绑时，芮扣在自己行动结束后解除它；芮扣被硬控则等到恢复行动，不能场外救人。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "解扣定心：本场第一次实际按原条件解除友方捆绑后，该受益者获得5怒气。全场一次，仍等待芮扣自己的行动完成，不绕过其硬控制，不额外解除其他减益。",
+        "visual": "她先完成自己手中那一式，指尖余势才化为细亮线头探向同行者的第一个绳结；线结骤松，亮线随手收净，被控住的她不会隔空解扣。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "初缚解扣",
+        "enhancementStatus": "proposal",
+        "quantities": [],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs063-basic",
+      "name": "芮扣·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "远望那一点空隙，很像她自己没站稳，看人从那半步里接上来，才知道起势原来已经齐整。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "听半环",
+      "rageGain": 25
+    },
+    "stats": {
+      "hp": 809,
+      "speed": 100,
+      "atk": 192,
+      "def": 60,
+      "spAtk": 120,
+      "spDef": 55
+    },
+    "statNote": "1级、初始1星、未突破六维；按随机阵容对战后的B代际预算与单体输出定位校准。参照旧R基础值，生命×1、主攻击×1.05、双防均值×1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 4,
+        "name": "双环破甲 · 专精",
+        "text": "商笃在场时破甲基础概率 +20%。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs062",
+        "targetIds": [
+          "xs062"
+        ],
+        "name": "芮扣 × 商笃",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +10%",
+        "percent": 10,
+        "stat": "hp"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs062",
+        "name": "商笃",
+        "type": "事件原句",
+        "text": "商笃撕契后，看守回头抢碎纸，她才腾出一只手接上商笃留下的半环，让青年走。商笃后来递来新合伙契，改过许多措辞，她没签，另取一张纸，把青年的平安话带回他指定的人那里。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "东海普通关碎片；低成本功能位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Jonny",
+      "originalName": "强尼",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "063-芮扣等半拍的人",
+      "image": "assets/characters/Jonny.jpg",
+      "face": "assets/characters/Jonny-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c06",
+      "originalSkillNames": [
+        "双人剑阵",
+        "兄弟接应"
+      ],
+      "originalSkillCount": 2,
+      "originalCounter": "反击与冰冻限制普攻频率；追击不能触发追击。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "B/single",
+        "anchorIds": [
+          "c06"
+        ],
+        "anchorNames": [
+          "铃羽"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1,
+          "atk": 1.05,
+          "def": 1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 780,
+          "atk": 185,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "anchorBase": {
+          "hp": 780,
+          "atk": 194.25,
+          "def": 55,
+          "spd": 108,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 0,
+          "res": 10
+        },
+        "original": {
+          "stats": {
+            "hp": 280,
+            "speed": 30,
+            "atk": 40,
+            "def": 24,
+            "spAtk": 25,
+            "spDef": 22
+          },
+          "base": {
+            "hp": 280,
+            "atk": 40,
+            "def": 24,
+            "spd": 30
+          },
+          "statNote": "原独立图鉴卡：1级、初始1星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 270,
+          "mainAttack": 40.5,
+          "defense": 22,
+          "speed": 32.5
+        },
+        "factors": {
+          "hp": 1.037037037,
+          "mainAttack": 0.987654321,
+          "defense": 1.045454545,
+          "speed": 0.923076923
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.625,
+          "physicalDefense": 1.043478261,
+          "specialDefense": 0.956521739
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 1,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若对方根本没出刀，她自己再换位置去听，也只能听到最初那一半空响。不论少的是她这一边还是同伴那一边，只剩半段亮弧，便没有可松甲的整圈。",
+    "mechanic": {
+      "title": "等半拍的人",
+      "summary": "双环破甲：造成 140% 物攻，50% 概率破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 初缚解扣：该友方本场第一次被捆绑时，芮扣在自己行动结束后解除它；芮扣被硬控则等到恢复行动，不能场外救人。",
+      "highlights": [
+        "听半环",
+        "双环破甲",
+        "初缚解扣",
+        "引路留扣"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "听半环",
+        "text": "若对方根本没出刀，她自己再换位置去听，也只能听到最初那一半空响。"
+      },
+      {
+        "name": "双环破甲",
+        "text": "不论少的是她这一边还是同伴那一边，只剩半段亮弧，便没有可松甲的整圈。"
+      },
+      {
+        "name": "初缚解扣",
+        "text": "若先被扣死的是她自己两手，认得再清楚，也得等手能动才有收尾可借。"
+      },
+      {
+        "name": "引路留扣",
+        "text": "要是不再愿意，自己将扣摘下，声音就停，她没有一张能跟着拒绝者追遍全城的路图。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：浅灰与深蓝；辅色：铜褐；点缀：淡银。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 25,
+      "prior": {
+        "basic": {
+          "id": "xs063-basic",
+          "name": "芮扣·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "远望那一点空隙，很像她自己没站稳，看人从那半步里接上来，才知道起势原来已经齐整。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "听半环"
+        },
+        "skills": [
+          {
+            "id": "xs063-skill-1",
+            "name": "双环破甲",
+            "type": "小技能",
+            "target": "常规单体",
+            "text": "造成 140% 物攻，50% 概率破甲 2 回合。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她把刀光送向搭档留下的开口，两人的刃路相续，围在其中的甲壳才沿接缝松开片刻，好叫受困的人从松处脱开。商笃听准标音时，两人的圆最稳。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "双环破甲"
+          },
+          {
+            "id": "xs063-skill-2",
+            "name": "初缚解扣",
+            "type": "被动",
+            "target": "商笃或同列友方",
+            "text": "该友方本场第一次被捆绑时，芮扣在自己行动结束后解除它；芮扣被硬控则等到恢复行动，不能场外救人。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "解扣定心：本场第一次实际按原条件解除友方捆绑后，该受益者获得5怒气。全场一次，仍等待芮扣自己的行动完成，不绕过其硬控制，不额外解除其他减益。",
+            "visual": "她先完成自己手中那一式，指尖余势才化为细亮线头探向同行者的第一个绳结；线结骤松，亮线随手收净，被控住的她不会隔空解扣。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "初缚解扣",
+            "enhancementStatus": "proposal"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 1,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p140 armor",
+    "ultimate": "partner cleanse"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

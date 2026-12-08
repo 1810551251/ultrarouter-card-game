@@ -129,7 +129,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -153,13 +153,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 275772,
-        "sha256": "ec74512087104d4dc86abf4be967086cb04b213cde9cfd75b1d433e9dd04f50d",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2017622,
+        "sha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：蜜棕与奶油白；辅色：海青；点_1796331577267-t6uedxe5wrd_01 (1).png",
@@ -179,13 +175,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 275772,
-        "sha256": "ec74512087104d4dc86abf4be967086cb04b213cde9cfd75b1d433e9dd04f50d",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 2017622,
+        "sha256": "f6643f826a4829511a7f4a27c93cb16d83d9961219f4c2633c61727350ebdd3c",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -713,19 +705,19 @@
     "ultimate": "all m200 inspire"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs048/card.json",
-      "sha256": "caa3b4eac29cc65b1b8e302e19d394293fc2af5f3e0e6b48ac5a60ef2f6dfa7a"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

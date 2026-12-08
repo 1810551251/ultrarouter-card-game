@@ -1,0 +1,371 @@
+{
+  "id": "xs186",
+  "name": "梁木棉",
+  "rarity": "SSR",
+  "elem": "earth",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#c6ac80",
+  "desc": "木棉家祖传一杆货秤，旧秤盘能坐下个孩子。她因此被人打趣，说她生来就论斤卖。后来她守坡，迎亲的、送丧的同一天都要借路，队头总得有个人肯替两队挨骂。她把秤摆在坡头，当班先称第一副肩担，不肯照哪家声响大就先放哪家的规矩来。",
+  "base": {
+    "hp": 3528,
+    "atk": 324,
+    "def": 205,
+    "spd": 90,
+    "spAtk": 243,
+    "spDef": 185,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs186-basic",
+      "name": "梁木棉·普攻",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs186-skill-1",
+      "name": "选前坡",
+      "desc": "在友方前排立钉2轮。",
+      "targetDescription": "己方一处前排岩格",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "地脉疆界",
+        "重力养场",
+        "前排固定格",
+        "分重"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs186-skill-2",
+      "name": "压一场",
+      "desc": "保护已钉格的队友，下次直接物伤降低35%。",
+      "targetDescription": "短钉所在的前排格",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "地脉疆界",
+        "重力养场",
+        "前排固定格",
+        "分重"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs186-skill-3",
+        "name": "顺钉分重",
+        "desc": "同一完整岩面上另有1枚队伍地钉时，邻钉格本轮也可借用一次20%直接物理减伤。共用原格本轮的次数，哪头先受击哪头用，不能跨断层。",
+        "targetDescription": "与原钉相连的另一前排友方格",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "亮鞋坡：重场的第一份减伤若由相连的另一前排格实际用去，该次从20%提高到24%，原格仍不再享有这一次。",
+        "tags": [
+          "地脉疆界",
+          "重力养场",
+          "前排固定格",
+          "分重"
+        ]
+      },
+      {
+        "atlasSkillId": "xs186-skill-4",
+        "name": "起秤",
+        "desc": "人一离格便不带走支撑。钉被拔、岩面断开或重场结束时，对应未用次数归零；同轮重新入格不会补回已用的1次。",
+        "targetDescription": "离开钉格者与撤场时",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "地脉疆界",
+          "重力养场",
+          "前排固定格",
+          "分重"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs186/assets/portrait.webp",
+  "battleImg": "content/cards/xs186/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "按用户提供的同名文件夹导入；仅按姓名匹配，未查看或识别图片。按用户要求，同一张图转换为 WebP 后复制为卡面和战斗图，未做抠图或透明度验收。",
+    "deliverySource": "user-named-folders",
+    "importedAt": "2026-12-05",
+    "assets": {
+      "portrait": {
+        "sourceFile": "rainflow-941626e2aa444ac8ad45b373cbcfc48b.png",
+        "sourcePath": "D:\\手游\\星霜少女图片\\梁木棉\\rainflow-941626e2aa444ac8ad45b373cbcfc48b.png",
+        "file": "portrait.webp",
+        "bytes": 353636
+      },
+      "battle": {
+        "sourceFile": "rainflow-941626e2aa444ac8ad45b373cbcfc48b.png",
+        "sourcePath": "D:\\手游\\星霜少女图片\\梁木棉\\rainflow-941626e2aa444ac8ad45b373cbcfc48b.png",
+        "file": "portrait-cut.webp",
+        "bytes": 353636
+      }
+    },
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request"
+  },
+  "atlas": {
+    "id": "xs186",
+    "number": 186,
+    "name": "梁木棉",
+    "title": "让第一排站稳的人",
+    "rarity": "SSR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "earth",
+    "elementLabel": "岩",
+    "color": "#c6ac80",
+    "group": "守到交班",
+    "origin": "器物（压脚重钉）",
+    "address": "钉址·白角关断层道，前坡货秤",
+    "biography": "木棉家祖传一杆货秤，旧秤盘能坐下个孩子。她因此被人打趣，说她生来就论斤卖。后来她守坡，迎亲的、送丧的同一天都要借路，队头总得有个人肯替两队挨骂。她把秤摆在坡头，当班先称第一副肩担，不肯照哪家声响大就先放哪家的规矩来。",
+    "appearance": "守前坡的梁木棉个子不高，前额一绺绯红发丝垂在眉头，深发束成短马尾，不会挡住她看人脚下的视线。少女的褐眼朝坡面而不是朝人脸，大袖砾灰工作衣下穿靛裤，裤脚外层宽、内层紧，露出的碎布专给鞋底抓地。很短的重钉搁在掌心，先看起来轻得像颗铆钉；她一压进队头将要落脚的那片地，旁边青铜秤盘才微微向钉尖倾斜。坡后的门槛还横着，另一头的地面没有跟着向她沉下去。",
+    "storyAppearance": "小个子，眉头有一缕红发，裤脚外宽内紧，里层塞着防滑碎布。重钉很短，搁在她掌里仿佛没分量，压进地里时连秤盘都朝钉尖倾过去。",
+    "palette": "前坡砾灰为主，红棉花绯为辅，靛裤布与秤盘青铜点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "迎亲、送丧两支队又在坡头撞上，巧得很，新娘和棺中老人都姓梁。族长要她「自家人一块过」，担架与花轿的肩高却差出半头。她先把钉给较沉的棺头稳住，请新娘自己走过前排。众人以为新娘受了委屈，她却亮出一双自己纳的红鞋：「做半年了，你们真以为只给轿子底看？」后来过坡的队伍把这段叫亮鞋坡，木棉那杆秤反倒没落下名字。",
+    "related": "董青箬（153）、魏横笛（158）；过坡的送丧班和迎亲班",
+    "storyLinks": [
+      {
+        "targetId": "xs153",
+        "name": "董青箬",
+        "type": "相关栏原句",
+        "text": "董青箬（153）、魏横笛（158）；过坡的送丧班和迎亲班"
+      },
+      {
+        "targetId": "xs158",
+        "name": "魏横笛",
+        "type": "相关栏原句",
+        "text": "董青箬（153）、魏横笛（158）；过坡的送丧班和迎亲班"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "选前坡",
+        "description": "认出队头第一排真要落脚的地格，预先压钉；站错一列的人沾不上光。"
+      },
+      {
+        "name": "压一场",
+        "description": "重量只向这一小片地收，稳住前排，不同时招陨石或养一片治愈场。"
+      },
+      {
+        "name": "顺钉分重",
+        "description": "相连钉格上的肩担可以借一次重场稳劲，隔着门槛或断层的后排受不到。"
+      },
+      {
+        "name": "起秤",
+        "description": "人离格、钉被拔或场被撤，支撑跟着消失；那点没用完的重量不会从旁边补回来。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs186-skill-1",
+        "name": "选前坡",
+        "type": "小技能",
+        "target": "己方一处前排岩格",
+        "text": "在友方前排立钉2轮。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "地脉疆界",
+          "重力养场",
+          "前排固定格",
+          "分重"
+        ],
+        "narrativeAbility": "选前坡",
+        "visual": "认出队头第一排真要落脚的地格，预先压钉；站错一列的人沾不上光。",
+        "upgrade": "",
+        "designText": "在选定前排脚位压1枚短钉，持续2轮，占用队伍2个地钉名额之一。脚位可以换人，木棉不能将钉布在后排或断层上。"
+      },
+      {
+        "id": "xs186-skill-2",
+        "name": "压一场",
+        "type": "必杀",
+        "target": "短钉所在的前排格",
+        "text": "保护已钉格的队友，下次直接物伤降低35%。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "地脉疆界",
+          "重力养场",
+          "前排固定格",
+          "分重"
+        ],
+        "narrativeAbility": "压一场",
+        "visual": "重量只向这一小片地收，稳住前排，不同时招陨石或养一片治愈场。",
+        "upgrade": "",
+        "designText": "至下轮末，站在原格的友方本体首次所受直接物理伤害降低35%，每轮1次。只开1处重场；不开坠石或治愈场，拔钉即散。"
+      },
+      {
+        "id": "xs186-skill-3",
+        "name": "顺钉分重",
+        "type": "被动",
+        "target": "与原钉相连的另一前排友方格",
+        "text": "同一完整岩面上另有1枚队伍地钉时，邻钉格本轮也可借用一次20%直接物理减伤。共用原格本轮的次数，哪头先受击哪头用，不能跨断层。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "地脉疆界",
+          "重力养场",
+          "前排固定格",
+          "分重"
+        ],
+        "narrativeAbility": "顺钉分重",
+        "visual": "相连钉格上的肩担可以借一次重场稳劲，隔着门槛或断层的后排受不到。",
+        "upgrade": "亮鞋坡：重场的第一份减伤若由相连的另一前排格实际用去，该次从20%提高到24%，原格仍不再享有这一次。",
+        "enhancementStatus": "proposal"
+      },
+      {
+        "id": "xs186-skill-4",
+        "name": "起秤",
+        "type": "被动",
+        "target": "离开钉格者与撤场时",
+        "text": "人一离格便不带走支撑。钉被拔、岩面断开或重场结束时，对应未用次数归零；同轮重新入格不会补回已用的1次。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "地脉疆界",
+          "重力养场",
+          "前排固定格",
+          "分重"
+        ],
+        "narrativeAbility": "起秤",
+        "visual": "人离格、钉被拔或场被撤，支撑跟着消失；那点没用完的重量不会从旁边补回来。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs186-basic",
+      "name": "梁木棉·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
+    },
+    "stats": {
+      "hp": 3528,
+      "speed": 90,
+      "atk": 324,
+      "def": 205,
+      "spAtk": 243,
+      "spDef": 185
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 星墙的均值，生命×1.6、主攻×1.8、双防均值×1.22。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "双担并坡",
+        "ability": "选前坡",
+        "text": "落钉时另一前排格已有同一岩面相连的友方地钉，自己的短钉期限由2轮延至3轮。地钉总数仍至多2枚，重场期限不随之重置。"
+      },
+      {
+        "star": 11,
+        "name": "队头称重",
+        "ability": "压一场",
+        "text": "原钉格承受本轮第一记直接物理伤害时，若比邻钉格先用到支撑且该击来自敌方必杀，原格的减伤由35%升至42%；两格仍共用1次。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/183-192-守到交班.md",
+      "storyAnchor": "p186",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "atk",
+        "row": "前排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "地脉疆界",
+      "summary": "守前坡的重钉让两副肩担借同一份力；先挨到的那边用掉这次支撑。",
+      "highlights": [
+        "重力养场",
+        "前排固定格",
+        "分重"
+      ]
+    },
+    "counter": "用一次轻的物理攻势耗掉支撑，再打原格；后排、断路与特殊伤害均可绕过。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "前排",
+      "attackChannel": "物攻",
+      "archetypes": [
+        "重力养场",
+        "地脉疆界"
+      ],
+      "hook": "花轿碰见棺木，守坡人守的是肩上的重量，不是哪家的脸面。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "frontFriend hillNail",
+    "ultimate": "self slope"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
+}

@@ -1,0 +1,171 @@
+/* Daylight shell, feedback and shared formation interactions. */
+#topbar, #navbar, .subpage-bar { box-shadow:var(--shadow-card); }
+#title-screen .ts-veil { background:linear-gradient(180deg,#f5f8ef88,#eff7f288 40%,#fffdf6f5); }
+#title-screen :is(.ts-title,.ts-sub,.ts-start) { color:var(--text-1); text-shadow:none; }
+#title-screen .ts-start { animation:none; }
+#topbar .res, #topbar .res-summon-pill { background:var(--surface-solid-1); box-shadow:var(--shadow-card); }
+.subpage-bar { background:linear-gradient(90deg,var(--surface-solid-1),var(--surface-solid-2)); }
+#page-home #home-hero::after { background:linear-gradient(180deg,#fffdf6a6,transparent 35%,transparent 55%,#eff7f2e8); }
+.portal-campaign { background-image:linear-gradient(90deg,#fffdf6f2,#eff7f2ba),url('../../../assets/ui/stage3/portal-campaign-bg.webp'); }
+.portal-voyage { background-image:linear-gradient(180deg,#fffdf6d6,#eff7f2eb),url('../../../assets/ui/stage3/portal-voyage-bg.webp'); }
+.portal-summon { background-image:linear-gradient(180deg,#fffdf6d6,#eff7f2eb),url('../../../assets/ui/stage3/portal-summon-bg.webp'); }
+.home-tools button, .home-tools [role=tooltip], .home-tool-label { background:var(--surface-solid-1); color:var(--text-1); }
+.gbtn:not(.gbtn-primary):not(.gbtn-gold), .ws-command, .team-slot.empty { background:var(--surface-solid-2); color:var(--text-1); }
+.gbtn:disabled, #modal-box .gbtn:disabled { background:var(--surface-solid-2); color:var(--text-2); opacity:1; }
+.gbtn .sub { color:var(--text-2); }
+.gbtn-primary .sub { color:#fff; }
+.gbtn-gold .sub { color:#4c3514; }
+.chip-btn.on, .ws-tree button[aria-pressed="true"], .tr-effort-materials button[aria-pressed="true"] { color:var(--text-1); }
+.social-tabs button.active,.arena-filters [aria-pressed="true"],.arena-stakes .selected,.arena-menu button.active { color:var(--text-1); }
+#modal-box .workshop-modal-title>small { color:var(--text-2); }
+.ui-rule-list li>i { color:#fffdf6; }
+#modal-box .modal-btns .gbtn-primary:not(.gbtn-gold) .sub { color:#fff; }
+#modal-box .modal-btns .gbtn-primary:disabled:not(.gbtn-gold) .sub { color:var(--text-2); }
+#modal-box { background:linear-gradient(165deg,var(--surface-solid-1),var(--surface-solid-2)); box-shadow:var(--shadow-glass); }
+#modal-box::before { background:var(--surface-solid-3); }
+#modal-box .mb-close { min-width:44px; min-height:44px; color:var(--text-1); background:var(--surface-solid-2); }
+body:not(.in-battle) :is(.mode-card,.growth-next,.ws-paper,.ws-detail,.at-panel,.art-bag-card) { color:var(--text-1); }
+#page-bounty :is(.bounty-dialog,.sidebar,.registration,.reward-banner,.fleet-button,.modal-head,.modal-footer),
+#page-guildwar .competition-guild-topbar { background:var(--surface-solid-1); color:var(--text-1); }
+#page-guildwar .competition-guild-topbar :is(small,b,span,button) { color:inherit; }
+#page-bounty .empty-portrait { background:var(--surface-solid-3); color:var(--text-2); }
+#page-bounty :is(.team,.shop-card,.leader-card) { background:var(--surface-solid-1); }
+#page-bounty .unit-caption { background:var(--surface-solid-1); color:var(--text-1); }
+#page-bounty .unit-caption small { color:var(--text-2); }
+body[data-voyage="open"]:not(.in-battle) #subpage-bar:not([hidden]) { display:flex!important; }
+
+.stamina-claim-icon { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:10px 16px; min-width:80px; min-height:72px; border:1px solid var(--border-ice); border-radius:14px; background:var(--surface-solid-2); color:var(--accent-ice); font:600 12px var(--font-sans); cursor:pointer; }
+.stamina-claim-icon img { width:42px; height:42px; object-fit:contain; }
+.stamina-claim-icon:not(:disabled):hover { background:var(--surface-solid-3); transform:translateY(-2px); }
+.stamina-claim-icon:disabled { cursor:default; color:var(--text-2); border-color:var(--border-subtle); }
+.stamina-claim-icon:disabled img { opacity:.55; }
+.reward-history-button { flex:none; width:44px; height:44px; padding:8px; border:1px solid var(--border-gold); border-radius:50%; background:var(--surface-solid-1); cursor:pointer; }
+.reward-history-button img { width:100%; height:100%; object-fit:contain; }
+
+#reward-receipt { position:fixed; z-index:1450; right:max(16px,env(safe-area-inset-right)); bottom:calc(90px + env(safe-area-inset-bottom)); width:min(380px,calc(100vw - 32px)); max-height:min(460px,60dvh); display:flex; flex-direction:column; padding:16px; border:1px solid var(--border-gold); border-radius:18px; background:var(--surface-solid-1); color:var(--text-1); box-shadow:var(--shadow-glass); animation:receipt-arrive .24s ease-out; }
+#reward-receipt header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#reward-receipt header button { width:44px; height:44px; border:1px solid var(--border-subtle); border-radius:50%; background:var(--surface-solid-2); color:inherit; font-size:22px; cursor:pointer; }
+.reward-receipt-list { overflow:auto; overscroll-behavior:contain; padding-right:4px; }
+.reward-receipt-list article { margin:10px 0; padding:12px; border-radius:10px; background:var(--surface-solid-2); }
+.reward-receipt-list b { color:var(--accent-gold); }
+.reward-receipt-list ul { list-style:none; display:grid; gap:6px; padding:8px 0 0; font-size:13px; line-height:1.6; }
+.reward-receipt-list li::before { content:'✦'; color:var(--accent-gold); margin-right:8px; }
+#reward-receipt>small { padding-top:8px; color:var(--text-2); }
+@keyframes receipt-arrive { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+[data-mode-slot], [data-mode-reserve], [data-bounty-slot], [data-bounty-pick], [data-gw-slot], [data-gw-pick], [data-formation-slot], [data-formation-reserve], #owned-list .card { touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; }
+:is([data-mode-slot],[data-mode-reserve],[data-bounty-slot],[data-bounty-pick],[data-gw-slot],[data-gw-pick],#owned-list .card) img { pointer-events:none; -webkit-user-drag:none; }
+.formation-dragging { opacity:.45!important; }
+.formation-drop-target { outline:3px solid var(--accent-ice)!important; outline-offset:3px; box-shadow:0 0 0 6px #cde8df!important; }
+.formation-ghost { position:fixed!important; z-index:9999!important; margin:0!important; max-height:170px; overflow:hidden; pointer-events:none!important; opacity:.92; transform:rotate(3deg); box-shadow:var(--shadow-glass); background:var(--surface-solid-1); }
+.formation-ghost * { pointer-events:none!important; }
+.formation-bench { grid-column:1/-1; border:1px dashed var(--border-strong); border-radius:12px; background:var(--surface-solid-2); padding:12px; margin:12px 0; color:var(--text-1); min-width:0; }
+.formation-bench summary { cursor:pointer; min-height:36px; font-size:12px; line-height:1.8; }
+.formation-bench>div { display:flex; gap:8px; overflow:auto; max-height:220px; padding:6px; }
+.formation-bench button { flex:0 0 76px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--surface-solid-1); color:var(--text-1); padding:5px; min-height:44px; }
+.formation-bench button img { display:block; width:100%; height:68px; object-fit:cover; object-position:top; border-radius:6px; }
+.formation-bench button span { display:block; padding:5px 0; font-size:11px; }
+[data-formation-selects] fieldset { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; min-width:0; }
+[data-formation-selects] fieldset label { display:flex; flex-direction:column; gap:6px; min-width:0; font-size:12px; }
+[data-formation-selects] select { width:100%; min-width:0; }
+.formation-select-card { width:100%; min-height:96px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px solid var(--border-strong); background:var(--surface-solid-1); color:var(--text-1); border-radius:10px; padding:6px; }
+.formation-select-card img { width:100%; height:80px; object-fit:cover; object-position:top; pointer-events:none; }
+.formation-remove { min-height:36px; border:1px solid var(--border-subtle); border-radius:7px; background:var(--surface-solid-2); color:var(--danger); cursor:pointer; }
+.formation-remove:disabled { color:var(--text-3); cursor:default; }
+@media(max-width:700px){[data-formation-selects]{grid-template-columns:1fr}.formation-bench>div{max-height:170px}#reward-receipt{bottom:calc(84px + env(safe-area-inset-bottom));max-height:45dvh}}
+@media(prefers-reduced-motion:reduce){#reward-receipt{animation:none}.stamina-claim-icon{transform:none!important}}
+
+/* One scrolling shell; long pages must not be clipped by desktop fixed heights. */
+body:not(.in-battle) #app { height:100dvh; min-height:0; }
+body:not(.in-battle) #pages { flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; padding-bottom:calc(104px + env(safe-area-inset-bottom)); scroll-padding-bottom:110px; }
+body:not(.in-battle) #pages > .page.active:not(#page-stage):not(#page-tower):not(#page-bag):not(#page-squad) { height:auto; min-height:100%; overflow:visible; }
+body:not(.in-battle) #page-squad #owned-list { mask-image:none; -webkit-mask-image:none; }
+@media (min-width:901px) {
+  body[data-page="page-squad"]:not(.in-battle) #pages { overflow:hidden; }
+  body:not(.in-battle) #page-squad.active { height:100%; min-height:0; overflow:hidden; grid-template-rows:auto auto minmax(0,1fr); }
+  body:not(.in-battle) #page-squad #owned-list { min-height:0; height:100%; overflow-y:auto; overscroll-behavior:contain; }
+  body:not(.in-battle) #page-squad .team-panel { min-height:0; max-height:100%; overflow-y:auto; overscroll-behavior:contain; }
+}
+body:not(.in-battle) #page-bag.active { height:auto; min-height:100%; overflow:visible; }
+body:not(.in-battle) #page-bag #bag-body { flex:none; overflow:visible; }
+body:not(.in-battle) #page-bag .bag-shell { flex:none; height:auto; min-height:560px; overflow:visible; }
+body:not(.in-battle) #page-bag .inventory-scroll { flex:1 1 auto; min-height:280px; max-height:min(65dvh,650px); overflow-y:auto; touch-action:pan-y; }
+#modal-box { min-height:0; max-height:calc(100dvh - 24px); }
+#modal-box > .mb-scroll { flex:1 1 auto; min-height:0; max-height:calc(100dvh - 115px); overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; }
+#modal-box :is(.artifact-rules,.modal-scroll) { min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+body[data-page="page-gacha"] #modal-box > .mb-scroll { padding:0 16px 20px; }
+body[data-page="page-gacha"] #modal-box .rules-catalog-item { width:100%; display:flex; align-items:center; gap:12px; padding:10px; min-height:70px; text-align:left; background:var(--surface-solid-1); color:var(--text-1); border:1px solid var(--border-strong); border-radius:10px; }
+body[data-page="page-gacha"] #modal-box .rules-catalog-item > span:last-child { display:grid; gap:6px; min-width:0; }
+body[data-page="page-gacha"] #modal-box .rules-catalog-item:hover { background:var(--surface-solid-3); }
+body[data-page="page-gacha"] #modal-box .ws-pool-qualities button { min-height:44px; color:var(--text-1); background:var(--surface-solid-2); }
+body[data-page="page-gacha"] #modal-box .ws-pool-qualities button[aria-pressed="true"] { color:var(--accent-gold); background:#fff1cc; border-color:var(--accent-gold); }
+
+/* The home dock stays visible and labelled, exclusively on the home page. */
+#page-home > #home-tools { z-index:90; flex:none; }
+#page-home > #home-tools > button { height:64px; min-width:48px; gap:3px; grid-template-rows:32px auto; padding:5px 4px; }
+#page-home > #home-tools .icon-label { position:static; transform:none; opacity:1; visibility:visible; pointer-events:none; padding:0; border:0; background:transparent; color:var(--text-1); box-shadow:none; white-space:nowrap; font-size:11px; line-height:1.3; }
+#page-home > #home-tools .icon-label::before,#page-home > #home-tools .icon-label::after { display:none; }
+body.in-battle #page-home > #home-tools { display:none; }
+@media(min-width:761px) {
+  #page-home { --home-tools-gutter:90px; padding-left:calc(90px + env(safe-area-inset-left,0px)); }
+}
+@media(max-width:760px) {
+  #page-home > #home-tools { position:sticky; top:0; left:auto; transform:none; margin:4px 10px; padding:3px 6px; background:var(--surface-solid-1); }
+  #page-home > #home-tools > button { height:54px; }
+}
+@media(min-width:761px) and (max-height:560px) {
+  #page-home > #home-tools { gap:2px; padding:4px; }
+  #page-home > #home-tools > button { height:52px; grid-template-rows:26px auto; }
+  #page-home > #home-tools .tool-ic { width:26px; height:26px; }
+}
+
+/* Daylight surfaces and readable labels outside dungeon and tower scenes. */
+body:not(.in-battle):not([data-page="page-stage"]):not([data-page="page-tower"]) :is(#topbar,#navbar) { background:var(--surface-solid-1); color:var(--text-1); }
+body:not(.in-battle):not([data-page="page-stage"]):not([data-page="page-tower"]) :is(.ui-switch,.ws-node,.ws-center,.carry-exhibit,.activity-illustration) { background:var(--surface-solid-2); color:var(--text-1); text-shadow:none; }
+body:not(.in-battle):not([data-page="page-stage"]):not([data-page="page-tower"]) .activity-illustration figcaption { background:linear-gradient(transparent,var(--surface-solid-1)); color:var(--text-1); text-shadow:none; }
+body:not(.in-battle):not([data-page="page-stage"]):not([data-page="page-tower"]) .activity-illustration figcaption :is(b,strong,small) { color:inherit; }
+body:not(.in-battle):not([data-page="page-stage"]):not([data-page="page-tower"]) .reward-chest-card { background:linear-gradient(150deg,#fffdf6,#e8f3eb); color:var(--text-1); border-color:var(--border-strong); box-shadow:var(--shadow-card); }
+body:not(.in-battle):not([data-page="page-stage"]):not([data-page="page-tower"]) .reward-chest-card :is(.reward-chest-title,.reward-chest-threshold,.reward-chest-drop,.reward-chest-state,.reward-chest-rewards span,strong,b,small) { color:var(--text-1); text-shadow:none; }
+body:not(.in-battle):not([data-page="page-stage"]):not([data-page="page-tower"]) .reward-chest-card .reward-chest-status { background:var(--surface-solid-3); color:var(--text-1); }
+body:not(.in-battle):not([data-page="page-stage"]):not([data-page="page-tower"]) .reward-chest-card[data-chest-state="ready"] .reward-chest-status { background:#f7dea1; color:#4c3514; }
+body:not(.in-battle):not([data-page="page-stage"]):not([data-page="page-tower"]) .reward-chest-card .reward-chest-progress { background:#c5dcd0; }
+body:not(.in-battle) .ui-toast { color:var(--text-1); background:var(--surface-solid-1); border-color:var(--border-strong); }
+
+body[data-page="page-gacha"] #pages { background:radial-gradient(ellipse at 12% 0,#dcece788,transparent 55%),var(--bg-canvas); }
+body[data-page="page-gacha"] #page-gacha { color:var(--text-1); }
+body[data-page="page-gacha"] #gacha-banner { background-color:var(--surface-solid-1); }
+body[data-page="page-gacha"] #gacha-banner::after { background:linear-gradient(90deg,#fffdf6f7,#eff7f2b8 55%,#eff7f22b),linear-gradient(0deg,#fffdf6,transparent 70%); }
+body[data-page="page-gacha"] #gacha-banner .gb-stage-veil { background:linear-gradient(90deg,#fffdf6dd,#eff7f233); }
+body[data-page="page-gacha"] #gacha-banner .gb-text { text-shadow:none; }
+body[data-page="page-gacha"] .artifact-stage,
+body[data-page="page-gacha"] .artifact-stage.is-curios { background:radial-gradient(ellipse at 50% 60%,#ecd6a455,transparent 65%),linear-gradient(140deg,#fffaf0,#e8f4f1); border-color:var(--border-gold); }
+body[data-page="page-gacha"] :is(.summon-loot-card,.summon-results-panel,.gl-shell,.sw-frame,.sw-summon-controls) { background:var(--surface-solid-1); color:var(--text-1); border-color:var(--border-strong); }
+body[data-page="page-gacha"] #page-gacha #gacha-result { background:var(--surface-solid-1); }
+body[data-page="page-gacha"] #page-gacha .gbtn { color:var(--text-1); background:var(--surface-solid-2); opacity:1; text-shadow:none; }
+body[data-page="page-gacha"] #page-gacha .gbtn-gold { color:#4c3514; background:linear-gradient(115deg,#efcf88,#fff0bc); }
+body[data-page="page-gacha"] #page-gacha .gbtn:disabled { background:#e2e9e5; color:#566568; border-color:#a8b8b2; opacity:1; }
+body[data-page="page-gacha"] #page-gacha .gbtn .sub { color:inherit; opacity:1; }
+body[data-page="page-gacha"] #modal-box { color:var(--text-1); background:var(--surface-solid-1); }
+body[data-page="page-gacha"] #summon-fx { background:#f4f8eeed; }
+body[data-page="page-gacha"] #summon-fx .ui-sequence-sprite { mix-blend-mode:multiply; }
+body[data-page="page-gacha"] .summon-payment-note { color:var(--text-2); font-size:12px; }
+body[data-page="page-gacha"] #gacha-pools .pool-tab-card[aria-pressed="true"] { color:var(--accent-gold); background:linear-gradient(0deg,#f4d78d55,transparent); }
+body[data-page="page-gacha"] :is(.stage-eyebrow,.summon-empty p,.gb-kicker,.hero-intro,.gb-sub,.altar-caption,.summon-free small) { font-size:12px; letter-spacing:normal; }
+body[data-page="page-gacha"] :is(.pool-tab-copy small,.stage-free-status,.stage-wallet,.text-action,.text-action span,.rules-catalog small) { font-size:12px; }
+
+/* Portraits own both drag axes; scroll using the surrounding gaps and headers. */
+body :is([data-squad-id],#owned-list .card,[data-mode-slot],[data-mode-reserve],[data-bounty-slot],[data-bounty-pick],[data-gw-slot],[data-gw-pick],[data-formation-slot],[data-formation-reserve]) { touch-action:none!important; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:grab; }
+body :is([data-squad-id],#owned-list .card,[data-mode-slot],[data-mode-reserve],[data-bounty-slot],[data-bounty-pick],[data-gw-slot],[data-gw-pick],[data-formation-slot],[data-formation-reserve]) img { -webkit-user-drag:none; pointer-events:none; }
+
+.gl-shell,.gl-dialog { --gl-bg:var(--surface-solid-1); --gl-panel:var(--surface-solid-2); --gl-gold:var(--accent-gold); --gl-muted:var(--text-2); color:var(--text-1); color-scheme:light; box-shadow:var(--shadow-card); }
+.gl-shell :is(h2,h3,.gl-wallet strong,.gl-attempts strong,.gl-attempts strong span,.gl-reset strong,.gl-badge,.gl-max span,.gl-machine-caption,.gl-reward strong,.gl-tip strong) { color:var(--text-1); }
+.gl-shell :is(.gl-action-strip,.gl-tip,.gl-reward,.gl-recent,.gl-history,.gl-skip) { background:var(--surface-solid-2); color:var(--text-1); border-color:var(--border-strong); }
+.gl-shell :is(.gl-machine-art,.gl-floating-coin,.gl-reward img) { mix-blend-mode:multiply; }
+.gl-shell :is(.gl-status,.gl-reset small,.gl-attempts small,.gl-tip p,.gl-history p,.gl-reward small) { color:var(--text-2); }
+.gl-shell .gl-positive,.gl-dialog .gl-positive { color:var(--ok); }
+.gl-shell .gl-negative,.gl-dialog .gl-negative { color:var(--danger); }
+.gl-shell button:disabled { opacity:1; color:var(--text-2); background:var(--surface-solid-3); }
+.gl-shell .gl-rules,.gl-dialog .gl-rules { color:var(--text-1); }
+.gl-shell .gl-rules th,.gl-dialog .gl-rules th { color:var(--accent-gold); }
+.gl-dialog h2,.gl-dialog .gl-dialog-close { color:var(--text-1); }
+.gl-dialog::backdrop { background:#c2d6e6b8; }

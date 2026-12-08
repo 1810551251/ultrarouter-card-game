@@ -3,7 +3,7 @@
   "name": "萧镞枝",
   "rarity": "SSR",
   "elem": "plant",
-  "role": "sdps",
+  "role": "assault",
   "atkType": "melee",
   "fxColor": "#95bb80",
   "desc": "萧镞枝替榕君茧伯守过接穗。她与花匠严剪春一起睡过三年树洞，守候一株受过雷击的母树开花。严剪春把能再生视作福气，镞枝却管着树下八户菜园，知道一条没完没了的根，能夺走几家人的饭碗。年老后她仍拿两人共用的旧尺量枝。尺上的刻痕相同，下斧的判断却不再相同。",
@@ -21,20 +21,117 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs079-basic",
       "name": "萧镞枝·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
-      "rageGain": 35,
-      "mult": 1
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "器物",
+        "意志"
+      ],
+      "rageGain": 35
     },
     "skill": {
+      "atlasSkillId": "xs079-skill-1",
       "name": "交锋",
-      "desc": "对一名敌人造成130%攻击伤害。",
-      "target": "enemy",
+      "desc": "先驱散主目标 1 个可驱散的再生增益，再对本列各 2 段 130% 物攻；第一段破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "targetDescription": "敌方一列",
       "cooldown": 3,
-      "mult": 1.3
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 130,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs079-skill-2",
+      "name": "追根",
+      "desc": "各 2 段 160% 物攻；第一段击破护盾时，第二段 +60%。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "裂壳循根：第二段额外倍率由 60% 提高至 70% 物攻。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 160,
+          "unit": "%"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs079-skill-3",
+        "name": "听芽",
+        "desc": "前两回合物攻 +10%，第三回合起效果抵抗 +20%。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs079-skill-4",
+        "name": "三芽定时",
+        "desc": "每轮首次对再生标签敌人造成直接伤害后，施加重伤 1 回合。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+        "targetDescription": "被命中敌人",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
   },
   "img": "content/cards/xs079/assets/portrait.webp",
   "battleImg": "content/cards/xs079/assets/portrait-cut.webp",
@@ -42,7 +139,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "appearanceVersion": 2,
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
@@ -50,32 +147,22 @@
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：深青与芽白；辅色：嫩绿；点缀_1796285080345-nfz9pwzl60m_01.png",
         "sourceSha256": "ced8e9fbca9c7c5ab40ea3c3ab3946b74d40b94fe578cf4d0931f4abcc7aefe4",
-        "sha256": "65ce385d5279fdcc78f5680a0010871804fa9969d4deb1c9b9014523c8fd1b73",
+        "sha256": "07e6f2ae3e2a5758e9104300864253ceb41e1c6a64d5873e4d6debdab89c9cff",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 270134,
-        "originalWebpSha256": "07e6f2ae3e2a5758e9104300864253ceb41e1c6a64d5873e4d6debdab89c9cff",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-fe11f337-6e7b-4903-b3e3-422b66d34bf0.png",
         "sourceSha256": "d311ca97c60b87162fe1361a3cc420a411d847d3c401e177a64adc9b83f267b9",
-        "sha256": "e3e87e7aac64f6be1592fd9aa1ae28422bc2bf720578a0beace6855b0311c839",
+        "sha256": "ee552b5ffbc7d8ea0b09c4c4e2c96602e2efe41457d7b9bbc9f88654e1f5681d",
         "width": 1024,
         "height": 1535,
         "transparentFraction": 0.64346,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 208276,
-        "originalWebpSha256": "ee552b5ffbc7d8ea0b09c4c4e2c96602e2efe41457d7b9bbc9f88654e1f5681d",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -603,25 +690,18 @@
     "small": "col p130x2 armor",
     "ultimate": "col p160x2"
   },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "交锋",
+    "desc": "对一名敌人造成130%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 1.3
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 25,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs079/card.json",
-      "sha256": "34f6fddcc4374232783b9ea08ed903f78c0d1801d61cd93ce1996b77522124f3",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 25
 }

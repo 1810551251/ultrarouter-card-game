@@ -33,10 +33,12 @@ test("material shortage chooser uses current configured sources and clicking a s
   assert.ok(doc.querySelector('[data-material-destination="mode:rift"]'));
   assert.equal(doc.querySelector('[data-material-destination="mode:campaign"]'),null);
 });
-test("one material destination navigates directly and unknown destinations cannot redirect",t=>{
+test("one material destination still opens a chooser and unknown destinations cannot redirect",t=>{
   const {w,calls}=fixture(t);
   w.Store.profile.training.drops={};
   w.openMaterialSources("effort_stone");
+  assert.deepEqual(calls,[]);
+  w.followMaterialSource("effort_stone","shop:arena");
   assert.deepEqual(calls,[["shop","arena"]]);
   w.followMaterialSource("effort_stone","page:made-up"); assert.equal(calls.length,1);
   w.SAVE.mats.effort_stone=3;
@@ -46,6 +48,8 @@ test("resource route opens the exact stage and return restores the selected cult
   const {w,doc,calls}=fixture(t);
   w.Store.profile.voyage={resources:["res_ore"],stages:{res_ore:{name:"矿井",prize:[{item:"voyage_material",amount:7}]}}};
   w.openMaterialSources("voyage_material");
+  assert.deepEqual(calls,[]);
+  w.followMaterialSource("voyage_material","voyage:res_ore");
   assert.deepEqual(calls,[["voyage","resources","res_ore"]]);
   const view={id:"c01",tab:"gems",slot:4};
   w.currentWorkshop=()=>view;
@@ -92,9 +96,12 @@ test("contract marks read the progression balance and experience drops are navig
   assert.equal(w.cultivationCostSources({contract_mark:5}),"");
   doc.querySelector("#modal-box").innerHTML=w.cultivationCostSources({contract_mark:10});
   doc.querySelector('[data-material-source="contract_mark"]').click();
+  assert.deepEqual(calls,[]);
+  w.followMaterialSource("contract_mark","growth");
   assert.deepEqual(calls.at(-1),["page","page-growth"]);
   w.Store.profile.training.experience={drops:{rift:{expedition_atlas:1}}};
   w.openMaterialSources("expedition_atlas");
+  w.followMaterialSource("expedition_atlas","mode:rift");
   assert.deepEqual(calls.slice(-2),[["page","page-stage"],["chapter",4]]);
 });
 test("opening a source closes the native experience dialog before showing the chooser",t=>{
@@ -215,7 +222,7 @@ test("all twenty colored materials have functioning exact-stage destinations and
     for(const [node,suffixes] of [["crystal"],["leaf"],["core","sigil"]].entries()) {
       for(const suffix of suffixes) {
         const material=`break_${color}_${suffix}`, stage=`v${7+4*tier}s${node+1}`;
-        state.girls.c01.level=70+tier*20;state.girls.c01.training.plus=tier;
+        state.girls.c01.level=70+tier*20;[state.girls.c01.training.grade,state.girls.c01.training.plus]=[[6,0],[6,4],[7,2],[8,2],[9,2]][tier];
         api.openWorkshop("c01","training");api.selectTrainingPanel("breakthrough");
         doc.querySelector(`[data-material-source="${material}"]`).click();
         const chooser=doc.querySelector(`[data-material-destination="stage:${stage}"]`);
@@ -236,10 +243,11 @@ test("all twenty colored materials have functioning exact-stage destinations and
 
 test("an unlocked material route submits only its server sweep intent and an old account cannot restore the cultivation view",async t=>{
   const {doc,api,state,calls}=breakthroughVoyageFixture(t);
-  state.captain.level=150;state.girls.c01.level=150;state.girls.c01.training.plus=4;
+  state.captain.level=150;state.girls.c01.level=150;state.girls.c01.training={grade:9,plus:2};
   state.cleared.v23s2=true;state.cleared.v23s3=true;state.stars.v23s3=3;
   api.openWorkshop("c01","training");api.selectTrainingPanel("breakthrough");
   doc.querySelector('[data-material-source="break_red_sigil"]').click();
+  doc.querySelector('[data-material-destination="stage:v23s3"]').click();
   assert.equal(doc.querySelector("[data-voy-detail]").dataset.voyDetail,"v23s3");
   assert.equal(doc.querySelector("[data-voy-start]").disabled,false);
   assert.equal(doc.querySelector("[data-voy-sweep='3']").disabled,false);
@@ -251,4 +259,113 @@ test("an unlocked material route submits only its server sweep intent and an old
   assert.equal(doc.querySelector("#modal-mask").classList.contains("hidden"),true);
   assert.equal(doc.body.dataset.page,"page-stage");
   assert.equal(api.materialReturnLabel(),"");
+});
+
+test("Stage 2 shell: 5 primary tabs, subpage return bar, dynamic summon pill, stamina supply modal and rule sheet", async t => {
+  const dom = new JSDOM(read("index.html"), { runScripts: "outside-only", url: "http://localhost/" });
+  t.after(() => dom.window.close());
+  const w = dom.window, doc = w.document, mutations = [];
+  Object.assign(w, {
+    GIRLS: [{ id: "c01", name: "龙音", rarity: "SSR", elem: "fire", img: "content/cards/c04/assets/portrait.webp" }],
+    GACHA: { pitySSR: 90, cost1: 150, cost10: 1400, weightSSR: 0.025, weightSR: 0.15, weightR: 0.825 },
+    GROWTH: { maxLevel: 150 },
+    BAT: null, battleRunning: false, arenaTab: "ladder",
+    SITE_ACCOUNT: { name: "星霜舰长", quota: 500000 },
+    quotaToE: () => "12.5000",
+    stopArenaPolling() {}, refreshModes() {}, renderModes() {}, renderBag() {}, renderShop() {}, renderArena() {},
+    renderStage() {}, renderSquad() {}, renderGacha() {},
+    SAVE: {
+      stamina: 45, staminaMax: 120, token: 3200, gold: 88000, multi: 1, multiOn: false,
+      pity: 10, totalPull: 10,
+      captain: { level: 36, xp: 120 },
+      progression: { permits: 14, marks: 9 },
+      girls: { c01: { star: 3, level: 36 } },
+      squad: ["c01"],
+      mats: { trial_coin: 650, limited_ticket: 5, stamina_pack_60: 2 },
+      daily: {
+        date: "2026-12-06", tokenGained: 400,
+        captain_log: { supplies: {}, claimed: {}, progress: {}, chests: {} },
+      },
+    },
+    Store: {
+      serverOK: true, connecting: false, sessionEpoch: 1, mutationBusy: false,
+      ready: () => true,
+      serverNow: () => Date.parse("2026-12-06T12:30:00+08:00"),
+      profile: {
+        name: "星霜舰长", user_id: 1001,
+        captain_rules: {
+          xp_base: 100, xp_step: 20,
+          tasks: [{ id: "voyage", name: "主线出击", target: 1, points: 20 }],
+          supplies: [{ id: "lunch", name: "午间营养餐", start: 11, end: 14, stamina: 60 }],
+          chests: [],
+        },
+        market: { stamina_packs: { stamina_pack_30: 30, stamina_pack_60: 60 } },
+        items: { items: { stamina_pack_60: { name: "60体力补给包" } } },
+      },
+      mutate: async (action, fields) => {
+        mutations.push([action, JSON.parse(JSON.stringify(fields))]);
+        return { drops: ["体力 +60"] };
+      },
+    },
+  });
+  w.eval(read(scriptPath("ui")) + "\n;\n" + read(scriptPath("captain")) + "\n;\n" + read(scriptPath("main")).replace(/boot\(\);\s*$/, ""));
+  Object.assign(w, { renderStage() {}, renderSquad() {}, renderGacha() {}, renderHome() {} });
+
+  // 1. Verify 5 primary bottom tabs + 9-grid quick launcher
+  const navBtns = [...doc.querySelectorAll("#navbar .nav-btn")];
+  assert.deepEqual(navBtns.map(b => [b.dataset.nav, b.querySelector(".nav-caption")?.textContent]), [
+    ["page-home", "港湾"],
+    ["page-squad", "伙伴"],
+    ["page-gacha", "召唤"],
+    ["page-stage", "出航"],
+    ["page-captain", "补给"],
+  ]);
+  assert.equal(doc.querySelectorAll("#game-directory .ql-tile").length, 9);
+
+  // 2. Primary -> Subpage navigation toggles subpage return bar & exclusive currency
+  w.nav("page-stage");
+  assert.equal(doc.body.classList.contains("is-subpage"), false);
+  assert.equal(doc.getElementById("subpage-bar").hidden, true);
+  assert.equal(doc.getElementById("nav-supply-badge").hidden, false);
+
+  w.nav("page-tower");
+  assert.equal(doc.body.classList.contains("is-subpage"), true);
+  assert.equal(doc.getElementById("subpage-bar").hidden, false);
+  assert.equal(doc.getElementById("subpage-back-label").textContent, "‹ 返回出航");
+  assert.equal(doc.getElementById("subpage-title").textContent, "试炼之塔");
+  assert.equal(doc.getElementById("subpage-currency-label").textContent, "试炼币");
+  assert.equal(doc.getElementById("subpage-currency-val").textContent, "650");
+
+  // Rule sheet opens from subpage bar
+  w.openCurrentPageRules(doc.getElementById("subpage-rule-btn"));
+  assert.equal(doc.getElementById("modal-mask").classList.contains("hidden"), false);
+  assert.match(doc.querySelector("#modal-box h3").textContent, /试炼之塔说明/);
+  w.closeModal();
+
+  // Back button restores last primary tab (`page-stage`)
+  w.navigateBackFromSubpage();
+  assert.equal(doc.body.dataset.page, "page-stage");
+  assert.equal(doc.body.classList.contains("is-subpage"), false);
+  assert.equal(doc.getElementById("subpage-bar").hidden, true);
+
+  // 3. Dynamic summon capsule on `page-gacha`
+  assert.equal(doc.getElementById("res-token-pill").hidden, false);
+  assert.equal(doc.getElementById("res-summon-pill").hidden, true);
+  w.nav("page-gacha");
+  assert.equal(doc.getElementById("res-token-pill").hidden, true);
+  assert.equal(doc.getElementById("res-summon-pill").hidden, false);
+  assert.equal(doc.getElementById("res-summon-label").textContent, "招募券");
+  assert.equal(doc.getElementById("res-summon-val").textContent, "14 · 限5");
+
+  // 4. Stamina quick-supply modal submits server-authoritative intents only
+  w.openStaminaSupplyModal(doc.getElementById("btn-stamina-plus"));
+  assert.match(doc.querySelector("#modal-box h3").textContent, /体力快捷补给仓/);
+  await w.claimQuickGalleyMeal("lunch");
+  await w.useQuickStaminaPack("stamina_pack_60");
+  assert.deepEqual(mutations, [
+    ["captain_supply", { item_id: "2026-12-06:lunch" }],
+    ["use_stamina_pack", { item_id: "stamina_pack_60" }],
+  ]);
+  assert.equal(w.SAVE.stamina, 45);
+  assert.equal(w.SAVE.mats.stamina_pack_60, 2);
 });

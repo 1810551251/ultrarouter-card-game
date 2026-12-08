@@ -1,0 +1,573 @@
+{
+  "id": "xs133",
+  "name": "阮冬眠",
+  "rarity": "A",
+  "elem": "star",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#ddbf79",
+  "desc": "阮冬眠原在桥口卖早饭。冬天人挤人，她在摊前踩出一排白脚印，教比自己小许多的弟弟怎样让持杖的客人先过，自己也不掉进水里。对榫匠解弦川来买热饼，见她一肘扛住晃倒的车篷，另一只手还稳稳托着一碗汤，请她替运梁的队伍守后排。她收下工钱，再没等过桥头开锅的第一缕热气。倒是弟弟替她接着卖饭，过桥的人仍有地方坐。",
+  "base": {
+    "hp": 1770,
+    "atk": 144,
+    "def": 114,
+    "spd": 91,
+    "spAtk": 120,
+    "spDef": 109,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs133-basic",
+      "name": "阮冬眠·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs133-skill-1",
+      "name": "白肩掩步",
+      "desc": "对敌造成130%物攻，同列另一友方下一次行动速度+25%，持续1次行动；不插入新行动。",
+      "targetDescription": "常规敌人及同列友方",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 130,
+          "unit": "%"
+        },
+        {
+          "value": 25,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "次行动"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs133-skill-2",
+      "name": "空位救援",
+      "desc": "解除其捆绑与重伤，为其恢复180%特攻并将其移至空后排；无空位只治疗，不生成无敌。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+      "targetDescription": "解弦川或生命最低友方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "白肩送到站：换位成功且本次至少解除一个捆绑或重伤时，受救援者下次行动开始前受到的第一段直接伤害降低5%。每次施放一次，同名不叠加；无空位时只沿原规则治疗，不额外生成保护。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 180,
+          "unit": "%"
+        },
+        {
+          "value": 50,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs133-skill-3",
+        "name": "先赔不是",
+        "desc": "首次被减攻时，下次普攻无视该减攻造成180%物攻，然后减攻仍按剩余时间存在；不能被友方故意施弱点反复刷。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 180,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs133/assets/portrait.webp",
+  "battleImg": "content/cards/xs133/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs133.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs133.png",
+        "file": "portrait.webp",
+        "bytes": 280370
+      },
+      "battle": {
+        "sourceFile": "xs133.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs133.png",
+        "file": "portrait-cut.webp",
+        "bytes": 280370
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs133",
+    "number": 133,
+    "name": "阮冬眠",
+    "title": "让出一步的人",
+    "rarity": "A",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "star",
+    "elementLabel": "星",
+    "color": "#ddbf79",
+    "group": "远岸来信",
+    "faction": "钉址，桥口早饭摊，弟弟接着卖饭",
+    "origin": "天赋异能（白肩掩步、跟着脚印）",
+    "address": "钉址，桥口早饭摊，弟弟接着卖饭",
+    "biography": "阮冬眠原在桥口卖早饭。冬天人挤人，她在摊前踩出一排白脚印，教比自己小许多的弟弟怎样让持杖的客人先过，自己也不掉进水里。对榫匠解弦川来买热饼，见她一肘扛住晃倒的车篷，另一只手还稳稳托着一碗汤，请她替运梁的队伍守后排。她收下工钱，再没等过桥头开锅的第一缕热气。倒是弟弟替她接着卖饭，过桥的人仍有地方坐。",
+    "appearance": "阮冬眠是温软而可靠的白熊系少女，绒白齐肩发蓬松地包住脸颊，一对圆圆熊耳露出淡蜜色内绒，像雪团上晒着的两小片阳光。她的深棕杏眼带着柔亮水光，鼻尖浅粉，笑时眼尾慢慢弯起。橘红背带围裙叠着奶白针织衫，袖口略蓬却收得整齐，深棕长裤配绒边短靴，腰袋里两块白饼巾折成方正小角；宽护腕外包一层细软白绒。她一手按住围裙口袋，一手向旁边轻轻摊开，肩膀已经悄悄移到伙伴前面；神情像在温声借路，站定后却让人莫名觉得什么重物都撞不过来。",
+    "event": "白角关溃兵冲过桥头时，运梁车后只空出最后一个坐得稳的位置。冬眠留给了腿受伤的弟弟，他却把一个拄拐的敌兵推进去。她只须伸臂就能把敌兵扯下，但弟弟没有让错路，正是她教他先让持杖的人过。她就地护住弟弟的伤，看着车带那人离开。等人流过去，姐弟两个扶着空饼架走回桥棚。第二年开春，伤兵装了只木脚，特地绕道来吃早饭。三人把各退半步的桥步编成一支舞，一年一回，谁都没缺过。",
+    "abilities": [
+      {
+        "name": "白肩掩步",
+        "description": "排里的人只见一截梁头朝自己荡来，接着眼前一白。她已从身侧跨进来，梁头贴着白肩斜斜滑开，吃力的那半边绒毛被压得紧贴皮肤。她能替并排的人挨这一下。隔了两排再有人喊，她也只能喊一声\"躲开\"，肩膀递不到那里。"
+      },
+      {
+        "name": "跟着脚印",
+        "description": "她在薄雪里留下一排宽脚印。抬梁的同伴把脚放进新印，原本得连喊几声号子才抬得动的下一步，轻轻一提就跟上了。回头看，走过的地方还是一大一小两组印子。她借给人的是起步那点轻快，不是把整段桥一下抹去。"
+      },
+      {
+        "name": "空位救援",
+        "description": "她解开贴身同伴脚边的缠缚，一手压稳伤处，回头看清车后真空着一个位置，才扶人过去坐。同伴愿意让给谁，她也拦不住。若那块坐板上已有一个人，她只能留在原地托着伤者的腿，不能凭一身气力叫车里凭空多出一席。"
+      },
+      {
+        "name": "先赔不是",
+        "description": "头一回被别人的异力压住，冬眠伸手连车篷都抬不起来。她先向身旁人说声\"对不住\"，接下来的一拳却能打出自己原来的重劲，撞歪的车轮重新坐回槽里。那一拳落定，压身的分量便又回来了，再说几声抱歉也讨不回第二拳。"
+      }
+    ],
+    "related": "解弦川（榫匠，运梁队）、弟弟、白角关311年溃兵、伤兵",
+    "skills": [
+      {
+        "id": "xs133-skill-1",
+        "name": "白肩掩步",
+        "type": "小技能",
+        "target": "常规敌人及同列友方",
+        "text": "对敌造成130%物攻，同列另一友方下一次行动速度+25%，持续1次行动；不插入新行动。",
+        "cooldown": 2,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "排里的人只见一截梁头朝自己荡来，接着眼前一白。她已从身侧跨进来，梁头贴着白肩斜斜滑开，吃力的那半边绒毛被压得紧贴皮肤。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "白肩掩步",
+        "quantities": [
+          {
+            "value": 130,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "次行动"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs133-skill-2",
+        "name": "空位救援",
+        "type": "必杀",
+        "target": "解弦川或生命最低友方",
+        "text": "解除其捆绑与重伤，为其恢复180%特攻并将其移至空后排；无空位只治疗，不生成无敌。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "白肩送到站：换位成功且本次至少解除一个捆绑或重伤时，受救援者下次行动开始前受到的第一段直接伤害降低5%。每次施放一次，同名不叠加；无空位时只沿原规则治疗，不额外生成保护。",
+        "visual": "白肩先挡开迎面的梁影，宽脚印在伤者身后逐枚亮起；她解开足边缠缚，托稳伤处沿印后退，最后一步确实落到空座前，身形才让出那条路。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "空位救援",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 180,
+            "unit": "%"
+          },
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs133-skill-3",
+        "name": "先赔不是",
+        "type": "被动",
+        "target": "自身",
+        "text": "首次被减攻时，下次普攻无视该减攻造成180%物攻，然后减攻仍按剩余时间存在；不能被友方故意施弱点反复刷。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "头一回被别人的异力压住，冬眠伸手连车篷都抬不起来。她先向身旁人说声\"对不住\"，接下来的一拳却能打出自己原来的重劲，撞歪的车轮重新坐回槽里。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "先赔不是",
+        "quantities": [
+          {
+            "value": 180,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs133-basic",
+      "name": "阮冬眠·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "若有重物撞来，她只消一转肩，整背白绒迎风立起，原来那个低头借路的人便像一扇正好合上的白门。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "白肩掩步",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1770,
+      "speed": 91,
+      "atk": 144,
+      "def": 114,
+      "spAtk": 120,
+      "spDef": 109
+    },
+    "statNote": "1级、初始2星、未突破六维；按随机阵容对战后的A代际预算与守护定位校准。参照旧R基础值，生命×1.2、主攻击×1.25、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 5,
+        "name": "白肩掩步 · 专精",
+        "text": "解弦川在场时阮冬眠控制抵抗 +15%。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs039",
+        "targetIds": [
+          "xs039"
+        ],
+        "name": "阮冬眠 × 解弦川",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs138",
+        "targetIds": [
+          "xs138"
+        ],
+        "name": "阮冬眠 × 晏向隅",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +9%",
+        "percent": 9,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs039",
+        "name": "解弦川",
+        "type": "生平原句",
+        "text": "对榫匠解弦川来买热饼，见她一肘扛住晃倒的车篷，另一只手还稳稳托着一碗汤，请她替运梁的队伍守后排。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "剧情关与基础招募；专长补位。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Bepo",
+      "originalName": "贝波",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "133-阮冬眠让出一步的人",
+      "image": "assets/characters/Bepo.jpg",
+      "face": "assets/characters/Bepo-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c08+c22",
+      "originalSkillNames": [
+        "白熊·掩护步",
+        "白熊·船长救援",
+        "先道歉再出拳"
+      ],
+      "originalSkillCount": 3,
+      "originalCounter": "同一人每场只允许一次救助；治疗、领域与保命共用资源，用光体力或手术点后不能免费复活。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "A/tank",
+        "anchorIds": [
+          "c08",
+          "c22"
+        ],
+        "anchorNames": [
+          "小椛",
+          "榛果"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "R",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.2,
+          "atk": 1.25,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1475,
+          "atk": 115,
+          "def": 101.5,
+          "spd": 90.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 1770,
+          "atk": 143.75,
+          "def": 111.65,
+          "spd": 90.5,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 525,
+            "speed": 25,
+            "atk": 30,
+            "def": 52,
+            "spAtk": 25,
+            "spDef": 50
+          },
+          "base": {
+            "hp": 525,
+            "atk": 30,
+            "def": 52,
+            "spd": 25
+          },
+          "statNote": "原独立图鉴卡：1级、初始2星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 525,
+          "mainAttack": 30,
+          "defense": 51,
+          "speed": 25
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.833333333,
+          "physicalDefense": 1.019607843,
+          "specialDefense": 0.980392157
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 2,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "隔了两排再有人喊，她也只能喊一声\"躲开\"，肩膀递不到那里。她借给人的是起步那点轻快，不是把整段桥一下抹去。",
+    "mechanic": {
+      "title": "让出一步的人",
+      "summary": "白肩掩步：对敌造成130%物攻，同列另一友方下一次行动速度+25%，持续1次行动；不插入新行动。 空位救援：解除其捆绑与重伤，为其恢复180%特攻并将其移至空后排；无空位只治疗，不生成无敌。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+      "highlights": [
+        "白肩掩步",
+        "跟着脚印",
+        "空位救援",
+        "先赔不是"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "白肩掩步",
+        "text": "隔了两排再有人喊，她也只能喊一声\"躲开\"，肩膀递不到那里。"
+      },
+      {
+        "name": "跟着脚印",
+        "text": "她借给人的是起步那点轻快，不是把整段桥一下抹去。"
+      },
+      {
+        "name": "空位救援",
+        "text": "若那块坐板上已有一个人，她只能留在原地托着伤者的腿，不能凭一身气力叫车里凭空多出一席。"
+      },
+      {
+        "name": "先赔不是",
+        "text": "那一拳落定，压身的分量便又回来了，再说几声抱歉也讨不回第二拳。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "绒白为主，橘红为辅，淡蜜金与深棕点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs133-basic",
+          "name": "阮冬眠·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "若有重物撞来，她只消一转肩，整背白绒迎风立起，原来那个低头借路的人便像一扇正好合上的白门。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "白肩掩步"
+        },
+        "skills": [
+          {
+            "id": "xs133-skill-1",
+            "name": "白肩掩步",
+            "type": "小技能",
+            "target": "常规敌人及同列友方",
+            "text": "对敌造成130%物攻，同列另一友方下一次行动速度+25%，持续1次行动；不插入新行动。",
+            "cooldown": 2,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "排里的人只见一截梁头朝自己荡来，接着眼前一白。她已从身侧跨进来，梁头贴着白肩斜斜滑开，吃力的那半边绒毛被压得紧贴皮肤。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "白肩掩步"
+          },
+          {
+            "id": "xs133-skill-2",
+            "name": "空位救援",
+            "type": "必杀",
+            "target": "解弦川或生命最低友方",
+            "text": "解除其捆绑与重伤，为其恢复180%特攻并将其移至空后排；无空位只治疗，不生成无敌。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "白肩送到站：换位成功且本次至少解除一个捆绑或重伤时，受救援者下次行动开始前受到的第一段直接伤害降低5%。每次施放一次，同名不叠加；无空位时只沿原规则治疗，不额外生成保护。",
+            "visual": "白肩先挡开迎面的梁影，宽脚印在伤者身后逐枚亮起；她解开足边缠缚，托稳伤处沿印后退，最后一步确实落到空座前，身形才让出那条路。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "空位救援",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs133-skill-3",
+            "name": "先赔不是",
+            "type": "被动",
+            "target": "自身",
+            "text": "首次被减攻时，下次普攻无视该减攻造成180%物攻，然后减攻仍按剩余时间存在；不能被友方故意施弱点反复刷。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "头一回被别人的异力压住，冬眠伸手连车篷都抬不起来。她先向身旁人说声\"对不住\"，接下来的一拳却能打出自己原来的重劲，撞歪的车轮重新坐回槽里。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "先赔不是"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 2,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p130",
+    "ultimate": "patient heal180 cleanse"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 8
+}

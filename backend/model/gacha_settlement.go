@@ -54,8 +54,9 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 		rule, exists := gachaStageRules[run.Stage]
 		point := gachaVoyage.Stages[run.Stage]
 		directed := point != nil && len(point.Prize) != 0 && snapshot.VoyageVersion == 1
+		dailyRift := point != nil && point.Kind == "rift" && stage != nil && stage.RelicTier > 0 && snapshot.VoyageVersion == 1
 		if snapshot.Mode == "" {
-			if stage == nil || !exists && !directed {
+			if stage == nil || !exists && !directed && !dailyRift {
 				return ErrGachaStage
 			}
 		} else {
@@ -71,7 +72,7 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 		*result = GachaFinishResult{Win: report.Win && !abandon, Drops: []string{}, Rounds: report.Rounds, AliveN: report.AliveN, TotalN: report.TotalN, Fast: report.Rounds <= stage.StarRound}
 		settleGachaCaptainRun(state, stage, &snapshot, result)
 		if snapshot.RulesVersion >= gachaExperienceLootVersion {
-			settleGachaDispatch(state, stage, &snapshot, &report, result)
+			settleGachaDispatch(state, stage, &snapshot, &report, result, now)
 		}
 		if result.Win && stage.Cost > 0 {
 			if err := recordGuildPersonalActivity(state, "sortie", now); err != nil {

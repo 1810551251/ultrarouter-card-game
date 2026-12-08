@@ -1,0 +1,715 @@
+{
+  "id": "xs055",
+  "name": "麦昼更",
+  "rarity": "SR",
+  "elem": "thunder",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#c6adf3",
+  "desc": "麦昼更守盐海灯塔，工钱非要拆成白班夜班两份，旁人笑他给自己的两副脾气领两回钱。其实夜班那份一直寄给邮差邝烛跑。灯塔熄过一夜，邮差摸黑送来第一根新灯芯，他慌乱间却把雷落在了人家额前。两人都不肯叫那一份钱赔偿，邝烛跑拿它给头次出山的邮差买靴，年年另寄回一份脚印大小不同的鞋账。",
+  "base": {
+    "hp": 1693,
+    "atk": 416,
+    "def": 122,
+    "spd": 111,
+    "spAtk": 257,
+    "spDef": 111,
+    "cr": 17,
+    "cd": 170,
+    "ehr": 0,
+    "res": 20
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs055-basic",
+      "name": "麦昼更·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs055-skill-1",
+      "name": "沿锋生电",
+      "desc": "190% 物攻雷伤；目标潮湿时附感电 2 回合。",
+      "targetDescription": "常规单体",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 190,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs055-skill-2",
+      "name": "月下第四响",
+      "desc": "280% 物攻雷伤；第 4 回合后 +60%，施放后速度 -20%（1 回合）。",
+      "targetDescription": "当前攻击最高敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "第四响余雷：追加 60% → 70%。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 280,
+          "unit": "%"
+        },
+        {
+          "value": 4,
+          "unit": "回合"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs055-skill-3",
+        "name": "钟下换皮",
+        "desc": "奇数回合效果抵抗 +20%，偶数回合物攻 +15%。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 15,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs055-skill-4",
+        "name": "接列追响",
+        "desc": "同列雷系攻击首次命中潮湿者后，追击 70% 物攻（每轮一次）；追击后自身速度 +10%（1 回合）。",
+        "targetDescription": "同列友方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 70,
+            "unit": "%"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs055/assets/portrait.webp",
+  "battleImg": "content/cards/xs055/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs055-portrait-source.png",
+        "sourceSha256": "b3f029d41efae9455e3304461bc8cb9bd659945de731dbf3fbeefdf7f9d5f7ed",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 384194,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs055-portrait-cut-source.png",
+        "sourceSha256": "017715df9c568568f208c20dd01542c597c6751bc34c8369317d0d62889bd488",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 202306,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs055",
+    "number": 55,
+    "name": "麦昼更",
+    "title": "换班雷卫",
+    "rarity": "SR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "thunder",
+    "elementLabel": "雷",
+    "color": "#c6adf3",
+    "group": "旧火与潮路",
+    "faction": "盐海灯塔",
+    "origin": "身体（日夜两层皮）＋器物（铜刃）",
+    "address": "钉址·盐海灯塔",
+    "biography": "麦昼更守盐海灯塔，工钱非要拆成白班夜班两份，旁人笑他给自己的两副脾气领两回钱。其实夜班那份一直寄给邮差邝烛跑。灯塔熄过一夜，邮差摸黑送来第一根新灯芯，他慌乱间却把雷落在了人家额前。两人都不肯叫那一份钱赔偿，邝烛跑拿它给头次出山的邮差买靴，年年另寄回一份脚印大小不同的鞋账。",
+    "appearance": "守灯塔的少女英气明净，额前一撮霜白刘海与其余青黑短发分得鲜明，像乌云边上刚亮起的晨光。蓝紫瞳孔藏在利落长眉下，右耳垂着一枚细小铜铃。她穿烟蓝衬衣和收腰的青黑双层风衣，外层下摆略长，翻起时露出银灰里衬；短裙配深色长袜，靴侧的铜扣与腰间短刃相互呼应。左手搭着刀鞘，右手将披风朝身后轻拢，肩缘白绒间偶尔跃过细细的紫电。她侧过脸听钟，神情像一道守在门边的清光，目光始终没有离开归港的方向。",
+    "event": "盐商拨快塔钟，想让换皮的交班钟提前响，趁他不能出雷时进港。他对着海面月影，看出分针快了一截，月夜第四响蓄足的长雷还未散。他赶在假交班钟响前放雷，截住头船，第二艘从脚下驶过时，他已坐倒在塔梯上。事情传开，不想被盐商盘剥的人也开始趁这点空当过湾。如今真有一班夜渡靠这个时辰开，他在塔上看得清，没再把每一条赶夜路的船都说成同伙。",
+    "abilities": [
+      {
+        "name": "钟下换皮",
+        "description": "轮值钟在塔上敲响，他身上的皮随班次交替，一副更能抵御外来的异术，另一副更适合使力，两样不会同时齐备。钟哪怕是被人拨快了，响的时候力量也照换，本该休息的腿和刚要出力的肩，却不一定同钟针一样准备好了。"
+      },
+      {
+        "name": "沿锋生电",
+        "description": "铜刃一亮，电从锋头传到他所对准的那一个目标。对方若穿着湿衣，布料上还会多留一道闪电，后来的人靠得过近，便得绕这点未消的电光走。干衣上留不住这一串余电，不能打中一个干人，就指望电沿街上的人传到尽头。"
+      },
+      {
+        "name": "接列追响",
+        "description": "同一路上的伙伴若先用雷击中湿处，哪怕只是一截湿袖，他也能听着头一记响动，让自己刃上的电朝同一处补上一击。他追的是伙伴先打中的位置，不是另找一个人作跳板，那截衣料会再亮一下，补过的雷却不会继续向旁人身上传。"
+      },
+      {
+        "name": "月下第四响",
+        "description": "须在月夜值守到第四响，背上整片绒毛全竖起来，他才攒够放一次长雷。雷贯出去时，暗水会被照亮一截，光一过，最先沉下去的是他自己的双腿。守塔人可以坐倒在阶梯上，下一班的活却不会自己完成，仍须有人上塔来接手。"
+      }
+    ],
+    "related": "邝烛跑、盐商",
+    "skills": [
+      {
+        "id": "xs055-skill-1",
+        "name": "沿锋生电",
+        "type": "小技能",
+        "target": "常规单体",
+        "text": "190% 物攻雷伤；目标潮湿时附感电 2 回合。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "铜刃一亮，电从锋头传到他所对准的那一个目标。对方若穿着湿衣，布料上还会多留一道闪电，后来的人靠得过近，便得绕这点未消的电光走。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "沿锋生电",
+        "quantities": [
+          {
+            "value": 190,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs055-skill-2",
+        "name": "月下第四响",
+        "type": "必杀",
+        "target": "当前攻击最高敌人",
+        "text": "280% 物攻雷伤；第 4 回合后 +60%，施放后速度 -20%（1 回合）。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "第四响余雷：追加 60% → 70%。",
+        "visual": "第四记夜钟落下，背上绒毛齐齐竖起，积下的电光从毛尖连成青白长雷；暗水亮出一整段航路，光熄时他的双膝先沉了下去。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "月下第四响",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 280,
+            "unit": "%"
+          },
+          {
+            "value": 4,
+            "unit": "回合"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs055-skill-3",
+        "name": "钟下换皮",
+        "type": "被动",
+        "target": "自身",
+        "text": "奇数回合效果抵抗 +20%，偶数回合物攻 +15%。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "轮值钟在塔上敲响，他身上的皮随班次交替，一副更能抵御外来的异术，另一副更适合使力，两样不会同时齐备。钟哪怕是被人拨快了，响的时候力量也照换，本该休息的腿和刚要出力的肩，却不一定同钟针一样准备好了。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "钟下换皮",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 15,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs055-skill-4",
+        "name": "接列追响",
+        "type": "被动",
+        "target": "同列友方",
+        "text": "同列雷系攻击首次命中潮湿者后，追击 70% 物攻（每轮一次）；追击后自身速度 +10%（1 回合）。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "同一路上的伙伴若先用雷击中湿处，哪怕只是一截湿袖，他也能听着头一记响动，让自己刃上的电朝同一处补上一击。他追的是伙伴先打中的位置，不是另找一个人作跳板，那截衣料会再亮一下，补过的雷却不会继续向旁人身上传。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "接列追响",
+        "quantities": [
+          {
+            "value": 70,
+            "unit": "%"
+          },
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs055-basic",
+      "name": "麦昼更·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "换到夜皮，背上绒毛从伏倒到根根竖立，细雷从这一根跳到下一根，塔墙上的影子跟着拔高一头，脸前那片白绒仍清楚留在暗处。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "钟下换皮",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1693,
+      "speed": 111,
+      "atk": 416,
+      "def": 122,
+      "spAtk": 257,
+      "spDef": 111
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与单体输出定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "沿锋生电 · 专精",
+        "text": "第三回合起普攻伤害 +20%。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs060",
+        "targetIds": [
+          "xs060"
+        ],
+        "name": "麦昼更 × 唐止绯",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +15%",
+        "percent": 15,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs058",
+        "targetIds": [
+          "xs058"
+        ],
+        "name": "麦昼更 × 邝烛跑",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +10%",
+        "percent": 10,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs030",
+        "targetIds": [
+          "xs030"
+        ],
+        "name": "麦昼更 × 段乌青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs094",
+        "targetIds": [
+          "xs094"
+        ],
+        "name": "麦昼更 × 燕勒青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +9%",
+        "percent": 9,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs058",
+        "name": "邝烛跑",
+        "type": "生平原句",
+        "text": "其实夜班那份一直寄给邮差邝烛跑。两人都不肯叫那一份钱赔偿，邝烛跑拿它给头次出山的邮差买靴，年年另寄回一份脚印大小不同的鞋账。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Duke_Inuarashi",
+      "originalName": "犬岚",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "055-麦昼更换班雷卫",
+      "image": "assets/characters/Duke_Inuarashi.jpg",
+      "face": "assets/characters/Duke_Inuarashi-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c04+c27",
+      "originalSkillNames": [
+        "电光剑锋",
+        "月狮·雷刃",
+        "昼王轮值",
+        "毛皮族战线"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "反击与冰冻限制普攻频率；追击不能触发追击。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/single",
+        "anchorIds": [
+          "c04",
+          "c27"
+        ],
+        "anchorNames": [
+          "龙音",
+          "雪翎"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1430,
+          "atk": 365,
+          "def": 102.5,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "anchorBase": {
+          "hp": 1644.5,
+          "atk": 419.75,
+          "def": 112.75,
+          "spd": 118.5,
+          "cr": 16.5,
+          "cd": 170,
+          "ehr": 0,
+          "res": 20
+        },
+        "original": {
+          "stats": {
+            "hp": 532,
+            "speed": 57,
+            "atk": 76,
+            "def": 45,
+            "spAtk": 47,
+            "spDef": 41
+          },
+          "base": {
+            "hp": 532,
+            "atk": 76,
+            "def": 45,
+            "spd": 57
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 516.8,
+          "mainAttack": 76.6,
+          "defense": 41.6,
+          "speed": 60.8
+        },
+        "factors": {
+          "hp": 1.029411765,
+          "mainAttack": 0.992167102,
+          "defense": 1.033653846,
+          "speed": 0.9375
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.618421053,
+          "physicalDefense": 1.046511628,
+          "specialDefense": 0.953488372
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "钟哪怕是被人拨快了，响的时候力量也照换，本该休息的腿和刚要出力的肩，却不一定同钟针一样准备好了。干衣上留不住这一串余电，不能打中一个干人，就指望电沿街上的人传到尽头。",
+    "mechanic": {
+      "title": "换班雷卫",
+      "summary": "沿锋生电：190% 物攻雷伤；目标潮湿时附感电 2 回合。 月下第四响：280% 物攻雷伤；第 4 回合后 +60%，施放后速度 -20%（1 回合）。",
+      "highlights": [
+        "沿锋生电",
+        "月下第四响",
+        "钟下换皮",
+        "接列追响"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "钟下换皮",
+        "text": "钟哪怕是被人拨快了，响的时候力量也照换，本该休息的腿和刚要出力的肩，却不一定同钟针一样准备好了。"
+      },
+      {
+        "name": "沿锋生电",
+        "text": "干衣上留不住这一串余电，不能打中一个干人，就指望电沿街上的人传到尽头。"
+      },
+      {
+        "name": "接列追响",
+        "text": "他追的是伙伴先打中的位置，不是另找一个人作跳板，那截衣料会再亮一下，补过的雷却不会继续向旁人身上传。"
+      },
+      {
+        "name": "月下第四响",
+        "text": "守塔人可以坐倒在阶梯上，下一班的活却不会自己完成，仍须有人上塔来接手。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：青黑与霜白；辅色：烟蓝；点缀：雷紫。",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs055-basic",
+          "name": "麦昼更·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "换到夜皮，背上绒毛从伏倒到根根竖立，细雷从这一根跳到下一根，塔墙上的影子跟着拔高一头，脸前那片白绒仍清楚留在暗处。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "钟下换皮"
+        },
+        "skills": [
+          {
+            "id": "xs055-skill-1",
+            "name": "沿锋生电",
+            "type": "小技能",
+            "target": "常规单体",
+            "text": "190% 物攻雷伤；目标潮湿时附感电 2 回合。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "铜刃一亮，电从锋头传到他所对准的那一个目标。对方若穿着湿衣，布料上还会多留一道闪电，后来的人靠得过近，便得绕这点未消的电光走。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "沿锋生电"
+          },
+          {
+            "id": "xs055-skill-2",
+            "name": "月下第四响",
+            "type": "必杀",
+            "target": "当前攻击最高敌人",
+            "text": "280% 物攻雷伤；第 4 回合后 +60%，施放后速度 -20%（1 回合）。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "第四响余雷：追加 60% → 70%。",
+            "visual": "第四记夜钟落下，背上绒毛齐齐竖起，积下的电光从毛尖连成青白长雷；暗水亮出一整段航路，光熄时他的双膝先沉了下去。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "月下第四响",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs055-skill-3",
+            "name": "钟下换皮",
+            "type": "被动",
+            "target": "自身",
+            "text": "奇数回合效果抵抗 +20%，偶数回合物攻 +15%。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "轮值钟在塔上敲响，他身上的皮随班次交替，一副更能抵御外来的异术，另一副更适合使力，两样不会同时齐备。钟哪怕是被人拨快了，响的时候力量也照换，本该休息的腿和刚要出力的肩，却不一定同钟针一样准备好了。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "钟下换皮"
+          },
+          {
+            "id": "xs055-skill-4",
+            "name": "接列追响",
+            "type": "被动",
+            "target": "同列友方",
+            "text": "同列雷系攻击首次命中潮湿者后，追击 70% 物攻（每轮一次）；追击后自身速度 +10%（1 回合）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "同一路上的伙伴若先用雷击中湿处，哪怕只是一截湿袖，他也能听着头一记响动，让自己刃上的电朝同一处补上一击。他追的是伙伴先打中的位置，不是另找一个人作跳板，那截衣料会再亮一下，补过的雷却不会继续向旁人身上传。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "接列追响"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p190 shock",
+    "ultimate": "highAtk p280"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

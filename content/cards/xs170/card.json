@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 242962,
-        "sha256": "46a3026a23ab7d81103f226af3be2964ffc283eb0c80fd93f0e6b0739fc3de42",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1953996,
+        "sha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 信纸象牙白为主，胭脂淡粉为辅，封泥_1796336602734-lktlxii2e98_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 242962,
-        "sha256": "46a3026a23ab7d81103f226af3be2964ffc283eb0c80fd93f0e6b0739fc3de42",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1953996,
+        "sha256": "cd83bd3e79d16751f2e9462ce96bc30a09ddaf1aedf39d3450c9f09186090e7b",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -392,19 +384,19 @@
     "ultimate": "soundMarked dismiss"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs170/card.json",
-      "sha256": "886a1734ac099510a98894a738b32556de694c298feffd2d371f1e11076cf23f"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

@@ -1,0 +1,377 @@
+{
+  "id": "xs184",
+  "name": "穆春杪",
+  "rarity": "SSR",
+  "elem": "water",
+  "role": "healer",
+  "atkType": "magic",
+  "fxColor": "#65c9d9",
+  "desc": "春杪曾给诊棚描过一张非常好看的伤情表，起伏齐整，连每个病人该在几时觉得好些都替他们安排妥了。一个伤过腰的搬运女工拿表来问：「你这儿说我已能扛货，敢和我换个肩膀试试吗？」春杪撕得掉自己的表，却撕不掉管事抄走的副本。两人此后每月结伴去一次工棚，改那些过时的字。",
+  "base": {
+    "hp": 2042,
+    "atk": 342,
+    "def": 115,
+    "spd": 120,
+    "spAtk": 456,
+    "spDef": 127,
+    "cr": 8,
+    "cd": 152,
+    "ehr": 7,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs184-basic",
+      "name": "穆春杪·普攻",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "skill": {
+      "atlasSkillId": "xs184-skill-1",
+      "name": "量回息",
+      "desc": "发生迟伤实损后给原人150%特攻治疗，空珠只记录实疗，上限100%特攻。",
+      "targetDescription": "一名存活且刚结清迟伤的友方",
+      "cooldown": 2,
+      "rage": 0,
+      "upgrade": "五凹量珠：结账后目标生命低于40%时，此次治疗由150%提高到165%特攻；仍只按有效治疗存珠，珠的上限不变。",
+      "tags": [
+        "卸痛回纳",
+        "迟账延期",
+        "有效治疗",
+        "单珠回护"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs184-skill-2",
+      "name": "回瓯",
+      "desc": "消耗珠中实量，等额转为原人的数值盾。",
+      "targetDescription": "曾被这颗珠量过的友方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "卸痛回纳",
+        "迟账延期",
+        "有效治疗",
+        "单珠回护"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs184-skill-3",
+        "name": "候账落",
+        "desc": "每轮只候1笔：迟伤实际清账且确实损血后方记下伤者，保留至春杪下次行动结束。有待付数、全被盾吸收或目标已死均不立据。",
+        "targetDescription": "一名友方本体的迟伤",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "卸痛回纳",
+          "迟账延期",
+          "有效治疗",
+          "单珠回护"
+        ]
+      },
+      {
+        "atlasSkillId": "xs184-skill-4",
+        "name": "只留一颗",
+        "desc": "只有1个珠位，珠未用前不能换人再存。珠可被一次驱散击碎，春杪退场也一并清空；不与何满瓯的痛储相加。",
+        "targetDescription": "自己的量息瓯",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "卸痛回纳",
+          "迟账延期",
+          "有效治疗",
+          "单珠回护"
+        ]
+      }
+    ]
+  },
+  "img": "content/cards/xs184/assets/portrait.webp",
+  "battleImg": "content/cards/xs184/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "appearanceVersion": 2,
+    "note": "按用户提供的同名文件夹导入；仅按姓名匹配，未查看或识别图片。按用户要求，同一张图转换为 WebP 后复制为卡面和战斗图，未做抠图或透明度验收。",
+    "deliverySource": "user-named-folders",
+    "importedAt": "2026-12-05",
+    "assets": {
+      "portrait": {
+        "sourceFile": "rainflow-7f338a9a01504436aa4dabf6f9cd5df9.png",
+        "sourcePath": "D:\\手游\\星霜少女图片\\穆春杪\\rainflow-7f338a9a01504436aa4dabf6f9cd5df9.png",
+        "file": "portrait.webp",
+        "bytes": 379426
+      },
+      "battle": {
+        "sourceFile": "rainflow-7f338a9a01504436aa4dabf6f9cd5df9.png",
+        "sourcePath": "D:\\手游\\星霜少女图片\\穆春杪\\rainflow-7f338a9a01504436aa4dabf6f9cd5df9.png",
+        "file": "portrait-cut.webp",
+        "bytes": 379426
+      }
+    },
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request"
+  },
+  "atlas": {
+    "id": "xs184",
+    "number": 184,
+    "name": "穆春杪",
+    "title": "清过账才量痛的医工",
+    "rarity": "SSR",
+    "role": "healer",
+    "roleLabel": "疗愈",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
+    "group": "守到交班",
+    "origin": "医护手艺＋器物（量息瓯）",
+    "address": "钉址·炉京长栈，过渡房小诊间",
+    "biography": "春杪曾给诊棚描过一张非常好看的伤情表，起伏齐整，连每个病人该在几时觉得好些都替他们安排妥了。一个伤过腰的搬运女工拿表来问：「你这儿说我已能扛货，敢和我换个肩膀试试吗？」春杪撕得掉自己的表，却撕不掉管事抄走的副本。两人此后每月结伴去一次工棚，改那些过时的字。",
+    "appearance": "诊间少女穆春杪把乌发在颈后低低梳齐，窄额下的一点旧灼痕落在眼皮上，要等她垂眼听人说话才看得清。灰白诊衣的袖子长过手背，腕口翻出一圈姜黄缉线，她干活时用拇指抵住袖口，好让手心空出来。她平托着一只豆青色量息瓯，瓯沿磨出的五个小凹口宽窄不一，里面只有一颗月白珠。病人自己慢慢张开手指，她才俯身看那粒珠子朝一道凹口滚去；诊桌上的病单摊着，空白处留给对方自己写。",
+    "storyAppearance": "窄额，眼皮上有一点不显眼的旧灼痕，诊衣的袖子长到能遮住手背。量息瓯边缘磨了五个不等宽的凹口；真有好转时，瓯里那颗空珠才向其中一口滚去。",
+    "palette": "洗净药布灰为主，息瓯豆青为辅，薄珠月白与姜黄袖线点缀",
+    "visualAge": "青年少女",
+    "gender": "女",
+    "event": "那女工等一笔迟伤落定，受了春杪半日照料，抬臂已经不痛，挑担仍痛。管事在门外等「痊愈」两个字。春杪把量到的小珠拿给当事人，请她自己写今天能做什么。纸上只有一句：「我能给囡囡扎辫子了。」管事没法凭这句派重工，女工也没了整班工钱。第二个月二人去改副本时，一张旧表背后真的夹着女儿送来的红头绳。",
+    "related": "何满瓯（157）、宋秋汐（175）、商孤灯（191）",
+    "storyLinks": [
+      {
+        "targetId": "xs157",
+        "name": "何满瓯",
+        "type": "相关栏原句",
+        "text": "何满瓯（157）、宋秋汐（175）、商孤灯（191）"
+      },
+      {
+        "targetId": "xs175",
+        "name": "宋秋汐",
+        "type": "相关栏原句",
+        "text": "何满瓯（157）、宋秋汐（175）、商孤灯（191）"
+      },
+      {
+        "targetId": "xs191",
+        "name": "商孤灯",
+        "type": "相关栏原句",
+        "text": "何满瓯（157）、宋秋汐（175）、商孤灯（191）"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "候账落",
+        "description": "碰上被延后的伤，先等它实际清账。看见一个待付数，不算病人已经受过那样重的伤。"
+      },
+      {
+        "name": "量回息",
+        "description": "随后照料病人，珠里只收这次真正缓过来的那一截。接住人没让她摔下去，和让伤好起来，是两回事；对着完好的手臂揉半天，瓯里仍是空的。"
+      },
+      {
+        "name": "只留一颗",
+        "description": "伤再多，手边也只有一个珠位，珠满就到头，不为账簿上的第二个人另变一颗。"
+      },
+      {
+        "name": "回瓯",
+        "description": "量得的那点可用来回护一次；珠若提前被打破，只能再问病人今天感觉如何。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "xs184-skill-1",
+        "name": "量回息",
+        "type": "小技能",
+        "target": "一名存活且刚结清迟伤的友方",
+        "text": "发生迟伤实损后给原人150%特攻治疗，空珠只记录实疗，上限100%特攻。",
+        "cooldown": 2,
+        "rage": 0,
+        "tags": [
+          "卸痛回纳",
+          "迟账延期",
+          "有效治疗",
+          "单珠回护"
+        ],
+        "narrativeAbility": "量回息",
+        "visual": "随后照料病人，珠里只收这次真正缓过来的那一截。接住人没让她摔下去，和让伤好起来，是两回事；对着完好的手臂揉半天，瓯里仍是空的。",
+        "upgrade": "五凹量珠：结账后目标生命低于40%时，此次治疗由150%提高到165%特攻；仍只按有效治疗存珠，珠的上限不变。",
+        "enhancementStatus": "proposal",
+        "designText": "须有自己候到的结账记录。以150%特攻治疗此人一次；仅将此次实际恢复的生命记入空珠，上限为春杪100%特攻。已满血、溢疗和致命救助不产珠量，用过即划掉记录。"
+      },
+      {
+        "id": "xs184-skill-2",
+        "name": "回瓯",
+        "type": "必杀",
+        "target": "曾被这颗珠量过的友方",
+        "text": "消耗珠中实量，等额转为原人的数值盾。",
+        "cooldown": 0,
+        "rage": 100,
+        "tags": [
+          "卸痛回纳",
+          "迟账延期",
+          "有效治疗",
+          "单珠回护"
+        ],
+        "narrativeAbility": "回瓯",
+        "visual": "量得的那点可用来回护一次；珠若提前被打破，只能再问病人今天感觉如何。",
+        "upgrade": "",
+        "designText": "耗尽原珠，将珠内实存值变为此人的护盾，持续至其下次行动结束；一次只回护1人。原人退场、珠为空或已被打碎，均无盾可兑。"
+      },
+      {
+        "id": "xs184-skill-3",
+        "name": "候账落",
+        "type": "被动",
+        "target": "一名友方本体的迟伤",
+        "text": "每轮只候1笔：迟伤实际清账且确实损血后方记下伤者，保留至春杪下次行动结束。有待付数、全被盾吸收或目标已死均不立据。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "卸痛回纳",
+          "迟账延期",
+          "有效治疗",
+          "单珠回护"
+        ],
+        "narrativeAbility": "候账落",
+        "visual": "碰上被延后的伤，先等它实际清账。看见一个待付数，不算病人已经受过那样重的伤。",
+        "upgrade": ""
+      },
+      {
+        "id": "xs184-skill-4",
+        "name": "只留一颗",
+        "type": "被动",
+        "target": "自己的量息瓯",
+        "text": "只有1个珠位，珠未用前不能换人再存。珠可被一次驱散击碎，春杪退场也一并清空；不与何满瓯的痛储相加。",
+        "cooldown": 0,
+        "rage": 0,
+        "tags": [
+          "卸痛回纳",
+          "迟账延期",
+          "有效治疗",
+          "单珠回护"
+        ],
+        "narrativeAbility": "只留一颗",
+        "visual": "伤再多，手边也只有一个珠位，珠满就到头，不为账簿上的第二个人另变一颗。",
+        "upgrade": ""
+      }
+    ],
+    "basic": {
+      "id": "xs184-basic",
+      "name": "穆春杪·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "rageGain": 35,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
+    },
+    "stats": {
+      "hp": 2042,
+      "speed": 120,
+      "atk": 342,
+      "def": 115,
+      "spAtk": 456,
+      "spDef": 127
+    },
+    "statNote": "设计初值：1级、初始5星、未突破，不含羁绊或装备。参照旧SSR 寻宝女王、时雨、织星的均值，生命×1.6、主攻×1.8、双防均值×1.22。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
+    "highStars": [
+      {
+        "star": 8,
+        "name": "等病人抬手",
+        "ability": "候账落",
+        "text": "若本次清账实际损血不低于伤者最大生命的15%，本笔记录可保留至春杪第2次行动结束；仍只用这张记录诊疗1次。"
+      },
+      {
+        "star": 11,
+        "name": "瓯口温着",
+        "ability": "回瓯",
+        "text": "回瓯之盾若在原对象的下次行动结束前实际吸收过直接伤害且仍有余量，余盾可多留1次该人行动，不补盾值，不另生珠。"
+      }
+    ],
+    "bonds": [],
+    "acquisition": [],
+    "source": {
+      "kind": "expansion-original",
+      "roster": "百骸洲扩展原创",
+      "storyFile": "扩展人物/183-192-守到交班.md",
+      "storyAnchor": "p184",
+      "statBasis": "扩展初稿 · 同职责初始星级预算",
+      "designBudget": {
+        "revision": "expansion-design-1",
+        "bucket": "support",
+        "anchorIds": [
+          "c03",
+          "c09",
+          "c16"
+        ],
+        "source": "docs/旧版数值校准.md",
+        "mainChannel": "spAtk",
+        "row": "后排",
+        "hpFactor": 1.6,
+        "attackFactor": 1.8,
+        "defenseFactor": 1.22
+      }
+    },
+    "mechanic": {
+      "title": "卸痛回纳",
+      "summary": "迟伤真实落定以后才开诊，再把确实治回的那一点留给同一个人。",
+      "highlights": [
+        "迟账延期",
+        "有效治疗",
+        "单珠回护"
+      ]
+    },
+    "counter": "不留下迟伤，或在她回瓯前驱散珠子。重伤会同时压低本次治疗和能换出的护盾。",
+    "designNote": "已接入战斗演练与成长混战。",
+    "expansion": {
+      "revision": "expansion-design-1",
+      "position": "后排",
+      "attackChannel": "特攻",
+      "archetypes": [
+        "卸痛回纳",
+        "迟账延期"
+      ],
+      "hook": "医工写不出「已经能扛货」，伤者自己写「能给囡囡扎辫子」。"
+    },
+    "combatRules": {
+      "revision": "expansion-design-1",
+      "implementation": "company-v6",
+      "general": [
+        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
+        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+      ],
+      "statuses": []
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 5,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "debtor beadHeal",
+    "ultimate": "self beadShield"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "heal",
+  "cultivationSkill": {
+    "name": "丰收祝福",
+    "mult": 0,
+    "target": "team",
+    "healMult": 0.8,
+    "desc": "治疗全队（80%攻击），并提升本次副本材料掉落"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
+}

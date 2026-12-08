@@ -3,7 +3,7 @@
   "name": "樊水银",
   "rarity": "SSR",
   "elem": "steel",
-  "role": "sdps",
+  "role": "sniper",
   "atkType": "ranged",
   "fxColor": "#aebfd1",
   "desc": "临水一排三座码头，赶夜船的人常在浓雾里靠错岸。水银的姐姐有回扛着一整场喜宴的菜上错台阶，等她赶到正席，新人早在啃干粮。水银原来演清口戏，没拿过重物，却认得全港哪块岸壁回声最亮。她接下的第一份正经工，就是给姐姐的送菜船做个认岸的响。",
@@ -21,20 +21,80 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs177-basic",
       "name": "樊水银·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs177-skill-1",
       "name": "请旧件",
-      "desc": "对一名敌人造成20%攻击伤害。",
-      "target": "enemy",
+      "desc": "消费队仓一件旧件，为自己的吐釉台装弹。台占侧位、生命为本人20%。",
+      "targetDescription": "登记在册的己方吐釉台",
       "cooldown": 2,
-      "mult": 0.2
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "工坊继件",
+        "釉裂破甲",
+        "零件",
+        "侧位炮台"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs177-skill-2",
+      "name": "响一岸",
+      "desc": "消费已装釉珠，单体190%物攻并添一纹，三纹按开片规则结算。",
+      "targetDescription": "约定岸格的一名敌方本体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "一声辨岸：此次实付零件装的珠正好补齐第3道釉纹时，开台直接段由190%提高至205%物攻；不重复结算碎釉。",
+      "tags": [
+        "工坊继件",
+        "釉裂破甲",
+        "零件",
+        "侧位炮台"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs177-skill-3",
+        "name": "认台座",
+        "desc": "编队可把本人已有、登记过的吐釉台放入1个空侧位，生命为本人最大生命的20%。每轮1次普通工作是向所选敌格报岸，不造成伤害；无预置台座或侧位已满就不开工，战中不凭空重造。",
+        "targetDescription": "一具登记过的吐釉机关",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "工坊继件",
+          "釉裂破甲",
+          "零件",
+          "侧位炮台"
+        ]
+      },
+      {
+        "atlasSkillId": "xs177-skill-4",
+        "name": "卸彩",
+        "desc": "台毁、退场或被撤时，剩余的1发釉珠随之作废；已碎的珠不产零件。主动开台已经占了本轮工作，不额外再报一次岸。",
+        "targetDescription": "台座及其弹仓",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "工坊继件",
+          "釉裂破甲",
+          "零件",
+          "侧位炮台"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs177/assets/portrait.webp",
   "battleImg": "content/cards/xs177/assets/portrait-cut.webp",
@@ -43,39 +103,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 报岸墨黑为主，翻鳞锡银为辅，碎釉孔_1796284861405-ziz51gtc65d_01.png",
         "sourceSha256": "1d8663a46397eed965deb0c10f6dba8009e814ac9a385e043302c4587dde8bae",
-        "sha256": "b252bbe07bacf0b941e901897d4b79fa4217e93017586fddbe58a9ee2dfb0001",
+        "sha256": "4c6592904ddf863152ade50be603a89b3e949790888aabe3c41d456fd80caef3",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 263158,
-        "originalWebpSha256": "4c6592904ddf863152ade50be603a89b3e949790888aabe3c41d456fd80caef3",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-40857be7-e971-47e1-85b2-00e636e91d18.png",
         "sourceSha256": "2eb4691b69a98b2482a6136104c8734ed6b2e7e3cfa8cb0e467114fd8f3fa17a",
-        "sha256": "7fdfdd238c5806237f9e30683a39bfb936ef43e825c1926b4bacc70c871ce50f",
+        "sha256": "2a1e490fd89dbdffa4e1cc1d854c423e910b3878e48525eec6aa1986394ffcec",
         "width": 1024,
         "height": 1535,
         "transparentFraction": 0.616373,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 243900,
-        "originalWebpSha256": "2a1e490fd89dbdffa4e1cc1d854c423e910b3878e48525eec6aa1986394ffcec",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -315,25 +365,18 @@
     "small": "self load",
     "ultimate": "one fireGlaze"
   },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "请旧件",
+    "desc": "对一名敌人造成20%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 0.2
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 25,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs177/card.json",
-      "sha256": "1256a5ff7380698a2c88f8285b3ef4b2d9c0b42f3a4077722cb38eee2e5aa7f5",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 25
 }

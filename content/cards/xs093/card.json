@@ -1,0 +1,676 @@
+{
+  "id": "xs093",
+  "name": "濮鳃娘",
+  "rarity": "S",
+  "elem": "water",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#65c9d9",
+  "desc": "濮鳃娘给盐海的溺亡者刻像。第一位顾客是个没钱的孩子，她只收了他刚换下的一颗乳牙。后来她掀翻了盐海七户的盐税栅，成了码头人争相歌颂的英雄，刻像也涨了价：有钱人出船板，穷人却非得交一颗好牙不可。磨刀的燕勒青问她还认不认得那颗乳牙。她数了整晚，才发现自己连哪个孩子来过都记不得了。",
+  "base": {
+    "hp": 1343,
+    "atk": 304,
+    "def": 98,
+    "spd": 103,
+    "spAtk": 186,
+    "spDef": 90,
+    "cr": 13,
+    "cd": 158,
+    "ehr": 4,
+    "res": 14
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs093-basic",
+      "name": "濮鳃娘·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs093-skill-1",
+      "name": "涌齿",
+      "desc": "造成 190% 物攻，目标潮湿时额外 60% 物攻。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "三排借浪：目标施放前已有潮湿，且本次实际消耗3枚利齿时，对主目标额外造成15%物攻。每次施放一次，随原技能共同接受无效判定；不多添流血层数，不延长潮湿或借出第四排齿。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 190,
+          "unit": "%"
+        },
+        {
+          "value": 60,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs093-skill-2",
+      "name": "顺潮追",
+      "desc": "造成 300% 物攻，击杀后把溢出伤害的 30% 传给同列后排，最多 100% 物攻，不继续溢出。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 300,
+          "unit": "%"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 100,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs093-skill-3",
+        "name": "退咬",
+        "desc": "每次普攻获得一枚利齿，上限 3；小技能消耗全部，每枚添加 1 层流血（最多3）。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs093-skill-4",
+        "name": "认浪",
+        "desc": "潮湿时物攻 +20%、雷伤承伤 +20%，水带来的力量与雷弱点同时生效。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs093/assets/portrait.webp",
+  "battleImg": "content/cards/xs093/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs093.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs093.png",
+        "file": "portrait.webp",
+        "bytes": 499920
+      },
+      "battle": {
+        "sourceFile": "xs093.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs093.png",
+        "file": "portrait-cut.webp",
+        "bytes": 499920
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs093",
+    "number": 93,
+    "name": "濮鳃娘",
+    "title": "牙都长在雨里",
+    "rarity": "S",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "water",
+    "elementLabel": "潮",
+    "color": "#65c9d9",
+    "group": "无主之地",
+    "faction": "驮址，盐海刻像船，船头刻着新立的条件",
+    "origin": "天赋异能（涌齿、认浪）",
+    "address": "驮址，盐海刻像船，船头刻着新立的条件",
+    "biography": "濮鳃娘给盐海的溺亡者刻像。第一位顾客是个没钱的孩子，她只收了他刚换下的一颗乳牙。后来她掀翻了盐海七户的盐税栅，成了码头人争相歌颂的英雄，刻像也涨了价：有钱人出船板，穷人却非得交一颗好牙不可。磨刀的燕勒青问她还认不认得那颗乳牙。她数了整晚，才发现自己连哪个孩子来过都记不得了。",
+    "appearance": "潮齿的少女明艳灵动，浅铜色肤色衬着深靛蓝长发，几条细辫贴着耳侧收拢，辫中串着圆润的白贝。她的潮绿眼眸清澈，双颊各有三道浅银鳃纹，如贝壳上的柔细弧线。贝白束袖衬衣外罩靛青鱼鳞纹短马甲，潮绿裙摆错落成叶片，护腿长靴用细绳扎紧；腰侧挂着木刻刀和小小的水纹牙坠。她俯身捧起一枚湿木片，笑时露出一点小虎牙，眉梢也跟着轻扬。指腹擦过刻痕的动作很慢，像宁愿多等一道潮，也不肯把手里的轮廓刻坏。",
+    "event": "死者家属在雷雨天堵住她的船，要求返还曾换给她的牙。她本能地咬断缆绳逃跑，却先咬断了挂在自己身上的三串项链，把每粒牙都摆上船板。没有人能认出哪颗属于自己。最穷的老人把一把牙撒回海里，要求的不是退款，而是以后谁都不必拿身体换一尊像。她把这个条件刻在船头。师弟辛满潮仍唱她反税的歌，也不再删掉这段经过。",
+    "abilities": [
+      {
+        "name": "涌齿",
+        "description": "水涨到腰以上，鳃娘的下颌一错，旧齿后便有新齿推到前面，水里接连可以换上三排。第二排在浪下泛绿，很容易认。若她已被船工拖回甲板，头发衣服虽然还滴着水，再张口也不会多长出下一排。"
+      },
+      {
+        "name": "认浪",
+        "description": "六道弯鳃在水里感到的压迫并不相同，她偏过脸，便能辨出一堵浪里哪一处发力最重。那边或许是暗桩，也或许只是几名落水者拼命蹬腿。从鳃旁同样沉重的水压里，她不能断言究竟是谁，是不是有意朝她来的。"
+      },
+      {
+        "name": "顺潮追",
+        "description": "趁一股潮水尚未散开，她压倒挡在头一个位置的东西，还能被原来的水势再送一截，追到它后头的一个目标。等到浪脚分开，最后一段只是普通水声。哪怕更远处还有东西在水面上晃，也不归这次追势管。"
+      },
+      {
+        "name": "退咬",
+        "description": "卷人的缆结还在水里，她能把整排利齿留在结上，替人卡住那一下牵扯，让人从水流里退出来。落在缆结上的齿不能同时含在嘴里，这一回就少换一排。雷雨天鳃面全湿，她自己留在绳边的这刻，尤其难熬。"
+      }
+    ],
+    "related": "燕勒青（磨刀人）、辛满潮（师弟）、盐海七户的盐税栅",
+    "skills": [
+      {
+        "id": "xs093-skill-1",
+        "name": "涌齿",
+        "type": "小技能",
+        "target": "当前生命最高敌人",
+        "text": "造成 190% 物攻，目标潮湿时额外 60% 物攻。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "三排借浪：目标施放前已有潮湿，且本次实际消耗3枚利齿时，对主目标额外造成15%物攻。每次施放一次，随原技能共同接受无效判定；不多添流血层数，不延长潮湿或借出第四排齿。",
+        "visual": "腰际潮水竖成一道弯浪，六道鳃纹随水压依次发亮；三排利齿在浪下轮番泛绿，最后一排咬住蓝白潮线，把整道水势收进同一处缺口。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "涌齿",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 190,
+            "unit": "%"
+          },
+          {
+            "value": 60,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs093-skill-2",
+        "name": "顺潮追",
+        "type": "必杀",
+        "target": "常规单体",
+        "text": "造成 300% 物攻，击杀后把溢出伤害的 30% 传给同列后排，最多 100% 物攻，不继续溢出。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "",
+        "visual": "趁一股潮水尚未散开，她压倒挡在头一个位置的东西，还能被原来的水势再送一截，追到它后头的一个目标。等到浪脚分开，最后一段只是普通水声。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "顺潮追",
+        "quantities": [
+          {
+            "value": 300,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs093-skill-3",
+        "name": "退咬",
+        "type": "被动",
+        "target": "自身",
+        "text": "每次普攻获得一枚利齿，上限 3；小技能消耗全部，每枚添加 1 层流血（最多3）。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "卷人的缆结还在水里，她能把整排利齿留在结上，替人卡住那一下牵扯，让人从水流里退出来。落在缆结上的齿不能同时含在嘴里，这一回就少换一排。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "退咬",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs093-skill-4",
+        "name": "认浪",
+        "type": "被动",
+        "target": "自身",
+        "text": "潮湿时物攻 +20%、雷伤承伤 +20%，水带来的力量与雷弱点同时生效。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "六道弯鳃在水里感到的压迫并不相同，她偏过脸，便能辨出一堵浪里哪一处发力最重。那边或许是暗桩，也或许只是几名落水者拼命蹬腿。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "认浪",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs093-basic",
+      "name": "濮鳃娘·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "站进水后，下颌会忽然变宽，第二排利齿带着淡绿冷光，咧嘴时像从唇后推开一道有齿的潮水。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "涌齿",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1343,
+      "speed": 103,
+      "atk": 304,
+      "def": 98,
+      "spAtk": 186,
+      "spDef": 90
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与单体输出定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "涌齿 · 专精",
+        "text": "对该目标附加重伤 2 回合。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs094",
+        "targetIds": [
+          "xs094"
+        ],
+        "name": "濮鳃娘 × 燕勒青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +11%",
+        "percent": 11,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs038",
+        "targetIds": [
+          "xs038"
+        ],
+        "name": "濮鳃娘 × 蓝叩",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +10%",
+        "percent": 10,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs045",
+        "targetIds": [
+          "xs045"
+        ],
+        "name": "濮鳃娘 × 许单舟",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs094",
+        "name": "燕勒青",
+        "type": "生平原句",
+        "text": "磨刀的燕勒青问她还认不认得那颗乳牙。"
+      },
+      {
+        "targetId": "xs112",
+        "name": "辛满潮",
+        "type": "事件原句",
+        "text": "师弟辛满潮仍唱她反税的歌，也不再删掉这段经过。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Arlong",
+      "originalName": "阿龙",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "093-濮鳃娘牙都长在雨里",
+      "image": "assets/characters/Arlong.jpg",
+      "face": "assets/characters/Arlong-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c10+c11+c19+c23",
+      "originalSkillNames": [
+        "锯齿·水底猎杀",
+        "鲨鱼·齿轮碾杀",
+        "换齿",
+        "水中优势"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "首回合没有免费满怒；保护卡可抵消关键一次技能。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/single",
+        "anchorIds": [
+          "c10",
+          "c11",
+          "c19",
+          "c23"
+        ],
+        "anchorNames": [
+          "绯破",
+          "剑华",
+          "岚翎",
+          "夜萤"
+        ],
+        "anchorWeights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1112.5,
+          "atk": 257,
+          "def": 80,
+          "spd": 114.25,
+          "cr": 12.5,
+          "cd": 157.5,
+          "ehr": 3.75,
+          "res": 14.25
+        },
+        "anchorBase": {
+          "hp": 1279.375,
+          "atk": 308.4,
+          "def": 88,
+          "spd": 114.25,
+          "cr": 12.5,
+          "cd": 157.5,
+          "ehr": 3.75,
+          "res": 14.25
+        },
+        "original": {
+          "stats": {
+            "hp": 434,
+            "speed": 46,
+            "atk": 62,
+            "def": 37,
+            "spAtk": 38,
+            "spDef": 34
+          },
+          "base": {
+            "hp": 434,
+            "atk": 62,
+            "def": 37,
+            "spd": 46
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 413.333333333,
+          "mainAttack": 63,
+          "defense": 33.333333333,
+          "speed": 51.333333333
+        },
+        "factors": {
+          "hp": 1.05,
+          "mainAttack": 0.984126984,
+          "defense": 1.065,
+          "speed": 0.9
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.612903226,
+          "physicalDefense": 1.042253521,
+          "specialDefense": 0.957746479
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若她已被船工拖回甲板，头发衣服虽然还滴着水，再张口也不会多长出下一排。从鳃旁同样沉重的水压里，她不能断言究竟是谁，是不是有意朝她来的。",
+    "mechanic": {
+      "title": "牙都长在雨里",
+      "summary": "涌齿：造成 190% 物攻，目标潮湿时额外 60% 物攻。 顺潮追：造成 300% 物攻，击杀后把溢出伤害的 30% 传给同列后排，最多 100% 物攻，不继续溢出。",
+      "highlights": [
+        "涌齿",
+        "认浪",
+        "顺潮追",
+        "退咬"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "涌齿",
+        "text": "若她已被船工拖回甲板，头发衣服虽然还滴着水，再张口也不会多长出下一排。"
+      },
+      {
+        "name": "认浪",
+        "text": "从鳃旁同样沉重的水压里，她不能断言究竟是谁，是不是有意朝她来的。"
+      },
+      {
+        "name": "顺潮追",
+        "text": "哪怕更远处还有东西在水面上晃，也不归这次追势管。"
+      },
+      {
+        "name": "退咬",
+        "text": "雷雨天鳃面全湿，她自己留在绳边的这刻，尤其难熬。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：靛青与潮绿；辅色：贝白；点缀：铜金。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs093-basic",
+          "name": "濮鳃娘·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "站进水后，下颌会忽然变宽，第二排利齿带着淡绿冷光，咧嘴时像从唇后推开一道有齿的潮水。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "涌齿"
+        },
+        "skills": [
+          {
+            "id": "xs093-skill-1",
+            "name": "涌齿",
+            "type": "小技能",
+            "target": "当前生命最高敌人",
+            "text": "造成 190% 物攻，目标潮湿时额外 60% 物攻。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "三排借浪：目标施放前已有潮湿，且本次实际消耗3枚利齿时，对主目标额外造成15%物攻。每次施放一次，随原技能共同接受无效判定；不多添流血层数，不延长潮湿或借出第四排齿。",
+            "visual": "腰际潮水竖成一道弯浪，六道鳃纹随水压依次发亮；三排利齿在浪下轮番泛绿，最后一排咬住蓝白潮线，把整道水势收进同一处缺口。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "涌齿",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs093-skill-2",
+            "name": "顺潮追",
+            "type": "必杀",
+            "target": "常规单体",
+            "text": "造成 300% 物攻，击杀后把溢出伤害的 30% 传给同列后排，最多 100% 物攻，不继续溢出。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "",
+            "visual": "趁一股潮水尚未散开，她压倒挡在头一个位置的东西，还能被原来的水势再送一截，追到它后头的一个目标。等到浪脚分开，最后一段只是普通水声。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "顺潮追"
+          },
+          {
+            "id": "xs093-skill-3",
+            "name": "退咬",
+            "type": "被动",
+            "target": "自身",
+            "text": "每次普攻获得一枚利齿，上限 3；小技能消耗全部，每枚添加 1 层流血（最多3）。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "卷人的缆结还在水里，她能把整排利齿留在结上，替人卡住那一下牵扯，让人从水流里退出来。落在缆结上的齿不能同时含在嘴里，这一回就少换一排。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "退咬"
+          },
+          {
+            "id": "xs093-skill-4",
+            "name": "认浪",
+            "type": "被动",
+            "target": "自身",
+            "text": "潮湿时物攻 +20%、雷伤承伤 +20%，水带来的力量与雷弱点同时生效。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "六道弯鳃在水里感到的压迫并不相同，她偏过脸，便能辨出一堵浪里哪一处发力最重。那边或许是暗桩，也或许只是几名落水者拼命蹬腿。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "认浪"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "highHp p190",
+    "ultimate": "one p300"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

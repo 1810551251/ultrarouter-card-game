@@ -84,6 +84,9 @@ func gachaEquippedRefinement(own *GachaOwnedGirl) (GachaStats, []GachaRefinement
 			items = rules.Chips
 		}
 		for _, key := range slots {
+			if item, ok := parseGachaArtifactKey(key); ok && item.ChipV4 != nil {
+				continue
+			}
 			base, level, ok := splitGachaRefinement(key)
 			if !ok {
 				continue

@@ -2,6 +2,7 @@ package model
 
 import (
 	"errors"
+	"fmt"
 	"slices"
 	"time"
 
@@ -58,14 +59,15 @@ func spendGachaVoyageAttempts(state *GachaGameState, point *GachaVoyagePoint, co
 	if point == nil || point.DailyLimit == 0 {
 		return nil
 	}
-	used := state.Daily.VoyageAttempts[point.ID]
+	key := gachaVoyageAttemptKey(point)
+	used := state.Daily.VoyageAttempts[key]
 	if used < 0 || count < 1 || used > point.DailyLimit-count {
 		return ErrGachaVoyageLimit
 	}
 	if state.Daily.VoyageAttempts == nil {
 		state.Daily.VoyageAttempts = map[string]int{}
 	}
-	state.Daily.VoyageAttempts[point.ID] = used + count
+	state.Daily.VoyageAttempts[key] = used + count
 	return nil
 }
 
@@ -105,6 +107,18 @@ func sweepGachaVoyage(tx *gorm.DB, userID int, state *GachaGameState, intent Gac
 		}
 		trackGachaRunStart(&budget, now, now.UnixMilli())
 	}
+	requested := count
+	count, notices, err := verifyGachaDispatchSweep(state, point, count, intent.StopOnContract == nil || *intent.StopOnContract, now)
+	if err != nil {
+		return err
+	}
+	if count < requested {
+		budget = GachaGameState{Activity: state.Activity}
+		for range count {
+			trackGachaRunStart(&budget, now, now.UnixMilli())
+		}
+		notices = append(notices, fmt.Sprintf("密约已达成，执行%d/%d场；未执行场次不扣体力和次数、不发奖励", count, requested))
+	}
 	prizes := slices.Clone(point.SweepPrize)
 	seen := make(map[string]bool, len(prizes))
 	for index, prize := range prizes {
@@ -117,10 +131,6 @@ func sweepGachaVoyage(tx *gorm.DB, userID int, state *GachaGameState, intent Gac
 	if paid {
 		state.Token -= point.ExtraSweepPrice
 	} else if err := spendGachaVoyageAttempts(state, point, count); err != nil {
-		return err
-	}
-	notices, err := verifyGachaDispatchSweep(state, point, count)
-	if err != nil {
 		return err
 	}
 	drops, err := grantGachaVoyagePrize(state, prizes)

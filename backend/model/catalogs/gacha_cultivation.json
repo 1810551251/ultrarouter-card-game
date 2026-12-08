@@ -35,6 +35,24 @@
       510,
       600,
       700
+    ],
+    "B": [
+      100,
+      140,
+      180,
+      220,
+      260,
+      300,
+      360
+    ],
+    "A": [
+      100,
+      140,
+      180,
+      220,
+      260,
+      300,
+      360
     ]
   },
   "advanced_awakening": [
@@ -85,8 +103,8 @@
     12
   ],
   "weapon_cores": [
-    3,
-    6
+    80,
+    240
   ],
   "weapon_level_gates": [
     5,
@@ -100,7 +118,7 @@
   "weapon_rage_per_awake": 10,
   "weapon_vitality_per_awake": 3,
   "weapon_rune_level": 3,
-  "weapon_rune_ore": 8,
+  "weapon_rune_ore": 120,
   "engravings": {
     "edge": {
       "name": "刃纹",
@@ -133,7 +151,9 @@
       "S": 10,
       "R": 10,
       "SR": 5,
-      "SSR": 2
+      "SSR": 2,
+      "B": 10,
+      "A": 10
     },
     "legacy_dust_per_ore": 10
   },
@@ -266,6 +286,136 @@
         "name": "终章先声",
         "effect": "rage",
         "value": 20
+      }
+    ],
+    "assault": [
+      {
+        "star": 3,
+        "name": "抢先一步",
+        "effect": "rage",
+        "value": 5
+      },
+      {
+        "star": 6,
+        "name": "破阵锋芒",
+        "effect": "skill",
+        "value": 8
+      },
+      {
+        "star": 9,
+        "name": "饮露归刃",
+        "effect": "leech",
+        "value": 5
+      },
+      {
+        "star": 12,
+        "name": "连星绝刃",
+        "effect": "rage_gain",
+        "value": 10
+      }
+    ],
+    "caster": [
+      {
+        "star": 3,
+        "name": "聚光",
+        "effect": "rage",
+        "value": 6
+      },
+      {
+        "star": 6,
+        "name": "星火连篇",
+        "effect": "skill",
+        "value": 8
+      },
+      {
+        "star": 9,
+        "name": "余烬回响",
+        "effect": "rage_gain",
+        "value": 6
+      },
+      {
+        "star": 12,
+        "name": "极昼辉爆",
+        "effect": "skill",
+        "value": 12
+      }
+    ],
+    "sniper": [
+      {
+        "star": 3,
+        "name": "抢先一步",
+        "effect": "rage",
+        "value": 5
+      },
+      {
+        "star": 6,
+        "name": "破阵锋芒",
+        "effect": "skill",
+        "value": 8
+      },
+      {
+        "star": 9,
+        "name": "饮露归刃",
+        "effect": "leech",
+        "value": 5
+      },
+      {
+        "star": 12,
+        "name": "连星绝刃",
+        "effect": "rage_gain",
+        "value": 10
+      }
+    ],
+    "control": [
+      {
+        "star": 3,
+        "name": "启奏",
+        "effect": "rage",
+        "value": 6
+      },
+      {
+        "star": 6,
+        "name": "回旋节拍",
+        "effect": "rage_gain",
+        "value": 5
+      },
+      {
+        "star": 9,
+        "name": "守望星幕",
+        "effect": "shield",
+        "value": 8
+      },
+      {
+        "star": 12,
+        "name": "终章先声",
+        "effect": "rage",
+        "value": 20
+      }
+    ],
+    "healer": [
+      {
+        "star": 3,
+        "name": "晨祷",
+        "effect": "rage",
+        "value": 5
+      },
+      {
+        "star": 6,
+        "name": "回春之约",
+        "effect": "heal",
+        "value": 10
+      },
+      {
+        "star": 9,
+        "name": "庇佑之环",
+        "effect": "shield",
+        "value": 8
+      },
+      {
+        "star": 12,
+        "name": "生生回响",
+        "effect": "rage_gain",
+        "value": 12
       }
     ]
   },
@@ -1149,8 +1299,9 @@
   ],
   "individual": {
     "max_value": 31,
-    "gold": 160,
+    "gold": 1600,
     "solvent": 1,
+    "solvent_per_lock": 1,
     "lock_tokens": [
       0,
       12,
@@ -1162,27 +1313,27 @@
     "stats": [
       {
         "stat": "hp",
-        "step": 5
+        "step": 1
       },
       {
         "stat": "atk",
-        "step": 5
+        "step": 1
       },
       {
         "stat": "def",
-        "step": 5
+        "step": 1
+      },
+      {
+        "stat": "spAtk",
+        "step": 1
+      },
+      {
+        "stat": "spDef",
+        "step": 1
       },
       {
         "stat": "spd",
-        "step": 8
-      },
-      {
-        "stat": "cr",
-        "step": 8
-      },
-      {
-        "stat": "cd",
-        "step": 4
+        "step": 1
       }
     ]
   },
@@ -1243,7 +1394,7 @@
       6
     ],
     "ticket_ore": 8,
-    "draw_token": 8,
+    "draw_token": 80,
     "gem_sets": {
       "ruby": {
         "name": "燎原星阵",
@@ -1688,6 +1839,822 @@
     },
     "xs192": {
       "name": "夏秧·随身器具",
+      "stat": "atk"
+    },
+    "xs029": {
+      "name": "贺紬·随身器具",
+      "stat": "atk"
+    },
+    "xs032": {
+      "name": "岑枝哨·随身器具",
+      "stat": "atk"
+    },
+    "xs036": {
+      "name": "房晚墨·随身器具",
+      "stat": "atk"
+    },
+    "xs038": {
+      "name": "蓝叩·随身器具",
+      "stat": "atk"
+    },
+    "xs044": {
+      "name": "施凝脂·随身器具",
+      "stat": "atk"
+    },
+    "xs045": {
+      "name": "许单舟·随身器具",
+      "stat": "atk"
+    },
+    "xs046": {
+      "name": "戚流釉·随身器具",
+      "stat": "atk"
+    },
+    "xs047": {
+      "name": "乐斜明·随身器具",
+      "stat": "atk"
+    },
+    "xs048": {
+      "name": "温磬·随身器具",
+      "stat": "atk"
+    },
+    "xs050": {
+      "name": "鄂细沙·随身器具",
+      "stat": "atk"
+    },
+    "xs051": {
+      "name": "燕差池·随身器具",
+      "stat": "atk"
+    },
+    "xs053": {
+      "name": "汪迎砖·随身器具",
+      "stat": "def"
+    },
+    "xs054": {
+      "name": "卓井尺·随身器具",
+      "stat": "atk"
+    },
+    "xs055": {
+      "name": "麦昼更·随身器具",
+      "stat": "atk"
+    },
+    "xs057": {
+      "name": "郦还声·随身器具",
+      "stat": "atk"
+    },
+    "xs058": {
+      "name": "邝烛跑·随身器具",
+      "stat": "atk"
+    },
+    "xs059": {
+      "name": "翁笑函·随身器具",
+      "stat": "atk"
+    },
+    "xs060": {
+      "name": "唐止绯·随身器具",
+      "stat": "atk"
+    },
+    "xs061": {
+      "name": "廉载山·随身器具",
+      "stat": "atk"
+    },
+    "xs062": {
+      "name": "商笃·随身器具",
+      "stat": "atk"
+    },
+    "xs063": {
+      "name": "芮扣·随身器具",
+      "stat": "atk"
+    },
+    "xs064": {
+      "name": "庄钉月·随身器具",
+      "stat": "atk"
+    },
+    "xs065": {
+      "name": "禾阙·随身器具",
+      "stat": "atk"
+    },
+    "xs066": {
+      "name": "阮登盘·随身器具",
+      "stat": "def"
+    },
+    "xs067": {
+      "name": "危昙·随身器具",
+      "stat": "atk"
+    },
+    "xs068": {
+      "name": "葛枕秋·随身器具",
+      "stat": "atk"
+    },
+    "xs069": {
+      "name": "诸迎舟·随身器具",
+      "stat": "atk"
+    },
+    "xs070": {
+      "name": "霍幺娘·随身器具",
+      "stat": "atk"
+    },
+    "xs071": {
+      "name": "祝掩灯·随身器具",
+      "stat": "atk"
+    },
+    "xs072": {
+      "name": "鄂子磐·随身器具",
+      "stat": "atk"
+    },
+    "xs073": {
+      "name": "韩熨山·随身器具",
+      "stat": "def"
+    },
+    "xs074": {
+      "name": "郎旦虎·随身器具",
+      "stat": "def"
+    },
+    "xs075": {
+      "name": "熊归尺·随身器具",
+      "stat": "atk"
+    },
+    "xs076": {
+      "name": "曲泊金·随身器具",
+      "stat": "atk"
+    },
+    "xs077": {
+      "name": "严剪春·随身器具",
+      "stat": "atk"
+    },
+    "xs081": {
+      "name": "安沧稚·随身器具",
+      "stat": "atk"
+    },
+    "xs084": {
+      "name": "桑厘·随身器具",
+      "stat": "atk"
+    },
+    "xs085": {
+      "name": "花当午·随身器具",
+      "stat": "atk"
+    },
+    "xs086": {
+      "name": "贲泥城·随身器具",
+      "stat": "def"
+    },
+    "xs087": {
+      "name": "薛耳石·随身器具",
+      "stat": "def"
+    },
+    "xs088": {
+      "name": "喻琥珀·随身器具",
+      "stat": "def"
+    },
+    "xs089": {
+      "name": "勒天应·随身器具",
+      "stat": "atk"
+    },
+    "xs090": {
+      "name": "卞剪夜·随身器具",
+      "stat": "atk"
+    },
+    "xs091": {
+      "name": "田雾牙·随身器具",
+      "stat": "def"
+    },
+    "xs092": {
+      "name": "仝烟平·随身器具",
+      "stat": "atk"
+    },
+    "xs093": {
+      "name": "濮鳃娘·随身器具",
+      "stat": "atk"
+    },
+    "xs094": {
+      "name": "燕勒青·随身器具",
+      "stat": "atk"
+    },
+    "xs095": {
+      "name": "斐贡珠·随身器具",
+      "stat": "def"
+    },
+    "xs096": {
+      "name": "梁荻青·随身器具",
+      "stat": "atk"
+    },
+    "xs098": {
+      "name": "万同纸·随身器具",
+      "stat": "atk"
+    },
+    "xs099": {
+      "name": "岑渐白·随身器具",
+      "stat": "atk"
+    },
+    "xs100": {
+      "name": "谭滚银·随身器具",
+      "stat": "def"
+    },
+    "xs101": {
+      "name": "房绡生·随身器具",
+      "stat": "def"
+    },
+    "xs102": {
+      "name": "余映棠·随身器具",
+      "stat": "atk"
+    },
+    "xs103": {
+      "name": "衡见素·随身器具",
+      "stat": "def"
+    },
+    "xs104": {
+      "name": "芒织雨·随身器具",
+      "stat": "atk"
+    },
+    "xs105": {
+      "name": "柳黛舟·随身器具",
+      "stat": "atk"
+    },
+    "xs106": {
+      "name": "任迟沙·随身器具",
+      "stat": "atk"
+    },
+    "xs107": {
+      "name": "舒皂白·随身器具",
+      "stat": "atk"
+    },
+    "xs108": {
+      "name": "梁予渡·随身器具",
+      "stat": "atk"
+    },
+    "xs109": {
+      "name": "鄂夜行·随身器具",
+      "stat": "def"
+    },
+    "xs110": {
+      "name": "沈空袖·随身器具",
+      "stat": "atk"
+    },
+    "xs111": {
+      "name": "曲补春·随身器具",
+      "stat": "atk"
+    },
+    "xs112": {
+      "name": "辛满潮·随身器具",
+      "stat": "atk"
+    },
+    "xs113": {
+      "name": "郗无烛·随身器具",
+      "stat": "atk"
+    },
+    "xs114": {
+      "name": "陶青节·随身器具",
+      "stat": "def"
+    },
+    "xs116": {
+      "name": "鞠沉碧·随身器具",
+      "stat": "atk"
+    },
+    "xs117": {
+      "name": "闻起蛰·随身器具",
+      "stat": "atk"
+    },
+    "xs118": {
+      "name": "焦檐祖·随身器具",
+      "stat": "def"
+    },
+    "xs119": {
+      "name": "邰九禾·随身器具",
+      "stat": "atk"
+    },
+    "xs120": {
+      "name": "厉闻笙·随身器具",
+      "stat": "atk"
+    },
+    "xs122": {
+      "name": "桑阙音·随身器具",
+      "stat": "atk"
+    },
+    "xs124": {
+      "name": "游缺页·随身器具",
+      "stat": "atk"
+    },
+    "xs125": {
+      "name": "麦青杏·随身器具",
+      "stat": "atk"
+    },
+    "xs126": {
+      "name": "颜晚汀·随身器具",
+      "stat": "atk"
+    },
+    "xs127": {
+      "name": "靳飞灯·随身器具",
+      "stat": "def"
+    },
+    "xs128": {
+      "name": "尉琥珀·随身器具",
+      "stat": "atk"
+    },
+    "xs129": {
+      "name": "夏临丘·随身器具",
+      "stat": "def"
+    },
+    "xs130": {
+      "name": "凌若牙·随身器具",
+      "stat": "def"
+    },
+    "xs131": {
+      "name": "步逢蒲·随身器具",
+      "stat": "atk"
+    },
+    "xs132": {
+      "name": "魏月醒·随身器具",
+      "stat": "atk"
+    },
+    "xs133": {
+      "name": "阮冬眠·随身器具",
+      "stat": "def"
+    },
+    "xs134": {
+      "name": "范筠关·随身器具",
+      "stat": "atk"
+    },
+    "xs135": {
+      "name": "祝野杏·随身器具",
+      "stat": "atk"
+    },
+    "xs136": {
+      "name": "莫观岳·随身器具",
+      "stat": "def"
+    },
+    "xs138": {
+      "name": "晏向隅·随身器具",
+      "stat": "def"
+    },
+    "xs142": {
+      "name": "叶刻湾·随身器具",
+      "stat": "def"
+    },
+    "xs143": {
+      "name": "温荇·随身器具",
+      "stat": "atk"
+    },
+    "xs144": {
+      "name": "杜团·随身器具",
+      "stat": "atk"
+    },
+    "xs145": {
+      "name": "陆荠·随身器具",
+      "stat": "def"
+    },
+    "xs147": {
+      "name": "乔佩兰·随身器具",
+      "stat": "atk"
+    },
+    "xs149": {
+      "name": "谢绛·随身器具",
+      "stat": "atk"
+    },
+    "xs151": {
+      "name": "罗茴·随身器具",
+      "stat": "atk"
+    },
+    "xs152": {
+      "name": "郁宝瓶·随身器具",
+      "stat": "hp"
+    },
+    "xs154": {
+      "name": "郎小站·随身器具",
+      "stat": "atk"
+    },
+    "xs155": {
+      "name": "白照葵·随身器具",
+      "stat": "atk"
+    },
+    "xs156": {
+      "name": "石绵绵·随身器具",
+      "stat": "atk"
+    },
+    "xs158": {
+      "name": "魏横笛·随身器具",
+      "stat": "atk"
+    },
+    "xs159": {
+      "name": "奚逢雨·随身器具",
+      "stat": "atk"
+    },
+    "xs160": {
+      "name": "桑雪泥·随身器具",
+      "stat": "atk"
+    },
+    "xs161": {
+      "name": "蓝翠微·随身器具",
+      "stat": "atk"
+    },
+    "xs162": {
+      "name": "乌唤晴·随身器具",
+      "stat": "atk"
+    },
+    "xs163": {
+      "name": "苏焙月·随身器具",
+      "stat": "atk"
+    },
+    "xs164": {
+      "name": "梅小甑·随身器具",
+      "stat": "def"
+    },
+    "xs165": {
+      "name": "聂绯·随身器具",
+      "stat": "atk"
+    },
+    "xs166": {
+      "name": "涂白榆·随身器具",
+      "stat": "atk"
+    },
+    "xs169": {
+      "name": "方蛮·随身器具",
+      "stat": "atk"
+    },
+    "xs170": {
+      "name": "尹如晤·随身器具",
+      "stat": "atk"
+    },
+    "xs171": {
+      "name": "马双星·随身器具",
+      "stat": "atk"
+    },
+    "xs172": {
+      "name": "贝锦鲤·随身器具",
+      "stat": "atk"
+    },
+    "xs173": {
+      "name": "沈借青·随身器具",
+      "stat": "atk"
+    },
+    "xs174": {
+      "name": "田画眉·随身器具",
+      "stat": "atk"
+    },
+    "xs175": {
+      "name": "宋秋汐·随身器具",
+      "stat": "def"
+    },
+    "xs176": {
+      "name": "钟麦饴·随身器具",
+      "stat": "atk"
+    },
+    "xs178": {
+      "name": "孟凫青·随身器具",
+      "stat": "atk"
+    },
+    "xs179": {
+      "name": "葛枣·随身器具",
+      "stat": "atk"
+    },
+    "xs181": {
+      "name": "连芍·随身器具",
+      "stat": "atk"
+    },
+    "xs182": {
+      "name": "柴戎·随身器具",
+      "stat": "def"
+    },
+    "xs184": {
+      "name": "穆春杪·随身器具",
+      "stat": "hp"
+    },
+    "xs185": {
+      "name": "游佩桐·随身器具",
+      "stat": "def"
+    },
+    "xs186": {
+      "name": "梁木棉·随身器具",
+      "stat": "def"
+    },
+    "xs188": {
+      "name": "金粟·随身器具",
+      "stat": "atk"
+    },
+    "xs189": {
+      "name": "康千叶·随身器具",
+      "stat": "atk"
+    },
+    "xs190": {
+      "name": "蔺三秋·随身器具",
+      "stat": "atk"
+    },
+    "xs191": {
+      "name": "商孤灯·随身器具",
+      "stat": "def"
+    },
+    "xs193": {
+      "name": "闻电枝·随身器具",
+      "stat": "atk"
+    },
+    "xs194": {
+      "name": "汐衡·随身器具",
+      "stat": "atk"
+    },
+    "xs195": {
+      "name": "严血誓·随身器具",
+      "stat": "def"
+    },
+    "xs196": {
+      "name": "荆九棘·随身器具",
+      "stat": "def"
+    },
+    "xs197": {
+      "name": "林影裁·随身器具",
+      "stat": "atk"
+    },
+    "xs198": {
+      "name": "罗瞭望·随身器具",
+      "stat": "atk"
+    },
+    "xs199": {
+      "name": "祝厌胜·随身器具",
+      "stat": "atk"
+    },
+    "xs200": {
+      "name": "许断声·随身器具",
+      "stat": "atk"
+    },
+    "xs201": {
+      "name": "莫抄谱·随身器具",
+      "stat": "atk"
+    },
+    "xs202": {
+      "name": "秦薪炉·随身器具",
+      "stat": "atk"
+    },
+    "xs203": {
+      "name": "计漏·随身器具",
+      "stat": "atk"
+    },
+    "xs204": {
+      "name": "阮贼鹊·随身器具",
+      "stat": "atk"
+    },
+    "xs205": {
+      "name": "郑衡锤·随身器具",
+      "stat": "atk"
+    },
+    "xs206": {
+      "name": "白开鼓·随身器具",
+      "stat": "atk"
+    },
+    "xs207": {
+      "name": "傅埋桩·随身器具",
+      "stat": "atk"
+    },
+    "xs208": {
+      "name": "叶同枝·随身器具",
+      "stat": "atk"
+    },
+    "xs209": {
+      "name": "孟三釉·随身器具",
+      "stat": "atk"
+    },
+    "xs210": {
+      "name": "程借秤·随身器具",
+      "stat": "atk"
+    },
+    "xs211": {
+      "name": "焦熔芯·随身器具",
+      "stat": "atk"
+    },
+    "xs212": {
+      "name": "余守烛·随身器具",
+      "stat": "atk"
+    },
+    "xs213": {
+      "name": "江报风·随身器具",
+      "stat": "atk"
+    },
+    "xs214": {
+      "name": "石反照·随身器具",
+      "stat": "def"
+    },
+    "xs215": {
+      "name": "冉分界·随身器具",
+      "stat": "atk"
+    },
+    "xs216": {
+      "name": "蓝疫笺·随身器具",
+      "stat": "atk"
+    },
+    "xs217": {
+      "name": "陆续锋·随身器具",
+      "stat": "atk"
+    },
+    "xs218": {
+      "name": "许轮岗·随身器具",
+      "stat": "atk"
+    },
+    "xs219": {
+      "name": "隋望远·随身器具",
+      "stat": "atk"
+    },
+    "xs220": {
+      "name": "陶投子·随身器具",
+      "stat": "atk"
+    },
+    "xs221": {
+      "name": "卫对衡·随身器具",
+      "stat": "atk"
+    },
+    "xs222": {
+      "name": "樊独灯·随身器具",
+      "stat": "atk"
+    },
+    "xs223": {
+      "name": "连对影·随身器具",
+      "stat": "atk"
+    },
+    "xs224": {
+      "name": "邵穿云·随身器具",
+      "stat": "atk"
+    },
+    "xs225": {
+      "name": "卫铡影·随身器具",
+      "stat": "atk"
+    },
+    "xs226": {
+      "name": "衡分雨·随身器具",
+      "stat": "atk"
+    },
+    "xs227": {
+      "name": "白满瓢·随身器具",
+      "stat": "atk"
+    },
+    "xs228": {
+      "name": "唐回环·随身器具",
+      "stat": "atk"
+    },
+    "xs229": {
+      "name": "闻西渡·随身器具",
+      "stat": "atk"
+    },
+    "xs230": {
+      "name": "卢照径·随身器具",
+      "stat": "atk"
+    },
+    "xs231": {
+      "name": "尤转相·随身器具",
+      "stat": "atk"
+    },
+    "xs232": {
+      "name": "岑汲泉·随身器具",
+      "stat": "atk"
+    },
+    "xs233": {
+      "name": "周牵偶·随身器具",
+      "stat": "atk"
+    },
+    "xs234": {
+      "name": "鹿三桩·随身器具",
+      "stat": "atk"
+    },
+    "xs235": {
+      "name": "沈拼文·随身器具",
+      "stat": "atk"
+    },
+    "xs236": {
+      "name": "顾烟筒·随身器具",
+      "stat": "atk"
+    },
+    "xs237": {
+      "name": "葛磨暮·随身器具",
+      "stat": "atk"
+    },
+    "xs238": {
+      "name": "乔反律·随身器具",
+      "stat": "def"
+    },
+    "xs239": {
+      "name": "叶双桨·随身器具",
+      "stat": "atk"
+    },
+    "xs240": {
+      "name": "丁延更·随身器具",
+      "stat": "atk"
+    },
+    "xs241": {
+      "name": "何护线·随身器具",
+      "stat": "atk"
+    },
+    "xs242": {
+      "name": "柳守夜·随身器具",
+      "stat": "atk"
+    },
+    "xs243": {
+      "name": "唐并盾·随身器具",
+      "stat": "def"
+    },
+    "xs244": {
+      "name": "闻共弦·随身器具",
+      "stat": "atk"
+    },
+    "xs245": {
+      "name": "桑点将·随身器具",
+      "stat": "atk"
+    },
+    "xs246": {
+      "name": "季独奏·随身器具",
+      "stat": "atk"
+    },
+    "xs247": {
+      "name": "谢值班·随身器具",
+      "stat": "atk"
+    },
+    "xs248": {
+      "name": "齐同袍·随身器具",
+      "stat": "def"
+    },
+    "xs249": {
+      "name": "郁同调·随身器具",
+      "stat": "atk"
+    },
+    "xs250": {
+      "name": "顾分弦·随身器具",
+      "stat": "atk"
+    },
+    "xs251": {
+      "name": "孟退灯·随身器具",
+      "stat": "atk"
+    },
+    "xs252": {
+      "name": "宋终幕·随身器具",
+      "stat": "atk"
+    },
+    "xs253": {
+      "name": "苏晴伞·随身器具",
+      "stat": "atk"
+    },
+    "xs254": {
+      "name": "杜清帐·随身器具",
+      "stat": "atk"
+    },
+    "xs255": {
+      "name": "裘止甘·随身器具",
+      "stat": "atk"
+    },
+    "xs256": {
+      "name": "顾穿门·随身器具",
+      "stat": "atk"
+    },
+    "xs257": {
+      "name": "易虚枝·随身器具",
+      "stat": "atk"
+    },
+    "xs258": {
+      "name": "裴换班·随身器具",
+      "stat": "atk"
+    },
+    "xs259": {
+      "name": "伏禁格·随身器具",
+      "stat": "atk"
+    },
+    "xs260": {
+      "name": "高倒钩·随身器具",
+      "stat": "atk"
+    },
+    "xs261": {
+      "name": "温留烬·随身器具",
+      "stat": "def"
+    },
+    "xs262": {
+      "name": "梅换阵·随身器具",
+      "stat": "atk"
+    },
+    "xs263": {
+      "name": "段跳鸢·随身器具",
+      "stat": "atk"
+    },
+    "xs264": {
+      "name": "辛刺尾·随身器具",
+      "stat": "atk"
+    },
+    "xs265": {
+      "name": "岑猎雾·随身器具",
+      "stat": "atk"
+    },
+    "xs266": {
+      "name": "裴丝响·随身器具",
+      "stat": "atk"
+    },
+    "xs267": {
+      "name": "虞分剂·随身器具",
+      "stat": "atk"
+    },
+    "xs268": {
+      "name": "陆定极·随身器具",
+      "stat": "atk"
+    },
+    "xs269": {
+      "name": "曹借面·随身器具",
+      "stat": "atk"
+    },
+    "xs270": {
+      "name": "沈动静·随身器具",
+      "stat": "atk"
+    },
+    "xs271": {
+      "name": "钟两程·随身器具",
       "stat": "atk"
     }
   },

@@ -1,0 +1,84 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {JSDOM} = require('jsdom');
+const root = path.resolve(__dirname,'..');
+const read = file => fs.readFileSync(path.join(root,file),'utf8');
+const plain = value => JSON.parse(JSON.stringify(value));
+
+function fixture(t) {
+  const dom = new JSDOM(read('index.html'),{runScripts:'outside-only',url:'https://game.test/gacha/',pretendToBeVisual:true});
+  t.after(()=>dom.window.close());
+  const w=dom.window,d=w.document,calls=[],pending=[];
+  w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
+  const scripts=JSON.parse(read('frontend/manifest.json')).scripts.filter(p=>!p.endsWith('/main.js'));
+  const adapter='frontend/js/features/collection/bag-reference.js';if(!scripts.includes(adapter))scripts.push(adapter);
+  w.eval(scripts.map(read).join('\n;\n')+`
+    requireGame=()=>Store.ready();renderTopbar=()=>{};toast=()=>{};
+    window.bagTest={Store,renderBag,selectWorkshopBag,GIRLS,gemKey,gemTemplate,
+      get save(){return SAVE;},set save(value){SAVE=value;}};
+  `);
+  const a=w.bagTest;
+  a.Store.profile=Object.fromEntries(['cultivation','equipment','training','items','carry','artifact_grades','gems','chips_v4','curios','market','cases'].map(key=>[key,JSON.parse(read(`backend/model/catalogs/gacha_${key}.json`))]));
+  a.Store.ready=()=>true;a.Store.sessionEpoch=1;
+  a.save={gold:10000,stamina:10,token:50,multi:2,girls:{c01:{star:2,shards:5}},squad:['c01'],mats:{stamina_pack_30:3,forge_ore:12,gem_ticket:2,summon_sr_choice:1,curio_ticket:4},
+    gem_inventory:{},chip_inventory:{},curio_inventory:{},carry_inventory:{},sigils:{},casebook:{evidence:{ember:2}},progression:{days:[],weeks:[],permits:3,marks:4}};
+  a.Store.mutate=(action,fields)=>{calls.push([action,plain(fields)]);return new Promise(resolve=>pending.push(resolve));};
+  d.body.dataset.page='page-bag';
+  a.renderBag();
+  return {w,d,a,calls,pending};
+}
+
+test('reference bag lists server inventory and combines category, search and quality filters without changing stock',t=>{
+  const {w,d,a}=fixture(t),before=plain(a.save);
+  assert.ok(d.querySelector('.bag-header'));
+  assert.equal(d.querySelectorAll('.category-nav > button').length,6);
+  assert.ok([...d.querySelectorAll('.tile-name')].some(node=>node.textContent.includes('体力')));
+  d.querySelector('[data-bag-tab="supplies"]').click();
+  d.querySelector('[data-bag-group="tickets"]').click();
+  assert.equal(d.querySelectorAll('.inventory-tile').length,3);
+  const search=d.getElementById('bag-search');search.value='寄存';search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  assert.equal(d.querySelectorAll('.inventory-tile').length,1);
+  const quality=d.getElementById('bag-quality');quality.value='white';quality.dispatchEvent(new w.Event('change',{bubbles:true}));
+  assert.equal(d.querySelectorAll('.inventory-tile').length,0);
+  d.querySelector('[data-clear-filters]').click();
+  assert.equal(d.querySelectorAll('.inventory-tile').length,3);
+  a.selectWorkshopBag('gems');
+  assert.equal(d.querySelector('[data-bag-tab="equipment"]').getAttribute('aria-pressed'),'true');
+  assert.equal(d.querySelector('[data-bag-group="gems"]').getAttribute('aria-pressed'),'true');
+  assert.deepEqual(plain(a.save),before);
+});
+
+test('pack use waits for the server, suppresses repeated clicks and stops a failed batch without local rewards',async t=>{
+  const {w,d,a,calls,pending}=fixture(t),before=plain(a.save);
+  d.querySelector('[data-bag-item="stamina_pack_30"]').click();
+  const input=d.querySelector('#item-detail [data-pack-quantity]');input.value='3';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+  const button=d.querySelector('#item-detail [data-bag-use-pack]');button.click();button.click();
+  assert.deepEqual(calls,[['use_stamina_pack',{item_id:'stamina_pack_30'}]]);
+  assert.deepEqual(plain(a.save),before);
+  assert.equal(button.disabled,true);
+  pending.shift()(null);await new Promise(resolve=>setTimeout(resolve,0));
+  assert.equal(calls.length,1);
+  assert.deepEqual(plain(a.save),before);
+  assert.equal(d.querySelector('#item-detail [data-bag-use-pack]').disabled,false);
+  d.querySelector('#item-detail [data-pack-quantity]').value='2';d.querySelector('#item-detail [data-bag-use-pack]').click();
+  a.Store.sessionEpoch++;
+  pending.shift()({drops:['体力 +30']});await new Promise(resolve=>setTimeout(resolve,0));
+  assert.equal(calls.length,2,'old account response must not issue another pack mutation');
+  assert.deepEqual(plain(a.save),before);
+});
+
+test('mobile selection opens details, account changes reset filters and item selection',t=>{
+  const {w,d,a}=fixture(t);
+  w.matchMedia=()=>({matches:true});
+  d.querySelector('[data-bag-item="forge_ore"]').click();
+  assert.equal(d.querySelector('#modal-mask').classList.contains('hidden'),false);
+  assert.ok(d.querySelector('#modal-box .bag-reference-detail'));
+  a.selectWorkshopBag('materials','gear');a.Store.sessionEpoch++;
+  a.save.mats={};a.save.progression.permits=0;a.save.progression.marks=0;a.save.multi=0;a.save.casebook.evidence={};a.save.girls={};
+  a.renderBag();
+  assert.equal(d.querySelector('[data-bag-tab="all"]').getAttribute('aria-pressed'),'true');
+  assert.equal(d.querySelectorAll('.inventory-tile').length,0);
+  assert.ok(d.querySelector('.inventory-empty'));
+});

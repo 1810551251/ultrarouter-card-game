@@ -1,0 +1,644 @@
+{
+  "id": "xs120",
+  "name": "厉闻笙",
+  "rarity": "S",
+  "elem": "steel",
+  "role": "caster",
+  "atkType": "magic",
+  "fxColor": "#aebfd1",
+  "desc": "厉闻笙在炉京废钟厂长大，母亲是铸钟工。他的臂骨能当琴弦，最想演给她听。等她的听力日渐丧失，他反倒躲着不肯在家演奏。收铁的段鸣铁让他把手放在一口刚停响的废钟上，两人于是合办戏场，却为该不该卖给聋观众不同价的票吵翻。闻笙始终把听不到当作缺席，没有先问母亲究竟错过了什么。",
+  "base": {
+    "hp": 1192,
+    "atk": 152,
+    "def": 73,
+    "spd": 102,
+    "spAtk": 291,
+    "spDef": 101,
+    "cr": 8,
+    "cd": 150,
+    "ehr": 20,
+    "res": 15
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs120-basic",
+      "name": "厉闻笙·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs120-skill-1",
+      "name": "骨弦",
+      "desc": "各造成 140% 特攻；65% 概率沉默 1 回合。",
+      "targetDescription": "敌方后排",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 140,
+          "unit": "%"
+        },
+        {
+          "value": 65,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs120-skill-2",
+      "name": "声痕爆",
+      "desc": "造成3段各55%特攻：第一段减怒5，第二段添加声痕，第三段引爆声痕追加40%特攻；一次无效拦整首乐章。",
+      "targetDescription": "敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "尾音对拍：第一段实际减少目标怒气，且第三段成功引爆本次声痕时，引爆倍率由40%提高至50%特攻。每次施放一次，仍为原定三段；技能无效拦整首，不把地板声部记成声痕。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 55,
+          "unit": "%"
+        },
+        {
+          "value": 40,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs120-skill-3",
+        "name": "地板声部",
+        "desc": "普攻选同排全部敌人，各60%特攻；沉默中的厉闻笙无法奏音，改为常规100%物攻体术，不同时给两套伤害。",
+        "targetDescription": "敌方",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs120-skill-4",
+        "name": "截拍",
+        "desc": "每命中3个不同本体获得1个节拍，上限2；小技能消耗节拍，每点增加10%沉默基础概率；队友不无条件给他增攻。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs120/assets/portrait.webp",
+  "battleImg": "content/cards/xs120/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs120.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs120.png",
+        "file": "portrait.webp",
+        "bytes": 423630
+      },
+      "battle": {
+        "sourceFile": "xs120.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs120.png",
+        "file": "portrait-cut.webp",
+        "bytes": 423630
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs120",
+    "number": 120,
+    "name": "厉闻笙",
+    "title": "缺了尾音的乐师",
+    "rarity": "S",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "远岸来信",
+    "faction": "钉址，炉京废钟厂改成的戏场，贵包厢已改为共鸣地板站席",
+    "origin": "天赋异能（骨弦、截拍）",
+    "address": "钉址，炉京废钟厂改成的戏场，贵包厢已改为共鸣地板站席",
+    "biography": "厉闻笙在炉京废钟厂长大，母亲是铸钟工。他的臂骨能当琴弦，最想演给她听。等她的听力日渐丧失，他反倒躲着不肯在家演奏。收铁的段鸣铁让他把手放在一口刚停响的废钟上，两人于是合办戏场，却为该不该卖给聋观众不同价的票吵翻。闻笙始终把听不到当作缺席，没有先问母亲究竟错过了什么。",
+    "appearance": "厉闻笙是姿态轻盈的弦乐少女，黑紫中长发在耳侧卷出柔软弧度，右耳一枚黄铜钟舌耳饰随着偏头轻晃，像曲子里故意留白的尾音。她的紫灰眼睛温润，细眉微扬，粉色唇角常带一丝将要开口的笑。紫罗兰短披肩以银带扣在白色立领上，暗红束腰衬着不对称裙摆，长袜与软底短靴整齐贴合；胸前挂小巧铜鼓圈，双腕缠着纤细弦扣。她先低头用指腹校准弦线，再把双臂轻轻展开，深红细弦在指间绷出清楚的弧；那双眼仍望着伙伴，仿佛要等所有人准备好才弹下第一个音。",
+    "event": "守军进剧院拘人，知道闻笙惯在第三拍引爆声痕，提前捂住了耳朵。他没有继续把声音追向人群，改用脚跟敲下终拍，给后台演员发出撤场暗号。母亲在楼上用脚回了一个小时候教他的切分拍。他才明白，她从没错过所有音乐，亲手将贵包厢改为有共鸣地板的站席。她坚持买票，理由是付了钱才能挑错。",
+    "abilities": [
+      {
+        "name": "骨弦",
+        "description": "他弓起一肘，另一手往肘窝里拨了一下，深红的弦音从骨头里出来，在胸前鼓圈上兜出一个低音。同排听见它的人，会在同一拍上猛然觉得胸腔里也有这么一面鼓。听不见的观众仍在照自己的拍子鼓掌，丝毫不乱。"
+      },
+      {
+        "name": "截拍",
+        "description": "开头那个短音戛然而止，搬布景的人以为自己还攥着帘绳，手指却松了，绳结从掌中滑下半尺。他要接着奏，得再度张开肘弯。若有人趁这半拍按住他的胳膊，帘绳会自己垂稳，满场等不到第二声。"
+      },
+      {
+        "name": "声痕爆",
+        "description": "第一拍进耳，第二拍在同一个人耳中压出一道余音，像钟停后仍贴着耳廓嗡响的边沿。等第三拍赶到，那圈余音才向外一震，连那人手上的戏单也被抖开。旁边迟来一步的客人只听见后两拍，拿着同样薄的戏单，纸一点没动。"
+      },
+      {
+        "name": "地板声部",
+        "description": "他收起双肘，把低音交给脚跟。木板微微顶起站席上一排人的鞋底。演到戏中人犹豫的时候，他故意少踩一拍，楼上的母亲也能在那处空白里落下自己的脚跟。沿楼板传过去的是能用身子听的音乐，绝不会在谁耳里留下声痕。"
+      }
+    ],
+    "related": "段鸣铁（合办戏场的收铁人）、母亲（铸钟工）、守军",
+    "skills": [
+      {
+        "id": "xs120-skill-1",
+        "name": "骨弦",
+        "type": "小技能",
+        "target": "敌方后排",
+        "text": "各造成 140% 特攻；65% 概率沉默 1 回合。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他弓起一肘，另一手往肘窝里拨了一下，深红的弦音从骨头里出来，在胸前鼓圈上兜出一个低音。同排听见它的人，会在同一拍上猛然觉得胸腔里也有这么一面鼓。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "骨弦",
+        "quantities": [
+          {
+            "value": 140,
+            "unit": "%"
+          },
+          {
+            "value": 65,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs120-skill-2",
+        "name": "声痕爆",
+        "type": "必杀",
+        "target": "敌方全体",
+        "text": "造成3段各55%特攻：第一段减怒5，第二段添加声痕，第三段引爆声痕追加40%特攻；一次无效拦整首乐章。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "尾音对拍：第一段实际减少目标怒气，且第三段成功引爆本次声痕时，引爆倍率由40%提高至50%特攻。每次施放一次，仍为原定三段；技能无效拦整首，不把地板声部记成声痕。",
+        "visual": "肘窝骨弦拨出深红首音，鼓圈将第二拍推成贴耳的细环；第三声骤落，声痕由内向外炸成一道赤金音轮，挥起的戏单随余响悬在半空。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "声痕爆",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 55,
+            "unit": "%"
+          },
+          {
+            "value": 40,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs120-skill-3",
+        "name": "地板声部",
+        "type": "被动",
+        "target": "敌方",
+        "text": "普攻选同排全部敌人，各60%特攻；沉默中的厉闻笙无法奏音，改为常规100%物攻体术，不同时给两套伤害。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他收起双肘，把低音交给脚跟。木板微微顶起站席上一排人的鞋底。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "地板声部",
+        "quantities": [
+          {
+            "value": 60,
+            "unit": "%"
+          },
+          {
+            "value": 100,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs120-skill-4",
+        "name": "截拍",
+        "type": "被动",
+        "target": "自身",
+        "text": "每命中3个不同本体获得1个节拍，上限2；小技能消耗节拍，每点增加10%沉默基础概率；队友不无条件给他增攻。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "开头那个短音戛然而止，搬布景的人以为自己还攥着帘绳，手指却松了，绳结从掌中滑下半尺。他要接着奏，得再度张开肘弯。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "截拍",
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs120-basic",
+      "name": "厉闻笙·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "两肘刚一拉开，深红弦纹已经绷直，他却还在用眼睛数，台下的人都站好了没有。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "骨弦",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1192,
+      "speed": 102,
+      "atk": 152,
+      "def": 73,
+      "spAtk": 291,
+      "spDef": 101
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与范围输出定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "骨弦 · 专精",
+        "text": "对已沉默者改为减少 15 怒气。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs121",
+        "targetIds": [
+          "xs121"
+        ],
+        "name": "厉闻笙 × 段鸣铁",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +14%",
+        "percent": 14,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs040",
+        "targetIds": [
+          "xs040"
+        ],
+        "name": "厉闻笙 × 班蚀",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +10%",
+        "percent": 10,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs049",
+        "targetIds": [
+          "xs049"
+        ],
+        "name": "厉闻笙 × 莫垂星",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs121",
+        "name": "段鸣铁",
+        "type": "生平原句",
+        "text": "收铁的段鸣铁让他把手放在一口刚停响的废钟上，两人于是合办戏场，却为该不该卖给聋观众不同价的票吵翻。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "apoo",
+      "originalName": "阿普",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "120-厉闻笙缺了尾音的乐师",
+      "image": "assets/characters/apoo.jpg",
+      "face": "assets/characters/apoo-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c05",
+      "originalSkillNames": [
+        "音音·爆破节拍",
+        "音音·爆破乐章",
+        "听觉范围",
+        "音符残响"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "连接同时只有1条，硬控或净化能断开；黑胡子有15%承伤代价，体术、武器与独立召唤物不会被暗水一并封禁。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/area",
+        "anchorIds": [
+          "c05"
+        ],
+        "anchorNames": [
+          "霜音"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1080,
+          "atk": 240,
+          "def": 78,
+          "spd": 104,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 15
+        },
+        "anchorBase": {
+          "hp": 1242,
+          "atk": 288,
+          "def": 85.8,
+          "spd": 104,
+          "cr": 8,
+          "cd": 150,
+          "ehr": 20,
+          "res": 15
+        },
+        "original": {
+          "stats": {
+            "hp": 372,
+            "speed": 43,
+            "atk": 34,
+            "def": 31,
+            "spAtk": 65,
+            "spDef": 43
+          },
+          "base": {
+            "hp": 372,
+            "atk": 34,
+            "def": 31,
+            "spd": 43
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 387.5,
+          "mainAttack": 64.25,
+          "defense": 36.625,
+          "speed": 43.75
+        },
+        "factors": {
+          "hp": 0.96,
+          "mainAttack": 1.011673152,
+          "defense": 1.010238908,
+          "speed": 0.982857143
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.523076923,
+          "physicalDefense": 0.837837838,
+          "specialDefense": 1.162162162
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "听不见的观众仍在照自己的拍子鼓掌，丝毫不乱。若有人趁这半拍按住他的胳膊，帘绳会自己垂稳，满场等不到第二声。",
+    "mechanic": {
+      "title": "缺了尾音的乐师",
+      "summary": "骨弦：各造成 140% 特攻；65% 概率沉默 1 回合。 声痕爆：造成3段各55%特攻：第一段减怒5，第二段添加声痕，第三段引爆声痕追加40%特攻；一次无效拦整首乐章。",
+      "highlights": [
+        "骨弦",
+        "截拍",
+        "声痕爆",
+        "地板声部"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "骨弦",
+        "text": "听不见的观众仍在照自己的拍子鼓掌，丝毫不乱。"
+      },
+      {
+        "name": "截拍",
+        "text": "若有人趁这半拍按住他的胳膊，帘绳会自己垂稳，满场等不到第二声。"
+      },
+      {
+        "name": "声痕爆",
+        "text": "旁边迟来一步的客人只听见后两拍，拿着同样薄的戏单，纸一点没动。"
+      },
+      {
+        "name": "地板声部",
+        "text": "沿楼板传过去的是能用身子听的音乐，绝不会在谁耳里留下声痕。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "紫罗兰为主，暗红为辅，黄铜与银白点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs120-basic",
+          "name": "厉闻笙·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "两肘刚一拉开，深红弦纹已经绷直，他却还在用眼睛数，台下的人都站好了没有。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "骨弦"
+        },
+        "skills": [
+          {
+            "id": "xs120-skill-1",
+            "name": "骨弦",
+            "type": "小技能",
+            "target": "敌方后排",
+            "text": "各造成 140% 特攻；65% 概率沉默 1 回合。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他弓起一肘，另一手往肘窝里拨了一下，深红的弦音从骨头里出来，在胸前鼓圈上兜出一个低音。同排听见它的人，会在同一拍上猛然觉得胸腔里也有这么一面鼓。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "骨弦"
+          },
+          {
+            "id": "xs120-skill-2",
+            "name": "声痕爆",
+            "type": "必杀",
+            "target": "敌方全体",
+            "text": "造成3段各55%特攻：第一段减怒5，第二段添加声痕，第三段引爆声痕追加40%特攻；一次无效拦整首乐章。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "尾音对拍：第一段实际减少目标怒气，且第三段成功引爆本次声痕时，引爆倍率由40%提高至50%特攻。每次施放一次，仍为原定三段；技能无效拦整首，不把地板声部记成声痕。",
+            "visual": "肘窝骨弦拨出深红首音，鼓圈将第二拍推成贴耳的细环；第三声骤落，声痕由内向外炸成一道赤金音轮，挥起的戏单随余响悬在半空。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "声痕爆",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs120-skill-3",
+            "name": "地板声部",
+            "type": "被动",
+            "target": "敌方",
+            "text": "普攻选同排全部敌人，各60%特攻；沉默中的厉闻笙无法奏音，改为常规100%物攻体术，不同时给两套伤害。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他收起双肘，把低音交给脚跟。木板微微顶起站席上一排人的鞋底。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "地板声部"
+          },
+          {
+            "id": "xs120-skill-4",
+            "name": "截拍",
+            "type": "被动",
+            "target": "自身",
+            "text": "每命中3个不同本体获得1个节拍，上限2；小技能消耗节拍，每点增加10%沉默基础概率；队友不无条件给他增攻。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "开头那个短音戛然而止，搬布景的人以为自己还攥着帘绳，手指却松了，绳结从掌中滑下半尺。他要接着奏，得再度张开肘弯。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "截拍"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "back m140 silence65",
+    "ultimate": "all m55x3 echo"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

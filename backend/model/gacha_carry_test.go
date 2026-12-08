@@ -43,7 +43,7 @@ func runGachaCarryMatrix(t *testing.T, now time.Time) {
 		assert.Equal(t, 1, made.Save.CarryInventory[lens])
 		assert.Zero(t, made.Save.Mats["route_badge"])
 		assert.Zero(t, made.Save.Mats["forge_ore"])
-		assert.Equal(t, made, apply(craft))
+		assertGachaWireEqual(t, made, apply(craft))
 		badEquip := equip
 		badEquip.GirlID = &missing
 		_, err = model.ApplyGachaAction(user.Id, badEquip, now)
@@ -63,7 +63,7 @@ func runGachaCarryMatrix(t *testing.T, now time.Time) {
 		removed := apply(remove)
 		assert.Equal(t, 1, removed.Save.CarryInventory[banner])
 		assert.Empty(t, removed.Save.Girls[hero].Carry)
-		assert.Equal(t, removed, apply(remove))
+		assertGachaWireEqual(t, removed, apply(remove))
 		assert.Equal(t, profile.Save.Gold, removed.Save.Gold)
 		craft.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, craft, now)

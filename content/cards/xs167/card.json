@@ -3,7 +3,7 @@
   "name": "井阿缃",
   "rarity": "SSR",
   "elem": "earth",
-  "role": "adps",
+  "role": "caster",
   "atkType": "magic",
   "fxColor": "#c6ac80",
   "desc": "阿缃的窑长年给大户烧瓷，却只让她负责筛废品。她私藏一架开片的次盏，因为釉裂的声音反比好瓷多出几种调。有位从盐海来的女客不要好货，指着废架要全部买走。阿缃把最贵的一只也混进去，想看对方懂不懂行；对方只问哪一只能教她亲手做。",
@@ -21,20 +21,80 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs167-basic",
       "name": "井阿缃·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs167-skill-1",
       "name": "试片",
-      "desc": "对一名敌人造成160%攻击伤害。",
-      "target": "enemy",
+      "desc": "用随身两份釉样之一标定目标硬壳。",
+      "targetDescription": "一名敌方本体",
       "cooldown": 2,
-      "mult": 1.6
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "釉裂破甲",
+        "釉纹",
+        "三层开片",
+        "双防"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs167-skill-2",
+      "name": "攒纹",
+      "desc": "在已验壳叩两纹。普攻命中该壳也添一纹，三纹开片清层，追80%特攻、双防降低20%两次目标行动。",
+      "targetDescription": "一名仍有硬釉的敌方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "",
+      "tags": [
+        "釉裂破甲",
+        "釉纹",
+        "三层开片",
+        "双防"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs167-skill-3",
+        "name": "三声开片",
+        "desc": "本人普攻命中已验的硬釉时加1纹，每轮1次。第三纹合时清空该壳全部纹，追80%特攻并使其双防下降20%，持续目标2次行动。不凑别人的格、不重复结算同组三纹。",
+        "targetDescription": "同一硬釉上的三道纹",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "盏底歪名：第三道纹若由阿缃本人普攻补齐，碎釉追段由80%提高至90%特攻；双防降幅不变。",
+        "tags": [
+          "釉裂破甲",
+          "釉纹",
+          "三层开片",
+          "双防"
+        ]
+      },
+      {
+        "atlasSkillId": "xs167-skill-4",
+        "name": "认生胎",
+        "desc": "破甲只刷新，不相乘；露出生胎的2次行动内不能在该壳重新计纹或抢开。净化掉破甲不会把已碎的壳还原，过窗后要重新试片。",
+        "targetDescription": "开片后的目标",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "釉裂破甲",
+          "釉纹",
+          "三层开片",
+          "双防"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs167/assets/portrait.webp",
   "battleImg": "content/cards/xs167/assets/portrait-cut.webp",
@@ -43,39 +103,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 窑釉缃黄为主，试盏瓷青为辅，胎土暖_1796284602948-ckwoydpgcm7_01.png",
         "sourceSha256": "ebfe17ccd4af0cfcf6e66203076ee98f05d6886c1d4da95640b43c5fa773cbb9",
-        "sha256": "d024716880185c3d1aab3c0be295d21d8fe7fe059696943cfa380f2d912bda21",
+        "sha256": "4b45b2c25f86087c69c71c0976ef22ef67bec34300bc19a2d9dec10015e2566c",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 247562,
-        "originalWebpSha256": "4b45b2c25f86087c69c71c0976ef22ef67bec34300bc19a2d9dec10015e2566c",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-890d9545-7967-44e9-b710-6e731d77067c.png",
         "sourceSha256": "805d62a429e9225a4b78c29576b908202b7ef7b178c6c529a14b14feccc79696",
-        "sha256": "dfbb40567d57430049048603c534d2cc6bef9b9ed7845af2432fa16196a61c22",
+        "sha256": "2d80e0b21c7c90d0fcc58f522523315360b13d0667665d1d7d4dc8d67b4d53b2",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.644498,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 184370,
-        "originalWebpSha256": "2d80e0b21c7c90d0fcc58f522523315360b13d0667665d1d7d4dc8d67b4d53b2",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -307,25 +357,18 @@
     "small": "one shell",
     "ultimate": "shell glaze2"
   },
+  "combatProfile": "company",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "试片",
+    "desc": "对一名敌人造成160%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 1.6
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 25,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs167/card.json",
-      "sha256": "2698ae0071d5dc89de14f6fc459fd1f938bcb4a744b887266e29df306703b814",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 25
 }

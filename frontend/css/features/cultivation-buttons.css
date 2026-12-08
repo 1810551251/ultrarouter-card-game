@@ -1,0 +1,102 @@
+/* Match the character cultivation reference after the shared button skins. */
+body :is(#page-squad, #modal-box:has(.hero-workshop), #ws-submodal) .gbtn {
+  background: var(--surface-solid-2);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+  text-shadow: none;
+}
+body :is(#page-squad, #modal-box:has(.hero-workshop), #ws-submodal) .gbtn::after {
+  content: none;
+}
+body :is(#page-squad, #modal-box:has(.hero-workshop), #ws-submodal) .gbtn:hover:not(:disabled) {
+  border-color: var(--border-ice);
+  background: linear-gradient(180deg, var(--surface-1), var(--surface-1));
+}
+body :is(#page-squad, #modal-box:has(.hero-workshop), #ws-submodal) .gbtn-primary {
+  background: linear-gradient(180deg, #286cc6 0%, #2056a5 100%);
+  border-color: rgba(118, 186, 255, 0.68);
+  color: #fff;
+}
+body :is(#page-squad, #modal-box:has(.hero-workshop), #ws-submodal) .gbtn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2d70c8 0%, #255fb4 100%);
+  border-color: #9bceff;
+}
+body :is(#page-squad, #modal-box:has(.hero-workshop), #ws-submodal) .gbtn-gold {
+  background: linear-gradient(180deg, #f6d285 0%, #d9a243 100%);
+  border-color: rgba(255, 226, 163, 0.82);
+  color: #1b1408;
+}
+body :is(#page-squad, #modal-box:has(.hero-workshop), #ws-submodal) .gbtn-gold:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffe09b 0%, #e3ae4e 100%);
+  border-color: #fff0c2;
+}
+body :is(#page-squad, #modal-box:has(.hero-workshop), #ws-submodal) .gbtn:disabled {
+  background: var(--surface-solid-2);
+  border-color: rgba(148, 179, 224, 0.18);
+  color: var(--text-2);
+  box-shadow: none;
+  text-shadow: none;
+  filter: none;
+  opacity: 1;
+}
+#modal-box .hero-workshop :is(.cultivation-buttons, .cultivation-star) .gbtn:disabled {
+  filter: grayscale(0.88);
+}
+
+#page-squad .team-tabs .team-tab-btn {
+  padding: 6px 11px;
+  min-width: auto;
+  font-family: revert;
+  justify-content: normal;
+  gap: 5px;
+  clip-path: none;
+}
+#page-squad .team-tabs .team-tab-btn:not(.is-active) {
+  box-shadow: none;
+  opacity: 1;
+}
+
+body #ws-submodal .ws-command:not(.is-accent):not(:disabled) {
+  background: linear-gradient(180deg, #fff, #edf5f3);
+  color: var(--ui-ink);
+}
+body #ws-submodal .ws-command:not(.is-accent):hover:not(:disabled) {
+  background: #e5f3f0;
+  border-color: var(--ui-teal);
+}
+
+#modal-box .hero-workshop .ws-node {
+  width: 18%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #293e47;
+  color: #c8b991;
+  border: 2px solid var(--border-subtle);
+  border-radius: 50%;
+  clip-path: none;
+  filter: none;
+}
+#modal-box .hero-workshop .ws-node::before {
+  content: none;
+}
+#modal-box .hero-workshop .ws-node small {
+  position: static;
+  color: #f3e4bf;
+}
+#modal-box .hero-workshop .ws-node:is(.is-filled, .is-ready) {
+  background: #182f3a;
+  border-color: var(--item);
+  color: var(--item);
+}
+#modal-box .hero-workshop .ws-node.is-closed {
+  border-style: dashed;
+  color: #a8bac0;
+  opacity: 1;
+}
+#modal-box .hero-workshop .ws-node.is-selected {
+  border-style: solid;
+  border-color: var(--border-gold);
+}
+#modal-box .hero-workshop .ws-node:disabled {
+  opacity: 1;
+}

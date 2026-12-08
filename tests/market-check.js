@@ -10,6 +10,7 @@ function player(t) {
  const dom=new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal-box"></div></body>',{runScripts:"dangerously"});
  t.after(()=>dom.window.close());const w=dom.window,calls=[];
  const state={token:300,stamina:45,staminaMax:120,daily:{shopBought:{}},mats:{arena_coin:35,stamina_pack_30:1},market:{slot:1000,next:2000,token_slot:500,token_next:5000,bought:{}}};
+ w.eval(read("frontend/js/shared/ui.js"));
  Object.assign(w,{SAVE:state,Store:{profile:{market,items:JSON.parse(read("backend/model/catalogs/gacha_items.json"))},sessionEpoch:3,ready:()=>true,serverNow:()=>1500,mutate:async(action,fields)=>{calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;}},requireGame:()=>true,esc:String,nav:()=>{},showModal:html=>{w.document.getElementById("modal-box").innerHTML=html;},closeModal:()=>{w.document.getElementById("modal-box").innerHTML="";},renderTopbar:()=>{},toast:()=>{},fleetLoad:async()=>{},renderBag:()=>{},SITE_ACCOUNT:{quota:5000000},quotaToE:value=>value/500000});
  w.eval(read("frontend/js/features/economy/market.js"));return {w,calls,state,body:w.document.getElementById("shop-body"),modal:w.document.getElementById("modal-box")};
 }

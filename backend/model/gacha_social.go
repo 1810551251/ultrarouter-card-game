@@ -12,7 +12,7 @@ import (
 )
 
 const GachaArenaDailyLimit = 5
-const gachaPowerVersion = 9
+const gachaPowerVersion = 10
 
 var (
 	ErrGachaShopLimit    = errors.New("personal shop stock is unavailable")
@@ -44,10 +44,28 @@ type GachaArenaResult struct {
 	Report *GachaBattleReport `json:"report"`
 }
 type GachaPublicGirl struct {
-	ID    string `json:"id"`
-	Level int    `json:"level"`
-	Star  int    `json:"star"`
+	ID        string               `json:"id"`
+	Level     int                  `json:"level"`
+	Star      int                  `json:"star"`
+	Training  *GachaPublicTraining `json:"training,omitempty"`
+	Awakening int                  `json:"awakening,omitempty"`
 }
+
+// Only the visible breakthrough stage is public, not private training allocations.
+type GachaPublicTraining struct {
+	Grade int `json:"grade"`
+	Plus  int `json:"plus"`
+}
+
+func gachaPublicGirl(id string, own *GachaOwnedGirl) GachaPublicGirl {
+	card := GachaPublicGirl{ID: id, Level: own.Level, Star: own.Star, Awakening: own.Awakening}
+	card.Training = &GachaPublicTraining{}
+	if own.Training != nil {
+		card.Training.Grade, card.Training.Plus = own.Training.Grade, own.Training.Plus
+	}
+	return card
+}
+
 type GachaCompetitor struct {
 	UserID      int               `json:"user_id"`
 	Name        string            `json:"name"`
@@ -80,6 +98,10 @@ func GachaSquadPower(state *GachaGameState) (int, error) {
 	}
 	power := 0
 	for _, u := range units {
+		if state.reformEnabled() {
+			power += gachaPowerRating(u).Total
+			continue
+		}
 		critExpectation := 1 + float64(u.CR)*float64(u.CD)/10_000
 		base := float64(u.Atk)*2.2*critExpectation + float64(u.MaxHP)*0.35 + float64(u.Def)*1.6 + float64(u.Spd)*3 + float64(u.EHR)*2 + float64(u.Res)*2
 		power += int(math.Round(base * (1 + float64(u.Awakening)*gachaAwakeningPowerWeights[u.Branch])))
@@ -103,7 +125,11 @@ func InitializeGachaPower() error {
 			var state GachaGameState
 			power := 0
 			if common.Unmarshal([]byte(player.State), &state) == nil && migrateGachaEffort(&state) == nil {
-				power, _ = GachaSquadPower(&state)
+				// Index-only projection: do not persist a ledger or any migrated assets.
+				state.CardInvestmentEdition = 1
+				if migrateGachaReform(&state) == nil {
+					power, _ = GachaSquadPower(&state)
+				}
 			}
 			if err := DB.Model(&GachaPlayer{}).Where("user_id = ? AND revision = ? AND power_version < ?", player.UserID, player.Revision, gachaPowerVersion).
 				UpdateColumns(map[string]any{"power": power, "power_version": gachaPowerVersion, "arena_points": state.Arena.Points}).Error; err != nil {
@@ -152,7 +178,7 @@ func GetGachaSocial(userID int) (*GachaSocialView, error) {
 			entry.Squad = []GachaPublicGirl{}
 			for _, id := range state.Squad {
 				if own := state.Girls[id]; own != nil {
-					entry.Squad = append(entry.Squad, GachaPublicGirl{ID: id, Level: own.Level, Star: own.Star})
+					entry.Squad = append(entry.Squad, gachaPublicGirl(id, own))
 				}
 			}
 			entry.State = ""
@@ -201,5 +227,5 @@ func simulateGachaArena(attack, defense *GachaGameState, rng *rand.Rand) (*Gacha
 		report.Waves[0] = append(report.Waves[0], u.GachaBattleUnit)
 	}
 	b := &gachaCombat{allies: allies, waves: [][]*gachaCombatUnit{enemies}, rng: rng, formula: gachaCatalog.Formula, report: report, pvp: true}
-	return b.fight(60), nil
+	return b.run(60)
 }

@@ -57,46 +57,46 @@ func TestDispatchClocksHaveExactlyOneSolutionAndOneAward(t *testing.T) {
 	}
 	result := &GachaActionResult{}
 	guess := dispatchTestIntent("clock_align", day, miss, 1)
-	require.NoError(t, applyGachaDispatch(state, guess, result))
-	require.Error(t, applyGachaDispatch(state, guess, result))
+	require.NoError(t, applyGachaDispatch(state, guess, result, now))
+	require.Error(t, applyGachaDispatch(state, guess, result, now))
 	require.Zero(t, state.Mats["gear_thread"])
 	guess = dispatchTestIntent("clock_align", day, win, 2)
 	state.Mats["gear_thread"] = gachaMaxResource
-	require.ErrorIs(t, applyGachaDispatch(state, guess, result), ErrGachaCapacity)
+	require.ErrorIs(t, applyGachaDispatch(state, guess, result, now), ErrGachaCapacity)
 	require.Len(t, clock.Guesses, 1)
 	require.False(t, clock.Solved)
 	state.Mats["gear_thread"] = 0
-	require.NoError(t, applyGachaDispatch(state, guess, result))
-	require.Error(t, applyGachaDispatch(state, guess, result))
+	require.NoError(t, applyGachaDispatch(state, guess, result, now))
+	require.Error(t, applyGachaDispatch(state, guess, result, now))
 	require.Equal(t, 3, state.Mats["gear_thread"])
 	require.NoError(t, syncGachaDispatch(state, 17, now))
 	tomorrow := now.AddDate(0, 0, 1)
 	regenGachaState(state, tomorrow)
 	require.NoError(t, syncGachaDispatch(state, 17, tomorrow))
 	require.Empty(t, state.Daily.Dispatch.Clock.Guesses)
-	require.Error(t, applyGachaDispatch(state, guess, result))
+	require.Error(t, applyGachaDispatch(state, guess, result, now))
 }
 func TestDispatchRelicsRequireSpecificArchiveAndFreezeOnlyLeader(t *testing.T) {
-	state, _ := dispatchTestState(t)
+	state, now := dispatchTestState(t)
 	stock := gachaEvidence(state)
 	stock["echo"], stock["ember"] = 3, 1
 	state.Casebook.Endings["silent_bell"] = map[string]int{"filed": 1}
 	result := &GachaActionResult{}
 	bind := dispatchTestIntent("relic_bind", "bell", "", 0)
-	require.Error(t, applyGachaDispatch(state, bind, result))
+	require.Error(t, applyGachaDispatch(state, bind, result, now))
 	require.Equal(t, 3, stock["echo"])
 	state.Casebook.Endings["silent_bell"]["revealed"] = 1
-	require.NoError(t, applyGachaDispatch(state, bind, result))
-	require.Error(t, applyGachaDispatch(state, bind, result))
+	require.NoError(t, applyGachaDispatch(state, bind, result, now))
+	require.Error(t, applyGachaDispatch(state, bind, result, now))
 	require.Zero(t, stock["echo"])
 	require.Empty(t, state.Dispatch.Active)
 	before, err := gachaSquadUnits(state, "ally", "a")
 	require.NoError(t, err)
-	require.NoError(t, applyGachaDispatch(state, dispatchTestIntent("relic_wear", "bell", "", 0), result))
+	require.NoError(t, applyGachaDispatch(state, dispatchTestIntent("relic_wear", "bell", "", 0), result, now))
 	data, err := freezeGachaRoster(state)
 	require.NoError(t, err)
 	require.NotContains(t, string(data), `"casebook"`)
-	require.NoError(t, applyGachaDispatch(state, dispatchTestIntent("relic_store", "", "", 0), result))
+	require.NoError(t, applyGachaDispatch(state, dispatchTestIntent("relic_store", "", "", 0), result, now))
 	saved, err := thawGachaRoster(GachaDocument(data))
 	require.NoError(t, err)
 	after, err := gachaSquadUnits(saved, "enemy", "x")
@@ -132,8 +132,8 @@ func TestDispatchContractUsesSignedBattleNotCurrentLineupOrOldRuns(t *testing.T)
 	sign := dispatchTestIntent("contract_sign", state.Daily.Date, "courier", 0)
 	sign.GirlID = &id
 	result := &GachaActionResult{}
-	require.NoError(t, applyGachaDispatch(state, sign, result))
-	require.Error(t, applyGachaDispatch(state, sign, result))
+	require.NoError(t, applyGachaDispatch(state, sign, result, now))
+	require.Error(t, applyGachaDispatch(state, sign, result, now))
 	signed := state.Daily.Dispatch.Contract
 	report := &GachaBattleReport{TotalN: 2, AliveN: 2}
 	finish := &GachaFinishResult{Win: true}
@@ -141,41 +141,41 @@ func TestDispatchContractUsesSignedBattleNotCurrentLineupOrOldRuns(t *testing.T)
 		if snap.Squad[0] != id || len(snap.Squad) > 1 || snap.Mode != "" {
 			issueGachaDispatch(state, stage, &snap)
 		}
-		settleGachaDispatch(state, stage, &snap, report, finish)
+		settleGachaDispatch(state, stage, &snap, report, finish, now)
 	}
 	require.Zero(t, signed.Progress)
 	snap := GachaRunSnapshot{Squad: []string{id, "c08"}}
 	issueGachaDispatch(state, stage, &snap)
 	report.AliveN = 1
-	settleGachaDispatch(state, stage, &snap, report, finish)
+	settleGachaDispatch(state, stage, &snap, report, finish, now)
 	require.Zero(t, signed.Progress)
 	report.AliveN = 2
-	settleGachaDispatch(state, stage, &snap, report, &GachaFinishResult{})
+	settleGachaDispatch(state, stage, &snap, report, &GachaFinishResult{}, now)
 	require.Zero(t, signed.Progress)
 	state.Squad = []string{"c12"}
 	for range 2 {
-		settleGachaDispatch(state, stage, &snap, report, finish)
+		settleGachaDispatch(state, stage, &snap, report, finish, now)
 	}
 	require.Equal(t, 2, signed.Progress)
 	claim := dispatchTestIntent("dispatch_contract_claim", state.Daily.Date, "", 0)
-	require.NoError(t, applyGachaDispatch(state, claim, result))
-	require.Error(t, applyGachaDispatch(state, claim, result))
+	require.NoError(t, applyGachaDispatch(state, claim, result, now))
+	require.Error(t, applyGachaDispatch(state, claim, result, now))
 	require.Equal(t, 4, state.Mats["gear_plate"])
 	tomorrow := now.AddDate(0, 0, 1)
 	regenGachaState(state, tomorrow)
 	require.NoError(t, syncGachaDispatch(state, 17, tomorrow))
 	sign.ItemID = &state.Daily.Date
-	require.NoError(t, applyGachaDispatch(state, sign, result))
-	settleGachaDispatch(state, stage, &snap, report, finish)
+	require.NoError(t, applyGachaDispatch(state, sign, result, tomorrow))
+	settleGachaDispatch(state, stage, &snap, report, finish, now)
 	assert.Zero(t, state.Daily.Dispatch.Contract.Progress)
 }
 func TestDispatchRouteHasReachabilityCargoRiskAndAtomicBanking(t *testing.T) {
-	state, _ := dispatchTestState(t)
+	state, now := dispatchTestState(t)
 	result := &GachaActionResult{}
 	tiles := strings.Fields("cache fog spring vault spring beacon fog cache spring beacon vault spring")
 	reset := func() { state.Daily.Dispatch.Route = GachaFogRoute{Tiles: tiles, Light: 5, Status: "open"} }
 	act := func(action, choice string, count int) error {
-		return applyGachaDispatch(state, dispatchTestIntent(action, state.Daily.Date, choice, count), result)
+		return applyGachaDispatch(state, dispatchTestIntent(action, state.Daily.Date, choice, count), result, now)
 	}
 	reset()
 	require.NoError(t, act("route_step", "left", 1))
@@ -226,8 +226,8 @@ func TestDispatchMosaicsAreSolvableAndOnlyAdvanceOnce(t *testing.T) {
 		pos := slices.IndexFunc(layouts, func(layout string) bool { return validDispatchMosaic(desk.Marks, layout) })
 		require.NotEqual(t, -1, pos)
 		intent := dispatchTestIntent("mosaic_place", desk.Week, layouts[pos], page)
-		require.NoError(t, applyGachaDispatch(state, intent, &GachaActionResult{}))
-		require.Error(t, applyGachaDispatch(state, intent, &GachaActionResult{}))
+		require.NoError(t, applyGachaDispatch(state, intent, &GachaActionResult{}, now))
+		require.Error(t, applyGachaDispatch(state, intent, &GachaActionResult{}, now))
 	}
 	assert.Empty(t, desk.Marks)
 	assert.Equal(t, 6, state.Mats["gear_rivet"])
@@ -239,7 +239,7 @@ func TestDispatchMosaicsAreSolvableAndOnlyAdvanceOnce(t *testing.T) {
 	require.Len(t, desk.Marks, 3)
 }
 func TestDispatchMirrorUsesFixedLoanersAndRealCombat(t *testing.T) {
-	state, _ := dispatchTestState(t)
+	state, now := dispatchTestState(t)
 	desk := &state.Daily.Dispatch.Mirror
 	scene := gachaDispatch.Mirrors[desk.Scene]
 	pair := slices.Clone(scene.Pool[:2])
@@ -249,14 +249,14 @@ func TestDispatchMirrorUsesFixedLoanersAndRealCombat(t *testing.T) {
 	require.NoError(t, err)
 	ordinary := slices.Clone(state.Squad)
 	gold, stamina := state.Gold, state.Stamina
-	require.NoError(t, applyGachaDispatch(state, intent, &GachaActionResult{}))
+	require.NoError(t, applyGachaDispatch(state, intent, &GachaActionResult{}, now))
 	require.Equal(t, expected, desk.Last)
 	assert.Positive(t, desk.Last.Rounds)
 	assert.Equal(t, mirrorObjective(scene, expected), desk.Won)
 	assert.Equal(t, ordinary, state.Squad)
 	assert.Equal(t, gold, state.Gold)
 	assert.Equal(t, stamina, state.Stamina)
-	require.Error(t, applyGachaDispatch(state, intent, &GachaActionResult{}))
+	require.Error(t, applyGachaDispatch(state, intent, &GachaActionResult{}, now))
 	_, err = simulateDispatchMirror(scene, state.Daily.Date, []string{"c99", pair[1]}, "spark")
 	require.Error(t, err)
 }

@@ -36,10 +36,6 @@
   "desc": "拳法少女，单体爆发。",
   "battleImg": "content/cards/c11/assets/portrait-cut.webp",
   "fxColor": "#ff9c5c",
-  "legacyImages": {
-    "assets/c11-jianhua.webp": "content/cards/c11/assets/portrait.webp",
-    "assets/c11-jianhua-cut.webp": "content/cards/c11/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -294,8 +290,19 @@
     "visualAge": "青年少女",
     "palette": "焰红与暗棕为主，米白拳布和哑金滚边点缀"
   },
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
   "sources": [
-    "summon",
     "voyage"
-  ]
+  ],
+  "legacyImages": {
+    "assets/c11-jianhua.webp": "content/cards/c11/assets/portrait.webp",
+    "assets/c11-jianhua-cut.webp": "content/cards/c11/assets/portrait-cut.webp"
+  }
 }

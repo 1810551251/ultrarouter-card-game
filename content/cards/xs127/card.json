@@ -1,0 +1,708 @@
+{
+  "id": "xs127",
+  "name": "靳飞灯",
+  "rarity": "SR",
+  "elem": "fire",
+  "role": "tank",
+  "atkType": "melee",
+  "fxColor": "#ee9265",
+  "desc": "靳飞灯小时在悬天台背煤，收工后替尉琥珀的戏班点道具灯。有一次戏箱坠台，他扔下煤筐扑翅接住，洒掉一天的煤钱，也丢了这门活。驿站看中他的翅膀，又嫌背火一亮飞得慢，起初只肯雇半天。二十年后他自己带徒弟，宁肯交迟件罚钱，也从不替孩子许\"风里照常一刻钟\"的时限。大家以为\"飞灯\"这个名字是叫他快。他母亲原来想的是：灯亮起来，还能照着他回家。",
+  "base": {
+    "hp": 2415,
+    "atk": 207,
+    "def": 179,
+    "spd": 95,
+    "spAtk": 175,
+    "spDef": 173,
+    "cr": 5,
+    "cd": 150,
+    "ehr": 0,
+    "res": 30
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs127-basic",
+      "name": "靳飞灯·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs127-skill-1",
+      "name": "息灯驰",
+      "desc": "各 170% 物攻火伤；无火态命中时主目标 -15 怒，有火态命中时自身回复 80% 特攻；随后按背灯衣切换姿态。",
+      "targetDescription": "敌方一列",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 170,
+          "unit": "%"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs127-skill-2",
+      "name": "送焰龙",
+      "desc": "各 280% 特攻火伤并灼烧 1 层；施放后背火熄灭，进入速度态。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "旧焰借风：280% → 295%（仅主目标）。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 280,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "层"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "层"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs127-skill-3",
+        "name": "背灯衣",
+        "desc": "有火时减伤 35%、速度 -15%；无火时速度 +30%；开局有火，每次主动攻击后切换。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "天赋"
+        ],
+        "quantities": [
+          {
+            "value": 35,
+            "unit": "%"
+          },
+          {
+            "value": 15,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs127-skill-4",
+        "name": "驿翼",
+        "desc": "无火态普攻成功后，下次小技能首目标流血 1 层。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "器物",
+          "天赋"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs127/assets/portrait.webp",
+  "battleImg": "content/cards/xs127/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs127.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs127.png",
+        "file": "portrait.webp",
+        "bytes": 407254
+      },
+      "battle": {
+        "sourceFile": "xs127.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs127.png",
+        "file": "portrait-cut.webp",
+        "bytes": 407254
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs127",
+    "number": 127,
+    "name": "靳飞灯",
+    "title": "背焰驿使",
+    "rarity": "SR",
+    "role": "tank",
+    "roleLabel": "守护",
+    "element": "fire",
+    "elementLabel": "焰",
+    "color": "#ee9265",
+    "group": "远岸来信",
+    "faction": "驮址，悬天台驿站，随软邮囊走，右袖画着徒弟的一盏歪灯",
+    "origin": "天赋异能（背灯衣、息灯驰）；生有黑翼与背火",
+    "address": "驮址，悬天台驿站，随软邮囊走，右袖画着徒弟的一盏歪灯",
+    "biography": "靳飞灯小时在悬天台背煤，收工后替尉琥珀的戏班点道具灯。有一次戏箱坠台，他扔下煤筐扑翅接住，洒掉一天的煤钱，也丢了这门活。驿站看中他的翅膀，又嫌背火一亮飞得慢，起初只肯雇半天。二十年后他自己带徒弟，宁肯交迟件罚钱，也从不替孩子许\"风里照常一刻钟\"的时限。大家以为\"飞灯\"这个名字是叫他快。他母亲原来想的是：灯亮起来，还能照着他回家。",
+    "appearance": "靳飞灯是身姿修长的黑翼驿使少女，霜白长发束成高高一股，掠过蜜褐脸颊时像一道亮线划开暮色。她的橙金眼睛明净，眉线微扬，嘴角带着干练的笑。深蓝驿袍以窄金扣束住腰身，黑色长裤与护踝靴利落贴合，腹前邮囊包着柔软皮革，右袖绣一盏歪歪的小灯；两只羽黑长翼贴背收拢，翼根有一枚细小橙白焰纹。她先用掌心护好邮囊，再侧身收起一边翅尖，另一手把签收笔递向前方；整个人像一封赶路的短信，风再急，也把落笔的那一刻留得稳稳当当。",
+    "event": "雷雨打断了台间绳桥，驿站催送的改道令若迟到，山下的旅客还会继续上桥。徒弟夹在令里的私笺只有三个字：\"别摔死。\"飞灯熄火抢到断桥近头，先把令交给能敲停行钟的守桥人。赶回去开第二班时，看见一名修索工仍悬在桥底。他重新点火，用背挡住断木，驮人慢慢滑到低台。第二班信晚了一刻，修索工的女儿却等到了父亲。他照例递上罚钱，值簿的徒弟收钱，另起一栏写：\"迟到，全到。\"",
+    "abilities": [
+      {
+        "name": "背灯衣",
+        "description": "他把怀里的人往胸前按一按，转背迎上一块飞冰。冰砸进橙白火里，原来一记沉响只剩碎粒敲在羽根的簌簌声，怀中人还能开口问到了哪里。火势越亮，翅膀扇起来越沉。底下走桥的人都快追上了，他也不会为赶路把人翻到风口。"
+      },
+      {
+        "name": "息灯驰",
+        "description": "背火一熄，黑翼边上的亮线突然消失，他已经沿着那股气流掠到对面。守桥人只见一束白头发擦过桥牌，牌顶的雪迟了一刻才落下来。没有火替他吃力，哪怕只是迎面来的一小片冰，也会在深褐的脸上留下出血的细口。"
+      },
+      {
+        "name": "驿翼",
+        "description": "他先请乘客抱紧邮囊，腾开两肘，把两扇宽翼伸足，才从台沿滑出去。身下能载人，翼尖却不会因为巷窄就缩短一寸。进了两壁夹紧的廊道，他只能收翅用脚走。廊里那簇橙火仍在，遇上落下的砖，他还可以背过去挡。"
+      },
+      {
+        "name": "送焰龙",
+        "description": "他迎着风侧过肩，把背心积着的火整个送出去。风转弯，那道橙白长影也循风拐弯，沿途垂着的冰幕被它撞出贯通的裂口。亮影已到了远处，他的两翼反而彻底黑下去。余下这段路再有飞冰，他只能躲，得等下一程背灯才能重亮。"
+      }
+    ],
+    "related": "尉琥珀（戏班，旧雇主）、徒弟、守桥人、修索工之女",
+    "skills": [
+      {
+        "id": "xs127-skill-1",
+        "name": "息灯驰",
+        "type": "小技能",
+        "target": "敌方一列",
+        "text": "各 170% 物攻火伤；无火态命中时主目标 -15 怒，有火态命中时自身回复 80% 特攻；随后按背灯衣切换姿态。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "背火一熄，黑翼边上的亮线突然消失，他已经沿着那股气流掠到对面。守桥人只见一束白头发擦过桥牌，牌顶的雪迟了一刻才落下来。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "息灯驰",
+        "quantities": [
+          {
+            "value": 170,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs127-skill-2",
+        "name": "送焰龙",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "各 280% 特攻火伤并灼烧 1 层；施放后背火熄灭，进入速度态。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "旧焰借风：280% → 295%（仅主目标）。",
+        "visual": "背心橙白火一齐离肩，宽翼边缘瞬间暗下；焰龙沿风盘出连续光环，撞穿冰幕后在旧火处猛然回卷，远方仍亮，身后的黑羽已迎回裸露的冷风。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "送焰龙",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 280,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs127-skill-3",
+        "name": "背灯衣",
+        "type": "被动",
+        "target": "自身",
+        "text": "有火时减伤 35%、速度 -15%；无火时速度 +30%；开局有火，每次主动攻击后切换。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他把怀里的人往胸前按一按，转背迎上一块飞冰。冰砸进橙白火里，原来一记沉响只剩碎粒敲在羽根的簌簌声，怀中人还能开口问到了哪里。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "天赋"
+        ],
+        "narrativeAbility": "背灯衣",
+        "quantities": [
+          {
+            "value": 35,
+            "unit": "%"
+          },
+          {
+            "value": 15,
+            "unit": "%"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs127-skill-4",
+        "name": "驿翼",
+        "type": "被动",
+        "target": "自身",
+        "text": "无火态普攻成功后，下次小技能首目标流血 1 层。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他先请乘客抱紧邮囊，腾开两肘，把两扇宽翼伸足，才从台沿滑出去。身下能载人，翼尖却不会因为巷窄就缩短一寸。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "器物",
+          "天赋"
+        ],
+        "narrativeAbility": "驿翼",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "层"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          },
+          {
+            "value": 3,
+            "unit": "层"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs127-basic",
+      "name": "靳飞灯·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "右袖有徒弟画的一盏歪灯，举手让人签字，那盏灯也摇摇晃晃凑到纸边。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "背灯衣",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 2415,
+      "speed": 95,
+      "atk": 207,
+      "def": 179,
+      "spAtk": 175,
+      "spDef": 173
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与守护定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "息灯驰 · 专精",
+        "text": "无火态息灯驰命中后，对主目标添加 1 层灼烧。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs128",
+        "targetIds": [
+          "xs128"
+        ],
+        "name": "靳飞灯 × 尉琥珀",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +15%",
+        "percent": 15,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs142",
+        "targetIds": [
+          "xs142"
+        ],
+        "name": "靳飞灯 × 叶刻湾",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +11%",
+        "percent": 11,
+        "stat": "def"
+      },
+      {
+        "targetId": "xs109",
+        "targetIds": [
+          "xs109"
+        ],
+        "name": "靳飞灯 × 鄂夜行",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +10%",
+        "percent": 10,
+        "stat": "spdef"
+      },
+      {
+        "targetId": "xs114",
+        "targetIds": [
+          "xs114"
+        ],
+        "name": "靳飞灯 × 陶青节",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +9%",
+        "percent": 9,
+        "stat": "atk"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs128",
+        "name": "尉琥珀",
+        "type": "生平原句",
+        "text": "靳飞灯小时在悬天台背煤，收工后替尉琥珀的戏班点道具灯。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "King",
+      "originalName": "烬",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "127-靳飞灯背焰驿使",
+      "image": "assets/characters/King.jpg",
+      "face": "assets/characters/King-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c07",
+      "originalSkillNames": [
+        "炎翼·飞掠",
+        "炎皇·御守火龙",
+        "露娜利亚背火",
+        "御守火刃"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "固定对角绕过嘲讽；捆绑不阻止反击，眩晕会阻止。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/tank",
+        "anchorIds": [
+          "c07"
+        ],
+        "anchorNames": [
+          "星墙"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 2100,
+          "atk": 180,
+          "def": 160,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "anchorBase": {
+          "hp": 2415,
+          "atk": 207,
+          "def": 176,
+          "spd": 95,
+          "cr": 5,
+          "cd": 150,
+          "ehr": 0,
+          "res": 30
+        },
+        "original": {
+          "stats": {
+            "hp": 798,
+            "speed": 38,
+            "atk": 45,
+            "def": 79,
+            "spAtk": 38,
+            "spDef": 76
+          },
+          "base": {
+            "hp": 798,
+            "atk": 45,
+            "def": 79,
+            "spd": 38
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 798,
+          "mainAttack": 45,
+          "defense": 77.5,
+          "speed": 38
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.844444444,
+          "physicalDefense": 1.019354839,
+          "specialDefense": 0.980645161
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "底下走桥的人都快追上了，他也不会为赶路把人翻到风口。没有火替他吃力，哪怕只是迎面来的一小片冰，也会在深褐的脸上留下出血的细口。",
+    "mechanic": {
+      "title": "背焰驿使",
+      "summary": "息灯驰：各 170% 物攻火伤；无火态命中时主目标 -15 怒，有火态命中时自身回复 80% 特攻；随后按背灯衣切换姿态。 送焰龙：各 280% 特攻火伤并灼烧 1 层；施放后背火熄灭，进入速度态。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "highlights": [
+        "息灯驰",
+        "送焰龙",
+        "背灯衣",
+        "驿翼"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "背灯衣",
+        "text": "底下走桥的人都快追上了，他也不会为赶路把人翻到风口。"
+      },
+      {
+        "name": "息灯驰",
+        "text": "没有火替他吃力，哪怕只是迎面来的一小片冰，也会在深褐的脸上留下出血的细口。"
+      },
+      {
+        "name": "驿翼",
+        "text": "廊里那簇橙火仍在，遇上落下的砖，他还可以背过去挡。"
+      },
+      {
+        "name": "送焰龙",
+        "text": "余下这段路再有飞冰，他只能躲，得等下一程背灯才能重亮。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "深蓝为主，羽黑为辅，霜白与焰橙点缀",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs127-basic",
+          "name": "靳飞灯·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "右袖有徒弟画的一盏歪灯，举手让人签字，那盏灯也摇摇晃晃凑到纸边。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "背灯衣"
+        },
+        "skills": [
+          {
+            "id": "xs127-skill-1",
+            "name": "息灯驰",
+            "type": "小技能",
+            "target": "敌方一列",
+            "text": "各 170% 物攻火伤；无火态命中时主目标 -15 怒，有火态命中时自身回复 80% 特攻；随后按背灯衣切换姿态。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "背火一熄，黑翼边上的亮线突然消失，他已经沿着那股气流掠到对面。守桥人只见一束白头发擦过桥牌，牌顶的雪迟了一刻才落下来。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "息灯驰"
+          },
+          {
+            "id": "xs127-skill-2",
+            "name": "送焰龙",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "各 280% 特攻火伤并灼烧 1 层；施放后背火熄灭，进入速度态。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "旧焰借风：280% → 295%（仅主目标）。",
+            "visual": "背心橙白火一齐离肩，宽翼边缘瞬间暗下；焰龙沿风盘出连续光环，撞穿冰幕后在旧火处猛然回卷，远方仍亮，身后的黑羽已迎回裸露的冷风。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "送焰龙",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs127-skill-3",
+            "name": "背灯衣",
+            "type": "被动",
+            "target": "自身",
+            "text": "有火时减伤 35%、速度 -15%；无火时速度 +30%；开局有火，每次主动攻击后切换。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他把怀里的人往胸前按一按，转背迎上一块飞冰。冰砸进橙白火里，原来一记沉响只剩碎粒敲在羽根的簌簌声，怀中人还能开口问到了哪里。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "天赋"
+            ],
+            "narrativeAbility": "背灯衣"
+          },
+          {
+            "id": "xs127-skill-4",
+            "name": "驿翼",
+            "type": "被动",
+            "target": "自身",
+            "text": "无火态普攻成功后，下次小技能首目标流血 1 层。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他先请乘客抱紧邮囊，腾开两肘，把两扇宽翼伸足，才从台沿滑出去。身下能载人，翼尖却不会因为巷窄就缩短一寸。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "器物",
+              "天赋"
+            ],
+            "narrativeAbility": "驿翼"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "col p170 drain15",
+    "ultimate": "col m280 burn"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "星座壁垒",
+    "mult": 0,
+    "target": "team",
+    "shieldMult": 1.8,
+    "taunt": true,
+    "selfDefUp": 30,
+    "desc": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

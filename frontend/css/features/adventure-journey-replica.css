@@ -1,0 +1,902 @@
+/* Reference presentation scoped to the adventure page and its own dialogs. */
+body[data-page="page-adventure"] #app #page-adventure { background:#f7f6f0; padding:0; color:#294642; }
+body[data-page="page-adventure"] #app #page-adventure :where(#adventure-body, div,span,section,header,nav,aside,footer,h1,h2,h3,h4,p,i,b,strong,small,button,a,ul,li,details,summary,img,progress) { all:revert; box-sizing:border-box; }
+body[data-page="page-adventure"] #app #page-adventure :where(*)::before,
+body[data-page="page-adventure"] #app #page-adventure :where(*)::after { content:none; }
+/* 晴风群岛：明亮的海面、温暖的纸张与轻松的航行。 */
+body[data-page="page-adventure"] #app #page-adventure,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog){
+  color-scheme: light;
+  --bg: #f7f6f0;
+  --paper: #fffefa;
+  --ink: #294642;
+  --muted: #71817a;
+  --sea: #427d73;
+  --sea-light: #e5f0e9;
+  --orange: #a94f2a;
+  --orange-light: #fbecdc;
+  --line: #e6e8dd;
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --shadow: 0 8px 28px rgba(54, 83, 68, .055);
+  --surface-solid-1: var(--paper);
+  --text-1: var(--ink);
+  --border-strong: #b2c9bc;
+  --accent-ice: var(--sea);
+  --shadow-glass: var(--shadow);
+}
+
+body[data-page="page-adventure"] #app #page-adventure *{ box-sizing: border-box; }
+
+body[data-page="page-adventure"] #app #page-adventure button,
+body[data-page="page-adventure"] #app #page-adventure a,
+body[data-page="page-adventure"] #app #page-adventure summary{ -webkit-tap-highlight-color: transparent; }
+
+body[data-page="page-adventure"] #app #page-adventure button{ font: inherit; color: inherit; cursor: pointer; }
+
+body[data-page="page-adventure"] #app #page-adventure button:disabled{ cursor: default; opacity: .48; }
+
+body[data-page="page-adventure"] #app #page-adventure button,
+body[data-page="page-adventure"] #app #page-adventure a,
+body[data-page="page-adventure"] #app #page-adventure summary,
+body[data-page="page-adventure"] #app #page-adventure [tabindex]{ outline-offset: 4px; }
+
+body[data-page="page-adventure"] #app #page-adventure :focus-visible{ outline: 3px solid #467f75; }
+
+body[data-page="page-adventure"] #app #page-adventure button,
+body[data-page="page-adventure"] #app #page-adventure summary{ touch-action: manipulation; }
+
+body[data-page="page-adventure"] #app #page-adventure a{ color: inherit; }
+
+body[data-page="page-adventure"] #app #page-adventure button svg,
+body[data-page="page-adventure"] #app #page-adventure summary svg{ pointer-events: none; }
+
+body[data-page="page-adventure"] #app #page-adventure h1,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) h1,
+body[data-page="page-adventure"] #app #page-adventure h2,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) h2,
+body[data-page="page-adventure"] #app #page-adventure h3,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) h3,
+body[data-page="page-adventure"] #app #page-adventure h4,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) h4,
+body[data-page="page-adventure"] #app #page-adventure p,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) p{ margin: 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .hidden{ display: none !important; }
+
+body[data-page="page-adventure"] #app #page-adventure .ui-icon,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .ui-icon{ display: inline-block; width: 20px; height: 20px; flex: 0 0 auto; vertical-align: middle; }
+
+body[data-page="page-adventure"] #app #page-adventure #adventure-body{ width: min(1400px, 100%); padding: 0 48px 18px; margin: auto; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-empty{ text-align: center; padding: 50px 20px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-eyebrow{ display: flex; align-items: center; gap: 7px; color: var(--sea); font-size: 10px; font-weight: 600; letter-spacing: 2px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-eyebrow .ui-icon{ width: 17px; height: 17px; }
+/* 页首与真正可操作的导航。 */
+body[data-page="page-adventure"] #app #page-adventure .adv-masthead{ position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 32px; min-height: 98px; background: rgba(247,246,240,.97); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand{ display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand-mark{ width: 42px; height: 42px; display: grid; place-items: center; color: var(--sea); border: 1px solid #b7cbb9; border-radius: 50%; background: #eef1e5; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand-mark .ui-icon{ width: 28px; height: 28px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand > span:last-child{ font: 700 21px/1.2 var(--font-serif); letter-spacing: 3px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand small{ display: block; margin-top: 7px; font: 8px/1.2 var(--font-sans); letter-spacing: 2px; color: var(--muted); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-nav{ display: flex; align-items: center; gap: 6px; margin: 0 auto; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-tab{ display: flex; align-items: center; gap: 7px; background: transparent; border: 0; border-radius: 12px; min-height: 44px; padding: 0 18px; font-size: 13px; color: #63736d; transition: background .2s, color .2s; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-tab[aria-pressed="true"]{ color: var(--sea); background: #e9eddf; font-weight: 700; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-tab:hover{ background: #edf0e6; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-tab .ui-icon{ width: 17px; height: 17px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-masthead-tools{ display: flex; align-items: center; gap: 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse{ display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 2px 4px #455f4203; font-size: 12px; white-space: nowrap; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse > .ui-icon:first-child{ color: #aa762f; width: 19px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse > .ui-icon:last-child{ width: 14px; color: #8a9486; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse b{ color: #8a632c; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse span{ padding-left: 10px; border-left: 1px solid var(--line); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-icon-button{ display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #788778; background: transparent; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-icon-button:hover{ background: var(--sea-light); }
+/* 插画只做氛围底图。左侧独立的浅色遮罩保证文字可读。 */
+body[data-page="page-adventure"] #app #page-adventure .adv-hero{ min-height: 274px; position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; background-color: #dbeee7; background-image: linear-gradient(90deg, #eaf4e9 0%, rgba(234,244,233,.96) 28%, rgba(234,244,233,.4) 53%, rgba(234,244,233,0) 72%), url("../../../assets/ui/module-replica/adventure/sunlit-archipelago.webp"); background-size: cover; background-position: center, center 45%; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-content{ position: relative; z-index: 1; padding: 30px 38px 28px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero .adv-eyebrow{ font-size: 11px; letter-spacing: 2px; color: #527562; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero h1{ margin: 14px 0 10px; font: 700 clamp(30px,3.1vw,42px)/1.3 var(--font-serif); letter-spacing: 3px; color: #2e5747; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero h1 > span{ color: #b57942; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero p{ color: #5f7a65; font-size: 12px; letter-spacing: .5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-tags{ display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 22px; color: #5e7865; font-size: 11px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-tags > span{ display: flex; align-items: center; gap: 5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-tags .ui-icon{ width: 15px; height: 15px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-stamp{ display: flex; align-items: center; gap: 12px; position: absolute; bottom: 25px; right: 30px; padding: 12px 18px; background: rgba(255,253,242,.88); color: #527965; border: 1px solid #fff9; border-radius: 4px 14px 4px 14px; transform: rotate(-3deg); box-shadow: 0 4px 18px #486c5310; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-stamp > .ui-icon{ width: 35px; height: 35px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-stamp span{ font: 600 17px var(--font-serif); letter-spacing: 3px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-stamp small{ display: block; margin-top: 5px; font: 7px var(--font-sans); letter-spacing: 1.5px; }
+/* 海图与伙伴共用一个工作区，取消旧的层层面板。 */
+body[data-page="page-adventure"] #app #page-adventure .adv-workspace{ display: grid; grid-template-columns: minmax(0,1fr) 326px; align-items: start; gap: 24px; margin-top: 28px; scroll-margin-top: 20px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-panel{ min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 25px 16px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head h2{ font: 700 20px/1.5 var(--font-serif); margin-top: 7px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head h2 > span{ display: inline-block; vertical-align: middle; padding: 3px 8px; border-radius: 5px; background: #f1f1e7; font: 10px/1.4 var(--font-sans); color: #7b8066; margin-left: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-button,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-button{ display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 9px 16px; border: 1px solid #dde4d9; border-radius: 12px; font-size: 12px; font-weight: 600; line-height: 1.5; background: #fffdf5; transition: transform .18s, background .18s, box-shadow .18s; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-button .ui-icon,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-button .ui-icon{ width: 16px; height: 16px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-button:hover:not(:disabled),
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-button:hover:not(:disabled){ background: #edf3e9; transform: translateY(-1px); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-locate{ min-height: 40px; padding: 8px 11px; font-size: 10px; background: transparent; color: #678371; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-voyage-progress{ padding: 0 25px 20px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-progress-label{ display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 9px; font-size: 10px; color: #798579; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-progress-label b{ font-size: 16px; font-weight: 650; color: var(--sea); font-variant-numeric: tabular-nums; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-progress-label small{ color: #969e8e; font-size: 11px; font-weight: 400; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-progress-dots{ display: flex; gap: 5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-progress-dots i{ height: 4px; flex: 1; background: #e9ede0; border-radius: 4px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-progress-dots .is-done{ background: #76a291; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-progress-dots .is-current{ background: #d4a666; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-scroll{ position: relative; margin: 0 12px; background: #e2f0e9; border-radius: 14px; overflow: hidden; background-image: radial-gradient(ellipse at 5% 20%, #f2f8e8aa, transparent 45%), radial-gradient(ellipse at 95% 80%, #bfdfd7aa, transparent 50%), repeating-radial-gradient(ellipse at 70% 120%, transparent 0 35px, rgba(255,255,255,.3) 36px 37px, transparent 38px 56px); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-watermark{ position: absolute; right: 22px; top: 20px; font: 9px var(--font-serif); letter-spacing: 4px; color: #97b5a3; pointer-events: none; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-chart{ position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); grid-auto-rows: 142px; padding: 37px 20px 20px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-route{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; overflow: visible; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-route path{ fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-route-base{ stroke: #96b9a9; stroke-dasharray: 4 7; opacity: .7; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-route-done{ stroke: #528f76; stroke-width: 2.5px !important; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island{ position: relative; grid-row: var(--r5); grid-column: var(--c5); min-width: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: start; padding: 10px 2px 5px; border: 0; border-radius: 15px; background: transparent; font: inherit; transition: background .2s, transform .2s; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island:hover{ background: #ffffff45; transform: translateY(-3px); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island strong{ display: block; margin-top: 10px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island > small{ display: flex; align-items: center; gap: 3px; margin-top: 3px; font-size: 11px; color: #5e8170; white-space: nowrap; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island > small > .ui-icon{ width: 12px; height: 12px; color: #9c763a; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-marker{ position: relative; display: grid; place-items: center; width: 70px; height: 70px; flex: 0 0 auto; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-isle{ position: absolute; width: 66px; height: 40px; top: 21px; left: 2px; border-radius: 48% 50% 46% 50%; background: #86bba0; border: 5px solid #e7d9b5; border-bottom: 8px solid #cebd96; box-shadow: 0 4px 0 #97c6b55c, 0 8px 0 4px #fff7; transform: rotate(-7deg); filter: hue-rotate(var(--isle-hue)); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-isle::before{ content: ""; position: absolute; width: 21px; height: 16px; border-radius: 40% 50%; background: #c5d9a5; left: 7px; top: 3px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-isle-tree{ position: absolute; z-index: 1; left: 10px; top: -16px; width: 15px; height: 23px; border-radius: 50% 50% 30% 30%; background: #65966a; border-bottom: 4px solid #b1c791; box-shadow: 13px 7px 0 -3px #77a57a; transform: rotate(7deg); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-isle-house{ position: absolute; width: 12px; height: 15px; right: 8px; top: -8px; background: #fff4d4; border-radius: 1px; transform: rotate(7deg); box-shadow: 1px 2px 0 #6f9c7c; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-isle-house::before{ content: ""; position: absolute; left: -2px; top: -6px; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 7px solid #c28665; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-isle-house::after{ content: ""; position: absolute; bottom: 0; left: 4px; height: 6px; width: 4px; background: #a19670; border-radius: 2px 2px 0 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-marker > b{ position: absolute; display: grid; place-items: center; bottom: 1px; right: 0; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #e8f3e8; background: #fdfcf1; color: #6d8c74; font: 650 10px var(--font-sans); z-index: 2; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-marker > b .ui-icon{ width: 14px; height: 14px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-next .adv-marker > b{ color: white; background: #b07541; border-color: #fff3d4; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-next .adv-marker::before{ content: ""; position: absolute; width: 84px; height: 57px; left: -7px; top: 19px; border: 1.5px solid #c19a53; border-radius: 50%; box-shadow: 0 0 0 5px #f3d7a440; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-next-flag{ position: absolute; left: 50%; top: -13px; transform: translateX(-50%); display: flex; align-items: center; gap: 3px; background: #fdf4dc; border: 1px solid #e3c695; padding: 3px 7px; color: #93652f; font-size: 8px; font-weight: 600; border-radius: 20px; white-space: nowrap; z-index: 3; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-next-flag .ui-icon{ width: 11px; height: 11px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-next strong{ color: #946238; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-done .adv-marker > b{ color: white; background: #588e73; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-future .adv-isle{ opacity: .72; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-future strong{ color: #5c7a69; }
+
+body[data-page="page-adventure"] #app #page-adventure .has-treasure .adv-isle-house{ background: #fff0af; }
+
+body[data-page="page-adventure"] #app #page-adventure .has-treasure .adv-isle-house::before{ border-bottom-color: #b58f47; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-compass{ position: absolute; right: 15px; bottom: 13px; display: grid; justify-items: center; color: #84a58e; pointer-events: none; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-compass > .ui-icon{ width: 28px; height: 28px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-compass small{ font: 7px var(--font-serif); margin-top: 2px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-foot{ display: flex; align-items: center; flex-wrap: wrap; gap: 15px; padding: 17px 25px 19px; color: #788674; font-size: 9px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-foot > span{ display: flex; align-items: center; gap: 5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-foot .ui-icon{ width: 12px; height: 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-foot > small{ margin-left: auto; font-size: 9px; color: #85907c; }
+
+body[data-page="page-adventure"] #app #page-adventure .map-key{ display: inline-block; height: 6px; width: 6px; border-radius: 50%; background: #b99356; }
+
+body[data-page="page-adventure"] #app #page-adventure .map-key.done{ background: #6b9a7c; }
+
+body[data-page="page-adventure"] #app #page-adventure .is-located{ animation: adv-journey-locate 1.2s ease-out; }
+
+@keyframes adv-journey-locate{ 20%, 60% { background: #fff3c4bb; } 100% { background: transparent; } }
+/* 大肖像与即时换人，让编队更像伙伴手册。 */
+body[data-page="page-adventure"] #app #page-adventure .adv-crew{ min-width: 0; padding: 23px 20px 0; background: #fdfcf7; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-head h2{ margin-top: 7px; font: 700 19px/1.5 var(--font-serif); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-count{ display: flex; align-items: center; gap: 4px; font-size: 17px; color: #6d9077; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-count .ui-icon{ width: 16px; margin-right: 2px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-count small{ font-size: 10px; color: #98a18b; white-space: nowrap; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-overview{ display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 13px 0 12px; color: #7d8773; font-size: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-overview > span{ display: inline-flex; align-items: center; gap: 4px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-overview .ui-icon{ width: 13px; height: 13px; color: #af9054; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-overview b{ color: #647c5a; font-size: 11px; font-variant-numeric: tabular-nums; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-text-button{ display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 5px 0; min-height: 32px; border: 0; background: transparent; color: #567b65; font-size: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-text-button .ui-icon{ width: 13px; height: 13px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-text-button:hover:not(:disabled){ color: #a36a31; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-text-button.danger{ color: #a9644c; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-msg{ display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 9px; border-radius: 8px; background: #f0f1e6; color: #64745a; font-size: 11px; line-height: 1.7; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-msg .ui-icon{ width: 14px; height: 14px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-msg.has-selection{ background: #e7f0e3; color: #4b775a; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-row-head{ display: flex; align-items: center; justify-content: space-between; margin: 15px 0 7px; font-size: 10px; color: #60765e; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-row-head > span{ display: flex; align-items: center; gap: 5px; font-weight: 600; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-row-head > small{ font-size: 9px; color: #8b947d; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-row-dot{ width: 5px; height: 5px; display: inline-block; border-radius: 50%; background: #cfa779; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-row-dot.back{ background: #8cab91; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-slots,
+body[data-page="page-adventure"] #app #page-adventure .adv-bench{ display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-slot{ min-width: 0; display: block; border: 1px solid #dce2d0; background: #fffdf5; border-radius: 10px; padding: 0; position: relative; text-align: left; transition: box-shadow .18s, border-color .18s, transform .18s; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-slot:hover:not(:disabled){ transform: translateY(-2px); border-color: #abc6a3; box-shadow: 0 4px 9px #4e6c4812; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-slot[aria-pressed="true"]{ border-color: #57856a; box-shadow: 0 0 0 2px #57856a; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-slot[aria-pressed="true"]::after{ content: "✓"; position: absolute; z-index: 4; right: -5px; top: -5px; display: grid; place-items: center; width: 19px; height: 19px; background: #57856a; color: white; border-radius: 50%; font-size: 11px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-slot.is-empty{ min-height: 135px; border: 1px dashed #c8d5bc; background: #f3f5eb; text-align: center; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-slot.is-empty::before{ content: "+"; display: block; color: #9aae90; font: 24px/1.4 var(--font-sans); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-slot.is-empty::after{ content: attr(data-empty); position: static; background: none; color: #8a9b7f; font-size: 10px; width: auto; height: auto; box-shadow: none; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit{ display: block; width: 100%; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-portrait{ display: block; height: 91px; position: relative; background: #e8eedf; border-radius: 9px 9px 0 0; overflow: hidden; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-portrait img{ display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-rarity{ position: absolute; top: 5px; left: 5px; padding: 1px 4px; color: #fff; background: #405840d9; border-radius: 3px; font: 650 7px/1.5 var(--font-sans); letter-spacing: .5px; border-left: 2px solid var(--rarity); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info{ display: block; padding: 7px 7px 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info b{ display: block; font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info small{ display: flex; justify-content: space-between; font-size: 10px; color: #758067; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info small > span{ color: #74956d; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit progress{ display: block; margin-top: 5px; width: 100%; height: 3px; border-radius: 4px; border: 0; overflow: hidden; background: #e9ebde; accent-color: #90ac78; }
+
+body[data-page="page-adventure"] #app #page-adventure progress::-webkit-progress-bar{ background: #e9ebde; border-radius: 4px; }
+
+body[data-page="page-adventure"] #app #page-adventure progress::-webkit-progress-value{ background: #90ac78; border-radius: 4px; }
+
+body[data-page="page-adventure"] #app #page-adventure progress::-moz-progress-bar{ background: #90ac78; border-radius: 4px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-state{ position: absolute; bottom: 4px; left: 4px; right: 4px; border-radius: 4px; background: #f6eee7e8; color: #a26146; text-align: center; padding: 2px; font-size: 9px; }
+
+body[data-page="page-adventure"] #app #page-adventure .is-down img{ filter: grayscale(1); opacity: .6; }
+
+body[data-page="page-adventure"] #app #page-adventure .is-down .adv-unit-info small > span{ color: #a87057; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reserves{ margin-top: 18px; border-top: 1px solid var(--line); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reserves summary{ display: flex; align-items: center; justify-content: space-between; min-height: 48px; gap: 8px; cursor: pointer; list-style: none; color: #6c8064; font-size: 11px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reserves summary::-webkit-details-marker{ display: none; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reserves summary > span{ display: flex; align-items: center; gap: 6px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reserves summary .ui-icon{ width: 15px; height: 15px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reserves summary > .ui-icon{ transform: rotate(90deg); transition: transform .2s; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reserves[open] summary > .ui-icon{ transform: rotate(-90deg); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reserves summary small{ background: #e9eddf; border-radius: 4px; padding: 1px 5px; color: #839078; font-size: 9px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-bench{ padding-bottom: 16px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-bench .adv-portrait{ height: 77px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-tools{ display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 0 10px; border-top: 1px solid var(--line); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-tools > span{ display: flex; align-items: center; gap: 4px; color: #919a83; font-size: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-tools > span > .ui-icon{ width: 11px; height: 11px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-note{ font-size: 11px; color: var(--muted); }
+/* 下一步始终可见，减少往返与重复按钮。 */
+body[data-page="page-adventure"] #app #page-adventure .adv-departure{ position: sticky; bottom: 18px; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 22px; padding: 17px 22px; border: 1px solid #e4dfcf; border-radius: 18px; background: rgba(255,253,244,.98); box-shadow: 0 8px 28px #52634215; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-destination{ display: flex; align-items: center; gap: 13px; min-width: 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-icon{ display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #e6d7b8; background: #f7edda; color: #ac8650; border-radius: 13px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-icon .ui-icon{ width: 23px; height: 23px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-destination small{ display: block; color: #ac8352; font-size: 9px; letter-spacing: 1px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-destination strong{ display: block; font: 700 19px/1.5 var(--font-serif); margin: 2px 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-destination p{ font-size: 10px; color: #7f8974; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-actions{ display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-shrink: 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-ready{ display: flex; align-items: center; gap: 5px; font-size: 10px; color: #809171; white-space: nowrap; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-ready .ui-icon{ width: 14px; height: 14px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-ready.is-danger{ color: #aa6544; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-primary,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-primary{ min-width: 153px; min-height: 48px; padding: 12px 20px; background: #ba693d; border: 1px solid #a85b33; color: #fffdf4; border-radius: 12px; box-shadow: 0 3px 0 #a45c32, 0 5px 10px #b56b3614; font-size: 12px; letter-spacing: .5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-primary > .ui-icon,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-primary > .ui-icon{ order: 2; width: 18px; margin-left: 3px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-primary:hover:not(:disabled),
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-primary:hover:not(:disabled){ background: #ac5b33; box-shadow: 0 4px 0 #94502c, 0 6px 14px #b56b3624; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-primary:active:not(:disabled),
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-primary:active:not(:disabled){ transform: translateY(2px); box-shadow: 0 1px 0 #94502c; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reset,
+body[data-page="page-adventure"] #app #page-adventure .adv-sweep{ background: transparent; border-color: transparent; font-size: 10px; color: #82785e; padding: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-sweep{ color: #567b65; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-page-note{ text-align: center; margin-top: 22px; color: #9ca48f; font-size: 9px; letter-spacing: 2px; }
+/* 商店、奖励与指南使用同一套温暖的轻量弹窗。 */
+body[data-page="page-adventure"] #modal-mask:has(.adv-dialog){ position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 22px; background: rgba(51,71,57,.3); backdrop-filter: blur(5px); }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog){ position: relative; width: min(620px,100%); max-height: 88dvh; padding: 74px 25px 24px; border-radius: 22px; background: var(--paper); border: 1px solid #eee9d7; box-shadow: 0 24px 100px #304c3d26; animation: adv-journey-modal .2s ease-out; overflow: hidden; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) > h3{ position: absolute; top: 0; left: 25px; right: 70px; height: 64px; display: flex; align-items: center; font: 700 19px/1.5 var(--font-serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog)::before{ content: ""; position: absolute; left: 25px; right: 25px; height: 1px; top: 63px; background: var(--line); }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .mb-close{ position: absolute; z-index: 2; right: 15px; top: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #f1f2e7; color: #7d8771; padding: 0; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .mb-close::before{ content: "×"; font: 25px/1 var(--font-sans); }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .mb-close:hover{ background: #e9eddf; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .mb-scroll{ max-height: calc(88dvh - 100px); overflow: auto; scrollbar-width: thin; scrollbar-color: #b6c7af transparent; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-dialog{ font-size: 13px; line-height: 1.9; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-dialog p{ margin: 0 0 14px; color: #75826b; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-dialog h4{ font-size: 14px; margin-bottom: 6px; color: #5d7556; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-dialog > .adv-primary{ margin-top: 12px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-dialog .adv-button + .adv-button{ margin-left: 6px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-roster{ display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; list-style: none; padding: 0; margin: 14px 0 18px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-roster li{ display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px; background: #f1f3e8; border: 1px solid #e7ebdc; border-radius: 10px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-roster img{ width: 39px; height: 49px; object-fit: cover; object-position: center 25%; border-radius: 7px; flex-shrink: 0; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-roster li > div{ min-width: 0; flex: 1; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-roster b{ display: block; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-roster small{ display: block; font-size: 9px; color: #8a957d; white-space: nowrap; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-roster progress{ display: block; width: 100%; height: 3px; margin-top: 4px; accent-color: #90ac78; border: 0; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-fallen img{ filter: grayscale(1); }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-shop-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 0 18px; color: #9d773c; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-shop-head small{ color: #909a83; font-size: 10px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock{ display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article{ display: grid; grid-template-columns: 48px minmax(0,1fr); align-items: center; column-gap: 10px; row-gap: 12px; padding: 14px; border: 1px solid #e6e7d9; border-radius: 14px; background: #f6f5eb; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article > div{ min-width: 0; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article b{ display: block; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article small{ display: block; font-size: 10px; color: #8b967b; margin-top: 3px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article > button{ grid-column: 1/-1; width: 100%; background: #fbefd7; border-color: #e9d4ac; color: #966c31; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article > button:hover:not(:disabled){ background: #f6e4c3; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock-face{ width: 48px; height: 54px; object-fit: cover; object-position: center 25%; border-radius: 8px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-result-emblem{ display: grid; place-items: center; width: 74px; height: 74px; margin: 4px auto 19px; border-radius: 50%; background: #f8edd3; color: #b28c46; box-shadow: 0 0 0 8px #faf4e6; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-result-emblem .ui-icon{ width: 35px; height: 35px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-result-emblem.is-loss{ background: #eef1e4; color: #78966e; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-loot{ list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; padding: 0; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-loot li{ display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 14px; border: 1px solid #e8e7d7; border-radius: 12px; background: #f8f6eb; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-loot li > span:last-child{ font-size: 10px; color: #859174; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-dialog details:not(.adv-reserves){ margin: 18px 0; padding: 12px 14px; background: #f4f4e9; border-radius: 10px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-dialog details summary{ cursor: pointer; font-size: 11px; color: #7a8a6f; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-log{ padding-left: 20px; max-height: 210px; overflow: auto; font-size: 11px; color: #7c8b72; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-modal-actions{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 18px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-guide > div{ display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-guide > div > .ui-icon{ width: 22px; height: 22px; color: #9a9e72; margin-top: 2px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-guide p{ font-size: 12px; margin: 0; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-options{ display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option{ display: flex; align-items: center; gap: 10px; padding: 10px; background: #f4f4e8; border: 1px solid #dfe7d5; border-radius: 12px; text-align: left; min-height: 74px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option:hover{ background: #eaf0df; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option img{ width: 42px; height: 52px; object-fit: cover; object-position: center 25%; border-radius: 6px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option b,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option small{ display: block; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option b{ font-size: 12px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option small{ color: #849279; font-size: 10px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option > .ui-icon{ margin-left: auto; width: 16px; color: #91a682; }
+
+body[data-page="page-adventure"] #app #page-adventure .ui-toast{ position: fixed; z-index: 320; top: 24px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 30px); padding: 12px 22px; border-radius: 12px; background: #fffdf1; border: 1px solid #dce5d1; box-shadow: 0 5px 30px #4d6a3d20; color: #5e7d4c; font-size: 12px; pointer-events: none; animation: adv-journey-toast .2s ease-out; }
+
+@keyframes adv-journey-modal{ from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+@keyframes adv-journey-toast{ from { opacity: 0; margin-top: -8px; } to { opacity: 1; margin-top: 0; } }
+/* 保留物品详情与品质信息，用简单边框替代厚重贴图边框。 */
+body[data-page="page-adventure"] #app #page-adventure .item-icon{ --icon-size: 48px; position: relative; isolation: isolate; display: inline-block; width: var(--icon-size); height: var(--icon-size); min-width: var(--icon-size); flex: 0 0 auto; vertical-align: middle; border: 1px solid var(--quality); border-radius: 9px; background: #f8f5e5; overflow: hidden; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-symbol{ display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-quality-marks{ position: absolute; z-index: 2; left: 3px; bottom: 1px; color: var(--quality); font: normal 6px/1 system-ui; letter-spacing: -1px; text-shadow: 0 1px 2px #fff; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-token{ display: inline-flex; align-items: center; gap: 6px; padding: 2px; max-width: 100%; border-radius: 7px; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-token .item-icon{ --icon-size: 32px; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-count{ font: 650 12px/1.5 var(--font-sans); color: #7e815c; white-space: nowrap; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-tooltip{ position: fixed; inset: auto; margin: 0; z-index: 2147483000; width: max-content; max-width: min(340px,calc(100vw - 20px)); max-height: min(470px,calc(100dvh - 20px)); overflow: auto; padding: 16px 18px; border: 1px solid #dce2d1; border-radius: 14px; background: var(--paper); color: #6c7d60; box-shadow: 0 12px 40px #42674220; text-align: left; font: 12px/1.8 var(--font-sans); overflow-wrap: anywhere; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-tooltip[hidden]{ display: none !important; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-tooltip strong{ display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-tip-grade{ display: block; margin-bottom: 7px; font-size: 11px; font-weight: 700; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-tooltip > div{ white-space: pre-line; }
+
+body[data-page="page-adventure"] #app #page-adventure .item-tooltip::backdrop{ background: transparent; pointer-events: none; }
+
+body[data-page="page-adventure"] #app #page-adventure [data-mode-slot],
+body[data-page="page-adventure"] #app #page-adventure [data-mode-reserve]{ touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+
+body[data-page="page-adventure"] #app #page-adventure [data-mode-slot][aria-pressed="true"]{ touch-action: none; }
+
+body[data-page="page-adventure"] #app #page-adventure [data-mode-slot] img,
+body[data-page="page-adventure"] #app #page-adventure [data-mode-reserve] img{ pointer-events: none; -webkit-user-drag: none; }
+
+body[data-page="page-adventure"] #app #page-adventure .formation-dragging{ opacity: .45 !important; }
+
+body[data-page="page-adventure"] #app #page-adventure .formation-drop-target{ outline: 3px solid #659579 !important; outline-offset: 3px; box-shadow: 0 0 0 6px #cde8df !important; }
+
+body[data-page="page-adventure"] #app #page-adventure .formation-ghost{ position: fixed !important; z-index: 9999 !important; margin: 0 !important; max-height: 190px; overflow: hidden; pointer-events: none !important; opacity: .92; transform: rotate(3deg); box-shadow: var(--shadow); background: var(--paper); }
+
+body[data-page="page-adventure"] #app #page-adventure .formation-ghost *{ pointer-events: none !important; }
+
+@media (min-width: 901px){
+body[data-page="page-adventure"] #app #page-adventure .adv-crew{ position: sticky; top: 118px; }
+
+}
+
+@media (max-width: 1200px){
+body[data-page="page-adventure"] #app #page-adventure #adventure-body{ padding-right: 28px; padding-left: 28px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-masthead{ gap: 14px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-tab{ padding: 0 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-workspace{ grid-template-columns: minmax(0,1fr) 300px; gap: 18px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-chart{ padding-left: 9px; padding-right: 9px; grid-auto-rows: 139px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head{ padding-left: 20px; padding-right: 20px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head h2{ font-size: 18px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-locate > span{ display: none; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-locate{ min-width: 40px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-actions{ gap: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-ready{ display: none; }
+
+}
+
+@media (max-width: 900px){
+body[data-page="page-adventure"] #app #page-adventure #adventure-body{ padding: 0 24px 18px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-masthead{ flex-wrap: wrap; min-height: 0; padding-top: 22px; gap: 18px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-masthead-tools{ margin-left: auto; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-nav{ order: 3; width: 100%; margin: 0; padding-bottom: 16px; justify-content: flex-start; gap: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-tab{ padding: 0 17px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero{ min-height: 254px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-content{ padding: 28px 30px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-workspace{ grid-template-columns: minmax(0,1fr); margin-top: 22px; }
+
+body[data-page="page-adventure"] #app #page-adventure #adventure-body[data-view="map"] .adv-crew{ display: none; }
+
+body[data-page="page-adventure"] #app #page-adventure #adventure-body[data-view="crew"] .adv-panel{ display: none; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew{ padding: 24px 24px 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-portrait{ height: clamp(110px,24vw,190px); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info{ padding: 10px 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info b{ font-size: 13px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info small{ font-size: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-bench{ grid-template-columns: repeat(3,minmax(0,1fr)); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-bench .adv-portrait{ height: clamp(90px,20vw,150px); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-msg{ font-size: 11px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-overview,
+body[data-page="page-adventure"] #app #page-adventure .adv-row-head,
+body[data-page="page-adventure"] #app #page-adventure .adv-text-button{ font-size: 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-head h2{ font-size: 22px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-tools{ padding: 12px 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-tools > span{ font-size: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure{ bottom: 12px; padding: 15px 18px; }
+
+}
+
+@media (max-width: 600px){
+body[data-page="page-adventure"] #app #page-adventure #adventure-body{ padding: 0 14px 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-masthead{ padding-top: 17px; gap: 14px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand{ gap: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand-mark{ width: 34px; height: 34px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand-mark .ui-icon{ width: 23px; height: 23px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand > span:last-child{ font-size: 17px; letter-spacing: 2px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand small{ font-size: 6px; letter-spacing: 1.4px; margin-top: 5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-masthead-tools{ gap: 3px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse{ padding: 8px 10px; border-radius: 10px; gap: 6px; min-height: 40px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse b{ font-size: 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse > span{ display: none; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse > .ui-icon:last-child{ width: 11px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-icon-button{ width: 36px; height: 40px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-icon-button .ui-icon{ width: 18px; height: 18px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-nav{ gap: 6px; padding-bottom: 13px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-view-tab{ flex: 1; justify-content: center; border-radius: 10px; font-size: 12px; min-height: 42px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero{ min-height: 238px; border-radius: 18px; background-image: linear-gradient(90deg, #eaf4e9 0%, rgba(234,244,233,.96) 44%, rgba(234,244,233,.4) 80%), url("../../../assets/ui/module-replica/adventure/sunlit-archipelago.webp"); background-position: center, 62% center; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-content{ padding: 24px 22px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero h1{ font-size: 30px; letter-spacing: 2px; margin-top: 13px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero .adv-eyebrow{ font-size: 9px; letter-spacing: 1px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero p{ font-size: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-tags{ font-size: 10px; gap: 10px; margin-top: 19px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-tags .ui-icon{ width: 12px; height: 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-stamp{ right: 17px; bottom: 58px; padding: 7px 9px; gap: 6px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-stamp > .ui-icon{ width: 23px; height: 23px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-stamp span{ font-size: 12px; letter-spacing: 1px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-stamp small{ font-size: 5px; letter-spacing: .5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-workspace{ margin-top: 19px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-panel{ border-radius: 18px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head{ padding: 19px 17px 13px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head .adv-eyebrow{ font-size: 8px; letter-spacing: 1.5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head h2{ font-size: 18px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head h2 > span{ font-size: 9px; margin-left: 5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-voyage-progress{ padding: 0 17px 16px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-progress-dots{ gap: 4px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-scroll{ margin: 0 8px; border-radius: 11px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-chart{ grid-template-columns: repeat(3,minmax(0,1fr)); grid-auto-rows: 127px; padding: 37px 10px 16px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island{ grid-row: var(--r3); grid-column: var(--c3); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island strong{ font-size: 12px; margin-top: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island > small{ font-size: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-watermark{ font-size: 7px; top: 14px; right: 15px; letter-spacing: 3px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-foot{ padding: 15px 18px; gap: 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-foot > small{ flex: 0 0 100%; margin-left: 0; font-size: 9px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew{ padding: 21px 16px 0; border-radius: 18px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-head h2{ font-size: 20px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-head .adv-eyebrow{ font-size: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-msg{ font-size: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-overview,
+body[data-page="page-adventure"] #app #page-adventure .adv-row-head,
+body[data-page="page-adventure"] #app #page-adventure .adv-text-button{ font-size: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-slots,
+body[data-page="page-adventure"] #app #page-adventure .adv-bench{ gap: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info{ padding: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info b{ font-size: 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-unit-info small{ font-size: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-portrait{ height: clamp(100px,27vw,145px); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-rarity{ font-size: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-bench .adv-portrait{ height: 96px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reserves summary{ min-height: 50px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-crew-tools > span{ font-size: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure{ bottom: calc(8px + env(safe-area-inset-bottom)); flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 13px 14px; border-radius: 16px; margin-top: 16px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-destination{ gap: 10px; width: 100%; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-icon{ width: 37px; height: 37px; border-radius: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-icon .ui-icon{ width: 19px; height: 19px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-destination small{ font-size: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-destination strong{ font-size: 17px; margin: 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-destination p{ font-size: 9px; line-height: 1.6; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-departure-actions{ flex: 1; justify-content: flex-end; gap: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-primary,
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-primary{ flex: 1; min-width: 0; min-height: 45px; font-size: 12px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-reset,
+body[data-page="page-adventure"] #app #page-adventure .adv-sweep{ font-size: 10px; padding: 8px 5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-page-note{ font-size: 8px; letter-spacing: 1px; margin-top: 18px; }
+
+body[data-page="page-adventure"] #modal-mask:has(.adv-dialog){ padding: 12px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog){ border-radius: 18px; padding: 68px 17px 20px; max-height: 90dvh; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) > h3{ left: 17px; font-size: 17px; height: 58px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog)::before{ left: 17px; right: 17px; top: 58px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .mb-close{ top: 7px; right: 8px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .mb-scroll{ max-height: calc(90dvh - 88px); }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-dialog{ font-size: 12px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-roster{ grid-template-columns: repeat(2,minmax(0,1fr)); }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock{ gap: 8px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article{ grid-template-columns: 38px minmax(0,1fr); gap: 8px; padding: 11px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock .item-icon{ --icon-size: 38px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock-face{ width: 38px; height: 46px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article b{ font-size: 10px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article small{ font-size: 9px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article > button{ font-size: 11px; padding-left: 5px; padding-right: 5px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-options{ gap: 8px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option{ padding: 8px; gap: 7px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option img{ width: 34px; height: 44px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option b{ font-size: 11px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option small{ font-size: 9px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-option > .ui-icon{ width: 13px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-modal-actions{ align-items: stretch; }
+
+}
+
+@media (max-width: 360px){
+body[data-page="page-adventure"] #app #page-adventure #adventure-body{ padding-left: 10px; padding-right: 10px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-stamp{ display: none; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-hero-tags{ gap: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-brand > span:last-child{ font-size: 15px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-masthead-tools{ gap: 0; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-purse{ padding-left: 8px; padding-right: 8px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-map-head h2{ font-size: 16px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-chart{ padding-left: 5px; padding-right: 5px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-marker{ transform: scale(.92); }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island strong{ font-size: 11px; }
+
+body[data-page="page-adventure"] #app #page-adventure .adv-island > small{ font-size: 9px; }
+
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-replace-options{ grid-template-columns: 1fr; }
+
+}
+
+@media (prefers-reduced-motion: reduce){
+body[data-page="page-adventure"] #app #page-adventure *,
+body[data-page="page-adventure"] #app #page-adventure *::before,
+body[data-page="page-adventure"] #app #page-adventure *::after{ animation: none !important; transition: none !important; }
+
+}
+
+
+/* Keep host navigation accessible around this isolated module. */
+body[data-page="page-adventure"] #app #page-adventure { color-scheme:light; font:14px/1.5 var(--font-sans); }
+body[data-page="page-adventure"] #app #page-adventure #adventure-body { display:block; max-width:1400px; }
+body[data-page="page-adventure"] #app #page-adventure .adv-scroll { width:auto; height:auto; }
+body[data-page="page-adventure"] #app #page-adventure .adv-chart { height:auto; background:none; min-width:0; }
+body[data-page="page-adventure"] #app #page-adventure .adv-island { height:auto; transform:none; }
+body[data-page="page-adventure"] #app #page-adventure .adv-island strong,
+body[data-page="page-adventure"] #app #page-adventure .adv-island small { position:relative; left:auto; top:auto; width:auto; text-shadow:none; border:0; border-radius:0; padding:0; background:none; letter-spacing:normal; }
+body[data-page="page-adventure"] #app #page-adventure .adv-marker { left:auto; top:auto; transform:none; border:0; outline:0; border-radius:0; background:none; box-shadow:none; }
+body[data-page="page-adventure"] #app #page-adventure .ui-icon { position:static; filter:none; transform:none; }
+body[data-page="page-adventure"] #app #page-adventure .adv-formation { margin:0; padding:0; border:0; background:none; color:inherit; }
+body[data-page="page-adventure"] #app #page-adventure .adv-crew { margin-top:0; }
+body[data-page="page-adventure"] #app #page-adventure .adv-masthead { position:relative; top:auto; }
+body[data-page="page-adventure"] #app #page-adventure .adv-departure { bottom:calc(var(--nav-height,76px) + 12px + env(safe-area-inset-bottom)); }
+body[data-page="page-adventure"] #app #page-adventure [data-mode-slot],
+body[data-page="page-adventure"] #app #page-adventure [data-mode-reserve] { touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
+body[data-page="page-adventure"] #app #page-adventure [data-mode-slot][aria-pressed="true"] { touch-action:none; }
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) { color:#294642; text-align:left; background-image:none; width:min(620px,100%); min-width:0; }
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-roster li { min-width:0; }
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .adv-stock article > button { margin-left:0; }
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .mb-close { background-image:none; }
+body[data-page="page-adventure"] #modal-box:has(.adv-dialog) .mb-close::after { content:none; }
+@media(max-width:900px) { body[data-page="page-adventure"] #app #page-adventure .adv-crew { position:static; } }
+
+.adv-map-actions,.adv-inline-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }

@@ -1,12 +1,12 @@
 {
   "id": "xs034",
   "name": "雁十指",
+  "rarity": "SR",
   "elem": "dark",
+  "role": "control",
   "atkType": "magic",
   "fxColor": "#b39bdc",
   "desc": "雁十指幼时口吃，薛耳石教她先认人家的嘴形，再慢慢说自己的话。长大后她在悬天台公证院旁听，服下\"观众\"魔药，擅长察觉面色与动作的不协调，院方很快请她坐上固定庭席。她一度以为看出证人撒谎，就明白了他为何撒谎，差点把两门本领都当作判案的资格。壁手是她家祖传的，药剂给她的只是观察力，不是读心。",
-  "img": "content/cards/xs034/assets/portrait.webp",
-  "battleImg": "content/cards/xs034/assets/portrait-cut.webp",
   "base": {
     "hp": 1495,
     "atk": 204,
@@ -19,27 +19,150 @@
     "ehr": 20,
     "res": 25
   },
-  "rarity": "SR",
-  "role": "support",
-  "sources": [
-    "choice"
-  ],
-  "dupGain": 15,
-  "matBonus": 0,
   "skills": {
     "normal": {
+      "atlasSkillId": "xs034-basic",
       "name": "雁十指·普攻",
-      "target": "enemy",
-      "mult": 1,
-      "desc": "对一名敌人造成100%攻击伤害。"
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 35
     },
     "skill": {
+      "atlasSkillId": "xs034-skill-1",
       "name": "壁手扣节",
-      "target": "enemy",
-      "mult": 1.5,
-      "stunChance": 0.8,
-      "stunTurns": 1,
-      "desc": "对一名敌人造成150%攻击伤害；80%概率眩晕。"
+      "desc": "150% 特攻，80% 概率捆绑 1 回合；目标有重压时再 -15 怒。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 150,
+          "unit": "%"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs034-skill-2",
+      "name": "百腕合掌",
+      "desc": "250% 特攻；目标被捆绑时，额外造成最大生命 5% 的伤害（封顶 150% 特攻，首领封顶 1%），并消耗捆绑。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "收掌留隙：实际消耗捆绑后 +5 怒。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 250,
+          "unit": "%"
+        },
+        {
+          "value": 5,
+          "unit": "%"
+        },
+        {
+          "value": 150,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs034-skill-3",
+        "name": "隔墙借耳",
+        "desc": "每轮开始揭示生命比例最低的后排隐匿，仅一个。",
+        "targetDescription": "敌后排",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs034-skill-4",
+        "name": "同感承痛",
+        "desc": "被命中时若场上存在自己施加的捆绑，额外承受 10% 直接伤害；该目标行动结束后恢复 80% 特攻。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 10,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs034/assets/portrait.webp",
+  "battleImg": "content/cards/xs034/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "palette": "石灰白与淡烟紫为主，墨黑发色和冷银镜面点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 石灰白与淡烟紫为主，墨黑发色和冷银_1796281563087-267yxhin0rd_01.png",
+        "sourceSha256": "5ed5cd31cc36acf367653c3a5f6309960f950640920b921876be2cc01947f327",
+        "sha256": "fe70fe3478e439bfe43e0001c07eddf0ba90023f4e521691bb186f4ffa403e8d",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-9ef73bcb-42cb-4f1e-a9f5-181a3cc9cd11.png",
+        "sourceSha256": "9091f367a34134b9a8565ede875054f310025ca90e8e28a928b57a3e155f2c9e",
+        "sha256": "d342e19519a5a2a36070c900849a2068da71740ab2ebfa3444772957b35df6e0",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.519018,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
     }
   },
   "atlas": {
@@ -547,64 +670,27 @@
       }
     }
   },
-  "art": {
-    "status": "delivered",
-    "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
-    "appearanceVersion": 2,
-    "palette": "石灰白与淡烟紫为主，墨黑发色和冷银镜面点缀",
-    "importedAt": "2026-12-03",
-    "deliverySource": "user-provided",
-    "assets": {
-      "portrait": {
-        "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 石灰白与淡烟紫为主，墨黑发色和冷银_1796281563087-267yxhin0rd_01.png",
-        "sourceSha256": "5ed5cd31cc36acf367653c3a5f6309960f950640920b921876be2cc01947f327",
-        "sha256": "4393d746227f301b26c266a52970f0c4684e73b552c4c3cd3dd541e123a75ce5",
-        "width": 1024,
-        "height": 1536,
-        "transparentFraction": 0.0,
-        "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 229122,
-        "originalWebpSha256": "fe70fe3478e439bfe43e0001c07eddf0ba90023f4e521691bb186f4ffa403e8d",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      },
-      "cutout": {
-        "sourceFile": "image-9ef73bcb-42cb-4f1e-a9f5-181a3cc9cd11.png",
-        "sourceSha256": "9091f367a34134b9a8565ede875054f310025ca90e8e28a928b57a3e155f2c9e",
-        "sha256": "099b9d3352434126875bfd56ba3fee6ec5cad39a17b11b767d978bec97b51607",
-        "width": 1024,
-        "height": 1536,
-        "transparentFraction": 0.519018,
-        "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 230380,
-        "originalWebpSha256": "d342e19519a5a2a36070c900849a2068da71740ab2ebfa3444772957b35df6e0",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      }
-    }
-  },
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs034/card.json",
-      "sha256": "88ba8a0a91fb58a67c7c5fe4de41f2f543558675b68339ba55b8e96ebc572959",
-      "rarity": "SR"
-    },
-    "pending": [
-      "ultimate",
-      "unique-effects-and-synergies",
-      "final-character-art"
-    ],
-    "source_combat_profile": "company"
-  },
   "statProfile": "atlas-initial",
   "initialStars": 4,
-  "combatStatus": "configured"
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highHp m150 bind80",
+    "ultimate": "highHp m250 boundBonus"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "壁手扣节",
+    "target": "enemy",
+    "mult": 1.5,
+    "stunChance": 0.8,
+    "stunTurns": 1,
+    "desc": "对一名敌人造成150%攻击伤害；80%概率眩晕。"
+  },
+  "sources": [
+    "choice"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
 }

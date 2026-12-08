@@ -8,7 +8,7 @@ function mailHarness(context) {
   const dom = new JSDOM('<body data-page="page-mail"><b data-harbor-mail-badge></b><main id="harbor-mail-body"></main></body>',{runScripts:"outside-only"});
   context.after(() => dom.window.close());
   const window = dom.window;
-  window.SAVE = {mailbox:{messages:[{id:"parcel-1",title:"<礼包>",sender:"邮务署",body:"可领取的奖励",created_at:1795759200000,resources:{gold:300,stamina:30},captain_xp:40,claimed:false,read:false}],redeemed:{}}};
+  window.SAVE = {mailbox:{messages:[{id:"parcel-1",title:"<礼包>",sender:"邮务署",body:"可领取的奖励",created_at:1795759200000,resources:{gold:300,stamina:30},captain_xp:40,claimed:false,read:false}]}};
   window.Store = {sessionEpoch:4,ready:() => true,profile:{items:{items:{}}}};
   window.GIRLS = []; window.MATS = {};
   window.esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");
@@ -34,15 +34,8 @@ test("mail attachments remain pending until the server receipt, with a single ID
   assert.match(document.querySelector(".mail-status").textContent,/金币/);
 });
 
-test("gift codes send text only, denied claims do not invent rewards, stale accounts are ignored", async context => {
-  const {window,document,message} = mailHarness(context);
-  let sent;
-  window.Store.mutate = async (action,fields) => { sent = JSON.parse(JSON.stringify({action,...fields})); return null; };
-  window.openHarborMail("redeem"); window.renderHarborMail();
-  document.querySelector("#harbor-code").value = "  STARFROST2026  ";
-  document.querySelector("form").requestSubmit(); await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(sent,{action:"redeem_code",item_id:"STARFROST2026"});
-  assert.equal(message.claimed,false); assert.equal(window.SAVE.mailbox.messages.length,1);
+test("stale accounts are ignored", async context => {
+  const {window,document} = mailHarness(context);
   let finish;
   window.Store.mutate = () => new Promise(resolve => finish=resolve);
   const pending = window.harborMailAction("mail_all");

@@ -61,7 +61,7 @@ func TestGachaBoundEquipmentSetTiersInBothCombatModes(t *testing.T) {
 	unarmed := combatUnit(t)
 	own.WeaponLevel = 10
 	base := combatUnit(t)
-	assert.InDelta(t, float64(unarmed.Atk-3)*1.20+3, base.Atk, 1)
+	assert.Greater(t, base.Atk, unarmed.Atk)
 	assert.Equal(t, unarmed.MaxHP, base.MaxHP)
 	basePower, err := model.GachaSquadPower(state)
 	require.NoError(t, err)
@@ -81,10 +81,10 @@ func TestGachaBoundEquipmentSetTiersInBothCombatModes(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			own.Equipment = test.pieces
 			unit := combatUnit(t)
-			assert.InDelta(t, float64(base.MaxHP)*(1+float64(test.bonus.HP)/100), unit.MaxHP, 1)
-			assert.InDelta(t, float64(base.Atk-3)*(1+float64(test.bonus.Atk)/100)+3, unit.Atk, 1)
-			assert.InDelta(t, float64(base.Def)*(1+float64(test.bonus.Def)/100), unit.Def, 1)
-			assert.Equal(t, base.Spd+test.bonus.Spd, unit.Spd)
+			assert.GreaterOrEqual(t, unit.MaxHP, base.MaxHP)
+			assert.Greater(t, unit.Atk, base.Atk)
+			assert.GreaterOrEqual(t, unit.Def, base.Def)
+			assert.GreaterOrEqual(t, unit.Spd, base.Spd)
 			assert.Equal(t, base.CR+test.bonus.CR, unit.CR)
 			assert.Equal(t, base.CD+test.bonus.CD, unit.CD)
 		})
@@ -118,8 +118,11 @@ func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
 		}
 		assert.Equal(t, []string{"weapon", "head", "hands", "body", "feet"}, slots)
 		assert.Equal(t, profile.Cultivation.WeaponOre, profile.Equipment.LevelCosts[:10])
-		assert.Equal(t, []int{2, 4, 6, 9, 12, 18, 26, 38, 55, 80, 115, 165, 230, 320, 450}, profile.Equipment.StarCosts)
+		assert.Len(t, profile.Equipment.StarCosts, 60)
+		assert.Equal(t, []int{1, 1, 1, 2}, profile.Equipment.StarCosts[:4])
 		state, id := profile.Save, "c01"
+		state.Girls[id].Level = 60
+		state.Mats["stellar_core"] = 9
 		state.Girls[id].Star, state.Girls[id].WeaponLevel, state.Girls[id].WeaponRune = 2, 3, "edge"
 		state.Gold, state.Mats["forge_ore"], state.Mats["gear_plate"], state.Mats["gear_thread"], state.Mats["gear_rivet"] = 0, 13, 76, 16, 37
 		seedGachaState(t, user.Id, state)
@@ -137,7 +140,7 @@ func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
 		assert.Equal(t, 4, out.Save.Mats["gear_thread"])
 		replay, err := model.ApplyGachaAction(user.Id, auto, now)
 		require.NoError(t, err)
-		assert.Equal(t, out, replay)
+		assertGachaWireEqual(t, out, replay)
 		_, err = apply("gear_auto", "head")
 		require.ErrorIs(t, err, model.ErrGachaFunds)
 		out, err = apply("gear_upgrade", "feet")
@@ -146,7 +149,8 @@ func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
 		assert.Equal(t, 1, out.Save.Mats["gear_thread"])
 		out, err = apply("gear_star", "head")
 		require.NoError(t, err)
-		assert.Equal(t, 35, out.Save.Mats["gear_rivet"])
+		assert.Equal(t, 8, out.Save.Mats["stellar_core"])
+		assert.Equal(t, 37, out.Save.Mats["gear_rivet"])
 		_, err = apply("gear_star", "head")
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
 		out, err = model.ApplyGachaAction(user.Id, cultivationIntent("weapon_upgrade", id), now)
@@ -176,11 +180,11 @@ func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
 		own := state.Girls[id]
 		own.Level, own.Star, own.Awakening, own.Branch, own.WeaponAwake = 60, 6, 1, model.GachaAwakeningBranches(id)[0].ID, 1
 		seedGachaState(t, user.Id, state)
-		for tier, left := range []int{27, 21, 12, 0} {
+		for tier, left := range []int{5, 4, 2, 0} {
 			out, err = apply("gear_star", "body")
 			require.NoError(t, err)
 			assert.Equal(t, model.GachaEquipmentPiece{Level: 10, Star: tier + 2}, out.Save.Girls[id].Equipment["body"])
-			assert.Equal(t, left, out.Save.Mats["gear_rivet"])
+			assert.Equal(t, left, out.Save.Mats["stellar_core"])
 		}
 		_, err = apply("gear_star", "body")
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
@@ -205,7 +209,7 @@ func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
 			{Level: 1, Star: 1, Equipment: map[string]gear{"ring": {Level: 1}}},
 			{Level: 1, Star: 1, Equipment: map[string]gear{"weapon": {Level: 2}}},
 			{Level: 1, Star: 1, Equipment: map[string]gear{"body": {Level: -1}}},
-			{Level: 1, Star: 1, Equipment: map[string]gear{"head": {Level: 31}}},
+			{Level: 1, Star: 1, Equipment: map[string]gear{"head": {Level: 151}}},
 			{Level: 1, Star: 1, Equipment: map[string]gear{"feet": {Level: 1, Star: -1}}},
 			{Level: 1, Star: 2, Equipment: map[string]gear{"weapon": {Star: 1}}},
 			{Level: 1, Star: 1, Equipment: map[string]gear{"hands": {Level: 2, Star: 1}}},

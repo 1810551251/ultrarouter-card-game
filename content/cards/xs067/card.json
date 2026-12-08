@@ -1,0 +1,663 @@
+{
+  "id": "xs067",
+  "name": "危昙",
+  "rarity": "SR",
+  "elem": "thunder",
+  "role": "caster",
+  "atkType": "magic",
+  "fxColor": "#c6adf3",
+  "desc": "危昙在山道上搭了三十年避雨棚。丈夫死后，她在门框夹层里找到一张送款单：他还有个女儿，住在山梁那头。她既气他瞒着，又怕自己一停付，孩子就得退学。她带上最后一期学费去见对方，打算把账说清，往后不再让孩子等一个不会回来的人。",
+  "base": {
+    "hp": 1479,
+    "atk": 196,
+    "def": 89,
+    "spd": 109,
+    "spAtk": 377,
+    "spDef": 125,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs067-basic",
+      "name": "危昙·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs067-skill-1",
+      "name": "递雷",
+      "desc": "各 125% 特攻雷伤；对潮湿目标添加感电 2 回合。",
+      "targetDescription": "敌方全体",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 125,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs067-skill-2",
+      "name": "抱云",
+      "desc": "蓄力一次行动，下次可行动时各 260% 特攻并清空感电；被硬控打断返还 40 怒。蓄力期间受到的伤害 -20%。",
+      "targetDescription": "敌方全体",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "抱云守拍：260% → 270%。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 260,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs067-skill-3",
+        "name": "听屋",
+        "desc": "敌后排每轮首次施放主动技能后，危昙下一次攻击锁定该人，伤害 +15%。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 15,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs067-skill-4",
+        "name": "还搏",
+        "desc": "首次致命伤时，若怒气 ≥50 且未被压制，消耗 50 怒保留 20% 最大生命，每场一次。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs067/assets/portrait.webp",
+  "battleImg": "content/cards/xs067/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs067-portrait-source.png",
+        "sourceSha256": "9ba4bd7ce299d56e194705b549b71fdea28a81317476f43dd95113b2f775cd6e",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 305468,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs067-portrait-cut-source.png",
+        "sourceSha256": "61566097a88ce2471fd962969ff07d1ae7f1a4f132897c60ac4938170617a321",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 242546,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs067",
+    "number": 67,
+    "name": "危昙",
+    "title": "听见屋里下雨",
+    "rarity": "SR",
+    "role": "caster",
+    "roleLabel": "术师",
+    "element": "thunder",
+    "elementLabel": "雷",
+    "color": "#c6adf3",
+    "group": "无主之地",
+    "faction": "钉址，山道第三座避雨棚",
+    "origin": "天赋异能（听屋、递雷）",
+    "address": "钉址，山道第三座避雨棚",
+    "biography": "危昙在山道上搭了三十年避雨棚。丈夫死后，她在门框夹层里找到一张送款单：他还有个女儿，住在山梁那头。她既气他瞒着，又怕自己一停付，孩子就得退学。她带上最后一期学费去见对方，打算把账说清，往后不再让孩子等一个不会回来的人。",
+    "appearance": "听雨的少女安静高挑，银灰齐肩发以靛蓝绳束起半边，露出耳后像细枝一样的浅银纹。深蓝眼眸映着薄薄的水光，长睫下的视线沉稳柔和。她穿云白高领衬衫和靛蓝斗篷裙，披肩边缘排着细密的短穗，一道明黄缝线弯过肩头，像阴天里藏起的一线晴光；深色长靴护住小腿，铜质量雨筒系在腰侧。她侧耳伸手承住雨点，发梢的小水珠随着呼吸轻颤。明明有一丝未散的忧色，另一只手却已将披风往外撑开，给后来的人留出一片干处。",
+    "event": "山上的雨棚轮番挨雷，乡人误认是她招来的。危昙听出响动沿着灯走，不跟人，便向过路盐商费青瓷借雷灯，要拿空棚引开那团东西。费青瓷却先摸黑钻进去，从盐袋后叫醒了三个避雨的脚夫。灯没点，谁都以为那棚是空的。等三人真走了，危昙才把灯全挪去，自己耗掉大半存雷，靠耳后存下的最后一点雨水挺过去。孩子终于收到学费和父亲的死讯，把毛巾递给她，没有叫她母亲。此后两人每月结伴巡棚，称呼仍是\"危师傅\"。",
+    "abilities": [
+      {
+        "name": "听屋",
+        "description": "两处落的是同一片雨，远棚刚有人发动异术，雨声里便冒出一声与屋檐不合的响，她把耳背转向发响的方向，能指出是哪座棚。两处接连发动，她指出的是后一处，前一声早被雨盖没了。"
+      },
+      {
+        "name": "递雷",
+        "description": "她用指尖碰第一件湿物，电便沿积水一段段传下去，近灯先亮，远灯后亮。夜里整排棚灯照开，脚夫能看出雨从哪道梁漏进去。中间若有一节躲在干檐下没湿，电便止在那里，后头的灯仍黑着。"
+      },
+      {
+        "name": "抱云",
+        "description": "雨下得久，她站在棚中央不动，耳后银枝一层层蓄电，下次放开时整面棚顶一同发白，坐在角落也看得见。若有人误以为她淋僵了，上来推她一把，亮意便不再聚拢，只剩她自己耳边嗡嗡作响。"
+      },
+      {
+        "name": "还搏",
+        "description": "倒地时，倘若胸口还有一下微弱心跳、耳后仍沾着雨，她能把存电用掉一半，叫那一跳再接一搏。起身后，两耳银纹暗下去一截。耳根干透就借不到电。把手放到已经死去的人胸前，也不能叫对方随她的心多跳一下。"
+      }
+    ],
+    "related": "费青瓷（过路盐商）、棚里的三个脚夫、山梁那头的孩子",
+    "skills": [
+      {
+        "id": "xs067-skill-1",
+        "name": "递雷",
+        "type": "小技能",
+        "target": "敌方全体",
+        "text": "各 125% 特攻雷伤；对潮湿目标添加感电 2 回合。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她用指尖碰第一件湿物，电便沿积水一段段传下去，近灯先亮，远灯后亮。夜里整排棚灯照开，脚夫能看出雨从哪道梁漏进去。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "递雷",
+        "quantities": [
+          {
+            "value": 125,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs067-skill-2",
+        "name": "抱云",
+        "type": "必杀",
+        "target": "敌方全体",
+        "text": "蓄力一次行动，下次可行动时各 260% 特攻并清空感电；被硬控打断返还 40 怒。蓄力期间受到的伤害 -20%。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "抱云守拍：260% → 270%。",
+        "visual": "她站住不动，耳后银枝一层层接入雨电，整面棚顶的光压成深紫云团；真正轮到下一次可行动时，云团才齐齐翻白，遭打断则只散作嗡鸣残丝。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "抱云",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 260,
+            "unit": "%"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs067-skill-3",
+        "name": "听屋",
+        "type": "被动",
+        "target": "自身",
+        "text": "敌后排每轮首次施放主动技能后，危昙下一次攻击锁定该人，伤害 +15%。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "两处落的是同一片雨，远棚刚有人发动异术，雨声里便冒出一声与屋檐不合的响，她把耳背转向发响的方向，能指出是哪座棚。两处接连发动，她指出的是后一处，前一声早被雨盖没了。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "听屋",
+        "quantities": [
+          {
+            "value": 15,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs067-skill-4",
+        "name": "还搏",
+        "type": "被动",
+        "target": "自身",
+        "text": "首次致命伤时，若怒气 ≥50 且未被压制，消耗 50 怒保留 20% 最大生命，每场一次。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "倒地时，倘若胸口还有一下微弱心跳、耳后仍沾着雨，她能把存电用掉一半，叫那一跳再接一搏。起身后，两耳银纹暗下去一截。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "还搏",
+        "quantities": [
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs067-basic",
+      "name": "危昙·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "水滴到耳后，皮下的细纹像银枝，朝着响处慢慢分岔。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "听屋",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1479,
+      "speed": 109,
+      "atk": 196,
+      "def": 89,
+      "spAtk": 377,
+      "spDef": 125
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与范围输出定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "递雷 · 专精",
+        "text": "首次触发传导后恢复 15 怒，每轮一次。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "危昙 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +15%",
+        "percent": 15,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs031",
+        "targetIds": [
+          "xs031"
+        ],
+        "name": "危昙 × 费青瓷",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +11%",
+        "percent": 11,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs037",
+        "targetIds": [
+          "xs037"
+        ],
+        "name": "危昙 × 瞿砥潮",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs132",
+        "targetIds": [
+          "xs132"
+        ],
+        "name": "危昙 × 魏月醒",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特防 +10%",
+        "percent": 10,
+        "stat": "spdef"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs031",
+        "name": "费青瓷",
+        "type": "事件原句",
+        "text": "危昙听出响动沿着灯走，不跟人，便向过路盐商费青瓷借雷灯，要拿空棚引开那团东西。费青瓷却先摸黑钻进去，从盐袋后叫醒了三个避雨的脚夫。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "Eneru",
+      "originalName": "艾尼路",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "067-危昙听见屋里下雨",
+      "image": "assets/characters/Eneru.jpg",
+      "face": "assets/characters/Eneru-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c15",
+      "originalSkillNames": [
+        "万雷",
+        "雷迎·方舟蓄能",
+        "心网",
+        "电疗起搏"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "敌方分散站位减少传导收益，后排狙击威胁启动者。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/area",
+        "anchorIds": [
+          "c15"
+        ],
+        "anchorNames": [
+          "月璃"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1340,
+          "atk": 325,
+          "def": 96,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 1541,
+          "atk": 373.75,
+          "def": 105.6,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 456,
+            "speed": 53,
+            "atk": 41,
+            "def": 38,
+            "spAtk": 79,
+            "spDef": 53
+          },
+          "base": {
+            "hp": 456,
+            "atk": 41,
+            "def": 38,
+            "spd": 53
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 475,
+          "mainAttack": 78.25,
+          "defense": 44.875,
+          "speed": 54
+        },
+        "factors": {
+          "hp": 0.96,
+          "mainAttack": 1.009584665,
+          "defense": 1.013927577,
+          "speed": 0.981481481
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.518987342,
+          "physicalDefense": 0.835164835,
+          "specialDefense": 1.164835165
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "两处接连发动，她指出的是后一处，前一声早被雨盖没了。中间若有一节躲在干檐下没湿，电便止在那里，后头的灯仍黑着。",
+    "mechanic": {
+      "title": "听见屋里下雨",
+      "summary": "递雷：各 125% 特攻雷伤；对潮湿目标添加感电 2 回合。 抱云：蓄力一次行动，下次可行动时各 260% 特攻并清空感电；被硬控打断返还 40 怒。蓄力期间受到的伤害 -20%。",
+      "highlights": [
+        "递雷",
+        "抱云",
+        "听屋",
+        "还搏"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "听屋",
+        "text": "两处接连发动，她指出的是后一处，前一声早被雨盖没了。"
+      },
+      {
+        "name": "递雷",
+        "text": "中间若有一节躲在干檐下没湿，电便止在那里，后头的灯仍黑着。"
+      },
+      {
+        "name": "抱云",
+        "text": "若有人误以为她淋僵了，上来推她一把，亮意便不再聚拢，只剩她自己耳边嗡嗡作响。"
+      },
+      {
+        "name": "还搏",
+        "text": "把手放到已经死去的人胸前，也不能叫对方随她的心多跳一下。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：靛蓝与银灰；辅色：云白；点缀：明黄。",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs067-basic",
+          "name": "危昙·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "水滴到耳后，皮下的细纹像银枝，朝着响处慢慢分岔。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "听屋"
+        },
+        "skills": [
+          {
+            "id": "xs067-skill-1",
+            "name": "递雷",
+            "type": "小技能",
+            "target": "敌方全体",
+            "text": "各 125% 特攻雷伤；对潮湿目标添加感电 2 回合。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她用指尖碰第一件湿物，电便沿积水一段段传下去，近灯先亮，远灯后亮。夜里整排棚灯照开，脚夫能看出雨从哪道梁漏进去。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "递雷"
+          },
+          {
+            "id": "xs067-skill-2",
+            "name": "抱云",
+            "type": "必杀",
+            "target": "敌方全体",
+            "text": "蓄力一次行动，下次可行动时各 260% 特攻并清空感电；被硬控打断返还 40 怒。蓄力期间受到的伤害 -20%。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "抱云守拍：260% → 270%。",
+            "visual": "她站住不动，耳后银枝一层层接入雨电，整面棚顶的光压成深紫云团；真正轮到下一次可行动时，云团才齐齐翻白，遭打断则只散作嗡鸣残丝。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "抱云",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs067-skill-3",
+            "name": "听屋",
+            "type": "被动",
+            "target": "自身",
+            "text": "敌后排每轮首次施放主动技能后，危昙下一次攻击锁定该人，伤害 +15%。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "两处落的是同一片雨，远棚刚有人发动异术，雨声里便冒出一声与屋檐不合的响，她把耳背转向发响的方向，能指出是哪座棚。两处接连发动，她指出的是后一处，前一声早被雨盖没了。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "听屋"
+          },
+          {
+            "id": "xs067-skill-4",
+            "name": "还搏",
+            "type": "被动",
+            "target": "自身",
+            "text": "首次致命伤时，若怒气 ≥50 且未被压制，消耗 50 怒保留 20% 最大生命，每场一次。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "倒地时，倘若胸口还有一下微弱心跳、耳后仍沾着雨，她能把存电用掉一半，叫那一跳再接一搏。起身后，两耳银纹暗下去一截。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "还搏"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "all m125 shock",
+    "ultimate": "all m260 spark"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

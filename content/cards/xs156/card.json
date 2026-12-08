@@ -103,7 +103,7 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
     "battleImageMode": "shared-portrait",
@@ -126,13 +126,9 @@
         ],
         "sharedSource": true,
         "file": "portrait.webp",
-        "bytes": 242032,
-        "sha256": "bab8bc2e7faa3455edbba690d3abcac3d5052e46f48989c8a1582af52eba5788",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1949024,
+        "sha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 蒸芋浅紫为主，棉絮乳白为辅，颊上桃_1796335013780-azmq2jsqoz6_01.png",
@@ -152,13 +148,9 @@
         ],
         "sharedSource": true,
         "file": "portrait-cut.webp",
-        "bytes": 242032,
-        "sha256": "bab8bc2e7faa3455edbba690d3abcac3d5052e46f48989c8a1582af52eba5788",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1949024,
+        "sha256": "d8817a79c45678af81ba4a93365c5d95c97ab4855c27f85134d7eca57c7d3d87",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -385,19 +377,16 @@
     "ultimate": "dream harvest"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs156/card.json",
-      "sha256": "9d12e79bf33869ce69e9a14001fd0a3d8f62cefabcc9e99f388abb8b68025cc8"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "adps",
+  "cultivationSkill": {
+    "name": "火焰乱舞",
+    "mult": 1.6,
+    "target": "allEnemies",
+    "desc": "对全体造成160%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

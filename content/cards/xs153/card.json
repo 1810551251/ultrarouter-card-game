@@ -21,20 +21,80 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs153-basic",
       "name": "董青箬·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs153-skill-1",
       "name": "生钉",
-      "desc": "对一名敌人造成160%攻击伤害。",
-      "target": "enemy",
+      "desc": "在当前格立靴钉2轮。",
+      "targetDescription": "本人所站岩格",
       "cooldown": 2,
-      "mult": 1.6
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "地脉疆界",
+        "站定",
+        "前排",
+        "抗移位"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs153-skill-2",
+      "name": "守沿",
+      "desc": "己方有钉时，钉格及本人同排邻格队友下次所受直接物伤降低35%。",
+      "targetDescription": "钉格及同段岩沿的一名相邻友方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "竹筹还时：若她从上轮结束至今一直站在同一枚靴钉上，邻格首次物理减伤从35%提高到40%；自身仍为35%。",
+      "tags": [
+        "地脉疆界",
+        "站定",
+        "前排",
+        "抗移位"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs153-skill-3",
+        "name": "认老脚",
+        "desc": "只认露出的完整井沿：2格之间隔有木板、断层或高低门槛时，守沿只作用于自己脚下。相邻位置不能代替连通条件。",
+        "targetDescription": "所在岩沿",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "地脉疆界",
+          "站定",
+          "前排",
+          "抗移位"
+        ]
+      },
+      {
+        "atlasSkillId": "xs153-skill-4",
+        "name": "退班",
+        "desc": "主动走位、被移出原格、退场或靴钉被拔时，自己和邻格未用的守沿立即消失。站满2轮也不把减伤带往下一格。",
+        "targetDescription": "自己的靴钉",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "地脉疆界",
+          "站定",
+          "前排",
+          "抗移位"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs153/assets/portrait.webp",
   "battleImg": "content/cards/xs153/assets/portrait-cut.webp",
@@ -43,39 +103,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 箬叶青为主，井砂褐为辅，月牙浅白与_1796282719236-uhy0jtt33hp_01.png",
         "sourceSha256": "04158d507a03e930a97993537c135b90f15d5de5eed550c58c7f57b8bbdbb97e",
-        "sha256": "99c94f2cc56e3473d65ee3e023d22840fbbca718c243d600ae70a17136a1d164",
+        "sha256": "18e1a0c43c05b27465b1dcf41efc9fae94ce43993e17357d3c626d95d1e475a9",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 254540,
-        "originalWebpSha256": "18e1a0c43c05b27465b1dcf41efc9fae94ce43993e17357d3c626d95d1e475a9",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-4add221f-e147-4352-a63f-7b94c003ce9a.png",
         "sourceSha256": "427df907ce9a3eba43a133241e6c53006c916690d5a914b9042e855744ac2653",
-        "sha256": "1703b38281af88f5efd8f51d08780e2a3b2239c8d5bf8d1c4e25e88c7028d9f3",
+        "sha256": "19bd6e1ecf6e631c79e0e6bdbd806446b93d797c2429063516e5dc1d58c26865",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.645536,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 159810,
-        "originalWebpSha256": "19bd6e1ecf6e631c79e0e6bdbd806446b93d797c2429063516e5dc1d58c26865",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -301,25 +351,18 @@
     "small": "self boot",
     "ultimate": "self rim"
   },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "生钉",
+    "desc": "对一名敌人造成160%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 1.6
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 15,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs153/card.json",
-      "sha256": "8f3b2fcc51ea11d091214e8471370019f558b5e6d1183b8507ccd66cc1dfd814",
-      "rarity": "SR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 15
 }

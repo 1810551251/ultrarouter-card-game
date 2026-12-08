@@ -38,10 +38,6 @@
   "desc": "水榭舞者，步摇与绡带随歌声轻摆，用清亮铃音唤回同伴的斗志。",
   "battleImg": "content/cards/c26/assets/portrait-cut.webp",
   "fxColor": "#4a7dff",
-  "legacyImages": {
-    "assets/c26-lingxiao.webp": "content/cards/c26/assets/portrait.webp",
-    "assets/c26-lingxiao-cut.webp": "content/cards/c26/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -314,8 +310,21 @@
     "visualAge": "青年少女",
     "palette": "晴湖蓝与素白为主，珊瑚红腰绸、栗棕发色和淡金刺绣点缀"
   },
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "流铃踏歌",
+    "mult": 0,
+    "target": "team",
+    "healMult": 0.7,
+    "teamAtkUp": 18,
+    "buffTurns": 2,
+    "desc": "治疗全队（70%攻击），全队攻击提升18%（2回合）"
+  },
   "sources": [
-    "summon",
     "voyage"
-  ]
+  ],
+  "legacyImages": {
+    "assets/c26-lingxiao.webp": "content/cards/c26/assets/portrait.webp",
+    "assets/c26-lingxiao-cut.webp": "content/cards/c26/assets/portrait-cut.webp"
+  }
 }

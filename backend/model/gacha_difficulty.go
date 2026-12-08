@@ -122,6 +122,9 @@ func (catalog GachaDifficultyCatalog) issue(key string) *GachaIssuedDifficulty {
 	if !ok {
 		return nil
 	}
+	if stage := gachaVoyage.Stages[key]; stage != nil && len(stage.MonsterTeam) == 6 {
+		return &GachaIssuedDifficulty{Version: catalog.Version, Key: key, Tier: index, GachaDifficultyTier: GachaDifficultyTier{Name: "同级培养 · 六人遭遇", HP: 100, Atk: 100, Def: 100}, GachaDifficultyEncounter: GachaDifficultyEncounter{Level: stage.EnemyLv}}
+	}
 	return &GachaIssuedDifficulty{Version: catalog.Version, Key: key, Tier: index,
 		GachaDifficultyTier: catalog.Tiers[index], GachaDifficultyEncounter: catalog.Encounters[key]}
 }

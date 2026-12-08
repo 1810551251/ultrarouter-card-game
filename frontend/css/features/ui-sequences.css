@@ -1,0 +1,133 @@
+/* One equal-sized atlas cell at a time; frames are advanced by ui-sequences.js. */
+#summon-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 13, 26, .78);
+  pointer-events: none;
+}
+.ui-sequence-sprite {
+  display: block;
+  flex: none;
+  width: min(360px, 76vw);
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  background-position: 0% 0%;
+}
+#summon-fx .ui-sequence-sprite { background-image: url("../../../assets/ui/stage3/fx-summon-sheet.webp"); }
+.ui-sequence-skip {
+  position: absolute;
+  bottom: max(100px, calc(env(safe-area-inset-bottom) + 80px));
+  right: max(24px, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-pill);
+  color: var(--accent-gold);
+  background: var(--surface-solid-1);
+  pointer-events: auto;
+  cursor: pointer;
+}
+#reward-fx {
+  position: fixed;
+  z-index: 1400;
+  left: 50%;
+  bottom: max(110px, calc(env(safe-area-inset-bottom) + 88px));
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+#reward-fx .ui-sequence-sprite {
+  width: min(176px, 40vw);
+  background-image: url("../../../assets/ui/stage3/fx-reward-sheet.webp");
+}
+.ui-sequence-caption {
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-pill);
+  padding: 7px 18px;
+  color: var(--accent-gold-strong);
+  background: var(--surface-solid-1);
+  box-shadow: var(--shadow-card);
+  font-size: var(--fs-sub);
+  font-weight: 700;
+}
+#summon-fx.hidden, #reward-fx.hidden { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #gacha-result .card.flip { animation: none; }
+}
+
+/* A short celebration, followed by a readable receipt the player can dismiss. */
+#reward-reveal {
+  position:fixed; inset:0; margin:auto; padding:0; width:min(700px,calc(100vw - 28px));
+  max-width:700px; max-height:calc(100dvh - 40px); box-sizing:border-box;
+  border:2px solid #dcb86e; border-radius:24px; color:#243f58;
+  background:linear-gradient(155deg,#fffdf2,#fff 45%,#eaf7ff);
+  box-shadow:0 0 55px #ffdc8b80,0 20px 80px #435d7040;
+  overflow:hidden; z-index:1800; animation:reward-window-arrive .32s ease-out;
+}
+#reward-reveal[open] { display:flex; flex-direction:column; }
+#reward-reveal::backdrop { background:#c2d6e6b8; backdrop-filter:blur(5px); }
+#reward-reveal header { position:relative; flex:none; padding:25px 56px 12px; text-align:center; z-index:1; }
+#reward-reveal header>span { color:#86621f; font-size:13px; letter-spacing:.2em; }
+#reward-reveal h2 { color:#304c67; margin:8px 0 0; font-size:clamp(21px,5vw,28px); }
+.reward-reveal-close { position:absolute; top:12px; right:12px; width:44px; height:44px; border:1px solid #d6dfe4; border-radius:50%; color:#37536b; background:#ffffffe8; font-size:27px; cursor:pointer; }
+.reward-reveal-body { position:relative; z-index:1; min-height:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; -webkit-overflow-scrolling:touch; padding:15px 22px 20px; }
+.reward-reveal-grid,.reward-history-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(116px,1fr)); gap:13px; margin:0; padding:0; list-style:none; }
+.reward-reveal-item { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:7px; min-width:0; padding:15px 9px 12px; border:1px solid #d6dfe5; border-radius:14px; background:linear-gradient(150deg,#ffffffed,#f0f6ffed); text-align:center; box-shadow:0 3px 9px #3e617012; }
+#reward-reveal .reward-reveal-item { animation:reward-item-arrive .45s backwards; animation-delay:calc(var(--reward-order) * 55ms); }
+.reward-fallback-icon { width:64px; height:64px; flex:none; }
+#reward-reveal .reward-reveal-item>.item-icon { --icon-size:64px; width:64px; height:64px; flex:none; background:#fff; }
+/* The receipt's × count is the gain. Level/rank remain available in details. */
+#reward-reveal .item-level,#reward-receipt .item-level { display:none; }
+.reward-reveal-item>b { display:block; color:#2d4860; font-size:13px; line-height:1.4; overflow-wrap:anywhere; }
+.reward-reveal-item>strong { color:#77551b; font:800 17px/1.2 system-ui; }
+.reward-new { color:#a35419; font-weight:700; }
+.reward-character { position:relative; display:block; width:64px; height:80px; overflow:hidden; border:2px solid #d5b26c; border-radius:8px; background:#f7eacb; }
+.reward-character img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.reward-character small { position:absolute; bottom:0; left:0; right:0; color:#604513; background:#fff0c9ed; font-weight:800; }
+.reward-empty-icon { display:block; width:90px; margin:12px auto; }
+.reward-reveal-details { margin-top:18px; padding:12px 14px; border:1px solid #d2dee7; border-radius:12px; background:#fff9; color:#425d70; font-size:13px; line-height:1.7; }
+.reward-reveal-details summary { cursor:pointer; min-height:28px; font-weight:700; }
+.reward-reveal-details ul { padding-left:20px; margin:8px 0 0; }
+#reward-reveal footer { position:relative; z-index:1; flex:none; padding:12px 20px max(18px,env(safe-area-inset-bottom)); text-align:center; background:#fffdf4; border-top:1px solid #e0dbcb; }
+#reward-reveal footer p { margin:0 0 10px; color:#5a6f7b; font-size:12px; }
+.reward-reveal-done { min-height:44px; min-width:156px; padding:10px 28px; border:1px solid #b79543; border-radius:24px; background:linear-gradient(135deg,#ffe8a4,#ebc86a); color:#523d10; font-weight:800; cursor:pointer; }
+#reward-reveal button:focus-visible,.reward-reveal-body:focus-visible { outline:3px solid #2181ac; outline-offset:2px; }
+.reward-reveal-sparkles { position:absolute; inset:0; color:#e3b744; font:32px/1.2 system-ui; padding:16px 10%; pointer-events:none; opacity:.6; animation:reward-sparkle 1.5s ease-in-out 2; }
+.reward-reveal-sparkles i { position:absolute; font-style:normal; }
+.reward-reveal-sparkles i:nth-child(1) { right:14%; top:15px; font-size:45px; }
+.reward-reveal-sparkles i:nth-child(2) { left:5%; top:52%; font-size:24px; }
+.reward-reveal-sparkles i:nth-child(3) { right:6%; top:72%; font-size:28px; }
+.reward-receipt-list .reward-history-grid { grid-template-columns:repeat(3,minmax(0,1fr)); padding:10px 0 0; }
+.reward-receipt-list .reward-reveal-item { padding:9px 5px; gap:4px; }
+.reward-receipt-list .reward-reveal-item::before { content:none; }
+#reward-receipt .reward-reveal-item>.item-icon,#reward-receipt .reward-fallback-icon { --icon-size:42px; width:42px; height:42px; }
+.reward-receipt-list .reward-reveal-item>b { color:#2d4860; font-size:11px; }
+/* Gold keeps its reel timing and net/balance receipt in its existing dialog. */
+.gl-dialog:has(.gl-result-art) { --gl-muted:#5a6d80; --gl-gold:#795a20; color:#2d4860; background:linear-gradient(155deg,#fffdf2,#fff 45%,#eaf7ff); animation:reward-window-arrive .32s ease-out; box-shadow:0 0 55px #ffdc8b80,0 20px 80px #435d7040; }
+.gl-dialog:has(.gl-result-art)::backdrop { background:#c2d6e6b8; backdrop-filter:blur(5px); }
+.gl-dialog:has(.gl-result-art) .gl-dialog-close { width:44px; height:44px; color:#37536b; background:#fff; border-color:#d2dee7; }
+.gl-dialog:has(.gl-result-art) .gl-result-art { mix-blend-mode:normal; animation:reward-gold-glow 1.3s ease-in-out 2; }
+.gl-dialog:has(.gl-result-art) .gl-result-amount { color:#795a20; }
+.gl-dialog:has(.gl-result-art) .gl-receipt { background:#eef6fd; border-color:#d2dee7; }
+.gl-dialog:has(.gl-result-art) .gl-positive { color:#246b45!important; }
+.gl-dialog:has(.gl-result-art) .gl-negative { color:#a13b31!important; }
+@keyframes reward-window-arrive { from { opacity:0; transform:translateY(18px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes reward-item-arrive { from { opacity:0; transform:translateY(18px) scale(.8); filter:brightness(1.4); } to { opacity:1; transform:none; filter:none; } }
+@keyframes reward-sparkle { 0%,100% { opacity:.35; } 50% { opacity:1; filter:drop-shadow(0 0 7px #ffd44f); } }
+@keyframes reward-gold-glow { 0%,100% { filter:drop-shadow(0 0 4px #ffe19b); } 50% { filter:drop-shadow(0 0 22px #ffce53); } }
+@media(max-width:480px) {
+  #reward-reveal { width:calc(100vw - 20px); max-height:calc(100dvh - 24px); border-radius:18px; }
+  .reward-reveal-body { padding:12px; }
+  .reward-reveal-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .reward-reveal-item { padding:10px 5px; }
+  #reward-reveal .reward-reveal-item>.item-icon,#reward-reveal .reward-fallback-icon { --icon-size:54px; width:54px; height:54px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #reward-reveal,#reward-reveal .reward-reveal-item,.reward-reveal-sparkles,.gl-dialog:has(.gl-result-art),.gl-dialog .gl-result-art { animation:none; }
+}

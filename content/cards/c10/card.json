@@ -2,10 +2,6 @@
   "id": "c10",
   "name": "绯破",
   "rarity": "SR",
-  "sources": [
-    "summon",
-    "voyage"
-  ],
   "elem": "dark",
   "role": "sdps",
   "atkType": "melee",
@@ -41,10 +37,6 @@
   "desc": "雨夜刀客，破甲削减防御。",
   "battleImg": "content/cards/c10/assets/portrait-cut.webp",
   "fxColor": "#b06eff",
-  "legacyImages": {
-    "assets/c10-feipo.webp": "content/cards/c10/assets/portrait.webp",
-    "assets/c10-feipo-cut.webp": "content/cards/c10/assets/portrait-cut.webp"
-  },
   "combatStatus": "configured",
   "art": {
     "status": "legacy",
@@ -298,5 +290,21 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "墨黑与深绯红为主，冷银和灰白丝带点缀"
+  },
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "破甲太刀",
+    "mult": 3,
+    "target": "enemy",
+    "defBreak": 30,
+    "defBreakTurns": 3,
+    "desc": "对单体造成300%攻击伤害，并使其防御降低30%，持续3回合"
+  },
+  "sources": [
+    "voyage"
+  ],
+  "legacyImages": {
+    "assets/c10-feipo.webp": "content/cards/c10/assets/portrait.webp",
+    "assets/c10-feipo-cut.webp": "content/cards/c10/assets/portrait-cut.webp"
   }
 }

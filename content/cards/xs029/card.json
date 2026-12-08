@@ -157,7 +157,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明战斗立绘；通过 Alpha 通道识别用途。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "palette": "铜灰与深茶棕为主，蜂蜜金眼色和赭红织带点缀",
     "importedAt": "2026-12-04",
@@ -181,13 +181,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 268242,
-        "sha256": "287d6e99b54a76be8f4ba9467ca4ffed3bacde04557b4dc0c96e6df36e5ce65e",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "dfd219ea542cd5ea2e74b77e39636f59393e96cbec5efb017be72d3d65b54bfc",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1989056,
+        "sha256": "dfd219ea542cd5ea2e74b77e39636f59393e96cbec5efb017be72d3d65b54bfc",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "image-67eddbe8-db83-4002-907d-df21e869cf39.png",
@@ -206,13 +202,9 @@
           1270
         ],
         "file": "portrait-cut.webp",
-        "bytes": 211156,
-        "sha256": "38e98907bd386a9fd839805e13073d0992cac6a6269c0f80536c258edb9f643f",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "0a3239cf1135aeb0c512cc77fe23de882a710229db897c264a7d09d4b75135bf",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 763524,
+        "sha256": "0a3239cf1135aeb0c512cc77fe23de882a710229db897c264a7d09d4b75135bf",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -787,19 +779,17 @@
     "ultimate": "col p320 chorus stun50"
   },
   "combatProfile": "company",
-  "availability": "preview",
-  "sources": [],
-  "development": {
-    "status": "reference-only",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs029/card.json",
-      "sha256": "78fdc0a64ec38163c012ec1cd1ceb6bc32c8469c68f1d0c391239221d37c400f"
-    },
-    "pending": [
-      "server-specific-skills-and-statuses",
-      "server-combat-validation",
-      "acquisition-release"
-    ]
-  }
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 25
 }

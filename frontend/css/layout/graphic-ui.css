@@ -1,0 +1,148 @@
+/* Four rows and four columns per atlas. Each name addresses one cell. */
+.ui-art {
+  display: inline-block;
+  inline-size: var(--art-size, 1.5em);
+  block-size: var(--art-size, 1.5em);
+  flex: none;
+  vertical-align: middle;
+  background: var(--atlas) var(--art-x, 0%) var(--art-y, 0%) / 400% 400% no-repeat;
+  pointer-events: none;
+}
+[data-art="anchor"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 0%; --art-y: 0%; }
+[data-art="stamina"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 33.3333%; --art-y: 0%; }
+[data-art="token"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 66.6667%; --art-y: 0%; }
+[data-art="coin"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 100%; --art-y: 0%; }
+[data-art="tickets"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 0%; --art-y: 33.3333%; }
+[data-art="medal"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 33.3333%; --art-y: 33.3333%; }
+[data-art="chest"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 66.6667%; --art-y: 33.3333%; }
+[data-art="mail"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 100%; --art-y: 33.3333%; }
+[data-art="compass"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 0%; --art-y: 100%; }
+[data-art="trophy"] { --atlas: url("../../../assets/ui/atlas-hud-nav.webp"); --art-x: 100%; --art-y: 100%; }
+[data-art="ship"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 0%; --art-y: 0%; }
+[data-art="open-chest"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 33.3333%; --art-y: 0%; }
+[data-art="astrolabe"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 66.6667%; --art-y: 0%; }
+[data-art="world"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 100%; --art-y: 0%; }
+[data-art="adventure"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 0%; --art-y: 33.3333%; }
+[data-art="tower"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 33.3333%; --art-y: 33.3333%; }
+[data-art="resource"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 66.6667%; --art-y: 33.3333%; }
+[data-art="rift"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 100%; --art-y: 33.3333%; }
+[data-art="forge"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 0%; --art-y: 66.6667%; }
+[data-art="alliance"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 66.6667%; --art-y: 66.6667%; }
+[data-art="gift"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 100%; --art-y: 66.6667%; }
+[data-art="fleet"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 0%; --art-y: 100%; }
+[data-art="arena"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 33.3333%; --art-y: 100%; }
+[data-art="pouch"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 66.6667%; --art-y: 100%; }
+[data-art="war"] { --atlas: url("../../../assets/ui/atlas-modes.webp"); --art-x: 100%; --art-y: 100%; }
+[data-art="duel"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 0%; --art-y: 0%; }
+[data-art="access"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 33.3333%; --art-y: 0%; }
+[data-art="scroll"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 66.6667%; --art-y: 0%; }
+[data-art="award"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 100%; --art-y: 0%; }
+[data-art="prism"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 0%; --art-y: 33.3333%; }
+[data-art="food"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 33.3333%; --art-y: 33.3333%; }
+[data-art="board"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 66.6667%; --art-y: 33.3333%; }
+[data-art="search"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 100%; --art-y: 33.3333%; }
+[data-art="owl"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 0%; --art-y: 66.6667%; }
+[data-art="boost"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 33.3333%; --art-y: 66.6667%; }
+[data-art="gems"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 66.6667%; --art-y: 66.6667%; }
+[data-art="cube"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 100%; --art-y: 66.6667%; }
+[data-art="wings"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 0%; --art-y: 100%; }
+[data-art="clock"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 33.3333%; --art-y: 100%; }
+[data-art="direction"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 66.6667%; --art-y: 100%; }
+[data-art="reset"] { --atlas: url("../../../assets/ui/atlas-subsystems.webp"); --art-x: 100%; --art-y: 100%; }
+[data-art="lock"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 0%; --art-y: 0%; }
+[data-art="unlock"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 33.3333%; --art-y: 0%; }
+[data-art="star"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 66.6667%; --art-y: 0%; }
+[data-art="star-empty"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 100%; --art-y: 0%; }
+[data-art="pause"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 0%; --art-y: 33.3333%; }
+[data-art="play"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 33.3333%; --art-y: 33.3333%; }
+[data-art="close"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 66.6667%; --art-y: 33.3333%; }
+[data-art="arrow"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 100%; --art-y: 33.3333%; }
+[data-art="check"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 0%; --art-y: 66.6667%; }
+[data-art="podium"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 33.3333%; --art-y: 66.6667%; }
+[data-art="target"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 66.6667%; --art-y: 66.6667%; }
+[data-art="swords"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 100%; --art-y: 66.6667%; }
+[data-art="dragon"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 0%; --art-y: 100%; }
+[data-art="cup"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 33.3333%; --art-y: 100%; }
+[data-art="horn"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 66.6667%; --art-y: 100%; }
+[data-art="shield"] { --atlas: url("../../../assets/gen/ui-atlas-controls.webp"); --art-x: 100%; --art-y: 100%; }
+[data-art="weapon"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 0%; --art-y: 0%; }
+[data-art="armor"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 33.3333%; --art-y: 0%; }
+[data-art="crown-helmet"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 66.6667%; --art-y: 0%; }
+[data-art="boots"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 100%; --art-y: 0%; }
+[data-art="ring"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 0%; --art-y: 33.3333%; }
+[data-art="chip"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 33.3333%; --art-y: 33.3333%; }
+[data-art="curio"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 66.6667%; --art-y: 33.3333%; }
+[data-art="gem"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 100%; --art-y: 33.3333%; }
+[data-art="stand"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 0%; --art-y: 66.6667%; }
+[data-art="armillary"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 33.3333%; --art-y: 66.6667%; }
+[data-art="calibrate"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 66.6667%; --art-y: 66.6667%; }
+[data-art="dial"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 100%; --art-y: 66.6667%; }
+[data-art="upgrade"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 0%; --art-y: 100%; }
+[data-art="crown"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 33.3333%; --art-y: 100%; }
+[data-art="add"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 66.6667%; --art-y: 100%; }
+[data-art="sparkle"] { --atlas: url("../../../assets/gen/ui-atlas-workshop.webp"); --art-x: 100%; --art-y: 100%; }
+[data-art="volcano"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 0%; --art-y: 0%; }
+[data-art="sky"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 33.3333%; --art-y: 0%; }
+[data-art="ice"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 66.6667%; --art-y: 0%; }
+[data-art="forest"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 100%; --art-y: 0%; }
+[data-art="tide"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 0%; --art-y: 33.3333%; }
+[data-art="observatory"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 33.3333%; --art-y: 33.3333%; }
+[data-art="compass-map"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 66.6667%; --art-y: 33.3333%; }
+[data-art="vessel"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 100%; --art-y: 33.3333%; }
+[data-art="door-closed"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 0%; --art-y: 66.6667%; }
+[data-art="door-open"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 33.3333%; --art-y: 66.6667%; }
+[data-art="door-elite"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 66.6667%; --art-y: 66.6667%; }
+[data-art="door-boss"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 100%; --art-y: 66.6667%; }
+[data-art="masonry"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 0%; --art-y: 100%; }
+[data-art="spire"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 33.3333%; --art-y: 100%; }
+[data-art="lantern"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 66.6667%; --art-y: 100%; }
+[data-art="ice-gate"] { --atlas: url("../../../assets/gen/ui-atlas-map.webp"); --art-x: 100%; --art-y: 100%; }
+[data-art="home"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 0%; --art-y: 0%; }
+[data-art="journal"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 33.3333%; --art-y: 0%; }
+[data-art="squad"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 66.6667%; --art-y: 0%; }
+[data-art="codex"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 100%; --art-y: 0%; }
+[data-art="story"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 0%; --art-y: 33.3333%; }
+[data-art="festival"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 33.3333%; --art-y: 33.3333%; }
+[data-art="shop"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 66.6667%; --art-y: 33.3333%; }
+[data-art="guild"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 100%; --art-y: 33.3333%; }
+[data-art="redeem"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 0%; --art-y: 66.6667%; }
+[data-art="growth"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 33.3333%; --art-y: 66.6667%; }
+[data-art="summon"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 66.6667%; --art-y: 66.6667%; }
+[data-art="bag"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 100%; --art-y: 66.6667%; }
+[data-art="gauntlet"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 0%; --art-y: 100%; }
+[data-art="dust"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 33.3333%; --art-y: 100%; }
+[data-art="ingot"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 66.6667%; --art-y: 100%; }
+[data-art="thread"] { --atlas: url("../../../assets/gen/ui-atlas-harbor.webp"); --art-x: 100%; --art-y: 100%; }
+
+.ui-art:is([data-art="guide"],[data-art="wax-seal"],[data-art="shield-badge"],[data-art="star"],[data-art="star-empty"],[data-art="lock"],[data-art="unlock"]) {
+  background-size: contain;
+  background-position: center;
+}
+[data-art="guide"] { --atlas: url("../../../assets/gen/ui-guide.webp"); }
+[data-art="wax-seal"] { --atlas: url("../../../assets/gen/ui-wax-seal.webp"); }
+[data-art="shield-badge"] { --atlas: url("../../../assets/gen/ui-shield-badge.webp"); }
+[data-art="star"] { --atlas: url("../../../assets/gen/ui-star.webp"); }
+[data-art="star-empty"] { --atlas: url("../../../assets/gen/ui-star-empty.webp"); }
+[data-art="lock"] { --atlas: url("../../../assets/gen/ui-lock.webp"); }
+[data-art="unlock"] { --atlas: url("../../../assets/gen/ui-unlock.webp"); }
+.art-flipped { transform:rotate(180deg); }
+.art-up { transform:rotate(-90deg); }
+.art-down { transform:rotate(90deg); }
+.ui-switch .ui-art { --art-size:24px; }
+
+.ui-art[data-inventory] {
+  --atlas: url("../../../assets/gen/ui-atlas-inventory.webp");
+  background-size:600% 600%;
+}
+.at-family-art {
+  position:absolute; width:40%; aspect-ratio:1; left:30%; top:26%;
+  background:url("../../../assets/gen/ui-atlas-families.webp") var(--art-x) var(--art-y) / 400% 400% no-repeat;
+  filter:drop-shadow(0 1px 2px #070c13);
+}
+.at-rack .at-stand { top:15%; left:18%; width:64%; height:auto; aspect-ratio:1; opacity:.75; }
+.ws-dial > .ws-dial-art { position:absolute; inset:13%; width:74%; height:74%; opacity:.7; }
+.ws-stamp-art { background: url("../../../assets/gen/ui-portrait-stamp.webp") center 15% / 84% auto no-repeat; }
+.ws-individual .radar { display:block; position:absolute; inset:0; }
+.ws-individual .radar-art { position:absolute; inset:21%; width:58%; height:58%; opacity:.48; }
+.ws-individual .radar-value { display:block; position:absolute; inset:0; background:#478f83a8; clip-path:var(--radar-shape); }
+.ws-individual .radar-lock .ui-art { --art-size:18px; }

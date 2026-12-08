@@ -1,0 +1,673 @@
+{
+  "id": "xs059",
+  "name": "翁笑函",
+  "rarity": "S",
+  "elem": "dark",
+  "role": "control",
+  "atkType": "magic",
+  "fxColor": "#b39bdc",
+  "desc": "雾林流动偶班的翁笑函善刻人，更善把演员的过失编成包袱。她的班子曾替黎梭音撑过半个场子。后来她怪伶人不会谢幕，把人全辞了，独自推着更重的戏车赶集。每个离班的人她都刻过一只木偶，却不肯还给本人。一个丑角来偷自己的偶，凭的不是脸，而是鞋侧一枚真银扣，那是她当年怕他上台掉鞋给补的。",
+  "base": {
+    "hp": 1300,
+    "atk": 181,
+    "def": 83,
+    "spd": 107,
+    "spAtk": 261,
+    "spDef": 102,
+    "cr": 6,
+    "cd": 150,
+    "ehr": 33,
+    "res": 18
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs059-basic",
+      "name": "翁笑函·普攻",
+      "desc": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs059-skill-1",
+      "name": "摸腕借幕",
+      "desc": "造成 100% 特攻，80% 概率沉默 1 回合；目标生命比例低于 30% 时改为 65% 概率眩晕。",
+      "targetDescription": "当前生命最高敌人",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        },
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 65,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs059-skill-2",
+      "name": "谢幕契",
+      "desc": "造成 180% 特攻；生命≤35% 时 80% 概率使其行动替换为 1 次无伤害玩具动作，否则沉默 1 回合；首领 改削韧 1 格。",
+      "targetDescription": "生命比例最低敌人",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "一礼谢场：本次成功使目标的行动替换为无伤害动作后，翁笑函恢复5怒气。每次施放一次；沉默分支、首领削韧和控制失败不触发，不延长替换次数。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 180,
+          "unit": "%"
+        },
+        {
+          "value": 35,
+          "unit": "%"
+        },
+        {
+          "value": 80,
+          "unit": "%"
+        },
+        {
+          "value": 1,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs059-skill-3",
+        "name": "断台还身",
+        "desc": "翁笑函受到眩晕、冰冻或阵亡时，所有谢幕契立即解除；期间目标不能被重复转化以延长失能。",
+        "targetDescription": "自己的玩具目标",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs059-skill-4",
+        "name": "退到幕后",
+        "desc": "成功玩具化后自身被常规攻击选中优先级降低 1 次行动；固定格照常，不生成全伤害免疫。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "次行动"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs059/assets/portrait.webp",
+  "battleImg": "content/cards/xs059/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs059-portrait-source.png",
+        "sourceSha256": "8a2c9ee0aa0152b426c9dad68043c9af8a7fe133cc72b0ab0e8d90717a52ed24",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 312412,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs059-portrait-cut-source.png",
+        "sourceSha256": "632fb9577817d205bf04d6ec1f0f60748de77f01da313962ca830f438cdf64b0",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 266370,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs059",
+    "number": 59,
+    "name": "翁笑函",
+    "title": "一鞠躬的恶作剧",
+    "rarity": "S",
+    "role": "control",
+    "roleLabel": "控制",
+    "element": "dark",
+    "elementLabel": "影",
+    "color": "#b39bdc",
+    "group": "旧火与潮路",
+    "faction": "雾林流动偶班的戏车",
+    "origin": "手艺（刻偶）＋器物（半幅小幕、成排的木偶）",
+    "address": "驮址·雾林流动偶班的戏车",
+    "biography": "雾林流动偶班的翁笑函善刻人，更善把演员的过失编成包袱。她的班子曾替黎梭音撑过半个场子。后来她怪伶人不会谢幕，把人全辞了，独自推着更重的戏车赶集。每个离班的人她都刻过一只木偶，却不肯还给本人。一个丑角来偷自己的偶，凭的不是脸，而是鞋侧一枚真银扣，那是她当年怕他上台掉鞋给补的。",
+    "appearance": "偶戏少女笑意灵巧，象牙白双马尾在耳下卷成蓬松的螺旋，其中两绺胭脂红像悄悄藏进奶油的莓酱。梅紫眼睛一转，左颊便浮出浅浅的梨涡。她穿红白拼色的小翻领上衣和层叠花瓣裙，细金线沿裙边轻轻绕开，深色连裤袜配系带圆头靴；半幅小幕折在腰侧，腕上挂着木偶形小坠。她提起裙角行礼时，两枚脚铃一响一静，发卷也随着鞠躬轻颤。笑容看着乖巧，指尖却正把幕布悄悄往身后一收，像已替下一场小恶作剧留好了退路。",
+    "event": "雾林决斗场两家有宿仇，她见挑战者已伤，为招来看客，擅自碰他的腕子，迫他朝仇人鞠躬。孩子没去拉父亲的腰，先捡起一个木偶，打掉了翁笑函的门牙。她一晕，父亲站直了，脱身出去。场钱一文收不着。后来有人邀她再演这场\"好玩的意外\"，她仍坚持自己没有伤人。那颗缺牙，却让她每回亲口讲起\"只是玩笑\"，都得漏一阵风。",
+    "abilities": [
+      {
+        "name": "摸腕借幕",
+        "description": "她得亲手碰到那人的手腕，那里才留得下一份戏约。对方若精神、体力都足，至多是想说的半句话忽然咽了回去，不致当场给人行礼。她有许多刻得很像的木偶，拉住偶腕也只摸到木头，不能隔着那一道雕纹给真人立约。"
+      },
+      {
+        "name": "谢幕契",
+        "description": "受过戏约的人若已虚弱，下次本要出手时，肩背忽然往前一送，那一下被换成无杀伤的一次鞠躬。能看见他的手还作着出手的样子，腰却已弯到底。她夺走的是那一个动作，不是整场演出，不能让同一个人弯了又弯、永远站不直。"
+      },
+      {
+        "name": "退到幕后",
+        "description": "人群转头去看意外鞠躬的人，原本就在旁边的她像被幕布让进了暗处，不容易再成为众人第一个注意的对象。她并没有从台板上消失。若有人正面朝她打来，或台面根本就在坍塌，观众看向哪里，都不能替她挡去眼前的来势。"
+      },
+      {
+        "name": "断台还身",
+        "description": "她若冻到僵直、或被打得昏倒，所有强加的谢幕当场断掉，弯下去的人能按自己的意思站直。她清醒时也可以自己提前揭幕放人，不必真等到谁倒下。只是还得了下一步动作，还不了别人已看过的那一幕，对方受的羞辱不会因撤契而抹去。"
+      }
+    ],
+    "related": "黎梭音、离班的伶人们、丑角、决斗场的孩子",
+    "skills": [
+      {
+        "id": "xs059-skill-1",
+        "name": "摸腕借幕",
+        "type": "小技能",
+        "target": "当前生命最高敌人",
+        "text": "造成 100% 特攻，80% 概率沉默 1 回合；目标生命比例低于 30% 时改为 65% 概率眩晕。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她得亲手碰到那人的手腕，那里才留得下一份戏约。对方若精神、体力都足，至多是想说的半句话忽然咽了回去，不致当场给人行礼。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "摸腕借幕",
+        "quantities": [
+          {
+            "value": 100,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 65,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs059-skill-2",
+        "name": "谢幕契",
+        "type": "必杀",
+        "target": "生命比例最低敌人",
+        "text": "造成 180% 特攻；生命≤35% 时 80% 概率使其行动替换为 1 次无伤害玩具动作，否则沉默 1 回合；首领 改削韧 1 格。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "一礼谢场：本次成功使目标的行动替换为无伤害动作后，翁笑函恢复5怒气。每次施放一次；沉默分支、首领削韧和控制失败不触发，不延长替换次数。",
+        "visual": "袖中小幕展开，戏约上的暗金字连到目标肩背；低垂的牵线只领下一次动作完成一个深深鞠躬，礼毕线头立刻松开。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "谢幕契",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 180,
+            "unit": "%"
+          },
+          {
+            "value": 35,
+            "unit": "%"
+          },
+          {
+            "value": 80,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs059-skill-3",
+        "name": "断台还身",
+        "type": "被动",
+        "target": "自己的玩具目标",
+        "text": "翁笑函受到眩晕、冰冻或阵亡时，所有谢幕契立即解除；期间目标不能被重复转化以延长失能。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她若冻到僵直、或被打得昏倒，所有强加的谢幕当场断掉，弯下去的人能按自己的意思站直。她清醒时也可以自己提前揭幕放人，不必真等到谁倒下。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "断台还身",
+        "quantities": [],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs059-skill-4",
+        "name": "退到幕后",
+        "type": "被动",
+        "target": "自身",
+        "text": "成功玩具化后自身被常规攻击选中优先级降低 1 次行动；固定格照常，不生成全伤害免疫。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "人群转头去看意外鞠躬的人，原本就在旁边的她像被幕布让进了暗处，不容易再成为众人第一个注意的对象。她并没有从台板上消失。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "退到幕后",
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "次行动"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs059-basic",
+      "name": "翁笑函·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "术成时没有线从她手上伸出去，她自己反倒已偏身退开，被碰过的人像忽然听见满堂喝彩，端端正正地朝台口弯下腰。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "摸腕借幕",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1300,
+      "speed": 107,
+      "atk": 181,
+      "def": 83,
+      "spAtk": 261,
+      "spDef": 102
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与控制定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "摸腕借幕 · 专精",
+        "text": "失败时仍削减目标 15 怒气。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs141",
+        "targetIds": [
+          "xs141"
+        ],
+        "name": "翁笑函 × 黎梭音",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +7%",
+        "percent": 7,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs032",
+        "targetIds": [
+          "xs032"
+        ],
+        "name": "翁笑函 × 岑枝哨",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "特攻 +8%",
+        "percent": 8,
+        "stat": "spatk"
+      },
+      {
+        "targetId": "xs049",
+        "targetIds": [
+          "xs049"
+        ],
+        "name": "翁笑函 × 莫垂星",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +13%",
+        "percent": 13,
+        "stat": "hp"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs141",
+        "name": "黎梭音",
+        "type": "生平原句",
+        "text": "她的班子曾替黎梭音撑过半个场子。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "sugar",
+      "originalName": "砂糖",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "02-旧火与潮路.md",
+      "storyAnchor": "059-翁笑函一鞠躬的恶作剧",
+      "image": "assets/characters/sugar.jpg",
+      "face": "assets/characters/sugar-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c14+c25",
+      "originalSkillNames": [
+        "童趣触碰",
+        "玩具契约",
+        "契约断线",
+        "被遗忘的位置"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "捆绑允许普攻反打；驱散重力场不会产生流星，反复逼藤虎守护可延迟三场成组。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/control",
+        "anchorIds": [
+          "c14",
+          "c25"
+        ],
+        "anchorNames": [
+          "缚锁",
+          "苏兰"
+        ],
+        "anchorWeights": [
+          0.5,
+          0.5
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1130,
+          "atk": 217.5,
+          "def": 84.5,
+          "spd": 107,
+          "cr": 5.5,
+          "cd": 150,
+          "ehr": 32.5,
+          "res": 17.5
+        },
+        "anchorBase": {
+          "hp": 1299.5,
+          "atk": 261,
+          "def": 92.95,
+          "spd": 107,
+          "cr": 5.5,
+          "cd": 150,
+          "ehr": 32.5,
+          "res": 17.5
+        },
+        "original": {
+          "stats": {
+            "hp": 403,
+            "speed": 65,
+            "atk": 34,
+            "def": 35,
+            "spAtk": 49,
+            "spDef": 43
+          },
+          "base": {
+            "hp": 403,
+            "atk": 34,
+            "def": 35,
+            "spd": 65
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "spAtk",
+        "groupOriginalMeans": {
+          "hp": 403,
+          "mainAttack": 49,
+          "defense": 39,
+          "speed": 65
+        },
+        "factors": {
+          "hp": 1,
+          "mainAttack": 1,
+          "defense": 1,
+          "speed": 1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.693877551,
+          "physicalDefense": 0.897435897,
+          "specialDefense": 1.102564103
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "她有许多刻得很像的木偶，拉住偶腕也只摸到木头，不能隔着那一道雕纹给真人立约。她夺走的是那一个动作，不是整场演出，不能让同一个人弯了又弯、永远站不直。",
+    "mechanic": {
+      "title": "一鞠躬的恶作剧",
+      "summary": "摸腕借幕：造成 100% 特攻，80% 概率沉默 1 回合；目标生命比例低于 30% 时改为 65% 概率眩晕。 谢幕契：造成 180% 特攻；生命≤35% 时 80% 概率使其行动替换为 1 次无伤害玩具动作，否则沉默 1 回合；首领 改削韧 1 格。",
+      "highlights": [
+        "摸腕借幕",
+        "谢幕契",
+        "退到幕后",
+        "断台还身"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "摸腕借幕",
+        "text": "她有许多刻得很像的木偶，拉住偶腕也只摸到木头，不能隔着那一道雕纹给真人立约。"
+      },
+      {
+        "name": "谢幕契",
+        "text": "她夺走的是那一个动作，不是整场演出，不能让同一个人弯了又弯、永远站不直。"
+      },
+      {
+        "name": "退到幕后",
+        "text": "若有人正面朝她打来，或台面根本就在坍塌，观众看向哪里，都不能替她挡去眼前的来势。"
+      },
+      {
+        "name": "断台还身",
+        "text": "只是还得了下一步动作，还不了别人已看过的那一幕，对方受的羞辱不会因撤契而抹去。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：胭脂红与象牙白；辅色：梅紫；点缀：旧金。",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs059-basic",
+          "name": "翁笑函·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 特攻 特殊伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "术成时没有线从她手上伸出去，她自己反倒已偏身退开，被碰过的人像忽然听见满堂喝彩，端端正正地朝台口弯下腰。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "摸腕借幕"
+        },
+        "skills": [
+          {
+            "id": "xs059-skill-1",
+            "name": "摸腕借幕",
+            "type": "小技能",
+            "target": "当前生命最高敌人",
+            "text": "造成 100% 特攻，80% 概率沉默 1 回合；目标生命比例低于 30% 时改为 65% 概率眩晕。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她得亲手碰到那人的手腕，那里才留得下一份戏约。对方若精神、体力都足，至多是想说的半句话忽然咽了回去，不致当场给人行礼。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "摸腕借幕"
+          },
+          {
+            "id": "xs059-skill-2",
+            "name": "谢幕契",
+            "type": "必杀",
+            "target": "生命比例最低敌人",
+            "text": "造成 180% 特攻；生命≤35% 时 80% 概率使其行动替换为 1 次无伤害玩具动作，否则沉默 1 回合；首领 改削韧 1 格。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "一礼谢场：本次成功使目标的行动替换为无伤害动作后，翁笑函恢复5怒气。每次施放一次；沉默分支、首领削韧和控制失败不触发，不延长替换次数。",
+            "visual": "袖中小幕展开，戏约上的暗金字连到目标肩背；低垂的牵线只领下一次动作完成一个深深鞠躬，礼毕线头立刻松开。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "谢幕契",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs059-skill-3",
+            "name": "断台还身",
+            "type": "被动",
+            "target": "自己的玩具目标",
+            "text": "翁笑函受到眩晕、冰冻或阵亡时，所有谢幕契立即解除；期间目标不能被重复转化以延长失能。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她若冻到僵直、或被打得昏倒，所有强加的谢幕当场断掉，弯下去的人能按自己的意思站直。她清醒时也可以自己提前揭幕放人，不必真等到谁倒下。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "断台还身"
+          },
+          {
+            "id": "xs059-skill-4",
+            "name": "退到幕后",
+            "type": "被动",
+            "target": "自身",
+            "text": "成功玩具化后自身被常规攻击选中优先级降低 1 次行动；固定格照常，不生成全伤害免疫。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "人群转头去看意外鞠躬的人，原本就在旁边的她像被幕布让进了暗处，不容易再成为众人第一个注意的对象。她并没有从台板上消失。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "退到幕后"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one m100",
+    "small": "highHp m100 silence80",
+    "ultimate": "weak m180 silence65"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "宝藏地图",
+    "mult": 0,
+    "target": "team",
+    "teamAtkUp": 20,
+    "buffTurns": 2,
+    "goldBonus": 0.3,
+    "desc": "全队攻击提升20%（2回合），本次副本金币掉落+30%"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

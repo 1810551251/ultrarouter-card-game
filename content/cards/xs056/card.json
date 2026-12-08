@@ -21,20 +21,113 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs056-basic",
       "name": "宁饼炉·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
-      "rageGain": 35,
-      "mult": 1
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 35
     },
     "skill": {
+      "atlasSkillId": "xs056-skill-1",
       "name": "硬饼请席",
-      "desc": "对一名敌人造成30%攻击伤害。",
-      "target": "enemy",
+      "desc": "召唤饼干兵 3 个大回合，继承 30% 最大生命、55% 物攻；满位时改为修复最低生命饼干兵 20%。",
+      "targetDescription": "侧翼召唤",
       "cooldown": 3,
-      "mult": 0.3
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能",
+        "召唤"
+      ],
+      "quantities": [
+        {
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "value": 55,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs056-skill-2",
+      "name": "两席合围",
+      "desc": "本体各 140% 物攻；每只未潮湿的饼干兵，再对前排生命比例最低者追 90% 继承物攻（最多 2 只；潮湿兵 45%）。",
+      "targetDescription": "敌方前排",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "干壳合围：90% → 100%。",
+      "tags": [
+        "异能"
+      ],
+      "quantities": [
+        {
+          "value": 140,
+          "unit": "%"
+        },
+        {
+          "value": 90,
+          "unit": "%"
+        },
+        {
+          "value": 45,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs056-skill-3",
+        "name": "借人挡半",
+        "desc": "有兵时，每轮第一记敌方普通单体攻击的 50% 由饼干兵承担。",
+        "targetDescription": "自身与饼干兵",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs056-skill-4",
+        "name": "回炉收干",
+        "desc": "饼干兵潮湿时双防 -30%；被火系命中后清除潮湿；饼干兵阵亡时，宁饼炉获得 10 怒。",
+        "targetDescription": "自己的饼干兵",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
   },
   "img": "content/cards/xs056/assets/portrait.webp",
   "battleImg": "content/cards/xs056/assets/portrait-cut.webp",
@@ -42,7 +135,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "appearanceVersion": 2,
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
@@ -50,32 +143,22 @@
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 主色：奶油白与麦金；辅色：靛蓝；点_1796283640974-x5ux9lju64f_01.png",
         "sourceSha256": "90535bbf41095e43ccc75b5578f2008e003cde2791bd191a394b3a7eac3d83ab",
-        "sha256": "c082453f5bfc3c5fd287f6c0a6a0d05bb63703964ac93be8485c344f4f12d65b",
+        "sha256": "277b7ea2f7c128037ef9d9558ceac53030c48275c82c282ee47a810e760accd4",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 229204,
-        "originalWebpSha256": "277b7ea2f7c128037ef9d9558ceac53030c48275c82c282ee47a810e760accd4",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-76edc465-b1f6-4afa-860b-46377c29599d.png",
         "sourceSha256": "387a003be797e9fedd6863f65b3c4eafe135b1f13efe4b772ede17da33aad9c5",
-        "sha256": "009e2f2e5d01f90f8eeea70357122e534b9cbda983e699003bb5a33c46e42f3d",
+        "sha256": "36f2f23c94e7e48219041186feb389e7a857bb5ca1fc67b23bf571239bee778c",
         "width": 1024,
         "height": 1535,
         "transparentFraction": 0.613934,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 225544,
-        "originalWebpSha256": "36f2f23c94e7e48219041186feb389e7a857bb5ca1fc67b23bf571239bee778c",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -579,25 +662,18 @@
     "small": "self soldier",
     "ultimate": "front p140 work"
   },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "硬饼请席",
+    "desc": "对一名敌人造成30%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 0.3
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 15,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs056/card.json",
-      "sha256": "c23ddbcaa9d799f0a52236ce64b1d7e5b075e98ee18723f2d0765ba1d0662f87",
-      "rarity": "SR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 15
 }

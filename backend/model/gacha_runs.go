@@ -1,6 +1,7 @@
 package model
 
 import (
+	"maps"
 	"slices"
 	"strings"
 	"time"
@@ -60,6 +61,9 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 	}
 	result := &GachaRunResult{}
 	err = gachaTransaction(func(tx *gorm.DB) error {
+		if _, err := lockGachaCompetition(tx, "friends", now); err != nil {
+			return err
+		}
 		player, state, err := loadGachaPlayer(tx, userID, now)
 		if err != nil {
 			return err
@@ -84,6 +88,13 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 			}
 			snapshot.MultiUsed = snapshot.Mode == "expedition" && state.MultiOn && state.Multi > 0
 		}
+		if len(snapshot.DualSquads) == 0 && (snapshot.Mode == "" || stageID == "expedition" || stageID == "weekly_boss" || gachaVoyage.Stages[stageID] != nil) {
+			mode := "voyage"
+			if stageID == "expedition" || stageID == "weekly_boss" {
+				mode = stageID
+			}
+			snapshot.Squad, snapshot.SquadSource = gachaResolvedSquad(state, mode)
+		}
 		point := gachaVoyage.Stages[stageID]
 		if err := checkGachaVoyagePoint(state, point); err != nil {
 			return err
@@ -98,8 +109,18 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 			return ErrGachaLocked
 		}
 		snapshot.RulesVersion = gachaStaminaXPVersion
+		borrowed, err := issueGachaBorrow(tx, userID, state, stage, &snapshot, now)
+		if err != nil {
+			return err
+		}
 		issueGachaVigil(state, &snapshot)
 		issueGachaDispatch(state, stage, &snapshot)
+		if borrowed != nil {
+			signed, _ := activeGachaContract(state)
+			if len(dispatchEntryIssues(signed, stage, &snapshot)) > 0 {
+				return ErrGachaTeam
+			}
+		}
 		if snapshot.ProgressionVersion == 0 {
 			snapshot.ProgressionVersion = state.ProgressionRules.Version
 		}
@@ -110,6 +131,9 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 			return ErrGachaTeam
 		}
 		for i, id := range snapshot.Squad {
+			if i == 0 && borrowed != nil {
+				continue
+			}
 			own := state.Girls[id]
 			if !gachaCardOwned(own) || slices.Contains(snapshot.Squad[:i], id) {
 				return ErrGachaTeam
@@ -126,6 +150,11 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 			return err
 		}
 		combatState := *state
+		combatState.borrowUnit = borrowed
+		if borrowed != nil {
+			combatState.Girls = maps.Clone(state.Girls)
+			combatState.Girls[borrowed.GirlID] = snapshot.Borrowed.Defense.Girls[borrowed.GirlID]
+		}
 		combatState.Squad = slices.Clone(snapshot.Squad)
 		if snapshot.Mode == "expedition" {
 			combatState.BattleBuff = snapshot.Route

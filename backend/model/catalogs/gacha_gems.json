@@ -1,0 +1,1640 @@
+{
+  "version": 1,
+  "qualities": [
+    {
+      "id": "white",
+      "name": "素白",
+      "budget": 3,
+      "base": 1,
+      "growth": 1,
+      "acceleration": 1,
+      "rank_budget": 0.1,
+      "cost": 1,
+      "sub_count": 0,
+      "sub_power": 1,
+      "dust": 1
+    },
+    {
+      "id": "green",
+      "name": "青绿",
+      "budget": 4.2,
+      "base": 1.4,
+      "growth": 1.5,
+      "acceleration": 1.8,
+      "rank_budget": 0.15,
+      "cost": 1.5,
+      "sub_count": 1,
+      "sub_power": 1.4,
+      "dust": 2
+    },
+    {
+      "id": "blue",
+      "name": "苍蓝",
+      "budget": 5.8,
+      "base": 2,
+      "growth": 2.3,
+      "acceleration": 3.1,
+      "rank_budget": 0.22,
+      "cost": 2.2,
+      "sub_count": 1,
+      "sub_power": 1.9,
+      "dust": 4
+    },
+    {
+      "id": "purple",
+      "name": "绛紫",
+      "budget": 8,
+      "base": 2.9,
+      "growth": 3.6,
+      "acceleration": 5.5,
+      "rank_budget": 0.32,
+      "cost": 3.2,
+      "sub_count": 2,
+      "sub_power": 2.6,
+      "dust": 8
+    },
+    {
+      "id": "gold",
+      "name": "鎏金",
+      "budget": 11,
+      "base": 4.2,
+      "growth": 5.6,
+      "acceleration": 9.5,
+      "rank_budget": 0.48,
+      "cost": 4.6,
+      "sub_count": 3,
+      "sub_power": 3.5,
+      "dust": 16
+    },
+    {
+      "id": "orange",
+      "name": "焰橙",
+      "budget": 15,
+      "base": 6,
+      "growth": 8.8,
+      "acceleration": 16,
+      "rank_budget": 0.72,
+      "cost": 6.6,
+      "sub_count": 3,
+      "sub_power": 4.8,
+      "dust": 32
+    },
+    {
+      "id": "red",
+      "name": "绯红",
+      "budget": 20,
+      "base": 8.6,
+      "growth": 13.5,
+      "acceleration": 27,
+      "rank_budget": 1.1,
+      "cost": 9.5,
+      "sub_count": 4,
+      "sub_power": 6.5,
+      "dust": 64
+    },
+    {
+      "id": "stellar",
+      "name": "星辉",
+      "budget": 27,
+      "base": 12.5,
+      "growth": 21,
+      "acceleration": 46,
+      "rank_budget": 1.6,
+      "cost": 14,
+      "sub_count": 5,
+      "sub_power": 9,
+      "dust": 128
+    }
+  ],
+  "families": {
+    "ruby": {
+      "name": "赤曜石",
+      "flat": {
+        "atk": 1
+      },
+      "core": false,
+      "milestones": [],
+      "quality": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "tendencies": [
+        "blaze",
+        "keen",
+        "thirst"
+      ],
+      "basic_only": true
+    },
+    "jade": {
+      "name": "生命翡翠",
+      "flat": {
+        "hp": 4
+      },
+      "core": false,
+      "milestones": [],
+      "quality": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "tendencies": [
+        "vital",
+        "spring",
+        "thorn"
+      ],
+      "basic_only": true
+    },
+    "sapphire": {
+      "name": "坚壁蓝宝石",
+      "flat": {
+        "def": 0.65
+      },
+      "core": false,
+      "milestones": [],
+      "quality": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "tendencies": [
+        "bulwark",
+        "ward",
+        "aegis"
+      ],
+      "basic_only": true
+    },
+    "wind": {
+      "name": "风灵晶",
+      "flat": {
+        "spd": 0.1
+      },
+      "core": false,
+      "milestones": [],
+      "quality": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "tendencies": [
+        "swift",
+        "charge",
+        "gale"
+      ],
+      "basic_only": true
+    },
+    "amethyst": {
+      "name": "紫晶",
+      "flat": {
+        "cd": 0.1
+      },
+      "core": false,
+      "milestones": [],
+      "quality": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "tendencies": [
+        "edge",
+        "rend",
+        "scorch"
+      ],
+      "basic_only": true
+    },
+    "amber": {
+      "name": "曜日琥珀",
+      "flat": {
+        "atk": 0.7,
+        "cd": 0.07
+      },
+      "core": true,
+      "milestones": [],
+      "quality": [
+        {
+          "skill": 3
+        },
+        {
+          "cr": 2
+        },
+        {
+          "cd": 8
+        },
+        {
+          "execute": 4
+        },
+        {
+          "crit_follow": 20
+        }
+      ],
+      "tendencies": [
+        "solar"
+      ]
+    },
+    "obsidian": {
+      "name": "玄岳黑曜石",
+      "flat": {
+        "hp": 2.8,
+        "def": 0.455
+      },
+      "core": true,
+      "milestones": [],
+      "quality": [
+        {
+          "shield": 2
+        },
+        {
+          "def": 3
+        },
+        {
+          "reduction": 1
+        },
+        {
+          "counter": 8
+        },
+        {
+          "regen": 0.5
+        }
+      ],
+      "tendencies": [
+        "mountain"
+      ]
+    },
+    "moon": {
+      "name": "逐月月长石",
+      "flat": {
+        "spd": 0.07,
+        "atk": 0.7
+      },
+      "core": true,
+      "milestones": [],
+      "quality": [
+        {
+          "rage": 3
+        },
+        {
+          "spd": 2
+        },
+        {
+          "rage_gain": 4
+        },
+        {
+          "first_speed": 8
+        },
+        {
+          "normal_rage": 2
+        }
+      ],
+      "tendencies": [
+        "lunar"
+      ]
+    },
+    "garnet": {
+      "name": "血誓石榴石",
+      "flat": {
+        "atk": 0.7,
+        "hp": 2.8
+      },
+      "core": true,
+      "milestones": [],
+      "quality": [
+        {
+          "leech": 0.5
+        },
+        {
+          "heal": 3
+        },
+        {
+          "low_damage": 4
+        },
+        {
+          "kill_heal": 3
+        },
+        {
+          "overflow": 20
+        }
+      ],
+      "tendencies": [
+        "oath"
+      ]
+    },
+    "orbit": {
+      "name": "命轨星晶",
+      "flat": {
+        "atk": 0.5,
+        "hp": 2,
+        "def": 0.325
+      },
+      "core": true,
+      "milestones": [],
+      "quality": [
+        {
+          "skill": 3
+        },
+        {
+          "rage": 3
+        },
+        {
+          "atk": 2,
+          "hp": 2,
+          "def": 2
+        },
+        {
+          "rage_gain": 5
+        },
+        {
+          "cast_refund": 3
+        }
+      ],
+      "tendencies": [
+        "fate"
+      ]
+    },
+    "cinder": {
+      "name": "烬辉榴晶",
+      "flat": {
+        "atk": 1
+      },
+      "core": false,
+      "milestones": [
+        {
+          "skill": 6
+        },
+        {
+          "rage": 8
+        },
+        {
+          "skill": 10,
+          "execute_skill": 10
+        },
+        {
+          "cast_refund": 6
+        }
+      ],
+      "quality": [
+        {
+          "skill": 2
+        },
+        {
+          "rage": 3
+        },
+        {
+          "leech": 0.5
+        },
+        {
+          "execute": 2
+        },
+        {
+          "skill": 4
+        }
+      ],
+      "tendencies": [
+        "cinder_blaze",
+        "cinder_keen",
+        "cinder_thirst",
+        "cinder_breach"
+      ]
+    },
+    "verdant": {
+      "name": "森息碧髓",
+      "flat": {
+        "hp": 4
+      },
+      "core": false,
+      "milestones": [
+        {
+          "heal": 8
+        },
+        {
+          "regen": 1
+        },
+        {
+          "low_heal": 25
+        },
+        {
+          "overflow": 100,
+          "overflow_cap": 15
+        }
+      ],
+      "quality": [
+        {
+          "heal": 2
+        },
+        {
+          "shield": 1
+        },
+        {
+          "regen": 0.2
+        },
+        {
+          "hp": 2
+        },
+        {
+          "heal": 4
+        }
+      ],
+      "tendencies": [
+        "verdant_vital",
+        "verdant_spring",
+        "verdant_thorn"
+      ]
+    },
+    "tideglass": {
+      "name": "沉渊青晶",
+      "flat": {
+        "def": 0.65
+      },
+      "core": false,
+      "milestones": [
+        {
+          "counter": 6
+        },
+        {
+          "shield": 3
+        },
+        {
+          "reduction": 4
+        },
+        {
+          "crit_reduce": 25
+        }
+      ],
+      "quality": [
+        {
+          "counter": 2
+        },
+        {
+          "shield": 1
+        },
+        {
+          "reduction": 0.5
+        },
+        {
+          "def": 2
+        },
+        {
+          "counter": 4
+        }
+      ],
+      "tendencies": [
+        "tideglass_bulwark",
+        "tideglass_ward",
+        "tideglass_aegis"
+      ]
+    },
+    "stormglass": {
+      "name": "霆羽晶",
+      "flat": {
+        "spd": 0.1
+      },
+      "core": false,
+      "milestones": [
+        {
+          "rage_gain": 8
+        },
+        {
+          "rage": 6
+        },
+        {
+          "first_speed": 12
+        },
+        {
+          "rage_store": 50
+        }
+      ],
+      "quality": [
+        {
+          "rage_gain": 2
+        },
+        {
+          "rage": 3
+        },
+        {
+          "first_speed": 2
+        },
+        {
+          "spd": 1
+        },
+        {
+          "rage_gain": 4
+        }
+      ],
+      "tendencies": [
+        "stormglass_swift",
+        "stormglass_charge",
+        "stormglass_gale",
+        "stormglass_hush"
+      ]
+    },
+    "nightprism": {
+      "name": "幽棱晶",
+      "flat": {
+        "cd": 0.1
+      },
+      "core": false,
+      "milestones": [
+        {
+          "leech": 1.5
+        },
+        {
+          "skill": 6
+        },
+        {
+          "cd": 25
+        },
+        {
+          "crit_next_skill": 20
+        }
+      ],
+      "quality": [
+        {
+          "leech": 0.3
+        },
+        {
+          "cd": 3
+        },
+        {
+          "skill": 2
+        },
+        {
+          "cr": 1
+        },
+        {
+          "leech": 0.6
+        }
+      ],
+      "tendencies": [
+        "nightprism_edge",
+        "nightprism_rend",
+        "nightprism_scorch",
+        "nightprism_wither"
+      ]
+    }
+  },
+  "tendencies": {
+    "blaze": {
+      "family": "ruby",
+      "name": "强攻",
+      "shares": {
+        "atk": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "keen": {
+      "family": "ruby",
+      "name": "强攻",
+      "shares": {
+        "atk": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "thirst": {
+      "family": "ruby",
+      "name": "强攻",
+      "shares": {
+        "atk": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "vital": {
+      "family": "jade",
+      "name": "厚生",
+      "shares": {
+        "hp": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "spring": {
+      "family": "jade",
+      "name": "厚生",
+      "shares": {
+        "hp": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "thorn": {
+      "family": "jade",
+      "name": "厚生",
+      "shares": {
+        "hp": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "bulwark": {
+      "family": "sapphire",
+      "name": "坚壁",
+      "shares": {
+        "def": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "ward": {
+      "family": "sapphire",
+      "name": "坚壁",
+      "shares": {
+        "def": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "aegis": {
+      "family": "sapphire",
+      "name": "坚壁",
+      "shares": {
+        "def": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "swift": {
+      "family": "wind",
+      "name": "疾行",
+      "shares": {
+        "spd": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "charge": {
+      "family": "wind",
+      "name": "疾行",
+      "shares": {
+        "spd": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "gale": {
+      "family": "wind",
+      "name": "疾行",
+      "shares": {
+        "spd": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "edge": {
+      "family": "amethyst",
+      "name": "锐意",
+      "shares": {
+        "cr": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "rend": {
+      "family": "amethyst",
+      "name": "锐意",
+      "shares": {
+        "cr": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "scorch": {
+      "family": "amethyst",
+      "name": "锐意",
+      "shares": {
+        "cr": 1
+      },
+      "directed": [],
+      "effects": {}
+    },
+    "solar": {
+      "family": "amber",
+      "name": "曜辉",
+      "shares": {
+        "atk": 0.45,
+        "cr": 0.3,
+        "cd": 0.25
+      },
+      "directed": [
+        "execute",
+        "pierce"
+      ],
+      "effects": {
+        "crit_follow": 20
+      }
+    },
+    "mountain": {
+      "family": "obsidian",
+      "name": "玄岳",
+      "shares": {
+        "hp": 0.4,
+        "def": 0.4,
+        "reduction": 0.2
+      },
+      "directed": [
+        "guard",
+        "shield"
+      ],
+      "effects": {
+        "shield_break": 5
+      }
+    },
+    "lunar": {
+      "family": "moon",
+      "name": "逐月",
+      "shares": {
+        "spd": 0.35,
+        "atk": 0.45,
+        "rage_gain": 0.2
+      },
+      "directed": [
+        "first",
+        "rage"
+      ],
+      "effects": {
+        "first_speed": 4
+      }
+    },
+    "oath": {
+      "family": "garnet",
+      "name": "血誓",
+      "shares": {
+        "atk": 0.4,
+        "hp": 0.35,
+        "leech": 0.25
+      },
+      "directed": [
+        "leech",
+        "heal"
+      ],
+      "effects": {
+        "low_leech": 1
+      }
+    },
+    "fate": {
+      "family": "orbit",
+      "name": "命轨",
+      "shares": {
+        "atk": 0.25,
+        "hp": 0.25,
+        "def": 0.25,
+        "skill": 0.25
+      },
+      "directed": [
+        "skill",
+        "rage"
+      ],
+      "effects": {
+        "low_rage_gain": 10
+      }
+    },
+    "cinder_blaze": {
+      "family": "cinder",
+      "name": "烈攻",
+      "shares": {
+        "atk": 1
+      },
+      "directed": [
+        "pierce",
+        "execute"
+      ],
+      "effects": {
+        "high_skill": 6
+      }
+    },
+    "cinder_keen": {
+      "family": "cinder",
+      "name": "锐击",
+      "shares": {
+        "atk": 0.6,
+        "cr": 0.4
+      },
+      "directed": [
+        "follow",
+        "first"
+      ],
+      "effects": {
+        "crit_follow": 20
+      }
+    },
+    "cinder_thirst": {
+      "family": "cinder",
+      "name": "噬血",
+      "shares": {
+        "atk": 0.6,
+        "leech": 0.4
+      },
+      "directed": [
+        "leech",
+        "execute"
+      ],
+      "effects": {
+        "low_leech": 1
+      }
+    },
+    "verdant_vital": {
+      "family": "verdant",
+      "name": "厚生",
+      "shares": {
+        "hp": 1
+      },
+      "directed": [
+        "regen",
+        "shield"
+      ],
+      "effects": {
+        "regen": 0.4
+      }
+    },
+    "verdant_spring": {
+      "family": "verdant",
+      "name": "愈泉",
+      "shares": {
+        "hp": 0.6,
+        "heal": 0.4
+      },
+      "directed": [
+        "heal",
+        "regen"
+      ],
+      "effects": {
+        "overflow": 20
+      }
+    },
+    "verdant_thorn": {
+      "family": "verdant",
+      "name": "荆棘",
+      "shares": {
+        "hp": 0.6,
+        "counter": 0.4
+      },
+      "directed": [
+        "thorns",
+        "guard"
+      ],
+      "effects": {
+        "hp_counter": 0.8
+      }
+    },
+    "tideglass_bulwark": {
+      "family": "tideglass",
+      "name": "壁垒",
+      "shares": {
+        "def": 1
+      },
+      "directed": [
+        "guard",
+        "tough"
+      ],
+      "effects": {
+        "armor_stack": 1
+      }
+    },
+    "tideglass_ward": {
+      "family": "tideglass",
+      "name": "守望",
+      "shares": {
+        "def": 0.6,
+        "reduction": 0.4
+      },
+      "directed": [
+        "guard",
+        "shield"
+      ],
+      "effects": {
+        "ally_guard": 2
+      }
+    },
+    "tideglass_aegis": {
+      "family": "tideglass",
+      "name": "铁幕",
+      "shares": {
+        "def": 0.6,
+        "shield": 0.4
+      },
+      "directed": [
+        "shield",
+        "heal"
+      ],
+      "effects": {
+        "shield_break": 5
+      }
+    },
+    "stormglass_swift": {
+      "family": "stormglass",
+      "name": "疾行",
+      "shares": {
+        "spd": 1
+      },
+      "directed": [
+        "first",
+        "rage"
+      ],
+      "effects": {
+        "first_speed": 4
+      }
+    },
+    "stormglass_charge": {
+      "family": "stormglass",
+      "name": "蓄势",
+      "shares": {
+        "spd": 0.6,
+        "rage": 0.4
+      },
+      "directed": [
+        "rage",
+        "skill"
+      ],
+      "effects": {
+        "low_rage_gain": 10
+      }
+    },
+    "stormglass_gale": {
+      "family": "stormglass",
+      "name": "逐风",
+      "shares": {
+        "spd": 0.6,
+        "rage_gain": 0.4
+      },
+      "directed": [
+        "follow",
+        "rage"
+      ],
+      "effects": {
+        "wind_rage": 1
+      }
+    },
+    "nightprism_edge": {
+      "family": "nightprism",
+      "name": "锋芒",
+      "shares": {
+        "cr": 1
+      },
+      "directed": [
+        "pierce",
+        "skill"
+      ],
+      "effects": {
+        "crit_pierce": 4
+      }
+    },
+    "nightprism_rend": {
+      "family": "nightprism",
+      "name": "裂魂",
+      "shares": {
+        "cr": 0.6,
+        "cd": 0.4
+      },
+      "directed": [
+        "pierce",
+        "execute"
+      ],
+      "effects": {
+        "vulnerable": 3
+      }
+    },
+    "nightprism_scorch": {
+      "family": "nightprism",
+      "name": "灼心",
+      "shares": {
+        "cr": 0.6,
+        "skill": 0.4
+      },
+      "directed": [
+        "skill",
+        "rage"
+      ],
+      "effects": {
+        "crit_rage": 1
+      }
+    },
+    "cinder_breach": {
+      "family": "cinder",
+      "name": "破障",
+      "shares": {
+        "atk": 0.6,
+        "skill": 0.4
+      },
+      "directed": [
+        "shield_strip",
+        "shield_cut"
+      ],
+      "effects": {
+        "shield_strip": 12,
+        "shield_cut": 16
+      }
+    },
+    "nightprism_wither": {
+      "family": "nightprism",
+      "name": "枯生",
+      "shares": {
+        "cr": 0.6,
+        "skill": 0.4
+      },
+      "directed": [
+        "heal_cut",
+        "skill"
+      ],
+      "effects": {
+        "heal_cut": 20
+      }
+    },
+    "stormglass_hush": {
+      "family": "stormglass",
+      "name": "静锋",
+      "shares": {
+        "spd": 0.6,
+        "atk": 0.4
+      },
+      "directed": [
+        "counter_cut",
+        "first"
+      ],
+      "effects": {
+        "counter_cut": 24
+      }
+    }
+  },
+  "subs": {
+    "leech": {
+      "name": "嗜血",
+      "effect": "leech",
+      "value": 0.25,
+      "weight": 4
+    },
+    "thorns": {
+      "name": "荆刺",
+      "effect": "counter",
+      "value": 0.8,
+      "weight": 4
+    },
+    "guard": {
+      "name": "磐护",
+      "effect": "reduction",
+      "value": 0.2,
+      "weight": 4
+    },
+    "skill": {
+      "name": "灼技",
+      "effect": "skill",
+      "value": 0.5,
+      "weight": 4
+    },
+    "heal": {
+      "name": "回春",
+      "effect": "heal",
+      "value": 0.6,
+      "weight": 4
+    },
+    "shield": {
+      "name": "先护",
+      "effect": "shield",
+      "value": 0.3,
+      "weight": 4
+    },
+    "rage": {
+      "name": "蓄势",
+      "effect": "rage_gain",
+      "value": 0.8,
+      "weight": 4
+    },
+    "tough": {
+      "name": "坚韧",
+      "effect": "crit_reduce",
+      "value": 0.5,
+      "weight": 4
+    },
+    "pierce": {
+      "name": "破甲",
+      "effect": "pierce",
+      "value": 0.4,
+      "weight": 4
+    },
+    "follow": {
+      "name": "追击",
+      "effect": "normal_extra",
+      "value": 1,
+      "weight": 4
+    },
+    "execute": {
+      "name": "斩杀",
+      "effect": "execute",
+      "value": 0.6,
+      "weight": 4
+    },
+    "regen": {
+      "name": "复苏",
+      "effect": "regen",
+      "value": 0.1,
+      "weight": 4
+    },
+    "first": {
+      "name": "先手",
+      "effect": "first_speed",
+      "value": 0.5,
+      "weight": 4
+    },
+    "atk": {
+      "name": "攻击",
+      "effect": "atk",
+      "value": 0.5,
+      "weight": 1
+    },
+    "hp": {
+      "name": "生命",
+      "effect": "hp",
+      "value": 0.5,
+      "weight": 1
+    },
+    "def": {
+      "name": "防御",
+      "effect": "def",
+      "value": 0.5,
+      "weight": 1
+    },
+    "crit_rage": {
+      "name": "暴击回怒",
+      "effect": "crit_rage",
+      "value": 1,
+      "weight": 4
+    },
+    "hit_rage": {
+      "name": "受击回怒",
+      "effect": "hit_rage",
+      "value": 1,
+      "weight": 4
+    },
+    "kill_heal": {
+      "name": "击杀回复",
+      "effect": "kill_heal",
+      "value": 3,
+      "weight": 4
+    },
+    "first_guard": {
+      "name": "首次受击减伤",
+      "effect": "first_guard",
+      "value": 15,
+      "weight": 4
+    },
+    "shield_strip": {
+      "name": "削盾",
+      "effect": "shield_strip",
+      "value": 1,
+      "weight": 4
+    },
+    "shield_cut": {
+      "name": "抑盾",
+      "effect": "shield_cut",
+      "value": 1.5,
+      "weight": 4
+    },
+    "heal_cut": {
+      "name": "创伤",
+      "effect": "heal_cut",
+      "value": 1.5,
+      "weight": 4
+    },
+    "counter_cut": {
+      "name": "消震",
+      "effect": "counter_cut",
+      "value": 2,
+      "weight": 4
+    }
+  },
+  "rank_copies": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    9,
+    9,
+    10,
+    11,
+    12,
+    12,
+    13,
+    14,
+    14,
+    16,
+    16,
+    17,
+    19,
+    19,
+    20,
+    22,
+    22,
+    23,
+    25,
+    25,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    36,
+    37,
+    39,
+    40,
+    41,
+    43,
+    44,
+    45,
+    47,
+    49,
+    50,
+    52,
+    53,
+    54
+  ],
+  "special_subs": [
+    "crit_rage",
+    "hit_rage",
+    "kill_heal",
+    "first_guard"
+  ],
+  "rates": {
+    "atk": 1,
+    "hp": 1,
+    "def_": 1
+  },
+  "sets": {
+    "ruby": [
+      {
+        "cr": 3
+      },
+      {
+        "atk": 5
+      },
+      {
+        "cd": 12
+      }
+    ],
+    "jade": [
+      {
+        "hp": 4
+      },
+      {
+        "def": 6
+      },
+      {
+        "hp": 8
+      }
+    ],
+    "sapphire": [
+      {
+        "def": 5
+      },
+      {
+        "hp": 6
+      },
+      {
+        "def": 9
+      }
+    ],
+    "wind": [
+      {
+        "spd": 2
+      },
+      {
+        "cr": 4
+      },
+      {
+        "atk": 7
+      }
+    ],
+    "amethyst": [
+      {
+        "cd": 5
+      },
+      {
+        "atk": 5
+      },
+      {
+        "cd": 14
+      }
+    ],
+    "amber": [
+      {
+        "atk": 10,
+        "cr": 6
+      },
+      {
+        "cd": 30,
+        "crit_scorch": 60
+      },
+      {
+        "atk": 15,
+        "skill_cd": 40,
+        "kill_rage": 20
+      }
+    ],
+    "obsidian": [
+      {
+        "hp": 10,
+        "def": 10
+      },
+      {
+        "reduction": 5,
+        "shield": 6
+      },
+      {
+        "round_shield": 3,
+        "shield_counter": 30
+      }
+    ],
+    "moon": [
+      {
+        "spd": 6,
+        "atk": 8
+      },
+      {
+        "rage": 10,
+        "rage_gain": 10
+      },
+      {
+        "meteor": 50,
+        "meteor_rage": 4
+      }
+    ],
+    "garnet": [
+      {
+        "atk": 8,
+        "hp": 8
+      },
+      {
+        "leech": 4,
+        "overflow": 100
+      },
+      {
+        "low_damage": 20,
+        "low_double_leech": 1,
+        "kill_heal": 10
+      }
+    ],
+    "orbit": [
+      {
+        "atk": 6,
+        "hp": 6,
+        "def": 6
+      },
+      {
+        "rage": 10,
+        "skill": 10
+      },
+      {
+        "atk": 12,
+        "hp": 12,
+        "def": 12,
+        "cast_refund": 8,
+        "cast_team_shield": 5
+      }
+    ],
+    "cinder": [
+      {
+        "atk": 8,
+        "skill": 6
+      },
+      {
+        "cr": 6,
+        "burn": 30
+      },
+      {
+        "atk": 12,
+        "skill_kill_rage": 30,
+        "skill_kill_atk": 20
+      }
+    ],
+    "verdant": [
+      {
+        "hp": 8,
+        "heal": 8
+      },
+      {
+        "regen": 1.5,
+        "overflow": 50,
+        "overflow_cap": 10
+      },
+      {
+        "hp": 14,
+        "ally_shield": 3,
+        "heal_cleanse": 1
+      }
+    ],
+    "tideglass": [
+      {
+        "def": 8,
+        "reduction": 3
+      },
+      {
+        "counter": 10,
+        "armor_stack": 2
+      },
+      {
+        "def": 14,
+        "shield": 6,
+        "shield_reduction": 10
+      }
+    ],
+    "stormglass": [
+      {
+        "spd": 6,
+        "rage": 8
+      },
+      {
+        "normal_rage": 2,
+        "first_speed": 20
+      },
+      {
+        "atk": 10,
+        "extra_normal": 50
+      }
+    ],
+    "nightprism": [
+      {
+        "cr": 8,
+        "cd": 15
+      },
+      {
+        "crit_leech": 3,
+        "crit_round_rage": 3
+      },
+      {
+        "crit_overflow": 1.5,
+        "crit_next_skill": 20
+      }
+    ]
+  },
+  "resonances": {
+    "purple": [
+      {
+        "atk": 4,
+        "hp": 4,
+        "def": 4
+      },
+      {
+        "rage": 6,
+        "leech": 2
+      },
+      {
+        "skill": 10,
+        "reduction": 4
+      }
+    ],
+    "gold": [
+      {
+        "atk": 7,
+        "hp": 7,
+        "def": 7,
+        "spd": 3
+      },
+      {
+        "leech": 3,
+        "counter": 10
+      },
+      {
+        "skill": 16,
+        "shield": 6
+      }
+    ],
+    "orange": [
+      {
+        "atk": 10,
+        "hp": 10,
+        "def": 10,
+        "cr": 5
+      },
+      {
+        "cd": 30,
+        "leech": 4,
+        "heal": 10
+      },
+      {
+        "round_rage": 3,
+        "skill": 22
+      }
+    ],
+    "red": [
+      {
+        "atk": 14,
+        "hp": 14,
+        "def": 14,
+        "spd": 5
+      },
+      {
+        "leech": 5,
+        "reduction": 6,
+        "rage": 10
+      },
+      {
+        "skill": 30,
+        "immortal": 25
+      }
+    ],
+    "stellar": [
+      {
+        "atk": 20,
+        "hp": 20,
+        "def": 20,
+        "cr": 8,
+        "spd": 8
+      },
+      {
+        "leech": 8,
+        "rage": 15,
+        "reduction": 10
+      },
+      {
+        "skill": 45,
+        "starfall": 50
+      }
+    ]
+  },
+  "conversion": {
+    "atk": 1,
+    "hp": 1,
+    "def": 1,
+    "spd": 0.25,
+    "cr": 0.5,
+    "cd": 1.5,
+    "leech": 0.15,
+    "rage_gain": 0.5,
+    "skill": 0.5,
+    "heal": 0.6,
+    "counter": 0.5,
+    "reduction": 0.12,
+    "shield": 0.2,
+    "rage": 0.5
+  },
+  "stones": {
+    "gem_xp_1": 20,
+    "gem_xp_2": 100,
+    "gem_xp_3": 400,
+    "gem_xp_bank": 1
+  },
+  "smelt_shards": {
+    "purple": 20,
+    "gold": 60,
+    "orange": 200,
+    "red": 600
+  },
+  "no_completion_scale": [
+    "heal_cleanse",
+    "low_double_leech"
+  ],
+  "alliances": {
+    "balance": {
+      "leech": 3,
+      "reduction": 3,
+      "low_atk": 10
+    },
+    "rush": {
+      "rage": 10,
+      "first_skill": 25
+    },
+    "shelter": {
+      "shield": 5,
+      "spd": 4,
+      "shield_rage_gain": 15
+    },
+    "trinity": {
+      "atk": 8,
+      "hp": 8,
+      "def": 8,
+      "first_cast": 30,
+      "first_refund": 30
+    },
+    "colors": {
+      "atk": 6,
+      "hp": 6,
+      "def": 6,
+      "spd": 3,
+      "leech": 2
+    }
+  }
+}

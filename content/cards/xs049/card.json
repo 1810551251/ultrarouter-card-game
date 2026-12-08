@@ -3,7 +3,7 @@
   "name": "莫垂星",
   "rarity": "SSR",
   "elem": "earth",
-  "role": "support",
+  "role": "control",
   "atkType": "magic",
   "fxColor": "#c6ac80",
   "desc": "悬天台下层的住户共用一片由旧石板拼起的屋顶。莫垂星婴儿时被悬篮放到那里，上层收账的女人下去领养了他。养母年轻时曾给欠租的住户封过三十六扇窗，她辞工后，他带着封窗清单逐户去查，其中也有不肯收他当养子的那一家。他头一次查完一户，要把窗号划去，庄钉月从屋底敲了三下，领他弯腰看钉在下层横梁上的一张小床：这扇窗，也是底下那个孩子白天唯一的亮处。他从此每查完一扇窗，都绕到梁下问一遍。别人夸他有能力把天压下来，他做的却是替下层争屋顶，希望上面的人盖房时，想起脚下也有房子。",
@@ -22,17 +22,25 @@
   "skills": {
     "normal": {
       "name": "莫垂星·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
       "mult": 1,
+      "target": "enemy",
       "rageGain": 35
     },
     "skill": {
       "name": "压侧一线",
-      "desc": "对一名敌人造成150%攻击伤害。",
-      "target": "enemy",
-      "cooldown": 3,
-      "mult": 1.5
+      "desc": "【横向重力】对该列各造成150%特攻并附加重压2次行动；主目标以70%基础概率捆绑1次行动，另一人不判捆绑。重压为减速20%与造成伤害降低10%，同名刷新，不额外叠层。\n【压住落点】主目标在本次命中前已有重压时，额外失去15怒气；同列另一人只受基础重压，不复制压怒。捆绑允许普攻与反击，免控可阻止捆绑、净化可同时解除重压，各状态仍按独立条目处理。\n【施术边界】一次技能无效阻止该目标全部伤害、捆绑、重压与减怒；重压受无敌阻止，不改变当轮已经排定的行动次序。首领捆绑不强行锁技能，按其软控制抗性处理。",
+      "target": "specialist",
+      "cooldown": 3
+    },
+    "xs049-skill-2": {
+      "name": "收穹落石",
+      "desc": "【陨石】主目标取当前生命最高敌人。先判各自技能无效，随后驱散主目标2个、其余各1个可驱散增益，再对全体各造成155%特攻；重压目标另失去10怒气。不能驱散固有被动、关卡机制或不可驱散资源。\n【流星窗口】施放前可消耗2星愿开启流星回响，持续至下一个大回合结束。窗口内自己的重力场自然到期，或持有者阵亡时，向敌全体追加45%物攻陨石伤害；整段窗口最多2次。同一时点多个场结束按友方格号、守护→治愈→陨石顺序，不能超过次数。默认星愿满3才花2，保留成长但不保证救命。\n【不制造永动】同名场覆盖、敌方驱散、异能压制和莫垂星阵亡引发的清场均不触发流星；追加不生成场、不回怒、不触发新的反击追击。流星属于场地伤害，数值护盾与无敌正常阻挡，不消耗技能无效；窗口重开只刷新时限，不叠加或补满已用次数。",
+      "target": "specialist"
+    },
+    "healingField": {
+      "healMult": 1.2,
+      "followupHealMult": 0.7
     }
   },
   "img": "content/cards/xs049/assets/portrait.webp",
@@ -41,7 +49,7 @@
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以高质量有损 RGB WebP 压缩保存，原尺寸和 Alpha 通道完整保留，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "用户交付完整卡面与真实透明全身战斗立绘；按角色文件夹匹配，以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
     "appearanceVersion": 2,
     "importedAt": "2026-11-29",
     "deliverySource": "user-provided",
@@ -63,13 +71,9 @@
           1536
         ],
         "file": "portrait.webp",
-        "bytes": 214840,
-        "sha256": "18fba9fd2c6a288446297f3b0c5e84de42c8ea916d9283ff2492dc62e36403d0",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "1f7b6cf3725497f448f8f180b7128227b804b1ebbe3a43da0e85c5cc4d4fab75",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1870586,
+        "sha256": "1f7b6cf3725497f448f8f180b7128227b804b1ebbe3a43da0e85c5cc4d4fab75",
+        "encoding": "lossless-webp"
       },
       "battle": {
         "sourceFile": "image-99705a23-cd60-40d8-af99-168dbf926b63.png",
@@ -88,13 +92,9 @@
           1520
         ],
         "file": "portrait-cut.webp",
-        "bytes": 295072,
-        "sha256": "ec80c153dfd53c2a6a904d995f4d0bcfd3598a3b6ae3f66a966d78849b02e883",
-        "encoding": "lossy-webp",
-        "originalWebpSha256": "a599c8f5dcb458d3d4bce5ff2675f2367eda7b92a926760872acf14a19eeeed5",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "bytes": 1230434,
+        "sha256": "a599c8f5dcb458d3d4bce5ff2675f2367eda7b92a926760872acf14a19eeeed5",
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -677,6 +677,7 @@
       "details": "轻身养场：治愈场的即时治疗由75%提高至120%特攻，下次行动开始的治疗由45%提高至70%特攻；自动选场顺序和触发血线不变。"
     }
   },
+  "combatProfile": "specialist",
   "statProfile": "atlas-initial",
   "initialStars": 5,
   "matBonus": 0,
@@ -684,23 +685,16 @@
   "designStatus": "complete",
   "designVersion": 3,
   "assetRequirementsRetired": true,
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "压侧一线",
+    "desc": "对一名敌人造成150%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 3,
+    "mult": 1.5
+  },
   "sources": [
     "world"
   ],
-  "dupGain": 25,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs049/card.json",
-      "sha256": "006ea5e55570c4078434bbb3eb1b42af7fbcadad0d977661dc6afd6816415b3f",
-      "rarity": "SSR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "specialist"
-  }
+  "dupGain": 25
 }

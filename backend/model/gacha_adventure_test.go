@@ -43,12 +43,12 @@ func TestGachaAdventureMilestonesAndRewardBudget(t *testing.T) {
 				}
 			}
 		}
-		require.GreaterOrEqual(t, coins, 210)
-		require.LessOrEqual(t, coins, 270)
+		require.GreaterOrEqual(t, coins, 420)
+		require.LessOrEqual(t, coins, 480)
 		require.Equal(t, 15, tokens)
-		require.GreaterOrEqual(t, gold, 360)
-		require.LessOrEqual(t, gold, 420)
-		require.Equal(t, 12, shards)
+		require.GreaterOrEqual(t, gold, 720)
+		require.LessOrEqual(t, gold, 780)
+		require.Equal(t, 24, shards)
 	}
 	t.Logf("%d complete routes, 15000 islands, summed grants: %v", voyages, totals)
 }

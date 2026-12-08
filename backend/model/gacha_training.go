@@ -44,6 +44,7 @@ type GachaEffortMaterial struct {
 	ID             string `json:"id"`
 	GainMultiplier int    `json:"gain_multiplier"`
 	GoldMultiplier int    `json:"gold_multiplier"`
+	MaxLossPercent int    `json:"max_loss_percent"`
 }
 
 type GachaEffortStat struct {
@@ -115,15 +116,15 @@ var gachaTraining = func() GachaTrainingRules {
 	if rules.EffortGoldBase < 1 || rules.EffortGoldStep < 0 || rules.BreakCost.GoldBase < 1 || rules.BreakCost.GoldStep < 0 || rules.SkillPool.UpgradeGoldBase < 1 || rules.SkillPool.UpgradeGoldStep < 0 {
 		panic("invalid training gold prices")
 	}
-	if len(rules.EffortMaterials) != 2 || rules.EffortDaily != 0 || rules.EffortMaterials[0] != (GachaEffortMaterial{"effort_stone", 1, 1}) || rules.EffortMaterials[1] != (GachaEffortMaterial{"effort_advanced", 5, 3}) {
+	if len(rules.EffortMaterials) != 2 || rules.EffortDaily != 0 || rules.EffortMaterials[0] != (GachaEffortMaterial{"effort_stone", 1, 1, 50}) || rules.EffortMaterials[1] != (GachaEffortMaterial{"effort_advanced", 5, 3, 30}) {
 		panic("invalid effort material rules")
 	}
-	if len(rules.BreakMaterials) != 5 || len(rules.Grades) != 7 || len(rules.Grades[6].PlusLevels) != 5 {
+	if len(rules.BreakMaterials) != 5 || len(rules.Grades) != 10 || len(rules.Grades[6].PlusLevels) != 5 {
 		panic("invalid advanced breakthrough tiers")
 	}
 	seen := map[string]bool{}
 	for index, tier := range rules.BreakMaterials {
-		if tier.Level != 70+index*20 || tier.Level != rules.Grades[6].PlusLevels[index] || tier.Color != []string{"blue", "purple", "gold", "orange", "red"}[index] || len(tier.Materials) != 4 {
+		if tier.Level != 70+index*20 || tier.Color != []string{"blue", "purple", "gold", "orange", "red"}[index] || len(tier.Materials) != 4 {
 			panic("invalid advanced breakthrough material tier")
 		}
 		for _, suffix := range []string{"crystal", "leaf", "core", "sigil"} {
@@ -138,10 +139,20 @@ var gachaTraining = func() GachaTrainingRules {
 }()
 
 func gachaBreakMaterials(grade, plus int) map[string]int {
-	if grade != len(gachaTraining.Grades)-1 || plus < 1 || plus > len(gachaTraining.BreakMaterials) {
+	if grade < 6 || grade >= len(gachaTraining.Grades) || plus < 0 || plus > gachaTraining.Grades[grade].MaxPlus {
 		return nil
 	}
-	return gachaTraining.BreakMaterials[plus-1].Materials
+	level := gachaTraining.Grades[grade].Level
+	if plus > 0 {
+		level = gachaTraining.Grades[grade].PlusLevels[plus-1]
+	}
+	var materials map[string]int
+	for _, tier := range gachaTraining.BreakMaterials {
+		if level >= tier.Level {
+			materials = tier.Materials
+		}
+	}
+	return materials
 }
 
 func gachaTrainingStat(id string) *GachaEffortStat {
@@ -391,7 +402,7 @@ func validateGachaTrainingIntent(intent GachaActionIntent) error {
 	}
 	switch intent.Action {
 	case "effort_train", "effort_train_max":
-		if intent.Choice != nil && gachaTrainingStat(*intent.Choice) != nil && gachaEffortMaterial(intent.ItemID) != nil {
+		if intent.Choice == nil && gachaEffortMaterial(intent.ItemID) != nil {
 			return nil
 		}
 	case "card_breakthrough", "effort_promote":
@@ -403,6 +414,10 @@ func validateGachaTrainingIntent(intent GachaActionIntent) error {
 }
 
 func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult) error {
+	return applyGachaTrainingActionWithRandom(state, intent, result, gachaRandom)
+}
+
+func applyGachaTrainingActionWithRandom(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult, random func(int) (int, error)) error {
 	if err := validateGachaTrainingIntent(intent); err != nil {
 		return err
 	}
@@ -453,28 +468,72 @@ func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, r
 			receipt += fmt.Sprintf(" · 晋阶章 −%d", seals)
 		}
 	case "effort_train", "effort_train_max":
-		key := *intent.Choice
-		if trained.Effort[key] >= stage.Cap {
+		remaining := 0
+		for _, stat := range gachaTraining.EffortStats {
+			remaining += stage.Cap - trained.Effort[stat.ID]
+		}
+		if remaining == 0 {
 			return ErrGachaCultivationLocked
 		}
 		material := gachaEffortMaterial(intent.ItemID)
 		materialID = material.ID
-		gain := stage.Gain * material.GainMultiplier
+		rawGain := stage.Gain * material.GainMultiplier
+		maxLoss := rawGain * material.MaxLossPercent / 100
+		minGain := rawGain - maxLoss
 		perSession := (gachaTraining.EffortGoldBase + gachaTraining.EffortGoldStep*trained.Stage) * material.GoldMultiplier
-		sessions = 1
-		if intent.Action == "effort_train_max" {
-			sessions = min((stage.Cap-trained.Effort[key]+gain-1)/gain, state.Mats[materialID]/stage.Ink, state.Gold/perSession)
-			if sessions < 1 {
-				return ErrGachaFunds
-			}
+		limit := min((remaining+minGain-1)/minGain, state.Mats[materialID]/stage.Ink, state.Gold/perSession)
+		if limit < 1 {
+			return ErrGachaFunds
 		}
-		materialCost, gold = stage.Ink*sessions, perSession*sessions
+		if intent.Action == "effort_train" {
+			limit = 1
+		}
 		trained.Effort = maps.Clone(trained.Effort)
 		if trained.Effort == nil {
 			trained.Effort = map[string]int{}
 		}
-		trained.Effort[key] = min(stage.Cap, trained.Effort[key]+gain*sessions)
-		receipt = fmt.Sprintf("%s训练 %d 次 · 努力值 %d/%d", gachaTrainingStat(key).Name, sessions, trained.Effort[key], stage.Cap)
+		converted, lost, applied := 0, 0, 0
+		for sessions < limit && remaining > 0 {
+			roll, err := random(maxLoss)
+			if err != nil {
+				return err
+			}
+			if roll < 0 || roll >= maxLoss {
+				return ErrGachaRunState
+			}
+			loss := roll + 1
+			gain := rawGain - loss
+			converted += gain
+			lost += loss
+			// Redistribute overflow so a full bar never absorbs another session.
+			for gain > 0 && remaining > 0 {
+				open := make([]string, 0, len(gachaTraining.EffortStats))
+				for _, stat := range gachaTraining.EffortStats {
+					if trained.Effort[stat.ID] < stage.Cap {
+						open = append(open, stat.ID)
+					}
+				}
+				index, err := random(len(open))
+				if err != nil {
+					return err
+				}
+				if index < 0 || index >= len(open) {
+					return ErrGachaRunState
+				}
+				key := open[index]
+				amount := min(gain, stage.Cap-trained.Effort[key])
+				trained.Effort[key] += amount
+				gain -= amount
+				remaining -= amount
+				applied += amount
+			}
+			sessions++
+		}
+		materialCost, gold = stage.Ink*sessions, perSession*sessions
+		receipt = fmt.Sprintf("随机培养 %d 次 · 属性条 +%d · 转换损耗 %d", sessions, applied, lost)
+		if converted > applied {
+			receipt += fmt.Sprintf(" · 全满溢出 %d", converted-applied)
+		}
 	case "effort_promote":
 		if trained.Stage+1 >= len(gachaTraining.EffortStages) {
 			return ErrGachaCultivationLocked
@@ -525,17 +584,25 @@ func applyGachaTrainingAction(state *GachaGameState, intent GachaActionIntent, r
 }
 
 func gachaTrainingBonuses(trained *GachaCardTraining, advanced bool) (int, GachaStats) {
+	return gachaTrainingBonusesFor(trained, advanced, true)
+}
+
+func gachaTrainingBonusesFor(trained *GachaCardTraining, advanced, reform bool) (int, GachaStats) {
+	rules := gachaTraining
+	if !reform {
+		rules = gachaReformLegacy.Training
+	}
 	var flat GachaStats
 	if trained == nil {
 		return 0, flat
 	}
 	steps := trained.Plus
-	for _, grade := range gachaTraining.Grades[:trained.Grade] {
+	for _, grade := range rules.Grades[:trained.Grade] {
 		steps += grade.MaxPlus + 1
 	}
-	for _, stat := range gachaTraining.EffortStats {
+	for _, stat := range rules.EffortStats {
 		value := trained.Effort[stat.ID]
-		gain := min(value, gachaTraining.EffortKnee)/stat.EarlyStep*stat.EarlyGain + max(0, value-gachaTraining.EffortKnee)/stat.Step*stat.Gain
+		gain := min(value, rules.EffortKnee)/stat.EarlyStep*stat.EarlyGain + max(0, value-rules.EffortKnee)/stat.Step*stat.Gain
 		if !advanced {
 			switch stat.ID {
 			case "hp":
@@ -561,7 +628,11 @@ func gachaTrainingBonuses(trained *GachaCardTraining, advanced bool) (int, Gacha
 			flat.Res = gain
 		}
 	}
-	return steps * gachaTraining.BreakPercent, flat
+	extra := 0
+	if reform {
+		extra = 3 * gachaReformBreakSteps(trained)
+	}
+	return steps*rules.BreakPercent + extra, flat
 }
 
 func applyGachaSkillTraining(unit *gachaCombatUnit, trained *GachaCardTraining, advanced bool) {

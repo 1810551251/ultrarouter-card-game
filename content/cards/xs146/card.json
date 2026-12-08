@@ -21,20 +21,80 @@
   },
   "skills": {
     "normal": {
+      "atlasSkillId": "xs146-basic",
       "name": "岑雀来·普攻",
-      "desc": "对一名敌人造成100%攻击伤害；恢复35怒气。",
-      "target": "enemy",
+      "desc": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "targetDescription": "常规单体",
       "cooldown": 0,
+      "rage": 0,
       "rageGain": 35,
-      "mult": 1
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ]
     },
     "skill": {
+      "atlasSkillId": "xs146-skill-1",
       "name": "送叩",
-      "desc": "对一名敌人造成160%攻击伤害。",
-      "target": "enemy",
+      "desc": "站在两钉之一向远端送叩，等待普攻答声。",
+      "targetDescription": "己方稳脚钉的另一端",
       "cooldown": 2,
-      "mult": 1.6
-    }
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "地脉疆界",
+        "稳脚钉",
+        "回叩",
+        "怒气"
+      ]
+    },
+    "ultimate": {
+      "atlasSkillId": "xs146-skill-2",
+      "name": "等答",
+      "desc": "两钉仍在且答声有效，给远端队友25怒和一次15%直接减伤。",
+      "targetDescription": "确实回叩的远端友方",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "歪砚听准：远端友方在送叩当轮已经回叩时，等答给该友方的怒气由25提高到30；每轮只认一次。",
+      "tags": [
+        "地脉疆界",
+        "稳脚钉",
+        "回叩",
+        "怒气"
+      ]
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs146-skill-3",
+        "name": "认钉口",
+        "desc": "只认陆荠所立、在同一完整岩面上的一对钉，自己须站在其中一端。场上至多记1条路；听到普通铁钉的撞声不算接路。",
+        "targetDescription": "一对稳脚钉",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "地脉疆界",
+          "稳脚钉",
+          "回叩",
+          "怒气"
+        ]
+      },
+      {
+        "atlasSkillId": "xs146-skill-4",
+        "name": "吞尾",
+        "desc": "发出后若远端尚未答，雀来可在自己行动开始时握钉撤声，令送叩冷却缩短1次本人行动，每轮限1次；已经收到的答声不能撤回或再算一答。",
+        "targetDescription": "未传尽的叩劲",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "地脉疆界",
+          "稳脚钉",
+          "回叩",
+          "怒气"
+        ]
+      }
+    ]
   },
   "img": "content/cards/xs146/assets/portrait.webp",
   "battleImg": "content/cards/xs146/assets/portrait-cut.webp",
@@ -43,39 +103,29 @@
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
       "portrait": {
         "sourceFile": "gpt-image-2.6_消耗1积分_【主题配色】 山岩青褐为主，石粉白为辅，松针绿与_1796281823860-g9mcir3xck_01.png",
         "sourceSha256": "5875a8e6ff73dfa76e0cef5c5b52b1af4efc5faaa3561f981a41237567255498",
-        "sha256": "c45221c19fcd87a03123ca8d1e9a2510a17e1780fa985b1d68cff02d0eb2ed90",
+        "sha256": "e37908929139e8a0b00440d17cf2655dd665b6d6a2075e652d068ec288783934",
         "width": 1024,
         "height": 1536,
         "transparentFraction": 0.0,
         "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 214232,
-        "originalWebpSha256": "e37908929139e8a0b00440d17cf2655dd665b6d6a2075e652d068ec288783934",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       },
       "cutout": {
         "sourceFile": "image-c78a760f-7e4c-4902-829e-06de67ace6b9.png",
         "sourceSha256": "5889e6d8c7622804c98228a7e4d913c9f0644be7c19cc139670d879b7c111aeb",
-        "sha256": "e0a8e879c020014924360ed7e86bd7bc7fedd6c066f5a91b62bac699462313cb",
+        "sha256": "a1899d54c1648caf2bb77175e2700c272405c870030e7a9a1d8dbf267fda91a2",
         "width": 1199,
         "height": 1312,
         "transparentFraction": 0.555043,
         "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 203062,
-        "originalWebpSha256": "a1899d54c1648caf2bb77175e2700c272405c870030e7a9a1d8dbf267fda91a2",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
+        "encoding": "lossless-webp"
       }
     }
   },
@@ -303,25 +353,18 @@
     "small": "self knock",
     "ultimate": "self answer"
   },
+  "combatProfile": "company",
+  "cultivationRole": "support",
+  "cultivationSkill": {
+    "name": "送叩",
+    "desc": "对一名敌人造成160%攻击伤害。",
+    "target": "enemy",
+    "cooldown": 2,
+    "mult": 1.6
+  },
   "sources": [
-    "summon",
     "voyage"
   ],
-  "dupGain": 15,
   "matBonus": 0,
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs146/card.json",
-      "sha256": "83883050840862a24ceb57f0826629fe6cc330f9eea4c5a90844d3e46ae00b1a",
-      "rarity": "SR"
-    },
-    "pending": [
-      "source-specific-skills-and-statuses",
-      "synergies-and-final-balance"
-    ],
-    "source_combat_profile": "company"
-  }
+  "dupGain": 15
 }

@@ -59,6 +59,27 @@ function harness(context) {
   return {w,Store,document:w.document,calls,reads,notices,click,forged};
 }
 
+test('guild presence uses server time and exact minute/hour/day boundaries',context=>{
+  const h=harness(context), now=1800000000000;
+  for(const [seconds,label] of [[0,'刚刚'],[59,'刚刚'],[60,'1 分钟前'],[3599,'59 分钟前'],[3600,'1 小时前'],[86399,'23 小时前'],[86400,'1 天前'],[172800,'2 天前']]) {
+    assert.equal(h.w.fleetPresenceLabel({last_seen_at:now-seconds*1000,online:false},now),label);
+  }
+  assert.equal(h.w.fleetPresenceLabel({online:true},now),'在线');
+  assert.equal(h.w.fleetPresenceLabel({},now),'暂无记录');
+  assert.equal(h.w.fleetPresenceLabel({last_seen_at:now+60000},now),'刚刚');
+});
+test('guild notice is escaped, preserves text and hides editing from ordinary members',context=>{
+  const h=harness(context), guild=h.Store.profile.guild;
+  guild.notice={text:'<img src=x onerror=alert(1)>\n第二段',editor_name:'<script>',editor_role:'deputy',updated_at:1800000000000,version:2};
+  h.document.getElementById('fleet-body').innerHTML=h.w.fleetNotice(guild);
+  assert.equal(h.document.querySelector('.guild-notice img'),null);
+  assert.equal(h.document.querySelector('.guild-notice-text').textContent,guild.notice.text);
+  assert.ok(h.document.querySelector('[data-fleet-act="notice"]'));
+  guild.can_manage=false;
+  h.document.getElementById('fleet-body').innerHTML=h.w.fleetNotice(guild);
+  assert.equal(h.document.querySelector('[data-fleet-act="notice"]'),null);
+});
+
 test("current raid damage board renders server standings, departed members and weekly reset rules", async context => {
   const h = harness(context);
   h.Store.profile.guild.raid_damage_ranking = {week:"2026-W48",stage:2,stage_name:"深潮统领",all_cleared:false,entries:[
@@ -76,6 +97,7 @@ test("current raid damage board renders server standings, departed members and w
   assert.match(board.querySelector('.is-mine').textContent,/40,000/);
   assert.equal(h.calls.length,0);
   h.Store.profile.guild.raid_damage_ranking = {week:"2026-W49",stage:1,stage_name:"暗礁守卫",all_cleared:false,entries:[]};
+  await h.click('[data-fleet-act="raidSelect"][data-value="1"]');
   await h.w.renderFleet();
   assert.equal(h.document.querySelectorAll('.guild-damage-list li').length,0);
   assert.match(h.document.querySelector('.guild-damage-board').textContent,/本阶段还没有讨伐记录/);
@@ -86,6 +108,8 @@ test("kick controls follow per-member permission and the confirmation identifies
   const h=harness(context);
   h.Store.profile.guild.role="deputy";
   await h.w.renderFleet();await h.click('[data-fleet-tab="members"]');
+  assert.equal(h.document.querySelector('[data-fleet-act="kick"]'),null,'management actions open from the member row');
+  await h.click('[data-fleet-act="member"][data-value="22"]');
   assert.equal(h.document.querySelectorAll('[data-fleet-act="kick"]').length,1);
   assert.equal(h.document.querySelector('[data-fleet-act="kick"]').dataset.value,"22");
   await h.forged("kick","14");await h.forged("kick","23");
@@ -104,7 +128,7 @@ test("kick controls follow per-member permission and the confirmation identifies
 
 test("kick confirmation posts one exact ID and membership changes only after a successful refreshed profile",async context=>{
   const h=harness(context);
-  await h.w.renderFleet();await h.click('[data-fleet-tab="members"]');await h.click('[data-fleet-act="kick"]');
+  await h.w.renderFleet();await h.click('[data-fleet-tab="members"]');await h.click('[data-fleet-act="member"][data-value="22"]');await h.click('[data-fleet-act="kick"]');
   const confirm=h.document.querySelector('[data-fleet-kick-confirm]');
   const pending=confirm.onclick();await confirm.onclick();
   assert.deepEqual(h.calls.map(({action,fields})=>({action,...fields})),[{action:"guild_kick",opponent_id:22}]);
@@ -120,7 +144,7 @@ test("kick confirmation posts one exact ID and membership changes only after a s
 test("changed account, guild or permissions and a cancelled dialog cannot submit an earlier kick",async context=>{
   for(const change of [h=>h.Store.sessionEpoch++,h=>h.Store.profile.guild.code="000000FF",h=>h.Store.profile.guild.members[1].can_kick=false,h=>h.Store.profile.guild=null,h=>h.w.closeModal()]){
     const h=harness(context);
-    await h.w.renderFleet();await h.click('[data-fleet-tab="members"]');await h.click('[data-fleet-act="kick"]');
+    await h.w.renderFleet();await h.click('[data-fleet-tab="members"]');await h.click('[data-fleet-act="member"][data-value="22"]');await h.click('[data-fleet-act="kick"]');
     const confirm=h.document.querySelector('[data-fleet-kick-confirm]');
     change(h);await confirm.onclick();
     assert.equal(h.calls.length,0);
@@ -129,12 +153,12 @@ test("changed account, guild or permissions and a cancelled dialog cannot submit
 
 test("a rejected kick keeps the member visible and can be deliberately retried",async context=>{
   const h=harness(context);
-  await h.w.renderFleet();await h.click('[data-fleet-tab="members"]');await h.click('[data-fleet-act="kick"]');
+  await h.w.renderFleet();await h.click('[data-fleet-tab="members"]');await h.click('[data-fleet-act="member"][data-value="22"]');await h.click('[data-fleet-act="kick"]');
   const pending=h.document.querySelector('[data-fleet-kick-confirm]').onclick();
   h.calls[0].resolve(null);await pending;
   assert.equal(h.Store.profile.guild.members.length,3);
   assert.equal(h.document.querySelectorAll('.guild-member-list article').length,3);
-  await h.click('[data-fleet-act="kick"]');
+  await h.click('[data-fleet-act="member"][data-value="22"]');await h.click('[data-fleet-act="kick"]');
   const retry=h.document.querySelector('[data-fleet-kick-confirm]').onclick();
   assert.equal(h.calls.length,2);
   h.calls[1].resolve(null);await retry;
@@ -217,12 +241,17 @@ test("all ten raid stages follow unlock levels, show named resources and preserv
   assert.deepEqual([...h.document.querySelectorAll('[data-guild-raid-stage]')].map(node=>Number(node.dataset.guildRaidStage)),[1,6,2,7,3,8,4,9,5,10]);
   const pane=h.document.getElementById("fleet-pane");
   assert.match(pane.textContent,/公会币 59、公会经验 73、研训墨 11/);
-  for(const name of ["<专用训练手册>","研训墨","晋阶章","元素结晶","星锻矿","星屑","远征图鉴","觉醒核心","宝石券","芯片券"])assert.ok(pane.textContent.includes(name),name);
+  const rewardNames=new Set();
+  for(const stage of h.Store.profile.guild.raid_stages){
+    await h.click(`[data-fleet-act="raidSelect"][data-value="${stage.stage}"]`);
+    for(const label of ["<专用训练手册>","研训墨","晋阶章","元素结晶","星锻矿","星屑","远征图鉴","觉醒核心","宝石券","芯片券"])if(pane.textContent.includes(label))rewardNames.add(label);
+  }
+  assert.equal(rewardNames.size,10,'each selected raid exposes its own resource rewards');
   assert.doesNotMatch(pane.textContent,/training_manual|training_ink|break_seal|expedition_atlas|weapon_core|gem_ticket|chip_ticket|mat_ssr|mat_sr|forge_ore/);
   const resourceImages = [...pane.querySelectorAll('.guild-materials img')];
   assert.ok(resourceImages.length > 0);
   for (const icon of resourceImages) {
-    assert.match(icon.getAttribute('src'), /^assets\/ui\/harbor-(?:coin|growth|gear|pact|quest|guild|festival|effort|gem|chip)\.webp$/);
+    assert.match(icon.getAttribute('src'), /^assets\/gen\/ui-(?:coin|growth|gear|pact|quest|guild|festival|effort|gem|chip)\.webp$/);
     assert.equal(icon.getAttribute('alt'), '');
     assert.ok(fs.existsSync(path.join(root, icon.getAttribute('src'))));
   }

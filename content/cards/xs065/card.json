@@ -1,0 +1,694 @@
+{
+  "id": "xs065",
+  "name": "禾阙",
+  "rarity": "SR",
+  "elem": "steel",
+  "role": "assault",
+  "atkType": "melee",
+  "fxColor": "#aebfd1",
+  "desc": "雾林遗骨鉴定员。父亲随采骨队进古兽骨场后失踪，七个骨商先后向母亲卖过\"他的遗骸\"，她不忍丢掉任何一副。禾阙进商队当护卫，偷学骨纹，原想替母亲除掉六座假坟。回乡后才明白，骨匣里的也许是别家正在找的人。开铺那天，老抬工莫观岳把七只匣一只只抬进门，特意把旧名签转向墙：\"别让人先瞧见儿子的名，再来看像不像儿子的骨头。\"从此他先给家属看骨纹拓本，最后才拿出收据上的名字。",
+  "base": {
+    "hp": 1695,
+    "atk": 363,
+    "def": 106,
+    "spd": 117,
+    "spAtk": 224,
+    "spDef": 96,
+    "cr": 10,
+    "cd": 165,
+    "ehr": 15,
+    "res": 25
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs065-basic",
+      "name": "禾阙·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "意志"
+      ],
+      "rageGain": 35
+    },
+    "skill": {
+      "atlasSkillId": "xs065-skill-1",
+      "name": "披脊",
+      "desc": "各 160% 物攻，目标有护盾时 +25%。",
+      "targetDescription": "敌方前排",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "异能",
+        "器物"
+      ],
+      "quantities": [
+        {
+          "value": 160,
+          "unit": "%"
+        },
+        {
+          "value": 25,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs065-skill-2",
+      "name": "追首震",
+      "desc": "各 250% 物攻；有召唤物存活时，另对生命最低的召唤物造成 180%。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "辨影追首：180% → 190%。",
+      "tags": [
+        "异能",
+        "器物"
+      ],
+      "quantities": [
+        {
+          "value": 250,
+          "unit": "%"
+        },
+        {
+          "value": 180,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs065-skill-3",
+        "name": "续骨",
+        "desc": "本场生命首次降至 50% 时，接下来 2 次行动开始各恢复 8% 最大生命。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "异能"
+        ],
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "次行动"
+          },
+          {
+            "value": 8,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs065-skill-4",
+        "name": "尝纹",
+        "desc": "第一次敌人释放必杀后，下一次普攻改锁该施放者并破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs065/assets/portrait.webp",
+  "battleImg": "content/cards/xs065/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "内置图像模型按默认美术设定生成；用户接受两图的服装、配饰和装备细节差异。已检查尺寸、WebP格式及透明立绘真实Alpha；未宣称严格像素落点验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "codex-imagegen",
+    "importedAt": "2026-12-04",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs065-portrait-source.png",
+        "sourceSha256": "43c2f725a25d5a896e00e2a05eee5f58ed820e22f09ad29fe2461f4f4c002bb7",
+        "file": "portrait.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 373810,
+        "alpha": [
+          255,
+          255
+        ]
+      },
+      "battle": {
+        "sourceFile": "xs065-portrait-cut-source.png",
+        "sourceSha256": "3916f2abf7765290e33967c3652ba3fd15dd9c04e8604a557493ac007ecc4640",
+        "file": "portrait-cut.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 222950,
+        "alpha": [
+          0,
+          254
+        ]
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs065",
+    "number": 65,
+    "name": "禾阙",
+    "title": "亲口尝骨的人",
+    "rarity": "SR",
+    "role": "assault",
+    "roleLabel": "突击",
+    "element": "steel",
+    "elementLabel": "锋",
+    "color": "#aebfd1",
+    "group": "无主之地",
+    "faction": "钉址，雾林骨匣铺，门楣挂一块小牌，写着\"先拓后名\"",
+    "origin": "天赋异能（尝骨、披脊）",
+    "address": "钉址，雾林骨匣铺，门楣挂一块小牌，写着\"先拓后名\"",
+    "biography": "雾林遗骨鉴定员。父亲随采骨队进古兽骨场后失踪，七个骨商先后向母亲卖过\"他的遗骸\"，她不忍丢掉任何一副。禾阙进商队当护卫，偷学骨纹，原想替母亲除掉六座假坟。回乡后才明白，骨匣里的也许是别家正在找的人。开铺那天，老抬工莫观岳把七只匣一只只抬进门，特意把旧名签转向墙：\"别让人先瞧见儿子的名，再来看像不像儿子的骨头。\"从此他先给家属看骨纹拓本，最后才拿出收据上的名字。",
+    "appearance": "辨骨的少女纤长清冷，墨绿直发齐齐掠过锁骨，左侧挑出一束骨白，像暗叶间露出的月光。她有浅茶色眼瞳和秀直的细眉，神情安静，唇色淡却不显病弱。灰绿立领外套配骨白长裙，外罩有细皮扣的工作围裙，内襟缀着几枚薄骨片，赭红短披从肩后垂成尖叶形。腰间的拓印筒与小骨刷收得严密，一只柔软手套的末两指配有精巧支架。她托起骨纹时先偏头找光，再用刷毛扫净纸边；目光利落，指尖却轻得像怕惊醒纸上尚未归家的名字。",
+    "event": "又有骨商拿\"第八副父骨\"来卖。这回禾阙当众尝出那是掘地兽的骨，兽群循着幼骨的气味冲进了市集。他变形顶住石门，让母亲把骨送回门外，兽群才退。石门压破他的右手，母亲听不懂兽吼，迟迟不肯离开。他提前恢复人声，告诉她\"不是爹，别买\"，代价是两根指头。此后母子二人一同替前七副遗骨找家属。",
+    "abilities": [
+      {
+        "name": "尝纹",
+        "description": "他让骨匣的主人站在案前，亲眼看他用舌尖碰一下断面露出的髓。人和兽留在舌面的纹感不同，若是兽，他还能认出种属。递来两块人骨问哪块是父亲的，他只能把两块都放回原处。"
+      },
+      {
+        "name": "披脊",
+        "description": "尝过真兽骨，他肩后便隆起那种兽的脊，尾巴从围裙下撑出来。门下卡着厚壳时，他能用新长的背顶住，连壳带门板一道掀开。铺里那副精细到有骨孔的木模型，他尝过，后领一动没动。"
+      },
+      {
+        "name": "追首震",
+        "description": "兽眼一闭一张，人群里头一下重击传来的方向便留在瞳仁里。门倒下扬起灰、叫众人看不清脸，他也能越过乱脚追到出力的那个人。撞门的人若只是进来救孩子，兽眼也追得一样紧。"
+      },
+      {
+        "name": "续骨",
+        "description": "初次重伤后，只要还披着兽形，骨帆下面便响起湿木慢慢合缝的细声，压开的伤缘一丝丝长回去。母亲等他开口的那一次，他尚差两指没有收拢，便还了人形。接得回的是人声，不是手指。"
+      }
+    ],
+    "related": "莫观岳（老抬工）、七副遗骨、掘地兽",
+    "skills": [
+      {
+        "id": "xs065-skill-1",
+        "name": "披脊",
+        "type": "小技能",
+        "target": "敌方前排",
+        "text": "各 160% 物攻，目标有护盾时 +25%。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "尝过真兽骨，他肩后便隆起那种兽的脊，尾巴从围裙下撑出来。门下卡着厚壳时，他能用新长的背顶住，连壳带门板一道掀开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "异能",
+          "器物"
+        ],
+        "narrativeAbility": "披脊",
+        "quantities": [
+          {
+            "value": 160,
+            "unit": "%"
+          },
+          {
+            "value": 25,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs065-skill-2",
+        "name": "追首震",
+        "type": "必杀",
+        "target": "敌方一列",
+        "text": "各 250% 物攻；有召唤物存活时，另对生命最低的召唤物造成 180%。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "辨影追首：180% → 190%。",
+        "visual": "兽眼一闭一张，瞳中存下首声重击的方向；金色追震穿过扬起的灰，沿原列压下，现存召唤中最薄的一道轮廓才会再接到短促回响。",
+        "tags": [
+          "异能",
+          "器物"
+        ],
+        "narrativeAbility": "追首震",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 250,
+            "unit": "%"
+          },
+          {
+            "value": 180,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs065-skill-3",
+        "name": "续骨",
+        "type": "被动",
+        "target": "自身",
+        "text": "本场生命首次降至 50% 时，接下来 2 次行动开始各恢复 8% 最大生命。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "初次重伤后，只要还披着兽形，骨帆下面便响起湿木慢慢合缝的细声，压开的伤缘一丝丝长回去。母亲等他开口的那一次，他尚差两指没有收拢，便还了人形。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "异能"
+        ],
+        "narrativeAbility": "续骨",
+        "quantities": [
+          {
+            "value": 50,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "次行动"
+          },
+          {
+            "value": 8,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs065-skill-4",
+        "name": "尝纹",
+        "type": "被动",
+        "target": "自身",
+        "text": "第一次敌人释放必杀后，下一次普攻改锁该施放者并破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "他让骨匣的主人站在案前，亲眼看他用舌尖碰一下断面露出的髓。人和兽留在舌面的纹感不同，若是兽，他还能认出种属。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "尝纹",
+        "quantities": [
+          {
+            "value": 2,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs065-basic",
+      "name": "禾阙·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "俯身要现兽形时，领后的骨节一枚枚拱起，撑成赭红长帆。",
+      "tags": [
+        "意志"
+      ],
+      "narrativeAbility": "尝纹",
+      "rageGain": 35
+    },
+    "stats": {
+      "hp": 1695,
+      "speed": 117,
+      "atk": 363,
+      "def": 106,
+      "spAtk": 224,
+      "spDef": 96
+    },
+    "statNote": "1级、初始4星、未突破六维；按随机阵容对战后的SR代际预算与范围输出定位校准。参照旧SSR基础值，生命×1.15、主攻击×1.15、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "披脊 · 专精",
+        "text": "首次击破护盾后获得免控 1 回合，每轮一次。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs136",
+        "targetIds": [
+          "xs136"
+        ],
+        "name": "禾阙 × 莫观岳",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +16%",
+        "percent": 16,
+        "stat": "hp"
+      },
+      {
+        "targetId": "xs029",
+        "targetIds": [
+          "xs029"
+        ],
+        "name": "禾阙 × 贺紬",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +12%",
+        "percent": 12,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs030",
+        "targetIds": [
+          "xs030"
+        ],
+        "name": "禾阙 × 段乌青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +5%",
+        "percent": 5,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs094",
+        "targetIds": [
+          "xs094"
+        ],
+        "name": "禾阙 × 燕勒青",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "防御 +9%",
+        "percent": 9,
+        "stat": "def"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs136",
+        "name": "莫观岳",
+        "type": "生平原句",
+        "text": "开铺那天，老抬工莫观岳把七只匣一只只抬进门，特意把旧名签转向墙：\"别让人先瞧见儿子的名，再来看像不像儿子的骨头。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "篇章首通、试炼兑换、定向招募；流派核心。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "X_Drake",
+      "originalName": "X·德雷克",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "03-无主之地.md",
+      "storyAnchor": "065-禾阙亲口尝骨的人",
+      "image": "assets/characters/X_Drake.jpg",
+      "face": "assets/characters/X_Drake-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c15",
+      "originalSkillNames": [
+        "异特龙冲撞",
+        "X·狩猎场",
+        "古代种恢复",
+        "潜入者判断"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "反击与冰冻限制普攻频率；追击不能触发追击。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "SR/area",
+        "anchorIds": [
+          "c15"
+        ],
+        "anchorNames": [
+          "月璃"
+        ],
+        "anchorWeights": [
+          1
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SSR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.15,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1340,
+          "atk": 325,
+          "def": 96,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "anchorBase": {
+          "hp": 1541,
+          "atk": 373.75,
+          "def": 105.6,
+          "spd": 111,
+          "cr": 10,
+          "cd": 165,
+          "ehr": 15,
+          "res": 25
+        },
+        "original": {
+          "stats": {
+            "hp": 532,
+            "speed": 57,
+            "atk": 76,
+            "def": 45,
+            "spAtk": 47,
+            "spDef": 41
+          },
+          "base": {
+            "hp": 532,
+            "atk": 76,
+            "def": 45,
+            "spd": 57
+          },
+          "statNote": "原独立图鉴卡：1级、初始4星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 475,
+          "mainAttack": 78.25,
+          "defense": 44.875,
+          "speed": 54
+        },
+        "factors": {
+          "hp": 1.1,
+          "mainAttack": 0.971246006,
+          "defense": 0.95821727,
+          "speed": 1.055555556
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.618421053,
+          "physicalDefense": 1.046511628,
+          "specialDefense": 0.953488372
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 4,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "递来两块人骨问哪块是父亲的，他只能把两块都放回原处。铺里那副精细到有骨孔的木模型，他尝过，后领一动没动。",
+    "mechanic": {
+      "title": "亲口尝骨的人",
+      "summary": "披脊：各 160% 物攻，目标有护盾时 +25%。 追首震：各 250% 物攻；有召唤物存活时，另对生命最低的召唤物造成 180%。",
+      "highlights": [
+        "披脊",
+        "追首震",
+        "续骨",
+        "尝纹"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "尝纹",
+        "text": "递来两块人骨问哪块是父亲的，他只能把两块都放回原处。"
+      },
+      {
+        "name": "披脊",
+        "text": "铺里那副精细到有骨孔的木模型，他尝过，后领一动没动。"
+      },
+      {
+        "name": "追首震",
+        "text": "撞门的人若只是进来救孩子，兽眼也追得一样紧。"
+      },
+      {
+        "name": "续骨",
+        "text": "接得回的是人声，不是手指。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "主色：灰绿与骨白；辅色：赭红；点缀：雾金。",
+    "combatRules": {
+      "revision": "skill-optimization-2026-11-29",
+      "implementation": "company-v6",
+      "general": [
+        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
+        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
+        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
+        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
+      ],
+      "statuses": []
+    },
+    "skillRevision": {
+      "id": "skill-optimization-2026-11-29",
+      "source": "技能优化.md",
+      "status": "design-updated",
+      "skillCount": 4
+    },
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 35,
+      "prior": {
+        "basic": {
+          "id": "xs065-basic",
+          "name": "禾阙·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "俯身要现兽形时，领后的骨节一枚枚拱起，撑成赭红长帆。",
+          "tags": [
+            "意志"
+          ],
+          "narrativeAbility": "尝纹"
+        },
+        "skills": [
+          {
+            "id": "xs065-skill-1",
+            "name": "披脊",
+            "type": "小技能",
+            "target": "敌方前排",
+            "text": "各 160% 物攻，目标有护盾时 +25%。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "尝过真兽骨，他肩后便隆起那种兽的脊，尾巴从围裙下撑出来。门下卡着厚壳时，他能用新长的背顶住，连壳带门板一道掀开。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "异能",
+              "器物"
+            ],
+            "narrativeAbility": "披脊"
+          },
+          {
+            "id": "xs065-skill-2",
+            "name": "追首震",
+            "type": "必杀",
+            "target": "敌方一列",
+            "text": "各 250% 物攻；有召唤物存活时，另对生命最低的召唤物造成 180%。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "辨影追首：180% → 190%。",
+            "visual": "兽眼一闭一张，瞳中存下首声重击的方向；金色追震穿过扬起的灰，沿原列压下，现存召唤中最薄的一道轮廓才会再接到短促回响。",
+            "tags": [
+              "异能",
+              "器物"
+            ],
+            "narrativeAbility": "追首震",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs065-skill-3",
+            "name": "续骨",
+            "type": "被动",
+            "target": "自身",
+            "text": "本场生命首次降至 50% 时，接下来 2 次行动开始各恢复 8% 最大生命。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "初次重伤后，只要还披着兽形，骨帆下面便响起湿木慢慢合缝的细声，压开的伤缘一丝丝长回去。母亲等他开口的那一次，他尚差两指没有收拢，便还了人形。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "异能"
+            ],
+            "narrativeAbility": "续骨"
+          },
+          {
+            "id": "xs065-skill-4",
+            "name": "尝纹",
+            "type": "被动",
+            "target": "自身",
+            "text": "第一次敌人释放必杀后，下一次普攻改锁该施放者并破甲 2 回合。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "他让骨匣的主人站在案前，亲眼看他用舌尖碰一下断面露出的髓。人和兽留在舌面的纹感不同，若是兽，他还能认出种属。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "尝纹"
+          }
+        ]
+      }
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 4,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "front p160",
+    "ultimate": "col p250 siege"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

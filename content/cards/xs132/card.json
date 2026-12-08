@@ -1,0 +1,670 @@
+{
+  "id": "xs132",
+  "name": "魏月醒",
+  "rarity": "S",
+  "elem": "thunder",
+  "role": "sniper",
+  "atkType": "ranged",
+  "fxColor": "#c6adf3",
+  "desc": "悬天台的驿信分早晚两班，交接时日班嫌夜班总在睡，夜班嫌日班没等到天黑就走。长着一对长耳的魏月醒两班都跑，为的是总有人能赶上最后一封家信。跑燃脉的前辈邝烛跑教她收信时先问地址，不许许愿。她说自己满月下比他快，肯为等信的人多跑一趟。他没有比试，只问她：\"跑回来的是谁？\"她嫌这算不上个问题。",
+  "base": {
+    "hp": 1151,
+    "atk": 318,
+    "def": 74,
+    "spd": 126,
+    "spAtk": 166,
+    "spDef": 85,
+    "cr": 13,
+    "cd": 158,
+    "ehr": 4,
+    "res": 14
+  },
+  "skills": {
+    "normal": {
+      "atlasSkillId": "xs132-basic",
+      "name": "魏月醒·普攻",
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
+    },
+    "skill": {
+      "atlasSkillId": "xs132-skill-1",
+      "name": "月夜指电",
+      "desc": "造成 170% 物攻 雷伤；第三回合起本技能附加感电 2 回合。",
+      "targetDescription": "固定对角",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 170,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs132-skill-2",
+      "name": "满月追奔",
+      "desc": "各造成210%物攻雷伤；第4回合前伤害降为150%物攻，电月状态下可额外给最高攻击者感电。",
+      "targetDescription": "敌方后排",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "满月照重闸：第4至6回合，本次实际命中施放前攻击最高且已有感电的敌人时，对其额外造成15%物攻雷伤，并列取最小格号。每次施放一次；不延长电月，不取消第7回合疲劳。",
+      "tags": [
+        "体术"
+      ],
+      "quantities": [
+        {
+          "value": 210,
+          "unit": "%"
+        },
+        {
+          "value": 4,
+          "unit": "回合"
+        },
+        {
+          "value": 150,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs132-skill-3",
+        "name": "电月长弧",
+        "desc": "第4至6回合速度+30%、普攻改雷伤；第7回合疲劳，只能普攻且速度-20%，之后恢复常态。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 6,
+            "unit": "回合"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 7,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs132-skill-4",
+        "name": "空阶兔跃",
+        "desc": "每轮首次被常规近战普攻选中时，移至一个空后排并降低本次伤害30%；已锁定仍会命中，没空位不发动。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "体术"
+        ],
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs132/assets/portrait.webp",
+  "battleImg": "content/cards/xs132/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "按默认带边框卡面提示词由 Magpie 生图小站 image2.6 生成；按用户要求复制同一张图填充战斗图。未查看或识别画面，未做抠图及透明度验收。",
+    "appearanceVersion": 2,
+    "deliverySource": "magpie-image",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "importedAt": "2026-12-05",
+    "battleUsesPortraitCopy": true,
+    "visualReview": "not-performed-user-request",
+    "assets": {
+      "portrait": {
+        "sourceFile": "xs132.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs132.png",
+        "file": "portrait.webp",
+        "bytes": 423520
+      },
+      "battle": {
+        "sourceFile": "xs132.png",
+        "sourcePath": "output/imagegen/framed-duplicates-20261205/sources/xs132.png",
+        "file": "portrait-cut.webp",
+        "bytes": 423520
+      }
+    }
+  },
+  "atlas": {
+    "id": "xs132",
+    "number": 132,
+    "name": "魏月醒",
+    "title": "追满月的人",
+    "rarity": "S",
+    "role": "sniper",
+    "roleLabel": "狙击",
+    "element": "thunder",
+    "elementLabel": "雷",
+    "color": "#c6adf3",
+    "group": "远岸来信",
+    "faction": "驮址，随驿信邮袋，早晚两班都有她的名字",
+    "origin": "天赋异能（月夜指电、满月追奔）；生有长耳",
+    "address": "驮址，随驿信邮袋，早晚两班都有她的名字",
+    "biography": "悬天台的驿信分早晚两班，交接时日班嫌夜班总在睡，夜班嫌日班没等到天黑就走。长着一对长耳的魏月醒两班都跑，为的是总有人能赶上最后一封家信。跑燃脉的前辈邝烛跑教她收信时先问地址，不许许愿。她说自己满月下比他快，肯为等信的人多跑一趟。他没有比试，只问她：\"跑回来的是谁？\"她嫌这算不上个问题。",
+    "appearance": "魏月醒是轻快可爱的兔耳驿员少女，一对长耳从蓬松麦黄色短发间竖起，左耳尖有细小缺口，耳内雪白，像两片被月光照亮的柔软羽叶。她的蓝紫圆眼清澈，鼻尖小巧，笑容带着忍不住出发的雀跃。皂青短斗篷扣在白色立领上，橙黄背带压住邮袋，短褶裙外叠窄皮带，深色长袜与系带轻靴衬得腿脚利落。她侧头时先转过一只耳朵，指尖掠过另一侧耳缘，电蓝细光沿手套扣一闪；眼睛早已望向远处，怀里的信袋却抱得牢牢的，仿佛每封信都是特意等她送到的约定。",
+    "event": "一位老人在驿棚收到女儿临盆的短条，女儿却住在将要离开晒台的行诊车上，错过这次靠台，车队就得下个月才回来。月醒背上他，把最后一轮月光全花在去路，赶在车起前把人交到接生婆手里。她自己腿一软，倒在两座月台之间的草坡上，连举铃的力气都没有。三天后她醒来，认出替她盖旧驿被的，是那位新做母亲的女人。原来老人记得她倒在哪边，领邻居们走了条远而稳的牲口道把她抬回来。此后捎给那家的信，她从不嫌回信问她几时回程。",
+    "abilities": [
+      {
+        "name": "月夜指电",
+        "description": "才踏出驿棚，月光在她指甲上只打个闪。沿晒台跑上一阵，小电丝才从指缘一根根接起来，这时她拍一下栏杆，下一位接手的人也会短促地麻一下。若一出门就拍那根栏杆，只够让自己指腹微微发痒，柜台那头扶着栏杆的人一点也觉不出来。"
+      },
+      {
+        "name": "满月追奔",
+        "description": "得是当夜的满月真照到她，且赶上那段合适的光景，她才会一下子跑快。前一刻还听见她靴跟落在近台，后一刻远台头顶的铁环已随她的跃步一枚枚亮过去。那段月光一过，双腿必软下来。头顶即使还挂着圆月，她也不能立刻再跑一遍。"
+      },
+      {
+        "name": "空阶兔跃",
+        "description": "她听到近身的响动，先用脚跟探后面那半级空阶，才向后斜跃一步，让撞向肩头的劲沿斗篷滑开一部分。若已经擦破了皮，落稳后照样得上药。若后阶挤着等信的人，两只耳朵倒是先弹起来了，两只脚却还得留在原地。"
+      },
+      {
+        "name": "电月长弧",
+        "description": "跑足了的电从指尖牵出一条白弧，她纵身越过货道，灯架、栏杆、堵路的重闸依次一亮，前两处只闪过，最后一段却牢牢缠住阻力最大的闸扇，留下蓝白的电痕。若在半路心急起跳，细弧刚到灯架就暗了，手摸上去也找不出那道痕。"
+      }
+    ],
+    "related": "邝烛跑（燃脉前辈）、老人与新做母亲的女人、行诊车、接生婆",
+    "skills": [
+      {
+        "id": "xs132-skill-1",
+        "name": "月夜指电",
+        "type": "小技能",
+        "target": "固定对角",
+        "text": "造成 170% 物攻 雷伤；第三回合起本技能附加感电 2 回合。",
+        "cooldown": 3,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "才踏出驿棚，月光在她指甲上只打个闪。沿晒台跑上一阵，小电丝才从指缘一根根接起来，这时她拍一下栏杆，下一位接手的人也会短促地麻一下。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "月夜指电",
+        "quantities": [
+          {
+            "value": 170,
+            "unit": "%"
+          },
+          {
+            "value": 2,
+            "unit": "回合"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs132-skill-2",
+        "name": "满月追奔",
+        "type": "必杀",
+        "target": "敌方后排",
+        "text": "各造成210%物攻雷伤；第4回合前伤害降为150%物攻，电月状态下可额外给最高攻击者感电。",
+        "cooldown": 0,
+        "rage": 100,
+        "upgrade": "满月照重闸：第4至6回合，本次实际命中施放前攻击最高且已有感电的敌人时，对其额外造成15%物攻雷伤，并列取最小格号。每次施放一次；不延长电月，不取消第7回合疲劳。",
+        "visual": "满月落在长耳与指甲上，白弧随着跃步跨过灯架，沿栏杆一枚枚点亮；她越过货道，最后一截月电在阻力最重处骤然收紧，拖出长长的蓝白尾焰。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "满月追奔",
+        "enhancementStatus": "proposal",
+        "quantities": [
+          {
+            "value": 210,
+            "unit": "%"
+          },
+          {
+            "value": 4,
+            "unit": "回合"
+          },
+          {
+            "value": 150,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs132-skill-3",
+        "name": "电月长弧",
+        "type": "被动",
+        "target": "自身",
+        "text": "第4至6回合速度+30%、普攻改雷伤；第7回合疲劳，只能普攻且速度-20%，之后恢复常态。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "跑足了的电从指尖牵出一条白弧，她纵身越过货道，灯架、栏杆、堵路的重闸依次一亮，前两处只闪过，最后一段却牢牢缠住阻力最大的闸扇，留下蓝白的电痕。若在半路心急起跳，细弧刚到灯架就暗了，手摸上去也找不出那道痕。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "电月长弧",
+        "quantities": [
+          {
+            "value": 6,
+            "unit": "回合"
+          },
+          {
+            "value": 30,
+            "unit": "%"
+          },
+          {
+            "value": 7,
+            "unit": "回合"
+          },
+          {
+            "value": 20,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "id": "xs132-skill-4",
+        "name": "空阶兔跃",
+        "type": "被动",
+        "target": "自身",
+        "text": "每轮首次被常规近战普攻选中时，移至一个空后排并降低本次伤害30%；已锁定仍会命中，没空位不发动。",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "visual": "她听到近身的响动，先用脚跟探后面那半级空阶，才向后斜跃一步，让撞向肩头的劲沿斗篷滑开一部分。若已经擦破了皮，落稳后照样得上药。触发时显出短促的能力印记，随后收束。",
+        "tags": [
+          "体术"
+        ],
+        "narrativeAbility": "空阶兔跃",
+        "quantities": [
+          {
+            "value": 30,
+            "unit": "%"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ],
+    "basic": {
+      "id": "xs132-basic",
+      "name": "魏月醒·普攻",
+      "type": "普攻",
+      "target": "常规单体",
+      "text": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "visual": "跑得脱力时，两耳却会一齐耷到眼前，她得用指背挑开一边，才能看清是谁来接她。",
+      "tags": [
+        "体术"
+      ],
+      "narrativeAbility": "月夜指电",
+      "rageGain": 30
+    },
+    "stats": {
+      "hp": 1151,
+      "speed": 126,
+      "atk": 318,
+      "def": 74,
+      "spAtk": 166,
+      "spDef": 85
+    },
+    "statNote": "1级、初始3星、未突破六维；按随机阵容对战后的S代际预算与单体输出定位校准。参照旧SR基础值，生命×1.15、主攻击×1.2、双防均值×1.1，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
+    "highStars": [
+      {
+        "star": 6,
+        "name": "月夜指电 · 专精",
+        "text": "第三回合起每轮首次攻击潮湿者后 +15 怒气。"
+      }
+    ],
+    "bonds": [
+      {
+        "targetId": "xs058",
+        "targetIds": [
+          "xs058"
+        ],
+        "name": "魏月醒 × 邝烛跑",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "攻击 +9%",
+        "percent": 9,
+        "stat": "atk"
+      },
+      {
+        "targetId": "xs037",
+        "targetIds": [
+          "xs037"
+        ],
+        "name": "魏月醒 × 瞿砥潮",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "速度 +4%",
+        "percent": 4,
+        "stat": "speed"
+      },
+      {
+        "targetId": "xs031",
+        "targetIds": [
+          "xs031"
+        ],
+        "name": "魏月醒 × 费青瓷",
+        "type": "战术共鸣",
+        "text": "沿用对应卡的收藏加成；曾经获取本卡与羁绊伙伴即永久激活；无需同时上阵，之后分解、下阵或阵亡均不失效。 此战术关系不自动等于本作中的血亲、恋情或同场经历。",
+        "bonus": "生命 +11%",
+        "percent": 11,
+        "stat": "hp"
+      }
+    ],
+    "storyLinks": [
+      {
+        "targetId": "xs058",
+        "name": "邝烛跑",
+        "type": "生平原句",
+        "text": "跑燃脉的前辈邝烛跑教她收信时先问地址，不许许愿。"
+      }
+    ],
+    "acquisition": [
+      {
+        "name": "收录途径",
+        "text": "困难关与定向招募；流派骨架。属于图鉴配置，当前页面不发放角色。"
+      }
+    ],
+    "source": {
+      "originalId": "carrot",
+      "originalName": "加洛特",
+      "roster": "独立图鉴对应卡",
+      "storyFile": "04-远岸来信.md",
+      "storyAnchor": "132-魏月醒追满月的人",
+      "image": "assets/characters/carrot.jpg",
+      "face": "assets/characters/carrot-face.jpg",
+      "statBasis": "new-generation-93plus-v4:GIRLS.base:c10+c11+c19+c23",
+      "originalSkillNames": [
+        "月狮·电爪",
+        "月狮·电月追猎",
+        "月相窗口",
+        "兔跃"
+      ],
+      "originalSkillCount": 4,
+      "originalCounter": "敌方分散站位减少传导收益，后排狙击威胁启动者。",
+      "balance": {
+        "version": "new-generation-93plus-v4",
+        "scope": "全部114张非旧版英雄：xs029–xs142",
+        "legacyEntry": "index.html → js/data.js → GIRLS",
+        "legacyBaseSha256": "3bc2535debf23e041178a5e73c3be4a55ccd33db7c900632346c22d4d87c7007",
+        "scale": "legacy-base-with-generation-budget",
+        "group": "S/single",
+        "anchorIds": [
+          "c10",
+          "c11",
+          "c19",
+          "c23"
+        ],
+        "anchorNames": [
+          "绯破",
+          "剑华",
+          "岚翎",
+          "夜萤"
+        ],
+        "anchorWeights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "qualityRule": {
+          "sources": [
+            [
+              "SR",
+              1
+            ]
+          ],
+          "coreFactor": 1,
+          "hp": 1.15,
+          "atk": 1.2,
+          "def": 1.1
+        },
+        "qualityFactor": 1,
+        "rawAnchorBase": {
+          "hp": 1112.5,
+          "atk": 257,
+          "def": 80,
+          "spd": 114.25,
+          "cr": 12.5,
+          "cd": 157.5,
+          "ehr": 3.75,
+          "res": 14.25
+        },
+        "anchorBase": {
+          "hp": 1279.375,
+          "atk": 308.4,
+          "def": 88,
+          "spd": 114.25,
+          "cr": 12.5,
+          "cd": 157.5,
+          "ehr": 3.75,
+          "res": 14.25
+        },
+        "original": {
+          "stats": {
+            "hp": 372,
+            "speed": 62,
+            "atk": 65,
+            "def": 27,
+            "spAtk": 34,
+            "spDef": 31
+          },
+          "base": {
+            "hp": 372,
+            "atk": 65,
+            "def": 27,
+            "spd": 62
+          },
+          "statNote": "原独立图鉴卡：1级、初始3星、未突破六维，不含羁绊、装备和培养；此标尺与28张原星霜少女卡独立。",
+          "statProfile": null,
+          "initialStars": null,
+          "statBasis": "atlas.design.initialStats"
+        },
+        "mainChannel": "atk",
+        "groupOriginalMeans": {
+          "hp": 413.333333333,
+          "mainAttack": 63,
+          "defense": 33.333333333,
+          "speed": 51.333333333
+        },
+        "factors": {
+          "hp": 0.9,
+          "mainAttack": 1.031746032,
+          "defense": 0.9,
+          "speed": 1.1
+        },
+        "originalRatios": {
+          "secondaryAttack": 0.523076923,
+          "physicalDefense": 0.931034483,
+          "specialDefense": 1.068965517
+        },
+        "deviationLimit": [
+          0.9,
+          1.1
+        ],
+        "statProfile": "atlas-initial",
+        "initialStars": 3,
+        "skillPolicy": "以随机阵容实测校准新SSR；新SR预算接近旧SSR初始档，其余逐档映射。技能补充具体数值，设计稿不自动成为实装。"
+      }
+    },
+    "counter": "若一出门就拍那根栏杆，只够让自己指腹微微发痒，柜台那头扶着栏杆的人一点也觉不出来。头顶即使还挂着圆月，她也不能立刻再跑一遍。",
+    "mechanic": {
+      "title": "追满月的人",
+      "summary": "月夜指电：造成 170% 物攻 雷伤；第三回合起本技能附加感电 2 回合。 满月追奔：各造成210%物攻雷伤；第4回合前伤害降为150%物攻，电月状态下可额外给最高攻击者感电。",
+      "highlights": [
+        "月夜指电",
+        "满月追奔",
+        "空阶空阶兔跃",
+        "电月长弧"
+      ],
+      "loop": []
+    },
+    "limitations": [
+      {
+        "name": "月夜指电",
+        "text": "若一出门就拍那根栏杆，只够让自己指腹微微发痒，柜台那头扶着栏杆的人一点也觉不出来。"
+      },
+      {
+        "name": "满月追奔",
+        "text": "头顶即使还挂着圆月，她也不能立刻再跑一遍。"
+      },
+      {
+        "name": "空阶兔跃",
+        "text": "若后阶挤着等信的人，两只耳朵倒是先弹起来了，两只脚却还得留在原地。"
+      },
+      {
+        "name": "电月长弧",
+        "text": "若在半路心急起跳，细弧刚到灯架就暗了，手摸上去也找不出那道痕。"
+      }
+    ],
+    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "gender": "女",
+    "visualAge": "青年少女",
+    "palette": "麦黄为主，皂青为辅，雪白与电蓝点缀",
+    "numericRevision": {
+      "id": "random-lineup-balance-v3",
+      "source": "SSR随机阵容对战强度报告.md",
+      "normalRage": 30,
+      "prior": {
+        "basic": {
+          "id": "xs132-basic",
+          "name": "魏月醒·普攻",
+          "type": "普攻",
+          "target": "常规单体",
+          "text": "造成 100% 物攻 物理伤害，获得 25 怒气。",
+          "cooldown": 0,
+          "rage": 0,
+          "upgrade": "",
+          "visual": "跑得脱力时，两耳却会一齐耷到眼前，她得用指背挑开一边，才能看清是谁来接她。",
+          "tags": [
+            "体术"
+          ],
+          "narrativeAbility": "月夜指电"
+        },
+        "skills": [
+          {
+            "id": "xs132-skill-1",
+            "name": "月夜指电",
+            "type": "小技能",
+            "target": "固定对角",
+            "text": "造成 170% 物攻 雷伤；第三回合起本技能附加感电 2 回合。",
+            "cooldown": 3,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "才踏出驿棚，月光在她指甲上只打个闪。沿晒台跑上一阵，小电丝才从指缘一根根接起来，这时她拍一下栏杆，下一位接手的人也会短促地麻一下。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "月夜指电"
+          },
+          {
+            "id": "xs132-skill-2",
+            "name": "满月追奔",
+            "type": "必杀",
+            "target": "敌方后排",
+            "text": "各造成210%物攻雷伤；第4回合前伤害降为150%物攻，电月状态下可额外给最高攻击者感电。",
+            "cooldown": 0,
+            "rage": 100,
+            "upgrade": "满月照重闸：第4至6回合，本次实际命中施放前攻击最高且已有感电的敌人时，对其额外造成15%物攻雷伤，并列取最小格号。每次施放一次；不延长电月，不取消第7回合疲劳。",
+            "visual": "满月落在长耳与指甲上，白弧随着跃步跨过灯架，沿栏杆一枚枚点亮；她越过货道，最后一截月电在阻力最重处骤然收紧，拖出长长的蓝白尾焰。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "满月追奔",
+            "enhancementStatus": "proposal"
+          },
+          {
+            "id": "xs132-skill-3",
+            "name": "电月长弧",
+            "type": "被动",
+            "target": "自身",
+            "text": "第4至6回合速度+30%、普攻改雷伤；第7回合疲劳，只能普攻且速度-20%，之后恢复常态。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "跑足了的电从指尖牵出一条白弧，她纵身越过货道，灯架、栏杆、堵路的重闸依次一亮，前两处只闪过，最后一段却牢牢缠住阻力最大的闸扇，留下蓝白的电痕。若在半路心急起跳，细弧刚到灯架就暗了，手摸上去也找不出那道痕。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "电月长弧"
+          },
+          {
+            "id": "xs132-skill-4",
+            "name": "空阶兔跃",
+            "type": "被动",
+            "target": "自身",
+            "text": "每轮首次被常规近战普攻选中时，移至一个空后排并降低本次伤害30%；已锁定仍会命中，没空位不发动。",
+            "cooldown": 0,
+            "rage": 0,
+            "upgrade": "",
+            "visual": "她听到近身的响动，先用脚跟探后面那半级空阶，才向后斜跃一步，让撞向肩头的劲沿斗篷滑开一部分。若已经擦破了皮，落稳后照样得上药。触发时显出短促的能力印记，随后收束。",
+            "tags": [
+              "体术"
+            ],
+            "narrativeAbility": "空阶兔跃"
+          }
+        ]
+      }
+    },
+    "combatRules": {
+      "implementation": "company-v6"
+    }
+  },
+  "statProfile": "atlas-initial",
+  "initialStars": 3,
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "diag p170",
+    "ultimate": "back p210 shock"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "sdps",
+  "cultivationSkill": {
+    "name": "烈焰连击",
+    "mult": 4.2,
+    "target": "enemy",
+    "hits": 2,
+    "desc": "对单体造成两段210%攻击伤害"
+  },
+  "sources": [
+    "summon"
+  ],
+  "matBonus": 0,
+  "dupGain": 15
+}

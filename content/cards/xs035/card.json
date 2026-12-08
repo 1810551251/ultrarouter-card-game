@@ -1,12 +1,12 @@
 {
   "id": "xs035",
   "name": "蒲满箱",
+  "rarity": "S",
   "elem": "thunder",
+  "role": "tank",
   "atkType": "melee",
   "fxColor": "#c6adf3",
   "desc": "蒲满箱入赘炉京脚炉铺，妻子善铆铜，他在铺前试货、吆喝。交不起试甲模子的租钱，他让妻子把一副未完工的风腔装进自己胸口，那是死兽肺叶的残片，铜壳是妻子一颗一颗铆上去的。桑厘替夫妻俩调过青色炉液，不收钱，只要机器上刻明做活者的名字。岳父的商号名气大，妻子的名字却从没印在货票上，这事扎在他心里比铜钉还久。汪迎砖曾隔着墙与他喝完一壶酒。",
-  "img": "content/cards/xs035/assets/portrait.webp",
-  "battleImg": "content/cards/xs035/assets/portrait-cut.webp",
   "base": {
     "hp": 2001,
     "atk": 192,
@@ -19,27 +19,159 @@
     "ehr": 0,
     "res": 25
   },
-  "rarity": "S",
-  "role": "tank",
-  "sources": [
-    "voyage"
-  ],
-  "dupGain": 10,
-  "matBonus": 0,
   "skills": {
     "normal": {
+      "atlasSkillId": "xs035-basic",
       "name": "蒲满箱·普攻",
-      "target": "enemy",
-      "mult": 1,
-      "desc": "对一名敌人造成100%攻击伤害。"
+      "desc": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "targetDescription": "常规单体",
+      "cooldown": 0,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "体术"
+      ],
+      "rageGain": 30
     },
     "skill": {
+      "atlasSkillId": "xs035-skill-1",
       "name": "送拳穿襟",
-      "target": "enemy",
-      "mult": 2.2,
-      "defBreak": 20,
-      "defBreakTurns": 2,
-      "desc": "对一名敌人造成220%攻击伤害；防御降低20%。"
+      "desc": "消耗1点腔风造成220%物攻并破甲2回合；腔风为0时造成140%物攻，不破甲。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "targetDescription": "常规单体",
+      "cooldown": 3,
+      "rage": 0,
+      "upgrade": "",
+      "tags": [
+        "机关"
+      ],
+      "quantities": [
+        {
+          "value": 1,
+          "unit": "点"
+        },
+        {
+          "value": 220,
+          "unit": "%"
+        },
+        {
+          "value": 2,
+          "unit": "回合"
+        },
+        {
+          "value": 140,
+          "unit": "%"
+        },
+        {
+          "value": 20,
+          "unit": "%"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "ultimate": {
+      "atlasSkillId": "xs035-skill-2",
+      "name": "三腔齐放",
+      "desc": "消耗全部腔风，造成 200% 物攻，每点腔风额外 35% 物攻；无腔风也可施放，但不击退。满 3 点时移除该列一个可驱散护盾。",
+      "targetDescription": "敌方一列",
+      "cooldown": 0,
+      "rage": 100,
+      "upgrade": "满腔合拍：实际消耗满3点腔风时，每点原有追加倍率由35%提高至38%物攻。仅强化本次原有伤害，腔风照常清空，不多驱散一份护盾。",
+      "tags": [
+        "机关"
+      ],
+      "quantities": [
+        {
+          "value": 200,
+          "unit": "%"
+        },
+        {
+          "value": 35,
+          "unit": "%"
+        },
+        {
+          "value": 3,
+          "unit": "点"
+        }
+      ],
+      "numericStatus": "specified"
+    },
+    "passives": [
+      {
+        "atlasSkillId": "xs035-skill-3",
+        "name": "铜腮攒风",
+        "desc": "开战 1 点腔风，每次普攻 +1，上限 3；被沉默不阻止攒腔风。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "机关"
+        ],
+        "quantities": [
+          {
+            "value": 1,
+            "unit": "点"
+          }
+        ],
+        "numericStatus": "specified"
+      },
+      {
+        "atlasSkillId": "xs035-skill-4",
+        "name": "开背活簧",
+        "desc": "来自敌前排的物理直接伤害 -25%；来自后排的伤害不减。每轮首次遭后排攻击时损失 1 点腔风，最低 0。",
+        "targetDescription": "自身",
+        "cooldown": 0,
+        "rage": 0,
+        "upgrade": "",
+        "tags": [
+          "机关"
+        ],
+        "quantities": [
+          {
+            "value": 25,
+            "unit": "%"
+          },
+          {
+            "value": 1,
+            "unit": "点"
+          }
+        ],
+        "numericStatus": "specified"
+      }
+    ]
+  },
+  "img": "content/cards/xs035/assets/portrait.webp",
+  "battleImg": "content/cards/xs035/assets/portrait-cut.webp",
+  "combatStatus": "configured",
+  "art": {
+    "status": "delivered",
+    "standard": "starfrost-art-v1",
+    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "appearanceVersion": 2,
+    "palette": "靛蓝与暖铜为主，梅花粉、奶白和烟金发色点缀",
+    "importedAt": "2026-12-03",
+    "deliverySource": "user-provided",
+    "assets": {
+      "portrait": {
+        "sourceFile": "image-74652add-3de3-46dd-8e2f-741e26a8e86b.png",
+        "sourceSha256": "ca8ead24443036d7df4a625ed8a7ebcdf33c07850ae75ce02eeca9e2813353a4",
+        "sha256": "06d22047f3f8f34275812566f0e74c200541fe07d091ec619c269170e46bfc37",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.0,
+        "file": "portrait.webp",
+        "encoding": "lossless-webp"
+      },
+      "cutout": {
+        "sourceFile": "image-94a9e598-3a54-4d04-a367-9de3b7366d14.png",
+        "sourceSha256": "3241f9296a8d897f6a17c77b4a68e820b0f37fba8be4f2ddf7ef17060f5bd42d",
+        "sha256": "a61b159f1dce6bf0ebd1ae2690e5b047f94f2c6b919968a8976eabc5310d347a",
+        "width": 1024,
+        "height": 1536,
+        "transparentFraction": 0.673093,
+        "file": "portrait-cut.webp",
+        "encoding": "lossless-webp"
+      }
     }
   },
   "atlas": {
@@ -524,64 +656,27 @@
       "implementation": "company-v6"
     }
   },
-  "art": {
-    "status": "delivered",
-    "standard": "starfrost-art-v1",
-    "note": "High-quality RGB WebP compression applied to the original character portrait and transparent battle cutout; original canvas and alpha channel preserved.",
-    "appearanceVersion": 2,
-    "palette": "靛蓝与暖铜为主，梅花粉、奶白和烟金发色点缀",
-    "importedAt": "2026-12-03",
-    "deliverySource": "user-provided",
-    "assets": {
-      "portrait": {
-        "sourceFile": "image-74652add-3de3-46dd-8e2f-741e26a8e86b.png",
-        "sourceSha256": "ca8ead24443036d7df4a625ed8a7ebcdf33c07850ae75ce02eeca9e2813353a4",
-        "sha256": "741ad387ae3032ac7a31f8cca70b596adc3bcbd651c219be3380257a2ed9dc54",
-        "width": 1024,
-        "height": 1536,
-        "transparentFraction": 0.0,
-        "file": "portrait.webp",
-        "encoding": "lossy-webp",
-        "bytes": 225408,
-        "originalWebpSha256": "06d22047f3f8f34275812566f0e74c200541fe07d091ec619c269170e46bfc37",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      },
-      "cutout": {
-        "sourceFile": "image-94a9e598-3a54-4d04-a367-9de3b7366d14.png",
-        "sourceSha256": "3241f9296a8d897f6a17c77b4a68e820b0f37fba8be4f2ddf7ef17060f5bd42d",
-        "sha256": "1ce9b4442ddd4886acc89b16879b7c46d44270f28bf900d9787e458a2229b840",
-        "width": 1024,
-        "height": 1536,
-        "transparentFraction": 0.673093,
-        "file": "portrait-cut.webp",
-        "encoding": "lossy-webp",
-        "bytes": 163818,
-        "originalWebpSha256": "a61b159f1dce6bf0ebd1ae2690e5b047f94f2c6b919968a8976eabc5310d347a",
-        "quality": 82,
-        "alphaQuality": 100,
-        "alphaPreserved": true
-      }
-    }
-  },
-  "development": {
-    "status": "draft",
-    "implementation": "basic-test-adapter",
-    "source": {
-      "project": "星霜少女战斗系统",
-      "document": "content/cards/xs035/card.json",
-      "sha256": "31b7b820333ef6999503b6a0a4215e4f95bcac29810115e3321f73716fa4dcc8",
-      "rarity": "S"
-    },
-    "pending": [
-      "ultimate",
-      "unique-effects-and-synergies",
-      "final-character-art"
-    ],
-    "source_combat_profile": "company"
-  },
   "statProfile": "atlas-initial",
   "initialStars": 3,
-  "combatStatus": "configured"
+  "battleEdition": {
+    "revision": 6,
+    "normal": "one p100",
+    "small": "one p180 armor",
+    "ultimate": "col p200 strip"
+  },
+  "combatProfile": "company",
+  "cultivationRole": "tank",
+  "cultivationSkill": {
+    "name": "送拳穿襟",
+    "target": "enemy",
+    "mult": 2.2,
+    "defBreak": 20,
+    "defBreakTurns": 2,
+    "desc": "对一名敌人造成220%攻击伤害；防御降低20%。"
+  },
+  "sources": [
+    "voyage"
+  ],
+  "matBonus": 0,
+  "dupGain": 10
 }
