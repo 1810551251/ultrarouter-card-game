@@ -46,6 +46,14 @@ for phase in ${GACHA_REVIEW_PHASES:-baseline candidate}; do
         REVIEW_PHASE="$phase" go test -mod=mod -p 1 -parallel 1 -count=1 -timeout=15m -json ./model -run "^$case_name$" > "$out/$phase-upgrade-tests.jsonl" 2> "$out/$phase-upgrade-build.log" || status=1
     fi
 done
+if [ "${GACHA_REVIEW_UPGRADE_ONLY:-0}" != 1 ] && [ -z "${GACHA_REVIEW_TEST_FILTER:-}" ]; then
+    test -s "$out/voyage-catalog.json"
+    (
+        cd "$candidate"
+        GACHA_VOYAGE_CATALOG="$out/voyage-catalog.json" node --v8-pool-size=1 \
+            --test --test-concurrency=1 tests/economy-check.js
+    ) > "$out/economy-tests.log" 2>&1 || status=1
+fi
 python3 - "$out" <<'PY'
 import json,sys
 from pathlib import Path

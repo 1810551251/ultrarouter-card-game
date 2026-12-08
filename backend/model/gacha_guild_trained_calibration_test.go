@@ -52,10 +52,6 @@ func guildTrainedReviewPlayer(t *testing.T, team []string, level int, band strin
 	stars, gearStar, weaponAwake, skill, artifactQuality, artifactLevel, artifactRank := 10, 8, 1, level-1, "gold", 60, 6
 	effortStage := 4
 	switch {
-	case level >= 140:
-		// Late campaign controls reach the existing Stargazer band, not the
-		// expanded 150-stage effort cap or maximum-investment equipment.
-		effortStage = 11
 	case level >= 125:
 		effortStage = 7
 	case level >= 100:

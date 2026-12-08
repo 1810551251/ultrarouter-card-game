@@ -37,7 +37,7 @@ jobs:
         run: >-
           sh scripts/build-half-cpu.sh --run --rm
           -v "$PWD:/workspace" -w /workspace node:24-bookworm-slim
-          sh -c 'npm ci --ignore-scripts && npm test'
+          sh -c 'npm ci --ignore-scripts && npm test && npm run test:battle-sync && npm run test:items'
   consolidated-database:
     runs-on: ubuntu-latest
     timeout-minutes: 150

@@ -44,6 +44,25 @@ func requireHighSeasEncounter(t *testing.T, stage GachaStage, report *GachaBattl
 	}
 }
 
+func highSeasReachabilityPlayer(t *testing.T, team []string, level int) *GachaGameState {
+	t.Helper()
+	state := guildTrainedReviewPlayer(t, team, level, "mature")
+	if level >= 140 {
+		// This is a reachable high-investment endgame witness, not a claim
+		// that an early mature build or every roster clears the final bosses.
+		// Retain ordinary equipment, and stop well below the 150 effort cap.
+		const effortStage = 80
+		for _, own := range state.Girls {
+			own.Training.Stage = effortStage
+			for _, stat := range gachaTraining.EffortStats {
+				own.Training.Effort[stat.ID] = gachaTraining.EffortStages[effortStage].Cap
+			}
+		}
+	}
+	validateHighSeasPlayableFixture(t, state)
+	return state
+}
+
 // Browser and economy checks need the production catalog even when the optional
 // large combat matrices are omitted from a bounded verification run.
 func TestGachaHighSeasExportCatalog(t *testing.T) {
@@ -231,7 +250,7 @@ func TestGachaHighSeasAllRouteCombatCoverage(t *testing.T) {
 				t.Run(key, func(t *testing.T) {
 					wins := 0
 					for _, formation := range highSeasReviewFormations {
-						state := guildTrainedReviewPlayer(t, formation.team, target, "mature")
+						state := highSeasReachabilityPlayer(t, formation.team, target)
 						state.Captain.Level = 60 + index*5
 						validateHighSeasPlayableFixture(t, state)
 						base := gachaStage(key)
@@ -263,7 +282,7 @@ func TestGachaHighSeasAllRouteCombatCoverage(t *testing.T) {
 	if output := os.Getenv("GACHA_REVIEW_OUTPUT"); output != "" {
 		require.NoError(t, os.MkdirAll(output, 0755))
 		data, err := json.MarshalIndent(map[string]any{"seeds": seeds, "seed_start": seedStart, "source_sha256": highSeasReviewHashes(), "rows": rows,
-			"fixture": "legal mature cultivation at chapter minus10/5/2; three-seed structural reachability witness, not a balance search"}, "", "  ")
+			"fixture": "legal mature cultivation, with effort stage 80 for level 140+ endgame witnesses; three-seed structural reachability, not a balance search"}, "", "  ")
 		require.NoError(t, err)
 		require.NoError(t, os.WriteFile(filepath.Join(output, "high-seas-route-coverage.json"), append(data, '\n'), 0644))
 	}
@@ -327,7 +346,7 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 			t.Run(key, func(t *testing.T) {
 				threeStars := 0
 				for _, formation := range highSeasReviewFormations {
-					state := guildTrainedReviewPlayer(t, formation.team, tier.Level, "mature")
+					state := highSeasReachabilityPlayer(t, formation.team, tier.Level)
 					for _, id := range formation.team {
 						state.Girls[id].Training.Grade = grade
 						state.Girls[id].Training.Plus = priorPlus
@@ -373,7 +392,7 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 		require.NoError(t, os.MkdirAll(output, 0755))
 		data, err := json.MarshalIndent(map[string]any{"seeds": seeds, "seed_start": seedStart, "source_sha256": highSeasReviewHashes(),
 			"formations": highSeasReviewTeams(), "materials": len(coveredMaterials), "nodes": len(coveredStages),
-			"fixture": "legal mature investment at the material opening level, immediately before its first funded breakthrough; no advanced materials granted",
+			"fixture": "legal investment at the material opening level, effort stage 80 for level 140+, immediately before its first funded breakthrough; no advanced materials granted",
 			"rows":    rows}, "", "  ")
 		require.NoError(t, err)
 		require.NoError(t, os.WriteFile(filepath.Join(output, "high-seas-material-three-stars.json"), append(data, '\n'), 0644))
