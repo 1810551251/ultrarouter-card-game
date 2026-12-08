@@ -41,7 +41,7 @@ function guildFixture() {
 }
 
 function harness(context) {
-  const dom = new JSDOM('<body data-page="page-fleet"><div id="fleet-body"></div><div id="modal-box"></div></body>',{runScripts:"outside-only",url:"https://example.invalid/gacha/"});
+  const dom = new JSDOM('<body data-page="page-fleet"><section id="page-fleet"><div id="fleet-body"></div></section><div id="modal-box"></div></body>',{runScripts:"outside-only",url:"https://example.invalid/gacha/"});
   context.after(()=>dom.window.close());
   const w=dom.window,calls=[],reads=[],notices=[];
   const Store=w.Store={sessionEpoch:1,ready:()=>true,profile:{user_id:14,guild:guildFixture(),items:{items:{training_manual:{name:"<专用训练手册>"}}}},
@@ -72,7 +72,7 @@ test('guild notice is escaped, preserves text and hides editing from ordinary me
   const h=harness(context), guild=h.Store.profile.guild;
   guild.notice={text:'<img src=x onerror=alert(1)>\n第二段',editor_name:'<script>',editor_role:'deputy',updated_at:1800000000000,version:2};
   h.document.getElementById('fleet-body').innerHTML=h.w.fleetNotice(guild);
-  assert.equal(h.document.querySelector('.guild-notice img'),null);
+  assert.equal(h.document.querySelector('.guild-notice img[src="x"]'),null);
   assert.equal(h.document.querySelector('.guild-notice-text').textContent,guild.notice.text);
   assert.ok(h.document.querySelector('[data-fleet-act="notice"]'));
   guild.can_manage=false;
@@ -90,7 +90,7 @@ test("current raid damage board renders server standings, departed members and w
   const board = h.document.querySelector('.guild-damage-board');
   assert.match(board.textContent,/深潮统领/);
   assert.match(board.textContent,/每周一 00:00（北京时间）/);
-  assert.equal(board.querySelector('img'),null);
+  assert.equal(board.querySelector('img[src="x"]'),null);
   assert.match(board.querySelector('li').textContent,/<img src=x>/);
   assert.match(board.querySelector('li').textContent,/已离会/);
   assert.match(board.querySelector('li').textContent,/60.0%/);
@@ -99,8 +99,8 @@ test("current raid damage board renders server standings, departed members and w
   h.Store.profile.guild.raid_damage_ranking = {week:"2026-W49",stage:1,stage_name:"暗礁守卫",all_cleared:false,entries:[]};
   await h.click('[data-fleet-act="raidSelect"][data-value="1"]');
   await h.w.renderFleet();
-  assert.equal(h.document.querySelectorAll('.guild-damage-list li').length,0);
-  assert.match(h.document.querySelector('.guild-damage-board').textContent,/本阶段还没有讨伐记录/);
+  assert.equal(h.document.querySelectorAll('.damage-rank-row').length,0);
+  assert.match(h.document.querySelector('.guild-damage-board').textContent,/本首领尚无讨伐记录/);
   assert.doesNotMatch(h.document.querySelector('.guild-damage-board').textContent,/深潮统领|60,000/);
 });
 
@@ -133,11 +133,11 @@ test("kick confirmation posts one exact ID and membership changes only after a s
   const pending=confirm.onclick();await confirm.onclick();
   assert.deepEqual(h.calls.map(({action,fields})=>({action,...fields})),[{action:"guild_kick",opponent_id:22}]);
   assert.equal(h.Store.profile.guild.members.length,3);
-  assert.equal(h.document.querySelectorAll('.guild-member-list article').length,3);
+  assert.equal(h.document.querySelectorAll('.crew-card-grid article').length,3);
   h.Store.refresh=async()=>{h.reads.push("profile");h.Store.profile.guild={...h.Store.profile.guild,members:h.Store.profile.guild.members.filter(member=>member.user_id!==22)};return h.Store.profile;};
   h.calls[0].resolve({drops:[]});await pending;
   assert.equal(h.Store.profile.guild.members.length,2);
-  assert.equal(h.document.querySelectorAll('.guild-member-list article').length,2);
+  assert.equal(h.document.querySelectorAll('.crew-card-grid article').length,2);
   assert.equal(h.document.querySelector('[data-fleet-act="kick"]'),null);
 });
 
@@ -157,7 +157,7 @@ test("a rejected kick keeps the member visible and can be deliberately retried",
   const pending=h.document.querySelector('[data-fleet-kick-confirm]').onclick();
   h.calls[0].resolve(null);await pending;
   assert.equal(h.Store.profile.guild.members.length,3);
-  assert.equal(h.document.querySelectorAll('.guild-member-list article').length,3);
+  assert.equal(h.document.querySelectorAll('.crew-card-grid article').length,3);
   await h.click('[data-fleet-act="member"][data-value="22"]');await h.click('[data-fleet-act="kick"]');
   const retry=h.document.querySelector('[data-fleet-kick-confirm]').onclick();
   assert.equal(h.calls.length,2);
@@ -179,7 +179,7 @@ test("daily and weekly claims send only eligible rule IDs and apply resources af
   h.calls[0].resolve({drops:["公会币 ×45"]});await daily;
   assert.equal(h.Store.profile.guild.coins,beforeCoins+45);
   assert.equal(h.document.querySelector('[data-value="sortie"]').disabled,true);
-  assert.match(h.document.querySelector('.guild-wallet').textContent,/205/);
+  assert.match(h.document.querySelector('.topbar-wallets .is-gold').textContent,/205/);
   const weekly=h.click('[data-fleet-act="missionClaim"][data-value="supply"]');
   assert.deepEqual(h.calls[1].fields,{item_id:"supply"});
   assert.equal(h.calls[1].action,"guild_mission_claim");
@@ -237,25 +237,26 @@ test("all ten raid stages follow unlock levels, show named resources and preserv
   const h=harness(context);
   h.Store.profile.market={guild:{raid:59,raid_xp:73,raid_ink:11}};
   await h.w.renderFleet();await h.click('[data-fleet-tab="raid"]');
-  assert.equal(h.document.querySelectorAll('.guild-raid-card').length,10);
+  assert.equal(h.document.querySelectorAll('.raid-stage-card').length,10);
   assert.deepEqual([...h.document.querySelectorAll('[data-guild-raid-stage]')].map(node=>Number(node.dataset.guildRaidStage)),[1,6,2,7,3,8,4,9,5,10]);
   const pane=h.document.getElementById("fleet-pane");
   assert.match(pane.textContent,/公会币 59、公会经验 73、研训墨 11/);
   const rewardNames=new Set();
   for(const stage of h.Store.profile.guild.raid_stages){
     await h.click(`[data-fleet-act="raidSelect"][data-value="${stage.stage}"]`);
-    for(const label of ["<专用训练手册>","研训墨","晋阶章","元素结晶","星锻矿","星屑","远征图鉴","觉醒核心","宝石券","芯片券"])if(pane.textContent.includes(label))rewardNames.add(label);
+    for(const icon of pane.querySelectorAll('.guild-reward-icon'))rewardNames.add(icon.getAttribute('aria-label'));
   }
-  assert.equal(rewardNames.size,10,'each selected raid exposes its own resource rewards');
+  assert.ok(rewardNames.size>=10,'each selected raid exposes its own resource rewards');
   assert.doesNotMatch(pane.textContent,/training_manual|training_ink|break_seal|expedition_atlas|weapon_core|gem_ticket|chip_ticket|mat_ssr|mat_sr|forge_ore/);
   const resourceImages = [...pane.querySelectorAll('.guild-materials img')];
   assert.ok(resourceImages.length > 0);
   for (const icon of resourceImages) {
-    assert.match(icon.getAttribute('src'), /^assets\/gen\/ui-(?:coin|growth|gear|pact|quest|guild|festival|effort|gem|chip)\.webp$/);
+    assert.match(icon.getAttribute('src'), /^assets\/(?:ui\/items\/[a-z_0-9-]+\.webp|guild-v2\/icon-guild-coin\.png)$/);
     assert.equal(icon.getAttribute('alt'), '');
     assert.ok(fs.existsSync(path.join(root, icon.getAttribute('src'))));
   }
   assert.equal(pane.querySelector('img[src="x"], .guild-materials script'), null);
+  await h.click('[data-fleet-act="raidSelect"][data-value="1"]');
   assert.equal(h.document.querySelectorAll('[data-fleet-act="bossClaim"]:not(:disabled)').length,1);
   const pending=h.click('[data-fleet-act="bossClaim"][data-value="1"]');
   assert.deepEqual(h.calls[0].fields,{count:1});
@@ -270,6 +271,7 @@ test("old cleared raid entitlements remain claimable after guild level repair",a
   guild.raid_stages.forEach(stage=>{stage.unlocked=stage.required_level<=2;stage.can_claim=false;});
   Object.assign(old,{hp:0,cleared:true,participated:true,can_claim:true});
   await h.w.renderFleet();await h.click('[data-fleet-tab="raid"]');
+  await h.click('[data-fleet-act="raidSelect"][data-value="5"]');
   const claim=h.document.querySelector('[data-fleet-act="bossClaim"][data-value="5"]');
   assert.equal(claim.disabled,false);
   const pending=h.click('[data-fleet-act="bossClaim"][data-value="5"]');

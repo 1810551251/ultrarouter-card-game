@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "pages": 10,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "pages": 10,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "pages": 10,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "pages": 10,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "pages": 10,
+      "overflow": false
+    }
+  ],
+  "interactions": [
+    "raid selection",
+    "member filter",
+    "notice dialog",
+    "inline war formation",
+    "formation drag",
+    "server registration"
+  ],
+  "palette": {
+    "text": "rgb(32, 59, 86)",
+    "background": "linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(244, 249, 255, 0.96))"
+  },
+  "errors": []
+}

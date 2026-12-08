@@ -1,5 +1,7 @@
 # Game Artwork
 
+On 2026-12-09, the guild interface imported the 21 existing files in `assets/guild-v2/` from the supplied standalone guild UI demo. They provide the harbor background, banners, building icons, emblem, coin, chest and island artwork. The brighter palette is implemented in scoped CSS; the supplied artwork was copied without editing. Verification for this integration checks code, file paths, DOM layout and interactions with image requests blocked; no images were opened or visually analyzed.
+
 On 2026-12-06, two 16-frame UI animation sheets were generated through Magpie with `llm-lyzm-xyz-406/gpt-image-2.6`: `assets/ui/stage3/fx-summon-sheet.webp` and `assets/ui/stage3/fx-reward-sheet.png`. Runtime playback advances through a 4×4 grid for summons and confirmed loot/reward claims. The tool reported 1254×1254 output dimensions. At the user's request, no image was opened or visually analyzed; verification covers file existence, hashes, frame progression, skipping, reduced motion, and cancellation. Exact prompts and file hashes are recorded under `stage3_sequences_20261206` in `assets/PROVENANCE.json`.
 
 On 2026-12-03, the maintainer stated that all 67 card portraits and all 67 transparent battle cutouts imported from the referenced battle system were generated with GPT Image 2.6, and authorized their use in this game project. Character IDs, paths, hashes, tool attribution and permission scope are recorded in `assets/PROVENANCE.json`.

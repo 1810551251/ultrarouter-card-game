@@ -155,7 +155,7 @@ SCOPED_FILES = {
         'tests/artifact-grades-check.js', 'tests/cases-check.js', 'tests/vigil-check.js', 'tests/dispatch-check.js', 'tests/cipher-check.js',
         'tests/test_release_privacy.py', 'tests/test_preview.py', 'tests/test_expansion_evidence.py',
         'tests/festival-check.js', 'tests/captain-check.js', 'tests/voyage-check.js', 'tests/fleet-check.js', 'tests/mail-check.js',
-        'tests/ladder-rewards-check.js', 'tests/squad-drag-check.js', 'tests/guild-growth-check.js',
+        'tests/ladder-rewards-check.js', 'tests/squad-drag-check.js', 'tests/guild-growth-check.js', 'tests/guild-demo-check.js',
         'tests/unit-catalog-check.js', 'tests/battle-formation-check.js', 'tests/battle-motion-check.js', 'tests/battle-menu-check.js',
         'tests/world-check.js', 'tests/economy-check.js', 'tests/codex-check.js', 'tests/xs039-check.js',
     },
@@ -198,6 +198,7 @@ def release_files():
         if relative.parts[0] == 'assets' and path.suffix.lower() != '.webp':
             generated_png = path.suffix == '.png' and (
                 relative.parts[:2] == ('assets', 'gen')
+                or relative.parts[:2] == ('assets', 'guild-v2')
                 or relative.parts[:3] == ('assets', 'maps', 'migration')
                 or relative.parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3')}
                 or relative.as_posix() == 'assets/ui/items/expansion-icons.webp'
