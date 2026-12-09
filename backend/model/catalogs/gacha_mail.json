@@ -1,5 +1,44 @@
 [
   {
+    "id": "welcome-2026",
+    "code": "STARFROST2026",
+    "name": "启航欢迎礼包",
+    "starts": "2026-11-27",
+    "ends": "2027-12-31",
+    "resources": {
+      "gold": 300,
+      "stamina": 30,
+      "field_notes": 2
+    }
+  },
+  {
+    "id": "voyage-2026",
+    "code": "VOYAGEGIFT",
+    "name": "副本探索礼包",
+    "starts": "2026-11-27",
+    "ends": "2027-12-31",
+    "resources": {
+      "gold": 100,
+      "training_ink": 2,
+      "gear_rivet": 5
+    }
+  },
+  {
+    "id": "ssr-choice-supply-2026",
+    "code": "STARFROSTSSR",
+    "name": "星霜自选补给礼包",
+    "starts": "2026-12-09",
+    "ends": "9999-12-31",
+    "resources": {
+      "stamina_pack_120": 3,
+      "gem_choice_chest_stellar": 10,
+      "chip_choice_chest_origin": 10,
+      "curio_choice_chest_apocalypse": 10,
+      "ssr_choice_chest": 10,
+      "cultivation_choice_chest": 50
+    }
+  },
+  {
     "id": "one-time-choice-supply-2026",
     "code": "STARFROSTGIFT",
     "name": "星霜一次性礼包",

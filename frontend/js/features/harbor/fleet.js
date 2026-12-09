@@ -193,7 +193,7 @@ function fleetEnrollment() {
 
 function fleetNoGuild() {
   return `
-    <section class="hero-stage no-guild-hero" style="--hero-art:url('assets/guild-v2/banner-crew-hall.webp')">
+    <section class="hero-stage no-guild-hero" style="--hero-art:url('${esc(new window.URL('assets/guild-v2/banner-crew-hall.webp', document.baseURI).href)}')">
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <div class="hero-left">
@@ -453,7 +453,7 @@ function fleetCrew(guild) {
   };
 
   return `
-    <section class="hero-stage hall-hero" style="--hero-art:url('assets/guild-v2/banner-crew-hall.webp')">
+    <section class="hero-stage hall-hero" style="--hero-art:url('${esc(new window.URL('assets/guild-v2/banner-crew-hall.webp', document.baseURI).href)}')">
       <div class="hero-overlay"></div>
       <div class="hall-hero-inner">
         <div class="hall-hero-left">

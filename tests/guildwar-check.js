@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {JSDOM}=require('jsdom');
 function fixture(t){
-  const dom=new JSDOM('<body data-page="page-guildwar"><div id="guildwar-body"></div></body>',{pretendToBeVisual:true});t.after(()=>dom.window.close());
+  const dom=new JSDOM('<body data-page="page-guildwar"><div id="guildwar-body"></div></body>',{pretendToBeVisual:true,url:'https://game.test/gacha/'});t.after(()=>dom.window.close());
   dom.window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
   dom.window.HTMLDialogElement.prototype.close=function(){this.open=false;};
   const save={girls:{c01:{star:3},c02:{star:3}},squad:['c01','c02']};
@@ -16,6 +16,7 @@ function fixture(t){
 
 test('reference tabs support the keyboard and opening rules or restoring the inline draft never registers',async t=>{
   const {api,document,calls}=fixture(t);
+  assert.ok(document.querySelector('.war-hero-stage').style.getPropertyValue('--hero-art').includes('https://game.test/gacha/assets/guild-v2/banner-guildwar.webp'));
   document.querySelector('#gw-tab-entry').dispatchEvent(new document.defaultView.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
   assert.equal(api.guildWarUI.section,'ranking');assert.equal(document.activeElement.id,'gw-tab-ranking');
   assert.equal(document.querySelector('#gw-panel-entry').hidden,true);assert.equal(document.querySelector('#gw-panel-ranking').hidden,false);

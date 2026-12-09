@@ -1931,6 +1931,9 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 			t.Run("fleet_boards_backfill_and_cooperative_rewards", func(t *testing.T) { testGachaFleetDatabase(t, now) })
 			t.Run("voyage_sweeps_share_challenge_limits_without_replaying_rewards", func(t *testing.T) { testGachaVoyageSweepDatabase(t, now) })
 			t.Run("mail_claims_are_account_scoped_transactional_and_replay_safe", func(t *testing.T) { testGachaMailDatabase(t, now) })
+			t.Run("sealed_gifts_require_private_configuration_and_single_use", func(t *testing.T) { testGachaSealedGiftDatabase(t, now) })
+			t.Run("signed_gifts_require_host_trust_and_single_use", func(t *testing.T) { testGachaSignedGiftDatabase(t, now) })
+			t.Run("choice_supplies_are_transactional_and_replay_safe", func(t *testing.T) { testGachaChoiceSupplyDatabase(t) })
 
 			t.Run("rankings_are_current_stable_public_snapshots_and_exclude_disabled_players", func(t *testing.T) {
 				user, other := gachaUser(t), gachaUser(t)

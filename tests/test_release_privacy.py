@@ -14,6 +14,25 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 class ReleasePrivacyTests(unittest.TestCase):
+    def test_sealed_gifts_have_no_embedded_configuration_fallback(self):
+        source = (PROJECT/'backend/model/gacha_sealed_gift.go').read_text(encoding='utf-8')
+        self.assertIn('os.Getenv("GACHA_REDEEM_CONFIG")', source)
+        self.assertIn('if path == "" {\n\t\treturn nil, ErrGachaRedeemCode', source)
+        self.assertNotIn('embeddedGachaSealedGiftConfig', source)
+        self.assertFalse((PROJECT/'backend/model/gacha_sealed_gift_data.go').exists())
+        self.assertIn('state.Mailbox.Redeemed[marker] = true', source)
+
+    def test_signed_gifts_require_host_selected_trust_and_canonical_encodings(self):
+        source = (PROJECT/'backend/model/gacha_sealed_gift.go').read_text(encoding='utf-8')
+        self.assertIn('os.Getenv("GACHA_REDEEM_PUBLIC_KEYS")', source)
+        self.assertIn('verifyKey, err := readGachaSignedGiftKey(parts[1])', source)
+        self.assertNotIn('gachaGiftPublicKeys', source)
+        self.assertIn('base64.RawURLEncoding.EncodeToString(raw) != value', source)
+        self.assertIn('decode := decodeGachaGiftBase64', source)
+        matrix = (PROJECT/'backend/model/gacha_game_test.go').read_text(encoding='utf-8')
+        for suite in ('testGachaSealedGiftDatabase', 'testGachaSignedGiftDatabase'):
+            self.assertIn(suite+'(t, now)', matrix)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

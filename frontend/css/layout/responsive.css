@@ -85,14 +85,14 @@
   #page-home .captain-mast-record { width: auto; min-width: 0; }
   #page-home .captain-mast-record strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #page-home .captain-mast-actions { flex: none; margin-left: auto; }
-  #page-home .mascot-showcase { position: relative; inset: auto; display: grid; grid-template-rows: clamp(180px, 28dvh, 280px) auto; }
-  #page-home .mascot-standee-btn { position: relative; inset: auto; grid-area: 1 / 1; min-height: 0; }
+  #page-home .mascot-showcase { position: relative; inset: auto; display: grid; grid-template-rows: auto clamp(220px, 32dvh, 320px) auto; }
+  #page-home .mascot-standee-btn { position: relative; inset: auto; grid-area: 2 / 1; min-height: 0; }
   #page-home .mascot-standee-img { object-position: center bottom; }
-  #page-home .mascot-nav-arrow { grid-area: 1 / 1; position: relative; inset: auto; align-self: center; margin: 8px; }
+  #page-home .mascot-nav-arrow { grid-area: 2 / 1; position: relative; inset: auto; align-self: center; margin: 8px; }
   #page-home .mascot-nav-arrow.is-prev { justify-self: start; }
   #page-home .mascot-nav-arrow.is-next { justify-self: end; }
-  #page-home .mascot-speech { top: 8px; left: 10px; max-width: calc(100% - 20px); font-size: 11px; }
-  #page-home .mascot-plaque { position: relative; inset: auto; grid-area: 2 / 1; margin: 0 8px 8px; padding: 10px; flex-wrap: wrap; }
+  #page-home .mascot-speech { position: relative; inset: auto; grid-area: 1 / 1; margin: 8px 10px; max-width: calc(100% - 20px); font-size: 11px; }
+  #page-home .mascot-plaque { position: relative; inset: auto; grid-area: 3 / 1; margin: 0 8px 8px; padding: 10px; flex-wrap: wrap; }
   #page-home .mascot-plaque-info { flex: 1 1 120px; }
   #page-home .mascot-plaque-btns { flex-direction: row; }
   #page-home .mascot-plaque-btns .gbtn { min-width: 58px; padding-inline: 8px; }

@@ -34,7 +34,7 @@ test("mail attachments remain pending until the server receipt, with a single ID
   assert.match(document.querySelector(".mail-status").textContent,/金币/);
 });
 
-test("redeem form accepts up to 40 characters and submits a trimmed catalog code", async context => {
+test("redeem form accepts long signed gifts and submits trimmed codes without changing case", async context => {
   const {window,document} = mailHarness(context);
   const calls = [];
   window.Store.mutate = async (action, fields) => {
@@ -43,11 +43,17 @@ test("redeem form accepts up to 40 characters and submits a trimmed catalog code
   };
   document.querySelector('[data-mail-tab="redeem"]').click();
   const input = document.getElementById("harbor-code");
-  assert.equal(input.maxLength, 40);
-  input.value = "  starfrostgift  ";
-  input.form.requestSubmit();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(calls, [{action:"redeem_code", item_id:"starfrostgift"}]);
+  assert.equal(input.maxLength, 8192);
+  const signed = "SG3.review-key." + "AbCdEf0123_-".repeat(32) + ".MixedCaseSignature";
+  for (const code of ["starfrostgift", signed]) {
+    document.getElementById("harbor-code").value = "  " + code + "  ";
+    document.getElementById("harbor-code").form.requestSubmit();
+    await new Promise(resolve => setImmediate(resolve));
+  }
+  assert.deepEqual(calls, [
+    {action:"redeem_code", item_id:"starfrostgift"},
+    {action:"redeem_code", item_id:signed}
+  ]);
   assert.match(document.querySelector(".mail-status").textContent, /兑换成功/);
 });
 
