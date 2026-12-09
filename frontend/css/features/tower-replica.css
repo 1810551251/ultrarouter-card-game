@@ -475,7 +475,8 @@ body[data-page="page-tower"] .tower-scene main {
   margin: 0 auto;
   padding: 28px 0 42px;
 }
-body[data-page="page-tower"] .tower-scene #stage { position: relative; width: 100%; }
+/* The legacy mobile map shifts left; the new floor rail must stay inside main. */
+body[data-page="page-tower"] .tower-scene #stage { position: relative; width: 100%; margin: 0; }
 body[data-page="page-tower"] .tower-scene #map {
   position: relative;
   width: 100%;

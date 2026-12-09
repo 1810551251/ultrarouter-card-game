@@ -163,6 +163,27 @@ async function checkButtonText(page, viewport, label, selector) {
       await page.evaluate(()=>{closeModal();nav('page-tower');});
       await page.waitForSelector('.tower-command-deck',{state:'attached'});
       await recordLayout(page,viewport,'tower','#page-tower');
+      const floorLabels = await page.evaluate(() => {
+        const issues = [];
+        for (const marker of document.querySelectorAll('.tower-floor-marker')) {
+          const rect = marker.getBoundingClientRect();
+          let left = 0, right = innerWidth, top = 0, bottom = innerHeight;
+          for (let parent = marker.parentElement; parent; parent = parent.parentElement) {
+            const style = getComputedStyle(parent), box = parent.getBoundingClientRect();
+            if (/auto|scroll|hidden|clip/.test(style.overflowX)) {
+              left = Math.max(left, box.left); right = Math.min(right, box.right);
+            }
+            if (/auto|scroll|hidden|clip/.test(style.overflowY)) {
+              top = Math.max(top, box.top); bottom = Math.min(bottom, box.bottom);
+            }
+          }
+          if (rect.bottom > top && rect.top < bottom && (rect.left < left - 1 || rect.right > right + 1)) {
+            issues.push({floor:marker.dataset.floor,left:rect.left,right:rect.right,clipLeft:left,clipRight:right});
+          }
+        }
+        return issues;
+      });
+      assert.deepEqual(floorLabels,[],`tower floor labels must not be horizontally clipped at ${viewport.width}px`);
       if(viewport.width<1060)await page.locator('[data-tower-open-prep]').click();
       await recordLayout(page,viewport,'tower-deck','#tower-command-deck');
       await checkButtonText(page,viewport,'tower-deck','#tower-command-deck');

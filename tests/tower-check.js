@@ -1,6 +1,10 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {JSDOM}=require('jsdom');
 const read=p=>fs.readFileSync(p,'utf8');
+test('replica map clears the legacy mobile stage offset so floor labels remain visible',()=>{
+  const css=read('frontend/css/features/tower-replica.css');
+  assert.match(css,/body\[data-page="page-tower"\] \.tower-scene #stage\s*\{[^}]*\bwidth:\s*100%;[^}]*\bmargin:\s*0;/);
+});
 function fixture(t){
   const dom=new JSDOM('<body data-page="page-tower"><main id="tower-body"></main></body>');t.after(()=>dom.window.close());
   const squad=['c01','c02','c03','c04','c05','c06'];
