@@ -1,8 +1,8 @@
 {
-  ".github/workflows/game-checks.yml": "a226eabf920d25a9bf012a5fa739f1ace8d61ac3e3d8bc6b5e776f2146047ec3",
+  ".github/workflows/game-checks.yml": "f692bb5eba9b38dd2634f3f62de606d109931e8cce2223500704a3d8b0ffefee",
   ".gitignore": "0366de7584f3a898970cb5b626f372e9c03db99bce89a44eb29412152efa87c6",
   "ASSETS.md": "f70539272e9c63f409055527d72183685cbf8bd0152784142faff417316f38cb",
-  "CONTRIBUTING.md": "bdc98882a27c74745f876eb93aace5e7d5eb69d7b2c317762383559bd227fed6",
+  "CONTRIBUTING.md": "9a07148ebca55b89123d116cbd9a3996a40b5f9c02e1f3b92f396e48c11afce0",
   "README.md": "273a88113991456b7b87e7ab0534934624cdd6d5b70f4216709aee116de95596",
   "package.json": "4da01042267eb0cc8ce325871eade312c796257d020ad40b8ad18f11ce3d17dd",
   "index.html": "f4323e19c11ba1bc0415d41bf6797ce4d6eccb7777e4b16e66bff05d6d1e9e57",
@@ -41,5 +41,6 @@
   "tests/cultivation-check.js": "62ed2a85b9901286b1f656011ea7d2ac907a918c7d4557263cd063639ef8428e",
   "tests/tower-check.js": "5d7ee027f126f92ad06533e2171dcf391c1df5f967d6e8e690f4827a68f12a1c",
   "tests/training-check.js": "eb469a3ddea7e3aa93110ea03975be2a74f1079cf5abdb15773d7a4bda45e7b8",
-  "tests/workshop-shell-check.js": "b3351b74604926f248dba709025d289ddb08f80b3467f90f1eaae4276dd17cb8"
+  "tests/workshop-shell-check.js": "b3351b74604926f248dba709025d289ddb08f80b3467f90f1eaae4276dd17cb8",
+  "tests/test_database_harness.py": "88341b052c60ab1908dd7c5e438b60f4f824f0dd356b2e16fbcfe8855904799e"
 }

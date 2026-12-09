@@ -69,7 +69,7 @@ npm run test:module-ui
 node --v8-pool-size=1 --test --test-concurrency=1 tests/navigation-check.js tests/layout-check.js tests/test-selection-check.js tests/voyage-check.js tests/codex-check.js tests/voyage-shards-check.js
 ```
 
-手动完整非战斗 UI 检查使用 `npm run test:all-ui`；完整发布检查使用 `npm run test:all-release`。GitHub push／PR 通过同一选择器传入差异文件列表；数据库检查按下方命令在兼容宿主手动执行，不属于本次默认 GitHub workflow。开发阶段未触发 GitHub 工作流。
+手动完整非战斗 UI 检查使用 `npm run test:all-ui`；完整发布检查使用 `npm run test:all-release`。GitHub push／PR 通过同一选择器传入 UI 差异文件列表，并自动执行 `consolidated-database`。数据库 job 包含三种真实数据库、固定碎片规则、旧版数据生成与同库升级验证；独立战斗／平衡套件和经济模拟后续任务不加入该 job。下方命令仍可用于兼容宿主上的固定碎片定向复跑。
 
 浏览器复跑需要本机可用的 Playwright Core 和 Edge。在 PowerShell 指定模块路径：
 
