@@ -3,7 +3,7 @@ const {JSDOM}=require('jsdom');
 const ROOT=path.resolve(__dirname,'..'),read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
 const plain=value=>JSON.parse(JSON.stringify(value));
 const profile=Object.fromEntries(['items','cultivation','equipment','training','artifact_grades','gems','chips_v4','curios','carry','market','cases'].map(name=>[name,JSON.parse(read(`backend/model/catalogs/gacha_${name}.json`))]));
-const chests=Object.entries(profile.items.items).filter(([,item])=>item.choice_chest);
+const chests=Object.entries(profile.items.items).filter(([,item])=>item.choice_chest && ['gems','chips','curios'].includes(item.choice_chest.kind));
 function fixture(t) {
   // outside-only jsdom never requests, opens or decodes image resources.
   const dom=new JSDOM(read('index.html'),{url:'https://game.test/gacha/',runScripts:'outside-only',pretendToBeVisual:true});
@@ -21,6 +21,44 @@ function fixture(t) {
 }
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
+test('SSR choice covers every non-world SSR and previews duplicate shards at full synthesis cost', async t=>{
+  const {a,d,save,calls,pending}=fixture(t), catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
+  save.mats.ssr_choice_chest=10;
+  const expected=catalog.GIRLS.filter(g=>g.rarity==='SSR'&&!g.sources?.includes('world')).map(g=>g.id);
+  assert.deepEqual(plain(a.choiceChestSpec('ssr_choice_chest').choices),expected);
+  const id=expected[0];save.girls[id]={star:3,level:1,shards:7,copies:2};
+  a.openChoiceChest('ssr_choice_chest');
+  assert.equal(d.querySelectorAll('[data-choice-chest-option]').length,expected.length);
+  const option=d.querySelector(`[data-choice-chest-option="${id}"]`);
+  assert.match(option.textContent,new RegExp('碎片 ×'+catalog.RARITY.SSR.shardToUnlock));
+  option.click();const before=plain(save), request=a.confirmChoiceChest();
+  a.confirmChoiceChest();assert.equal(calls.length,1);
+  assert.deepEqual(calls[0],['choice_chest_open',{item_id:'ssr_choice_chest',choice:id}]);
+  assert.deepEqual(plain(save),before);
+  pending.shift()({results:[{girl_id:id,dup:true,shards:80}],drops:['重复整卡转为碎片 ×80']});await request;
+  assert.equal(d.querySelector('.choice-chest-result [data-item-id]').dataset.itemId,'shard:'+id);
+});
+
+test('cultivation choices expose all configured materials and batch only server-authorized quantities',async t=>{
+  const {a,d,w,save,calls,pending}=fixture(t);save.mats.cultivation_choice_chest=50;
+  a.openChoiceChest('cultivation_choice_chest');
+  const choices=profile.items.items.cultivation_choice_chest.choice_chest.choices;
+  assert.equal(d.querySelectorAll('[data-choice-chest-option]').length,choices.length);
+  for(const id of ['marks','mat_ssr','break_red_core','iv_solvent','effort_advanced','astral_treatise','chip_core_origin','curio_xp_3','ember']) assert.ok(choices.includes(id),id);
+  assert.ok(!choices.includes('cultivation_choice_chest'));assert.ok(!choices.includes('ssr_choice_chest'));
+  const search=d.querySelector('[data-choice-chest-search]');search.value='forge_ore';search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  assert.equal(d.querySelectorAll('[data-choice-chest-option]:not([hidden])').length,1);
+  d.querySelector('[data-choice-chest-option="forge_ore"]').click();
+  let amount=d.querySelector('[data-choice-chest-quantity]');amount.value='51';amount.dispatchEvent(new w.Event('change',{bubbles:true}));
+  assert.equal(d.querySelector('[data-choice-chest-quantity]').value,'1');
+  amount=d.querySelector('[data-choice-chest-quantity]');amount.value='50';amount.dispatchEvent(new w.Event('change',{bubbles:true}));
+  assert.match(d.querySelector('[data-choice-chest-confirm]').textContent,/50/);
+  const before=plain(save), request=a.confirmChoiceChest();a.confirmChoiceChest();
+  assert.deepEqual(calls,[['choice_chest_open',{item_id:'cultivation_choice_chest',choice:'forge_ore',count:50}]]);
+  assert.deepEqual(plain(save),before);assert.equal(d.querySelector('[data-choice-chest-quantity]').disabled,true);
+  pending.shift()(null);await request;assert.equal(d.querySelector('[data-choice-chest-quantity]').disabled,false);
+});
+
 test('exactly 18 fixed-quality chests have valid choices, matching atlas cells and only authorized shop grants',()=>{
   const expected={gems:['purple','gold','orange','red','stellar'],chips:['gold','orange','red','stellar','galaxy','apocalypse','chaos','origin'],curios:['orange','red','stellar','galaxy','apocalypse']};
   assert.equal(chests.length,18);
@@ -32,11 +70,11 @@ test('exactly 18 fixed-quality chests have valid choices, matching atlas cells a
     assert.equal(item.name,qualityName+{gems:'宝石',chips:'芯片',curios:'奇物'}[item.choice_chest.kind]+'自选宝箱');
     assert.match(item.use,/自选1件/);assert.match(item.effect,/奖励品质固定/);
     assert.equal([item.name,item.use,item.effect].some(text=>text.includes('?')),false,id+' corrupted Chinese text');
-    assert.equal(item.source,'');assert.deepEqual(manifest.sprites[id],{sheet:'choice-chests',cell:i});
+    assert.deepEqual(manifest.sprites[id],{sheet:'choice-chests',cell:i});
     assert.ok(item.choice_chest.choices.length>0);
     const rules=profile[{gems:'gems',chips:'chips_v4',curios:'curios'}[item.choice_chest.kind]];
     for(const choice of item.choice_chest.choices)assert.ok((rules.families||rules.templates)[choice]);
-    for(const file of fs.readdirSync(path.join(ROOT,'backend/model/catalogs')).filter(f=>f.endsWith('.json')&&f!=='gacha_items.json')){
+    for(const file of fs.readdirSync(path.join(ROOT,'backend/model/catalogs')).filter(f=>f.endsWith('.json')&&!['gacha_items.json','gacha_mail.json'].includes(f))){
       const allowed=file==='gacha_tower.json'&&['curio_choice_chest_orange','curio_choice_chest_red'].includes(id);
       assert.equal(read('backend/model/catalogs/'+file).includes(id),allowed,`${id} unexpected acquisition source in ${file}`);
     }

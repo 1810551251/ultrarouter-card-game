@@ -148,3 +148,82 @@ func TestGachaUpdateAnnouncementDefersFullInboxAndIncludesNewAccounts(t *testing
 	require.True(t, delivered)
 	require.Len(t, fresh.Mailbox.Messages, 1)
 }
+
+func TestGachaMobileUIMaintenanceMailDateRewardsAndDurableReceipt(t *testing.T) {
+	const id = "system:maintenance:2026-12-09:mobile-ui"
+	beforeLaunch := time.Date(2026, 12, 8, 23, 59, 59, 0, gameZone)
+	now := beforeLaunch.Add(time.Second)
+	state := newGachaState(beforeLaunch)
+	require.NoError(t, syncGachaCaptain(state))
+	require.NoError(t, normalizeGachaProgression(state, beforeLaunch, DefaultGachaProgressionConfig()))
+	delivered, err := syncGachaMobileUIMaintenanceMailbox(state, beforeLaunch)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.NoError(t, syncGachaMailbox(state))
+	state.Mailbox.Redeemed["system:update:2026-12-08"] = true
+	stamina, permits := state.Stamina, state.Progression.Permits
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, state.Mailbox.Messages, 1)
+	message := state.Mailbox.Messages[0]
+	require.Equal(t, id, message.ID)
+	require.Contains(t, message.Body, "歉意")
+	require.Equal(t, map[string]int{"stamina_pack_120": 1, "gem_xp_1": 10, "chip_xp_1": 10, "curio_xp_1": 10, "limited_ticket": 5, "permits": 10}, message.Resources)
+	require.True(t, state.Mailbox.Redeemed[id])
+	require.Equal(t, permits, state.Progression.Permits)
+	for resource := range message.Resources {
+		require.Zero(t, state.Mats[resource], "delivery must not claim attachments")
+	}
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_claim", id), &GachaActionResult{}, now))
+	for resource, amount := range message.Resources {
+		balance, ok := gachaMailResource(state, resource)
+		require.True(t, ok)
+		if resource == "permits" {
+			require.Equal(t, permits+amount, balance)
+		} else {
+			require.Equal(t, amount, balance, resource)
+		}
+	}
+	require.Equal(t, stamina, state.Stamina, "the 120 stamina pack stays in inventory")
+	require.ErrorIs(t, applyGachaMail(state, mailTestIntent("mail_claim", id), &GachaActionResult{}, now), ErrGachaMailUnavailable)
+	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_delete_read", ""), &GachaActionResult{}, now))
+	require.Empty(t, state.Mailbox.Messages)
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now.AddDate(0, 0, 30))
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.Empty(t, state.Mailbox.Messages)
+}
+
+func TestGachaMobileUIMaintenanceMailRetriesFullInboxAndRepairsReceipt(t *testing.T) {
+	const id = "system:maintenance:2026-12-09:mobile-ui"
+	now := time.Date(2026, 12, 9, 12, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	for i := range 200 {
+		require.NoError(t, sendGachaMail(state, fmt.Sprintf("pending:%d", i), "附件", "", map[string]int{"gold": 1}, 0, now))
+	}
+	delivered, err := syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.False(t, state.Mailbox.Redeemed[id])
+	require.Len(t, state.Mailbox.Messages, 200)
+	state.Mailbox.Messages[0].Claimed = true
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, state.Mailbox.Messages, 201)
+	delete(state.Mailbox.Redeemed, id)
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.True(t, state.Mailbox.Redeemed[id])
+	require.Len(t, state.Mailbox.Messages, 201, "restore a missing receipt without sending another copy")
+	fresh := newGachaState(now.AddDate(0, 0, 1))
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(fresh, now.AddDate(0, 0, 1))
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, fresh.Mailbox.Messages, 1)
+}

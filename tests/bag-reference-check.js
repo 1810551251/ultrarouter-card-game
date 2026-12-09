@@ -12,6 +12,7 @@ function fixture(t) {
   t.after(()=>dom.window.close());
   const w=dom.window,d=w.document,calls=[],pending=[];
   w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
+  w.HTMLElement.prototype.scrollIntoView=()=>{};
   const scripts=JSON.parse(read('frontend/manifest.json')).scripts.filter(p=>!p.endsWith('/main.js'));
   const adapter='frontend/js/features/collection/bag-reference.js';if(!scripts.includes(adapter))scripts.push(adapter);
   w.eval(scripts.map(read).join('\n;\n')+`

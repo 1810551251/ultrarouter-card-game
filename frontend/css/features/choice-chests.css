@@ -15,6 +15,11 @@
 .choice-chest-options > button.is-selected { border-color:#a78643; box-shadow:inset 0 0 0 2px #c4a56c; background:#c3a15822; }
 .choice-chest-options > button:focus-visible { outline:3px solid #e1b665; outline-offset:2px; }
 .choice-chest-options > button:disabled { cursor:wait; opacity:.65; }
+.choice-chest-options > button[hidden] { display:none; }
+.choice-chest-card-portrait { width:56px; height:76px; object-fit:cover; border:2px solid #c4a56c; border-radius:7px; flex:none; }
+.choice-chest-result .choice-chest-card-portrait { width:132px; height:176px; }
+.choice-chest-search { display:flex; align-items:center; gap:12px; margin:12px 0; font-weight:700; }
+.choice-chest-search input { min-width:0; flex:1; min-height:44px; padding:8px 12px; border:1px solid #a69677; border-radius:8px; color:inherit; background:var(--surface-1,#fff); font:inherit; }
 .choice-chest-footer { position:sticky; bottom:-1px; padding:12px 4px 4px; background:var(--surface-1,#fffaf1); border-top:1px solid #b9ac8e55; margin-top:16px; z-index:2; }
 .choice-chest-footer p { margin:0 0 8px; line-height:1.5; font-size:13px; }
 .choice-chest-footer .modal-btns,.choice-chest-result .modal-btns { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
@@ -22,4 +27,6 @@
 .choice-chest-result .item-icon { --item-size:96px; }
 .choice-chest-result .item-token { justify-content:center; }
 .choice-chest-result small { display:block; margin:12px 0 18px; }
+/* Choices already show material details; hover previews must allow confirmation. */
+body:has(#modal-mask:not(.hidden) .choice-chest-dialog) .item-tooltip { pointer-events:none; }
 @media(max-width:480px) { .choice-chest-options { grid-template-columns:1fr; } .choice-chest-intro { gap:10px; padding:10px; } .choice-chest-intro b { font-size:14px; } .choice-chest-intro > .item-icon { --item-size:62px; } .choice-chest-footer .gbtn { flex:1; padding:10px 12px; letter-spacing:0; } }

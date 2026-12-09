@@ -93,6 +93,11 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 		return nil, nil, err
 	}
 	mailChanged = mailChanged || updateMail
+	maintenanceMail, err := syncGachaMobileUIMaintenanceMailbox(&state, now)
+	if err != nil {
+		return nil, nil, err
+	}
+	mailChanged = mailChanged || maintenanceMail
 	if state.Tower != nil {
 		if err := syncGachaTower(&state, now); err != nil {
 			return nil, nil, err

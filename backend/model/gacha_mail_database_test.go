@@ -20,6 +20,57 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		}
 		return intent
 	}
+	t.Run("mobile_ui_maintenance_delivery_claim_retry_and_cleanup", func(t *testing.T) {
+		const id = "system:maintenance:2026-12-09:mobile-ui"
+		launch := time.Date(2026, 12, 9, 0, 0, 0, 0, now.Location())
+		owner := gachaUser(t)
+		before := gachaState(t, owner.Id, launch.Add(-time.Second))
+		before.Mailbox.Redeemed["system:update:2026-12-08"] = true
+		seedGachaState(t, owner.Id, before)
+		state := gachaState(t, owner.Id, launch)
+		message := requireGachaTestMail(t, state, id)
+		require.Equal(t, map[string]int{"stamina_pack_120": 1, "gem_xp_1": 10, "chip_xp_1": 10, "curio_xp_1": 10, "limited_ticket": 5, "permits": 10}, message.Resources)
+		require.True(t, state.Mailbox.Redeemed[id])
+		require.Equal(t, before.Mats, state.Mats)
+		require.Equal(t, before.Progression.Permits, state.Progression.Permits)
+		reloaded := gachaState(t, owner.Id, launch)
+		require.Equal(t, state.Mailbox, reloaded.Mailbox, "delivery and receipt must persist together")
+		claim := command("mail_claim", id)
+		state.Mats["gem_xp_1"] = maxResource - 9
+		seedGachaState(t, owner.Id, state)
+		_, err := model.ApplyGachaAction(owner.Id, claim, launch)
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		unpaid := gachaState(t, owner.Id, launch)
+		require.Equal(t, state.Mats, unpaid.Mats)
+		require.Equal(t, state.Progression.Permits, unpaid.Progression.Permits)
+		require.False(t, requireGachaTestMail(t, unpaid, id).Claimed)
+		unpaid.Mats["gem_xp_1"]--
+		seedGachaState(t, owner.Id, unpaid)
+		paid, err := model.ApplyGachaAction(owner.Id, claim, launch)
+		require.NoError(t, err)
+		for resource, amount := range message.Resources {
+			if resource == "permits" {
+				require.Equal(t, unpaid.Progression.Permits+amount, paid.Save.Progression.Permits)
+			} else {
+				require.Equal(t, unpaid.Mats[resource]+amount, paid.Save.Mats[resource], resource)
+			}
+		}
+		require.Equal(t, unpaid.Stamina, paid.Save.Stamina)
+		again, err := model.ApplyGachaAction(owner.Id, claim, launch)
+		require.NoError(t, err)
+		assertGachaWireEqual(t, paid, again)
+		_, err = model.ApplyGachaAction(owner.Id, command("mail_claim", id), launch)
+		require.ErrorIs(t, err, model.ErrGachaMailUnavailable)
+		_, err = model.ApplyGachaAction(owner.Id, command("mail_delete_read", ""), launch)
+		require.NoError(t, err)
+		cleaned := gachaState(t, owner.Id, launch.Add(time.Second))
+		require.True(t, cleaned.Mailbox.Redeemed[id])
+		for _, m := range cleaned.Mailbox.Messages {
+			require.NotEqual(t, id, m.ID, "deleting claimed mail must not redeliver it")
+		}
+		require.Equal(t, paid.Save.Mats, cleaned.Mats)
+		require.Equal(t, paid.Save.Progression.Permits, cleaned.Progression.Permits)
+	})
 	t.Run("claim_all_capacity_rollback_and_retry", func(t *testing.T) {
 		owner := gachaUser(t)
 		before := gachaState(t, owner.Id, now)

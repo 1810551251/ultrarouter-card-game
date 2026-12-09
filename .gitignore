@@ -24,7 +24,3 @@ __pycache__/
 
 # Private development notes
 /docs/
-!/docs/
-/docs/*
-!/docs/pr-guild-ui/
-!/docs/pr-bag-cultivation-tower-ui/

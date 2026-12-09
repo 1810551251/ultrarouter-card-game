@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -17,8 +18,96 @@ import (
 	"github.com/QuantumNous/new-api/common"
 )
 
-const gachaSealedGiftPrefix = "SG2."
+const gachaSealedGiftPrefix = "SG3."
+const gachaLegacyGiftPrefix = "SG2."
 const gachaRedeemCodeLimit = 8192
+
+// Public verification keys only; private signing keys stay in the offline GM.
+// Add new entries here when rotating keys to preserve outstanding gifts.
+var gachaGiftPublicKeys = map[string]string{
+	"fK98RKHF22N5LiOqeiRXFg": "H5oUazEW9vhWRXE-ir4cGgyGGjIiruuTNObkpjzHoyA",
+}
+
+var gachaGiftIDPattern = regexp.MustCompile(`^[A-Za-z0-9_-]{1,80}$`)
+
+type gachaSignedGiftPayload struct {
+	Version   int            `json:"v"`
+	GiftID    string         `json:"gift_id"`
+	UserID    int            `json:"user_id"`
+	Resources map[string]int `json:"resources"`
+	ExpiresAt int64          `json:"expires_at"`
+}
+
+func decodeGachaGiftBase64(value string) ([]byte, error) {
+	raw, err := base64.RawURLEncoding.Strict().DecodeString(value)
+	if err != nil || base64.RawURLEncoding.EncodeToString(raw) != value {
+		return nil, ErrGachaRedeemCode
+	}
+	return raw, nil
+}
+
+func decodeGachaSignedGift(userID int, code string, now time.Time) (*gachaSignedGiftPayload, error) {
+	if userID <= 0 || len(code) > gachaRedeemCodeLimit {
+		return nil, ErrGachaRedeemCode
+	}
+	parts := strings.Split(code, ".")
+	if len(parts) != 4 || parts[0] != "SG3" || !gachaGiftIDPattern.MatchString(parts[1]) {
+		return nil, ErrGachaRedeemCode
+	}
+	verifyKey, err := decodeGachaGiftBase64(gachaGiftPublicKeys[parts[1]])
+	if err != nil || len(verifyKey) != ed25519.PublicKeySize {
+		return nil, ErrGachaRedeemCode
+	}
+	signature, err := decodeGachaGiftBase64(parts[3])
+	if err != nil || !ed25519.Verify(ed25519.PublicKey(verifyKey), []byte("gacha-redeem-sign/v3:"+strings.Join(parts[:3], ".")), signature) {
+		return nil, ErrGachaRedeemCode
+	}
+	plain, err := decodeGachaGiftBase64(parts[2])
+	if err != nil {
+		return nil, ErrGachaRedeemCode
+	}
+	var payload gachaSignedGiftPayload
+	if common.Unmarshal(plain, &payload) != nil || payload.Version != 3 || payload.UserID != userID ||
+		!gachaGiftIDPattern.MatchString(payload.GiftID) ||
+		len(payload.Resources) == 0 || len(payload.Resources) > 32 || payload.ExpiresAt < 0 ||
+		payload.ExpiresAt > 0 && now.Unix() >= payload.ExpiresAt {
+		return nil, ErrGachaRedeemCode
+	}
+	for id, amount := range payload.Resources {
+		if strings.HasPrefix(id, "shard:") || amount < 1 || amount > gachaMaxResource {
+			return nil, ErrGachaRedeemCode
+		}
+		if _, ok := gachaIssuedResource(&GachaGameState{}, id); !ok {
+			return nil, ErrGachaRedeemCode
+		}
+	}
+	return &payload, nil
+}
+
+func applyGachaSealedGift(userID int, state *GachaGameState, code string, receipt *GachaActionResult, now time.Time) error {
+	if strings.HasPrefix(code, gachaLegacyGiftPrefix) {
+		return applyGachaLegacyGift(userID, state, code, receipt, now)
+	}
+	payload, err := decodeGachaSignedGift(userID, code, now)
+	if err != nil {
+		return err
+	}
+	if err := syncGachaMailbox(state); err != nil {
+		return err
+	}
+	// Identity survives re-encoding and key rotation. The player lock, rewards,
+	// consumed marker and request receipt all commit in the same transaction.
+	marker := "signed:v3:" + payload.GiftID
+	if state.Mailbox.Redeemed[marker] {
+		return ErrGachaRedeemCode
+	}
+	if err := grantGachaDirectResources(state, payload.Resources, receipt, now); err != nil {
+		return err
+	}
+	state.Mailbox.Redeemed[marker] = true
+	receipt.Drops = append(receipt.Drops, "兑换成功，礼包已直接到账")
+	return nil
+}
 
 type gachaSealedGiftConfig struct {
 	Version    int            `json:"version"`
@@ -128,7 +217,7 @@ func decodeGachaSealedGift(userID int, code string, now time.Time) (map[string]i
 	return payload.Resources, nil
 }
 
-func applyGachaSealedGift(userID int, state *GachaGameState, code string, receipt *GachaActionResult, now time.Time) error {
+func applyGachaLegacyGift(userID int, state *GachaGameState, code string, receipt *GachaActionResult, now time.Time) error {
 	resources, err := decodeGachaSealedGift(userID, code, now)
 	if err != nil {
 		return err

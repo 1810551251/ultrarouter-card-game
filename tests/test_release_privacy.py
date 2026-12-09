@@ -14,14 +14,6 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 class ReleasePrivacyTests(unittest.TestCase):
-    def test_sealed_gifts_have_no_embedded_configuration_fallback(self):
-        source = (PROJECT/'backend/model/gacha_sealed_gift.go').read_text(encoding='utf-8')
-        self.assertIn('os.Getenv("GACHA_REDEEM_CONFIG")', source)
-        self.assertIn('if path == "" {\n\t\treturn nil, ErrGachaRedeemCode', source)
-        self.assertNotIn('embeddedGachaSealedGiftConfig', source)
-        self.assertFalse((PROJECT/'backend/model/gacha_sealed_gift_data.go').exists())
-        self.assertIn('state.Mailbox.Redeemed[marker] = true', source)
-
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

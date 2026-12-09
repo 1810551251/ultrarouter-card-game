@@ -264,7 +264,7 @@ function bagIcon(id,options={}) {
 }
 function detailActions(entry) {
  const id=esc(entry.id),pack=Store.profile?.market?.packs?.[entry.id];
- if(typeof choiceChestSpec==='function'&&choiceChestSpec(entry.id)) return `<button type="button" class="gbtn gbtn-gold" data-choice-chest-open="${id}">打开自选宝箱 ${uiIcon('arrow')}</button><p class="action-note">自选一件同品质物品 · 每次消耗 1 个宝箱</p><p class="action-note">获取途径暂未设置</p>`;
+ if(typeof choiceChestSpec==='function'&&choiceChestSpec(entry.id)) return `<button type="button" class="gbtn gbtn-gold" data-choice-chest-open="${id}">打开自选宝箱 ${uiIcon('arrow')}</button><p class="action-note">${choiceChestSpec(entry.id).kind==='cards'?'自选一张 SSR 整卡':choiceChestSpec(entry.id).kind==='materials'?'每包自选一份培养材料，支持批量开启':'自选一件同品质物品，每次消耗一个宝箱'}</p><p class="action-note">${esc(Store.profile.items.items[entry.id].source || '获取途径暂未设置')}</p>`;
  if(entry.id==='summon_sr_choice') return `<button class="gbtn gbtn-primary" onclick="openSummonChoice()">选择伙伴 ${uiIcon('arrow')}</button><p class="action-note">每次消耗 1 个自选箱 · 领取前可以重新选择</p>`;
  if(pack) {
     return `<div class="pack-quantity">

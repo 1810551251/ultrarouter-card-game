@@ -12180,5 +12180,45 @@
         "reused_existing_webp": false
       }
     ]
+  },
+  "choice_gift_icons_20261209": {
+    "date": "2026-12-09",
+    "service": "Magpie / 生图小站",
+    "model": "llm-lyzm-xyz-406/gpt-image-2.6",
+    "method": "AI-generated item illustrations",
+    "permission": "Project maintainer requested these icons for this game update",
+    "derivation": "Pillow WebP encoding, quality 94; original dimensions and alpha preserved",
+    "visual_review": true,
+    "prompt_record": "docs/pr-ui-fix/IMAGES.md",
+    "icons": [
+      {
+        "id": "ssr_choice_chest",
+        "task": "image-8320-1",
+        "source": "assets/gen/ssr-choice-chest.png",
+        "path": "assets/ui/items/ssr_choice_chest.webp",
+        "source_sha256": "ad61f74be1c3a4573776304c19cc62f992a743d5de8f7e870f005f4fba8fbc5a",
+        "sha256": "a6d0c1fc7194a2ed0efac4e9c3b4216eecd996f9eb266e13847a329b0987a32f",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "prompt_summary": "日式幻想手游高级自选宝箱；象牙白、蓝色、金色；展开少女剪影角色卡牌，表现整卡自选；独立居中、透明背景，小尺寸清晰。"
+      },
+      {
+        "id": "cultivation_choice_chest",
+        "task": "image-8320-2",
+        "source": "assets/gen/cultivation-choice-chest.png",
+        "path": "assets/ui/items/cultivation_choice_chest.webp",
+        "source_sha256": "91528beac38ffe3571af41187510b1339f97aa5c4b2b5f94f03d67c64ce24993",
+        "sha256": "6818b2d5e1ed111e2c4f44055e8f7c239542dae131b95f3c7c751b14c7efb6dd",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "prompt_summary": "幻想手游培养材料自选宝箱；象牙白、青绿、金色；紫色水晶、卷轴、棱晶、叶片、金属锭；独立居中、透明背景，小尺寸清晰。"
+      }
+    ]
   }
 }

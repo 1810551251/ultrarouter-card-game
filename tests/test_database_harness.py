@@ -79,6 +79,5 @@ class DatabaseHarnessTests(unittest.TestCase):
                      'TestGachaBattleDeterministicAndReadOnly', 'TestReviewUpgradeLegacy'):
             self.assertIsNone(selected.fullmatch(name))
 
-
 if __name__ == '__main__':
     unittest.main()

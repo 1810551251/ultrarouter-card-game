@@ -129,7 +129,23 @@ def outputs(root=ROOT):
         source = source.replace('// END GENERATED ENEMY_TPL', '// END GENERATED ENEMY_TPL\n\n'+alias_block+
             '\n\n// Resolve persisted battle-report image paths after the card folder migration.\n'
             'function unitAsset(src) { return UNIT_ASSET_ALIASES[src] || src; }')
-    return {catalog_path: encode(catalog)+'\n', source_path: source}
+    result = {catalog_path: encode(catalog)+'\n', source_path: source}
+    items_path = root/'backend/model/catalogs/gacha_items.json'
+    items = read_json(items_path)
+    if 'ssr_choice_chest' in items['items']:
+        items['items']['ssr_choice_chest']['choice_chest']['choices'] = [
+            girl['id'] for girl in girls if girl['rarity'] == 'SSR' and 'world' not in girl.get('sources', [])
+        ]
+        result[items_path] = encode(items)+'\n'
+    if 'cultivation_choice_chest' in items['items']:
+        growth = {'skill_credit', 'effort_stone', 'effort_advanced', 'training_ink', 'break_seal', 'mat_r', 'mat_sr', 'mat_ssr', 'training_manual'}
+        choices = [key for key, item in items['items'].items()
+                   if not item.get('choice_chest') and key != 'curio_ticket' and
+                   (item['category'] in {'forge', 'experience', 'sigil', 'evidence'} or
+                    key.startswith('break_') or key in growth or key in {'gem_ticket', 'chip_ticket'})]
+        items['items']['cultivation_choice_chest']['choice_chest']['choices'] = choices + ['marks']
+        result[items_path] = encode(items)+'\n'
+    return result
 
 
 def main():

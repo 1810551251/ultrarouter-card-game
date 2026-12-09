@@ -1,10 +1,10 @@
 {
   "format": 1,
-  "reviewed_on": "2026-12-08",
+  "reviewed_on": "2026-12-09",
   "credential_values_recorded": false,
   "files": {
     "backend/model/gacha_game_test.go": {
-      "sha256": "91b1bddcb1bcb3165f8330be7331f7eeec6740f0b0440798c2305053d33abd6d",
+      "sha256": "f76b70ee4819baafc2e38613f09ee5ddd35944b37715de5a1fc1f916d63437e6",
       "categories": [
         "quoted_secret"
       ],
