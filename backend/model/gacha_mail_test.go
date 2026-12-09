@@ -2,6 +2,7 @@ package model
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -16,6 +17,21 @@ func mailTestIntent(action, id string) GachaActionIntent {
 		intent.ItemID = &id
 	}
 	return intent
+}
+
+func TestGachaRedeemCodeLengthAndCatalogLookup(t *testing.T) {
+	code := strings.Repeat("X", 40)
+	intent := mailTestIntent("redeem_code", code)
+	require.NoError(t, ValidateGachaAction(intent))
+	require.ErrorIs(t, ValidateGachaAction(mailTestIntent("redeem_code", code+"X")), ErrGachaIntent)
+
+	now := time.Date(2026, 12, 10, 0, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	receipt := &GachaActionResult{}
+	require.ErrorIs(t, applyGachaMail(state, intent, receipt, now), ErrGachaRedeemCode)
+	require.Empty(t, receipt.Drops)
+	require.Empty(t, state.Mailbox.Redeemed)
+	require.Empty(t, state.Mailbox.DailyRedeemed)
 }
 
 func TestGachaMailClaimAllIsAtomicAndUnreadAttachmentsCannotBeDeleted(t *testing.T) {

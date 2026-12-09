@@ -329,7 +329,7 @@ func validateGachaMailIntent(intent GachaActionIntent) error {
 	if (intent.Action == "mail_read" || intent.Action == "mail_claim") && len(*intent.ItemID) <= 100 {
 		return nil
 	}
-	if intent.Action == "redeem_code" && len(*intent.ItemID) <= gachaRedeemCodeLimit {
+	if intent.Action == "redeem_code" && len(*intent.ItemID) <= 40 {
 		return nil
 	}
 	return ErrGachaIntent

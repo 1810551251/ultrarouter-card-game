@@ -34,6 +34,23 @@ test("mail attachments remain pending until the server receipt, with a single ID
   assert.match(document.querySelector(".mail-status").textContent,/金币/);
 });
 
+test("redeem form accepts up to 40 characters and submits a trimmed catalog code", async context => {
+  const {window,document} = mailHarness(context);
+  const calls = [];
+  window.Store.mutate = async (action, fields) => {
+    calls.push({action, item_id: fields.item_id});
+    return {drops:["兑换成功"]};
+  };
+  document.querySelector('[data-mail-tab="redeem"]').click();
+  const input = document.getElementById("harbor-code");
+  assert.equal(input.maxLength, 40);
+  input.value = "  starfrostgift  ";
+  input.form.requestSubmit();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(calls, [{action:"redeem_code", item_id:"starfrostgift"}]);
+  assert.match(document.querySelector(".mail-status").textContent, /兑换成功/);
+});
+
 test("stale accounts are ignored", async context => {
   const {window,document} = mailHarness(context);
   let finish;

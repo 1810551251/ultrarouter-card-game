@@ -112,7 +112,7 @@ SCOPED_FILES = {
         'backend/model/gacha_guild_weekly_cooperation_test.go',
         'backend/model/gacha_festival.go', 'backend/model/catalogs/gacha_festival.json', 'backend/model/gacha_festival_test.go',
         'backend/model/gacha_mail.go', 'backend/model/catalogs/gacha_mail.json', 'backend/model/gacha_mail_test.go', 'backend/model/gacha_mail_database_test.go',
-        'backend/model/gacha_sealed_gift.go',
+        'backend/model/gacha_one_time_gift_test.go',
         'backend/controller/gacha.go', 'backend/controller/gacha_authority_test.go',
         'backend/integration/gacha-routes.go.example', 'backend/integration/gacha-database.go.example',
         'backend/integration/gacha-ladder-worker.go.example',

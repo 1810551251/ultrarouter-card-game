@@ -312,17 +312,10 @@ Delivery uses the existing player row lock and state transaction. The namespaced
 
 Import `model/gacha_choice_chests.go` with the updated `gacha_items.go`, `gacha_actions.go` and `catalogs/gacha_items.json`. The additive `choice_chest` metadata is exposed by the existing item profile. Gem, chip and curio `choice_chest_open` consumes one stored chest in the existing idempotent transaction and returns `artifact_loot`; chips use `count` for their selected slot (1–6). Quality comes from the server catalog. Include the frontend choice-chest scripts/styles, generated atlases and standalone item icons. Run `TestChoiceChest` and `TestChoiceGift` in the repository-required capped disposable host before deploying this backend. Browser checks do not substitute for Go host compilation.
 
-## Offline SG3 gifts and recurring supplies (2026-12-09)
+## Recurring supplies (2026-12-09)
 
-SG3 uses Ed25519 signatures over `gacha-redeem-sign/v3:SG3.<key_id>.<base64url_payload>`.
-The payload contains `v:3`, `gift_id`, `user_id`, `resources` and `expires_at` (Unix seconds, zero means no expiry).
-Public keys are stored directly in `gachaGiftPublicKeys` inside `model/gacha_sealed_gift.go`; do not add a separate public-key file.
-Only the offline GM holds the signing private key. A deployed SG3 verifier needs no secret configuration and no per-gift registration.
-Add public-key entries for rotation while retaining keys needed by outstanding gifts. Canonical Base64URL and account/expiry/resource validation precede rewards.
-The `signed:v3:<gift_id>` marker prevents reissuance, re-encoding and key rotation from resetting consumption.
-
-`STARFROSTSSR` is a one-time, per-account supply code; `STARFROSTDAILY` is usable once per account per Beijing calendar day (00:00 reset).
-`STARFROSTSRDAILY` has its own once-per-account Beijing daily claim. It grants three 120-stamina packs, five SSR choice chests, fifty cultivation choice packs, twenty full-roster SR choice chests and two gold pouches. These codes start on 2026-12-09. Names, rewards and validity dates are defined in `catalogs/gacha_mail.json`.
+`redeem_code` accepts gift codes of up to 40 bytes and looks them up in `catalogs/gacha_mail.json` after trimming whitespace and converting to uppercase. The catalog defines each code's rewards and validity dates.
+`STARFROSTDAILY` and `STARFROSTSRDAILY` can each be claimed once per account per Beijing calendar day starting on 2026-12-09, with claims resetting at 00:00. `STARFROSTSRDAILY` grants three 120-stamina packs, five SSR choice chests, fifty cultivation choice packs, twenty full-roster SR choice chests and three gold pouches.
 The daily ledger is the additive `mailbox.daily_redeemed` map, storing one latest date per code ID rather than accumulating daily keys.
 Old saves without the map initialize it during mailbox normalization; ordinary `mailbox.redeemed` entries stay valid.
 Both ledgers, grants and request receipts use the existing player-locked transaction. Retry the original `request_id` after a network failure; use a new request for the next day's claim.
@@ -347,20 +340,6 @@ Run `python scripts/sync-catalog.py` and `python scripts/build-item-icon-catalog
 `STARFROSTGIFT` (星霜一次性礼包) grants `stamina_pack_120: 20`, `ssr_choice_chest: 20`, `cultivation_choice_chest: 200` and `gold_pouch: 4`. It starts on 2026-12-10 Beijing time and has no planned expiry (`ends: 9999-12-31`). All four rewards enter inventory; opening the four gold pouches grants 2,000,000 game gold in total.
 
 Each account can redeem it once, using the existing durable `mailbox.redeemed["one-time-choice-supply-2026"]` marker. A new day or inbox cleanup does not reset eligibility. Capacity failures do not grant partial rewards or consume eligibility. This code uses the existing `redeem_code` action and needs no schema migration. The embedded `catalogs/gacha_mail.json` must ship in the host backend before the code is available. `TestGachaOneTimeGift` covers the launch boundary, exact rewards, account independence, durable consumption and capacity rollback; run it in the required capped disposable host before deployment.
-
-## Optional Sealed Gift Configuration
-
-Signed `SG2` gifts are disabled unless the deployment owner supplies a private
-`GACHA_REDEEM_CONFIG` file. Never embed encryption/binding keys, account-specific
-configuration, or signing private keys in the published source or image.
-Ordinary catalog gift codes do not require this optional configuration.
-
-Every valid sealed code is single-use per bound account. Its SHA-256 consumption
-marker persists in the existing mailbox ledger under the player row lock, in
-the same transaction as the resource grant and request receipt. Retrying the
-same committed request returns its receipt; a different request cannot redeem
-the same code again. Capacity/transaction failures do not consume the code, and
-deleting claimed mail does not erase consumption markers.
 
 ## Mobile UI maintenance mail (2026-12-09)
 

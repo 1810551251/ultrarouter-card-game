@@ -24,7 +24,7 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		owner := gachaUser(t)
 		when := time.Date(2026, 12, 9, 23, 59, 59, 0, now.Location())
 		before := gachaState(t, owner.Id, when)
-		resources := map[string]int{"stamina_pack_120": 3, "ssr_choice_chest": 5, "cultivation_choice_chest": 50, "sr_choice_chest": 20, "gold_pouch": 2}
+		resources := map[string]int{"stamina_pack_120": 3, "ssr_choice_chest": 5, "cultivation_choice_chest": 50, "sr_choice_chest": 20, "gold_pouch": 3}
 		redeem := command("redeem_code", "starfrostsrdaily")
 		first, err := model.ApplyGachaAction(owner.Id, redeem, when)
 		require.NoError(t, err)
