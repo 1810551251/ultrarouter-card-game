@@ -50,7 +50,8 @@
     "frontend/css/features/bag-reference.css",
     "frontend/css/features/cultivation-sanctum.css",
     "frontend/css/features/tower-replica.css",
-    "frontend/css/features/three-module-integration.css"
+    "frontend/css/features/three-module-integration.css",
+    "frontend/css/layout/responsive.css"
   ],
   "scripts": [
     "frontend/js/core/config.js",

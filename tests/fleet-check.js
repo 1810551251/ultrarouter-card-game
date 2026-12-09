@@ -46,6 +46,8 @@ test("directory shows safe public entries, pages by cursor, and posts only the j
   assert.deepEqual(reads, [["directory", 0]]);
   assert.equal(document.querySelector('#fleet-body img[src="x"]'), null);
   assert.ok(document.querySelector('#fleet-body .no-guild-hero').style.getPropertyValue('--hero-art').includes('assets/guild-v2/banner-crew-hall.webp'));
+  assert.ok(document.querySelector('#fleet-body .no-guild-hero').style.getPropertyValue('--hero-art').includes('https://example.invalid/gacha/assets/guild-v2/banner-crew-hall.webp'),
+    'custom-property image URLs must not resolve relative to the consuming stylesheet');
   assert.ok(document.getElementById("fleet-pane").textContent.includes("<img src=x>"));
   await click('[data-fleet-act="next"]');
   assert.deepEqual(reads.at(-1), ["directory", 12]);

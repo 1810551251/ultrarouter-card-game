@@ -32,11 +32,13 @@ type GachaMailMessage struct {
 }
 
 type GachaMailbox struct {
-	Messages []*GachaMailMessage `json:"messages"`
-	Redeemed map[string]bool     `json:"redeemed"`
+	Messages      []*GachaMailMessage `json:"messages"`
+	Redeemed      map[string]bool     `json:"redeemed"`
+	DailyRedeemed map[string]string   `json:"daily_redeemed,omitempty"`
 }
 
 type gachaGiftCode struct {
+	Daily     bool           `json:"daily,omitempty"`
 	ID        string         `json:"id"`
 	Code      string         `json:"code"`
 	Name      string         `json:"name"`
@@ -69,6 +71,9 @@ func syncGachaMailbox(state *GachaGameState) error {
 	}
 	if state.Mailbox.Messages == nil || state.Mailbox.Redeemed == nil || len(state.Mailbox.Messages) > 400 {
 		return ErrGachaRunState
+	}
+	if state.Mailbox.DailyRedeemed == nil {
+		state.Mailbox.DailyRedeemed = map[string]string{}
 	}
 	seen := map[string]bool{}
 	for _, message := range state.Mailbox.Messages {
@@ -112,6 +117,38 @@ func syncGachaUpdateMailbox(state *GachaGameState, now time.Time) (bool, error) 
 	if err := sendGachaMail(state, id, title, body, resources, 0, now); err != nil {
 		if errors.Is(err, ErrGachaMailboxFull) {
 			// Preserve the announcement and retry after the player frees space.
+			return false, nil
+		}
+		return false, err
+	}
+	state.Mailbox.Redeemed[id] = true
+	return true, nil
+}
+
+// The maintenance gift has its own durable receipt, independent of the December
+// 8 announcement. Delivery and the receipt are persisted under the player lock.
+func syncGachaMobileUIMaintenanceMailbox(state *GachaGameState, now time.Time) (bool, error) {
+	const id = "system:maintenance:2026-12-09:mobile-ui"
+	if gachaDay(now) < "2026-12-09" {
+		return false, nil
+	}
+	if err := syncGachaMailbox(state); err != nil {
+		return false, err
+	}
+	if state.Mailbox.Redeemed[id] {
+		return false, nil
+	}
+	for _, message := range state.Mailbox.Messages {
+		if message.ID == id {
+			state.Mailbox.Redeemed[id] = true
+			return true, nil
+		}
+	}
+	const title = "移动端界面修复致歉与维护补偿"
+	const body = "亲爱的船长：\n近期游戏在手机上出现首页布局拥挤、部分按钮遮挡、页面超出屏幕等问题，影响了大家的游玩体验。对此我们深表歉意，也感谢各位船长的反馈与耐心等待。\n本次已针对首页资源栏、快捷入口、看板与编队入口、底部导航、赏金竞技场、试炼之塔和培养界面完成适配修复，并检查了其他页面在手机竖屏、横屏下的布局与操作。\n现向全体船长发放维护补偿：120体力礼包×1、初级万能宝石强化石×10、初级万能芯片强化石×10、初级万能奇物强化石×10、限定券×5、招募券×10。\n请领取本邮件附件。120体力礼包领取后保存在背包中，可按需使用。再次为此次不便向大家道歉，感谢大家对星霜少女的支持！"
+	resources := map[string]int{"stamina_pack_120": 1, "gem_xp_1": 10, "chip_xp_1": 10, "curio_xp_1": 10, "limited_ticket": 5, "permits": 10}
+	if err := sendGachaMail(state, id, title, body, resources, 0, now); err != nil {
+		if errors.Is(err, ErrGachaMailboxFull) {
 			return false, nil
 		}
 		return false, err
@@ -309,13 +346,18 @@ func applyGachaMail(state *GachaGameState, intent GachaActionIntent, receipt *Ga
 				continue
 			}
 			day := gachaDay(now)
-			if day < gift.Starts || day > gift.Ends || state.Mailbox.Redeemed[gift.ID] {
+			if day < gift.Starts || day > gift.Ends || (!gift.Daily && state.Mailbox.Redeemed[gift.ID]) || (gift.Daily && state.Mailbox.DailyRedeemed[gift.ID] >= day) {
 				return ErrGachaRedeemCode
 			}
 			if err := grantGachaDirectResources(state, gift.Resources, receipt, now); err != nil {
 				return err
 			}
-			state.Mailbox.Redeemed[gift.ID] = true
+			if gift.Daily {
+				// One date per activity, bounded across years of daily redemption.
+				state.Mailbox.DailyRedeemed[gift.ID] = day
+			} else {
+				state.Mailbox.Redeemed[gift.ID] = true
+			}
 			receipt.Drops = append(receipt.Drops, "兑换成功，礼包已直接到账")
 			return nil
 		}

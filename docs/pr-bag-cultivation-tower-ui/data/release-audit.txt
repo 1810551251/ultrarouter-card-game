@@ -1,1 +1,0 @@
-Release scan passed: 1782 files; 4 previously reviewed fixture/label matches; 0 private markers checked.

@@ -616,6 +616,14 @@
     "curio_choice_chest_apocalypse": {
       "sheet": "choice-chests",
       "cell": 17
+    },
+    "ssr_choice_chest": {
+      "sheet": "standalone",
+      "cell": 0
+    },
+    "cultivation_choice_chest": {
+      "sheet": "standalone",
+      "cell": 1
     }
   },
   "frames": {
@@ -828,6 +836,8 @@
     "curio_choice_chest_stellar": "curio_choice_chest_stellar",
     "curio_choice_chest_galaxy": "curio_choice_chest_galaxy",
     "curio_choice_chest_apocalypse": "curio_choice_chest_apocalypse",
+    "ssr_choice_chest": "ssr_choice_chest",
+    "cultivation_choice_chest": "cultivation_choice_chest",
     "gold": "gold",
     "token": "token",
     "stamina": "stamina",
@@ -839,5 +849,5 @@
     "guild_xp": "field_notes",
     "site": "gold"
   },
-  "source_count": 191
+  "source_count": 193
 }

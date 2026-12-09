@@ -38,7 +38,7 @@ for phase in ${GACHA_REVIEW_PHASES:-baseline candidate}; do
     cd "$workspace"
     go mod edit -require=github.com/gin-gonic/gin@v1.10.1 -require=github.com/glebarez/sqlite@v1.11.0 -require=gorm.io/driver/mysql@v1.6.0 -require=gorm.io/driver/postgres@v1.6.0
     if [ "${GACHA_REVIEW_UPGRADE_ONLY:-0}" != 1 ]; then
-        REVIEW_PHASE="$phase" go test -mod=mod -p 1 -parallel 1 -count=1 -timeout=120m -json ./model ./controller -run "${GACHA_REVIEW_TEST_FILTER:-.}" -skip '^TestReview' > "$out/$phase-tests.jsonl" 2> "$out/$phase-build.log" || status=1
+        REVIEW_PHASE="$phase" go test -mod=mod -p 1 -parallel 1 -count=1 -timeout=120m -json ./model ./controller -run "${GACHA_REVIEW_TEST_FILTER:-.}" -skip "^TestReview" > "$out/$phase-tests.jsonl" 2> "$out/$phase-build.log" || status=1
     fi
     if [ "${GACHA_REVIEW_TESTS_ONLY:-0}" != 1 ]; then
         case_name=TestReviewUpgradeLegacy

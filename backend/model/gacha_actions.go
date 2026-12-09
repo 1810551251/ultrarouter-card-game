@@ -393,7 +393,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				return err
 			}
 		case "mail_read", "mail_claim", "mail_all", "mail_delete_read", "redeem_code":
-			if intent.Action == "redeem_code" && strings.HasPrefix(strings.TrimSpace(*intent.ItemID), gachaSealedGiftPrefix) {
+			if intent.Action == "redeem_code" && (strings.HasPrefix(strings.TrimSpace(*intent.ItemID), gachaSealedGiftPrefix) || strings.HasPrefix(strings.TrimSpace(*intent.ItemID), gachaLegacyGiftPrefix)) {
 				if err := applyGachaSealedGift(userID, state, strings.TrimSpace(*intent.ItemID), result, now); err != nil {
 					return err
 				}

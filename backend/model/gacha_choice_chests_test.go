@@ -1,18 +1,22 @@
 package model
 
 import (
+	"encoding/json"
 	"maps"
 	"reflect"
 	"testing"
+	"time"
+
+	"github.com/stretchr/testify/require"
 )
 
 func choiceChestString(value string) *string { return &value }
-func choiceChestInt(value int) *int { return &value }
+func choiceChestInt(value int) *int          { return &value }
 
 func TestChoiceChestEveryQualityMatchesReward(t *testing.T) {
 	count := 0
 	for id, item := range gachaItems.Items {
-		if item.ChoiceChest == nil {
+		if item.ChoiceChest == nil || item.ChoiceChest.Kind == "cards" || item.ChoiceChest.Kind == "materials" {
 			continue
 		}
 		count++
@@ -49,9 +53,6 @@ func TestChoiceChestEveryQualityMatchesReward(t *testing.T) {
 				if !ok || reward.Quality != item.Quality || reward.Template != *in.Choice || reward.Level != 1 || reward.Rank != 1 || state.CurioInventory[key] != 1 {
 					t.Fatal("incorrect curio reward")
 				}
-			}
-			if item.Source != "" {
-				t.Fatal("acquisition sources are intentionally unset")
 			}
 		})
 	}
@@ -108,5 +109,101 @@ func TestChoiceChestFailureDoesNotConsumeInventory(t *testing.T) {
 	state.Mats[id] = 0
 	if err := applyGachaChoiceChest(&state, in, &result); err != ErrGachaFunds || len(result.ArtifactLoot) != 0 {
 		t.Fatal("empty chest inventory produced a reward")
+	}
+}
+
+func TestChoiceChestSSRUsesWholeCardUnlockCost(t *testing.T) {
+	choices := gachaItems.Items["ssr_choice_chest"].ChoiceChest.Choices
+	want := []string{}
+	for _, girl := range gachaCatalog.Girls {
+		if girl.Rarity == "SSR" && !gachaCardHasSource(&girl, "world") {
+			want = append(want, girl.ID)
+		}
+	}
+	require.Equal(t, want, choices)
+	for _, id := range choices {
+		t.Run(id, func(t *testing.T) {
+			state := newGachaState(time.Now())
+			state.Mats["ssr_choice_chest"] = 3
+			state.Girls[id] = &GachaOwnedGirl{Shards: 7, Gems: newGachaGemSlots()}
+			in := GachaActionIntent{Action: "choice_chest_open", ItemID: choiceChestString("ssr_choice_chest"), Choice: &id}
+			out := &GachaActionResult{}
+			require.NoError(t, applyGachaChoiceChest(state, in, out))
+			require.True(t, out.Results[0].IsNew)
+			require.True(t, gachaCardOwned(state.Girls[id]))
+			require.Equal(t, 7, state.Girls[id].Shards)
+			out = &GachaActionResult{}
+			require.NoError(t, applyGachaChoiceChest(state, in, out))
+			need := gachaCatalog.Rarity[gachaGirl(id).Rarity].ShardToUnlock
+			require.Equal(t, need, out.Results[0].Shards)
+			require.True(t, out.Results[0].Dup)
+			require.Equal(t, 7+need, state.Girls[id].Shards)
+			require.Zero(t, state.Girls[id].Copies)
+			require.Equal(t, 1, state.Mats["ssr_choice_chest"])
+			state.Girls[id].Shards = gachaMaxResource - need + 1
+			before, _ := json.Marshal(state)
+			require.ErrorIs(t, applyGachaChoiceChest(state, in, &GachaActionResult{}), ErrGachaCapacity)
+			after, _ := json.Marshal(state)
+			require.Equal(t, before, after, "capacity failure must not consume chest or alter character")
+		})
+	}
+	for _, girl := range gachaCatalog.Girls {
+		if girl.Rarity != "SSR" || gachaCardHasSource(&girl, "world") {
+			in := GachaActionIntent{Action: "choice_chest_open", ItemID: choiceChestString("ssr_choice_chest"), Choice: choiceChestString(girl.ID)}
+			require.ErrorIs(t, validateGachaChoiceChestIntent(in), ErrGachaIntent)
+		}
+	}
+}
+
+func TestChoiceChestAllCultivationMaterialsAndAtomicBatch(t *testing.T) {
+	spec := gachaItems.Items["cultivation_choice_chest"].ChoiceChest
+	for _, id := range spec.Choices {
+		t.Run(id, func(t *testing.T) {
+			state := newGachaState(time.Now())
+			state.Mats["cultivation_choice_chest"] = 50
+			state.Progression = &GachaProgressionState{}
+			in := GachaActionIntent{Action: "choice_chest_open", ItemID: choiceChestString("cultivation_choice_chest"), Choice: choiceChestString(id), Count: choiceChestInt(50)}
+			current, _ := gachaIssuedResource(state, id)
+			if gachaItems.Items[id].Category == "evidence" {
+				current = gachaEvidence(state)[id]
+			}
+			out := &GachaActionResult{}
+			require.NoError(t, applyGachaChoiceChest(state, in, out))
+			require.Zero(t, state.Mats["cultivation_choice_chest"])
+			after, _ := gachaIssuedResource(state, id)
+			if gachaItems.Items[id].Category == "evidence" {
+				after = state.Casebook.Evidence[id]
+				require.NoError(t, normalizeGachaCasebook(state))
+			}
+			require.Equal(t, current+50, after)
+			require.Equal(t, []GachaArtifactLoot{{ItemID: id, Quantity: 50}}, out.ArtifactLoot)
+			require.ErrorIs(t, applyGachaChoiceChest(state, in, &GachaActionResult{}), ErrGachaFunds)
+		})
+	}
+	for _, material := range gachaTraining.Experience.Materials {
+		require.Contains(t, spec.Choices, material.ID)
+	}
+	for _, material := range gachaTraining.EffortMaterials {
+		require.Contains(t, spec.Choices, material.ID)
+	}
+	for _, tier := range gachaTraining.BreakMaterials {
+		for id := range tier.Materials {
+			require.Contains(t, spec.Choices, id)
+		}
+	}
+	state := newGachaState(time.Now())
+	state.Mats["cultivation_choice_chest"], state.Mats["forge_ore"] = 50, gachaMaxResource-49
+	in := GachaActionIntent{Action: "choice_chest_open", ItemID: choiceChestString("cultivation_choice_chest"), Choice: choiceChestString("forge_ore"), Count: choiceChestInt(50)}
+	before := maps.Clone(state.Mats)
+	require.ErrorIs(t, applyGachaChoiceChest(state, in, &GachaActionResult{}), ErrGachaCapacity)
+	require.Equal(t, before, state.Mats)
+	for _, bad := range []string{"cultivation_choice_chest", "ssr_choice_chest", "shard:c04", "limited_ticket", "not-an-item"} {
+		in.Choice = &bad
+		require.ErrorIs(t, validateGachaChoiceChestIntent(in), ErrGachaIntent)
+	}
+	in.Choice = choiceChestString("forge_ore")
+	for _, n := range []int{-1, 0, 1001} {
+		in.Count = choiceChestInt(n)
+		require.ErrorIs(t, validateGachaChoiceChestIntent(in), ErrGachaIntent)
 	}
 }

@@ -41,19 +41,6 @@
       "disabled": true
     }
   },
-  "gift": {
-    "before": {
-      "gold": 88888,
-      "token": 400,
-      "mails": 1,
-      "redeemed": false
-    },
-    "after": {
-      "gold": 89188,
-      "token": 400,
-      "mails": 1
-    }
-  },
   "checkin": {
     "before": {
       "coins": 160,

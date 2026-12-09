@@ -155,6 +155,10 @@ func testGachaSealedGiftDatabase(t *testing.T, now time.Time) {
 		_, err := model.ApplyGachaAction(other.Id, sealedGiftIntent(code), now)
 		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
 		pieces := strings.Split(code, ".")
+		noncanonical := append([]string{}, pieces...)
+		noncanonical[3] = pieces[3][:10] + "\n" + pieces[3][10:]
+		_, err = model.ApplyGachaAction(owner.Id, sealedGiftIntent(strings.Join(noncanonical, ".")), now)
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode, "alternate encodings must not bypass the consumption marker")
 		signature, err := base64.RawURLEncoding.DecodeString(pieces[3])
 		require.NoError(t, err)
 		signature[0] ^= 1
@@ -165,5 +169,140 @@ func testGachaSealedGiftDatabase(t *testing.T, now time.Time) {
 		_, err = model.ApplyGachaAction(owner.Id, sealedGiftIntent(expired), now)
 		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
 		require.Equal(t, before.Token, gachaState(t, owner.Id, now).Token)
+	})
+}
+
+func signedGiftDatabaseSigner(t *testing.T) func(int, string, map[string]int, time.Time) string {
+	t.Helper()
+	public, private, err := ed25519.GenerateKey(rand.Reader)
+	require.NoError(t, err)
+	identity := make([]byte, 16)
+	_, err = rand.Read(identity)
+	require.NoError(t, err)
+	encode := base64.RawURLEncoding.EncodeToString
+	keyID := encode(identity)
+	config, err := json.Marshal(map[string]any{"version": 3, "keys": map[string]string{keyID: encode(public)}})
+	require.NoError(t, err)
+	path := filepath.Join(t.TempDir(), "public-keys.json")
+	require.NoError(t, os.WriteFile(path, config, 0600))
+	t.Setenv("GACHA_REDEEM_PUBLIC_KEYS", path)
+	return func(userID int, giftID string, resources map[string]int, expires time.Time) string {
+		t.Helper()
+		expiry := int64(0)
+		if !expires.IsZero() {
+			expiry = expires.Unix()
+		}
+		plain, err := json.Marshal(map[string]any{
+			"v": 3, "gift_id": giftID, "user_id": userID, "resources": resources, "expires_at": expiry,
+		})
+		require.NoError(t, err)
+		message := "SG3." + keyID + "." + encode(plain)
+		return message + "." + encode(ed25519.Sign(private, []byte("gacha-redeem-sign/v3:"+message)))
+	}
+}
+
+func testGachaSignedGiftDatabase(t *testing.T, now time.Time) {
+	t.Run("host_trust_account_signature_and_expiry_fail_closed", func(t *testing.T) {
+		owner, other := gachaUser(t), gachaUser(t)
+		before := gachaState(t, owner.Id, now)
+		otherBefore := gachaState(t, other.Id, now)
+		sign := signedGiftDatabaseSigner(t)
+		code := sign(owner.Id, "trust-boundary", map[string]int{"token": 7}, now.Add(time.Hour))
+		config := os.Getenv("GACHA_REDEEM_PUBLIC_KEYS")
+		t.Setenv("GACHA_REDEEM_PUBLIC_KEYS", "")
+		_, err := model.ApplyGachaAction(owner.Id, sealedGiftIntent(code), now)
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		t.Setenv("GACHA_REDEEM_PUBLIC_KEYS", config)
+		_, err = model.ApplyGachaAction(other.Id, sealedGiftIntent(code), now)
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		pieces := strings.Split(code, ".")
+		pieces[3] = pieces[3][:10] + "\n" + pieces[3][10:]
+		_, err = model.ApplyGachaAction(owner.Id, sealedGiftIntent(strings.Join(pieces, ".")), now)
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		for _, expiry := range []time.Time{now, now.Add(-time.Second)} {
+			bad := sign(owner.Id, "expired", map[string]int{"token": 7}, expiry)
+			_, err = model.ApplyGachaAction(owner.Id, sealedGiftIntent(bad), now)
+			require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		}
+		require.Equal(t, before.Token, gachaState(t, owner.Id, now).Token)
+		require.Equal(t, otherBefore.Token, gachaState(t, other.Id, now).Token)
+	})
+	t.Run("receipt_cleanup_and_key_rotation_preserve_single_use", func(t *testing.T) {
+		owner := gachaUser(t)
+		before := gachaState(t, owner.Id, now)
+		sign := signedGiftDatabaseSigner(t)
+		code := sign(owner.Id, "stable-identity", map[string]int{"token": 11}, now.Add(time.Hour))
+		intent := sealedGiftIntent(code)
+		paid, err := model.ApplyGachaAction(owner.Id, intent, now)
+		require.NoError(t, err)
+		require.Equal(t, before.Token+11, paid.Save.Token)
+		replay, err := model.ApplyGachaAction(owner.Id, intent, now.Add(time.Second))
+		require.NoError(t, err)
+		assertGachaWireEqual(t, paid, replay)
+		_, err = model.ApplyGachaAction(owner.Id, sealedGiftIntent(code), now)
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		_, err = model.ApplyGachaAction(owner.Id, model.GachaActionIntent{Action: "mail_delete_read", RequestID: uuid.NewString()}, now)
+		require.NoError(t, err)
+		rotated := signedGiftDatabaseSigner(t)
+		changedCode := rotated(owner.Id, "stable-identity", map[string]int{"token": 17}, now.Add(2*time.Hour))
+		require.NotEqual(t, code, changedCode)
+		_, err = model.ApplyGachaAction(owner.Id, sealedGiftIntent(changedCode), now)
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		replay, err = model.ApplyGachaAction(owner.Id, intent, now.Add(time.Second))
+		require.NoError(t, err, "a committed receipt remains replayable after verification-key rotation")
+		assertGachaWireEqual(t, paid, replay)
+		require.Equal(t, before.Token+11, gachaState(t, owner.Id, now).Token)
+		var user model.User
+		require.NoError(t, model.DB.First(&user, owner.Id).Error)
+		require.Equal(t, owner.Quota, user.Quota)
+	})
+	t.Run("concurrent_fresh_requests_grant_once", func(t *testing.T) {
+		owner := gachaUser(t)
+		before := gachaState(t, owner.Id, now)
+		code := signedGiftDatabaseSigner(t)(owner.Id, "concurrent", map[string]int{"token": 13}, now.Add(time.Hour))
+		start, results := make(chan struct{}), make(chan error, 6)
+		var workers sync.WaitGroup
+		for range 6 {
+			workers.Add(1)
+			go func() {
+				defer workers.Done()
+				<-start
+				_, err := model.ApplyGachaAction(owner.Id, sealedGiftIntent(code), now)
+				results <- err
+			}()
+		}
+		close(start)
+		workers.Wait()
+		close(results)
+		successes := 0
+		for err := range results {
+			if err == nil {
+				successes++
+			} else {
+				require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+			}
+		}
+		require.Equal(t, 1, successes)
+		require.Equal(t, before.Token+13, gachaState(t, owner.Id, now).Token)
+	})
+	t.Run("capacity_failure_preserves_gift_and_request_for_retry", func(t *testing.T) {
+		owner := gachaUser(t)
+		state := gachaState(t, owner.Id, now)
+		state.Token = 1_000_000_000
+		seedGachaState(t, owner.Id, state)
+		code := signedGiftDatabaseSigner(t)(owner.Id, "capacity", map[string]int{"token": 17, "gold": 5}, now.Add(time.Hour))
+		intent := sealedGiftIntent(code)
+		_, err := model.ApplyGachaAction(owner.Id, intent, now)
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		unpaid := gachaState(t, owner.Id, now)
+		require.Equal(t, state.Token, unpaid.Token)
+		require.Equal(t, state.Gold, unpaid.Gold)
+		require.False(t, unpaid.Mailbox.Redeemed["signed:v3:capacity"])
+		unpaid.Token -= 17
+		seedGachaState(t, owner.Id, unpaid)
+		paid, err := model.ApplyGachaAction(owner.Id, intent, now)
+		require.NoError(t, err)
+		require.Equal(t, 1_000_000_000, paid.Save.Token)
+		require.Equal(t, state.Gold+5, paid.Save.Gold)
 	})
 }

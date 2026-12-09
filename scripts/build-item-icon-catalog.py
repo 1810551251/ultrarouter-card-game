@@ -28,8 +28,10 @@ SPRITES = {key: {'sheet': sheet, 'cell': i} for sheet, keys in [('items', PRIMAR
 EXPANSION = "cinder verdant tideglass stormglass nightprism nova bastion flux".split()
 SPRITES.update({key:{"sheet":"expansion", "cell":i} for i,key in enumerate(EXPANSION)})
 catalog = json.loads((ROOT / 'backend/model/catalogs/gacha_items.json').read_text('utf-8'))
-CHOICE_CHESTS = [key for key, item in catalog['items'].items() if item.get('choice_chest')]
+CHOICE_CHESTS = [key for key, item in catalog['items'].items() if item.get('choice_chest', {}).get('kind') in ('gems', 'chips', 'curios')]
 SPRITES.update({key: {'sheet': 'choice-chests', 'cell': i} for i, key in enumerate(CHOICE_CHESTS)})
+SPRITES['ssr_choice_chest'] = {'sheet': 'standalone', 'cell': 0}
+SPRITES['cultivation_choice_chest'] = {'sheet': 'standalone', 'cell': 1}
 EXTRA = {
     'gold': ('金币', 'gold'), 'token': ('代币', 'blue'), 'stamina': ('体力', 'green'),
     'permits': ('招募券', 'gold'), 'guild_coin': ('公会币', 'gold'), 'marks': ('契约印', 'purple'),

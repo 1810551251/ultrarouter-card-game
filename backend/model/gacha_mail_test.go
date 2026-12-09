@@ -1,6 +1,7 @@
 package model
 
 import (
+	"encoding/json"
 	"fmt"
 	"testing"
 	"time"
@@ -147,4 +148,147 @@ func TestGachaUpdateAnnouncementDefersFullInboxAndIncludesNewAccounts(t *testing
 	require.NoError(t, err)
 	require.True(t, delivered)
 	require.Len(t, fresh.Mailbox.Messages, 1)
+}
+
+func TestGachaMobileUIMaintenanceMailDateRewardsAndDurableReceipt(t *testing.T) {
+	const id = "system:maintenance:2026-12-09:mobile-ui"
+	beforeLaunch := time.Date(2026, 12, 8, 23, 59, 59, 0, gameZone)
+	now := beforeLaunch.Add(time.Second)
+	state := newGachaState(beforeLaunch)
+	require.NoError(t, syncGachaCaptain(state))
+	require.NoError(t, normalizeGachaProgression(state, beforeLaunch, DefaultGachaProgressionConfig()))
+	delivered, err := syncGachaMobileUIMaintenanceMailbox(state, beforeLaunch)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.NoError(t, syncGachaMailbox(state))
+	state.Mailbox.Redeemed["system:update:2026-12-08"] = true
+	stamina, permits := state.Stamina, state.Progression.Permits
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, state.Mailbox.Messages, 1)
+	message := state.Mailbox.Messages[0]
+	require.Equal(t, id, message.ID)
+	require.Contains(t, message.Body, "歉意")
+	require.Equal(t, map[string]int{"stamina_pack_120": 1, "gem_xp_1": 10, "chip_xp_1": 10, "curio_xp_1": 10, "limited_ticket": 5, "permits": 10}, message.Resources)
+	require.True(t, state.Mailbox.Redeemed[id])
+	require.Equal(t, permits, state.Progression.Permits)
+	for resource := range message.Resources {
+		require.Zero(t, state.Mats[resource], "delivery must not claim attachments")
+	}
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_claim", id), &GachaActionResult{}, now))
+	for resource, amount := range message.Resources {
+		balance, ok := gachaMailResource(state, resource)
+		require.True(t, ok)
+		if resource == "permits" {
+			require.Equal(t, permits+amount, balance)
+		} else {
+			require.Equal(t, amount, balance, resource)
+		}
+	}
+	require.Equal(t, stamina, state.Stamina, "the 120 stamina pack stays in inventory")
+	require.ErrorIs(t, applyGachaMail(state, mailTestIntent("mail_claim", id), &GachaActionResult{}, now), ErrGachaMailUnavailable)
+	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_delete_read", ""), &GachaActionResult{}, now))
+	require.Empty(t, state.Mailbox.Messages)
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now.AddDate(0, 0, 30))
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.Empty(t, state.Mailbox.Messages)
+}
+
+func TestGachaMobileUIMaintenanceMailRetriesFullInboxAndRepairsReceipt(t *testing.T) {
+	const id = "system:maintenance:2026-12-09:mobile-ui"
+	now := time.Date(2026, 12, 9, 12, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	for i := range 200 {
+		require.NoError(t, sendGachaMail(state, fmt.Sprintf("pending:%d", i), "附件", "", map[string]int{"gold": 1}, 0, now))
+	}
+	delivered, err := syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.False(t, state.Mailbox.Redeemed[id])
+	require.Len(t, state.Mailbox.Messages, 200)
+	state.Mailbox.Messages[0].Claimed = true
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, state.Mailbox.Messages, 201)
+	delete(state.Mailbox.Redeemed, id)
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(state, now)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.True(t, state.Mailbox.Redeemed[id])
+	require.Len(t, state.Mailbox.Messages, 201, "restore a missing receipt without sending another copy")
+	fresh := newGachaState(now.AddDate(0, 0, 1))
+	delivered, err = syncGachaMobileUIMaintenanceMailbox(fresh, now.AddDate(0, 0, 1))
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, fresh.Mailbox.Messages, 1)
+}
+
+func TestGachaChoiceSupplyCalendarAndDurableMarkers(t *testing.T) {
+	beforeLaunch := time.Date(2026, 12, 8, 15, 59, 59, 0, time.UTC)
+	launch := beforeLaunch.Add(time.Second)
+	state := newGachaState(beforeLaunch)
+	require.NoError(t, syncGachaCaptain(state))
+	require.NoError(t, normalizeGachaProgression(state, beforeLaunch, DefaultGachaProgressionConfig()))
+	daily := mailTestIntent("redeem_code", "  starfrostDaily  ")
+	once := mailTestIntent("redeem_code", "STARFROSTSSR")
+	for _, intent := range []GachaActionIntent{daily, once} {
+		require.ErrorIs(t, applyGachaMail(state, intent, &GachaActionResult{}, beforeLaunch), ErrGachaRedeemCode)
+	}
+	stamina := state.Stamina
+	require.NoError(t, applyGachaMail(state, daily, &GachaActionResult{}, launch))
+	require.Equal(t, "2026-12-09", state.Mailbox.DailyRedeemed["daily-choice-supply-2026"])
+	require.Equal(t, 1, state.Mats["ssr_choice_chest"])
+	require.Equal(t, 3, state.Mats["stamina_pack_120"])
+	require.Equal(t, 10, state.Mats["cultivation_choice_chest"])
+	require.Equal(t, stamina, state.Stamina)
+	require.ErrorIs(t, applyGachaMail(state, daily, &GachaActionResult{}, launch.Add(24*time.Hour-time.Second)), ErrGachaRedeemCode)
+	require.NoError(t, applyGachaMail(state, once, &GachaActionResult{}, launch))
+	require.Equal(t, 11, state.Mats["ssr_choice_chest"])
+	require.True(t, state.Mailbox.Redeemed["ssr-choice-supply-2026"])
+	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_delete_read", ""), &GachaActionResult{}, launch))
+	raw, err := json.Marshal(state)
+	require.NoError(t, err)
+	var restored GachaGameState
+	require.NoError(t, json.Unmarshal(raw, &restored))
+	require.ErrorIs(t, applyGachaMail(&restored, daily, &GachaActionResult{}, launch), ErrGachaRedeemCode)
+	require.NoError(t, applyGachaMail(&restored, daily, &GachaActionResult{}, launch.Add(24*time.Hour)))
+	require.Equal(t, 12, restored.Mats["ssr_choice_chest"])
+	require.ErrorIs(t, applyGachaMail(&restored, once, &GachaActionResult{}, launch.Add(24*time.Hour)), ErrGachaRedeemCode)
+	require.ErrorIs(t, applyGachaMail(&restored, daily, &GachaActionResult{}, launch), ErrGachaRedeemCode, "clock rollback must not reset a consumed day")
+	for day := 2; day < 32; day++ {
+		require.NoError(t, applyGachaMail(&restored, daily, &GachaActionResult{}, launch.AddDate(0, 0, day)))
+	}
+	require.Len(t, restored.Mailbox.DailyRedeemed, 1, "the ledger stores one date per activity, not one marker per day")
+	require.Equal(t, 42, restored.Mats["ssr_choice_chest"])
+}
+
+func TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility(t *testing.T) {
+	now := time.Date(2026, 12, 9, 12, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	require.NoError(t, syncGachaMailbox(state))
+	once := mailTestIntent("redeem_code", "STARFROSTSSR")
+	state.Mats["cultivation_choice_chest"] = gachaMaxResource - 49
+	before, err := json.Marshal(state)
+	require.NoError(t, err)
+	out := &GachaActionResult{}
+	require.ErrorIs(t, applyGachaMail(state, once, out, now), ErrGachaCapacity)
+	after, err := json.Marshal(state)
+	require.NoError(t, err)
+	require.JSONEq(t, string(before), string(after))
+	require.Empty(t, out.Drops)
+	state.Mats["cultivation_choice_chest"]--
+	require.NoError(t, applyGachaMail(state, once, &GachaActionResult{}, now))
+	require.Equal(t, gachaMaxResource, state.Mats["cultivation_choice_chest"])
+	daily := mailTestIntent("redeem_code", "STARFROSTDAILY")
+	require.ErrorIs(t, applyGachaMail(state, daily, &GachaActionResult{}, now), ErrGachaCapacity)
+	require.NotContains(t, state.Mailbox.DailyRedeemed, "daily-choice-supply-2026")
+	state.Mats["cultivation_choice_chest"] -= 10
+	require.NoError(t, applyGachaMail(state, daily, &GachaActionResult{}, now))
+	require.Equal(t, gachaMaxResource, state.Mats["cultivation_choice_chest"])
 }

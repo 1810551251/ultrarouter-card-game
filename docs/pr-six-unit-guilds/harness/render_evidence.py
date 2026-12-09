@@ -102,7 +102,7 @@ for engine in ("sqlite", "mysql", "postgres"):
     corpus = read(engine + "-legacy-corpus.json")
     accounts = corpus["accounts"]
     upgrade.append(dict(engine=engine, accounts=len(accounts), guilds=sum(a["save"].get("guild") is not None for a in accounts),
-                        unresolved_runs=sum(bool(a.get("run_id")) for a in accounts), old_gift_attachments=len(accounts),
+                        unresolved_runs=sum(bool(a.get("run_id")) for a in accounts),
                         serialized_asset_fields=14,
                         corpus_sha256=hashlib.sha256((source/(engine+"-legacy-corpus.json")).read_bytes()).hexdigest()))
 save("upgrade-statistics.json", upgrade)
