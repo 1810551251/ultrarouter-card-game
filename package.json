@@ -17,6 +17,7 @@
     "catalog:sync": "python scripts/sync-catalog.py",
     "catalog:check": "python scripts/sync-catalog.py --check",
     "test:migration": "node --v8-pool-size=1 --test --test-concurrency=1 tests/migration-check.js tests/voyage-check.js",
+    "test:battle-sync": "node --v8-pool-size=1 --test --test-concurrency=1 tests/battle-balance-sync-check.js tests/battle-source-sync-check.js tests/unit-catalog-check.js tests/codex-check.js tests/battle-formation-check.js tests/tower-runtime-check.js tests/migration-check.js tests/counterplay-check.js",
     "test:items": "node --v8-pool-size=1 --test --test-concurrency=1 tests/item-icons-check.js",
     "test:counterplay": "node --v8-pool-size=1 --test --test-concurrency=1 tests/gems-check.js tests/chips-v4-check.js tests/curios-check.js tests/artifact-compatibility-check.js tests/migration-check.js",
     "test:gold": "node --v8-pool-size=1 --test --test-concurrency=1 tests/gold-draw-check.js tests/reform-check.js",

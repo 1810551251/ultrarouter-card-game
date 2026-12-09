@@ -14,10 +14,10 @@ const TOWER_ICONS = {
   'route-blade': 'assets/ui/tower-v2/route-blade.webp',
   'route-ward': 'assets/ui/tower-v2/route-ward.webp',
   'route-flow': 'assets/ui/tower-v2/route-flow.webp',
-  'node-battle': 'assets/ui/tower-v3/node-azure.png',
-  'node-elite': 'assets/ui/tower-v3/node-amethyst.png',
-  'node-chest': 'assets/ui/tower-v3/node-emerald.png',
-  'node-boss': 'assets/ui/tower-v3/node-sovereign.png',
+  'node-battle': 'assets/ui/tower-v3/node-azure.webp',
+  'node-elite': 'assets/ui/tower-v3/node-amethyst.webp',
+  'node-chest': 'assets/ui/tower-v3/node-emerald.webp',
+  'node-boss': 'assets/ui/tower-v3/node-sovereign.webp',
 };
 
 const OATH_META = {

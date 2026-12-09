@@ -200,13 +200,8 @@ def release_files():
         if relative.parts[0] == 'assets' and path.suffix.lower() != '.webp':
             generated_png = path.suffix == '.png' and (
                 relative.parts[:2] == ('assets', 'gen')
-                or relative.parts[:2] == ('assets', 'guild-v2')
                 or relative.parts[:3] == ('assets', 'maps', 'migration')
                 or relative.parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3')}
-                or relative.as_posix() in {
-                    'assets/ui/tower-v3/node-azure.png', 'assets/ui/tower-v3/node-amethyst.png',
-                    'assets/ui/tower-v3/node-emerald.png', 'assets/ui/tower-v3/node-sovereign.png',
-                }
                 or relative.as_posix() == 'assets/ui/items/expansion-icons.webp'
                 or relative.as_posix() in {'assets/ui/module-replica/adventure/sunlit-archipelago.webp', 'assets/ui/module-replica/summon/astral-summon-16.webp'}
                 or relative.as_posix() in {

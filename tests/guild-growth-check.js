@@ -251,7 +251,7 @@ test("all ten raid stages follow unlock levels, show named resources and preserv
   const resourceImages = [...pane.querySelectorAll('.guild-materials img')];
   assert.ok(resourceImages.length > 0);
   for (const icon of resourceImages) {
-    assert.match(icon.getAttribute('src'), /^assets\/(?:ui\/items\/[a-z_0-9-]+\.webp|guild-v2\/icon-guild-coin\.png)$/);
+    assert.match(icon.getAttribute('src'), /^assets\/(?:ui\/items\/[a-z_0-9-]+\.webp|guild-v2\/icon-guild-coin\.webp)$/);
     assert.equal(icon.getAttribute('alt'), '');
     assert.ok(fs.existsSync(path.join(root, icon.getAttribute('src'))));
   }

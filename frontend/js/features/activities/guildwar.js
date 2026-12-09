@@ -162,7 +162,7 @@ function guildWarIslandsMarkup(v) {
         ${["gold", "gem_xp_1", "chip_xp_1", "curio_xp_1"].map(id => `
           <article class="sf-card crystal-island-card tone-${resMeta[id].tone} is-dormant">
             <div class="island-levitate-stage">
-              <img class="island-crystal-base" src="assets/guild-v2/icon-island-crystal.png" alt="">
+              <img class="island-crystal-base" src="assets/guild-v2/icon-island-crystal.webp" alt="">
               <span class="island-orbit-item">${fleetPrizeIcon(id)}</span>
             </div>
             <h4>${resMeta[id].title}</h4>
@@ -199,7 +199,7 @@ function guildWarIslandsMarkup(v) {
           return `
             <article class="sf-card crystal-island-card tone-${info.tone} ${avail > 0 ? "is-ready" : ""}">
               <div class="island-levitate-stage">
-                <img class="island-crystal-base" src="assets/guild-v2/icon-island-crystal.png" alt="">
+                <img class="island-crystal-base" src="assets/guild-v2/icon-island-crystal.webp" alt="">
                 <span class="island-orbit-item">${fleetPrizeIcon(id)}</span>
               </div>
               <h4>${info.title}</h4>
@@ -252,7 +252,7 @@ function guildWarMarkup(v) {
 
   return `
     <div class="harbor-canvas guildwar-canvas">
-      <section class="hero-stage war-hero-stage" style="--hero-art:url('assets/guild-v2/banner-guildwar.png')">
+      <section class="hero-stage war-hero-stage" style="--hero-art:url('assets/guild-v2/banner-guildwar.webp')">
         <div class="hero-overlay"></div>
         <div class="war-hero-inner">
           <div class="war-hero-top">
@@ -446,7 +446,7 @@ function guildWarMarkup(v) {
               <div class="standing-row ${r.rank <= 3 ? `podium-${r.rank}` : ""} ${r.code === v.guild?.code ? "is-home" : ""}">
                 <span class="standing-rank">${r.rank || "—"}</span>
                 <div class="standing-guild">
-                  <img src="assets/guild-v2/emblem-crest.png" alt="" width="34" height="34">
+                  <img src="assets/guild-v2/emblem-crest.webp" alt="" width="34" height="34">
                   <div>
                     <strong>${esc(r.name)}${r.code === v.guild?.code ? ' <em class="me-tag">本会</em>' : ""}</strong>
                     <small>${r.members} 支参赛小队 · ${r.rank ? "名次已锁定" : `争夺 ${r.low}–${r.high} 名`}</small>

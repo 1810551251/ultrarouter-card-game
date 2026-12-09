@@ -83,7 +83,7 @@ body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#p
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar,#modal-mask) .harbor-scene-art {
   position: absolute;
   inset: -24px;
-  background: url("../../../assets/guild-v2/bg-harbor-night.png") center/cover no-repeat;
+  background: url("../../../assets/guild-v2/bg-harbor-night.webp") center/cover no-repeat;
   opacity: 0.42;
   filter: blur(8px) saturate(1.12) brightness(0.74);
   transform: scale(1.04);

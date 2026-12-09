@@ -66,7 +66,7 @@ function renderGuildChrome() {
   topbar.innerHTML = `
     <div class="topbar-brand"><button type="button" class="guild-harbor-back sf-btn sf-btn-ghost" onclick="nav('page-home')" aria-label="返回主页">‹</button>
       <div class="topbar-crest">
-        <img src="assets/guild-v2/emblem-crest.png" alt="" width="40" height="40">
+        <img src="assets/guild-v2/emblem-crest.webp" alt="" width="40" height="40">
       </div>
       <div class="topbar-identity">
         <div class="topbar-title-row">
@@ -93,7 +93,7 @@ function renderGuildChrome() {
         </div>
         ${guild ? `
           <div class="wallet-chip is-gold" title="我的个人公会币">
-            <img src="assets/guild-v2/icon-guild-coin.png" alt="" width="26" height="26">
+            <img src="assets/guild-v2/icon-guild-coin.webp" alt="" width="26" height="26">
             <div><small>公会币</small><b>${fleetNumber(guild.coins)}</b></div>
           </div>` : ""}
         ${counts.total > 0 ? `
@@ -114,13 +114,13 @@ function renderGuildChrome() {
   };
 
   const dockItems = [
-    { key: "crew", label: "总览大厅", icon: "assets/guild-v2/icon-hall.png", badge: counts.crew + (counts.supplyReady ? 1 : 0), tone: counts.crew ? "gold" : "cyan" },
-    { key: "growth", label: "每日成长", icon: "assets/guild-v2/icon-quest.png", badge: counts.growth, tone: "gold" },
-    { key: "raid", label: "协力讨伐", icon: "assets/guild-v2/icon-raid.png", badge: counts.raid || raidLeft, tone: counts.raid ? "gold" : "cyan" },
-    { key: "shop", label: "补给商店", icon: "assets/guild-v2/icon-shop.png", badge: 0, tone: "cyan" },
-    { key: "members", label: "船员名册", icon: "assets/guild-v2/icon-crew.png", badge: 0, tone: "cyan" },
-    { key: "directory", label: "招募航录", icon: "assets/guild-v2/icon-directory.png", badge: 0, tone: "cyan" },
-    { key: "war", label: "群岛公会战", icon: "assets/guild-v2/icon-war.png", badge: warBadge, tone: "gold", accent: true }
+    { key: "crew", label: "总览大厅", icon: "assets/guild-v2/icon-hall.webp", badge: counts.crew + (counts.supplyReady ? 1 : 0), tone: counts.crew ? "gold" : "cyan" },
+    { key: "growth", label: "每日成长", icon: "assets/guild-v2/icon-quest.webp", badge: counts.growth, tone: "gold" },
+    { key: "raid", label: "协力讨伐", icon: "assets/guild-v2/icon-raid.webp", badge: counts.raid || raidLeft, tone: counts.raid ? "gold" : "cyan" },
+    { key: "shop", label: "补给商店", icon: "assets/guild-v2/icon-shop.webp", badge: 0, tone: "cyan" },
+    { key: "members", label: "船员名册", icon: "assets/guild-v2/icon-crew.webp", badge: 0, tone: "cyan" },
+    { key: "directory", label: "招募航录", icon: "assets/guild-v2/icon-directory.webp", badge: 0, tone: "cyan" },
+    { key: "war", label: "群岛公会战", icon: "assets/guild-v2/icon-war.webp", badge: warBadge, tone: "gold", accent: true }
   ];
 
   dock.innerHTML = dockItems.map(item => `
@@ -193,7 +193,7 @@ function fleetEnrollment() {
 
 function fleetNoGuild() {
   return `
-    <section class="hero-stage no-guild-hero" style="--hero-art:url('assets/guild-v2/banner-crew-hall.png')">
+    <section class="hero-stage no-guild-hero" style="--hero-art:url('assets/guild-v2/banner-crew-hall.webp')">
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <div class="hero-left">
@@ -202,15 +202,15 @@ function fleetNoGuild() {
           <p class="hero-lead">加入公会即可每日收获公会币、与伙伴合击十阶深海首领、兑换稀有培养物资，并在每周一的群岛争夺战中赢得 168 小时资源岛权益。</p>
           <div class="welcome-pillars">
             <article>
-              <img src="assets/guild-v2/icon-raid.png" alt="">
+              <img src="assets/guild-v2/icon-raid.webp" alt="">
               <div><b>十阶深海讨伐</b><small>公会升级逐阶解锁，首通重赏直入仓库</small></div>
             </article>
             <article>
-              <img src="assets/guild-v2/icon-shop.png" alt="">
+              <img src="assets/guild-v2/icon-shop.webp" alt="">
               <div><b>每日三轮补给</b><small>星屑、觉醒棱芯、召唤券按需批量兑换</small></div>
             </article>
             <article>
-              <img src="assets/guild-v2/icon-war.png" alt="">
+              <img src="assets/guild-v2/icon-war.webp" alt="">
               <div><b>群岛星海争霸</b><small>六人独立编队残血接力，最高 3 倍收益</small></div>
             </article>
           </div>
@@ -249,7 +249,7 @@ function fleetPrizeIcon(id, sizeClass = "") {
   const item = fleetItemMeta(id);
   const quality = item.quality || "white";
   const src = id === "guild_coin"
-    ? "assets/guild-v2/icon-guild-coin.png"
+    ? "assets/guild-v2/icon-guild-coin.webp"
     : `assets/ui/items/${item.sprite || "chest"}.webp`;
   const tip = [item.name || fleetResourceName(id), item.use, item.effect].filter(Boolean).join(" · ");
   return `<span class="guild-reward-icon q-${esc(quality)} ${sizeClass}" role="img" aria-label="${esc(item.name || fleetResourceName(id))}" title="${esc(tip)}" style="--item-frame:url('assets/ui/items/frame-${esc(quality)}.webp')"><img src="${src}" alt="" loading="lazy"></span>`;
@@ -266,10 +266,10 @@ function fleetGrowth(guild) {
   if (!activity) return `<section class="sf-card"><p class="sf-empty-note">成长任务正在同步，请稍后刷新。</p></section>`;
   const counts = fleetCountClaimables(guild);
   const taskIcons = {
-    checkin: "assets/guild-v2/icon-hall.png",
-    sortie: "assets/guild-v2/icon-supply-chart.png",
-    training: "assets/guild-v2/icon-quest.png",
-    arena: "assets/guild-v2/icon-war.png"
+    checkin: "assets/guild-v2/icon-hall.webp",
+    sortie: "assets/guild-v2/icon-supply-chart-reference.webp",
+    training: "assets/guild-v2/icon-quest.webp",
+    arena: "assets/guild-v2/icon-war.webp"
   };
 
   return `
@@ -301,7 +301,7 @@ function fleetGrowth(guild) {
           return `
             <article class="quest-card state-${state}">
               <div class="quest-head">
-                <img class="quest-icon" src="${taskIcons[task.id] || "assets/guild-v2/icon-quest.png"}" alt="">
+                <img class="quest-icon" src="${taskIcons[task.id] || "assets/guild-v2/icon-quest.webp"}" alt="">
                 <div class="quest-title">
                   <h4>${esc(task.name)}</h4>
                   <small>${esc(task.goal)}</small>
@@ -310,7 +310,7 @@ function fleetGrowth(guild) {
               </div>
               <div class="sf-bar ${state === "ready" ? "is-gold" : "is-cyan"}"><i style="width:${pct}%"></i></div>
               <div class="quest-rewards">
-                <span class="loot-chip"><img src="assets/guild-v2/icon-guild-coin.png" alt="">+${task.coins}</span>
+                <span class="loot-chip"><img src="assets/guild-v2/icon-guild-coin.webp" alt="">+${task.coins}</span>
                 <span class="loot-chip is-xp">母港经验 +${task.xp}</span>
               </div>
               ${fleetButton(
@@ -447,18 +447,18 @@ function fleetCrew(guild) {
   const warView = typeof guildWarUI !== "undefined" && guildWarUI.epoch === Store.sessionEpoch ? guildWarUI.view : null;
   const warEntries = warView?.guild?.code === guild.code ? warView.entries.length : null;
   const supplyIcons = {
-    charts: "assets/guild-v2/icon-supply-chart.png",
-    lamps: "assets/guild-v2/icon-supply-lighthouse.png",
-    supplies: "assets/guild-v2/icon-supply-cargo.png"
+    charts: "assets/guild-v2/icon-supply-chart-reference.webp",
+    lamps: "assets/guild-v2/icon-supply-lighthouse.webp",
+    supplies: "assets/guild-v2/icon-supply-cargo.webp"
   };
 
   return `
-    <section class="hero-stage hall-hero" style="--hero-art:url('assets/guild-v2/banner-crew-hall.png')">
+    <section class="hero-stage hall-hero" style="--hero-art:url('assets/guild-v2/banner-crew-hall.webp')">
       <div class="hero-overlay"></div>
       <div class="hall-hero-inner">
         <div class="hall-hero-left">
           <div class="hall-emblem-badge">
-            <img src="assets/guild-v2/emblem-crest.png" alt="">
+            <img src="assets/guild-v2/emblem-crest.webp" alt="">
             <span>Lv.${level}</span>
           </div>
           <div class="hall-title-block">
@@ -489,7 +489,7 @@ function fleetCrew(guild) {
           ${counts.total > 0 ? `
             <button type="button" class="hero-claim-banner" data-fleet-act="claimAll">
               <span class="hero-claim-glow"></span>
-              <img src="assets/guild-v2/icon-chest-closed.png" alt="">
+              <img src="assets/guild-v2/icon-chest-closed.webp" alt="">
               <div>
                 <small>待收港务福利</small>
                 <strong>一键收妥 ${counts.total} 项奖励</strong>
@@ -505,7 +505,7 @@ function fleetCrew(guild) {
 
           <div class="hero-portals">
             <button type="button" class="portal-tile is-war" data-nav="page-guildwar">
-              <img src="assets/guild-v2/icon-war.png" alt="">
+              <img src="assets/guild-v2/icon-war.webp" alt="">
               <div>
                 <small>周一 20:00 开战</small>
                 <strong>群岛公会战</strong>
@@ -514,7 +514,7 @@ function fleetCrew(guild) {
               <span class="portal-arrow">→</span>
             </button>
             <button type="button" class="portal-tile is-raid" data-fleet-act="tab" data-value="raid">
-              <img src="assets/guild-v2/icon-raid.png" alt="">
+              <img src="assets/guild-v2/icon-raid.webp" alt="">
               <div>
                 <small>十阶深海首领</small>
                 <strong>协力讨伐</strong>
@@ -547,7 +547,7 @@ function fleetCrew(guild) {
                 return `
                   <article class="supply-lane-card ${line.eligible ? "is-ready" : "is-done"}">
                     <div class="supply-lane-top">
-                      <img src="${supplyIcons[line.id] || "assets/guild-v2/icon-supply-cargo.png"}" alt="" class="supply-lane-art">
+                      <img src="${supplyIcons[line.id] || "assets/guild-v2/icon-supply-cargo.webp"}" alt="" class="supply-lane-art">
                       <span class="supply-slot-tag">工位 0${index + 1}</span>
                     </div>
                     <h4>${esc(line.name)}</h4>
@@ -588,7 +588,7 @@ function fleetCrew(guild) {
 
         <div class="quick-strip-grid">
           <button type="button" class="quick-strip-card" data-fleet-act="tab" data-value="growth">
-            <img src="assets/guild-v2/icon-quest.png" alt="">
+            <img src="assets/guild-v2/icon-quest.webp" alt="">
             <div>
               <strong>每日成长与周目标</strong>
               <small>${counts.growth > 0 ? `有 ${counts.growth} 项任务奖励可领取` : "查看每日签到与全会协力进度"}</small>
@@ -596,7 +596,7 @@ function fleetCrew(guild) {
             <span>前往 →</span>
           </button>
           <button type="button" class="quick-strip-card" data-fleet-act="tab" data-value="shop">
-            <img src="assets/guild-v2/icon-shop.png" alt="">
+            <img src="assets/guild-v2/icon-shop.webp" alt="">
             <div>
               <strong>星港军需补给商店</strong>
               <small>持有 ${fleetNumber(guild.coins)} 公会币 · 每日三轮补货</small>
@@ -842,7 +842,7 @@ function fleetShop(guild) {
   if (!guild) return fleetNoGuild();
   const items = guild.shop || [];
   return `
-    <section class="hero-stage shop-hero" style="--hero-art:url('assets/guild-v2/banner-shop.png')">
+    <section class="hero-stage shop-hero" style="--hero-art:url('assets/guild-v2/banner-shop.webp')">
       <div class="hero-overlay"></div>
       <div class="shop-hero-inner">
         <div>
@@ -851,7 +851,7 @@ function fleetShop(guild) {
           <p>用每日协力与首领讨伐积累的公会币兑换核心养成材料。支持一键批量兑换，物资直入个人仓库，换会不重置限购。</p>
         </div>
         <div class="shop-wallet-showcase">
-          <img src="assets/guild-v2/icon-guild-coin.png" alt="">
+          <img src="assets/guild-v2/icon-guild-coin.webp" alt="">
           <div>
             <small>可用公会币</small>
             <strong>${fleetNumber(guild.coins)}</strong>
@@ -909,7 +909,7 @@ function fleetShop(guild) {
                     ? "本期已售罄"
                     : guild.coins < totalCost
                       ? `公会币不足 (${fleetNumber(totalCost)})`
-                      : `<img src="assets/guild-v2/icon-guild-coin.png" alt=""> 兑换 ×${item.amount * qty} · ${fleetNumber(totalCost)}`}
+                      : `<img src="assets/guild-v2/icon-guild-coin.webp" alt=""> 兑换 ×${item.amount * qty} · ${fleetNumber(totalCost)}`}
               </button>
             </div>
           </article>
@@ -937,7 +937,7 @@ function fleetNotice(guild) {
     <section class="sf-card notice-plaque guild-notice">
       <header class="sf-card-head">
         <div class="head-with-art">
-          <img class="head-art-icon" src="assets/guild-v2/icon-notice.png" alt="">
+          <img class="head-art-icon" src="assets/guild-v2/icon-notice.webp" alt="">
           <div>
             <span class="sf-kicker">HARBOR BULLETIN</span>
             <h3>港务公告</h3>
@@ -1106,7 +1106,7 @@ function fleetBoardMarkup(view) {
     return `
       <article class="sf-card directory-guild-card ${entry.mine ? "is-mine" : ""}">
         <div class="dir-crest">
-          <img src="assets/guild-v2/emblem-crest.png" alt="">
+          <img src="assets/guild-v2/emblem-crest.webp" alt="">
           <span>Lv.${fleetNumber(entry.level || 1)}</span>
         </div>
         <div class="dir-info">
@@ -1504,7 +1504,7 @@ function fleetWarBadgeCount() {
 
 function fleetRaidStageBackdrop(stageNum) {
   const map = {
-    1: "assets/guild-v2/banner-raid-boss.png",
+    1: "assets/guild-v2/banner-raid-boss.webp",
     2: "assets/d05-tide.webp",
     3: "assets/d02-sky.webp",
     4: "assets/d06-observatory.webp",
@@ -1513,9 +1513,9 @@ function fleetRaidStageBackdrop(stageNum) {
     7: "assets/d03-ice.webp",
     8: "assets/d04-forest.webp",
     9: "content/bosses/abyss-lord/assets/portrait.webp",
-    10: "assets/guild-v2/banner-raid-boss.png"
+    10: "assets/guild-v2/banner-raid-boss.webp"
   };
-  return map[stageNum] || "assets/guild-v2/banner-raid-boss.png";
+  return map[stageNum] || "assets/guild-v2/banner-raid-boss.webp";
 }
 
 function fleetBeaconCard(beacon) {
@@ -1523,7 +1523,7 @@ function fleetBeaconCard(beacon) {
   const tier = Math.max(1, Math.min(3, beacon.tier));
   const art = beacon.claimed
     ? `assets/gen/ui-box-${tier}-open.webp`
-    : "assets/guild-v2/icon-chest-closed.png";
+    : "assets/guild-v2/icon-chest-closed.webp";
   return `
     <button type="button"
       class="milestone-chest-card state-${state}"

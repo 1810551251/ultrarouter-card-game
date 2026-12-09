@@ -73,3 +73,15 @@ import records still describe original source bytes and their permission scope.
 ## 2026-12-09 背包、角色培养与试炼之塔参考素材
 
 `assets/ui/bag/`、`assets/ui/anime/`、`assets/ui/tower-v2/`、`assets/ui/tower-v3/` 原样复制自用户提供的三个独立 UI 模块。此次只复制文件和核对 SHA256，没有生成、转码、裁切、打开或视觉分析图片。参考模块说明将这些界面素材记录为 Magpie 生图小站生成；沿用原素材的权利与许可范围，不额外声明新的授权。逐文件来源及哈希见 [本次素材清单](docs/pr-bag-cultivation-tower-ui/data/reference-assets.json)。
+
+
+## PR 16 Runtime WebP Delivery (2026-12-09)
+
+The 24 new guild/tower PNG references are delivered as WebP at their original
+dimensions, with byte-identical decoded alpha channels. Lossy RGB quality 85,
+method 6 reduces 52,074,887 bytes to 8,816,090 bytes. This does not redraw, crop,
+stretch or grant new rights to the artwork. Historical reference hashes still
+identify the original supplied files; current delivery hashes are under
+`pr16_runtime_webp_20261209` in `assets/PROVENANCE.json`.
+The preexisting supply-chart WebP is a distinct transparency variant and remains
+unchanged; the PNG reference has its own `-reference.webp` delivery path.
