@@ -23,9 +23,10 @@ Use Node.js 24+ and Python 3.10+:
 ```sh
 npm ci
 npm test
-npm run test:release
 python scripts/preview.py
 ```
+
+`npm test` runs UI tests affected by your local changes. `npm run test:plan` prints the selection; `npm run test:module-ui` checks the bag, cultivation and tower interfaces. Use `npm run test:all-ui` only when a complete UI regression is intended. Combat tests are not automatically appended. Preview/release changes can be checked separately with `npm run test:release`.
 
 Open `http://localhost:8080/gacha/` for a **read-only frontend preview**. The preview does not log anyone in, create a wallet, or simulate payable rewards. Playing requires your own authenticated backend. Editing browser storage never creates valid game assets.
 
@@ -67,3 +68,5 @@ Publishing this source does not deploy or connect to any production service. Che
 The existing game backend is based on [new-api / QuantumNous](https://github.com/QuantumNous/new-api). Its original identifiers and license/notice files are retained; preserving attribution does not mean the complete platform is included. Code follows the bundled GNU AGPLv3 terms and notices.
 
 Character artwork provenance and the maintainer's permission for the six xs039 runtime images are recorded in `assets/PROVENANCE.json`. Shared interface artwork uses generated raster art. The source files also record the attribution and checksums for earlier artwork. See [ASSETS.md](ASSETS.md).
+
+发布检查同样按改动选择：`npm run test:release`；只有显式执行 `npm run test:all-release` 才运行完整发布检查。默认检查不附带战斗套件。

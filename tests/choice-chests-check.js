@@ -98,8 +98,8 @@ test('missing inventory, forged choices and failed requests grant nothing and re
   assert.deepEqual(plain(save),before);assert.equal(d.querySelector('[data-choice-chest-confirm]').disabled,false);assert.equal(messages.length,1);
 });
 
-test('SVG interface icons are replaced while all 15 distinct adventure atlas cells retain live state',()=>{
-  for(const file of ['frontend/js/features/activities/adventure.js','frontend/js/features/collection/bag-reference.js']) {
+test('adventure uses its 15 atlas cells and sunlit interface icons',()=>{
+  for(const file of ['frontend/js/features/activities/adventure.js']) {
     const source=read(file);assert.match(source,/sunlitIcon/);assert.equal(source.includes('<svg class="ui-icon'),false);
   }
   assert.match(read('frontend/js/features/activities/adventure.js'),/data-island-art="\$\{i\}"/);

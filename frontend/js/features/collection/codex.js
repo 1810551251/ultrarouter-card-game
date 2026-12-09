@@ -214,7 +214,7 @@ function codexTabMarkup(girl,state) {
     return `${stories}<div class="cx-section-heading"><h3>收藏与战术共鸣</h3><small>获得整卡后激活</small></div><p>集齐同组伙伴即可激活，无需同时上阵；仅有碎片不计入已获得。</p>${bonds.length ? bonds.map(bond=>`<article class="cx-bond"><header><h4>${esc(bond.spec.name)}</h4><em>${bond.percent ? "已激活" : `待集齐 ${bond.owned}/${bond.spec.members.length}`}</em></header><div class="cx-bond-members">${bond.spec.members.map(id=>codexCards().find(hero=>hero.id===id)).filter(Boolean).map(hero=>`<button type="button" data-codex-id="${hero.id}" data-owned="${codexOwnership(hero).owned}"><img src="${esc(hero.img)}" alt="" loading="lazy"><b>${esc(hero.name)}</b><small>${codexOwnership(hero).owned ? "已获得" : "未获得"}</small></button>`).join("")}</div><p>当前${esc(CULTIVATION_STATS[bond.spec.stat] || bond.spec.stat)} +${bond.percent}% · 集齐 +${bond.spec.base}% · 全员 ${rules.bond_star} 星 +${bond.spec.advanced}%</p></article>`).join("") : '<div class="cx-empty"><p>暂无可展示的羁绊资料。</p></div>'}${rules ? `<p class="cx-bond-total">图鉴常驻加成：${esc(codexSummary())}</p>` : ""}`;
   }
   if (state.tab === "sources" && girl.availability === "preview") return `<article class="cx-source-card"><h4>图鉴预览 · 暂未开放获取</h4><p>已同步战斗工作台档案与图片；完成服务端专属技能迁移并验证后再开放获取、碎片合成与编队。</p></article>`;
-  if (state.tab === "sources") return `${codexHeading("循星寻人","WHERE OUR PATHS MEET",lore.group || "")}<article class="cx-source-card"><span class="cx-eyebrow">人物收录</span><h4>${esc(lore.group)} · 第 ${String(lore.number ?? "—").padStart(lore.number == null ? 1 : 3,"0")} 号</h4><p>${esc(girl.name)}，${esc(lore.title)}。门牌记作「${esc(lore.address || lore.faction)}」。</p></article><article class="cx-source-card"><span class="cx-eyebrow">获取途径</span><h4>${esc(girl.name)}</h4><p>${esc(cardSourceDescription(girl))}</p><button type="button" class="cx-primary" data-codex-action="source">前往获取途径 ›</button></article><article class="cx-source-card"><h4>同卡碎片合成</h4><p>集齐 ${RARITY[girl.rarity].shardToUnlock} 枚${esc(girl.name)}碎片后，可在本页主动合成。未合成前不加入编队；合成后可在编队中上阵。</p>${codexRarity(girl) !== girl.rarity ? `<p>原档案品质为 ${esc(codexRarity(girl))}；当前玩法按 ${esc(girl.rarity)} 档接入，培养规则不变。</p>` : ""}<p>已获得伙伴的剩余碎片可用于后续培养。</p></article><button type="button" class="cx-secondary" data-codex-action="world">读一页百骸洲纪事 ↗</button>`;
+  if (state.tab === "sources") return `${codexHeading("循星寻人","WHERE OUR PATHS MEET",lore.group || "")}<article class="cx-source-card"><span class="cx-eyebrow">人物收录</span><h4>${esc(lore.group)} · 第 ${String(lore.number ?? "—").padStart(lore.number == null ? 1 : 3,"0")} 号</h4><p>${esc(girl.name)}，${esc(lore.title)}。门牌记作「${esc(lore.address || lore.faction)}」。</p></article><article class="cx-source-card"><span class="cx-eyebrow">获取途径</span><h4>${esc(girl.name)}</h4><p>${esc(cardSourceDescription(girl))}</p><button type="button" class="cx-primary" data-codex-action="source">前往获取途径 ›</button></article>${codexFixedShardSources(girl)}<article class="cx-source-card"><h4>同卡碎片合成</h4><p>集齐 ${RARITY[girl.rarity].shardToUnlock} 枚${esc(girl.name)}碎片后，可在本页主动合成。未合成前不加入编队；合成后可在编队中上阵。</p>${codexRarity(girl) !== girl.rarity ? `<p>原档案品质为 ${esc(codexRarity(girl))}；当前玩法按 ${esc(girl.rarity)} 档接入，培养规则不变。</p>` : ""}<p>已获得伙伴的剩余碎片可用于后续培养。</p></article><button type="button" class="cx-secondary" data-codex-action="world">读一页百骸洲纪事 ↗</button>`;
   return codexSkillsTab(lore);
 }
 
@@ -274,6 +274,12 @@ async function syncCodex() {
   }
 }
 
+function codexFixedShardSources(girl) {
+  const sources = typeof materialSources === "function" ? materialSources("shards:"+girl.id).filter(source=>source.target === "stage") : [];
+  if (!sources.length) return "";
+  return `<article class="cx-source-card"><h4>固定碎片关卡</h4><div class="material-source-list">${sources.map(source=>`<button type="button" data-codex-stage="${esc(source.key)}"><b>${esc(source.name)}</b><span>${esc(source.note)}</span><i aria-hidden="true">›</i></button>`).join("")}</div></article>`;
+}
+
 function codexClick(event) {
   const button=event.target.closest("button");
   if (!button || button.disabled || !requireGame()) return;
@@ -282,6 +288,7 @@ function codexClick(event) {
   if (button.dataset.codexId) return selectCodexHero(button.dataset.codexId);
   if (button.dataset.codexRarity) { state.rarity=button.dataset.codexRarity; renderCodexRoster(); return; }
   if (button.dataset.codexTab) { state.tab=button.dataset.codexTab; renderCodexDetail(); document.getElementById(`codex-tab-${state.tab}`)?.focus({preventScroll:true}); return; }
+  if (button.dataset.codexStage) return followMaterialSource("shards:"+state.id,button.dataset.codexStage);
   const action=button.dataset.codexAction;
   if (action === "unlock") return unlockCodexHero(state.id);
   if (action === "sync") return syncCodex();

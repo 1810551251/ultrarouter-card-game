@@ -1,0 +1,2725 @@
+/* ==========================================================================
+   星霜殿堂 · 二游角色培养视觉重塑 (Anime RPG Cultivation Sanctum)
+   Luminous sunlit parchment + gilded champagne filigree + celestial sapphire
+   ========================================================================== */
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) {
+  --an-paper: #fffaf0;
+  --an-paper-soft: #f7eedb;
+  --an-paper-deep: #ecdec0;
+  --an-card: rgba(255, 252, 244, 0.88);
+  --an-card-solid: #fffcf3;
+  --an-ink: #463529;
+  --an-ink-soft: #725d49;
+  --an-muted: #937d63;
+  --an-line: #d6bc8e;
+  --an-line-strong: #b8945c;
+  --an-gold: #c98c2e;
+  --an-gold-bright: #f7c96a;
+  --an-gold-deep: #8b561b;
+  --an-azure: #2e79ad;
+  --an-azure-bright: #67bfe8;
+  --an-azure-deep: #1a4d74;
+  --an-coral: #d96548;
+  --an-jade: #3b8a62;
+  --an-shadow-soft: 0 10px 28px rgba(72, 48, 22, 0.11);
+  --an-shadow-card: 0 16px 40px rgba(48, 32, 16, 0.14);
+  --an-font: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --an-display: "STKaiti", "KaiTi", "Songti SC", "Microsoft YaHei", serif;
+}
+
+/* Override base admin palette tokens inside cultivation view */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) {
+  --ui-ink: var(--an-ink);
+  --ui-ink-soft: var(--an-ink-soft);
+  --ui-teal: var(--an-azure);
+  --ui-teal-deep: var(--an-azure-deep);
+  --ui-gold: var(--an-gold);
+  --ui-gold-bright: var(--an-gold-bright);
+  --ink: var(--an-ink);
+  --ink-2: var(--an-ink-soft);
+  --text-1: var(--an-ink);
+  --text-2: var(--an-ink-soft);
+  --border-subtle: rgba(186, 148, 92, 0.42);
+  --border-strong: rgba(168, 124, 62, 0.62);
+  --border-gold: #d5a24a;
+  --border-ice: #5eaad6;
+  --accent-ice: #22669a;
+  --accent-gold: #a9691b;
+  --accent-gold-strong: #925614;
+  --surface-1: #fffbf1;
+  --surface-2: #faf1dc;
+  --surface-3: #f3e4c2;
+  --surface-solid-1: #fffaf0;
+  --surface-solid-2: #f6ebd4;
+  --surface-solid-3: #efe0bf;
+  --ok: #2e7e55;
+  --warn: #b87320;
+  --danger: #c44a3c;
+  font-family: var(--an-font);
+  color: var(--an-ink);
+  background: #efe6d4 !important;
+  overflow: hidden;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid):not(.in-battle) #pages {
+  display: none !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid).in-battle #pages {
+  display: block !important;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid):not(.in-battle) {
+  background:
+    radial-gradient(ellipse at 36% 26%, rgba(255, 252, 242, 0.72), rgba(246, 236, 214, 0.56) 55%, rgba(226, 211, 182, 0.76)),
+    url("../../../assets/ui/anime/stage-bg.webp") center / cover no-repeat fixed !important;
+}
+
+/* Subtle celestial astrolabe rings drawn across the sanctuary backdrop */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid):not(.in-battle)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-conic-gradient(from 12deg at 26% 52%, transparent 0 28deg, rgba(182, 146, 84, 0.055) 28.2deg 28.5deg, transparent 28.7deg 44deg),
+    repeating-radial-gradient(circle at 26% 52%, transparent 0 185px, rgba(182, 146, 84, 0.085) 186px 187.5px, transparent 189px 265px),
+    radial-gradient(circle at 88% 12%, rgba(124, 198, 240, 0.16), transparent 36%),
+    radial-gradient(circle at 18% 85%, rgba(247, 201, 106, 0.18), transparent 38%);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ==========================================================================
+   1. UNIFIED FLOATING ANIME GAME TOP HUD (#topbar)
+   ========================================================================== */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar {
+  position: relative !important;
+  flex: none !important;
+  z-index: 160 !important;
+  min-height: 64px;
+  padding: 8px 24px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(180deg, rgba(255, 251, 240, 0.88) 0%, rgba(250, 241, 222, 0.65) 78%, transparent 100%) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(8px);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid).in-battle .sanctum-topbar {
+  display: none !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cultivation-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  user-select: none;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-crest {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2.5px solid #96642c;
+  background: radial-gradient(circle at 32% 28%, #fff7d6, #e4b056 68%, #b87c2b);
+  box-shadow: inset 0 0 0 2.5px rgba(255, 248, 224, 0.85), 0 3px 0 #7b4e1e, 0 8px 18px rgba(84, 52, 18, 0.24);
+  padding: 4px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(72, 42, 12, 0.35));
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles {
+  display: grid;
+  line-height: 1.1;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles strong {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #6b3f1a;
+  text-shadow: 0 2px 0 #fffaf0, 0 3px 10px rgba(255, 248, 224, 0.9);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles small {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: #9e7f55;
+  margin-top: 3px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+/* Tactile Currency Capsules */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .res.hud-currency {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 2px 6px 2px 3px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #c7a46b !important;
+  background: linear-gradient(180deg, #fffef8 0%, #f5e6c5 100%) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 #ab8951, 0 6px 14px rgba(84, 58, 24, 0.14) !important;
+  min-width: 136px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-ic {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #c9994a;
+  background: radial-gradient(circle at 35% 30%, #fff8d9, #e4b65c);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgba(84, 54, 18, 0.22);
+  padding: 2px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-ic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  margin-right: auto;
+  padding-right: 4px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .hud-copy .res-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9a7d58;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .hud-copy .res-val {
+  font-size: 15px;
+  font-weight: 800;
+  color: #543a24;
+  font-variant-numeric: tabular-nums;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-plus {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #b57b2a;
+  background: linear-gradient(180deg, #f8cf71, #d58e2f);
+  color: #fffaf0;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.8), 0 1.5px 0 #8a541a;
+  transition: transform 0.12s ease, filter 0.14s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-plus:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-plus:active {
+  transform: translateY(1px);
+}
+
+/* Top HUD Game Pill Actions */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+  white-space: nowrap;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(20, 12, 4, 0.25));
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn.is-loadout {
+  border: 1.5px solid #2b6796;
+  background: linear-gradient(180deg, #52a4db 0%, #2a71a7 100%);
+  color: #fffef9;
+  text-shadow: 0 1px 1px rgba(15, 42, 68, 0.55);
+  box-shadow: inset 0 1.5px 0 rgba(210, 242, 255, 0.7), 0 3px 0 #18476b, 0 8px 18px rgba(24, 71, 107, 0.24);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn.is-supply {
+  border: 1.5px solid #a96d24;
+  background: linear-gradient(180deg, #f7cf70 0%, #d38b2d 100%);
+  color: #fffdf5;
+  text-shadow: 0 1px 1px rgba(112, 62, 14, 0.6);
+  box-shadow: inset 0 1.5px 0 rgba(255, 249, 218, 0.78), 0 3px 0 #8a531a, 0 8px 18px rgba(138, 83, 26, 0.24);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn:active {
+  transform: translateY(1.5px);
+}
+
+/* ==========================================================================
+   2. FULL-BLEED CULTIVATION STAGE (NO FLOATING ADMIN MODAL BOX!)
+   ========================================================================== */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-mask:has(.hero-workshop) {
+  position: relative !important;
+  inset: auto !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  z-index: 40 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop) {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 1580px !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  margin: 0 auto !important;
+  padding: 4px 22px 14px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop)::before,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop)::after {
+  display: none !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop) > .workshop-modal-title {
+  display: none !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop) > .mb-scroll {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: none !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* 3-Column Anime Game Room Grid: Hero Stage | Cultivation Desk | Right Bookmark Rail */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-workshop.anime-workshop-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  display: grid !important;
+  grid-template-columns: clamp(355px, 31vw, 430px) minmax(0, 1fr) 154px !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+/* ==========================================================================
+   3. LEFT COLUMN — HERO LIVE SHOWCASE STAGE
+   ========================================================================== */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-sanctum-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 4px 8px 6px !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: none;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-rarity-wrap,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-grade-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-rarity-crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #fff9e5;
+  background: linear-gradient(155deg, #4b8dc2, #255b8a);
+  border: 1.5px solid #88c5f0;
+  box-shadow: 0 2px 0 #183d5e, 0 4px 10px rgba(32, 76, 118, 0.25);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-rarity-crest.r-SR {
+  background: linear-gradient(155deg, #9862d4, #63349b);
+  border-color: #d6b2ff;
+  box-shadow: 0 2px 0 #421f6d, 0 4px 10px rgba(98, 52, 155, 0.3);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-rarity-crest.r-SSR {
+  background: linear-gradient(155deg, #f4b84a, #c87220);
+  border-color: #ffea9c;
+  box-shadow: 0 2px 0 #7a420f, 0 4px 12px rgba(212, 126, 30, 0.36);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-meta-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b5239;
+  background: rgba(255, 250, 236, 0.85);
+  border: 1px solid rgba(196, 161, 108, 0.65);
+  box-shadow: 0 2px 6px rgba(92, 64, 30, 0.08);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-awake-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff8e2;
+  background: linear-gradient(135deg, #d87246, #ae452e);
+  border: 1px solid #f6b58f;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-grade-wrap .tr-grade-tag,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-grade-tag {
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(180deg, #fffdf5, #efe1c2) !important;
+  color: #6b451e !important;
+  border: 1.5px solid #c59b59 !important;
+  border-left: 4px solid var(--break-frame, #c59b59) !important;
+  box-shadow: 0 2px 6px rgba(72, 48, 22, 0.12);
+}
+
+/* Stylized Luminous Anime Nameplate */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-nameplate {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 5px 20px;
+  margin: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 251, 240, 0.25), rgba(255, 253, 246, 0.94) 22%, rgba(255, 253, 246, 0.94) 78%, rgba(255, 251, 240, 0.25));
+  border-top: 1px solid rgba(214, 178, 114, 0.65);
+  border-bottom: 1.5px solid rgba(201, 155, 84, 0.72);
+  box-shadow: 0 4px 14px rgba(132, 96, 48, 0.12);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-title-name {
+  margin: 0 !important;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #8f4824;
+  line-height: 1.15;
+  text-shadow: 0 1px 0 #fff;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-lv-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fffdf6;
+  background: linear-gradient(135deg, #2e7aad, #1d5580);
+  border: 1px solid #8bd0f5;
+  box-shadow: 0 2px 6px rgba(29, 85, 128, 0.26);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Live Cutout Character Stage — Full Body Floating with Celestial Halo */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-live-stage {
+  position: relative;
+  flex: 1 1 240px;
+  min-height: 210px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  isolation: isolate;
+  overflow: visible;
+  margin: 2px 0;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-glow {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 280px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: -2;
+  background: radial-gradient(circle, rgba(255, 250, 232, 0.92) 0%, rgba(164, 224, 252, 0.34) 44%, rgba(246, 200, 108, 0.14) 66%, transparent 74%);
+  pointer-events: none;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 256px;
+  height: 256px;
+  margin-left: -128px;
+  margin-top: -128px;
+  border-radius: 50%;
+  z-index: -1;
+  border: 1.5px solid rgba(208, 165, 92, 0.58);
+  box-shadow: inset 0 0 0 9px rgba(255, 252, 240, 0.45), 0 0 28px rgba(120, 200, 242, 0.28);
+  background: conic-gradient(from 0deg, rgba(132, 212, 246, 0.12), rgba(247, 204, 114, 0.22), rgba(255, 255, 255, 0.28), rgba(132, 212, 246, 0.12));
+  animation: sanctum-ring-spin 36s linear infinite;
+  pointer-events: none;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(196, 146, 70, 0.52);
+}
+
+@keyframes sanctum-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Floating Golden Star Crown */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 250, 236, 0.12), rgba(255, 251, 240, 0.92) 22%, rgba(255, 251, 240, 0.92) 78%, rgba(255, 250, 236, 0.12));
+  white-space: nowrap;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars i {
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+  color: #d4c4a8;
+  text-shadow: 0 1px 0 #fffdf4;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars i.is-lit {
+  color: #efb035;
+  text-shadow: 0 1px 0 #fff9df, 0 2px 6px rgba(212, 134, 24, 0.45);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars i.is-ascended {
+  color: #e45d42;
+  text-shadow: 0 1px 0 #fff1d8, 0 2px 8px rgba(224, 82, 54, 0.5);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars small {
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f5e2b5;
+  color: #8b561c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Full-body Cutout Image + Luminous Ground Pedestal */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-live-stage::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 210px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  z-index: 1;
+  background: radial-gradient(ellipse, rgba(212, 166, 86, 0.34), rgba(114, 192, 236, 0.18) 55%, transparent 74%);
+  pointer-events: none;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-cutout {
+  position: relative;
+  z-index: 2;
+  max-height: calc(100% - 14px);
+  max-width: 98%;
+  width: auto;
+  height: calc(100% - 14px);
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 14px 20px rgba(42, 62, 92, 0.24));
+  animation: hero-breathe 4.4s ease-in-out infinite;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes hero-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Floating Bottom-Right Relic Orb (Inspired by inspo-1440.png .portrait-prop) */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb {
+  position: absolute;
+  right: 4px;
+  bottom: 10px;
+  z-index: 5;
+  width: 78px;
+  padding: 6px 4px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border-radius: 16px;
+  border: 2px solid #c9ab78;
+  background: linear-gradient(180deg, rgba(255, 252, 242, 0.94), rgba(244, 232, 205, 0.92));
+  box-shadow: 0 4px 12px rgba(72, 48, 22, 0.18), inset 0 1px 0 #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb:hover {
+  transform: translateY(-3px);
+  border-color: #d89634;
+  box-shadow: 0 8px 18px rgba(176, 114, 30, 0.26), inset 0 1px 0 #fff;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-art {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #b5843c;
+  background: radial-gradient(circle at 35% 30%, #fff7d4, #dfaa4c);
+  overflow: hidden;
+  padding: 3px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-art img,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-art .at-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb b {
+  font-size: 11px;
+  font-weight: 800;
+  color: #6b431d;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb small {
+  font-size: 9px;
+  font-weight: 700;
+  color: #937855;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Combat Power Heroic Plaque */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-power-plaque {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 12px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-crest-ic {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(216, 126, 20, 0.35));
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-label {
+  font-size: 16px;
+  font-weight: 900;
+  color: #c66a16;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 0 #fffaf0;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-value {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  color: #e27810;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 0 #fff9e2, 0 4px 12px rgba(226, 120, 16, 0.24);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-power-plaque.is-rising .power-value {
+  animation: power-pop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes power-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); color: #ff9a1c; }
+  100% { transform: scale(1); }
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-delta {
+  position: absolute;
+  right: 12px;
+  top: -10px;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 900;
+  color: #2e8452;
+  background: #eaf9f0;
+  border: 1px solid #74c295;
+  padding: 2px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(46, 132, 82, 0.2);
+  animation: delta-float 1.8s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes delta-float {
+  0% { opacity: 0; transform: translateY(6px); }
+  18% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(-4px); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Inline EXP Ribbon + 1-Click +1级 Button */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip {
+  flex: none;
+  display: grid !important;
+  gap: 4px !important;
+  padding: 6px 12px !important;
+  border-radius: 12px;
+  background: rgba(255, 250, 238, 0.8);
+  border: 1px solid rgba(204, 174, 122, 0.58);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-meta small {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7c6246;
+  font-variant-numeric: tabular-nums;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-quick-lv-btn {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #b57726;
+  background: linear-gradient(180deg, #f8cf70, #d88f2d);
+  color: #fffdf5;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.75), 0 1.5px 0 #8a5219;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-quick-lv-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip progress {
+  width: 100%;
+  height: 8px !important;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e2d3b2 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip progress::-webkit-progress-bar {
+  background: #e2d3b2;
+  border-radius: 999px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #57b5e2, #f1bd56);
+  border-radius: 999px;
+}
+
+/* 4 Big Circular Tactile Game Medallion Shortcuts (Directly Inspired by inspo-1440.png) */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px 2px 2px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button:hover {
+  transform: translateY(-2px);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .shortcut-orb {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2.5px solid #b89154;
+  background: radial-gradient(circle at 32% 28%, #fffbe2, #e1be79);
+  box-shadow: inset 0 0 0 2px rgba(255, 252, 236, 0.7), 0 3px 0 #8b6735, 0 6px 12px rgba(84, 58, 24, 0.18);
+  padding: 7px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .shortcut-orb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(64, 38, 12, 0.25));
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button.is-current .shortcut-orb {
+  border-color: #d48224;
+  background: radial-gradient(circle at 32% 28%, #fff7cc, #f1ad44);
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 224, 0.85), 0 3px 0 #8b5116, 0 0 16px rgba(238, 162, 52, 0.45);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button b {
+  font-size: 13px;
+  font-weight: 800;
+  color: #5e442c;
+  text-shadow: 0 1px 0 #fffdf5;
+  line-height: 1.1;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button small {
+  font-size: 10px;
+  font-weight: 700;
+  color: #937855;
+  line-height: 1.1;
+}
+
+/* Actionable Notification Dot */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .has-dot::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e9513f;
+  border: 1.5px solid #fffdf5;
+  box-shadow: 0 0 0 2px rgba(233, 81, 63, 0.26);
+  pointer-events: none;
+}
+
+/* Compact 4x2 Core Stat Pills */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-stat-grid {
+  flex: none;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-stat-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 4px !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(202, 171, 118, 0.56) !important;
+  background: rgba(255, 251, 240, 0.84) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-stat-grid dt {
+  font-size: 10px !important;
+  font-weight: 700;
+  color: #8f7757 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-stat-grid dd {
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #4f3a26 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   4. CENTER COLUMN — OPEN LUMINOUS CULTIVATION DESK (.ws-work-pane)
+   ========================================================================== */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  border-radius: 20px;
+  border: 2px solid rgba(196, 158, 98, 0.72);
+  background: linear-gradient(170deg, rgba(255, 252, 244, 0.9) 0%, rgba(247, 238, 217, 0.88) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 253, 246, 0.88),
+    0 18px 42px rgba(68, 46, 20, 0.14);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: linear-gradient(90deg, rgba(246, 232, 200, 0.78), rgba(255, 251, 240, 0.82));
+  border-bottom: 1.5px solid rgba(204, 171, 114, 0.55);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-ic {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(102, 68, 24, 0.22));
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-kicker {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #a17f4d;
+  line-height: 1.1;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-title {
+  margin: 1px 0 0 !important;
+  font-size: 20px;
+  font-weight: 900;
+  color: #5b3b1e;
+  letter-spacing: 0.8px;
+  line-height: 1.2;
+}
+
+/* Sub-tab Game Bookmarks inside the Desk Header */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px !important;
+  flex-wrap: wrap;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(226, 208, 174, 0.55);
+  border: 1px solid rgba(192, 158, 102, 0.52);
+  margin: 0 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections button {
+  position: relative;
+  min-height: 32px !important;
+  padding: 5px 15px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #775b3e !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: none !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections button.has-dot::after {
+  top: 2px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections button:hover {
+  color: #53361a !important;
+  background: rgba(255, 250, 236, 0.72) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections button[aria-pressed="true"] {
+  color: #fffef8 !important;
+  border-color: #a96d24 !important;
+  background: linear-gradient(180deg, #f1bd59 0%, #ce862b 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 218, 0.72), 0 2px 0 #8a531a, 0 4px 10px rgba(154, 96, 26, 0.28) !important;
+  text-shadow: 0 1px 1px rgba(112, 62, 12, 0.55);
+}
+
+/* Smooth Internal Scroll Area */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 14px 18px 20px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #c99d5a transparent;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body::-webkit-scrollbar {
+  width: 7px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body::-webkit-scrollbar-thumb {
+  background: rgba(196, 150, 82, 0.55);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   5. RIGHT COLUMN — PROTRUDING VERTICAL ANIME GAME BOOKMARK RAIL (.ws-rail)
+      Directly inspired by inspo-1440.png's iconic right-edge game tabs!
+   ========================================================================== */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-rail {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 12px 10px 12px 12px;
+  border-left: 3px dashed rgba(186, 150, 96, 0.62);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab {
+  position: relative;
+  width: 100% !important;
+  min-height: 68px !important;
+  padding: 9px 10px 9px 12px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 9px !important;
+  border: 1.5px solid #b5925d !important;
+  border-radius: 6px 16px 16px 6px !important;
+  background: linear-gradient(135deg, #ead19f 0%, #fff7de 48%, #ebd2a2 100%) !important;
+  color: #6b4320 !important;
+  text-align: left !important;
+  box-shadow: inset 0 0 0 2.5px rgba(255, 249, 232, 0.72), 0 4px 0 #957445, 0 8px 16px rgba(84, 58, 22, 0.14) !important;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab:hover {
+  transform: translateX(3px);
+  background: linear-gradient(135deg, #f6dca2 0%, #fffbe8 52%, #f4d694 100%) !important;
+  border-color: #c98f3a !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab[aria-pressed="true"],
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.is-active {
+  transform: translateX(5px);
+  color: #fffdf2 !important;
+  border-color: #9e631f !important;
+  background: linear-gradient(135deg, #cf892f 0%, #f5c364 48%, #bc7722 100%) !important;
+  box-shadow:
+    inset 0 0 0 2.5px rgba(255, 236, 178, 0.56),
+    0 4px 0 #7f4c15,
+    0 10px 22px rgba(164, 102, 24, 0.34) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.is-active::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateY(-50%) rotate(45deg);
+  background: #f5c364;
+  border: 1.5px solid #965d1b;
+  box-shadow: 0 0 10px rgba(245, 195, 100, 0.85);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.has-dot::after {
+  top: 7px;
+  right: 8px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-ic {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 253, 245, 0.65);
+  border: 1px solid rgba(186, 146, 86, 0.45);
+  padding: 3px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab.is-active .rail-tab-ic {
+  background: rgba(255, 248, 224, 0.28);
+  border-color: rgba(255, 243, 198, 0.65);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-ic img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(72, 42, 12, 0.28));
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy {
+  display: grid;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy b {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab.is-active .rail-tab-copy b {
+  color: #fffef5;
+  text-shadow: 0 1.5px 1px rgba(114, 62, 12, 0.65);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy small {
+  font-size: 10px;
+  font-weight: 700;
+  color: #91734d;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab.is-active .rail-tab-copy small {
+  color: #fff3cf;
+}
+
+/* ==========================================================================
+   6. UNIFIED ANIME GAME COMPONENTS — CARDS, BUTTONS, METERS, DIALS, TABLES
+      Complete eradication of teal/white admin dashboard aesthetics!
+   ========================================================================== */
+
+/* Cards & Parchment Sections */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-paper,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-card-block,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-mgmt-card,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-quick-card,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-card,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-title,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-ledger,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-info,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-owner,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-signature,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-feed-box.is-compact-feed,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-hero-card,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .talent-panel,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-detail,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-list {
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(202, 168, 114, 0.6) !important;
+  background: linear-gradient(165deg, rgba(255, 253, 246, 0.94), rgba(248, 240, 222, 0.9)) !important;
+  color: var(--an-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(84, 58, 24, 0.06) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-paper h4,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-card-block h4,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-card-block h5,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-mgmt-card h4,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-mgmt-card h5,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-title h4,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-ledger h4,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-info h4,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-card h3,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-detail h4,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-list h4 {
+  color: #623f1f !important;
+  font-weight: 800 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-kicker,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-label,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .social-kicker {
+  color: #ad7b35 !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-paper p,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-note,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-note {
+  color: #776049 !important;
+}
+
+/* Tactile 3D Beveled Anime Game Buttons */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn {
+  border-radius: 10px !important;
+  border: 1.5px solid #c69f62 !important;
+  background: linear-gradient(180deg, #fffdf6 0%, #f2e4c4 100%) !important;
+  color: #613e1d !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.92), 0 2.5px 0 #b18d54 !important;
+  text-shadow: none !important;
+  transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.12s ease, border-color 0.14s ease !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command:hover:not(:disabled),
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn:hover:not(:disabled) {
+  border-color: #d69635 !important;
+  background: linear-gradient(180deg, #fffef9 0%, #fce8b5 100%) !important;
+  color: #533112 !important;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1.5px 0 #ffffff, 0 3.5px 0 #b18d54, 0 6px 14px rgba(176, 122, 42, 0.2) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command:active:not(:disabled),
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 0 #9f7c46 !important;
+}
+
+/* Primary Golden Game CTA */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command.is-accent,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-gold,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-primary,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-quick-btns .ws-command.is-accent {
+  border: 1.5px solid #a86a20 !important;
+  background: linear-gradient(180deg, #f8cf6e 0%, #d4892a 100%) !important;
+  color: #fffef5 !important;
+  text-shadow: 0 1px 1px rgba(112, 62, 12, 0.65) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 249, 218, 0.8), 0 3px 0 #8a5118, 0 6px 16px rgba(176, 108, 28, 0.26) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command.is-accent:hover:not(:disabled),
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-gold:hover:not(:disabled),
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  border-color: #bd7a27 !important;
+  background: linear-gradient(180deg, #ffdb82 0%, #df9534 100%) !important;
+  color: #ffffff !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command.is-accent small,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-gold .sub,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-primary .sub {
+  color: #fff6db !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command:disabled,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn:disabled {
+  background: #ede4d1 !important;
+  border-color: #d6c7aa !important;
+  color: #a4937a !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 0.72 !important;
+  cursor: not-allowed;
+}
+
+/* Chip / Pill Secondary Controls */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-chip-btn,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-preset-btn,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-subtabs button,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-link {
+  border-radius: 999px !important;
+  border: 1px solid #cca870 !important;
+  background: #fffaf0 !important;
+  color: #6b4b2b !important;
+  font-weight: 700 !important;
+  transition: all 0.14s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-chip-btn:hover:not(:disabled),
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-preset-btn:hover:not(:disabled),
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-subtabs button:hover:not(:disabled),
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-link:hover:not(:disabled) {
+  border-color: #d49032 !important;
+  background: #ffefc8 !important;
+  color: #533112 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-chip-btn.is-accent,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-preset-btn[aria-pressed="true"],
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-subtabs button[aria-pressed="true"] {
+  border-color: #256494 !important;
+  background: linear-gradient(180deg, #4b9ed4, #286ea3) !important;
+  color: #fffef9 !important;
+  box-shadow: 0 2px 0 #18476b !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-chip-btn.is-ghost {
+  background: #f3e7ce !important;
+  color: #7c6347 !important;
+}
+
+/* Star Training Hero Section */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cultivation-star.at-star-training {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 246, 220, 0.85), rgba(246, 232, 198, 0.72));
+  border: 1px solid rgba(212, 168, 92, 0.58);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .star-grades i {
+  font-size: 20px;
+  color: #cfc0a2;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .star-grades i.is-lit {
+  color: #e9a326;
+  text-shadow: 0 1px 0 #fff7d8, 0 2px 6px rgba(224, 146, 24, 0.35);
+}
+
+/* Details Disclosures (Power Breakdown, Stock Drawer, Fusion) */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.ws-paper > summary,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-stock-drawer > summary,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-rule-drawer > summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #785028;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.ws-paper > summary::-webkit-details-marker {
+  display: none;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.ws-paper > summary::after {
+  content: "展开 ▾";
+  font-size: 11px;
+  color: #a48252;
+  font-weight: 700;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.ws-paper[open] > summary::after {
+  content: "收起 ▴";
+}
+
+/* Progress Bars & XP Gauges */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane progress,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-xp-bar,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-gauge {
+  height: 11px !important;
+  border-radius: 999px !important;
+  background: #e2d3b3 !important;
+  border: 1px solid rgba(186, 152, 98, 0.48) !important;
+  overflow: hidden;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane progress::-webkit-progress-bar {
+  background: #e2d3b3;
+  border-radius: 999px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane progress::-webkit-progress-value,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-xp-fill,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-gauge > i {
+  background: linear-gradient(90deg, #d79634, #f5cb6a) !important;
+  border-radius: 999px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-xp-gain {
+  background: linear-gradient(90deg, #56b5e0, #88dcf8) !important;
+}
+
+/* Equipment Blueprint & 5-Piece Rack */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-blueprint {
+  border-radius: 16px !important;
+  border: 1.5px solid #c49c5d !important;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(92, 168, 224, 0.24), transparent 58%),
+    linear-gradient(165deg, #1b3452 0%, #112238 100%) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 232, 178, 0.25), 0 12px 28px rgba(17, 34, 56, 0.24) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-rack-piece {
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(224, 188, 120, 0.45) !important;
+  background: rgba(20, 42, 68, 0.84) !important;
+  color: #fff3d6 !important;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-rack-piece:hover {
+  transform: translateY(-2px);
+  border-color: #f4c868 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-rack-piece[aria-pressed="true"] {
+  border-color: #ffd87d !important;
+  background: linear-gradient(160deg, rgba(46, 98, 148, 0.95), rgba(24, 58, 94, 0.96)) !important;
+  box-shadow: 0 0 0 2px rgba(255, 216, 125, 0.45), 0 8px 18px rgba(12, 26, 46, 0.4) !important;
+}
+
+/* Astrolabe Dial (Gems, Chips, Potential, Curios) — Celestial Starry Indigo framed in Antique Gold */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-visual,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-instrument {
+  border-radius: 16px !important;
+  border: 2px solid #c99e56 !important;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(96, 184, 240, 0.24), transparent 58%),
+    linear-gradient(165deg, #1b3152 0%, #101f36 100%) !important;
+  color: #fff2d4 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 234, 184, 0.25), 0 12px 26px rgba(16, 31, 54, 0.26) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-visual small,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-instrument-title small {
+  color: #8fd2f6 !important;
+  letter-spacing: 1.5px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-visual h4,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-instrument-title b {
+  color: #ffefc4 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-visual p {
+  color: #c2d7ec !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-visual-subbtns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-visual-subbtns > button {
+  grid-column: auto !important;
+  font-size: 12px !important;
+  padding: 7px 8px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-curio-slot {
+  width: 100% !important;
+  max-width: 240px;
+  aspect-ratio: auto !important;
+  min-height: 176px;
+  padding: 18px 14px !important;
+  margin: 8px auto !important;
+  gap: 8px !important;
+  border-radius: 18px !important;
+  border: 2px solid #d5ab60 !important;
+  background: radial-gradient(circle at 50% 35%, rgba(68, 128, 186, 0.34), rgba(18, 36, 62, 0.9) 72%) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 236, 186, 0.28), 0 8px 20px rgba(8, 18, 34, 0.38) !important;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-curio-slot:hover {
+  transform: translateY(-2px);
+  border-color: #ffe08c !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-curio-slot strong {
+  color: #fff3d2 !important;
+  font-size: 15px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-curio-slot small {
+  color: #bdd4ec !important;
+  font-size: 11px !important;
+}
+
+/* Star Milestones, XP Ledger, Training, Individual Values, Equipment Readouts */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route ol {
+  gap: 8px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li {
+  border-radius: 10px !important;
+  border: 1px solid rgba(202, 168, 114, 0.55) !important;
+  border-left: 3.5px solid #c9ab78 !important;
+  background: rgba(255, 252, 244, 0.88) !important;
+  padding: 8px 10px !important;
+  color: var(--an-ink-soft) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li.is-active,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li.is-active {
+  border-color: #d6a244 !important;
+  border-left-color: #d68d24 !important;
+  background: linear-gradient(135deg, #fff5d4, #fbe6b0) !important;
+  color: #6b4319 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li.is-active em,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li.is-active em {
+  color: #2e7e55 !important;
+  font-weight: 800 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li.is-next,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li.is-next {
+  border-color: #5eaad6 !important;
+  border-left-color: #2e7aad !important;
+  background: linear-gradient(135deg, #f4fbff, #e6f3fb) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li b,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li b {
+  color: #5b3a1b !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-ledger {
+  border-radius: 14px !important;
+  border: 1.5px solid #c99d54 !important;
+  border-left: 4px solid #f5c663 !important;
+  background: linear-gradient(135deg, #1d3757 0%, #142740 100%) !important;
+  color: #fff6dc !important;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 186, 0.22), 0 8px 20px rgba(20, 39, 64, 0.22) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-ledger small,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-ledger span {
+  color: #c8def2 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-ledger em {
+  color: #f6cf78 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-chapters > div {
+  border-radius: 10px !important;
+  border: 1px solid rgba(202, 168, 114, 0.55) !important;
+  background: rgba(255, 252, 244, 0.9) !important;
+  padding: 9px 11px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-chapters b {
+  color: #6b431d !important;
+}
+
+/* Training Panels (Breakthrough / Effort / Skills) */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-panel {
+  border-block: 0 !important;
+  padding: 10px 0 4px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost {
+  max-width: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)) !important;
+  gap: 8px !important;
+  margin: 10px 0 14px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px !important;
+  border-radius: 11px !important;
+  border: 1px solid #d5ba8b !important;
+  background: #fffcf4 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #846a4a;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost dd {
+  font-size: 15px;
+  font-weight: 800;
+  color: #54371b;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost dd small.is-met {
+  color: #2e7e55 !important;
+  font-weight: 800;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost dd small.is-miss {
+  color: #c44a3c !important;
+  font-weight: 800;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-effort button {
+  border-radius: 10px !important;
+  border: 1px solid rgba(202, 168, 114, 0.45) !important;
+  background: rgba(255, 252, 244, 0.86) !important;
+  padding: 8px 10px !important;
+  margin-bottom: 4px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-effort button[aria-pressed="true"] {
+  border-color: #d48c28 !important;
+  background: #fff2cc !important;
+  box-shadow: inset 4px 0 0 #d48c28 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-effort-route .current,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-effort-route .done {
+  background: linear-gradient(180deg, #e7a742, #c67c22) !important;
+  border-color: #a9671c !important;
+  color: #fffef5 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-budget,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-promote,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-energy,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-lines > section {
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #d5ba8b !important;
+  background: rgba(255, 252, 244, 0.92) !important;
+}
+
+/* Equipment Readout & Forecast Tiles */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-readout {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 10px 0 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-readout > div {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #d8bf92;
+  background: #fffdf6;
+  text-align: center;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-readout dt {
+  font-size: 11px;
+  color: #8c7353;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-readout dd {
+  margin: 2px 0 0;
+  font-size: 15px !important;
+  font-weight: 900;
+  color: #5c3a1a;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-forecast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 10px;
+  padding: 9px 12px;
+  margin: 8px 0 10px;
+  border-radius: 10px;
+  background: #f8eed8;
+  border: 1px solid #d9c093;
+  font-size: 12px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-forecast span { color: #8c7252; font-weight: 700; }
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-forecast b { color: #2b7a52; font-weight: 800; }
+
+/* Individual Values (潜能 · 个体洗练) Full Sunlit Harmony */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual {
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(202, 168, 114, 0.6) !important;
+  background: linear-gradient(165deg, rgba(255, 253, 246, 0.95), rgba(248, 240, 222, 0.92)) !important;
+  color: var(--an-ink) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .radar-stat strong {
+  color: #24689a !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 0 #fffef8;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .radar-stat > span {
+  color: #6b5239 !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .radar-lock {
+  background: #f6ead0 !important;
+  border: 1px solid #cfb27f !important;
+  color: #7d5d36 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .radar-stat.locked .radar-lock {
+  background: #ffeaad !important;
+  border-color: #d28a2c !important;
+  color: #9e5c14 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .iv-summary strong {
+  color: #b66c18 !important;
+  font-weight: 900 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .table-head {
+  background: #efe2c4 !important;
+  color: #6f5333 !important;
+  font-weight: 800 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .iv-row {
+  color: #4f3a26 !important;
+  border-top-color: rgba(196, 162, 108, 0.4) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .lock-prices > span {
+  border-radius: 8px !important;
+  border-color: #d4b888 !important;
+  background: #fffcf4 !important;
+  color: #775c3e !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .lock-prices .active {
+  border-color: #d48c28 !important;
+  background: #ffefc2 !important;
+  color: #8b5012 !important;
+  font-weight: 800;
+}
+
+/* Submodal Inventory Quantity Accent */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-bag-stage .ws-inventory > button em,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-bag-stage .curio-bag > button em {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f6e7c4;
+  color: #8f5718;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  flex: none;
+}
+
+/* Tablet Equipment Single Column Comfort */
+@media (max-width: 1180px) {
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout,
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-signature,
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-sets-strip,
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-weapon-extra {
+    grid-column: 1 !important;
+  }
+}
+
+/* Never let floating item tooltips block clicks */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .item-tooltip {
+  pointer-events: none !important;
+}
+
+/* Clean 2-Column Equipment Layout (No awkward rune sidebar!) */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip {
+  display: grid !important;
+  grid-template-columns: minmax(238px, 0.88fr) minmax(0, 1.32fr) !important;
+  gap: 14px !important;
+  align-items: start !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip > .at-blueprint {
+  grid-column: 1;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip > .at-gear-info {
+  grid-column: 2;
+  padding: 14px 16px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip > .at-sets-strip {
+  grid-column: 1 / -1 !important;
+  order: 3 !important;
+  padding: 12px 14px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-sets-strip .at-set-ledger ol {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
+  gap: 8px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip > .at-weapon-extra {
+  grid-column: 1 / -1 !important;
+  order: 4 !important;
+  display: grid;
+  gap: 12px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-weapon-extra > .at-signature {
+  grid-column: auto !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rune-reform-drawer {
+  padding: 10px 14px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rune-reform-drawer > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  color: #7a5228;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rune-reform-drawer > .ws-paper {
+  margin-top: 10px;
+  border: 0 !important;
+  padding: 6px 0 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Equipment Upgrade & Star-Up Stat/Power Forecast Cards */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+
+@media (max-width: 640px) {
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-forecast-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #d5ba8b;
+  background: linear-gradient(160deg, #fffdf6, #f7ebd2);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-card.is-star {
+  border-color: #c9a670;
+  background: linear-gradient(160deg, #fffdf7, #f5e6cb);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed rgba(190, 152, 92, 0.45);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-head b {
+  font-size: 12px;
+  font-weight: 900;
+  color: #6b431c;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-head small {
+  font-size: 10px;
+  font-weight: 700;
+  color: #997950;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row span {
+  color: #856b4c;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row strong {
+  color: #54371b;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row em {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e3f6eb;
+  color: #217548;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row.is-auto {
+  padding-top: 4px;
+  border-top: 1px dotted rgba(190, 152, 92, 0.4);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row.is-auto em {
+  background: #ffefc4;
+  color: #a15d12;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-reqs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 3px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-reqs span {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-reqs span.is-met {
+  background: #e6f6ec;
+  color: #26784c;
+  border: 1px solid #9bd1b2;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-reqs span.is-miss {
+  background: #fceee9;
+  color: #b74736;
+  border: 1px solid #e6b4a9;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-max {
+  margin: 4px 0 !important;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2b7a52 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-actions {
+  display: grid !important;
+  gap: 8px !important;
+  margin-top: 4px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-actions button {
+  min-height: 44px !important;
+  padding: 8px 14px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-actions button.is-star-btn:not(:disabled) {
+  border-color: #276696 !important;
+  background: linear-gradient(180deg, #52a4db 0%, #2a71a7 100%) !important;
+  color: #fffef9 !important;
+  text-shadow: 0 1px 1px rgba(15, 42, 68, 0.55) !important;
+  box-shadow: inset 0 1.5px 0 rgba(210, 242, 255, 0.72), 0 3px 0 #18476b !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-actions button.is-star-btn:not(:disabled) small {
+  color: #e4f5ff !important;
+}
+
+/* Character Star-Up Attribute & Power Forecast Box */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .growth-forecast-box {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #d7b26d;
+  background: linear-gradient(155deg, #fffdf5 0%, #f8ebd0 100%);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-head > span {
+  font-size: 13px;
+  font-weight: 900;
+  color: #7c4d1a;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-power {
+  font-size: 14px;
+  font-weight: 900;
+  color: #c26a12;
+  font-variant-numeric: tabular-nums;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-power em {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e4f7ec;
+  border: 1px solid #86cca2;
+  color: #1f7446;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(202, 168, 114, 0.52);
+  background: rgba(255, 253, 247, 0.92);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-stat b {
+  color: #7f6343;
+  font-weight: 800;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-stat span {
+  color: #553b22;
+  font-weight: 700;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-stat em {
+  font-style: normal;
+  color: #217548;
+  font-weight: 900;
+}
+
+/* Dedicated Skills Tab Polish */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-energy {
+  margin-bottom: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-pool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-pool-head h4 {
+  margin: 0 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-pool-head b {
+  color: #c86d16;
+  font-size: 18px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-pool-buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-comparison th {
+  background: #efe2c4 !important;
+  color: #694b2a !important;
+  font-weight: 800;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-comparison td {
+  background: #fffdf7 !important;
+  color: #4f3822 !important;
+  font-weight: 700;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Collapsible Chip Resonance & Dual-Protocol Config Drawer with Guidance */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.art-config-drawer {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+  background: linear-gradient(90deg, rgba(248, 236, 208, 0.72), rgba(255, 252, 244, 0.85));
+  transition: background 0.14s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-summary::-webkit-details-marker {
+  display: none;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-summary:hover {
+  background: linear-gradient(90deg, rgba(250, 232, 190, 0.88), rgba(255, 252, 244, 0.95));
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-title h5 {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  color: #623f1f !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-toggle {
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: #9e6520;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #d5b47a;
+  background: #fffaf0;
+  white-space: nowrap;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-toggle::after {
+  content: "展开配置 ▾";
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.art-config-drawer[open] .art-config-toggle::after {
+  content: "收起配置 ▴";
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-guide-banner {
+  margin: 0 !important;
+  padding: 9px 14px;
+  font-size: 12px !important;
+  line-height: 1.55;
+  color: #6f5230 !important;
+  background: linear-gradient(90deg, rgba(255, 247, 224, 0.92), rgba(245, 250, 255, 0.88));
+  border-top: 1px dashed rgba(202, 168, 114, 0.52);
+  border-bottom: 1px dashed rgba(202, 168, 114, 0.52);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-guide-banner b {
+  color: #9c5b15;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-body {
+  display: grid;
+  gap: 14px;
+  padding: 12px 14px 14px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-section {
+  display: grid;
+  gap: 8px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-subhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-subhead b {
+  font-size: 13px;
+  font-weight: 900;
+  color: #5c3a1a;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-subhead small {
+  font-size: 11px;
+  color: #8b7252;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-resonance-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-resonance-pills .art-preset-btn {
+  padding: 5px 11px !important;
+  font-size: 12px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-protocol-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+  gap: 8px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-body .art-inline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-quick-slot {
+  border-radius: 10px !important;
+  border: 1.5px solid #d4b98a !important;
+  background: #fffbf2 !important;
+  color: var(--an-ink) !important;
+  transition: all 0.14s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-quick-slot:hover {
+  border-color: #d69635 !important;
+  background: #fff2cf !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-quick-slot[aria-pressed="true"] {
+  border-color: #c97f22 !important;
+  background: linear-gradient(180deg, #fff5d4, #fbe3a3) !important;
+  box-shadow: inset 0 0 0 1px #d48928 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-empty-stage {
+  border-radius: 14px !important;
+  border: 1.5px dashed #caa972 !important;
+  background: rgba(255, 249, 234, 0.78) !important;
+  color: var(--an-ink) !important;
+}
+
+/* Awakening Branches & Skill Cards */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .growth-branch,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-skills article,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-affix-card,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-choice-card,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .iv-table {
+  border-radius: 12px !important;
+  border: 1.5px solid #d5ba8b !important;
+  background: rgba(255, 251, 242, 0.92) !important;
+  color: var(--an-ink) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .growth-branch.selected,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-choice-card.is-selected {
+  border-color: #d28a2c !important;
+  background: linear-gradient(160deg, #fff7dd, #fae6b4) !important;
+  box-shadow: inset 0 0 0 1px rgba(210, 138, 44, 0.45) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-pill-meta,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-mini-chip,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-tag {
+  background: #f5ead2 !important;
+  border: 1px solid #d4b98b !important;
+  color: #6b4b2b !important;
+}
+
+/* Missing Material Quick-Supply Strip */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cultivation-sources.is-compact-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(218, 152, 58, 0.55) !important;
+  background: linear-gradient(90deg, rgba(255, 245, 218, 0.92), rgba(255, 250, 236, 0.92)) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-tag {
+  font-size: 12px;
+  font-weight: 800;
+  color: #a66218 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-pill-group {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid #cfa564;
+  background: #fffdf6;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(112, 74, 24, 0.08);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-pill-group .cs-pill-btn {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 4px 9px !important;
+  color: #5c4024 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-pill-group .cs-pill-btn b {
+  color: #2b6f9e !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-instant-btn {
+  border: 0;
+  border-left: 1px solid #dfc18c;
+  background: linear-gradient(180deg, #f8cf70, #d88f2d);
+  color: #fffef6;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 5px 9px;
+  cursor: pointer;
+  text-shadow: 0 1px 1px rgba(112, 62, 12, 0.55);
+  transition: filter 0.12s ease;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-instant-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   7. UNIFIED ANIME GAME SUBMODALS & DIALOGS (#ws-submodal, dialog)
+   ========================================================================== */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-submodal-mask {
+  background: rgba(18, 30, 48, 0.56) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-submodal-card,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) dialog.xp-picker,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) dialog.ws-growth-confirm,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) dialog.workshop-confirm {
+  border-radius: 20px !important;
+  border: 3px solid #bd9356 !important;
+  background: linear-gradient(175deg, #fffdf6 0%, #f6ebd4 100%) !important;
+  color: var(--an-ink) !important;
+  box-shadow: inset 0 0 0 2px rgba(255, 252, 242, 0.88), 0 26px 70px rgba(14, 24, 42, 0.45) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-head {
+  background: linear-gradient(180deg, #f4d799 0%, #e4b96c 100%) !important;
+  border-bottom: 1.5px solid #b88b47 !important;
+  padding: 13px 18px !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-kicker {
+  color: #7c4e1d !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-title-wrap h3 {
+  color: #5e3614 !important;
+  text-shadow: 0 1px 0 rgba(255, 249, 224, 0.8);
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-subtitle {
+  color: #764f25 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-tabs {
+  background: rgba(255, 248, 226, 0.65) !important;
+  border: 1px solid rgba(164, 114, 48, 0.45) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-tab {
+  color: #734c22 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-tab.is-active {
+  background: linear-gradient(180deg, #4b9ed4, #286ea3) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 0 #18476b !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-close {
+  border: 1.5px solid #a97a3a !important;
+  background: #fff6dc !important;
+  color: #72451d !important;
+  font-weight: 800;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-close:hover {
+  background: #f9d890 !important;
+  color: #532c0d !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-slot-bar {
+  background: rgba(242, 229, 200, 0.82) !important;
+  border-bottom: 1px solid #d5ba8b !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-slot-pill,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .loadout-slot-card,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-compare-card,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-bag-stage .ws-inventory > button,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-bag-stage .curio-bag > button {
+  border: 1.5px solid #d4b888 !important;
+  background: #fffdf6 !important;
+  color: var(--an-ink) !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-slot-pill.is-active,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .loadout-slot-card.is-active,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-bag-stage .ws-inventory > button.is-selected,
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-bag-stage .curio-bag > button.is-selected {
+  border-color: #d28a2c !important;
+  background: #fff1c9 !important;
+  box-shadow: inset 0 0 0 1px #d28a2c !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-primary-ops {
+  background: rgba(246, 234, 206, 0.78) !important;
+  border-color: #d4b582 !important;
+}
+
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-search {
+  border-color: #caa972 !important;
+  background: #fffef9 !important;
+  color: var(--an-ink) !important;
+}
+
+/* Toast Notification — Game Banner Style */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ui-toast {
+  background: linear-gradient(135deg, #213a56, #162940) !important;
+  color: #fff4d2 !important;
+  border: 2px solid #dfa94e !important;
+  border-radius: 999px !important;
+  padding: 9px 22px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 12px 32px rgba(14, 26, 44, 0.4) !important;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE TABLET (<= 1120px) & MOBILE (<= 767px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar {
+    min-height: 58px;
+    padding: 6px 14px !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-crest { width: 38px; height: 38px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles strong { font-size: 18px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles small { display: none; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop) {
+    padding: 4px 12px 10px !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-workshop.anime-workshop-grid {
+    grid-template-columns: 300px minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    gap: 10px 14px !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-rail {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    border-left: 0;
+    padding: 0;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav {
+    flex-direction: row !important;
+    gap: 8px !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab {
+    flex: 1 1 0;
+    min-height: 48px !important;
+    padding: 6px 10px !important;
+    border-radius: 12px !important;
+    justify-content: center !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.is-active {
+    transform: translateY(-1px);
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.is-active::before {
+    display: none;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy small { display: none; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-sanctum-stage { grid-column: 1; grid-row: 2; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane { grid-column: 2; grid-row: 2; }
+}
+
+@media (max-width: 767px) {
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar {
+    display: flex !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 6px 10px !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-crest { width: 32px; height: 32px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles strong { font-size: 16px; letter-spacing: 1px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-right { gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .res.hud-currency {
+    display: inline-flex !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    min-width: 0 !important;
+    padding: 2px 4px 2px 2px !important;
+    gap: 4px !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-ic { width: 22px; height: 22px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .hud-copy .res-label { display: none !important; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .hud-copy .res-val { font-size: 12px !important; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-plus { width: 19px; height: 19px; font-size: 12px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn {
+    height: 30px;
+    padding: 0 8px 0 6px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn img { width: 17px; height: 17px; }
+
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop) {
+    padding: 4px 8px 10px !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop) > .mb-scroll {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-workshop.anime-workshop-grid {
+    height: auto !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    gap: 10px !important;
+    padding-bottom: 18px !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-sanctum-stage {
+    grid-column: 1;
+    grid-row: 1;
+    height: auto;
+    padding: 2px 4px 2px !important;
+    gap: 5px !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-live-stage {
+    flex: none;
+    height: 192px;
+    min-height: 192px;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring { width: 176px; height: 176px; margin-left: -88px; margin-top: -88px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-glow { width: 196px; height: 196px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-nameplate { margin: 0 8px; padding: 4px 16px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-title-name { font-size: 21px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-value { font-size: 25px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .shortcut-orb { width: 42px; height: 42px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-rail {
+    grid-column: 1;
+    grid-row: 2;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 4px 0;
+    background: linear-gradient(180deg, rgba(246, 236, 214, 0.96), rgba(246, 236, 214, 0.88));
+    backdrop-filter: blur(8px);
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab {
+    flex-direction: column !important;
+    min-height: 54px !important;
+    padding: 5px 2px !important;
+    gap: 3px !important;
+    text-align: center !important;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-ic { width: 24px; height: 24px; padding: 2px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy b { font-size: 11px; letter-spacing: 0; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane {
+    grid-column: 1;
+    grid-row: 3;
+    height: auto;
+    overflow: visible;
+  }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-top { padding: 10px 12px; gap: 8px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-title { font-size: 17px; }
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body { overflow: visible; padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring,
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-cutout,
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-power-plaque.is-rising .power-value,
+  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-delta {
+    animation: none !important;
+  }
+}

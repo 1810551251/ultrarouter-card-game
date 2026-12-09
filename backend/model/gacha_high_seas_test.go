@@ -708,16 +708,21 @@ func TestGachaEveryHardNightmareStageAwardsFarmableCardShards(t *testing.T) {
 		levels = append(levels, level)
 	}
 	for chapterIndex, chapter := range gachaVoyage.Chapters {
-		wantRarities := voyageCardShardRarities(levels[chapterIndex])
+		level := levels[chapterIndex]
 		for _, mode := range []string{"hard", "nightmare"} {
 			for _, id := range chapter.Routes[mode] {
 				point := gachaVoyage.Stages[id]
-				require.Equal(t, wantRarities, point.CardShardRarities, "%s", id)
+				require.Len(t, point.CardShardDrops, 1, "%s", id)
 				candidates := gachaVoyageCardShardCandidates(point)
-				require.NotEmpty(t, candidates, "%s", id)
+				require.Len(t, candidates, 1, "%s", id)
 				for _, girl := range candidates {
 					require.True(t, gachaCardCanDropFromVoyage(girl), "%s", girl.ID)
-					require.True(t, slices.Contains(wantRarities, girl.Rarity), "%s", girl.ID)
+					if girl.Rarity == "SR" {
+						require.GreaterOrEqual(t, level, 60, "%s", id)
+					}
+					if girl.Rarity == "SSR" {
+						require.GreaterOrEqual(t, level, 100, "%s", id)
+					}
 				}
 
 				state := newGachaState(time.Now())
@@ -729,14 +734,14 @@ func TestGachaEveryHardNightmareStageAwardsFarmableCardShards(t *testing.T) {
 				}
 				drops, err := awardGachaVoyageCardShards(state, point, 3)
 				require.NoError(t, err, "%s", id)
-				require.Len(t, drops, 3, "%s", id)
+				require.Equal(t, []string{fmt.Sprintf("%s碎片 ×%d", candidates[0].Name, point.CardShardDrops[0].Amount*3)}, drops, "%s", id)
 				after := 0
 				for _, girl := range gachaCatalog.Girls {
 					if own := state.Girls[girl.ID]; own != nil {
 						after += own.Shards
 					}
 				}
-				require.Equal(t, before+3, after, "each repeat or sweep count awards one random shard")
+				require.Equal(t, before+point.CardShardDrops[0].Amount*3, after, "each repeat or sweep awards the published fixed shard")
 			}
 		}
 	}

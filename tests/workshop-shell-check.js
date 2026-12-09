@@ -49,7 +49,7 @@ function fixture(t) {
 test('cultivation exposes five modules, preserves direct equipment tabs and separates dossier content', t => {
   const {api,d,state,calls} = fixture(t), before = JSON.stringify(state);
   api.openWorkshop('c01');
-  assert.deepEqual([...d.querySelectorAll('[data-workshop-module]')].map(button => button.textContent),['养成','觉醒','装备','星盘','档案']);
+  assert.deepEqual([...d.querySelectorAll('[data-workshop-module]')].map(button => button.querySelector('b').textContent),['养成','觉醒','装备','星盘','档案']);
   assert.equal(d.querySelector('[data-workshop-tab="vigil"]'),null);
   assert.equal(d.querySelector('[data-workshop-tab="dispatch"]'),null);
   assert.equal(d.querySelector('.ws-tree'),null);
@@ -60,6 +60,8 @@ test('cultivation exposes five modules, preserves direct equipment tabs and sepa
     assert.deepEqual([...d.querySelectorAll('[data-workshop-tab]')].map(button => button.dataset.workshopTab),['gems','chips']);
   }
   api.selectWorkshopModule('archive');
+  assert.equal(api.currentWorkshop().tab,'skills');
+  api.selectWorkshopTab('archive');
   const girl = api.GIRLS.find(girl => girl.id === 'c01');
   assert.ok(d.querySelector('.ws-archive').textContent.includes(girl.desc));
   assert.ok(d.querySelector('.ws-skills').textContent.includes(girl.skills.normal.name));
@@ -80,7 +82,7 @@ test('module keyboard navigation and character switching retain the active culti
   let prevented = false;
   api.workshopModuleKey({target:d.querySelector('[data-workshop-module="astrolabe"]'),key:'ArrowRight',preventDefault:()=>{prevented=true;}});
   assert.equal(prevented,true);
-  assert.equal(api.currentWorkshop().tab,'archive');
+  assert.equal(api.currentWorkshop().tab,'skills');
   assert.equal(d.activeElement.dataset.workshopModule,'archive');
   api.workshopModuleKey({target:d.activeElement,key:'Home',preventDefault:()=>{}});
   assert.equal(api.currentWorkshop().tab,'overview');

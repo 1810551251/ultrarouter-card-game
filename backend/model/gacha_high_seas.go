@@ -221,7 +221,6 @@ func appendVoyagePrize(chest *GachaVoyageChest, prize GachaVoyagePrize) {
 
 func configureVoyageRewards(book *GachaVoyageCatalog) {
 	for index, chapter := range book.Chapters {
-		chapterLevel := voyageChapterLevel(book, index)
 		for tier, mode := range []string{"story", "hard", "nightmare"} {
 			for _, id := range chapter.Routes[mode] {
 				point := book.Stages[id]
@@ -229,7 +228,6 @@ func configureVoyageRewards(book *GachaVoyageCatalog) {
 				if tier > 0 {
 					point.DailyLimit = 3
 					point.ExtraSweepPrice = []int{0, 25, 40}[tier]
-					point.CardShardRarities = voyageCardShardRarities(chapterLevel)
 				}
 				if tier == 0 {
 					point.ShardSR, point.ShardSSR = 0, 0
@@ -260,17 +258,6 @@ func configureVoyageRewards(book *GachaVoyageCatalog) {
 			}
 		}
 	}
-}
-
-func voyageCardShardRarities(level int) []string {
-	rarities := []string{"B", "A", "R", "S"}
-	if level >= 60 {
-		rarities = append(rarities, "SR")
-	}
-	if level >= 100 {
-		rarities = append(rarities, "SSR")
-	}
-	return rarities
 }
 
 func voyageCardPrize(id string) (*GachaGirl, bool) {

@@ -26,7 +26,7 @@ const SUBPAGE_META = {
   "page-arena": { title: "演武竞技场", kicker: "星霜演武场", parent: "page-stage", rule: "arena", currency: () => ["竞技币", formatCurrency(SAVE?.mats?.arena_coin ?? 0)] },
   "page-codex": { title: "伙伴图鉴名册", kicker: "角色档案库", parent: "page-squad", rule: "codex", currency: () => ["已解锁", `${Object.values(SAVE?.girls || {}).filter(g => g?.star > 0).length}/${typeof GIRLS !== "undefined" ? GIRLS.length : 0}`] },
   "page-adventure": { title: "冒险之路", kicker: "高难探索", parent: "page-stage", rule: "adventure", currency: () => ["冒险币", formatCurrency(SAVE?.mats?.adventure_coin ?? 0)] },
-  "page-tower": { title: "试炼之塔", kicker: "长夜登临", parent: "page-stage", rule: "tower", currency: () => ["试炼币", formatCurrency(SAVE?.mats?.trial_coin ?? 0)] },
+  "page-tower": { title: "试炼之塔", kicker: "晴空圣塔 · 登临试炼", parent: "page-stage", rule: "tower", currency: () => ["试炼币", formatCurrency(SAVE?.mats?.trial_coin ?? 0)] },
   "page-bounty": { title: "赏金竞技场", kicker: "三队淘汰赛", parent: "page-stage", rule: "bounty", currency: () => ["赏金币", formatCurrency(SAVE?.mats?.bounty_coin ?? 0)] },
   "page-guildwar": { title: "公会战与资源岛", kicker: "舰队争霸", parent: "page-stage", rule: "guildwar", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
   "page-festival": { title: "港口活动", kicker: "庆典布告栏", parent: "page-captain", rule: "festival", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
@@ -55,6 +55,12 @@ function renderSubpageBar(pageId) {
   if (title) title.textContent = meta.title;
   const currencyBox = document.getElementById("subpage-currency");
   if (currencyBox) {
+    const tower = activePage === 'page-tower';
+    currencyBox.tabIndex = tower ? 0 : -1;
+    currencyBox.onclick = tower ? () => towerOpenPanel('shop') : null;
+    currencyBox.onkeydown = tower ? event => { if(['Enter',' '].includes(event.key)){event.preventDefault();towerOpenPanel('shop');} } : null;
+    if(tower){currencyBox.setAttribute('role','button');currencyBox.setAttribute('aria-label','试炼币，打开试炼商店');}
+    else {currencyBox.removeAttribute('role');currencyBox.removeAttribute('aria-label');}
     if (SAVE && typeof meta.currency === "function") {
       const [cLabel, cVal] = meta.currency();
       currencyBox.hidden = false;
@@ -1693,13 +1699,46 @@ async function confirmGirlTalent(id, talent) {
   toast(`已选择${TALENTS[talent].name}专精`);
 }
 
+// Optional presentation estimate. Current reform ratings are supplied only by the server.
+function previewGirlGrowth(girlId, mutator) {
+  if (!SAVE?.girls?.[girlId] || SAVE.reform_edition === 1 || typeof reformUI === 'function' && reformUI()) return null;
+  const authoritative = SAVE;
+  try {
+    SAVE = {...authoritative, girls:{...authoritative.girls}, card_power:{...authoritative.card_power}, squad_power:{...authoritative.squad_power}};
+    delete SAVE.card_power[girlId]; delete SAVE.squad_power[girlId];
+    const beforeStats=finalStats(girlId),beforePower=powerOf(girlId);
+    SAVE.girls[girlId]=JSON.parse(JSON.stringify(authoritative.girls[girlId]));
+    mutator(SAVE.girls[girlId]);
+    const afterStats=finalStats(girlId),afterPower=powerOf(girlId);
+    return {beforeStats,afterStats,beforePower,afterPower,powerDelta:afterPower-beforePower};
+  } finally { SAVE=authoritative; }
+}
+
 function starTrainingMarkup(id) {
   const girl = GIRLS.find(entry => entry.id === id), own = SAVE.girls[id];
   const step = growthStarStep(girl, own), mat = MAT_BY_RARITY[girl.rarity];
   const dedicated = !!cultivationRules()?.shards, shards = (own.shards || 0) + (dedicated ? 0 : growthDust(girl));
   const limit = growthStarMax();
   const groups = [1,7].filter(first => first <= limit).map(first => `<span class="star-grade-group" data-star-tier="${first === 1 ? 1 : 2}">${Array.from({length:Math.min(6,limit - first + 1)}, (_, index) => `<i data-star-index="${first+index}" class="${first+index <= own.star ? "is-lit" : ""}">${first+index <= own.star ? "★" : "☆"}</i>`).join("")}</span>`).join("");
-  return `<section class="cultivation-star at-star-training" data-current-star="${own.star}"><div><h4>星级突破 · ${own.star}/${limit} 星 ${typeof atelierCrest === "function" ? atelierCrest(own.star) : ""}</h4><div class="star-grades" aria-hidden="true">${groups}</div>${step ? `<p>${dedicated ? "本卡专属碎片" : "碎片与可用尘"} ${shards}/${step.shards} · ${MATS[mat].name} ${SAVE.mats[mat] || 0}/${step.material}${step.awakening ? ` · 角色觉醒 ${own.awakening || 0}/${step.awakening} 阶` : ""}</p>` : "<p>已达到最高星级</p>"}</div><button type="button" class="gbtn gbtn-sm gbtn-gold" data-cultivation-action="star" onclick="starUp('${id}')" ${step?.ready ? "" : "disabled"}><span>${step ? `升至 ${step.next} 星` : "已满星"}</span></button>${typeof atelierMilestones === "function" ? atelierMilestones(id) : ""}</section>`;
+  let forecastHtml = "";
+  if (step) {
+    const pv = previewGirlGrowth(id, clone => { clone.star = step.next; });
+    if (pv) {
+      const statDefs = [["hp","生命"],["atk","物攻"],["def","物防"],["spAtk","特攻"],["spDef","特防"],["spd","速度"]];
+      const deltas = statDefs.map(([k, label]) => {
+        const b = pv.beforeStats[k] || 0, a = pv.afterStats[k] || 0, d = a - b;
+        return d > 0 ? `<span class="fc-stat"><b>${label}</b><span>${b.toLocaleString()} → ${a.toLocaleString()}</span><em>+${d.toLocaleString()}</em></span>` : "";
+      }).filter(Boolean).join("");
+      forecastHtml = `<div class="growth-forecast-box">
+        <div class="fc-head">
+          <span>✦ 升至 ${step.next} 星 · 属性提升预测</span>
+          <strong class="fc-power">战力 ${pv.beforePower.toLocaleString()} → ${pv.afterPower.toLocaleString()} <em>${pv.powerDelta >= 0 ? "+" : ""}${pv.powerDelta.toLocaleString()}</em></strong>
+        </div>
+        ${deltas ? `<div class="fc-grid">${deltas}</div>` : ""}
+      </div>`;
+    }
+  }
+  return `<section class="cultivation-star at-star-training" data-current-star="${own.star}"><div><h4>星级突破 · ${own.star}/${limit} 星 ${typeof atelierCrest === "function" ? atelierCrest(own.star) : ""}</h4><div class="star-grades" aria-hidden="true">${groups}</div>${step ? `<p>${dedicated ? "本卡专属碎片" : "碎片与可用尘"} ${shards}/${step.shards} · ${MATS[mat].name} ${SAVE.mats[mat] || 0}/${step.material}${step.awakening ? ` · 角色觉醒 ${own.awakening || 0}/${step.awakening} 阶` : ""}</p>` : "<p>已达到最高星级</p>"}</div><button type="button" class="gbtn gbtn-sm gbtn-gold" data-cultivation-action="star" onclick="starUp('${id}')" ${step?.ready ? "" : "disabled"}><span>${step ? `升至 ${step.next} 星` : "已满星"}</span></button>${forecastHtml}${typeof atelierMilestones === "function" ? atelierMilestones(id) : ""}</section>`;
 }
 
 function cultivationOptions(id) {
@@ -2052,7 +2091,7 @@ function legacyStageDetailHTML(s, inVoyage = false) {
         ${cultivationRules()?.artifacts && (s.relicTier || s.hasBoss) ? stageItemReward(s.relicTier ? "chip_ticket" : "gem_ticket","×1","",ARTIFACT_TICKETS[s.relicTier ? "chip_ticket" : "gem_ticket"].name) : ""}
         <span>三星 ≤ ${s.starRound} 回合</span>
       </div>
-      ${family ? `<p class="sd-loot-focus">${ELEM[family.element].name}系碎片优先 · 宝石偏向本系${s.relicTier ? ` · ${family.mat} ${s.essence[0]}-${s.essence[1]} · ${s.relicTier === 2 ? "稀有/史诗" : "普通/稀有"}灵印` : ""}</p>` : ""}
+      ${family ? `<p class="sd-loot-focus">${ELEM[family.element].name}系宝石偏向本系${s.relicTier ? ` · ${family.mat} ${s.essence[0]}-${s.essence[1]} · ${s.relicTier === 2 ? "稀有/史诗" : "普通/稀有"}灵印` : ""}</p>` : ""}
       ${s.mechanic ? `<p class="sd-mechanic">${DUNGEON_MECHANICS[s.mechanic]}</p>` : ""}
       ${quotaReward ? `<p class="sd-reward-note">以上为一星奖励，二星 +10%，三星 +20%；副本总次数与余额产出不设每日上限，高收益本需要更多体力。</p>` : ""}
       ${s.relicTier ? `<p class="sd-reward-note">今日灵印补给 ${SAVE.daily.relic_runs || 0}/${rules.relic_daily_limit}，开局即计次，失败/撤退不返还；超出后仍可获得普通材料、金币与经验。</p>` : ""}

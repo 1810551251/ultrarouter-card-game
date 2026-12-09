@@ -1,4 +1,4 @@
-"""Keep the database CI entry point runnable from the public release files."""
+"""Keep the manual database harness runnable from the public release files."""
 from pathlib import Path
 import hashlib
 import importlib.util
@@ -20,8 +20,8 @@ class DatabaseHarnessTests(unittest.TestCase):
         spec.loader.exec_module(audit)
         published = {path.relative_to(PROJECT).as_posix() for path in audit.release_files()}
         workflow = (PROJECT / '.github/workflows/game-checks.yml').read_text(encoding='utf-8')
-        entry_points = re.findall(r'sh /src/(\S+\.sh)', workflow)
-        self.assertTrue(entry_points)
+        # The database suite is manual; it need not be a GitHub Actions job.
+        entry_points = {'tests/database/ci.sh', *re.findall(r'sh /src/(\S+\.sh)', workflow)}
         for entry in entry_points:
             self.assertIn(entry, published)
             for dependency in re.findall(r'sh /src/(\S+\.sh)', (PROJECT / entry).read_text(encoding='utf-8')):

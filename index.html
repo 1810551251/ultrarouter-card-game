@@ -43,7 +43,6 @@
 <link rel="stylesheet" href="frontend/css/features/workshop-shell.css?v=20261206-ui4">
 <link rel="stylesheet" href="frontend/css/features/gold-draw.css?v=20261206-gold1">
   <link rel="stylesheet" href="frontend/css/features/cultivation-reference.css">
-<link rel="stylesheet" href="frontend/css/features/bag-reference.css?v=20261207-ui-repair">
 <link rel="stylesheet" href="frontend/css/features/adventure-journey-replica.css?v=20261207-replica1">
 <link rel="stylesheet" href="frontend/css/features/summon-reference.css?v=20261207-ui-repair">
 <link rel="stylesheet" href="frontend/css/features/daylight.css?v=20261207-tower-drag-2">
@@ -52,6 +51,10 @@
 <link rel="stylesheet" href="frontend/css/features/final-polish.css?v=20261207-final1">
 <link rel="stylesheet" href="frontend/css/features/cultivation-buttons.css?v=20261208-reference1">
 <link rel="stylesheet" href="frontend/css/features/guild-harbor-replica.css?v=20261209-daylight-demo">
+  <link rel="stylesheet" href="frontend/css/features/bag-reference.css">
+  <link rel="stylesheet" href="frontend/css/features/cultivation-sanctum.css">
+  <link rel="stylesheet" href="frontend/css/features/tower-replica.css">
+  <link rel="stylesheet" href="frontend/css/features/three-module-integration.css">
 </head>
 <body>
 
@@ -120,14 +123,17 @@
       <img src="assets/ui/stage2/hud-back-crest.webp" alt="" aria-hidden="true">
       <span id="subpage-back-label">‹ 返回</span>
     </button>
+    <img class="subpage-crest tower-only" src="assets/ui/tower-v2/node-boss.webp" alt="" aria-hidden="true">
     <div class="subpage-heading">
       <small id="subpage-kicker">星霜航域</small>
       <strong id="subpage-title">子模块</strong>
     </div>
     <div class="subpage-spacer"></div>
     <div class="subpage-currency" id="subpage-currency" hidden>
+      <img class="subpage-coin-icon tower-only" src="assets/ui/tower-v2/icon-trial-coin.webp" alt="" aria-hidden="true">
       <span class="subpage-currency-label" id="subpage-currency-label">专属货币</span>
       <b class="subpage-currency-val" id="subpage-currency-val">0</b>
+      <span class="subpage-currency-go tower-only" aria-hidden="true">商店 ›</span>
     </div>
     <button type="button" class="subpage-rule-btn" id="subpage-rule-btn" onclick="openCurrentPageRules(this)" aria-haspopup="dialog">
       <img src="assets/ui/stage2/hud-rule-book.webp" alt="" aria-hidden="true">

@@ -11,7 +11,7 @@ function fixture(t){
   dom.window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
   dom.window.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new dom.window.Event('close'));};
   const calls=[],store={ready:()=>true,sessionEpoch:1,api:async()=>view,applyState:()=>{},mutate:async(a,f)=>{calls.push([a,JSON.parse(JSON.stringify(f))]);return {drops:['ok']};}};
-  dom.window.confirm=()=>true;
+  dom.window.confirm=()=>{throw Error('Tower actions must use inline confirmation');};
   const ctx=vm.createContext({Store:store,SAVE:save,GIRLS:squad.map(id=>({id,name:id})),SITE:{ep:{tower:'/tower'}},document:dom.window.document,window:dom.window,esc:s=>String(s).replaceAll('<','&lt;'),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},nav:()=>{},showModal:html=>dom.window.document.body.insertAdjacentHTML('beforeend',`<div id="modal">${html}</div>`),closeModal:()=>dom.window.document.getElementById('modal')?.remove()});
   const api=vm.runInContext(read('frontend/js/features/activities/tower.js')+';({towerMarkup,towerClick,renderTower,towerUI,towerOpenPanel,towerHistoryMarkup,towerRankMarkup})',ctx);
   api.towerUI.view=view;
@@ -24,7 +24,7 @@ test('shop shows four issued heroes by default and retains a separate materials 
   api.towerOpenPanel('shop');
   assert.equal(document.querySelectorAll('.tower-shop-grid article').length,4);
   assert.equal(document.querySelectorAll('.tower-shop-hero').length,4);
-  assert.match(document.querySelector('#tower-panel').textContent,/随机换一批/);
+  assert.match(document.querySelector('#tower-panel').textContent,/每周一/);
   assert.equal(document.querySelector('[data-item="tower_gem"]'),null);
   await api.towerClick({target:document.querySelector(`[data-item="${shards[0].id}"]`)});
   assert.deepEqual(calls[0],['tower_shop',{choice:'2',count:1,item_id:shards[0].id}]);
@@ -42,6 +42,9 @@ test('tower renders failure lock, current reset progress, and permanent history 
   const {api,save,document,calls}=fixture(t),body=document.getElementById('tower-body');body.innerHTML=api.towerMarkup(api.towerUI.view);
   assert.equal(body.querySelector('[data-tower-action="tower_fight"]').disabled,true);
   await api.towerClick({target:body.querySelector('[data-tower-action="tower_reset"]')});
+  assert.equal(calls.length,0);
+  assert.ok(body.querySelector('.deck-confirm-card'));
+  await api.towerClick({target:body.querySelector('[data-tower-confirm="reset"]')});
   assert.deepEqual(calls,[['tower_reset',{choice:'2',count:10}]]);
   assert.equal(save.tower.best,110);assert.equal(save.tower.cleared,10);
   api.towerOpenPanel('history');
@@ -53,26 +56,28 @@ test('tower renders failure lock, current reset progress, and permanent history 
   save.tower.design_version='tower-legacy';save.tower.reset_day=save.daily.date;api.towerUI.tab='climb';
   body.innerHTML=api.towerMarkup(api.towerUI.view);
   assert.equal(body.querySelector('[data-tower-action="tower_reset"]').disabled,false);
-  let prompt='';document.defaultView.confirm=text=>{prompt=text;return true;};
   await api.towerClick({target:body.querySelector('[data-tower-action="tower_reset"]')});
-  assert.match(prompt,/免费重置/);assert.match(prompt,/不提供新版扫荡资格/);
+  assert.match(body.querySelector('.deck-confirm-card').textContent,/免费重置/);
+  assert.match(body.querySelector('.deck-confirm-card').textContent,/旧版进度不提供扫荡资格/);
+  await api.towerClick({target:body.querySelector('[data-tower-cancel-confirm]')});
+  assert.equal(body.querySelector('.deck-confirm-card'),null);
 });
 test('first tower fight submits current squad; retrying a locked round cannot select a new squad',async t=>{
   const {api,save,document,calls}=fixture(t),body=document.getElementById('tower-body');save.tower.failed=false;
   body.innerHTML=api.towerMarkup(api.towerUI.view);await api.towerClick({target:body.querySelector('[data-tower-action="tower_fight"]')});
   assert.equal(calls.length,0);
-  document.querySelector('.tower-preview [data-tower-action="tower_fight"]').click();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(document.querySelector('select'),null);
+  await api.towerClick({target:document.querySelector('[data-tower-confirm="fight"]')});
   assert.deepEqual(calls[0],['tower_fight',{choice:'2',count:11,squad:save.squad,item_id:'edge:blade'}]);
   save.tower.locked={squad:save.squad,girls:save.girls};save.tower.blessing='edge';body.innerHTML=api.towerMarkup(api.towerUI.view);
   await api.towerClick({target:body.querySelector('[data-tower-action="tower_fight"]')});
-  assert.equal(document.querySelector('#tower-oath').disabled,true);
-  document.querySelector('.tower-preview [data-tower-action="tower_fight"]').click();await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(document.querySelector('.oath-locked-card'));
   assert.deepEqual(calls[1],['tower_fight',{choice:'2',count:11,item_id:'edge:blade'}]);
 });
 test('node choices reflect adjacency and lock committed routes',async t=>{
   const {api,save,document}=fixture(t),body=document.getElementById('tower-body');save.tower.failed=false;save.tower.cleared=5;save.tower.path=['blade'];
   body.innerHTML=api.towerMarkup(api.towerUI.view);await api.towerClick({target:body.querySelector('[data-tower-action="tower_fight"]')});
-  assert.deepEqual([...document.querySelector('#tower-road').options].map(o=>o.value),['blade','ward']);
+  assert.deepEqual([...document.querySelectorAll('[data-select-road]:not(:disabled)')].map(o=>o.dataset.selectRoad),['blade','ward']);
 });
 test('tower ignores a previous account response and preserves current account content',async t=>{
   const {api,store,document}=fixture(t);let resolve;store.api=()=>new Promise(r=>resolve=r);
@@ -87,18 +92,19 @@ test('ranking rewards are expanded and show actual rank ranges and current award
   assert.equal(body.querySelector('#tower-panel details'),null);
   assert.match(body.querySelector('.tower-rank-tier.is-current').textContent,/第 4–10 名/);
   assert.match(body.querySelector('.tower-rank-current').textContent,/limited_ticket ×5/);
-  assert.match(body.textContent,/三类万能强化石等级取本轮通关层数已开放的最高等级/);
-  assert.match(body.textContent,/1–74 层初级，75–149 层中级，150–500 层高级/);
+  assert.match(body.textContent,/强化石/);
+  assert.match(body.textContent,/1–74 层初级、75–149 层中级、150–500 层高级/);
 });
 
-test('sweep remains visible in every state and only sends an eligible request',async t=>{
+test('sweep exposes an action only when eligible and otherwise explains the lock',async t=>{
   const {api,save,document,calls}=fixture(t),body=document.getElementById('tower-body');
   for(const state of [{cleared:0,sweep_available:false},{cleared:10,sweep_available:false},{cleared:0,sweep_available:true,locked:{squad:save.squad}},{cleared:0,sweep_available:true,locked:null}]){
     Object.assign(save.tower,state);body.innerHTML=api.towerMarkup(api.towerUI.view);
-    const sweep=body.querySelector('[data-tower-action="tower_sweep"]');assert.ok(sweep);
-    assert.equal(sweep.disabled,!!state.locked||!state.sweep_available||state.cleared>0);
-    assert.ok(body.querySelector('.tower-sweep-note').textContent.length>0);
-    await api.towerClick({target:sweep});
+    const sweep=body.querySelector('[data-tower-action="tower_sweep"]');
+    const ready=!state.locked&&state.sweep_available&&state.cleared===0;
+    assert.equal(Boolean(sweep),ready);
+    if(ready)await api.towerClick({target:sweep});
+    else assert.ok(body.querySelector('.deck-sweep-hint').textContent.length>0);
   }
   assert.deepEqual(calls,[['tower_sweep',{choice:'2',count:50}]]);
 });

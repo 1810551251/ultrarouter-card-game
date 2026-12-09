@@ -707,7 +707,7 @@ test("nine sockets, six protected chip slots and the six-node potential dial sub
   assert.deepEqual(hero.chips, ["edge_1"]);
 });
 
-test("the workshop squad shortcut waits for its receipt without closing a different card", async context => {
+test("programmatic squad requests wait for receipts while the cultivation UI has no squad shortcut", async context => {
   const { view, state, document } = workshop(context), calls = [];
   state.squad = ["c08", "c06", "c12", "c11", "c13", "c14"];
   for (const id of state.squad) state.girls[id] = owned(1, 1);
@@ -718,13 +718,13 @@ test("the workshop squad shortcut waits for its receipt without closing a differ
     return new Promise(resolve => { complete = resolve; });
   };
   view.openWorkshop("c01");
-  assert.equal(button().disabled, true);
+  assert.equal(button(), null);
   await view.workshopSquadAction();
   assert.deepEqual(calls, []);
   state.squad = ["c08"];
   view.openWorkshop("c01");
   const pending = view.workshopSquadAction();
-  assert.equal(button().disabled, true);
+  assert.equal(button(), null);
   await view.workshopSquadAction();
   assert.deepEqual(state.squad, ["c08"]);
   view.openWorkshop("c12");
@@ -733,7 +733,7 @@ test("the workshop squad shortcut waits for its receipt without closing a differ
   await pending;
   assert.deepEqual(calls, [["squad", { squad: ["c08", "c01"] }]]);
   assert.equal(document.querySelector(".hero-workshop").dataset.cultivationCard, "c12");
-  assert.equal(button().disabled, false);
+  assert.equal(button(), null);
 });
 
 test("an item-pool return restores the wearer and numbered socket, not a different account or pool", context => {

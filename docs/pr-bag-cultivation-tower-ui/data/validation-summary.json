@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "module_tests": {
+    "pass": 112,
+    "fail": 0,
+    "skip": 0
+  },
+  "integration_tests": {
+    "pass": 61,
+    "fail": 0,
+    "skip": 0
+  },
+  "final_selector_tests": {
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "overlap_with_integration": 3
+  },
+  "python_tests": {
+    "privacy": 20,
+    "host_assembly": 1,
+    "selection": 4,
+    "fail": 0
+  },
+  "browser": {
+    "views": 104,
+    "viewport_groups": 5,
+    "button_text_checks": 523,
+    "click_hit_checks": 491,
+    "overflows": 0,
+    "occlusions": 0,
+    "page_errors": [],
+    "images_read": false,
+    "blocked_images": 2138,
+    "screenshots": [
+      {
+        "file": "button-text-fixed-1440.png",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "imagesBlocked": true,
+        "visuallyInspected": false
+      },
+      {
+        "file": "button-text-fixed-390.png",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "imagesBlocked": true,
+        "visuallyInspected": false
+      }
+    ]
+  },
+  "assets": {
+    "verified_hashes": 46
+  },
+  "fixed_shards": {
+    "stages": 187,
+    "farmable_cards": 109
+  },
+  "workflow_yaml": "parsed",
+  "stylesheets": "four parsed; URLs resolved",
+  "diff_check": "passed",
+  "release_audit": {
+    "files": 1782,
+    "reviewed_matches": 4,
+    "private_markers_configured": 0
+  },
+  "go_tests": {
+    "status": "not_run",
+    "reason": "Docker Linux engine unavailable; WSL not installed",
+    "gofmt": "completed"
+  },
+  "github_actions": "not_triggered",
+  "deployment": "not_performed",
+  "source_hash_format": "SHA256 of LF-normalized source bytes for the publication branch",
+  "publication_checks": {
+    "ui": {
+      "pass": 241,
+      "fail": 0,
+      "skip": 0
+    },
+    "release": {
+      "privacy": 19,
+      "host_assembly": 1,
+      "selection": 4,
+      "fail": 0
+    },
+    "release_audit": {
+      "files": 1780,
+      "reviewed_matches": 4
+    },
+    "screenshot_links": {
+      "count": 2,
+      "http_status": 200,
+      "mime": "image/png",
+      "sha256_match": true
+    },
+    "images_read": false,
+    "browser_rerun": false,
+    "go_tests_run": false
+  }
+}

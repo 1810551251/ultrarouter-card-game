@@ -39,7 +39,6 @@
     "frontend/css/features/workshop-shell.css",
     "frontend/css/features/gold-draw.css",
     "frontend/css/features/cultivation-reference.css",
-    "frontend/css/features/bag-reference.css",
     "frontend/css/features/adventure-journey-replica.css",
     "frontend/css/features/summon-reference.css",
     "frontend/css/features/daylight.css",
@@ -47,7 +46,11 @@
     "frontend/css/layout/sunlit-art.css",
     "frontend/css/features/final-polish.css",
     "frontend/css/features/cultivation-buttons.css",
-    "frontend/css/features/guild-harbor-replica.css"
+    "frontend/css/features/guild-harbor-replica.css",
+    "frontend/css/features/bag-reference.css",
+    "frontend/css/features/cultivation-sanctum.css",
+    "frontend/css/features/tower-replica.css",
+    "frontend/css/features/three-module-integration.css"
   ],
   "scripts": [
     "frontend/js/core/config.js",

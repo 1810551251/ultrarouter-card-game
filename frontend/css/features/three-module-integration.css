@@ -1,0 +1,41 @@
+/* Host navigation and modal boundaries for the three reference modules. */
+.tower-only{display:none}
+body[data-page="page-tower"] .tower-only{display:block}
+body[data-page="page-tower"] .subpage-launcher-btn{display:none}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) :is(#topbar,#subpage-bar,#bottom-nav,#game-directory-toggle){display:none!important}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) #app{height:100dvh;min-height:0;max-width:none}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) #pages{height:100%;padding:0;overflow:hidden}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) #page-bag.active{height:100%;min-height:0;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;background:transparent}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) #bag-body{flex:1;min-height:0;overflow:hidden}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) .bag-scene-bg{z-index:-1}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) .brand-mark{cursor:pointer;border:0;background:transparent;padding:0}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) .bag-shell{height:100%;min-height:0;max-height:none;overflow:hidden}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) .inventory-scroll{min-height:0;max-height:none}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) .inventory-tile .item-icon::after{display:none}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) .item-symbol{width:100%;height:100%;object-fit:contain}
+body[data-page="page-tower"] :is(#topbar,#bottom-nav){display:none!important}
+body[data-page="page-tower"] #app{height:100dvh;min-height:0;max-width:none;padding:0;display:flex;flex-direction:column}
+body[data-page="page-tower"] #pages{flex:1;min-height:0;height:auto;padding:0;overflow:hidden}
+body[data-page="page-tower"] #page-tower{height:100%;min-height:0;max-width:none;margin:0}
+body[data-page="page-tower"] #tower-body{height:100%;min-height:0}
+body[data-page="page-tower"] .tower-scene{width:100%;max-width:none;margin:0}
+body[data-page="page-tower"] .subpage-currency{cursor:pointer}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-mask:has(.hero-workshop){
+ position:fixed!important;inset:0!important;z-index:200!important;background:radial-gradient(ellipse at 36% 26%,rgba(255,252,242,.72),rgba(246,236,214,.56) 55%,rgba(226,211,182,.76)),url('../../../assets/ui/anime/stage-bg.webp') center/cover!important;
+}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop){height:100dvh!important;padding-top:0!important}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box>.mb-close{display:none!important}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar{width:100%;min-height:64px;flex-shrink:0!important}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .brand-crest{cursor:pointer}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-submodal-mask{z-index:220}
+@media(max-width:1120px){
+ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip{grid-template-columns:minmax(0,1fr)!important}
+ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip>.at-blueprint,
+ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip>.at-gear-info{grid-column:1;min-width:0}
+}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-card{min-width:0}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row{flex-wrap:wrap}
+/* Long stat labels must expand their row instead of covering the action below. */
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) :is(.gear-fc-head,.ws-pane-top){flex-wrap:wrap}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) :is(.gear-fc-row strong,.gear-fc-head small){min-width:0;overflow-wrap:anywhere}
+body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-info :is(.ws-command,.gbtn){height:auto;min-height:44px;white-space:normal;line-height:1.45;overflow-wrap:anywhere}

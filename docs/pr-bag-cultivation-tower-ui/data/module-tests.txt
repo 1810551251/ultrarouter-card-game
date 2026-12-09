@@ -1,0 +1,155 @@
+
+> starfrost-game@0.1.0 test:module-ui
+> node --v8-pool-size=1 scripts/test-ui.cjs --suite module-ui
+
+{
+  "mode": "module-ui",
+  "changed": [],
+  "tests": [
+    "tests/bag-reference-check.js",
+    "tests/choice-chests-check.js",
+    "tests/formation-cultivation-reference-check.js",
+    "tests/workshop-shell-check.js",
+    "tests/feed-controls-check.js",
+    "tests/artifact-controls-check.js",
+    "tests/training-check.js",
+    "tests/cultivation-check.js",
+    "tests/refinement-check.js",
+    "tests/artifact-rank-picker-check.js",
+    "tests/tower-check.js"
+  ],
+  "combat": false
+}
+✔ gem cultivation uses cards and ranges for locks, tuning, resonance, smelting and batch recovery (802.433ms)
+✔ chip cards preserve program, main frequencies, candidate choices and protocol drafts across redraws (908.2135ms)
+✔ all chip exchange entries, legacy conversion, resonance, transcode and random summons remain reachable by cards (288.7957ms)
+✔ rank socket opens an empty picker with the exact empty-state text (648.0885ms)
+✔ chip picker filters same name, quality and slot, retaining trained copies (320.6356ms)
+✔ gem picker excludes other tendencies and accepts any level/rank of the same gem (240.3332ms)
+✔ closing cancels draft edits; clear and partial choices cannot promote (212.7711ms)
+✔ stale inventory and target/session changes cannot commit material choices (242.3637ms)
+✔ locked and fully promoted items cannot open a material picker (173.6269ms)
+✔ V4 rank picker preserves the canonical identity and enables promotion after selection (203.3794ms)
+✔ V4 rank selection is invalidated by program changes and inventory changes (223.9565ms)
+✔ V4 feed choices accept both chip generations and exclude gems and gem stones (128.3127ms)
+✔ reference bag lists server inventory and combines category, search and quality filters without changing stock (2878.436ms)
+TypeError: document.querySelector(...)?.scrollIntoView is not a function
+    at jumpToStaminaPacks (eval at fixture (D:\手游\少女新版本\ultrarouter-card-game\tests\bag-reference-check.js:17:5), <anonymous>:159139:63)
+    at Proxy.eval (eval at fixture (D:\手游\少女新版本\ultrarouter-card-game\tests\bag-reference-check.js:17:5), <anonymous>:159520:56)
+    at Proxy.callTheUserObjectsOperation (D:\手游\少女新版本\ultrarouter-card-game\node_modules\jsdom\lib\generated\idl\EventListener.js:26:30)
+    at innerInvokeEventListeners (D:\手游\少女新版本\ultrarouter-card-game\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:392:16)
+    at invokeEventListeners (D:\手游\少女新版本\ultrarouter-card-game\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:337:3)
+    at HTMLButtonElementImpl._dispatch (D:\手游\少女新版本\ultrarouter-card-game\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:286:9)
+    at fireAnEvent (D:\手游\少女新版本\ultrarouter-card-game\node_modules\jsdom\lib\jsdom\living\helpers\events.js:16:36)
+    at HTMLButtonElementImpl.click (D:\手游\少女新版本\ultrarouter-card-game\node_modules\jsdom\lib\jsdom\living\nodes\HTMLElement-impl.js:84:5)
+    at HTMLButtonElement.click (D:\手游\少女新版本\ultrarouter-card-game\node_modules\jsdom\lib\generated\idl\HTMLElement.js:122:20)
+    at TestContext.<anonymous> (D:\手游\少女新版本\ultrarouter-card-game\tests\bag-reference-check.js:88:41)
+✔ pack use waits for the server, suppresses repeated clicks and stops a failed batch without local rewards (691.5993ms)
+✔ mobile selection opens details, account changes reset filters and item selection (489.4745ms)
+✔ wallet shortcut, slider and stepper keep amount and post-use stamina synchronized (565.1131ms)
+✔ bulk dust conversion waits for each receipt, rejects duplicate clicks and stops after failure (428.2103ms)
+✔ leaving the bag stops the remaining pack batch (361.2768ms)
+✔ exactly 18 fixed-quality chests have valid choices, matching atlas cells and only authorized shop grants (3296.7793ms)
+✔ all chests are usable supplies and selection previews keep their fixed quality (2818.1958ms)
+✔ opening sends one server intent; repeated clicks and client inventory mutation are suppressed (658.5792ms)
+✔ chip self-choice includes its selected slot and invalid slot changes are ignored (446.9555ms)
+✔ closed dialogs and account changes cannot be reopened by a delayed reward response (892.4576ms)
+✔ missing inventory, forged choices and failed requests grant nothing and release pending controls (804.1803ms)
+✔ adventure uses its 15 atlas cells and sunlit interface icons (2.3156ms)
+✔ perfect unlocked IVs require an explicit choice and protect only the requested stats (1189.7726ms)
+✔ cancelled or stale perfect-value confirmations cannot roll; continuing sends one server intent (744.7228ms)
+✔ slot management keeps inventory operations outside cultivation and preserves its search on selection (864.7587ms)
+✔ carry fusion excludes trained stock and sends exact material counts without optimistic grants (286.3962ms)
+✔ cultivation covers every implemented card while the codex can include draft imports (3.01ms)
+✔ collection and partner bonuses use ownership, not the four deployed slots (133.954ms)
+✔ fellowships add before the per-stat cap; all four role milestones describe live effects (259.4817ms)
+✔ the item guide includes stellar quality and covers actual equipment and draw pools (1.2028ms)
+✔ the bag shows real forge stock and complete recipes, with distinct quality emblems and five gem cuts (395.6924ms)
+✔ an old weapon is not strengthened twice and gear resonance only counts eligible stars on its wearer (208.7579ms)
+✔ stage guides quote real gear materials by tier and settlement decorates only reported item quantities (527.1661ms)
+✔ gear auto quotes the maximum payable steps for the selected slot; receipts own every mutation (1079.9169ms)
+✔ growth uses a compact owned-card selector and deep-links to the exact gear slot (536.6166ms)
+✔ recycling reserves unlock or next-star shards, leaves remainders and cannot buy another card's star (235.7238ms)
+✔ unlocking an undeployed partner immediately refreshes the squad collection and opens the new card (402.8388ms)
+✔ carry recipes, grade, stock and worn items remain distinct; actions submit only intent (712.1891ms)
+✔ carry set tiers require different objects in the squad, unlike ownership crews (366.825ms)
+✔ legacy workshop hosts keep their own fellowship catalog (397.7539ms)
+✔ 12-star quotes protect next-star shards and the last potential node (420.7651ms)
+✔ growth controls send only intents and a rejected or missing receipt never spends locally (361.2123ms)
+✔ artifact sets use equipped pieces on one card, accumulate thresholds and survive position locks (153.8707ms)
+✔ individual values expose six independent attributes without converting special rolls to crit (162.9097ms)
+✔ the six-axis reroll prices locks in tokens and requires gold and solvent (682.9161ms)
+✔ nine sockets, six protected chip slots and the six-node potential dial submit constrained intents (912.0339ms)
+✔ programmatic squad requests wait for receipts while the cultivation UI has no squad shortcut (794.2076ms)
+✔ an item-pool return restores the wearer and numbered socket, not a different account or pool (697.1156ms)
+✔ separate ticket pools expose odds, enforce budgets and show only the returned receipt (439.4646ms)
+✔ gem and chip gifts stay independent of automatic paid batches and stale free dates (396.9923ms)
+✔ S1 zero-jump slot rail, inventory tier filters and equip-and-return preserve server authority (775.6887ms)
+✔ gems material cards and sliders send the selected source and clamp to server inventory (785.8449ms)
+✔ chips material cards and sliders send the selected source and clamp to server inventory (360.1186ms)
+✔ curios material cards and sliders send the selected source and clamp to server inventory (208.2714ms)
+✔ material cards keep every owned copy accessible beyond the first twelve options (241.0733ms)
+✔ gems exposes three rebalanced stones and one-tenth copy XP (203.0038ms)
+✔ chips exposes three rebalanced stones and one-tenth copy XP (157.8249ms)
+✔ curios exposes three rebalanced stones and one-tenth copy XP (189.0824ms)
+✔ reference squad filters combine; automatic lineup excludes other presets and waits for the server (1377.9327ms)
+✔ cultivation overlays preserve the parent; tab switching, selection and failed equip stay usable (1966.4306ms)
+✔ quick upgrades send exact material intent once; late responses cannot change a new session (394.7133ms)
+✔ free and paid overlay summons follow server intent shapes and do not double-submit (1023.7182ms)
+✔ successful quick upgrade redraws the confirmed level and re-enables the next upgrade (435.9324ms)
+✔ automatic socket filling consumes only confirmed inventory and stops on account changes (612.8603ms)
+✔ all real atlas cards and every detail tab render without undefined or NaN (18485.3936ms)
+✔ homepage bounty uses the tournament list including tied ranks and ignores stale responses (133.8617ms)
+✔ ranked teams keep the original portraits; guild pages continue beyond 50 (200.5702ms)
+✔ bound gear retains per-piece grades and crown while quoting both overlimit materials (104.179ms)
+✔ only equipped entries add flat stats and inventory keeps each refined level (50.4019ms)
+✔ workshop refines the displayed equipped key, never its preview or inventory (58.6069ms)
+✔ shop shows four issued heroes by default and retains a separate materials shelf (245.4303ms)
+✔ tower renders failure lock, current reset progress, and permanent history distinctly (101.8534ms)
+✔ first tower fight submits current squad; retrying a locked round cannot select a new squad (69.3027ms)
+✔ node choices reflect adjacency and lock committed routes (45.9964ms)
+✔ tower ignores a previous account response and preserves current account content (35.64ms)
+✔ ranking rewards are expanded and show actual rank ranges and current award (69.6693ms)
+✔ sweep exposes an action only when eligible and otherwise explains the lock (83.5425ms)
+✔ history claims preserve the dialog, use server amounts, prevent duplicate requests and do not show tickets (96.6483ms)
+✔ all grades finish their own + tiers before crossing; card frames distinguish grade, rarity and stars (454.3446ms)
+✔ effort trains without selecting a stat, carries floors, and refuses an incomplete stage (360.4816ms)
+✔ effort stones can fund training but not a breakthrough (123.9341ms)
+✔ late breakthroughs require four distinct chapter materials for each fixed target tier and send no price fields (314.9971ms)
+✔ selected books quote a real multi-level gain, clamp at 150 and submit only material counts (173.7282ms)
+✔ experience sliders lock pending intents and ignore stale account responses (152.4818ms)
+▶ experience receipts never reopen a closed or replaced cultivation view
+  ✔ picker (152.5813ms)
+  ✔ modal (137.1692ms)
+  ✔ page (166.1001ms)
+  ✔ hero (216.3327ms)
+  ✔ same-hero (199.9755ms)
+  ✔ account (82.7483ms)
+✔ experience receipts never reopen a closed or replaced cultivation view (956.443ms)
+✔ an experience receipt refreshes its still-visible original cultivation view once (92.7474ms)
+✔ book preview and submit stop at the current captain level without spending excess books (85.5994ms)
+✔ skills use only confirmed shared points and gold; single, automatic and purchase intents are distinct (243.2635ms)
+✔ the display requests server regeneration at 20 seconds and never awards a point from a browser timer (89.6096ms)
+✔ ordinary and advanced effort consume explicit materials, ignore old quota, and never spend ink (106.9794ms)
+✔ conversion always loses points within each material cap, and batch quotes include all unfinished bars (49.1988ms)
+✔ skill descriptions and exact next-rank coefficients remain visible, including awakened skills and fixed joinery effects (110.4564ms)
+✔ awakened support previews show healing and shields without unused damage coefficients (47.7077ms)
+✔ cultivation exposes five modules, preserves direct equipment tabs and separates dossier content (352.3641ms)
+✔ module keyboard navigation and character switching retain the active cultivation tab (185.7923ms)
+✔ legacy night-watch and dispatch deep links route to the independent harbor shell (61.5025ms)
+✔ awakening confirmation can cancel or Escape without replacing the cultivation workspace (82.7755ms)
+✔ awakening submits once and returns the confirmed server state to the same hero and module (84.1284ms)
+▶ late awakening receipts cannot reopen closed workspaces or replace another hero, page, or account
+  ✔ closed (124.4901ms)
+  ✔ hero (77.8743ms)
+  ✔ page (65.8564ms)
+  ✔ account (95.3452ms)
+✔ late awakening receipts cannot reopen closed workspaces or replace another hero, page, or account (364.327ms)
+ℹ tests 112
+ℹ suites 0
+ℹ pass 112
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83352.8882

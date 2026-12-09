@@ -64,6 +64,7 @@ SCOPED_FILES = {
         'backend/model/gacha_card_exchange.go', 'backend/model/catalogs/gacha_card_exchange.json',
         'backend/model/gacha_card_exchange_test.go', 'backend/model/gacha_card_exchange_database_test.go',
         'backend/model/gacha_migration.go', 'backend/model/gacha_migration_test.go', 'backend/model/catalogs/gacha_migration.json', 'backend/model/catalogs/gacha_migration_runtime.json', 'backend/runtime/migration.js',
+        'backend/model/gacha_voyage_shards.go', 'backend/model/gacha_voyage_shards_test.go', 'backend/model/catalogs/gacha_voyage_shards.json',
         'backend/model/gacha_high_seas.go', 'backend/model/catalogs/gacha_high_seas.json', 'backend/model/catalogs/gacha_high_seas_scale.json',
         'backend/model/gacha_high_seas_test.go',
         'backend/model/gacha_high_seas_playable_test.go',
@@ -122,7 +123,7 @@ SCOPED_FILES = {
         'scripts/audit-release.py', 'scripts/package-release.py',
         'scripts/build-half-cpu.sh', 'scripts/preview.py', 'scripts/sync-catalog.py', 'scripts/sync-migration.cjs', 'scripts/sync-counterplay-runtime.py',
         'scripts/simulate-economy.js', 'scripts/analyze-expansion-evidence.py',
-        'scripts/build-item-icon-catalog.py',
+        'scripts/build-item-icon-catalog.py', 'scripts/test-ui.cjs', 'scripts/test-release.py',
     },
     'tests': {
         'tests/database/ci.sh', 'tests/database/run.sh', 'tests/database/setup.py',
@@ -130,6 +131,7 @@ SCOPED_FILES = {
         'tests/database/session.go.example', 'tests/database/go.mod.example',
         'tests/database/upgrade_test.go.example', 'tests/test_database_harness.py',
         'tests/choice-chests-browser.cjs', 'tests/choice-chests-check.js', 'tests/feed-controls-check.js',
+        'tests/guild-demo-check.js', 'tests/voyage-shards-check.js', 'tests/three-module-ui-browser.cjs', 'tests/test-selection-check.js',
         'tests/final-polish-browser.cjs', 'tests/formation-cultivation-browser.cjs',
         'tests/formation-cultivation-reference-check.js', 'tests/gold-draw-browser.cjs',
         'tests/gold-draw-check.js', 'tests/harbor-duty-check.js', 'tests/item-icons-browser.cjs',
@@ -153,9 +155,9 @@ SCOPED_FILES = {
         'tests/detail-contrast-check.js', 'tests/cultivation-check.js',
         'tests/refinement-check.js', 'tests/training-check.js',
         'tests/artifact-grades-check.js', 'tests/cases-check.js', 'tests/vigil-check.js', 'tests/dispatch-check.js', 'tests/cipher-check.js',
-        'tests/test_release_privacy.py', 'tests/test_preview.py', 'tests/test_expansion_evidence.py',
+        'tests/test_release_privacy.py', 'tests/test_preview.py', 'tests/test_expansion_evidence.py', 'tests/test_release_selection.py',
         'tests/festival-check.js', 'tests/captain-check.js', 'tests/voyage-check.js', 'tests/fleet-check.js', 'tests/mail-check.js',
-        'tests/ladder-rewards-check.js', 'tests/squad-drag-check.js', 'tests/guild-growth-check.js', 'tests/guild-demo-check.js',
+        'tests/ladder-rewards-check.js', 'tests/squad-drag-check.js', 'tests/guild-growth-check.js',
         'tests/unit-catalog-check.js', 'tests/battle-formation-check.js', 'tests/battle-motion-check.js', 'tests/battle-menu-check.js',
         'tests/world-check.js', 'tests/economy-check.js', 'tests/codex-check.js', 'tests/xs039-check.js',
     },
@@ -201,6 +203,10 @@ def release_files():
                 or relative.parts[:2] == ('assets', 'guild-v2')
                 or relative.parts[:3] == ('assets', 'maps', 'migration')
                 or relative.parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3')}
+                or relative.as_posix() in {
+                    'assets/ui/tower-v3/node-azure.png', 'assets/ui/tower-v3/node-amethyst.png',
+                    'assets/ui/tower-v3/node-emerald.png', 'assets/ui/tower-v3/node-sovereign.png',
+                }
                 or relative.as_posix() == 'assets/ui/items/expansion-icons.webp'
                 or relative.as_posix() in {'assets/ui/module-replica/adventure/sunlit-archipelago.webp', 'assets/ui/module-replica/summon/astral-summon-16.webp'}
                 or relative.as_posix() in {
