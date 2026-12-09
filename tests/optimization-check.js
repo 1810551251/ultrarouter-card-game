@@ -19,7 +19,7 @@ function harness(t) {
   w.matchMedia=()=>({matches:true});w.__notices=notices;
   w.eval(['frontend/js/data/data.js','frontend/js/shared/ui.js','frontend/js/features/progression/reform.js',
     'frontend/js/shared/ui-sequences.js','frontend/js/features/harbor/captain.js',
-    'frontend/js/features/activities/bounty.js','frontend/js/features/activities/guildwar.js','frontend/js/shared/formation-drag.js'].map(read).join('\n;\n')+`
+    'frontend/js/features/activities/bounty.js','frontend/js/features/harbor/fleet.js','frontend/js/features/activities/guildwar.js','frontend/js/shared/formation-drag.js'].map(read).join('\n;\n')+`
     toast=message=>__notices.push(message); renderTopbar=()=>{};
     window.api={renderSquad,modeSquadPanel,showRewardHistory,playRewardReceipt,cancelUISequences,
       claimAllCaptainRewards,beginRewardReceiptBatch,finishRewardReceiptBatch,refreshFormationSelects,
@@ -100,7 +100,7 @@ test('guild war drag edits only the draft and refuses a changed server version',
   const api=h.w.guildTest,view={next:{id:'2026-12-07',start_at:100000,end_at:604900000},can_edit:true,guild:{code:'A',name:'舰队',member_limit:55},
     me:{status:'open',version:1,squad:['c08','c06']},entries:[],history:[],board:[],matches:[],islands:[],my_guild_code:'A'};
   api.guildWarUI.view=view;api.guildWarUI.epoch=1;api.resetGuildWarDraft(view);api.paintGuildWar();
-  h.drag(h.d.querySelector('[data-formation-bench="guildwar"] [data-formation-reserve="c21"]'),h.d.querySelector('[data-gw-slot="1"]'));await flush();
+  h.drag(h.d.querySelector('[data-formation-bench="guildwar"] [data-gw-reserve="c21"]'),h.d.querySelector('[data-gw-slot="1"]'));await flush();
   assert.equal(api.guildWarUI.draft[1],'c21');assert.equal(api.guildWarUI.dirty,true);
   const first=h.d.querySelector('[data-gw-slot="0"]');h.native(first,'dragstart');view.me.version++;
   h.native(h.d.querySelector('[data-gw-slot="2"]'),'drop');assert.equal(api.guildWarUI.draft[2],'');

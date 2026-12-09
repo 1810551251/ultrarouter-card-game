@@ -82,3 +82,44 @@ test('mobile selection opens details, account changes reset filters and item sel
   assert.equal(d.querySelectorAll('.inventory-tile').length,0);
   assert.ok(d.querySelector('.inventory-empty'));
 });
+
+test('wallet shortcut, slider and stepper keep amount and post-use stamina synchronized',t=>{
+ const {w,d,a}=fixture(t),before=plain(a.save);
+ d.querySelector('[data-jump-stamina]').click();
+ assert.equal(d.querySelector('[data-bag-tab="supplies"]').getAttribute('aria-pressed'),'true');
+ assert.equal(d.querySelector('[data-bag-group="packs"]').getAttribute('aria-pressed'),'true');
+ d.querySelector('#item-detail [data-pack-step="1"]').click();
+ const quantity=d.querySelector('#item-detail [data-pack-quantity]'),slider=d.querySelector('#item-detail [data-pack-slider]');
+ assert.equal(quantity.value,'2');assert.equal(slider.value,'2');
+ slider.value='3';slider.dispatchEvent(new w.Event('input',{bubbles:true}));
+ assert.equal(quantity.value,'3');
+ assert.equal(d.querySelector('#item-detail [data-pack-gain]').textContent,'90');
+ assert.equal(d.querySelector('#item-detail [data-pack-after]').textContent,'100');
+ d.querySelector('#item-detail [data-pack-step="1"]').click();assert.equal(quantity.value,'3');
+ assert.deepEqual(plain(a.save),before);
+});
+
+test('bulk dust conversion waits for each receipt, rejects duplicate clicks and stops after failure',async t=>{
+ const {d,a,calls,pending}=fixture(t);
+ const cost=a.Store.profile.cultivation.shards.legacy_dust_per_ore;
+ a.save.mats.shard_dust=cost*3;a.renderBag();
+ d.querySelector('[data-bag-item="shard_dust"]').click();
+ const button=d.querySelector('[data-bag-dust="shard_dust"][data-dust-count="3"]');
+ button.click();button.click();
+ assert.deepEqual(calls,[['salvage_dust',{item_id:'shard_dust'}]]);
+ assert.equal(a.save.mats.shard_dust,cost*3);
+ a.save.mats.shard_dust-=cost;pending.shift()({drops:['ore']});await new Promise(r=>setTimeout(r,0));
+ assert.equal(calls.length,2);
+ pending.shift()(null);await new Promise(r=>setTimeout(r,0));
+ assert.equal(calls.length,2);assert.equal(a.save.mats.shard_dust,cost*2);
+ assert.equal(d.querySelector('[data-bag-dust][data-dust-count="2"]').disabled,false);
+});
+
+test('leaving the bag stops the remaining pack batch',async t=>{
+ const {d,calls,pending}=fixture(t);
+ d.querySelector('[data-bag-item="stamina_pack_30"]').click();
+ d.querySelector('#item-detail [data-pack-quantity]').value='3';
+ d.querySelector('#item-detail [data-bag-use-pack]').click();
+ d.body.dataset.page='page-home';pending.shift()({});await new Promise(r=>setTimeout(r,0));
+ assert.equal(calls.length,1);
+});

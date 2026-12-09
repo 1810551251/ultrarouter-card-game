@@ -58,11 +58,11 @@ test("all grades finish their own + tiers before crossing; card frames distingui
   assert.equal(fragment.querySelector('[data-roster-girl]'),null);
   assert.ok(fragment.querySelector('.at-profile-head[data-break-quality="green"] .tr-grade-tag'));
   view.paintWorkshop();
-  assert.match(document.querySelector('.ws-portrait[data-break-quality="green"]').textContent,/青绿 \+0/);
+  assert.match(document.querySelector('.hero-sanctum-stage .tr-grade-tag[data-break-quality="green"]').textContent,/青绿 \+0/);
   delete view.Store.profile.training;
   view.openWorkshop("c01","overview");
   assert.equal(document.querySelector('[data-workshop-tab="training"]'),null);
-  assert.equal(document.querySelector(".ws-portrait[data-break-quality]"),null);
+  assert.equal(document.querySelector(".hero-sanctum-stage [data-break-quality]"),null);
 });
 
 test("effort trains without selecting a stat, carries floors, and refuses an incomplete stage", async context => {

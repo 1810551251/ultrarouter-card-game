@@ -84,30 +84,12 @@ func awardGachaGameRewards(state *GachaGameState, stage *GachaStage, snapshot *G
 		state.GemInventory[gemID]++
 		result.Drops = append(result.Drops, item.name()+" x1")
 	}
-	for _, drop := range []struct {
-		rarity string
-		rate   float64
-		count  int
-	}{{"R", stage.ShardR, 5}, {"SR", stage.ShardSR, 3}, {"SSR", stage.ShardSSR, 2}} {
-		ok, err := gachaChance(drop.rate)
+	if point := gachaVoyage.Stages[stage.ID]; point != nil && len(point.CardShardDrops) > 0 {
+		drops, err := awardGachaVoyageCardShards(state, point, 1)
 		if err != nil {
 			return err
 		}
-		if !ok {
-			continue
-		}
-		element := ""
-		if family, ok := gachaSigilFamilies[stage.LootFamily]; ok && snapshot.RulesVersion >= 2 {
-			element = family.Element
-		}
-		girl, err := pickGachaSourceGirl(drop.rarity, "voyage", element, gachaRandom)
-		if err != nil {
-			return err
-		}
-		if err := grantGachaSourceShards(state, girl, "voyage", drop.count); err != nil {
-			return err
-		}
-		result.Drops = append(result.Drops, fmt.Sprintf("%s碎片 x%d", girl.Name, drop.count))
+		result.Drops = append(result.Drops, drops...)
 	}
 	bonus, err := gachaChance(0.08)
 	if err != nil {

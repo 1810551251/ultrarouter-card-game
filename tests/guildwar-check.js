@@ -9,11 +9,12 @@ function fixture(t){
   const calls=[],reads=[],plays=[],timers=[],delays=[],alerts=[],modals=[],store={sessionEpoch:1,serverNow:()=>1000,ready:()=>true,api:async url=>{reads.push(url);return view;},applyState:()=>{},mutate:async(a,f)=>{calls.push([a,JSON.parse(JSON.stringify(f))]);return null;}};
   dom.window.confirm=()=>true;dom.window.scrollTo=()=>{};
   const ctx=vm.createContext({SAVE:save,Store:store,GIRLS:[{id:'c01',name:'一'},{id:'c02',name:'二'}],SITE:{ep:{guildwar:'/war',guildwarReport:'/war/report',guildwarReplay:'/war/replay'}},document:dom.window.document,window:dom.window,esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),toast:message=>alerts.push(message),requireGame:()=>true,nav:()=>{},showActivityBattle:(...args)=>{plays.push(args);api.setGuildWarReplayContext(args[2]);dom.window.document.body.dataset.page="page-battle";},showModal:html=>modals.push(html),closeModal:()=>{},renderTopbar:()=>{},setTimeout:(fn,delay)=>{timers.push(fn);delays.push(delay);return timers.length;},clearTimeout:()=>{}});
+  vm.runInContext(fs.readFileSync('frontend/js/features/harbor/fleet.js','utf8'),ctx);
   const api=vm.runInContext(fs.readFileSync('frontend/js/features/activities/guildwar.js','utf8')+';({guildWarUI,guildWarClick,guildWarChange,guildWarLegal,resetGuildWarDraft,paintGuildWar,renderGuildWar,guildWarTick,guildWarEditable,playGuildWarReplay,startGuildWarSequence,cancelGuildWarReplay,setGuildWarReplayContext,finishGuildWarSequence,retryGuildWarSequence,guildWarReplayStatsMarkup,stopGuildWarUpdates})',ctx);
   api.guildWarUI.view=view;api.guildWarUI.epoch=1;api.resetGuildWarDraft(view);api.paintGuildWar();return {api,view,save,calls,reads,plays,timers,delays,alerts,modals,store,document:dom.window.document};
 }
 
-test('reference tabs support the keyboard and opening rules or cancelling formation never registers',async t=>{
+test('reference tabs support the keyboard and opening rules or restoring the inline draft never registers',async t=>{
   const {api,document,calls}=fixture(t);
   document.querySelector('#gw-tab-entry').dispatchEvent(new document.defaultView.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
   assert.equal(api.guildWarUI.section,'ranking');assert.equal(document.activeElement.id,'gw-tab-ranking');
@@ -22,7 +23,8 @@ test('reference tabs support the keyboard and opening rules or cancelling format
   await api.guildWarClick({target:document.querySelector('#gw-rules [data-gw-close]')});assert.equal(document.querySelector('#gw-rules').open,false);
   await api.guildWarClick({target:document.querySelector('[data-gw-edit="0"]')});
   await api.guildWarClick({target:document.querySelector('[data-gw-pick="c02"]')});
-  await api.guildWarClick({target:document.querySelector('.war-team-dialog [data-gw-close]')});
+  assert.equal(api.guildWarUI.draft[0],'c02');assert.equal(calls.length,0);
+  await api.guildWarClick({target:document.querySelector('[data-gw-reload]')});
   assert.equal(api.guildWarUI.draft[0],'c01');assert.equal(calls.length,0);
 });
 test('war report opens in its reference dialog and replay releases the modal',async t=>{

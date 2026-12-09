@@ -1,0 +1,102 @@
+[
+  {
+    "name": "01-overview",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/01-overview.png",
+    "dimensions": [
+      1440,
+      1100
+    ],
+    "sha256": "156348784491373316cb3fde8cd71b5bb2df793f01b9a8f36716b0c9dfec2d90",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  },
+  {
+    "name": "02-growth",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/02-growth.png",
+    "dimensions": [
+      1440,
+      1100
+    ],
+    "sha256": "fde389e058a8510292494ab91def9eb8fd4ecf2e2d4e73c2160b32cc9314881f",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  },
+  {
+    "name": "03-raid",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/03-raid.png",
+    "dimensions": [
+      1440,
+      1100
+    ],
+    "sha256": "15f959d5fe9405d7576cd5e7f703d8cfd625d3990137fb958815d760da08822e",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  },
+  {
+    "name": "04-shop",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/04-shop.png",
+    "dimensions": [
+      1440,
+      1100
+    ],
+    "sha256": "bd1f1ba1405f64fb27b8b84a9b4c2ba0c5938312cd122aca2cb897b6df29f178",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  },
+  {
+    "name": "05-members",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/05-members.png",
+    "dimensions": [
+      1440,
+      1100
+    ],
+    "sha256": "daef0fb8cad978522bd2cb5971be3520a1e095579f415ff8b142359afca0936b",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  },
+  {
+    "name": "06-war-formation",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/06-war-formation.png",
+    "dimensions": [
+      1440,
+      1100
+    ],
+    "sha256": "c1c2a84faa3038fffd54c96187332413197415400b3fb2d372eb758130c75882",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  },
+  {
+    "name": "07-war-islands",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/07-war-islands.png",
+    "dimensions": [
+      1440,
+      1100
+    ],
+    "sha256": "9a681bce64df7252fd2f61ddf6bfb22892b0ad3564d4f8ea7fd7db444a409384",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  },
+  {
+    "name": "08-war-reports",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/08-war-reports.png",
+    "dimensions": [
+      1440,
+      1100
+    ],
+    "sha256": "6bdb74f49bd44abfb7e0467352deaa9f6a807655098fb7924a9304c78ef39b8e",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  },
+  {
+    "name": "09-overview-mobile",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/09-overview-mobile.png",
+    "dimensions": [
+      390,
+      1000
+    ],
+    "sha256": "964b95ba2b7813913afc01483378c503f2ef833009b26081f59a4bab0561e1d5",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  },
+  {
+    "name": "10-raid-mobile",
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/guild-ui-20261209/10-raid-mobile.png",
+    "dimensions": [
+      390,
+      1000
+    ],
+    "sha256": "d31047bae8196837155291160d32b7814437ea265fc1ef4e54bd708fc9c12b8b",
+    "source": "Current repository UI rendered in Microsoft Edge with synthetic local guild fixtures; no production account data"
+  }
+]

@@ -11830,5 +11830,355 @@
         "psnr_display_db": 45.557
       }
     ]
+  },
+  "pr16_runtime_webp_20261209": {
+    "date": "2026-12-09",
+    "images": 24,
+    "encoder": "Pillow / libwebp",
+    "quality": 85,
+    "method": 6,
+    "rgb_lossy": true,
+    "dimensions_and_decoded_alpha_preserved": true,
+    "description": "Delivery optimization only; original source records and permissions are unchanged. The distinct existing supply-chart WebP is retained; its PNG reference uses a separate WebP.",
+    "before_bytes": 52074887,
+    "after_bytes": 8816090,
+    "files": [
+      {
+        "from": "assets/guild-v2/banner-crew-hall.png",
+        "to": "assets/guild-v2/banner-crew-hall.webp",
+        "before": 3349458,
+        "after": 484746,
+        "source_sha256": "8e303005111dc5e95684f6d451fd0ee19603890f4b2781faeaa323f432fd425f",
+        "output_sha256": "b17791faf411d82d14c3e2f7dfa61807e2e807cc77b8c3226c9fe4049e103574",
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/banner-guildwar.png",
+        "to": "assets/guild-v2/banner-guildwar.webp",
+        "before": 3159626,
+        "after": 429224,
+        "source_sha256": "859a66c91e502bffb95c289fd29c053f1232ed6d9d637b3ea125d4c3c28b8889",
+        "output_sha256": "36dd9459ef1da370860d104f36ea87d9bf4da6a80ac474ab506b453fa9e6a371",
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/banner-raid-boss.png",
+        "to": "assets/guild-v2/banner-raid-boss.webp",
+        "before": 2744562,
+        "after": 267908,
+        "source_sha256": "81fafa855ce90e4e625d8d3421ceceffcd88b1fc4bb0dd51cc3a8ba1b1a49b63",
+        "output_sha256": "eb61652e7f84db19059322277985ab59bd12ec81e6618844e2f7dd8473b7980e",
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/banner-shop.png",
+        "to": "assets/guild-v2/banner-shop.webp",
+        "before": 3273667,
+        "after": 448868,
+        "source_sha256": "42acc743a0165001403cdaa28c0fcae2c5be36aec0e40affaca5b7a592ee428f",
+        "output_sha256": "ae8515dd5ce7fecb0eeb5dc5667d38e73a6caf86bd52d1ca2eae76bd117654f1",
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/bg-harbor-night.png",
+        "to": "assets/guild-v2/bg-harbor-night.webp",
+        "before": 2986523,
+        "after": 386652,
+        "source_sha256": "8db9727bdde2b12515bab53d28366ff95a0436e54d4d365f4324393ffb920267",
+        "output_sha256": "48fa25e740e770e0a2848c942a9d4b743fe52b9c6e49fe97a581092ed0cab178",
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/emblem-crest.png",
+        "to": "assets/guild-v2/emblem-crest.webp",
+        "before": 1831849,
+        "after": 319612,
+        "source_sha256": "796563e0bc4465a413207761593992123a0ac5dbf41f2eae275402651a513778",
+        "output_sha256": "a9c4c135c56fef8fe9538103ff9d12bf29edeb6520b293e08cd2b8740a5ee58f",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-chest-closed.png",
+        "to": "assets/guild-v2/icon-chest-closed.webp",
+        "before": 2501657,
+        "after": 395720,
+        "source_sha256": "b236ef661e4f15204249a55efaae2f6f9e96c0d1a09ff552397243f036941957",
+        "output_sha256": "9e1a48b9b402a9f9cc2de98e85c3df4066762ccff0534ffb4c65533fa3e872c4",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-crew.png",
+        "to": "assets/guild-v2/icon-crew.webp",
+        "before": 1771275,
+        "after": 331988,
+        "source_sha256": "d97e77a5f2dc5561288f3db9afc63c61408e0fc414eb5930ae9c05fd8186ffc1",
+        "output_sha256": "27a1606ce9e207a0f4c743263d4b81cde8d79fe26ec080cf0174373647222037",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-directory.png",
+        "to": "assets/guild-v2/icon-directory.webp",
+        "before": 2666980,
+        "after": 513122,
+        "source_sha256": "e7a0f9a4a7039cb429fb9a2f16b8031d35198dd199c072e0be466be0aca7fbb5",
+        "output_sha256": "b3ac4bdb0040d6fc3bd515127b50e7390b8f9a3e5d6254c6399a3f5be51abe3d",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-guild-coin.png",
+        "to": "assets/guild-v2/icon-guild-coin.webp",
+        "before": 2288591,
+        "after": 314936,
+        "source_sha256": "c43d2233610e7a85ffe30b2afefd2ab51c94536b3a7bc164ab9d4c09be2c9bb2",
+        "output_sha256": "d3d6d869a04873275d02af3633e57998f475273784ca7d1e981657dc0b8fe3f6",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-hall.png",
+        "to": "assets/guild-v2/icon-hall.webp",
+        "before": 1976960,
+        "after": 298366,
+        "source_sha256": "3dd3347dc62b0808b158ed1b8792e35d3c579befd5fa4afddd3b40e4d9330f35",
+        "output_sha256": "5870fb8e4f58ebd34193a9b9a28f02abd11a3df2f815b41911dc5c740837a967",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-island-crystal.png",
+        "to": "assets/guild-v2/icon-island-crystal.webp",
+        "before": 2396395,
+        "after": 596370,
+        "source_sha256": "c5da1be46e52488831478bac373205a339e5e3fe8040da4cd6be07c5b210ddc1",
+        "output_sha256": "75dbcd97f25fddefdc599516ba325c488eed88e5df8f76b139dc9dbd0be41121",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-notice.png",
+        "to": "assets/guild-v2/icon-notice.webp",
+        "before": 1980067,
+        "after": 326712,
+        "source_sha256": "b40e3cac8c08f7cd687d2d90409f7acf67aa8da7fddb6dccf7208f7278214f9d",
+        "output_sha256": "31771940cb51de8600c26ae13976f31a2fc07eb832a6db55e21a85b25794fe01",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-quest.png",
+        "to": "assets/guild-v2/icon-quest.webp",
+        "before": 1431245,
+        "after": 235056,
+        "source_sha256": "47da53f60dc98ee442d39c53376177aa833e362a655fae37596d164479085234",
+        "output_sha256": "2c6109f54463dae51b97e6ee606e7c334c47254ea80b9121e4d40a318cf3831d",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-raid.png",
+        "to": "assets/guild-v2/icon-raid.webp",
+        "before": 2399717,
+        "after": 492744,
+        "source_sha256": "94578defec27b400adee984bc2dbfb5ef65e8e7de2f0ebd5ca8ced8c4d7bb724",
+        "output_sha256": "77ea6b252e8749989918bbaea092674792c25dfaec2a25bd6ae7f70547cd22d6",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-shop.png",
+        "to": "assets/guild-v2/icon-shop.webp",
+        "before": 2241539,
+        "after": 362956,
+        "source_sha256": "c263bdc384d79c1a8894cd3fae4f9e32bf55557f7c6c812daf7ed2f04fd0ba11",
+        "output_sha256": "cafb6bad95fd9c58c3fdd2398984e9e41a2751b6f4598e5c08412f213c010c15",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-supply-cargo.png",
+        "to": "assets/guild-v2/icon-supply-cargo.webp",
+        "before": 2179182,
+        "after": 286670,
+        "source_sha256": "d24609afa69a4d24ffb0a930e7482526cf6a08113ae8955a579bb891f3943e44",
+        "output_sha256": "03794c3c589246178ce4cb949eab7c8857071a763b2da504c07c303ed2320caf",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": true
+      },
+      {
+        "from": "assets/guild-v2/icon-supply-chart.png",
+        "to": "assets/guild-v2/icon-supply-chart-reference.webp",
+        "before": 2353710,
+        "after": 419506,
+        "source_sha256": "ff831fab0daa3f6ca586a83b62adde4a66a78dd94cc9432c94ea846de391841e",
+        "output_sha256": "4ac4d3e3a2d4d7569a22427014d7dbec4273abb428074901c0af242190c5e7ad",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": false
+      },
+      {
+        "from": "assets/guild-v2/icon-supply-lighthouse.png",
+        "to": "assets/guild-v2/icon-supply-lighthouse.webp",
+        "before": 1696576,
+        "after": 364392,
+        "source_sha256": "cb437ffdcfd41deb829ea80ad611193830a49b6c003274d97ad9ad103c55e583",
+        "output_sha256": "eae7db673e7f55ce4cfc550e944e71349843a495800d1f3259b01683344fc246",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": false
+      },
+      {
+        "from": "assets/guild-v2/icon-war.png",
+        "to": "assets/guild-v2/icon-war.webp",
+        "before": 1655255,
+        "after": 356742,
+        "source_sha256": "2c8f5a33f27aa854fa827bc2b020e862dd4b51e57acc721579bd967f2320c7bd",
+        "output_sha256": "28e9272bb6ba8da19919ab224800b4998d61314e7fb131f9cc1a69d584066a0d",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": false
+      },
+      {
+        "from": "assets/ui/tower-v3/node-amethyst.png",
+        "to": "assets/ui/tower-v3/node-amethyst.webp",
+        "before": 1274349,
+        "after": 290300,
+        "source_sha256": "6add20430758768eac475fa6192843f5a5978a175e6df7acd2168b62a387b274",
+        "output_sha256": "0857baf318106cc536dffb8fa1992344061bc5e7cc359d8e1d0e728fab72e17f",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": false
+      },
+      {
+        "from": "assets/ui/tower-v3/node-azure.png",
+        "to": "assets/ui/tower-v3/node-azure.webp",
+        "before": 1156978,
+        "after": 263958,
+        "source_sha256": "6756493ebcb2ece4c29fc559068c02e466aeb3696e9b1ab94b3ab3c8fc063687",
+        "output_sha256": "1b019a5b07ce3d6595c8c90877a41aa916e3c120606c93f7ae92834e0e556a66",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": false
+      },
+      {
+        "from": "assets/ui/tower-v3/node-emerald.png",
+        "to": "assets/ui/tower-v3/node-emerald.webp",
+        "before": 1313997,
+        "after": 292122,
+        "source_sha256": "26cb89494a2a1e53b14cb2c39401b433ffa6ec82a5a009e128045f2062e14d3a",
+        "output_sha256": "751bb517566fba8f100a527e70200fb8608931433c4e6aa6246a497e22ce4322",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": false
+      },
+      {
+        "from": "assets/ui/tower-v3/node-sovereign.png",
+        "to": "assets/ui/tower-v3/node-sovereign.webp",
+        "before": 1444729,
+        "after": 337420,
+        "source_sha256": "4688f7dd8a0920ad62b94bf413f9cb597bd61a379fe92c7eb363767a00906cd7",
+        "output_sha256": "de41c625ed275e5aa93ae58d728a842e7ce59551bd8e0cc1a68da0271cdad697",
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha_preserved": true,
+        "reused_existing_webp": false
+      }
+    ]
   }
 }

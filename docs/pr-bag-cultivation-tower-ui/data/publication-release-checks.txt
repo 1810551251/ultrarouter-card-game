@@ -1,0 +1,56 @@
+{
+  "mode": "changed",
+  "checks": [
+    [
+      "scripts/sync-catalog.py",
+      "--check"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_release_privacy.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_database_harness.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_release_selection.py"
+    ],
+    [
+      "scripts/audit-release.py"
+    ]
+  ]
+}
+Unit catalogs verified.
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 3.551s
+
+OK
+.
+----------------------------------------------------------------------
+Ran 1 test in 13.842s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+Release scan passed: 1780 files; 4 previously reviewed fixture/label matches; 0 private markers checked.

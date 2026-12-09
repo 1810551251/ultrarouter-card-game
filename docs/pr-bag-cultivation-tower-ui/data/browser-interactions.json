@@ -1,0 +1,6311 @@
+{
+  "passed": true,
+  "imagesRead": false,
+  "method": "DOM rectangles, computed styles and keyboard/pointer interactions; images blocked",
+  "views": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "bag",
+      "bounds": {
+        "x": 26,
+        "y": 16,
+        "width": 1388,
+        "height": 864
+      },
+      "scrollWidth": 1388,
+      "clientWidth": 1388,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(30, 51, 69)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-bag",
+          "height": "864px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "864px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "16px 26px 20px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-overview",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-upgrade",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-training",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-awakening",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-weapon",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-carry",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-curios",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-potential",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-gems",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-chips",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-skills",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-archive",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-talent",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "scrollWidth": 1396,
+      "clientWidth": 1396,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px 22px 14px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-loadout",
+      "bounds": {
+        "x": 180,
+        "y": 174,
+        "width": 1080,
+        "height": 552
+      },
+      "scrollWidth": 1074,
+      "clientWidth": 1074,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "ws-submodal",
+          "height": "552px",
+          "minHeight": "auto",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "ws-submodal-mask",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "12px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "is-subpage",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "tower",
+      "bounds": {
+        "x": 0,
+        "y": 73,
+        "width": 1440,
+        "height": 827
+      },
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(77, 102, 103)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-tower",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 0%",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "900px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "tower-deck",
+      "bounds": {
+        "x": 1020,
+        "y": 87,
+        "width": 402,
+        "height": 799
+      },
+      "scrollWidth": 400,
+      "clientWidth": 400,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(26, 56, 64)",
+      "background": "rgba(255, 253, 249, 0.96)",
+      "ancestors": [
+        {
+          "tag": "tower-command-deck",
+          "height": "799px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-scene",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "14px 18px",
+          "display": "grid",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "tower-history",
+      "bounds": {
+        "x": 300,
+        "y": 16,
+        "width": 840,
+        "height": 868
+      },
+      "scrollWidth": 838,
+      "clientWidth": 838,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "868px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "tower-shop",
+      "bounds": {
+        "x": 300,
+        "y": 285.609375,
+        "width": 840,
+        "height": 328.765625
+      },
+      "scrollWidth": 838,
+      "clientWidth": 838,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "328.766px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "tower-ranking",
+      "bounds": {
+        "x": 300,
+        "y": 16,
+        "width": 840,
+        "height": 868
+      },
+      "scrollWidth": 838,
+      "clientWidth": 838,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "868px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "827px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "bag",
+      "bounds": {
+        "x": 16,
+        "y": 14,
+        "width": 736,
+        "height": 994
+      },
+      "scrollWidth": 736,
+      "clientWidth": 736,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(30, 51, 69)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-bag",
+          "height": "994px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "994px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "14px 16px 16px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "bag-detail",
+      "bounds": {
+        "x": 44,
+        "y": 96.53125,
+        "width": 680,
+        "height": 830.921875
+      },
+      "scrollWidth": 628,
+      "clientWidth": 628,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(30, 51, 69)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "830.922px",
+          "minHeight": "0px",
+          "padding": "64px 24px 22px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "22px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "14px 16px 16px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-overview",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-upgrade",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-training",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-awakening",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-weapon",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-carry",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-curios",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-potential",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-gems",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-chips",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-skills",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-archive",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-talent",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1024
+      },
+      "scrollWidth": 744,
+      "clientWidth": 744,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-loadout",
+      "bounds": {
+        "x": 15.359375,
+        "y": 102.5,
+        "width": 737.265625,
+        "height": 819
+      },
+      "scrollWidth": 731,
+      "clientWidth": 731,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "ws-submodal",
+          "height": "819px",
+          "minHeight": "auto",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "ws-submodal-mask",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "12px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "is-subpage",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "tower",
+      "bounds": {
+        "x": 0,
+        "y": 73,
+        "width": 768,
+        "height": 951
+      },
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(77, 102, 103)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-tower",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 0%",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "1024px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "tower-deck",
+      "bounds": {
+        "x": 10,
+        "y": 206.140625,
+        "width": 748,
+        "height": 817.859375
+      },
+      "scrollWidth": 746,
+      "clientWidth": 746,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(26, 56, 64)",
+      "background": "rgba(255, 253, 249, 0.96)",
+      "ancestors": [
+        {
+          "tag": "tower-command-deck",
+          "height": "817.859px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "tag": "tower-scene is-prep-open",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "tower-history",
+      "bounds": {
+        "x": 18,
+        "y": 16,
+        "width": 732,
+        "height": 992
+      },
+      "scrollWidth": 730,
+      "clientWidth": 730,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "992px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "tower-shop",
+      "bounds": {
+        "x": 18,
+        "y": 347.609375,
+        "width": 732,
+        "height": 328.765625
+      },
+      "scrollWidth": 730,
+      "clientWidth": 730,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "328.766px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "tower-ranking",
+      "bounds": {
+        "x": 18,
+        "y": 16,
+        "width": 732,
+        "height": 992
+      },
+      "scrollWidth": 730,
+      "clientWidth": 730,
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "992px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "951px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "bag",
+      "bounds": {
+        "x": 10,
+        "y": 10,
+        "width": 370,
+        "height": 824
+      },
+      "scrollWidth": 370,
+      "clientWidth": 370,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(30, 51, 69)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-bag",
+          "height": "824px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "824px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "bag-detail",
+      "bounds": {
+        "x": 10,
+        "y": 55.328125,
+        "width": 370,
+        "height": 733.34375
+      },
+      "scrollWidth": 338,
+      "clientWidth": 338,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(30, 51, 69)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "733.344px",
+          "minHeight": "0px",
+          "padding": "56px 14px 16px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-overview",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-upgrade",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-training",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-awakening",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-weapon",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-carry",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-curios",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-potential",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-gems",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-chips",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-skills",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-archive",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-talent",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "scrollWidth": 374,
+      "clientWidth": 374,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-loadout",
+      "bounds": {
+        "x": 12,
+        "y": 50.640625,
+        "width": 366,
+        "height": 742.71875
+      },
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "ws-submodal",
+          "height": "742.719px",
+          "minHeight": "auto",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "ws-submodal-mask",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "12px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "is-subpage",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "tower",
+      "bounds": {
+        "x": 0,
+        "y": 99,
+        "width": 390,
+        "height": 745
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(77, 102, 103)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-tower",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 0%",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "844px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "tower-deck",
+      "bounds": {
+        "x": 10,
+        "y": 203.3125,
+        "width": 370,
+        "height": 640.6875
+      },
+      "scrollWidth": 368,
+      "clientWidth": 368,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(26, 56, 64)",
+      "background": "rgba(255, 253, 249, 0.96)",
+      "ancestors": [
+        {
+          "tag": "tower-command-deck",
+          "height": "640.688px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "tag": "tower-scene is-prep-open",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "tower-history",
+      "bounds": {
+        "x": 18,
+        "y": 16,
+        "width": 354,
+        "height": 812
+      },
+      "scrollWidth": 352,
+      "clientWidth": 352,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "812px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "tower-shop",
+      "bounds": {
+        "x": 18,
+        "y": 247.421875,
+        "width": 354,
+        "height": 349.15625
+      },
+      "scrollWidth": 352,
+      "clientWidth": 352,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "349.156px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "tower-ranking",
+      "bounds": {
+        "x": 18,
+        "y": 16,
+        "width": 354,
+        "height": 812
+      },
+      "scrollWidth": 352,
+      "clientWidth": 352,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "812px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "745px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "bag",
+      "bounds": {
+        "x": 14,
+        "y": 8,
+        "width": 816,
+        "height": 372
+      },
+      "scrollWidth": 816,
+      "clientWidth": 816,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(30, 51, 69)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-bag",
+          "height": "372px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "372px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "8px 14px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "bag-detail",
+      "bounds": {
+        "x": 82,
+        "y": 25.40625,
+        "width": 680,
+        "height": 339.1875
+      },
+      "scrollWidth": 628,
+      "clientWidth": 628,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(30, 51, 69)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "339.188px",
+          "minHeight": "0px",
+          "padding": "64px 24px 22px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "22px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "8px 14px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-overview",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-upgrade",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-training",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-awakening",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-weapon",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-carry",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-curios",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-potential",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-gems",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-chips",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-skills",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-archive",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-talent",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px 12px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-loadout",
+      "bounds": {
+        "x": 16.875,
+        "y": 23.40625,
+        "width": 810.234375,
+        "height": 343.1875
+      },
+      "scrollWidth": 804,
+      "clientWidth": 804,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "ws-submodal",
+          "height": "343.188px",
+          "minHeight": "auto",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "ws-submodal-mask",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "12px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "is-subpage",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "tower",
+      "bounds": {
+        "x": 0,
+        "y": 67,
+        "width": 844,
+        "height": 323
+      },
+      "scrollWidth": 844,
+      "clientWidth": 844,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(77, 102, 103)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-tower",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 0%",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "390px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "tower-deck",
+      "bounds": {
+        "x": 10,
+        "y": 86.390625,
+        "width": 824,
+        "height": 303.609375
+      },
+      "scrollWidth": 822,
+      "clientWidth": 822,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(26, 56, 64)",
+      "background": "rgba(255, 253, 249, 0.96)",
+      "ancestors": [
+        {
+          "tag": "tower-command-deck",
+          "height": "303.609px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "tag": "tower-scene is-prep-open",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "tower-history",
+      "bounds": {
+        "x": 18,
+        "y": 16,
+        "width": 808,
+        "height": 358
+      },
+      "scrollWidth": 806,
+      "clientWidth": 806,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "358px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "tower-shop",
+      "bounds": {
+        "x": 18,
+        "y": 30.609375,
+        "width": 808,
+        "height": 328.765625
+      },
+      "scrollWidth": 806,
+      "clientWidth": 806,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "328.766px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "tower-ranking",
+      "bounds": {
+        "x": 18,
+        "y": 16,
+        "width": 808,
+        "height": 358
+      },
+      "scrollWidth": 806,
+      "clientWidth": 806,
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "358px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "323px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "bag",
+      "bounds": {
+        "x": 10,
+        "y": 10,
+        "width": 300,
+        "height": 620
+      },
+      "scrollWidth": 300,
+      "clientWidth": 300,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(30, 51, 69)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-bag",
+          "height": "620px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "620px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "bag-detail",
+      "bounds": {
+        "x": 10,
+        "y": 27.59375,
+        "width": 300,
+        "height": 584.796875
+      },
+      "scrollWidth": 268,
+      "clientWidth": 268,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(30, 51, 69)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "584.797px",
+          "minHeight": "0px",
+          "padding": "56px 14px 16px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-overview",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-upgrade",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-training",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-awakening",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-weapon",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-carry",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-curios",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-potential",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-gems",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-chips",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-skills",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-archive",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-talent",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 640
+      },
+      "scrollWidth": 304,
+      "clientWidth": 304,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "modal-box",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px 8px 10px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "modal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "1 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-loadout",
+      "bounds": {
+        "x": 12,
+        "y": 38.40625,
+        "width": 296,
+        "height": 563.1875
+      },
+      "scrollWidth": 290,
+      "clientWidth": 290,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(70, 53, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "ws-submodal",
+          "height": "563.188px",
+          "minHeight": "auto",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "ws-submodal-mask",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "12px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "is-subpage",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "tower",
+      "bounds": {
+        "x": 0,
+        "y": 99,
+        "width": 320,
+        "height": 541
+      },
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(77, 102, 103)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "page-tower",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "pages",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "1 1 0%",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "app",
+          "height": "640px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "tower-deck",
+      "bounds": {
+        "x": 10,
+        "y": 174.75,
+        "width": 300,
+        "height": 465.25
+      },
+      "scrollWidth": 298,
+      "clientWidth": 298,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(26, 56, 64)",
+      "background": "rgba(255, 253, 249, 0.96)",
+      "ancestors": [
+        {
+          "tag": "tower-command-deck",
+          "height": "465.25px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "tag": "tower-scene is-prep-open",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "tower-history",
+      "bounds": {
+        "x": 18,
+        "y": 16,
+        "width": 284,
+        "height": 608
+      },
+      "scrollWidth": 282,
+      "clientWidth": 282,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "608px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "tower-shop",
+      "bounds": {
+        "x": 18,
+        "y": 125.03125,
+        "width": 284,
+        "height": 389.9375
+      },
+      "scrollWidth": 282,
+      "clientWidth": 282,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "389.938px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "tower-ranking",
+      "bounds": {
+        "x": 18,
+        "y": 16,
+        "width": 284,
+        "height": 608
+      },
+      "scrollWidth": 282,
+      "clientWidth": 282,
+      "viewportWidth": 320,
+      "viewportHeight": 640,
+      "color": "rgb(28, 58, 66)",
+      "background": "rgba(0, 0, 0, 0)",
+      "ancestors": [
+        {
+          "tag": "tower-panel",
+          "height": "608px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "tower-body",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        },
+        {
+          "tag": "page-tower",
+          "height": "541px",
+          "minHeight": "0px",
+          "padding": "0px",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "transform": "none"
+        }
+      ],
+      "overflow": []
+    }
+  ],
+  "checks": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bag": "filters and quantity controls",
+      "cultivation": "13 tabs and two overlays",
+      "tower": "oath, route, inline cancel, three panels"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "bag": "filters and quantity controls",
+      "cultivation": "13 tabs and two overlays",
+      "tower": "oath, route, inline cancel, three panels"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bag": "filters and quantity controls",
+      "cultivation": "13 tabs and two overlays",
+      "tower": "oath, route, inline cancel, three panels"
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "bag": "filters and quantity controls",
+      "cultivation": "13 tabs and two overlays",
+      "tower": "oath, route, inline cancel, three panels"
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "bag": "filters and quantity controls",
+      "cultivation": "13 tabs and two overlays",
+      "tower": "oath, route, inline cancel, three panels"
+    }
+  ],
+  "buttonText": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "bag-detail",
+      "checked": 6,
+      "hitTargets": 6,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-overview",
+      "checked": 8,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-upgrade",
+      "checked": 8,
+      "hitTargets": 8,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-training",
+      "checked": 7,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-awakening",
+      "checked": 9,
+      "hitTargets": 9,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-weapon",
+      "checked": 11,
+      "hitTargets": 10,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-carry",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-curios",
+      "checked": 13,
+      "hitTargets": 13,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-potential",
+      "checked": 18,
+      "hitTargets": 18,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-gems",
+      "checked": 28,
+      "hitTargets": 28,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-chips",
+      "checked": 21,
+      "hitTargets": 21,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-skills",
+      "checked": 7,
+      "hitTargets": 5,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-archive",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "cultivation-talent",
+      "checked": 12,
+      "hitTargets": 10,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "label": "tower-deck",
+      "checked": 10,
+      "hitTargets": 9,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "bag-detail",
+      "checked": 7,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-overview",
+      "checked": 8,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-upgrade",
+      "checked": 8,
+      "hitTargets": 8,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-training",
+      "checked": 7,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-awakening",
+      "checked": 9,
+      "hitTargets": 9,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-weapon",
+      "checked": 8,
+      "hitTargets": 8,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-carry",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-curios",
+      "checked": 12,
+      "hitTargets": 12,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-potential",
+      "checked": 18,
+      "hitTargets": 18,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-gems",
+      "checked": 22,
+      "hitTargets": 22,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-chips",
+      "checked": 20,
+      "hitTargets": 18,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-skills",
+      "checked": 7,
+      "hitTargets": 5,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-archive",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "cultivation-talent",
+      "checked": 10,
+      "hitTargets": 10,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "label": "tower-deck",
+      "checked": 11,
+      "hitTargets": 11,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "bag-detail",
+      "checked": 7,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-overview",
+      "checked": 4,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-upgrade",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-training",
+      "checked": 6,
+      "hitTargets": 6,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-awakening",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-weapon",
+      "checked": 7,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-carry",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-curios",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-potential",
+      "checked": 6,
+      "hitTargets": 6,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-gems",
+      "checked": 7,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-chips",
+      "checked": 5,
+      "hitTargets": 5,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-skills",
+      "checked": 5,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-archive",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "cultivation-talent",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "label": "tower-deck",
+      "checked": 10,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "bag-detail",
+      "checked": 7,
+      "hitTargets": 7,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-overview",
+      "checked": 4,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-upgrade",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-training",
+      "checked": 6,
+      "hitTargets": 6,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-awakening",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-weapon",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-carry",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-curios",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-potential",
+      "checked": 7,
+      "hitTargets": 6,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-gems",
+      "checked": 5,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-chips",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-skills",
+      "checked": 5,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-archive",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "cultivation-talent",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "label": "tower-deck",
+      "checked": 5,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "bag-detail",
+      "checked": 6,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-overview",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-upgrade",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-training",
+      "checked": 6,
+      "hitTargets": 6,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-awakening",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-weapon",
+      "checked": 4,
+      "hitTargets": 4,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-carry",
+      "checked": 4,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-curios",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-potential",
+      "checked": 5,
+      "hitTargets": 5,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-gems",
+      "checked": 2,
+      "hitTargets": 2,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-chips",
+      "checked": 2,
+      "hitTargets": 2,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-skills",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-archive",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "cultivation-talent",
+      "checked": 3,
+      "hitTargets": 3,
+      "issues": [],
+      "occluded": []
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "label": "tower-deck",
+      "checked": 7,
+      "hitTargets": 5,
+      "issues": [],
+      "occluded": []
+    }
+  ],
+  "errors": [],
+  "blockedImages": 2138,
+  "screenshots": [
+    {
+      "file": "button-text-fixed-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "imagesBlocked": true,
+      "visuallyInspected": false
+    },
+    {
+      "file": "button-text-fixed-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "imagesBlocked": true,
+      "visuallyInspected": false
+    }
+  ]
+}

@@ -173,22 +173,66 @@ function atelierBoundWeapon(girlId, own) {
 
 function atelierGearPanel(view, girl, own) {
   const rules = Store.profile.equipment, quote = atelierGearQuote(girl.id,view.gear || "weapon");
-  const { slot, level, star, levelStock, levelCost, starStock, starCost, perLevel } = quote;
-  const item = atelierItem(`gear_${slot.id}`), title = esc(quote.name), stat = WORKSHOP_STATS[quote.stat], unit = typeof reformUI === "function" && reformUI() ? "" : quote.stat === "spd" ? "" : "%";
+  const { slot, level, star, levelStock, levelCost, starStock, starCost } = quote;
+  const title = esc(quote.name), stat = WORKSHOP_STATS[quote.stat], unit = typeof reformUI === "function" && reformUI() ? "" : quote.stat === "spd" ? "" : "%";
   const grades = Store.profile.items?.qualities || {}, grade = grades[quote.grade.quality], nextGrade = quote.grade.next;
   const levelMat = atelierItem(slot.level_mat)?.name || rules.materials[slot.level_mat]?.name || CULTIVATION_ITEMS[slot.level_mat]?.name || slot.level_mat;
   const starMat = atelierItem(rules.star_mat)?.name || rules.materials[rules.star_mat]?.name || rules.star_mat;
   const current = atelierGearStat(quote,level,star);
+  const nextLvVal = levelCost ? atelierGearStat(quote,level+1,star) : current;
+  const flatGear = typeof reformUI === "function" && reformUI();
+  const lv1Delta = flatGear ? `${reformGearFlat(quote.stat,slot,level+1)-reformGearFlat(quote.stat,slot,level)}点` : Math.round((nextLvVal - current) * 100) / 100;
+  const autoTarget = level + (quote.autoLevels || 0);
+  const autoVal = quote.autoLevels ? atelierGearStat(quote,autoTarget,star) : current;
+  const autoDelta = flatGear ? `${reformGearFlat(quote.stat,slot,autoTarget)-reformGearFlat(quote.stat,slot,level)}点` : Math.round((autoVal - current) * 100) / 100;
+  const nextStarVal = starCost ? atelierGearStat(quote,level,star+1) : current;
+  const starDelta = flatGear ? `${slot.per_star}%` : Math.round((nextStarVal - current) * 100) / 100;
+
+  const setGearClone = (clone, nextLv, nextSt) => {
+    clone.equipment ||= {};
+    const piece = clone.equipment[slot.id] || (clone.equipment[slot.id] = { level: 0, star: 0 });
+    if (slot.id === "weapon") clone.weapon_level = nextLv;
+    else piece.level = nextLv;
+    piece.star = nextSt;
+  };
+  const pvLv1 = levelCost ? previewGirlGrowth(girl.id, c => setGearClone(c, level + 1, star)) : null;
+  const pvAuto = quote.autoLevels > 1 ? previewGirlGrowth(girl.id, c => setGearClone(c, autoTarget, star)) : null;
+  const pvStar = starCost ? previewGirlGrowth(girl.id, c => setGearClone(c, level, star + 1)) : null;
+
   const controls = [
-    ["gear_upgrade", levelCost ? `强化至 +${level + 1}` : "已满级", levelCost ? `${levelMat} ${levelStock}/${levelCost}` : `强化 +${level}`,quote.canUpgrade],
-    ["gear_auto", "一键强化", quote.canAuto ? `至 +${level + quote.autoLevels} · 共 ${quote.autoCost} ${levelMat}` : levelCost ? "材料不足一档" : "已达到强化上限",quote.canAuto],
-    ["gear_star", starCost ? `${star >= 12 ? "超限至" : "突破至"} ${star + 1} 星` : "终阶已满星", starCost ? `${starMat} ${starStock}/${starCost}${quote.markCost ? ` · ${atelierItem(rules.star_mark_mat)?.name || "行旅徽记"} ${quote.markStock}/${quote.markCost}` : ""}` : `装备 ${star} 星`,quote.canStar]
+    ["gear_upgrade", "is-accent", levelCost ? `强化至 +${level + 1}` : "强化已满级", levelCost ? `${stat} +${lv1Delta}${unit}${pvLv1 ? ` · 战力 +${pvLv1.powerDelta}` : ""} ｜ ${levelMat} ${levelStock}/${levelCost}` : `当前强化 +${level}`, quote.canUpgrade],
+    ["gear_auto", "", quote.autoLevels > 0 ? `⚡ 一键连升至 +${autoTarget} (+${quote.autoLevels}级)` : "一键强化", quote.canAuto ? `${stat} +${autoDelta}${unit}${pvAuto ? ` · 战力 +${pvAuto.powerDelta}` : ""} ｜ 共耗 ${quote.autoCost} ${levelMat}` : levelCost ? "材料不足升级一档" : "已达强化上限", quote.canAuto],
+    ["gear_star", "is-star-btn", starCost ? `${star >= 12 ? "超限突破至" : "突破升星至"} ${star + 1} 星` : "终阶已满星", starCost ? `${stat} +${starDelta}${unit}${pvStar ? ` · 战力 +${pvStar.powerDelta}` : ""} ｜ ${starMat} ${starStock}/${starCost}${quote.markCost ? ` · ${atelierItem(rules.star_mark_mat)?.name || "行旅徽记"} ${quote.markStock}/${quote.markCost}` : ""}` : `装备 ${star} 星`, quote.canStar]
   ];
-  return `<div class="at-equip-layout"><aside class="at-owner"><small class="at-label">${esc(girl.name)} · 绑定装备</small>${atelierGearSets(own)}</aside><section class="at-blueprint"><div class="at-blueprint-title"><small>星霜工坊</small><h4>五部位装配图</h4></div>${atelierRack(girl.id,slot.id)}<div class="at-plate-caption"><span>装配图 ${girl.id.slice(1)}</span><b>固定装备 · 伍件</b></div></section><section class="at-gear-info"><small class="at-label">${esc(slot.name)} · 装备档案</small>
-    <div class="at-object-title">${atelierGearArt(quote)}<div><h4>${title}</h4><p>${grade ? `${esc(grade.name)} · ` : ""}环光 ${quote.grade.glow} · ${star === rules.star_costs.length ? `${star}星终阶` : star > 12 ? `超限 ${star} 星` : star === 12 ? "十二星冠" : "角色绑定"}</p></div></div>
-    <dl class="at-readout"><div><dt>强化等级</dt><dd>+${level} / ${Math.min(rules.level_costs.length,SAVE.captain?.level || 150)}</dd></div><div><dt>装备星级</dt><dd>${star} / ${rules.star_costs.length} 星</dd></div><div><dt>当前${stat}</dt><dd>+${current}${unit}</dd></div></dl>
-    <div class="at-forecast">${nextGrade ? `<span>下一品质</span><b>+${nextGrade.level} · ${esc(grades[nextGrade.quality]?.name || nextGrade.quality)}</b>` : "<span>终阶品质</span>"}${levelCost ? `<span>强化下一档</span><b>${stat} +${current}${unit} → +${atelierGearStat(quote,level+1,star)}${unit}</b>` : "<span>强化已满</span>"}${starCost ? `<span>突破下一星</span><b>${stat} +${current}${unit} → +${atelierGearStat(quote,level,star+1)}${unit}</b>` : "<span>突破已满</span>"}</div>
-    ${starCost ? `<p class="at-requirements">突破条件：装备强化 +${level}/${quote.requiredLevel} · 角色 ${own.star}/${quote.requiredStar} 星</p>` : ""}<div class="at-gear-actions">${controls.map(([action,label,cost,ready]) => `<button type="button" class="ws-command" data-gear-action="${action}" ${ready && atelierGearPending?.epoch !== view.epoch ? "" : "disabled"} onclick="actAtelierGear('${action}')"><b>${esc(label)}</b><small>${esc(cost)}</small></button>`).join("")}</div>${item ? `<p class="at-source">来源：${esc(item.source)}<br>用途：${esc(item.use)}</p>` : ""}</section>${slot.id === "weapon" ? atelierBoundWeapon(girl.id,own)+(typeof reformUI === "function" && reformUI()?runeReformPanel(girl.id,own):"") : ""}</div>`;
+  const lvMet = level >= quote.requiredLevel, stMet = own.star >= quote.requiredStar;
+  const forecastCards = `<div class="gear-forecast-grid">
+    <div class="gear-fc-card">
+      <div class="gear-fc-head"><b>强化提升预测</b>${nextGrade ? `<small>下品 +${nextGrade.level} ${esc(grades[nextGrade.quality]?.name || nextGrade.quality)}</small>` : `<small>终阶品质</small>`}</div>
+      ${levelCost ? `<div class="gear-fc-row"><span>单次 +1 级</span><strong>${stat} +${current}${unit} → +${nextLvVal}${unit} <em>+${lv1Delta}${unit}</em></strong></div>
+        ${pvLv1 ? `<div class="gear-fc-row"><span>预计战力</span><strong>${pvLv1.beforePower.toLocaleString()} → ${pvLv1.afterPower.toLocaleString()} <em>+${pvLv1.powerDelta.toLocaleString()}</em></strong></div>` : ""}
+        ${pvAuto ? `<div class="gear-fc-row is-auto"><span>一键 +${quote.autoLevels} 级</span><strong>${stat} +${autoDelta}${unit} · 战力 <em>+${pvAuto.powerDelta.toLocaleString()}</em></strong></div>` : ""}` : `<p class="gear-fc-max">强化等级已达当前上限</p>`}
+    </div>
+    <div class="gear-fc-card is-star">
+      <div class="gear-fc-head"><b>升星突破预测</b><small>${starCost ? `${star}星 → ${star+1}星` : "已满星"}</small></div>
+      ${starCost ? `<div class="gear-fc-row"><span>突破属性</span><strong>${stat} +${current}${unit} → +${nextStarVal}${unit} <em>+${starDelta}${unit}</em></strong></div>
+        ${pvStar ? `<div class="gear-fc-row"><span>预计战力</span><strong>${pvStar.beforePower.toLocaleString()} → ${pvStar.afterPower.toLocaleString()} <em>+${pvStar.powerDelta.toLocaleString()}</em></strong></div>` : ""}
+        <div class="gear-fc-reqs"><span class="${lvMet ? "is-met" : "is-miss"}">${lvMet ? "✓" : "•"} 强化 +${level}/${quote.requiredLevel}</span><span class="${stMet ? "is-met" : "is-miss"}">${stMet ? "✓" : "•"} 角色 ${own.star}/${quote.requiredStar}星</span></div>` : `<p class="gear-fc-max">装备星级已达终阶</p>`}
+    </div>
+  </div>`;
+
+  const weaponExtra = slot.id === "weapon" ? `<div class="at-weapon-extra">${atelierBoundWeapon(girl.id, own)}${typeof reformUI === "function" && reformUI() ? (own.weapon_rune ? runeReformPanel(girl.id, own) : `<details class="ws-paper rune-reform-drawer"><summary>铭纹研修与刻制 · 尚未铭刻</summary>${runeReformPanel(girl.id, own)}</details>`) : ""}</div>` : "";
+
+  return `<div class="at-equip-layout is-clean-equip">
+    <section class="at-blueprint"><div class="at-blueprint-title"><small>星霜工坊</small><h4>五部位装配图</h4></div>${atelierRack(girl.id,slot.id)}<div class="at-plate-caption"><span>点击部位切换培养</span><b>伍件专属绑定</b></div></section>
+    <section class="at-gear-info">
+      <div class="at-object-title">${atelierGearArt(quote)}<div><small class="at-label">${esc(slot.name)} · ${grade ? esc(grade.name) : "专属装备"}</small><h4>${title}</h4><p>环光 ${quote.grade.glow} · ${star === rules.star_costs.length ? `${star}星终阶` : star > 12 ? `超限 ${star} 星` : star === 12 ? "十二星冠" : "角色绑定"}</p></div></div>
+      <dl class="at-readout"><div><dt>强化等级</dt><dd>+${level} / ${Math.min(rules.level_costs.length,SAVE.captain?.level || 150)}</dd></div><div><dt>装备星级</dt><dd>${star} / ${rules.star_costs.length} 星</dd></div><div><dt>当前${stat}</dt><dd>+${current}${unit}</dd></div></dl>
+      ${forecastCards}
+      <div class="at-gear-actions">${controls.map(([action,cls,label,cost,ready]) => `<button type="button" class="ws-command ${cls}" data-gear-action="${action}" ${ready && atelierGearPending?.epoch !== view.epoch ? "" : "disabled"} onclick="actAtelierGear('${action}')"><b>${esc(label)}</b><small>${esc(cost)}</small></button>`).join("")}</div>
+    </section>
+    <aside class="at-owner at-sets-strip">${atelierGearSets(own)}</aside>
+    ${weaponExtra}
+  </div>`;
 }
 
 function atelierItemDetails(id) {

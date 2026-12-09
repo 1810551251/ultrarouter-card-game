@@ -1,0 +1,753 @@
+{
+  "version": 1,
+  "stages": {
+    "s1": {
+      "girl_id": "c02",
+      "amount": 1
+    },
+    "s5": {
+      "girl_id": "xs062",
+      "amount": 1
+    },
+    "s2": {
+      "girl_id": "xs063",
+      "amount": 1
+    },
+    "s4": {
+      "girl_id": "xs088",
+      "amount": 1
+    },
+    "s3": {
+      "girl_id": "xs089",
+      "amount": 1
+    },
+    "s6": {
+      "girl_id": "xs097",
+      "amount": 1
+    },
+    "s7": {
+      "girl_id": "xs032",
+      "amount": 1
+    },
+    "s8": {
+      "girl_id": "xs057",
+      "amount": 1
+    },
+    "s9": {
+      "girl_id": "xs064",
+      "amount": 1
+    },
+    "s10": {
+      "girl_id": "xs070",
+      "amount": 1
+    },
+    "s11": {
+      "girl_id": "xs090",
+      "amount": 1
+    },
+    "s12": {
+      "girl_id": "xs091",
+      "amount": 1
+    },
+    "v1h1": {
+      "girl_id": "xs092",
+      "amount": 1
+    },
+    "v1h2": {
+      "girl_id": "xs094",
+      "amount": 1
+    },
+    "v1h3": {
+      "girl_id": "xs096",
+      "amount": 1
+    },
+    "v1n1": {
+      "girl_id": "xs098",
+      "amount": 1
+    },
+    "v1n2": {
+      "girl_id": "xs100",
+      "amount": 1
+    },
+    "v2h1": {
+      "girl_id": "xs101",
+      "amount": 1
+    },
+    "v2h2": {
+      "girl_id": "xs104",
+      "amount": 1
+    },
+    "v2h3": {
+      "girl_id": "xs105",
+      "amount": 1
+    },
+    "v2n1": {
+      "girl_id": "xs106",
+      "amount": 1
+    },
+    "v2n2": {
+      "girl_id": "xs110",
+      "amount": 1
+    },
+    "v3h1": {
+      "girl_id": "xs111",
+      "amount": 1
+    },
+    "v3h2": {
+      "girl_id": "xs133",
+      "amount": 1
+    },
+    "v3h3": {
+      "girl_id": "c21",
+      "amount": 1
+    },
+    "v3n1": {
+      "girl_id": "xs031",
+      "amount": 1
+    },
+    "v3n2": {
+      "girl_id": "xs035",
+      "amount": 1
+    },
+    "v4h1": {
+      "girl_id": "xs036",
+      "amount": 1
+    },
+    "v4h2": {
+      "girl_id": "xs053",
+      "amount": 1
+    },
+    "v4h3": {
+      "girl_id": "xs054",
+      "amount": 1
+    },
+    "v4n1": {
+      "girl_id": "xs058",
+      "amount": 1
+    },
+    "v4n2": {
+      "girl_id": "xs059",
+      "amount": 1
+    },
+    "v5h1": {
+      "girl_id": "c05",
+      "amount": 1
+    },
+    "v5h2": {
+      "girl_id": "c10",
+      "amount": 1
+    },
+    "v5h3": {
+      "girl_id": "c11",
+      "amount": 2
+    },
+    "v5n1": {
+      "girl_id": "c13",
+      "amount": 1
+    },
+    "v5n2": {
+      "girl_id": "c14",
+      "amount": 3
+    },
+    "v6h1": {
+      "girl_id": "c17",
+      "amount": 1
+    },
+    "v6h2": {
+      "girl_id": "c18",
+      "amount": 1
+    },
+    "v6h3": {
+      "girl_id": "c19",
+      "amount": 2
+    },
+    "v6n1": {
+      "girl_id": "c23",
+      "amount": 1
+    },
+    "v6n2": {
+      "girl_id": "c24",
+      "amount": 3
+    },
+    "v7h1": {
+      "girl_id": "c25",
+      "amount": 1
+    },
+    "v7h2": {
+      "girl_id": "c26",
+      "amount": 1
+    },
+    "v7h3": {
+      "girl_id": "xs043",
+      "amount": 2
+    },
+    "v7n1": {
+      "girl_id": "xs056",
+      "amount": 1
+    },
+    "v7n2": {
+      "girl_id": "xs146",
+      "amount": 3
+    },
+    "v8h1": {
+      "girl_id": "xs148",
+      "amount": 1
+    },
+    "v8h2": {
+      "girl_id": "xs153",
+      "amount": 1
+    },
+    "v8h3": {
+      "girl_id": "xs180",
+      "amount": 2
+    },
+    "v8n1": {
+      "girl_id": "xs183",
+      "amount": 1
+    },
+    "v8n2": {
+      "girl_id": "xs187",
+      "amount": 3
+    },
+    "v9h1": {
+      "girl_id": "xs060",
+      "amount": 1
+    },
+    "v9h2": {
+      "girl_id": "xs061",
+      "amount": 1
+    },
+    "v9h3": {
+      "girl_id": "xs066",
+      "amount": 2
+    },
+    "v9n1": {
+      "girl_id": "xs068",
+      "amount": 1
+    },
+    "v9n2": {
+      "girl_id": "xs069",
+      "amount": 3
+    },
+    "v10h1": {
+      "girl_id": "xs084",
+      "amount": 1
+    },
+    "v10h2": {
+      "girl_id": "xs086",
+      "amount": 1
+    },
+    "v10h3": {
+      "girl_id": "xs087",
+      "amount": 2
+    },
+    "v10n1": {
+      "girl_id": "xs093",
+      "amount": 1
+    },
+    "v10n2": {
+      "girl_id": "xs095",
+      "amount": 3
+    },
+    "v11h1": {
+      "girl_id": "xs099",
+      "amount": 1
+    },
+    "v11h2": {
+      "girl_id": "xs102",
+      "amount": 1
+    },
+    "v11h3": {
+      "girl_id": "xs103",
+      "amount": 2
+    },
+    "v11n1": {
+      "girl_id": "xs107",
+      "amount": 1
+    },
+    "v11n2": {
+      "girl_id": "xs108",
+      "amount": 3
+    },
+    "v12h1": {
+      "girl_id": "xs109",
+      "amount": 1
+    },
+    "v12h2": {
+      "girl_id": "xs112",
+      "amount": 1
+    },
+    "v12h3": {
+      "girl_id": "xs114",
+      "amount": 2
+    },
+    "v12n1": {
+      "girl_id": "xs115",
+      "amount": 1
+    },
+    "v12n2": {
+      "girl_id": "xs120",
+      "amount": 3
+    },
+    "v13h1": {
+      "girl_id": "c04",
+      "amount": 1
+    },
+    "v13h2": {
+      "girl_id": "c07",
+      "amount": 1
+    },
+    "v13h3": {
+      "girl_id": "c09",
+      "amount": 2
+    },
+    "v13n1": {
+      "girl_id": "c16",
+      "amount": 1
+    },
+    "v13n2": {
+      "girl_id": "c28",
+      "amount": 3
+    },
+    "v14h1": {
+      "girl_id": "xs041",
+      "amount": 1
+    },
+    "v14h2": {
+      "girl_id": "xs079",
+      "amount": 1
+    },
+    "v14h3": {
+      "girl_id": "xs139",
+      "amount": 2
+    },
+    "v14n1": {
+      "girl_id": "xs150",
+      "amount": 1
+    },
+    "v14n2": {
+      "girl_id": "xs157",
+      "amount": 3
+    },
+    "v15h1": {
+      "girl_id": "xs167",
+      "amount": 1
+    },
+    "v15h2": {
+      "girl_id": "xs168",
+      "amount": 1
+    },
+    "v15h3": {
+      "girl_id": "xs177",
+      "amount": 2
+    },
+    "v15n1": {
+      "girl_id": "xs192",
+      "amount": 1
+    },
+    "v15n2": {
+      "girl_id": "xs124",
+      "amount": 3
+    },
+    "v16h1": {
+      "girl_id": "xs126",
+      "amount": 1
+    },
+    "v16h2": {
+      "girl_id": "xs132",
+      "amount": 1
+    },
+    "v16h3": {
+      "girl_id": "xs140",
+      "amount": 2
+    },
+    "v16n1": {
+      "girl_id": "xs201",
+      "amount": 1
+    },
+    "v16n2": {
+      "girl_id": "xs213",
+      "amount": 3
+    },
+    "v17h1": {
+      "girl_id": "xs220",
+      "amount": 1
+    },
+    "v17h2": {
+      "girl_id": "xs228",
+      "amount": 1
+    },
+    "v17h3": {
+      "girl_id": "xs230",
+      "amount": 2
+    },
+    "v17n1": {
+      "girl_id": "xs234",
+      "amount": 1
+    },
+    "v17n2": {
+      "girl_id": "xs236",
+      "amount": 3
+    },
+    "v18h1": {
+      "girl_id": "xs240",
+      "amount": 1
+    },
+    "v18h2": {
+      "girl_id": "xs241",
+      "amount": 1
+    },
+    "v18h3": {
+      "girl_id": "xs245",
+      "amount": 2
+    },
+    "v18n1": {
+      "girl_id": "xs247",
+      "amount": 1
+    },
+    "v18n2": {
+      "girl_id": "xs253",
+      "amount": 3
+    },
+    "v19h1": {
+      "girl_id": "xs256",
+      "amount": 1
+    },
+    "v19h2": {
+      "girl_id": "xs257",
+      "amount": 1
+    },
+    "v19h3": {
+      "girl_id": "xs262",
+      "amount": 2
+    },
+    "v19n1": {
+      "girl_id": "xs264",
+      "amount": 1
+    },
+    "v19n2": {
+      "girl_id": "xs267",
+      "amount": 3
+    },
+    "v20h1": {
+      "girl_id": "xs268",
+      "amount": 1
+    },
+    "v20h2": {
+      "girl_id": "xs270",
+      "amount": 1
+    },
+    "v20h3": {
+      "girl_id": "c02",
+      "amount": 2
+    },
+    "v20n1": {
+      "girl_id": "c04",
+      "amount": 1
+    },
+    "v20n2": {
+      "girl_id": "c05",
+      "amount": 3
+    },
+    "v21h1": {
+      "girl_id": "c07",
+      "amount": 1
+    },
+    "v21h2": {
+      "girl_id": "c09",
+      "amount": 1
+    },
+    "v21h3": {
+      "girl_id": "c10",
+      "amount": 2
+    },
+    "v21n1": {
+      "girl_id": "c11",
+      "amount": 1
+    },
+    "v21n2": {
+      "girl_id": "c13",
+      "amount": 3
+    },
+    "v22h1": {
+      "girl_id": "c14",
+      "amount": 1
+    },
+    "v22h2": {
+      "girl_id": "c16",
+      "amount": 1
+    },
+    "v22h3": {
+      "girl_id": "c17",
+      "amount": 2
+    },
+    "v22n1": {
+      "girl_id": "c18",
+      "amount": 1
+    },
+    "v22n2": {
+      "girl_id": "c19",
+      "amount": 3
+    },
+    "v23h1": {
+      "girl_id": "c21",
+      "amount": 1
+    },
+    "v23h2": {
+      "girl_id": "c23",
+      "amount": 1
+    },
+    "v23h3": {
+      "girl_id": "c24",
+      "amount": 2
+    },
+    "v23n1": {
+      "girl_id": "c25",
+      "amount": 1
+    },
+    "v23n2": {
+      "girl_id": "c26",
+      "amount": 3
+    },
+    "r1": {
+      "girl_id": "c11",
+      "amount": 1
+    },
+    "r1_lv70": {
+      "girl_id": "c11",
+      "amount": 1
+    },
+    "r1_lv80": {
+      "girl_id": "c11",
+      "amount": 1
+    },
+    "r1_lv90": {
+      "girl_id": "c11",
+      "amount": 1
+    },
+    "n1": {
+      "girl_id": "c04",
+      "amount": 1
+    },
+    "r1_lv110": {
+      "girl_id": "c04",
+      "amount": 1
+    },
+    "r1_lv120": {
+      "girl_id": "c04",
+      "amount": 1
+    },
+    "r1_lv130": {
+      "girl_id": "c04",
+      "amount": 1
+    },
+    "r1_lv140": {
+      "girl_id": "c04",
+      "amount": 1
+    },
+    "r1_lv150": {
+      "girl_id": "c04",
+      "amount": 1
+    },
+    "r2": {
+      "girl_id": "c14",
+      "amount": 1
+    },
+    "r2_lv70": {
+      "girl_id": "c14",
+      "amount": 1
+    },
+    "r2_lv80": {
+      "girl_id": "c14",
+      "amount": 1
+    },
+    "r2_lv90": {
+      "girl_id": "c14",
+      "amount": 1
+    },
+    "n2": {
+      "girl_id": "c07",
+      "amount": 1
+    },
+    "r2_lv110": {
+      "girl_id": "c07",
+      "amount": 1
+    },
+    "r2_lv120": {
+      "girl_id": "c07",
+      "amount": 1
+    },
+    "r2_lv130": {
+      "girl_id": "c07",
+      "amount": 1
+    },
+    "r2_lv140": {
+      "girl_id": "c07",
+      "amount": 1
+    },
+    "r2_lv150": {
+      "girl_id": "c07",
+      "amount": 1
+    },
+    "r3": {
+      "girl_id": "c18",
+      "amount": 1
+    },
+    "r3_lv70": {
+      "girl_id": "c18",
+      "amount": 1
+    },
+    "r3_lv80": {
+      "girl_id": "c18",
+      "amount": 1
+    },
+    "r3_lv90": {
+      "girl_id": "c18",
+      "amount": 1
+    },
+    "n3": {
+      "girl_id": "c09",
+      "amount": 1
+    },
+    "r3_lv110": {
+      "girl_id": "c09",
+      "amount": 1
+    },
+    "r3_lv120": {
+      "girl_id": "c09",
+      "amount": 1
+    },
+    "r3_lv130": {
+      "girl_id": "c09",
+      "amount": 1
+    },
+    "r3_lv140": {
+      "girl_id": "c09",
+      "amount": 1
+    },
+    "r3_lv150": {
+      "girl_id": "c09",
+      "amount": 1
+    },
+    "r4": {
+      "girl_id": "c19",
+      "amount": 1
+    },
+    "r4_lv70": {
+      "girl_id": "c19",
+      "amount": 1
+    },
+    "r4_lv80": {
+      "girl_id": "c19",
+      "amount": 1
+    },
+    "r4_lv90": {
+      "girl_id": "c19",
+      "amount": 1
+    },
+    "n4": {
+      "girl_id": "c16",
+      "amount": 1
+    },
+    "r4_lv110": {
+      "girl_id": "c16",
+      "amount": 1
+    },
+    "r4_lv120": {
+      "girl_id": "c16",
+      "amount": 1
+    },
+    "r4_lv130": {
+      "girl_id": "c16",
+      "amount": 1
+    },
+    "r4_lv140": {
+      "girl_id": "c16",
+      "amount": 1
+    },
+    "r4_lv150": {
+      "girl_id": "c16",
+      "amount": 1
+    },
+    "r5": {
+      "girl_id": "c24",
+      "amount": 1
+    },
+    "r5_lv70": {
+      "girl_id": "c24",
+      "amount": 1
+    },
+    "r5_lv80": {
+      "girl_id": "c24",
+      "amount": 1
+    },
+    "r5_lv90": {
+      "girl_id": "c24",
+      "amount": 1
+    },
+    "n5": {
+      "girl_id": "c28",
+      "amount": 1
+    },
+    "r5_lv110": {
+      "girl_id": "c28",
+      "amount": 1
+    },
+    "r5_lv120": {
+      "girl_id": "c28",
+      "amount": 1
+    },
+    "r5_lv130": {
+      "girl_id": "c28",
+      "amount": 1
+    },
+    "r5_lv140": {
+      "girl_id": "c28",
+      "amount": 1
+    },
+    "r5_lv150": {
+      "girl_id": "c28",
+      "amount": 1
+    },
+    "r6": {
+      "girl_id": "c26",
+      "amount": 1
+    },
+    "r6_lv70": {
+      "girl_id": "c26",
+      "amount": 1
+    },
+    "r6_lv80": {
+      "girl_id": "c26",
+      "amount": 1
+    },
+    "r6_lv90": {
+      "girl_id": "c26",
+      "amount": 1
+    },
+    "n6": {
+      "girl_id": "xs041",
+      "amount": 1
+    },
+    "r6_lv110": {
+      "girl_id": "xs041",
+      "amount": 1
+    },
+    "r6_lv120": {
+      "girl_id": "xs041",
+      "amount": 1
+    },
+    "r6_lv130": {
+      "girl_id": "xs041",
+      "amount": 1
+    },
+    "r6_lv140": {
+      "girl_id": "xs041",
+      "amount": 1
+    },
+    "r6_lv150": {
+      "girl_id": "xs041",
+      "amount": 1
+    }
+  }
+}

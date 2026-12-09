@@ -2,6 +2,7 @@ package model_test
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -57,6 +58,48 @@ func TestGachaVoyageSweepIntent(t *testing.T) {
 }
 
 func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
+	t.Run("fixed_shards_are_exact_transactional_and_replay_safe", func(t *testing.T) {
+		for _, stage := range []string{"s1", "v1h1", "v5h3", "v5n2"} {
+			t.Run(stage, func(t *testing.T) {
+				user := gachaUser(t)
+				profile, err := model.GetGachaProfile(user.Id, clock)
+				require.NoError(t, err)
+				point, state := profile.Voyage.Stages[stage], profile.Save
+				require.Len(t, point.CardShardDrops, 1)
+				drop := point.CardShardDrops[0]
+				card := strings.TrimPrefix(drop.Item, "shard:")
+				state.Captain.Level, state.Stamina = 150, 120
+				for id := range profile.Voyage.Stages {
+					state.Cleared[id], state.Stars[id] = true, 3
+				}
+				if state.Girls[card] == nil {
+					state.Girls[card] = &model.GachaOwnedGirl{}
+				}
+				state.Girls[card].Shards = 1_000_000_000 - drop.Amount*3 + 1
+				seedGachaState(t, user.Id, state)
+				before := gachaState(t, user.Id, clock)
+				command := sweepCommand(stage, clock.In(time.FixedZone("Beijing", 8*3600)).Format("2006-01-02"), 3)
+				_, err = model.ApplyGachaAction(user.Id, command, clock)
+				require.ErrorIs(t, err, model.ErrGachaCapacity)
+				requireGachaWireEqual(t, before, gachaState(t, user.Id, clock), "overflow rolls back every resource and attempt")
+				state = gachaState(t, user.Id, clock)
+				state.Girls[card].Shards = 17
+				seedGachaState(t, user.Id, state)
+				first, err := model.ApplyGachaAction(user.Id, command, clock)
+				require.NoError(t, err)
+				require.Equal(t, 17+drop.Amount*3, first.Save.Girls[card].Shards)
+				require.Equal(t, state.Stamina-point.Cost*3, first.Save.Stamina)
+				for id, own := range state.Girls {
+					if id != card {
+						require.Equal(t, own.Shards, first.Save.Girls[id].Shards, "no random second card: %s", id)
+					}
+				}
+				retry, err := model.ApplyGachaAction(user.Id, command, clock)
+				require.NoError(t, err)
+				requireGachaWireEqual(t, first, retry, "retry cannot grant fixed fragments or charge stamina twice")
+			})
+		}
+	})
 	t.Run("all_twenty_advanced_materials_are_real_repeatable_ordinary_sweeps", func(t *testing.T) {
 		for tier, color := range []string{"blue", "purple", "gold", "orange", "red"} {
 			for node, suffixes := range [][]string{{"crystal"}, {"leaf"}, {"core", "sigil"}} {
@@ -131,8 +174,7 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 		require.NoError(t, err)
 		require.Equal(t, 3, free.Save.Daily.VoyageAttempts[stage])
 		require.Equal(t, 100, free.Save.Token)
-		// Each clear awards one fixed fragment and one random fragment;
-		// the random pool can contain the fixed reward's card as well.
+		// Each clear awards the one explicit fixed source, with no random bonus.
 		totalShards := func(save *model.GachaGameState) int {
 			total := 0
 			for _, own := range save.Girls {
@@ -140,18 +182,25 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 			}
 			return total
 		}
-		require.Equal(t, totalShards(state)+6, totalShards(free.Save))
-		require.GreaterOrEqual(t, free.Save.Girls["c13"].Shards, 3)
-		require.LessOrEqual(t, free.Save.Girls["c13"].Shards, 6)
+		require.Len(t, point.CardShardDrops, 1)
+		drop := point.CardShardDrops[0]
+		card := strings.TrimPrefix(drop.Item, "shard:")
+		shards := func(save *model.GachaGameState) int {
+			if own := save.Girls[card]; own != nil {
+				return own.Shards
+			}
+			return 0
+		}
+		require.Equal(t, totalShards(state)+3*drop.Amount, totalShards(free.Save))
+		require.Equal(t, shards(state)+3*drop.Amount, shards(free.Save))
 		_, err = model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
 		require.ErrorIs(t, err, model.ErrGachaVoyageLimit)
 		paid, err := model.ApplyGachaAction(user.Id, buy, now)
 		require.NoError(t, err)
 		require.Equal(t, 100-point.ExtraSweepPrice, paid.Save.Token)
 		require.Equal(t, 120-4*point.Cost, paid.Save.Stamina)
-		require.Equal(t, totalShards(free.Save)+2, totalShards(paid.Save))
-		require.GreaterOrEqual(t, paid.Save.Girls["c13"].Shards-free.Save.Girls["c13"].Shards, 1)
-		require.LessOrEqual(t, paid.Save.Girls["c13"].Shards-free.Save.Girls["c13"].Shards, 2)
+		require.Equal(t, totalShards(free.Save)+drop.Amount, totalShards(paid.Save))
+		require.Equal(t, shards(free.Save)+drop.Amount, shards(paid.Save))
 		retry, err := model.ApplyGachaAction(user.Id, buy, now)
 		require.NoError(t, err)
 		requireGachaWireEqual(t, paid, retry)

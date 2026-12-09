@@ -5,7 +5,7 @@ const path = require("node:path");
 const { JSDOM } = require("jsdom");
 
 function setup(context, guild = null, hash = "") {
-  const dom = new JSDOM('<body data-page="page-fleet"><button id="opener" data-rank-demo-launch>打开</button><div id="fleet-body"></div><div id="modal-box"></div></body>', { runScripts: "outside-only", url: `https://example.invalid/gacha/${hash}` });
+  const dom = new JSDOM('<body data-page="page-fleet"><button id="opener" data-rank-demo-launch>打开</button><section id="page-fleet"><div id="fleet-body"></div></section><div id="modal-box"></div></body>', { runScripts: "outside-only", url: `https://example.invalid/gacha/${hash}` });
   context.after(() => dom.window.close());
   const calls = [], reads = [], notices = [];
   const store = {
@@ -45,7 +45,7 @@ test("directory shows safe public entries, pages by cursor, and posts only the j
   await window.renderFleet();
   assert.deepEqual(reads, [["directory", 0]]);
   assert.equal(document.querySelector('#fleet-body img[src="x"]'), null);
-  assert.ok(document.querySelector('#fleet-body img[src="assets/gen/ui-guild-hall.webp"]').hasAttribute("alt"));
+  assert.ok(document.querySelector('#fleet-body .no-guild-hero').style.getPropertyValue('--hero-art').includes('assets/guild-v2/banner-crew-hall.webp'));
   assert.ok(document.getElementById("fleet-pane").textContent.includes("<img src=x>"));
   await click('[data-fleet-act="next"]');
   assert.deepEqual(reads.at(-1), ["directory", 12]);
@@ -63,7 +63,7 @@ test("directory shows safe public entries, pages by cursor, and posts only the j
 });
 
 test("cooperative commands use server eligibility and wait for confirmed grants", async context => {
-  const guild = { name: "波港", leader_id: 14, code: "0000000E", listed: false, members: [{ user_id: 14, name: "甲" }], boss_week: "2026-W48", boss_hp: 500, boss_max_hp: 24000,
+  const guild = { name: "波港", leader_id: 14, code: "0000000E", listed: false, can_manage:true, members: [{ user_id: 14, name: "甲" }], boss_week: "2026-W48", boss_hp: 500, boss_max_hp: 24000,
     harbor: { score: 4, line_limit: 10, my_cargo: 1, lines: [{ id: "charts", name: "绘图", cost: "体力 5", done: 1, eligible: true }, { id: "lamps", name: "灯塔", cost: "结晶 2", done: 0, eligible: false }], beacons: [{ tier: 1, name: "浅湾", goal: 1, gold: 100, ore: 2, eligible: true }] } };
   const { window, document, click, calls } = setup(context, guild);
   await window.renderFleet();
@@ -71,6 +71,7 @@ test("cooperative commands use server eligibility and wait for confirmed grants"
   await click('[data-fleet-act="supply"][data-value="lamps"]');
   await click('[data-fleet-act="supply"][data-value="charts"]');
   await click('[data-fleet-act="claim"]');
+  await click('[data-fleet-tab="members"]');
   await click('[data-fleet-act="listing"]');
   assert.deepEqual(calls, [["guild_supply", { item_id: "charts" }], ["guild_supply_claim", { count: 1 }], ["guild_listing", { enabled: true }]]);
   assert.equal(guild.harbor.lines[0].done, 1);
@@ -181,13 +182,13 @@ test("guild tabs expose capacity, server shop eligibility and exact appointment 
   const guild = upgradedGuild();
   const { window, document, click, calls } = setup(context, guild);
   await window.renderFleet();
-  assert.match(document.querySelector(".guild-banner").textContent, /2 \/ 20/);
+  assert.match(document.querySelector(".hall-hero").textContent, /2\/20/);
   await click('[data-fleet-tab="shop"]');
   await click('[data-fleet-act="shop"]');
   assert.deepEqual(calls.at(-1), ["guild_shop", { item_id: "tokens" }]);
   assert.equal(guild.coins, 160, "no optimistic debit");
   await click('[data-fleet-tab="members"]');
-  assert.equal(document.querySelector(".guild-member-list img"), null);
+  assert.equal(document.querySelector('.crew-card-grid img[src="x"],.crew-card-grid script'), null);
   await click('[data-fleet-act="member"][data-value="22"]');
   await click('[data-fleet-act="role"][data-value="22:deputy"]');
   window.closeModal();
@@ -219,7 +220,7 @@ test("guild challenge starts server replay after confirmation and deduplicates r
   assert.equal(started[0][0].result, receipt.report);
   assert.equal(started[0][0].ready_at, 6000);
   assert.equal(started[0][1], false);
-  assert.equal(document.querySelectorAll(".guild-raid-card").length, 4);
+  assert.equal(document.querySelectorAll(".raid-stage-card").length, 4);
 });
 
 test("players choose any unlocked raid using its stable ID and the selected raid keeps its own ranking", async context => {
@@ -232,7 +233,7 @@ test("players choose any unlocked raid using its stable ID and the selected raid
   assert.equal(document.querySelector('[data-fleet-act="attack"]').dataset.value, "6");
   assert.equal(document.querySelector('[data-fleet-act="attack"]').disabled, false, "Lv2 can be attacked before Lv1 is cleared");
   assert.match(document.querySelector(".guild-damage-board").textContent, /第二副本贡献者/);
-  assert.match(document.querySelector(".guild-raid-focus").textContent, /保留怒气，可净化/);
+  assert.match(document.querySelector(".raid-boss-stage").textContent, /保留怒气，可净化/);
   assert.equal(document.querySelectorAll("[data-guild-affliction]").length, 2);
   const stamina = window.SAVE.stamina;
   await click('[data-fleet-act="attack"]');
@@ -244,7 +245,7 @@ test("players choose any unlocked raid using its stable ID and the selected raid
   assert.equal(document.querySelector('[data-fleet-act="attack"]').disabled, false);
   await click('[data-fleet-act="attack"]');
   assert.deepEqual(calls.at(-1), ["guild_attack", {count:2}], "Lv3 sends ID2, not display position3");
-  assert.doesNotMatch(document.querySelector(".guild-raid-focus").textContent, /第二副本贡献者/);
+  assert.doesNotMatch(document.querySelector(".raid-boss-stage").textContent, /第二副本贡献者/);
 });
 
 test("locked, cleared, exhausted and stale raid controls cannot submit an attack", async context => {

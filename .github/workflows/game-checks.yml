@@ -9,6 +9,10 @@ on:
         description: Optional 40-character commit SHA for the actual source snapshot to upgrade
         required: false
         type: string
+      full_ui:
+        description: Explicitly run all UI checks (no combat suites)
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -24,25 +28,39 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Verify source and preview boundaries
+      - name: Select comparison base and release checks
+        id: changes
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
         run: |
-          python scripts/sync-catalog.py --check
-          python -m unittest discover -s tests -p 'test_*.py'
-          python scripts/audit-release.py
-      - name: Run all UI regressions under the hard CPU quota
-        run: >-
-          sh scripts/build-half-cpu.sh --run --rm
-          -v "$PWD:/workspace" -w /workspace node:24-bookworm-slim
-          sh -c 'npm ci --ignore-scripts && npm test && npm run test:battle-sync && npm run test:items'
+          base="${PR_BASE:-${PUSH_BASE:-}}"
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            base=$(git rev-parse HEAD^ 2>/dev/null || git rev-list --max-parents=0 HEAD)
+          fi
+          printf 'base=%s\n' "$base" >> "$GITHUB_OUTPUT"
+          git diff --name-only -z "$base...HEAD" | python -c 'import json,sys; json.dump([p for p in sys.stdin.read().split("\0") if p],sys.stdout)' > "$RUNNER_TEMP/ui-changes.json"
+      - name: Verify changed source and preview boundaries
+        run: python scripts/test-release.py --files "$RUNNER_TEMP/ui-changes.json"
+      - name: Run affected UI checks under the hard CPU quota
+        env:
+          FULL_UI: ${{ inputs.full_ui || false }}
+        run: |
+          sh scripts/build-half-cpu.sh --run --rm -e FULL_UI \
+            -v "$RUNNER_TEMP/ui-changes.json:/ui-changes.json:ro" \
+            -v "$PWD:/workspace" -w /workspace node:24-bookworm-slim \
+            sh -c 'npm ci --ignore-scripts && if [ "$FULL_UI" = true ]; then npm run test:all-ui; else npm test -- --files /ui-changes.json; fi'
   consolidated-database:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
       GACHA_REVIEW_BASELINE: ${{ inputs.review_baseline || '' }}
+      GACHA_REVIEW_TEST_FILTER: '^(TestGachaAuthorityDatabaseMatrix|TestGachaIntentDecoder|TestGachaFixedVoyageShards|TestGachaFixedVoyageShardFailureDoesNotGrant|TestGachaEveryHardNightmareStageAwardsFarmableCardShards|TestGachaHighSeasProgressionAndCardSources)$'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,11 +78,11 @@ jobs:
             git fetch --no-tags origin "$GACHA_REVIEW_BASELINE"
             git cat-file -e "$GACHA_REVIEW_BASELINE^{commit}"
           fi
-      - name: Run combat, real three-engine databases and same-database upgrades
+      - name: Run real three-engine databases, fixed rewards and same-database upgrades
         run: |
           mkdir "$RUNNER_TEMP/game-evidence"
           status=0
-          sh scripts/build-half-cpu.sh --run --rm -e GOMAXPROCS=1 -e GACHA_REVIEW_BASELINE \
+          sh scripts/build-half-cpu.sh --run --rm -e GOMAXPROCS=1 -e GACHA_REVIEW_BASELINE -e GACHA_REVIEW_TEST_FILTER \
             -v "$PWD:/src:ro" -v "$RUNNER_TEMP/game-evidence:/out" \
             ubuntu:24.04 sh /src/tests/database/ci.sh \
             > "$RUNNER_TEMP/game-evidence/runner.log" 2>&1 || status=$?

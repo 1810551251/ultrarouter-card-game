@@ -13,18 +13,18 @@ type GachaVoyagePrize struct {
 
 type GachaVoyagePoint struct {
 	GachaStage
-	Kind              string             `json:"kind"`
-	CardShardRarities []string           `json:"card_shard_rarities,omitempty"`
-	Description       string             `json:"description"`
-	Requires          []string           `json:"requires,omitempty"`
-	ChapterGate       string             `json:"chapter_gate,omitempty"`
-	CaptainMin        int                `json:"captain_min,omitempty"`
-	DailyLimit        int                `json:"daily_limit,omitempty"`
-	ExtraSweepPrice   int                `json:"extra_sweep_price,omitempty"`
-	GroupID           string             `json:"group_id,omitempty"`
-	AttemptKey        string             `json:"attempt_key,omitempty"`
-	Prize             []GachaVoyagePrize `json:"prize,omitempty"`
-	SweepPrize        []GachaVoyagePrize `json:"sweep_prize,omitempty"`
+	Kind            string             `json:"kind"`
+	CardShardDrops  []GachaVoyagePrize `json:"card_shard_drops,omitempty"`
+	Description     string             `json:"description"`
+	Requires        []string           `json:"requires,omitempty"`
+	ChapterGate     string             `json:"chapter_gate,omitempty"`
+	CaptainMin      int                `json:"captain_min,omitempty"`
+	DailyLimit      int                `json:"daily_limit,omitempty"`
+	ExtraSweepPrice int                `json:"extra_sweep_price,omitempty"`
+	GroupID         string             `json:"group_id,omitempty"`
+	AttemptKey      string             `json:"attempt_key,omitempty"`
+	Prize           []GachaVoyagePrize `json:"prize,omitempty"`
+	SweepPrize      []GachaVoyagePrize `json:"sweep_prize,omitempty"`
 }
 
 type GachaVoyageChest struct {
@@ -42,22 +42,22 @@ type GachaVoyageChapter struct {
 }
 
 type GachaVoyageCatalog struct {
-	Chapters   []GachaVoyageChapter         `json:"chapters"`
-	Stages     map[string]*GachaVoyagePoint `json:"stages"`
-	Resources  []string                     `json:"resources"`
+	Chapters    []GachaVoyageChapter         `json:"chapters"`
+	Stages      map[string]*GachaVoyagePoint `json:"stages"`
+	Resources   []string                     `json:"resources"`
 	DailyGroups []GachaDailyDungeonGroup     `json:"daily_groups,omitempty"`
-	FirstClear []GachaVoyagePrize           `json:"first_clear"`
-	FirstThree []GachaVoyagePrize           `json:"first_three"`
+	FirstClear  []GachaVoyagePrize           `json:"first_clear"`
+	FirstThree  []GachaVoyagePrize           `json:"first_three"`
 }
 
 func gachaVoyageCardShardCandidates(point *GachaVoyagePoint) []*GachaGirl {
-	if point == nil || len(point.CardShardRarities) == 0 {
+	if point == nil {
 		return nil
 	}
 	var candidates []*GachaGirl
-	for index := range gachaCatalog.Girls {
-		girl := &gachaCatalog.Girls[index]
-		if slices.Contains(point.CardShardRarities, girl.Rarity) && gachaCardCanDropFromVoyage(girl) {
+	for _, drop := range point.CardShardDrops {
+		girl, whole := voyageCardPrize(drop.Item)
+		if !whole && gachaCardCanDropFromVoyage(girl) {
 			candidates = append(candidates, girl)
 		}
 	}
@@ -77,26 +77,22 @@ func gachaCardCanDropFromVoyage(girl *GachaGirl) bool {
 }
 
 func awardGachaVoyageCardShards(state *GachaGameState, point *GachaVoyagePoint, count int) ([]string, error) {
-	if point == nil || len(point.CardShardRarities) == 0 || count < 0 {
+	if point == nil || len(point.CardShardDrops) != 1 || count < 1 || count > 3 {
 		return nil, ErrGachaRunState
 	}
 	candidates := gachaVoyageCardShardCandidates(point)
-	if len(candidates) == 0 {
+	if len(candidates) != 1 {
 		return nil, ErrGachaCardSource
 	}
-	drops := make([]string, 0, count)
-	for range count {
-		index, err := gachaRandom(len(candidates))
-		if err != nil {
-			return nil, err
-		}
-		girl := candidates[index]
-		if err := grantGachaSourceShards(state, girl, "voyage_dungeon", 1); err != nil {
-			return nil, err
-		}
-		drops = append(drops, fmt.Sprintf("%s碎片 ×1", girl.Name))
+	amount := point.CardShardDrops[0].Amount
+	if amount < 1 || amount > gachaMaxResource/count {
+		return nil, ErrGachaCapacity
 	}
-	return drops, nil
+	girl := candidates[0]
+	if err := grantGachaSourceShards(state, girl, "voyage_dungeon", amount*count); err != nil {
+		return nil, err
+	}
+	return []string{fmt.Sprintf("%s碎片 ×%d", girl.Name, amount*count)}, nil
 }
 
 var gachaVoyage = buildGachaVoyage()
@@ -178,6 +174,7 @@ func buildGachaVoyage() GachaVoyageCatalog {
 	configureMigration(&book)
 	configureVoyageRewards(&book)
 	addGachaDailyDungeons(&book)
+	configureVoyageShardDrops(&book)
 	for _, point := range book.Stages {
 		point.SweepPrize = gachaSweepPrizes(point)
 	}
@@ -340,7 +337,7 @@ func settleGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint, snap
 		return err
 	}
 	result.Drops = append(result.Drops, drops...)
-	if len(point.CardShardRarities) > 0 {
+	if len(point.CardShardDrops) > 0 {
 		cardDrops, err := awardGachaVoyageCardShards(state, point, 1)
 		if err != nil {
 			return err

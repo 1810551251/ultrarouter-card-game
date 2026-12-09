@@ -1,6 +1,7 @@
 package model
 
 import (
+	"strings"
 	"testing"
 	"time"
 
@@ -261,15 +262,18 @@ func TestGachaHighSeasProgressionAndCardSources(t *testing.T) {
 			}
 		}
 	}
-	for index, card := range []string{"c13", "c05", "c23", "c17", "c10"} {
+	for index, cards := range [][2]string{{"c11", "c14"}, {"c19", "c24"}, {"xs043", "xs146"}, {"xs180", "xs187"}, {"xs066", "xs069"}} {
 		chapter := gachaVoyage.Chapters[index+4]
-		for _, line := range []struct {
+		for tier, line := range []struct {
 			mode   string
 			shards int
-		}{{"hard", 1}, {"nightmare", 2}} {
+		}{{"hard", 2}, {"nightmare", 3}} {
 			ids := chapter.Routes[line.mode]
 			end := gachaVoyage.Stages[ids[len(ids)-1]]
-			require.Contains(t, end.SweepPrize, GachaVoyagePrize{"shard:" + card, line.shards})
+			require.Equal(t, []GachaVoyagePrize{{Item: "shard:" + cards[tier], Amount: line.shards}}, end.CardShardDrops)
+			for _, prize := range end.SweepPrize {
+				require.False(t, strings.HasPrefix(prize.Item, "shard:"), "fixed shards must not be awarded twice")
+			}
 		}
 	}
 }

@@ -1,0 +1,13 @@
+✔ documentation changes select no UI tests and tower changes select only tower UI (1.7035ms)
+✔ bag and cultivation changes include their interactions without unrelated modules (1.1455ms)
+✔ combat suites are excluded even when explicitly changed or all UI is requested (1.4395ms)
+✔ manual all UI planning works in a CI container without git (52.6299ms)
+✔ fixed dungeon drops select dungeon and codex checks without combat (0.3235ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.0435

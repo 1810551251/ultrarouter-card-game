@@ -130527,6 +130527,7 @@ function cardSources(girl) { return girl.sources || ["summon"]; }
 function cardSourceDescription(girl) {
   const labels = {choice:"常驻召唤积分自选箱",summon:"常驻召唤",world:girl.rarity === "SSR" ? "强者世界轮值碎片（召唤、积分箱、排名奖）" : "强者世界 R 整卡",voyage:"副本碎片",growth:"成长许愿与周常自选碎片",starter:"首核心自选",crew:"初始队伍"};
   const labelsForGirl = cardSources(girl).map(key => labels[key]);
+  if (typeof Store !== "undefined" && Object.values(Store.profile?.voyage?.stages || {}).some(stage => stage.card_shard_drops?.some(drop => drop.item === "shard:"+girl.id)) && !cardSources(girl).includes("voyage")) labelsForGirl.push("副本固定碎片");
   if (girl.rarity === "SR") labelsForGirl.push("卡牌商店");
   return labelsForGirl.join("、");
 }
