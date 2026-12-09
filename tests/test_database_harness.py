@@ -73,7 +73,7 @@ class DatabaseHarnessTests(unittest.TestCase):
             names.update(re.findall(r'^func (Test\w+)\(', path.read_text(encoding='utf-8'), re.M))
         expected = {'TestGachaAuthorityDatabaseMatrix', 'TestGachaIntentDecoder',
                     'TestGachaFixedVoyageShards', 'TestGachaFixedVoyageShardFailureDoesNotGrant',
-                    'TestGachaEveryHardNightmareStageAwardsFarmableCardShards'}
+                    'TestGachaEveryHardNightmareStageAwardsFarmableCardShards', 'TestGachaHighSeasProgressionAndCardSources'}
         self.assertEqual({name for name in names if selected.fullmatch(name)}, expected)
         for name in ('TestGachaHighSeasCombatMatrix', 'TestGachaHighSeasAllRouteCombatCoverage',
                      'TestGachaBattleDeterministicAndReadOnly', 'TestReviewUpgradeLegacy'):
