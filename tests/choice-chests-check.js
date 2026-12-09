@@ -21,6 +21,24 @@ function fixture(t) {
 }
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
+test('SR full-roster chest searches all released SR partners and sends the selected whole card',async t=>{
+  const {a,d,w,save,calls,pending}=fixture(t),catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
+  const pool=catalog.GIRLS.filter(g=>g.rarity==='SR'),card=pool.find(g=>g.sources.includes('voyage'));
+  save.mats.sr_choice_chest=20;
+  assert.deepEqual(plain(a.choiceChestSpec('sr_choice_chest').choices),pool.map(g=>g.id));
+  a.renderBag();
+  d.querySelector('[data-bag-item="sr_choice_chest"]').click();
+  const detail=d.querySelector('#item-detail');
+  assert.match(detail.textContent,/自选一张 SR 整卡/);
+  detail.querySelector('[data-choice-chest-open]').click();
+  assert.match(d.querySelector('.choice-chest-intro img').getAttribute('src'),/sr_choice_chest\.webp$/);
+  const search=d.querySelector('[data-choice-chest-search]');search.value=card.id;search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  d.querySelector('[data-choice-chest-option]:not([hidden])').click();
+  const request=a.confirmChoiceChest();assert.deepEqual(calls,[['choice_chest_open',{item_id:'sr_choice_chest',choice:card.id}]]);
+  pending.shift()({results:[{girl_id:card.id,is_new:true}],drops:[card.name+' 整卡 ×1']});await request;
+  assert.equal(d.querySelector('.choice-chest-result .choice-chest-card-portrait').alt,card.name+'整卡');
+});
+
 test('SSR choice covers every non-world SSR and previews duplicate shards at full synthesis cost', async t=>{
   const {a,d,save,calls,pending}=fixture(t), catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
   save.mats.ssr_choice_chest=10;

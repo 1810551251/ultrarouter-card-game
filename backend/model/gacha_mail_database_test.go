@@ -20,6 +20,47 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		}
 		return intent
 	}
+	t.Run("daily_sr_cards", func(t *testing.T) {
+		owner := gachaUser(t)
+		when := time.Date(2026, 12, 9, 23, 59, 59, 0, now.Location())
+		before := gachaState(t, owner.Id, when)
+		resources := map[string]int{"stamina_pack_120": 3, "ssr_choice_chest": 5, "cultivation_choice_chest": 50, "sr_choice_chest": 20, "gold_pouch": 2}
+		redeem := command("redeem_code", "starfrostsrdaily")
+		first, err := model.ApplyGachaAction(owner.Id, redeem, when)
+		require.NoError(t, err)
+		for id, count := range resources {
+			require.Equal(t, before.Mats[id]+count, first.Save.Mats[id], id)
+		}
+		_, err = model.ApplyGachaAction(owner.Id, redeem, when)
+		require.NoError(t, err)
+		_, err = model.ApplyGachaAction(owner.Id, command("redeem_code", "STARFROSTSRDAILY"), when)
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		other := gachaUser(t)
+		_, err = model.ApplyGachaAction(other.Id, command("redeem_code", "STARFROSTSRDAILY"), when)
+		require.NoError(t, err)
+		second, err := model.ApplyGachaAction(owner.Id, command("redeem_code", "STARFROSTSRDAILY"), when.Add(time.Second))
+		require.NoError(t, err)
+		for id, count := range resources {
+			require.Equal(t, before.Mats[id]+2*count, second.Save.Mats[id], id)
+		}
+		count := 2
+		open := command("use_gold_pouch", "gold_pouch")
+		open.Count = &count
+		opened, err := model.ApplyGachaAction(owner.Id, open, when.Add(time.Second))
+		require.NoError(t, err)
+		require.Equal(t, second.Save.Gold+1_000_000, opened.Save.Gold)
+		require.Equal(t, second.Save.Mats["gold_pouch"]-2, opened.Save.Mats["gold_pouch"])
+		_, err = model.ApplyGachaAction(owner.Id, open, when.Add(time.Second))
+		require.NoError(t, err)
+		persisted := gachaState(t, owner.Id, when.Add(time.Second))
+		require.Equal(t, opened.Save.Gold, persisted.Gold)
+		persisted.Gold = maxResource - 499_999
+		seedGachaState(t, owner.Id, persisted)
+		open.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(owner.Id, open, when.Add(time.Second))
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		require.Equal(t, persisted.Mats["gold_pouch"], gachaState(t, owner.Id, when.Add(time.Second)).Mats["gold_pouch"])
+	})
 	t.Run("mobile_ui_maintenance_delivery_claim_retry_and_cleanup", func(t *testing.T) {
 		const id = "system:maintenance:2026-12-09:mobile-ui"
 		launch := time.Date(2026, 12, 9, 0, 0, 0, 0, now.Location())

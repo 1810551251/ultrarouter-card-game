@@ -2584,12 +2584,21 @@ async function roomAction(action, id, stake) {
   await refreshArenaRooms(); paintArenaSummary();
   if (arenaLobby?.room?.match) showArenaResult(arenaLobby.room.match);
 }
+function showArenaReceipt(result, title, details, actions) {
+  if (typeof BAT !== "undefined" && BAT?.settled && BAT.arena === result && battleCurrent(BAT)) {
+    showBattleScroll(BAT, {title, win:result.win, draw:result.draw, details, actions});
+  } else {
+    showModal(`<h3>${esc(title)}</h3>${details}<div class="modal-btns">${actions}</div>`);
+  }
+}
 function showArenaResult(result) {
   if (!requireGame()) return;
   lastArenaResult = result;
   lastArenaEpoch = Store.sessionEpoch;
   if (result.ladder) { showLadderResult(result); return; }
-  showModal(`<h3>${result.win ? "对战胜利" : result.draw ? "对战平局" : "对战结束"}</h3><div class="social-confirm"><h4>${esc(result.name)}</h4><p>${result.win ? "你的队伍获胜，对方预留的余额已转入" : result.draw ? "60 回合未分胜负，双方预留金额已退回" : "对方队伍获胜，本场预留余额已转给对方"}</p><div class="arena-award">${arenaDelta(result.delta_quota)}<span>站点余额变动</span></div><p>本场金额 ${result.stake_e} E · ${result.report.rounds} 回合<br>余额已结算，重看战报不会再次扣款</p></div><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="leaveArenaReplay()"><span>返回竞技场</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="watchArenaResult()"><span>观看战报</span></button></div>`);
+  showArenaReceipt(result, `${result.win ? "对战胜利" : result.draw ? "对战平局" : "对战结束"}`,
+    `<div class="social-confirm"><h4>${esc(result.name)}</h4><p>${result.win ? "你的队伍获胜，对方预留的余额已转入" : result.draw ? "60 回合未分胜负，双方预留金额已退回" : "对方队伍获胜，本场预留余额已转给对方"}</p><div class="arena-award">${arenaDelta(result.delta_quota)}<span>站点余额变动</span></div><p>本场金额 ${result.stake_e} E · ${result.report.rounds} 回合<br>余额已结算，重看战报不会再次扣款</p></div>`,
+    `<button class="gbtn gbtn-sm" onclick="leaveArenaReplay()"><span>返回竞技场</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="watchArenaResult()"><span>观看战报</span></button>`);
 }
 async function replayArena(id) {
   if (!requireGame()) return;

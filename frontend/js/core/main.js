@@ -30,7 +30,12 @@ function lockGame(message) {
   document.getElementById("auth-actions").classList.toggle("hidden", Store.connecting);
   document.getElementById("modal-mask").classList.add("hidden");
   document.getElementById("summon-fx").classList.add("hidden");
-  if (BAT) BAT.abort = true;
+  if (BAT) {
+    BAT.abort = true;
+    dismissBattleMenu(BAT, false);
+    window.BattleMotion?.cancelBattleMotion(BAT);
+    BAT.vfx?.destroy();
+  }
   BAT = null;
   battleRunning = false;
   document.body.classList.remove("in-battle");

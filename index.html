@@ -17,9 +17,9 @@
 <link rel="stylesheet" href="frontend/css/features/fleet.css?v=5985231e4a4e">
 <link rel="stylesheet" href="frontend/css/features/arena-ladder.css?v=558f363f67d5">
 <link rel="stylesheet" href="frontend/css/features/harbor-mail.css?v=eda9942479d9">
-<link rel="stylesheet" href="frontend/css/features/battle.css?v=dc8090bcac96">
-<link rel="stylesheet" href="frontend/css/features/battle-motion.css?v=ecf137ee0c8c">
-<link rel="stylesheet" href="frontend/css/features/battle-menu.css?v=015282c9dffc">
+<link rel="stylesheet" href="frontend/css/features/battle-motion.css?v=f7480903ee2c">
+<link rel="stylesheet" href="frontend/css/features/battle-menu.css?v=e731c1f75f5a">
+<link rel="stylesheet" href="frontend/css/features/battle.css?v=a63bf92c618d">
 <link rel="stylesheet" href="frontend/css/features/world.css?v=475523022c46">
 <link rel="stylesheet" href="frontend/css/features/codex.css?v=4757debc3b69">
 <link rel="stylesheet" href="frontend/css/features/reward-chests.css?v=f0f148c3b69f">
@@ -492,25 +492,102 @@
       <div id="battle-transport" hidden aria-hidden="true" aria-label="战报播放控制">
         <div class="battle-transport-group"><button type="button" id="battle-pause" onclick="toggleBattlePause()">暂停</button><button type="button" id="battle-step" onclick="stepBattle()">单步</button></div>
         <span class="battle-round">回合 <b id="battle-round">0</b></span>
-        <div class="battle-transport-group" aria-label="播放速度"><button type="button" data-battle-speed="1" onclick="setBattleSpeed(1)" aria-pressed="true">1×</button><button type="button" data-battle-speed="2" onclick="setBattleSpeed(2)" aria-pressed="false">2×</button><button type="button" data-battle-speed="4" onclick="setBattleSpeed(4)" aria-pressed="false">4×</button><button type="button" id="battle-skip" onclick="skipBattlePlayback()">跳过演出</button></div>
+        <div class="battle-transport-group" aria-label="播放速度"><button type="button" data-battle-speed="1" onclick="setBattleSpeed(1)" aria-pressed="true">1×</button><button type="button" data-battle-speed="2" onclick="setBattleSpeed(2)" aria-pressed="false">2×</button><button type="button" data-battle-speed="4" onclick="setBattleSpeed(4)" aria-pressed="false">4×</button></div>
+      </div>
+      <div class="battle-report-tools" aria-label="战报工具">
+        <span id="battle-report-status" role="status"></span>
+        <button type="button" id="battle-log-toggle" aria-controls="battle-log" aria-expanded="false" onclick="toggleBattleLog()">战报</button>
+        <button type="button" id="battle-skip" onclick="skipBattlePlayback()">跳过演出</button>
+        <button type="button" id="battle-result-open" hidden onclick="openBattleResult()">查看结算</button>
       </div>
       <div id="battle-scene">
-        <div class="scene-bg" id="scene-bg"></div>
-        <div class="scene-shade"></div>
-        <div class="side allies" id="side-ally" aria-label="我方：前排一至三，后排四至六"></div>
-        <div class="side enemies" id="side-enemy" aria-label="敌方阵容"></div>
-        <div id="fx-layer"></div>
-        <div id="scene-flash" class="hidden"></div>
-        <div id="wave-title" class="hidden"></div>
-        <div id="skill-banner" class="hidden"></div>
-        <div class="battle-scene-controls" aria-label="战斗控制">
-          <button type="button" id="battle-speed-cycle" onclick="cycleBattleSpeed()" aria-label="战斗速度 1 倍，点击切换为 2 倍" title="切换战斗速度">1×</button>
-          <button type="button" id="battle-menu-open" onclick="openBattleMenu()" aria-label="暂停战斗" aria-haspopup="dialog" aria-controls="battle-menu" title="暂停战斗"><span class="ui-art" data-art="pause" aria-hidden="true"></span></button>
+        <div id="battle-stage">
+          <div class="scene-bg" id="scene-bg"></div>
+          <div class="scene-shade"></div>
+          <div class="scene-mist" aria-hidden="true"></div>
+          <div class="side allies" id="side-ally" role="group" aria-label="我方阵容"></div>
+          <div class="side enemies" id="side-enemy" role="group" aria-label="敌方阵容"></div>
+          <div id="fx-layer"></div>
+          <canvas id="vfx-canvas" aria-hidden="true"></canvas>
         </div>
-        <div id="battle-turn-track"><span hidden>行动顺序</span><div id="battle-turn-order" aria-label="行动顺序"></div><small id="battle-turn-progress" hidden></small><button type="button" id="battle-log-toggle" hidden aria-controls="battle-log" aria-expanded="false" onclick="toggleBattleLog()">战报</button></div>
+
+        <canvas id="vfx-screen-canvas" aria-hidden="true"></canvas>
+        <div id="scene-flash" class="hidden" aria-hidden="true"></div>
+        <div id="wave-title" class="hidden"></div>
+        <div id="skill-banner" class="hidden" aria-hidden="true"></div>
+
+        <div class="battle-stage-hud" aria-label="战况信息">
+          <div class="hud-stage-plate">
+            <span class="hud-seal" aria-hidden="true">战</span>
+            <div class="hud-stage-meta">
+              <strong class="hud-stage-name"></strong>
+              <div class="hud-stage-sub">
+                <span>波次 <b id="battle-hud-wave">1/1</b></span>
+                <span class="hud-wave-pips" id="hud-wave-pips" aria-hidden="true"></span>
+                <span>第 <b id="battle-hud-round">0</b> 回合</span>
+              </div>
+            </div>
+          </div>
+          <div class="hud-elem-wheel" title="属性克制：焰克木、木克水、水克焰；星暗互克">
+            <i style="--ec: #ff6454">焰</i><em>▸</em><i style="--ec: #5cd882">木</i><em>▸</em><i style="--ec: #52b6ff">水</i>
+          </div>
+        </div>
+
+        <div id="boss-hud" hidden aria-label="首领状态">
+          <div class="boss-medallion">
+            <img class="boss-avatar" alt="" />
+            <span class="boss-elem" style="--ec: #43d6cc">时</span>
+          </div>
+          <div class="boss-bars-wrap">
+            <div class="boss-header">
+              <strong class="boss-name"></strong>
+              <span class="boss-title">终末首领 · BOSS</span>
+              <span class="boss-hp-num">0 / 0</span>
+              <span class="boss-layers">×3</span>
+            </div>
+            <div class="boss-hp-track">
+              <div class="boss-hp-trail" style="width: 100%"></div>
+              <div class="boss-hp-fill" style="width: 100%"></div>
+              <div class="boss-hp-shield" style="width: 0%"></div>
+              <div class="boss-hp-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="boss-rage-row">
+              <span class="boss-rage-label">绝技蓄力</span>
+              <div class="boss-rage-track"><div class="boss-rage-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="boss-states"></div>
+          </div>
+        </div>
+
+        <div class="battle-scene-controls" role="group" aria-label="战场控制">
+          <div class="auto-badge" title="战斗演出状态">
+            <span class="auto-ring" aria-hidden="true"></span>
+            <b class="auto-badge-text">自动</b>
+          </div>
+          <button type="button" id="battle-sound-toggle" onclick="toggleBattleSound()" aria-pressed="true" aria-label="关闭战斗音效" title="音效已开启，点击静音">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="snd-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a8.5 8.5 0 0 1 0 12" />
+              <path class="snd-body" d="M4 9.5h4l4.5-4v13L8 14.5H4z" />
+            </svg>
+          </button>
+          <button type="button" id="battle-speed-cycle" onclick="cycleBattleSpeed()" title="切换战斗速度">1×</button>
+          <button type="button" id="battle-menu-open" onclick="openBattleMenu()" title="战斗菜单" aria-label="战斗菜单" aria-haspopup="dialog" aria-controls="battle-menu"><span aria-hidden="true">Ⅱ</span></button>
+        </div>
+
+        <div id="battle-turn-track">
+          <div class="turn-rail-head" aria-hidden="true">速攻</div>
+          <div class="turn-rail-spine" aria-hidden="true"></div>
+          <div id="battle-turn-order" aria-label="行动顺序"></div>
+          <small id="battle-turn-progress" hidden></small>
+          <div class="turn-rail-foot" aria-hidden="true">出手</div>
+        </div>
+
+        <div id="combo-counter" class="hidden" aria-live="off"></div>
+        <div id="actor-dock" aria-label="当前行动角色"></div>
+        <div id="skill-deck" aria-label="技能面板"></div>
         <div id="battle-menu" hidden role="dialog" aria-modal="true" aria-labelledby="battle-menu-title" aria-describedby="battle-menu-status" tabindex="-1">
           <div class="battle-menu-card">
-            <span class="battle-menu-mark" aria-hidden="true">Ⅱ</span>
+            <span class="battle-menu-mark" aria-hidden="true">休</span>
             <h2 id="battle-menu-title">战斗暂停</h2>
             <p id="battle-menu-status" role="status" aria-live="polite">休息一下，准备好再继续。</p>
             <div class="battle-menu-actions">
@@ -520,7 +597,7 @@
           </div>
         </div>
       </div>
-      <div id="battle-log" hidden aria-hidden="true" role="log" aria-label="战斗记录" aria-live="off"><span class="bl-tag">战报</span><div class="bl-lines" tabindex="0" aria-label="战报历史，可滚动查看"></div></div>
+      <div id="battle-log" hidden aria-hidden="true" role="log" aria-label="战斗记录" aria-live="off"><header><strong>战斗记录</strong><button type="button" onclick="toggleBattleLog()">关闭</button></header><div class="bl-lines" tabindex="0" aria-label="战报历史，可滚动查看"></div></div>
     </section>
 
     <section id="page-cases" class="page"><div class="harbor-heading"><div><p>星霜港调查局</p><h2>异闻调查</h2></div><button type="button" class="harbor-link" data-nav="page-festival">返回活动</button></div><div id="cases-body"></div></section>
@@ -623,18 +700,18 @@
 <script src="frontend/js/data/migration.js?v=c62d6a3659a0"></script>
 <script src="frontend/js/data/monster-sequences.js?v=6e7beeb1b534"></script>
 <script src="frontend/js/features/voyage/migration-ui.js?v=cf4e379ccdc2"></script>
-<script src="frontend/js/shared/ui.js?v=90fa48da7a3b"></script>
-<script src="frontend/js/shared/ui-sequences.js?v=66e3caa4e59e"></script>
+<script src="frontend/js/shared/ui.js?v=01a6902458d5"></script>
+<script src="frontend/js/shared/ui-sequences.js?v=2b9126d96343"></script>
 <script src="frontend/js/shared/sunlit-art.js?v=a317b22ecf79"></script>
-<script src="frontend/js/shared/item-icon-data.js?v=f5fa19c12fa2"></script>
+<script src="frontend/js/shared/item-icon-data.js?v=1cc86712ca04"></script>
 <script src="frontend/js/shared/item-icons.js?v=5fe37e222a4b"></script>
 <script src="frontend/js/shared/reward-chests.js?v=f814801dd6cb"></script>
-<script src="frontend/js/shared/choice-chests.js?v=15ab59ba84af"></script>
+<script src="frontend/js/shared/choice-chests.js?v=8d4444d0db1f"></script>
 <script src="frontend/js/features/collection/codex-data.js?v=3dbf0b62f8fb"></script>
 <script src="frontend/js/features/collection/codex-effects.js?v=75371f3ea3bf"></script>
 <script src="frontend/js/features/collection/codex.js?v=aac2b9063a64"></script>
 <script src="frontend/js/features/economy/market.js?v=ad983a14db79"></script>
-<script src="frontend/js/features/arena/ladder.js?v=445afe26c474"></script>
+<script src="frontend/js/features/arena/ladder.js?v=820fdec071cd"></script>
 <script src="frontend/js/features/progression/progression.js?v=74427a0dca66"></script>
 <script src="frontend/js/features/progression/awakening-preview.js?v=4d36024b2311"></script>
 <script src="frontend/js/features/progression/dual-wings.js?v=a16617e3a430"></script>
@@ -654,28 +731,30 @@
 <script src="frontend/js/features/progression/workshop.js?v=d57276888ec1"></script>
 <script src="frontend/js/features/activities/harbor-duty.js?v=3ee2f3436ba4"></script>
 <script src="frontend/js/features/battle/monster-motion.js?v=96d00c1fb0ab"></script>
-<script src="frontend/js/features/battle/battle-motion.js?v=191ec3d9f84c"></script>
-<script src="frontend/js/features/battle/battle.js?v=2c07ca09418b"></script>
+<script src="frontend/js/features/battle/battle-sfx.js?v=569671c351d3"></script>
+<script src="frontend/js/features/battle/battle-vfx.js?v=492a2efab3e2"></script>
+<script src="frontend/js/features/battle/battle-motion.js?v=9b6795260112"></script>
+<script src="frontend/js/features/battle/battle.js?v=0b9958a22f4b"></script>
 <script src="frontend/js/features/activities/festival.js?v=42334318b4a9"></script>
 <script src="frontend/js/features/harbor/captain.js?v=cfd5e1a5b501"></script>
 <script src="frontend/js/features/voyage/voyage-map.js?v=3774258df87e"></script>
 <script src="frontend/js/features/voyage/voyage.js?v=ff7f784d742c"></script>
 <script src="frontend/js/features/rankings/rankings.js?v=db7d1756f286"></script>
-<script src="frontend/js/features/harbor/fleet.js?v=14a1bfb875b2"></script>
+<script src="frontend/js/features/harbor/fleet.js?v=2fd6de214fc2"></script>
 <script src="frontend/js/features/harbor/mail.js?v=dbf7c0dce178"></script>
 <script src="frontend/js/features/collection/card-exchange.js?v=f21e2d0bf122"></script>
 <script src="frontend/js/features/activities/adventure.js?v=113ece9b7e52"></script>
 <script src="frontend/js/features/activities/tower-scene.js?v=4db93316a91f"></script>
-<script src="frontend/js/features/activities/tower.js?v=c9dd8489eb2e"></script>
+<script src="frontend/js/features/activities/tower.js?v=a9dfebe6c95c"></script>
 <script src="frontend/js/features/activities/bounty.js?v=2778ac4fce4f"></script>
 <script src="frontend/js/features/activities/guildwar.js?v=bcf8100798d8"></script>
 <script src="frontend/js/features/progression/reform.js?v=2db1e16b88bc"></script>
 <script src="frontend/js/features/progression/gold-draw.js?v=09ccba0569d2"></script>
 <script src="frontend/js/shared/formation-drag.js?v=b7d86d4acef8"></script>
 <script src="frontend/js/features/progression/workshop-overlays.js?v=dc531901068c"></script>
-<script src="frontend/js/features/collection/bag-reference.js?v=9932365236dd"></script>
+<script src="frontend/js/features/collection/bag-reference.js?v=1eff42cb2bc1"></script>
 <script src="frontend/js/features/progression/summon-reference.js?v=cc604e936a80"></script>
-<script src="frontend/js/core/main.js?v=cf5734af1ab5"></script>
+<script src="frontend/js/core/main.js?v=4d156e233431"></script>
 <div id="ws-submodal-mask" class="ws-submodal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="ws-submodal-title"><div id="ws-submodal" class="ws-submodal-card" tabindex="-1"></div></div>
 </body>
 </html>

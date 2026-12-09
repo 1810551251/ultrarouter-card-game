@@ -227,6 +227,9 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(G.save.gold === 723 && G.save.token === 7, "settlement applies server rewards exactly once");
   check(G.save.stars.s1 === 2, "server result overrides client report result");
   check(w.document.querySelectorAll("#modal-box .res-stars .on").length === 2, "result displays server stars");
+  const resultStats = w.document.querySelector("#modal-box .res-cond").textContent;
+  check(resultStats.includes("存活 3/4") && resultStats.includes("22 回合"), "settlement counts and rounds come from the finish receipt");
+  check(w.document.querySelector("#modal-box .drop-list").textContent.includes("<untrusted>"), "result includes the actual server drops");
   check(!w.document.querySelector("#modal-box untrusted"), "reward text is escaped");
   const finishes = server.calls.filter(c => c.ep.endsWith("/finish"));
   check(finishes.every(c => Object.keys(c.body).join() === "run_id"), "settlement never sends stars or save");
@@ -234,6 +237,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   await G.battleEnd(G.battle);
   check(G.save.gold === gold, "result UI cannot repeat settlement");
   await tick();
+  check(!w.document.querySelector("#reward-reveal[open]"), "the battle's own result remains visible after a confirmed reward");
   G.closeModal();
 
   // Direct playback verifies the non-skipped animation path without local stats.
