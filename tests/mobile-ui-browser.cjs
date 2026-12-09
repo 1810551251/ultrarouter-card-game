@@ -1,4 +1,4 @@
-// Real browser layout acceptance. Never read image files or capture screenshots.
+// Geometry-only by default; opt into loaded assets with UI_LOAD_IMAGES=1.
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -7,15 +7,21 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const root = path.resolve(__dirname, '..');
 const catalog = name => JSON.parse(fs.readFileSync(path.join(root, `backend/model/catalogs/gacha_${name}.json`), 'utf8'));
 const profile = Object.fromEntries(['cultivation','equipment','training','items','carry','artifact_grades','gems','chips_v4','curios','vigil','dispatch','cases','market','tower','tower_runtime','gold_draw','adventure','captain','festival'].map(name => [name,catalog(name)]));
-const report = {passed:false, imagesRead:false, screenshots:0, blockedImages:0, errors:[], views:[], checks:[]};
+const loadImages = process.env.UI_LOAD_IMAGES === '1';
+const captureDir = process.env.UI_CAPTURE_DIR;
+const report = {passed:false, imagesRead:loadImages, screenshots:0, blockedImages:0, imageResponses:0, imageFailures:[], errors:[], views:[], checks:[]};
 const imagePattern = /\.(png|webp|svg|gif|jpe?g|avif|ico)$/i;
 const server = http.createServer((req,res) => {
   const pathname = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
-  if (imagePattern.test(pathname)) { res.writeHead(204); return res.end(); }
+  if (imagePattern.test(pathname) && !loadImages) { res.writeHead(204); return res.end(); }
   if (pathname.startsWith('/api/')) { res.writeHead(401); return res.end('{}'); }
   const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
-  if (!file.startsWith(root + path.sep) || !['.html','.js','.css'].includes(path.extname(file))) { res.writeHead(403); return res.end(); }
+  if (!file.startsWith(root + path.sep) || !['.html','.js','.css','.webp','.png','.svg','.jpg','.jpeg','.gif','.avif','.ico'].includes(path.extname(file))) { res.writeHead(403); return res.end(); }
   try {
+    if (imagePattern.test(pathname)) {
+      res.setHeader('Content-Type', {'.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.avif':'image/avif','.ico':'image/x-icon'}[path.extname(file)]);
+      return res.end(fs.readFileSync(file));
+    }
     let text = fs.readFileSync(file,'utf8');
     if (pathname === '/frontend/js/core/main.js') text = text.replace(/boot\(\);\s*$/,'');
     res.setHeader('Content-Type', {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'}[path.extname(file)]);
@@ -27,6 +33,17 @@ async function measure(page, label, selector = '.page.active') {
   await page.mouse.move(0, 0);
   await page.evaluate(()=>hideItemTooltip());
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  if (loadImages) {
+    const broken = await page.locator(selector).evaluate(async node => {
+      const images = [...node.querySelectorAll('img')].filter(image => {
+        const r = image.getBoundingClientRect();
+        return image.checkVisibility() && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+      });
+      await Promise.all(images.map(image => image.decode().catch(() => {})));
+      return images.filter(image => !image.complete || !image.naturalWidth).map(image => image.getAttribute('src'));
+    });
+    report.imageFailures.push(...broken.map(src => ({label,src})));
+  }
   const result = await page.locator(selector).evaluate(node => {
     const box = el => { const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom}; };
     const visible = el => {const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&el.checkVisibility({checkVisibilityCSS:true,checkOpacity:true});};
@@ -49,7 +66,13 @@ async function measure(page, label, selector = '.page.active') {
       const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
       if(hit&&!el.contains(hit))covered.push({element:el.id||el.className,text:el.textContent.trim().slice(0,35),cover:hit.id||hit.className,html:el.outerHTML.slice(0,180),hit:hit.outerHTML.slice(0,180),bounds:box(el)});
     }
-    return {viewport:{width:innerWidth,height:innerHeight},bounds:box(node),width:node.clientWidth,scrollWidth:node.scrollWidth,
+    let characterOverlap = false;
+    if(node.id==='page-home'&&matchMedia('(max-width: 900px), (max-width: 1000px) and (max-height: 500px)').matches){
+      const speech=node.querySelector('.mascot-speech').getBoundingClientRect();
+      const portrait=node.querySelector('.mascot-standee-btn').getBoundingClientRect();
+      characterOverlap=speech.bottom>portrait.top+1&&speech.top<portrait.bottom-1;
+    }
+    return {characterOverlap,viewport:{width:innerWidth,height:innerHeight},bounds:box(node),width:node.clientWidth,scrollWidth:node.scrollWidth,
       documentWidth:document.documentElement.scrollWidth,overflow:overflow.slice(0,20),covered:covered.slice(0,20),
       textLength:node.innerText.trim().length,chrome:['topbar','home-tools','home-hero','navbar','subpage-bar','pages'].map(id=>document.getElementById(id)).filter(el=>el&&visible(el)).map(el=>({id:el.id,...box(el)}))};
   });
@@ -155,6 +178,22 @@ async function interactions(page, viewport) {
       await measure(page,'cultivation-'+tab,'#modal-box');
     }
   });
+  await check('choice-chests-search-batch-and-close',async()=>{
+    await page.evaluate(()=>{nav('page-bag');openChoiceChest('ssr_choice_chest');});
+    await page.locator('[data-choice-chest-search]').fill('c04');
+    assert.equal(await page.locator('[data-choice-chest-option]:visible').count(),1);
+    await page.locator('[data-choice-chest-option="c04"]').click();
+    assert.equal(await page.locator('[data-choice-chest-confirm]').isEnabled(),true);
+    await measure(page,'ssr-choice','#modal-box');
+    await page.evaluate(()=>{closeModal();openChoiceChest('cultivation_choice_chest');});
+    await page.locator('[data-choice-chest-search]').fill('forge_ore');
+    await page.locator('[data-choice-chest-option="forge_ore"]').click();
+    await page.locator('[data-choice-chest-quantity]').fill('20');
+    await page.locator('[data-choice-chest-quantity]').blur();
+    assert.match(await page.locator('[data-choice-chest-confirm]').textContent(),/20/);
+    await page.locator('[data-choice-chest-confirm]').click({trial:true});
+    await measure(page,'material-choice','#modal-box');
+  });
   await check('bounty-teams-and-tabs',async()=>{
     await page.evaluate(()=>{bountyUI.tab='arena';nav('page-bounty');});
     await page.locator('.team-actions [data-bounty-edit]').first().click();
@@ -213,9 +252,15 @@ async function interactions(page, viewport) {
     const page=await browser.newPage({isMobile:true,hasTouch:true,reducedMotion:'reduce'});
     page.setDefaultTimeout(5000);
     page.on('pageerror',error=>report.errors.push(error.message));
+    page.on('response',response=>{
+      const url=new URL(response.url());
+      if(url.hostname!=='127.0.0.1'||!imagePattern.test(url.pathname))return;
+      report.imageResponses++;
+      if(loadImages&&response.status()!==200)report.imageFailures.push({path:url.pathname,status:response.status()});
+    });
     await page.route('**/*',route=>{
       const request=route.request(),url=new URL(request.url());
-      if(request.resourceType()==='image'||imagePattern.test(url.pathname)){report.blockedImages++;return route.abort();}
+      if(!loadImages&&(request.resourceType()==='image'||imagePattern.test(url.pathname))){report.blockedImages++;return route.abort();}
       if(url.hostname!=='127.0.0.1')return route.abort();
       return route.continue();
     });
@@ -236,6 +281,13 @@ async function interactions(page, viewport) {
         await page.evaluate(()=>nav('page-home'));
         await measure(page,id,'#'+id);
       }
+      if(captureDir){
+        fs.mkdirSync(captureDir,{recursive:true});
+        await page.evaluate(()=>{nav('page-home');document.getElementById('pages').scrollTop=0;});
+        await measure(page,'home-loaded');
+        await page.screenshot({path:path.join(captureDir,`home-${viewport.width}.png`)});
+        report.screenshots++;
+      }
       // Exercise the final content row too: a page can fit initially yet hide its last action.
       for(const id of ['page-home','page-gacha','page-squad','page-stage','page-bounty','page-captain','page-festival','page-growth']){
         await page.evaluate(id=>{nav(id);document.getElementById('pages').scrollTop=1e6;},id);
@@ -243,15 +295,17 @@ async function interactions(page, viewport) {
       }
       if(process.env.UI_QUICK!=='1')await interactions(page,viewport);
     }
-    const issues=report.views.filter(v=>v.overflow.length||v.documentWidth>v.viewport.width+1||v.covered.length);
+    const issues=report.views.filter(v=>v.overflow.length||v.documentWidth>v.viewport.width+1||v.covered.length||v.characterOverlap);
     console.log(JSON.stringify({views:report.views.length,errors:report.errors,issues:issues.map(v=>({viewport:v.viewport,label:v.label,overflow:v.overflow.slice(0,3),covered:v.covered.slice(0,3)}))},null,2));
     if(process.env.UI_AUDIT!=='1'){
       assert.deepEqual(report.errors,[],'browser errors');
       assert.deepEqual(issues,[],'mobile layout issues');
+      assert.deepEqual(report.imageFailures,[],'loaded image failures');
+      if(loadImages)assert.ok(report.imageResponses>0,'no image response was observed');
     }
-    report.passed=!report.errors.length&&!issues.length;
+    report.passed=!report.errors.length&&!issues.length&&!report.imageFailures.length;
   } finally {
-    const output=path.join(root,'docs/pr-ui-fix');fs.mkdirSync(output,{recursive:true});
+    const output=process.env.UI_REPORT_DIR||path.join(root,'docs/pr-ui-fix');fs.mkdirSync(output,{recursive:true});
     fs.writeFileSync(path.join(output,process.env.UI_REPORT||'mobile-browser.json'),JSON.stringify(report,null,2));
     await browser?.close();await new Promise(resolve=>server.close(resolve));
   }

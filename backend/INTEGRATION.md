@@ -310,19 +310,23 @@ Delivery uses the existing player row lock and state transaction. The namespaced
 
 ## Fixed-quality choice chests (2026-12-07)
 
-Import `model/gacha_choice_chests.go` with the updated `gacha_items.go`, `gacha_actions.go` and `catalogs/gacha_items.json`. The additive `choice_chest` metadata is exposed by the existing item profile. Gem, chip and curio `choice_chest_open` consumes one stored chest in the existing idempotent transaction and returns `artifact_loot`; chips use `count` for their selected slot (1–6). Quality comes from the server catalog. Include the frontend choice-chest scripts/styles, generated atlases and standalone item icons. Run `TestChoiceChest` and `TestChoiceGift` in the repository-required capped disposable host before deploying this backend. Browser checks do not substitute for Go host compilation.
+Import `model/gacha_choice_chests.go` with the updated `gacha_items.go`, `gacha_actions.go` and `catalogs/gacha_items.json`. The additive `choice_chest` metadata is exposed by the existing item profile. Gem, chip and curio `choice_chest_open` consumes one stored chest in the existing idempotent transaction and returns `artifact_loot`; chips use `count` for their selected slot (1–6). Quality comes from the server catalog. Include the frontend choice-chest scripts/styles, generated atlases and standalone item icons. Run `TestChoiceChest` and `TestGachaChoiceSupply` in the repository-required capped disposable host before deploying this backend. Browser checks do not substitute for Go host compilation.
 
 ## Offline SG3 gifts and recurring supplies (2026-12-09)
 
 SG3 uses Ed25519 signatures over `gacha-redeem-sign/v3:SG3.<key_id>.<base64url_payload>`.
 The payload contains `v:3`, `gift_id`, `user_id`, `resources` and `expires_at` (Unix seconds, zero means no expiry).
-Public keys are stored directly in `gachaGiftPublicKeys` inside `model/gacha_sealed_gift.go`; do not add a separate public-key file.
-Only the offline GM holds the signing private key. A deployed SG3 verifier needs no secret configuration and no per-gift registration.
-Add public-key entries for rotation while retaining keys needed by outstanding gifts. Canonical Base64URL and account/expiry/resource validation precede rewards.
+SG3 is disabled unless the deployment owner explicitly configures `GACHA_REDEEM_PUBLIC_KEYS` as a path to a local JSON file:
+`{"version":3,"keys":{"<owner-selected-key-id>":"<base64url-ed25519-public-key>"}}`.
+The file contains verification keys only. No signing private key, production key, default trusted signer or per-gift registration belongs in this repository or its image.
+Only the offline GM holds the signing private key. The deployment owner controls which signers may issue rewards; do not automatically trust a key supplied by a contributor.
+Retain approved public-key entries needed by outstanding gifts when rotating keys. Missing, unreadable, malformed, oversized or unknown-key configuration rejects redemption without a grant.
+Canonical Base64URL and account/expiry/resource validation precede rewards. Legacy SG2 codes retain their separate private `GACHA_REDEEM_CONFIG` and consumption markers; noncanonical encodings are rejected for both formats.
 The `signed:v3:<gift_id>` marker prevents reissuance, re-encoding and key rotation from resetting consumption.
 
 `STARFROSTSSR` is a one-time, per-account supply code; `STARFROSTDAILY` is usable once per account per Beijing calendar day (00:00 reset).
 Both start on 2026-12-09 and have no practical expiry. Rewards are defined in `catalogs/gacha_mail.json`.
+The previously advertised `STARFROST2026` and `VOYAGEGIFT` codes and their original validity periods remain available; their existing consumption markers and receipts are preserved.
 The daily ledger is the additive `mailbox.daily_redeemed` map, storing one latest date per code ID rather than accumulating daily keys.
 Old saves without the map initialize it during mailbox normalization; ordinary `mailbox.redeemed` entries stay valid.
 Both ledgers, grants and request receipts use the existing player-locked transaction. Retry the original `request_id` after a network failure; use a new request for the next day's claim.
@@ -359,4 +363,4 @@ Ship the new `syncGachaMobileUIMaintenanceMailbox` in `model/gacha_mail.go` and 
 
 The apology mail attaches `stamina_pack_120: 1`, `gem_xp_1: 10`, `chip_xp_1: 10`, `curio_xp_1: 10`, `limited_ticket: 5` and `permits: 10`. Attachments remain pending until a server-authoritative mail claim; the stamina pack stays in inventory and permits increase the progression balance. The existing player lock and transaction persist both the message and its durable delivery marker. A full pending inbox defers delivery without blocking login; deleting claimed mail does not reset eligibility. No schema migration is required.
 
-The frontend layout audit passed with images blocked. New maintenance-mail Go unit cases and the authority matrix subtest `mobile_ui_maintenance_delivery_claim_retry_and_cleanup` have been written and formatted but have not run: the required capped Docker/three-database test host is unavailable locally. This change has not been deployed and no production delivery has been verified. See `docs/pr-ur-fix/README.md` and `VALIDATION.md` for the complete scope, apology text, evidence and rerun commands.
+The author's initial layout audit used blocked images and is not proof of loaded-image rendering or a real Android/iOS device. Automatic CI now includes the maintenance-mail, signed-gift, supply and choice-chest unit suites in addition to the real SQLite/MySQL/PostgreSQL authority matrix and same-database upgrade checks. The matrix covers full-inbox deferral, exact maintenance attachments, capacity rollback, duplicate claims, signed-gift trust/account/expiry/key-rotation boundaries and daily calendar/concurrency/receipt behavior. Its upgrade fixture retains legacy gift deliveries and receipt replay. Inspect the completed CI evidence for the exact commit before release; passing synthetic tests is not proof of production delivery. This PR's merge does not deploy or send compensation.

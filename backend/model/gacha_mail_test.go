@@ -1,6 +1,7 @@
 package model
 
 import (
+	"encoding/json"
 	"fmt"
 	"testing"
 	"time"
@@ -226,4 +227,68 @@ func TestGachaMobileUIMaintenanceMailRetriesFullInboxAndRepairsReceipt(t *testin
 	require.NoError(t, err)
 	require.True(t, delivered)
 	require.Len(t, fresh.Mailbox.Messages, 1)
+}
+
+func TestGachaChoiceSupplyCalendarAndDurableMarkers(t *testing.T) {
+	beforeLaunch := time.Date(2026, 12, 8, 15, 59, 59, 0, time.UTC)
+	launch := beforeLaunch.Add(time.Second)
+	state := newGachaState(beforeLaunch)
+	require.NoError(t, syncGachaCaptain(state))
+	require.NoError(t, normalizeGachaProgression(state, beforeLaunch, DefaultGachaProgressionConfig()))
+	daily := mailTestIntent("redeem_code", "  starfrostDaily  ")
+	once := mailTestIntent("redeem_code", "STARFROSTSSR")
+	for _, intent := range []GachaActionIntent{daily, once} {
+		require.ErrorIs(t, applyGachaMail(state, intent, &GachaActionResult{}, beforeLaunch), ErrGachaRedeemCode)
+	}
+	stamina := state.Stamina
+	require.NoError(t, applyGachaMail(state, daily, &GachaActionResult{}, launch))
+	require.Equal(t, "2026-12-09", state.Mailbox.DailyRedeemed["daily-choice-supply-2026"])
+	require.Equal(t, 1, state.Mats["ssr_choice_chest"])
+	require.Equal(t, 3, state.Mats["stamina_pack_120"])
+	require.Equal(t, 10, state.Mats["cultivation_choice_chest"])
+	require.Equal(t, stamina, state.Stamina)
+	require.ErrorIs(t, applyGachaMail(state, daily, &GachaActionResult{}, launch.Add(24*time.Hour-time.Second)), ErrGachaRedeemCode)
+	require.NoError(t, applyGachaMail(state, once, &GachaActionResult{}, launch))
+	require.Equal(t, 11, state.Mats["ssr_choice_chest"])
+	require.True(t, state.Mailbox.Redeemed["ssr-choice-supply-2026"])
+	require.NoError(t, applyGachaMail(state, mailTestIntent("mail_delete_read", ""), &GachaActionResult{}, launch))
+	raw, err := json.Marshal(state)
+	require.NoError(t, err)
+	var restored GachaGameState
+	require.NoError(t, json.Unmarshal(raw, &restored))
+	require.ErrorIs(t, applyGachaMail(&restored, daily, &GachaActionResult{}, launch), ErrGachaRedeemCode)
+	require.NoError(t, applyGachaMail(&restored, daily, &GachaActionResult{}, launch.Add(24*time.Hour)))
+	require.Equal(t, 12, restored.Mats["ssr_choice_chest"])
+	require.ErrorIs(t, applyGachaMail(&restored, once, &GachaActionResult{}, launch.Add(24*time.Hour)), ErrGachaRedeemCode)
+	require.ErrorIs(t, applyGachaMail(&restored, daily, &GachaActionResult{}, launch), ErrGachaRedeemCode, "clock rollback must not reset a consumed day")
+	for day := 2; day < 32; day++ {
+		require.NoError(t, applyGachaMail(&restored, daily, &GachaActionResult{}, launch.AddDate(0, 0, day)))
+	}
+	require.Len(t, restored.Mailbox.DailyRedeemed, 1, "the ledger stores one date per activity, not one marker per day")
+	require.Equal(t, 42, restored.Mats["ssr_choice_chest"])
+}
+
+func TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility(t *testing.T) {
+	now := time.Date(2026, 12, 9, 12, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	require.NoError(t, syncGachaMailbox(state))
+	once := mailTestIntent("redeem_code", "STARFROSTSSR")
+	state.Mats["cultivation_choice_chest"] = gachaMaxResource - 49
+	before, err := json.Marshal(state)
+	require.NoError(t, err)
+	out := &GachaActionResult{}
+	require.ErrorIs(t, applyGachaMail(state, once, out, now), ErrGachaCapacity)
+	after, err := json.Marshal(state)
+	require.NoError(t, err)
+	require.JSONEq(t, string(before), string(after))
+	require.Empty(t, out.Drops)
+	state.Mats["cultivation_choice_chest"]--
+	require.NoError(t, applyGachaMail(state, once, &GachaActionResult{}, now))
+	require.Equal(t, gachaMaxResource, state.Mats["cultivation_choice_chest"])
+	daily := mailTestIntent("redeem_code", "STARFROSTDAILY")
+	require.ErrorIs(t, applyGachaMail(state, daily, &GachaActionResult{}, now), ErrGachaCapacity)
+	require.NotContains(t, state.Mailbox.DailyRedeemed, "daily-choice-supply-2026")
+	state.Mats["cultivation_choice_chest"] -= 10
+	require.NoError(t, applyGachaMail(state, daily, &GachaActionResult{}, now))
+	require.Equal(t, gachaMaxResource, state.Mats["cultivation_choice_chest"])
 }

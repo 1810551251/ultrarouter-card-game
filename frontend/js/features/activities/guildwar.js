@@ -252,7 +252,7 @@ function guildWarMarkup(v) {
 
   return `
     <div class="harbor-canvas guildwar-canvas">
-      <section class="hero-stage war-hero-stage" style="--hero-art:url('assets/guild-v2/banner-guildwar.webp')">
+      <section class="hero-stage war-hero-stage" style="--hero-art:url('${esc(new window.URL('assets/guild-v2/banner-guildwar.webp', document.baseURI).href)}')">
         <div class="hero-overlay"></div>
         <div class="war-hero-inner">
           <div class="war-hero-top">

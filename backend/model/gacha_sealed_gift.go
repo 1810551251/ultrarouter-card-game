@@ -22,13 +22,12 @@ const gachaSealedGiftPrefix = "SG3."
 const gachaLegacyGiftPrefix = "SG2."
 const gachaRedeemCodeLimit = 8192
 
-// Public verification keys only; private signing keys stay in the offline GM.
-// Add new entries here when rotating keys to preserve outstanding gifts.
-var gachaGiftPublicKeys = map[string]string{
-	"fK98RKHF22N5LiOqeiRXFg": "H5oUazEW9vhWRXE-ir4cGgyGGjIiruuTNObkpjzHoyA",
-}
-
 var gachaGiftIDPattern = regexp.MustCompile(`^[A-Za-z0-9_-]{1,80}$`)
+
+type gachaSignedGiftConfig struct {
+	Version int               `json:"version"`
+	Keys    map[string]string `json:"keys"`
+}
 
 type gachaSignedGiftPayload struct {
 	Version   int            `json:"v"`
@@ -46,6 +45,32 @@ func decodeGachaGiftBase64(value string) ([]byte, error) {
 	return raw, nil
 }
 
+func readGachaSignedGiftKey(keyID string) (ed25519.PublicKey, error) {
+	path := os.Getenv("GACHA_REDEEM_PUBLIC_KEYS")
+	if path == "" {
+		return nil, ErrGachaRedeemCode
+	}
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, ErrGachaRedeemCode
+	}
+	defer file.Close()
+	data, err := io.ReadAll(io.LimitReader(file, 131073))
+	if err != nil || len(data) > 131072 {
+		return nil, ErrGachaRedeemCode
+	}
+	var config gachaSignedGiftConfig
+	if common.Unmarshal(data, &config) != nil || config.Version != 3 || len(config.Keys) == 0 || len(config.Keys) > 64 {
+		return nil, ErrGachaRedeemCode
+	}
+	// Only keys explicitly trusted by this host may authorize new rewards.
+	key, err := decodeGachaGiftBase64(config.Keys[keyID])
+	if err != nil || len(key) != ed25519.PublicKeySize {
+		return nil, ErrGachaRedeemCode
+	}
+	return ed25519.PublicKey(key), nil
+}
+
 func decodeGachaSignedGift(userID int, code string, now time.Time) (*gachaSignedGiftPayload, error) {
 	if userID <= 0 || len(code) > gachaRedeemCodeLimit {
 		return nil, ErrGachaRedeemCode
@@ -54,12 +79,12 @@ func decodeGachaSignedGift(userID int, code string, now time.Time) (*gachaSigned
 	if len(parts) != 4 || parts[0] != "SG3" || !gachaGiftIDPattern.MatchString(parts[1]) {
 		return nil, ErrGachaRedeemCode
 	}
-	verifyKey, err := decodeGachaGiftBase64(gachaGiftPublicKeys[parts[1]])
-	if err != nil || len(verifyKey) != ed25519.PublicKeySize {
+	verifyKey, err := readGachaSignedGiftKey(parts[1])
+	if err != nil {
 		return nil, ErrGachaRedeemCode
 	}
 	signature, err := decodeGachaGiftBase64(parts[3])
-	if err != nil || !ed25519.Verify(ed25519.PublicKey(verifyKey), []byte("gacha-redeem-sign/v3:"+strings.Join(parts[:3], ".")), signature) {
+	if err != nil || !ed25519.Verify(verifyKey, []byte("gacha-redeem-sign/v3:"+strings.Join(parts[:3], ".")), signature) {
 		return nil, ErrGachaRedeemCode
 	}
 	plain, err := decodeGachaGiftBase64(parts[2])
@@ -159,7 +184,7 @@ func decodeGachaSealedGift(userID int, code string, now time.Time) (map[string]i
 	if err != nil || config.KeyID != parts[1] || config.NotAfter > 0 && now.Unix() >= config.NotAfter {
 		return nil, ErrGachaRedeemCode
 	}
-	decode := base64.RawURLEncoding.Strict().DecodeString
+	decode := decodeGachaGiftBase64
 	verifyKey, err := decode(config.VerifyKey)
 	if err != nil || len(verifyKey) != ed25519.PublicKeySize {
 		return nil, ErrGachaRedeemCode
