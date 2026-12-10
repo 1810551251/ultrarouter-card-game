@@ -201,6 +201,7 @@ def release_files():
             generated_png = path.suffix == '.png' and (
                 relative.parts[:2] == ('assets', 'gen')
                 or relative.parts[:3] == ('assets', 'maps', 'migration')
+                or relative.parts[:4] == ('assets', 'ui', 'module-replica', 'bounty')
                 or relative.parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3')}
                 or relative.as_posix() == 'assets/ui/items/expansion-icons.webp'
                 or relative.as_posix() in {'assets/ui/module-replica/adventure/sunlit-archipelago.webp', 'assets/ui/module-replica/summon/astral-summon-16.webp'}

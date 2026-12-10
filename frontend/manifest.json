@@ -29,7 +29,6 @@
     "frontend/css/features/resource-menu.css",
     "frontend/css/features/tower-scene.css",
     "frontend/css/features/optimization.css",
-    "frontend/css/features/bounty-reference.css",
     "frontend/css/features/competition-shell.css",
     "frontend/css/layout/graphic-ui.css",
     "frontend/css/features/artifacts-ui.css",
@@ -51,7 +50,8 @@
     "frontend/css/features/cultivation-sanctum.css",
     "frontend/css/features/tower-replica.css",
     "frontend/css/features/three-module-integration.css",
-    "frontend/css/layout/responsive.css"
+    "frontend/css/layout/responsive.css",
+    "frontend/css/features/bounty-reference.css"
   ],
   "scripts": [
     "frontend/js/core/config.js",

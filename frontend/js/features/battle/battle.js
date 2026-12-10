@@ -57,6 +57,13 @@ async function resumeBattle(run, starting, confirmedResult = null) {
   battleRunning = true;
   try {
     nav("page-battle");
+    const bountyReplay = battle.activityBattle?.mode === "bounty";
+    document.getElementById("page-battle").classList.toggle("bounty-replay", bountyReplay);
+    const replayBar = document.getElementById("bounty-replay-bar");
+    if (replayBar) {
+      replayBar.hidden = !bountyReplay;
+      document.getElementById("bounty-replay-title").textContent = bountyReplay ? st.name : "";
+    }
     const drawer = document.getElementById("battle-log");
     drawer.hidden = true;
     drawer.setAttribute("aria-hidden", "true");
@@ -454,6 +461,7 @@ function toggleBattleSound() {
 }
 
 function battleSceneImage(stage) {
+  if (stage?.id === "bounty" && stage.type === "activity") return "assets/ui/module-replica/bounty/bg-colosseum.png";
   const migration = globalThis.MigrationUI?.scene(stage);
   if (migration) return migration;
   // Stage cards contain decorative frames; battlefields need a wide ground plane.
@@ -799,7 +807,10 @@ function renderBattleMenu(battle) {
   document.getElementById("battle-menu-resume").disabled = Boolean(battle.settling);
   const exit = document.getElementById("battle-menu-exit");
   exit.disabled = Boolean(battle.settling);
-  exit.textContent = battle.menuError ? "重试退出" : battle.arena ? "返回竞技场" : battle.guildBattle ? "返回公会" : "退出战斗";
+  const bountyReplay = battle.activityBattle?.mode === "bounty";
+  document.getElementById("battle-menu-title").textContent = bountyReplay ? "战报暂停" : "战斗暂停";
+  document.getElementById("battle-menu-resume").textContent = bountyReplay ? "继续观看" : "继续战斗";
+  exit.textContent = battle.menuError ? "重试退出" : bountyReplay ? "返回赏金竞技场" : battle.arena ? "返回竞技场" : battle.guildBattle ? "返回公会" : "退出战斗";
 }
 function openBattleMenu() {
   const battle = BAT, menu = document.getElementById("battle-menu");
