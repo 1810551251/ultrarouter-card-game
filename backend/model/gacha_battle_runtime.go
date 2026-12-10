@@ -30,6 +30,9 @@ func (u *gachaCombatUnit) runtimeRow() (map[string]any, error) {
 		row["rageBonus"], row["castRefund"] = u.rageBonus, u.castRefund
 	}
 	row["unit"], row["carry"] = u.GachaBattleUnit, u.runtimeCarry
+	if u.starFactors.B > 0 {
+		row["starGrowth"] = map[string]float64{"b": u.starFactors.B, "cap": u.starFactors.cap(1)}
+	}
 	if u.runtimeCarry == nil {
 		carry := map[string]any{}
 		if u.curio != nil {
@@ -58,9 +61,13 @@ func (u *gachaCombatUnit) runtimeRow() (map[string]any, error) {
 			return nil, err
 		}
 		row["equipment"], row["star"] = equipment, own.Star
+		if u.starFactors.B > 0 {
+			equipment["starGrowth"] = row["starGrowth"]
+		}
 		if trained := own.Training; trained != nil {
-			row["normalTraining"] = float64(min(trained.Skills["normal"], u.Level)*gachaTraining.SkillPool.NormalBPS) / 10000
-			row["rageTraining"] = float64(min(trained.Skills["rage"], u.Level)*gachaTraining.SkillPool.RageBPS) / 10000
+			factor := max(1, u.starFactors.A)
+			row["normalTraining"] = float64(min(trained.Skills["normal"], u.Level)*gachaTraining.SkillPool.NormalBPS) * factor / 10000
+			row["rageTraining"] = float64(min(trained.Skills["rage"], u.Level)*gachaTraining.SkillPool.RageBPS) * factor / 10000
 		}
 	}
 	return row, nil

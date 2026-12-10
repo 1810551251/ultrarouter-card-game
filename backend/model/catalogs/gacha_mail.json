@@ -2,13 +2,13 @@
   {
     "id": "one-time-choice-supply-2026",
     "code": "STARFROSTGIFT",
-    "name": "星霜一次性礼包",
+    "name": "星霜优化礼包",
     "starts": "2026-12-10",
     "ends": "9999-12-31",
     "daily": false,
     "resources": {
-      "stamina_pack_120": 20,
-      "ssr_choice_chest": 20,
+      "stamina_pack_120": 30,
+      "ssr_choice_chest": 30,
       "cultivation_choice_chest": 200,
       "gold_pouch": 4
     }

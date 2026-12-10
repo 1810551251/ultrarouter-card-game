@@ -112,6 +112,7 @@ type GachaAdventureDefense struct {
 	GemProtectionActive bool                       `json:"gem_protection_active,omitempty"`
 	CurioResonance      string                     `json:"curio_resonance,omitempty"`
 	Reform              bool                       `json:"reform,omitempty"`
+	StarGrowth          bool                       `json:"star_growth,omitempty"`
 	Squad               []string                   `json:"squad"`
 	Girls               map[string]*GachaOwnedGirl `json:"girls"`
 	Sigils              map[string]*GachaSigil     `json:"sigils,omitempty"`
@@ -119,7 +120,7 @@ type GachaAdventureDefense struct {
 }
 
 func adventureDefense(s *GachaGameState) GachaAdventureDefense {
-	d := GachaAdventureDefense{Reform: s.reformEnabled(), GemProtectionActive: s.GemProtectionActive, CurioResonance: s.CurioResonance, Squad: slices.Clone(s.Squad), Girls: make(map[string]*GachaOwnedGirl)}
+	d := GachaAdventureDefense{StarGrowth: s.starGrowthEnabled(), Reform: s.reformEnabled(), GemProtectionActive: s.GemProtectionActive, CurioResonance: s.CurioResonance, Squad: slices.Clone(s.Squad), Girls: make(map[string]*GachaOwnedGirl)}
 	for id, girl := range s.Girls {
 		if !gachaCardOwned(girl) {
 			continue
@@ -170,7 +171,7 @@ func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 }
 
 func (d *GachaAdventureDefense) state() *GachaGameState {
-	s := &GachaGameState{previousReform: !d.Reform, GemProtectionActive: d.GemProtectionActive, CurioResonance: d.CurioResonance, Squad: d.Squad, Girls: d.Girls, Sigils: d.Sigils}
+	s := &GachaGameState{previousStarGrowth: !d.StarGrowth, previousReform: !d.Reform, GemProtectionActive: d.GemProtectionActive, CurioResonance: d.CurioResonance, Squad: d.Squad, Girls: d.Girls, Sigils: d.Sigils}
 	if d.Relic != "" {
 		s.Dispatch = &GachaDispatchState{Active: d.Relic, Relics: map[string]bool{d.Relic: true}}
 	}

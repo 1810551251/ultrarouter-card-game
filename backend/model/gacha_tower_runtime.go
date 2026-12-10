@@ -172,11 +172,12 @@ func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 		if err != nil {
 			return nil, err
 		}
-		rows[fmt.Sprint(u.Slot)] = row
 		nativeRow, err := u.runtimeRow()
 		if err != nil {
 			return nil, err
 		}
+		row["starGrowth"] = nativeRow["starGrowth"]
+		rows[fmt.Sprint(u.Slot)] = row
 		native = append(native, nativeRow)
 	}
 	var seed [4]byte
@@ -184,6 +185,9 @@ func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 		return nil, err
 	}
 	request := map[string]any{"team": t.Locked.Squad, "floor": t.Cleared + 1, "blessing": t.Blessing, "path": t.Path, "seed": binary.LittleEndian.Uint32(seed[:]), "equipment": map[string]any{"ally": rows}, "nativeUnits": native}
+	if t.Locked.StarGrowth {
+		request["starGrowthRules"] = gachaCultivation.StarGrowth
+	}
 	raw, err := common.Marshal(map[string]any{"scripts": gachaTowerDesign.Scripts, "request": request})
 	if err != nil {
 		return nil, err

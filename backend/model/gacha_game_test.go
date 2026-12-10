@@ -2257,7 +2257,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, player.State, after.State)
 				assert.Equal(t, player.Revision, after.Revision)
 				assert.Greater(t, after.Power, 1)
-				assert.Equal(t, 10, after.PowerVersion)
+				assert.Equal(t, 11, after.PowerVersion)
 			})
 
 			t.Run("guild_kill_rewards_require_participation_and_cannot_be_claimed_twice", func(t *testing.T) {
@@ -2574,13 +2574,16 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, before.State, after.State)
 				assert.Equal(t, before.Revision, after.Revision)
 				assert.Equal(t, expected, after.Power)
-				assert.Equal(t, 10, after.PowerVersion)
+				assert.Equal(t, 11, after.PowerVersion)
 			})
 
-			t.Run("v8_artifact_growth_power_backfill_preserves_owned_items_and_is_idempotent", func(t *testing.T) {
+			t.Run("v10_star_growth_power_backfill_preserves_owned_items_and_is_idempotent", func(t *testing.T) {
 				user := gachaUser(t)
 				state := gachaState(t, user.Id, now)
 				own := state.Girls[state.Squad[0]]
+				own.Star, own.Awakening = 12, 3
+				own.Level, own.Exp = 150, 0
+				own.Branch = model.GachaAwakeningBranches(state.Squad[0])[0].ID
 				own.Sockets, own.Gems, own.Chips = 1, []string{"ruby~red!120.12"}, []string{"edge_1!120.12"}
 				state.GemInventory["ruby~red!120.12"], state.ChipInventory["edge_1!120.12"] = 7, 11
 				state.Mats["effort_stone"], state.Mats["effort_advanced"] = 19, 3
@@ -2588,12 +2591,12 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				expected, err := model.GachaSquadPower(state)
 				require.NoError(t, err)
 				require.Greater(t, expected, 1)
-				require.NoError(t, model.DB.Model(&model.GachaPlayer{}).Where("user_id = ?", user.Id).UpdateColumns(map[string]any{"power": 1, "power_version": 8}).Error)
+				require.NoError(t, model.DB.Model(&model.GachaPlayer{}).Where("user_id = ?", user.Id).UpdateColumns(map[string]any{"power": 1, "power_version": 10}).Error)
 				var before, first, again model.GachaPlayer
 				require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
 				require.NoError(t, model.InitializeGachaPower())
 				require.NoError(t, model.DB.First(&first, "user_id = ?", user.Id).Error)
-				assert.Equal(t, 10, first.PowerVersion)
+				assert.Equal(t, 11, first.PowerVersion)
 				assert.Equal(t, expected, first.Power)
 				assert.Equal(t, before.State, first.State, "backfill must not rewrite inventory, equipment, resources or account state")
 				assert.Equal(t, before.Revision, first.Revision)

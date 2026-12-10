@@ -126,13 +126,15 @@ def sync(source, check=False, text_only=False):
     scripts[18] = patch(scripts[18], "if(a.girlId.startsWith('xs'))v*=", "if(a.girlId.startsWith('xs')&&!o.hostAwakening)v*=")
     scripts[18] = patch(scripts[18], "if(u.maxHp<1)throw Error('服务器生命无效');", "u.rage=Math.min(100,u.rage+(u.sourceOpeningRage||0));if(u.maxHp<1)throw Error('服务器生命无效');")
     # A server-owned adapter is appended after source rules in every runtime.
-    adapters = [read(ROOT/'backend/runtime/battle-report.js'), read(ROOT/'backend/runtime/combat.js'), read(ROOT/'backend/runtime/cultivation.js'), read(ROOT/'backend/runtime/equipment-counterplay.js')]
+    adapters = [read(ROOT/'backend/runtime/battle-report.js'), read(ROOT/'backend/runtime/combat.js'), read(ROOT/'backend/runtime/cultivation.js'), read(ROOT/'backend/runtime/star-growth.js'), read(ROOT/'backend/runtime/equipment-counterplay.js')]
     for kind in ['tower', 'migration']:
         rel = Path(f'backend/model/catalogs/gacha_{kind}_runtime.json')
         bundle = load(ROOT/rel)
         bundle['sourceCombatVersion'] = 'workbench-20261208'
         bundle['hashes'] = {f: hashes[f] for f in SCRIPTS[:20 if kind == 'tower' else 17]}
         bundle['scripts'] = (scripts[:] if kind == 'tower' else scripts[:17]+[read(ROOT/'backend/runtime/migration.js')])+adapters
+        from star_growth_runtime import patch as patch_star_growth
+        patch_star_growth(bundle['scripts'], kind)
         bundle['scriptHashes'] = [hashlib.sha256(text.encode()).hexdigest() for text in bundle['scripts']]
         changes[rel] = encode(bundle)
     changed = [str(p) for p, value in changes.items() if not (ROOT/p).exists() or read(ROOT/p) != value]

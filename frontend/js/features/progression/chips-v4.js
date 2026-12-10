@@ -18,13 +18,20 @@ function chipRankCost(i){return i.grade>=7||i.rank>=60?0:Math.ceil(Math.ceil(i.r
 function chipInvestedXP(i){let xp=i.xp||0;for(let l=1;l<i.level;l++)xp+=chipXPNeed({...i,level:l});return xp;}
 function chipFodderXP(i){return 10*2**i.grade+Math.floor(chipInvestedXP(i)*7/100);}
 function chipName(i){return `${chipRules().qualities[i.grade].name}·${chipRules().families[i.family].name}·${i.position}号`;}
+function chipFixedBase(q,level,rank,scale){
+ const l=level-1,k=1+.1*Math.floor(rank/5),reference=Math.floor(12*q.base+1.2*q.growth*l+.005*q.acceleration*l*l);
+ return Math.floor((reference*scale+9*Math.floor(Math.floor(12*q.base)*scale))*k);
+}
+function chipFixedStat(grade,level,rank,stat,scale){
+ const r=chipRules(),maximum={atk:1,hp:4,def:.65}[stat];let floor=0;
+ for(let n=0;n<grade;n++)floor=Math.max(floor,chipFixedBase(r.qualities[n],level,rank,maximum))+1;
+ return Math.max(floor,chipFixedBase(r.qualities[grade],level,rank,scale));
+}
 function chipFlat(i){
- const r=chipRules(),q=r.qualities[i.grade],l=i.level-1,rankScale=1+.1*Math.floor(i.rank/5),v=Math.floor(12*q.base+1.2*q.growth*l+.005*q.acceleration*l*l)*rankScale;
  const flat=Object.fromEntries(Object.entries([{atk:1},{hp:4},{def:.65},{atk:.6,hp:2.4},{hp:2.4,def:.4},{atk:.5,hp:2,def:.33}][i.position-1]).map(([k,n])=>{
-  const initialBonus=r.families[i.family].basic_only?0:9*Math.floor(Math.floor(12*q.base)*n);
-  return [k,Math.floor(v*n+initialBonus*rankScale)];
+  return [k,chipFixedStat(i.grade,i.level,i.rank,k,n)];
  }));
- if(i.family==='tempo'&&r.families[i.family].basic_only)flat.spd=1;
+ if(i.family==='tempo'&&chipRules().families[i.family].basic_only)flat.spd=1+i.grade;
  return flat;
 }
 function chipText(values){return Object.entries(values).filter(([,v])=>v).map(([k,v])=>`${chipRules().effect_names[k]||'协议效果'} +${Number(v.toFixed(2))}${['shield_strip','shield_cut','heal_cut','counter_cut'].includes(k)?'%':''}`).join(' · ');}

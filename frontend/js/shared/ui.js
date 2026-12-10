@@ -1719,8 +1719,10 @@ function starTrainingMarkup(id) {
   const step = growthStarStep(girl, own), mat = MAT_BY_RARITY[girl.rarity];
   const dedicated = !!cultivationRules()?.shards, shards = (own.shards || 0) + (dedicated ? 0 : growthDust(girl));
   const limit = growthStarMax();
+  const factors = starGrowthFactors(id), nextFactors = step && starGrowthFactors(id,{...own,star:step.next});
+  const radiance = cultivationRules()?.star_growth ? `<div class="growth-forecast-box" data-star-growth><b>星辉阶 ${factors.tier} · 生命／双攻／双防 ×${factors.radiance.toFixed(3)}${nextFactors ? ` → ×${nextFactors.radiance.toFixed(3)}` : ""}</b><p>速度 ×${factors.speed.toFixed(3)}${nextFactors ? ` → ×${nextFactors.speed.toFixed(3)}` : ""} · 自身培养收益 ×${factors.a.toFixed(3)} · 装配收益 ×${factors.b.toFixed(3)}</p><small>努力值产量 ×${factors.effort.toFixed(3)} · 喂经验 ×${factors.experience.toFixed(3)} · 突破金币及研训墨减免 ${Number(((1-factors.cost)*100).toFixed(2))}%</small></div>` : "";
   const groups = [1,7].filter(first => first <= limit).map(first => `<span class="star-grade-group" data-star-tier="${first === 1 ? 1 : 2}">${Array.from({length:Math.min(6,limit - first + 1)}, (_, index) => `<i data-star-index="${first+index}" class="${first+index <= own.star ? "is-lit" : ""}">${first+index <= own.star ? "★" : "☆"}</i>`).join("")}</span>`).join("");
-  let forecastHtml = "";
+  let forecastHtml = radiance;
   if (step) {
     const pv = previewGirlGrowth(id, clone => { clone.star = step.next; });
     if (pv) {
@@ -1729,7 +1731,7 @@ function starTrainingMarkup(id) {
         const b = pv.beforeStats[k] || 0, a = pv.afterStats[k] || 0, d = a - b;
         return d > 0 ? `<span class="fc-stat"><b>${label}</b><span>${b.toLocaleString()} → ${a.toLocaleString()}</span><em>+${d.toLocaleString()}</em></span>` : "";
       }).filter(Boolean).join("");
-      forecastHtml = `<div class="growth-forecast-box">
+      forecastHtml += `<div class="growth-forecast-box">
         <div class="fc-head">
           <span>✦ 升至 ${step.next} 星 · 属性提升预测</span>
           <strong class="fc-power">战力 ${pv.beforePower.toLocaleString()} → ${pv.afterPower.toLocaleString()} <em>${pv.powerDelta >= 0 ? "+" : ""}${pv.powerDelta.toLocaleString()}</em></strong>
