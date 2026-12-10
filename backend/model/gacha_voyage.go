@@ -14,6 +14,7 @@ type GachaVoyagePrize struct {
 type GachaVoyagePoint struct {
 	GachaStage
 	Kind            string             `json:"kind"`
+	WinQuota        int                `json:"win_quota,omitempty"`
 	CardShardDrops  []GachaVoyagePrize `json:"card_shard_drops,omitempty"`
 	Description     string             `json:"description"`
 	Requires        []string           `json:"requires,omitempty"`

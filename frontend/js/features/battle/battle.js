@@ -1242,8 +1242,21 @@ function replaySettledBattle() {
   closeModal(true);
   return resumeBattle(battle.run, false, battle.confirmedResult);
 }
-function retryBattle(id) {
+async function retryBattle(id) {
   if (!requireGame()) return;
+  const point = Store.profile?.voyage?.stages?.[id], legacy = STAGES.find(stage => stage.id === id);
+  if ((point || legacy) && stageSkipPreference.epoch === Store.sessionEpoch && !stageSkipPreference.skip) {
+    const epoch = Store.sessionEpoch;
+    if (!await exitBattle() || epoch !== Store.sessionEpoch || !Store.ready()) return;
+    if (point) openVoyage(VOYAGE_MODES[point.kind] ? 'story' : 'resources', id);
+    else {
+      stageView.ch = CHAPTERS.findIndex(chapter => chapter.stages.includes(id));
+      pickStage(id);
+    }
+    const launch = document.querySelector(point ? '#modal-mask:not(.hidden) [data-voy-detail] .stage-launch' : '#stage-detail .stage-launch');
+    if (launch && !launch.querySelector('[data-stage-skip]').checked) launch.querySelector('button').click();
+    return;
+  }
   startBattle(id);
 }
 function battleDestination(stage) {

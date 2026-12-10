@@ -855,36 +855,41 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 
 			t.Run("dungeon_balance_rewards_match_server_preview_and_stamina_cost", func(t *testing.T) {
 				for _, tc := range []struct {
-					stage     string
-					low, high int
-					cost      int
+					stage   string
+					e, cost int
 				}{
-					{"s1", 75_000, 110_000, 5}, {"s5", 100_000, 150_000, 5}, {"s2", 200_000, 275_000, 5},
-					{"s4", 225_000, 325_000, 5}, {"s3", 375_000, 500_000, 5}, {"s6", 475_000, 625_000, 5},
-					{"s7", 425_000, 575_000, 5}, {"s8", 500_000, 675_000, 5}, {"s9", 625_000, 800_000, 5},
-					{"s10", 600_000, 775_000, 5}, {"s11", 700_000, 900_000, 5}, {"s12", 750_000, 1_000_000, 5},
+					{"s1", 1, 5}, {"s5", 1, 5}, {"s2", 1, 5}, {"s4", 1, 5}, {"s3", 1, 5}, {"s6", 1, 5},
+					{"s7", 1, 5}, {"s8", 1, 5}, {"s9", 1, 5}, {"s10", 1, 5}, {"s11", 1, 5}, {"s12", 1, 5},
+					{"v1s1", 1, 5}, {"v1h1", 2, 10}, {"v1n1", 2, 12},
 				} {
 					user := gachaUser(t)
 					state := gachaState(t, user.Id, now)
 					strongGachaState(state)
-					for _, stage := range []string{"s1", "s5", "s2", "s4", "s3", "s6", "s7", "s8", "s9", "s10", "s11", "s12"} {
-						state.Cleared[stage] = true
-					}
-					seedGachaState(t, user.Id, state)
 					profile, err := model.GetGachaProfile(user.Id, now)
 					require.NoError(t, err)
-					assert.Len(t, profile.StageRewards, 24)
-					assert.Equal(t, tc.low, profile.StageRewards[tc.stage].QuotaMin)
-					assert.Equal(t, tc.high, profile.StageRewards[tc.stage].QuotaMax)
+					point := profile.Voyage.Stages[tc.stage]
+					require.NotNil(t, point)
+					state.Captain.Level = 60
+					for _, prior := range append(append([]string{}, point.Requires...), point.ChapterGate, point.UnlockStage) {
+						if prior != "" {
+							state.Cleared[prior] = true
+						}
+					}
+					seedGachaState(t, user.Id, state)
+					quota := tc.e * model.GachaArenaQuotaPerE
+					assert.Equal(t, quota, point.WinQuota)
+					if tc.stage[0] == 's' {
+						assert.Equal(t, quota, profile.StageRewards[tc.stage].QuotaMin)
+						assert.Equal(t, quota, profile.StageRewards[tc.stage].QuotaMax)
+					}
 					run, err := model.StartGachaRun(user.Id, tc.stage, uuid.NewString(), now)
 					require.NoError(t, err)
-					assert.Equal(t, state.Stamina-tc.cost, run.Save.Stamina, "higher rewards require the announced stamina cost")
+					assert.Equal(t, state.Stamina-tc.cost, run.Save.Stamina)
 					result, err := model.FinishGachaRun(user.Id, run.ID, false, time.UnixMilli(run.ReadyAt))
 					require.NoError(t, err)
 					require.True(t, result.Win)
-					percent := 100 + (result.Stars-1)*10
-					assert.GreaterOrEqual(t, result.Quota, tc.low*percent/100)
-					assert.LessOrEqual(t, result.Quota, tc.high*percent/100)
+					assert.Equal(t, quota, result.Quota, tc.stage)
+					assert.Equal(t, profile.Today.Quota+quota, result.Today.Quota)
 					again, err := model.FinishGachaRun(user.Id, run.ID, false, time.UnixMilli(run.ReadyAt))
 					require.NoError(t, err)
 					assertGachaWireEqual(t, result, again)
@@ -1045,9 +1050,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				result, err := model.FinishGachaRun(user.Id, run.ID, false, time.UnixMilli(run.ReadyAt))
 				require.NoError(t, err)
 				require.True(t, result.Win)
-				percent := 100 + (result.Stars-1)*10
-				assert.GreaterOrEqual(t, result.Quota, 75_000*percent/100, "crossing 15 E must award the full stage reward")
-				assert.LessOrEqual(t, result.Quota, 110_000*percent/100)
+				assert.Equal(t, model.GachaArenaQuotaPerE, result.Quota, "crossing 15 E must award the full stage reward")
 				assert.Equal(t, previousEarnings+result.Quota, result.Today.Quota)
 				assert.Nil(t, result.Today.QuotaLimit)
 				assert.Nil(t, result.QuotaLeft)
@@ -1059,9 +1062,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				uncapped, err := model.FinishGachaRun(user.Id, next.ID, false, time.UnixMilli(next.ReadyAt))
 				require.NoError(t, err)
 				require.True(t, uncapped.Win)
-				percent = 100 + (uncapped.Stars-1)*10
-				assert.GreaterOrEqual(t, uncapped.Quota, 75_000*percent/100, "further victories above 15 E still award the full stage reward")
-				assert.LessOrEqual(t, uncapped.Quota, 110_000*percent/100)
+				assert.Equal(t, model.GachaArenaQuotaPerE, uncapped.Quota, "further victories above 15 E still award the full stage reward")
 				assert.Equal(t, previousEarnings+result.Quota+uncapped.Quota, uncapped.Today.Quota)
 				assert.Nil(t, uncapped.QuotaLeft)
 				assert.Greater(t, uncapped.Save.Token, result.Save.Token)
