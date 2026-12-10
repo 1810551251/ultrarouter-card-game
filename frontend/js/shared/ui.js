@@ -257,7 +257,7 @@ function renderTopbar() {
   // Sync 5-Tab Supply Red-Dot
   const supplyBadge = document.getElementById("nav-supply-badge");
   if (supplyBadge) {
-    const journal = Store.ready() && typeof captainJournal === "function" ? captainJournal() : null;
+    const journal = typeof captainJournal === "function" && Store.ready() ? captainJournal() : null;
     const hasReady = !!(journal?.current && (
       (typeof captainTasksReady === "function" && captainTasksReady(journal) > 0) ||
       journal.rules.supplies?.some(slot => typeof captainSupplyState === "function" && captainSupplyState(journal, slot) === "领取体力") ||
