@@ -34,6 +34,7 @@ SPRITES['ssr_choice_chest'] = {'sheet': 'standalone', 'cell': 0}
 SPRITES['cultivation_choice_chest'] = {'sheet': 'standalone', 'cell': 1}
 SPRITES['sr_choice_chest'] = {'sheet': 'standalone', 'cell': 2}
 SPRITES['gold_pouch'] = {'sheet': 'standalone', 'cell': 3}
+SPRITES['s_choice_chest'] = {'sheet': 'standalone', 'cell': 4}
 EXTRA = {
     'gold': ('金币', 'gold'), 'token': ('代币', 'blue'), 'stamina': ('体力', 'green'),
     'permits': ('招募券', 'gold'), 'guild_coin': ('公会币', 'gold'), 'marks': ('契约印', 'purple'),

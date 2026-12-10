@@ -33,6 +33,7 @@ def patch(scripts, kind):
         ('clamp(guard(dst),0,45)', 'clamp(guard(dst),0,starCap(dst,45))'),
         ('clamp(reduction,0,45)', 'clamp(reduction,0,starCap(t,45))'),
         ('Math.min(30,leech)', 'Math.min(starCap(a,30),leech)'),
+        ("let leech=b(a,'leech')", "const cultivation=root.FrostStarGrowth?.combinesLifeSteal(a)?(a.native?.lifeSteal||0)*100:0;let leech=cultivation+b(a,'leech')"),
         ("Math.min(150,b(t,'counter'))", "Math.min(starCap(t,150),b(t,'counter'))"),
         ("Math.min(150,b(t,'shield_counter'))", "Math.min(starCap(t,150),b(t,'shield_counter'))"),
         ('Math.min(reflect*2,t.def*1.5)', 'Math.min(reflect*2,t.def*starCap(t,1.5))'),
@@ -42,3 +43,4 @@ def patch(scripts, kind):
     scripts[12] = s
     if kind == 'tower':
         scripts[18] = replace(scripts[18], 'const stats=root.FrostGrowth.statsWithProfile(original,p);', 'const stats=!ally&&input.starGrowthRules?root.FrostStarGrowth.stats(original,p,input.starGrowthRules):root.FrostGrowth.statsWithProfile(original,p);')
+        scripts[18] = replace(scripts[18], 'if(a.native?.lifeSteal&&a.alive&&hit.damage)', 'if(a.native?.lifeSteal&&a.alive&&hit.damage&&!root.FrostStarGrowth?.combinesLifeSteal(a))')

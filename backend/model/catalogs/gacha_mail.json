@@ -26,6 +26,7 @@
       "ssr_choice_chest": 30,
       "cultivation_choice_chest": 200,
       "sr_choice_chest": 100,
+      "s_choice_chest": 200,
       "gold_pouch": 4
     }
   },
@@ -57,6 +58,7 @@
       "ssr_choice_chest": 5,
       "cultivation_choice_chest": 50,
       "sr_choice_chest": 20,
+      "s_choice_chest": 20,
       "gold_pouch": 3
     }
   }

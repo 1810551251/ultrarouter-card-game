@@ -1265,6 +1265,7 @@ function workshopMissingMaterials(view,girl,own) {
 
 function workshopTabReadyMap(girl, own) {
   const ready = {};
+  if (!Store.ready() || !own?.star || Store.pendingAction) return ready;
   try {
     ready.overview = Boolean(typeof growthStarStep === "function" && growthStarStep(girl, own)?.ready);
     ready.upgrade = Boolean(own.level < cardLevelLimit() && typeof computeHeroUpgradePlan === "function" && computeHeroUpgradePlan(own, 1));
@@ -1276,10 +1277,27 @@ function workshopTabReadyMap(girl, own) {
     })());
     ready.potential = Boolean(typeof cultivationOptions === "function" && cultivationOptions(girl.id).some(o => o.action === "potential_unlock" && o.ready));
     ready.weapon = Boolean(Store.profile?.equipment && typeof atelierGearQuote === "function" && Store.profile.equipment.slots.some(s => { const q = atelierGearQuote(girl.id, s.id); return q && (q.canUpgrade || q.canStar); }));
-    ready.carry = Boolean(Store.profile?.carry && !own.carry && Object.values(SAVE.carry_inventory || {}).some(n => n > 0));
-    ready.curios = Boolean(Store.profile?.curios && !own.curio && typeof curioBag === "function" && curioBag().length > 0);
-    ready.gems = Boolean(workshopRules() && (own.sockets || 0) > (own.gems || []).filter(Boolean).length && Object.values(SAVE.gem_inventory || {}).some(n => n > 0));
-    ready.chips = Boolean(workshopRules() && workshopRules().chip_stars.some((st, idx) => own.star >= st && !own.chips?.[idx] && Object.entries(SAVE.chip_inventory || {}).some(([k, n]) => n > 0 && (typeof chipIdentity !== "function" || chipIdentity(k)?.position === idx + 1))));
+    ready.carry = Boolean(!own.carry && Object.entries(SAVE.carry_inventory || {}).some(([id, count]) => count > 0 && Store.profile?.carry?.items?.[id]));
+    ready.curios = Boolean(Store.profile?.curios && !own.curio && typeof curioBag === "function" && curioBag().some(({i}) => !i.bound || i.bound === girl.id));
+    const rules = workshopRules();
+    if (rules) {
+      const sockets = own.sockets || 0;
+      const hasGem = Object.entries(SAVE.gem_inventory || {}).some(([id, count]) => {
+        if (count <= 0) return false;
+        return Store.profile?.gems ? Boolean(gemIdentity(id)) : Boolean(rules.gem_sets[artifactIdentity(id)?.base]);
+      });
+      const socketCost = rules.gem_sockets[sockets];
+      const canOpenSocket = socketCost && own.star >= socketCost.star && SAVE.gold >= socketCost.gold && (SAVE.mats[MAT_BY_RARITY[girl.rarity]] || 0) >= socketCost.mat;
+      ready.gems = Boolean(canOpenSocket || hasGem && rules.gem_sockets.some((_, slot) => slot < sockets && !own.gems?.[slot]));
+
+      const useV4 = typeof chipWorkshopAvailable === "function" && chipWorkshopAvailable();
+      const chipSlots = new Set(Object.entries(SAVE.chip_inventory || {}).filter(([, count]) => count > 0).map(([id]) => {
+        if (useV4) return chipIdentity(id)?.position;
+        const item = artifactIdentity(id);
+        return item?.chip ? Number(item.base.at(-1)) : 0;
+      }));
+      ready.chips = rules.chip_stars.some((stars, slot) => own.star >= stars && !own.chips?.[slot] && !(own.chip_locks & (1 << slot)) && chipSlots.has(slot + 1));
+    }
     ready.skills = Boolean(typeof trainingSkillQuote === "function" && ["normal","rage","passive"].some(line => (trainingSkillQuote(girl.id, line)?.count || 0) > 0));
   } catch (_) {}
   return ready;
@@ -1294,9 +1312,9 @@ function workshopStarCrown(star) {
 }
 
 function workshopModuleRail(view, readyMap = {}) {
-  const active = workshopModule(view.tab);
+  const active = workshopModule(view.tab), available = workshopTabKeys();
   return `<nav class="ws-modules anime-rail-nav" aria-label="角色培养五大模块" onkeydown="workshopModuleKey(event)">${Object.entries(WORKSHOP_MODULES).map(([key,module]) => {
-    const hasReady = module.tabs.some(t => readyMap[t]);
+    const hasReady = module.tabs.some(tab => available.includes(tab) && readyMap[tab]);
     return `<button type="button" class="rail-tab ${key === active ? "is-active" : ""} ${hasReady ? "has-dot" : ""}" data-workshop-module="${key}" aria-pressed="${key === active}" onclick="selectWorkshopModule('${key}')"><span class="rail-tab-ic"><img src="${module.icon}" alt=""></span><span class="rail-tab-copy"><b>${module.name}</b><small>${module.sub || ""}</small></span></button>`;
   }).join("")}</nav>`;
 }

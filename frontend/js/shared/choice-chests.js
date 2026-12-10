@@ -5,7 +5,7 @@ function choiceChestSpec(id) {
   const item = Store.profile?.items?.items?.[id];
   const spec = item?.choice_chest;
   if (spec?.kind === 'cards' && Array.isArray(spec.choices)) {
-    const rarity = {sr_choice_chest:'SR', ssr_choice_chest:'SSR'}[id];
+    const rarity = {s_choice_chest:'S', sr_choice_chest:'SR', ssr_choice_chest:'SSR'}[id];
     const eligible = new Set(GIRLS.filter(g => g.rarity === rarity && (rarity === 'SR' || !g.sources?.includes('world'))).map(g => g.id));
     const choices = spec.choices.filter(key => eligible.has(key));
     return choices.length ? {...spec,item,choices,rarity} : null;

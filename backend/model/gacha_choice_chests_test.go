@@ -113,7 +113,7 @@ func TestChoiceChestFailureDoesNotConsumeInventory(t *testing.T) {
 }
 
 func TestChoiceChestCardPoolsUseWholeCardUnlockCost(t *testing.T) {
-	for chestID, rarity := range map[string]string{"sr_choice_chest": "SR", "ssr_choice_chest": "SSR"} {
+	for chestID, rarity := range map[string]string{"s_choice_chest": "S", "sr_choice_chest": "SR", "ssr_choice_chest": "SSR"} {
 		t.Run(chestID, func(t *testing.T) {
 			choices := gachaItems.Items[chestID].ChoiceChest.Choices
 			want := []string{}

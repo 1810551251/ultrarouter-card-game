@@ -2,9 +2,10 @@ let harborMailView = {epoch:-1, tab:"inbox", selected:"", busy:false, note:""};
 
 function harborMailMessages() { return Array.isArray(SAVE?.mailbox?.messages) ? SAVE.mailbox.messages : []; }
 function harborMailPending(message) { return !message.claimed && (message.captain_xp > 0 || Object.keys(message.resources || {}).length > 0); }
+function harborMailClaimable(message) { return harborMailPending(message) && canReceiveGameResources(message.resources); }
 
 function renderHarborMailBadge() {
-  const count = harborMailMessages().filter(harborMailPending).length;
+  const count = Store.ready() ? harborMailMessages().filter(harborMailClaimable).length : 0;
   document.querySelectorAll("[data-harbor-mail-badge]").forEach(badge => { badge.textContent = count ? String(count) : ""; badge.hidden = !count; });
 }
 

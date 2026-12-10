@@ -34,7 +34,13 @@ function effortBonus(rules, stat, value) {
 
 function effortGainBounds(stage, material, factor = 1) {
   const raw = stage.gain * material.gain_multiplier;
-  return { raw, min:Math.max(1,Math.floor((raw-Math.floor(raw*material.max_loss_percent/100))*factor)), max:Math.max(1,Math.floor((raw-1)*factor)) };
+  const multiplier = Math.round(factor * 2000);
+  const maxLoss = Math.floor(raw * material.max_loss_percent / 100);
+  return {
+    raw,
+    min: Math.max(1, Math.floor((raw - maxLoss) * multiplier / 2000)),
+    max: Math.max(1, Math.floor((raw - 1) * multiplier / 2000)),
+  };
 }
 
 function trainingQuote(id, materialID = "effort_stone") {

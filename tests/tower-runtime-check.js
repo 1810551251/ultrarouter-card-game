@@ -28,3 +28,20 @@ test('embedded tower retains all 500 generated floors, exact 80/90 boundary and 
   assert.equal(bundle.version,'tower-2');assert.equal(bundle.floors.length,500);assert.equal(bundle.floors[149].targetLevel,80);assert.equal(bundle.floors[150].targetLevel,90);
   assert(go.includes('gachaSquadUnits(t.Locked.state()'));assert(go.includes('cryptorand.Read(seed[:]'));assert(go.includes('gachaTowerDesign.Scripts'));assert(!go.includes('in.Config'));
 });
+test('tower encounters apply 80 percent to enemy stats after the floor modifiers',()=>{
+  const previousScripts=bundle.scripts.map(script=>script.replace('const strength=.8;','const strength=1;'));
+  assert.ok(previousScripts.some((script,i)=>script!==bundle.scripts[i]));
+  const run=scripts=>{
+    const result=spawnSync(process.execPath,['--max-old-space-size=256','-e',bootstrap],{input:JSON.stringify({scripts,request}),encoding:'utf8',timeout:25000,maxBuffer:32*1024*1024});
+    assert.equal(result.status,0,result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  const previous=run(previousScripts),current=run(bundle.scripts);
+  assert.deepEqual(current.allies,previous.allies);
+  for(const [slot,enemy] of current.waves[0].entries()){
+    const old=previous.waves[0][slot];
+    for(const stat of ['maxHp','atk','spAtk','def','spDef','spd','shield']){
+      assert.ok(Math.abs(enemy[stat]-old[stat]*.8)<=1,`${stat} on slot ${slot}`);
+    }
+  }
+});

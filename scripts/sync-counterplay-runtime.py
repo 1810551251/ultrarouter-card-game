@@ -35,6 +35,8 @@ def sync():
             for i, text in enumerate(scripts):
                 if text.startswith('/* Server native encounter bridge:'):
                     scripts[i] = (ROOT/'backend/runtime/combat.js').read_text(encoding='utf-8')
+                elif text.startswith('/* Server-only campaign adapter.'):
+                    scripts[i] = (ROOT/'backend/runtime/migration.js').read_text(encoding='utf-8')
             star_extension = (ROOT/'backend/runtime/star-growth.js').read_text(encoding='utf-8')
             scripts[:] = [s for s in scripts if not s.startswith('/* Server-owned enemy presets.')]
             scripts.insert(len(scripts)-1, star_extension)

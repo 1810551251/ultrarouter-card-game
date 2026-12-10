@@ -22,6 +22,10 @@ func validateGachaChoiceChestIntent(in GachaActionIntent) error {
 			return ErrGachaIntent
 		}
 		switch *in.ItemID {
+		case "s_choice_chest":
+			if girl.Rarity != "S" || gachaCardHasSource(girl, "world") {
+				return ErrGachaIntent
+			}
 		case "sr_choice_chest":
 			if girl.Rarity != "SR" {
 				return ErrGachaIntent

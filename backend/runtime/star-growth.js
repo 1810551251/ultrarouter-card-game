@@ -19,5 +19,9 @@
     if(result.res!=null)result.res+=Math.round((Math.floor(Math.min(p.effort,960)/160)+Math.floor(Math.max(0,p.effort-960)/1500))*a);
     return result;
   }
-  root.FrostStarGrowth=Object.freeze({stats});
+  function combinesLifeSteal(unit){
+    const growth=unit.equipment?.loadout?.starGrowth;
+    return !!growth && (growth.b>1 || growth.cap>1);
+  }
+  root.FrostStarGrowth=Object.freeze({stats,combinesLifeSteal});
 })(typeof window==='undefined'?globalThis:window);

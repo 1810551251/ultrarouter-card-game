@@ -313,7 +313,7 @@ func (b *gachaCombat) gemLifeSteal(src *gachaCombatUnit, crit bool) float64 {
 			bonus *= 2
 		}
 	}
-	if src.gem != nil {
+	if src.gem != nil || src.starFactors.Omega > 0 || src.starFactors.Tier > 0 {
 		bonus = min(src.starFactors.cap(.3), bonus)
 	}
 	return bonus

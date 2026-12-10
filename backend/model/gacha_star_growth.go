@@ -87,7 +87,10 @@ func (s *GachaGameState) starFactors(id string, own *GachaOwnedGirl) gachaStarFa
 }
 
 func gachaStarEffortGain(raw int, f gachaStarFactors) int {
-	return max(1, int(math.Floor(float64(raw)*f.Effort)))
+	// Omega has three decimal places. Its 1.5 multiplier gives an exact
+	// fraction over 2000, so integer division floors the result once.
+	multiplier := int64(math.Round(f.Effort * 2000))
+	return max(1, int(int64(raw)*multiplier/2000))
 }
 
 func gachaStarBreakCost(raw int, f gachaStarFactors) int {

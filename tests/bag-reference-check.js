@@ -117,6 +117,24 @@ test('wallet shortcut, slider and stepper keep amount and post-use stamina synch
  assert.deepEqual(plain(a.save),before);
 });
 
+test('a stamina pack alerts only when it fits and describes just the stamina gained',t=>{
+  const {d,a}=fixture(t);
+  a.save.stamina=999999980;
+  a.renderBag();
+  const pack=()=>d.querySelector('[data-bag-item="stamina_pack_30"]');
+  assert.equal(pack().querySelector('.tile-use-dot'),null);
+  assert.equal(d.querySelector('[data-bag-tab="supplies"] .nav-usable-pip')!==null,true,'the SR chest can still be used');
+  assert.equal(d.querySelector('[data-jump-stamina]').disabled,true);
+  pack().click();
+  assert.equal(d.querySelector('#item-detail .detail-description').textContent,'增加 30 点体力。');
+  assert.equal(d.querySelector('[data-bag-use-pack]'),null);
+  a.save.stamina-=10;
+  a.renderBag();
+  assert.ok(pack().querySelector('.tile-use-dot'));
+  pack().click();
+  assert.equal(d.querySelector('[data-pack-quantity]').max,'1');
+});
+
 test('bulk dust conversion waits for each receipt, rejects duplicate clicks and stops after failure',async t=>{
  const {d,a,calls,pending}=fixture(t);
  const cost=a.Store.profile.cultivation.shards.legacy_dust_per_ore;

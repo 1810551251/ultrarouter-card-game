@@ -132,7 +132,7 @@ def outputs(root=ROOT):
     result = {catalog_path: encode(catalog)+'\n', source_path: source}
     items_path = root/'backend/model/catalogs/gacha_items.json'
     items = read_json(items_path)
-    for chest, rarity in [('sr_choice_chest', 'SR'), ('ssr_choice_chest', 'SSR')]:
+    for chest, rarity in [('s_choice_chest', 'S'), ('sr_choice_chest', 'SR'), ('ssr_choice_chest', 'SSR')]:
         if chest in items['items']:
             items['items'][chest]['choice_chest']['choices'] = [
                 girl['id'] for girl in girls if girl['rarity'] == rarity and

@@ -169,6 +169,20 @@ function currencyAmount(value, unit = "") {
   return full === compact ? esc(full) : `<span title="${esc(full)}">${esc(compact)}</span>`;
 }
 
+const GAME_RESOURCE_LIMIT = 1_000_000_000;
+
+function canReceiveGameResources(resources) {
+  if (!SAVE) return false;
+  return Object.entries(resources || {}).every(([id, amount]) => {
+    let stock;
+    if (id === "permits" || id === "marks") stock = SAVE.progression?.[id];
+    else if (id.startsWith("shard:")) stock = SAVE.girls?.[id.slice(6)]?.shards;
+    else if (["gold", "stamina", "token", "multi"].includes(id)) stock = SAVE[id];
+    else stock = SAVE.mats?.[id];
+    return Number.isSafeInteger(amount) && amount > 0 && (stock ?? 0) <= GAME_RESOURCE_LIMIT - amount;
+  });
+}
+
 function renderTopbar() {
   if(typeof applyContractAppearance === "function")applyContractAppearance();
   if (!SAVE) return;
@@ -242,8 +256,8 @@ function renderTopbar() {
 
   // Sync 5-Tab Supply Red-Dot
   const supplyBadge = document.getElementById("nav-supply-badge");
-  if (supplyBadge && typeof captainJournal === "function") {
-    const journal = captainJournal();
+  if (supplyBadge) {
+    const journal = Store.ready() && typeof captainJournal === "function" ? captainJournal() : null;
     const hasReady = !!(journal?.current && (
       (typeof captainTasksReady === "function" && captainTasksReady(journal) > 0) ||
       journal.rules.supplies?.some(slot => typeof captainSupplyState === "function" && captainSupplyState(journal, slot) === "领取体力") ||

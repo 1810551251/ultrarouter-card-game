@@ -148,6 +148,7 @@ Auto-migrate `GachaPlayer` **before** running `InitializeGachaPower`: it also ba
 
 - `star`, `potential_unlock`, `weapon_upgrade`, `weapon_awaken`, `use_manual`: `girl_id`. `weapon_engrave`: `girl_id` and `choice`. All members of a collection crew must be owned, even if none are deployed. R/SR/SSR cards have 2/4/6 bonds; bonuses to a given stat add up to the configured cap. Role-specific star passives apply in combat at 3/6/9/12 stars.
 - `gear_upgrade`, `gear_auto`, `gear_star`: `girl_id` and `item_id` (`weapon`, `head`, `hands`, `body`, `feet`), not a target level or spend. The server computes payable steps for the selected slot from committed inventory. `weapon_level` is still the single source for weapon reinforcement; other levels and all gear stars live in the card’s `equipment` map. An absent entry means built-in, untrained gear, not a missing item.
+- `gear_auto_all`: `girl_id` only. The server reinforces the five slots in repeated passes with the shared material stocks and captain level cap. The action records a single receipt.
 - `shard_decompose`: `girl_id` and `count` in whole groups, after reserving unlock/next-star shards. Check `decomposition.item_id` and `decomposition.quantity` in the receipt for forge ore; historical receipts can still report `dust`. `salvage_dust` takes only `item_id` and converts one group of old dust per transaction. No dust substitutes for missing card-specific shards.
 - `iv_roll` takes only `girl_id`. Charge `cultivation.individual.gold`, `.solvent` units of `iv_solvent`, and `.lock_tokens[number_of_locks]` game tokens together. Reroll only unlocked values; they may decrease. `iv_lock` takes `girl_id`, stat `choice` and `enabled` and is free. An unrolled card cannot be locked; a fully locked card cannot be rerolled.
 - `draw_gems` and `draw_chips`: each Beijing day, each pool has an independent free single draw (`count=1`, `choice=free`, `item_id=YYYY-MM-DD` issued by the server). Paid requests (`count=1|10`, `choice=auto`, without `item_id`) remain available before that free draw and never consume it. The server uses tickets only when the full batch can be covered; otherwise the full batch costs tokens at `cultivation.artifacts.draw_token` per roll, preserving every ticket. Legacy `choice=ticket|token` values also use this automatic whole-batch rule. A legacy single without `choice` uses its free draw if available; a batch never does. A stale explicit free request fails without converting to a paid request. Committed requests replay their original receipt even across midnight. All methods use the same template and quality odds; `artifact_payment` and `artifact_loot` describe the confirmed debit and items. `convert_tickets` takes only `item_id` (`gem_ticket` or `chip_ticket`).
@@ -317,6 +318,7 @@ Import `model/gacha_choice_chests.go` with the updated `gacha_items.go`, `gacha_
 `redeem_code` accepts catalog gift codes of up to 40 bytes, trims whitespace and converts them to uppercase before lookup in `catalogs/gacha_mail.json`.
 
 `STARFROSTSSR` can be claimed once per account. `STARFROSTDAILY` and `STARFROSTSRDAILY` can each be claimed once per account per Beijing calendar day. Their eligibility resets at 00:00. The three codes start on 2026-12-09, and their rewards are defined in `catalogs/gacha_mail.json`. Previously issued mail attachments and catalog redemption receipts remain valid.
+The `daily-sr-card-supply` offer also grants 20 `s_choice_chest` items per redemption.
 The daily ledger is the additive `mailbox.daily_redeemed` map, storing one latest date per code ID rather than accumulating daily keys.
 Old saves without the map initialize it during mailbox normalization; ordinary `mailbox.redeemed` entries stay valid.
 Both ledgers, grants and request receipts use the existing player-locked transaction. Retry the original `request_id` after a network failure; use a new request for the next day's claim.
@@ -327,6 +329,7 @@ New `choice_chest_open` cases:
 | Item | Request fields | Result |
 | --- | --- | --- |
 | `ssr_choice_chest` | `item_id`, `choice` = allowed character ID; omit `count` | New character unlocked as one whole SSR card; an owned character yields its rarity's full `ShardToUnlock` fragments (currently 80 for SSR), never its `DupGain`. Returned in `results`. |
+| `s_choice_chest` | `item_id`, `choice` = eligible S character ID | Grants one whole S card. An owned partner yields 20 same-card fragments at the current synthesis cost. |
 | `sr_choice_chest` | `item_id`, `choice` = any released SR character ID | Grants one whole SR card. An owned partner yields 50 same-card fragments at the current synthesis cost. |
 | `cultivation_choice_chest` | `item_id`, `choice` = allowed resource ID, `count` = 1–1000 | Consume `count` packs and grant `count` units of one material. Returned in `artifact_loot`. |
 
@@ -338,7 +341,7 @@ Run `python scripts/sync-catalog.py` and `python scripts/build-item-icon-catalog
 
 ## One-time choice supply (2026-12-10)
 
-`STARFROSTGIFT` (星霜优化礼包) grants `stamina_pack_120: 30`, `ssr_choice_chest: 30`, `cultivation_choice_chest: 200`, `sr_choice_chest: 100` and `gold_pouch: 4`. It starts on 2026-12-10 Beijing time and has no planned expiry (`ends: 9999-12-31`). The rewards enter inventory. Opening the four gold pouches grants 2,000,000 game gold in total.
+`STARFROSTGIFT` (星霜优化礼包) grants `stamina_pack_120: 30`, `ssr_choice_chest: 30`, `cultivation_choice_chest: 200`, `sr_choice_chest: 100`, `s_choice_chest: 200` and `gold_pouch: 4`. It starts on 2026-12-10 Beijing time and has no planned expiry (`ends: 9999-12-31`). The rewards enter inventory. Opening the four gold pouches grants 2,000,000 game gold in total.
 
 Each account can redeem it once, using the existing durable `mailbox.redeemed["one-time-choice-supply-2026"]` marker. A new day or inbox cleanup does not reset eligibility. Capacity failures do not grant partial rewards or consume eligibility. This code uses the existing `redeem_code` action and needs no schema migration. The embedded `catalogs/gacha_mail.json` must ship in the host backend before the code is available. `TestGachaOneTimeGift` covers the launch boundary, exact rewards, account independence, durable consumption and capacity rollback; run it in the required capped disposable host before deployment.
 

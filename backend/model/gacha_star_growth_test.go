@@ -32,6 +32,9 @@ func TestStarGrowthV3TablesAndMilestones(t *testing.T) {
 	require.Equal(t, gachaStarGrowth("B", 12, 1, true), gachaStarGrowth("R", 12, 1, true))
 	require.Equal(t, 4, gachaStarBreakCost(8, f))
 	require.Equal(t, 22, gachaStarEffortGain(5, f))
+	sr := gachaStarGrowth("SR", 3, 3, true)
+	require.Equal(t, 115, gachaStarEffortGain(100, sr))
+	require.Equal(t, 116, gachaStarEffortGain(101, sr))
 }
 
 func TestStarGrowthIVCapsAndSetExceptions(t *testing.T) {
@@ -58,6 +61,12 @@ func TestStarGrowthIVCapsAndSetExceptions(t *testing.T) {
 	}
 	curioCap(bonus, f)
 	require.LessOrEqual(t, bonus["leech"], 39.0)
+}
+
+func TestStarGrowthLifeStealCapAppliesWithoutGemEffects(t *testing.T) {
+	f := gachaStarGrowth("SSR", 12, 5, true)
+	u := &gachaCombatUnit{starFactors: f, lifeSteal: .15 * f.B}
+	require.InDelta(t, .39, (&gachaCombat{}).gemLifeSteal(u, false), 1e-9)
 }
 
 func TestStarGrowthPipelineBothChannelsAndHistoricalSnapshots(t *testing.T) {

@@ -11,10 +11,27 @@ function fixture(t){
   const calls=[],reads=[],plays=[],timers=[],alerts=[],store={sessionEpoch:1,serverNow:()=>50000,ready:()=>true,api:async url=>{reads.push(url);return view;},applyState:()=>{},mutate:async(a,f)=>{calls.push([a,JSON.parse(JSON.stringify(f))]);return null;}};
   dom.window.confirm=()=>true;
   const ctx=vm.createContext({SAVE:save,Store:store,GIRLS:ids.map(id=>({id,name:id})),RARITY:{},SITE:{ep:{bounty:'/bounty',bountyReplay:'/bounty/replay'}},document:dom.window.document,window:dom.window,esc:String,toast:message=>alerts.push(message),requireGame:()=>true,showActivityBattle:(...args)=>plays.push(args),renderTopbar:()=>{},setTimeout:(fn,delay)=>{timers.push({fn,delay});return timers.length;},clearTimeout:()=>{}});
-  const api=vm.runInContext(read('frontend/js/features/activities/bounty.js')+';({bountyUI,bountyClick,bountyDraftLegal,bountyChange,swapBountyTeams,resetBountyDraft,paintBounty,renderBounty,bountyTick,stopBountyUpdates})',ctx);
+  ctx.location=dom.window.location;
+  const api=vm.runInContext(read('frontend/js/features/activities/bounty.js')+'\n'+read('frontend/js/features/rankings/rankings.js')+';({bountyUI,bountyClick,bountyDraftLegal,bountyChange,swapBountyTeams,resetBountyDraft,paintBounty,renderBounty,bountyTick,stopBountyUpdates,fleetBountyRows})',ctx);
   api.bountyUI.view=view;api.bountyUI.epoch=1;api.resetBountyDraft(view);api.paintBounty();return {api,view,save,calls,reads,plays,timers,alerts,store,document:dom.window.document};
 }
 function nextRound(f,round=1){Object.assign(f.view.day,{round,status:'preparing'});Object.assign(f.view,{intent_choice:`2026-12-05:${round}`,can_edit:true});f.view.me.round=round;f.api.resetBountyDraft(f.view);}
+test('arena preview and harbor rankings display the same published date and ranks',t=>{
+  const {api,view,document,store}=fixture(t);
+  store.authUserId=42;
+  view.me.rank=4;
+  view.board_day='2026-12-04';
+  view.board=[{user_id:42,name:'远航者',round:3,status:'champion',rank:1}];
+  api.paintBounty();
+  for(const selector of ['.leader-preview','#bounty-ranking']){
+    assert.match(document.querySelector(selector).textContent,/2026-12-04/);
+    assert.match(document.querySelector(selector).textContent,/远航者/);
+  }
+  const harbor=document.createElement('div');
+  harbor.innerHTML=api.fleetBountyRows(view);
+  assert.match(harbor.querySelector('.rank-rule').textContent,/2026-12-04/);
+  assert.match(harbor.querySelector('.rank-standing').textContent,/第 1 名/);
+});
 test('formation search preserves selected cards and cancelling keeps the saved draft',async t=>{
   const {api,document,save,calls}=fixture(t);
   await api.bountyClick({target:document.querySelector('[data-bounty-edit="0,0"]')});

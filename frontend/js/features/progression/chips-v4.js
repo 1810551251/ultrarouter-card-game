@@ -35,6 +35,47 @@ function chipFlat(i){
  return flat;
 }
 function chipText(values){return Object.entries(values).filter(([,v])=>v).map(([k,v])=>`${chipRules().effect_names[k]||'协议效果'} +${Number(v.toFixed(2))}${['shield_strip','shield_cut','heal_cut','counter_cut'].includes(k)?'%':''}`).join(' · ');}
+function chipSecondaryText(chip) {
+ const rules = chipRules(), quality = rules.qualities[chip.grade];
+ if (rules.families[chip.family].basic_only) {
+  const base = cultivationRules()?.artifacts?.chip_sets?.[chip.family]?.base;
+  return base && base.stat !== 'spd' ? workshopEffect(base) : '';
+ }
+ // Preview one item's active stats using the same inputs as chipItemBonus.
+ const program = rules.programs[chip.program], values = {}, traits = [];
+ const add = (stat, value) => { values[stat] = (values[stat] || 0) + value; };
+ const budget = quality.budget + (chip.rank - 1) * quality.rank_budget;
+ for (const [stat, share] of Object.entries(program?.shares || {})) {
+  add(stat, budget * share / 100 * rules.conversion[stat]);
+ }
+ const rankMultiplier = [1, 1.15, 1.3, 1.6, 2][Math.floor(chip.rank / 15)];
+ const slotMultiplier = [1.3, 1.2, 1.1, 1, 1, 1][chip.position - 1];
+ const qualityMultiplier = chip.quality === 'origin' ? 1.1 : 1;
+ const programPower = Math.min(20, quality.program_power * (1 + .05 * Math.floor(chip.level / 25)) * rankMultiplier * slotMultiplier * qualityMultiplier);
+ for (const [stat, value] of Object.entries(program?.effects || {})) {
+  add(stat, value * (['double_crit_leech', 'debuff_immune'].includes(stat) ? 1 : programPower));
+ }
+ const frequencyPower = quality.frequency_power * (1 + .1 * Math.floor((chip.rank + 5) / 10));
+ const frequencyPool = rules.frequencies[chip.position - 1];
+ for (const stat of chip.frequencies) {
+  const conversion = frequencyPool.indexOf(stat) < 6 ? rules.conversion[stat] : rules.traits[stat];
+  if (conversion > 0) add(stat, frequencyPower * conversion);
+  else if (rules.effect_names[stat]) traits.push(rules.effect_names[stat]);
+ }
+ const modules = program ? [...chipDirected(chip), ...chip.modules] : [];
+ const modulePower = quality.module_power * (1 + .1 * Math.floor(chip.rank / 10)) * (.4 + .6 * (chip.level - 1) / 149);
+ const unlockLevels = [1, 25, 50, 75, 100, 125];
+ for (const [index, key] of modules.slice(0, quality.modules).entries()) {
+  const module = rules.modules[key];
+  if (module && chip.level >= unlockLevels[index]) add(module.effect, module.value * modulePower);
+ }
+ const points = ['rage', 'random_rage', 'kill_rage', 'rage_store', 'rage_gain', 'rock_guard', 'spd'];
+ const stats = Object.entries(values).filter(([, value]) => value > 0).map(([stat, value]) => {
+  const label = rules.effect_names[stat] || GEM_EFFECT_NAMES[stat] || '协议效果';
+  return `${label} +${Number(value.toFixed(2))}${points.includes(stat) ? '' : '%'}`;
+ });
+ return [...stats, ...traits].join(' · ');
+}
 function chipTemplate(family,quality,position){const grade=chipRules().qualities.findIndex(q=>q.id===quality);return {family,base:`${family}_${position}`,quality,grade,position,level:1,rank:1,xp:0,program:'',frequencies:[],modules:[],chip:true,chip4:true};}
 function chipWorkshopItems(slot,variants=true,equipped=[],quality='purple'){
  const r=chipRules(),stock=SAVE.chip_inventory||{},keys=new Set(variants?[...Object.keys(stock).filter(k=>stock[k]>0),...equipped.filter(Boolean)]:[]);

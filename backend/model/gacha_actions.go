@@ -627,6 +627,10 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaEquipmentAction(state, *intent.GirlID, *intent.ItemID, intent.Action, result); err != nil {
 				return err
 			}
+		case "gear_auto_all":
+			if err := applyGachaEquipmentAutoAll(state, *intent.GirlID, result); err != nil {
+				return err
+			}
 		case "carry_craft", "carry_equip", "carry_remove", "carry_enhance", "carry_fuse":
 			if err := applyGachaCarryAction(state, intent, result); err != nil {
 				return err

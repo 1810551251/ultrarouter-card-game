@@ -101,6 +101,10 @@ document.querySelectorAll(".nav-btn").forEach(b =>
     if (battleRunning && b.dataset.nav !== "page-battle") {
       return toast("战斗进行中，等结算后再离开");
     }
+    if (b.dataset.nav === "page-stage" && typeof openVoyage === "function") {
+      voyageSession().mode = "story";
+      return openVoyage("story");
+    }
     nav(b.dataset.nav);
   }));
 
