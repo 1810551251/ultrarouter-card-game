@@ -340,19 +340,19 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 	t.Run("daily_calendar_concurrency_receipt_replay_and_capacity_retry", func(t *testing.T) {
 		owner := gachaUser(t)
 		before := gachaState(t, owner.Id, now.Add(-time.Second))
-		intent := command("STARFROSTSRDAILY")
+		intent := command("STARFROSTDAILY")
 		_, err := model.ApplyGachaAction(owner.Id, intent, now.Add(-time.Second))
 		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
 		paid, err := model.ApplyGachaAction(owner.Id, intent, now)
 		require.NoError(t, err)
-		rewards := map[string]int{"stamina_pack_120": 3, "ssr_choice_chest": 5, "cultivation_choice_chest": 50, "sr_choice_chest": 20, "gold_pouch": 3}
+		rewards := map[string]int{"stamina_pack_120": 3, "gem_choice_chest_stellar": 1, "chip_choice_chest_origin": 1, "curio_choice_chest_apocalypse": 1, "ssr_choice_chest": 1, "cultivation_choice_chest": 10}
 		for id, amount := range rewards {
 			require.Equal(t, before.Mats[id]+amount, paid.Save.Mats[id], id)
 		}
 		replay, err := model.ApplyGachaAction(owner.Id, intent, now.Add(23*time.Hour))
 		require.NoError(t, err)
 		assertGachaWireEqual(t, paid, replay)
-		_, err = model.ApplyGachaAction(owner.Id, command("STARFROSTSRDAILY"), now.Add(24*time.Hour-time.Millisecond))
+		_, err = model.ApplyGachaAction(owner.Id, command("STARFROSTDAILY"), now.Add(24*time.Hour-time.Millisecond))
 		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
 		replay, err = model.ApplyGachaAction(owner.Id, intent, now.Add(24*time.Hour))
 		require.NoError(t, err)
@@ -365,7 +365,7 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 			go func() {
 				defer workers.Done()
 				<-start
-				_, err := model.ApplyGachaAction(owner.Id, command("STARFROSTSRDAILY"), now.Add(24*time.Hour))
+				_, err := model.ApplyGachaAction(owner.Id, command("STARFROSTDAILY"), now.Add(24*time.Hour))
 				results <- err
 			}()
 		}
@@ -386,14 +386,14 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 			require.Equal(t, before.Mats[id]+2*amount, state.Mats[id], id)
 		}
 		require.Len(t, state.Mailbox.DailyRedeemed, 1)
-		state.Mats["cultivation_choice_chest"] = 1_000_000_000 - 49
+		state.Mats["cultivation_choice_chest"] = 1_000_000_000 - 9
 		seedGachaState(t, owner.Id, state)
-		next := command("STARFROSTSRDAILY")
+		next := command("STARFROSTDAILY")
 		_, err = model.ApplyGachaAction(owner.Id, next, now.Add(48*time.Hour))
 		require.ErrorIs(t, err, model.ErrGachaCapacity)
 		unpaid := gachaState(t, owner.Id, now.Add(48*time.Hour))
 		require.Equal(t, state.Mats, unpaid.Mats)
-		require.Equal(t, "2026-12-10", unpaid.Mailbox.DailyRedeemed["daily-sr-card-supply"])
+		require.Equal(t, "2026-12-10", unpaid.Mailbox.DailyRedeemed["daily-choice-supply-2026"])
 		unpaid.Mats["cultivation_choice_chest"]--
 		seedGachaState(t, owner.Id, unpaid)
 		last, err := model.ApplyGachaAction(owner.Id, next, now.Add(48*time.Hour))

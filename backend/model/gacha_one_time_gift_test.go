@@ -12,7 +12,7 @@ func TestGachaOneTimeGiftRewardsAndDurableConsumption(t *testing.T) {
 	const id = "one-time-choice-supply-2026"
 	launch := time.Date(2026, 12, 10, 0, 0, 0, 0, gameZone)
 	state := newGachaState(launch)
-	rewards := map[string]int{"stamina_pack_120": 30, "ssr_choice_chest": 30, "cultivation_choice_chest": 200, "gold_pouch": 4}
+	rewards := map[string]int{"stamina_pack_120": 30, "ssr_choice_chest": 30, "cultivation_choice_chest": 200, "sr_choice_chest": 100, "gold_pouch": 4}
 	before := maps.Clone(state.Mats)
 	gold, stamina := state.Gold, state.Stamina
 	intent := mailTestIntent("redeem_code", "  starfrostgift  ")
@@ -45,7 +45,7 @@ func TestGachaOneTimeGiftRewardsAndDurableConsumption(t *testing.T) {
 
 func TestGachaOneTimeGiftCapacityFailureKeepsRewardsAndEligibility(t *testing.T) {
 	launch := time.Date(2026, 12, 10, 0, 0, 0, 0, gameZone)
-	rewards := map[string]int{"stamina_pack_120": 30, "ssr_choice_chest": 30, "cultivation_choice_chest": 200, "gold_pouch": 4}
+	rewards := map[string]int{"stamina_pack_120": 30, "ssr_choice_chest": 30, "cultivation_choice_chest": 200, "sr_choice_chest": 100, "gold_pouch": 4}
 	for resource, amount := range rewards {
 		t.Run(resource, func(t *testing.T) {
 			state := newGachaState(launch)
