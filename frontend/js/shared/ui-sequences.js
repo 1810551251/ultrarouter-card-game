@@ -286,8 +286,11 @@ function playRewardReceipt(action, receipt, context = {}) {
   if (!items.length && !drops.length) return;
   const entry = {title, items, drops: drops.length ? drops : items.length ? [] : ['奖励已到账，请在对应玩法查看领取记录。']};
   if (rewardReceiptBatch?.epoch === Store.sessionEpoch && rewardReceiptBatch.owner === Store.authUserId) rewardReceiptBatch.entries.push(entry);
-  // The gold reel and battle result each display their own confirmed rewards.
-  else recordRewardReceipt(entry, action !== 'gold_draw' && action !== 'battle_loot' && (!context.page || context.page === document.body.dataset.page));
+  else {
+    // These views already present the confirmed result, including the shopkeeper's pack receipt.
+    const displayed = action === 'gold_draw' || action === 'battle_loot' || (action === 'use_stamina_pack' && context.page === 'page-shop');
+    recordRewardReceipt(entry, !displayed && (!context.page || context.page === document.body.dataset.page));
+  }
 }
 
 document.addEventListener('keydown', event => {

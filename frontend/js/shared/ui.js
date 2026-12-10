@@ -99,6 +99,7 @@ function nav(pageId) {
     if (PRIMARY_PAGES.has(pageId)) pageReturnTrail.length = 0;
     else { pageReturnTrail.push(previous); if (pageReturnTrail.length > 30) pageReturnTrail.shift(); }
   }
+  if (previous === "page-shop" && typeof marketView !== "undefined") marketView.leave();
   cancelSquadDrag();
   if (typeof cancelFormationDrag === 'function') cancelFormationDrag();
   if (pageId !== "page-codex" && typeof closeCodexDialogs === "function") closeCodexDialogs(false);

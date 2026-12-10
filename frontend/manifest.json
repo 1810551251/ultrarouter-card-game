@@ -51,7 +51,8 @@
     "frontend/css/features/tower-replica.css",
     "frontend/css/features/three-module-integration.css",
     "frontend/css/layout/responsive.css",
-    "frontend/css/features/bounty-reference.css"
+    "frontend/css/features/bounty-reference.css",
+    "frontend/css/features/market-reference.css"
   ],
   "scripts": [
     "frontend/js/core/config.js",
@@ -70,6 +71,7 @@
     "frontend/js/features/collection/codex-data.js",
     "frontend/js/features/collection/codex-effects.js",
     "frontend/js/features/collection/codex.js",
+    "frontend/js/features/economy/market-view.js",
     "frontend/js/features/economy/market.js",
     "frontend/js/features/arena/ladder.js",
     "frontend/js/features/progression/progression.js",

@@ -6,7 +6,7 @@ const catalog=name=>JSON.parse(read(`backend/model/catalogs/gacha_${name}.json`)
 async function fixture(t){
   const dom=new JSDOM(read('index.html'),{url:'https://game.test/gacha/',runScripts:'outside-only',pretendToBeVisual:true});t.after(()=>dom.window.close());
   const errors=[];dom.window.addEventListener('error',event=>errors.push(event.error));
-  const scripts=['config','store','data','ui','item-icon-data','item-icons','reward-chests','progression','gems','chips-v4','curios','atelier','training','experience','workshop','carry','reform','market','mail'];
+  const scripts=['config','store','data','ui','item-icon-data','item-icons','reward-chests','progression','gems','chips-v4','curios','atelier','training','experience','workshop','carry','reform','market-view','market','mail'];
   dom.window.eval(scripts.map(name=>read(scriptPath(name))).join('\n;\n')+`
     function requireGame(){return true;}
     window.iconsTest={Store,itemInfo,itemIcon,itemToken,itemRewards,enhanceItemUI,showItemTooltip,hideItemTooltip,trainingFrame,atelierMaterialShelf,workshopBagBody,renderItemTopbar,gemTemplate,gemKey,chipTemplate,chipKey,curioKey,paintShop,harborMailAttachments,confirmShopItem,setup(s){SAVE=s;},setTab(t){workshopBag.tab=t;},setMarket(t){marketTab=t;}};`);

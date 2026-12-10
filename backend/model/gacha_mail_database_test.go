@@ -114,6 +114,49 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		require.Equal(t, paid.Save.Mats, cleaned.Mats)
 		require.Equal(t, paid.Save.Progression.Permits, cleaned.Progression.Permits)
 	})
+	t.Run("shop_ui_maintenance_existing_and_new_accounts", func(t *testing.T) {
+		const id = "system:maintenance:2026-12-10:shop-ui"
+		const previous = "system:maintenance:2026-12-09:mobile-ui"
+		launch := time.Date(2026, 12, 10, 0, 0, 0, 0, now.Location())
+		attachments := map[string]int{"limited_ticket": 5, "permits": 10, "stamina_pack_120": 3, "gem_xp_1": 10, "chip_xp_1": 10, "curio_xp_1": 10}
+		owner := gachaUser(t)
+		before := gachaState(t, owner.Id, launch.Add(-time.Second))
+		require.True(t, before.Mailbox.Redeemed[previous])
+		require.False(t, before.Mailbox.Redeemed[id])
+		state := gachaState(t, owner.Id, launch)
+		message := requireGachaTestMail(t, state, id)
+		require.Equal(t, attachments, message.Resources)
+		require.False(t, message.Claimed)
+		require.Contains(t, message.Body, "各10个")
+		require.Equal(t, before.Mats, state.Mats)
+		require.Equal(t, before.Progression.Permits, state.Progression.Permits)
+		claim := command("mail_claim", id)
+		paid, err := model.ApplyGachaAction(owner.Id, claim, launch)
+		require.NoError(t, err)
+		require.Equal(t, before.Progression.Permits+10, paid.Save.Progression.Permits)
+		require.Equal(t, before.Stamina, paid.Save.Stamina)
+		for key, amount := range attachments {
+			if key != "permits" {
+				require.Equal(t, before.Mats[key]+amount, paid.Save.Mats[key], key)
+			}
+		}
+		retry, err := model.ApplyGachaAction(owner.Id, claim, launch)
+		require.NoError(t, err)
+		assertGachaWireEqual(t, paid, retry)
+		_, err = model.ApplyGachaAction(owner.Id, command("mail_claim", id), launch)
+		require.ErrorIs(t, err, model.ErrGachaMailUnavailable)
+		_, err = model.ApplyGachaAction(owner.Id, command("mail_delete_read", ""), launch)
+		require.NoError(t, err)
+		later := gachaState(t, owner.Id, launch.AddDate(0, 0, 1))
+		require.True(t, later.Mailbox.Redeemed[id])
+		for _, mail := range later.Mailbox.Messages {
+			require.NotEqual(t, id, mail.ID)
+		}
+		other := gachaUser(t)
+		fresh := gachaState(t, other.Id, launch.AddDate(0, 0, 1))
+		require.Equal(t, attachments, requireGachaTestMail(t, fresh, id).Resources)
+		require.Equal(t, fresh.Mailbox, gachaState(t, other.Id, launch.AddDate(0, 0, 1)).Mailbox)
+	})
 	t.Run("mobile_ui_maintenance_full_inbox_defers_without_blocking_sync", func(t *testing.T) {
 		const id = "system:maintenance:2026-12-09:mobile-ui"
 		launch := time.Date(2026, 12, 9, 0, 0, 0, 0, now.Location())
