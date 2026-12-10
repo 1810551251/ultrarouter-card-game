@@ -310,12 +310,13 @@ Delivery uses the existing player row lock and state transaction. The namespaced
 
 ## Fixed-quality choice chests (2026-12-07)
 
-Import `model/gacha_choice_chests.go` with the updated `gacha_items.go`, `gacha_actions.go` and `catalogs/gacha_items.json`. The additive `choice_chest` metadata is exposed by the existing item profile. Gem, chip and curio `choice_chest_open` consumes one stored chest in the existing idempotent transaction and returns `artifact_loot`; chips use `count` for their selected slot (1–6). Quality comes from the server catalog. Include the frontend choice-chest scripts/styles, generated atlases and standalone item icons. Run `TestChoiceChest` and `TestChoiceGift` in the repository-required capped disposable host before deploying this backend. Browser checks do not substitute for Go host compilation.
+Import `model/gacha_choice_chests.go` with the updated `gacha_items.go`, `gacha_actions.go` and `catalogs/gacha_items.json`. The additive `choice_chest` metadata is exposed by the existing item profile. Gem, chip and curio `choice_chest_open` consumes one stored chest in the existing idempotent transaction and returns `artifact_loot`; chips use `count` for their selected slot (1–6). Quality comes from the server catalog. Include the frontend choice-chest scripts/styles, generated atlases and standalone item icons. Run `TestChoiceChest` and `TestGachaChoiceSupply` in the repository-required capped disposable host before deploying this backend. Browser checks do not substitute for Go host compilation.
 
 ## Recurring supplies (2026-12-09)
 
-`redeem_code` accepts gift codes of up to 40 bytes and looks them up in `catalogs/gacha_mail.json` after trimming whitespace and converting to uppercase. The catalog defines each code's rewards and validity dates.
-`STARFROSTDAILY` and `STARFROSTSRDAILY` can each be claimed once per account per Beijing calendar day starting on 2026-12-09, with claims resetting at 00:00. `STARFROSTSRDAILY` grants three 120-stamina packs, five SSR choice chests, fifty cultivation choice packs, twenty full-roster SR choice chests and three gold pouches.
+`redeem_code` accepts catalog gift codes of up to 40 bytes, trims whitespace and converts them to uppercase before lookup in `catalogs/gacha_mail.json`.
+
+`STARFROSTSSR` can be claimed once per account. `STARFROSTSRDAILY` can be claimed once per account per Beijing calendar day and resets at 00:00. Both start on 2026-12-09, and their rewards are defined in `catalogs/gacha_mail.json`. Previously issued mail attachments and redemption receipts remain valid.
 The daily ledger is the additive `mailbox.daily_redeemed` map, storing one latest date per code ID rather than accumulating daily keys.
 Old saves without the map initialize it during mailbox normalization; ordinary `mailbox.redeemed` entries stay valid.
 Both ledgers, grants and request receipts use the existing player-locked transaction. Retry the original `request_id` after a network failure; use a new request for the next day's claim.
@@ -337,7 +338,7 @@ Run `python scripts/sync-catalog.py` and `python scripts/build-item-icon-catalog
 
 ## One-time choice supply (2026-12-10)
 
-`STARFROSTGIFT` (星霜一次性礼包) grants `stamina_pack_120: 20`, `ssr_choice_chest: 20`, `cultivation_choice_chest: 200` and `gold_pouch: 4`. It starts on 2026-12-10 Beijing time and has no planned expiry (`ends: 9999-12-31`). All four rewards enter inventory; opening the four gold pouches grants 2,000,000 game gold in total.
+`STARFROSTGIFT` (星霜优化礼包) grants `stamina_pack_120: 30`, `ssr_choice_chest: 30`, `cultivation_choice_chest: 200` and `gold_pouch: 4`. It starts on 2026-12-10 Beijing time and has no planned expiry (`ends: 9999-12-31`). All four rewards enter inventory. Opening the four gold pouches grants 2,000,000 game gold in total.
 
 Each account can redeem it once, using the existing durable `mailbox.redeemed["one-time-choice-supply-2026"]` marker. A new day or inbox cleanup does not reset eligibility. Capacity failures do not grant partial rewards or consume eligibility. This code uses the existing `redeem_code` action and needs no schema migration. The embedded `catalogs/gacha_mail.json` must ship in the host backend before the code is available. `TestGachaOneTimeGift` covers the launch boundary, exact rewards, account independence, durable consumption and capacity rollback; run it in the required capped disposable host before deployment.
 
@@ -347,4 +348,4 @@ Ship the new `syncGachaMobileUIMaintenanceMailbox` in `model/gacha_mail.go` and 
 
 The apology mail attaches `stamina_pack_120: 1`, `gem_xp_1: 10`, `chip_xp_1: 10`, `curio_xp_1: 10`, `limited_ticket: 5` and `permits: 10`. Attachments remain pending until a server-authoritative mail claim; the stamina pack stays in inventory and permits increase the progression balance. The existing player lock and transaction persist both the message and its durable delivery marker. A full pending inbox defers delivery without blocking login; deleting claimed mail does not reset eligibility. No schema migration is required.
 
-The frontend layout audit passed with images blocked. New maintenance-mail Go unit cases and the authority matrix subtest `mobile_ui_maintenance_delivery_claim_retry_and_cleanup` have been written and formatted but have not run: the required capped Docker/three-database test host is unavailable locally. This change has not been deployed and no production delivery has been verified. See `docs/pr-ur-fix/README.md` and `VALIDATION.md` for the complete scope, apology text, evidence and rerun commands.
+The author's initial layout audit used blocked images and is not proof of loaded-image rendering or a real Android/iOS device. Automatic CI now includes the maintenance-mail, catalog-code validation, supply and choice-chest unit suites in addition to the real SQLite/MySQL/PostgreSQL authority matrix and same-database upgrade checks. The matrix covers full-inbox deferral, exact maintenance attachments, capacity rollback, duplicate claims and daily calendar/concurrency/receipt behavior. Its upgrade fixture retains legacy gift deliveries and receipt replay. Inspect the completed CI evidence for the exact commit before release; passing synthetic tests is not proof of production delivery. This PR's merge does not deploy or send compensation.

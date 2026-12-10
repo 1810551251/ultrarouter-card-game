@@ -73,11 +73,25 @@ class DatabaseHarnessTests(unittest.TestCase):
             names.update(re.findall(r'^func (Test\w+)\(', path.read_text(encoding='utf-8'), re.M))
         expected = {'TestGachaAuthorityDatabaseMatrix', 'TestGachaIntentDecoder',
                     'TestGachaFixedVoyageShards', 'TestGachaFixedVoyageShardFailureDoesNotGrant',
-                    'TestGachaEveryHardNightmareStageAwardsFarmableCardShards', 'TestGachaHighSeasProgressionAndCardSources'}
+                    'TestGachaEveryHardNightmareStageAwardsFarmableCardShards', 'TestGachaHighSeasProgressionAndCardSources',
+                    'TestGachaMobileUIMaintenanceMailDateRewardsAndDurableReceipt',
+                    'TestGachaMobileUIMaintenanceMailRetriesFullInboxAndRepairsReceipt',
+                    'TestChoiceChestEveryQualityMatchesReward', 'TestChoiceChestInvalidChoicesAndFields', 'TestChoiceChestFailureDoesNotConsumeInventory',
+                    'TestChoiceChestCardPoolsUseWholeCardUnlockCost', 'TestChoiceChestAllCultivationMaterialsAndAtomicBatch',
+                    'TestGachaRedeemCodeLengthAndCatalogLookup',
+                    'TestGachaChoiceSupplyCalendarAndDurableMarkers', 'TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility',
+                    'TestGachaOneTimeGiftRewardsAndDurableConsumption', 'TestGachaOneTimeGiftCapacityFailureKeepsRewardsAndEligibility'}
         self.assertEqual({name for name in names if selected.fullmatch(name)}, expected)
         for name in ('TestGachaHighSeasCombatMatrix', 'TestGachaHighSeasAllRouteCombatCoverage',
                      'TestGachaBattleDeterministicAndReadOnly', 'TestReviewUpgradeLegacy'):
             self.assertIsNone(selected.fullmatch(name))
+
+    def test_upgrade_fixture_retains_gift_delivery_and_receipt_coverage(self):
+        fixture = (PROJECT / 'tests/database/upgrade_test.go.example').read_text(encoding='utf-8')
+        for marker in ('GiftDelivery', 'GiftRequestID', 'gift:welcome-2026',
+                       "the baseline's original gift receipt remains replayable",
+                       'replay and duplicate gift attempts cannot reissue assets'):
+            self.assertIn(marker, fixture)
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,6 +1,8 @@
 package model_test
 
 import (
+	"fmt"
+	"sync"
 	"testing"
 	"time"
 
@@ -111,6 +113,31 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		}
 		require.Equal(t, paid.Save.Mats, cleaned.Mats)
 		require.Equal(t, paid.Save.Progression.Permits, cleaned.Progression.Permits)
+	})
+	t.Run("mobile_ui_maintenance_full_inbox_defers_without_blocking_sync", func(t *testing.T) {
+		const id = "system:maintenance:2026-12-09:mobile-ui"
+		launch := time.Date(2026, 12, 9, 0, 0, 0, 0, now.Location())
+		owner := gachaUser(t)
+		state := gachaState(t, owner.Id, launch.Add(-time.Second))
+		state.Mailbox.Redeemed["system:update:2026-12-08"] = true
+		state.Mailbox.Messages = []*model.GachaMailMessage{}
+		for i := range 200 {
+			state.Mailbox.Messages = append(state.Mailbox.Messages, &model.GachaMailMessage{
+				ID: fmt.Sprintf("pending:%d", i), Title: "Pending reward", CreatedAt: launch.UnixMilli(),
+				Resources: map[string]int{"gold": 1},
+			})
+		}
+		seedGachaState(t, owner.Id, state)
+		full := gachaState(t, owner.Id, launch)
+		require.Len(t, full.Mailbox.Messages, 200)
+		require.False(t, full.Mailbox.Redeemed[id])
+		_, err := model.ApplyGachaAction(owner.Id, command("mail_claim", "pending:0"), launch)
+		require.NoError(t, err)
+		delivered := gachaState(t, owner.Id, launch.Add(time.Second))
+		require.Len(t, delivered.Mailbox.Messages, 201)
+		require.True(t, delivered.Mailbox.Redeemed[id])
+		require.False(t, requireGachaTestMail(t, delivered, id).Claimed)
+		require.Equal(t, delivered.Mailbox, gachaState(t, owner.Id, launch.Add(time.Second)).Mailbox)
 	})
 	t.Run("claim_all_capacity_rollback_and_retry", func(t *testing.T) {
 		owner := gachaUser(t)
@@ -302,5 +329,134 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		assert.Equal(t, 2, out.Save.Girls[cardID].Star)
 		assert.Equal(t, 1, out.Save.Girls[cardID].Level)
 		assert.Equal(t, 1, out.Save.Girls[cardID].Shards)
+	})
+}
+
+func testGachaChoiceSupplyDatabase(t *testing.T) {
+	now := time.Date(2026, 12, 9, 0, 0, 0, 0, time.FixedZone("Beijing", 8*3600))
+	command := func(code string) model.GachaActionIntent {
+		return model.GachaActionIntent{Action: "redeem_code", ItemID: &code, RequestID: uuid.NewString()}
+	}
+	t.Run("daily_calendar_concurrency_receipt_replay_and_capacity_retry", func(t *testing.T) {
+		owner := gachaUser(t)
+		before := gachaState(t, owner.Id, now.Add(-time.Second))
+		intent := command("STARFROSTSRDAILY")
+		_, err := model.ApplyGachaAction(owner.Id, intent, now.Add(-time.Second))
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		paid, err := model.ApplyGachaAction(owner.Id, intent, now)
+		require.NoError(t, err)
+		rewards := map[string]int{"stamina_pack_120": 3, "ssr_choice_chest": 5, "cultivation_choice_chest": 50, "sr_choice_chest": 20, "gold_pouch": 3}
+		for id, amount := range rewards {
+			require.Equal(t, before.Mats[id]+amount, paid.Save.Mats[id], id)
+		}
+		replay, err := model.ApplyGachaAction(owner.Id, intent, now.Add(23*time.Hour))
+		require.NoError(t, err)
+		assertGachaWireEqual(t, paid, replay)
+		_, err = model.ApplyGachaAction(owner.Id, command("STARFROSTSRDAILY"), now.Add(24*time.Hour-time.Millisecond))
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		replay, err = model.ApplyGachaAction(owner.Id, intent, now.Add(24*time.Hour))
+		require.NoError(t, err)
+		assertGachaWireEqual(t, paid, replay)
+		require.Equal(t, paid.Save.Mats, gachaState(t, owner.Id, now.Add(24*time.Hour)).Mats)
+		start, results := make(chan struct{}), make(chan error, 6)
+		var workers sync.WaitGroup
+		for range 6 {
+			workers.Add(1)
+			go func() {
+				defer workers.Done()
+				<-start
+				_, err := model.ApplyGachaAction(owner.Id, command("STARFROSTSRDAILY"), now.Add(24*time.Hour))
+				results <- err
+			}()
+		}
+		close(start)
+		workers.Wait()
+		close(results)
+		successes := 0
+		for err := range results {
+			if err == nil {
+				successes++
+			} else {
+				require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+			}
+		}
+		require.Equal(t, 1, successes)
+		state := gachaState(t, owner.Id, now.Add(24*time.Hour))
+		for id, amount := range rewards {
+			require.Equal(t, before.Mats[id]+2*amount, state.Mats[id], id)
+		}
+		require.Len(t, state.Mailbox.DailyRedeemed, 1)
+		state.Mats["cultivation_choice_chest"] = 1_000_000_000 - 49
+		seedGachaState(t, owner.Id, state)
+		next := command("STARFROSTSRDAILY")
+		_, err = model.ApplyGachaAction(owner.Id, next, now.Add(48*time.Hour))
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		unpaid := gachaState(t, owner.Id, now.Add(48*time.Hour))
+		require.Equal(t, state.Mats, unpaid.Mats)
+		require.Equal(t, "2026-12-10", unpaid.Mailbox.DailyRedeemed["daily-sr-card-supply"])
+		unpaid.Mats["cultivation_choice_chest"]--
+		seedGachaState(t, owner.Id, unpaid)
+		last, err := model.ApplyGachaAction(owner.Id, next, now.Add(48*time.Hour))
+		require.NoError(t, err)
+		require.Equal(t, 1_000_000_000, last.Save.Mats["cultivation_choice_chest"])
+		var user model.User
+		require.NoError(t, model.DB.First(&user, owner.Id).Error)
+		require.Equal(t, owner.Quota, user.Quota)
+	})
+	t.Run("one_time_supply_and_chests_have_exact_atomic_rewards", func(t *testing.T) {
+		owner := gachaUser(t)
+		before := gachaState(t, owner.Id, now)
+		supply := command("STARFROSTSSR")
+		paid, err := model.ApplyGachaAction(owner.Id, supply, now)
+		require.NoError(t, err)
+		require.Equal(t, before.Mats["ssr_choice_chest"]+10, paid.Save.Mats["ssr_choice_chest"])
+		require.Equal(t, before.Mats["cultivation_choice_chest"]+50, paid.Save.Mats["cultivation_choice_chest"])
+		require.Equal(t, before.Mats["stamina_pack_120"]+3, paid.Save.Mats["stamina_pack_120"])
+		for _, id := range []string{"gem_choice_chest_stellar", "chip_choice_chest_origin", "curio_choice_chest_apocalypse"} {
+			require.Equal(t, before.Mats[id]+10, paid.Save.Mats[id], id)
+		}
+		replay, err := model.ApplyGachaAction(owner.Id, supply, now)
+		require.NoError(t, err)
+		assertGachaWireEqual(t, paid, replay)
+		_, err = model.ApplyGachaAction(owner.Id, command("STARFROSTSSR"), now.Add(24*time.Hour))
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		state := gachaState(t, owner.Id, now.Add(24*time.Hour))
+		require.Equal(t, paid.Save.Mats, state.Mats)
+		delete(state.Girls, "c04")
+		state.Mats["ssr_choice_chest"] = 2
+		state.Mats["forge_ore"] = 1_000_000_000 - 49
+		seedGachaState(t, owner.Id, state)
+		item, choice := "ssr_choice_chest", "c04"
+		open := model.GachaActionIntent{Action: "choice_chest_open", ItemID: &item, Choice: &choice, RequestID: uuid.NewString()}
+		first, err := model.ApplyGachaAction(owner.Id, open, now.Add(24*time.Hour))
+		require.NoError(t, err)
+		require.True(t, first.Results[0].IsNew)
+		require.Equal(t, 1, first.Save.Mats[item])
+		replay, err = model.ApplyGachaAction(owner.Id, open, now.Add(24*time.Hour))
+		require.NoError(t, err)
+		assertGachaWireEqual(t, first, replay)
+		open.RequestID = uuid.NewString()
+		duplicate, err := model.ApplyGachaAction(owner.Id, open, now.Add(24*time.Hour))
+		require.NoError(t, err)
+		require.Equal(t, 80, duplicate.Results[0].Shards)
+		require.Equal(t, first.Save.Girls["c04"].Shards+80, duplicate.Save.Girls["c04"].Shards)
+		require.Zero(t, duplicate.Save.Mats[item])
+		_, err = model.ApplyGachaAction(owner.Id, model.GachaActionIntent{Action: "choice_chest_open", ItemID: &item, Choice: &choice, RequestID: uuid.NewString()}, now.Add(24*time.Hour))
+		require.ErrorIs(t, err, model.ErrGachaFunds)
+		item, choice, quantity := "cultivation_choice_chest", "forge_ore", 50
+		batch := model.GachaActionIntent{Action: "choice_chest_open", ItemID: &item, Choice: &choice, Count: &quantity, RequestID: uuid.NewString()}
+		_, err = model.ApplyGachaAction(owner.Id, batch, now.Add(24*time.Hour))
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		unpaid := gachaState(t, owner.Id, now.Add(24*time.Hour))
+		require.Equal(t, duplicate.Save.Mats, unpaid.Mats)
+		unpaid.Mats["forge_ore"]--
+		seedGachaState(t, owner.Id, unpaid)
+		last, err := model.ApplyGachaAction(owner.Id, batch, now.Add(24*time.Hour))
+		require.NoError(t, err)
+		require.Equal(t, 1_000_000_000, last.Save.Mats["forge_ore"])
+		require.Equal(t, unpaid.Mats[item]-50, last.Save.Mats[item])
+		replay, err = model.ApplyGachaAction(owner.Id, batch, now.Add(24*time.Hour))
+		require.NoError(t, err)
+		assertGachaWireEqual(t, last, replay)
 	})
 }
