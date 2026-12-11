@@ -447,13 +447,15 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		require.Equal(t, owner.Quota, user.Quota)
 	})
 	t.Run("account_targeted_daily_supply_and_chests_have_exact_atomic_rewards", func(t *testing.T) {
-		const code = "STARFROST1445DAILY"
+		const code = "STARFROSTPILOT"
 		now := time.Date(2026, 12, 11, 23, 59, 59, 0, now.Location())
-		owner := gachaUserWithID(t, 1445)
+		owner := gachaUser(t)
+		model.SetGachaPilotTestRecipient(t, owner.Id)
 		other := gachaUser(t)
 		before := gachaState(t, owner.Id, now)
 		otherBefore := gachaState(t, other.Id, now)
-		supply := command(code)
+		legacyCode := fmt.Sprintf("STARFROST%dDAILY", owner.Id)
+		supply := command(legacyCode)
 		paid, err := model.ApplyGachaAction(owner.Id, supply, now)
 		require.NoError(t, err)
 		rewards := map[string]int{"stamina_pack_120": 30, "ssr_choice_chest": 30, "cultivation_choice_chest": 200, "sr_choice_chest": 100, "s_choice_chest": 200, "gold_pouch": 4}
@@ -461,6 +463,10 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 			require.Equal(t, before.Mats[id]+amount, paid.Save.Mats[id], id)
 		}
 		_, err = model.ApplyGachaAction(other.Id, supply, now)
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		_, err = model.ApplyGachaAction(other.Id, command(code), now)
+		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		_, err = model.ApplyGachaAction(other.Id, command(fmt.Sprintf("STARFROST%dDAILY", other.Id)), now)
 		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
 		otherAfter := gachaState(t, other.Id, now)
 		require.Equal(t, otherBefore.Mats, otherAfter.Mats)
@@ -477,7 +483,7 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		for id, amount := range rewards {
 			require.Equal(t, paid.Save.Mats[id]+amount, state.Mats[id], id)
 		}
-		require.Equal(t, "2026-12-12", next.Save.Mailbox.DailyRedeemed["daily-choice-supply-account-1445"])
+		require.Equal(t, "2026-12-12", next.Save.Mailbox.DailyRedeemed[fmt.Sprintf("daily-choice-supply-account-%d", owner.Id)])
 		delete(state.Girls, "c04")
 		state.Mats["ssr_choice_chest"] = 2
 		state.Mats["forge_ore"] = 1_000_000_000 - 49

@@ -23,7 +23,6 @@
       "gear_rivet": 5
     }
   },
-
   {
     "id": "daily-choice-supply-2026",
     "code": "STARFROSTDAILY",
@@ -40,7 +39,6 @@
       "cultivation_choice_chest": 10
     }
   },
-
   {
     "id": "daily-sr-card-supply",
     "code": "STARFROSTSRDAILY",
@@ -58,13 +56,12 @@
     }
   },
   {
-    "id": "daily-choice-supply-account-1445",
-    "code": "STARFROST1445DAILY",
+    "id": "pilot-daily-supply",
+    "code": "STARFROSTPILOT",
     "name": "星霜内测礼包",
     "starts": "2026-12-11",
     "ends": "9999-12-31",
     "daily": true,
-    "user_id": 1445,
     "resources": {
       "stamina_pack_120": 30,
       "ssr_choice_chest": 30,

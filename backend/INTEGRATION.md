@@ -375,11 +375,9 @@ deleting claimed mail does not erase consumption markers.
 
 ## Account-targeted daily supply (2026-12-11)
 
-Set a gift's `user_id` in `catalogs/gacha_mail.json` to the numeric game ID shown in the home avatar panel to limit redemption to that account. Omit `user_id`, set it to `null`, or use `0` to allow every account to redeem the code. The server checks the ID from the player's authenticated session.
+`STARFROSTPILOT` and the original account-specific code redeem the same bundle for one fixed host account. The server compares a SHA-256 pseudonym of the authenticated numeric user ID with the release's recipient reference. Other accounts receive the ordinary unavailable-code error, even when they enter a valid code. The pseudonym avoids a literal ID in the catalog. Short numeric IDs can be recovered by enumeration.
 
-Starting 2026-12-11, account `1445` can enter `STARFROST1445DAILY` in the mailbox's redemption tab once per Beijing calendar day. The code grants `stamina_pack_120: 30`, `ssr_choice_chest: 30`, `cultivation_choice_chest: 200`, `sr_choice_chest: 100`, `s_choice_chest: 200` and `gold_pouch: 4` directly to inventory.
-
-The existing `redeem_code` transaction records the claim in `mailbox.daily_redeemed["daily-choice-supply-account-1445"]`. Other accounts receive the usual unavailable-code error. A full inventory leaves the entire bundle available for retry. Ship the embedded gift catalog and backend account check together.
+The first claim is available from 2026-12-11 Beijing time. Both codes share the original account's daily claim marker, including claims recorded before upgrading. Each successful claim grants 30 stamina packs, 30 SSR choice chests, 200 cultivation choice chests, 100 SR choice chests, 200 S choice chests and 4 gold pouches. A capacity error leaves the entire bundle available for retry.
 
 ## Mobile UI maintenance mail (2026-12-09)
 

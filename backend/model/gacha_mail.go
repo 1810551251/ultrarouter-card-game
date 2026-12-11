@@ -1,7 +1,9 @@
 package model
 
 import (
+	"crypto/sha256"
 	_ "embed"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"maps"
@@ -44,7 +46,6 @@ type gachaGiftCode struct {
 	Name      string         `json:"name"`
 	Starts    string         `json:"starts"`
 	Ends      string         `json:"ends"`
-	UserID    int            `json:"user_id,omitempty"`
 	Resources map[string]int `json:"resources"`
 }
 
@@ -57,9 +58,6 @@ var gachaGiftCodes = func() []gachaGiftCode {
 		panic(err)
 	}
 	for _, gift := range codes {
-		if gift.UserID < 0 {
-			panic(fmt.Sprintf("gift code %q has a negative user_id", gift.ID))
-		}
 		for id := range gift.Resources {
 			if strings.HasPrefix(id, "shard:") {
 				panic("gift codes cannot replace card acquisition sources")
@@ -325,6 +323,21 @@ func validateGachaMailIntent(intent GachaActionIntent) error {
 	return ErrGachaIntent
 }
 
+const gachaPilotSupplyID = "pilot-daily-supply"
+
+// A public pseudonym for the single eligible account. The authenticated host
+// ID decides eligibility even if another player knows either redemption code.
+var gachaPilotRecipient = "932a4febc0bf7269294248376c336e114f2d08c84d39f6e77dce2d340ea0ec3f"
+
+func gachaPilotAccountRef(userID int) string {
+	digest := sha256.Sum256([]byte(fmt.Sprintf("%s:%d", gachaPilotSupplyID, userID)))
+	return hex.EncodeToString(digest[:])
+}
+
+func gachaPilotSupplyLegacyID(userID int) string {
+	return fmt.Sprintf("daily-choice-supply-account-%d", userID)
+}
+
 func applyGachaMail(state *GachaGameState, userID int, intent GachaActionIntent, receipt *GachaActionResult, now time.Time) error {
 	if err := syncGachaMailbox(state); err != nil {
 		return err
@@ -332,11 +345,21 @@ func applyGachaMail(state *GachaGameState, userID int, intent GachaActionIntent,
 	if intent.Action == "redeem_code" {
 		code := strings.ToUpper(strings.TrimSpace(*intent.ItemID))
 		for _, gift := range gachaGiftCodes {
-			if gift.Code != code || (gift.UserID != 0 && gift.UserID != userID) {
+			ledgerID := gift.ID
+			if gift.ID == gachaPilotSupplyID {
+				if userID <= 0 || gachaPilotAccountRef(userID) != gachaPilotRecipient {
+					continue
+				}
+				if code != gift.Code && code != fmt.Sprintf("STARFROST%dDAILY", userID) {
+					continue
+				}
+				// Retain the deployed ledger key so an upgrade cannot reset today's claim.
+				ledgerID = gachaPilotSupplyLegacyID(userID)
+			} else if gift.Code != code {
 				continue
 			}
 			day := gachaDay(now)
-			if day < gift.Starts || day > gift.Ends || (!gift.Daily && state.Mailbox.Redeemed[gift.ID]) || (gift.Daily && state.Mailbox.DailyRedeemed[gift.ID] >= day) {
+			if day < gift.Starts || day > gift.Ends || (!gift.Daily && state.Mailbox.Redeemed[gift.ID]) || (gift.Daily && state.Mailbox.DailyRedeemed[ledgerID] >= day) {
 				return ErrGachaRedeemCode
 			}
 			if err := grantGachaDirectResources(state, gift.Resources, receipt, now); err != nil {
@@ -344,7 +367,7 @@ func applyGachaMail(state *GachaGameState, userID int, intent GachaActionIntent,
 			}
 			if gift.Daily {
 				// One date per activity, bounded across years of daily redemption.
-				state.Mailbox.DailyRedeemed[gift.ID] = day
+				state.Mailbox.DailyRedeemed[ledgerID] = day
 			} else {
 				state.Mailbox.Redeemed[gift.ID] = true
 			}

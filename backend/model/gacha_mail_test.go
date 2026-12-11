@@ -287,14 +287,24 @@ func TestGachaChoiceSupplyCalendarAndDurableMarkers(t *testing.T) {
 	require.Equal(t, 32, restored.Mats["ssr_choice_chest"])
 }
 
+// Use an isolated test account for both unit and database redemption tests.
+// These tests run serially and restore the release recipient on return.
+func SetGachaPilotTestRecipient(t *testing.T, userID int) {
+	t.Helper()
+	previous := gachaPilotRecipient
+	gachaPilotRecipient = gachaPilotAccountRef(userID)
+	t.Cleanup(func() { gachaPilotRecipient = previous })
+}
+
 func TestGachaChoiceSupplyTargetAccount(t *testing.T) {
-	const owner = 1445
-	const giftID = "daily-choice-supply-account-1445"
+	const owner = 73
+	SetGachaPilotTestRecipient(t, owner)
+	giftID := fmt.Sprintf("daily-choice-supply-account-%d", owner)
 	launch := time.Date(2026, 12, 10, 16, 0, 0, 0, time.UTC) // Midnight in Beijing.
 	state := newGachaState(launch)
 	before := maps.Clone(state.Mats)
 	gold, stamina := state.Gold, state.Stamina
-	intent := mailTestIntent("redeem_code", "  starfrost1445daily  ")
+	intent := mailTestIntent("redeem_code", "  starfrostpilot  ")
 	require.ErrorIs(t, applyGachaMail(state, owner, intent, &GachaActionResult{}, launch.Add(-time.Second)), ErrGachaRedeemCode)
 	for _, other := range []int{0, owner - 1, owner + 1} {
 		receipt := &GachaActionResult{}
@@ -304,7 +314,9 @@ func TestGachaChoiceSupplyTargetAccount(t *testing.T) {
 	require.Equal(t, before, state.Mats)
 	require.NotContains(t, state.Mailbox.DailyRedeemed, giftID)
 
-	require.NoError(t, applyGachaMail(state, owner, intent, &GachaActionResult{}, launch))
+	legacy := mailTestIntent("redeem_code", fmt.Sprintf("STARFROST%dDAILY", owner))
+	require.ErrorIs(t, applyGachaMail(state, owner+1, legacy, &GachaActionResult{}, launch), ErrGachaRedeemCode)
+	require.NoError(t, applyGachaMail(state, owner, legacy, &GachaActionResult{}, launch))
 	want := maps.Clone(before)
 	for id, count := range map[string]int{"stamina_pack_120": 30, "ssr_choice_chest": 30, "cultivation_choice_chest": 200, "sr_choice_chest": 100, "s_choice_chest": 200, "gold_pouch": 4} {
 		want[id] += count
@@ -322,8 +334,9 @@ func TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility(t *testing.T) {
 	now := time.Date(2026, 12, 11, 12, 0, 0, 0, gameZone)
 	state := newGachaState(now)
 	require.NoError(t, syncGachaMailbox(state))
-	const owner = 1445
-	exclusive := mailTestIntent("redeem_code", "STARFROST1445DAILY")
+	const owner = 73
+	SetGachaPilotTestRecipient(t, owner)
+	exclusive := mailTestIntent("redeem_code", "STARFROSTPILOT")
 	state.Mats["cultivation_choice_chest"] = gachaMaxResource - 199
 	before, err := json.Marshal(state)
 	require.NoError(t, err)
@@ -339,7 +352,7 @@ func TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility(t *testing.T) {
 	daily := mailTestIntent("redeem_code", "STARFROSTDAILY")
 	require.ErrorIs(t, applyGachaMail(state, owner, daily, &GachaActionResult{}, now), ErrGachaCapacity)
 	require.NotContains(t, state.Mailbox.DailyRedeemed, "daily-choice-supply-2026")
-	require.Equal(t, gachaDay(now), state.Mailbox.DailyRedeemed["daily-choice-supply-account-1445"])
+	require.Equal(t, gachaDay(now), state.Mailbox.DailyRedeemed[gachaPilotSupplyLegacyID(owner)])
 	state.Mats["cultivation_choice_chest"] -= 10
 	require.NoError(t, applyGachaMail(state, owner, daily, &GachaActionResult{}, now))
 	require.Equal(t, gachaMaxResource, state.Mats["cultivation_choice_chest"])

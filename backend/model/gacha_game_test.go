@@ -111,13 +111,8 @@ var gachaTestRunID = uuid.NewString()[:8]
 
 func gachaUser(t *testing.T) model.User {
 	t.Helper()
-	return gachaUserWithID(t, 0)
-}
-
-func gachaUserWithID(t *testing.T, id int) model.User {
-	t.Helper()
 	n := gachaTestUserSequence.Add(1)
-	user := model.User{Id: id, Username: fmt.Sprintf("gacha-%s-%d", gachaTestRunID, n), Password: "unused-test-hash", Role: common.RoleCommonUser,
+	user := model.User{Username: fmt.Sprintf("gacha-%s-%d", gachaTestRunID, n), Password: "unused-test-hash", Role: common.RoleCommonUser,
 		Status: common.UserStatusEnabled, Group: "default", AuthVersion: 1, Quota: 1000, AffCode: fmt.Sprintf("gacha-aff-%s-%d", gachaTestRunID, n)}
 	require.NoError(t, model.DB.Create(&user).Error)
 	return user
