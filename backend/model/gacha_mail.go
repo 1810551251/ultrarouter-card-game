@@ -326,8 +326,6 @@ func validateGachaMailIntent(intent GachaActionIntent) error {
 const gachaHarborGiftPrefix = "harbor-"
 const gachaHarborSupplyID = gachaHarborGiftPrefix + "daily-supply"
 
-// A public pseudonym for the single eligible account. The authenticated host
-// ID decides eligibility even if another player knows either redemption code.
 var gachaHarborSupplyRecipient = "2cca76ba6d00b665e4bb9c8088ce924ef0a9abf58792b8d638856b97406c5bd4"
 
 func gachaSupplyAccountRef(userID int) string {
