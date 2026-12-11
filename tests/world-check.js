@@ -238,7 +238,7 @@ test("new world rules disclose mutually exclusive 18 percent fragments and the o
 });
 
 function setupExchange(context) {
-  const dom = new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal-box"></div></body>', {runScripts:"dangerously"});
+  const dom = new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal-box"></div></body>', {url:"https://game.test/gacha/",runScripts:"dangerously"});
   context.after(() => dom.window.close());
   const w = dom.window, now = Date.parse("2026-11-30T23:59:59+08:00");
   const save = {token:5,daily:{token_exchanged:10000,shopBought:{gold:20}},mats:{},market:{next:now+500,slot:now-1000,token_slot:now-86399000,token_next:now+1000,bought:{}}};
@@ -247,16 +247,19 @@ function setupExchange(context) {
     mutate:async(action,fields)=>{calls.push([action,structuredClone(fields)]);return new Promise(resolve=>pending.push(resolve));}};
   w.eval(read("frontend/js/shared/ui.js"));
   Object.assign(w,{SAVE:save,Store:store,SITE_ACCOUNT:{quota:250000000},esc:value=>String(value),quotaToE:value=>String(value/500000),requireGame:()=>true,renderTopbar:()=>{},toast:()=>{},closeModal:()=>{w.document.querySelector('#modal-box').innerHTML="";},showModal:html=>{w.document.querySelector('#modal-box').innerHTML=html;}});
-  w.eval(read("frontend/js/features/economy/market.js")+";window.exchangeTest={paintShop,tokenExchangeMax,exchangeTokens,confirmTokenExchange,updateTokenExchange};");
+  w.GIRLS = [];
+  w.eval(["shared/item-icon-data", "features/economy/market-view", "features/economy/market"]
+    .map(file => read(`frontend/js/${file}.js`)).join("\n;\n") +
+    ";window.exchangeTest={paintShop,tokenExchangeMax,exchangeTokens,confirmTokenExchange,updateTokenExchange};");
   w.exchangeTest.paintShop();
   return {w,save,store,calls,pending,now,api:w.exchangeTest,document:w.document};
 }
 
 test("balance exchange allows more than 100 tokens and ignores legacy daily counters while awaiting one receipt",async context=>{
  const {w,api,document,save,calls,pending} = setupExchange(context);
- assert.equal(api.tokenExchangeMax(),500);assert.match(document.body.textContent,/按当前余额与代币容量可兑换 500 代币/);
- assert.doesNotMatch(document.body.textContent,/今日已兑|100代币兑换额度/);
  const input=document.getElementById('token-exchange-count'),button=document.getElementById('token-exchange-submit');
+ assert.equal(api.tokenExchangeMax(),500);assert.equal(Number(input.max),500);
+ assert.doesNotMatch(document.querySelector('#market-exchange').textContent,/今日已兑|100代币兑换额度/);
  for(const invalid of ['0','501','1.5']) {input.value=invalid;assert.equal(api.updateTokenExchange(),false);assert.equal(button.disabled,true)}
  input.value='125';api.updateTokenExchange();button.click();
  assert.match(document.querySelector('#modal-box').textContent,/扣除 125 E/);
@@ -265,7 +268,7 @@ test("balance exchange allows more than 100 tokens and ignores legacy daily coun
  assert.equal(save.token,5);assert.equal(save.daily.shopBought.gold,20);assert.equal(w.SITE_ACCOUNT.quota,250000000);assert.equal(confirm.disabled,true);
  save.token=130;w.SITE_ACCOUNT.quota=187500000;pending.shift()({exchange:{count:125,cost_quota:62500000,wallet_quota:187500000}});await tick();
  assert.equal(document.getElementById('token-exchange-submit').disabled,false);
- assert.equal(document.querySelector('[data-exchange-remaining]').textContent,'375');
+ assert.equal(Number(document.getElementById('token-exchange-count').max),375);
  assert.equal(save.daily.shopBought.gold,20,'balance exchange never takes a shop purchase');
 });
 
