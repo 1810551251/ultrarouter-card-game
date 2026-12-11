@@ -110,7 +110,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return validateGachaVoyageIntent(intent)
 	case "voyage_sweep":
 		return validateGachaSweepIntent(intent)
-	case "shop", "shop_refresh", "use_stamina_pack":
+	case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch":
 		return validateGachaMarketIntent(intent)
 	case "captain_task", "captain_supply", "captain_chest":
 		return validateGachaCaptainIntent(intent)
@@ -442,7 +442,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaSkillAction(state, intent, result, now); err != nil {
 				return err
 			}
-		case "shop", "shop_refresh", "use_stamina_pack":
+		case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch":
 			if err := applyGachaMarketIntent(state, intent, result, now); err != nil {
 				return err
 			}
@@ -629,6 +629,10 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			}
 		case "gear_upgrade", "gear_auto", "gear_star":
 			if err := applyGachaEquipmentAction(state, *intent.GirlID, *intent.ItemID, intent.Action, result); err != nil {
+				return err
+			}
+		case "gear_auto_all":
+			if err := applyGachaEquipmentAutoAll(state, *intent.GirlID, result); err != nil {
 				return err
 			}
 		case "carry_craft", "carry_equip", "carry_remove", "carry_enhance", "carry_fuse":

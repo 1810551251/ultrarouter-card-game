@@ -14,6 +14,12 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 class ReleasePrivacyTests(unittest.TestCase):
+    def test_public_gift_catalog_has_no_account_binding(self):
+        catalog = json.loads((PROJECT/'backend/model/catalogs/gacha_mail.json').read_text(encoding='utf-8'))
+        public_fields = {'id', 'code', 'name', 'starts', 'ends', 'resources', 'daily'}
+        for gift in catalog:
+            self.assertFalse(set(gift) - public_fields, 'Put account-specific gifts in the private signed-gift flow')
+
     def test_sealed_gifts_have_no_embedded_configuration_fallback(self):
         source = (PROJECT/'backend/model/gacha_sealed_gift.go').read_text(encoding='utf-8')
         self.assertIn('os.Getenv("GACHA_REDEEM_CONFIG")', source)
@@ -60,6 +66,14 @@ class ReleasePrivacyTests(unittest.TestCase):
         markers = self.audit.load_private_markers(self.markers, files)
         return self.audit.scan(files, markers)
 
+    def assert_artwork_digest(self, provenance, relative, digest):
+        retired = {row['path']: row for row in provenance.get('unused_image_cleanup_20261210', {}).get('files', [])}
+        if relative in retired:
+            self.assertFalse((PROJECT/relative).exists(), 'Retired artwork must stay out of the release')
+            self.assertEqual(retired[relative]['sha256'], digest)
+        else:
+            self.assertEqual(hashlib.sha256((PROJECT/relative).read_bytes()).hexdigest(), digest)
+
     def test_same_origin_and_localhost_settings_pass(self):
         self.write('frontend/js/core/config.js', b'const apiBase = ""; const home = "http://localhost:8080";')
         findings, _ = self.scan()
@@ -87,19 +101,23 @@ class ReleasePrivacyTests(unittest.TestCase):
                 if output in optimized:
                     row = optimized[output]
                     self.assertEqual(digest, row['before_sha256'])
-                    self.assertEqual(hashlib.sha256((PROJECT/row['path']).read_bytes()).hexdigest(), row['sha256'])
+                    self.assert_artwork_digest(provenance, row['path'], row['sha256'])
                 else:
-                    self.assertEqual(hashlib.sha256((PROJECT/output).read_bytes()).hexdigest(), digest)
+                    self.assert_artwork_digest(provenance, output, digest)
 
     def test_optimized_runtime_art_matches_its_current_delivery_record(self):
         provenance = json.loads((PROJECT/'assets/PROVENANCE.json').read_text(encoding='utf-8'))
+        retired = {row['path']: row for row in provenance.get('unused_image_cleanup_20261210', {}).get('files', [])}
         for row in provenance['runtime_webp_compression_20261209']['files']:
             with self.subTest(asset=row['path']):
-                data = (PROJECT/row['path']).read_bytes()
-                self.assertEqual(hashlib.sha256(data).hexdigest(), row['sha256'])
-                self.assertEqual(len(data), row['bytes'])
-                self.assertEqual(data[:4], b'RIFF')
-                self.assertEqual(data[8:12], b'WEBP')
+                self.assert_artwork_digest(provenance, row['path'], row['sha256'])
+                if row['path'] in retired:
+                    self.assertEqual(retired[row['path']]['bytes'], row['bytes'])
+                else:
+                    data = (PROJECT/row['path']).read_bytes()
+                    self.assertEqual(len(data), row['bytes'])
+                    self.assertEqual(data[:4], b'RIFF')
+                    self.assertEqual(data[8:12], b'WEBP')
                 self.assertTrue(row['dimensions_preserved'])
                 self.assertTrue(row['alpha_preserved'])
 
