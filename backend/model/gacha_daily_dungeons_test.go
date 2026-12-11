@@ -14,6 +14,7 @@ func TestGachaDailyDungeonTiersAndPrerequisites(t *testing.T) {
 		require.Len(t, group.Stages, 10)
 		state := newGachaState(time.Now())
 		for index, id := range group.Stages {
+			require.LessOrEqual(t, len(id), 48, "stage key must fit the run and reward card columns")
 			point := gachaVoyage.Stages[id]
 			level := 60 + index*10
 			require.Equal(t, level, point.CaptainMin)

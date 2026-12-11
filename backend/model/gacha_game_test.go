@@ -66,6 +66,22 @@ type releasedGachaRun struct {
 
 func (releasedGachaRun) TableName() string { return "gacha_runs" }
 
+type releasedGachaCard struct {
+	ID          string `gorm:"type:varchar(40);primaryKey"`
+	UserID      int    `gorm:"index:idx_gacha_card_user;index"`
+	Kind        string `gorm:"type:varchar(24);index"`
+	Name        string `gorm:"type:varchar(32)"`
+	Discount    int
+	DurationMin int
+	Status      string `gorm:"type:varchar(16);index"`
+	Stage       string `gorm:"type:varchar(16)"`
+	ObtainedAt  int64
+	ActivatedAt int64
+	ExpireAt    int64 `gorm:"index:idx_gacha_card_expire"`
+}
+
+func (releasedGachaCard) TableName() string { return "gacha_cards" }
+
 type releasedGachaPlayer struct {
 	UserID    int    `gorm:"primaryKey;autoIncrement:false"`
 	State     string `gorm:"type:text;not null"`
@@ -288,16 +304,16 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				delete(legacyFields, "arena")
 				legacyBytes, err = common.Marshal(legacyFields)
 				require.NoError(t, err)
-				require.NoError(t, model.DB.Migrator().DropTable(&model.GachaPlayer{}, &model.GachaAction{}, &model.GachaRun{}, &model.GachaArenaGate{}, &model.GachaArenaSeat{}, &model.GachaArenaDuel{}, &model.GachaArenaEntry{}, &model.GachaWorldEntry{}, &model.GachaWorldSeason{}))
+				require.NoError(t, model.DB.Migrator().DropTable(&model.GachaPlayer{}, &model.GachaAction{}, &model.GachaRun{}, &model.GachaCard{}, &model.GachaArenaGate{}, &model.GachaArenaSeat{}, &model.GachaArenaDuel{}, &model.GachaArenaEntry{}, &model.GachaWorldEntry{}, &model.GachaWorldSeason{}))
 				require.NoError(t, model.DB.Migrator().DropTable(&model.GachaCompetitionGate{}, &model.GachaCompetitionMail{}, &model.GachaTowerEntry{}, &model.GachaBountyDay{}, &model.GachaBountyEntry{}, &model.GachaBountyMatch{}, &model.GachaGuildWarEdition{}, &model.GachaGuildWarEntry{}, &model.GachaGuildWarRank{}, &model.GachaGuildWarMatch{}, &model.GachaGuildWarBout{}, &model.GachaGuildWarIsland{}))
 				require.NoError(t, model.DB.Migrator().DropTable(&model.GachaFriendLink{}, &model.GachaAssistDay{}, &model.GachaDualScore{}))
-				require.NoError(t, model.DB.AutoMigrate(&releasedGachaRun{}, &releasedGachaPlayer{}))
+				require.NoError(t, model.DB.AutoMigrate(&releasedGachaRun{}, &releasedGachaCard{}, &releasedGachaPlayer{}))
 				checkPlayerStateType("text")
 				legacyPlayer := releasedGachaPlayer{UserID: user.Id, State: string(legacyBytes), Revision: 17, CreatedAt: now.UnixMilli() - 1000, UpdatedAt: now.UnixMilli() - 500}
 				require.NoError(t, model.DB.Create(&legacyPlayer).Error)
 				legacy := releasedGachaRun{ID: "released-run", UserID: user.Id, Stage: "s1", Day: now.In(time.FixedZone("CST", 8*3600)).Format("2006-01-02"), Status: "running", StartedAt: now.UnixMilli(), ExpireAt: now.Add(model.GachaRunTTL).UnixMilli(), Stars: 3, Quota: 330}
 				require.NoError(t, model.DB.Create(&legacy).Error)
-				card := model.GachaCard{ID: uuid.NewString(), UserID: user.Id, Name: "existing-card", Kind: "discount_5", Status: "stored", Discount: 5, DurationMin: 60}
+				card := releasedGachaCard{ID: uuid.NewString(), UserID: user.Id, Name: "existing-card", Kind: "discount_5", Status: "stored", Stage: "res_manifest", Discount: 5, DurationMin: 60}
 				require.NoError(t, model.DB.Create(&card).Error)
 				initDB()
 				checkPlayerStateType(expectedType)
@@ -323,9 +339,13 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				largeJSON, err := common.Marshal(map[string]string{"payload": strings.Repeat("x", 100*1024)})
 				require.NoError(t, err)
 				document := model.GachaDocument(largeJSON)
-				largeRun := model.GachaRun{ID: uuid.NewString(), UserID: user.Id, Status: "abandoned", Snapshot: document, BattleReport: document, Result: document}
+				// The generated level-100 key exceeds the old 16-character storage bound.
+				const longStage = "res_manifest_lv100"
+				largeRun := model.GachaRun{ID: uuid.NewString(), UserID: user.Id, Stage: longStage, Status: "abandoned", Snapshot: document, BattleReport: document, Result: document}
+				longStageCard := model.GachaCard{ID: uuid.NewString(), UserID: user.Id, Stage: longStage, Name: "stage-card", Kind: card.Kind, Status: "stored"}
 				largeAction := model.GachaAction{UserID: user.Id, RequestID: uuid.NewString(), IntentHash: strings.Repeat("a", 64), Result: document}
 				require.NoError(t, model.DB.Create(&largeRun).Error)
+				require.NoError(t, model.DB.Create(&longStageCard).Error)
 				require.NoError(t, model.DB.Create(&largeAction).Error)
 				largeUser := gachaUser(t)
 				legacyFields["mailbox"] = &model.GachaMailbox{Messages: []*model.GachaMailMessage{{ID: "large-mail", CreatedAt: now.UnixMilli(), Body: strings.Repeat("归港", 12*1024), Resources: map[string]int{"gold": 1}}}}
@@ -344,7 +364,11 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				var preservedRun model.GachaRun
 				var preservedAction model.GachaAction
 				require.NoError(t, model.DB.First(&preservedRun, "id = ?", largeRun.ID).Error)
+				var preservedLongStageCard model.GachaCard
+				require.NoError(t, model.DB.First(&preservedLongStageCard, "id = ?", longStageCard.ID).Error)
 				require.NoError(t, model.DB.First(&preservedAction, "user_id = ? AND request_id = ?", user.Id, largeAction.RequestID).Error)
+				assert.Equal(t, longStage, preservedRun.Stage)
+				assert.Equal(t, longStageCard, preservedLongStageCard)
 				assert.Equal(t, document, preservedRun.Snapshot)
 				assert.Equal(t, document, preservedRun.BattleReport)
 				assert.Equal(t, document, preservedRun.Result)
@@ -366,7 +390,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.True(t, model.DB.Migrator().HasIndex(&model.GachaRun{}, "idx_gacha_run_user"))
 				var savedCard model.GachaCard
 				require.NoError(t, model.DB.First(&savedCard, "id = ?", card.ID).Error)
-				assert.Equal(t, card, savedCard)
+				assert.Equal(t, model.GachaCard(card), savedCard)
 				var savedUser model.User
 				require.NoError(t, model.DB.First(&savedUser, user.Id).Error)
 				assert.Equal(t, user.Username, savedUser.Username)
