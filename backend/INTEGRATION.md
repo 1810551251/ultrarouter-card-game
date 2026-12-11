@@ -28,7 +28,9 @@ Dispatch contracts publish `dispatch.contracts_v2` (contract rule version 3, ind
 
 `contract_fragment_exchange` takes `item_id` as the Beijing date and `choice` as `gem_ticket` or `chip_ticket`. It exchanges five corresponding fragments for one ticket. `contract_triple_claim` takes `item_id` as the retained week and one of those ticket choices; its five fragments and cosmetic title are claimable once across both choices. Extra-term fragments share a ten-fragment cap per signing week; triple rewards have an independent five-fragment cap. Credit and reward markers live in the game JSON document and share the existing player lock, transaction and request receipt. Preserve these fields on round trips. Unit and SQLite/MySQL/PostgreSQL matrix cases are provided but have not been executed locally.
 
-`voyage_sweep` accepts optional `stop_on_contract` (default true). When its verification completes the active dispatch contract, only executed encounters consume stamina, attempts and activity budget or grant fixed loot, card fragments and captain progress. False retains full-batch settlement. Entry still checks the requested maximum stamina/rest budget. The option is rejected on other actions; it cannot request client-provided battle outcomes. The frontend exposes the option only when the host advertises the contract extension and an incomplete contract exists.
+`voyage_sweep` accepts the stage ID, Beijing date, count and optional `stop_on_contract` (default true). Each completed sweep uses the stage’s repeatable victory loot, squad experience, fixed fragments and configured site quota. Wallet credits, the daily ledger, game state and replay receipt commit together. One-time milestones require the original clearance. Each request fits within the remaining burst budget. Clients can split a stamina-based sweep plan across rest periods and stop on contract completion.
+
+Hard and nightmare stages allow batches of one or three. `voyage_attempt_buy` takes the stage ID, Beijing date and the confirmed purchase ordinal (1–10). Each purchase adds three attempts shared by challenges and sweeps on that stage. The price in tokens equals the stage’s `attempt_purchase_price` times the ordinal. The profile advertises pack size and purchase limit in `voyage`, and per-stage purchases in `save.daily.voyage_purchases`.
 
 ### Automatic Bounty Tournament And Tower
 
@@ -335,7 +337,7 @@ The `signed:v3:<gift_id>` marker prevents reissuance, re-encoding and key rotati
 
 `redeem_code` accepts catalog gift codes of up to 40 bytes, trims whitespace and converts them to uppercase before lookup in `catalogs/gacha_mail.json`.
 
-`STARFROSTSSR` can be claimed once per account. `STARFROSTDAILY` and `STARFROSTSRDAILY` can each be claimed once per account per Beijing calendar day. Their eligibility resets at 00:00. The three codes start on 2026-12-09, and their rewards are defined in `catalogs/gacha_mail.json`. The previously advertised `STARFROST2026` and `VOYAGEGIFT` codes, delivery markers and receipts remain valid.
+`STARFROSTDAILY` and `STARFROSTSRDAILY` can each be claimed once per account per Beijing calendar day. Their eligibility resets at 00:00. Both codes start on 2026-12-09, and their rewards are defined in `catalogs/gacha_mail.json`. The previously advertised `STARFROST2026` and `VOYAGEGIFT` codes, delivery markers and receipts remain valid.
 The `daily-sr-card-supply` offer also grants 20 `s_choice_chest` items per redemption.
 The daily ledger is the additive `mailbox.daily_redeemed` map, storing one latest date per code ID rather than accumulating daily keys.
 Old saves without the map initialize it during mailbox normalization; ordinary `mailbox.redeemed` entries stay valid.
@@ -371,11 +373,13 @@ same committed request returns its receipt; a different request cannot redeem
 the same code again. Capacity/transaction failures do not consume the code, and
 deleting claimed mail does not erase consumption markers.
 
-## One-time choice supply (2026-12-10)
+## Account-targeted daily supply (2026-12-11)
 
-`STARFROSTGIFT` (星霜优化礼包) grants `stamina_pack_120: 30`, `ssr_choice_chest: 30`, `cultivation_choice_chest: 200`, `sr_choice_chest: 100`, `s_choice_chest: 200` and `gold_pouch: 4`. It starts on 2026-12-10 Beijing time and has no planned expiry (`ends: 9999-12-31`). The rewards enter inventory. Opening the four gold pouches grants 2,000,000 game gold in total.
+Set a gift's `user_id` in `catalogs/gacha_mail.json` to the numeric game ID shown in the home avatar panel to limit redemption to that account. Omit `user_id`, set it to `null`, or use `0` to allow every account to redeem the code. The server checks the ID from the player's authenticated session.
 
-Each account can redeem it once, using the existing durable `mailbox.redeemed["one-time-choice-supply-2026"]` marker. A new day or inbox cleanup does not reset eligibility. Capacity failures do not grant partial rewards or consume eligibility. This code uses the existing `redeem_code` action and needs no schema migration. The embedded `catalogs/gacha_mail.json` must ship in the host backend before the code is available. `TestGachaOneTimeGift` covers the launch boundary, exact rewards, account independence, durable consumption and capacity rollback; run it in the required capped disposable host before deployment.
+Starting 2026-12-11, account `1445` can enter `STARFROST1445DAILY` in the mailbox's redemption tab once per Beijing calendar day. The code grants `stamina_pack_120: 30`, `ssr_choice_chest: 30`, `cultivation_choice_chest: 200`, `sr_choice_chest: 100`, `s_choice_chest: 200` and `gold_pouch: 4` directly to inventory.
+
+The existing `redeem_code` transaction records the claim in `mailbox.daily_redeemed["daily-choice-supply-account-1445"]`. Other accounts receive the usual unavailable-code error. A full inventory leaves the entire bundle available for retry. Ship the embedded gift catalog and backend account check together.
 
 ## Mobile UI maintenance mail (2026-12-09)
 

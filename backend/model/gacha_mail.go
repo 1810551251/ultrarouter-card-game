@@ -44,6 +44,7 @@ type gachaGiftCode struct {
 	Name      string         `json:"name"`
 	Starts    string         `json:"starts"`
 	Ends      string         `json:"ends"`
+	UserID    int            `json:"user_id,omitempty"`
 	Resources map[string]int `json:"resources"`
 }
 
@@ -56,6 +57,9 @@ var gachaGiftCodes = func() []gachaGiftCode {
 		panic(err)
 	}
 	for _, gift := range codes {
+		if gift.UserID < 0 {
+			panic(fmt.Sprintf("gift code %q has a negative user_id", gift.ID))
+		}
 		for id := range gift.Resources {
 			if strings.HasPrefix(id, "shard:") {
 				panic("gift codes cannot replace card acquisition sources")
@@ -321,14 +325,14 @@ func validateGachaMailIntent(intent GachaActionIntent) error {
 	return ErrGachaIntent
 }
 
-func applyGachaMail(state *GachaGameState, intent GachaActionIntent, receipt *GachaActionResult, now time.Time) error {
+func applyGachaMail(state *GachaGameState, userID int, intent GachaActionIntent, receipt *GachaActionResult, now time.Time) error {
 	if err := syncGachaMailbox(state); err != nil {
 		return err
 	}
 	if intent.Action == "redeem_code" {
 		code := strings.ToUpper(strings.TrimSpace(*intent.ItemID))
 		for _, gift := range gachaGiftCodes {
-			if gift.Code != code {
+			if gift.Code != code || (gift.UserID != 0 && gift.UserID != userID) {
 				continue
 			}
 			day := gachaDay(now)

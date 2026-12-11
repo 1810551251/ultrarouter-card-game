@@ -244,6 +244,42 @@ async function interactions(page, viewport) {
   });
 }
 
+async function checkPhoneRotation(page) {
+  const session=await page.context().newCDPSession(page);
+  const rotate=(width,height,type,angle)=>session.send('Emulation.setDeviceMetricsOverride',{
+    width,height,screenWidth:width,screenHeight:height,mobile:true,deviceScaleFactor:2,screenOrientation:{type,angle}
+  });
+  const geometry=()=>page.evaluate(()=>({layout:document.documentElement.clientWidth,visible:visualViewport.width,scale:visualViewport.scale,
+    navbar:getComputedStyle(document.getElementById('navbar')).position,screenWidth:screen.width}));
+  await rotate(390,844,'portraitPrimary',0);
+  await page.evaluate(()=>nav('page-home'));
+  await page.waitForFunction(()=>document.documentElement.clientWidth===390);
+  const portrait=await geometry();
+  await rotate(844,390,'landscapePrimary',90);
+  await page.waitForFunction(()=>document.documentElement.clientWidth===1280);
+  const landscape=await geometry();
+  assert.ok(Math.abs(landscape.visible*landscape.scale-844)<2,JSON.stringify(landscape));
+  assert.ok(Math.abs(landscape.visible-landscape.layout)<2,JSON.stringify(landscape));
+  assert.notEqual(landscape.navbar,portrait.navbar);
+  await page.locator('#navbar button:visible').first().tap();
+  await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+  await rotate(390,844,'portraitPrimary',0);
+  await page.waitForFunction(()=>!document.fullscreenElement && document.documentElement.clientWidth===390 && Math.abs(visualViewport.scale-1)<.01);
+  const restored=await geometry();
+  assert.equal(restored.navbar,portrait.navbar);
+  await page.evaluate(()=>{
+    for(const method of ['requestFullscreen','webkitRequestFullscreen']) Object.defineProperty(document.documentElement,method,{configurable:true,value:undefined});
+  });
+  await rotate(740,360,'landscapePrimary',90);
+  await page.waitForFunction(()=>document.documentElement.clientWidth===1280);
+  const fallback=await geometry();
+  assert.ok(Math.abs(fallback.visible*fallback.scale-740)<2);
+  assert.ok(Math.abs(fallback.visible-fallback.layout)<2);
+  assert.equal(await page.evaluate(()=>!!document.fullscreenElement),false);
+  report.checks.push({label:'phone rotation, fullscreen gesture, desktop navigation and portrait restoration',passed:true,portrait,landscape,restored,fallback});
+  await session.detach();
+}
+
 (async () => {
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   let browser;
@@ -266,6 +302,13 @@ async function interactions(page, viewport) {
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await seed(page);
+    if(process.argv.includes('--landscape')) {
+      await checkPhoneRotation(page);
+      assert.deepEqual(report.errors,[]);
+      report.passed=true;
+      console.log(JSON.stringify(report.checks));
+      return;
+    }
     const sizes=process.env.UI_QUICK==='1'?[{width:320,height:640},{width:390,height:844},{width:844,height:390}]:[{width:320,height:640},{width:360,height:800},{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:844,height:390},{width:1440,height:900}];
     const pages=await page.locator('.page').evaluateAll(nodes=>nodes.map(n=>n.id).filter(id=>id!=='page-battle'));
     for(const viewport of sizes){
@@ -293,7 +336,7 @@ async function interactions(page, viewport) {
         await page.evaluate(id=>{nav(id);document.getElementById('pages').scrollTop=1e6;},id);
         await measure(page,id+'-bottom');
       }
-      if(process.env.UI_QUICK!=='1')await interactions(page,viewport);
+      if(process.env.UI_QUICK!=='1')await interactions(page,await page.evaluate(()=>({width:innerWidth,height:innerHeight})));
     }
     const issues=report.views.filter(v=>v.overflow.length||v.documentWidth>v.viewport.width+1||v.covered.length||v.characterOverlap);
     console.log(JSON.stringify({views:report.views.length,errors:report.errors,issues:issues.map(v=>({viewport:v.viewport,label:v.label,overflow:v.overflow.slice(0,3),covered:v.covered.slice(0,3)}))},null,2));
