@@ -122,7 +122,7 @@ SCOPED_FILES = {
         'scripts/slice-gold-lottery.py', 'scripts/slice-item-icons.py',
         'scripts/sync-battle-source.py', 'scripts/star_growth_runtime.py', 'scripts/sync-equipment-quality.py',
         'scripts/audit-release.py', 'scripts/package-release.py',
-        'scripts/build-half-cpu.sh', 'scripts/check-battle-image.sh', 'scripts/preview.py', 'scripts/sync-catalog.py', 'scripts/sync-migration.cjs', 'scripts/sync-counterplay-runtime.py',
+        'scripts/build-half-cpu.sh', 'scripts/check-battle-image.sh', 'scripts/pull-ci-image.sh', 'scripts/preview.py', 'scripts/sync-catalog.py', 'scripts/sync-migration.cjs', 'scripts/sync-counterplay-runtime.py',
         'scripts/simulate-economy.js', 'scripts/analyze-expansion-evidence.py',
         'scripts/build-item-icon-catalog.py', 'scripts/test-ui.cjs', 'scripts/test-release.py',
     },
