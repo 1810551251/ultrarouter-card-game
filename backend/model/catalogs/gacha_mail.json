@@ -56,7 +56,7 @@
     }
   },
   {
-    "id": "pilot-daily-supply",
+    "id": "harbor-daily-supply",
     "code": "STARFROSTPILOT",
     "name": "星霜内测礼包",
     "starts": "2026-12-11",

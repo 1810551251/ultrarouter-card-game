@@ -323,18 +323,19 @@ func validateGachaMailIntent(intent GachaActionIntent) error {
 	return ErrGachaIntent
 }
 
-const gachaPilotSupplyID = "pilot-daily-supply"
+const gachaHarborGiftPrefix = "harbor-"
+const gachaHarborSupplyID = gachaHarborGiftPrefix + "daily-supply"
 
 // A public pseudonym for the single eligible account. The authenticated host
 // ID decides eligibility even if another player knows either redemption code.
-var gachaPilotRecipient = "932a4febc0bf7269294248376c336e114f2d08c84d39f6e77dce2d340ea0ec3f"
+var gachaHarborSupplyRecipient = "2cca76ba6d00b665e4bb9c8088ce924ef0a9abf58792b8d638856b97406c5bd4"
 
-func gachaPilotAccountRef(userID int) string {
-	digest := sha256.Sum256([]byte(fmt.Sprintf("%s:%d", gachaPilotSupplyID, userID)))
+func gachaSupplyAccountRef(userID int) string {
+	digest := sha256.Sum256([]byte(fmt.Sprintf("%s:%d", gachaHarborSupplyID, userID)))
 	return hex.EncodeToString(digest[:])
 }
 
-func gachaPilotSupplyLegacyID(userID int) string {
+func gachaSupplyLegacyID(userID int) string {
 	return fmt.Sprintf("daily-choice-supply-account-%d", userID)
 }
 
@@ -346,15 +347,15 @@ func applyGachaMail(state *GachaGameState, userID int, intent GachaActionIntent,
 		code := strings.ToUpper(strings.TrimSpace(*intent.ItemID))
 		for _, gift := range gachaGiftCodes {
 			ledgerID := gift.ID
-			if gift.ID == gachaPilotSupplyID {
-				if userID <= 0 || gachaPilotAccountRef(userID) != gachaPilotRecipient {
+			if strings.HasPrefix(gift.ID, gachaHarborGiftPrefix) {
+				if gift.ID != gachaHarborSupplyID || userID <= 0 || gachaSupplyAccountRef(userID) != gachaHarborSupplyRecipient {
 					continue
 				}
 				if code != gift.Code && code != fmt.Sprintf("STARFROST%dDAILY", userID) {
 					continue
 				}
 				// Retain the deployed ledger key so an upgrade cannot reset today's claim.
-				ledgerID = gachaPilotSupplyLegacyID(userID)
+				ledgerID = gachaSupplyLegacyID(userID)
 			} else if gift.Code != code {
 				continue
 			}

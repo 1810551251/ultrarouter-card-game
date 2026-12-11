@@ -375,7 +375,9 @@ deleting claimed mail does not erase consumption markers.
 
 ## Account-targeted daily supply (2026-12-11)
 
-`STARFROSTPILOT` and the original account-specific code redeem the same bundle for one fixed host account. The server compares a SHA-256 pseudonym of the authenticated numeric user ID with the release's recipient reference. Other accounts receive the ordinary unavailable-code error, even when they enter a valid code. The pseudonym avoids a literal ID in the catalog. Short numeric IDs can be recovered by enumeration.
+Catalog IDs starting with `harbor-` require a matching recipient. The only registered gift in this series is `harbor-daily-supply` (星霜内测礼包). The server rejects unregistered IDs in this series. The other four catalog gifts are available to all accounts during their listed dates.
+
+`STARFROSTPILOT` and the original account-specific code redeem the same bundle for one fixed host account. The server hashes the catalog ID and the authenticated numeric user ID with SHA-256, then compares the result with the release's recipient reference. Other accounts receive the ordinary unavailable-code error, even when they enter a valid code. Short numeric IDs can be recovered by enumeration.
 
 The first claim is available from 2026-12-11 Beijing time. Both codes share the original account's daily claim marker, including claims recorded before upgrading. Each successful claim grants 30 stamina packs, 30 SSR choice chests, 200 cultivation choice chests, 100 SR choice chests, 200 S choice chests and 4 gold pouches. A capacity error leaves the entire bundle available for retry.
 

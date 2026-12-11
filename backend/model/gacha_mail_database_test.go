@@ -450,7 +450,7 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		const code = "STARFROSTPILOT"
 		now := time.Date(2026, 12, 11, 23, 59, 59, 0, now.Location())
 		owner := gachaUser(t)
-		model.SetGachaPilotTestRecipient(t, owner.Id)
+		model.SetGachaHarborSupplyTestRecipient(t, owner.Id)
 		other := gachaUser(t)
 		before := gachaState(t, owner.Id, now)
 		otherBefore := gachaState(t, other.Id, now)
