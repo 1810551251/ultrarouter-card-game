@@ -55,6 +55,8 @@ jobs:
             -v "$RUNNER_TEMP/ui-changes.json:/ui-changes.json:ro" \
             -v "$PWD:/workspace" -w /workspace node:24-bookworm-slim \
             sh -c 'npm ci --ignore-scripts && if [ "$FULL_UI" = true ]; then npm run test:all-ui; else npm test -- --files /ui-changes.json; fi'
+      - name: Verify the battle image preflight with the Node 24 test image
+        run: sh scripts/check-battle-image.sh node:24-bookworm-slim
   consolidated-database:
     runs-on: ubuntu-latest
     timeout-minutes: 150
