@@ -179,7 +179,8 @@ test("collection and partner bonuses use ownership, not the four deployed slots"
   const mine = state.girls.c01, girl = catalog.GIRLS.find(entry => entry.id === "c01");
   mine.star = 6;
   state.squad = [];
-  const attack = girl.base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk) * (1 + 5 * catalog.GROWTH.starStatGrow.atk);
+  // c01's star route boosts special attack; physical attack keeps level growth only.
+  const attack = girl.base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk);
   state.girls.c11 = { ...owned(0, 0), shards: 250 };
   assert.deepEqual(plain(view.codexBonuses()), { hp: 0, atk: 3, def: 0 });
   assert.equal(view.collectionBond("c01").percent, 0);
@@ -205,7 +206,7 @@ test("collection and partner bonuses use ownership, not the four deployed slots"
   }
 });
 
-test("fellowships add before the per-stat cap; all four role milestones describe live effects", context => {
+test("fellowships add before the per-stat cap; card star routes describe live effects", context => {
   const { view, state, document } = workshop(context);
   const hero = catalog.GIRLS.find(girl => girl.id === "c04");
   state.squad = [];
@@ -216,20 +217,21 @@ test("fellowships add before the per-stat cap; all four role milestones describe
   const bonuses = view.collectionBonds(hero.id);
   assert.equal(bonuses.length, 6);
   assert.ok(bonuses.filter(bond => bond.spec.stat === "atk").reduce((total, bond) => total + bond.percent, 0) > rules.bond_cap);
-  const rawAtk = hero.base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk) * (1 + 11 * catalog.GROWTH.starStatGrow.atk);
-  assert.equal(view.finalStats(hero.id).atk, Math.round(rawAtk * 1.30) + view.codexBonuses().atk);
+  const rawAtk = hero.base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk);
+  // c04 gains 6%, 5%, and 7% attack at stars 4, 7, and 10, after flat bonuses.
+  assert.equal(view.finalStats(hero.id).atk, Math.round((rawAtk * 1.30 + view.codexBonuses().atk) * 1.18));
   state.girls.c04.star = 9;
   view.openWorkshop("c04");
   const steps = view.starMilestones("c04");
-  assert.deepEqual(plain(steps.map(step => step.active)), [true, true, true, false]);
-  assert.deepEqual(plain(steps.map(step => step.effect)), ["rage", "skill", "leech", "rage_gain"]);
+  assert.deepEqual(plain(steps.map(({star,stat,percent}) => ({star,stat,percent}))), rules.star_growth.routes.c04);
+  assert.deepEqual(plain(steps.map(step => step.active)), [true, true, true, true, true, true, false, false, false]);
   for (const step of steps) {
     const node = document.querySelector(`#modal-box [data-star-milestone="${step.star}"]`);
     assert.ok(node.textContent.includes(step.name) && node.textContent.includes(step.description));
   }
   view.openGirl("c28");
   assert.equal(document.body.dataset.page, "page-codex", "an unowned card opens its atlas dossier");
-  assert.equal(document.querySelectorAll("#codex-detail [data-star-milestone]").length, 4, "even an unowned card previews its route in the codex");
+  assert.equal(document.querySelectorAll("#codex-detail [data-star-milestone]").length, 4, "an unowned card retains its four design milestones in the codex");
   assert.ok(document.querySelector("#modal-mask").classList.contains("hidden"));
 });
 
@@ -249,7 +251,7 @@ test("the item guide includes stellar quality and covers actual equipment and dr
   for (const rewards of [equipment.drops.campaign_boss, equipment.drops.rift, equipment.drops.nightmare]) assert.ok(rewards.gear_rivet > 0);
 });
 
-test("the bag shows real forge stock and complete recipes, with distinct quality emblems and five gem cuts", context => {
+test("the bag shows real forge stock and complete recipes, with distinct rank emblems and five gem cuts", context => {
   const { view, state, document } = workshop(context);
   state.mats = { gear_plate: 4, gear_thread: 1, gear_rivet: 0, shard_dust: 9, shard_dust_sr: 13 };
   view.renderBag();
@@ -267,14 +269,16 @@ test("the bag shows real forge stock and complete recipes, with distinct quality
     box.innerHTML = view.atelierIcon(id);
     return box.firstElementChild;
   };
-  const emblems = new Set();
+  const emblems = new Map();
   for (const [quality, grade] of Object.entries(atlas.qualities)) {
     const [id] = Object.entries(atlas.items).find(([, item]) => item.quality === quality);
     const mark = icon(id);
     assert.ok(mark.getAttribute("aria-label").includes(grade.name));
-    emblems.add(mark.querySelector(".at-emblem").dataset.art);
+    const emblem = mark.querySelector(".at-emblem").dataset.art;
+    if (emblems.has(grade.rank)) assert.equal(emblem,emblems.get(grade.rank),"legacy quality aliases retain the same rank emblem");
+    emblems.set(grade.rank,emblem);
   }
-  assert.equal(emblems.size, Object.keys(atlas.qualities).length);
+  assert.equal(new Set(emblems.values()).size, new Set(Object.values(atlas.qualities).map(grade=>grade.rank)).size);
   const shapes = Object.keys(rules.artifacts.gem_sets).map(id => icon(id).querySelector(".at-plate").getAttribute("style"));
   assert.equal(new Set(shapes).size, 5, "element is shown by the cut, not by the quality frame");
 });
@@ -283,7 +287,7 @@ test("an old weapon is not strengthened twice and gear resonance only counts eli
   const { state, view } = workshop(context), hero = state.girls.c01, base = catalog.GIRLS.find(girl => girl.id === "c01").base;
   hero.star = 12;
   hero.weapon_level = 10;
-  const rawAtk = base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk) * (1 + 11 * catalog.GROWTH.starStatGrow.atk);
+  const rawAtk = base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk);
   const empty = { hp: 0, atk: 0, def: 0, spd: 0, cr: 0, cd: 0 };
   assert.deepEqual(plain(view.boundGearBonuses("c01", hero)), empty);
   assert.equal(view.finalStats("c01").atk, Math.round(rawAtk * 1.20) + 3);
@@ -556,7 +560,7 @@ test("12-star quotes protect next-star shards and the last potential node", cont
   assert.equal(button("star").disabled, true);
   assert.equal(document.querySelectorAll(".star-grades .is-lit").length, 12);
   assert.ok(document.querySelector('[data-star-prestige="crown"]'));
-  assert.deepEqual([...document.querySelectorAll("#modal-box [data-star-milestone]")].map(node => Number(node.dataset.starMilestone)), [3, 6, 9, 12]);
+  assert.deepEqual([...document.querySelectorAll("#modal-box [data-star-milestone]")].map(node => Number(node.dataset.starMilestone)), rules.star_growth.routes.c01.map(step => step.star));
   assert.equal(view.shardReserve(girl, card), 0);
   view.selectWorkshopTab("potential");
   assert.equal(button("potential_unlock").disabled, false);
@@ -616,7 +620,10 @@ test("artifact sets use equipped pieces on one card, accumulate thresholds and s
   assert.deepEqual(plain(view.artifactBonuses(hero)), { hp: 0, atk: 15, def: 0, spd: 1, cr: 6, cd: 0 });
   const mixed = view.finalStats("c01");
   assert.ok(mixed.atk < full.atk);
-  assert.equal(mixed.spd, full.spd + 4 + equipment.refinement.gems.wind.base);
+  const baseSpeed = catalog.GIRLS.find(girl=>girl.id==='c01').base.spd * (1 + 59 * catalog.GROWTH.levelStatGrow.spd);
+  // The 3% and 4% star bonuses apply after gem and set additions, before rounding.
+  assert.equal(full.spd, Math.round(baseSpeed * 1.07));
+  assert.equal(mixed.spd, Math.round((baseSpeed + 4 + equipment.refinement.gems.wind.base) * 1.07));
   assert.equal(mixed.cd, full.cd - 24);
   hero.chips = [];
   hero.gems = ["ruby", "ruby", ""];

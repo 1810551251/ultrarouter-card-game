@@ -25,7 +25,10 @@ test("mail attachments remain pending until the server receipt, with a single ID
   let finish; const calls = [];
   window.Store.mutate = (action,fields) => { calls.push(JSON.parse(JSON.stringify({action,...fields}))); return new Promise(resolve => finish=resolve); };
   assert.equal(document.querySelector("[data-harbor-mail-badge]").textContent,"1");
-  window.SAVE.gold = 1_000_000_000;
+  window.SAVE.gold = 1_000_000_000_000_000 - message.resources.gold;
+  window.renderHarborMailBadge();
+  assert.equal(document.querySelector('[data-harbor-mail-badge]').hidden,false,'attachments that exactly fit remain claimable');
+  window.SAVE.gold++;
   window.renderHarborMailBadge();
   assert.equal(document.querySelector("[data-harbor-mail-badge]").hidden,true);
   window.SAVE.gold = 0;

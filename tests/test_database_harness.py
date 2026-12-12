@@ -81,7 +81,7 @@ class DatabaseHarnessTests(unittest.TestCase):
                     'TestGachaMobileUIMaintenanceMailRetriesFullInboxAndRepairsReceipt',
                     'TestChoiceChestEveryQualityMatchesReward', 'TestChoiceChestInvalidChoicesAndFields', 'TestChoiceChestFailureDoesNotConsumeInventory',
                     'TestChoiceChestCardPoolsUseWholeCardUnlockCost', 'TestChoiceChestAllCultivationMaterialsAndAtomicBatch',
-                    'TestGachaRedeemCodeLengthAndCatalogLookup',
+                    'TestGachaRedeemCodeLengthAndCatalogLookup', 'TestGachaLimitedGoldUnits',
                     'TestGachaSignedGiftRequiresHostTrust', 'TestGachaSignedGiftValidatesAccountSignatureAndEnvelope',
                     'TestGachaSignedGiftIdentityAndCapacityAreAtomic',
                     'TestGachaChoiceSupplyCalendarAndDurableMarkers', 'TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility', 'TestGachaChoiceSupplyTargetAccount',
