@@ -157,7 +157,7 @@ SCOPED_FILES = {
         'tests/detail-contrast-check.js', 'tests/cultivation-check.js',
         'tests/refinement-check.js', 'tests/training-check.js',
         'tests/artifact-grades-check.js', 'tests/cases-check.js', 'tests/vigil-check.js', 'tests/dispatch-check.js', 'tests/cipher-check.js',
-        'tests/test_release_privacy.py', 'tests/test_preview.py', 'tests/test_expansion_evidence.py', 'tests/test_release_selection.py',
+        'tests/test_release_privacy.py', 'tests/test_preview.py', 'tests/test_expansion_evidence.py', 'tests/test_release_selection.py', 'tests/viewport-check.js',
         'tests/festival-check.js', 'tests/captain-check.js', 'tests/voyage-check.js', 'tests/fleet-check.js', 'tests/mail-check.js',
         'tests/ladder-rewards-check.js', 'tests/squad-drag-check.js', 'tests/guild-growth-check.js',
         'tests/unit-catalog-check.js', 'tests/battle-formation-check.js', 'tests/battle-motion-check.js', 'tests/battle-menu-check.js',
