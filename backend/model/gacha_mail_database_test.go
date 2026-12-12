@@ -403,9 +403,11 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		require.Equal(t, paid.Save.Gold+1, state.Gold)
 		require.Equal(t, paid.Save.Mats, state.Mats)
 		require.Equal(t, "2026-12-12", next.Save.Mailbox.DailyRedeemed[fmt.Sprintf("daily-choice-supply-account-%d", owner.Id)])
+		chest, material, quantity := "cultivation_choice_chest", "forge_ore", 50
 		delete(state.Girls, "c04")
 		state.Mats["ssr_choice_chest"] = 2
-		state.Mats["forge_ore"] = 1_000_000_000 - 49
+		state.Mats[chest] = quantity
+		state.Mats[material] = 1_000_000_000 - quantity + 1
 		seedGachaState(t, owner.Id, state)
 		item, choice := "ssr_choice_chest", "c04"
 		open := model.GachaActionIntent{Action: "choice_chest_open", ItemID: &item, Choice: &choice, RequestID: uuid.NewString()}
@@ -424,18 +426,17 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		require.Zero(t, duplicate.Save.Mats[item])
 		_, err = model.ApplyGachaAction(owner.Id, model.GachaActionIntent{Action: "choice_chest_open", ItemID: &item, Choice: &choice, RequestID: uuid.NewString()}, tomorrow)
 		require.ErrorIs(t, err, model.ErrGachaFunds)
-		item, choice, quantity := "cultivation_choice_chest", "forge_ore", 50
-		batch := model.GachaActionIntent{Action: "choice_chest_open", ItemID: &item, Choice: &choice, Count: &quantity, RequestID: uuid.NewString()}
+		batch := model.GachaActionIntent{Action: "choice_chest_open", ItemID: &chest, Choice: &material, Count: &quantity, RequestID: uuid.NewString()}
 		_, err = model.ApplyGachaAction(owner.Id, batch, tomorrow)
 		require.ErrorIs(t, err, model.ErrGachaCapacity)
 		unpaid := gachaState(t, owner.Id, tomorrow)
 		require.Equal(t, duplicate.Save.Mats, unpaid.Mats)
-		unpaid.Mats["forge_ore"]--
+		unpaid.Mats[material]--
 		seedGachaState(t, owner.Id, unpaid)
 		last, err := model.ApplyGachaAction(owner.Id, batch, tomorrow)
 		require.NoError(t, err)
-		require.Equal(t, 1_000_000_000, last.Save.Mats["forge_ore"])
-		require.Equal(t, unpaid.Mats[item]-50, last.Save.Mats[item])
+		require.Equal(t, 1_000_000_000, last.Save.Mats[material])
+		require.Equal(t, unpaid.Mats[chest]-quantity, last.Save.Mats[chest])
 		replay, err = model.ApplyGachaAction(owner.Id, batch, tomorrow)
 		require.NoError(t, err)
 		assertGachaWireEqual(t, last, replay)
