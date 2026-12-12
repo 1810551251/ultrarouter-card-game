@@ -250,33 +250,71 @@ async function checkPhoneRotation(page) {
     width,height,screenWidth:width,screenHeight:height,mobile:true,deviceScaleFactor:2,screenOrientation:{type,angle}
   });
   const geometry=()=>page.evaluate(()=>({layout:document.documentElement.clientWidth,visible:visualViewport.width,scale:visualViewport.scale,
-    navbar:getComputedStyle(document.getElementById('navbar')).position,screenWidth:screen.width}));
+    navbar:getComputedStyle(document.getElementById('navbar')).position,screenWidth:screen.width,
+    height:visualViewport.height,app:document.getElementById('app').getBoundingClientRect().toJSON(),
+    controls:document.getElementById('landscape-controls').getBoundingClientRect().toJSON()}));
+  const fits=async(width)=>{
+    const result=await geometry();
+    assert.equal(result.layout,width,JSON.stringify(result));
+    assert.ok(Math.abs(result.scale-1)<.01,JSON.stringify(result));
+    assert.ok(Math.abs(result.visible-width)<2,JSON.stringify(result));
+    assert.ok(Math.abs(result.app.width-width)<2,JSON.stringify(result));
+    assert.ok(Math.abs(result.app.bottom-result.height)<2,JSON.stringify(result));
+    assert.ok(Math.abs(result.app.top-result.controls.height)<2,JSON.stringify(result));
+    return result;
+  };
   await rotate(390,844,'portraitPrimary',0);
   await page.evaluate(()=>nav('page-home'));
   await page.waitForFunction(()=>document.documentElement.clientWidth===390);
-  const portrait=await geometry();
+  const portrait=await fits(390);
   await rotate(844,390,'landscapePrimary',90);
-  await page.waitForFunction(()=>document.documentElement.clientWidth===1280);
-  const landscape=await geometry();
-  assert.ok(Math.abs(landscape.visible*landscape.scale-844)<2,JSON.stringify(landscape));
-  assert.ok(Math.abs(landscape.visible-landscape.layout)<2,JSON.stringify(landscape));
-  assert.notEqual(landscape.navbar,portrait.navbar);
+  await page.locator('#landscape-fullscreen').waitFor({state:'visible'});
+  const landscape=await fits(844);
+  assert.ok(landscape.controls.height>=44);
   await page.locator('#navbar button:visible').first().tap();
+  await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+  await fits(844);
+  // Back/Escape must not trap the player in fullscreen on their next game action.
+  await page.evaluate(()=>document.exitFullscreen());
+  await page.locator('#landscape-fullscreen').waitFor({state:'visible'});
+  await page.locator('#navbar button:visible').first().tap();
+  assert.equal(await page.evaluate(()=>!!document.fullscreenElement),false);
+  await page.locator('#landscape-fullscreen').tap();
   await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
   await rotate(390,844,'portraitPrimary',0);
   await page.waitForFunction(()=>!document.fullscreenElement && document.documentElement.clientWidth===390 && Math.abs(visualViewport.scale-1)<.01);
-  const restored=await geometry();
+  const restored=await fits(390);
   assert.equal(restored.navbar,portrait.navbar);
+  // A browser toolbar changing the available height must not scale the game.
+  await session.send('Emulation.setDeviceMetricsOverride',{
+    width:844,height:300,screenWidth:844,screenHeight:390,mobile:true,deviceScaleFactor:2,
+    screenOrientation:{type:'landscapePrimary',angle:90}
+  });
+  await page.waitForFunction(()=>innerHeight===300);
+  const toolbar=await fits(844);
+  // Opening the keyboard in portrait is not a device rotation.
+  await session.send('Emulation.setDeviceMetricsOverride',{
+    width:390,height:280,screenWidth:390,screenHeight:844,mobile:true,deviceScaleFactor:2,
+    screenOrientation:{type:'portraitPrimary',angle:0}
+  });
+  await page.waitForFunction(()=>!document.documentElement.classList.contains('mobile-landscape'));
+  await fits(390);
   await page.evaluate(()=>{
     for(const method of ['requestFullscreen','webkitRequestFullscreen']) Object.defineProperty(document.documentElement,method,{configurable:true,value:undefined});
   });
   await rotate(740,360,'landscapePrimary',90);
-  await page.waitForFunction(()=>document.documentElement.clientWidth===1280);
-  const fallback=await geometry();
-  assert.ok(Math.abs(fallback.visible*fallback.scale-740)<2);
-  assert.ok(Math.abs(fallback.visible-fallback.layout)<2);
+  await page.waitForFunction(()=>document.documentElement.clientWidth===740);
+  const fallback=await fits(740);
+  assert.equal(fallback.controls.height,0);
   assert.equal(await page.evaluate(()=>!!document.fullscreenElement),false);
-  report.checks.push({label:'phone rotation, fullscreen gesture, desktop navigation and portrait restoration',passed:true,portrait,landscape,restored,fallback});
+  // Opening the link while the phone is already horizontal follows the same path.
+  await page.reload();await seed(page);
+  await page.locator('#landscape-fullscreen').waitFor({state:'visible'});
+  await fits(740);
+  await page.locator('#landscape-fullscreen').tap();
+  await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+  await fits(740);
+  report.checks.push({label:'native phone sizing, rotation, touch fullscreen, manual exit, toolbar, keyboard, unsupported API and landscape load',passed:true,portrait,landscape,restored,toolbar,fallback});
   await session.detach();
 }
 
