@@ -40,8 +40,9 @@ func TestGachaRedeemCodeLengthAndCatalogLookup(t *testing.T) {
 	require.Empty(t, state.Mailbox.DailyRedeemed)
 	for _, legacy := range []string{"STARFROST2026", "VOYAGEGIFT"} {
 		intent := mailTestIntent("redeem_code", legacy)
-		require.NoError(t, applyGachaMail(state, 1, intent, &GachaActionResult{}, now))
 		require.ErrorIs(t, applyGachaMail(state, 1, intent, &GachaActionResult{}, now), ErrGachaRedeemCode)
+		require.Empty(t, state.Mailbox.Redeemed)
+		require.Empty(t, state.Mailbox.DailyRedeemed)
 	}
 }
 
@@ -256,35 +257,37 @@ func TestGachaMobileUIMaintenanceMailRetriesFullInboxAndRepairsReceipt(t *testin
 }
 
 func TestGachaChoiceSupplyCalendarAndDurableMarkers(t *testing.T) {
+	const owner = 1
+	SetGachaHarborSupplyTestRecipient(t, owner)
 	beforeLaunch := time.Date(2026, 12, 8, 15, 59, 59, 0, time.UTC)
 	launch := beforeLaunch.Add(time.Second)
 	state := newGachaState(beforeLaunch)
 	require.NoError(t, syncGachaCaptain(state))
 	require.NoError(t, normalizeGachaProgression(state, beforeLaunch, DefaultGachaProgressionConfig()))
-	daily := mailTestIntent("redeem_code", "  starfrostDaily  ")
+	daily := mailTestIntent("redeem_code", "  starfrostpilot  ")
 	require.ErrorIs(t, applyGachaMail(state, 1, daily, &GachaActionResult{}, beforeLaunch), ErrGachaRedeemCode)
-	stamina := state.Stamina
+	gold := state.Gold
+	beforeMats := maps.Clone(state.Mats)
 	require.NoError(t, applyGachaMail(state, 1, daily, &GachaActionResult{}, launch))
-	require.Equal(t, "2026-12-09", state.Mailbox.DailyRedeemed["daily-choice-supply-2026"])
-	require.Equal(t, 1, state.Mats["ssr_choice_chest"])
-	require.Equal(t, 3, state.Mats["stamina_pack_120"])
-	require.Equal(t, 10, state.Mats["cultivation_choice_chest"])
-	require.Equal(t, stamina, state.Stamina)
+	require.Equal(t, "2026-12-09", state.Mailbox.DailyRedeemed[gachaSupplyLegacyID(owner)])
+	require.Equal(t, gold+1, state.Gold)
+	require.Equal(t, beforeMats, state.Mats)
 	require.ErrorIs(t, applyGachaMail(state, 1, daily, &GachaActionResult{}, launch.Add(24*time.Hour-time.Second)), ErrGachaRedeemCode)
-	require.NoError(t, applyGachaMail(state, 1, mailTestIntent("mail_delete_read", ""), &GachaActionResult{}, launch))
+	require.ErrorIs(t, applyGachaMail(state, 1, mailTestIntent("redeem_code", "STARFROSTDAILY"), &GachaActionResult{}, launch), ErrGachaRedeemCode)
 	raw, err := json.Marshal(state)
 	require.NoError(t, err)
 	var restored GachaGameState
 	require.NoError(t, json.Unmarshal(raw, &restored))
 	require.ErrorIs(t, applyGachaMail(&restored, 1, daily, &GachaActionResult{}, launch), ErrGachaRedeemCode)
 	require.NoError(t, applyGachaMail(&restored, 1, daily, &GachaActionResult{}, launch.Add(24*time.Hour)))
-	require.Equal(t, 2, restored.Mats["ssr_choice_chest"])
+	require.Equal(t, gold+2, restored.Gold)
+	require.Equal(t, beforeMats, restored.Mats)
 	require.ErrorIs(t, applyGachaMail(&restored, 1, daily, &GachaActionResult{}, launch), ErrGachaRedeemCode, "clock rollback must not reset a consumed day")
 	for day := 2; day < 32; day++ {
 		require.NoError(t, applyGachaMail(&restored, 1, daily, &GachaActionResult{}, launch.AddDate(0, 0, day)))
 	}
 	require.Len(t, restored.Mailbox.DailyRedeemed, 1, "the ledger stores one date per activity, not one marker per day")
-	require.Equal(t, 32, restored.Mats["ssr_choice_chest"])
+	require.Equal(t, gold+32, restored.Gold)
 }
 
 // Use an isolated test account for both unit and database redemption tests.
@@ -332,16 +335,14 @@ func TestGachaChoiceSupplyTargetAccount(t *testing.T) {
 	legacy := mailTestIntent("redeem_code", fmt.Sprintf("STARFROST%dDAILY", owner))
 	require.ErrorIs(t, applyGachaMail(state, owner+1, legacy, &GachaActionResult{}, launch), ErrGachaRedeemCode)
 	require.NoError(t, applyGachaMail(state, owner, legacy, &GachaActionResult{}, launch))
-	want := maps.Clone(before)
-	for id, count := range map[string]int{"stamina_pack_120": 30, "ssr_choice_chest": 30, "cultivation_choice_chest": 200, "sr_choice_chest": 100, "s_choice_chest": 200, "gold_pouch": 4} {
-		want[id] += count
-	}
-	require.Equal(t, want, state.Mats)
-	require.Equal(t, gold, state.Gold)
+	require.Equal(t, before, state.Mats)
+	require.Equal(t, gold+1, state.Gold)
 	require.Equal(t, stamina, state.Stamina)
 	require.Equal(t, "2026-12-11", state.Mailbox.DailyRedeemed[giftID])
 	require.ErrorIs(t, applyGachaMail(state, owner, intent, &GachaActionResult{}, launch.Add(24*time.Hour-time.Second)), ErrGachaRedeemCode)
 	require.NoError(t, applyGachaMail(state, owner, intent, &GachaActionResult{}, launch.Add(24*time.Hour)))
+	require.Equal(t, before, state.Mats)
+	require.Equal(t, gold+2, state.Gold)
 	require.Equal(t, "2026-12-12", state.Mailbox.DailyRedeemed[giftID])
 }
 
@@ -352,7 +353,7 @@ func TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility(t *testing.T) {
 	const owner = 73
 	SetGachaHarborSupplyTestRecipient(t, owner)
 	exclusive := mailTestIntent("redeem_code", "STARFROSTPILOT")
-	state.Mats["cultivation_choice_chest"] = gachaMaxResource - 199
+	state.Gold = gachaMaxResource
 	before, err := json.Marshal(state)
 	require.NoError(t, err)
 	out := &GachaActionResult{}
@@ -361,14 +362,15 @@ func TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility(t *testing.T) {
 	require.NoError(t, err)
 	require.JSONEq(t, string(before), string(after))
 	require.Empty(t, out.Drops)
-	state.Mats["cultivation_choice_chest"]--
+	state.Gold--
 	require.NoError(t, applyGachaMail(state, owner, exclusive, &GachaActionResult{}, now))
-	require.Equal(t, gachaMaxResource, state.Mats["cultivation_choice_chest"])
+	require.Equal(t, gachaMaxResource, state.Gold)
 	daily := mailTestIntent("redeem_code", "STARFROSTDAILY")
-	require.ErrorIs(t, applyGachaMail(state, owner, daily, &GachaActionResult{}, now), ErrGachaCapacity)
-	require.NotContains(t, state.Mailbox.DailyRedeemed, "daily-choice-supply-2026")
+	require.ErrorIs(t, applyGachaMail(state, owner, daily, &GachaActionResult{}, now), ErrGachaRedeemCode)
 	require.Equal(t, gachaDay(now), state.Mailbox.DailyRedeemed[gachaSupplyLegacyID(owner)])
-	state.Mats["cultivation_choice_chest"] -= 10
-	require.NoError(t, applyGachaMail(state, owner, daily, &GachaActionResult{}, now))
-	require.Equal(t, gachaMaxResource, state.Mats["cultivation_choice_chest"])
+	require.ErrorIs(t, applyGachaMail(state, owner, exclusive, &GachaActionResult{}, now), ErrGachaRedeemCode)
+	state.Gold--
+	require.NoError(t, applyGachaMail(state, owner, exclusive, &GachaActionResult{}, now.Add(24*time.Hour)))
+	require.Equal(t, gachaMaxResource, state.Gold)
+	require.Equal(t, gachaDay(now.Add(24*time.Hour)), state.Mailbox.DailyRedeemed[gachaSupplyLegacyID(owner)])
 }

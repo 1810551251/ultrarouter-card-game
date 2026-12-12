@@ -86,7 +86,7 @@ class DatabaseHarnessTests(unittest.TestCase):
                     'TestGachaSignedGiftIdentityAndCapacityAreAtomic',
                     'TestGachaChoiceSupplyCalendarAndDurableMarkers', 'TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility', 'TestGachaChoiceSupplyTargetAccount',
                     'TestGachaChoiceSupplyUnregisteredHarborGift',
-                    'TestGachaOneTimeGiftRewardsAndDurableConsumption', 'TestGachaOneTimeGiftCapacityFailureKeepsRewardsAndEligibility'}
+                    'TestGachaRevokedOneTimeGiftCodeStaysDisabled', 'TestGachaRevokedOneTimeGiftCodeDoesNotGrantAtCapacityBoundary'}
         self.assertEqual({name for name in names if selected.fullmatch(name)}, expected)
         for name in ('TestGachaHighSeasCombatMatrix', 'TestGachaHighSeasAllRouteCombatCoverage',
                      'TestGachaBattleDeterministicAndReadOnly', 'TestReviewUpgradeLegacy'):
