@@ -290,17 +290,23 @@ func TestGachaChoiceSupplyCalendarAndDurableMarkers(t *testing.T) {
 	require.Equal(t, gold+32*gachaGoldUnit, restored.Gold)
 }
 
-// Use an isolated test account for both unit and database redemption tests.
-// These tests run serially and restore the release recipient on return.
 func SetGachaLimitedTestCode(t *testing.T, id, code string) {
 	t.Helper()
 	prior := gachaLimitedCodes
-	gachaLimitedCodes = map[string]gachaLimitedCode{strings.ToUpper(code): {
-		gachaGiftCode: gachaGiftCode{ID: id, Code: code, Starts: "2026-11-27", Ends: "2026-11-27", Resources: map[string]int{"break_seal": 1}}, Stock: 1,
-	}}
+	data := fmt.Sprintf(`[{"id":%q,"code":%q,"starts":"2026-11-27","ends":"2026-11-27","stock":1,"exact_gold":true,"resources":{"gold":10000,"stamina_pack_30":1}}]`, id, code)
+	gachaLimitedCodes = loadGachaLimitedCodes([]byte(data))
 	t.Cleanup(func() { gachaLimitedCodes = prior })
 }
 
+func TestGachaLimitedGoldUnits(t *testing.T) {
+	SetGachaLimitedTestCode(t, uuid.NewString(), "test-exact")
+	require.Equal(t, map[string]int{"gold": 10_000, "stamina_pack_30": 1}, gachaLimitedCodes["TEST-EXACT"].Resources)
+	codes := loadGachaLimitedCodes([]byte(`[{"id":"scaled","code":"test-scaled","starts":"2026-11-27","ends":"2026-11-27","stock":1,"resources":{"gold":10000}}]`))
+	require.Equal(t, 10_000*gachaGoldUnit, codes["TEST-SCALED"].Resources["gold"])
+}
+
+// Use an isolated test account for both unit and database redemption tests.
+// These tests run serially and restore the release recipient on return.
 func SetGachaHarborSupplyTestRecipient(t *testing.T, userID int) {
 	t.Helper()
 	previous := gachaHarborSupplyRecipient

@@ -19,7 +19,8 @@ type GachaLimitedStock struct {
 
 type gachaLimitedCode struct {
 	gachaGiftCode
-	Stock int `json:"stock"`
+	Stock     int  `json:"stock"`
+	ExactGold bool `json:"exact_gold,omitempty"`
 }
 
 var ErrGachaSoldOut = errors.New("limited gift sold out")
@@ -27,9 +28,11 @@ var ErrGachaSoldOut = errors.New("limited gift sold out")
 //go:embed catalogs/gacha_limited_codes.json
 var gachaLimitedJSON []byte
 
-var gachaLimitedCodes = func() map[string]gachaLimitedCode {
+var gachaLimitedCodes = loadGachaLimitedCodes(gachaLimitedJSON)
+
+func loadGachaLimitedCodes(data []byte) map[string]gachaLimitedCode {
 	var codes []gachaLimitedCode
-	if err := common.Unmarshal(gachaLimitedJSON, &codes); err != nil {
+	if err := common.Unmarshal(data, &codes); err != nil {
 		panic(err)
 	}
 	index := map[string]gachaLimitedCode{}
@@ -45,16 +48,18 @@ var gachaLimitedCodes = func() map[string]gachaLimitedCode {
 		if !validID.MatchString(gift.ID) || ids[gift.ID] || gift.Daily || code == "" || len(code) > 40 || reserved[code] || strings.HasPrefix(code, strings.ToUpper(gachaSealedGiftPrefix)) || strings.HasPrefix(code, strings.ToUpper(gachaLegacyGiftPrefix)) || startErr != nil || endErr != nil || gift.Starts > gift.Ends || gift.Stock < 1 || gift.Stock > gachaMaxResource || len(gift.Resources) == 0 {
 			panic("invalid limited gift catalog")
 		}
+		if !gift.ExactGold {
+			scaleGachaGold(gift.Resources)
+		}
 		for id, amount := range gift.Resources {
-			if _, ok := gachaMailResource(&GachaGameState{}, id); !ok || amount < 1 || amount > gachaMaxResource {
+			if _, ok := gachaMailResource(&GachaGameState{}, id); !ok || amount < 1 || amount > gachaResourceLimit(id) {
 				panic("invalid limited gift reward")
 			}
 		}
-		scaleGachaGold(gift.Resources)
 		reserved[code], ids[gift.ID], index[code] = true, true, gift
 	}
 	return index
-}()
+}
 
 func redeemGachaMail(tx *gorm.DB, state *GachaGameState, userID int, intent GachaActionIntent, out *GachaActionResult, now time.Time) error {
 	if intent.Action == "redeem_code" {

@@ -23,24 +23,27 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		return intent
 	}
 	t.Run("limited_stock_rolls_back_then_only_one_player_wins", func(t *testing.T) {
+		const pack = "stamina_pack_30"
 		id, code := uuid.NewString(), uuid.NewString()
 		model.SetGachaLimitedTestCode(t, id, code)
 		full := gachaUser(t).Id
 		state := gachaState(t, full, now)
-		state.Mats["break_seal"] = maxResource
+		state.Mats[pack] = maxResource
 		seedGachaState(t, full, state)
 		_, err := model.ApplyGachaAction(full, command("redeem_code", code), now)
 		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		require.Equal(t, state.Gold, gachaState(t, full, now).Gold)
 		type attempt struct {
-			user, before int
-			intent       model.GachaActionIntent
-			result       *model.GachaActionResult
-			err          error
+			user   int
+			before *model.GachaGameState
+			intent model.GachaActionIntent
+			result *model.GachaActionResult
+			err    error
 		}
 		start, results := make(chan struct{}), make(chan attempt, 2)
 		for range 2 {
 			user := gachaUser(t).Id
-			before := gachaState(t, user, now).Mats["break_seal"]
+			before := gachaState(t, user, now)
 			go func() {
 				<-start
 				intent := command("redeem_code", code)
@@ -55,13 +58,21 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		}
 		require.NoError(t, winner.err)
 		require.ErrorIs(t, loser.err, model.ErrGachaSoldOut)
-		require.Equal(t, winner.before+1, winner.result.Save.Mats["break_seal"])
-		require.Equal(t, loser.before, gachaState(t, loser.user, now).Mats["break_seal"])
+		require.Equal(t, winner.before.Gold+10_000, winner.result.Save.Gold)
+		require.Equal(t, winner.before.Mats[pack]+1, winner.result.Save.Mats[pack])
+		require.Equal(t, winner.before.Stamina, winner.result.Save.Stamina)
+		unpaid := gachaState(t, loser.user, now)
+		require.Equal(t, loser.before.Gold, unpaid.Gold)
+		require.Equal(t, loser.before.Mats[pack], unpaid.Mats[pack])
 		replay, err := model.ApplyGachaAction(winner.user, winner.intent, now)
 		require.NoError(t, err)
 		assertGachaWireEqual(t, winner.result, replay)
 		_, err = model.ApplyGachaAction(winner.user, command("redeem_code", code), now)
 		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
+		opened, err := model.ApplyGachaAction(winner.user, command("use_stamina_pack", pack), now)
+		require.NoError(t, err)
+		require.Equal(t, winner.before.Stamina+30, opened.Save.Stamina)
+		require.Equal(t, winner.before.Mats[pack], opened.Save.Mats[pack])
 		var stock model.GachaLimitedStock
 		require.NoError(t, model.DB.Where("id = ?", id).First(&stock).Error)
 		require.Equal(t, 1, stock.Claimed)
