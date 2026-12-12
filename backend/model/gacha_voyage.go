@@ -180,7 +180,22 @@ func buildGachaVoyage() GachaVoyageCatalog {
 	configureVoyageRewards(&book)
 	addGachaDailyDungeons(&book)
 	configureVoyageShardDrops(&book)
+	scalePrizes := func(prizes []GachaVoyagePrize) {
+		for index, prize := range prizes {
+			if prize.Item == "gold" {
+				prizes[index].Amount *= gachaGoldUnit
+			}
+		}
+	}
+	for _, chapter := range book.Chapters {
+		for _, chests := range chapter.Chests {
+			for _, chest := range chests {
+				scalePrizes(chest.Prize)
+			}
+		}
+	}
 	for _, point := range book.Stages {
+		scalePrizes(point.Prize)
 		point.SweepEnabled = point.RelicTier == 0 && slices.Contains([]string{"story", "hard", "nightmare", "resources"}, point.Kind)
 		if point.SweepEnabled {
 			point.SweepPrize = slices.Clone(point.Prize)
@@ -254,7 +269,7 @@ func grantGachaVoyagePrize(state *GachaGameState, prizes []GachaVoyagePrize) ([]
 			return nil, ErrGachaRunState
 		}
 		seen[prize.Item] = true
-		if prize.Amount < 1 || current < 0 || current > gachaMaxResource-prize.Amount {
+		if prize.Amount < 1 || current < 0 || current > gachaResourceLimit(prize.Item)-prize.Amount {
 			return nil, ErrGachaCapacity
 		}
 	}

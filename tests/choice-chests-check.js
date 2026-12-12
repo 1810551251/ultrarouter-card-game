@@ -21,9 +21,14 @@ function fixture(t) {
 }
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
-test('SR full-roster chest searches all released SR partners and sends the selected whole card',async t=>{
+test('all-card chest includes released partners across prefixes and rarities',t=>{
+  const {a}=fixture(t),catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
+  assert.deepEqual(plain(a.choiceChestSpec('all_card_choice_chest').choices),catalog.GIRLS.map(g=>g.id));
+});
+
+test('SR chest searches c-series SR partners and sends the selected whole card',async t=>{
   const {a,d,w,save,calls,pending}=fixture(t),catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
-  const pool=catalog.GIRLS.filter(g=>g.rarity==='SR'),card=pool.find(g=>g.sources.includes('voyage'));
+  const pool=catalog.GIRLS.filter(g=>g.rarity==='SR'&&g.id.startsWith('c')),card=pool[0];
   save.mats.sr_choice_chest=20;
   assert.deepEqual(plain(a.choiceChestSpec('sr_choice_chest').choices),pool.map(g=>g.id));
   a.renderBag();
@@ -39,10 +44,10 @@ test('SR full-roster chest searches all released SR partners and sends the selec
   assert.equal(d.querySelector('.choice-chest-result .choice-chest-card-portrait').alt,card.name+'整卡');
 });
 
-test('SSR choice covers every non-world SSR and previews duplicate shards at full synthesis cost', async t=>{
+test('SSR choice covers c-series non-world SSR and previews duplicate shards at full synthesis cost', async t=>{
   const {a,d,save,calls,pending}=fixture(t), catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
   save.mats.ssr_choice_chest=10;
-  const expected=catalog.GIRLS.filter(g=>g.rarity==='SSR'&&!g.sources?.includes('world')).map(g=>g.id);
+  const expected=catalog.GIRLS.filter(g=>g.rarity==='SSR'&&g.id.startsWith('c')&&!g.sources?.includes('world')).map(g=>g.id);
   assert.deepEqual(plain(a.choiceChestSpec('ssr_choice_chest').choices),expected);
   const id=expected[0];save.girls[id]={star:3,level:1,shards:7,copies:2};
   a.openChoiceChest('ssr_choice_chest');
@@ -94,22 +99,23 @@ test('cultivation choices expose all configured materials and batch only server-
   pending.shift()(null);await request;assert.equal(d.querySelector('[data-choice-chest-quantity]').disabled,false);
 });
 
-test('exactly 18 fixed-quality chests have valid choices, matching atlas cells and only authorized shop grants',()=>{
-  const expected={gems:['purple','gold','orange','red','stellar'],chips:['gold','orange','red','stellar','galaxy','apocalypse','chaos','origin'],curios:['orange','red','stellar','galaxy','apocalypse']};
-  assert.equal(chests.length,18);
+test('exactly 24 fixed-quality chests have valid choices, matching atlas cells and only authorized shop grants',()=>{
+  const expected={gems:['purple','gold','orange','red','stellar','radiant'],chips:['gold','orange','red','stellar','galaxy','apocalypse','chaos','origin','radiant','oracle','genesis'],curios:['orange','red','stellar','galaxy','apocalypse','radiant','oracle']};
+  assert.equal(chests.length,24);
   const manifest=JSON.parse(read('assets/ui/items/manifest.json'));
   for(const [kind,qualities] of Object.entries(expected))assert.deepEqual(chests.filter(([,v])=>v.choice_chest.kind===kind).map(([,v])=>v.quality),qualities);
   for(const [i,[id,item]] of chests.entries()) {
     const rulesName={gems:'gems',chips:'chips_v4',curios:'curios'}[item.choice_chest.kind];
     const qualityName=profile[rulesName].qualities.find(q=>q.id===item.quality).name;
     assert.equal(item.name,qualityName+{gems:'宝石',chips:'芯片',curios:'奇物'}[item.choice_chest.kind]+'自选宝箱');
-    assert.match(item.use,/自选1件/);assert.match(item.effect,/奖励品质固定/);
+    assert.match(item.use,/自选[1一]件/);assert.match(item.effect,/固定/);
     assert.equal([item.name,item.use,item.effect].some(text=>text.includes('?')),false,id+' corrupted Chinese text');
-    assert.deepEqual(manifest.sprites[id],{sheet:'choice-chests',cell:i});
+    const original={radiant:'stellar',oracle:'apocalypse',genesis:'origin'}[item.quality];
+    assert.deepEqual(manifest.sprites[id],original?manifest.sprites[id.replace(item.quality,original)]:{sheet:'choice-chests',cell:i});
     assert.ok(item.choice_chest.choices.length>0);
     const rules=profile[{gems:'gems',chips:'chips_v4',curios:'curios'}[item.choice_chest.kind]];
     for(const choice of item.choice_chest.choices)assert.ok((rules.families||rules.templates)[choice]);
-    for(const file of fs.readdirSync(path.join(ROOT,'backend/model/catalogs')).filter(f=>f.endsWith('.json')&&!['gacha_items.json','gacha_mail.json'].includes(f))){
+    for(const file of fs.readdirSync(path.join(ROOT,'backend/model/catalogs')).filter(f=>f.endsWith('.json')&&!['gacha_items.json','gacha_mail.json','gacha_limited_codes.json'].includes(f))){
       const allowed=file==='gacha_tower.json'&&['curio_choice_chest_orange','curio_choice_chest_red'].includes(id);
       assert.equal(read('backend/model/catalogs/'+file).includes(id),allowed,`${id} unexpected acquisition source in ${file}`);
     }
@@ -119,7 +125,7 @@ test('exactly 18 fixed-quality chests have valid choices, matching atlas cells a
 
 test('all chests are usable supplies and selection previews keep their fixed quality',t=>{
   const {a,d,save}=fixture(t),before=plain(save);
-  assert.equal(d.querySelectorAll('[data-bag-item] .item-choice-chest-symbol').length,18);
+  assert.equal(d.querySelectorAll('[data-bag-item] .item-choice-chest-symbol').length,24);
   for(const [id,item] of chests) {
     a.openChoiceChest(id);
     assert.equal(d.querySelector('[data-choice-chest-confirm]').disabled,true);

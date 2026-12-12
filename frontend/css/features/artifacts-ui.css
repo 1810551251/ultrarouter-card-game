@@ -23,6 +23,9 @@
 [data-artifact-quality="orange"], [data-pool-quality="orange"] { --artifact-grade: var(--art-grade-orange); }
 [data-artifact-quality="red"], [data-pool-quality="red"] { --artifact-grade: var(--art-grade-red); }
 [data-artifact-quality="stellar"], [data-pool-quality="stellar"] { --artifact-grade: var(--art-grade-stellar); }
+[data-artifact-quality="radiant"] { --artifact-grade: #6965bc; }
+[data-artifact-quality="oracle"] { --artifact-grade: #ba438b; }
+[data-artifact-quality="genesis"] { --artifact-grade: #b17c15; }
 [data-artifact-quality="galaxy"], [data-pool-quality="galaxy"] { --artifact-grade: var(--art-grade-galaxy); }
 [data-artifact-quality="apocalypse"], [data-pool-quality="apocalypse"] { --artifact-grade: var(--art-grade-apocalypse); }
 [data-artifact-quality="chaos"], [data-pool-quality="chaos"] { --artifact-grade: var(--art-grade-chaos); }

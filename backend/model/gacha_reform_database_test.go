@@ -93,7 +93,7 @@ func runGachaReformMatrix(t *testing.T, now time.Time) {
 	t.Run("reform_concurrent_gold_draw_and_replay", func(t *testing.T) {
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
-		state.Gold = 100000
+		state.Gold = 100_000_000_000
 		seedGachaState(t, user.Id, state)
 		day, count := state.Daily.Date, 1
 		results := make(chan *model.GachaActionResult, 8)

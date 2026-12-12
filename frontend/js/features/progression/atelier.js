@@ -26,6 +26,9 @@ const ATELIER_EXTRA_QUALITIES = {
   orange: { name: '焰橙', color: '#d96b2b', rank: 5, emblem: '炽日' },
   red: { name: '绯红', color: '#c93b54', rank: 6, emblem: '绯冕' },
   stellar: { name: '星辉', color: '#6b63d6', rank: 7, emblem: '星辉' },
+  radiant: { name: '曜光', color: '#6965bc', rank: 7, emblem: '曜光' },
+  oracle: { name: '神谕', color: '#ba438b', rank: 9, emblem: '神谕' },
+  genesis: { name: '创世', color: '#b17c15', rank: 11, emblem: '创世' },
   galaxy: { name: '银河', color: '#2ea3c9', rank: 8, emblem: '银河' },
   apocalypse: { name: '天启', color: '#d9489b', rank: 9, emblem: '天启' },
   chaos: { name: '混沌', color: '#7c4dff', rank: 10, emblem: '混沌' },
@@ -244,6 +247,11 @@ function atelierGearPanel(view, girl, own) {
 
 function atelierItemDetails(id) {
   if(typeof gemIdentity === "function" && gemIdentity(id))return gemItemDetails(id);
+  const chip = typeof chipIdentity === 'function' && chipIdentity(id);
+  if (chip) {
+    const detail = chipRules().qualities[chip.grade].flat_only ? '仅基础属性，每升一级或一阶 +1。' : chipSecondaryText(chip);
+    return `<dl class="at-item-notes"><dt>芯片</dt><dd>${esc(chipName(chip))} · Lv.${chip.level} / ${chip.rank}阶</dd><dt>效果</dt><dd>${esc(chipText(chipFlat(chip)))}<br>${esc(detail)}</dd></dl>`;
+  }
   const identity = artifactIdentity(id), item = atelierItem(identity?.base || id);
   if (!item) return "";
   const refine = item.category === "gem" || item.category === "chip" ? refinementItem(item.category === "gem" ? "gems" : "chips",id) : null;

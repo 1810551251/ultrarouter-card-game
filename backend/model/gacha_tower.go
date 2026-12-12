@@ -267,7 +267,7 @@ func towerChest(floor int, random func(int) (int, error)) (map[string]int, error
 		return nil, ErrGachaRunState
 	}
 	tier := 1 + (floor-1)/50
-	return map[string]int{pool[i]: tier * 2, "gold": tier * 500}, nil
+	return map[string]int{pool[i]: tier * 2, "gold": tier * 500 * gachaGoldUnit}, nil
 }
 func towerReward(rank, floor int) map[string]int {
 	tiers := towerReinforcementTiers(floor)

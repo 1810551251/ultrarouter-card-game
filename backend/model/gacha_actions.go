@@ -19,6 +19,9 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 	if !validateGachaUUID(intent.RequestID) || intent.Action != "voyage_sweep" && intent.StopOnContract != nil || intent.Action != "carry_fuse" && intent.Action != "card_feed" && !gachaArtifactFeedAction(intent.Action) && !gachaArtifactRankAction(intent.Action) && !isGachaGemAction(intent.Action) && !isGachaCurioAction(intent.Action) && !isGachaChipAction(intent.Action) && intent.Materials != nil {
 		return ErrGachaIntent
 	}
+	if intent.Action == "online_claim" {
+		return validateOnlineClaim(intent)
+	}
 	if intent.Action == "choice_chest_open" {
 		return validateGachaChoiceChestIntent(intent)
 	}
@@ -303,6 +306,10 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 		}
 		investment := beginGachaCardSpend(state, intent)
 		switch intent.Action {
+		case "online_claim":
+			if err := claimOnlineReward(player, state, intent, result, now); err != nil {
+				return err
+			}
 		case "choice_chest_open":
 			if err := applyGachaChoiceChest(state, intent, result); err != nil {
 				return err
@@ -397,7 +404,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				if err := applyGachaSealedGift(userID, state, strings.TrimSpace(*intent.ItemID), result, now); err != nil {
 					return err
 				}
-			} else if err := applyGachaMail(state, userID, intent, result, now); err != nil {
+			} else if err := redeemGachaMail(tx, state, userID, intent, result, now); err != nil {
 				return err
 			}
 		case "contract_claim", "daily_contract_claim":
@@ -661,10 +668,10 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if own.Talent == *intent.ItemID {
 				break
 			}
-			cost := 500
+			cost := 500 * gachaGoldUnit
 			matCost := 5
 			if own.Talent != "" {
-				cost = 1000
+				cost = 1000 * gachaGoldUnit
 				matCost = 10
 			}
 			matKey := gachaCatalog.MatByRarity[girl.Rarity]

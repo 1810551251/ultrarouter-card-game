@@ -69,7 +69,7 @@ func TestCurioIndependentSlotAndReturnPreserveCarry(t *testing.T) {
 	require.Equal(t, 1, s.CurioInventory[b.id()])
 }
 func TestCurioRankAcceptsTrainedCopiesAndNeverUsesStubs(t *testing.T) {
-	for _, quality := range []string{"white", "red", "stellar", "galaxy", "apocalypse"} {
+	for _, quality := range []string{"white", "red", "radiant", "galaxy", "oracle"} {
 		s := newGachaState(time.Unix(1, 0))
 		s.CurioInventory = map[string]int{}
 		id := "c01"
@@ -160,9 +160,9 @@ func TestCurioHandoverMovesOneItemAtomicallyAndPreservesBothCarries(t *testing.T
 	if !gachaCardOwned(s.Girls[to]) {
 		s.Girls[to] = &GachaOwnedGirl{Star: 1, Level: 1, Gems: newGachaGemSlots()}
 	}
-	i, old := curioTestItem(t, "08", "stellar"), curioTestItem(t, "01", "white")
+	i, old := curioTestItem(t, "08", "radiant"), curioTestItem(t, "01", "white")
 	i.Bound = from
-	locked := curioTestItem(t, "10", "stellar")
+	locked := curioTestItem(t, "10", "radiant")
 	locked.Open = true
 	locked.Bound = to
 	s.Girls[from].Curio = i.id()

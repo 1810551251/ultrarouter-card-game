@@ -108,6 +108,10 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_MAIL_UNAVAILABLE", "附件已领取或邮件已更新，请同步邮箱"
 	case errors.Is(err, model.ErrGachaMailboxFull):
 		status, code, message = http.StatusConflict, "GACHA_MAILBOX_FULL", "邮箱待领附件已达200封，请先收取邮件再继续"
+	case errors.Is(err, model.ErrGachaSoldOut):
+		status, code, message = http.StatusConflict, "GACHA_SOLD_OUT", "来晚一步，这份限量礼包已被抢完"
+	case errors.Is(err, model.ErrGachaOnlineClaim):
+		status, code, message = http.StatusConflict, "GACHA_ONLINE_CLAIM", "在线时长不足、已领取或日期已更新，请同步后再试"
 	case errors.Is(err, model.ErrGachaRedeemCode):
 		status, code, message = http.StatusConflict, "GACHA_REDEEM_CODE", "兑换码无效、已过期或本账号已领取，请核对兑换码"
 	case errors.Is(err, model.ErrGachaFestivalDate):
@@ -454,11 +458,12 @@ func GachaPresence(c *gin.Context) {
 		return
 	}
 	now := time.Now()
-	if err := model.TouchGachaPresence(userID, now); err != nil {
+	online, err := model.GachaOnlinePresence(userID, now)
+	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": gin.H{"server_now": now.UnixMilli()}})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": gin.H{"server_now": now.UnixMilli(), "online": online}})
 }
 
 func GetGachaArenaRooms(c *gin.Context) {

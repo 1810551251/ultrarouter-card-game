@@ -23,8 +23,24 @@
 
 新增配置放入 `catalogs/`，同时登记 `scripts/audit-release.py` 的逐文件白名单。角色定义仍以 `content/` 为维护源，通过 `npm run catalog:sync` 生成 `catalogs/gacha_catalog.json` 和前端数据。
 
-这是源文件职责拆分，不包含数据库迁移。Go 编译、单元测试和数据库验收必须在兼容的一次性宿主内，通过 `scripts/build-half-cpu.sh --run` 使用硬 CPU 限额；数据库行为变化还需要 SQLite、MySQL、PostgreSQL 覆盖。没有兼容宿主时，不把源文件检查称作后端集成测试。
+Go 编译、单元测试和数据库验收必须在兼容的一次性宿主内，通过 `scripts/build-half-cpu.sh --run` 使用硬 CPU 限额；数据库行为变化还需要 SQLite、MySQL、PostgreSQL 覆盖。没有兼容宿主时，不把源文件检查称作后端集成测试。
 
-升星成长采用 v2 基础与 v3 覆盖规则，统一配置在 `catalogs/gacha_cultivation.json` 的 `star_growth`。`scale` 是全局 κ，默认 1（完整文档数值），可降到 0.5；它影响 Ω、Φ 与速度星辉，不影响加权星数和星辉阶上限。B/R 共用 q=0.40。突破金币和研训墨的折后价格向上取整、至少 1；努力值先结算随机损耗，再放大并向下取整。升星不发放一次性奖励。
+战力版本为 12。按最终属性计算输出、生存、先手和辅助，再分别对数压缩并相加。宿主沿用带 revision 校验的 `InitializeGachaPower` 回填派生索引。版本 11 及更早的冻结阵容保留历史升星规则，但旧品质装备同样只计基础属性，不转换成新品质。
 
-战力版本为 11。启动时沿用有 revision 校验的战力回填，只更新派生战力及版本，不改写存档、资源或 revision。版本 10 及更早的冻结 PvP 阵容、旧塔防快照仍按各自历史规则重放。当前普通关卡、迁入章节和塔敌人同步采用新成长；无稀有度的怪物使用 SR 的 q=1，保留原有等级、装备与关卡倍率。
+`scripts/sync-catalog.py` 按角色定位、攻击方式和技能生成 `catalogs/gacha_cultivation.json` 的 `star_growth.routes`。可在卡牌定义中用 `starRoute` 明确配置从初始星级的下一星到 12 星的完整数组，每项如 `{"star":2,"stat":"spAtk","percent":5}`。单星解锁 1–9%，同属性累加。星级不再乘算经验、努力值、装备、天赋或突破价格。旧倍率表只用于历史快照。
+
+星辉、天启、太初的原档位分别由曜光、神谕、创世继承。旧档 `flat_only` 保留旧标识、库存和培养进度，基础 3/5/7，每级、每阶各 +1，不参加套装、共鸣、特殊培养或战斗触发；旧箱仍开旧件。新箱和 `all_card_choice_chest` 可单独配置发放。`sr_choice_chest` 和 `ssr_choice_chest` 限 c 系列；常驻积分箱为独立道具。
+
+金币新增收支按 `gachaGoldUnit` 放大 1,000,000 倍，使用 64 位宿主。旧余额、历史实付和已生成邮件不追溯换算。规则和兑换码的金币用原单位配置，在加载或结算时只换算一次；道具图鉴 `gold_value` 直接使用实际金额。
+
+## 限量码和在线礼包
+
+宿主迁移需包含 `GachaLimitedStock` 表和 `GachaPlayer.OnlineMillis` 列，见 `../integration/gacha-database.go.example`。每日在线时长按北京时间重置，只累计不超过 90 秒的相邻服务端在线记录。领取记录随每日存档保存。
+
+普通码不变。全服抢红包独立配置在 `catalogs/gacha_limited_codes.json`，默认 `[]`。仅示例，勿直接发布：
+
+```json
+[{"id":"new-year-2027","code":"EXAMPLE-ONLY","starts":"2027-01-01","ends":"2027-01-03","stock":1,"resources":{"chip_choice_chest_genesis":1}}]
+```
+
+日期含首尾两天（北京时间）。每账号每活动一次，`stock` 为全服总份数，设为 1 即先到先得。`id` 关联库存和领取历史，不得用于另一活动。码不区分大小写，不得与其他码重复。只在受控构建环境填写活动码，所有实例使用同一数据库和相同配置，修改内嵌配置后重新构建后端。

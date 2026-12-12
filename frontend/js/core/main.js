@@ -205,7 +205,11 @@ setInterval(async () => {
   presenceBusy = true;
   const epoch=Store.sessionEpoch;
   try {
-    await Store.api(SITE.ep.presence,"POST",{});
+    const heartbeat = await Store.api(SITE.ep.presence,"POST",{});
+    if(epoch===Store.sessionEpoch && Store.ready() && heartbeat?.online){
+      Store.profile.online = heartbeat.online;
+      renderOnlineRewards();
+    }
     if(epoch===Store.sessionEpoch && document.body.dataset.page==="page-fleet" && !Store.mutationBusy) await refreshFleetPresence();
   } catch (_) { /* A failed heartbeat never fabricates offline roster entries. */ }
   finally { presenceBusy=false; }

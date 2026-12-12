@@ -43,6 +43,7 @@ function artifactMaterialName(key) {
   const i=artifactIdentity(key); if(!i)return Store.profile.items?.items[key]?.name||key;
 	if(i.curio)return curioName(i);
   if(i.chip4)return `${chipName(i)} Lv.${i.level} / ${i.rank}阶 / ${i.xp||0}经验`;
+  if(i.gem2&&gemRules().qualities[i.grade].flat_only)return `${gemRules().qualities[i.grade].name}·${gemRules().families[i.family].name} Lv.${i.level} / ${i.rank}阶 / ${i.xp||0}经验`;
   const name=i.gem2?`${gemRules().qualities[i.grade].name}·${gemRules().families[i.family].name}·${gemRules().tendencies[i.tendency].name}`:`${Store.profile.artifact_grades.qualities[i.grade].name}·${Store.profile.items?.items[i.base]?.name||i.base}`;
   return `${name} Lv.${i.level} / ${i.rank}阶 / ${i.xp||0}经验`;
 }
@@ -50,7 +51,7 @@ function artifactFodderXP(i) {
   if(i.chip4)return chipFodderXP(i);
   let invested=i.xp||0;
   for(let level=1;level<i.level;level++)invested+=i.gem2?gemXPNeed({...i,level}):artifactXPNeed(level);
-  return (Store.profile.artifact_grades.experience.fodder?.[i.quality]||0)+Math.floor(invested*7/100);
+  return (Store.profile.artifact_grades.experience.fodder?.[i.quality==='radiant'?'stellar':i.quality]||0)+Math.floor(invested*7/100);
 }
 function artifactFeedOptions(tab) {
 	if(tab==='curios')return [...Object.entries(curioRules().stones).map(([id,xp])=>({id,xp,count:SAVE.mats[id]||0})),...curioBag().map(v=>({id:v.key,xp:curioFodderXP(v.i),count:v.n}))];
@@ -472,7 +473,7 @@ function setModeSquadCard(mode,id) {
 
 function runeReformPanel(id,own) {
   const name=cultivationRules().engravings[own.weapon_rune]?.name;
-  return `<section class="ws-paper"><h4>铭纹研修 ${name?esc(name):'尚未铭刻'}</h4><p>Lv.${own.rune_level||1}/150 · ${own.rune_rank||1}/60阶 · 经验${own.rune_xp||0}/${artifactXPNeed(own.rune_level||1)}</p><p>每级基础主属性增加；每阶额外提升百分比。换铭纹保留研修，重生按实际投入返还。</p><button class="ws-command" onclick="reformRuneAction('rune_feed','${id}')" ${!name||!(SAVE.mats.rune_ink>0)?'disabled':''}>使用1份星纹墨髓 · 100经验</button><button class="ws-command" onclick="reformRuneAction('rune_rank','${id}')" ${!name||(own.rune_rank||1)>=60?'disabled':''}>升阶 · 同名铭纹 ×${Store.profile.artifact_grades.rank_rivets[(own.rune_rank||1)-1] || 0}</button><p>刻制1枚：铭纹母版5、辉星铆钉40、金币1000。</p>${Object.entries(cultivationRules().engravings).map(([key,rune])=>`<button class="ws-command" onclick="reformRuneAction('rune_craft','${id}','${key}')">刻制${esc(rune.name)} · 持有${SAVE.mats['rune_'+key]||0}</button>`).join('')}</section>`;
+  return `<section class="ws-paper"><h4>铭纹研修 ${name?esc(name):'尚未铭刻'}</h4><p>Lv.${own.rune_level||1}/150 · ${own.rune_rank||1}/60阶 · 经验${own.rune_xp||0}/${artifactXPNeed(own.rune_level||1)}</p><p>每级基础主属性增加；每阶额外提升百分比。换铭纹保留研修，重生按实际投入返还。</p><button class="ws-command" onclick="reformRuneAction('rune_feed','${id}')" ${!name||!(SAVE.mats.rune_ink>0)?'disabled':''}>使用1份星纹墨髓 · 100经验</button><button class="ws-command" onclick="reformRuneAction('rune_rank','${id}')" ${!name||(own.rune_rank||1)>=60?'disabled':''}>升阶 · 同名铭纹 ×${Store.profile.artifact_grades.rank_rivets[(own.rune_rank||1)-1] || 0}</button><p>刻制1枚：铭纹母版5、辉星铆钉40、金币10亿。</p>${Object.entries(cultivationRules().engravings).map(([key,rune])=>`<button class="ws-command" onclick="reformRuneAction('rune_craft','${id}','${key}')">刻制${esc(rune.name)} · 持有${SAVE.mats['rune_'+key]||0}</button>`).join('')}</section>`;
 }
 async function reformRuneAction(action,id,choice) {
   const fields={girl_id:id};if(action==='rune_feed')fields.count=1;if(choice)fields.choice=choice;

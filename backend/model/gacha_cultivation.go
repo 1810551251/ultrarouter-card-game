@@ -141,6 +141,10 @@ var gachaCultivation = func() GachaCultivationRules {
 		}
 		names[weapon.Name] = true
 	}
+	rules.Individual.Gold *= gachaGoldUnit
+	for index := range rules.Artifacts.GemSockets {
+		rules.Artifacts.GemSockets[index].Gold *= gachaGoldUnit
+	}
 	return rules
 }()
 
@@ -285,10 +289,12 @@ func thawGachaRoster(document GachaDocument) (*GachaGameState, error) {
 		roster.previousReform = true
 	case 10:
 		roster.previousStarGrowth = true
+	case 11:
 	case gachaPowerVersion:
 	default:
 		return nil, ErrGachaRunState
 	}
+	roster.previousBalance = roster.PowerVersion < gachaPowerVersion
 	return roster.GachaGameState, nil
 }
 

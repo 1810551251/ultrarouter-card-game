@@ -16,3 +16,21 @@ var (
 )
 
 const gachaMaxResource = 1_000_000_000
+const gachaGoldUnit = 1_000_000
+const gachaMaxGold = gachaMaxResource * gachaGoldUnit
+
+func gachaResourceLimit(id string) int {
+	if id == "gold" {
+		return gachaMaxGold
+	}
+	return gachaMaxResource
+}
+
+func scaleGachaGold(resources map[string]int) {
+	if amount, ok := resources["gold"]; ok {
+		if amount < 0 || amount > gachaMaxResource {
+			panic("invalid gold rule")
+		}
+		resources["gold"] = amount * gachaGoldUnit
+	}
+}

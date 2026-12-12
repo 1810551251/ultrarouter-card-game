@@ -129,7 +129,7 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 					view, err := model.GetGachaGuildWar(island.UserID, edition, at.Add(25*time.Hour))
 					require.NoError(t, err)
 					require.NotEmpty(t, view.Islands)
-					require.Equal(t, map[string]int{"gold": 20000, "gem_xp_1": 20, "chip_xp_1": 20, "curio_xp_1": 20}, view.Islands[0].Available)
+					require.Equal(t, map[string]int{"gold": 20_000_000_000, "gem_xp_1": 20, "chip_xp_1": 20, "curio_xp_1": 20}, view.Islands[0].Available)
 				}
 			}
 			var reports []model.GachaGuildWarBout
@@ -182,7 +182,7 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 		require.NotEmpty(t, view.MyGuildCode)
 		claim := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "guildwar_claim", Choice: &edition, Count: ptrTo(1)}
 		s := gachaState(t, uid, start.Add(time.Hour))
-		s.Gold = 1_000_000_000
+		s.Gold = 1_000_000_000_000_000
 		seedGachaState(t, uid, s)
 		_, err = model.ApplyGachaAction(uid, claim, start.Add(time.Hour))
 		require.ErrorIs(t, err, model.ErrGachaCapacity)

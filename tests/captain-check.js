@@ -23,6 +23,25 @@ function setup(context) {
   return {state,store,api,log,calls,notices,pages,destinations,document,window:browser.window,clock:time => { now=Date.parse(time); api.renderCaptain(); api.renderCaptainSummary(); },click:selector => api.captainJournalClick({target:document.querySelector(selector)})};
 }
 
+test('online tiers reflect server minutes, dated claims and daily rollover', async context => {
+  const {document,window,store,state,calls} = setup(context);
+  const ui = read('frontend/js/shared/ui.js');
+  window.eval(ui.slice(ui.indexOf('const currencyUnits'),ui.indexOf('const GAME_RESOURCE_LIMIT')));
+  const view = store.profile.online = {day:state.daily.date,minutes:5,tiers:[{minutes:5,resources:{gold:20000000}},{minutes:15,resources:{break_seal:1}}]};
+  window.openOnlineRewards();
+  assert.equal(document.querySelector('#online-summary').textContent,'1 份可领');
+  const panel = document.querySelector('#online-rewards');
+  assert.match(panel.textContent,/2000万/);
+  assert.equal(panel.querySelector('[data-online-minutes="15"]').disabled,true);
+  await panel.onclick({target:panel.querySelector('[data-online-minutes="5"]')});
+  assert.deepEqual(calls,[['online_claim',{item_id:view.day,count:5}]]);
+  assert.equal(state.daily.online_claimed,undefined);
+  state.daily.online_claimed=[5];window.renderOnlineRewards();
+  assert.equal(panel.querySelector('[data-online-minutes="5"]').disabled,true);
+  view.day='2026-11-28';view.minutes=0;window.renderOnlineRewards();
+  assert.equal(document.querySelector('#online-summary').textContent,'0/5 分钟');
+});
+
 function dailyNavigation(context) {
   const harness = setup(context), {api,store,state,window,document,destinations} = harness;
   store.profile.captain_rules = JSON.parse(read("backend/model/catalogs/gacha_captain.json"));

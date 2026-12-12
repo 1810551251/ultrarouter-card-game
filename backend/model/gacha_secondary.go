@@ -86,7 +86,7 @@ func applySecondaryAction(s *GachaGameState, in GachaActionIntent, out *GachaAct
 		if own.Secondary.Branch == *in.Choice {
 			return nil
 		}
-		if s.Gold < 250 {
+		if s.Gold < 250*gachaGoldUnit {
 			return ErrGachaFunds
 		}
 		// With two legal branches a route change swaps branch names, never ranks.
@@ -94,8 +94,8 @@ func applySecondaryAction(s *GachaGameState, in GachaActionIntent, out *GachaAct
 			own.Branch = own.Secondary.Branch
 		}
 		own.Secondary.Branch = *in.Choice
-		s.Gold -= 250
-		out.Drops = append(out.Drops, "副修路线已改选；主副修阶位保留，金币 -250")
+		s.Gold -= 250 * gachaGoldUnit
+		out.Drops = append(out.Drops, "副修路线已改选；主副修阶位保留，金币 -250000000")
 	}
 	return nil
 }

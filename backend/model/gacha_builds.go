@@ -422,14 +422,14 @@ func applyGachaSigilAction(state *GachaGameState, intent GachaActionIntent, resu
 		if len(state.Sigils) >= gachaSigilCapacity {
 			return ErrGachaCapacity
 		}
-		if state.Gold < 800 || state.Mats[mat] < 40 || state.Mats["sigil_dust"] < 15 {
+		if state.Gold < 800*gachaGoldUnit || state.Mats[mat] < 40 || state.Mats["sigil_dust"] < 15 {
 			return ErrGachaFunds
 		}
 		sigil, err := createGachaSigil(family, 3)
 		if err != nil {
 			return err
 		}
-		state.Gold -= 800
+		state.Gold -= 800 * gachaGoldUnit
 		state.Mats[mat] -= 40
 		state.Mats["sigil_dust"] -= 15
 		state.Sigils[sigil.ID] = sigil

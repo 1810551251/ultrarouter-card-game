@@ -718,8 +718,8 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 		}
 		permits := map[string]int{"s1": 5, "s3": 10, "s6": 15}[stageID]
 		xp := map[string]int{"s1": 14_000, "s3": 8000, "s6": 0}[stageID]
-		gold := map[string]int{"s1": 500, "s3": 600, "s6": 1000}[stageID]
-		if p.Permits > gachaMaxResource-permits || state.Gold > gachaMaxResource-gold {
+		gold := map[string]int{"s1": 500, "s3": 600, "s6": 1000}[stageID] * gachaGoldUnit
+		if p.Permits > gachaMaxResource-permits || state.Gold > gachaMaxGold-gold {
 			return ErrGachaCapacity
 		}
 		if len(state.Squad) < 1 {
@@ -744,10 +744,10 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 			if own.Branch == *intent.Choice {
 				return nil
 			}
-			if state.Gold < 250 {
+			if state.Gold < 250*gachaGoldUnit {
 				return ErrGachaFunds
 			}
-			state.Gold -= 250
+			state.Gold -= 250 * gachaGoldUnit
 			if own.Secondary != nil && own.Secondary.Branch == *intent.Choice {
 				own.Secondary.Branch = own.Branch
 			}
@@ -812,7 +812,7 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 		if newKey == oldKey && sigil.Affixes[oldKey] >= value {
 			return ErrGachaIntent
 		}
-		if state.Gold < 500 || state.Mats["sigil_dust"] < 10 {
+		if state.Gold < 500*gachaGoldUnit || state.Mats["sigil_dust"] < 10 {
 			return ErrGachaFunds
 		}
 		var entitlement *GachaProgressionWeek
@@ -826,7 +826,7 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 			return ErrGachaProgressionLimit
 		}
 		entitlement.RefinementsLeft--
-		state.Gold -= 500
+		state.Gold -= 500 * gachaGoldUnit
 		state.Mats["sigil_dust"] -= 10
 		delete(sigil.Affixes, oldKey)
 		sigil.Affixes[newKey] = value
@@ -1045,8 +1045,8 @@ func settleGachaProgressionMode(state *GachaGameState, snapshot *GachaRunSnapsho
 }
 
 func awardGachaDualCompletion(state *GachaGameState, result *GachaFinishResult, now time.Time) error {
-	gold := gachaCatalog.ActivityPayouts.DualGold
-	if state.Gold > gachaMaxResource-gold || state.Mats["sigil_dust"] > gachaMaxResource-20 {
+	gold := gachaCatalog.ActivityPayouts.DualGold * gachaGoldUnit
+	if state.Gold > gachaMaxGold-gold || state.Mats["sigil_dust"] > gachaMaxResource-20 {
 		return ErrGachaCapacity
 	}
 	state.Gold += gold

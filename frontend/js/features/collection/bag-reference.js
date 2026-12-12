@@ -9,7 +9,7 @@ const BAG_GROUPS = {
  shards:{all:'所有伙伴',SSR:'SSR',SR:'SR',S:'S',R:'R',A:'A',B:'B'}, evidence:{all:'调查证物'}
 };
 const INVENTORIES={gems:'gem_inventory',chips:'chip_inventory',curios:'curio_inventory',carry:'carry_inventory'};
-const BAG_DATA={frames:ITEM_ICON_DATA.frames.filter(id=>Object.hasOwn(ITEM_QUALITY_NAMES,id)),
+const BAG_DATA={frames:ITEM_ICON_DATA.frames.filter(id=>Object.hasOwn(ITEM_QUALITY_NAMES,id)).flatMap(id=>[id,...Object.keys(ITEM_FRAME_ALIAS).filter(key=>ITEM_FRAME_ALIAS[key]===id)]),
 organization: {
     supplies: {
       packs: ['summon_sr_choice', 'stamina_pack_30', 'stamina_pack_60', 'stamina_pack_120', 'gold_pouch'],
@@ -39,6 +39,9 @@ const QUALITY_PALETTE = {
   azure:      { accent: "#26bed4", ink: "#137a8c", bg: "#e5f8fb" },
   violet:     { accent: "#876ef0", ink: "#5941b8", bg: "#efecff" },
   stellar:    { accent: "#6e84f2", ink: "#4154b3", bg: "#ecefff" },
+  radiant:    { accent: "#6965bc", ink: "#54519a", bg: "#ecefff" },
+  oracle:     { accent: "#ba438b", ink: "#923c77", bg: "#ffebf7" },
+  genesis:    { accent: "#b17c15", ink: "#805512", bg: "#fff6df" },
   galaxy:     { accent: "#2fb1d4", ink: "#157794", bg: "#e6f7fc" },
   apocalypse: { accent: "#e356ab", ink: "#a82a76", bg: "#ffebf7" },
   chaos:      { accent: "#8c64f5", ink: "#5c39bd", bg: "#f0ebff" },
@@ -169,7 +172,8 @@ function bagPackLimit(id) {
   const gain = goldValue || Store.profile?.market?.packs?.[id];
   if (!gain) return 0;
   const balance = goldValue ? SAVE.gold : SAVE.stamina;
-  return Math.max(0, Math.min(100, SAVE.mats[id] || 0, Math.floor((GAME_RESOURCE_LIMIT - balance) / gain)));
+  const limit = goldValue ? GAME_GOLD_LIMIT : GAME_RESOURCE_LIMIT;
+  return Math.max(0, Math.min(100, SAVE.mats[id] || 0, Math.floor((limit - balance) / gain)));
 }
 
 function availableStaminaPack() {
@@ -181,13 +185,13 @@ function isUsableEntry(entry) {
   const chest = typeof choiceChestSpec === 'function' && choiceChestSpec(entry.id);
   if (chest?.kind === 'cards') return chest.choices.some(id => {
     const own = SAVE.girls[id];
-    return !own?.star || canReceiveGameResources({[`shard:${id}`]:RARITY[chest.rarity].shardToUnlock});
+    return !own?.star || canReceiveGameResources({[`shard:${id}`]:RARITY[GIRLS.find(girl=>girl.id===id).rarity].shardToUnlock});
   });
   if (chest?.kind === 'materials') return chest.choices.some(id => canReceiveGameResources({[id]:1}));
   if (chest) return chest.rules?.enabled !== false;
   if (entry.id === 'summon_sr_choice') return true;
   if (entry.group === 'recycle') return entry.count >= (cultivationRules()?.shards?.legacy_dust_per_ore || Infinity) && canReceiveGameResources({forge_ore:1});
-  if (entry.sigil) return !sigilHolder(entry.id) && canReceiveGameResources({sigil_dust:SIGIL_DUST[entry.sigil.quality]}) || (growthBudget().refinement > 0 && SAVE.gold >= 500 && (SAVE.mats.sigil_dust || 0) >= 10);
+  if (entry.sigil) return !sigilHolder(entry.id) && canReceiveGameResources({sigil_dust:SIGIL_DUST[entry.sigil.quality]}) || (growthBudget().refinement > 0 && SAVE.gold >= 500_000_000 && (SAVE.mats.sigil_dust || 0) >= 10);
   return bagPackLimit(entry.id) > 0;
 }
 function bagIcon(id,options={}) {
@@ -229,8 +233,8 @@ function detailActions(entry) {
   return `<button class="gbtn gbtn-primary" data-bag-dust="${id}" data-dust-count="1" ${max&&!busy?'':'disabled'}>兑换 1 枚星锻矿 ${uiIcon('arrow')}</button>${max>=2?`<button class="gbtn" data-bag-dust="${id}" data-dust-count="${max}" ${busy?'disabled':''}>一键全部兑换 · 星锻矿 +${formatCount(max)}</button>`:''}<p class="action-note">${cost||'—'} 共鸣尘兑换 1 星锻矿</p>`;
  }
  if(entry.sigil) {
-  const holder=sigilHolder(entry.id),ready=growthBudget().refinement>0&&SAVE.gold>=500&&(SAVE.mats.sigil_dust||0)>=10;
-  return `<button class="gbtn gbtn-primary" onclick="openSigilRefine('${id}')" ${ready?'':'disabled'}>定向一条属性 ${uiIcon('arrow')}</button><p class="action-note">剩余 ${growthBudget().refinement} 次 · 500 金币 + 10 粉尘</p>${holder?`<p class="equipped-note">${esc(GIRLS.find(g=>g.id===holder)?.name||holder)}已装备</p>`:`<button class="gbtn" onclick="confirmSigilSalvage('${id}')">分解 · 获得 ${SIGIL_DUST[entry.sigil.quality]} 粉尘</button>`}`;
+  const holder=sigilHolder(entry.id),ready=growthBudget().refinement>0&&SAVE.gold>=500_000_000&&(SAVE.mats.sigil_dust||0)>=10;
+  return `<button class="gbtn gbtn-primary" onclick="openSigilRefine('${id}')" ${ready?'':'disabled'}>定向一条属性 ${uiIcon('arrow')}</button><p class="action-note">剩余 ${growthBudget().refinement} 次 · 5 亿金币 + 10 粉尘</p>${holder?`<p class="equipped-note">${esc(GIRLS.find(g=>g.id===holder)?.name||holder)}已装备</p>`:`<button class="gbtn" onclick="confirmSigilSalvage('${id}')">分解 · 获得 ${SIGIL_DUST[entry.sigil.quality]} 粉尘</button>`}`;
  }
  if(entry.category==='equipment') return `<button type="button" class="gbtn gbtn-primary" data-bag-cultivate="${id}">前往装备与培养 ${uiIcon('arrow')}</button>${['gems','chips','curios'].includes(entry.group)?`<button type="button" class="gbtn" data-bag-draw="${entry.group}">前往召唤</button>`:''}`;
  if(entry.category==='shards') return `<button class="gbtn gbtn-primary" onclick="closeModal();openGirl('${esc(entry.girl.id)}')">查看伙伴 ${uiIcon('arrow')}</button><p class="action-note">${SAVE.girls[entry.girl.id]?.star?`伙伴已拥有 · 当前 ${SAVE.girls[entry.girl.id].star} 星`:`解锁伙伴需要 ${RARITY[entry.girl.rarity].shardToUnlock} 枚碎片`}</p>`;

@@ -367,6 +367,7 @@ func claimGuildWarIsland(tx *gorm.DB, userID int, s *GachaGameState, in GachaAct
 	if len(prizes) == 0 {
 		return ErrGachaGuildWar
 	}
+	scaleGachaGold(prizes)
 	if err := grantGachaIssuedResources(s, prizes, out, now); err != nil {
 		return err
 	}
@@ -508,6 +509,8 @@ func GetGachaGuildWar(userID int, edition string, now time.Time, options ...Gach
 				if err != nil {
 					return err
 				}
+				scaleGachaGold(available)
+				scaleGachaGold(rates)
 				v.Islands = append(v.Islands, guildWarIslandView{GachaGuildWarIsland: i, Rates: rates, Available: available, PeriodSeconds: rules.PeriodSeconds, RankScale: rules.RankScale})
 			}
 		}

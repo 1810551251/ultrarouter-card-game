@@ -124,7 +124,7 @@ func testGachaFleetDatabase(t *testing.T, now time.Time) {
 	_, err = model.ApplyGachaAction(observer.Id, claim, now)
 	require.ErrorIs(t, err, model.ErrGachaGuildLimit)
 	awarded := apply(member.Id, claim)
-	assert.Equal(t, first.Save.Gold+100, awarded.Save.Gold)
+	assert.Equal(t, first.Save.Gold+100_000_000, awarded.Save.Gold)
 	assert.Equal(t, first.Save.Mats["forge_ore"]+2, awarded.Save.Mats["forge_ore"])
 	if awarded.Save.Mailbox != nil {
 		assert.False(t, slices.ContainsFunc(awarded.Save.Mailbox.Messages, func(message *model.GachaMailMessage) bool {

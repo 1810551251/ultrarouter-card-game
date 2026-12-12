@@ -93,8 +93,8 @@
       "dust": 64
     },
     {
-      "id": "stellar",
-      "name": "星辉",
+      "id": "radiant",
+      "name": "曜光",
       "budget": 27,
       "base": 12.5,
       "growth": 21,
@@ -104,7 +104,8 @@
       "sub_count": 5,
       "sub_power": 9,
       "dust": 128
-    }
+    },
+    {"id":"stellar","name":"星辉","flat_only":true,"base":3,"growth":1,"cost":14,"sub_count":5,"dust":128}
   ],
   "families": {
     "ruby": {
@@ -1556,7 +1557,7 @@
         "immortal": 25
       }
     ],
-    "stellar": [
+    "radiant": [
       {
         "atk": 20,
         "hp": 20,

@@ -81,6 +81,7 @@ type GachaDailyView struct {
 }
 
 type GachaProfile struct {
+	Online         GachaOnlineView                 `json:"online"`
 	AdventureRules *GachaAdventureRules            `json:"adventure_rules"`
 	TokenExchange  GachaTokenExchangeRules         `json:"token_exchange"`
 	Market         *GachaMarketRules               `json:"market"`
@@ -219,7 +220,8 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 			return err
 		}
 		day := gachaDay(now)
-		if err := touchGachaPresence(tx, userID, now); err != nil {
+		profile.Online, err = touchGachaPresence(tx, player, now)
+		if err != nil {
 			return err
 		}
 		var daily GachaDaily
@@ -252,6 +254,9 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 		profile.Difficulty = &gachaDifficulty
 		profile.Progression = GachaProgressionView{DualTiers: slices.Clone(gachaDualTiers), MarkOffers: slices.Clone(gachaContractOffers), Features: maps.Clone(state.ContractFeatures), SecondaryCosts: gachaSecondaryCosts, Rules: state.ProgressionRules, Branches: map[string][]GachaAwakeningBranch{},
 			CanConfigure: user.Role >= common.RoleAdminUser, DailyBankDays: 7, WeeklyBankWeeks: 2, PowerWeights: maps.Clone(gachaAwakeningPowerWeights)}
+		for index := range profile.Progression.DualTiers {
+			profile.Progression.DualTiers[index].Gold *= gachaGoldUnit
+		}
 		for _, girl := range gachaCatalog.Girls {
 			profile.Progression.Branches[girl.ID] = GachaAwakeningBranches(girl.ID)
 		}

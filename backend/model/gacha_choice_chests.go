@@ -27,13 +27,14 @@ func validateGachaChoiceChestIntent(in GachaActionIntent) error {
 				return ErrGachaIntent
 			}
 		case "sr_choice_chest":
-			if girl.Rarity != "SR" {
+			if girl.Rarity != "SR" || !strings.HasPrefix(girl.ID, "c") {
 				return ErrGachaIntent
 			}
 		case "ssr_choice_chest":
-			if girl.Rarity != "SSR" || gachaCardHasSource(girl, "world") {
+			if girl.Rarity != "SSR" || !strings.HasPrefix(girl.ID, "c") || gachaCardHasSource(girl, "world") {
 				return ErrGachaIntent
 			}
+		case "all_card_choice_chest":
 		default:
 			return ErrGachaIntent
 		}

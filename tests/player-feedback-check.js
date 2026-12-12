@@ -180,7 +180,7 @@ test('higher curio qualities improve both the initial percentage and rank growth
   const {a}=fixture(t),r=a.Store.profile.curios;
   for(const [template,tpl] of Object.entries(r.templates)) {
     let previous=null;
-    for(const q of r.qualities.filter(q=>q.lines&&(!tpl.annex||q.id!=='apocalypse'))) {
+    for(const q of r.qualities.filter(q=>q.lines&&!q.flat_only&&(!tpl.annex||q.id!=='oracle'))) {
       const modules=Object.keys(r.conversion).filter(k=>!tpl.directed.includes(k)).slice(0,Math.max(0,q.lines-2));
       const item=rank=>a.curioIdentity(a.curioKey({template,quality:q.id,level:1,rank,xp:0,modules,pending:0,candidates:[],bound:'',open:false}));
       const first=a.curioBonuses(item(1)).bonus[tpl.directed[0]],next=a.curioBonuses(item(2)).bonus[tpl.directed[0]];

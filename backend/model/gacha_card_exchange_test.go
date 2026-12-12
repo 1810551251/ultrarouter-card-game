@@ -97,7 +97,7 @@ func TestGachaCardInvestmentRejectsInvalidRefundsAndClaims(t *testing.T) {
 			require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState)
 		})
 	}
-	for _, amount := range []int{-1, 0, gachaMaxResource + 1} {
+	for _, amount := range []int{-1, 0, gachaMaxGold + 1} {
 		state := newGachaState(time.Now())
 		state.Girls["c01"].Investment = &GachaCardInvestment{Paid: map[string]int{"gold": amount}}
 		require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState)
@@ -165,7 +165,7 @@ func TestGachaCardRebirthRefundsConsumedBooksAndSkillPoints(t *testing.T) {
 
 	state.Captain.Level, state.Girls[id].Level = 10, 10
 	state.SkillPool.Points, state.Mats["skill_credit"] = 2, 1
-	state.Gold = 5000
+	state.Gold = 5000 * gachaGoldUnit
 	line := "normal"
 	intent = GachaActionIntent{Action: "skill_auto", GirlID: &id, Choice: &line}
 	before = beginGachaCardSpend(state, intent)
@@ -174,7 +174,7 @@ func TestGachaCardRebirthRefundsConsumedBooksAndSkillPoints(t *testing.T) {
 	require.Equal(t, 3, state.Girls[id].Investment.Paid["skill_credit"])
 	require.NoError(t, resetGachaCard(state, gachaGirl(id), state.Girls[id], &GachaActionResult{}, false))
 	require.Equal(t, 3, state.Mats["skill_credit"]+state.SkillPool.Points)
-	require.Equal(t, 5000, state.Gold)
+	require.Equal(t, 5000*gachaGoldUnit, state.Gold)
 }
 
 func TestGachaCardRebirthPreflightsEntireRefund(t *testing.T) {
@@ -258,7 +258,7 @@ func TestGachaCardAdvancedBreakthroughRequiresCurrentLevelWithoutPartialSpending
 			require.Equal(t, tier.Level, gachaTraining.Grades[grade].PlusLevels[plus])
 			state, id := newGachaState(time.Date(2026, 12, 3, 10, 0, 0, 0, gameZone)), "c01"
 			state.Captain.Level = gachaCatalog.Growth.MaxLevel
-			state.Gold, state.Token = 100_000, 321
+			state.Gold, state.Token = 100_000*gachaGoldUnit, 321
 			state.Mats["training_ink"], state.Mats["break_seal"] = 99_999, 999
 			for _, stockTier := range gachaTraining.BreakMaterials {
 				for material, amount := range stockTier.Materials {

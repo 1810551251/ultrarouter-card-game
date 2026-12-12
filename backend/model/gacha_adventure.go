@@ -112,6 +112,7 @@ func validateGachaAdventureRules(rules GachaAdventureRules) error {
 // Retain only the data needed to reproduce the posted squad. In particular a
 // defender's mail, currency, action history and own adventure never enter another save.
 type GachaAdventureDefense struct {
+	PowerVersion        int                        `json:"power_version,omitempty"`
 	GemProtectionActive bool                       `json:"gem_protection_active,omitempty"`
 	CurioResonance      string                     `json:"curio_resonance,omitempty"`
 	Reform              bool                       `json:"reform,omitempty"`
@@ -124,6 +125,7 @@ type GachaAdventureDefense struct {
 
 func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 	d := GachaAdventureDefense{StarGrowth: s.starGrowthEnabled(), Reform: s.reformEnabled(), GemProtectionActive: s.GemProtectionActive, CurioResonance: s.CurioResonance, Squad: slices.Clone(s.Squad), Girls: make(map[string]*GachaOwnedGirl)}
+	d.PowerVersion = gachaPowerVersion
 	for id, girl := range s.Girls {
 		if !gachaCardOwned(girl) {
 			continue
@@ -175,6 +177,7 @@ func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 
 func (d *GachaAdventureDefense) state() *GachaGameState {
 	s := &GachaGameState{previousStarGrowth: !d.StarGrowth, previousReform: !d.Reform, GemProtectionActive: d.GemProtectionActive, CurioResonance: d.CurioResonance, Squad: d.Squad, Girls: d.Girls, Sigils: d.Sigils}
+	s.previousBalance = d.PowerVersion < gachaPowerVersion
 	if d.Relic != "" {
 		s.Dispatch = &GachaDispatchState{Active: d.Relic, Relics: map[string]bool{d.Relic: true}}
 	}
@@ -525,7 +528,7 @@ func adventurePrize(island int, random func(int) (int, error)) (map[string]int, 
 	if mat == "field_notes" {
 		amount = 1 + (island-1)/r.BookEvery
 	}
-	rewards := map[string]int{"adventure_coin": r.CoinBase + r.CoinPerIsland*island + roll, "gold": r.GoldBase + r.GoldPerIsland*island + roll, mat: amount}
+	rewards := map[string]int{"adventure_coin": r.CoinBase + r.CoinPerIsland*island + roll, "gold": (r.GoldBase + r.GoldPerIsland*island + roll) * gachaGoldUnit, mat: amount}
 	if tokens := (island - 1) / r.TokenEvery; tokens > 0 {
 		rewards["token"] = tokens
 	}

@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"maps"
 	"reflect"
+	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -56,8 +58,8 @@ func TestChoiceChestEveryQualityMatchesReward(t *testing.T) {
 			}
 		})
 	}
-	if count != 18 {
-		t.Fatalf("got %d chests, want 18", count)
+	if count != 24 {
+		t.Fatalf("got %d chests, want 24", count)
 	}
 }
 
@@ -113,12 +115,12 @@ func TestChoiceChestFailureDoesNotConsumeInventory(t *testing.T) {
 }
 
 func TestChoiceChestCardPoolsUseWholeCardUnlockCost(t *testing.T) {
-	for chestID, rarity := range map[string]string{"s_choice_chest": "S", "sr_choice_chest": "SR", "ssr_choice_chest": "SSR"} {
+	for chestID, rarity := range map[string]string{"s_choice_chest": "S", "sr_choice_chest": "SR", "ssr_choice_chest": "SSR", "all_card_choice_chest": "all"} {
 		t.Run(chestID, func(t *testing.T) {
 			choices := gachaItems.Items[chestID].ChoiceChest.Choices
 			want := []string{}
 			for _, girl := range gachaCatalog.Girls {
-				if girl.Rarity == rarity && (rarity == "SR" || !gachaCardHasSource(&girl, "world")) {
+				if rarity == "all" || girl.Rarity == rarity && (rarity == "S" || strings.HasPrefix(girl.ID, "c")) && (rarity == "SR" || !gachaCardHasSource(&girl, "world")) {
 					want = append(want, girl.ID)
 				}
 			}
@@ -150,7 +152,7 @@ func TestChoiceChestCardPoolsUseWholeCardUnlockCost(t *testing.T) {
 				})
 			}
 			for _, girl := range gachaCatalog.Girls {
-				if girl.Rarity != rarity || (rarity == "SSR" && gachaCardHasSource(&girl, "world")) {
+				if !slices.Contains(want, girl.ID) {
 					in := GachaActionIntent{Action: "choice_chest_open", ItemID: choiceChestString(chestID), Choice: choiceChestString(girl.ID)}
 					require.ErrorIs(t, validateGachaChoiceChestIntent(in), ErrGachaIntent)
 				}

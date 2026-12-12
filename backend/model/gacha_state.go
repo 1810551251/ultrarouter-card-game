@@ -43,6 +43,7 @@ type GachaOwnedGirl struct {
 	Equipment     map[string]GachaEquipmentPiece `json:"equipment,omitempty"`
 }
 type GachaGameDaily struct {
+	OnlineClaimed   []int              `json:"online_claimed,omitempty"`
 	GoldDraws       int                `json:"gold_draws,omitempty"`
 	Adventure       *GachaAdventureDay `json:"adventure,omitempty"`
 	CaptainLog      *GachaCaptainDay   `json:"captain_log,omitempty"`
@@ -84,6 +85,7 @@ type GachaGameState struct {
 	ReformEdition          int                         `json:"reform_edition,omitempty"`
 	previousReform         bool
 	previousStarGrowth     bool
+	previousBalance        bool
 	CardInvestmentEdition  int               `json:"card_investment_edition,omitempty"`
 	SummonChests           int               `json:"summon_chests,omitempty"`
 	Mailbox                *GachaMailbox     `json:"mailbox,omitempty"`
@@ -146,7 +148,7 @@ type GachaGameState struct {
 }
 
 func newGachaState(now time.Time) *GachaGameState {
-	s := &GachaGameState{ReformEdition: 1, CardInvestmentEdition: 1, Captain: &GachaCaptain{Level: 1}, EffortVersion: 1, Stamina: 120, StaminaMax: 120, StaminaTs: now.UnixMilli(), Gold: 600, Multi: 1,
+	s := &GachaGameState{ReformEdition: 1, CardInvestmentEdition: 1, Captain: &GachaCaptain{Level: 1}, EffortVersion: 1, Stamina: 120, StaminaMax: 120, StaminaTs: now.UnixMilli(), Gold: 600 * gachaGoldUnit, Multi: 1,
 		SkillPool: &GachaSkillPool{Points: gachaTraining.SkillPool.Capacity, TickAt: now.UnixMilli()},
 		Daily:     GachaGameDaily{Date: gachaDay(now)}, Girls: map[string]*GachaOwnedGirl{}, Squad: []string{"c08", "c06", "c01", "c12"},
 		Cleared: map[string]bool{}, Stars: map[string]int{}, History: []GachaPullHistory{}, Mats: map[string]int{"mat_r": 0, "mat_sr": 0, "mat_ssr": 0, "shard_dust": 0}, GemInventory: map[string]int{}, ChipInventory: map[string]int{}, Sigils: map[string]*GachaSigil{}}

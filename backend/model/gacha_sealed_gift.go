@@ -126,6 +126,7 @@ func applyGachaSealedGift(userID int, state *GachaGameState, code string, receip
 	if state.Mailbox.Redeemed[marker] {
 		return ErrGachaRedeemCode
 	}
+	scaleGachaGold(payload.Resources)
 	if err := grantGachaDirectResources(state, payload.Resources, receipt, now); err != nil {
 		return err
 	}
@@ -254,6 +255,7 @@ func applyGachaLegacyGift(userID int, state *GachaGameState, code string, receip
 	if state.Mailbox.Redeemed[marker] {
 		return ErrGachaRedeemCode
 	}
+	scaleGachaGold(resources)
 	if err := grantGachaDirectResources(state, resources, receipt, now); err != nil {
 		return err
 	}

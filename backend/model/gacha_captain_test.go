@@ -156,14 +156,14 @@ func TestGachaCaptainDailyTasksRequireConfirmedPlay(t *testing.T) {
 	require.NoError(t, syncGachaCaptain(state))
 	assert.Equal(t, map[string]int{"rollcall": 1}, state.Daily.CaptainLog.Progress)
 	require.ErrorIs(t, applyGachaCaptainClaim(state, intent, receipt, next), ErrGachaCaptainClaim)
-	state.Gold = gachaMaxResource
+	state.Gold = gachaMaxGold
 	rollcall := captainTestIntent(gachaDay(next), "captain_task", "rollcall")
 	require.ErrorIs(t, applyGachaCaptainClaim(state, rollcall, receipt, next), ErrGachaCapacity)
 	assert.False(t, state.Daily.CaptainLog.Claimed["rollcall"])
 	state.Gold -= gachaCaptainTask("rollcall").Gold
 	require.NoError(t, applyGachaCaptainClaim(state, rollcall, receipt, next))
 	assert.True(t, state.Daily.CaptainLog.Claimed["rollcall"])
-	assert.Equal(t, gachaMaxResource, state.Gold)
+	assert.Equal(t, gachaMaxGold, state.Gold)
 	for _, bad := range []GachaActionIntent{captainTestIntent("2026-02-30", "captain_task", "rollcall"), captainTestIntent(gachaDay(now), "captain_supply", "rollcall"), captainTestIntent(gachaDay(now), "captain_task", "extra")} {
 		require.ErrorIs(t, ValidateGachaAction(bad), ErrGachaIntent)
 	}

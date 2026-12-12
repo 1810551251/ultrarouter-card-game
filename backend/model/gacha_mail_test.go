@@ -56,9 +56,9 @@ func TestGachaMailClaimAllIsAtomicAndUnreadAttachmentsCannotBeDeleted(t *testing
 	require.NoError(t, applyGachaMail(state, 1, mailTestIntent("mail_read", "first"), receipt, now))
 	require.NoError(t, applyGachaMail(state, 1, mailTestIntent("mail_delete_read", ""), receipt, now))
 	require.Len(t, state.Mailbox.Messages, 2)
-	state.Gold = gachaMaxResource - 299
+	state.Gold = gachaMaxGold - 299
 	assert.ErrorIs(t, applyGachaMail(state, 1, mailTestIntent("mail_all", ""), receipt, now), ErrGachaCapacity)
-	assert.Equal(t, gachaMaxResource-299, state.Gold)
+	assert.Equal(t, gachaMaxGold-299, state.Gold)
 	assert.Zero(t, state.Mats["forge_ore"])
 	assert.False(t, state.Mailbox.Messages[0].Claimed)
 	assert.Zero(t, state.Captain.XP)
@@ -86,7 +86,7 @@ func TestGachaLegacyDailyMailSurvivesDirectClaimUpgrade(t *testing.T) {
 	require.NoError(t, applyGachaMail(state, 1, mailTestIntent("mail_claim", id), &GachaActionResult{}, next))
 	assert.Equal(t, before+50, state.Gold)
 	require.NoError(t, applyGachaCaptainClaim(state, captainTestIntent(gachaDay(next), "captain_task", "rollcall"), &GachaActionResult{}, next))
-	assert.Equal(t, before+100, state.Gold)
+	assert.Equal(t, before+50+50*gachaGoldUnit, state.Gold)
 	require.Len(t, state.Mailbox.Messages, 1)
 }
 
@@ -100,7 +100,7 @@ func TestGachaRankingOverflowAndDirectClaimsAreIndependent(t *testing.T) {
 	assert.ErrorIs(t, sendGachaMail(state, "overflow", "未发放", "", map[string]int{"gold": 1}, 0, now), ErrGachaMailboxFull)
 	before := state.Gold
 	require.NoError(t, applyGachaCaptainClaim(state, captainTestIntent(gachaDay(now), "captain_task", "rollcall"), &GachaActionResult{}, now))
-	assert.Equal(t, before+50, state.Gold)
+	assert.Equal(t, before+50*gachaGoldUnit, state.Gold)
 	require.Len(t, state.Mailbox.Messages, 200)
 	require.NoError(t, sendGachaMail(state, "ladder:daily:2026-11-27", "排名奖励", "", map[string]int{"token": 300}, 0, now))
 	require.NoError(t, sendGachaMail(state, "ladder:best:1", "历史排名", "", map[string]int{"token": 2500}, 0, now))
@@ -109,7 +109,7 @@ func TestGachaRankingOverflowAndDirectClaimsAreIndependent(t *testing.T) {
 	beforeToken := state.Token
 	require.NoError(t, applyGachaMail(state, 1, mailTestIntent("mail_all", ""), &GachaActionResult{}, now))
 	assert.Equal(t, beforeToken+2800, state.Token)
-	assert.Equal(t, before+250, state.Gold)
+	assert.Equal(t, before+200+50*gachaGoldUnit, state.Gold)
 	assert.ErrorIs(t, applyGachaMail(state, 1, mailTestIntent("mail_all", ""), &GachaActionResult{}, now), ErrGachaMailUnavailable)
 }
 
@@ -270,7 +270,7 @@ func TestGachaChoiceSupplyCalendarAndDurableMarkers(t *testing.T) {
 	beforeMats := maps.Clone(state.Mats)
 	require.NoError(t, applyGachaMail(state, owner, daily, &GachaActionResult{}, launch))
 	require.Equal(t, "2026-12-11", state.Mailbox.DailyRedeemed[gachaSupplyLegacyID(owner)])
-	require.Equal(t, gold+1, state.Gold)
+	require.Equal(t, gold+gachaGoldUnit, state.Gold)
 	require.Equal(t, beforeMats, state.Mats)
 	require.ErrorIs(t, applyGachaMail(state, owner, daily, &GachaActionResult{}, launch.Add(24*time.Hour-time.Second)), ErrGachaRedeemCode)
 	require.ErrorIs(t, applyGachaMail(state, owner, mailTestIntent("redeem_code", "STARFROSTDAILY"), &GachaActionResult{}, launch), ErrGachaRedeemCode)
@@ -280,18 +280,27 @@ func TestGachaChoiceSupplyCalendarAndDurableMarkers(t *testing.T) {
 	require.NoError(t, json.Unmarshal(raw, &restored))
 	require.ErrorIs(t, applyGachaMail(&restored, owner, daily, &GachaActionResult{}, launch), ErrGachaRedeemCode)
 	require.NoError(t, applyGachaMail(&restored, owner, daily, &GachaActionResult{}, launch.Add(24*time.Hour)))
-	require.Equal(t, gold+2, restored.Gold)
+	require.Equal(t, gold+2*gachaGoldUnit, restored.Gold)
 	require.Equal(t, beforeMats, restored.Mats)
 	require.ErrorIs(t, applyGachaMail(&restored, owner, daily, &GachaActionResult{}, launch), ErrGachaRedeemCode, "clock rollback must not reset a consumed day")
 	for day := 2; day < 32; day++ {
 		require.NoError(t, applyGachaMail(&restored, owner, daily, &GachaActionResult{}, launch.AddDate(0, 0, day)))
 	}
 	require.Len(t, restored.Mailbox.DailyRedeemed, 1, "the ledger stores one date per activity, not one marker per day")
-	require.Equal(t, gold+32, restored.Gold)
+	require.Equal(t, gold+32*gachaGoldUnit, restored.Gold)
 }
 
 // Use an isolated test account for both unit and database redemption tests.
 // These tests run serially and restore the release recipient on return.
+func SetGachaLimitedTestCode(t *testing.T, id, code string) {
+	t.Helper()
+	prior := gachaLimitedCodes
+	gachaLimitedCodes = map[string]gachaLimitedCode{strings.ToUpper(code): {
+		gachaGiftCode: gachaGiftCode{ID: id, Code: code, Starts: "2026-11-27", Ends: "2026-11-27", Resources: map[string]int{"break_seal": 1}}, Stock: 1,
+	}}
+	t.Cleanup(func() { gachaLimitedCodes = prior })
+}
+
 func SetGachaHarborSupplyTestRecipient(t *testing.T, userID int) {
 	t.Helper()
 	previous := gachaHarborSupplyRecipient
@@ -336,13 +345,13 @@ func TestGachaChoiceSupplyTargetAccount(t *testing.T) {
 	require.ErrorIs(t, applyGachaMail(state, owner+1, legacy, &GachaActionResult{}, launch), ErrGachaRedeemCode)
 	require.NoError(t, applyGachaMail(state, owner, legacy, &GachaActionResult{}, launch))
 	require.Equal(t, before, state.Mats)
-	require.Equal(t, gold+1, state.Gold)
+	require.Equal(t, gold+gachaGoldUnit, state.Gold)
 	require.Equal(t, stamina, state.Stamina)
 	require.Equal(t, "2026-12-11", state.Mailbox.DailyRedeemed[giftID])
 	require.ErrorIs(t, applyGachaMail(state, owner, intent, &GachaActionResult{}, launch.Add(24*time.Hour-time.Second)), ErrGachaRedeemCode)
 	require.NoError(t, applyGachaMail(state, owner, intent, &GachaActionResult{}, launch.Add(24*time.Hour)))
 	require.Equal(t, before, state.Mats)
-	require.Equal(t, gold+2, state.Gold)
+	require.Equal(t, gold+2*gachaGoldUnit, state.Gold)
 	require.Equal(t, "2026-12-12", state.Mailbox.DailyRedeemed[giftID])
 }
 
@@ -353,7 +362,7 @@ func TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility(t *testing.T) {
 	const owner = 73
 	SetGachaHarborSupplyTestRecipient(t, owner)
 	exclusive := mailTestIntent("redeem_code", "STARFROSTPILOT")
-	state.Gold = gachaMaxResource
+	state.Gold = gachaMaxGold
 	before, err := json.Marshal(state)
 	require.NoError(t, err)
 	out := &GachaActionResult{}
@@ -362,15 +371,15 @@ func TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility(t *testing.T) {
 	require.NoError(t, err)
 	require.JSONEq(t, string(before), string(after))
 	require.Empty(t, out.Drops)
-	state.Gold--
+	state.Gold -= gachaGoldUnit
 	require.NoError(t, applyGachaMail(state, owner, exclusive, &GachaActionResult{}, now))
-	require.Equal(t, gachaMaxResource, state.Gold)
+	require.Equal(t, gachaMaxGold, state.Gold)
 	daily := mailTestIntent("redeem_code", "STARFROSTDAILY")
 	require.ErrorIs(t, applyGachaMail(state, owner, daily, &GachaActionResult{}, now), ErrGachaRedeemCode)
 	require.Equal(t, gachaDay(now), state.Mailbox.DailyRedeemed[gachaSupplyLegacyID(owner)])
 	require.ErrorIs(t, applyGachaMail(state, owner, exclusive, &GachaActionResult{}, now), ErrGachaRedeemCode)
-	state.Gold--
+	state.Gold -= gachaGoldUnit
 	require.NoError(t, applyGachaMail(state, owner, exclusive, &GachaActionResult{}, now.Add(24*time.Hour)))
-	require.Equal(t, gachaMaxResource, state.Gold)
+	require.Equal(t, gachaMaxGold, state.Gold)
 	require.Equal(t, gachaDay(now.Add(24*time.Hour)), state.Mailbox.DailyRedeemed[gachaSupplyLegacyID(owner)])
 }

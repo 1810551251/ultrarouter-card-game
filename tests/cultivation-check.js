@@ -235,8 +235,8 @@ test("fellowships add before the per-stat cap; all four role milestones describe
 
 test("the item guide includes stellar quality and covers actual equipment and draw pools", () => {
   const tiers = Object.entries(atlas.qualities).sort(([, first], [, second]) => first.rank - second.rank);
-  assert.deepEqual(tiers.map(([id]) => id), ["white", "green", "blue", "purple", "gold", "orange", "red", "stellar", "galaxy", "apocalypse", "chaos", "origin"]);
-  assert.equal(new Set(tiers.map(([, tier]) => tier.color.toLowerCase())).size, 12);
+  assert.deepEqual(tiers.map(([id]) => id), ["white", "green", "blue", "purple", "gold", "orange", "red", "radiant", "stellar", "galaxy", "oracle", "apocalypse", "chaos", "genesis", "origin"]);
+  assert.equal(new Set(tiers.map(([, tier]) => tier.color.toLowerCase())).size, 15);
   for (const [, { name, emblem, color }] of tiers) assert.ok(name && emblem && /^#[a-f\d]{6}$/i.test(color));
   const realIds = [...Object.keys(equipment.materials), ...equipment.slots.map(slot => `gear_${slot.id}`), ...Object.keys(rules.artifacts.gem_sets), "gem_ticket", "chip_ticket", "forge_ore", "training_manual", "weapon_core", "shard_dust", "mat_r", "mat_sr", "mat_ssr"];
   for (const family of Object.keys(rules.artifacts.chip_sets)) for (const index of rules.artifacts.chip_stars.keys()) realIds.push(`${family}_${index + 1}`);

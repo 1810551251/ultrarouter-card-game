@@ -104,6 +104,11 @@ var gachaMarket = func() GachaMarketRules {
 	}
 	rules.CardExchange = &gachaCardExchange
 	rules.Offers = append(rules.Offers, gachaCardOffers()...)
+	for index, offer := range rules.Offers {
+		if offer.Resource == "gold" {
+			rules.Offers[index].Amount *= gachaGoldUnit
+		}
+	}
 	return rules
 }()
 
@@ -278,7 +283,7 @@ func buyGachaShopItem(state *GachaGameState, id string, now time.Time) error {
 		}
 	} else {
 		value, known := gachaMailResource(state, item.Resource)
-		if !known || value < 0 || value > gachaMaxResource-item.Amount {
+		if !known || value < 0 || value > gachaResourceLimit(item.Resource)-item.Amount {
 			return ErrGachaCapacity
 		}
 		setGachaMailResource(state, item.Resource, value+item.Amount)
@@ -337,7 +342,7 @@ func applyGachaMarketIntent(state *GachaGameState, intent GachaActionIntent, res
 		if state.Mats[id] < count {
 			return ErrGachaFunds
 		}
-		if value > gachaMaxResource/count {
+		if value > gachaMaxGold/count {
 			return ErrGachaCapacity
 		}
 		if err := grantGachaDirectResources(state, map[string]int{"gold": count * value}, result, now); err != nil {

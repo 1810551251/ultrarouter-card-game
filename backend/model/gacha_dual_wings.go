@@ -304,7 +304,8 @@ func applyDualWings(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 			} else {
 				gold, dust := dualWingsReward(d, r)
 				goldDelta, dustDelta := max(0, gold-d.GoldPaid), max(0, dust-d.DustPaid)
-				if s.Gold > gachaMaxResource-goldDelta || s.Mats["sigil_dust"] > gachaMaxResource-dustDelta {
+				goldDelta *= gachaGoldUnit
+				if s.Gold > gachaMaxGold-goldDelta || s.Mats["sigil_dust"] > gachaMaxResource-dustDelta {
 					return ErrGachaCapacity
 				}
 				s.Gold += goldDelta

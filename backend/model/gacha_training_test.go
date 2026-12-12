@@ -21,7 +21,7 @@ func trainingTestIntent(action, choice string) GachaActionIntent {
 
 func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 60, 12)
-	state.Gold = 1_000_000
+	state.Gold = 1_000_000 * gachaGoldUnit
 	state.Mats["training_ink"], state.Mats["break_seal"] = 99999, 999
 	for _, tier := range gachaTraining.BreakMaterials {
 		for id, amount := range tier.Materials {
@@ -309,7 +309,7 @@ func TestGachaEffortConversionLossAndRandomTargets(t *testing.T) {
 	for _, material := range gachaTraining.EffortMaterials {
 		for _, high := range []bool{false, true} {
 			state := battleTestState([]string{"c01"}, 40, 3)
-			state.Mats[material.ID], state.Gold = 1, 1000
+			state.Mats[material.ID], state.Gold = 1, 1000*gachaGoldUnit
 			intent := trainingTestIntent("effort_train", "")
 			intent.ItemID = &material.ID
 			random := func(n int) (int, error) {
@@ -338,7 +338,7 @@ func TestGachaEffortRedistributesOverflowAndStopsBeforeExtraCosts(t *testing.T) 
 	state := battleTestState([]string{"c01"}, 40, 3)
 	own := state.Girls["c01"]
 	own.Training = &GachaCardTraining{Effort: map[string]int{"hp": 159, "atk": 154, "def": 160, "spd": 160, "res": 160}}
-	state.Mats["effort_stone"], state.Mats["break_seal"], state.Gold = 20, 1, 10000
+	state.Mats["effort_stone"], state.Mats["break_seal"], state.Gold = 20, 1, 10000*gachaGoldUnit
 	out := &GachaActionResult{}
 	require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_promote", ""), out), ErrGachaCultivationLocked)
 	require.NoError(t, applyGachaTrainingActionWithRandom(state, trainingTestIntent("effort_train_max", ""), out, func(n int) (int, error) { return 0, nil }))
@@ -346,7 +346,7 @@ func TestGachaEffortRedistributesOverflowAndStopsBeforeExtraCosts(t *testing.T) 
 		assert.Equal(t, 160, own.Training.Effort[stat.ID])
 	}
 	assert.Equal(t, 19, state.Mats["effort_stone"])
-	assert.Equal(t, 10000-gachaTraining.EffortGoldBase, state.Gold)
+	assert.Equal(t, 10000*gachaGoldUnit-gachaTraining.EffortGoldBase, state.Gold)
 	assert.Contains(t, out.Drops[0], "属性条 +7")
 	assert.Contains(t, out.Drops[0], "全满溢出 2")
 	require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("effort_train", ""), &GachaActionResult{}), ErrGachaCultivationLocked)
@@ -361,7 +361,7 @@ func TestGachaEffortRandomFailureDoesNotPartiallySpendOrModifyBars(t *testing.T)
 	state := battleTestState([]string{"c01"}, 40, 3)
 	own := state.Girls["c01"]
 	own.Training = &GachaCardTraining{Effort: map[string]int{"hp": 1}}
-	state.Mats["effort_stone"], state.Gold = 2, 1000
+	state.Mats["effort_stone"], state.Gold = 2, 1000*gachaGoldUnit
 	failure, calls := errors.New("random unavailable"), 0
 	out := &GachaActionResult{}
 	err := applyGachaTrainingActionWithRandom(state, trainingTestIntent("effort_train_max", ""), out, func(n int) (int, error) {
@@ -374,7 +374,7 @@ func TestGachaEffortRandomFailureDoesNotPartiallySpendOrModifyBars(t *testing.T)
 	require.ErrorIs(t, err, failure)
 	assert.Equal(t, map[string]int{"hp": 1}, own.Training.Effort)
 	assert.Equal(t, 2, state.Mats["effort_stone"])
-	assert.Equal(t, 1000, state.Gold)
+	assert.Equal(t, 1000*gachaGoldUnit, state.Gold)
 	assert.Empty(t, out.Drops)
 }
 

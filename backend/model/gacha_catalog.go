@@ -199,6 +199,8 @@ var gachaCatalog = func() *GachaCatalog {
 	if len(catalog.Girls) == 0 || len(catalog.Stages) != 24 || catalog.StaminaRegenMin < 1 || !validGachaCardSources(catalog.Girls) || !validGachaCardDefinitions(catalog.Girls) {
 		panic("invalid gacha catalog")
 	}
+	catalog.Gacha.Cost1 *= gachaGoldUnit
+	catalog.Gacha.Cost10 *= gachaGoldUnit
 	return &catalog
 }()
 
@@ -213,7 +215,7 @@ func gachaGirl(id string) *GachaGirl {
 
 func gachaGem(id string) (GachaGemSpec, bool) {
 	if item, ok := parseGachaGemKey(id); ok {
-		if gachaGems.Families[item.Family].BasicOnly {
+		if retiredQuality(item.Quality) || gachaGems.Families[item.Family].BasicOnly {
 			return GachaGemSpec{Name: gachaGems.Families[item.Family].Name, Effect: "基础属性"}, true
 		}
 		return GachaGemSpec{Name: gachaGems.Families[item.Family].Name, Effect: "倾向与词条"}, true

@@ -75,14 +75,8 @@ func applyGuildNotice(owner *GachaGuildState, actor int, in GachaActionIntent, n
 // Only an authenticated foreground request updates presence. Updating another
 // player's guild state, rewards or offline battle must never mark them online.
 func TouchGachaPresence(userID int, now time.Time) error {
-	if userID <= 0 {
-		return ErrGachaIntent
-	}
-	return touchGachaPresence(DB, userID, now)
-}
-
-func touchGachaPresence(tx *gorm.DB, userID int, now time.Time) error {
-	return tx.Model(&GachaPlayer{}).Where("user_id = ? AND last_seen_at < ?", userID, now.UnixMilli()-30000).UpdateColumn("last_seen_at", now.UnixMilli()).Error
+	_, err := GachaOnlinePresence(userID, now)
+	return err
 }
 
 func guildMemberProfiles(tx *gorm.DB, members []GachaGuildMember, code string, now time.Time) error {

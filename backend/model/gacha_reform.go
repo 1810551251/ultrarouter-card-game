@@ -164,9 +164,9 @@ func gachaArtifactInvestedXP(item gachaArtifactKey) int64 {
 }
 
 func gachaArtifactFodderXP(item gachaArtifactKey) int64 {
-	base := gachaArtifactGrades.Experience.Fodder[item.Quality]
+	base := gachaArtifactGrades.Experience.Fodder[qualityCore(item.Quality)]
 	if item.ChipV4 != nil {
-		base = 10 << chipQualityIndex(item.Quality)
+		base = 10 << chipQualityIndex(historicalQuality(item.Quality))
 	}
 	return int64(base) + gachaArtifactInvestedXP(item)*7/100
 }
@@ -393,7 +393,7 @@ func applyGachaRune(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 	}
 	if in.Action == "rune_craft" {
 		id := "rune_" + *in.Choice
-		if s.Mats["rune_matrix"] < 5 || s.Mats["gear_rivet"] < 40 || s.Gold < 1000 {
+		if s.Mats["rune_matrix"] < 5 || s.Mats["gear_rivet"] < 40 || s.Gold < 1000*gachaGoldUnit {
 			return ErrGachaFunds
 		}
 		if s.Mats[id] >= gachaMaxResource {
@@ -401,7 +401,7 @@ func applyGachaRune(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 		}
 		s.Mats["rune_matrix"] -= 5
 		s.Mats["gear_rivet"] -= 40
-		s.Gold -= 1000
+		s.Gold -= 1000 * gachaGoldUnit
 		s.Mats[id]++
 		out.Drops = append(out.Drops, gachaItems.Items[id].Name+" +1")
 		return nil

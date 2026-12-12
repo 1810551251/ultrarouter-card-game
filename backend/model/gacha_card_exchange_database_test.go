@@ -61,10 +61,14 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, err)
 		require.Len(t, profile.Training.BreakMaterials, 5)
 		for _, tier := range profile.Training.BreakMaterials {
-        grade, step := 0, 0
-        for g, rule := range profile.Training.Grades {
-            for p, level := range rule.PlusLevels { if level == tier.Level { grade, step = g, p } }
-        }
+			grade, step := 0, 0
+			for g, rule := range profile.Training.Grades {
+				for p, level := range rule.PlusLevels {
+					if level == tier.Level {
+						grade, step = g, p
+					}
+				}
+			}
 			t.Run(tier.Color, func(t *testing.T) {
 				user := gachaUser(t)
 				state := gachaState(t, user.Id, now)
@@ -72,7 +76,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 				state.Captain.Level = 150
 				state.Girls[id].Level = tier.Level
 				state.Girls[id].Training = &model.GachaCardTraining{Grade: grade, Plus: step}
-				state.Gold, state.Mats["training_ink"], state.Mats["break_seal"] = 1_000_000, 1_000_000, 1_000_000
+				state.Gold, state.Mats["training_ink"], state.Mats["break_seal"] = 1_000_000_000_000, 1_000_000, 1_000_000
 				keys := slices.Sorted(maps.Keys(tier.Materials))
 				require.Len(t, keys, 4)
 				for material, amount := range tier.Materials {

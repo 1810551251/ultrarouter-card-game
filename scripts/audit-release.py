@@ -22,6 +22,8 @@ SCOPED_FILES = {
     'backend': {
         'backend/model/gacha_balance_sync_test.go',
         'backend/model/gacha_carry_fusion_test.go', 'backend/model/gacha_choice_chests.go',
+        'backend/model/gacha_quality.go',
+        'backend/model/gacha_online.go', 'backend/model/gacha_limited_codes.go', 'backend/model/catalogs/gacha_limited_codes.json',
         'backend/model/gacha_choice_chests_test.go', 'backend/model/gacha_daily_dungeons.go',
         'backend/model/gacha_daily_dungeons_test.go', 'backend/model/gacha_draw_batch_test.go',
         'backend/model/gacha_equipment_effects_test.go', 'backend/model/gacha_fleet_visibility_test.go',

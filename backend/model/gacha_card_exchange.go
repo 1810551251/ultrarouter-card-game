@@ -303,7 +303,7 @@ func validateGachaInvestments(state *GachaGameState) error {
 			continue
 		}
 		for resource, amount := range own.Investment.Paid {
-			if !gachaCardOwned(own) || amount < 1 || amount > gachaMaxResource || !validGachaInvestmentResource(girl, resource) {
+			if !gachaCardOwned(own) || amount < 1 || amount > gachaResourceLimit(resource) || !validGachaInvestmentResource(girl, resource) {
 				return ErrGachaRunState
 			}
 		}
@@ -516,7 +516,7 @@ func (before gachaCardSpend) record(state *GachaGameState, i GachaActionIntent) 
 		if own.Investment.Paid == nil {
 			own.Investment.Paid = map[string]int{}
 		}
-		if own.Investment.Paid[k] > gachaMaxResource-n {
+		if own.Investment.Paid[k] > gachaResourceLimit(k)-n {
 			return ErrGachaCapacity
 		}
 		own.Investment.Paid[k] += n
@@ -533,7 +533,7 @@ func resetGachaCard(state *GachaGameState, girl *GachaGirl, own *GachaOwnedGirl,
 	// The action transaction also rolls back subsequent failure (e.g. full stones).
 	if own.Investment != nil {
 		for id, n := range own.Investment.Paid {
-			if n < 1 || n > gachaMaxResource || !validGachaInvestmentResource(girl, id) {
+			if n < 1 || n > gachaResourceLimit(id) || !validGachaInvestmentResource(girl, id) {
 				return ErrGachaRunState
 			}
 			held, ok := gachaIssuedResource(state, id)
@@ -543,7 +543,7 @@ func resetGachaCard(state *GachaGameState, girl *GachaGirl, own *GachaOwnedGirl,
 					held = state.Casebook.Evidence[key]
 				}
 			}
-			if !ok || held < 0 || held > gachaMaxResource-n {
+			if !ok || held < 0 || held > gachaResourceLimit(id)-n {
 				return ErrGachaCapacity
 			}
 		}
@@ -595,7 +595,7 @@ func resetGachaCard(state *GachaGameState, girl *GachaGirl, own *GachaOwnedGirl,
 				name = gachaCases.Evidence[key]
 			} else {
 				held, ok := gachaIssuedResource(state, id)
-				if !ok || held > gachaMaxResource-n {
+				if !ok || held > gachaResourceLimit(id)-n {
 					return ErrGachaCapacity
 				}
 				setGachaMailResource(state, id, held+n)

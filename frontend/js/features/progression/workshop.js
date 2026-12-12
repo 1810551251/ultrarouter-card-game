@@ -240,7 +240,11 @@ function workshopSetLedger(tab, slots, selected) {
   if(tab === "gems" && typeof gemRules === "function" && gemRules())return gemSetLedger(SAVE.girls[currentWorkshop()?.id] || {gems:slots});
   const rules = workshopRules(), gems = tab === "gems";
   return `<section class="ws-ledger"><h4>套装共鸣 <small>同卡累计</small></h4>${Object.entries(gems ? rules.gem_sets : rules.chip_sets).map(([family, set]) => {
-    const count = slots.filter(id => { const base = artifactIdentity(id)?.base; return gems ? base === family : base?.split("_")[0] === family; }).length;
+    const count = slots.filter(id => {
+      const item = artifactIdentity(id);
+      if (!item || item.chip4 && chipRules().qualities[item.grade].flat_only) return false;
+      return gems ? item.base === family : item.base?.split("_")[0] === family;
+    }).length;
     const next = set.tiers.find(tier => count < tier.count);
     return `<details ${family === selected.family ? "open" : ""}><summary><b>${esc(set.name)}</b> ${count} 件 <small>${next ? `下档 ${next.count} 件` : "全档激活"}</small></summary><div>${set.tiers.map(tier => `<span class="${count >= tier.count ? "is-active" : ""}">${count >= tier.count ? "✓ " : ""}${tier.count} 件 · ${workshopEffect(tier)}</span>`).join("")}</div></details>`;
   }).join("")}</section>`;
@@ -601,7 +605,7 @@ function filterWorkshopInventory(value) {
   view.inventoryQuery=value;
   const query=value.trim().toLocaleLowerCase();
   const ownedOnly=!!view.inventoryOwnedOnly,tier=view.inventoryTierFilter||'all';
-  const tierMap={mythic:['stellar','galaxy','apocalypse','chaos','origin'],legend:['red','orange'],epic:['gold','purple'],common:['blue','green','white','']};
+  const tierMap={mythic:['stellar','galaxy','apocalypse','chaos','origin','radiant','oracle','genesis'],legend:['red','orange'],epic:['gold','purple'],common:['blue','green','white','']};
   const buttons=[...document.querySelectorAll('[data-slot-inventory] .ws-inventory>button,[data-slot-inventory] .curio-bag>button')];
   buttons.forEach(button=>{
     const countText=button.querySelector('em')?.textContent||'';
@@ -739,7 +743,7 @@ function workshopArtifactLayout(view,girl,content) {
     dial=`<button type="button" class="ws-curio-slot ${item?'is-filled':'is-empty'} ${item?.open?'is-wax-open':''}" ${item?`data-artifact-quality="${esc(item.quality)}"`:''} onclick="workshopInventory(true)" aria-label="选择奇物槽">
       <span class="art-curio-pedestal">${item&&typeof curioItemIcon==='function'?curioItemIcon(item):'<i class="art-curio-plus" aria-hidden="true">✧</i>'}</span>
       <strong>${item?esc(`${q.name}·${t.name}`):'圣匣未装入奇物'}</strong>
-      <small>${item?`Lv.${item.level} · ${item.rank}阶 · ${esc(CURIO_HALLS[t.hall])} · ${esc(CURIO_SEALS[t.seal])}${item.open?' · 已启封':''}`:'点击圣匣选装、分解或前往寄存所'}</small>
+      <small>${item?`Lv.${item.level} · ${item.rank}阶 · ${q.flat_only?'仅基础属性':`${esc(CURIO_HALLS[t.hall])} · ${esc(CURIO_SEALS[t.seal])}${item.open?' · 已启封':''}`}`:'点击圣匣选装、分解或前往寄存所'}</small>
     </button>`;
   }else if(view.tab==='chips'&&typeof chipWorkshopAvailable==='function'&&chipWorkshopAvailable()){
     fragment.querySelector('.ws-ranks')?.remove();
@@ -766,7 +770,7 @@ function workshopArtifactLayout(view,girl,content) {
         <button type="button" class="art-preset-btn" data-inv-filter-owned="1" aria-pressed="${!!view.inventoryOwnedOnly}" onclick="setWorkshopInventoryFilter('owned',true)">仅看持有</button>
       </div>
       <div class="art-preset-group">
-        ${[['all','全部品质'],['mythic','神话·星辉+'],['legend','绯红·焰橙'],['epic','鎏金·绛紫'],['common','蓝·绿·白']].map(([k,n])=>`<button type="button" class="art-preset-btn" data-inv-filter-tier="${k}" aria-pressed="${tierFilter===k}" onclick="setWorkshopInventoryFilter('tier','${k}')">${n}</button>`).join('')}
+        ${[['all','全部品质'],['mythic','神话及旧品质'],['legend','绯红·焰橙'],['epic','鎏金·绛紫'],['common','蓝·绿·白']].map(([k,n])=>`<button type="button" class="art-preset-btn" data-inv-filter-tier="${k}" aria-pressed="${tierFilter===k}" onclick="setWorkshopInventoryFilter('tier','${k}')">${n}</button>`).join('')}
       </div>
     </div>`;
     return `<section class="ws-slot-manager" data-slot-inventory="${view.tab}"><header><div><small>SLOT INVENTORY</small><h4>${title} · 装配与管理</h4></div><button type="button" class="ws-command" onclick="workshopInventory(false)">← 返回当前培养</button></header>${slots}${compare.html}<div class="art-inv-toolbar"><label class="ws-inventory-search">筛选库存<input type="search" value="${esc(view.inventoryQuery||'')}" placeholder="输入名称、品质或属性" oninput="filterWorkshopInventory(this.value)"><output data-inventory-count aria-live="polite"></output></label>${filterBar}</div><div class="ws-slot-manager-grid"><div class="ws-slot-bag-col">${inventory.join('')}<p data-inventory-empty hidden>没有匹配的物品，试试切换上方品质档位或清空关键词。</p><div class="ws-actions art-slot-actions"><button type="button" class="ws-command is-accent" data-equip-and-return onclick="equipAndReturnWorkshop()" ${compare.canEquip?'':'disabled'}>⚡ 装入并返回培养</button>${actions.join('')}</div></div><div class="ws-slot-operations">${management.join('')}</div></div></section>`;
@@ -1259,7 +1263,7 @@ function workshopMissingMaterials(view,girl,own) {
   }
   if (view.tab === "carry") { const q = carryQuote(girl.id,view.carryChoice); merge(q?.item.recipe); if (q?.own.carry === q?.id) merge(Object.fromEntries(Object.keys(Store.profile.carry.stones || {}).map(id => [id,1]))); }
   if (view.tab === "vigil") { const q = vigilQuote(girl.id,view.vigilChoice,view.vigilAspect); if (q) { merge({break_seal:q.next?.seals}); merge(Object.fromEntries(q.ascent.map(row => [row.id,row.cost]))); if (q.rank >= 2 && q.selected?.id !== q.current?.id) { merge({break_seal:q.rules.refocus_seals}); merge(Object.fromEntries(q.convert.map(row => [row.id,row.cost]))); } if (q.strain > 0) merge({[q.rules.ground_evidence]:1}); } }
-  if (view.tab === "talent" && own.star >= 3) merge({gold:own.talent ? 1000 : 500,[mat]:own.talent ? 10 : 5});
+  if (view.tab === "talent" && own.star >= 3) merge({gold:own.talent ? 1_000_000_000 : 500_000_000,[mat]:own.talent ? 10 : 5});
   return cultivationCostSources(costs);
 }
 

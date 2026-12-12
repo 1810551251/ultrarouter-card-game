@@ -142,8 +142,8 @@
       "program_power": 3.0,
       "k": 2.4,
       "effects": 5,
-      "id": "stellar",
-      "name": "星辉",
+      "id": "radiant",
+      "name": "曜光",
       "dust": 128
     },
     {
@@ -178,8 +178,8 @@
       "program_power": 4.3,
       "k": 3.7,
       "effects": 7,
-      "id": "apocalypse",
-      "name": "天启",
+      "id": "oracle",
+      "name": "神谕",
       "dust": 512
     },
     {
@@ -214,10 +214,13 @@
       "program_power": 6.0,
       "k": 5.5,
       "effects": 9,
-      "id": "origin",
-      "name": "太初",
+      "id": "genesis",
+      "name": "创世",
       "dust": 2048
-    }
+    },
+    {"id":"stellar","name":"星辉","flat_only":true,"base":3,"growth":1,"cost":14,"frequencies":3,"modules":5,"dust":128},
+    {"id":"apocalypse","name":"天启","flat_only":true,"base":5,"growth":1,"cost":31,"frequencies":4,"modules":6,"dust":512},
+    {"id":"origin","name":"太初","flat_only":true,"base":7,"growth":1,"cost":70,"frequencies":4,"modules":6,"dust":2048}
   ],
   "conversion": {
     "atk": 1,
@@ -2774,7 +2777,7 @@
         "effects": {}
       }
     ],
-    "stellar": [
+    "radiant": [
       {
         "bonus": {
           "atk": 17,
@@ -2827,7 +2830,7 @@
         }
       }
     ],
-    "apocalypse": [
+    "oracle": [
       {
         "bonus": {
           "atk": 28,
@@ -2884,7 +2887,7 @@
         }
       }
     ],
-    "origin": [
+    "genesis": [
       {
         "bonus": {
           "atk": 45,

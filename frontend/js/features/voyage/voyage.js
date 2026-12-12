@@ -189,7 +189,7 @@ function voyageDailyGroups() {
 
 function voyageDailyPrize(point) {
   if (point.prize?.length) return voyagePrizes(point.prize);
-  return voyagePrizes([{item:'gold',amount:(point.gold||[]).join('–')},{item:'essence_'+point.lootFamily,amount:(point.essence||[]).join('–')}]);
+  return voyagePrizes([{item:'gold',amount:(point.gold||[]).map(value=>value*1_000_000).join('–')},{item:'essence_'+point.lootFamily,amount:(point.essence||[]).join('–')}]);
 }
 
 function voyageResourceMenu(context){

@@ -54,11 +54,11 @@ func TestExclusiveRerollChecksFundsRevisionAndWeeklyFreeChoice(t *testing.T) {
 	require.NoError(t, syncGachaDispatch(s, 17, now))
 	require.Greater(t, len(contractOrderCandidates(s)), 1)
 	old := s.Daily.Dispatch.Order.GirlID
-	s.Gold = 599
+	s.Gold = 599 * gachaGoldUnit
 	in := dispatchTestIntent("contract_order_reroll", s.Daily.Date, "gold", 1)
 	require.ErrorIs(t, applyContractOrder(s, 17, in, &GachaActionResult{}, now), ErrGachaFunds)
 	require.Equal(t, old, s.Daily.Dispatch.Order.GirlID)
-	s.Gold = 600
+	s.Gold = 600 * gachaGoldUnit
 	require.NoError(t, applyContractOrder(s, 17, in, &GachaActionResult{}, now))
 	require.Zero(t, s.Gold)
 	require.NotEqual(t, old, s.Daily.Dispatch.Order.GirlID)

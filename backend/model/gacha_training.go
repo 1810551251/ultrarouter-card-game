@@ -135,6 +135,16 @@ var gachaTraining = func() GachaTrainingRules {
 			seen[id] = true
 		}
 	}
+	rules.EffortGoldBase *= gachaGoldUnit
+	rules.EffortGoldStep *= gachaGoldUnit
+	rules.BreakCost.GoldBase *= gachaGoldUnit
+	rules.BreakCost.GoldStep *= gachaGoldUnit
+	rules.SkillPool.BuyGold *= gachaGoldUnit
+	rules.SkillPool.UpgradeGoldBase *= gachaGoldUnit
+	rules.SkillPool.UpgradeGoldStep *= gachaGoldUnit
+	for index := range rules.SkillGold {
+		rules.SkillGold[index] *= gachaGoldUnit
+	}
 	return rules
 }()
 

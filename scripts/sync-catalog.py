@@ -22,6 +22,50 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)
 
 
+def star_route(girl, rarity):
+    skill = girl.get('cultivationSkill') or girl['skills']['skill']
+    role = girl['role']
+    attack = 'spAtk' if girl['atkType'] == 'magic' else 'atk'
+    if not girl.get('combatProfile') and (skill.get('healMult') or skill.get('shieldMult')):
+        attack = 'atk'
+    defense = 'spDef' if girl['base'].get('spDef', 0) > girl['base']['def'] else 'def'
+    other = 'def' if defense == 'spDef' else 'spDef'
+    if skill.get('healMult') and skill.get('shieldMult'):
+        sequence = [(attack, 7), ('hp', 5), ('spd', 3), ('res', 5), (attack, 6), (defense, 4)]
+    elif skill.get('extraTurn'):
+        sequence = [('spd', 4), (attack, 6), ('res', 4), ('hp', 5), ('spd', 3), (attack, 5)]
+    elif skill.get('healMult') or role in ('healer', 'heal'):
+        sequence = [(attack, 6), ('spd', 3), ('hp', 5), ('res', 4), (attack, 5), ('spDef', 5)]
+    elif skill.get('shieldMult') and not skill.get('taunt'):
+        sequence = [(attack, 6), ('spd', 3), ('res', 4), (defense, 5), ('hp', 5), (attack, 5)]
+    elif skill.get('shieldMult') or skill.get('taunt'):
+        sequence = [('hp', 6), (attack, 5), (defense, 6), ('res', 4), (other, 5), ('spd', 2)]
+    elif role == 'tank':
+        sequence = [(defense, 6), ('hp', 7), (other, 5), ('res', 4), ('hp', 5), (attack, 4)]
+    elif role == 'control' or any(skill.get(k) for k in ('stunChance', 'slow', 'defBreak', 'rageDrain')):
+        sequence = [('ehr', 5), ('spd', 4), (attack, 5), ('hp', 4), ('ehr', 4), (defense, 4)]
+    elif role == 'support' or skill.get('teamAtkUp'):
+        sequence = [('spd', 4), ('res', 4), ('hp', 6), (defense, 5), (attack, 4), (other, 4)]
+    elif skill.get('dotPct'):
+        sequence = [(attack, 6), ('ehr', 4), ('spd', 3), ('hp', 5), (attack, 5), (defense, 4)]
+    elif skill.get('ignoreDefPct'):
+        sequence = [(attack, 6), ('cr', 4), ('cd', 7), (attack, 5), ('spd', 3), ('hp', 4)]
+    elif skill.get('target') == 'allEnemies':
+        sequence = [(attack, 5), ('spd', 3), ('cr', 3), ('hp', 4), (attack, 6), ('cd', 6)]
+    elif role == 'sniper' or skill.get('hits', 0) > 1:
+        sequence = [('cr', 4), (attack, 5), ('cd', 7), ('spd', 3), (attack, 5), ('hp', 4)]
+    else:
+        sequence = [(attack, 6), ('cd', 7), ('cr', 3), (defense, 4), (attack, 5), ('spd', 3)]
+    start = girl.get('initialStars') or rarity[girl['rarity']]['baseStar']
+    if 'starRoute' in girl:
+        route = girl['starRoute']
+        if len(route) != 12-start or any(node.get('star') != star or node.get('stat') not in ('hp','atk','spAtk','def','spDef','spd','cr','cd','ehr','res') or type(node.get('percent')) != int or not 1 <= node['percent'] <= 9 for star, node in enumerate(route,start+1)):
+            fail('Invalid custom star route: '+girl['id'])
+        return route
+    return [{'star': star, 'stat': stat, 'percent': min(9, value + (star >= 9) + (star == 12))}
+            for star in range(start + 1, 13) for stat, value in [sequence[(star-start-1) % len(sequence)]]]
+
+
 def load_units(root=ROOT):
     groups, aliases, all_ids = {}, {}, set()
     world = read_json(root/'backend/model/catalogs/gacha_world.json')
@@ -130,15 +174,37 @@ def outputs(root=ROOT):
             '\n\n// Resolve persisted battle-report image paths after the card folder migration.\n'
             'function unitAsset(src) { return UNIT_ASSET_ALIASES[src] || src; }')
     result = {catalog_path: encode(catalog)+'\n', source_path: source}
+    cultivation_path = root/'backend/model/catalogs/gacha_cultivation.json'
+    routes = {girl['id']: star_route(girl, catalog['RARITY']) for girl in girls}
+    compact = '{\n' + ',\n'.join(f'      "{key}": '+json.dumps(steps, separators=(',', ':')) for key, steps in routes.items()) + '\n    }'
+    cultivation = cultivation_path.read_text(encoding='utf-8')
+    anchor = re.search(r'"star_growth":\s*\{\s*"routes":\s*', cultivation)
+    if not anchor:
+        fail('Missing star_growth.routes in cultivation catalog')
+    _, end = json.JSONDecoder().raw_decode(cultivation, anchor.end())
+    result[cultivation_path] = cultivation[:anchor.end()] + compact + cultivation[end:]
     items_path = root/'backend/model/catalogs/gacha_items.json'
     items = read_json(items_path)
     for chest, rarity in [('s_choice_chest', 'S'), ('sr_choice_chest', 'SR'), ('ssr_choice_chest', 'SSR')]:
         if chest in items['items']:
             items['items'][chest]['choice_chest']['choices'] = [
                 girl['id'] for girl in girls if girl['rarity'] == rarity and
+                (rarity == 'S' or girl['id'].startswith('c')) and
                 (rarity == 'SR' or 'world' not in girl.get('sources', []))
             ]
-            result[items_path] = encode(items)+'\n'
+    items['items']['all_card_choice_chest']['choice_chest']['choices'] = [girl['id'] for girl in girls]
+    for old, new, name in [('stellar', 'radiant', '曜光'), ('apocalypse', 'oracle', '神谕'), ('origin', 'genesis', '创世')]:
+        for kind, label in [('gem', '宝石'), ('chip', '芯片'), ('curio', '奇物')]:
+            prefix = kind + '_choice_chest_'
+            original = items['items'].get(prefix + old)
+            if not original:
+                continue
+            original['effect'] = '旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。'
+            original['use'] = '自选一件' + items['qualities'][old]['name'] + label + '。' + original['effect']
+            title = name + label
+            items['items'][prefix + new] = {**original, 'quality': new, 'sprite': prefix + new,
+                'name': title + '自选宝箱', 'source': '活动礼包', 'use': '自选一件' + title + '，初始等级 1、阶位 1。',
+                'effect': '品质固定，属性与成长按所选系列结算。'}
     if 'cultivation_choice_chest' in items['items']:
         growth = {'skill_credit', 'effort_stone', 'effort_advanced', 'training_ink', 'break_seal', 'mat_r', 'mat_sr', 'mat_ssr', 'training_manual'}
         choices = [key for key, item in items['items'].items()
@@ -146,7 +212,7 @@ def outputs(root=ROOT):
                    (item['category'] in {'forge', 'experience', 'sigil', 'evidence'} or
                     key.startswith('break_') or key in growth or key in {'gem_ticket', 'chip_ticket'})]
         items['items']['cultivation_choice_chest']['choice_chest']['choices'] = choices + ['marks']
-        result[items_path] = encode(items)+'\n'
+    result[items_path] = encode(items)+'\n'
     return result
 
 

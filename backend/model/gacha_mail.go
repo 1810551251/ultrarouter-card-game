@@ -58,6 +58,7 @@ var gachaGiftCodes = func() []gachaGiftCode {
 		panic(err)
 	}
 	for _, gift := range codes {
+		scaleGachaGold(gift.Resources)
 		for id := range gift.Resources {
 			if strings.HasPrefix(id, "shard:") {
 				panic("gift codes cannot replace card acquisition sources")
@@ -84,7 +85,7 @@ func syncGachaMailbox(state *GachaGameState) error {
 		}
 		seen[message.ID] = true
 		for resource, amount := range message.Resources {
-			if _, ok := gachaIssuedResource(state, resource); !ok || amount < 1 || amount > gachaMaxResource {
+			if _, ok := gachaIssuedResource(state, resource); !ok || amount < 1 || amount > gachaResourceLimit(resource) {
 				return ErrGachaRunState
 			}
 		}
@@ -230,7 +231,7 @@ func sendGachaMail(state *GachaGameState, id, title, body string, resources map[
 		return ErrGachaRunState
 	}
 	for resource, amount := range resources {
-		if _, ok := gachaMailResource(state, resource); !ok || amount < 1 || amount > gachaMaxResource {
+		if _, ok := gachaMailResource(state, resource); !ok || amount < 1 || amount > gachaResourceLimit(resource) {
 			return ErrGachaRunState
 		}
 	}
@@ -286,7 +287,7 @@ func mergeGachaAutomaticMail(state *GachaGameState, resources map[string]int, ca
 		return ErrGachaCapacity
 	}
 	for resource, amount := range resources {
-		if summary.Resources[resource] > gachaMaxResource-amount {
+		if summary.Resources[resource] > gachaResourceLimit(resource)-amount {
 			return ErrGachaCapacity
 		}
 	}
@@ -405,7 +406,7 @@ func applyGachaMail(state *GachaGameState, userID int, intent GachaActionIntent,
 		}
 		xp += message.CaptainXP
 		for resource, amount := range message.Resources {
-			if resources[resource] > gachaMaxResource-amount {
+			if resources[resource] > gachaResourceLimit(resource)-amount {
 				return ErrGachaCapacity
 			}
 			resources[resource] += amount
@@ -435,7 +436,7 @@ func grantGachaDirectResources(state *GachaGameState, resources map[string]int, 
 func grantGachaIssuedResources(state *GachaGameState, resources map[string]int, receipt *GachaActionResult, now time.Time) error {
 	for resource, amount := range resources {
 		current, ok := gachaIssuedResource(state, resource)
-		if !ok || amount < 1 || amount > gachaMaxResource || current < 0 || current > gachaMaxResource-amount {
+		if !ok || amount < 1 || amount > gachaResourceLimit(resource) || current < 0 || current > gachaResourceLimit(resource)-amount {
 			return ErrGachaCapacity
 		}
 	}

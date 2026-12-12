@@ -6,7 +6,7 @@ function gemIdentity(key) {
   if(!f || grade<0 || f.core && grade<3 || !f.tendencies.includes(tendency) || ![L,R,X,C].every(v=>/^(0|[1-9]\d*)$/.test(v)))return null;
   const item={base:family,family,quality,grade,tendency,level:Number(L),rank:Number(R),xp:Number(X),rolls:rolls?rolls.split(","):[],legacy:Number(C),gem2:true,chip:false,standard:"blue"};
   if(item.level<1 || item.level>150 || item.rank<1 || item.rank>60 || item.legacy>100000 || item.xp<0 || (item.level===150 ? item.xp!==0 : item.xp>=gemXPNeed(item)))return null;
-  if(item.rolls.length!==Math.max(0,r.qualities[grade].sub_count-2)&&!(f.basic_only&&item.rolls.length===0) || new Set(item.rolls).size!==item.rolls.length || item.rolls.some((s,i)=>!r.subs[s] || r.special_subs.includes(s)!==(i===2)))return null;
+  if(item.rolls.length!==Math.max(0,r.qualities[grade].sub_count-2)&&!((f.basic_only||r.qualities[grade].flat_only)&&item.rolls.length===0) || new Set(item.rolls).size!==item.rolls.length || item.rolls.some((s,i)=>!r.subs[s] || r.special_subs.includes(s)!==(i===2)))return null;
   return item;
 }
 function gemKey(i) { return `g2:${i.family}:${i.quality}:${i.tendency}:${i.level}:${i.rank}:${i.xp||0}:${i.rolls.join(",")}:${i.legacy||0}`; }
@@ -27,6 +27,10 @@ function gemFixedStat(grade,level,rank,stat,scale){
 }
 function gemBonuses(i) {
   const r=gemRules(),q=r.qualities[i.grade],f=r.families[i.family],t=r.tendencies[i.tendency],flat={},bonus={},subs=[];
+  if(q.flat_only){
+    for(const stat of Object.keys(f.flat))flat[stat==='cd'?'atk':stat]=q.base+i.level+i.rank-2;
+    return {flat,bonus,subs};
+  }
   const add=(values,scale=1)=>Object.entries(values).forEach(([k,v])=>bonus[k]=(bonus[k]||0)+v*scale);
   const l=i.level-1;
   for(const [stat,scale] of Object.entries(f.flat)){
@@ -49,7 +53,7 @@ function gemEffectText(values,flat=false) { return Object.entries(values).filter
 function gemTemplate(family,quality="blue") {
   const r=gemRules(),f=r.families[family],grade=r.qualities.findIndex(q=>q.id===quality),tendency=f.tendencies[0];
   const i={family,base:family,quality,grade,tendency,level:1,rank:1,xp:0,legacy:0,rolls:[],gem2:true};
-  if(f.basic_only)return i;
+  if(f.basic_only||r.qualities[grade].flat_only)return i;
   const pool=Object.keys(r.subs).sort(),used=new Set(r.tendencies[tendency].directed);
   for(let n=0;n<Math.max(0,r.qualities[grade].sub_count-2);n++){const key=pool.find(k=>!used.has(k)&&r.special_subs.includes(k)===(n===2));i.rolls.push(key);used.add(key);}
   return i;
@@ -59,9 +63,9 @@ function gemWorkshopItems(variants,equipped=[],quality="") {
   for(const [id,f] of Object.entries(r.families))if(variants || !f.core)keys.add(gemKey(gemTemplate(id,quality|| (f.core?"purple":"blue"))));
   return [...keys].map(id=>{
     const i=gemIdentity(id);if(!i)return null;
-    const q=r.qualities[i.grade],f=r.families[i.family],b=gemBonuses(i),stat=Object.keys(f.flat)[0];
+    const q=r.qualities[i.grade],f=r.families[i.family],b=gemBonuses(i),stat=Object.keys(b.flat)[0];
     const refine={...i,spec:{stat,effects:[]},value:b.flat[stat],baseValue:b.flat[stat],extraHp:0};
-    return {id,base:i.family,family:i.family,quality:i.quality,gradeName:q.name,level:i.level,rank:i.rank,refine,count:stock[id]||0,color:GEMS[i.family]?.color||GEM_FAMILY_COLORS[i.family]||"#8876ba",name:`${q.name}·${f.name}·${r.tendencies[i.tendency].name} Lv.${i.level} / ${i.rank}阶`,effect:gemEffectText(b.flat,true),set:{name:f.name}};
+    return {id,base:i.family,family:i.family,quality:i.quality,gradeName:q.name,level:i.level,rank:i.rank,refine,count:stock[id]||0,color:GEMS[i.family]?.color||GEM_FAMILY_COLORS[i.family]||"#8876ba",name:`${q.name}·${f.name}${q.flat_only?'':'·'+r.tendencies[i.tendency].name} Lv.${i.level} / ${i.rank}阶`,effect:gemEffectText(b.flat,true),set:{name:f.name}};
   }).filter(Boolean).sort((a,b)=>b.count-a.count||b.refine.grade-a.refine.grade||a.id.localeCompare(b.id));
 }
 function gemInvestedXP(i) {
@@ -86,11 +90,12 @@ function gemTendencyBrief(key) {
 }
 function gemItemDetails(key) {
   const i=gemIdentity(key);if(!i)return "";const r=gemRules(),b=gemBonuses(i);
+  if(r.qualities[i.grade].flat_only)return `<p>${esc(r.qualities[i.grade].name)} · ${esc(gemEffectText(b.flat,true))}</p><p>仅基础属性，每升一级或一阶 +1。</p>`;
   return `<dl class="ws-values art-stat-dl"><dt>品质与倾向</dt><dd><span class="art-tag" data-artifact-quality="${esc(i.quality)}">${esc(r.qualities[i.grade].name)}</span> · ${esc(r.tendencies[i.tendency].name)}${r.families[i.family].basic_only?' · 基础系列':r.families[i.family].core?' · 星核系':' · 特效系列'}</dd><dt>固定属性</dt><dd>${esc(gemEffectText(b.flat,true))}</dd><dt>累计效果</dt><dd>${esc(gemEffectText(b.bonus)||"基础成长")}</dd><dt>经验</dt><dd>${i.xp}/${gemXPNeed(i)||"已满级"}</dd></dl><ul class="art-sub-list">${b.subs.map(s=>`<li class="${s.active?"is-active":"is-locked"}"><span class="art-sub-kind ${s.random?"is-rng":"is-dir"}">${s.random?"随机":"定向"}</span><b>${esc(s.name)}</b><span>${esc(gemEffectText({[s.effect]:s.value}))}</span><em>Lv.${s.unlock}${s.active?"已解锁":"解锁"}</em></li>`).join("")}</ul>${equipmentCounterplayNote(b.bonus)}${i.legacy?"<p class=\"art-note\">包含旧宝石额外生命折算的固定属性补偿。</p>":""}`;
 }
 function gemSetLedger(own) {
   const r=gemRules(),counts={},grades=Array(r.qualities.length).fill(0);
-  for(const key of own.gems||[]){const i=gemIdentity(key);if(!i)continue;counts[i.family]=(counts[i.family]||0)+1;if(r.families[i.family].basic_only)continue;for(let q=0;q<=i.grade;q++)grades[q]++;}
+  for(const key of own.gems||[]){const i=gemIdentity(key);if(!i||r.qualities[i.grade].flat_only)continue;counts[i.family]=(counts[i.family]||0)+1;if(r.families[i.family].basic_only)continue;for(let q=0;q<=i.grade;q++)grades[q]++;}
   const possible=r.qualities.filter((q,i)=>i>=3&&grades[i]>=3),selected=possible.find(q=>q.id===own.gem_resonance)||possible.at(-1);
   const tiers=(list,n,basic=false)=>`<div class="art-tier-rows">${list.map((tier,i)=>{const active=n>=(i+1)*3,values=Object.fromEntries(Object.entries(tier).map(([k,v])=>[k,v*(!basic&&n%3===0&&!r.no_completion_scale.includes(k)?1.2:1)]));return `<p class="${active?"is-active":""}"><b>${active?"✓ ":""}${(i+1)*3}件</b><span>${esc(gemEffectText(values,basic&&Object.keys(values).every(k=>k==="spd")))}</span></p>`;}).join("")}</div>`;
   const grpOff=(counts.cinder||0)+(counts.nightprism||0),grpDef=(counts.verdant||0)+(counts.tideglass||0),grpSpd=(counts.stormglass||0);
@@ -98,8 +103,8 @@ function gemSetLedger(own) {
   const fiveColors=["cinder","verdant","tideglass","stormglass","nightprism"].every(f=>(counts[f]||0)>=1);
   const allianceNames={balance:"攻守同盟",rush:"疾锋",shelter:"迅盾",trinity:"三系合一",colors:"五色"};
   return `<section class="ws-ledger art-resonance-card">
-    <div class="art-sec-head"><h4>星阵与品质共鸣</h4><span class="art-pill-meta">已镶 ${(own.gems||[]).filter(Boolean).length} 颗</span></div>
-    ${Object.keys(counts).length?`<div class="art-set-grid">${Object.entries(counts).map(([f,n])=>`<details class="art-set-item ${n>=3?"is-lit":""}" ${n>=3?"open":""}><summary><span><b>${esc(r.families[f].name)} · ${n}件${!r.families[f].basic_only&&n%3===0?" · 三合圆满 ×1.2":""}</b></span><i class="art-pips-mini">${[3,6,9].map(t=>`<span class="${n>=t?"on":""}">${t}</span>`).join("")}</i></summary>${tiers(r.sets[f],n,r.families[f].basic_only)}</details>`).join("")}</div>`:`<p class="art-empty-inline">镶嵌同系列宝石满 3 / 6 / 9 颗可激活星阵套装，恰为 3 的倍数触发「三合圆满 ×1.2」。</p>`}
+    <div class="art-sec-head"><h4>星阵与品质共鸣</h4><span class="art-pill-meta">参与星阵 ${Object.values(counts).reduce((total,count)=>total+count,0)} 颗</span></div>
+    ${Object.keys(counts).length?`<div class="art-set-grid">${Object.entries(counts).map(([f,n])=>`<details class="art-set-item ${n>=3?"is-lit":""}" ${n>=3?"open":""}><summary><span><b>${esc(r.families[f].name)} · ${n}件${!r.families[f].basic_only&&n%3===0?" · 三合圆满 ×1.2":""}</b></span><i class="art-pips-mini">${[3,6,9].map(t=>`<span class="${n>=t?"on":""}">${t}</span>`).join("")}</i></summary>${tiers(r.sets[f],n,r.families[f].basic_only)}</details>`).join("")}</div>`:`<p class="art-empty-inline">同系列宝石满 3 / 6 / 9 颗可激活星阵。旧星辉宝石仅提供基础属性，不参与星阵、共鸣和联盟。</p>`}
     <div class="art-res-bar">
       <div class="art-choice-cards" role="group" aria-label="品质共鸣">${[["auto","自动选择最高品质"],...possible.map(q=>[q.id,`${q.name} · ${grades[r.qualities.indexOf(q)]}件`])].map(([id,label])=>`<button type="button" class="art-preset-btn" data-gem-resonance-card="${id}" aria-pressed="${(own.gem_resonance||'auto')===id}" onclick="pickGemResonance('${id}')">${esc(label)}</button>`).join("")}</div>
       <button type="button" class="art-selection-summary" data-gem-resonance value="${esc(own.gem_resonance||'auto')}" disabled>当前配置：${esc(r.qualities.find(q=>q.id===own.gem_resonance)?.name||'自动最高品质')}</button>
@@ -122,7 +127,8 @@ function gemCultivationPanel(view,info) {
     const altTendency=view.gemTendency&&f.tendencies.includes(view.gemTendency)?view.gemTendency:(f.tendencies.find(t=>t!==i.tendency)||i.tendency);
     const feedUI=typeof artifactFeedBarHTML==="function"?artifactFeedBarHTML("gems",i,{selectAttr:"data-gem-stone",inputAttr:"data-gem-count",submitHtml:button("feed","投入经验",i.level<150),hint:"仅可投入宝石、万能宝石强化石与宝石经验储备。"}):'<p class="art-note">材料投喂组件暂未就绪。</p>';
     const redBlanks=gemBlankCount("red",i.family),reforgeCost=q.dust*2*(lockVal?2:1);
-    cultivateBody=`
+    cultivateBody=q.flat_only?`<div class="art-card-block"><h5>${esc(info.equipped.name)}</h5>${gemItemDetails(gemKey(i))}${feedUI}
+      ${i.rank<60?artifactRankPicker('gems',i,gemRankCost(i))+button('rank',`升至${i.rank+1}阶 · 同款 ×${gemRankCost(i)}`,!!artifactRankSelection('gems',i,gemRankCost(i))):'阶位已满'}</div>`:`
       <div class="art-hero-card" data-artifact-quality="${esc(i.quality)}">
         <div class="art-hero-icon">${typeof workshopItemIcon==="function"?workshopItemIcon(info.equipped):""}</div>
         <div class="art-hero-meta">
@@ -180,15 +186,15 @@ function gemCultivationPanel(view,info) {
       </div>
       `}
       ${i.grade>=6?`<div class="art-card-block art-ascend-block">
-        <div class="art-sec-head"><h5>星辉升华</h5><span class="art-pill-meta">${i.quality==="stellar"?"已臻至星辉极境":f.basic_only?"绯红满级晋升星辉，提升基础成长":"绯红满级晋升星辉，解锁第5特质词条"}</span></div>
+        <div class="art-sec-head"><h5>曜光升华</h5><span class="art-pill-meta">${i.quality==="radiant"?"已臻至曜光极境":f.basic_only?"绯红满级晋升曜光，提升基础成长":"绯红满级晋升曜光，解锁第5特质词条"}</span></div>
         ${i.quality==="red"?`<div class="art-req-chips">
           <span class="${i.level===150?"is-met":"is-miss"}">等级 ${i.level}/150</span>
           <span class="${i.rank>=30?"is-met":"is-miss"}">阶位 ${i.rank}/30阶</span>
           <span class="${redBlanks>=2?"is-met":"is-miss"}">未培养同族红宝 ${redBlanks}/2</span>
-          <span class="${cores>=1?"is-met":"is-miss"}">星辉核心 ${cores}/1</span>
+          <span class="${cores>=1?"is-met":"is-miss"}">曜光核心 ${cores}/1</span>
           <span class="${shards>=500?"is-met":"is-miss"}">升华碎片 ${shards}/500</span>
         </div>`:""}
-        ${button("ascend",i.quality==="stellar"?"已完成星辉升华":"星辉升华 · 同族红色副本2颗＋核心1＋碎片500",i.quality==="red"&&i.level===150&&i.rank>=30&&redBlanks>=2&&cores>=1&&shards>=500)}
+        ${button("ascend",i.quality==="radiant"?"已完成曜光升华":"曜光升华 · 同族红色副本2颗＋核心1＋碎片500",i.quality==="red"&&i.level===150&&i.rank>=30&&redBlanks>=2&&cores>=1&&shards>=500)}
         <small class="art-note">升华完整保留等级、阶位、倾向与已有随机词条；仅消耗背包内 1级1阶0经验 的同族绯红宝石。</small>
       </div>`:""}`;
   }
@@ -199,7 +205,7 @@ function gemCultivationPanel(view,info) {
     <div class="art-wallet-strip">
       <span><b>星屑</b><em>${dust.toLocaleString()}</em></span>
       <span><b>升华碎片</b><em>${shards.toLocaleString()}</em></span>
-      <span><b>星辉核心</b><em>${cores.toLocaleString()}</em></span>
+      <span><b>曜光核心</b><em>${cores.toLocaleString()}</em></span>
       <span><b>经验储备</b><em>${bank.toLocaleString()}</em></span>
     </div>
     <div class="art-mgmt-card">
@@ -309,6 +315,7 @@ async function gemAction(action) {
   const view=currentWorkshop();if(!view||view.tab!=="gems"||!gemRules()||gemPending)return;
   const info=workshopSlotInfo(view),i=info.equipped?.refine,query=s=>document.querySelector(`[data-gem-${s}]`)?.value;
   if(i&&gemRules().families[i.family].basic_only&&["tune","reforge"].includes(action))return;
+  if(i&&gemRules().qualities[i.grade].flat_only&&['tune','reforge','ascend'].includes(action))return;
   let fields={girl_id:view.id,count:view.slot,item_id:info.equipped?.id};
   if(action==="resonate")fields={girl_id:view.id,choice:query("resonance")};
   else if(action==="smelt"){const quality=query("quality"),materials=gemFodder(quality,"",3,"",false);if(!materials){toast("未培养副本不足3颗");return;}fields={item_id:quality,choice:query("core"),materials};}

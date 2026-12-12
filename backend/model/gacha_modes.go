@@ -254,8 +254,8 @@ func settleGachaMode(state *GachaGameState, stage *GachaStage, snapshot *GachaRu
 		if !result.Win {
 			return nil
 		}
-		gold := gachaCatalog.ActivityPayouts.BossGold
-		if state.Gold > gachaMaxResource-gold || state.Mats["mat_ssr"] > gachaMaxResource-8 {
+		gold := gachaCatalog.ActivityPayouts.BossGold * gachaGoldUnit
+		if state.Gold > gachaMaxGold-gold || state.Mats["mat_ssr"] > gachaMaxResource-8 {
 			return ErrGachaFunds
 		}
 		state.Gold += gold
@@ -298,7 +298,8 @@ func settleGachaMode(state *GachaGameState, stage *GachaStage, snapshot *GachaRu
 	if err != nil {
 		return err
 	}
-	if state.Gold > gachaMaxResource-gold || state.Mats[stage.MatKey] > gachaMaxResource-material {
+	gold *= gachaGoldUnit
+	if state.Gold > gachaMaxGold-gold || state.Mats[stage.MatKey] > gachaMaxResource-material {
 		return ErrGachaFunds
 	}
 	if err := earnGachaBattleTokens(state, token); err != nil {
