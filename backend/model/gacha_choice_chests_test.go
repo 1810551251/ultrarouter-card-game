@@ -120,9 +120,12 @@ func TestChoiceChestCardPoolsUseWholeCardUnlockCost(t *testing.T) {
 			choices := gachaItems.Items[chestID].ChoiceChest.Choices
 			want := []string{}
 			for _, girl := range gachaCatalog.Girls {
-				if rarity == "all" || girl.Rarity == rarity && (rarity == "S" || strings.HasPrefix(girl.ID, "c")) && (rarity == "SR" || !gachaCardHasSource(&girl, "world")) {
+				if rarity == "all" || girl.Rarity == rarity && strings.HasPrefix(girl.ID, "c") && (rarity == "SR" || !gachaCardHasSource(&girl, "world")) {
 					want = append(want, girl.ID)
 				}
+			}
+			if rarity == "S" {
+				want = []string{"xs126"}
 			}
 			require.Equal(t, want, choices)
 			for _, id := range choices {

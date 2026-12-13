@@ -6,7 +6,11 @@ function choiceChestSpec(id) {
   const spec = item?.choice_chest;
   if (spec?.kind === 'cards' && Array.isArray(spec.choices)) {
     const rarity = {s_choice_chest:'S', sr_choice_chest:'SR', ssr_choice_chest:'SSR',all_card_choice_chest:'全卡牌'}[id];
-    const eligible = new Set(GIRLS.filter(g => id === 'all_card_choice_chest' || g.rarity === rarity && (rarity === 'S' || g.id.startsWith('c')) && (rarity === 'SR' || !g.sources?.includes('world'))).map(g => g.id));
+    const eligible = new Set(GIRLS.filter(girl => {
+      if (id === 'all_card_choice_chest') return true;
+      if (girl.rarity !== rarity || (rarity !== 'SR' && girl.sources?.includes('world'))) return false;
+      return rarity === 'S' ? girl.id === 'xs126' : girl.id.startsWith('c');
+    }).map(girl => girl.id));
     const choices = spec.choices.filter(key => eligible.has(key));
     return choices.length ? {...spec,item,choices,rarity} : null;
   }

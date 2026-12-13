@@ -62,19 +62,24 @@ test('SSR choice covers c-series non-world SSR and previews duplicate shards at 
   assert.equal(d.querySelector('.choice-chest-result [data-item-id]').dataset.itemId,'shard:'+id);
 });
 
-test('S chest opens from the bag with the generated icon and takes only an S choice', async t=>{
-  const {a,d,save,calls,pending}=fixture(t), catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
-  const pool=catalog.GIRLS.filter(g=>g.rarity==='S'&&!g.sources?.includes('world'));
-  const expected=pool.map(g=>g.id);
+test('S chest offers only 颜晚汀 (XS126) even with an outdated list of S cards', async t=>{
+  const {a,d,save,calls,pending}=fixture(t);
+  const choices=a.Store.profile.items.items.s_choice_chest.choice_chest.choices;
+  assert.deepEqual(choices,['xs126']);
+  choices.push('xs031');
   save.mats.s_choice_chest=20;
   a.renderBag();
-  assert.deepEqual(plain(a.choiceChestSpec('s_choice_chest').choices),expected);
+  assert.deepEqual(plain(a.choiceChestSpec('s_choice_chest').choices),['xs126']);
   d.querySelector('[data-bag-item="s_choice_chest"]').click();
   d.querySelector('[data-choice-chest-open="s_choice_chest"]').click();
   assert.match(d.querySelector('.choice-chest-intro img').getAttribute('src'),/s_choice_chest\.webp$/);
-  d.querySelector(`[data-choice-chest-option="${expected[0]}"]`).click();
+  assert.match(d.querySelector('.choice-chest-intro').textContent,/颜晚汀（XS126）/);
+  assert.equal(d.querySelectorAll('[data-choice-chest-option]').length,1);
+  const option=d.querySelector('[data-choice-chest-option="xs126"]');
+  assert.match(option.textContent,/颜晚汀/);
+  option.click();
   const request=a.confirmChoiceChest();
-  assert.deepEqual(calls,[['choice_chest_open',{item_id:'s_choice_chest',choice:expected[0]}]]);
+  assert.deepEqual(calls,[['choice_chest_open',{item_id:'s_choice_chest',choice:'xs126'}]]);
   pending.shift()(null);
   await request;
 });
