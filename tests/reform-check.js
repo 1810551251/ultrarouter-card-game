@@ -78,8 +78,8 @@ test('activity formation changes do not mutate the main squad before server conf
   assert.match(api.modeSquadPanel('adventure'),/data-mode-slot="5"/);
 });
 test('gold draw submits the day and next daily ordinal, never edits client gold',async()=>{
-  const {api,save,calls}=fixture();await api.drawGold();
-  assert.equal(save.gold,15000);assert.deepEqual(plain(calls),[{action:'gold_draw',fields:{choice:'2026-12-05',count:1,item_id:'gold-20261205-v2'}}]);
+  const {api,save,calls,store}=fixture();await api.drawGold();
+  assert.equal(save.gold,15000);assert.deepEqual(plain(calls),[{action:'gold_draw',fields:{choice:'2026-12-05',count:1,item_id:store.profile.gold_draw.version}}]);
 });
 test('gold draw renders server probabilities, gross/net receipts and insufficient-funds state',()=>{
   const {api,save,store,document}=fixture(), body=document.getElementById('root');

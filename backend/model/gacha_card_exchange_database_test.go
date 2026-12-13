@@ -76,7 +76,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 				state.Captain.Level = 150
 				state.Girls[id].Level = tier.Level
 				state.Girls[id].Training = &model.GachaCardTraining{Grade: grade, Plus: step}
-				state.Gold, state.Mats["training_ink"], state.Mats["break_seal"] = 1_000_000_000_000, 1_000_000, 1_000_000
+				state.Gold, state.Mats["training_ink"], state.Mats["break_seal"] = 1_000_000*testGoldUnit, 1_000_000, 1_000_000
 				keys := slices.Sorted(maps.Keys(tier.Materials))
 				require.Len(t, keys, 4)
 				for material, amount := range tier.Materials {
@@ -226,6 +226,30 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		fail(model.GachaActionIntent{Action: "shop", ItemID: &offer})
 		onTeam := bought.Save.Squad[0]
 		fail(model.GachaActionIntent{Action: "card_dismantle", GirlID: &onTeam, Choice: &mode})
+	})
+	t.Run("card_rebirth_reprices_old_gold_once", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		id := state.Squad[0]
+		state.CardInvestmentEdition = 1
+		state.Girls[id].Investment = &model.GachaCardInvestment{Paid: map[string]int{"gold": 500_000_000, "field_notes": 2}}
+		seedGachaState(t, user.Id, state)
+		for range 2 {
+			preview := gachaState(t, user.Id, now)
+			require.Equal(t, 2, preview.CardInvestmentEdition)
+			require.Equal(t, state.Gold, preview.Gold)
+			require.Equal(t, map[string]int{"gold": 5_000_000, "field_notes": 2}, preview.Girls[id].Investment.Paid)
+		}
+		intent := model.GachaActionIntent{Action: "card_rebirth", RequestID: uuid.NewString(), GirlID: &id}
+		result, err := model.ApplyGachaAction(user.Id, intent, now)
+		require.NoError(t, err)
+		replay, err := model.ApplyGachaAction(user.Id, intent, now)
+		require.NoError(t, err)
+		requireGachaWireEqual(t, result, replay, "retry must not refund twice")
+		after := gachaState(t, user.Id, now)
+		require.Equal(t, state.Gold+5_000_000, after.Gold)
+		require.Equal(t, state.Mats["field_notes"]+2, after.Mats["field_notes"])
+		require.Empty(t, after.Girls[id].Investment.Paid)
 	})
 	t.Run("card_rebirth_legacy_conversion_once", func(t *testing.T) {
 		user := gachaUser(t)

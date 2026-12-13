@@ -130564,10 +130564,20 @@ const GEMS = {
   wind:     { name: "风灵晶", color: "#6dd6d0", effect: "速度 +3" },
   amethyst: { name: "紫晶", color: "#b78af2", effect: "暴击 +3%" },
 };
+const GAME_GOLD_UNIT = 10_000;
+const GOLD_COSTS = {
+  branch: 250 * GAME_GOLD_UNIT,
+  sigilCraft: 800 * GAME_GOLD_UNIT,
+  sigilRefine: 500 * GAME_GOLD_UNIT,
+  runeCraft: 1000 * GAME_GOLD_UNIT,
+};
+function talentCost(own) {
+  return own.talent ? { gold: 1000 * GAME_GOLD_UNIT, mat: 10 } : { gold: 500 * GAME_GOLD_UNIT, mat: 5 };
+}
 const GEM_SOCKET_COST = [
-  { gold: 200_000_000, mat: 5 },
-  { gold: 600_000_000, mat: 12 },
-  { gold: 1_500_000_000, mat: 25 },
+  { gold: 200 * GAME_GOLD_UNIT, mat: 5 },
+  { gold: 600 * GAME_GOLD_UNIT, mat: 12 },
+  { gold: 1500 * GAME_GOLD_UNIT, mat: 25 },
 ];
 
 const TALENTS = {
@@ -130595,7 +130605,7 @@ const SIGIL_STATS = {
 const SIGIL_QUALITY = { 1: "普通", 2: "稀有", 3: "史诗" };
 const SIGIL_DUST = { 1: 2, 2: 4, 3: 8 };
 for (const [id, family] of Object.entries(SIGIL_FAMILIES)) {
-  MATS["essence_" + id] = { name: family.mat, color: family.color, from: family.from + " · 对应噩梦裂隙", use: "40精华 + 15灵印粉尘 + 8亿金币打造本系史诗灵印" };
+  MATS["essence_" + id] = { name: family.mat, color: family.color, from: family.from + " · 对应噩梦裂隙", use: `40精华 + 15灵印粉尘 + ${GOLD_COSTS.sigilCraft / 10_000}万金币打造本系史诗灵印` };
 }
 MATS.sigil_dust = { name: "灵印粉尘", color: "#bca27b", from: "分解未装备的灵印", use: "用于打造史诗灵印" };
 const DUNGEON_MECHANICS = {
@@ -131571,8 +131581,8 @@ const STAGES = [
 
 /* ---------- 抽卡配置 ---------- */
 const GACHA = {
-  cost1: 150_000_000,      // 单抽金币
-  cost10: 1_400_000_000,    // 十连金币（省1亿）
+  cost1: 150 * GAME_GOLD_UNIT,
+  cost10: 1400 * GAME_GOLD_UNIT,
   weightR: 0.795,  // R 概率
   weightSR: 0.18,  // SR 概率
   weightSSR: 0.025,// SSR 概率（基础）

@@ -52,7 +52,14 @@ test('opening a pool from a workshop preserves that pool receipt and its return 
 });
 test('standard summons render every preserved rarity and safely ignore an unknown receipt card',async t=>{
  const {a,d,calls,pending}=fixture(t);
- a.save.gold=JSON.parse(read('backend/model/catalogs/gacha_catalog.json')).GACHA.cost10*1_000_000;
+ const rules=JSON.parse(read('backend/model/catalogs/gacha_catalog.json')).GACHA;
+ a.save.gold=rules.cost1*10_000-1;
+ a.renderGacha();assert.equal(d.getElementById('btn-gacha-1').disabled,true);
+ a.save.gold++;
+ a.renderGacha();assert.equal(d.getElementById('btn-gacha-1').disabled,false);
+ a.save.gold=rules.cost10*10_000-1;
+ a.renderGacha();assert.equal(d.getElementById('btn-gacha-10').disabled,true);
+ a.save.gold++;
  a.renderGacha();assert.equal(d.getElementById('btn-gacha-10').disabled,false);
  const cards=['B','A','R','S','SR','SSR'].map(r=>a.GIRLS.find(g=>g.rarity===r));
  assert.ok(cards.every(Boolean));const before=JSON.stringify(a.save);

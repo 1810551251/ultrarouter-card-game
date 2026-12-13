@@ -177,6 +177,45 @@ func TestGachaCardRebirthRefundsConsumedBooksAndSkillPoints(t *testing.T) {
 	require.Equal(t, 5000*gachaGoldUnit, state.Gold)
 }
 
+func TestGachaCardRebirthConvertsOldGoldBeforeNewSpending(t *testing.T) {
+	state, id := newGachaState(time.Now()), "c01"
+	state.CardInvestmentEdition = 1
+	own := state.Girls[id]
+	own.Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 500_000_000, "field_notes": 2}}
+	gold, books := state.Gold, state.Mats["field_notes"]
+	require.NoError(t, initializeGachaInvestments(state))
+	require.Equal(t, 2, state.CardInvestmentEdition)
+	require.Equal(t, map[string]int{"gold": 5_000_000, "field_notes": 2}, own.Investment.Paid)
+	intent := GachaActionIntent{Action: "talent", GirlID: &id}
+	before := beginGachaCardSpend(state, intent)
+	state.Gold -= 500 * gachaGoldUnit
+	require.NoError(t, before.record(state, intent))
+	require.NoError(t, initializeGachaInvestments(state))
+	require.Equal(t, 10_000_000, own.Investment.Paid["gold"])
+	out := &GachaActionResult{}
+	require.NoError(t, resetGachaCard(state, gachaGirl(id), own, out, false))
+	require.Contains(t, out.Drops, "金币 +10000000")
+	require.Equal(t, gold+5_000_000, state.Gold)
+	require.Equal(t, books+2, state.Mats["field_notes"])
+	require.ErrorIs(t, resetGachaCard(state, gachaGirl(id), own, out, false), ErrGachaCultivationLocked)
+}
+
+func TestGachaInvestmentGoldRoundingAndValidation(t *testing.T) {
+	state := newGachaState(time.Now())
+	state.CardInvestmentEdition = 1
+	state.Girls["c01"].Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 99, "field_notes": 1}}
+	state.Girls["c08"].Investment = &GachaCardInvestment{Paid: map[string]int{"gold": gachaMaxGold + 1}}
+	require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState)
+	require.Equal(t, 1, state.CardInvestmentEdition)
+	require.Equal(t, 99, state.Girls["c01"].Investment.Paid["gold"])
+	state.Girls["c08"].Investment.Paid["gold"] = 199
+	for range 2 {
+		require.NoError(t, initializeGachaInvestments(state))
+		require.Equal(t, map[string]int{"field_notes": 1}, state.Girls["c01"].Investment.Paid)
+		require.Equal(t, 1, state.Girls["c08"].Investment.Paid["gold"])
+	}
+}
+
 func TestGachaCardRebirthPreflightsEntireRefund(t *testing.T) {
 	for _, overflow := range []string{"resource", "gem", "carry"} {
 		t.Run(overflow, func(t *testing.T) {
@@ -211,14 +250,16 @@ func TestGachaCardLegacyConversionCannotBeReapplied(t *testing.T) {
 	state, id := newGachaState(time.Now()), "c01"
 	state.CardInvestmentEdition = 0
 	state.Girls[id].WeaponLevel = 1
+	state.Girls[id].Sockets = 1
 	require.NoError(t, initializeGachaInvestments(state))
 	paid := maps.Clone(state.Girls[id].Investment.Paid)
+	require.Equal(t, gachaReformLegacy.Cultivation.Artifacts.GemSockets[0].Gold*gachaGoldUnit, paid["gold"])
 	require.Equal(t, gachaEquipment.LevelCosts[0], paid["forge_ore"])
 	require.NoError(t, initializeGachaInvestments(state))
 	require.Equal(t, paid, state.Girls[id].Investment.Paid)
 	state.CardInvestmentEdition = 0
 	require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState, "a ledger cannot also be treated as a pre-ledger save")
-	state.CardInvestmentEdition = 1
+	state.CardInvestmentEdition = gachaInvestmentEdition
 	require.NoError(t, resetGachaCard(state, gachaGirl(id), state.Girls[id], &GachaActionResult{}, false))
 	require.NoError(t, initializeGachaInvestments(state))
 	require.Empty(t, state.Girls[id].Investment.Paid)

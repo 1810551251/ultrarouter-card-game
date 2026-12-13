@@ -16,8 +16,8 @@ var (
 )
 
 const gachaMaxResource = 1_000_000_000
-const gachaGoldUnit = 1_000_000
-const gachaMaxGold = gachaMaxResource * gachaGoldUnit
+const gachaGoldUnit = 10_000
+const gachaMaxGold = 1_000_000_000_000_000
 
 func gachaResourceLimit(id string) int {
 	if id == "gold" {

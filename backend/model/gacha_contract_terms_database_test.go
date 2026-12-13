@@ -55,7 +55,7 @@ func runGachaContractTermsMatrix(t *testing.T, now time.Time) {
 	t.Run("contract_orders_free_reroll_serializes_and_replays", func(t *testing.T) {
 		user := gachaUser(t)
 		s := gachaState(t, user.Id, now)
-		s.Dispatch.Credit, s.Gold = 700, 600_000_000
+		s.Dispatch.Credit, s.Gold = 700, 600*testGoldUnit
 		seedGachaState(t, user.Id, s)
 		s = gachaState(t, user.Id, now)
 		require.NotNil(t, s.Daily.Dispatch.Order)
@@ -83,7 +83,7 @@ func runGachaContractTermsMatrix(t *testing.T, now time.Time) {
 		requireGachaWireEqual(t, first, replayed)
 		require.NotEqual(t, old, first.Save.Daily.Dispatch.Order.GirlID)
 		require.Equal(t, 2, first.Save.Daily.Dispatch.Order.Revision)
-		require.Equal(t, 600_000_000, gachaState(t, user.Id, now).Gold)
+		require.Equal(t, 600*testGoldUnit, gachaState(t, user.Id, now).Gold)
 	})
 	t.Run("contract_letters_capacity_and_one_time_concurrent_claim", func(t *testing.T) {
 		user := gachaUser(t)

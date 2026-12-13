@@ -63,7 +63,7 @@ func TestSecondaryGatesRoutesAndPresetSelection(t *testing.T) {
 	require.Error(t, applySecondaryAction(s, in, &GachaActionResult{}), "stale tier must not spend again")
 	rank = 1
 	branch = "focus"
-	s.Gold = 250_000_000
+	s.Gold = 250 * gachaGoldUnit
 	in.Action = "secondary_branch"
 	require.NoError(t, applySecondaryAction(s, in, &GachaActionResult{}))
 	require.Zero(t, s.Gold)

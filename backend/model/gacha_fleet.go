@@ -39,7 +39,7 @@ type fleetCargoSpec struct {
 
 var fleetCargo = [...]fleetCargoSpec{
 	{"charts", "勘绘航标", "stamina", "体力 5", 5},
-	{"timber", "修整浮桥", "gold", "金币 4500万", 45 * gachaGoldUnit},
+	{"timber", "修整浮桥", "gold", fmt.Sprintf("金币 %d万", 45*gachaGoldUnit/10_000), 45 * gachaGoldUnit},
 	{"lamps", "点亮引航灯", "mat_r", "微光结晶 2", 2},
 }
 

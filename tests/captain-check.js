@@ -27,11 +27,11 @@ test('online tiers reflect server minutes, dated claims and daily rollover', asy
   const {document,window,store,state,calls} = setup(context);
   const ui = read('frontend/js/shared/ui.js');
   window.eval(ui.slice(ui.indexOf('const currencyUnits'),ui.indexOf('const GAME_RESOURCE_LIMIT')));
-  const view = store.profile.online = {day:state.daily.date,minutes:5,tiers:[{minutes:5,resources:{gold:20000000}},{minutes:15,resources:{break_seal:1}}]};
+  const view = store.profile.online = {day:state.daily.date,minutes:5,tiers:[{minutes:5,resources:{gold:200000}},{minutes:15,resources:{break_seal:1}}]};
   window.openOnlineRewards();
   assert.equal(document.querySelector('#online-summary').textContent,'1 份可领');
   const panel = document.querySelector('#online-rewards');
-  assert.match(panel.textContent,/2000万/);
+  assert.match(panel.textContent,/20万/);
   assert.equal(panel.querySelector('[data-online-minutes="15"]').disabled,true);
   await panel.onclick({target:panel.querySelector('[data-online-minutes="5"]')});
   assert.deepEqual(calls,[['online_claim',{item_id:view.day,count:5}]]);

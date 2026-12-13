@@ -41,7 +41,7 @@ func migrateGachaReform(s *GachaGameState) error {
 	if s.ReformEdition == 1 {
 		return nil
 	}
-	if s.ReformEdition != 0 || s.CardInvestmentEdition != 1 {
+	if s.ReformEdition != 0 || s.CardInvestmentEdition != gachaInvestmentEdition {
 		return ErrGachaRunState
 	}
 	for _, own := range s.Girls {

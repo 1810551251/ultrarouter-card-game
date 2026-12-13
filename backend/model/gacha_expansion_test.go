@@ -26,14 +26,14 @@ func TestGoldDrawEveryTicketAndVersion(t *testing.T) {
 		}
 	}
 	s := newGachaState(time.Now())
-	s.Gold = 10000
+	s.Gold = 5000 * gachaGoldUnit
 	n := 1
-	version := "obsolete"
+	version := "gold-20261205-v2"
 	in := GachaActionIntent{Action: "gold_draw", Choice: &s.Daily.Date, Count: &n, ItemID: &version}
 	if err := validateGachaGoldDraw(in); err != nil {
 		t.Fatal("must allow receipt lookup for old versions", err)
 	}
-	if err := applyGachaGoldDraw(s, in, &GachaActionResult{}); err != ErrGachaConcurrent || s.Gold != 10000 || s.Daily.GoldDraws != 0 {
+	if err := applyGachaGoldDraw(s, in, &GachaActionResult{}); err != ErrGachaConcurrent || s.Gold != 5000*gachaGoldUnit || s.Daily.GoldDraws != 0 {
 		t.Fatal("new draw accepted obsolete config", err)
 	}
 }

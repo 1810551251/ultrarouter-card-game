@@ -93,6 +93,10 @@ This list describes the integration boundary; it is not an implementation of the
 
 ## Game Requests
 
+Gold amounts quoted in these rules use the original catalog unit. The game multiplies new income and costs by `gachaGoldUnit` (10,000) once. Stored balances, issued mail, item `gold_value` and limited codes with `exact_gold` already use actual gold. The storage limit stays at 1,000,000,000,000,000 so existing balances remain valid.
+
+On load, `card_investment_edition` 1 advances to 2. Each card's refundable gold is divided by 100 once, rounding down to whole gold. Edition 1 stores a single total without a per-payment multiplier, so the conversion applies to the entire total. For pre-ledger saves, historical base costs are reconstructed at 10,000 gold per unit. Subsequent spending is recorded at the amount charged. Rebirth and dismantling use the same converted amounts as the preview. Other resources are unchanged.
+
 Register `POST /api/user/gacha/action/receipt` on the same session route group as the action handler. The route takes the original intent and `request_id`. Its `data` is the recorded result for that account, or `null` if no committed row is visible. A different intent using the same ID returns `GACHA_REQUEST_REUSED`. The handler only reads the receipt table. See `integration/gacha-routes.go.example`.
 
 Publish `game-images-sw.js` as JavaScript beside `index.html` in the game directory.

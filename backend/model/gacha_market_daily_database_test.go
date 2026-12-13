@@ -78,7 +78,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 		purchase := command("shop", "gold", profile.Save.Market.TokenSlot)
 		twentieth, err := model.ApplyGachaAction(user.Id, purchase, now)
 		require.NoError(t, err)
-		require.Equal(t, nineteenth.Save.Gold+150_000_000, twentieth.Save.Gold)
+		require.Equal(t, nineteenth.Save.Gold+150*testGoldUnit, twentieth.Save.Gold)
 		require.Equal(t, nineteenth.Save.Token-30, twentieth.Save.Token)
 		purchases := twentieth.Save.Daily.ShopBought
 		for _, quote := range []int64{0, profile.Save.Market.Slot, profile.Save.Market.TokenSlot} {
@@ -196,7 +196,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 		require.NoError(t, err)
 		require.Equal(t, map[string]int{"mat_r": 19, "gold": 1}, accepted.Save.Daily.ShopBought)
 		require.Equal(t, 70, accepted.Save.Token)
-		require.Equal(t, 600+150_000_000, accepted.Save.Gold)
+		require.Equal(t, 600+150*testGoldUnit, accepted.Save.Gold)
 	})
 	t.Run("unmerged_draft_visible_token_stock_is_preserved_once", func(t *testing.T) {
 		user := gachaUser(t)

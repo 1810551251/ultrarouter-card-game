@@ -43,7 +43,7 @@ func runGachaDailyEconomyMatrix(t *testing.T, clock time.Time) {
 		chest := command("captain_chest", state.Daily.Date+":25")
 		_, err = model.ApplyGachaAction(owner.Id, chest, now)
 		require.ErrorIs(t, err, model.ErrGachaCaptainClaim)
-		state.Gold = 100_000_000_000
+		state.Gold = 100_000 * testGoldUnit
 		for _, cost := range profile.Equipment.LevelCosts[:5] {
 			state.Mats[slot.LevelMat] += cost
 		}

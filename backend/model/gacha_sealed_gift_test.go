@@ -303,6 +303,6 @@ func testGachaSignedGiftDatabase(t *testing.T, now time.Time) {
 		paid, err := model.ApplyGachaAction(owner.Id, intent, now)
 		require.NoError(t, err)
 		require.Equal(t, 1_000_000_000, paid.Save.Token)
-		require.Equal(t, state.Gold+5_000_000, paid.Save.Gold)
+		require.Equal(t, state.Gold+5*testGoldUnit, paid.Save.Gold)
 	})
 }

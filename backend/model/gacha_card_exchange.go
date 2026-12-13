@@ -221,6 +221,8 @@ func applyGachaCardExchange(tx *gorm.DB, userID int, state *GachaGameState, i Ga
 	return nil
 }
 
+const gachaInvestmentEdition = 2
+
 type GachaCardInvestment struct {
 	Paid map[string]int `json:"paid,omitempty"`
 }
@@ -284,7 +286,7 @@ func validGachaInvestmentResource(girl *GachaGirl, resource string) bool {
 }
 
 func validateGachaInvestments(state *GachaGameState) error {
-	if state.CardInvestmentEdition != 1 || state.TotalPull < 0 || state.TotalPull > gachaMaxResource || state.SummonChests < 0 || state.SummonChests > gachaMaxResource {
+	if state.TotalPull < 0 || state.TotalPull > gachaMaxResource || state.SummonChests < 0 || state.SummonChests > gachaMaxResource {
 		return ErrGachaRunState
 	}
 	if state.SummonChests > 0 {
@@ -345,16 +347,38 @@ func gachaCardBalances(state *GachaGameState, id string) map[string]int {
 	return balances
 }
 
+func initializeGachaInvestments(state *GachaGameState) error {
+	switch state.CardInvestmentEdition {
+	case gachaInvestmentEdition:
+		return validateGachaInvestments(state)
+	case 1:
+		if err := validateGachaInvestments(state); err != nil {
+			return err
+		}
+		const goldDivisor = 1_000_000 / gachaGoldUnit
+		for _, own := range state.Girls {
+			if own.Investment == nil || own.Investment.Paid["gold"] == 0 {
+				continue
+			}
+			paid := own.Investment.Paid
+			paid["gold"] /= goldDivisor
+			if paid["gold"] == 0 {
+				delete(paid, "gold")
+			}
+		}
+		state.CardInvestmentEdition = gachaInvestmentEdition
+		return nil
+	case 0:
+		return reconstructGachaInvestments(state)
+	default:
+		return ErrGachaRunState
+	}
+}
+
 // Saves from before the ledger recorded ranks and equipment, but not book types,
 // discarded IV rolls or the mix of effort materials. Credit their retained
 // development once, using basic manuals and the immutable historical schedules.
-func initializeGachaInvestments(state *GachaGameState) error {
-	if state.CardInvestmentEdition == 1 {
-		return validateGachaInvestments(state)
-	}
-	if state.CardInvestmentEdition != 0 {
-		return ErrGachaRunState
-	}
+func reconstructGachaInvestments(state *GachaGameState) error {
 	for id, own := range state.Girls {
 		if own == nil || !validGachaCultivationState(own) || own.Investment != nil && len(own.Investment.Paid) != 0 {
 			return ErrGachaRunState
@@ -478,9 +502,15 @@ func initializeGachaInvestments(state *GachaGameState) error {
 				add("gold", rank*gachaReformLegacy.Training.SkillPool.UpgradeGoldBase+rank*(rank-1)/2*gachaReformLegacy.Training.SkillPool.UpgradeGoldStep)
 			}
 		}
+		if paid["gold"] > gachaMaxGold/gachaGoldUnit {
+			return ErrGachaRunState
+		}
+		if paid["gold"] > 0 {
+			paid["gold"] *= gachaGoldUnit
+		}
 		own.Investment = &GachaCardInvestment{Paid: paid}
 	}
-	state.CardInvestmentEdition = 1
+	state.CardInvestmentEdition = gachaInvestmentEdition
 	return validateGachaInvestments(state)
 }
 

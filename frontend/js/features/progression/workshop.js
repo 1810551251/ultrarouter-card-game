@@ -1263,7 +1263,10 @@ function workshopMissingMaterials(view,girl,own) {
   }
   if (view.tab === "carry") { const q = carryQuote(girl.id,view.carryChoice); merge(q?.item.recipe); if (q?.own.carry === q?.id) merge(Object.fromEntries(Object.keys(Store.profile.carry.stones || {}).map(id => [id,1]))); }
   if (view.tab === "vigil") { const q = vigilQuote(girl.id,view.vigilChoice,view.vigilAspect); if (q) { merge({break_seal:q.next?.seals}); merge(Object.fromEntries(q.ascent.map(row => [row.id,row.cost]))); if (q.rank >= 2 && q.selected?.id !== q.current?.id) { merge({break_seal:q.rules.refocus_seals}); merge(Object.fromEntries(q.convert.map(row => [row.id,row.cost]))); } if (q.strain > 0) merge({[q.rules.ground_evidence]:1}); } }
-  if (view.tab === "talent" && own.star >= 3) merge({gold:own.talent ? 1_000_000_000 : 500_000_000,[mat]:own.talent ? 10 : 5});
+  if (view.tab === "talent" && own.star >= 3) {
+    const cost = talentCost(own);
+    merge({gold:cost.gold,[mat]:cost.mat});
+  }
   return cultivationCostSources(costs);
 }
 

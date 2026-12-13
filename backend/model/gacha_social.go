@@ -126,7 +126,7 @@ func InitializeGachaPower() error {
 			power := 0
 			if common.Unmarshal([]byte(player.State), &state) == nil && stripRetiredEquipment(&state) == nil && migrateGachaEffort(&state) == nil {
 				// Index-only projection: do not persist a ledger or any migrated assets.
-				state.CardInvestmentEdition = 1
+				state.CardInvestmentEdition = gachaInvestmentEdition
 				if migrateGachaReform(&state) == nil {
 					power, _ = GachaSquadPower(&state)
 				}

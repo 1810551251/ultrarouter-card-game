@@ -191,7 +191,7 @@ function isUsableEntry(entry) {
   if (chest) return chest.rules?.enabled !== false;
   if (entry.id === 'summon_sr_choice') return true;
   if (entry.group === 'recycle') return entry.count >= (cultivationRules()?.shards?.legacy_dust_per_ore || Infinity) && canReceiveGameResources({forge_ore:1});
-  if (entry.sigil) return !sigilHolder(entry.id) && canReceiveGameResources({sigil_dust:SIGIL_DUST[entry.sigil.quality]}) || (growthBudget().refinement > 0 && SAVE.gold >= 500_000_000 && (SAVE.mats.sigil_dust || 0) >= 10);
+  if (entry.sigil) return !sigilHolder(entry.id) && canReceiveGameResources({sigil_dust:SIGIL_DUST[entry.sigil.quality]}) || (growthBudget().refinement > 0 && SAVE.gold >= GOLD_COSTS.sigilRefine && (SAVE.mats.sigil_dust || 0) >= 10);
   return bagPackLimit(entry.id) > 0;
 }
 function bagIcon(id,options={}) {
@@ -233,8 +233,8 @@ function detailActions(entry) {
   return `<button class="gbtn gbtn-primary" data-bag-dust="${id}" data-dust-count="1" ${max&&!busy?'':'disabled'}>兑换 1 枚星锻矿 ${uiIcon('arrow')}</button>${max>=2?`<button class="gbtn" data-bag-dust="${id}" data-dust-count="${max}" ${busy?'disabled':''}>一键全部兑换 · 星锻矿 +${formatCount(max)}</button>`:''}<p class="action-note">${cost||'—'} 共鸣尘兑换 1 星锻矿</p>`;
  }
  if(entry.sigil) {
-  const holder=sigilHolder(entry.id),ready=growthBudget().refinement>0&&SAVE.gold>=500_000_000&&(SAVE.mats.sigil_dust||0)>=10;
-  return `<button class="gbtn gbtn-primary" onclick="openSigilRefine('${id}')" ${ready?'':'disabled'}>定向一条属性 ${uiIcon('arrow')}</button><p class="action-note">剩余 ${growthBudget().refinement} 次 · 5 亿金币 + 10 粉尘</p>${holder?`<p class="equipped-note">${esc(GIRLS.find(g=>g.id===holder)?.name||holder)}已装备</p>`:`<button class="gbtn" onclick="confirmSigilSalvage('${id}')">分解 · 获得 ${SIGIL_DUST[entry.sigil.quality]} 粉尘</button>`}`;
+  const holder=sigilHolder(entry.id),ready=growthBudget().refinement>0&&SAVE.gold>=GOLD_COSTS.sigilRefine&&(SAVE.mats.sigil_dust||0)>=10;
+  return `<button class="gbtn gbtn-primary" onclick="openSigilRefine('${id}')" ${ready?'':'disabled'}>定向一条属性 ${uiIcon('arrow')}</button><p class="action-note">剩余 ${growthBudget().refinement} 次 · ${formatCurrency(GOLD_COSTS.sigilRefine)}金币 + 10 粉尘</p>${holder?`<p class="equipped-note">${esc(GIRLS.find(g=>g.id===holder)?.name||holder)}已装备</p>`:`<button class="gbtn" onclick="confirmSigilSalvage('${id}')">分解 · 获得 ${SIGIL_DUST[entry.sigil.quality]} 粉尘</button>`}`;
  }
  if(entry.category==='equipment') return `<button type="button" class="gbtn gbtn-primary" data-bag-cultivate="${id}">前往装备与培养 ${uiIcon('arrow')}</button>${['gems','chips','curios'].includes(entry.group)?`<button type="button" class="gbtn" data-bag-draw="${entry.group}">前往召唤</button>`:''}`;
  if(entry.category==='shards') return `<button class="gbtn gbtn-primary" onclick="closeModal();openGirl('${esc(entry.girl.id)}')">查看伙伴 ${uiIcon('arrow')}</button><p class="action-note">${SAVE.girls[entry.girl.id]?.star?`伙伴已拥有 · 当前 ${SAVE.girls[entry.girl.id].star} 星`:`解锁伙伴需要 ${RARITY[entry.girl.rarity].shardToUnlock} 枚碎片`}</p>`;

@@ -221,6 +221,24 @@ func TestReviewProduceLegacy(t *testing.T) {
 	}
 }
 
+func reviewExpectedInvestment(prior map[string]any, edition float64) any {
+	investment, _ := prior["investment"].(map[string]any)
+	paid, _ := investment["paid"].(map[string]any)
+	gold, ok := paid["gold"].(float64)
+	if !ok || edition != 1 {
+		return prior["investment"]
+	}
+	if amount := int64(gold) / 100; amount > 0 {
+		paid["gold"] = float64(amount)
+	} else {
+		delete(paid, "gold")
+		if len(paid) == 0 {
+			delete(investment, "paid")
+		}
+	}
+	return investment
+}
+
 func TestReviewUpgradeLegacy(t *testing.T) {
 	if os.Getenv("REVIEW_PHASE") != "candidate" {
 		t.Skip("upgrade consumer is run only on candidate source")
@@ -249,15 +267,16 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					require.JSONEq(t, string(firstJSON), string(againJSON), "new migration bookkeeping is also idempotent")
 					var migrated map[string]any
 					require.NoError(t, json.Unmarshal(firstJSON, &migrated))
-					require.EqualValues(t, 1, migrated["card_investment_edition"])
+					require.EqualValues(t, 2, migrated["card_investment_edition"])
 					var original map[string]any
 					require.NoError(t, json.Unmarshal(record.Save, &original))
+					edition, _ := original["card_investment_edition"].(float64)
 					for id, value := range migrated["girls"].(map[string]any) {
 						girl := value.(map[string]any)
 						if girl["star"].(float64) > 0 {
-							if original["card_investment_edition"] == float64(1) {
+							if edition > 0 {
 								prior := original["girls"].(map[string]any)[id].(map[string]any)
-								require.Equal(t, prior["investment"], girl["investment"], "an existing investment ledger must not be recomputed")
+								require.Equal(t, reviewExpectedInvestment(prior, edition), girl["investment"], "only refundable gold changes units")
 							} else {
 								require.NotNil(t, girl["investment"])
 							}

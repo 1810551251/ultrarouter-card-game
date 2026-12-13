@@ -129,7 +129,7 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 					view, err := model.GetGachaGuildWar(island.UserID, edition, at.Add(25*time.Hour))
 					require.NoError(t, err)
 					require.NotEmpty(t, view.Islands)
-					require.Equal(t, map[string]int{"gold": 20_000_000_000, "gem_xp_1": 20, "chip_xp_1": 20, "curio_xp_1": 20}, view.Islands[0].Available)
+					require.Equal(t, map[string]int{"gold": 20_000 * testGoldUnit, "gem_xp_1": 20, "chip_xp_1": 20, "curio_xp_1": 20}, view.Islands[0].Available)
 				}
 			}
 			var reports []model.GachaGuildWarBout

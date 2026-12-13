@@ -100,7 +100,7 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		claim.RequestID = uuid.NewString()
 		paid, err := model.ApplyGachaAction(user, claim, at)
 		require.NoError(t, err)
-		require.Equal(t, before.Gold+20_000_000, paid.Save.Gold)
+		require.Equal(t, before.Gold+20*testGoldUnit, paid.Save.Gold)
 		replay, err := model.ApplyGachaAction(user, claim, at)
 		require.NoError(t, err)
 		assertGachaWireEqual(t, paid, replay)
@@ -312,13 +312,13 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		assert.False(t, unpaid.VoyageClaims[chestID])
 		assert.Equal(t, state.Gold, unpaid.Gold)
 		assert.Equal(t, state.Mats, unpaid.Mats)
-		unpaid.Gold -= 150_000_000
+		unpaid.Gold -= 150 * testGoldUnit
 		seedGachaState(t, owner.Id, unpaid)
 		_, err = model.ApplyGachaAction(owner.Id, open, now)
 		require.ErrorIs(t, err, model.ErrGachaCapacity)
 		unpaid = gachaState(t, owner.Id, now)
 		assert.False(t, unpaid.VoyageClaims[chestID])
-		assert.Equal(t, 1_000_000_000_000_000-150_000_000, unpaid.Gold)
+		assert.Equal(t, 1_000_000_000_000_000-150*testGoldUnit, unpaid.Gold)
 		assert.Equal(t, maxResource, unpaid.Mats["training_manual"])
 		unpaid.Mats["training_manual"] -= 5
 		seedGachaState(t, owner.Id, unpaid)
@@ -472,7 +472,7 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		supply := command(legacyCode)
 		paid, err := model.ApplyGachaAction(owner.Id, supply, now)
 		require.NoError(t, err)
-		require.Equal(t, before.Gold+1_000_000, paid.Save.Gold)
+		require.Equal(t, before.Gold+testGoldUnit, paid.Save.Gold)
 		require.Equal(t, before.Mats, paid.Save.Mats)
 		_, err = model.ApplyGachaAction(other.Id, supply, now)
 		require.ErrorIs(t, err, model.ErrGachaRedeemCode)
@@ -493,7 +493,7 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		next, err := model.ApplyGachaAction(owner.Id, command(code), tomorrow)
 		require.NoError(t, err)
 		state := gachaState(t, owner.Id, tomorrow)
-		require.Equal(t, paid.Save.Gold+1_000_000, state.Gold)
+		require.Equal(t, paid.Save.Gold+testGoldUnit, state.Gold)
 		require.Equal(t, paid.Save.Mats, state.Mats)
 		require.Equal(t, "2026-12-12", next.Save.Mailbox.DailyRedeemed[fmt.Sprintf("daily-choice-supply-account-%d", owner.Id)])
 		chest, material, quantity := "cultivation_choice_chest", "forge_ore", 50
@@ -559,7 +559,7 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		}
 		require.Equal(t, 1, successes)
 		concurrent := gachaState(t, owner.Id, concurrentAt)
-		require.Equal(t, last.Save.Gold+1_000_000, concurrent.Gold)
+		require.Equal(t, last.Save.Gold+testGoldUnit, concurrent.Gold)
 		require.Equal(t, last.Save.Mats, concurrent.Mats)
 		require.Equal(t, "2026-12-13", concurrent.Mailbox.DailyRedeemed[fmt.Sprintf("daily-choice-supply-account-%d", owner.Id)])
 	})
