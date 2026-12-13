@@ -88,6 +88,7 @@ SCOPED_FILES = {
         'backend/model/gacha_exchange.go',
         'backend/model/gacha_exchange_database_test.go',
         'backend/model/gacha_cultivation.go', 'backend/model/catalogs/gacha_cultivation.json',
+        'backend/model/gacha_role_awakening.go', 'backend/model/gacha_role_awakening_test.go',
         'backend/model/gacha_cultivation_test.go', 'backend/model/gacha_artifacts.go', 'backend/model/gacha_artifacts_test.go',
         'backend/model/gacha_items.go', 'backend/model/catalogs/gacha_items.json',
         'backend/model/gacha_power.go', 'backend/model/gacha_power_test.go', 'backend/model/gacha_star_growth.go', 'backend/model/gacha_star_growth_test.go', 'backend/model/gacha_reform.go', 'backend/model/catalogs/gacha_reform_legacy.json', 'backend/model/gacha_reform_test.go', 'backend/model/gacha_reform_database_test.go',

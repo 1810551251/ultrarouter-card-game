@@ -17,7 +17,8 @@ import (
 var (
 	ErrGachaMode         = errors.New("game mode is unavailable")
 	ErrGachaModeLimit    = errors.New("weekly challenge limit reached")
-	ErrGachaTalentLocked = errors.New("talent requires three stars")
+	ErrGachaTalentLocked = errors.New("role awakening requires twelve stars")
+	ErrGachaTalentPath   = errors.New("role awakening path or rank unavailable")
 	ErrGachaGuild        = errors.New("guild is unavailable")
 	ErrGachaGuildLimit   = errors.New("guild action limit reached")
 )

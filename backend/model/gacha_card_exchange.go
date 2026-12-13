@@ -451,6 +451,9 @@ func reconstructGachaInvestments(state *GachaGameState) error {
 			add("gold", socket.Gold)
 			add(mat, socket.Mat)
 		}
+		if len(own.TalentNodes) != 0 {
+			return ErrGachaRunState
+		}
 		if own.Talent != "" {
 			add("gold", 500)
 			add(mat, 5)

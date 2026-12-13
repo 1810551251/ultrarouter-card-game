@@ -4,8 +4,80 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/QuantumNous/new-api/common"
 	"github.com/stretchr/testify/require"
 )
+
+func TestGachaRoleAwakeningKeepsFrozenTalentVersions(t *testing.T) {
+	state := battleTestState([]string{"c01"}, 60, 5)
+	baseline, err := GachaSquadPower(state)
+	require.NoError(t, err)
+	state.Girls["c01"].Talent = "power"
+	current, err := GachaSquadPower(state)
+	require.NoError(t, err)
+	require.Equal(t, baseline, current)
+	for _, version := range []int{11, 12, 13, 14} {
+		raw, err := common.Marshal(gachaFrozenRoster{state, version})
+		require.NoError(t, err)
+		frozen, err := thawGachaRoster(GachaDocument(raw))
+		if version == 14 {
+			require.ErrorIs(t, err, ErrGachaRunState)
+			continue
+		}
+		require.NoError(t, err)
+		require.Equal(t, version < 12, frozen.previousBalance)
+		require.Equal(t, version < 13, frozen.previousTalent)
+		units, err := gachaSquadUnits(frozen, "enemy", "e")
+		require.NoError(t, err)
+		switch version {
+		case 11:
+			require.Greater(t, units[0].skillBoost, .05)
+		case 12:
+			require.InDelta(t, .05, units[0].skillBoost, 1e-9)
+		case 13:
+			require.Zero(t, units[0].skillBoost)
+		}
+		quoted, err := GachaSquadPower(frozen)
+		require.NoError(t, err)
+		defense := adventureDefense(frozen)
+		require.Equal(t, version, defense.PowerVersion)
+		posted, err := GachaSquadPower(defense.state())
+		require.NoError(t, err)
+		require.Equal(t, quoted, posted)
+	}
+	legacy, err := common.Marshal(state)
+	require.NoError(t, err)
+	ladder, err := thawGachaLadderDefense(GachaDocument(legacy))
+	require.NoError(t, err)
+	require.True(t, ladder.previousTalent)
+	require.False(t, ladder.previousBalance)
+	require.False(t, ladder.legacyArenaStats)
+	entry := &GachaLadderEntry{}
+	require.NoError(t, gachaLadderDefense(entry, state))
+	ladder, err = thawGachaLadderDefense(entry.Defense)
+	require.NoError(t, err)
+	require.False(t, ladder.previousTalent)
+	require.Equal(t, baseline, entry.Power)
+}
+
+func TestGachaRoleAwakeningDefenseCopiesNodes(t *testing.T) {
+	state := battleTestState([]string{"c01"}, 60, 12)
+	card := state.Girls["c01"]
+	card.Awakening, card.Branch = 3, GachaAwakeningBranches("c01")[0].ID
+	card.Talent, card.TalentNodes = "nova", make([]int, 30)
+	card.TalentNodes[0] = 1
+	defense := adventureDefense(state)
+	entry := &GachaLadderEntry{}
+	require.NoError(t, gachaLadderDefense(entry, state))
+	card.TalentNodes[0]++
+	require.Equal(t, 1, defense.Girls["c01"].TalentNodes[0])
+	posted, err := GachaSquadPower(defense.state())
+	require.NoError(t, err)
+	require.Equal(t, entry.Power, posted)
+	ladder, err := thawGachaLadderDefense(entry.Defense)
+	require.NoError(t, err)
+	require.Equal(t, defense.Girls["c01"].TalentNodes, ladder.Girls["c01"].TalentNodes)
+}
 
 func requireBasicArtifactBonus(t *testing.T, values gachaGemBonus) {
 	t.Helper()

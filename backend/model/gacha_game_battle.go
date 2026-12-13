@@ -403,7 +403,7 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 		if seen[id] || !gachaCardOwned(own) || own.Star > growth.StarMax {
 			return nil, errors.New("invalid gacha squad ownership")
 		}
-		if !validGachaCultivationStateFor(own, state.advancedMasteryEnabled()) {
+		if !validGachaCultivationStateFor(own, state.advancedMasteryEnabled()) || len(own.TalentNodes) > 0 && gachaCultivation.RoleAwakening.branch(id, own.Talent).Name == "" {
 			return nil, ErrGachaRunState
 		}
 		seen[id] = true
@@ -629,11 +629,21 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 				cd += gemBonusRound(20 * factors.B)
 			}
 		}
-		talentRank := min(3, max(0, own.Star-2))
-		if state.starGrowthEnabled() && !state.previousBalance {
-			talentRank = 1
+		awakening := state.roleAwakeningBonus(i)
+		hp *= 1 + awakening.ratio("hp")
+		atk *= 1 + awakening.ratio("atk")
+		def *= 1 + awakening.ratio("def")
+		spd *= 1 + awakening.ratio("spd")
+		cr, cd = cr+awakening["cr"], cd+awakening["cd"]
+		ehr, res = ehr+awakening["ehr"], res+awakening["res"]
+		legacyTalent, talentRank := "", 0
+		if state.usesPreviousTalent(id) {
+			legacyTalent, talentRank = own.Talent, min(3, max(0, own.Star-2))
+			if state.starGrowthEnabled() && !state.previousBalance {
+				talentRank = 1
+			}
 		}
-		switch own.Talent {
+		switch legacyTalent {
 		case "power":
 			atk *= 1 + 0.08*float64(talentRank)*factors.B
 			hp *= 1 - 0.04*float64(talentRank)
@@ -714,7 +724,7 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			u.SpDef = int(math.Round(float64(base.SpDef) * def / float64(max(1, base.Def))))
 		}
 		u.healBoost = 1
-		switch own.Talent {
+		switch legacyTalent {
 		case "power":
 			u.skillBoost = 0.05 * float64(talentRank) * factors.B
 		case "guardian":

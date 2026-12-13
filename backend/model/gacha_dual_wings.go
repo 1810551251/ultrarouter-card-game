@@ -230,6 +230,9 @@ func applyDualWings(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 		fresh := adventureDefense(&copy)
 		d.Teams[1].Squad[index] = *in.GirlID
 		d.Teams[1].Girls[*in.GirlID] = fresh.Girls[*in.GirlID]
+		if d.Teams[1].PowerVersion < gachaPowerVersion {
+			d.Teams[1].RoleSubstitute = *in.GirlID
+		}
 		if d.Teams[1].Sigils == nil {
 			d.Teams[1].Sigils = map[string]*GachaSigil{}
 		}

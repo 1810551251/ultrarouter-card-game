@@ -51,9 +51,18 @@ func TestGachaWorkbenchWorkerSaturation(t *testing.T) {
 	require.ErrorIs(t, err, ErrGachaBattleBusy)
 }
 
-func TestGachaEmptyEquipmentStillSupportsCultivationRage(t *testing.T) {
+func TestGachaEmptyEquipmentStillSupportsRoleAwakening(t *testing.T) {
 	state := battleTestState([]string{"c01", "c06", "c08", "c12"}, 30, 5)
-	state.Girls["c01"].Talent = "swift"
+	card := state.Girls["c01"]
+	card.Level, card.Star, card.Awakening, card.Branch = 60, 12, 3, GachaAwakeningBranches("c01")[0].ID
+	base, err := gachaSquadUnits(state, "ally", "a")
+	require.NoError(t, err)
+	card.Talent, card.TalentNodes = "nova", make([]int, len(gachaCultivation.RoleAwakening.Layers)*gachaNodesPerLayer)
+	card.TalentNodes[2] = 5
+	units, err := gachaSquadUnits(state, "ally", "a")
+	require.NoError(t, err)
+	require.Greater(t, units[0].Spd, base[0].Spd)
+	require.Equal(t, base[0].Rage, units[0].Rage)
 	report, err := simulateGachaCombat(state, GachaStage{EnemyLv: 30, EnemyCount: 4, Waves: 1, StarRound: 20}, battleTestRNG())
 	require.NoError(t, err)
 	require.NotEmpty(t, report.Events)

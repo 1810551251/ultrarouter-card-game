@@ -332,9 +332,9 @@ test("ordinary and advanced effort consume explicit materials, ignore old quota,
   state.mats.effort_stone = 0; state.mats.training_ink = 9999;
   assert.equal(view.trainingQuote("c01").canTrain,false);
   state.mats.effort_stone = 100;
-  assert.equal(view.trainingQuote("c01").batch,95);
+  assert.equal(view.trainingQuote("c01").batch,66);
   view.openWorkshop("c01","training"); view.selectTrainingPanel("effort"); view.selectEffortMaterial("effort_advanced");
-  assert.match(document.querySelector('[data-effort-material="effort_advanced"]').textContent,/每次 \+35–49.*315 金币/);
+  assert.match(document.querySelector('[data-effort-material="effort_advanced"]').textContent,/每次 \+35–49.*450 金币/);
   assert.equal(document.querySelector('[data-effort-material="effort_advanced"]').getAttribute('aria-pressed'),'true');
   const quote = view.trainingQuote("c01","effort_advanced");
   assert.deepEqual(JSON.parse(JSON.stringify(quote.gain)),{raw:50,min:35,max:49}); assert.equal(quote.batch,4);
@@ -342,6 +342,36 @@ test("ordinary and advanced effort consume explicit materials, ignore old quota,
   await view.actTraining("effort_train_max");
   assert.deepEqual(calls,[["effort_train_max",{girl_id:"c01",item_id:"effort_advanced"}]]);
   assert.equal(state.mats.effort_advanced,4); assert.equal(state.mats.training_ink,9999);
+});
+
+test("effort carries a full stage 150 into the new ladder and stops at 200", context => {
+  const {view,state,document} = setup(context), rules = view.Store.profile.training;
+  const bars = amount => Object.fromEntries(rules.effort_stats.map(stat => [stat.id,amount]));
+  const card = state.girls.c01.training;
+  card.stage = 149;
+  card.effort = bars(198600);
+  state.mats.break_seal = 311;
+  view.openWorkshop("c01","training"); view.selectTrainingPanel("effort");
+  assert.match(document.querySelector('[data-effort-budget]').textContent,/150 \/ 200 阶.*258600/);
+  assert.match(document.querySelector('.tr-promote').textContent,/199800.*24 份普通努力值、7,650 金币/);
+  assert.equal(document.querySelector('[data-training-action="effort_promote"]').disabled,false);
+  card.stage++;
+  state.mats.effort_advanced = 47;
+  state.gold = 2*22950;
+  view.selectEffortMaterial('effort_advanced');
+  assert.equal(view.trainingQuote('c01','effort_advanced').batch,1);
+  assert.equal(document.querySelector('[data-effort-stat="hp"] progress').value,0);
+  assert.match(document.querySelector('[data-effort-batch]').textContent,/24 份高级努力值、22,950 金币/);
+  state.mats.effort_advanced++;
+  assert.equal(view.trainingQuote('c01','effort_advanced').batch,2);
+  state.gold--;
+  assert.equal(view.trainingQuote('c01','effort_advanced').batch,1);
+  card.stage = 199;
+  card.effort = bars(258600);
+  view.paintWorkshop();
+  assert.match(document.querySelector('.tr-promote').textContent,/最终阶段.*258600/s);
+  assert.equal(document.querySelector('[data-effort-batch]'),null);
+  assert.equal(document.querySelectorAll('[data-training-action^="effort_"]:disabled').length,3);
 });
 
 test("conversion always loses points within each material cap, and batch quotes include all unfinished bars", context => {

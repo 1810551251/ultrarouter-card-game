@@ -43,14 +43,19 @@ function fixture(t) {
 test('rebirth and dismantling preview the converted refund without rescaling or crediting it', t=>{
   const {a,w,d,ids,calls}=fixture(t),id=ids[0];
   a.Store.profile.market={card_exchange:{stone_yield:{[a.GIRLS[0].rarity]:10}}};
-  a.save.girls[id].investment={paid:{gold:5_000_000,field_notes:2}};
+  Object.assign(a.save.girls[id],{star:12,talent:'nova',talent_nodes:[1,...Array(29).fill(0)],copies:1,
+    investment:{paid:{gold:5_000_000,field_notes:2,['shard:'+id]:10}}});
   const before=plain(a.save);
   for(const mode of ['rebirth','owned']) {
     w.previewCardReset(id,mode);
     const preview=d.querySelector('#modal-box').textContent;
     assert.match(preview,/金币 ×5000000(?!\d)/);
+    assert.match(preview,/角色觉醒的路线和节点将清空/);
+    assert.ok(preview.includes(a.GIRLS[0].name+'碎片 ×10'));
     assert.ok(preview.includes(a.Store.profile.items.items.field_notes.name+' ×2'));
   }
+  w.previewCardReset(id,'copy');
+  assert.doesNotMatch(d.querySelector('#modal-box').textContent,/角色觉醒|返还培养资源/);
   assert.deepEqual(plain(a.save),before);
   assert.deepEqual(calls,[]);
 });

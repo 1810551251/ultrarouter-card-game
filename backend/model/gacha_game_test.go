@@ -2054,34 +2054,63 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.ErrorIs(t, err, model.ErrGachaIntent)
 			})
 
-			t.Run("talents_are_owned_paid_once_and_persist_across_restart", func(t *testing.T) {
-				user := gachaUser(t)
-				state := gachaState(t, user.Id, now)
-				girl, talent := "c01", "power"
-				intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "talent", GirlID: &girl, ItemID: &talent}
-				_, err := model.ApplyGachaAction(user.Id, intent, now)
-				assert.ErrorIs(t, err, model.ErrGachaTalentLocked)
-				state.Girls[girl].Star = 3
-				state.Mats["mat_r"] = 5
-				seedGachaState(t, user.Id, state)
-				out, err := model.ApplyGachaAction(user.Id, intent, now)
-				require.NoError(t, err)
-				assert.Equal(t, "power", out.Save.Girls[girl].Talent)
-				assert.Equal(t, 100*testGoldUnit, out.Save.Gold)
-				assert.Zero(t, out.Save.Mats["mat_r"])
-				repeat, err := model.ApplyGachaAction(user.Id, intent, now)
-				require.NoError(t, err)
-				assertGachaWireEqual(t, out, repeat)
-				talent = "guardian"
-				intent.RequestID = uuid.NewString()
-				_, err = model.ApplyGachaAction(user.Id, intent, now)
-				assert.ErrorIs(t, err, model.ErrGachaFunds)
-				assert.Equal(t, "power", gachaState(t, user.Id, now).Girls[girl].Talent)
+			t.Run("role_awakening_pays_once_per_point_and_persists_across_restart", func(test *testing.T) {
+				user := gachaUser(test)
+				state := gachaState(test, user.Id, now)
+				girl := "c01"
+				upgrade := func(path, node string, point int) model.GachaActionIntent {
+					return model.GachaActionIntent{RequestID: uuid.NewString(), Action: "talent", GirlID: &girl, ItemID: &path, Choice: &node, Count: &point}
+				}
+				card := state.Girls[girl]
+				card.Level, card.Star, card.Exp, card.Shards = 60, 11, 0, 29
+				card.Awakening, card.Branch = 3, model.GachaAwakeningBranches(girl)[0].ID
+				seedGachaState(test, user.Id, state)
+				first := upgrade("nova", "art", 1)
+				_, err := model.ApplyGachaAction(user.Id, first, now)
+				require.ErrorIs(test, err, model.ErrGachaTalentLocked)
+				card.Star = 12
+				seedGachaState(test, user.Id, state)
+				decompose := 20
+				_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "shard_decompose", GirlID: &girl, Count: &decompose}, now)
+				require.ErrorIs(test, err, model.ErrGachaFunds)
+				out, err := model.ApplyGachaAction(user.Id, first, now)
+				require.NoError(test, err)
+				require.Equal(test, 19, out.Save.Girls[girl].Shards)
+				repeat, err := model.ApplyGachaAction(user.Id, first, now)
+				require.NoError(test, err)
+				assertGachaWireEqual(test, out, repeat)
+				changed := upgrade("nova", "core", 2)
+				changed.RequestID = first.RequestID
+				_, err = model.ApplyGachaAction(user.Id, changed, now)
+				require.ErrorIs(test, err, model.ErrGachaReplay)
+				for _, rejected := range []model.GachaActionIntent{upgrade("nova", "art", 1), upgrade("nova", "crest", 16), upgrade("ember", "core", 2)} {
+					_, err = model.ApplyGachaAction(user.Id, rejected, now)
+					require.ErrorIs(test, err, model.ErrGachaTalentPath)
+				}
+				_, err = model.ApplyGachaAction(user.Id, upgrade("pierce", "core", 2), now)
+				require.ErrorIs(test, err, model.ErrGachaIntent)
+				_, err = model.ApplyGachaAction(user.Id, upgrade("nova", "core", 2), now)
+				require.NoError(test, err)
+				_, err = model.ApplyGachaAction(user.Id, upgrade("nova", "spark", 3), now)
+				require.ErrorIs(test, err, model.ErrGachaFunds)
 				initDB()
-				assert.Equal(t, "power", gachaState(t, user.Id, now).Girls[girl].Talent)
-				for _, extra := range []string{"save", "talent_rank", "guild", "damage", "boss_hp"} {
-					body := map[string]any{"request_id": uuid.NewString(), "action": "talent", "girl_id": girl, "item_id": talent, extra: 3}
-					assert.Equal(t, http.StatusBadRequest, gachaRequest(t, user.Id, true, controller.ApplyGachaAction, body).Code)
+				repeat, err = model.ApplyGachaAction(user.Id, first, now)
+				require.NoError(test, err)
+				assertGachaWireEqual(test, out, repeat)
+				saved := gachaState(test, user.Id, now)
+				card = saved.Girls[girl]
+				require.Equal(test, "nova", card.Talent)
+				expected := make([]int, 30)
+				expected[0], expected[1] = 1, 1
+				require.Equal(test, expected, card.TalentNodes)
+				require.Equal(test, 9, card.Shards)
+				require.NotNil(test, card.Investment)
+				require.Equal(test, 20, card.Investment.Paid["shard:c01"])
+				require.Equal(test, state.Gold, saved.Gold)
+				require.Equal(test, state.Mats["mat_r"], saved.Mats["mat_r"])
+				for _, extra := range []string{"save", "talent_rank", "talent_nodes", "guild", "damage", "boss_hp"} {
+					body := map[string]any{"request_id": uuid.NewString(), "action": "talent", "girl_id": girl, "item_id": "nova", "choice": "spark", "count": 3, extra: 3}
+					assert.Equal(test, http.StatusBadRequest, gachaRequest(test, user.Id, true, controller.ApplyGachaAction, body).Code)
 				}
 			})
 
@@ -2326,7 +2355,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, player.State, after.State)
 				assert.Equal(t, player.Revision, after.Revision)
 				assert.Greater(t, after.Power, 1)
-				assert.Equal(t, 12, after.PowerVersion)
+				assert.Equal(t, 13, after.PowerVersion)
 			})
 
 			t.Run("guild_kill_rewards_require_participation_and_cannot_be_claimed_twice", func(t *testing.T) {
@@ -2643,7 +2672,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, before.State, after.State)
 				assert.Equal(t, before.Revision, after.Revision)
 				assert.Equal(t, expected, after.Power)
-				assert.Equal(t, 12, after.PowerVersion)
+				assert.Equal(t, 13, after.PowerVersion)
 			})
 
 			t.Run("v10_star_growth_power_backfill_preserves_owned_items_and_is_idempotent", func(t *testing.T) {
@@ -2665,7 +2694,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
 				require.NoError(t, model.InitializeGachaPower())
 				require.NoError(t, model.DB.First(&first, "user_id = ?", user.Id).Error)
-				assert.Equal(t, 12, first.PowerVersion)
+				assert.Equal(t, 13, first.PowerVersion)
 				assert.Equal(t, expected, first.Power)
 				assert.Equal(t, before.State, first.State, "backfill must not rewrite inventory, equipment, resources or account state")
 				assert.Equal(t, before.Revision, first.Revision)

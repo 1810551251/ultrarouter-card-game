@@ -130571,23 +130571,42 @@ const GOLD_COSTS = {
   sigilRefine: 500 * GAME_GOLD_UNIT,
   runeCraft: 1000 * GAME_GOLD_UNIT,
 };
-function talentCost(own) {
-  return own.talent ? { gold: 1000 * GAME_GOLD_UNIT, mat: 10 } : { gold: 500 * GAME_GOLD_UNIT, mat: 5 };
-}
 const GEM_SOCKET_COST = [
   { gold: 200 * GAME_GOLD_UNIT, mat: 5 },
   { gold: 600 * GAME_GOLD_UNIT, mat: 12 },
   { gold: 1500 * GAME_GOLD_UNIT, mat: 25 },
 ];
 
-const TALENTS = {
-  power:   { name: "破军", effect: "攻击 +8%、技能伤害 +5%，生命 -4%", color: "#e77c70", style: "爆发流", tradeoff: "伤害高，但更怕反弹与持续伤害" },
-  guardian:{ name: "磐石", effect: "生命 +5%、防御 +10%；受到生命伤害时按防御反击，攻击 -4%", color: "#66b99a", style: "防反流", tradeoff: "越能站住越有输出，主动攻击较弱" },
-  swift:   { name: "追风", effect: "速度 +4、暴击 +3%、普攻怒气 +15，抵抗 -2", color: "#6aa9dd", style: "先手怒技流", tradeoff: "搭配时序灵印，可更频繁释放怒气技能" },
-  siphon:  { name: "噬血", effect: "攻击 +4%、生命伤害吸血 +5%，防御 -3%", color: "#c26d79", style: "吸血流", tradeoff: "打护盾不吸血，侵蚀会压低恢复" },
-  blight:  { name: "蚀骨", effect: "攻击有概率附加两回合侵蚀；最大生命伤害 +1%、命中 +4，攻击 -6%", color: "#8aa96d", style: "侵蚀流", tradeoff: "持续伤害无视护盾、不叠层，伤害受自身攻击上限约束" },
-  oracle:  { name: "灵契", effect: "生命 +4%、抵抗 +4、治疗和护盾效果 +15%，攻击 -2%", color: "#82b7c7", style: "护盾续航流", tradeoff: "保护和恢复更强，直接伤害略低" },
-};
+function roleAwakeningState(own) {
+  const rules = cultivationRules()?.role_awakening;
+  if (!rules?.layers?.length || !own) return null;
+  const unlocked = own.star >= rules.unlock_star;
+  const ranks = unlocked ? own.talent_nodes || [] : [];
+  const points = ranks.reduce((sum, rank) => sum + rank, 0);
+  const width = rules.layers[0].nodes.length;
+  const capacity = width * rules.node_max;
+  const total = rules.layers.length * capacity;
+  const current = Math.floor(points / capacity);
+  const cost = unlocked ? rules.layers[current]?.shards || 0 : 0;
+  const active = points > 0 ? own.talent : null;
+  return { rules, unlocked, ranks, active, points, width, capacity, total, current, cost, ready:cost > 0 && own.shards >= cost };
+}
+
+function roleAwakeningEffects(rules, path, ranks) {
+  const effects = {};
+  let index = 0;
+  for (const layer of rules.layers) {
+    for (const key of layer.nodes) {
+      const rank = ranks ? ranks[index] || 0 : rules.node_max;
+      index++;
+      if (!rank) continue;
+      for (const [stat, amount] of Object.entries(path.nodes[key].effects)) {
+        effects[stat] = (effects[stat] || 0) + amount * rank;
+      }
+    }
+  }
+  return effects;
+}
 
 const SIGIL_FAMILIES = {
   ember:  { name: "烈焰灵印", color: "#dc7865", effect: "技能伤害 +12%", mat: "炎心精华", from: "灼焰地宫", element: "fire" },
@@ -132019,13 +132038,13 @@ function finalStats(girlId, includeBonds = false) {
     ehr += a.ehr || 0; res += a.res || 0;
     if (sigil.family === "astral") cd += 20;
   }
-  const talentRank = bonuses ? 1 : Math.min(3, Math.max(0, (own?.star || 0) - 2));
-  if (own?.talent === "power") { atk *= 1 + 0.08 * talentRank; hp *= 1 - 0.04 * talentRank; }
-  if (own?.talent === "guardian") { hp *= 1 + 0.05 * talentRank; def *= 1 + 0.10 * talentRank; atk *= 1 - 0.04 * talentRank; }
-  if (own?.talent === "swift") { spd += 4 * talentRank; cr += 3 * talentRank; res -= 2 * talentRank; }
-  if (own?.talent === "siphon") { atk *= 1 + 0.04 * talentRank; def *= 1 - 0.03 * talentRank; }
-  if (own?.talent === "blight") { atk *= 1 - 0.06 * talentRank; ehr += 4 * talentRank; }
-  if (own?.talent === "oracle") { hp *= 1 + 0.04 * talentRank; res += 4 * talentRank; atk *= 1 - 0.02 * talentRank; }
+  const role = roleAwakeningState(own);
+  if (role?.active) {
+    const effects = roleAwakeningEffects(role.rules, role.rules.paths[role.active], role.ranks);
+    hp *= 1 + (effects.hp || 0) / 10000; atk *= 1 + (effects.atk || 0) / 10000;
+    def *= 1 + (effects.def || 0) / 10000; spd *= 1 + (effects.spd || 0) / 10000;
+    cr += effects.cr || 0; cd += effects.cd || 0; res += effects.res || 0; ehr += effects.ehr || 0;
+  }
   if (includeBonds && SAVE.squad.includes(girlId)) {
     const team = SAVE.squad.map(id => GIRLS.find(girl => girl.id === id)).filter(Boolean);
     if (team.filter(girl => girl.elem === g.elem).length >= 2) atk *= 1.06;

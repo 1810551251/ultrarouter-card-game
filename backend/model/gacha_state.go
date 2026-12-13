@@ -23,6 +23,7 @@ type GachaOwnedGirl struct {
 	ChipResonance string                         `json:"chip_resonance,omitempty"`
 	ChipProtocols []string                       `json:"chip_protocols,omitempty"`
 	Talent        string                         `json:"talent,omitempty"`
+	TalentNodes   []int                          `json:"talent_nodes,omitempty"`
 	Sigil         string                         `json:"sigil,omitempty"`
 	Carry         string                         `json:"carry,omitempty"`
 	CarryXP       int                            `json:"carry_xp,omitempty"`
@@ -86,6 +87,8 @@ type GachaGameState struct {
 	previousReform         bool
 	previousStarGrowth     bool
 	previousBalance        bool
+	previousTalent         bool
+	roleSubstitute         string
 	CardInvestmentEdition  int               `json:"card_investment_edition,omitempty"`
 	SummonChests           int               `json:"summon_chests,omitempty"`
 	Mailbox                *GachaMailbox     `json:"mailbox,omitempty"`

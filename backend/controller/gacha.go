@@ -166,7 +166,9 @@ func writeGachaError(c *gin.Context, err error) {
 	case errors.Is(err, model.ErrGachaModeLimit):
 		status, code, message = http.StatusConflict, "GACHA_MODE_LIMIT", "本周首领已击败或三次挑战已用完，下周一北京时间零点刷新"
 	case errors.Is(err, model.ErrGachaTalentLocked):
-		status, code, message = http.StatusConflict, "GACHA_TALENT_LOCKED", "少女升至三星后才能选择天赋"
+		status, code, message = http.StatusConflict, "GACHA_TALENT_LOCKED", "角色升至12星后才能开启角色觉醒"
+	case errors.Is(err, model.ErrGachaTalentPath):
+		status, code, message = http.StatusConflict, "GACHA_TALENT_PATH", "只能逐级提升已选的觉醒路线，请确认当前路线与等级"
 	case errors.Is(err, model.ErrGachaGuildNoticeConflict):
 		status, code, message = http.StatusConflict, "GACHA_GUILD_NOTICE_CONFLICT", "公告已更新，请查看最新内容后再保存；本次输入已保留"
 	case errors.Is(err, model.ErrGachaGuildNoticePermission):

@@ -125,6 +125,8 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return validateGachaCaseIntent(intent)
 	case "card_breakthrough", "effort_train", "effort_train_max", "effort_promote":
 		return validateGachaTrainingIntent(intent)
+	case "talent":
+		return gachaCultivation.RoleAwakening.validateIntent(intent)
 	}
 	if slices.Contains(gachaProgressionActions, intent.Action) {
 		return validateGachaProgressionIntent(intent)
@@ -142,7 +144,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return ErrGachaIntent
 	}
 	roomAction := slices.Contains([]string{"room_create", "room_join", "room_ready", "room_leave"}, intent.Action)
-	itemAction := slices.Contains([]string{"shop", "gem_equip", "talent", "expedition_route", "sigil_equip", "sigil_salvage", "sigil_craft"}, intent.Action)
+	itemAction := slices.Contains([]string{"shop", "gem_equip", "expedition_route", "sigil_equip", "sigil_salvage", "sigil_craft"}, intent.Action)
 	if intent.OpponentID != nil || !itemAction && intent.ItemID != nil || intent.Action != "arena_join" && intent.Action != "room_create" && intent.StakeE != nil || intent.Action != "arena_cancel" && intent.QueueID != nil || !roomAction && intent.RoomID != nil {
 		return ErrGachaIntent
 	}
@@ -197,10 +199,6 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 			return ErrGachaIntent
 		}
 		if _, ok := gachaGem(*intent.ItemID); !ok {
-			return ErrGachaIntent
-		}
-	case "talent":
-		if intent.GirlID == nil || gachaGirl(*intent.GirlID) == nil || intent.ItemID == nil || !slices.Contains(gachaTalentIDs, *intent.ItemID) || intent.Count != nil || intent.Squad != nil || intent.Enabled != nil {
 			return ErrGachaIntent
 		}
 	case "sigil_equip", "sigil_remove":
@@ -562,7 +560,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			}
 			reserve := gachaCatalog.Rarity[girl.Rarity].ShardToUnlock
 			if own.Star > 0 {
-				reserve = 0
+				reserve = gachaCultivation.RoleAwakening.nextCost(own)
 				if own.Star < gachaCatalog.Growth.StarMax {
 					reserve = gachaStarShardCost(girl, own.Star+1)
 				}
@@ -660,27 +658,9 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				return err
 			}
 		case "talent":
-			girl := gachaGirl(*intent.GirlID)
-			own := state.Girls[girl.ID]
-			if !gachaCardOwned(own) || own.Star < 3 {
-				return ErrGachaTalentLocked
+			if err := applyGachaRoleAwakening(state, intent, result); err != nil {
+				return err
 			}
-			if own.Talent == *intent.ItemID {
-				break
-			}
-			cost := 500 * gachaGoldUnit
-			matCost := 5
-			if own.Talent != "" {
-				cost = 1000 * gachaGoldUnit
-				matCost = 10
-			}
-			matKey := gachaCatalog.MatByRarity[girl.Rarity]
-			if state.Gold < cost || state.Mats[matKey] < matCost {
-				return ErrGachaFunds
-			}
-			state.Gold -= cost
-			state.Mats[matKey] -= matCost
-			own.Talent = *intent.ItemID
 		case "expedition_route":
 			resetGachaWeeklyModes(state, now)
 			if state.Expedition.Floor > 10 {

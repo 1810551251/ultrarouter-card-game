@@ -341,19 +341,22 @@ func TestGachaBattleResultsMatchSnapshots(t *testing.T) {
 		{"weak", []string{"c08"}, 1, 1},
 		{"strong", []string{"c04", "c07", "c09", "c03"}, 60, 5},
 		{"support", []string{"c02", "c05", "c11", "c12"}, 20, 3},
-		{"builds", []string{"c01", "c08", "c06", "c13"}, 60, 5},
+		{"builds", []string{"c01", "c08", "c06", "c13"}, 60, 12},
 	}
 	for _, stage := range gachaCatalog.Stages {
 		for _, team := range teams {
 			t.Run(stage.ID+"/"+team.name, func(t *testing.T) {
 				state := battleTestState(team.ids, team.level, team.star)
 				if team.name == "builds" {
-					talents := []string{"blight", "guardian", "siphon", "oracle"}
 					families := []string{"grove", "tide", "umbra", "chrono"}
 					state.Sigils = map[string]*GachaSigil{}
 					for i, id := range team.ids {
 						sigilID := "sigil_0123456789abcdef0123456789abcde" + strconv.Itoa(i+1)
-						state.Girls[id].Talent, state.Girls[id].Sigil = talents[i], sigilID
+						card := state.Girls[id]
+						card.Awakening, card.Branch = 3, GachaAwakeningBranches(id)[0].ID
+						card.Talent, card.Sigil = gachaCultivation.RoleAwakening.Cards[id][0].Path, sigilID
+						card.TalentNodes = make([]int, len(gachaCultivation.RoleAwakening.Layers)*gachaNodesPerLayer)
+						card.TalentNodes[0], card.TalentNodes[1], card.TalentNodes[2] = 5, 5, 5
 						state.Sigils[sigilID] = &GachaSigil{ID: sigilID, Family: families[i], Quality: 3, Affixes: map[string]int{"atk": 8, "cr": 5}}
 					}
 				}
@@ -606,8 +609,9 @@ func TestGachaBattleDamageAndStatus(t *testing.T) {
 	}
 }
 
-func TestGachaTalentsAndBondsAffectCombatOnBothSides(t *testing.T) {
+func TestGachaFrozenTalentsAndBondsAffectCombatOnBothSides(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 1, 3)
+	state.previousTalent = true
 	base, err := gachaSquadUnits(state, "ally", "a")
 	require.NoError(t, err)
 	for _, talent := range []string{"power", "guardian", "swift", "siphon", "blight", "oracle"} {
@@ -941,11 +945,13 @@ func TestGachaSigilCritAffixesChangeMaxLevelPowerAndBothCombatSides(t *testing.T
 
 func TestGachaLeechAndCounterUseRealHealthDamageAndDoNotRecurse(t *testing.T) {
 	attack := battleTestState([]string{"c06"}, 60, 5)
+	attack.previousTalent = true
 	attack.Girls["c06"].Talent = "siphon"
 	sigil := &GachaSigil{ID: "sigil_1123456789abcdef0123456789abcdef", Family: "umbra", Quality: 3, Affixes: map[string]int{"atk": 8, "hp": 12}}
 	attack.Sigils = map[string]*GachaSigil{sigil.ID: sigil}
 	attack.Girls["c06"].Sigil = sigil.ID
 	defend := battleTestState([]string{"c08"}, 60, 5)
+	defend.previousTalent = true
 	defend.Girls["c08"].Talent = "guardian"
 	allies, err := gachaSquadUnits(attack, "ally", "a")
 	require.NoError(t, err)
@@ -973,6 +979,7 @@ func TestGachaLeechAndCounterUseRealHealthDamageAndDoNotRecurse(t *testing.T) {
 
 func TestGachaBlightBypassesShieldsCapsDamageAndSuppressesRegrowth(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 60, 5)
+	state.previousTalent = true
 	state.Girls["c01"].Talent = "blight"
 	units, err := gachaSquadUnits(state, "ally", "a")
 	require.NoError(t, err)
@@ -1019,6 +1026,7 @@ func TestGachaAreaSkillStopsWhenReflectionDefeatsCaster(t *testing.T) {
 
 func TestGachaSwiftChronoComboProducesFasterSkillCycles(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 60, 5)
+	state.previousTalent = true
 	state.Girls["c01"].Talent = "swift"
 	sigil := &GachaSigil{ID: "sigil_2123456789abcdef0123456789abcdef", Family: "chrono", Quality: 3, Affixes: map[string]int{"hp": 12, "def": 14}}
 	state.Sigils = map[string]*GachaSigil{sigil.ID: sigil}
@@ -1042,6 +1050,7 @@ func TestGachaSwiftChronoComboProducesFasterSkillCycles(t *testing.T) {
 
 func TestGachaOracleStrengthensHealingAndCleansesOnlyOneAilment(t *testing.T) {
 	state := battleTestState([]string{"c13"}, 60, 5)
+	state.previousTalent = true
 	state.Girls["c13"].Talent = "oracle"
 	sigil := &GachaSigil{ID: "sigil_3123456789abcdef0123456789abcdef", Family: "tide", Quality: 3, Affixes: map[string]int{"hp": 12, "def": 14}}
 	state.Sigils = map[string]*GachaSigil{sigil.ID: sigil}

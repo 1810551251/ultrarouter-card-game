@@ -96,8 +96,9 @@ function previewCardReset(id, mode) {
   const rebirth = mode === "rebirth", copy = mode === "copy";
   const items = exchangeRewardText(own.investment?.paid);
   const info = copy ? "消耗 1 张留存副本。" : rebirth ? "伙伴回到初始星级、等级 1。已装宝石、芯片、藏具和灵印回到背包。" : "分解后失去该整卡，保留碎片，配装回到背包。";
+  const awakening = !copy && own.talent_nodes?.length ? "<p>角色觉醒的路线和节点将清空，已投入的同卡碎片计入返还清单。</p>" : "";
   const stone = rebirth ? "" : `<p>获得 <b>${rules.stone_yield[girl.rarity]} 枚 ${girl.rarity} 万能石</b></p>`;
-  showModal(`<h3>${rebirth ? "重生" : "分解"} · ${esc(girl.name)}</h3><p>${info}</p>${stone}${copy ? "" : "<p>返还培养资源 · "+esc(items || "无可返还材料")+"</p>"}
+  showModal(`<h3>${rebirth ? "重生" : "分解"} · ${esc(girl.name)}</h3><p>${info}</p>${awakening}${stone}${copy ? "" : "<p>返还培养资源 · "+esc(items || "无可返还材料")+"</p>"}
     <div class="modal-btns"><button class="gbtn" onclick="openWorkshop('${id}')"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="commitCardReset('${id}','${mode}')"><span>确认${rebirth ? "重生" : "分解"}</span></button></div>`);
 }
 

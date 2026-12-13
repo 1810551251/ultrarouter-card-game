@@ -1265,7 +1265,6 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-owner,
 body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-signature,
 body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-feed-box.is-compact-feed,
 body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-hero-card,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .talent-panel,
 body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-detail,
 body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-list {
   border-radius: 14px !important;
@@ -1302,6 +1301,109 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-paper p,
 body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-note,
 body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-note {
   color: #776049 !important;
+}
+
+.role-awakening {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  color: var(--an-ink, #463529);
+  line-height: 1.55;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.role-awakening p { margin: 0; font-size: 13px; line-height: 1.6; }
+.role-awakening small, .ra-layer span { color: var(--an-ink-soft, #725d49); font-size: 12px; }
+.ra-title, .ra-layer, .ra-node header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.ra-title h4 { margin: 2px 0 0; font-size: 18px; }
+.ra-title > b {
+  padding: 5px 10px;
+  border: 1px solid var(--an-line, #d6bc8e);
+  border-radius: 16px;
+  color: #77481a;
+  background: linear-gradient(#fffdf6, #faebc4);
+}
+.ra-origin { padding: 7px 10px; border-inline-start: 3px solid var(--route); background: #f7eedb; }
+.ra-origin b, .ra-layer b, .ra-node header b { color: var(--route); font-size: 14px; }
+.role-awakening button {
+  min-width: 0;
+  min-height: 38px;
+  padding: 5px 8px;
+  border: 1px solid var(--an-line, #d6bc8e);
+  border-radius: 9px;
+  color: var(--an-ink, #463529);
+  background: var(--an-card-solid, #fffcf3);
+  font: inherit;
+  font-weight: 700;
+  white-space: normal;
+  cursor: pointer;
+}
+.role-awakening button:hover:not(:disabled) { border-color: var(--route); box-shadow: 0 2px 5px #71461630; }
+.role-awakening :is(button, summary):focus-visible { outline: 2px solid #1a4d74; outline-offset: 2px; }
+.ra-paths, .ra-nodes { display: grid; gap: 8px; }
+.ra-paths { grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); }
+.ra-paths button { display: grid; align-content: center; gap: 2px; padding-block: 9px; }
+.ra-paths i { color: var(--route); font: 22px/1.1 system-ui; }
+.ra-paths b { color: var(--route); font-size: 14px; }
+.ra-paths button[aria-pressed="true"] {
+  border-color: var(--route);
+  box-shadow: inset 0 0 0 1px var(--route);
+  background: color-mix(in srgb, var(--route) 9%, #fffcf3);
+}
+.ra-track { display: grid; gap: 6px; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.ra-track button { padding-inline: 0; color: #725d49; }
+.ra-track .is-full { background: #e1f1df; border-color: #73a380; color: #246346; }
+.ra-track .is-current { border-color: var(--route); color: var(--route); box-shadow: inset 0 -3px var(--route); }
+.ra-track button[aria-pressed="true"], .ra-node button:not(:disabled) {
+  border-color: var(--route);
+  background: var(--route);
+  color: #fff;
+  box-shadow: inset 0 1px 1px #ffffff52, 0 2px 0 #46352940;
+}
+.ra-nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ra-node, .ra-totals {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #dfc79e;
+  border-radius: 11px;
+  background: var(--an-card-solid, #fffcf3);
+}
+.ra-node { display: flex; flex-direction: column; gap: 8px; }
+.ra-node.is-crown { border-color: #c59a57; background: #fff6df; }
+.ra-pips { display: flex; gap: 4px; }
+.ra-pips i { flex: 1; height: 5px; border-radius: 3px; background: #eadfc9; }
+.ra-pips .lit { background: var(--route); }
+.ra-effects { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 12px; }
+.ra-effects b { display: inline-block; color: var(--route, #8b561b); }
+.ra-node button { margin-top: auto; }
+.ra-node button:disabled { color: #7b674e; background: #eee7d8; border-color: #e4d7c2; cursor: not-allowed; }
+.role-awakening .ra-back { margin-inline-end: 8px; color: var(--route); border-color: var(--route); }
+.ra-totals summary { font-weight: 700; color: var(--route); cursor: pointer; }
+.ra-totals .ra-effects, .ra-totals p { margin-top: 7px; }
+.subm-body-pad .ra-effects { justify-content: center; font-size: 14px; }
+
+@container (max-width: 480px) {
+  .ra-track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ra-nodes { grid-template-columns: minmax(0, 1fr); }
+  .ra-paths { grid-template-columns: repeat(auto-fit, minmax(min(100%, 84px), 1fr)); gap: 5px; }
+  .ra-paths button { padding-inline: 4px; }
+}
+
+@media (max-width: 520px) {
+  .ws-paper.ws-specialty { padding: 10px; }
+  .ra-nodes { grid-template-columns: minmax(0, 1fr); }
+  .ra-track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .role-awakening button { min-height: 42px; }
 }
 
 /* Tactile 3D Beveled Anime Game Buttons */

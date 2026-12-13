@@ -87,6 +87,47 @@ func TestDualWingsLocksCompleteTeamsAndRejectsStaleIntents(t *testing.T) {
 	require.Error(t, applyDualWings(s, in, &GachaActionResult{}, now))
 }
 
+func TestDualWingsReplacementKeepsOnlyOriginalMembersOnFrozenTalents(test *testing.T) {
+	for _, path := range []string{"power", "nova"} {
+		test.Run(path, func(test *testing.T) {
+			state, now := dispatchTestState(test)
+			state.ProgressionRules = DefaultGachaProgressionConfig()
+			require.NoError(test, normalizeGachaProgression(state, now, state.ProgressionRules))
+			wings := state.Progression.DualWings
+			first := battleTestState([]string{"c07", "c02", "c03"}, 40, 3)
+			second := battleTestState([]string{"c04", "c05", "c06"}, 40, 3)
+			second.Girls["c05"].Talent = "power"
+			second.previousTalent = true
+			wings.Teams = []GachaAdventureDefense{adventureDefense(first), adventureDefense(second)}
+			wings.Phase, wings.Rules, wings.Mechanic = 1, &gachaDualTiers[0], wings.Candidates[0]
+			outgoing, incoming, revision := wings.Week+":c04", "c01", wings.Revision
+			card := roleNodeTestState(incoming).Girls[incoming]
+			card.Talent = path
+			if path == "nova" {
+				card.TalentNodes = make([]int, 30)
+				card.TalentNodes[0] = 5
+			}
+			state.Girls[incoming] = card
+			intent := GachaActionIntent{Action: "dual_replace", Count: &revision, ItemID: &outgoing, GirlID: &incoming}
+			require.NoError(test, applyDualWings(state, intent, &GachaActionResult{}, now))
+			raw, err := common.Marshal(wings.Teams[1])
+			require.NoError(test, err)
+			var saved GachaAdventureDefense
+			require.NoError(test, common.Unmarshal(raw, &saved))
+			frozen := saved.state()
+			units, err := gachaSquadUnits(frozen, "ally", "a")
+			require.NoError(test, err)
+			require.Zero(test, units[0].skillBoost)
+			require.InDelta(test, .05, units[1].skillBoost, 1e-9)
+			if path == "nova" {
+				require.Equal(test, gachaRoleBonus{"atk": 800}, frozen.roleAwakeningBonus(0))
+			} else {
+				require.Empty(test, frozen.roleAwakeningBonus(0))
+			}
+		})
+	}
+}
+
 func TestDualWingsRewardCeilingsAndOldSettlement(t *testing.T) {
 	d := &GachaDualWings{Rounds: 2, CleanWins: 2, Intel: 3, Double: true}
 	gold, dust := dualWingsReward(d, gachaDualTiers[2])

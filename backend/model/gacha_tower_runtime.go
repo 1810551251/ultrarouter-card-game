@@ -187,7 +187,7 @@ func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 	request := map[string]any{"team": t.Locked.Squad, "floor": t.Cleared + 1, "blessing": t.Blessing, "path": t.Path, "seed": binary.LittleEndian.Uint32(seed[:]), "equipment": map[string]any{"ally": rows}, "nativeUnits": native}
 	if t.Locked.StarGrowth {
 		rules := gachaCultivation.StarGrowth
-		if t.Locked.PowerVersion < gachaPowerVersion {
+		if t.Locked.PowerVersion < gachaStarRoutesVersion {
 			rules.Routes = nil
 		}
 		request["starGrowthRules"] = rules

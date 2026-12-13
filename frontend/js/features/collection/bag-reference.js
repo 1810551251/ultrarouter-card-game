@@ -81,11 +81,14 @@ function renderStructuredDetail(entry) {
   const raw = (entry.detail || "暂无额外说明").replaceAll("服务端记录的实际投入", "记录的实际投入");
   const lines = raw.split("\n").map(s => s.trim()).filter(Boolean);
 
-  // 1. 伙伴碎片：显示解锁/升星进度条
   if (entry.category === "shards" && entry.girl) {
     const own = SAVE.girls[entry.girl.id];
-    const req = RARITY[entry.girl.rarity].shardToUnlock;
-    const pct = Math.min(100, Math.round((entry.count / req) * 100));
+    const req = shardReserve(entry.girl, own);
+    const awakening = own?.star >= cultivationRules()?.role_awakening?.unlock_star;
+    let goal = "合成进度";
+    if (awakening) goal = req ? "角色觉醒 · 下次消耗" : "角色觉醒已满级";
+    else if (own?.star) goal = req ? `升至 ${own.star + 1} 星` : "已满星";
+    const pct = req ? Math.min(100, Math.floor(entry.count * 100 / req)) : 100;
     const badge = RARITY_BADGE_COLORS[entry.girl.rarity] || RARITY_BADGE_COLORS.SR;
     return `<div class="detail-structured">
       <div class="shard-progress-card">
@@ -93,8 +96,8 @@ function renderStructuredDetail(entry) {
           <span class="rarity-chip" style="background:${badge.bg};color:${badge.text}">${esc(entry.girl.rarity)} 伙伴</span>
           <span class="shard-state">${own?.star ? `★${own.star} 已结缘` : (entry.count >= req ? "✦ 可合成整卡" : `还差 ${req - entry.count} 枚解锁`)}</span>
         </div>
-        <div class="progress-track"><span class="progress-fill" style="width:${own?.star ? 100 : pct}%"></span></div>
-        <div class="shard-progress-foot"><span>${own?.star ? "当前可用于角色升星培养" : "合成进度"}</span><b>${formatCount(entry.count)} / ${req}</b></div>
+        <div class="progress-track"><span class="progress-fill" style="width:${pct}%"></span></div>
+        <div class="shard-progress-foot"><span>${goal}</span><b>${formatCount(entry.count)}${req ? ` / ${req}` : " 枚"}</b></div>
       </div>
       <section class="detail-card"><h3>道具说明</h3><p>${esc(lines[0] || "")}</p></section>
     </div>`;
@@ -237,7 +240,13 @@ function detailActions(entry) {
   return `<button class="gbtn gbtn-primary" onclick="openSigilRefine('${id}')" ${ready?'':'disabled'}>定向一条属性 ${uiIcon('arrow')}</button><p class="action-note">剩余 ${growthBudget().refinement} 次 · ${formatCurrency(GOLD_COSTS.sigilRefine)}金币 + 10 粉尘</p>${holder?`<p class="equipped-note">${esc(GIRLS.find(g=>g.id===holder)?.name||holder)}已装备</p>`:`<button class="gbtn" onclick="confirmSigilSalvage('${id}')">分解 · 获得 ${SIGIL_DUST[entry.sigil.quality]} 粉尘</button>`}`;
  }
  if(entry.category==='equipment') return `<button type="button" class="gbtn gbtn-primary" data-bag-cultivate="${id}">前往装备与培养 ${uiIcon('arrow')}</button>${['gems','chips','curios'].includes(entry.group)?`<button type="button" class="gbtn" data-bag-draw="${entry.group}">前往召唤</button>`:''}`;
- if(entry.category==='shards') return `<button class="gbtn gbtn-primary" onclick="closeModal();openGirl('${esc(entry.girl.id)}')">查看伙伴 ${uiIcon('arrow')}</button><p class="action-note">${SAVE.girls[entry.girl.id]?.star?`伙伴已拥有 · 当前 ${SAVE.girls[entry.girl.id].star} 星`:`解锁伙伴需要 ${RARITY[entry.girl.rarity].shardToUnlock} 枚碎片`}</p>`;
+ if(entry.category==='shards') {
+   const own = SAVE.girls[entry.girl.id];
+   if (own?.star >= cultivationRules()?.role_awakening?.unlock_star && typeof openWorkshop === 'function') {
+     return `<button class="gbtn gbtn-primary" onclick="closeModal();openWorkshop('${esc(entry.girl.id)}','talent')">查看角色觉醒 ${uiIcon('arrow')}</button>`;
+   }
+   return `<button class="gbtn gbtn-primary" onclick="closeModal();openGirl('${esc(entry.girl.id)}')">查看伙伴 ${uiIcon('arrow')}</button><p class="action-note">${own?.star?`伙伴已拥有 · 当前 ${own.star} 星`:`解锁伙伴需要 ${shardReserve(entry.girl, own)} 枚碎片`}</p>`;
+ }
  if(entry.category==='evidence') return `<button class="gbtn" onclick="closeModal();nav('page-cases')">前往调查事件 ${uiIcon('arrow')}</button>`;
  const pool=({gem_ticket:'gems',chip_ticket:'chips',curio_ticket:'curios',permits:'heroes'})[entry.id];
  if(pool)return `<button type="button" class="gbtn gbtn-primary" data-bag-draw="${pool}">前往召唤 ${uiIcon('arrow')}</button>`;

@@ -408,7 +408,7 @@ func gachaLadderDefense(entry *GachaLadderEntry, state *GachaGameState) error {
 	if err != nil || power <= 0 {
 		return ErrGachaTeam
 	}
-	data, err := common.Marshal(state)
+	data, err := freezeGachaRoster(state)
 	if err != nil {
 		return err
 	}
@@ -766,11 +766,11 @@ func challengeGachaLadder(tx *gorm.DB, me *GachaLadderEntry, attack *GachaGameSt
 		}
 		opponent.Name = name
 	}
-	var defense GachaGameState
-	if err := common.Unmarshal([]byte(opponent.Defense), &defense); err != nil {
+	defense, err := thawGachaLadderDefense(opponent.Defense)
+	if err != nil {
 		return nil, err
 	}
-	report, err := SimulateGachaArena(attack, &defense)
+	report, err := SimulateGachaArena(attack, defense)
 	if err != nil {
 		return nil, err
 	}

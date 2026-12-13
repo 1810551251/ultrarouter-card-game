@@ -36,7 +36,7 @@ function itemInfo(rawID, options = {}) {
   const shard = id.startsWith('shard:') && (typeof GIRLS !== 'undefined' ? GIRLS.find(g => g.id === id.slice(6)) : null);
   if (shard) {
     name ||= `${shard.name}碎片`; quality = options.quality || ({B:'white',A:'green',R:'blue',S:'green',SR:'purple',SSR:'gold'})[shard.rarity] || 'white';
-    extra.push(`用于合成与升星 · ${shard.rarity}`,`持有 ${SAVE?.girls?.[shard.id]?.shards || 0}`);
+    extra.push(`用于合成、升星与角色觉醒 · ${shard.rarity}`,`持有 ${SAVE?.girls?.[shard.id]?.shards || 0}`);
   }
   if (identity?.gem2) {
     name ||= `${profile.gems.qualities[identity.grade].name}·${profile.gems.families[identity.family].name}`;
@@ -245,7 +245,7 @@ function decorateItemFrames(root) {
     if(badges.dataset.stateKey!==stateKey){
       badges.dataset.stateKey=stateKey;
       const name=Store.profile?.training?.grades?.find(grade=>grade.id===quality)?.name || ITEM_QUALITY_NAMES[quality] || quality;
-      badges.innerHTML=`<span class="item-card-plus" data-item-tip="" data-item-name="卡牌突破" data-item-detail="${esc(name+' +'+plus)}" tabindex="0">+${esc(plus)}</span>${stars>=6?`<img src="assets/ui/items/${stars>=12?'zenith':stars>=9?'crimson':'crown'}.webp" alt="${stars}星">`:''}${awakening?`<img src="assets/ui/items/awakened.webp" alt="觉醒${awakening}阶">`:''}`;
+      badges.innerHTML=`<span class="item-card-plus" data-item-tip="" data-item-name="卡牌突破" data-item-detail="${esc(name+' +'+plus)}" tabindex="0">+${esc(plus)}</span>${stars>=6?`<img src="assets/ui/items/${stars>=12?'zenith':stars>=9?'crimson':'crown'}.webp" alt="${stars}星">`:''}${awakening?`<img src="assets/ui/items/awakened.webp" alt="技能觉醒${awakening}阶">`:''}`;
     }
   }
 }

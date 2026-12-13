@@ -113,6 +113,7 @@ func validateGachaAdventureRules(rules GachaAdventureRules) error {
 // defender's mail, currency, action history and own adventure never enter another save.
 type GachaAdventureDefense struct {
 	PowerVersion        int                        `json:"power_version,omitempty"`
+	RoleSubstitute      string                     `json:"role_substitute,omitempty"`
 	GemProtectionActive bool                       `json:"gem_protection_active,omitempty"`
 	CurioResonance      string                     `json:"curio_resonance,omitempty"`
 	Reform              bool                       `json:"reform,omitempty"`
@@ -126,6 +127,12 @@ type GachaAdventureDefense struct {
 func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 	d := GachaAdventureDefense{StarGrowth: s.starGrowthEnabled(), Reform: s.reformEnabled(), GemProtectionActive: s.GemProtectionActive, CurioResonance: s.CurioResonance, Squad: slices.Clone(s.Squad), Girls: make(map[string]*GachaOwnedGirl)}
 	d.PowerVersion = gachaPowerVersion
+	d.RoleSubstitute = s.roleSubstitute
+	if s.previousBalance {
+		d.PowerVersion = 11
+	} else if s.previousTalent {
+		d.PowerVersion = gachaStarRoutesVersion
+	}
 	for id, girl := range s.Girls {
 		if !gachaCardOwned(girl) {
 			continue
@@ -144,6 +151,7 @@ func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 		card.Chips = slices.Clone(girl.Chips)
 		card.ChipProtocols = slices.Clone(girl.ChipProtocols)
 		card.IVValues = slices.Clone(girl.IVValues)
+		card.TalentNodes = slices.Clone(girl.TalentNodes)
 		card.Equipment = maps.Clone(girl.Equipment)
 		if girl.Training != nil {
 			v := *girl.Training
@@ -177,7 +185,9 @@ func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 
 func (d *GachaAdventureDefense) state() *GachaGameState {
 	s := &GachaGameState{previousStarGrowth: !d.StarGrowth, previousReform: !d.Reform, GemProtectionActive: d.GemProtectionActive, CurioResonance: d.CurioResonance, Squad: d.Squad, Girls: d.Girls, Sigils: d.Sigils}
-	s.previousBalance = d.PowerVersion < gachaPowerVersion
+	s.previousBalance = d.PowerVersion < gachaStarRoutesVersion
+	s.previousTalent = d.PowerVersion < gachaPowerVersion
+	s.roleSubstitute = d.RoleSubstitute
 	if d.Relic != "" {
 		s.Dispatch = &GachaDispatchState{Active: d.Relic, Relics: map[string]bool{d.Relic: true}}
 	}
@@ -378,7 +388,7 @@ func newAdventureRoute(tx *gorm.DB, userID int, day *GachaAdventureDay) error {
 	}
 	slices.Reverse(lower)
 	for _, entry := range append(lower, upper...) {
-		defender, err := thawGachaRoster(entry.Defense)
+		defender, err := thawGachaLadderDefense(entry.Defense)
 		if err != nil {
 			return err
 		}

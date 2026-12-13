@@ -14,7 +14,7 @@ function trainingFrame(own) {
 function trainingGradeTag(own) {
   if (!trainingRules() || !own?.star) return "";
   const card = trainingCard(own), grade = trainingRules().grades[card.grade];
-  return `<span class="tr-grade-tag" ${typeof itemTipAttributes === "function" ? itemTipAttributes("",`${grade.name} +${card.plus} · ${own.star}星 · 觉醒 ${own.awakening || 0}阶`,"卡牌突破") : ""} tabindex="0" ${trainingFrame(own)}>${esc(grade.name)} +${card.plus}</span>`;
+  return `<span class="tr-grade-tag" ${typeof itemTipAttributes === "function" ? itemTipAttributes("",`${grade.name} +${card.plus} · ${own.star}星 · 技能觉醒 ${own.awakening || 0}阶`,"卡牌突破") : ""} tabindex="0" ${trainingFrame(own)}>${esc(grade.name)} +${card.plus}</span>`;
 }
 
 function trainingBonuses(own) {
@@ -43,6 +43,10 @@ function effortGainBounds(stage, material, factor = 1) {
   };
 }
 
+function effortSessionGold(rules, stage, material) {
+  return (rules.effort_gold_base + stage * rules.effort_gold_step) * material.gold_multiplier;
+}
+
 function trainingQuote(id, materialID = "effort_stone") {
   const rules = trainingRules(), own = SAVE?.girls[id];
   if (!rules || !own?.star) return null;
@@ -65,12 +69,13 @@ function trainingQuote(id, materialID = "effort_stone") {
   const materialStock = SAVE.mats[material.id] || 0, materialCost = stage.ink;
   const gain = effortGainBounds(stage,material,starFactors.effort);
   const materialName = Store.profile?.items?.items?.[material.id]?.name || (material.id === "effort_advanced" ? "高级努力值" : "普通努力值");
-  const effortGold = (rules.effort_gold_base + card.stage * rules.effort_gold_step) * material.gold_multiplier;
+  const effortGold = effortSessionGold(rules,card.stage,material);
+  const nextEffortGold = nextStage && effortSessionGold(rules,card.stage+1,material);
   const canBreak = !!cost && !end && own.level >= breakLevel && ink >= breakInk && seals >= breakSeals && SAVE.gold >= breakGold && breakMaterialsReady;
   const full = rules.effort_stats.every(stat => (card.effort[stat.id] || 0) === stage.cap);
   const remaining = rules.effort_stats.reduce((total,stat) => total+Math.max(0,stage.cap-(card.effort[stat.id] || 0)),0);
   const batch = Math.max(0,Math.min(Math.floor(materialStock/materialCost),Math.floor(SAVE.gold/effortGold),Math.ceil(remaining/gain.min)));
-  return { card, grade, nextGrade, stage, nextStage, ink, stones, seals, cross, end, breakLevel, breakInk, breakSeals, breakGold, breakMaterials, breakTier, effortGold, canBreak, full, batch, material:material.id, materialName, materialStock, materialCost, gain,
+  return { card, grade, nextGrade, stage, nextStage, ink, stones, seals, cross, end, breakLevel, breakInk, breakSeals, breakGold, breakMaterials, breakTier, effortGold, nextEffortGold, canBreak, full, batch, material:material.id, materialName, materialStock, materialCost, gain,
     canTrain:batch > 0, canPromote:!!nextStage && full && seals >= nextStage.seals };
 }
 
@@ -147,10 +152,30 @@ function trainingEffortPanel(view, quote) {
   const rules = trainingRules(), {card, stage, nextStage} = quote;
   const floor = rules.effort_stages[card.stage-1]?.cap || 0;
   if (view.promotedStage === card.stage && card.stage > 0) return `<section class="tr-chapter" data-effort-arrival aria-live="polite"><small>努力研修 · 晋段成功</small><h4>${esc(stage.name)}</h4><p>五项各 ${floor} 点已继承，本阶段单项上限 <b>${stage.cap}</b>。</p><button type="button" class="ws-command" autofocus onclick="selectTrainingPanel('effort')">开始本阶段训练</button></section>`;
-  return `<section class="tr-panel"><h4>努力值 · ${esc(stage.name)}</h4>${typeof reformUI === "function" && reformUI() ? `<p>第12阶后每晋一阶额外提高生命、双攻、双防1个百分点，速度与抵抗0.2个百分点。当前累计 +${Math.max(0,card.stage-11)}%／+${(Math.max(0,card.stage-11)/5).toFixed(1)}%。</p>` : ""}<div class="tr-budget" data-effort-budget><b>每日训练不限次数</b><span>随机分配到未满属性条，五项全满后停止</span><small>普通转换最多损耗 50%，高级最多损耗 30%；每次均有损耗。</small></div><div class="tr-effort-materials" aria-label="努力材料">${(rules.effort_materials || []).map(item => {const gain=effortGainBounds(stage,item,starGrowthForOwn(SAVE.girls[view.id]).effort);return `<button type="button" class="ws-command" data-effort-material="${item.id}" aria-pressed="${quote.material === item.id}" onclick="selectEffortMaterial('${item.id}')">${esc(Store.profile.items?.items?.[item.id]?.name || item.id)} · 持有 ${SAVE.mats[item.id] || 0}<small>每次 +${gain.min}–${gain.max} · ${(rules.effort_gold_base+card.stage*rules.effort_gold_step)*item.gold_multiplier} 金币</small></button>`;}).join("")}</div><div class="tr-effort">${rules.effort_stats.map(stat => {
+  const factors = starGrowthFactors(view.id);
+  const late = Math.max(0,card.stage-11);
+  const name = esc(quote.materialName);
+  return `<section class="tr-panel"><h4>努力值 · ${esc(stage.name)}</h4>
+    <div class="tr-budget" data-effort-budget><b>第 ${card.stage+1} / ${rules.effort_stages.length} 阶 · 单项最终上限 ${rules.effort_stages.at(-1).cap} 点</b>
+      ${typeof reformUI === "function" && reformUI() ? `<span>第 12 阶后，每晋一阶生命、双攻、双防 +1%，速度与抵抗 +0.2%。当前累计 +${late}%／+${(late/5).toFixed(1)}%。</span>` : ""}
+      <small>每日训练不限次数。点数随机分配给未满属性，五项全满后停止，溢出点数不保留。</small>
+    </div>
+    <div class="tr-effort-materials" aria-label="努力材料">${rules.effort_materials.map(item => {
+      const gain = effortGainBounds(stage,item,factors.effort);
+      const gold = effortSessionGold(rules,card.stage,item);
+      return `<button type="button" class="ws-command" data-effort-material="${item.id}" aria-pressed="${quote.material === item.id}" onclick="selectEffortMaterial('${item.id}')">${esc(Store.profile.items?.items?.[item.id]?.name || item.id)} · 持有 ${SAVE.mats[item.id] || 0}<small>每次 +${gain.min}–${gain.max} · 损耗上限 ${item.max_loss_percent}%</small><small>消耗 ${stage.ink} 份 · ${gold.toLocaleString("zh-CN")} 金币</small></button>`;
+    }).join("")}</div>
+    <div class="tr-effort">${rules.effort_stats.map(stat => {
     const value = card.effort[stat.id] || 0;
-    return `<div data-effort-stat="${stat.id}"><b>${esc(stat.name)}</b><progress aria-label="${esc(stat.name)}阶段进度" max="${stage.cap-floor}" value="${value-floor}"></progress><span>${value}/${stage.cap}</span><small>实战 +${Number((effortBonus(rules,stat,value)*starGrowthForOwn(SAVE.girls[view.id]).a).toFixed(3))}</small></div>`;
-  }).join("")}</div><p>每次随机转换 +${quote.gain.min}–${quote.gain.max} 点，耗 ${quote.materialCost} 份${esc(quote.materialName)}、${quote.effortGold} 金币；单条满后剩余点数继续随机分配。五项全部满后的末次溢出不累计，一键培养按实际次数扣费。</p>${trainingSources({[quote.material]:quote.materialCost,gold:quote.effortGold})}<div class="tr-effort-actions"><button type="button" class="ws-command" data-training-action="effort_train" ${quote.canTrain && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_train')">培养 1 次</button><button type="button" class="ws-command" data-training-action="effort_train_max" ${quote.canTrain && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_train_max')">一键培养 · 最多 ${quote.batch} 次</button></div><div class="tr-promote"><b>${nextStage ? `下一阶段 · ${esc(nextStage.name)}` : "最终阶段"}</b><p>${nextStage ? `五项全满 ${stage.cap} 点后可晋段。已有数值保留，上限升为 ${nextStage.cap}；晋阶章 ${quote.seals}/${nextStage.seals}。` : `每项努力值最高 ${stage.cap} 点。`}</p>${nextStage ? trainingSources({break_seal:nextStage.seals}) : ""}<button type="button" class="ws-command" data-training-action="effort_promote" ${quote.canPromote && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_promote')">${nextStage ? "晋升努力阶段" : "无下一阶段"}</button></div></section>`;
+    return `<div data-effort-stat="${stat.id}"><b>${esc(stat.name)}</b><progress aria-label="${esc(stat.name)}阶段进度" max="${stage.cap-floor}" value="${value-floor}"></progress><span>${value}/${stage.cap}</span><small>实战 +${Number((effortBonus(rules,stat,value)*factors.a).toFixed(3))}</small></div>`;
+  }).join("")}</div>
+    ${quote.canTrain ? `<p data-effort-batch>一键最多消耗 ${quote.batch*quote.materialCost} 份${name}、${(quote.batch*quote.effortGold).toLocaleString("zh-CN")} 金币，按实际次数扣费。</p>` : ""}
+    ${quote.full ? "" : trainingSources({[quote.material]:quote.materialCost,gold:quote.effortGold})}
+    <div class="tr-effort-actions"><button type="button" class="ws-command" data-training-action="effort_train" ${quote.canTrain && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_train')">培养 1 次</button><button type="button" class="ws-command" data-training-action="effort_train_max" ${quote.canTrain && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_train_max')">一键培养 · 最多 ${quote.batch} 次</button></div>
+    <div class="tr-promote"><b>${nextStage ? `下一阶段 · ${esc(nextStage.name)}` : "最终阶段"}</b>
+      <p>${nextStage ? `五项各满 ${stage.cap} 点即可晋段，保留进度，单项上限升至 ${nextStage.cap}。晋阶章 ${quote.seals}/${nextStage.seals}。下阶每次消耗 ${nextStage.ink} 份${name}、${quote.nextEffortGold.toLocaleString("zh-CN")} 金币。` : `每项努力值最高 ${stage.cap} 点。`}</p>
+      ${nextStage ? trainingSources({break_seal:nextStage.seals}) : ""}<button type="button" class="ws-command" data-training-action="effort_promote" ${quote.canPromote && !trainingPending ? "" : "disabled"} onclick="actTraining('effort_promote')">${nextStage ? "晋升努力阶段" : "无下一阶段"}</button>
+    </div></section>`;
 }
 
 function trainingSkillQuote(id, line) {
