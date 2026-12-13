@@ -186,6 +186,7 @@ function availableStaminaPack() {
 function isUsableEntry(entry) {
   if (!Store.ready() || entry.count < 1) return false;
   const chest = typeof choiceChestSpec === 'function' && choiceChestSpec(entry.id);
+  if (chest?.kind === 'shards') return canReceiveGameResources({[`shard:${chest.girl.id}`]:1});
   if (chest?.kind === 'cards') return chest.choices.some(id => {
     const own = SAVE.girls[id];
     return !own?.star || canReceiveGameResources({[`shard:${id}`]:RARITY[GIRLS.find(girl=>girl.id===id).rarity].shardToUnlock});

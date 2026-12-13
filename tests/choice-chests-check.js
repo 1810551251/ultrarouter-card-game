@@ -26,63 +26,31 @@ test('all-card chest includes released partners across prefixes and rarities',t=
   assert.deepEqual(plain(a.choiceChestSpec('all_card_choice_chest').choices),catalog.GIRLS.map(g=>g.id));
 });
 
-test('SR chest searches c-series SR partners and sends the selected whole card',async t=>{
-  const {a,d,w,save,calls,pending}=fixture(t),catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
-  const pool=catalog.GIRLS.filter(g=>g.rarity==='SR'&&g.id.startsWith('c')),card=pool[0];
-  save.mats.sr_choice_chest=20;
-  assert.deepEqual(plain(a.choiceChestSpec('sr_choice_chest').choices),pool.map(g=>g.id));
-  a.renderBag();
-  d.querySelector('[data-bag-item="sr_choice_chest"]').click();
-  const detail=d.querySelector('#item-detail');
-  assert.match(detail.textContent,/自选.{0,12}SR.{0,8}整卡/);
-  detail.querySelector('[data-choice-chest-open]').click();
-  assert.match(d.querySelector('.choice-chest-intro img').getAttribute('src'),/sr_choice_chest\.webp$/);
-  const search=d.querySelector('[data-choice-chest-search]');search.value=card.id;search.dispatchEvent(new w.Event('input',{bubbles:true}));
-  d.querySelector('[data-choice-chest-option]:not([hidden])').click();
-  const request=a.confirmChoiceChest();assert.deepEqual(calls,[['choice_chest_open',{item_id:'sr_choice_chest',choice:card.id}]]);
-  pending.shift()({results:[{girl_id:card.id,is_new:true}],drops:[card.name+' 整卡 ×1']});await request;
-  assert.equal(d.querySelector('.choice-chest-result .choice-chest-card-portrait').alt,card.name+'整卡');
-});
-
-test('SSR choice covers c-series non-world SSR and previews duplicate shards at full synthesis cost', async t=>{
-  const {a,d,save,calls,pending}=fixture(t), catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
-  save.mats.ssr_choice_chest=10;
-  const expected=catalog.GIRLS.filter(g=>g.rarity==='SSR'&&g.id.startsWith('c')&&!g.sources?.includes('world')).map(g=>g.id);
-  assert.deepEqual(plain(a.choiceChestSpec('ssr_choice_chest').choices),expected);
-  const id=expected[0];save.girls[id]={star:3,level:1,shards:7,copies:2};
-  a.openChoiceChest('ssr_choice_chest');
-  assert.equal(d.querySelectorAll('[data-choice-chest-option]').length,expected.length);
-  const option=d.querySelector(`[data-choice-chest-option="${id}"]`);
-  assert.match(option.textContent,new RegExp('碎片 ×'+catalog.RARITY.SSR.shardToUnlock));
-  option.click();const before=plain(save), request=a.confirmChoiceChest();
-  a.confirmChoiceChest();assert.equal(calls.length,1);
-  assert.deepEqual(calls[0],['choice_chest_open',{item_id:'ssr_choice_chest',choice:id}]);
-  assert.deepEqual(plain(save),before);
-  pending.shift()({results:[{girl_id:id,dup:true,shards:80}],drops:['重复整卡转为碎片 ×80']});await request;
-  assert.equal(d.querySelector('.choice-chest-result [data-item-id]').dataset.itemId,'shard:'+id);
-});
-
-test('S chest offers only 颜晚汀 (XS126) even with an outdated list of S cards', async t=>{
-  const {a,d,save,calls,pending}=fixture(t);
-  const choices=a.Store.profile.items.items.s_choice_chest.choice_chest.choices;
-  assert.deepEqual(choices,['xs126']);
-  choices.push('xs031');
-  save.mats.s_choice_chest=20;
-  a.renderBag();
-  assert.deepEqual(plain(a.choiceChestSpec('s_choice_chest').choices),['xs126']);
-  d.querySelector('[data-bag-item="s_choice_chest"]').click();
-  d.querySelector('[data-choice-chest-open="s_choice_chest"]').click();
-  assert.match(d.querySelector('.choice-chest-intro img').getAttribute('src'),/s_choice_chest\.webp$/);
-  assert.match(d.querySelector('.choice-chest-intro').textContent,/颜晚汀（XS126）/);
-  assert.equal(d.querySelectorAll('[data-choice-chest-option]').length,1);
-  const option=d.querySelector('[data-choice-chest-option="xs126"]');
-  assert.match(option.textContent,/颜晚汀/);
-  option.click();
-  const request=a.confirmChoiceChest();
-  assert.deepEqual(calls,[['choice_chest_open',{item_id:'s_choice_chest',choice:'xs126'}]]);
-  pending.shift()(null);
-  await request;
-});
+for (const [chest,card,name] of [['ssr_choice_chest','c16','织星'],['sr_choice_chest','c24','雨棠'],['s_choice_chest','xs220','陶投子']]) {
+  test(`${chest} previews and grants one ${name} shard`, async t=>{
+    const {a,d,save,calls,pending}=fixture(t);
+    save.mats[chest]=2;
+    if (card==='c16') save.girls[card]={star:3,level:1,shards:7,copies:2};
+    assert.deepEqual(plain(a.choiceChestSpec(chest).choices),[card]);
+    a.renderBag();
+    d.querySelector(`[data-bag-item="${chest}"]`).click();
+    assert.ok(d.querySelector('#item-detail').textContent.includes(name+'碎片'));
+    d.querySelector(`[data-choice-chest-open="${chest}"]`).click();
+    assert.ok(d.querySelector('.choice-chest-intro img').getAttribute('src').endsWith(chest+'.webp'));
+    assert.equal(d.querySelector('[data-choice-chest-search], [data-choice-chest-option], [data-choice-chest-quantity]'),null);
+    const reward=name+'碎片 ×1';
+    assert.equal(d.querySelector('.choice-chest-loot .item-token').getAttribute('aria-label'),reward);
+    const before=plain(save),request=a.confirmChoiceChest();
+    a.confirmChoiceChest();
+    assert.deepEqual(calls,[['choice_chest_open',{item_id:chest,choice:card}]]);
+    assert.deepEqual(plain(save),before);
+    pending.shift()({results:[{girl_id:card,is_new:false,dup:false,shards:1}],drops:[reward]});
+    await request;
+    const tokens=d.querySelectorAll('.choice-chest-result .item-token');
+    assert.equal(tokens.length,1);
+    assert.equal(tokens[0].getAttribute('aria-label'),reward);
+  });
+}
 
 test('cultivation choices expose all configured materials and batch only server-authorized quantities',async t=>{
   const {a,d,w,save,calls,pending}=fixture(t);save.mats.cultivation_choice_chest=50;

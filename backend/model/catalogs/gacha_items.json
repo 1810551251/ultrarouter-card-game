@@ -2271,12 +2271,12 @@
       "quality": "blue",
       "icon": "choice_chest",
       "source": "一次性补给与每日伙伴补给。",
-      "use": "仅可选择颜晚汀（XS126）S 整卡。",
-      "effect": "重复获得时转为同卡碎片。",
+      "use": "开启后获得 1 枚陶投子碎片。",
+      "effect": "固定奖励：陶投子碎片 ×1。",
       "choice_chest": {
-        "kind": "cards",
+        "kind": "shards",
         "choices": [
-          "xs126"
+          "xs220"
         ]
       }
     },
@@ -2572,23 +2572,12 @@
       "quality": "purple",
       "icon": "choice_chest",
       "source": "每日兑换码 STARFROSTSRDAILY。",
-      "use": "自选一张 c 编号 SR 整卡。",
-      "effect": "重复获得时转为同卡碎片。",
+      "use": "开启后获得 1 枚雨棠碎片。",
+      "effect": "固定奖励：雨棠碎片 ×1。",
       "choice_chest": {
-        "kind": "cards",
+        "kind": "shards",
         "choices": [
-          "c05",
-          "c10",
-          "c11",
-          "c13",
-          "c14",
-          "c17",
-          "c18",
-          "c19",
-          "c23",
-          "c24",
-          "c25",
-          "c26"
+          "c24"
         ]
       },
       "sprite": "sr_choice_chest"
@@ -2599,16 +2588,12 @@
       "quality": "gold",
       "icon": "choice_chest",
       "source": "兑换码礼包与 GM 专属补给。",
-      "use": "自选一张 c 编号非世界限定 SSR 整卡。",
-      "effect": "重复获得时转为同卡碎片。",
+      "use": "开启后获得 1 枚织星碎片。",
+      "effect": "固定奖励：织星碎片 ×1。",
       "choice_chest": {
-        "kind": "cards",
+        "kind": "shards",
         "choices": [
-          "c04",
-          "c07",
-          "c09",
-          "c16",
-          "c28"
+          "c16"
         ]
       },
       "sprite": "ssr_choice_chest"

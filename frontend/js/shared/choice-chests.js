@@ -4,15 +4,15 @@ let choiceChestView = null, choiceChestPending = null;
 function choiceChestSpec(id) {
   const item = Store.profile?.items?.items?.[id];
   const spec = item?.choice_chest;
-  if (spec?.kind === 'cards' && Array.isArray(spec.choices)) {
-    const rarity = {s_choice_chest:'S', sr_choice_chest:'SR', ssr_choice_chest:'SSR',all_card_choice_chest:'全卡牌'}[id];
-    const eligible = new Set(GIRLS.filter(girl => {
-      if (id === 'all_card_choice_chest') return true;
-      if (girl.rarity !== rarity || (rarity !== 'SR' && girl.sources?.includes('world'))) return false;
-      return rarity === 'S' ? girl.id === 'xs126' : girl.id.startsWith('c');
-    }).map(girl => girl.id));
+  if (spec?.kind === 'shards') {
+    if (!Array.isArray(spec.choices) || spec.choices.length !== 1) return null;
+    const girl = GIRLS.find(entry => entry.id === spec.choices[0]);
+    return girl ? {...spec,item,girl} : null;
+  }
+  if (spec?.kind === 'cards' && id === 'all_card_choice_chest' && Array.isArray(spec.choices)) {
+    const eligible = new Set(GIRLS.map(girl => girl.id));
     const choices = spec.choices.filter(key => eligible.has(key));
-    return choices.length ? {...spec,item,choices,rarity} : null;
+    return choices.length ? {...spec,item,choices,rarity:'全卡牌'} : null;
   }
   if (spec?.kind === 'materials' && id === 'cultivation_choice_chest' && Array.isArray(spec.choices)) {
     const choices = spec.choices.filter(key => key === 'marks' || Store.profile.items.items[key] && !Store.profile.items.items[key].choice_chest);
@@ -61,7 +61,7 @@ function openChoiceChest(id) {
   if (choiceChestPending?.epoch === Store.sessionEpoch) return toast('正在开启宝箱，请稍候');
   const spec = choiceChestSpec(id);
   if (!spec) return toast('此宝箱暂不可用');
-  choiceChestView = {id,choice:'',slot:1,quantity:1,query:'',epoch:Store.sessionEpoch};
+  choiceChestView = {id,choice:spec.kind === 'shards' ? spec.girl.id : '',slot:1,quantity:1,query:'',epoch:Store.sessionEpoch};
   renderChoiceChest();
 }
 
@@ -69,6 +69,14 @@ function renderChoiceChest() {
   const view = choiceChestView, spec = view && choiceChestSpec(view.id);
   if (!spec || view.epoch !== Store.sessionEpoch) return;
   const count = SAVE.mats?.[view.id] || 0, selected = spec.choices.includes(view.choice);
+  if (spec.kind === 'shards') {
+    showModal(`<h3>${esc(spec.item.name)}</h3><section class="choice-chest-dialog" data-choice-chest-id="${esc(view.id)}">
+      <header class="choice-chest-intro">${itemIcon(view.id)}<div><b>${esc(spec.item.effect)}</b><p>持有 ${count} 个</p></div></header>
+      <div class="choice-chest-loot">${itemToken('shard:'+spec.girl.id,1)}</div>
+      <footer class="choice-chest-footer"><div class="modal-btns"><button type="button" class="gbtn" onclick="closeModal()">暂不开启</button><button type="button" class="gbtn gbtn-gold" data-choice-chest-confirm ${count > 0 ? '' : 'disabled'}>${count > 0 ? '确认开启 · 消耗 1 个宝箱' : '暂无宝箱'}</button></div></footer>
+    </section>`);
+    return;
+  }
   const option = selected ? choiceChestOption(spec, view.choice, view.slot) : null;
   const cards = spec.kind === 'cards', materials = spec.kind === 'materials', searchable = cards || materials;
   const spent = materials ? view.quantity : 1;
@@ -118,7 +126,8 @@ async function confirmChoiceChest() {
       if (!girl) return '';
       return pull.shards > 0 ? itemToken('shard:'+girl.id,pull.shards) : `<img class="choice-chest-card-portrait" src="${esc(girl.img)}" alt="${esc(girl.name)}整卡">`;
     }).join('');
-    showModal(`<h3>自选宝箱已开启</h3><section class="choice-chest-result"><div class="choice-chest-loot">${loot.map(item=>itemToken(item.item_id,item.quantity)).join('')}${cards}</div><p>${esc((result.drops||[]).join(' · ') || '物品已放入背包')}</p><small>剩余 ${SAVE.mats?.[view.id] || 0} 个${esc(spec.item.name)}</small><div class="modal-btns">${(SAVE.mats?.[view.id]||0)>0?`<button type="button" class="gbtn gbtn-gold" data-choice-chest-open="${esc(view.id)}">继续自选</button>`:''}<button type="button" class="gbtn" onclick="closeModal()">收下物品</button></div></section>`);
+    const again = spec.kind === 'shards' ? '继续开启' : '继续自选';
+    showModal(`<h3>自选宝箱已开启</h3><section class="choice-chest-result"><div class="choice-chest-loot">${loot.map(item=>itemToken(item.item_id,item.quantity)).join('')}${cards}</div><p>${esc((result.drops||[]).join(' · ') || '物品已放入背包')}</p><small>剩余 ${SAVE.mats?.[view.id] || 0} 个${esc(spec.item.name)}</small><div class="modal-btns">${(SAVE.mats?.[view.id]||0)>0?`<button type="button" class="gbtn gbtn-gold" data-choice-chest-open="${esc(view.id)}">${again}</button>`:''}<button type="button" class="gbtn" onclick="closeModal()">收下物品</button></div></section>`);
   } catch (error) {
     if (request.epoch === Store.sessionEpoch && Store.ready()) toast('开启失败，请稍后重试');
   } finally {
@@ -129,7 +138,7 @@ async function confirmChoiceChest() {
       const button = dialog.querySelector('[data-choice-chest-confirm]');
       const spent = spec.kind === 'materials' ? view.quantity : 1;
       button.disabled = (SAVE.mats?.[view.id] || 0) < spent;
-      button.textContent = `确认自选 · 消耗 ${spent} 个${spec.kind==='materials'?'礼包':'宝箱'}`;
+      button.textContent = `确认${spec.kind==='shards'?'开启':'自选'} · 消耗 ${spent} 个${spec.kind==='materials'?'礼包':'宝箱'}`;
     }
   }
 }

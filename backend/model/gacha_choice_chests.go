@@ -17,25 +17,11 @@ func validateGachaChoiceChestIntent(in GachaActionIntent) error {
 	}
 	switch item.ChoiceChest.Kind {
 	case "cards":
-		girl := gachaGirl(*in.Choice)
-		if in.Count != nil || girl == nil {
+		if *in.ItemID != "all_card_choice_chest" || in.Count != nil || gachaGirl(*in.Choice) == nil {
 			return ErrGachaIntent
 		}
-		switch *in.ItemID {
-		case "s_choice_chest":
-			if girl.ID != "xs126" || girl.Rarity != "S" || gachaCardHasSource(girl, "world") {
-				return ErrGachaIntent
-			}
-		case "sr_choice_chest":
-			if girl.Rarity != "SR" || !strings.HasPrefix(girl.ID, "c") {
-				return ErrGachaIntent
-			}
-		case "ssr_choice_chest":
-			if girl.Rarity != "SSR" || !strings.HasPrefix(girl.ID, "c") || gachaCardHasSource(girl, "world") {
-				return ErrGachaIntent
-			}
-		case "all_card_choice_chest":
-		default:
+	case "shards":
+		if in.Count != nil || len(item.ChoiceChest.Choices) != 1 || gachaGirl(*in.Choice) == nil {
 			return ErrGachaIntent
 		}
 	case "materials":
@@ -121,21 +107,28 @@ func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaAc
 		out.Drops = append(out.Drops, fmt.Sprintf("%s ×%d", gachaMailResourceName(id), count))
 		return nil
 	}
-	if item.ChoiceChest.Kind == "cards" {
+	if item.ChoiceChest.Kind == "cards" || item.ChoiceChest.Kind == "shards" {
 		girl := gachaGirl(*in.Choice)
 		next.Girls = maps.Clone(s.Girls)
 		if next.Girls == nil {
 			next.Girls = map[string]*GachaOwnedGirl{}
 		}
 		own := next.Girls[girl.ID]
-		pull := GachaPullResult{GirlID: girl.ID, IsNew: !gachaCardOwned(own)}
+		pull := GachaPullResult{GirlID: girl.ID}
 		if own == nil {
 			own = &GachaOwnedGirl{Gems: newGachaGemSlots()}
 		} else {
 			copy := *own
 			own = &copy
 		}
-		if pull.IsNew {
+		if item.ChoiceChest.Kind == "shards" {
+			if own.Shards < 0 || own.Shards >= gachaMaxResource {
+				return ErrGachaCapacity
+			}
+			own.Shards++
+			pull.Shards = 1
+		} else if !gachaCardOwned(own) {
+			pull.IsNew = true
 			own.Level, own.Star = 1, gachaInitialStars(girl)
 		} else {
 			shards := gachaCatalog.Rarity[girl.Rarity].ShardToUnlock
@@ -149,7 +142,9 @@ func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaAc
 		next.Mats[*in.ItemID]--
 		*s = next
 		out.Results = append(out.Results, pull)
-		if pull.Dup {
+		if item.ChoiceChest.Kind == "shards" {
+			out.Drops = append(out.Drops, girl.Name+"碎片 ×1")
+		} else if pull.Dup {
 			out.Drops = append(out.Drops, fmt.Sprintf("%s 整卡 ×1，已拥有，转为同卡碎片 ×%d", girl.Name, pull.Shards))
 		} else {
 			out.Drops = append(out.Drops, girl.Name+" 整卡 ×1")

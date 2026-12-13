@@ -497,16 +497,18 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		require.Equal(t, paid.Save.Mats, state.Mats)
 		require.Equal(t, "2026-12-12", next.Save.Mailbox.DailyRedeemed[fmt.Sprintf("daily-choice-supply-account-%d", owner.Id)])
 		chest, material, quantity := "cultivation_choice_chest", "forge_ore", 50
-		delete(state.Girls, "c04")
+		delete(state.Girls, "c16")
 		state.Mats["ssr_choice_chest"] = 2
 		state.Mats[chest] = quantity
 		state.Mats[material] = 1_000_000_000 - quantity + 1
 		seedGachaState(t, owner.Id, state)
-		item, choice := "ssr_choice_chest", "c04"
+		item, choice := "ssr_choice_chest", "c16"
 		open := model.GachaActionIntent{Action: "choice_chest_open", ItemID: &item, Choice: &choice, RequestID: uuid.NewString()}
 		first, err := model.ApplyGachaAction(owner.Id, open, tomorrow)
 		require.NoError(t, err)
-		require.True(t, first.Results[0].IsNew)
+		require.Equal(t, []model.GachaPullResult{{GirlID: choice, Shards: 1}}, first.Results)
+		require.Equal(t, 1, first.Save.Girls[choice].Shards)
+		require.Zero(t, first.Save.Girls[choice].Star)
 		require.Equal(t, 1, first.Save.Mats[item])
 		replay, err = model.ApplyGachaAction(owner.Id, open, tomorrow)
 		require.NoError(t, err)
@@ -514,8 +516,9 @@ func testGachaChoiceSupplyDatabase(t *testing.T) {
 		open.RequestID = uuid.NewString()
 		duplicate, err := model.ApplyGachaAction(owner.Id, open, tomorrow)
 		require.NoError(t, err)
-		require.Equal(t, 80, duplicate.Results[0].Shards)
-		require.Equal(t, first.Save.Girls["c04"].Shards+80, duplicate.Save.Girls["c04"].Shards)
+		require.Equal(t, 1, duplicate.Results[0].Shards)
+		require.Equal(t, 2, duplicate.Save.Girls[choice].Shards)
+		require.Zero(t, duplicate.Save.Girls[choice].Star)
 		require.Zero(t, duplicate.Save.Mats[item])
 		_, err = model.ApplyGachaAction(owner.Id, model.GachaActionIntent{Action: "choice_chest_open", ItemID: &item, Choice: &choice, RequestID: uuid.NewString()}, tomorrow)
 		require.ErrorIs(t, err, model.ErrGachaFunds)

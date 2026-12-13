@@ -185,15 +185,14 @@ def outputs(root=ROOT):
     result[cultivation_path] = cultivation[:anchor.end()] + compact + cultivation[end:]
     items_path = root/'backend/model/catalogs/gacha_items.json'
     items = read_json(items_path)
-    if not any(girl['id'] == 'xs126' and girl['rarity'] == 'S' and 'world' not in girl.get('sources', []) for girl in girls):
-        fail('S choice chest requires released S card xs126')
-    items['items']['s_choice_chest']['choice_chest']['choices'] = ['xs126']
-    for chest, rarity in [('sr_choice_chest', 'SR'), ('ssr_choice_chest', 'SSR')]:
-        if chest in items['items']:
-            items['items'][chest]['choice_chest']['choices'] = [
-                girl['id'] for girl in girls if girl['rarity'] == rarity and girl['id'].startswith('c') and
-                (rarity == 'SR' or 'world' not in girl.get('sources', []))
-            ]
+    for rarity, card_id in [('S', 'xs220'), ('SR', 'c24'), ('SSR', 'c16')]:
+        girl = next((entry for entry in girls if entry['id'] == card_id), None)
+        if not girl or girl['rarity'] != rarity:
+            fail(f'{rarity} shard chest requires released {rarity} card {card_id}')
+        chest = items['items'][rarity.lower() + '_choice_chest']
+        chest['use'] = f"开启后获得 1 枚{girl['name']}碎片。"
+        chest['effect'] = f"固定奖励：{girl['name']}碎片 ×1。"
+        chest['choice_chest'] = {'kind': 'shards', 'choices': [card_id]}
     items['items']['all_card_choice_chest']['choice_chest']['choices'] = [girl['id'] for girl in girls]
     for old, new, name in [('stellar', 'radiant', '曜光'), ('apocalypse', 'oracle', '神谕'), ('origin', 'genesis', '创世')]:
         for kind, label in [('gem', '宝石'), ('chip', '芯片'), ('curio', '奇物')]:
