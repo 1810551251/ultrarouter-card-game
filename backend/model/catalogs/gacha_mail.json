@@ -1,13 +1,1 @@
-[
-  {
-    "id": "harbor-daily-supply",
-    "code": "STARFROSTPILOT",
-    "name": "每日礼包测试",
-    "starts": "2026-12-11",
-    "ends": "9999-12-31",
-    "daily": true,
-    "resources": {
-      "gold": 1
-    }
-  }
-]
+[]

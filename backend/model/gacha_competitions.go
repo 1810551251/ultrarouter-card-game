@@ -20,13 +20,14 @@ type GachaCompetitionGate struct {
 }
 
 type GachaCompetitionMail struct {
-	UserID      int           `gorm:"primaryKey;autoIncrement:false"`
-	ID          string        `gorm:"type:varchar(80);primaryKey"`
-	Title       string        `gorm:"type:varchar(128)"`
-	Resources   GachaDocument `gorm:"not null"`
-	Rank        int
-	SettledAt   int64
-	DeliveredAt int64 `gorm:"not null;default:0"`
+	UserID          int           `gorm:"primaryKey;autoIncrement:false"`
+	ID              string        `gorm:"type:varchar(80);primaryKey"`
+	Title           string        `gorm:"type:varchar(128)"`
+	Resources       GachaDocument `gorm:"not null"`
+	Rank            int
+	SettledAt       int64
+	DeliveredAt     int64 `gorm:"not null;default:0"`
+	GoldUnitVersion int   `gorm:"not null;default:0"`
 }
 
 func lockGachaCompetition(tx *gorm.DB, kind string, initial time.Time) (*GachaCompetitionGate, error) {
@@ -60,7 +61,7 @@ func queueGachaCompetitionMail(tx *gorm.DB, userID int, id, title string, rank i
 	if err != nil {
 		return err
 	}
-	return tx.Create(&GachaCompetitionMail{UserID: userID, ID: id, Title: title, Rank: rank, Resources: GachaDocument(raw), SettledAt: at.UnixMilli()}).Error
+	return tx.Create(&GachaCompetitionMail{UserID: userID, ID: id, Title: title, Rank: rank, Resources: GachaDocument(raw), SettledAt: at.UnixMilli(), GoldUnitVersion: gachaGoldUnitVersion}).Error
 }
 
 func syncGachaCompetitionMailbox(tx *gorm.DB, userID int, s *GachaGameState, now time.Time) (bool, error) {
@@ -73,6 +74,15 @@ func syncGachaCompetitionMailbox(tx *gorm.DB, userID int, s *GachaGameState, now
 		var resources map[string]int
 		if err := common.Unmarshal([]byte(mail.Resources), &resources); err != nil {
 			return false, err
+		}
+		switch mail.GoldUnitVersion {
+		case 0:
+			if err := upgradeGachaResourceGold(resources); err != nil {
+				return false, err
+			}
+		case gachaGoldUnitVersion:
+		default:
+			return false, ErrGachaRunState
 		}
 		updated := tx.Model(&GachaCompetitionMail{}).Where("user_id = ? AND id = ? AND delivered_at = ?", userID, mail.ID, 0).Update("delivered_at", now.UnixMilli())
 		if updated.Error != nil {

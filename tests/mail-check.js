@@ -54,10 +54,10 @@ test("redeem form retains room for signed gifts and submits a trimmed catalog co
   const input = document.getElementById("harbor-code");
   assert.equal(input.maxLength, 8192);
   assert.equal(input.getAttribute("autocapitalize"), "none");
-  input.value = "  starfrostpilot  ";
+  input.value = "  catalog-fixture  ";
   input.form.requestSubmit();
   await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(calls, [{action:"redeem_code", item_id:"starfrostpilot"}]);
+  assert.deepEqual(calls, [{action:"redeem_code", item_id:"catalog-fixture"}]);
   assert.match(document.querySelector(".mail-status").textContent, /兑换成功/);
 });
 

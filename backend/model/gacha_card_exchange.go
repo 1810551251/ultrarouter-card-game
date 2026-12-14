@@ -305,7 +305,11 @@ func validateGachaInvestments(state *GachaGameState) error {
 			continue
 		}
 		for resource, amount := range own.Investment.Paid {
-			if !gachaCardOwned(own) || amount < 1 || amount > gachaResourceLimit(resource) || !validGachaInvestmentResource(girl, resource) {
+			limit := gachaResourceLimit(resource)
+			if state.CardInvestmentEdition == 1 {
+				limit = gachaMaxResource
+			}
+			if !gachaCardOwned(own) || amount < 1 || amount > limit || !validGachaInvestmentResource(girl, resource) {
 				return ErrGachaRunState
 			}
 		}
@@ -355,15 +359,12 @@ func initializeGachaInvestments(state *GachaGameState) error {
 		if err := validateGachaInvestments(state); err != nil {
 			return err
 		}
-		const goldDivisor = 1_000_000 / gachaGoldUnit
 		for _, own := range state.Girls {
 			if own.Investment == nil || own.Investment.Paid["gold"] == 0 {
 				continue
 			}
-			paid := own.Investment.Paid
-			paid["gold"] /= goldDivisor
-			if paid["gold"] == 0 {
-				delete(paid, "gold")
+			if err := upgradeGachaResourceGold(own.Investment.Paid); err != nil {
+				return err
 			}
 		}
 		state.CardInvestmentEdition = gachaInvestmentEdition
