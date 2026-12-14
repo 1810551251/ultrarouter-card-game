@@ -76,8 +76,8 @@ func syncGachaCompetitionMailbox(tx *gorm.DB, userID int, s *GachaGameState, now
 			return false, err
 		}
 		switch mail.GoldUnitVersion {
-		case 0:
-			if err := upgradeGachaResourceGold(resources); err != nil {
+		case 0, 1:
+			if err := convertGachaResourceGold(resources, gachaLegacyGoldUnit); err != nil {
 				return false, err
 			}
 		case gachaGoldUnitVersion:

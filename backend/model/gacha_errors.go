@@ -18,7 +18,8 @@ var (
 const gachaMaxResource = 1_000_000_000
 const gachaGoldUnit = 1
 const gachaMaxGold = 1_000_000_000_000_000
-const gachaGoldUnitVersion = 1
+const gachaGoldUnitVersion = 2
+const gachaLegacyGoldUnit = 10_000
 
 func gachaResourceLimit(id string) int {
 	if id == "gold" {
@@ -36,20 +37,18 @@ func scaleGachaGold(resources map[string]int) {
 	}
 }
 
-func upgradeGachaGold(amount int) (int, error) {
-	if amount < 0 || amount > gachaMaxResource {
-		return 0, ErrGachaRunState
+func convertGachaResourceGold(resources map[string]int, divisor int) error {
+	amount, exists := resources["gold"]
+	if !exists {
+		return nil
 	}
-	return amount * gachaGoldUnit, nil
-}
-
-func upgradeGachaResourceGold(resources map[string]int) error {
-	if amount, exists := resources["gold"]; exists {
-		gold, err := upgradeGachaGold(amount)
-		if err != nil {
-			return err
-		}
+	if amount < 1 || amount > gachaMaxGold {
+		return ErrGachaRunState
+	}
+	if gold := amount / divisor; gold > 0 {
 		resources["gold"] = gold
+	} else {
+		delete(resources, "gold")
 	}
 	return nil
 }

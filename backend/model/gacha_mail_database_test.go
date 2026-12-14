@@ -25,28 +25,31 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 	t.Run("old_gold_balance_inbox_outbox_and_investment_convert_once", func(t *testing.T) {
 		user := gachaUser(t)
 		legacy := gachaState(t, user.Id, now)
+		require.Equal(t, 600, legacy.Gold)
+		require.Equal(t, 2, legacy.GoldUnitVersion)
 		card := legacy.Squad[0]
-		legacy.Gold, legacy.GoldUnitVersion, legacy.CardInvestmentEdition = 321, 0, 1
-		legacy.Girls[card].Investment = &model.GachaCardInvestment{Paid: map[string]int{"gold": 17}}
+		legacy.Gold, legacy.GoldUnitVersion, legacy.CardInvestmentEdition = 100_009_999, 1, 2
+		legacy.Girls[card].Investment = &model.GachaCardInvestment{Paid: map[string]int{"gold": 170_000}}
 		legacy.Mailbox.Messages = append(legacy.Mailbox.Messages, &model.GachaMailMessage{
-			ID: "old-inbox", CreatedAt: now.UnixMilli(), Resources: map[string]int{"gold": 23, "training_ink": 3},
+			ID: "old-inbox", CreatedAt: now.UnixMilli(), Resources: map[string]int{"gold": 230_000, "training_ink": 3},
 		})
 		seedGachaState(t, user.Id, legacy)
 		require.NoError(t, model.DB.Create(&model.GachaCompetitionMail{
 			UserID: user.Id, ID: "old-outbox", Title: "Old reward", SettledAt: now.UnixMilli(),
-			Resources: model.GachaDocument(`{"gold":29}`),
+			Resources: model.GachaDocument(`{"gold":290000}`), GoldUnitVersion: 1,
 		}).Error)
 		upgraded := gachaState(t, user.Id, now)
-		require.Equal(t, 321*testGoldUnit, upgraded.Gold)
-		require.Equal(t, 17*testGoldUnit, upgraded.Girls[card].Investment.Paid["gold"])
+		require.Equal(t, 2, upgraded.GoldUnitVersion)
+		require.Equal(t, 10_000, upgraded.Gold)
+		require.Equal(t, 17, upgraded.Girls[card].Investment.Paid["gold"])
 		inbox, err := model.ApplyGachaAction(user.Id, command("mail_claim", "old-inbox"), now)
 		require.NoError(t, err)
-		require.Equal(t, (321+23)*testGoldUnit, inbox.Save.Gold)
+		require.Equal(t, 10_023, inbox.Save.Gold)
 		require.Equal(t, legacy.Mats["training_ink"]+3, inbox.Save.Mats["training_ink"])
 		outbox := command("mail_claim", "daily:competition:old-outbox")
 		paid, err := model.ApplyGachaAction(user.Id, outbox, now)
 		require.NoError(t, err)
-		require.Equal(t, (321+23+29)*testGoldUnit, paid.Save.Gold)
+		require.Equal(t, 10_052, paid.Save.Gold)
 		replay, err := model.ApplyGachaAction(user.Id, outbox, now)
 		require.NoError(t, err)
 		assertGachaWireEqual(t, paid, replay)
@@ -54,6 +57,28 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		var wallet model.User
 		require.NoError(t, model.DB.First(&wallet, user.Id).Error)
 		require.Equal(t, user.Quota, wallet.Quota)
+	})
+	t.Run("restored_unit_balance_without_marker_is_not_scaled_again", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		state.Gold, state.GoldUnitVersion = 600, 0
+		state.CardInvestmentEdition = 3
+		seedGachaState(t, user.Id, state)
+		upgraded := gachaState(t, user.Id, now)
+		require.Equal(t, 600, upgraded.Gold)
+		require.Equal(t, 2, upgraded.GoldUnitVersion)
+	})
+	t.Run("sub_unit_balance_rounds_down_once", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		state.Gold, state.GoldUnitVersion = 9_999, 0
+		state.CardInvestmentEdition = 1
+		seedGachaState(t, user.Id, state)
+		for range 2 {
+			upgraded := gachaState(t, user.Id, now)
+			require.Zero(t, upgraded.Gold)
+			require.Equal(t, 2, upgraded.GoldUnitVersion)
+		}
 	})
 	t.Run("limited_stock_rolls_back_then_only_one_player_wins", func(t *testing.T) {
 		const pack = "stamina_pack_30"

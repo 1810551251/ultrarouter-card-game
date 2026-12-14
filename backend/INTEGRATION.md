@@ -99,9 +99,11 @@ This list describes the integration boundary; it is not an implementation of the
 
 ## Game Requests
 
-Gold amounts quoted in these rules use the original catalog unit. The game multiplies new income and costs by `gachaGoldUnit` (10,000) once. Stored balances, issued mail, item `gold_value` and limited codes with `exact_gold` already use actual gold. The storage limit stays at 1,000,000,000,000,000 so existing balances remain valid.
+Prices and rewards use one gold per catalog unit. New accounts start with 600 gold and `gold_unit_version` 2. On first load, the server divides every unversioned edition 1 or 2 balance and every version 1 balance by 10,000, rounds down and records version 2 with the converted balance. Edition 3 saves without a marker were already written in the restored unit and only receive the version marker. This applies even to converted balances below 10,000, which become zero. The storage limit is 1,000,000,000,000,000 gold.
 
-The new gold denomination uses 10,000 gold per previous unit for both prices and entitlements. On first load, a save without `gold_unit_version` converts its gold balance and inbox gold once. `card_investment_edition` 1 advances to 2 and converts prior refundable gold by the same factor; pre-ledger saves reconstruct historical costs in the new denomination. Apply the additive `GachaCompetitionMail.GoldUnitVersion` column before serving: existing outbox rows keep their original payload and are converted when delivered, while newly issued rows already use the new denomination. Site wallet quota, mail receipts and other materials are not changed. Rebirth and dismantling use the same amounts as the preview.
+Refundable gold advances to `card_investment_edition` 3. The server divides edition 1 amounts by 1,000,000 and edition 2 amounts by 10,000, rounding down per card. Pre-ledger saves reconstruct historical costs in base units. Rebirth and dismantling use the same amounts as the preview.
+
+Apply the additive `GachaCompetitionMail.GoldUnitVersion` column before serving. New outbox rows use version 2. The server divides pending version 0 and 1 outbox gold by 10,000 on delivery. It also converts unclaimed inbox gold on version 1 saves and unversioned saves with edition 2 ledgers. Earlier unversioned inbox gifts already use base amounts.
 
 Apply the `GachaPlayer.OnlineMillis` column and `GachaLimitedStock` table before enabling the new code. The public static and limited redemption catalogs ship empty; revoked codes cannot issue new rewards, and already committed receipts remain replayable. Account-specific or event codes belong in private host configuration, not in published catalogs.
 
