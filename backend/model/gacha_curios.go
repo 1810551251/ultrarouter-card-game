@@ -12,7 +12,6 @@ import (
 )
 
 type GachaCurioQuality struct {
-	FlatOnly     bool    `json:"flat_only,omitempty"`
 	ID           string  `json:"id"`
 	Name         string  `json:"name"`
 	Base         float64 `json:"base"`
@@ -75,13 +74,8 @@ var gachaCurios = func() GachaCurioRules {
 	if err := common.Unmarshal(gachaCuriosJSON, &r); err != nil {
 		panic(err)
 	}
-	if r.Version != 1 || len(r.Qualities) != 12 || len(r.Templates) != 20 {
+	if r.Version != 1 || len(r.Qualities) != 10 || len(r.Templates) != 20 {
 		panic("invalid curio rules")
-	}
-	for _, quality := range r.Qualities {
-		if quality.FlatOnly != retiredQuality(quality.ID) {
-			panic("invalid curio quality")
-		}
 	}
 	return r
 }()
@@ -142,7 +136,7 @@ func parseGachaCurio(key string) (gachaCurio, bool) {
 	}
 	t, ok := gachaCurios.Templates[p[1]]
 	q := curioQuality(p[2])
-	if !ok || q < 0 || t.Annex && curioQuality(historicalQuality(p[2])) > 8 {
+	if !ok || q < 0 || t.Annex && q > 8 {
 		return i, false
 	}
 	i.Template, i.Quality = p[1], p[2]
@@ -159,7 +153,7 @@ func parseGachaCurio(key string) (gachaCurio, bool) {
 	if p[6] != "" {
 		i.Modules = strings.Split(p[6], ",")
 	}
-	if len(i.Modules) != max(0, gachaCurios.Qualities[q].Lines-2) && !(retiredQuality(i.Quality) && len(i.Modules) == 0) {
+	if len(i.Modules) != max(0, gachaCurios.Qualities[q].Lines-2) {
 		return i, false
 	}
 	seen := map[string]bool{}
@@ -232,9 +226,6 @@ func curioMilestone(rank int) float64 {
 func curioBonuses(i gachaCurio) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
 	q, t := gachaCurios.Qualities[curioQuality(i.Quality)], gachaCurios.Templates[i.Template]
-	if q.FlatOnly {
-		return basicQualityStats(q.Base, i.Level, i.Rank, gachaCurios.Bases[t.Kind]), bonus
-	}
 	l := float64(i.Level - 1)
 	reference := math.Floor(12*q.Base + 1.2*q.Growth*l + .005*q.Acceleration*l*l + 1e-9)
 	board := 1.0

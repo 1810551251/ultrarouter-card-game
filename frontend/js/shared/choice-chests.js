@@ -37,23 +37,23 @@ function choiceChestOption(spec, choice, slot = 1) {
     return {id:choice,name:info.name,quality:info.quality,detail:Store.profile.items.items[choice]?.use || '用于技能觉醒，每份增加1枚契约印。'};
   }
   const family = (spec.rules.families || spec.rules.templates)[choice];
+  const quality = spec.minimum_quality ? spec.rules.qualities[family.core ? 3 : 0].id : spec.item.quality;
   let id, detail;
   if (spec.kind === 'gems') {
-    const gem = gemTemplate(choice, spec.item.quality);
+    const gem = gemTemplate(choice, quality);
     id = gemKey(gem);
     detail = gemEffectText(gemBonuses(gem).flat, true);
   } else if (spec.kind === 'chips') {
-    const chip = chipTemplate(choice, spec.item.quality, slot);
+    const chip = chipTemplate(choice, quality, slot);
     id = chipKey(chip);
     detail = chipText(chipFlat(chip));
   } else {
     // Preview the template; the server creates its real sealed/rolled identity.
     id = `curio_${choice}`;
     detail = CURIO_KINDS[family.kind] || '奇物';
-    const grade = spec.rules.qualities.findIndex(quality=>quality.id===spec.item.quality);
-    if(spec.rules.qualities[grade]?.flat_only) detail = curioFormatStats(curioBonuses({grade,template:choice,level:1,rank:1}).flat,false);
   }
-  return {id, name:family.name, detail};
+  if (spec.minimum_quality) detail = `${ITEM_QUALITY_NAMES[quality]} · ${detail}`;
+  return {id, name:family.name, detail, quality};
 }
 
 function openChoiceChest(id) {
@@ -81,19 +81,20 @@ function renderChoiceChest() {
   const cards = spec.kind === 'cards', materials = spec.kind === 'materials', searchable = cards || materials;
   const spent = materials ? view.quantity : 1;
   const confirmText = count > 0 ? `确认自选 · 消耗 ${spent} 个${materials?'礼包':'宝箱'}` : '暂无宝箱';
+  const gradeText = spec.minimum_quality ? '所选品类的最低品质' : `${ITEM_QUALITY_NAMES[spec.item.quality]}品质`;
   showModal(`<h3>${esc(spec.item.name)}</h3><section class="choice-chest-dialog" data-choice-chest-id="${esc(view.id)}">
-    <header class="choice-chest-intro">${itemIcon(view.id)}<div><b>${cards?`自选 ${spec.rarity} 整卡 ×1`:materials?'每个礼包自选 1 份培养材料':`自选一件 · ${esc(ITEM_QUALITY_NAMES[spec.item.quality])}品质`}</b><p>持有 ${count} 个</p><small>${cards?esc(spec.item.use+spec.item.effect):materials?'支持批量选择同一种材料，确认后直接入库。':esc(spec.item.effect)}</small></div></header>
+    <header class="choice-chest-intro">${itemIcon(view.id)}<div><b>${cards?`自选 ${spec.rarity} 整卡 ×1`:materials?'每个礼包自选 1 份培养材料':`自选一件 · ${esc(gradeText)}`}</b><p>持有 ${count} 个</p><small>${cards?esc(spec.item.use+spec.item.effect):materials?'支持批量选择同一种材料，确认后直接入库。':esc(spec.item.effect)}</small></div></header>
     ${spec.kind==='chips'?`<label class="choice-chest-slot">芯片位置<select data-choice-chest-slot aria-label="选择芯片位置">${Array.from({length:6},(_,i)=>`<option value="${i+1}" ${view.slot===i+1?'selected':''}>${i+1} 号位</option>`).join('')}</select></label>`:''}
     ${materials?`<label class="choice-chest-search">开启数量<input type="number" data-choice-chest-quantity min="1" max="${Math.max(1,Math.min(1000,count))}" step="1" value="${view.quantity}" aria-label="开启礼包数量"></label>`:''}
     <p class="choice-chest-hint">请选择想要的${({gems:'宝石',chips:'芯片系列',curios:'奇物',cards:`${spec.rarity} 伙伴整卡`,materials:'培养材料'})[spec.kind]}，确认后领取。${searchable?`共 ${spec.choices.length} 种可选。`:''}</p>
     ${searchable?`<label class="choice-chest-search">${cards?'查找伙伴':'查找材料'}<input type="search" data-choice-chest-search value="${esc(view.query)}" placeholder="输入名称或编号" autocomplete="off"></label>`:''}
-    <div class="choice-chest-options" role="group" aria-label="同品质自选物品">${spec.choices.map(choice=>{
+    <div class="choice-chest-options" role="group" aria-label="自选物品">${spec.choices.map(choice=>{
       const option = choiceChestOption(spec,choice,view.slot);
       const hidden = searchable && view.query && !`${choice} ${option.name}`.toLocaleLowerCase().includes(view.query.toLocaleLowerCase());
       return `<button type="button" data-choice-chest-option="${esc(choice)}" aria-pressed="${view.choice===choice}" class="${view.choice===choice?'is-selected':''}" ${hidden?'hidden':''}>${cards?`<img class="choice-chest-card-portrait" src="${esc(option.portrait)}" alt="" loading="lazy">`:itemIcon(option.id,{name:option.name,quality:option.quality || spec.item.quality,shape:spec.kind==='curios'?option.id:undefined}).replace(/ tabindex="0"/g,'')}<span><b>${esc(option.name)}</b><small>${esc(option.detail)}</small></span></button>`;
     }).join('')}</div>
     ${searchable?'<p data-choice-chest-empty hidden>没有找到对应选项，请换个名称搜索。</p>':''}
-    <footer class="choice-chest-footer"><p aria-live="polite">${option?`已选择：${esc(option.name)}${spec.kind==='chips'?` · ${view.slot}号位`:''} · ${cards?esc(option.detail):materials?`×${spent}`:esc(ITEM_QUALITY_NAMES[spec.item.quality])}`:'选择物品后可确认开启'}</p><div class="modal-btns"><button type="button" class="gbtn" onclick="closeModal()">暂不开启</button><button type="button" class="gbtn gbtn-gold" data-choice-chest-confirm ${selected&&count>=spent?'':'disabled'}>${confirmText}</button></div></footer>
+    <footer class="choice-chest-footer"><p aria-live="polite">${option?`已选择：${esc(option.name)}${spec.kind==='chips'?` · ${view.slot}号位`:''} · ${cards?esc(option.detail):materials?`×${spent}`:esc(ITEM_QUALITY_NAMES[option.quality])}`:'选择物品后可确认开启'}</p><div class="modal-btns"><button type="button" class="gbtn" onclick="closeModal()">暂不开启</button><button type="button" class="gbtn gbtn-gold" data-choice-chest-confirm ${selected&&count>=spent?'':'disabled'}>${confirmText}</button></div></footer>
   </section>`);
 }
 

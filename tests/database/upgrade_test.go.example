@@ -225,10 +225,14 @@ func reviewExpectedInvestment(prior map[string]any, edition float64) any {
 	investment, _ := prior["investment"].(map[string]any)
 	paid, _ := investment["paid"].(map[string]any)
 	gold, ok := paid["gold"].(float64)
-	if !ok || edition != 1 {
+	if !ok || (edition != 1 && edition != 2) {
 		return prior["investment"]
 	}
-	if amount := int64(gold) / 100; amount > 0 {
+	divisor := int64(10_000)
+	if edition == 1 {
+		divisor = 1_000_000
+	}
+	if amount := int64(gold) / divisor; amount > 0 {
 		paid["gold"] = float64(amount)
 	} else {
 		delete(paid, "gold")
@@ -267,7 +271,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					require.JSONEq(t, string(firstJSON), string(againJSON), "new migration bookkeeping is also idempotent")
 					var migrated map[string]any
 					require.NoError(t, json.Unmarshal(firstJSON, &migrated))
-					require.EqualValues(t, 2, migrated["card_investment_edition"])
+					require.EqualValues(t, 3, migrated["card_investment_edition"])
 					var original map[string]any
 					require.NoError(t, json.Unmarshal(record.Save, &original))
 					edition, _ := original["card_investment_edition"].(float64)

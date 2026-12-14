@@ -44,12 +44,12 @@ test('rebirth and dismantling preview the converted refund without rescaling or 
   const {a,w,d,ids,calls}=fixture(t),id=ids[0];
   a.Store.profile.market={card_exchange:{stone_yield:{[a.GIRLS[0].rarity]:10}}};
   Object.assign(a.save.girls[id],{star:12,talent:'nova',talent_nodes:[1,...Array(29).fill(0)],copies:1,
-    investment:{paid:{gold:5_000_000,field_notes:2,['shard:'+id]:10}}});
+    investment:{paid:{gold:500,field_notes:2,['shard:'+id]:10}}});
   const before=plain(a.save);
   for(const mode of ['rebirth','owned']) {
     w.previewCardReset(id,mode);
     const preview=d.querySelector('#modal-box').textContent;
-    assert.match(preview,/金币 ×5000000(?!\d)/);
+    assert.match(preview,/金币 ×500(?!\d)/);
     assert.match(preview,/角色觉醒的路线和节点将清空/);
     assert.ok(preview.includes(a.GIRLS[0].name+'碎片 ×10'));
     assert.ok(preview.includes(a.Store.profile.items.items.field_notes.name+' ×2'));

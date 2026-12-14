@@ -22,8 +22,6 @@ def replace(source, before, after):
 def sync():
     extension = (ROOT/'backend/runtime/equipment-counterplay.js').read_text(encoding='utf-8')
     catalogs = {key: json.loads((ROOT/f'backend/model/catalogs/gacha_{name}.json').read_text(encoding='utf-8')) for key, name in [('chips', 'chips_v4'), ('gems', 'gems'), ('curios', 'curios')]}
-    for catalog in catalogs.values():
-        catalog['qualities'] = [grade for grade in catalog['qualities'] if not grade.get('flat_only')]
     for name in ['tower', 'migration']:
         path = ROOT/f'backend/model/catalogs/gacha_{name}_runtime.json'
         bundle = json.loads(path.read_text(encoding='utf-8'))

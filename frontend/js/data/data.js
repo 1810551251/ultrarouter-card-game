@@ -130564,7 +130564,7 @@ const GEMS = {
   wind:     { name: "风灵晶", color: "#6dd6d0", effect: "速度 +3" },
   amethyst: { name: "紫晶", color: "#b78af2", effect: "暴击 +3%" },
 };
-const GAME_GOLD_UNIT = 10_000;
+const GAME_GOLD_UNIT = 1;
 const GOLD_COSTS = {
   branch: 250 * GAME_GOLD_UNIT,
   sigilCraft: 800 * GAME_GOLD_UNIT,
@@ -130624,7 +130624,7 @@ const SIGIL_STATS = {
 const SIGIL_QUALITY = { 1: "普通", 2: "稀有", 3: "史诗" };
 const SIGIL_DUST = { 1: 2, 2: 4, 3: 8 };
 for (const [id, family] of Object.entries(SIGIL_FAMILIES)) {
-  MATS["essence_" + id] = { name: family.mat, color: family.color, from: family.from + " · 对应噩梦裂隙", use: `40精华 + 15灵印粉尘 + ${GOLD_COSTS.sigilCraft / 10_000}万金币打造本系史诗灵印` };
+  MATS["essence_" + id] = { name: family.mat, color: family.color, from: family.from + " · 对应噩梦裂隙", use: "40精华 + 15灵印粉尘 + 800金币打造本系史诗灵印" };
 }
 MATS.sigil_dust = { name: "灵印粉尘", color: "#bca27b", from: "分解未装备的灵印", use: "用于打造史诗灵印" };
 const DUNGEON_MECHANICS = {
@@ -131766,20 +131766,11 @@ let SAVE = null;
 
 function cultivationRules() { return Store.profile?.cultivation || null; }
 
-function starStatLabel(stat) {
-  return ({hp:'生命',atk:'物攻',spAtk:'特攻',def:'物防',spDef:'特防',spd:'速度',cr:'暴击',cd:'暴伤',ehr:'效果命中',res:'效果抵抗'})[stat];
-}
-
 function starGrowthFactors(id, own = SAVE?.girls?.[id]) {
   const girl = GIRLS.find(girl => girl.id === id), rules = cultivationRules()?.star_growth;
   const star = own?.star || 1, baseline = girl?.initialStars || 1;
   const neutral = {effective:Math.max(0,star-baseline),omega:0,radiance:1,speed:1,a:1,b:1,effort:1,experience:1,cost:1,tier:0};
   if (!rules || !girl || !own?.star) return neutral;
-  if (rules.routes) {
-    const bonuses = {};
-    for (const step of rules.routes[id] || []) if (step.star <= star) bonuses[step.stat] = (bonuses[step.stat] || 0) + step.percent;
-    return {...neutral,effective:0,bonuses};
-  }
   const q = rules.quality[girl.rarity], scale = rules.scale;
   let effective = 0;
   for (let k=baseline+1;k<=star;k++) effective += 1+(k===12?2*q:k>=9?1.5*q:k>=6?q:0);
@@ -131849,7 +131840,6 @@ function artifactGradeStats(identity, spec) {
 }
 
 function artifactGradeEffects(item) {
-  if(item.chip4){const name=chipSecondaryText(item);return name?[{name,active:true,gate:"累计"}]:[];}
   if(item.gem2)return Object.entries(gemBonuses(item).bonus).map(([effect,value])=>({effect,value,name:GEM_EFFECT_NAMES[effect]||effect,active:true,gate:"累计"}));
   const grades = Store.profile.artifact_grades, family = grades.families[item.family];
   return [{...family.rank_effect, value: Math.max(0,item.rank-1), active:item.rank>1, gate:"每阶"},
@@ -131872,7 +131862,7 @@ function artifactPrices(tab, item) {
 
 function refinementItem(tab, key) {
  if(tab === "chips" && typeof chipIdentity === "function"){const i=chipIdentity(key);if(i){const flat=chipFlat(i),stat=Object.keys(flat)[0];return {...i,spec:{stat,effects:[]},value:flat[stat],baseValue:flat[stat],extraHp:0};}}
-  if(tab === "gems" && typeof gemIdentity === "function") { const i=gemIdentity(key); if(i){const flat=gemBonuses(i).flat,stat=Object.keys(flat)[0];return {...i,spec:{stat,effects:[]},value:flat[stat],baseValue:flat[stat],extraHp:0};} }
+  if(tab === "gems" && typeof gemIdentity === "function") { const i=gemIdentity(key); if(i){const f=gemRules().families[i.family],flat=gemBonuses(i).flat,stat=Object.keys(f.flat)[0];return {...i,spec:{stat,effects:[]},value:flat[stat],baseValue:flat[stat],extraHp:0};} }
   const identity = artifactIdentity(key), rules = Store.profile?.equipment?.refinement;
   if (!identity || !rules) return null;
   const family = tab === "gems" ? identity.base : identity.base.split("_")[0], spec = rules[tab]?.[family];
@@ -131958,8 +131948,6 @@ function boundGearBonuses(id, own) {
 }
 
 function starMilestones(id) {
-  const route = cultivationRules()?.star_growth?.routes?.[id];
-  if (route) return route.map(step => ({...step,name:starStatLabel(step.stat),description:`+${step.percent}%`,active:(SAVE?.girls?.[id]?.star || 0)>=step.star}));
   const girl = GIRLS.find(entry => entry.id === id), star = SAVE?.girls[id]?.star || 0;
   const describe = {
     rage: value => `开战时初始怒气 +${value}`,
@@ -132004,8 +131992,7 @@ function finalStats(girlId, includeBonds = false) {
   const own = SAVE.girls[girlId];
   const lv = own && own.star > 0 ? Math.max(1,own.level) : 1;
   const st = own && own.star > 0 ? own.star : g.initialStars || RARITY[g.rarity].baseStar;
-  const bonuses = starGrowthFactors(girlId,own).bonuses;
-  const starGrowth = bonuses ? 0 : Math.max(0, st - (g.initialStars || 1));
+  const starGrowth = Math.max(0, st - (g.initialStars || 1));
   const b = g.base, gr = GROWTH.levelStatGrow, sr = GROWTH.starStatGrow;
   const gemCounts = {};
   for (const key of own?.gems || []) {
@@ -132070,12 +132057,6 @@ function finalStats(girlId, includeBonds = false) {
   const flatRefinement = equippedRefinement(own);
   hp += flatRefinement.hp; atk += flatRefinement.atk; def += flatRefinement.def; spd += flatRefinement.spd;
   cr += flatRefinement.cr; cd += flatRefinement.cd;
-  if (bonuses) {
-    const percent = stat=>1+(bonuses[stat]||0)/100;
-    return {hp:Math.round(hp*percent('hp')),atk:Math.round(atk*percent('atk')),def:Math.round(def*percent('def')),spd:Math.round(spd*percent('spd')),
-      spAtk:Math.round(atk*(b.spAtk||b.atk)/b.atk*percent('spAtk')),spDef:Math.round(def*(b.spDef||b.def)/b.def*percent('spDef')),
-      cr:Math.min(100,cr+(bonuses.cr||0)),cd:cd+(bonuses.cd||0),ehr:Math.min(100,ehr+(bonuses.ehr||0)),res:Math.min(100,Math.max(0,res+(bonuses.res||0)))};
-  }
   return {
     hp: Math.round(hp), atk: Math.round(atk), def: Math.round(def), spd: Math.round(spd),
     ...(b.spAtk ? {spAtk:Math.round(b.spAtk*atk/Math.max(1,b.atk))} : {}),

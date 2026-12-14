@@ -19,25 +19,14 @@ function setup(t){
 }
 test('curio catalog covers twenty templates, quality ceilings and actual awakening descriptions',t=>{
   const f=setup(t),r=f.profile.curios;
-  assert.equal(Object.keys(r.templates).length,20);assert.equal(r.qualities.length,12);
+  assert.equal(Object.keys(r.templates).length,20);assert.equal(r.qualities.length,10);
   for(const [id,template] of Object.entries(r.templates))for(const q of r.qualities){
-    const item=f.api.curioIdentity(f.key(id,q.id));assert.equal(!!item,!(template.annex&&['apocalypse','oracle'].includes(q.id)));
+    const item=f.api.curioIdentity(f.key(id,q.id));assert.equal(!!item,!(template.annex&&q.id==='apocalypse'));
     assert.ok(template.effects.length>=2);assert.ok(template.effects.every(e=>e.tier>6&&(!template.annex||e.tier<=8)));
   }
   assert.equal(r.qualities.reduce((sum,q)=>sum+q.weight,0),10000);
   assert.equal(Object.values(r.draw_stones).reduce((a,b)=>a+b),2000);
-  assert.ok(f.document.body.textContent.includes('曜光解锁'));
-});
-test('retired curios lose seal, module, handover and awakening actions',async t=>{
-  const f=setup(t);
-  for(const [quality,base] of [['stellar',3],['apocalypse',5]]){
-    f.save.girls.c01.curio=f.key('08',quality,{modules:[],rank:3,level:2});f.paint();
-    const item=f.api.curioIdentity(f.save.girls.c01.curio),stats=f.api.curioBonuses(item);
-    assert.ok(Object.values(stats.flat).every(value=>value===base+3));assert.equal(Object.keys(stats.bonus).length,0);
-    assert.equal(f.document.querySelector('[data-curio-action="handover"],[data-curio-action="unseal"],[data-curio-action="reforge"],[data-curio-action="ascend"]'),null);
-    for(const action of ['handover','unseal','reforge','ascend'])await f.api.curioAction(action);
-    assert.equal(f.calls.length,0);
-  }
+  assert.ok(f.document.body.textContent.includes('星辉解锁'));
 });
 test('independent curio tab appears only with server rules and preserves the carry record',t=>{
   const f=setup(t),before=plain(f.save.girls.c01);assert.ok(f.api.workshopTabKeys().includes('curios'));
@@ -73,7 +62,7 @@ test('unselected modules provide no bonus and persistent candidates produce only
   await f.api.curioAction('reforge','',1);assert.equal(f.calls.length,1);
 });
 test('black wax open items cannot be removed or replaced and bound items reject a different card',async t=>{
-  const f=setup(t);f.save.girls.c01.curio=f.key('10','radiant',{open:true,bound:'c01'});const selected=f.key('06');f.save.curio_inventory[selected]=1;f.view.curioChoice=selected;f.paint();
+  const f=setup(t);f.save.girls.c01.curio=f.key('10','stellar',{open:true,bound:'c01'});const selected=f.key('06');f.save.curio_inventory[selected]=1;f.view.curioChoice=selected;f.paint();
   assert.equal(f.document.querySelector('[data-curio-action="remove"]').disabled,true);assert.equal(f.document.querySelector('[data-curio-action="equip"]').disabled,true);await f.api.curioAction('remove');await f.api.curioAction('equip');assert.equal(f.calls.length,0);
   await f.api.curioAction('reseal');assert.equal(f.calls[0][0],'curio_reseal');
 });
@@ -92,7 +81,7 @@ test('malformed keys and impossible candidate selections fail parsing',t=>{
   const f=setup(t);for(const key of [f.key('01','white',{level:0}),f.key('01','white',{level:150,xp:1}),f.key('01','white',{open:true}),f.key('06','red',{modules:['_']}),f.key('06','red',{pending:1,candidates:['atk','hp','def']}),f.key('06','red',{pending:1,candidates:['hp','hp','def']})])assert.equal(f.api.curioIdentity(key),null,key);
 });
 test('handover sends one explicit target and leaves both cards unchanged until the server responds',async t=>{
-  const f=setup(t);f.save.girls.c02={star:1,level:1,carry:'old_other'};f.save.girls.c01.curio=f.key('08','radiant',{bound:'c01'});f.paint();
+  const f=setup(t);f.save.girls.c02={star:1,level:1,carry:'old_other'};f.save.girls.c01.curio=f.key('08','stellar',{bound:'c01'});f.paint();
   assert.ok(f.document.querySelector('[data-curio-handover]'));f.document.querySelector('[data-curio-handover]').value='c02';const before=plain(f.save);
   await f.api.curioAction('handover');assert.deepEqual(f.calls,[['curio_handover',{girl_id:'c01',item_id:before.girls.c01.curio,choice:'c02'}]]);assert.deepEqual(plain(f.save),before);
 });

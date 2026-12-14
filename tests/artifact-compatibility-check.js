@@ -26,7 +26,7 @@ test('all old gem IDs remain basic at every quality and maximum growth, includin
 });
 test('new effect families retain mechanics and original families expose only basic catalog bonuses',()=>{
  for(const [old,fresh,effect] of [['ruby','cinder','cast_refund'],['jade','verdant','overflow'],['sapphire','tideglass','crit_reduce'],['wind','stormglass','rage_store'],['amethyst','nightprism','crit_next_skill']]){
-  const {api}=fixture(),i={...api.gemTemplate(fresh,'radiant'),level:150,rank:60};
+  const {api}=fixture(),i={...api.gemTemplate(fresh,'stellar'),level:150,rank:60};
   assert.ok(api.gemBonuses(i).bonus[effect]>0,fresh);
   assert.notEqual(profile.gems.families[old].name,profile.gems.families[fresh].name);
   assert.ok(profile.gems.sets[old].every(t=>Object.keys(t).every(k=>basic.has(k))));
@@ -37,25 +37,6 @@ test('new effect families retain mechanics and original families expose only bas
   assert.ok(Object.values(profile.chips_v4.pairs).every(p=>!p.families.includes(old)));
  }
  for(const family of Object.values(profile.artifact_grades.families))assert.ok([family.rank_effect,...family.rare].every(e=>basic.has(e.effect)));
-});
-test('retired pieces have only linear flats and cannot use special workshop actions',async()=>{
- const {api,save,view,calls}=fixture();
- const gem={...api.gemTemplate('cinder','stellar'),level:2,rank:3};
- const stats=api.gemBonuses(gem);
- assert.equal(stats.flat.atk,6);assert.equal(Object.keys(stats.bonus).length,0);
- save.girls.c01.gems=Array(3).fill(api.gemKey(gem));
- assert.doesNotMatch(api.gemSetLedger(save.girls.c01),/当前：星辉|三合圆满 ×1.2/);
- await api.gemAction('tune');await api.gemAction('reforge');
- view.tab='chips';
- for(const [quality,base] of [['stellar',3],['apocalypse',5],['origin',7]]){
-  const chip={...api.chipTemplate('nova',quality,1),level:2,rank:3};
-  assert.equal(api.chipFlat(chip).atk,base+3);
-  save.girls.c01.chips=[api.chipKey(chip)];
-  const html=api.chipWorkshopPanel(view,{});
-  assert.match(html,/仅基础属性/);assert.doesNotMatch(html,/data-chip-program-card|data-chip-frequency|data-chip-module-card/);
-  for(const action of ['program','frequency','reforge','choose','ascend'])await api.chipAction(action);
- }
- assert.equal(calls.length,0);
 });
 test('legacy gems cannot supply resonance, completion or alliance thresholds for new gems',()=>{
  const {api}=fixture(),old=api.gemKey(api.gemTemplate('ruby','red')),fresh=api.gemKey(api.gemTemplate('cinder','red'));
@@ -97,7 +78,6 @@ test('all families and slots keep every shared fixed stat strictly ordered by qu
  for(const [level,rank] of [[1,1],[2,1],[20,10],[75,35],[150,60]])for(const kind of ['gems','chips_v4']){
   const r=profile[kind],ranges=[];
   for(const [grade,q] of r.qualities.entries()){
-   if(q.flat_only)continue;
    const current={};
    for(const [family,f] of Object.entries(r.families)){
     if(f.core&&grade<3)continue;
@@ -119,14 +99,14 @@ test('campaign and tower equipment stats agree with the workshop for every expan
   for(const index of [10,11])vm.runInContext(bundle.scripts[index],scope);
   const rules=scope.FrostEquipmentRules;
   for(const [family,f] of Object.entries(profile.gems.families))for(const q of profile.gems.qualities){
-   if(q.flat_only||f.core&&['white','green','blue'].includes(q.id))continue;
+   if(f.core&&['white','green','blue'].includes(q.id))continue;
    for(const [level,rank] of [[1,1],[20,10],[150,60]]){
     const item={...api.gemTemplate(family,q.id),level,rank};
     assert.deepEqual(plain(rules.gemItem(item).flat),plain(api.gemBonuses(item).flat),`${name}/${family}/${q.id}/${level}/${rank}`);
    }
   }
   for(const [family,f] of Object.entries(profile.chips_v4.families))for(const q of profile.chips_v4.qualities){
-   if(q.flat_only||f.basic_only||f.core&&['white','green','blue'].includes(q.id))continue;
+   if(f.basic_only||f.core&&['white','green','blue'].includes(q.id))continue;
    for(let slot=1;slot<=6;slot++)for(const [level,rank] of [[1,1],[20,10],[150,60]]){
     const item={...api.chipTemplate(family,q.id,slot),level,rank};
     assert.deepEqual(plain(rules.chipItem(item).flat),plain(api.chipFlat(item)),`${name}/${family}/${q.id}/${slot}/${level}/${rank}`);
@@ -147,7 +127,6 @@ test('fixed stats keep quality order at every level and every distinct rank mult
   for(let level=1;level<=150;level++)for(const rank of ranks)for(const [stat,values] of Object.entries(scales)){
    let prior=-Infinity;
    for(let grade=0;grade<r.qualities.length;grade++){
-    if(r.qualities[grade].flat_only)continue;
     const current=[...values].map(scale=>(gem?api.gemFixedStat:api.chipFixedStat)(grade,level,rank,stat,scale));
     assert.ok(Math.min(...current)>prior,`${kind}/${r.qualities[grade].id}/${level}/${rank}/${stat}`);
     prior=Math.max(...current);

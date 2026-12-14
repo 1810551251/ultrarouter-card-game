@@ -43,7 +43,6 @@ function artifactMaterialName(key) {
   const i=artifactIdentity(key); if(!i)return Store.profile.items?.items[key]?.name||key;
 	if(i.curio)return curioName(i);
   if(i.chip4)return `${chipName(i)} Lv.${i.level} / ${i.rank}阶 / ${i.xp||0}经验`;
-  if(i.gem2&&gemRules().qualities[i.grade].flat_only)return `${gemRules().qualities[i.grade].name}·${gemRules().families[i.family].name} Lv.${i.level} / ${i.rank}阶 / ${i.xp||0}经验`;
   const name=i.gem2?`${gemRules().qualities[i.grade].name}·${gemRules().families[i.family].name}·${gemRules().tendencies[i.tendency].name}`:`${Store.profile.artifact_grades.qualities[i.grade].name}·${Store.profile.items?.items[i.base]?.name||i.base}`;
   return `${name} Lv.${i.level} / ${i.rank}阶 / ${i.xp||0}经验`;
 }
@@ -51,7 +50,7 @@ function artifactFodderXP(i) {
   if(i.chip4)return chipFodderXP(i);
   let invested=i.xp||0;
   for(let level=1;level<i.level;level++)invested+=i.gem2?gemXPNeed({...i,level}):artifactXPNeed(level);
-  return (Store.profile.artifact_grades.experience.fodder?.[i.quality==='radiant'?'stellar':i.quality]||0)+Math.floor(invested*7/100);
+  return (Store.profile.artifact_grades.experience.fodder?.[i.quality]||0)+Math.floor(invested*7/100);
 }
 function artifactFeedOptions(tab) {
 	if(tab==='curios')return [...Object.entries(curioRules().stones).map(([id,xp])=>({id,xp,count:SAVE.mats[id]||0})),...curioBag().map(v=>({id:v.key,xp:curioFodderXP(v.i),count:v.n}))];

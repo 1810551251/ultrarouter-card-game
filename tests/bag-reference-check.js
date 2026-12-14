@@ -89,7 +89,7 @@ test('pack use waits for the server, suppresses repeated clicks and stops a fail
 test('gold pouches preview catalog amounts and consume the selected quantity in one receipt',async t=>{
   const {w,d,a,calls,pending}=fixture(t);
   const goldPerPouch=a.Store.profile.items.items.gold_pouch.gold_value, balance=a.save.gold;
-  assert.equal(goldPerPouch,5_000_000_000);
+  assert.equal(goldPerPouch,500_000);
   a.save.mats.gold_pouch=2;a.renderBag();
   d.querySelector('[data-bag-item="gold_pouch"]').click();
   const box=d.querySelector('#item-detail'), input=box.querySelector('[data-pack-quantity]');

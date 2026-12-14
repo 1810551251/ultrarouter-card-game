@@ -92,7 +92,7 @@ func TestGemRankRejectsInvalidOrMissingCopiesAtomically(t *testing.T) {
 	}
 }
 func TestGemGrowthAndMigrationPreserveInventoryAndFrozenKeys(t *testing.T) {
-	for quality, want := range map[string]int{"white": 247, "red": 4495, "radiant": 7338} {
+	for quality, want := range map[string]int{"white": 247, "red": 4495, "stellar": 7338} {
 		item := gemTestItem(t, "ruby", quality)
 		item.Level = 150
 		flat, _ := gemItemBonus(item)

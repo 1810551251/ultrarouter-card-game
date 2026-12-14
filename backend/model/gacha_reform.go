@@ -164,9 +164,9 @@ func gachaArtifactInvestedXP(item gachaArtifactKey) int64 {
 }
 
 func gachaArtifactFodderXP(item gachaArtifactKey) int64 {
-	base := gachaArtifactGrades.Experience.Fodder[qualityCore(item.Quality)]
+	base := gachaArtifactGrades.Experience.Fodder[item.Quality]
 	if item.ChipV4 != nil {
-		base = 10 << chipQualityIndex(historicalQuality(item.Quality))
+		base = 10 << chipQualityIndex(item.Quality)
 	}
 	return int64(base) + gachaArtifactInvestedXP(item)*7/100
 }

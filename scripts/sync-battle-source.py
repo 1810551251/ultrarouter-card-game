@@ -98,8 +98,6 @@ def sync(source, check=False, text_only=False):
         hashes[f] = hashlib.sha256(text.encode()).hexdigest()
     # Keep the live server equipment economy and the source's legacy base map.
     catalogs = {key: load(ROOT/f'backend/model/catalogs/gacha_{file}.json') for key, file in [('chips', 'chips_v4'), ('gems', 'gems'), ('curios', 'curios')]}
-    for catalog in catalogs.values():
-        catalog['qualities'] = [grade for grade in catalog['qualities'] if not grade.get('flat_only')]
     scripts[10] += '\nObject.assign(globalThis.FrostEquipmentCatalog,'+json.dumps(catalogs, ensure_ascii=False, separators=(',', ':'))+');\n'
     scripts[12] = patch(scripts[12], 'ctx.equipmentCounterplayHit=', "ctx.equipmentCut=cut;ctx.equipmentStrip=strip;ctx.equipmentCounterFactor=u=>1-cutValue(u,'counter_cut')/100;\n    ctx.equipmentCounterplayHit=")
     # Match-wide equipment counters survive consecutive tournament bouts.

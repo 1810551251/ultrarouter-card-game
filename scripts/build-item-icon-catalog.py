@@ -28,13 +28,8 @@ SPRITES = {key: {'sheet': sheet, 'cell': i} for sheet, keys in [('items', PRIMAR
 EXPANSION = "cinder verdant tideglass stormglass nightprism nova bastion flux".split()
 SPRITES.update({key:{"sheet":"expansion", "cell":i} for i,key in enumerate(EXPANSION)})
 catalog = json.loads((ROOT / 'backend/model/catalogs/gacha_items.json').read_text('utf-8'))
-SUCCESSORS = {'radiant': 'stellar', 'oracle': 'apocalypse', 'genesis': 'origin'}
-CHOICE_CHESTS = [key for key, item in catalog['items'].items() if item.get('choice_chest', {}).get('kind') in ('gems', 'chips', 'curios') and item['quality'] not in SUCCESSORS]
+CHOICE_CHESTS = [key for key, item in catalog['items'].items() if item.get('choice_chest', {}).get('kind') in ('gems', 'chips', 'curios')]
 SPRITES.update({key: {'sheet': 'choice-chests', 'cell': i} for i, key in enumerate(CHOICE_CHESTS)})
-for key in CHOICE_CHESTS:
-    for new, old in SUCCESSORS.items():
-        if key.endswith('_'+old):
-            SPRITES[key.removesuffix(old)+new] = SPRITES[key]
 SPRITES['ssr_choice_chest'] = {'sheet': 'standalone', 'cell': 0}
 SPRITES['cultivation_choice_chest'] = {'sheet': 'standalone', 'cell': 1}
 SPRITES['sr_choice_chest'] = {'sheet': 'standalone', 'cell': 2}

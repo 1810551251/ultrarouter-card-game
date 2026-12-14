@@ -6,40 +6,22 @@ import (
 	"strings"
 )
 
-type GachaStarStep struct {
-	Star    int    `json:"star"`
-	Stat    string `json:"stat"`
-	Percent int    `json:"percent"`
-}
-
+// Star growth is evaluated by the server. The same read-only configuration is
+// exposed with cultivation rules for price and multiplier previews.
 type GachaStarGrowthRules struct {
-	Routes       map[string][]GachaStarStep `json:"routes,omitempty"`
-	Scale        float64                    `json:"scale"`
-	Quality      map[string]float64         `json:"quality"`
-	OmegaBase    []float64                  `json:"omega_base"`
-	RadianceBase []float64                  `json:"radiance_base"`
+	Scale        float64            `json:"scale"`
+	Quality      map[string]float64 `json:"quality"`
+	OmegaBase    []float64          `json:"omega_base"`
+	RadianceBase []float64          `json:"radiance_base"`
 }
 
 type gachaStarFactors struct {
-	Bonuses                           GachaStats
 	Effective, Omega, Radiance, Speed float64
 	A, B, Effort, Experience, Cost    float64
 	Tier                              int
 }
 
 func validGachaStarGrowthRules(r GachaStarGrowthRules) bool {
-	for index := range gachaCatalog.Girls {
-		girl := &gachaCatalog.Girls[index]
-		base, steps := gachaInitialStars(girl), r.Routes[girl.ID]
-		if len(steps) != 12-base {
-			return false
-		}
-		for offset, step := range steps {
-			if step.Star != base+offset+1 || step.Percent < 1 || step.Percent > 9 || !slices.Contains([]string{"hp", "atk", "def", "spAtk", "spDef", "spd", "cr", "cd", "ehr", "res"}, step.Stat) {
-				return false
-			}
-		}
-	}
 	if math.IsNaN(r.Scale) || math.IsInf(r.Scale, 0) || r.Scale < 0 || r.Scale > 1 || len(r.OmegaBase) != 12 || len(r.RadianceBase) != 12 || len(r.Quality) != 6 {
 		return false
 	}
@@ -64,16 +46,6 @@ func (s *GachaGameState) starGrowthEnabled() bool {
 }
 
 func gachaStarGrowth(rarity string, star, baseline int, enabled bool) gachaStarFactors {
-	f := historicalStarGrowth(rarity, star, baseline, false)
-	if enabled && star >= 1 && star <= 12 {
-		f.Effective = 0
-		f.Radiance = 1 + .03*float64(max(0, star-baseline))
-		f.Speed = 1 + .01*float64(max(0, star-baseline))
-	}
-	return f
-}
-
-func historicalStarGrowth(rarity string, star, baseline int, enabled bool) gachaStarFactors {
 	f := gachaStarFactors{Effective: float64(max(0, star-baseline)), Radiance: 1, Speed: 1, A: 1, B: 1, Effort: 1, Experience: 1, Cost: 1}
 	if !enabled || star < 1 || star > 12 {
 		return f
@@ -111,42 +83,7 @@ func (s *GachaGameState) starFactors(id string, own *GachaOwnedGirl) gachaStarFa
 	if g == nil || own == nil {
 		return gachaStarGrowth("", 0, 1, false)
 	}
-	if s.previousBalance {
-		return historicalStarGrowth(g.Rarity, own.Star, max(1, g.InitialStars), s.starGrowthEnabled())
-	}
-	if !s.starGrowthEnabled() {
-		return historicalStarGrowth(g.Rarity, own.Star, max(1, g.InitialStars), false)
-	}
-	factors := historicalStarGrowth(g.Rarity, 0, 1, false)
-	bonus := &factors.Bonuses
-	for _, step := range gachaCultivation.StarGrowth.Routes[id] {
-		if own.Star < step.Star {
-			break
-		}
-		switch step.Stat {
-		case "hp":
-			bonus.HP += step.Percent
-		case "atk":
-			bonus.Atk += step.Percent
-		case "spAtk":
-			bonus.SpAtk += step.Percent
-		case "def":
-			bonus.Def += step.Percent
-		case "spDef":
-			bonus.SpDef += step.Percent
-		case "spd":
-			bonus.Spd += step.Percent
-		case "cr":
-			bonus.CR += step.Percent
-		case "cd":
-			bonus.CD += step.Percent
-		case "ehr":
-			bonus.EHR += step.Percent
-		case "res":
-			bonus.Res += step.Percent
-		}
-	}
-	return factors
+	return gachaStarGrowth(g.Rarity, own.Star, max(1, g.InitialStars), s.starGrowthEnabled())
 }
 
 func gachaStarEffortGain(raw int, f gachaStarFactors) int {

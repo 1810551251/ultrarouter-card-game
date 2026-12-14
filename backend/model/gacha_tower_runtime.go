@@ -123,7 +123,7 @@ func towerEquipment(own *GachaOwnedGirl) (map[string]any, error) {
 			}
 			// Native attributes already include legacy equipment. Only current
 			// identities carry the newer triggered effects into the shared engine.
-			if retiredQuality(item.Quality) || item.ChipV4 == nil && item.Gem == nil {
+			if item.ChipV4 == nil && item.Gem == nil {
 				continue
 			}
 			items[i] = x
@@ -135,14 +135,12 @@ func towerEquipment(own *GachaOwnedGirl) (map[string]any, error) {
 		if !ok {
 			return nil, ErrGachaRunState
 		}
-		if !retiredQuality(i.Quality) {
-			row["curio"] = map[string]any{"template": i.Template, "quality": i.Quality, "level": i.Level, "rank": i.Rank, "modules": i.Modules, "open": i.Open}
-		}
+		row["curio"] = map[string]any{"template": i.Template, "quality": i.Quality, "level": i.Level, "rank": i.Rank, "modules": i.Modules, "open": i.Open}
 	}
-	if own.ChipResonance != "" && !retiredQuality(own.ChipResonance) {
+	if own.ChipResonance != "" {
 		row["chipResonance"] = own.ChipResonance
 	}
-	if own.GemResonance != "" && !retiredQuality(own.GemResonance) {
+	if own.GemResonance != "" {
 		row["gemResonance"] = own.GemResonance
 	}
 	if len(own.ChipProtocols) > 0 {
@@ -186,11 +184,7 @@ func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 	}
 	request := map[string]any{"team": t.Locked.Squad, "floor": t.Cleared + 1, "blessing": t.Blessing, "path": t.Path, "seed": binary.LittleEndian.Uint32(seed[:]), "equipment": map[string]any{"ally": rows}, "nativeUnits": native}
 	if t.Locked.StarGrowth {
-		rules := gachaCultivation.StarGrowth
-		if t.Locked.PowerVersion < gachaStarRoutesVersion {
-			rules.Routes = nil
-		}
-		request["starGrowthRules"] = rules
+		request["starGrowthRules"] = gachaCultivation.StarGrowth
 	}
 	data, err := runGachaBattleWorker(towerNodeBootstrap, gachaTowerWorkerScripts, request)
 	if err != nil {

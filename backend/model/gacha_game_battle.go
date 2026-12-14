@@ -267,8 +267,12 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 			if state.starGrowthEnabled() {
 				star := min(12, 1+max(0, stage.EnemyLv-1)*11/149)
 				f := gachaStarGrowth("SR", star, 1, true)
-				for _, value := range []*int{&u.MaxHP, &u.Atk, &u.Def} {
-					*value = int(math.Round(float64(*value) * f.Radiance))
+				for _, entry := range []struct {
+					value *int
+					rate  float64
+				}{{&u.MaxHP, .1}, {&u.Atk, .1}, {&u.Def, .08}} {
+					ratio := (1 + entry.rate*f.Effective) / (1 + entry.rate*float64(star-1)) * f.Radiance
+					*entry.value = int(math.Round(float64(*entry.value) * ratio))
 				}
 				u.Spd = int(math.Round(float64(u.Spd) * f.Speed))
 			}
@@ -444,9 +448,6 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 		}
 		level, star := float64(max(0, own.Level-1)), float64(max(0, own.Star-max(1, girl.InitialStars)))
 		factors := state.starFactors(id, own)
-		if state.starGrowthEnabled() && !state.previousBalance {
-			star = 0
-		}
 		hp, atk, def, spd := gachaBaseGrowth(base, level, factors.Effective)
 		hp *= 1 + 0.05*float64(gemCounts["jade"])*factors.B
 		atk *= 1 + 0.05*float64(gemCounts["ruby"])*factors.B
@@ -574,20 +575,11 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			// Radiance belongs after the unchanged weapon/late-stage factors,
 			// before sigils, talents, bonds, potential, runes and collection.
 			hp, atk, def, spd = hp*factors.Radiance, atk*factors.Radiance, def*factors.Radiance, spd*factors.Speed
-			stars := factors.Bonuses
-			if special {
-				stars.Atk, stars.Def = stars.SpAtk, stars.SpDef
-			}
-			hp *= 1 + float64(stars.HP)/100
-			atk *= 1 + float64(stars.Atk)/100
-			def *= 1 + float64(stars.Def)/100
-			spd *= 1 + float64(stars.Spd)/100
-			cr, cd, ehr, res = cr+stars.CR, cd+stars.CD, ehr+stars.EHR, res+stars.Res
 			rankBonus := GachaStats{}
 			for _, slots := range [][]string{own.Gems, own.Chips} {
 				for _, key := range slots {
 					item, ok := parseGachaArtifactKey(key)
-					if !ok || item.Gem != nil || retiredQuality(item.Quality) {
+					if !ok || item.Gem != nil {
 						continue
 					}
 					n := item.Rank - 1
@@ -639,9 +631,6 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 		legacyTalent, talentRank := "", 0
 		if state.usesPreviousTalent(id) {
 			legacyTalent, talentRank = own.Talent, min(3, max(0, own.Star-2))
-			if state.starGrowthEnabled() && !state.previousBalance {
-				talentRank = 1
-			}
 		}
 		switch legacyTalent {
 		case "power":
@@ -754,7 +743,7 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 				u.Rage += gemBonusRound(45 * factors.B)
 			}
 		}
-		if state.currentAtelierRules() && (!state.starGrowthEnabled() || state.previousBalance) {
+		if state.currentAtelierRules() {
 			role := girl.Role
 			if girl.CultivationRole != "" {
 				role = girl.CultivationRole

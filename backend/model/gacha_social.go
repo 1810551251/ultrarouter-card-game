@@ -13,7 +13,8 @@ import (
 
 const GachaArenaDailyLimit = 5
 const gachaStarRoutesVersion = 12
-const gachaPowerVersion = 13
+const gachaRoleAwakeningVersion = 13
+const gachaPowerVersion = 14
 
 var (
 	ErrGachaShopLimit    = errors.New("personal shop stock is unavailable")
@@ -125,7 +126,7 @@ func InitializeGachaPower() error {
 		for _, player := range players {
 			var state GachaGameState
 			power := 0
-			if common.Unmarshal([]byte(player.State), &state) == nil && stripRetiredEquipment(&state) == nil && migrateGachaEffort(&state) == nil {
+			if common.Unmarshal([]byte(player.State), &state) == nil && restoreGachaEquipment(&state) == nil && migrateGachaEffort(&state) == nil {
 				// Index-only projection: do not persist a ledger or any migrated assets.
 				state.CardInvestmentEdition = gachaInvestmentEdition
 				if migrateGachaReform(&state) == nil {

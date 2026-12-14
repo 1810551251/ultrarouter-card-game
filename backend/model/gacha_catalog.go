@@ -215,7 +215,7 @@ func gachaGirl(id string) *GachaGirl {
 
 func gachaGem(id string) (GachaGemSpec, bool) {
 	if item, ok := parseGachaGemKey(id); ok {
-		if retiredQuality(item.Quality) || gachaGems.Families[item.Family].BasicOnly {
+		if gachaGems.Families[item.Family].BasicOnly {
 			return GachaGemSpec{Name: gachaGems.Families[item.Family].Name, Effect: "基础属性"}, true
 		}
 		return GachaGemSpec{Name: gachaGems.Families[item.Family].Name, Effect: "倾向与词条"}, true

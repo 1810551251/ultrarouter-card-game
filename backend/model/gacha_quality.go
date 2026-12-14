@@ -1,101 +1,145 @@
 package model
 
-import "strings"
+import (
+	"maps"
+	"slices"
+	"strings"
+)
 
-var qualitySuccessors = map[string]string{"stellar": "radiant", "apocalypse": "oracle", "origin": "genesis"}
-
-func retiredQuality(id string) bool { return qualitySuccessors[id] != "" }
-
-func basicEquipmentKey(key string) string {
-	parts := strings.SplitN(key, ":", 4)
-	if len(parts) != 4 || !retiredQuality(parts[2]) {
-		return key
+func restoredQuality(id string) string {
+	switch id {
+	case "radiant":
+		return "stellar"
+	case "oracle":
+		return "apocalypse"
+	case "genesis":
+		return "origin"
 	}
-	switch parts[0] {
-	case "g2":
-		if item, ok := parseGachaGemKey(key); ok {
-			item.Gem = &gachaGemIdentity{Tendency: gachaGems.Families[item.Family].Tendencies[0]}
-			return item.id()
-		}
-	case "c4":
-		if item, ok := parseGachaChipV4(key); ok {
-			item.ChipV4 = &gachaChipIdentity{Slot: item.ChipV4.Slot}
-			return item.id()
-		}
-	case "c2":
-		if item, ok := parseGachaCurio(key); ok {
-			item.Modules, item.Candidates, item.Pending, item.Bound, item.Open = nil, nil, 0, "", false
-			return item.id()
-		}
-	}
-	return key
+	return id
 }
 
-func stripRetiredEquipment(state *GachaGameState) error {
-	if retiredQuality(state.CurioResonance) {
-		state.CurioResonance = ""
+func restoredEquipmentKey(key string) string {
+	if key == "" {
+		return key
 	}
-	if draft := state.ChipForge; draft != nil {
-		if item, ok := parseGachaChipV4(draft.Item); ok && retiredQuality(item.Quality) {
-			state.ChipForge = nil
+	parts := strings.Split(key, ":")
+	if len(parts) < 3 {
+		return key
+	}
+	quality := restoredQuality(parts[2])
+	switch parts[0] {
+	case "g2":
+		if quality != "stellar" || len(parts) != 9 {
+			return key
 		}
+		family := gachaGems.Families[parts[1]]
+		if parts[7] == "" && !family.BasicOnly && slices.Contains(family.Tendencies, parts[3]) {
+			item := gachaArtifactKey{Family: parts[1], Quality: quality, Gem: &gachaGemIdentity{Tendency: parts[3]}}
+			if err := rollGemSubs(&item, -1, func(int) (int, error) { return 0, nil }); err != nil {
+				return key
+			}
+			parts[7] = strings.Join(item.Gem.Rolls, ",")
+		}
+	case "c2":
+		if (quality != "stellar" && quality != "apocalypse") || len(parts) != 11 {
+			return key
+		}
+		if parts[6] == "" && parts[7] == "0" && parts[8] == "" {
+			template, ok := gachaCurios.Templates[parts[1]]
+			if !ok {
+				return key
+			}
+			count := gachaCurios.Qualities[curioQuality(quality)].Lines - 2
+			modules := []string{}
+			for _, stat := range slices.Sorted(maps.Keys(gachaCurios.Conversion)) {
+				if !slices.Contains(template.Directed, stat) && gachaCurios.Conversion[stat] > 0 {
+					modules = append(modules, stat)
+					if len(modules) == count {
+						break
+					}
+				}
+			}
+			parts[6] = strings.Join(modules, ",")
+		}
+	case "c4":
+		if len(parts) != 10 || quality == parts[2] {
+			return key
+		}
+	default:
+		return key
 	}
+	parts[2] = quality
+	return strings.Join(parts, ":")
+}
+
+func restoreRosterEquipment(state *GachaGameState) {
+	state.CurioResonance = restoredQuality(state.CurioResonance)
 	for _, own := range state.Girls {
 		if own == nil {
 			continue
 		}
-		if retiredQuality(own.ChipResonance) {
-			own.ChipResonance = ""
-		}
-		if retiredQuality(own.GemResonance) {
-			own.GemResonance = ""
-		}
+		own.ChipResonance = restoredQuality(own.ChipResonance)
+		own.GemResonance = restoredQuality(own.GemResonance)
 		for _, slots := range [][]string{own.Gems, own.Chips} {
 			for index, key := range slots {
-				slots[index] = basicEquipmentKey(key)
+				slots[index] = restoredEquipmentKey(key)
 			}
 		}
-		own.Curio = basicEquipmentKey(own.Curio)
+		own.Curio = restoredEquipmentKey(own.Curio)
 	}
-	for _, inventory := range []map[string]int{state.GemInventory, state.ChipInventory, state.CurioInventory} {
-		for key, n := range inventory {
-			next := basicEquipmentKey(key)
-			if key == next {
-				continue
-			}
-			if n < 0 || n > gachaMaxResource || inventory[next] < 0 || inventory[next] > gachaMaxResource-n {
-				return ErrGachaCapacity
-			}
-			inventory[next] += n
-			delete(inventory, key)
+}
+
+var restoredChestIDs = map[string]string{
+	"gem_choice_chest_radiant":   "gem_choice_chest_stellar",
+	"curio_choice_chest_radiant": "curio_choice_chest_stellar",
+	"curio_choice_chest_oracle":  "curio_choice_chest_apocalypse",
+	"chip_choice_chest_radiant":  "chip_choice_chest_stellar",
+	"chip_choice_chest_oracle":   "chip_choice_chest_apocalypse",
+	"chip_choice_chest_genesis":  "chip_choice_chest_origin",
+}
+
+func mergeEquipmentStack(inventory map[string]int, key, next string) error {
+	count, exists := inventory[key]
+	if !exists || key == next {
+		return nil
+	}
+	if count < 0 || count > gachaMaxResource || inventory[next] < 0 || inventory[next] > gachaMaxResource-count {
+		return ErrGachaCapacity
+	}
+	inventory[next] += count
+	delete(inventory, key)
+	return nil
+}
+
+func restoreEquipmentChests(resources map[string]int) error {
+	for key, next := range restoredChestIDs {
+		if err := mergeEquipmentStack(resources, key, next); err != nil {
+			return err
 		}
 	}
 	return nil
 }
 
-func qualityCore(id string) string {
-	for old, successor := range qualitySuccessors {
-		if id == successor {
-			return old
+func restoreGachaEquipment(state *GachaGameState) error {
+	restoreRosterEquipment(state)
+	if draft := state.ChipForge; draft != nil {
+		draft.Item = restoredEquipmentKey(draft.Item)
+	}
+	for _, inventory := range []map[string]int{state.GemInventory, state.ChipInventory, state.CurioInventory} {
+		for key := range inventory {
+			if err := mergeEquipmentStack(inventory, key, restoredEquipmentKey(key)); err != nil {
+				return err
+			}
 		}
 	}
-	return id
-}
-
-func basicQualityStats(base float64, level, rank int, stats map[string]float64) gachaGemBonus {
-	flat := gachaGemBonus{}
-	for stat := range stats {
-		if stat == "cd" {
-			stat = "atk"
+	if state.Mailbox != nil {
+		for _, message := range state.Mailbox.Messages {
+			if message != nil {
+				if err := restoreEquipmentChests(message.Resources); err != nil {
+					return err
+				}
+			}
 		}
-		flat[stat] = base + float64(level+rank-2)
 	}
-	return flat
-}
-
-func historicalQuality(id string) string {
-	if next := qualitySuccessors[id]; next != "" {
-		return next
-	}
-	return id
+	return restoreEquipmentChests(state.Mats)
 }

@@ -3,10 +3,6 @@ const ITEM_QUALITY_COLORS = {white:'#b6c4d1',green:'#46c481',blue:'#509fff',purp
 // Text colors on the light item tooltip; frame colors remain decorative.
 const ITEM_QUALITY_TEXT_COLORS = {white:'#52616e',green:'#286a4b',blue:'#275c9b',purple:'#704399',gold:'#79551d',orange:'#974a14',red:'#a72d45',azure:'#216978',violet:'#614293',stellar:'#545675',galaxy:'#216879',apocalypse:'#8f386c',chaos:'#63429b',origin:'#78541c'};
 const ITEM_QUALITY_NAMES = {white:'素白',green:'青绿',blue:'苍蓝',purple:'绛紫',gold:'鎏金',orange:'焰橙',red:'绯红',azure:'湛青',violet:'星紫',stellar:'星辉',galaxy:'银河',apocalypse:'天启',chaos:'混沌',origin:'太初'};
-const ITEM_FRAME_ALIAS = {radiant:'stellar',oracle:'apocalypse',genesis:'origin'};
-Object.assign(ITEM_QUALITY_NAMES,{radiant:'曜光',oracle:'神谕',genesis:'创世'});
-Object.assign(ITEM_QUALITY_COLORS,{radiant:'#bdb9ff',oracle:'#f782c8',genesis:'#ffd072'});
-Object.assign(ITEM_QUALITY_TEXT_COLORS,{radiant:'#54519a',oracle:'#923c77',genesis:'#805512'});
 const ITEM_NAME_ALIASES = {'宝石券':'gem_ticket','宝石抽卡券':'gem_ticket','芯片券':'chip_ticket','芯片抽卡券':'chip_ticket','限定券':'limited_ticket','竞技币':'arena_coin','竞技场币':'arena_coin','公会贡献':'guild_coin','副本双倍卡':'multi','训练手册':'training_manual','旧通用共鸣尘':'shard_dust','普通努力值':'effort_stone','高级努力值':'effort_advanced'};
 
 function itemCanonicalID(id) {
@@ -50,12 +46,10 @@ function itemInfo(rawID, options = {}) {
     const template = profile.curios.templates[identity.template], stats = curioBonuses(identity);
     name ||= template.name; sprite = `curio_${identity.template}`;
     extra = itemAttributeDescription(curioFormatStats(stats.flat,false),curioFormatStats(stats.bonus,true));
-    if (!profile.curios.qualities[identity.grade].flat_only) {
     extra.push(...(template.effects || []).map(e => `${identity.grade >= e.tier && (template.seal !== 'wax' || identity.open) ? '已激活' : '未激活'}：${curioEffectText(e)}`));
     if (template.cost_kind) extra.push(`触发代价：${({hp:'生命',rage:'怒气',benefit_loss:'增益折损'})[template.cost_kind] || template.cost_kind} ${template.cost}${template.cost_kind==='rage'?'':'%'}`);
     extra.push(`${CURIO_SEALS[template.seal]}${template.seal === 'wax' ? identity.open ? ' · 已启封' : ' · 封存中' : ''}`);
     if (identity.bound) extra.push(`已绑定：${GIRLS.find(g => g.id === identity.bound)?.name || identity.bound}`);
-    }
   } else if (identity && typeof refinementItem === 'function' && ['gem','chip'].includes(item.category)) {
     const refined = refinementItem(item.category === 'gem' ? 'gems' : 'chips',id);
     if (refined) {
@@ -73,7 +67,7 @@ function itemInfo(rawID, options = {}) {
   const aliases = {head:'helm',hands:'gauntlet',body:'armor',feet:'boots',manual:'training_manual',supply:'chest',scroll:'rune_edge',chip:'edge',gem:'ruby',coin:'gold'};
   sprite ||= aliases[options.shape || item.icon] || options.shape || item.icon;
   if (!ITEM_ICON_DATA.sprites[sprite]) sprite = 'chest';
-  if (!ITEM_ICON_DATA.frames.includes(ITEM_FRAME_ALIAS[quality] || quality)) quality = 'white';
+  if (!ITEM_ICON_DATA.frames.includes(quality)) quality = 'white';
   const level = options.level ?? identity?.level, rank = options.rank ?? identity?.rank;
   const variant = /(?:_xp_|stamina_pack_)(\d+)$/.exec(base)?.[1] || (base.startsWith('card_stone_') ? base.split('_').at(-1).toUpperCase() : '') || (base.startsWith('chip_core_') ? ['stellar','galaxy','apocalypse','chaos','origin'].indexOf(base.slice(10))+1 : '');
   const stamina = /^stamina_pack_(\d+)$/.exec(base)?.[1];
@@ -88,7 +82,7 @@ function itemTipAttributes(id, detail = '', name = '') {
   return `data-item-tip="${esc(id)}"${detail ? ` data-item-detail="${esc(detail)}"` : ''}${name ? ` data-item-name="${esc(name)}"` : ''}`;
 }
 function itemIcon(id, options = {}) {
-  const info = itemInfo(id, options), frame = ITEM_FRAME_ALIAS[info.quality] || info.quality, rank = ITEM_ICON_DATA.frames.indexOf(frame);
+  const info = itemInfo(id, options), rank = ITEM_ICON_DATA.frames.indexOf(info.quality);
   const label = [info.name,ITEM_QUALITY_NAMES[info.quality],info.level ? `Lv.${info.level}` : '',info.rank ? `${info.rank}阶` : ''].filter(Boolean).join(' · ');
   const mark = info.position || info.variant;
   const sprite = ITEM_ICON_DATA.sprites[info.sprite];
@@ -97,7 +91,7 @@ function itemIcon(id, options = {}) {
     : sprite?.sheet === 'expansion'
     ? `<span class="item-symbol item-expansion-symbol" aria-hidden="true" style="background-image:url('assets/ui/items/expansion-icons.webp');background-size:400% 200%;background-position:${(sprite.cell%4)*100/3}% ${Math.floor(sprite.cell/4)*100}%"></span>`
     : `<img class="item-symbol" src="${esc(info.portrait || `assets/ui/items/${info.sprite}.webp`)}" alt="" decoding="async" loading="lazy" draggable="false">`;
-  return `<span class="item-icon at-icon" data-item-id="${esc(info.id)}" data-rarity-quality="${info.quality}" data-grade-rank="${rank}" ${itemTipAttributes(info.id,options.detail || options.effect || '',options.name || '')} data-item-quality="${info.quality}" role="img" aria-label="${esc(label)}" tabindex="0" style="--quality:${ITEM_QUALITY_COLORS[info.quality] || '#b6c4d1'};--item-frame:url('${esc(new URL(`assets/ui/items/frame-${frame}.webp`,document.baseURI).href)}')">${symbol}${mark ? `<b class="item-corner" aria-hidden="true">${esc(mark)}</b>` : ''}<i class="item-quality-marks" aria-hidden="true">${'◆'.repeat(Math.min(5,rank+1))}${rank>4?'✦':''}</i>${info.level ? `<small class="item-level" aria-hidden="true">${info.level}${info.rank ? `/${info.rank}` : ''}</small>` : ''}${info.identity?.bound ? itemStateBadge('bound','已绑定') : ''}${info.identity?.curio && info.identity.open ? itemStateBadge('open','已启封') : ''}</span>`;
+  return `<span class="item-icon at-icon" data-item-id="${esc(info.id)}" data-rarity-quality="${info.quality}" data-grade-rank="${rank}" ${itemTipAttributes(info.id,options.detail || options.effect || '',options.name || '')} data-item-quality="${info.quality}" role="img" aria-label="${esc(label)}" tabindex="0" style="--quality:${ITEM_QUALITY_COLORS[info.quality] || '#b6c4d1'};--item-frame:url('${esc(new URL(`assets/ui/items/frame-${info.quality}.webp`,document.baseURI).href)}')">${symbol}${mark ? `<b class="item-corner" aria-hidden="true">${esc(mark)}</b>` : ''}<i class="item-quality-marks" aria-hidden="true">${'◆'.repeat(Math.min(5,rank+1))}${rank>4?'✦':''}</i>${info.level ? `<small class="item-level" aria-hidden="true">${info.level}${info.rank ? `/${info.rank}` : ''}</small>` : ''}${info.identity?.bound ? itemStateBadge('bound','已绑定') : ''}${info.identity?.curio && info.identity.open ? itemStateBadge('open','已启封') : ''}</span>`;
 }
 function itemStateBadge(state, label) {
   return `<img class="item-state item-state-${esc(state)}" src="assets/ui/items/${ITEM_ICON_DATA.sprites[state] ? state : 'active'}.webp" alt="${esc(label)}">`;
@@ -245,7 +239,7 @@ function decorateItemFrames(root) {
     if(badges.dataset.stateKey!==stateKey){
       badges.dataset.stateKey=stateKey;
       const name=Store.profile?.training?.grades?.find(grade=>grade.id===quality)?.name || ITEM_QUALITY_NAMES[quality] || quality;
-      badges.innerHTML=`<span class="item-card-plus" data-item-tip="" data-item-name="卡牌突破" data-item-detail="${esc(name+' +'+plus)}" tabindex="0">+${esc(plus)}</span>${stars>=6?`<img src="assets/ui/items/${stars>=12?'zenith':stars>=9?'crimson':'crown'}.webp" alt="${stars}星">`:''}${awakening?`<img src="assets/ui/items/awakened.webp" alt="技能觉醒${awakening}阶">`:''}`;
+      badges.innerHTML=`<span class="item-card-plus" data-item-tip="" data-item-name="卡牌突破" data-item-detail="${esc(name+' +'+plus)}" tabindex="0">+${esc(plus)}</span>${stars>=6?`<img src="assets/ui/items/${stars>=12?'zenith':stars>=9?'crimson':'crown'}.webp" alt="${stars}星">`:''}${awakening?`<img src="assets/ui/items/awakened.webp" alt="觉醒${awakening}阶">`:''}`;
     }
   }
 }

@@ -72,19 +72,20 @@ test('cultivation choices expose all configured materials and batch only server-
   pending.shift()(null);await request;assert.equal(d.querySelector('[data-choice-chest-quantity]').disabled,false);
 });
 
-test('exactly 24 fixed-quality chests have valid choices, matching atlas cells and only authorized shop grants',()=>{
-  const expected={gems:['purple','gold','orange','red','stellar','radiant'],chips:['gold','orange','red','stellar','galaxy','apocalypse','chaos','origin','radiant','oracle','genesis'],curios:['orange','red','stellar','galaxy','apocalypse','radiant','oracle']};
-  assert.equal(chests.length,24);
+test('exactly 18 equipment chests have valid choices, matching atlas cells and only authorized shop grants',()=>{
+  const expected={gems:['purple','gold','orange','red','stellar'],chips:['gold','orange','red','stellar','galaxy','apocalypse','chaos','origin'],curios:['orange','red','stellar','galaxy','apocalypse']};
+  assert.equal(chests.length,18);
   const manifest=JSON.parse(read('assets/ui/items/manifest.json'));
   for(const [kind,qualities] of Object.entries(expected))assert.deepEqual(chests.filter(([,v])=>v.choice_chest.kind===kind).map(([,v])=>v.quality),qualities);
   for(const [i,[id,item]] of chests.entries()) {
     const rulesName={gems:'gems',chips:'chips_v4',curios:'curios'}[item.choice_chest.kind];
     const qualityName=profile[rulesName].qualities.find(q=>q.id===item.quality).name;
     assert.equal(item.name,qualityName+{gems:'宝石',chips:'芯片',curios:'奇物'}[item.choice_chest.kind]+'自选宝箱');
-    assert.match(item.use,/自选[1一]件/);assert.match(item.effect,/固定/);
+    const minimum = ['stellar','apocalypse','origin'].includes(item.quality);
+    assert.equal(!!item.choice_chest.minimum_quality,minimum,id);
+    assert.match(item.use,/自选1件/);assert.match(item.effect,minimum?/最低品质/:/奖励品质固定/);
     assert.equal([item.name,item.use,item.effect].some(text=>text.includes('?')),false,id+' corrupted Chinese text');
-    const original={radiant:'stellar',oracle:'apocalypse',genesis:'origin'}[item.quality];
-    assert.deepEqual(manifest.sprites[id],original?manifest.sprites[id.replace(item.quality,original)]:{sheet:'choice-chests',cell:i});
+    assert.deepEqual(manifest.sprites[id],{sheet:'choice-chests',cell:i});
     assert.ok(item.choice_chest.choices.length>0);
     const rules=profile[{gems:'gems',chips:'chips_v4',curios:'curios'}[item.choice_chest.kind]];
     for(const choice of item.choice_chest.choices)assert.ok((rules.families||rules.templates)[choice]);
@@ -96,14 +97,20 @@ test('exactly 24 fixed-quality chests have valid choices, matching atlas cells a
   assert.deepEqual(profile.items.items.curio_choice_chest_apocalypse.choice_chest.choices,Object.entries(profile.curios.templates).filter(([,v])=>!v.annex).map(([id])=>id).sort());
 });
 
-test('all chests are usable supplies and selection previews keep their fixed quality',t=>{
+test('equipment chest previews show the actual reward grade for each chosen family',t=>{
   const {a,d,save}=fixture(t),before=plain(save);
-  assert.equal(d.querySelectorAll('[data-bag-item] .item-choice-chest-symbol').length,24);
+  assert.equal(d.querySelectorAll('[data-bag-item] .item-choice-chest-symbol').length,18);
   for(const [id,item] of chests) {
     a.openChoiceChest(id);
     assert.equal(d.querySelector('[data-choice-chest-confirm]').disabled,true);
     const options=[...d.querySelectorAll('[data-choice-chest-option]')];assert.equal(options.length,item.choice_chest.choices.length);
-    assert.ok(options.every(option=>option.querySelector('.item-icon').dataset.itemQuality===item.quality),id);
+    const spec=a.choiceChestSpec(id);
+    for (const option of options) {
+      const choice=option.dataset.choiceChestOption, family=(spec.rules.families||spec.rules.templates)[choice];
+      const grade=spec.minimum_quality?(family.core?'purple':'white'):item.quality;
+      assert.equal(option.querySelector('.item-icon').dataset.itemQuality,grade,`${id} ${choice}`);
+      if (spec.minimum_quality) assert.ok(option.textContent.includes(family.core?'绛紫':'素白'));
+    }
     options[0].click();assert.equal(d.querySelector('[data-choice-chest-confirm]').disabled,false);
   }
   assert.deepEqual(plain(save),before);
@@ -125,6 +132,7 @@ test('chip self-choice includes its selected slot and invalid slot changes are i
   assert.ok([...d.querySelectorAll('.choice-chest-options .item-icon')].every(el=>el.dataset.itemId.split(':')[3]==='6'));
   select=d.querySelector('[data-choice-chest-slot]');select.value='99';select.dispatchEvent(new w.Event('change',{bubbles:true}));
   d.querySelector('[data-choice-chest-option="quantum"]').click();
+  assert.match(d.querySelector('.choice-chest-footer').textContent,/绛紫/);
   const request=a.confirmChoiceChest();assert.deepEqual(calls,[['choice_chest_open',{item_id:id,choice:'quantum',count:6}]]);
   pending.shift()(null);await request;
 });

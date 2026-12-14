@@ -221,7 +221,7 @@ func applyGachaCardExchange(tx *gorm.DB, userID int, state *GachaGameState, i Ga
 	return nil
 }
 
-const gachaInvestmentEdition = 2
+const gachaInvestmentEdition = 3
 
 type GachaCardInvestment struct {
 	Paid map[string]int `json:"paid,omitempty"`
@@ -351,11 +351,14 @@ func initializeGachaInvestments(state *GachaGameState) error {
 	switch state.CardInvestmentEdition {
 	case gachaInvestmentEdition:
 		return validateGachaInvestments(state)
-	case 1:
+	case 1, 2:
 		if err := validateGachaInvestments(state); err != nil {
 			return err
 		}
-		const goldDivisor = 1_000_000 / gachaGoldUnit
+		goldDivisor := 10_000
+		if state.CardInvestmentEdition == 1 {
+			goldDivisor = 1_000_000
+		}
 		for _, own := range state.Girls {
 			if own.Investment == nil || own.Investment.Paid["gold"] == 0 {
 				continue

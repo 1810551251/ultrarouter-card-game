@@ -43,24 +43,6 @@
       "color": "#a94053",
       "emblem": "双翼护住八芒星，正下方悬一枚誓印。"
     },
-    "radiant": {
-      "rank": 7,
-      "name": "曜光",
-      "color": "#5280ca",
-      "emblem": "曜光星冠"
-    },
-    "oracle": {
-      "rank": 9,
-      "name": "神谕",
-      "color": "#bd508e",
-      "emblem": "神谕辉晶"
-    },
-    "genesis": {
-      "rank": 11,
-      "name": "创世",
-      "color": "#c6891f",
-      "emblem": "创世星印"
-    },
     "stellar": {
       "rank": 7,
       "name": "星辉",
@@ -825,7 +807,7 @@
       "icon": "dust",
       "source": "分解闲置灵印：按品质分别获 2、4、8 份；背包满时新掉的灵印也折为粉尘。",
       "use": "打造指定家族的史诗灵印，或参加周常定向精炼。",
-      "effect": "打造交 15 粉尘、40 本系精华和 800 万金币；定向精炼交 10 粉尘与 500 万金币并消耗次数。不同于旧共鸣尘。"
+      "effect": "打造交 15 粉尘、40 本系精华和 800 金币；定向精炼交 10 粉尘与 500 金币并消耗次数。不同于旧共鸣尘。"
     },
     "essence_ember": {
       "name": "炎心精华",
@@ -834,7 +816,7 @@
       "icon": "essence",
       "source": "灼焰地宫及其噩梦裂隙。",
       "use": "打造烈焰灵印，不与其他家族精华混付。",
-      "effect": "40 份配 15 灵印粉尘、800 万金币打造 1 枚本系史诗灵印；其家族效果为技能伤害 +12%。"
+      "effect": "40 份配 15 灵印粉尘、800 金币打造 1 枚本系史诗灵印；其家族效果为技能伤害 +12%。"
     },
     "essence_tide": {
       "name": "潮汐精华",
@@ -843,7 +825,7 @@
       "icon": "essence",
       "source": "潮壁圣殿及其噩梦裂隙。",
       "use": "打造潮汐灵印，不与其他家族精华混付。",
-      "effect": "40 份配 15 灵印粉尘、800 万金币打造 1 枚本系史诗灵印；其家族效果为治疗与护盾 +15%。"
+      "effect": "40 份配 15 灵印粉尘、800 金币打造 1 枚本系史诗灵印；其家族效果为治疗与护盾 +15%。"
     },
     "essence_grove": {
       "name": "森息精华",
@@ -852,7 +834,7 @@
       "icon": "essence",
       "source": "复苏秘林及其噩梦裂隙。",
       "use": "打造森息灵印，不与其他家族精华混付。",
-      "effect": "40 份配 15 灵印粉尘、800 万金币打造 1 枚本系史诗灵印；攻击有机会附加两回合侵蚀。"
+      "effect": "40 份配 15 灵印粉尘、800 金币打造 1 枚本系史诗灵印；攻击有机会附加两回合侵蚀。"
     },
     "essence_astral": {
       "name": "星辉精华",
@@ -861,7 +843,7 @@
       "icon": "essence",
       "source": "折光星殿及其噩梦裂隙。",
       "use": "打造星辉灵印，不与其他家族精华混付。",
-      "effect": "40 份配 15 灵印粉尘、800 万金币打造 1 枚本系史诗灵印；其家族效果为暴击伤害 +20%。"
+      "effect": "40 份配 15 灵印粉尘、800 金币打造 1 枚本系史诗灵印；其家族效果为暴击伤害 +20%。"
     },
     "essence_umbra": {
       "name": "夜蚀精华",
@@ -870,7 +852,7 @@
       "icon": "essence",
       "source": "毒雾墓城及其噩梦裂隙。",
       "use": "打造夜蚀灵印，不与其他家族精华混付。",
-      "effect": "40 份配 15 灵印粉尘、800 万金币打造 1 枚本系史诗灵印；造成生命伤害时按 8% 吸血。"
+      "effect": "40 份配 15 灵印粉尘、800 金币打造 1 枚本系史诗灵印；造成生命伤害时按 8% 吸血。"
     },
     "essence_chrono": {
       "name": "时序精华",
@@ -879,7 +861,7 @@
       "icon": "essence",
       "source": "封时钟塔及其噩梦裂隙。",
       "use": "打造时序灵印，不与其他家族精华混付。",
-      "effect": "40 份配 15 灵印粉尘、800 万金币打造 1 枚本系史诗灵印；初始怒气 +45，普攻额外怒气 +8。"
+      "effect": "40 份配 15 灵印粉尘、800 金币打造 1 枚本系史诗灵印；初始怒气 +45，普攻额外怒气 +8。"
     },
     "shard_dust": {
       "name": "旧通用共鸣尘",
@@ -1228,7 +1210,7 @@
       "category": "forge",
       "quality": "orange",
       "icon": "scroll",
-      "source": "装备铭纹页：5铭纹母版、40辉星铆钉、1000万金币定向刻制。",
+      "source": "装备铭纹页：5铭纹母版、40辉星铆钉、1000金币定向刻制。",
       "use": "同名铭纹进阶材料。",
       "effect": "仅消耗本类型拓片，不消耗其它铭纹。"
     },
@@ -1237,7 +1219,7 @@
       "category": "forge",
       "quality": "orange",
       "icon": "scroll",
-      "source": "装备铭纹页：5铭纹母版、40辉星铆钉、1000万金币定向刻制。",
+      "source": "装备铭纹页：5铭纹母版、40辉星铆钉、1000金币定向刻制。",
       "use": "同名铭纹进阶材料。",
       "effect": "仅消耗本类型拓片，不消耗其它铭纹。"
     },
@@ -1246,7 +1228,7 @@
       "category": "forge",
       "quality": "orange",
       "icon": "scroll",
-      "source": "装备铭纹页：5铭纹母版、40辉星铆钉、1000万金币定向刻制。",
+      "source": "装备铭纹页：5铭纹母版、40辉星铆钉、1000金币定向刻制。",
       "use": "同名铭纹进阶材料。",
       "effect": "仅消耗本类型拓片，不消耗其它铭纹。"
     },
@@ -1273,7 +1255,7 @@
       "category": "gem",
       "quality": "purple",
       "icon": "gem",
-      "source": "星核熔铸；曜光须升华。",
+      "source": "星核熔铸；星辉须升华。",
       "use": "装备至宝石孔；升阶消耗同系列、同品质、同倾向宝石（等级和阶位不限），调谐与重铸消耗星屑。",
       "effect": "品质、倾向、等级、阶位及已保存词条共同决定属性；同族3/6/9件激活星阵，恰为3的倍数数值加成×1.2。"
     },
@@ -1282,7 +1264,7 @@
       "category": "gem",
       "quality": "purple",
       "icon": "gem",
-      "source": "星核熔铸；曜光须升华。",
+      "source": "星核熔铸；星辉须升华。",
       "use": "装备至宝石孔；升阶消耗同系列、同品质、同倾向宝石（等级和阶位不限），调谐与重铸消耗星屑。",
       "effect": "品质、倾向、等级、阶位及已保存词条共同决定属性；同族3/6/9件激活星阵，恰为3的倍数数值加成×1.2。"
     },
@@ -1291,7 +1273,7 @@
       "category": "gem",
       "quality": "purple",
       "icon": "gem",
-      "source": "星核熔铸；曜光须升华。",
+      "source": "星核熔铸；星辉须升华。",
       "use": "装备至宝石孔；升阶消耗同系列、同品质、同倾向宝石（等级和阶位不限），调谐与重铸消耗星屑。",
       "effect": "品质、倾向、等级、阶位及已保存词条共同决定属性；同族3/6/9件激活星阵，恰为3的倍数数值加成×1.2。"
     },
@@ -1300,7 +1282,7 @@
       "category": "gem",
       "quality": "purple",
       "icon": "gem",
-      "source": "星核熔铸；曜光须升华。",
+      "source": "星核熔铸；星辉须升华。",
       "use": "装备至宝石孔；升阶消耗同系列、同品质、同倾向宝石（等级和阶位不限），调谐与重铸消耗星屑。",
       "effect": "品质、倾向、等级、阶位及已保存词条共同决定属性；同族3/6/9件激活星阵，恰为3的倍数数值加成×1.2。"
     },
@@ -1309,7 +1291,7 @@
       "category": "gem",
       "quality": "purple",
       "icon": "gem",
-      "source": "星核熔铸；曜光须升华。",
+      "source": "星核熔铸；星辉须升华。",
       "use": "装备至宝石孔；升阶消耗同系列、同品质、同倾向宝石（等级和阶位不限），调谐与重铸消耗星屑。",
       "effect": "品质、倾向、等级、阶位及已保存词条共同决定属性；同族3/6/9件激活星阵，恰为3的倍数数值加成×1.2。"
     },
@@ -1332,7 +1314,7 @@
       "effect": "2分解星屑兑换1份；用于熔铸和升华。"
     },
     "gem_stellar_core": {
-      "name": "曜光核心",
+      "name": "星辉核心",
       "category": "forge",
       "quality": "stellar",
       "icon": "crystal",
@@ -1431,7 +1413,7 @@
       "effect": "用于芯片V4培养"
     },
     "chip_core_stellar": {
-      "name": "曜光升华核心",
+      "name": "星辉升华核心",
       "category": "forge",
       "quality": "purple",
       "icon": "crystal",
@@ -1449,7 +1431,7 @@
       "effect": "用于芯片V4培养"
     },
     "chip_core_apocalypse": {
-      "name": "神谕升华核心",
+      "name": "天启升华核心",
       "category": "forge",
       "quality": "purple",
       "icon": "crystal",
@@ -1467,7 +1449,7 @@
       "effect": "用于芯片V4培养"
     },
     "chip_core_origin": {
-      "name": "创世升华核心",
+      "name": "太初升华核心",
       "category": "forge",
       "quality": "purple",
       "icon": "crystal",
@@ -1826,10 +1808,11 @@
       "quality": "stellar",
       "icon": "choice_chest",
       "source": "兑换码礼包与 GM 专属补给。",
-      "use": "自选一件星辉宝石。旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
-      "effect": "旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
+      "use": "消耗1个宝箱，自选1件宝石。",
+      "effect": "暂时只获得所选品类的最低品质。普通宝石为素白，核心宝石为绛紫。",
       "choice_chest": {
         "kind": "gems",
+        "minimum_quality": true,
         "choices": [
           "amber",
           "amethyst",
@@ -1946,10 +1929,11 @@
       "quality": "stellar",
       "icon": "choice_chest",
       "source": "",
-      "use": "自选一件星辉芯片。旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
-      "effect": "旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
+      "use": "消耗1个宝箱，自选1件芯片，可选择1–6号位。",
+      "effect": "暂时只获得所选品类的最低品质。普通芯片为素白，核心芯片为绛紫。",
       "choice_chest": {
         "kind": "chips",
+        "minimum_quality": true,
         "choices": [
           "aegis",
           "bastion",
@@ -2006,10 +1990,11 @@
       "quality": "apocalypse",
       "icon": "choice_chest",
       "source": "",
-      "use": "自选一件天启芯片。旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
-      "effect": "旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
+      "use": "消耗1个宝箱，自选1件芯片，可选择1–6号位。",
+      "effect": "暂时只获得所选品类的最低品质。普通芯片为素白，核心芯片为绛紫。",
       "choice_chest": {
         "kind": "chips",
+        "minimum_quality": true,
         "choices": [
           "aegis",
           "bastion",
@@ -2066,10 +2051,11 @@
       "quality": "origin",
       "icon": "choice_chest",
       "source": "兑换码礼包与 GM 专属补给。",
-      "use": "自选一件太初芯片。旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
-      "effect": "旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
+      "use": "消耗1个宝箱，自选1件芯片，可选择1–6号位。",
+      "effect": "暂时只获得所选品类的最低品质。普通芯片为素白，核心芯片为绛紫。",
       "choice_chest": {
         "kind": "chips",
+        "minimum_quality": true,
         "choices": [
           "aegis",
           "bastion",
@@ -2166,10 +2152,11 @@
       "quality": "stellar",
       "icon": "choice_chest",
       "source": "",
-      "use": "自选一件星辉奇物。旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
-      "effect": "旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
+      "use": "消耗1个宝箱，自选1件奇物。",
+      "effect": "暂时只获得奇物的最低品质，即素白。",
       "choice_chest": {
         "kind": "curios",
+        "minimum_quality": true,
         "choices": [
           "01",
           "02",
@@ -2236,10 +2223,11 @@
       "quality": "apocalypse",
       "icon": "choice_chest",
       "source": "兑换码礼包与 GM 专属补给。",
-      "use": "自选一件天启奇物。旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
-      "effect": "旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。",
+      "use": "消耗1个宝箱，自选1件奇物。",
+      "effect": "暂时只获得奇物的最低品质，即素白。",
       "choice_chest": {
         "kind": "curios",
+        "minimum_quality": true,
         "choices": [
           "01",
           "02",
@@ -2262,8 +2250,8 @@
       "icon": "supply",
       "source": "活动礼包与旧库存。",
       "use": "在背包中选择数量并打开。",
-      "effect": "每袋获得 50 亿金币。",
-      "gold_value": 5000000000
+      "effect": "每袋获得 500,000 金币。",
+      "gold_value": 500000
     },
     "s_choice_chest": {
       "name": "S 卡自选箱",
@@ -2283,7 +2271,7 @@
     "all_card_choice_chest": {
       "name": "全卡牌自选箱",
       "category": "supply",
-      "quality": "genesis",
+      "quality": "origin",
       "icon": "choice_chest",
       "sprite": "summon_sr_choice",
       "source": "活动礼包",
@@ -2698,186 +2686,6 @@
         ]
       },
       "sprite": "cultivation_choice_chest"
-    },
-    "gem_choice_chest_radiant": {
-      "name": "曜光宝石自选宝箱",
-      "category": "supply",
-      "quality": "radiant",
-      "icon": "choice_chest",
-      "source": "活动礼包",
-      "use": "自选一件曜光宝石，初始等级 1、阶位 1。",
-      "effect": "品质固定，属性与成长按所选系列结算。",
-      "choice_chest": {
-        "kind": "gems",
-        "choices": [
-          "amber",
-          "amethyst",
-          "cinder",
-          "garnet",
-          "jade",
-          "moon",
-          "nightprism",
-          "obsidian",
-          "orbit",
-          "ruby",
-          "sapphire",
-          "stormglass",
-          "tideglass",
-          "verdant",
-          "wind"
-        ]
-      },
-      "sprite": "gem_choice_chest_radiant"
-    },
-    "chip_choice_chest_radiant": {
-      "name": "曜光芯片自选宝箱",
-      "category": "supply",
-      "quality": "radiant",
-      "icon": "choice_chest",
-      "source": "活动礼包",
-      "use": "自选一件曜光芯片，初始等级 1、阶位 1。",
-      "effect": "品质固定，属性与成长按所选系列结算。",
-      "choice_chest": {
-        "kind": "chips",
-        "choices": [
-          "aegis",
-          "bastion",
-          "beacon",
-          "dash",
-          "edge",
-          "flux",
-          "melt",
-          "nova",
-          "phase",
-          "prism",
-          "protocol",
-          "quantum",
-          "regen",
-          "rift",
-          "tempo"
-        ]
-      },
-      "sprite": "chip_choice_chest_radiant"
-    },
-    "curio_choice_chest_radiant": {
-      "name": "曜光奇物自选宝箱",
-      "category": "supply",
-      "quality": "radiant",
-      "icon": "choice_chest",
-      "source": "活动礼包",
-      "use": "自选一件曜光奇物，初始等级 1、阶位 1。",
-      "effect": "品质固定，属性与成长按所选系列结算。",
-      "choice_chest": {
-        "kind": "curios",
-        "choices": [
-          "01",
-          "02",
-          "03",
-          "04",
-          "05",
-          "06",
-          "07",
-          "08",
-          "09",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16",
-          "17",
-          "18",
-          "19",
-          "20"
-        ]
-      },
-      "sprite": "curio_choice_chest_radiant"
-    },
-    "chip_choice_chest_oracle": {
-      "name": "神谕芯片自选宝箱",
-      "category": "supply",
-      "quality": "oracle",
-      "icon": "choice_chest",
-      "source": "活动礼包",
-      "use": "自选一件神谕芯片，初始等级 1、阶位 1。",
-      "effect": "品质固定，属性与成长按所选系列结算。",
-      "choice_chest": {
-        "kind": "chips",
-        "choices": [
-          "aegis",
-          "bastion",
-          "beacon",
-          "dash",
-          "edge",
-          "flux",
-          "melt",
-          "nova",
-          "phase",
-          "prism",
-          "protocol",
-          "quantum",
-          "regen",
-          "rift",
-          "tempo"
-        ]
-      },
-      "sprite": "chip_choice_chest_oracle"
-    },
-    "curio_choice_chest_oracle": {
-      "name": "神谕奇物自选宝箱",
-      "category": "supply",
-      "quality": "oracle",
-      "icon": "choice_chest",
-      "source": "活动礼包",
-      "use": "自选一件神谕奇物，初始等级 1、阶位 1。",
-      "effect": "品质固定，属性与成长按所选系列结算。",
-      "choice_chest": {
-        "kind": "curios",
-        "choices": [
-          "01",
-          "02",
-          "03",
-          "04",
-          "05",
-          "06",
-          "07",
-          "08",
-          "09",
-          "10"
-        ]
-      },
-      "sprite": "curio_choice_chest_oracle"
-    },
-    "chip_choice_chest_genesis": {
-      "name": "创世芯片自选宝箱",
-      "category": "supply",
-      "quality": "genesis",
-      "icon": "choice_chest",
-      "source": "活动礼包",
-      "use": "自选一件创世芯片，初始等级 1、阶位 1。",
-      "effect": "品质固定，属性与成长按所选系列结算。",
-      "choice_chest": {
-        "kind": "chips",
-        "choices": [
-          "aegis",
-          "bastion",
-          "beacon",
-          "dash",
-          "edge",
-          "flux",
-          "melt",
-          "nova",
-          "phase",
-          "prism",
-          "protocol",
-          "quantum",
-          "regen",
-          "rift",
-          "tempo"
-        ]
-      },
-      "sprite": "chip_choice_chest_genesis"
     }
   }
 }

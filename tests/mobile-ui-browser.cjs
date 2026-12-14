@@ -180,8 +180,9 @@ async function interactions(page, viewport) {
   });
   await check('choice-chests-search-batch-and-close',async()=>{
     await page.evaluate(()=>{nav('page-bag');openChoiceChest('ssr_choice_chest');});
-    assert.equal(await page.locator('[data-choice-chest-search]').count(),0);
-    assert.equal(await page.locator('.choice-chest-loot [data-item-id="shard:c16"]:visible').count(),1);
+    await page.locator('[data-choice-chest-search]').fill('c04');
+    assert.equal(await page.locator('[data-choice-chest-option]:visible').count(),1);
+    await page.locator('[data-choice-chest-option="c04"]').click();
     assert.equal(await page.locator('[data-choice-chest-confirm]').isEnabled(),true);
     await measure(page,'ssr-choice','#modal-box');
     await page.evaluate(()=>{closeModal();openChoiceChest('cultivation_choice_chest');});

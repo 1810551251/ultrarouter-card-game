@@ -184,31 +184,31 @@ func TestGachaCardRebirthConvertsOldGoldBeforeNewSpending(t *testing.T) {
 	own.Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 500_000_000, "field_notes": 2}}
 	gold, books := state.Gold, state.Mats["field_notes"]
 	require.NoError(t, initializeGachaInvestments(state))
-	require.Equal(t, 2, state.CardInvestmentEdition)
-	require.Equal(t, map[string]int{"gold": 5_000_000, "field_notes": 2}, own.Investment.Paid)
+	require.Equal(t, gachaInvestmentEdition, state.CardInvestmentEdition)
+	require.Equal(t, map[string]int{"gold": 500, "field_notes": 2}, own.Investment.Paid)
 	intent := GachaActionIntent{Action: "talent", GirlID: &id}
 	before := beginGachaCardSpend(state, intent)
 	state.Gold -= 500 * gachaGoldUnit
 	require.NoError(t, before.record(state, intent))
 	require.NoError(t, initializeGachaInvestments(state))
-	require.Equal(t, 10_000_000, own.Investment.Paid["gold"])
+	require.Equal(t, 1000, own.Investment.Paid["gold"])
 	out := &GachaActionResult{}
 	require.NoError(t, resetGachaCard(state, gachaGirl(id), own, out, false))
-	require.Contains(t, out.Drops, "金币 +10000000")
-	require.Equal(t, gold+5_000_000, state.Gold)
+	require.Contains(t, out.Drops, "金币 +1000")
+	require.Equal(t, gold+500, state.Gold)
 	require.Equal(t, books+2, state.Mats["field_notes"])
 	require.ErrorIs(t, resetGachaCard(state, gachaGirl(id), own, out, false), ErrGachaCultivationLocked)
 }
 
 func TestGachaInvestmentGoldRoundingAndValidation(t *testing.T) {
 	state := newGachaState(time.Now())
-	state.CardInvestmentEdition = 1
+	state.CardInvestmentEdition = 2
 	state.Girls["c01"].Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 99, "field_notes": 1}}
 	state.Girls["c08"].Investment = &GachaCardInvestment{Paid: map[string]int{"gold": gachaMaxGold + 1}}
 	require.ErrorIs(t, initializeGachaInvestments(state), ErrGachaRunState)
-	require.Equal(t, 1, state.CardInvestmentEdition)
+	require.Equal(t, 2, state.CardInvestmentEdition)
 	require.Equal(t, 99, state.Girls["c01"].Investment.Paid["gold"])
-	state.Girls["c08"].Investment.Paid["gold"] = 199
+	state.Girls["c08"].Investment.Paid["gold"] = 19_999
 	for range 2 {
 		require.NoError(t, initializeGachaInvestments(state))
 		require.Equal(t, map[string]int{"field_notes": 1}, state.Girls["c01"].Investment.Paid)

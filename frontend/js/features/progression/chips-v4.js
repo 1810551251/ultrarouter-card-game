@@ -14,10 +14,9 @@ function chipIdentity(key){
  return chipKey(i)===key?i:null;
 }
 function chipXPNeed(i){const q=chipRules().qualities[i.grade];return i.level>=150?0:Math.ceil((40+12*(i.level-1)+2*(i.level-1)**2)*q.cost*(chipRules().families[i.family].core?1.5:1));}
-function chipRankCost(i){const grade=chipRules().qualities[i.grade].flat_only?6:i.grade;return grade>=7||i.rank>=60?0:Math.ceil(Math.ceil(i.rank/5)*chipRules().rank_factors[grade]);}
+function chipRankCost(i){return i.grade>=7||i.rank>=60?0:Math.ceil(Math.ceil(i.rank/5)*chipRules().rank_factors[i.grade]);}
 function chipInvestedXP(i){let xp=i.xp||0;for(let l=1;l<i.level;l++)xp+=chipXPNeed({...i,level:l});return xp;}
-function chipFodderXP(i){return 10*2**({stellar:7,apocalypse:9,origin:11}[i.quality]??i.grade)+Math.floor(chipInvestedXP(i)*7/100);}
-function chipCoreKey(id){return 'chip_core_'+({radiant:'stellar',oracle:'apocalypse',genesis:'origin'}[id]||id);}
+function chipFodderXP(i){return 10*2**i.grade+Math.floor(chipInvestedXP(i)*7/100);}
 function chipName(i){return `${chipRules().qualities[i.grade].name}·${chipRules().families[i.family].name}·${i.position}号`;}
 function chipFixedBase(q,level,rank,scale){
  const l=level-1,k=1+.1*Math.floor(rank/5),reference=Math.floor(12*q.base+1.2*q.growth*l+.005*q.acceleration*l*l);
@@ -29,17 +28,15 @@ function chipFixedStat(grade,level,rank,stat,scale){
  return Math.max(floor,chipFixedBase(r.qualities[grade],level,rank,scale));
 }
 function chipFlat(i){
- const quality=chipRules().qualities[i.grade];
  const flat=Object.fromEntries(Object.entries([{atk:1},{hp:4},{def:.65},{atk:.6,hp:2.4},{hp:2.4,def:.4},{atk:.5,hp:2,def:.33}][i.position-1]).map(([k,n])=>{
-  return [k,quality.flat_only?quality.base+i.level+i.rank-2:chipFixedStat(i.grade,i.level,i.rank,k,n)];
+  return [k,chipFixedStat(i.grade,i.level,i.rank,k,n)];
  }));
- if(!quality.flat_only&&i.family==='tempo'&&chipRules().families[i.family].basic_only)flat.spd=1+i.grade;
+ if(i.family==='tempo'&&chipRules().families[i.family].basic_only)flat.spd=1+i.grade;
  return flat;
 }
 function chipText(values){return Object.entries(values).filter(([,v])=>v).map(([k,v])=>`${chipRules().effect_names[k]||'协议效果'} +${Number(v.toFixed(2))}${['shield_strip','shield_cut','heal_cut','counter_cut'].includes(k)?'%':''}`).join(' · ');}
 function chipSecondaryText(chip) {
  const rules = chipRules(), quality = rules.qualities[chip.grade];
- if (quality.flat_only) return '';
  if (rules.families[chip.family].basic_only) {
   const base = cultivationRules()?.artifacts?.chip_sets?.[chip.family]?.base;
   return base && base.stat !== 'spd' ? workshopEffect(base) : '';
@@ -53,7 +50,7 @@ function chipSecondaryText(chip) {
  }
  const rankMultiplier = [1, 1.15, 1.3, 1.6, 2][Math.floor(chip.rank / 15)];
  const slotMultiplier = [1.3, 1.2, 1.1, 1, 1, 1][chip.position - 1];
- const qualityMultiplier = chip.quality === 'genesis' ? 1.1 : 1;
+ const qualityMultiplier = chip.quality === 'origin' ? 1.1 : 1;
  const programPower = Math.min(20, quality.program_power * (1 + .05 * Math.floor(chip.level / 25)) * rankMultiplier * slotMultiplier * qualityMultiplier);
  for (const [stat, value] of Object.entries(program?.effects || {})) {
   add(stat, value * (['double_crit_leech', 'debuff_immune'].includes(stat) ? 1 : programPower));
@@ -141,13 +138,13 @@ function chipExchangePanel(){
  const coreChoices=coreFamilies.flatMap(([f,v])=>Array.from({length:6},(_,idx)=>{const item=chipTemplate(f,'purple',idx+1);return {key:chipKey(item),name:`${v.name} ${idx+1}号`,unit:chipCurrency(item,12),cur:'码片'};}));
  const matItems=[
   {key:'chip_shard',name:Store.profile?.items?.items?.chip_shard?.name||'芯片升华碎片',unit:2,cur:'码片',bal:dust,owned:SAVE.mats.chip_shard||0},
-  ...r.qualities.slice(7).filter(q=>!q.flat_only).map((q,n)=>({key:chipCoreKey(q.id),name:Store.profile?.items?.items?.[chipCoreKey(q.id)]?.name||`${q.name}升华核心`,unit:4096*(n+1),cur:'码片',bal:dust,owned:SAVE.mats[chipCoreKey(q.id)]||0})),
+  ...r.qualities.slice(7).map((q,n)=>({key:`chip_core_${q.id}`,name:Store.profile?.items?.items?.[`chip_core_${q.id}`]?.name||`${q.name}升华核心`,unit:4096*(n+1),cur:'码片',bal:dust,owned:SAVE.mats[`chip_core_${q.id}`]||0})),
   ...['chip_xp_2','chip_xp_3'].map(key=>({key,name:Store.profile?.items?.items?.[key]?.name||`${r.stones[key]}经验芯片强化石`,unit:r.stones[key]/r.stones.chip_xp_1,cur:'初级石',bal:stone1,owned:SAVE.mats[key]||0}))
  ];
  const choices=[...coreChoices,...matItems],chosen=choices.find(item=>item.key===view?.chipExchangeChoice)||choices[0];
  return `<div class="art-mgmt-card">
   <div class="art-sec-head"><h4>码片与核心兑换台</h4><div class="art-preset-group">${[1,10,50,100].map(n=>`<button type="button" class="art-preset-btn ${batchN===n?'is-accent':''}" onclick="setChipExchangeBatch(${n})">×${n}</button>`).join('')}</div></div>
-  <p class="art-note">现有码片 ${dust.toLocaleString()} · 初级芯片石 ${stone1.toLocaleString()}。核心系列从绛紫获取，可聚合至绯红，再升华至创世。</p>
+  <p class="art-note">现有码片 ${dust.toLocaleString()} · 初级芯片石 ${stone1.toLocaleString()}。核心系列从绛紫获取，可聚合至绯红，再升华至太初。</p>
   <div class="art-sub-tabs" role="group" aria-label="核心芯片兑换槽位">${[1,2,3,4,5,6].map(pos=>`<button type="button" class="art-preset-btn ${coreSlot===pos?'is-accent':''}" onclick="setChipExchangeSlot(${pos})">${pos}号核心</button>`).join('')}</div>
   <div class="art-shop-grid">
    ${coreFamilies.map(([f,v])=>{
@@ -204,7 +201,7 @@ function chipWorkshopPanel(view,girl){
   let ascendHtml='';
   if(i.grade>=6&&i.grade<11){
    const ai=i.grade-6,nextQ=r.qualities[i.grade+1],needRank=r.ascend_ranks[ai],needCopies=r.ascend_copies[ai],needShards=fam.core?Math.floor((r.ascend_shards[ai]*3+1)/2):r.ascend_shards[ai];
-   const redBlanks=chipBlankCount(i.base,'red'),coreOwned=SAVE.mats[chipCoreKey(nextQ.id)]||0;
+   const redBlanks=chipBlankCount(i.base,'red'),coreOwned=SAVE.mats[`chip_core_${nextQ.id}`]||0;
    ascendHtml=`<div class="art-card-block art-ascend-block">
     <div class="art-sec-head"><h5>超限升华 · 晋升${esc(nextQ.name)}</h5><span class="art-pill-meta">继承等级、阶位、程序、主频与已解锁模块</span></div>
     <div class="art-req-chips">
@@ -217,8 +214,7 @@ function chipWorkshopPanel(view,girl){
     ${button('ascend',`升华至${nextQ.name} · 绯红副本×${needCopies}＋${nextQ.name}核心×1＋碎片×${needShards}`,i.level===150&&i.rank>=needRank&&redBlanks>=needCopies&&coreOwned>=1&&shards>=needShards)}
    </div>`;
   }
-  details=q.flat_only?`<div class="art-card-block"><h5>${esc(chipName(i))} · Lv.${i.level} / ${i.rank}阶</h5><p>${esc(chipText(chipFlat(i)))}</p><p>仅基础属性，每升一级或一阶 +1。</p>${feedUI}
-   ${chipRankCost(i)?artifactRankPicker('chips',i,chipRankCost(i))+button('rank',`升至${i.rank+1}阶 · 同款 ×${chipRankCost(i)}`,!!artifactRankSelection('chips',i,chipRankCost(i))):'阶位已满'}</div>`:`
+  details=`
    <div class="art-hero-card" data-artifact-quality="${esc(i.quality)}">
     <div class="art-hero-icon">${chipIconMarkup(i)}</div>
     <div class="art-hero-meta">
@@ -240,7 +236,7 @@ function chipWorkshopPanel(view,girl){
     <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每5阶固定底座 +10% · 经验 ${i.xp}/${chipXPNeed(i)||'满级'}</span></div>
     ${feedUI}
     <div class="art-rank-wrap">
-     ${chipRankCost(i)?`${artifactRankPicker('chips',i,chipRankCost(i))}<div class="ws-actions">${button('rank',`升至${i.rank+1}阶 · 同款副本${chipRankCost(i)}件`,!!artifactRankSelection('chips',i,chipRankCost(i)))}</div>`:'<p class="art-note">此品质或阶位不再继续升阶；曜光及以上高阶品质完整继承绯红阶段的阶位。</p>'}
+     ${chipRankCost(i)?`${artifactRankPicker('chips',i,chipRankCost(i))}<div class="ws-actions">${button('rank',`升至${i.rank+1}阶 · 同款副本${chipRankCost(i)}件`,!!artifactRankSelection('chips',i,chipRankCost(i)))}</div>`:'<p class="art-note">此品质或阶位不再继续升阶；星辉及以上高阶品质完整继承绯红阶段的阶位。</p>'}
     </div>
    </div>
    ${fam.basic_only?'<p class="art-note" data-basic-artifact>基础系列：升级、升阶与升华提升基础属性；特殊程序、主频、模块与共鸣由新系列承接。</p>':`<div class="art-card-block">
@@ -354,7 +350,7 @@ function chipWorkshopPanel(view,girl){
    <output class="art-refund-preview" data-chip-salvage-preview>预计返还：码片 ×${salvageDustUnit.toLocaleString()} · 芯片经验储备 +${salvageXPUnit.toLocaleString()}</output>`:`<p class="art-empty-inline">请先在左侧芯片背包点选有库存的新版芯片（已装配芯片受保护不会误拆）。</p>`}
    ${button('salvage',selected&&selCount>0?'分解所选芯片 · 返还码片与70%经验':'分解所选库存芯片',!!selected&&selCount>0)}
   </div>
-  ${selected&&r.qualities[selected.grade]?.flat_only?'':`<div class="art-mgmt-card">
+  <div class="art-mgmt-card">
    <div class="art-sec-head"><h4>编号转码与三合一聚合</h4><span class="art-pill-meta">转码改槽位 · 3件未培养同款升品质</span></div>
    <div class="art-sub-tabs" role="group" aria-label="目标芯片槽位">${[1,2,3,4,5,6].map(n=>`<button type="button" class="art-preset-btn ${String(n)===String(transcodePos)?'is-accent':''}" onclick="pickChipTranscodePos('${n}')" ${selected?.position===n?'disabled':''}>转至${n}号</button>`).join('')}</div>
    <div class="art-inline-bar">
@@ -363,7 +359,7 @@ function chipWorkshopPanel(view,girl){
    </div>
    ${selected?`<div class="art-req-chips"><span class="${aggBlanks>=3?'is-met':'is-miss'}">未培养同款副本 ${aggBlanks}/3</span><span class="${selected.grade<6?'is-met':'is-miss'}">${selected.grade<6?`可聚合晋升 ${esc(r.qualities[selected.grade+1].name)}`:'绯红及以上请通过超限升华晋升'}</span></div>`:''}
    ${button('aggregate','三片同款聚合 · 仅消耗未培养副本',!!selected&&selected.grade<6&&aggBlanks>=3&&selected.level===1&&selected.rank===1&&selected.xp===0)}
-  </div>`}
+  </div>
   <div class="art-mgmt-card">
    <div class="art-sec-head"><h4>旧版芯片无损转换</h4><span class="art-pill-meta">免费继承等级与阶位</span></div>
    <div class="art-inline-bar">
@@ -380,7 +376,7 @@ function chipWorkshopPanel(view,girl){
   <div class="art-card-block">
    <div class="art-sec-head"><h5>品质共鸣与双修协议配置</h5><span class="art-pill-meta">双修最多选 2 条（已选 ${activeProtocols.length}/2，未选则自动）</span></div>
    <div class="art-inline-bar">
-    <div class="art-choice-cards" role="group" aria-label="芯片品质共鸣">${[['auto','自动最高'],...r.qualities.filter(q=>!q.flat_only).map(q=>[q.id,q.name])].map(([key,label])=>`<button type="button" class="art-preset-btn" data-chip-resonance-card="${key}" aria-pressed="${resonanceChoice===key}" onclick="pickChipResonance('${key}')">${esc(label)}</button>`).join('')}</div>
+    <div class="art-choice-cards" role="group" aria-label="芯片品质共鸣">${[['auto','自动最高'],...r.qualities.map(q=>[q.id,q.name])].map(([key,label])=>`<button type="button" class="art-preset-btn" data-chip-resonance-card="${key}" aria-pressed="${resonanceChoice===key}" onclick="pickChipResonance('${key}')">${esc(label)}</button>`).join('')}</div>
     <button type="button" class="art-selection-summary" data-chip-resonance value="${esc(resonanceChoice)}" disabled>当前选择：${esc(r.qualities.find(q=>q.id===resonanceChoice)?.name||'自动最高')}</button>
     ${button('resonate','保存品质共鸣')}
    </div>
@@ -494,8 +490,6 @@ function chipCopies(i,count,blank=false,quality=i.quality){const result={};let l
 async function chipAction(action){
  const view=currentWorkshop();if(!view||view.tab!=='chips')return;const info=workshopSlotInfo(view),own=SAVE.girls[view.id],i=chipIdentity(own.chips?.[view.slot-1]),selected=chipIdentity(view.item)||info.selected?.refine,q=s=>document.querySelector(`[data-chip-${s}]`)?.value;
  let fields={girl_id:view.id,count:view.slot,item_id:i&&chipKey(i)};
- if(i&&chipRules().qualities[i.grade].flat_only&&['program','frequency','reforge','choose','ascend'].includes(action))return;
- if(selected&&chipRules().qualities[selected.grade]?.flat_only&&['transcode','aggregate'].includes(action))return;
  if(i&&chipRules().families[i.family].basic_only&&['program','frequency','reforge','choose'].includes(action))return;
  if(action==='cancel')fields={};else if(action==='equip'){if(!selected)return;return chipMutate('chip_equip',{girl_id:view.id,count:view.slot,item_id:chipKey(selected)});}else if(action==='remove')return chipMutate('chip_remove',{girl_id:view.id,count:view.slot});else if(action==='lock')return chipMutate('chip_lock',{girl_id:view.id,count:view.slot,enabled:!info.locked});
  else if(action==='convert'){if(!q('legacy'))return;fields={item_id:q('legacy'),count:1};}

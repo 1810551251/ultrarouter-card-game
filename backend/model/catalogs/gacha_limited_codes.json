@@ -1,12 +1,1 @@
-[
-  {
-    "id": "test-hongbao-20261213",
-    "code": "TESTHB10000",
-    "name": "抢红包测试礼包",
-    "starts": "2026-12-13",
-    "ends": "2026-12-31",
-    "stock": 1,
-    "exact_gold": true,
-    "resources": {"gold": 10000, "stamina_pack_30": 1}
-  }
-]
+[]

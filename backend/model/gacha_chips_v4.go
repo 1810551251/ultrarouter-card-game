@@ -12,7 +12,6 @@ import (
 )
 
 type GachaChipQuality struct {
-	FlatOnly       bool    `json:"flat_only,omitempty"`
 	ID             string  `json:"id"`
 	Name           string  `json:"name"`
 	Base           float64 `json:"base"`
@@ -97,11 +96,11 @@ var gachaChips = func() GachaChipRules {
 	if err := common.Unmarshal(gachaChipV4JSON, &r); err != nil {
 		panic(err)
 	}
-	if r.Version != 4 || len(r.Qualities) != 15 || len(r.Families) != 15 || len(r.Programs) != 42 || len(r.Frequencies) != 6 || len(r.Sets) != 15 || len(r.Pairs) != 9 || len(r.Triples) != 4 || len(r.Resonances) != 12 || len(r.RankFactors) != 7 || len(r.AscendRanks) != 5 || len(r.AscendCopies) != 5 || len(r.AscendShards) != 5 {
+	if r.Version != 4 || len(r.Qualities) != 12 || len(r.Families) != 15 || len(r.Programs) != 42 || len(r.Frequencies) != 6 || len(r.Sets) != 15 || len(r.Pairs) != 9 || len(r.Triples) != 4 || len(r.Resonances) != 12 || len(r.RankFactors) != 7 || len(r.AscendRanks) != 5 || len(r.AscendCopies) != 5 || len(r.AscendShards) != 5 {
 		panic("invalid chip V4 catalog")
 	}
 	for _, q := range r.Qualities {
-		if q.Base <= 0 || q.Cost <= 0 || q.FlatOnly != retiredQuality(q.ID) || !q.FlatOnly && q.K <= 0 || q.Frequencies < 1 || q.Frequencies > 4 || q.Modules < 0 || q.Modules > 6 {
+		if q.Base <= 0 || q.Cost <= 0 || q.K <= 0 || q.Frequencies < 1 || q.Frequencies > 4 || q.Modules < 0 || q.Modules > 6 {
 			panic("invalid chip quality")
 		}
 	}
@@ -211,9 +210,6 @@ func chipInvestedXP(item gachaArtifactKey) int {
 }
 func chipRankCost(item gachaArtifactKey) int {
 	q := chipQualityIndex(item.Quality)
-	if retiredQuality(item.Quality) {
-		q = chipQualityIndex("red")
-	}
 	if q < 0 || q >= 7 || item.Rank >= 60 {
 		return 0
 	}
@@ -287,7 +283,7 @@ func chipEffectScale(item gachaArtifactKey) float64 {
 	milestone := []float64{1, 1.15, 1.3, 1.6, 2}[item.Rank/15]
 	bias := []float64{1.3, 1.2, 1.1, 1, 1, 1}[item.ChipV4.Slot-1]
 	origin := 1.0
-	if item.Quality == "genesis" {
+	if item.Quality == "origin" {
 		origin = 1.1
 	}
 	return min(20, q.ProgramPower*(1+.05*float64(item.Level/25))*milestone*bias*origin)
@@ -317,9 +313,6 @@ func chipItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
 	q := gachaChips.Qualities[chipQualityIndex(item.Quality)]
 	l := float64(item.Level - 1)
 	bases := []map[string]float64{{"atk": 1}, {"hp": 4}, {"def": .65}, {"atk": .6, "hp": 2.4}, {"hp": 2.4, "def": .4}, {"atk": .5, "hp": 2, "def": .33}}
-	if q.FlatOnly {
-		return basicQualityStats(q.Base, item.Level, item.Rank, bases[c.Slot-1]), bonus
-	}
 	for k, v := range bases[c.Slot-1] {
 		flat[k] = chipFixedStat(chipQualityIndex(item.Quality), item.Level, item.Rank, k, v)
 	}
@@ -402,11 +395,6 @@ func chipEquippedBonus(own *GachaOwnedGirl, growth ...float64) GachaChipLedger {
 			continue
 		}
 		f, v := chipItemBonus(item)
-		if retiredQuality(item.Quality) {
-			flat.add(f, 1)
-			prior = nil
-			continue
-		}
 		flat.add(f, factor)
 		b.add(gachaStarBonus(v, factor), 1)
 		families[item.Family] = append(families[item.Family], item)
@@ -584,7 +572,7 @@ func chipEquippedBonus(own *GachaOwnedGirl, growth ...float64) GachaChipLedger {
 			selected = i
 		}
 	}
-	if i := chipQualityIndex(own.ChipResonance); i >= 0 && i < len(grades) && grades[i] >= 2 {
+	if i := chipQualityIndex(own.ChipResonance); i >= 0 && grades[i] >= 2 {
 		selected = i
 	}
 	if selected >= 0 {

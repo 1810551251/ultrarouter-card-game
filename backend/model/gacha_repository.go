@@ -49,7 +49,7 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	if state.Girls == nil || state.Mats == nil || state.Stars == nil || state.Cleared == nil || state.StaminaMax != 120 || state.Stamina < 0 || state.Stamina > gachaMaxResource || state.Gold < 0 || state.Gold > gachaMaxGold || state.Token < 0 || state.Token > gachaMaxResource || state.Multi < 0 || state.Multi > gachaMaxResource {
 		return nil, nil, ErrGachaRunState
 	}
-	if err := stripRetiredEquipment(&state); err != nil {
+	if err := restoreGachaEquipment(&state); err != nil {
 		return nil, nil, err
 	}
 	if err := normalizeGachaArtifacts(&state); err != nil {

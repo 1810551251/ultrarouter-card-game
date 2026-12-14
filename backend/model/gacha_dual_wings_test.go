@@ -117,8 +117,12 @@ func TestDualWingsReplacementKeepsOnlyOriginalMembersOnFrozenTalents(test *testi
 			frozen := saved.state()
 			units, err := gachaSquadUnits(frozen, "ally", "a")
 			require.NoError(test, err)
-			require.Zero(test, units[0].skillBoost)
-			require.InDelta(test, .05, units[1].skillBoost, 1e-9)
+			modern := *frozen
+			modern.previousTalent = false
+			current, err := gachaSquadUnits(&modern, "ally", "a")
+			require.NoError(test, err)
+			require.Equal(test, current[0].skillBoost, units[0].skillBoost)
+			require.InDelta(test, current[1].skillBoost+.05*frozen.starFactors("c05", frozen.Girls["c05"]).B, units[1].skillBoost, 1e-9)
 			if path == "nova" {
 				require.Equal(test, gachaRoleBonus{"atk": 800}, frozen.roleAwakeningBonus(0))
 			} else {
