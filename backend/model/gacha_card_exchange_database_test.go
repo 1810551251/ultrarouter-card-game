@@ -232,7 +232,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		state := gachaState(t, user.Id, now)
 		id := state.Squad[0]
 		state.CardInvestmentEdition = 1
-		state.Girls[id].Investment = &model.GachaCardInvestment{Paid: map[string]int{"gold": 500_000_000, "field_notes": 2}}
+		state.Girls[id].Investment = &model.GachaCardInvestment{Paid: map[string]int{"gold": 500, "field_notes": 2}}
 		seedGachaState(t, user.Id, state)
 		for range 2 {
 			preview := gachaState(t, user.Id, now)
