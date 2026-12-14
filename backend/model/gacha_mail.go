@@ -1,7 +1,9 @@
 package model
 
 import (
+	"crypto/sha256"
 	_ "embed"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"maps"
@@ -56,6 +58,7 @@ var gachaGiftCodes = func() []gachaGiftCode {
 		panic(err)
 	}
 	for _, gift := range codes {
+		scaleGachaGold(gift.Resources)
 		for id := range gift.Resources {
 			if strings.HasPrefix(id, "shard:") {
 				panic("gift codes cannot replace card acquisition sources")
@@ -82,7 +85,7 @@ func syncGachaMailbox(state *GachaGameState) error {
 		}
 		seen[message.ID] = true
 		for resource, amount := range message.Resources {
-			if _, ok := gachaIssuedResource(state, resource); !ok || amount < 1 || amount > gachaMaxResource {
+			if _, ok := gachaIssuedResource(state, resource); !ok || amount < 1 || amount > gachaResourceLimit(resource) {
 				return ErrGachaRunState
 			}
 		}
@@ -228,7 +231,7 @@ func sendGachaMail(state *GachaGameState, id, title, body string, resources map[
 		return ErrGachaRunState
 	}
 	for resource, amount := range resources {
-		if _, ok := gachaMailResource(state, resource); !ok || amount < 1 || amount > gachaMaxResource {
+		if _, ok := gachaMailResource(state, resource); !ok || amount < 1 || amount > gachaResourceLimit(resource) {
 			return ErrGachaRunState
 		}
 	}
@@ -284,7 +287,7 @@ func mergeGachaAutomaticMail(state *GachaGameState, resources map[string]int, ca
 		return ErrGachaCapacity
 	}
 	for resource, amount := range resources {
-		if summary.Resources[resource] > gachaMaxResource-amount {
+		if summary.Resources[resource] > gachaResourceLimit(resource)-amount {
 			return ErrGachaCapacity
 		}
 	}
@@ -321,18 +324,42 @@ func validateGachaMailIntent(intent GachaActionIntent) error {
 	return ErrGachaIntent
 }
 
-func applyGachaMail(state *GachaGameState, intent GachaActionIntent, receipt *GachaActionResult, now time.Time) error {
+const gachaHarborGiftPrefix = "harbor-"
+const gachaHarborSupplyID = gachaHarborGiftPrefix + "daily-supply"
+
+var gachaHarborSupplyRecipient string
+
+func gachaSupplyAccountRef(userID int) string {
+	digest := sha256.Sum256([]byte(fmt.Sprintf("%s:%d", gachaHarborSupplyID, userID)))
+	return hex.EncodeToString(digest[:])
+}
+
+func gachaSupplyLegacyID(userID int) string {
+	return fmt.Sprintf("daily-choice-supply-account-%d", userID)
+}
+
+func applyGachaMail(state *GachaGameState, userID int, intent GachaActionIntent, receipt *GachaActionResult, now time.Time) error {
 	if err := syncGachaMailbox(state); err != nil {
 		return err
 	}
 	if intent.Action == "redeem_code" {
 		code := strings.ToUpper(strings.TrimSpace(*intent.ItemID))
 		for _, gift := range gachaGiftCodes {
-			if gift.Code != code {
+			ledgerID := gift.ID
+			if strings.HasPrefix(gift.ID, gachaHarborGiftPrefix) {
+				if gift.ID != gachaHarborSupplyID || userID <= 0 || gachaSupplyAccountRef(userID) != gachaHarborSupplyRecipient {
+					continue
+				}
+				if code != gift.Code && code != fmt.Sprintf("STARFROST%dDAILY", userID) {
+					continue
+				}
+				// Retain the deployed ledger key so an upgrade cannot reset today's claim.
+				ledgerID = gachaSupplyLegacyID(userID)
+			} else if gift.Code != code {
 				continue
 			}
 			day := gachaDay(now)
-			if day < gift.Starts || day > gift.Ends || (!gift.Daily && state.Mailbox.Redeemed[gift.ID]) || (gift.Daily && state.Mailbox.DailyRedeemed[gift.ID] >= day) {
+			if day < gift.Starts || day > gift.Ends || (!gift.Daily && state.Mailbox.Redeemed[gift.ID]) || (gift.Daily && state.Mailbox.DailyRedeemed[ledgerID] >= day) {
 				return ErrGachaRedeemCode
 			}
 			if err := grantGachaDirectResources(state, gift.Resources, receipt, now); err != nil {
@@ -340,7 +367,7 @@ func applyGachaMail(state *GachaGameState, intent GachaActionIntent, receipt *Ga
 			}
 			if gift.Daily {
 				// One date per activity, bounded across years of daily redemption.
-				state.Mailbox.DailyRedeemed[gift.ID] = day
+				state.Mailbox.DailyRedeemed[ledgerID] = day
 			} else {
 				state.Mailbox.Redeemed[gift.ID] = true
 			}
@@ -379,7 +406,7 @@ func applyGachaMail(state *GachaGameState, intent GachaActionIntent, receipt *Ga
 		}
 		xp += message.CaptainXP
 		for resource, amount := range message.Resources {
-			if resources[resource] > gachaMaxResource-amount {
+			if resources[resource] > gachaResourceLimit(resource)-amount {
 				return ErrGachaCapacity
 			}
 			resources[resource] += amount
@@ -409,7 +436,7 @@ func grantGachaDirectResources(state *GachaGameState, resources map[string]int, 
 func grantGachaIssuedResources(state *GachaGameState, resources map[string]int, receipt *GachaActionResult, now time.Time) error {
 	for resource, amount := range resources {
 		current, ok := gachaIssuedResource(state, resource)
-		if !ok || amount < 1 || amount > gachaMaxResource || current < 0 || current > gachaMaxResource-amount {
+		if !ok || amount < 1 || amount > gachaResourceLimit(resource) || current < 0 || current > gachaResourceLimit(resource)-amount {
 			return ErrGachaCapacity
 		}
 	}

@@ -39,7 +39,7 @@ type fleetCargoSpec struct {
 
 var fleetCargo = [...]fleetCargoSpec{
 	{"charts", "勘绘航标", "stamina", "体力 5", 5},
-	{"timber", "修整浮桥", "gold", "金币 45", 45},
+	{"timber", "修整浮桥", "gold", fmt.Sprintf("金币 %d万", 45*gachaGoldUnit/10_000), 45 * gachaGoldUnit},
 	{"lamps", "点亮引航灯", "mat_r", "微光结晶 2", 2},
 }
 
@@ -49,7 +49,7 @@ type fleetBeaconSpec struct {
 }
 
 var fleetBeacons = [...]fleetBeaconSpec{
-	{"泊船浅湾", 1, 100, 2}, {"双灯渡口", 3, 180, 4}, {"极星母港", 6, 300, 8},
+	{"泊船浅湾", 1, 100 * gachaGoldUnit, 2}, {"双灯渡口", 3, 180 * gachaGoldUnit, 4}, {"极星母港", 6, 300 * gachaGoldUnit, 8},
 }
 
 type GachaFleetCargoLine struct {
@@ -158,7 +158,7 @@ func applyFleetCargo(state *GachaGameState, owner *GachaGuildState, intent Gacha
 	if !beacon.Eligible {
 		return ErrGachaGuildLimit
 	}
-	if state.Gold > gachaMaxResource-beacon.Gold || state.Mats["forge_ore"] > gachaMaxResource-beacon.Ore {
+	if state.Gold > gachaMaxGold-beacon.Gold || state.Mats["forge_ore"] > gachaMaxResource-beacon.Ore {
 		return ErrGachaCapacity
 	}
 	if state.FleetClaims == nil || state.FleetClaims.Week != week {

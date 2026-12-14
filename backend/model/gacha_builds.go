@@ -25,7 +25,6 @@ var (
 	ErrGachaSigil             = errors.New("sigil is unavailable or equipped")
 	ErrGachaRest              = errors.New("rapid dungeon runs require a rest")
 	ErrGachaCultivationLocked = errors.New("card cultivation prerequisite or limit reached")
-	gachaTalentIDs            = []string{"power", "guardian", "swift", "siphon", "blight", "oracle"}
 	gachaSigilAffixIDs        = []string{"atk", "hp", "def", "spd", "cr", "cd", "ehr", "res"}
 	gachaSigilDustReward      = [3]int{2, 4, 8}
 	gachaSigilAffixBounds     = map[string][3][2]int{
@@ -147,8 +146,8 @@ func validateGachaBuildState(state *GachaGameState) error {
 		}
 	}
 	equipped := make(map[string]bool)
-	for _, own := range state.Girls {
-		if !validGachaCultivationState(own) {
+	for id, own := range state.Girls {
+		if !validGachaCultivationState(own) || len(own.TalentNodes) > 0 && gachaCultivation.RoleAwakening.branch(id, own.Talent).Name == "" {
 			return ErrGachaRunState
 		}
 		if own.Sigil != "" {
@@ -210,7 +209,7 @@ func validGachaCultivationStateFor(own *GachaOwnedGirl, advanced bool) bool {
 	if own == nil || advanced && !validGachaVigil(own) || !validGachaCardTrainingFor(own, advanced) || own.PeakLevel < 0 || own.PeakLevel > gachaCatalog.Growth.MaxLevel || own.PeakLevel > 0 && (own.Training == nil || own.Training.Grade == 0) {
 		return false
 	}
-	if own.Star < 0 || own.Star > gachaCatalog.Growth.StarMax || own.Shards < 0 || own.Shards > gachaMaxResource ||
+	if !gachaCultivation.RoleAwakening.validCard(own) || own.Star < 0 || own.Star > gachaCatalog.Growth.StarMax || own.Shards < 0 || own.Shards > gachaMaxResource ||
 		own.WeaponLevel < 0 || own.WeaponLevel > len(gachaEquipment.LevelCosts) || own.WeaponAwake < 0 || own.WeaponAwake > len(gachaCultivation.WeaponCores) ||
 		own.Potential < 0 || own.Potential > len(gachaCultivation.PotentialStars) || !validGachaIndividualState(own) || !validGachaEquipmentState(own) {
 		return false
@@ -422,14 +421,14 @@ func applyGachaSigilAction(state *GachaGameState, intent GachaActionIntent, resu
 		if len(state.Sigils) >= gachaSigilCapacity {
 			return ErrGachaCapacity
 		}
-		if state.Gold < 800 || state.Mats[mat] < 40 || state.Mats["sigil_dust"] < 15 {
+		if state.Gold < 800*gachaGoldUnit || state.Mats[mat] < 40 || state.Mats["sigil_dust"] < 15 {
 			return ErrGachaFunds
 		}
 		sigil, err := createGachaSigil(family, 3)
 		if err != nil {
 			return err
 		}
-		state.Gold -= 800
+		state.Gold -= 800 * gachaGoldUnit
 		state.Mats[mat] -= 40
 		state.Mats["sigil_dust"] -= 15
 		state.Sigils[sigil.ID] = sigil

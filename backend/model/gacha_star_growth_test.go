@@ -9,6 +9,26 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestStarGrowthUnlocksDifferentCardStats(t *testing.T) {
+	state := battleTestState([]string{"c01", "c07", "c14", "xs039"}, 80, 5)
+	for _, example := range []struct {
+		id   string
+		star int
+		want GachaStats
+	}{
+		{"c01", 1, GachaStats{}}, {"c01", 2, GachaStats{SpAtk: 5}},
+		{"c07", 4, GachaStats{HP: 6}}, {"c13", 3, GachaStats{Atk: 6}}, {"c14", 3, GachaStats{EHR: 5}},
+		{"xs039", 7, GachaStats{SpAtk: 6, Spd: 3}},
+	} {
+		own := state.Girls[example.id]
+		own.Star = example.star
+		factors := state.starFactors(example.id, own)
+		require.Equal(t, example.want, factors.Bonuses)
+		require.Zero(t, factors.Effective)
+		require.Equal(t, 1.0, factors.B)
+	}
+}
+
 func TestStarGrowthV3TablesAndMilestones(t *testing.T) {
 	for _, row := range []struct {
 		star                  int
@@ -17,28 +37,28 @@ func TestStarGrowthV3TablesAndMilestones(t *testing.T) {
 	}{
 		{5, .24, 1.192, 0, 0}, {6, .6, 1.72, 2.2, 1}, {9, 1.32, 2.56, 9.4, 2}, {12, 2.28, 4, 18.4, 3},
 	} {
-		f := gachaStarGrowth("SSR", row.star, 5, true)
+		f := historicalStarGrowth("SSR", row.star, 5, true)
 		require.InDelta(t, row.omega, f.Omega, 1e-9)
 		require.InDelta(t, row.phi, f.Radiance, 1e-9)
 		require.InDelta(t, row.effective, f.Effective, 1e-9)
 		require.Equal(t, row.tier, f.Tier)
 	}
-	f := gachaStarGrowth("SSR", 12, 5, true)
+	f := historicalStarGrowth("SSR", 12, 5, true)
 	require.InDelta(t, 2.824, f.B, 1e-9)
 	require.InDelta(t, 4.42, f.Effort, 1e-9)
 	require.InDelta(t, .43, f.Cost, 1e-9)
 	require.InDelta(t, 1.45, f.Speed, 1e-9)
-	require.InDelta(t, 14.8, gachaStarGrowth("B", 12, 1, true).Effective, 1e-9)
-	require.Equal(t, gachaStarGrowth("B", 12, 1, true), gachaStarGrowth("R", 12, 1, true))
+	require.InDelta(t, 14.8, historicalStarGrowth("B", 12, 1, true).Effective, 1e-9)
+	require.Equal(t, historicalStarGrowth("B", 12, 1, true), historicalStarGrowth("R", 12, 1, true))
 	require.Equal(t, 4, gachaStarBreakCost(8, f))
 	require.Equal(t, 22, gachaStarEffortGain(5, f))
-	sr := gachaStarGrowth("SR", 3, 3, true)
+	sr := historicalStarGrowth("SR", 3, 3, true)
 	require.Equal(t, 115, gachaStarEffortGain(100, sr))
 	require.Equal(t, 116, gachaStarEffortGain(101, sr))
 }
 
 func TestStarGrowthIVCapsAndSetExceptions(t *testing.T) {
-	f := gachaStarGrowth("SSR", 12, 5, true)
+	f := historicalStarGrowth("SSR", 12, 5, true)
 	own := &GachaOwnedGirl{Star: 12, Level: 150, IVValues: []int{60, 60, 60, 60, 60, 60}, Equipment: map[string]GachaEquipmentPiece{}}
 	for _, slot := range gachaEquipment.Slots {
 		own.Equipment[slot.ID] = GachaEquipmentPiece{Level: 1, Star: 5}
@@ -64,7 +84,7 @@ func TestStarGrowthIVCapsAndSetExceptions(t *testing.T) {
 }
 
 func TestStarGrowthLifeStealCapAppliesWithoutGemEffects(t *testing.T) {
-	f := gachaStarGrowth("SSR", 12, 5, true)
+	f := historicalStarGrowth("SSR", 12, 5, true)
 	u := &gachaCombatUnit{starFactors: f, lifeSteal: .15 * f.B}
 	require.InDelta(t, .39, (&gachaCombat{}).gemLifeSteal(u, false), 1e-9)
 }
@@ -82,7 +102,7 @@ func TestStarGrowthPipelineBothChannelsAndHistoricalSnapshots(t *testing.T) {
 	// Bound equipment retains its level-zero base. Collection flats are last.
 	gear := gachaEquipmentFlat("c01", o)
 	_, baseCollection, _, _ := s.collection().stats("c01", o, 0, 0, 0, 0, f)
-	want := math.Round((atk+float64(gear.Atk)*f.A)*(1+.04*float64(12-max(1, g.InitialStars)))*f.Radiance + baseCollection)
+	want := math.Round(atk + float64(gear.Atk) + baseCollection)
 	require.Equal(t, int(want), u[0].Atk)
 	require.Greater(t, u[0].SpAtk, 0)
 	beforeSpecial := u[0].SpAtk
@@ -112,7 +132,7 @@ func TestStarGrowthPipelineBothChannelsAndHistoricalSnapshots(t *testing.T) {
 
 func TestStarGrowthResourceActionsAndEnemyParity(t *testing.T) {
 	s := battleTestState([]string{"c01"}, 30, 12)
-	s.Gold = 100000
+	s.Gold = 100000 * gachaGoldUnit
 	s.Mats["training_ink"], s.Mats["break_seal"] = 10000, 1000
 	o := s.Girls["c01"]
 	f := s.starFactors("c01", o)
@@ -122,9 +142,9 @@ func TestStarGrowthResourceActionsAndEnemyParity(t *testing.T) {
 	for id := range gachaMigration.Monsters {
 		old, _ := migrationEnemy(id, 0, 150, "")
 		next, _ := migrationEnemy(id, 0, 150, "", true)
-		require.Greater(t, next.MaxHP, old.MaxHP)
-		require.Greater(t, next.Atk, old.Atk)
-		require.Greater(t, next.SpAtk, old.SpAtk)
+		require.Positive(t, next.MaxHP)
+		require.Less(t, next.Atk, old.Atk)
+		require.Less(t, next.SpAtk, old.SpAtk)
 		break
 	}
 	// Book amplification happens before cap allocation; one last book is charged.

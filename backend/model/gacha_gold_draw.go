@@ -42,6 +42,10 @@ var gachaGoldDrawRules = func() GachaGoldDrawRules {
 	if err := validateGachaGoldDrawRules(rules); err != nil {
 		panic(err)
 	}
+	rules.Cost *= gachaGoldUnit
+	for index := range rules.Prizes {
+		rules.Prizes[index].Gold *= gachaGoldUnit
+	}
 	return rules
 }()
 
@@ -109,7 +113,7 @@ func applyGachaGoldDraw(s *GachaGameState, in GachaActionIntent, out *GachaActio
 		return ErrGachaFunds
 	}
 	// Reserve room for every possible result before charging or drawing.
-	if s.Gold-rules.Cost > gachaMaxResource-rules.Prizes[len(rules.Prizes)-1].Gold {
+	if s.Gold-rules.Cost > gachaMaxGold-rules.Prizes[len(rules.Prizes)-1].Gold {
 		return ErrGachaCapacity
 	}
 	roll, err := gachaRandom(100)

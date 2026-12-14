@@ -46,8 +46,14 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	if err := decodeGachaCipherDocument([]byte(player.State), &state); err != nil {
 		return nil, nil, err
 	}
-	if state.Girls == nil || state.Mats == nil || state.Stars == nil || state.Cleared == nil || state.StaminaMax != 120 || state.Stamina < 0 || state.Stamina > gachaMaxResource || state.Gold < 0 || state.Gold > gachaMaxResource || state.Token < 0 || state.Token > gachaMaxResource || state.Multi < 0 || state.Multi > gachaMaxResource {
+	if state.Girls == nil || state.Mats == nil || state.Stars == nil || state.Cleared == nil || state.StaminaMax != 120 || state.Stamina < 0 || state.Stamina > gachaMaxResource || state.Gold < 0 || state.Gold > gachaMaxGold || state.Token < 0 || state.Token > gachaMaxResource || state.Multi < 0 || state.Multi > gachaMaxResource {
 		return nil, nil, ErrGachaRunState
+	}
+	if err := migrateGachaGold(&state); err != nil {
+		return nil, nil, err
+	}
+	if err := stripRetiredEquipment(&state); err != nil {
+		return nil, nil, err
 	}
 	if err := normalizeGachaArtifacts(&state); err != nil {
 		return nil, nil, err
@@ -139,7 +145,7 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 		return nil, nil, ErrGachaRunState
 	}
 	for _, own := range state.Girls {
-		if own == nil || own.Copies < 0 || own.Copies > gachaMaxResource || own.Copies > 0 && !gachaCardOwned(own) || own.Talent != "" && (!slices.Contains(gachaTalentIDs, own.Talent) || own.Star < 3) {
+		if own == nil || own.Copies < 0 || own.Copies > gachaMaxResource || own.Copies > 0 && !gachaCardOwned(own) {
 			return nil, nil, ErrGachaRunState
 		}
 	}
@@ -179,6 +185,33 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	}
 	return &player, &state, nil
 }
+
+// Convert the saved balance and attachments before adding any new-unit rewards.
+func migrateGachaGold(state *GachaGameState) error {
+	if state.GoldUnitVersion == gachaGoldUnitVersion {
+		return nil
+	}
+	if state.GoldUnitVersion != 0 {
+		return ErrGachaRunState
+	}
+	gold, err := upgradeGachaGold(state.Gold)
+	if err != nil {
+		return err
+	}
+	if state.Mailbox != nil {
+		for _, message := range state.Mailbox.Messages {
+			if message == nil {
+				return ErrGachaRunState
+			}
+			if err := upgradeGachaResourceGold(message.Resources); err != nil {
+				return err
+			}
+		}
+	}
+	state.Gold, state.GoldUnitVersion = gold, gachaGoldUnitVersion
+	return nil
+}
+
 func storeGachaPlayer(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, now time.Time) error {
 	reconcileGachaCaptainDay(state)
 	// Any write path that moves girls in or out (squad, dual-team save, story

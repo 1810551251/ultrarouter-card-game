@@ -16,7 +16,7 @@ func choiceChestInt(value int) *int          { return &value }
 func TestChoiceChestEveryQualityMatchesReward(t *testing.T) {
 	count := 0
 	for id, item := range gachaItems.Items {
-		if item.ChoiceChest == nil || item.ChoiceChest.Kind == "cards" || item.ChoiceChest.Kind == "materials" {
+		if item.ChoiceChest == nil || item.ChoiceChest.Kind == "cards" || item.ChoiceChest.Kind == "shards" || item.ChoiceChest.Kind == "materials" {
 			continue
 		}
 		count++
@@ -56,8 +56,8 @@ func TestChoiceChestEveryQualityMatchesReward(t *testing.T) {
 			}
 		})
 	}
-	if count != 18 {
-		t.Fatalf("got %d chests, want 18", count)
+	if count != 24 {
+		t.Fatalf("got %d chests, want 24", count)
 	}
 }
 
@@ -112,49 +112,75 @@ func TestChoiceChestFailureDoesNotConsumeInventory(t *testing.T) {
 	}
 }
 
-func TestChoiceChestCardPoolsUseWholeCardUnlockCost(t *testing.T) {
-	for chestID, rarity := range map[string]string{"s_choice_chest": "S", "sr_choice_chest": "SR", "ssr_choice_chest": "SSR"} {
+func TestChoiceChestFixedShardsAwardOneAndKeepCardsLocked(t *testing.T) {
+	fixed := map[string]string{"ssr_choice_chest": "c16", "sr_choice_chest": "c24", "s_choice_chest": "xs220"}
+	for chestID, id := range fixed {
 		t.Run(chestID, func(t *testing.T) {
-			choices := gachaItems.Items[chestID].ChoiceChest.Choices
-			want := []string{}
-			for _, girl := range gachaCatalog.Girls {
-				if girl.Rarity == rarity && (rarity == "SR" || !gachaCardHasSource(&girl, "world")) {
-					want = append(want, girl.ID)
-				}
-			}
-			require.Equal(t, want, choices)
-			for _, id := range choices {
-				t.Run(id, func(t *testing.T) {
-					state := newGachaState(time.Now())
-					state.Mats[chestID] = 3
-					state.Girls[id] = &GachaOwnedGirl{Shards: 7, Gems: newGachaGemSlots()}
-					in := GachaActionIntent{Action: "choice_chest_open", ItemID: choiceChestString(chestID), Choice: &id}
-					out := &GachaActionResult{}
-					require.NoError(t, applyGachaChoiceChest(state, in, out))
-					require.True(t, out.Results[0].IsNew)
-					require.True(t, gachaCardOwned(state.Girls[id]))
-					require.Equal(t, 7, state.Girls[id].Shards)
-					out = &GachaActionResult{}
-					require.NoError(t, applyGachaChoiceChest(state, in, out))
-					need := gachaCatalog.Rarity[gachaGirl(id).Rarity].ShardToUnlock
-					require.Equal(t, need, out.Results[0].Shards)
-					require.True(t, out.Results[0].Dup)
-					require.Equal(t, 7+need, state.Girls[id].Shards)
-					require.Zero(t, state.Girls[id].Copies)
-					require.Equal(t, 1, state.Mats[chestID])
-					state.Girls[id].Shards = gachaMaxResource - need + 1
-					before, _ := json.Marshal(state)
-					require.ErrorIs(t, applyGachaChoiceChest(state, in, &GachaActionResult{}), ErrGachaCapacity)
-					after, _ := json.Marshal(state)
-					require.Equal(t, before, after, "capacity failure must not consume chest or alter character")
-				})
-			}
-			for _, girl := range gachaCatalog.Girls {
-				if girl.Rarity != rarity || (rarity == "SSR" && gachaCardHasSource(&girl, "world")) {
-					in := GachaActionIntent{Action: "choice_chest_open", ItemID: choiceChestString(chestID), Choice: choiceChestString(girl.ID)}
-					require.ErrorIs(t, validateGachaChoiceChestIntent(in), ErrGachaIntent)
-				}
-			}
+			require.Equal(t, []string{id}, gachaItems.Items[chestID].ChoiceChest.Choices)
+			require.Equal(t, "shards", gachaItems.Items[chestID].ChoiceChest.Kind)
+			state := newGachaState(time.Now())
+			state.Mats[chestID] = 3
+			delete(state.Girls, id)
+			in := GachaActionIntent{Action: "choice_chest_open", ItemID: choiceChestString(chestID), Choice: &id}
+			out := &GachaActionResult{}
+			require.NoError(t, applyGachaChoiceChest(state, in, out))
+			require.Equal(t, []GachaPullResult{{GirlID: id, Shards: 1}}, out.Results)
+			require.Empty(t, out.ArtifactLoot)
+			require.Equal(t, []string{gachaGirl(id).Name + "碎片 ×1"}, out.Drops)
+			require.Equal(t, 1, state.Girls[id].Shards)
+			require.Zero(t, state.Girls[id].Star)
+			require.Equal(t, 2, state.Mats[chestID])
+			state.Girls[id] = &GachaOwnedGirl{Level: 7, Star: 3, Shards: gachaMaxResource - 1, Gems: newGachaGemSlots()}
+			out = &GachaActionResult{}
+			require.NoError(t, applyGachaChoiceChest(state, in, out))
+			require.Equal(t, []GachaPullResult{{GirlID: id, Shards: 1}}, out.Results)
+			require.Equal(t, gachaMaxResource, state.Girls[id].Shards)
+			require.Equal(t, 3, state.Girls[id].Star)
+			require.Equal(t, 7, state.Girls[id].Level)
+			require.Equal(t, 1, state.Mats[chestID])
+			bad := GachaActionIntent{Action: "choice_chest_open", ItemID: choiceChestString(chestID), Choice: choiceChestString("c01")}
+			require.ErrorIs(t, validateGachaChoiceChestIntent(bad), ErrGachaIntent)
+			in.Count = choiceChestInt(2)
+			require.ErrorIs(t, validateGachaChoiceChestIntent(in), ErrGachaIntent)
+			in.Count = nil
+			before, _ := json.Marshal(state)
+			require.ErrorIs(t, applyGachaChoiceChest(state, in, &GachaActionResult{}), ErrGachaCapacity)
+			after, _ := json.Marshal(state)
+			require.Equal(t, before, after, "capacity failure must not consume chest or alter character")
+		})
+	}
+}
+
+func TestChoiceChestAllCardsUseWholeCardUnlockCost(t *testing.T) {
+	chestID := "all_card_choice_chest"
+	choices := gachaItems.Items[chestID].ChoiceChest.Choices
+	require.Len(t, choices, len(gachaCatalog.Girls))
+	for index, girl := range gachaCatalog.Girls {
+		id := girl.ID
+		require.Equal(t, id, choices[index])
+		t.Run(id, func(t *testing.T) {
+			state := newGachaState(time.Now())
+			state.Mats[chestID] = 3
+			state.Girls[id] = &GachaOwnedGirl{Shards: 7, Gems: newGachaGemSlots()}
+			in := GachaActionIntent{Action: "choice_chest_open", ItemID: &chestID, Choice: &id}
+			out := &GachaActionResult{}
+			require.NoError(t, applyGachaChoiceChest(state, in, out))
+			require.True(t, out.Results[0].IsNew)
+			require.True(t, gachaCardOwned(state.Girls[id]))
+			require.Equal(t, 7, state.Girls[id].Shards)
+			out = &GachaActionResult{}
+			require.NoError(t, applyGachaChoiceChest(state, in, out))
+			need := gachaCatalog.Rarity[girl.Rarity].ShardToUnlock
+			require.Equal(t, need, out.Results[0].Shards)
+			require.True(t, out.Results[0].Dup)
+			require.Equal(t, 7+need, state.Girls[id].Shards)
+			require.Zero(t, state.Girls[id].Copies)
+			require.Equal(t, 1, state.Mats[chestID])
+			state.Girls[id].Shards = gachaMaxResource - need + 1
+			before, _ := json.Marshal(state)
+			require.ErrorIs(t, applyGachaChoiceChest(state, in, &GachaActionResult{}), ErrGachaCapacity)
+			after, _ := json.Marshal(state)
+			require.Equal(t, before, after)
 		})
 	}
 }

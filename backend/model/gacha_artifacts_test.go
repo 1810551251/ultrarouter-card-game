@@ -269,7 +269,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		}
 		unchanged := gachaState(t, user.Id, now)
 		require.Equal(t, map[string]int{"rollcall": 1}, unchanged.Daily.CaptainLog.Progress)
-		state.Gold, state.Mats["gear_thread"] = 100000, 25
+		state.Gold, state.Mats["gear_thread"] = 100_000*testGoldUnit, 25
 		seedGachaState(t, user.Id, state)
 		out, err := model.ApplyGachaAction(user.Id, gear, now)
 		require.NoError(t, err)
@@ -305,7 +305,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		state.Mats["gem_xp_1"], state.GemInventory["g2:ruby:red:blaze:1:1:0::0"] = 0, 53
 		seedGachaState(t, user.Id, state)
 		level := refinementIntent("gem2_feed", first, base, 1)
-        level.Materials = map[string]int{"gem_xp_1": 1}
+		level.Materials = map[string]int{"gem_xp_1": 1}
 		_, err := model.ApplyGachaAction(user.Id, level, now)
 		require.ErrorIs(t, err, model.ErrGachaFunds)
 		state = gachaState(t, user.Id, now)
@@ -324,7 +324,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "gem2_feed", GirlID: &first, ItemID: &atMax, Count: ptrTo(1), Materials: map[string]int{"gem_xp_1": 1}}, now)
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
 		rank := refinementIntent("gem2_rank", first, atMax, 1)
-        rank.Materials = map[string]int{"g2:ruby:red:blaze:1:1:0::0": 54}
+		rank.Materials = map[string]int{"g2:ruby:red:blaze:1:1:0::0": 54}
 		_, err = model.ApplyGachaAction(user.Id, rank, now)
 		require.ErrorIs(t, err, model.ErrGachaFunds)
 		state = gachaState(t, user.Id, now)
@@ -405,7 +405,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		own := state.Girls[id]
 		own.Gems, own.Sockets = []string{"ruby", "", "jade"}, 3
 		state.GemInventory["wind"] = 1
-		state.Gold, state.Mats["mat_r"] = 20000, 500
+		state.Gold, state.Mats["mat_r"] = 20_000*testGoldUnit, 500
 		seedGachaState(t, user.Id, state)
 		state = gachaState(t, user.Id, now)
 		require.Len(t, state.Girls[id].Gems, 9)
@@ -423,7 +423,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 			intent := artifactSlot("gem_socket", id, slot)
 			out, err := model.ApplyGachaAction(user.Id, intent, now)
 			require.NoError(t, err)
-			gold -= 1800 + (slot-4)*300
+			gold -= (1800 + (slot-4)*300) * testGoldUnit
 			mats -= 30 + (slot-4)*5
 			assert.Equal(t, gold, out.Save.Gold)
 			assert.Equal(t, mats, out.Save.Mats["mat_r"])

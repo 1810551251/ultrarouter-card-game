@@ -22,6 +22,8 @@ def replace(source, before, after):
 def sync():
     extension = (ROOT/'backend/runtime/equipment-counterplay.js').read_text(encoding='utf-8')
     catalogs = {key: json.loads((ROOT/f'backend/model/catalogs/gacha_{name}.json').read_text(encoding='utf-8')) for key, name in [('chips', 'chips_v4'), ('gems', 'gems'), ('curios', 'curios')]}
+    for catalog in catalogs.values():
+        catalog['qualities'] = [grade for grade in catalog['qualities'] if not grade.get('flat_only')]
     for name in ['tower', 'migration']:
         path = ROOT/f'backend/model/catalogs/gacha_{name}_runtime.json'
         bundle = json.loads(path.read_text(encoding='utf-8'))
@@ -37,6 +39,8 @@ def sync():
                     scripts[i] = (ROOT/'backend/runtime/combat.js').read_text(encoding='utf-8')
                 elif text.startswith('/* Server-only campaign adapter.'):
                     scripts[i] = (ROOT/'backend/runtime/migration.js').read_text(encoding='utf-8')
+                elif text.startswith('/* Existing game awakening routes.'):
+                    scripts[i] = (ROOT/'backend/runtime/cultivation.js').read_text(encoding='utf-8')
             star_extension = (ROOT/'backend/runtime/star-growth.js').read_text(encoding='utf-8')
             scripts[:] = [s for s in scripts if not s.startswith('/* Server-owned enemy presets.')]
             scripts.insert(len(scripts)-1, star_extension)

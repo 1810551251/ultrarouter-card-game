@@ -1,5 +1,11 @@
 # Integrating The Game Into Your Own Host
 
+Ship `gacha_role_awakening.go`, the updated game models and controller, the cultivation, training and item catalogs and the matching browser assets together. Role awakening unlocks at 12 stars and raises only the owner's stats. Each card offers two routes based on its skills. The first paid rank locks one route. Each of the ten layers has three nodes with five ranks each. Finish all three nodes to open the next layer. A full route costs 9,900 fragments of that card. The existing three skill awakening ranks remain independent.
+
+Send `talent` with the usual request ID, `girl_id`, the card's route key in `item_id`, the current layer's node key in `choice` and the next total point number in `count` (1–150). The server validates the sequence and price and records the actual spend in the card ledger. Preserve `talent` and `talent_nodes` in the game document. Rebirth resets the route and refunds recorded costs. Old specializations without nodes are dormant on live cards. Power version 13 keeps earlier frozen teams on their original rules.
+
+Effort training now has 200 stages and a final cap of 258,600 per stat. The first 150 caps and existing progress carry over. Ordinary sessions start at 1,500,000 gold and increase by 500,000 per stage. Advanced sessions cost three times as much. Read material quantities from each stage's `ink` field. Use the original ledger for prior spending.
+
 December 8 battle balance sync: ship `gacha_gem_combat.go`, `gacha_chip_combat.go` and both `gacha_tower_runtime.json` / `gacha_migration_runtime.json` together. Critical defense now reduces only bonus critical damage, retaining the base damage multiplier at 100% defense. Equipment burns share a pre-mitigation budget of 24% target maximum HP per combat round across gem/chip sources; burn explosions use a separate 12% budget, reserved before recursive damage. Both runtime bundles carry `sourceCombatVersion: workbench-20261208`, source hashes and final script hashes. The workbench growth presets now use the game's five flat equipment pieces. Card base/skill definitions and item catalogs were already equal to the live workbench source. Unapplied research variants (attack scaling and C-card discounts) are excluded. Import with `python scripts/sync-battle-source.py WORKBENCH_DIRECTORY --text-only`, then check both generators; this mode rejects missing assets without reading/copying image bytes. Validation: [balance synchronization](../docs/2026-12-08-battle-balance-sync/VALIDATION.md).
 
 Trial-shop hero fragments (December 7): ship `gacha_tower.go`, `gacha_tower.json` and the matching tower frontend together. The server samples four distinct eligible heroes per player and Shanghai ISO week, persists `tower.shop_shards` in the existing game document and publishes only that shelf through `rules.offers`. Each shard offer is five fragments with four purchases per week; the item ID includes the week. Browser reloads and tower resets retain the shelf. Existing material purchases keep their limits when an old document first receives a shelf. No new SQL table is required. Purchases use the existing locked player transaction and idempotent action receipt. See [task validation](../docs/2026-12-07-trial-shop/PR.md) for actual test status.
@@ -28,7 +34,9 @@ Dispatch contracts publish `dispatch.contracts_v2` (contract rule version 3, ind
 
 `contract_fragment_exchange` takes `item_id` as the Beijing date and `choice` as `gem_ticket` or `chip_ticket`. It exchanges five corresponding fragments for one ticket. `contract_triple_claim` takes `item_id` as the retained week and one of those ticket choices; its five fragments and cosmetic title are claimable once across both choices. Extra-term fragments share a ten-fragment cap per signing week; triple rewards have an independent five-fragment cap. Credit and reward markers live in the game JSON document and share the existing player lock, transaction and request receipt. Preserve these fields on round trips. Unit and SQLite/MySQL/PostgreSQL matrix cases are provided but have not been executed locally.
 
-`voyage_sweep` accepts optional `stop_on_contract` (default true). When its verification completes the active dispatch contract, only executed encounters consume stamina, attempts and activity budget or grant fixed loot, card fragments and captain progress. False retains full-batch settlement. Entry still checks the requested maximum stamina/rest budget. The option is rejected on other actions; it cannot request client-provided battle outcomes. The frontend exposes the option only when the host advertises the contract extension and an incomplete contract exists.
+`voyage_sweep` accepts the stage ID, Beijing date, count and optional `stop_on_contract` (default true). Each completed sweep uses the stage’s repeatable victory loot, squad experience, fixed fragments and configured site quota. Wallet credits, the daily ledger, game state and replay receipt commit together. One-time milestones require the original clearance. Each request fits within the remaining burst budget. Clients can split a stamina-based sweep plan across rest periods and stop on contract completion.
+
+Hard and nightmare stages allow batches of one or three. `voyage_attempt_buy` takes the stage ID, Beijing date and the confirmed purchase ordinal (1–10). Each purchase adds three attempts shared by challenges and sweeps on that stage. The price in tokens equals the stage’s `attempt_purchase_price` times the ordinal. The profile advertises pack size and purchase limit in `voyage`, and per-stage purchases in `save.daily.voyage_purchases`.
 
 ### Automatic Bounty Tournament And Tower
 
@@ -90,6 +98,12 @@ The existing `token_exchange` remains 1 E (500,000 integer quota) per game token
 This list describes the integration boundary; it is not an implementation of the host's authentication, billing, cache or account management. If you change hosts, implement and test those adapters first. Do not bypass them with test logins, fixed IDs, static tokens or browser wallets.
 
 ## Game Requests
+
+Gold amounts quoted in these rules use the original catalog unit. The game multiplies new income and costs by `gachaGoldUnit` (10,000) once. Stored balances, issued mail, item `gold_value` and limited codes with `exact_gold` already use actual gold. The storage limit stays at 1,000,000,000,000,000 so existing balances remain valid.
+
+The new gold denomination uses 10,000 gold per previous unit for both prices and entitlements. On first load, a save without `gold_unit_version` converts its gold balance and inbox gold once. `card_investment_edition` 1 advances to 2 and converts prior refundable gold by the same factor; pre-ledger saves reconstruct historical costs in the new denomination. Apply the additive `GachaCompetitionMail.GoldUnitVersion` column before serving: existing outbox rows keep their original payload and are converted when delivered, while newly issued rows already use the new denomination. Site wallet quota, mail receipts and other materials are not changed. Rebirth and dismantling use the same amounts as the preview.
+
+Apply the `GachaPlayer.OnlineMillis` column and `GachaLimitedStock` table before enabling the new code. The public static and limited redemption catalogs ship empty; revoked codes cannot issue new rewards, and already committed receipts remain replayable. Account-specific or event codes belong in private host configuration, not in published catalogs.
 
 Register `POST /api/user/gacha/action/receipt` on the same session route group as the action handler. The route takes the original intent and `request_id`. Its `data` is the recorded result for that account, or `null` if no committed row is visible. A different intent using the same ID returns `GACHA_REQUEST_REUSED`. The handler only reads the receipt table. See `integration/gacha-routes.go.example`.
 
@@ -311,80 +325,3 @@ The friend gate is acquired before any player row by friend operations, manual s
 
 The authority matrix now registers friend tests and verifies the three new tables on fresh/upgrade/repeated migration. Added Go tests have only been parsed/formatted; no compatible Go/container or SQLite/MySQL/PostgreSQL execution was available in the current workspace. Frontend regression results do not close that gap.
 
-## Update announcement mail (2026-12-08)
-
-Ship the updated `model/gacha_mail.go` and `model/gacha_repository.go` together. From 2026-12-08 Beijing time, every enabled player account receives `system:update:2026-12-08` on its next successful server state synchronization, including returning offline players and new players. The announcement includes `limited_ticket: 5`, `stamina_pack_120: 1`, and `token: 300`; the stamina pack remains an inventory item until used. The existing mail claim actions grant these attachments server-side.
-
-Delivery uses the existing player row lock and state transaction. The namespaced delivery receipt is committed with the message and survives deletion of claimed mail. A full inbox defers delivery until a later synchronization after space is freed, without blocking login or discarding the announcement. No schema migration or host account/wallet changes are needed. This addition was not built, tested, or deployed in the documentation update, as requested; delivery starts when the host ships this backend revision.
-
-## Fixed-quality choice chests (2026-12-07)
-
-Import `model/gacha_choice_chests.go` with the updated `gacha_items.go`, `gacha_actions.go` and `catalogs/gacha_items.json`. The additive `choice_chest` metadata is exposed by the existing item profile. Gem, chip and curio `choice_chest_open` consumes one stored chest in the existing idempotent transaction and returns `artifact_loot`; chips use `count` for their selected slot (1–6). Quality comes from the server catalog. Include the frontend choice-chest scripts/styles, generated atlases and standalone item icons. Run `TestChoiceChest` and `TestGachaChoiceSupply` in the repository-required capped disposable host before deploying this backend. Browser checks do not substitute for Go host compilation.
-
-## Offline SG3 gifts and recurring supplies (2026-12-09)
-
-SG3 uses Ed25519 signatures over `gacha-redeem-sign/v3:SG3.<key_id>.<base64url_payload>`.
-The payload contains `v:3`, `gift_id`, `user_id`, `resources` and `expires_at` (Unix seconds, zero means no expiry).
-SG3 is disabled unless the deployment owner explicitly configures `GACHA_REDEEM_PUBLIC_KEYS` as a path to a local JSON file:
-`{"version":3,"keys":{"<owner-selected-key-id>":"<base64url-ed25519-public-key>"}}`.
-The file contains verification keys only. No signing private key, production key, default trusted signer or per-gift registration belongs in this repository or its image.
-Only the offline GM holds the signing private key. The deployment owner controls which signers may issue rewards; do not automatically trust a key supplied by a contributor.
-Retain approved public-key entries needed by outstanding gifts when rotating keys. Missing, unreadable, malformed, oversized or unknown-key configuration rejects redemption without a grant.
-Canonical Base64URL and account/expiry/resource validation precede rewards. Legacy SG2 codes retain their separate private `GACHA_REDEEM_CONFIG` and consumption markers; noncanonical encodings are rejected for both formats.
-The `signed:v3:<gift_id>` marker prevents reissuance, re-encoding and key rotation from resetting consumption.
-
-`redeem_code` accepts catalog gift codes of up to 40 bytes, trims whitespace and converts them to uppercase before lookup in `catalogs/gacha_mail.json`.
-
-`STARFROSTSSR` can be claimed once per account. `STARFROSTDAILY` and `STARFROSTSRDAILY` can each be claimed once per account per Beijing calendar day. Their eligibility resets at 00:00. The three codes start on 2026-12-09, and their rewards are defined in `catalogs/gacha_mail.json`. The previously advertised `STARFROST2026` and `VOYAGEGIFT` codes, delivery markers and receipts remain valid.
-The `daily-sr-card-supply` offer also grants 20 `s_choice_chest` items per redemption.
-The daily ledger is the additive `mailbox.daily_redeemed` map, storing one latest date per code ID rather than accumulating daily keys.
-Old saves without the map initialize it during mailbox normalization; ordinary `mailbox.redeemed` entries stay valid.
-Both ledgers, grants and request receipts use the existing player-locked transaction. Retry the original `request_id` after a network failure; use a new request for the next day's claim.
-No SQL schema change is required. Ship the backend and frontend together; the codes do not become live until that deployment.
-
-New `choice_chest_open` cases:
-
-| Item | Request fields | Result |
-| --- | --- | --- |
-| `ssr_choice_chest` | `item_id`, `choice` = allowed character ID; omit `count` | New character unlocked as one whole SSR card; an owned character yields its rarity's full `ShardToUnlock` fragments (currently 80 for SSR), never its `DupGain`. Returned in `results`. |
-| `s_choice_chest` | `item_id`, `choice` = eligible S character ID | Grants one whole S card. An owned partner yields 20 same-card fragments at the current synthesis cost. |
-| `sr_choice_chest` | `item_id`, `choice` = any released SR character ID | Grants one whole SR card. An owned partner yields 50 same-card fragments at the current synthesis cost. |
-| `cultivation_choice_chest` | `item_id`, `choice` = allowed resource ID, `count` = 1–1000 | Consume `count` packs and grant `count` units of one material. Returned in `artifact_loot`. |
-
-The SSR allowlist contains every released non-world SSR and is regenerated by `scripts/sync-catalog.py`; the server independently rejects world cards and non-SSR IDs.
-The cultivation list includes character and equipment growth materials; evidence goes into the casebook, and awakening marks go into progression. Reward amounts, capacity checks and inventory debits remain server-authoritative.
-Run `python scripts/sync-catalog.py` and `python scripts/build-item-icon-catalog.py` after changing these catalogs.
-
-`use_gold_pouch` accepts `item_id: "gold_pouch"` and a `count` from 1 to 100. Each pouch grants 500,000 game gold. The server debits the batch and credits gold together after verifying inventory and the currency ceiling.
-
-## Optional Sealed Gift Configuration
-
-Signed `SG2` gifts are disabled unless the deployment owner supplies a private
-`GACHA_REDEEM_CONFIG` file. Never embed encryption/binding keys, account-specific
-configuration, or signing private keys in the published source or image.
-Ordinary catalog gift codes do not require this optional configuration.
-
-Every valid sealed code is single-use per bound account. Its SHA-256 consumption
-marker persists in the existing mailbox ledger under the player row lock, in
-the same transaction as the resource grant and request receipt. Retrying the
-same committed request returns its receipt; a different request cannot redeem
-the same code again. Capacity/transaction failures do not consume the code, and
-deleting claimed mail does not erase consumption markers.
-
-## One-time choice supply (2026-12-10)
-
-`STARFROSTGIFT` (星霜优化礼包) grants `stamina_pack_120: 30`, `ssr_choice_chest: 30`, `cultivation_choice_chest: 200`, `sr_choice_chest: 100`, `s_choice_chest: 200` and `gold_pouch: 4`. It starts on 2026-12-10 Beijing time and has no planned expiry (`ends: 9999-12-31`). The rewards enter inventory. Opening the four gold pouches grants 2,000,000 game gold in total.
-
-Each account can redeem it once, using the existing durable `mailbox.redeemed["one-time-choice-supply-2026"]` marker. A new day or inbox cleanup does not reset eligibility. Capacity failures do not grant partial rewards or consume eligibility. This code uses the existing `redeem_code` action and needs no schema migration. The embedded `catalogs/gacha_mail.json` must ship in the host backend before the code is available. `TestGachaOneTimeGift` covers the launch boundary, exact rewards, account independence, durable consumption and capacity rollback; run it in the required capped disposable host before deployment.
-
-## Mobile UI maintenance mail (2026-12-09)
-
-Ship the new `syncGachaMobileUIMaintenanceMailbox` in `model/gacha_mail.go` and its `loadGachaPlayer` hook in `model/gacha_repository.go` with the mobile responsive frontend. From 2026-12-09 Beijing time, every enabled player account receives `system:maintenance:2026-12-09:mobile-ui` on its next successful server state synchronization, including returning and new players. This delivery is independent of the December 8 announcement.
-
-The apology mail attaches `stamina_pack_120: 1`, `gem_xp_1: 10`, `chip_xp_1: 10`, `curio_xp_1: 10`, `limited_ticket: 5` and `permits: 10`. Attachments remain pending until a server-authoritative mail claim; the stamina pack stays in inventory and permits increase the progression balance. The existing player lock and transaction persist both the message and its durable delivery marker. A full pending inbox defers delivery without blocking login; deleting claimed mail does not reset eligibility. No schema migration is required.
-
-The author's initial layout audit used blocked images and is not proof of loaded-image rendering or a real Android/iOS device. Automatic CI now includes the maintenance-mail, catalog-code validation, supply and choice-chest unit suites in addition to the real SQLite/MySQL/PostgreSQL authority matrix and same-database upgrade checks. The matrix covers full-inbox deferral, exact maintenance attachments, capacity rollback, duplicate claims and daily calendar/concurrency/receipt behavior. Its upgrade fixture retains legacy gift deliveries and receipt replay. Inspect the completed CI evidence for the exact commit before release; passing synthetic tests is not proof of production delivery. This PR's merge does not deploy or send compensation.
-
-## Shop UI maintenance mail (2026-12-10)
-
-The follow-up shop UI maintenance notice starts on 2026-12-10 Beijing time. Ship `model/gacha_mail.go` and `model/gacha_repository.go` with the new shop frontend. The next successful account sync delivers `system:maintenance:2026-12-10:shop-ui`. One manual claim grants 5 `limited_ticket`, 10 `permits`, 3 `stamina_pack_120`, and 10 each of `gem_xp_1`, `chip_xp_1` and `curio_xp_1`. Existing and newly created accounts use the same durable delivery and claim receipts. A full inbox retries on a later sync.

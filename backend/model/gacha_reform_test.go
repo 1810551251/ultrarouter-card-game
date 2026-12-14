@@ -27,7 +27,7 @@ func TestReformMigrationIsResourceNeutralAndIdempotent(t *testing.T) {
 		if err := migrateGachaReform(s); err != nil {
 			t.Fatal(err)
 		}
-		if o.Investment.Paid["stellar_core"] != 0 || o.Investment.Paid["gear_rivet"] != 12 || s.Mats["stellar_core"] != 0 || s.Gold != 600 {
+		if o.Investment.Paid["stellar_core"] != 0 || o.Investment.Paid["gear_rivet"] != 12 || s.Mats["stellar_core"] != 0 || s.Gold != 600*gachaGoldUnit {
 			t.Fatal("migration minted a refund or resource")
 		}
 	}
@@ -240,7 +240,7 @@ func TestUnifiedArtifactFeedConservesXPAndPreflightsAllMaterials(t *testing.T) {
 
 func TestReformGoldDrawOrdinalAndCapacity(t *testing.T) {
 	s := newGachaState(time.Date(2026, 12, 8, 12, 0, 0, 0, gameZone))
-	s.Gold = 15000
+	s.Gold = 15000 * gachaGoldUnit
 	day := s.Daily.Date
 	n := 1
 	in := GachaActionIntent{Action: "gold_draw", Choice: &day, Count: &n}
@@ -251,7 +251,7 @@ func TestReformGoldDrawOrdinalAndCapacity(t *testing.T) {
 	if err := applyGachaGoldDraw(s, in, &GachaActionResult{}); err == nil || s.Gold != gold {
 		t.Fatal("stale ordinal charged twice")
 	}
-	s.Gold = gachaMaxResource
+	s.Gold = gachaMaxGold
 	n = 2
 	if err := applyGachaGoldDraw(s, in, &GachaActionResult{}); err != ErrGachaCapacity || s.Daily.GoldDraws != 1 {
 		t.Fatal("capacity failure consumed a draw")
@@ -264,7 +264,7 @@ func TestReformGoldDrawOrdinalAndCapacity(t *testing.T) {
 		total += prize.Weight
 		expected += prize.Weight * prize.Gold
 	}
-	if total != 100 || expected != 715000 {
+	if total != 100 || expected != 715000*gachaGoldUnit {
 		t.Fatal("invalid published draw probabilities")
 	}
 }

@@ -198,8 +198,10 @@ func migrationEnemy(id string, slot, level int, role string, starGrowth ...bool)
 	percent, flat := gachaTrainingBonusesFor(trained, true, true)
 	factor := 1 + float64(percent)*f.A/100
 	hp, atk, sa, def, sd = hp*factor+float64(flat.HP)*f.A, atk*factor+float64(flat.Atk)*f.A, sa*factor+float64(flat.Atk)*f.A, def*factor+float64(flat.Def)*f.A, sd*factor+float64(flat.Def)*f.A
-	atk *= 1 + .04*float64(star-1)
-	sa *= 1 + .04*float64(star-1)
+	if !enabled {
+		atk *= 1 + .04*float64(star-1)
+		sa *= 1 + .04*float64(star-1)
+	}
 	late := max(0, trained.Stage-11)
 	extra := float64(gachaReformBreakSteps(trained)*3) * f.B / 100
 	for _, v := range []*float64{&hp, &atk, &sa, &def, &sd} {
@@ -256,6 +258,7 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 			role = "deputy"
 		}
 		u, star := migrationEnemy(id, slot, stage.EnemyLv, role, state.starGrowthEnabled())
+		stage.difficulty.scaleEnemy(&u)
 		f := gachaStarGrowth("SR", star, 1, state.starGrowthEnabled())
 		enemies = append(enemies, map[string]any{"unit": u, "star": star, "normalTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.NormalBPS) * f.A / 10000, "rageTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.RageBPS) * f.A / 10000})
 	}

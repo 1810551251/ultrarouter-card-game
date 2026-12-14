@@ -23,6 +23,7 @@ type GachaOwnedGirl struct {
 	ChipResonance string                         `json:"chip_resonance,omitempty"`
 	ChipProtocols []string                       `json:"chip_protocols,omitempty"`
 	Talent        string                         `json:"talent,omitempty"`
+	TalentNodes   []int                          `json:"talent_nodes,omitempty"`
 	Sigil         string                         `json:"sigil,omitempty"`
 	Carry         string                         `json:"carry,omitempty"`
 	CarryXP       int                            `json:"carry_xp,omitempty"`
@@ -43,23 +44,25 @@ type GachaOwnedGirl struct {
 	Equipment     map[string]GachaEquipmentPiece `json:"equipment,omitempty"`
 }
 type GachaGameDaily struct {
-	GoldDraws      int                `json:"gold_draws,omitempty"`
-	Adventure      *GachaAdventureDay `json:"adventure,omitempty"`
-	CaptainLog     *GachaCaptainDay   `json:"captain_log,omitempty"`
-	ArtifactFree   map[string]bool    `json:"artifact_free,omitempty"`
-	VoyageAttempts map[string]int     `json:"voyage_attempts,omitempty"`
-	Dispatch       *GachaDispatchDay  `json:"dispatch,omitempty"`
-	VigilMarks     map[string]int     `json:"vigil_marks,omitempty"`
-	EffortSpent    map[string]int     `json:"effort_spent,omitempty"`
-	SkillSpent     int                `json:"skill_spent,omitempty"`
-	Date           string             `json:"date"`
-	TokenGained    int                `json:"tokenGained"`
-	ShopBought     map[string]int     `json:"shopBought,omitempty"`
-	ArenaOpponents []int              `json:"arenaOpponents,omitempty"`
-	ArenaPlayed    int                `json:"arenaPlayed"`
-	GuildAttacked  bool               `json:"guild_attacked"`
-	GuildSupplied  bool               `json:"guild_supplied,omitempty"`
-	RelicRuns      int                `json:"relic_runs"`
+	OnlineClaimed   []int              `json:"online_claimed,omitempty"`
+	GoldDraws       int                `json:"gold_draws,omitempty"`
+	Adventure       *GachaAdventureDay `json:"adventure,omitempty"`
+	CaptainLog      *GachaCaptainDay   `json:"captain_log,omitempty"`
+	ArtifactFree    map[string]bool    `json:"artifact_free,omitempty"`
+	VoyageAttempts  map[string]int     `json:"voyage_attempts,omitempty"`
+	VoyagePurchases map[string]int     `json:"voyage_purchases,omitempty"`
+	Dispatch        *GachaDispatchDay  `json:"dispatch,omitempty"`
+	VigilMarks      map[string]int     `json:"vigil_marks,omitempty"`
+	EffortSpent     map[string]int     `json:"effort_spent,omitempty"`
+	SkillSpent      int                `json:"skill_spent,omitempty"`
+	Date            string             `json:"date"`
+	TokenGained     int                `json:"tokenGained"`
+	ShopBought      map[string]int     `json:"shopBought,omitempty"`
+	ArenaOpponents  []int              `json:"arenaOpponents,omitempty"`
+	ArenaPlayed     int                `json:"arenaPlayed"`
+	GuildAttacked   bool               `json:"guild_attacked"`
+	GuildSupplied   bool               `json:"guild_supplied,omitempty"`
+	RelicRuns       int                `json:"relic_runs"`
 }
 type GachaPullHistory struct {
 	Name   string `json:"n"`
@@ -83,6 +86,9 @@ type GachaGameState struct {
 	ReformEdition          int                         `json:"reform_edition,omitempty"`
 	previousReform         bool
 	previousStarGrowth     bool
+	previousBalance        bool
+	previousTalent         bool
+	roleSubstitute         string
 	CardInvestmentEdition  int               `json:"card_investment_edition,omitempty"`
 	SummonChests           int               `json:"summon_chests,omitempty"`
 	Mailbox                *GachaMailbox     `json:"mailbox,omitempty"`
@@ -103,6 +109,7 @@ type GachaGameState struct {
 	StaminaTs              int64                      `json:"staminaTs"`
 	Token                  int                        `json:"token"`
 	Gold                   int                        `json:"gold"`
+	GoldUnitVersion        int                        `json:"gold_unit_version,omitempty"`
 	Multi                  int                        `json:"multi"`
 	MultiOn                bool                       `json:"multiOn"`
 	Daily                  GachaGameDaily             `json:"daily"`
@@ -145,7 +152,7 @@ type GachaGameState struct {
 }
 
 func newGachaState(now time.Time) *GachaGameState {
-	s := &GachaGameState{ReformEdition: 1, CardInvestmentEdition: 1, Captain: &GachaCaptain{Level: 1}, EffortVersion: 1, Stamina: 120, StaminaMax: 120, StaminaTs: now.UnixMilli(), Gold: 600, Multi: 1,
+	s := &GachaGameState{ReformEdition: 1, CardInvestmentEdition: gachaInvestmentEdition, Captain: &GachaCaptain{Level: 1}, EffortVersion: 1, Stamina: 120, StaminaMax: 120, StaminaTs: now.UnixMilli(), Gold: 600 * gachaGoldUnit, GoldUnitVersion: gachaGoldUnitVersion, Multi: 1,
 		SkillPool: &GachaSkillPool{Points: gachaTraining.SkillPool.Capacity, TickAt: now.UnixMilli()},
 		Daily:     GachaGameDaily{Date: gachaDay(now)}, Girls: map[string]*GachaOwnedGirl{}, Squad: []string{"c08", "c06", "c01", "c12"},
 		Cleared: map[string]bool{}, Stars: map[string]int{}, History: []GachaPullHistory{}, Mats: map[string]int{"mat_r": 0, "mat_sr": 0, "mat_ssr": 0, "shard_dust": 0}, GemInventory: map[string]int{}, ChipInventory: map[string]int{}, Sigils: map[string]*GachaSigil{}}

@@ -36,8 +36,8 @@ func awardGachaGameRewards(state *GachaGameState, stage *GachaStage, snapshot *G
 	if math.IsNaN(report.GoldBonus) || report.GoldBonus < 0 || report.GoldBonus > 0.3 {
 		return ErrGachaRunState
 	}
-	gold = int(math.Round(float64(gold) * (1 + report.GoldBonus)))
-	if state.Gold > gachaMaxResource-gold {
+	gold = int(math.Round(float64(gold)*(1+report.GoldBonus))) * gachaGoldUnit
+	if state.Gold > gachaMaxGold-gold {
 		return ErrGachaFunds
 	}
 	state.Gold += gold

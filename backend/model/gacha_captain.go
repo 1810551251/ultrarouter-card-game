@@ -101,6 +101,12 @@ var gachaCaptainRules = func() GachaCaptainRules {
 	if last > points {
 		panic("invalid captain point total")
 	}
+	for index := range rules.Tasks {
+		rules.Tasks[index].Gold *= gachaGoldUnit
+	}
+	for _, chest := range rules.Chests {
+		scaleGachaGold(chest.Resources)
+	}
 	return rules
 }()
 
@@ -467,7 +473,7 @@ func applyGachaCaptainClaim(state *GachaGameState, intent GachaActionIntent, res
 	if task == nil || log.Claimed[id] || log.Progress[id] < task.Target {
 		return ErrGachaCaptainClaim
 	}
-	if state.Gold > gachaMaxResource-task.Gold {
+	if state.Gold > gachaMaxGold-task.Gold {
 		return ErrGachaCapacity
 	}
 	state.Gold += task.Gold

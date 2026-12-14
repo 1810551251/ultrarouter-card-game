@@ -77,6 +77,7 @@ type GachaIndividualRules struct {
 }
 
 type GachaCultivationRules struct {
+	RoleAwakening          GachaRoleAwakeningRules           `json:"role_awakening"`
 	StarGrowth             GachaStarGrowthRules              `json:"star_growth"`
 	AdvancedShards         map[string][]int                  `json:"advanced_shards"`
 	AdvancedAwakening      []int                             `json:"advanced_awakening"`
@@ -121,6 +122,9 @@ var gachaCultivation = func() GachaCultivationRules {
 	if !validGachaStarGrowthRules(rules.StarGrowth) {
 		panic("invalid star growth rules")
 	}
+	if !rules.RoleAwakening.valid() {
+		panic("invalid role awakening rules")
+	}
 	individual := rules.Individual
 	if individual.Gold < 1 || individual.Solvent < 1 || len(individual.Stats) != 6 || len(individual.LockTokens) != len(individual.Stats) || individual.LockTokens[0] != 0 {
 		panic("invalid individual value prices")
@@ -140,6 +144,10 @@ var gachaCultivation = func() GachaCultivationRules {
 			panic("invalid card weapon cultivation")
 		}
 		names[weapon.Name] = true
+	}
+	rules.Individual.Gold *= gachaGoldUnit
+	for index := range rules.Artifacts.GemSockets {
+		rules.Artifacts.GemSockets[index].Gold *= gachaGoldUnit
 	}
 	return rules
 }()
@@ -266,7 +274,15 @@ func freezeGachaRoster(state *GachaGameState) ([]byte, error) {
 }
 
 func thawGachaRoster(document GachaDocument) (*GachaGameState, error) {
-	roster := gachaFrozenRoster{GachaGameState: &GachaGameState{}}
+	return decodeGachaRoster(document, 0)
+}
+
+func thawGachaLadderDefense(document GachaDocument) (*GachaGameState, error) {
+	return decodeGachaRoster(document, gachaStarRoutesVersion)
+}
+
+func decodeGachaRoster(document GachaDocument, defaultVersion int) (*GachaGameState, error) {
+	roster := gachaFrozenRoster{GachaGameState: &GachaGameState{}, PowerVersion: defaultVersion}
 	if err := common.Unmarshal([]byte(document), &roster); err != nil {
 		return nil, err
 	}
@@ -285,10 +301,12 @@ func thawGachaRoster(document GachaDocument) (*GachaGameState, error) {
 		roster.previousReform = true
 	case 10:
 		roster.previousStarGrowth = true
-	case gachaPowerVersion:
+	case 11, gachaStarRoutesVersion, gachaPowerVersion:
 	default:
 		return nil, ErrGachaRunState
 	}
+	roster.previousBalance = roster.PowerVersion < gachaStarRoutesVersion
+	roster.previousTalent = roster.PowerVersion < gachaPowerVersion
 	return roster.GachaGameState, nil
 }
 

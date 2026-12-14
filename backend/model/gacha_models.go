@@ -8,6 +8,7 @@ import (
 // Credentials and browser saves are never accepted as game state. All writes
 // serialize on this user's row, with a revision CAS also protecting SQLite.
 type GachaPlayer struct {
+	OnlineMillis    int64         `gorm:"not null;default:0"`
 	LastSeenAt      int64         `gorm:"not null;default:0"`
 	UserID          int           `gorm:"primaryKey;autoIncrement:false"`
 	State           GachaDocument `gorm:"not null"`

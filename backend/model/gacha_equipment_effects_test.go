@@ -8,7 +8,7 @@ import (
 )
 
 func TestEquipmentOriginProgramReachesActualDamage(t *testing.T) {
-	item, err := newGachaChip("nova", "origin", 4)
+	item, err := newGachaChip("nova", "genesis", 4)
 	require.NoError(t, err)
 	item.ChipV4.Program = "nova_1"
 	_, bonus := chipItemBonus(item)
@@ -24,13 +24,13 @@ func TestEquipmentOriginProgramReachesActualDamage(t *testing.T) {
 	require.Equal(t, int(math.Round(1000*310.0/610*1.528)), hit.Damage)
 	require.Equal(t, 10000-hit.Damage, e.HP)
 	item.Level, item.Rank, item.ChipV4.Slot = 150, 60, 1
-	require.Equal(t, 20.0, chipEffectScale(item), "origin strength stays inside the program cap")
+	require.Equal(t, 20.0, chipEffectScale(item), "genesis strength stays inside the program cap")
 	item.Quality, item.Level, item.Rank, item.ChipV4.Slot = "chaos", 1, 1, 4
 	require.Equal(t, gachaChips.Qualities[10].ProgramPower, chipEffectScale(item))
 }
 
 func TestEquipmentOriginKeepsFixedProbabilityAndQualitySwitches(t *testing.T) {
-	i, _ := newGachaChip("regen", "origin", 1)
+	i, _ := newGachaChip("regen", "genesis", 1)
 	i.ChipV4.Program = "regen_3"
 	_, b := chipItemBonus(i)
 	require.Equal(t, 30.0, b["debuff_immune"])
@@ -46,10 +46,10 @@ func TestEquipmentOriginKeepsFixedProbabilityAndQualitySwitches(t *testing.T) {
 }
 
 func TestEquipmentOriginFamilyQualityDoesNotMultiplyWithCopies(t *testing.T) {
-	a, _ := newGachaChip("nova", "origin", 1)
-	b, _ := newGachaChip("nova", "origin", 2)
+	a, _ := newGachaChip("nova", "genesis", 1)
+	b, _ := newGachaChip("nova", "genesis", 2)
 	ledger := chipEquippedBonus(&GachaOwnedGirl{Chips: []string{a.id(), b.id()}})
-	require.InDelta(t, 4.4, ledger.Bonus["rage"]-gachaChips.Resonances["origin"][0].Bonus["rage"]*1.2, 1e-9)
+	require.InDelta(t, 4.4, ledger.Bonus["rage"]-gachaChips.Resonances["genesis"][0].Bonus["rage"]*1.2, 1e-9)
 	require.InDelta(t, 33, ledger.Bonus["first_cast"], 1e-9)
 	require.Equal(t, 1.0, ledger.Bonus["first_cast_crit"])
 }
@@ -90,7 +90,7 @@ func TestEquipmentVulnerabilityRefreshDoesNotShortenLongerEffect(t *testing.T) {
 }
 
 func TestEquipmentRetainOneHealthIsNotPercentageHealing(t *testing.T) {
-	item, _ := newGachaChip("regen", "origin", 1)
+	item, _ := newGachaChip("regen", "genesis", 1)
 	bonus := chipEquippedBonus(&GachaOwnedGirl{Chips: []string{item.id()}}).Bonus
 	for _, maximum := range []int{1000, 1000000} {
 		b, a, e := chipCombatFixture()
@@ -171,7 +171,7 @@ func TestEquipmentCatalogBattlesAreDeterministicAndDoNotMutateLoadouts(t *testin
 	cases := map[string]func(*testing.T, *GachaOwnedGirl){}
 	for id, program := range gachaChips.Programs {
 		cases["chip/"+id] = func(t *testing.T, own *GachaOwnedGirl) {
-			i, err := newGachaChip(program.Family, "origin", 1)
+			i, err := newGachaChip(program.Family, "genesis", 1)
 			require.NoError(t, err)
 			i.Level, i.Rank, i.ChipV4.Program = 150, 60, id
 			own.Chips = []string{i.id()}
@@ -179,7 +179,7 @@ func TestEquipmentCatalogBattlesAreDeterministicAndDoNotMutateLoadouts(t *testin
 	}
 	for id, tendency := range gachaGems.Tendencies {
 		cases["gem/"+id] = func(t *testing.T, own *GachaOwnedGirl) {
-			i := gemTestItem(t, tendency.Family, "stellar")
+			i := gemTestItem(t, tendency.Family, "radiant")
 			i.Level, i.Rank, i.Gem.Tendency = 150, 60, id
 			own.Gems = []string{i.id()}
 			own.Sockets = 1
@@ -187,7 +187,7 @@ func TestEquipmentCatalogBattlesAreDeterministicAndDoNotMutateLoadouts(t *testin
 	}
 	for id := range gachaCurios.Templates {
 		cases["curio/"+id] = func(t *testing.T, own *GachaOwnedGirl) {
-			quality := "apocalypse"
+			quality := "oracle"
 			if gachaCurios.Templates[id].Annex {
 				quality = "galaxy"
 			}
@@ -228,7 +228,7 @@ func TestEquipmentAllCurioTriggersChangeBattleState(t *testing.T) {
 		}
 		for trigger := range triggers {
 			t.Run(id+"/"+trigger, func(t *testing.T) {
-				quality := "apocalypse"
+				quality := "oracle"
 				if template.Annex {
 					quality = "galaxy"
 				}

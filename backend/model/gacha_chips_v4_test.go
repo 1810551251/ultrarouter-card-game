@@ -157,7 +157,7 @@ func TestChipTeamRescueAndCarryCannotResetLimitedUses(t *testing.T) {
 func TestChipModuleUnlockPreservesEarlierSelectionsAndDoesNotCharge(t *testing.T) {
 	s, _ := dispatchTestState(t)
 	id, slot := "c01", 1
-	i, _ := newGachaChip("nova", "origin", 1)
+	i, _ := newGachaChip("nova", "genesis", 1)
 	i.Level = 150
 	i.ChipV4.Program = "nova_1"
 	i.ChipV4.Modules = []string{"attack", "killheal"}
@@ -178,7 +178,7 @@ func TestChipModuleUnlockPreservesEarlierSelectionsAndDoesNotCharge(t *testing.T
 func TestChipFrequencyFillIsFreeAndCoreExchangeIsBounded(t *testing.T) {
 	s, _ := dispatchTestState(t)
 	id, slot := "c01", 1
-	i, _ := newGachaChip("nova", "origin", 1)
+	i, _ := newGachaChip("nova", "genesis", 1)
 	i.ChipV4.Frequencies = []string{"atk", "cr", "cd"}
 	key, choice := i.id(), "atk,cr,cd,skill"
 	s.Girls[id].Chips = []string{key}
@@ -190,7 +190,7 @@ func TestChipFrequencyFillIsFreeAndCoreExchangeIsBounded(t *testing.T) {
 	require.NoError(t, mutateGachaChip(s, GachaActionIntent{Action: "chip4_exchange", Count: &slot, Choice: &choice}, &GachaActionResult{}))
 	require.Equal(t, 1, s.ChipInventory[choice])
 	require.Zero(t, s.Mats["chip_dust"])
-	core.Quality = "origin"
+	core.Quality = "genesis"
 	choice = core.id()
 	require.Error(t, mutateGachaChip(s, GachaActionIntent{Action: "chip4_exchange", Count: &slot, Choice: &choice}, &GachaActionResult{}))
 }
@@ -293,7 +293,7 @@ func TestChipV4NoEquipmentHasNoEffects(t *testing.T) {
 	require.Nil(t, u.gem)
 }
 func TestChipV4ModulesOfferThreeUniqueChoicesAndKeepOne(t *testing.T) {
-	item, _ := newGachaChip("nova", "origin", 1)
+	item, _ := newGachaChip("nova", "genesis", 1)
 	item.Level = 150
 	item.ChipV4.Program = "nova_1"
 	item.ChipV4.Modules = []string{"attack", "health", "defense", "killheal"}

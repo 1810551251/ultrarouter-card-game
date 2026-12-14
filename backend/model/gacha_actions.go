@@ -19,6 +19,9 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 	if !validateGachaUUID(intent.RequestID) || intent.Action != "voyage_sweep" && intent.StopOnContract != nil || intent.Action != "carry_fuse" && intent.Action != "card_feed" && !gachaArtifactFeedAction(intent.Action) && !gachaArtifactRankAction(intent.Action) && !isGachaGemAction(intent.Action) && !isGachaCurioAction(intent.Action) && !isGachaChipAction(intent.Action) && intent.Materials != nil {
 		return ErrGachaIntent
 	}
+	if intent.Action == "online_claim" {
+		return validateOnlineClaim(intent)
+	}
 	if intent.Action == "choice_chest_open" {
 		return validateGachaChoiceChestIntent(intent)
 	}
@@ -108,7 +111,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return validateGachaProgressionIntent(intent)
 	case "voyage_chest":
 		return validateGachaVoyageIntent(intent)
-	case "voyage_sweep":
+	case "voyage_sweep", "voyage_attempt_buy":
 		return validateGachaSweepIntent(intent)
 	case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch":
 		return validateGachaMarketIntent(intent)
@@ -122,6 +125,8 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return validateGachaCaseIntent(intent)
 	case "card_breakthrough", "effort_train", "effort_train_max", "effort_promote":
 		return validateGachaTrainingIntent(intent)
+	case "talent":
+		return gachaCultivation.RoleAwakening.validateIntent(intent)
 	}
 	if slices.Contains(gachaProgressionActions, intent.Action) {
 		return validateGachaProgressionIntent(intent)
@@ -139,7 +144,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return ErrGachaIntent
 	}
 	roomAction := slices.Contains([]string{"room_create", "room_join", "room_ready", "room_leave"}, intent.Action)
-	itemAction := slices.Contains([]string{"shop", "gem_equip", "talent", "expedition_route", "sigil_equip", "sigil_salvage", "sigil_craft"}, intent.Action)
+	itemAction := slices.Contains([]string{"shop", "gem_equip", "expedition_route", "sigil_equip", "sigil_salvage", "sigil_craft"}, intent.Action)
 	if intent.OpponentID != nil || !itemAction && intent.ItemID != nil || intent.Action != "arena_join" && intent.Action != "room_create" && intent.StakeE != nil || intent.Action != "arena_cancel" && intent.QueueID != nil || !roomAction && intent.RoomID != nil {
 		return ErrGachaIntent
 	}
@@ -194,10 +199,6 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 			return ErrGachaIntent
 		}
 		if _, ok := gachaGem(*intent.ItemID); !ok {
-			return ErrGachaIntent
-		}
-	case "talent":
-		if intent.GirlID == nil || gachaGirl(*intent.GirlID) == nil || intent.ItemID == nil || !slices.Contains(gachaTalentIDs, *intent.ItemID) || intent.Count != nil || intent.Squad != nil || intent.Enabled != nil {
 			return ErrGachaIntent
 		}
 	case "sigil_equip", "sigil_remove":
@@ -303,6 +304,10 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 		}
 		investment := beginGachaCardSpend(state, intent)
 		switch intent.Action {
+		case "online_claim":
+			if err := claimOnlineReward(player, state, intent, result, now); err != nil {
+				return err
+			}
 		case "choice_chest_open":
 			if err := applyGachaChoiceChest(state, intent, result); err != nil {
 				return err
@@ -397,7 +402,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				if err := applyGachaSealedGift(userID, state, strings.TrimSpace(*intent.ItemID), result, now); err != nil {
 					return err
 				}
-			} else if err := applyGachaMail(state, intent, result, now); err != nil {
+			} else if err := redeemGachaMail(tx, state, userID, intent, result, now); err != nil {
 				return err
 			}
 		case "contract_claim", "daily_contract_claim":
@@ -416,6 +421,11 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			}
 		case "voyage_sweep":
 			if err := sweepGachaVoyage(tx, userID, state, intent, result, now); err != nil {
+				return err
+			}
+			walletDelta = result.Sweep.Quota
+		case "voyage_attempt_buy":
+			if err := buyGachaVoyageAttempts(state, intent, result, now); err != nil {
 				return err
 			}
 		case "cipher_guess", "cipher_practice":
@@ -550,7 +560,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			}
 			reserve := gachaCatalog.Rarity[girl.Rarity].ShardToUnlock
 			if own.Star > 0 {
-				reserve = 0
+				reserve = gachaCultivation.RoleAwakening.nextCost(own)
 				if own.Star < gachaCatalog.Growth.StarMax {
 					reserve = gachaStarShardCost(girl, own.Star+1)
 				}
@@ -648,27 +658,9 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				return err
 			}
 		case "talent":
-			girl := gachaGirl(*intent.GirlID)
-			own := state.Girls[girl.ID]
-			if !gachaCardOwned(own) || own.Star < 3 {
-				return ErrGachaTalentLocked
+			if err := applyGachaRoleAwakening(state, intent, result); err != nil {
+				return err
 			}
-			if own.Talent == *intent.ItemID {
-				break
-			}
-			cost := 500
-			matCost := 5
-			if own.Talent != "" {
-				cost = 1000
-				matCost = 10
-			}
-			matKey := gachaCatalog.MatByRarity[girl.Rarity]
-			if state.Gold < cost || state.Mats[matKey] < matCost {
-				return ErrGachaFunds
-			}
-			state.Gold -= cost
-			state.Mats[matKey] -= matCost
-			own.Talent = *intent.ItemID
 		case "expedition_route":
 			resetGachaWeeklyModes(state, now)
 			if state.Expedition.Floor > 10 {
@@ -731,7 +723,10 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 	if err != nil {
 		return nil, err
 	}
-	if walletDelta != 0 && common.RedisEnabled {
+	if walletDelta > 0 {
+		syncCreditUserQuotaCache(userID, walletDelta, "gacha voyage sweep")
+		RecordLog(userID, LogTypeSystem, "扫荡产出站点额度 +"+formatGachaQuota(walletDelta))
+	} else if walletDelta < 0 && common.RedisEnabled {
 		if cacheErr := cacheIncrUserQuota(userID, int64(walletDelta)); cacheErr != nil {
 			common.SysError(fmt.Sprintf("gacha token exchange cache sync failed for user %d: %v", userID, cacheErr))
 		}

@@ -17,7 +17,8 @@ import (
 var (
 	ErrGachaMode         = errors.New("game mode is unavailable")
 	ErrGachaModeLimit    = errors.New("weekly challenge limit reached")
-	ErrGachaTalentLocked = errors.New("talent requires three stars")
+	ErrGachaTalentLocked = errors.New("role awakening requires twelve stars")
+	ErrGachaTalentPath   = errors.New("role awakening path or rank unavailable")
 	ErrGachaGuild        = errors.New("guild is unavailable")
 	ErrGachaGuildLimit   = errors.New("guild action limit reached")
 )
@@ -55,12 +56,21 @@ type GachaWeeklyBossState struct {
 }
 
 type GachaGuildMember struct {
+	*GachaGuildMemberStats
 	LastSeenAt int64  `json:"last_seen_at,omitempty"`
 	Online     bool   `json:"online"`
 	UserID     int    `json:"user_id"`
 	Name       string `json:"name"`
 	Role       string `json:"role,omitempty"`
 	CanKick    bool   `json:"can_kick,omitempty"`
+}
+
+// Populated only on the public roster projection, never stored on the founder.
+type GachaGuildMemberStats struct {
+	Level        int    `json:"level"`
+	Power        int    `json:"power"`
+	Contribution int    `json:"contribution"`
+	PortraitID   string `json:"portrait_id,omitempty"`
 }
 
 // The founder's locked player row owns the roster and shared boss. Other players
@@ -245,8 +255,8 @@ func settleGachaMode(state *GachaGameState, stage *GachaStage, snapshot *GachaRu
 		if !result.Win {
 			return nil
 		}
-		gold := gachaCatalog.ActivityPayouts.BossGold
-		if state.Gold > gachaMaxResource-gold || state.Mats["mat_ssr"] > gachaMaxResource-8 {
+		gold := gachaCatalog.ActivityPayouts.BossGold * gachaGoldUnit
+		if state.Gold > gachaMaxGold-gold || state.Mats["mat_ssr"] > gachaMaxResource-8 {
 			return ErrGachaFunds
 		}
 		state.Gold += gold
@@ -289,7 +299,8 @@ func settleGachaMode(state *GachaGameState, stage *GachaStage, snapshot *GachaRu
 	if err != nil {
 		return err
 	}
-	if state.Gold > gachaMaxResource-gold || state.Mats[stage.MatKey] > gachaMaxResource-material {
+	gold *= gachaGoldUnit
+	if state.Gold > gachaMaxGold-gold || state.Mats[stage.MatKey] > gachaMaxResource-material {
 		return ErrGachaFunds
 	}
 	if err := earnGachaBattleTokens(state, token); err != nil {
@@ -467,7 +478,7 @@ func getGachaGuildView(tx *gorm.DB, userID int, state *GachaGameState, now time.
 		nextXP = guildLevelXP[level]
 	}
 	members := slices.Clone(owner.Members)
-	if err := guildMemberPresence(tx, members, now); err != nil {
+	if err := guildMemberProfiles(tx, members, owner.Code, now); err != nil {
 		return nil, err
 	}
 	for i := range members {

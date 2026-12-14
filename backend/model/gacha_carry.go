@@ -57,6 +57,8 @@ var gachaCarry = func() GachaCarryRules {
 		if !ok || tier.Gold < 1 || tier.Gold > gachaMaxResource || len(tier.Outputs) == 0 {
 			panic("invalid carry fusion tier")
 		}
+		tier.Gold *= gachaGoldUnit
+		rules.Fusion.Tiers[quality] = tier
 		seen := map[string]bool{}
 		for _, id := range tier.Outputs {
 			_, exists := rules.Items[id]

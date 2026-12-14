@@ -84,6 +84,8 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_STAGE_LOCKED", "尚未满足关卡的前置通关或船长等级条件"
 	case errors.Is(err, model.ErrGachaVoyageLimit):
 		status, code, message = http.StatusConflict, "GACHA_VOYAGE_LIMIT", "此航点的今日次数已用完，北京时间零点刷新"
+	case errors.Is(err, model.ErrGachaVoyagePurchase):
+		status, code, message = http.StatusConflict, "GACHA_VOYAGE_PURCHASE_CHANGED", "本关购买次数已更新，请重新确认价格"
 	case errors.Is(err, model.ErrGachaVoyageChest):
 		status, code, message = http.StatusConflict, "GACHA_VOYAGE_CHEST", "本档星箱已寄送或本章此难度星数不足，请查看副本与邮箱"
 	case errors.Is(err, model.ErrGachaSweepStars):
@@ -106,6 +108,10 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_MAIL_UNAVAILABLE", "附件已领取或邮件已更新，请同步邮箱"
 	case errors.Is(err, model.ErrGachaMailboxFull):
 		status, code, message = http.StatusConflict, "GACHA_MAILBOX_FULL", "邮箱待领附件已达200封，请先收取邮件再继续"
+	case errors.Is(err, model.ErrGachaSoldOut):
+		status, code, message = http.StatusConflict, "GACHA_SOLD_OUT", "来晚一步，这份限量礼包已被抢完"
+	case errors.Is(err, model.ErrGachaOnlineClaim):
+		status, code, message = http.StatusConflict, "GACHA_ONLINE_CLAIM", "在线时长不足、已领取或日期已更新，请同步后再试"
 	case errors.Is(err, model.ErrGachaRedeemCode):
 		status, code, message = http.StatusConflict, "GACHA_REDEEM_CODE", "兑换码无效、已过期或本账号已领取，请核对兑换码"
 	case errors.Is(err, model.ErrGachaFestivalDate):
@@ -160,7 +166,9 @@ func writeGachaError(c *gin.Context, err error) {
 	case errors.Is(err, model.ErrGachaModeLimit):
 		status, code, message = http.StatusConflict, "GACHA_MODE_LIMIT", "本周首领已击败或三次挑战已用完，下周一北京时间零点刷新"
 	case errors.Is(err, model.ErrGachaTalentLocked):
-		status, code, message = http.StatusConflict, "GACHA_TALENT_LOCKED", "少女升至三星后才能选择天赋"
+		status, code, message = http.StatusConflict, "GACHA_TALENT_LOCKED", "角色升至12星后才能开启角色觉醒"
+	case errors.Is(err, model.ErrGachaTalentPath):
+		status, code, message = http.StatusConflict, "GACHA_TALENT_PATH", "只能逐级提升已选的觉醒路线，请确认当前路线与等级"
 	case errors.Is(err, model.ErrGachaGuildNoticeConflict):
 		status, code, message = http.StatusConflict, "GACHA_GUILD_NOTICE_CONFLICT", "公告已更新，请查看最新内容后再保存；本次输入已保留"
 	case errors.Is(err, model.ErrGachaGuildNoticePermission):
@@ -452,11 +460,12 @@ func GachaPresence(c *gin.Context) {
 		return
 	}
 	now := time.Now()
-	if err := model.TouchGachaPresence(userID, now); err != nil {
+	online, err := model.GachaOnlinePresence(userID, now)
+	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": gin.H{"server_now": now.UnixMilli()}})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": gin.H{"server_now": now.UnixMilli(), "online": online}})
 }
 
 func GetGachaArenaRooms(c *gin.Context) {

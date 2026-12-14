@@ -140,10 +140,10 @@ func TestGachaSignedGiftIdentityAndCapacityAreAtomic(t *testing.T) {
 	state.Token--
 	require.NoError(t, applyGachaSealedGift(7, state, code, receipt, now))
 	require.Equal(t, gachaMaxResource, state.Token)
-	require.Equal(t, gold+5, state.Gold)
+	require.Equal(t, gold+5*gachaGoldUnit, state.Gold)
 	require.ErrorIs(t, applyGachaSealedGift(7, state, code, &GachaActionResult{}, now), ErrGachaRedeemCode)
 	rotated := signedGiftUnitSigner(t)
 	payload.Resources = map[string]int{"gold": 1}
 	require.ErrorIs(t, applyGachaSealedGift(7, state, rotated(payload), &GachaActionResult{}, now), ErrGachaRedeemCode)
-	require.Equal(t, gold+5, state.Gold)
+	require.Equal(t, gold+5*gachaGoldUnit, state.Gold)
 }

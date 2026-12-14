@@ -26,6 +26,9 @@ const ATELIER_EXTRA_QUALITIES = {
   orange: { name: '焰橙', color: '#d96b2b', rank: 5, emblem: '炽日' },
   red: { name: '绯红', color: '#c93b54', rank: 6, emblem: '绯冕' },
   stellar: { name: '星辉', color: '#6b63d6', rank: 7, emblem: '星辉' },
+  radiant: { name: '曜光', color: '#6965bc', rank: 7, emblem: '曜光' },
+  oracle: { name: '神谕', color: '#ba438b', rank: 9, emblem: '神谕' },
+  genesis: { name: '创世', color: '#b17c15', rank: 11, emblem: '创世' },
   galaxy: { name: '银河', color: '#2ea3c9', rank: 8, emblem: '银河' },
   apocalypse: { name: '天启', color: '#d9489b', rank: 9, emblem: '天启' },
   chaos: { name: '混沌', color: '#7c4dff', rank: 10, emblem: '混沌' },
@@ -244,6 +247,11 @@ function atelierGearPanel(view, girl, own) {
 
 function atelierItemDetails(id) {
   if(typeof gemIdentity === "function" && gemIdentity(id))return gemItemDetails(id);
+  const chip = typeof chipIdentity === 'function' && chipIdentity(id);
+  if (chip) {
+    const detail = chipRules().qualities[chip.grade].flat_only ? '仅基础属性，每升一级或一阶 +1。' : chipSecondaryText(chip);
+    return `<dl class="at-item-notes"><dt>芯片</dt><dd>${esc(chipName(chip))} · Lv.${chip.level} / ${chip.rank}阶</dd><dt>效果</dt><dd>${esc(chipText(chipFlat(chip)))}<br>${esc(detail)}</dd></dl>`;
+  }
   const identity = artifactIdentity(id), item = atelierItem(identity?.base || id);
   if (!item) return "";
   const refine = item.category === "gem" || item.category === "chip" ? refinementItem(item.category === "gem" ? "gems" : "chips",id) : null;
@@ -279,7 +287,7 @@ function atelierGrowthDossier(id, goal) {
   const stats = finalStats(id), milestones = typeof starMilestones === "function" ? starMilestones(id) : [];
   const next = milestones.find(tier => !tier.active), bonds = typeof collectionBonds === "function" ? collectionBonds(id) : [];
   const options = workshopTabKeys().map(key => `<button type="button" data-open-workshop="${key}" onclick="openWorkshop('${id}','${key}')">${esc(workshopTabName(key))}<span aria-hidden="true">›</span></button>`).join("");
-  return `<article class="at-dossier" data-growth-dossier="${id}" id="growth-cultivation"><header class="at-dossier-head"><h3>星霜培养手册</h3><label class="growth-select">切换角色<select id="growth-hero" onchange="selectGrowthGirl(this.value)">${growthHeroOptions(id,true)}</select></label></header><div class="at-dossier-body"><section class="at-profile"><div class="at-profile-head" ${typeof trainingFrame === "function" ? trainingFrame(own) : ""}><img src="${girl.img}" alt="${esc(girl.name)}"><div><small>${girl.rarity} · ${ELEM[girl.elem].name}系</small><h4>${esc(girl.name)}</h4><span>Lv.${own.level} · ${own.star} 星 · 觉醒 ${own.awakening || 0} 阶</span>${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}${atelierCrest(own.star)}</div></div><dl class="at-profile-stats">${Object.entries({hp:"生命",atk:"攻击",def:"防御",spd:"速度"}).map(([stat,name]) => `<div><dt>${name}</dt><dd>${stats[stat].toLocaleString()}</dd></div>`).join("")}</dl><h4 class="at-subheading">随身装备</h4><div class="at-kit">${rules.slots.map(slot => {
+  return `<article class="at-dossier" data-growth-dossier="${id}" id="growth-cultivation"><header class="at-dossier-head"><h3>星霜培养手册</h3><label class="growth-select">切换角色<select id="growth-hero" onchange="selectGrowthGirl(this.value)">${growthHeroOptions(id,true)}</select></label></header><div class="at-dossier-body"><section class="at-profile"><div class="at-profile-head" ${typeof trainingFrame === "function" ? trainingFrame(own) : ""}><img src="${girl.img}" alt="${esc(girl.name)}"><div><small>${girl.rarity} · ${ELEM[girl.elem].name}系</small><h4>${esc(girl.name)}</h4><span>Lv.${own.level} · ${own.star} 星 · 技能觉醒 ${own.awakening || 0} 阶</span>${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}${atelierCrest(own.star)}</div></div><dl class="at-profile-stats">${Object.entries({hp:"生命",atk:"攻击",def:"防御",spd:"速度"}).map(([stat,name]) => `<div><dt>${name}</dt><dd>${stats[stat].toLocaleString()}</dd></div>`).join("")}</dl><h4 class="at-subheading">随身装备</h4><div class="at-kit">${rules.slots.map(slot => {
     const quote = atelierGearQuote(id,slot.id);
     return `<button type="button" data-growth-gear="${slot.id}" aria-label="培养${esc(quote.name)}" title="${esc(quote.name)}" onclick="openGrowthGear('${id}','${slot.id}')">${atelierGearArt(quote)}<b>${esc(slot.name)}</b><small>+${quote.level} · ${quote.star}星</small></button>`;
   }).join("")}</div></section><section class="at-agenda"><small class="at-label">下一步培养</small><h4>${esc(goal.title)}</h4><p>${esc(goal.note)}</p><button type="button" class="ws-command" onclick="${goal.action === "cultivation" ? `openWorkshop('${id}','overview')` : "followGrowthGoal()"}">前往对应玩法 ›</button><div class="at-index"><span>星阶</span><b>${next ? `下一档 ${next.star} 星 · ${esc(next.name)}` : milestones.length ? "星阶效果已全部生效" : `${own.star}/${growthStarMax()} 星`}</b><span>收藏羁绊</span><b>${bonds.filter(bond => bond.percent).length}/${bonds.length} 条已生效</b></div><nav class="at-contents" aria-label="角色工坊">${options}</nav></section></div></article>`;

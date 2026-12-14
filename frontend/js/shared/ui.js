@@ -171,6 +171,7 @@ function currencyAmount(value, unit = "") {
 }
 
 const GAME_RESOURCE_LIMIT = 1_000_000_000;
+const GAME_GOLD_LIMIT = 1_000_000_000_000_000;
 
 function canReceiveGameResources(resources) {
   if (!SAVE) return false;
@@ -180,7 +181,7 @@ function canReceiveGameResources(resources) {
     else if (id.startsWith("shard:")) stock = SAVE.girls?.[id.slice(6)]?.shards;
     else if (["gold", "stamina", "token", "multi"].includes(id)) stock = SAVE[id];
     else stock = SAVE.mats?.[id];
-    return Number.isSafeInteger(amount) && amount > 0 && (stock ?? 0) <= GAME_RESOURCE_LIMIT - amount;
+    return Number.isSafeInteger(amount) && amount > 0 && (stock ?? 0) <= (id==='gold'?GAME_GOLD_LIMIT:GAME_RESOURCE_LIMIT) - amount;
   });
 }
 
@@ -188,6 +189,7 @@ function renderTopbar() {
   if(typeof applyContractAppearance === "function")applyContractAppearance();
   if (!SAVE) return;
   if (typeof renderHarborMailBadge === "function") renderHarborMailBadge();
+  if (typeof renderOnlineRewards === 'function') renderOnlineRewards();
   if (typeof renderCaptainSummary === "function") renderCaptainSummary();
   if (typeof renderFestivalToday === "function") renderFestivalToday();
   const staminaEl = document.getElementById("res-stamina");
@@ -407,12 +409,12 @@ const PAGE_RULES = {
   adventure: { title: "冒险之路说明", summary: "节点式海域探索玩法，产出冒险币与高阶养成物资。", items: ["按航线推进探索节点，遭遇守护敌舰、随机事件与补给宝箱。", "获得的冒险币可在冒险商店兑换珍稀突破与星盘材料。"] },
   tower: { title: "试炼之塔说明", summary: "500 层逐级攀登挑战，每 5 层设有里程碑实体宝箱。", items: ["首次开战锁定本轮攀登阵容，每通过一层立即记录最高层数。", "每日享有 1 次重置机会，重置后可对已达成扫荡条件的层数一键扫荡。", "每逢 5 的倍数层解锁突破宝箱，产出试炼币与高阶养成材料。"] },
   bounty: { title: "赏金竞技场说明", summary: "三支队伍三局两胜制每日淘汰赛事。", items: ["北京时间每日 19:30 报名截止，20:00 首轮自动开战；三队各 6 人，18 名角色不得重复。", "每轮开战前 30 秒锁定角色、站位与队序。三局两胜，2:0 时不打第三局；败者淘汰，同轮淘汰者并列名次。", "比赛结束且到达 21:00 后以邮件发奖，第 1 名奖励 1000 赏金币。赏金商店每周一 00:00 重置限购；自选箱在背包开启。"] },
-  guildwar: { title: "公会战与资源岛说明", summary: "每周全名次排名赛，参赛成员获得独立资源岛权益。", items: ["北京时间每周一 20:00 截止报名并自动开战。每名成员保存一支最多 6 人的队伍，培养或换装后需重新保存。", "同场公会对战残血接力，阵亡成员退出；新的公会对战恢复全员。胜者争夺高名次，败者继续争夺较低名次。", "新届第 1 名每名有效参赛成员每日获得 20000 金币，初级宝石、芯片、奇物强化石各 20；后续名次按比例递减，仅一家参赛也按冠军发放。", "权益从周一 20:00 累计 168 小时，到期未领收益保留。退出或换会不影响已锁定权益，旧届按原配置结算。悬停、聚焦或轻触岛屿可查看名字与收益。"] },
+  guildwar: { title: "公会战与资源岛说明", summary: "每周全名次排名赛，参赛成员获得独立资源岛权益。", items: ["北京时间每周一 20:00 截止报名并自动开战。每名成员保存一支最多 6 人的队伍，培养或换装后需重新保存。", "同场公会对战残血接力，阵亡成员退出；新的公会对战恢复全员。胜者争夺高名次，败者继续争夺较低名次。", "新届第 1 名每名有效参赛成员每日获得 2 亿金币，初级宝石、芯片、奇物强化石各 20；后续名次按比例递减，仅一家参赛也按冠军发放。", "权益从周一 20:00 累计 168 小时，到期未领收益保留。退出或换会不影响已锁定权益，旧届按原配置结算。悬停、聚焦或轻触岛屿可查看名字与收益。"] },
   festival: { title: "港口活动说明", summary: "周期庆典日历、每日集章与限时港口委托。", items: ["完成当日庆典指定目标即可盖章领奖，累计集章数可开启阶段大奖。", "部分常驻特色委托（如异闻调查、强者世界）也可由此快速进入。"] },
   fleet: { title: "公会驻地说明", summary: "与伙伴共建母港，协力讨伐首领，参加每周公会战。", items: ["加入公会后可捐献、参与协力副本及公会战。公会成长会开放更多副本，已开放副本保留。", "协力副本每日共用挑战次数，伤害由成员共同累计；每周一 00:00 重置。剩余次数与阶段奖励可在副本页查看。", "个人公会币用于公会商店兑换，每日北京时间 09:00、14:00、21:00 自动补货。", "公会战需要单独编队并报名，每周一 20:00 自动开战；排名决定个人资源岛产出。成员与职位页可查看成员和管理权限。"] },
   mail: { title: "邮箱与兑换码说明", summary: "查收竞技结算、维护补给信件，或输入礼包兑换码。", items: ["带附件的信件点击领取后直接入库，已读无附件信件可统一清理。", "在兑换码分页输入有效口令即可实时核验并发放奖励。"] },
-  modes: { title: "远征与协作说明", summary: "每周轮换首领讨伐、航线抉择与专精天赋协作。", items: ["根据每周首领特性选择路线增益与角色羁绊，挑战更高伤害评级。", "完成周常目标可获取远征币与契约成长资源。"] },
-  growth: { title: "成长与契约中心说明", summary: "汇聚经验训练、招募券契约簿、角色觉醒与双队试炼。", items: ["完成日常、周常与七宿契约可稳定获取角色招募券与契约印。", "伙伴达到指定等级后可在此开启专属技能双路线觉醒与双队试炼挑战。"] },
+  modes: { title: "远征与协作说明", summary: "每周轮换首领讨伐、航线抉择与队伍搭配。", items: ["根据每周首领特性选择路线增益与角色羁绊，挑战更高伤害评级。", "完成周常目标可获取远征币与契约成长资源。"] },
+  growth: { title: "成长与契约中心说明", summary: "汇聚经验训练、招募券契约簿、技能觉醒与双队试炼。", items: ["完成日常、周常与七宿契约可稳定获取角色招募券与契约印。", "伙伴达到指定等级后可在此开启技能觉醒与双队试炼挑战。", "伙伴满 12 星后可在培养舱选择角色觉醒路线，消耗同卡碎片逐级提升自身属性。"] },
   bag: { title: "物资背包说明", summary: "集中检视货币、突破材料、角色碎片及宝石/芯片/奇物库存。", items: ["点击材料或圣物可查看详细词条属性、持有数量与用途。角色装备与培养请在伙伴页面操作。", "缺少突破材料时可通过获取途径一键直达对应掉落关卡。"] },
   cases: { title: "异闻调查说明", summary: "独立于单卡养成的港口推理解密与线索收集玩法。", items: ["每日可开启调查卷宗，搜集证物并推演真相结局以赢取代币与培养物资。"] },
   default: { title: "星霜航务指南", summary: "所有战斗、养成与掉落均由服务端权威实时存档。", items: ["通过底部 5 大主导航可随时切换港湾、伙伴、召唤、出航与补给中心。", "点击右上角九宫格导览图标可在任意子模块间一键快跳。"] },
@@ -1296,7 +1298,7 @@ function renderSquad() {
       ${elsewhere ? `<span class="team-flag team-flag-other">队伍${owner}</span>` : ""}
       <span class="shard-n">${ELEM[g.elem]?.name || ""}·${roleLabel} · 战力 ${formatCurrency(powerOf(id))}</span>
       ${typeof atelierCrest === "function" ? atelierCrest(own.star) : ""}
-      <div class="name">${g.name} ${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}<i>Lv${own.level} · ${own.star}星${own.talent ? ` · ${TALENTS[own.talent]?.name || "天赋"}` : ""} · 点击培养 ›</i></div>
+      <div class="name">${g.name} ${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}<i>Lv${own.level} · ${own.star}星${roleAwakeningLabel(g.id, own)} · 点击培养 ›</i></div>
       <button type="button" class="quick-toggle" aria-label="${inSquad ? "移出队伍" : "加入队伍"}" ${elsewhere || squadMutation?.epoch === Store.sessionEpoch ? "disabled" : ""} title="${inSquad ? "移出队伍" : elsewhere ? "已在队伍" + owner : "加入队伍"}">${inSquad ? "−" : "+"}</button>
     </div>`;
   }).join("") || '<p class="squad-empty">没有符合筛选条件的伙伴，可清空筛选条件或前往伙伴图鉴查看。</p>';
@@ -1478,6 +1480,7 @@ async function unslot(i) {
 
 function shardReserve(g, own) {
   if (!own || own.star < 1) return RARITY[g.rarity].shardToUnlock;
+  if (own.star >= cultivationRules()?.role_awakening?.unlock_star) return roleAwakeningState(own).cost;
   return growthStarCost(g, own.star + 1);
 }
 function recyclableShards(girl, own) {
@@ -1503,7 +1506,7 @@ function confirmShardDecompose(id, count) {
   if (rate) count -= count % rate;
   if (count < 1 || count > recyclableShards(g, SAVE.girls[id])) return;
   const body = `<div class="subm-body-pad"><p>分解 <b>${esc(g.name)}</b> 的 <b>${count}</b> 枚多余专属碎片，${rate ? `获得 <b>${count / rate}</b> 枚星锻矿（每 ${rate} 碎片换 1 矿）。` : `获得 ${count} 个${g.rarity}共鸣尘。`}</p>
-    <p class="modal-note">系统会保留解锁或下一次升星所需的碎片。</p>
+    <p class="modal-note">系统会预留合成、下次升星或觉醒节点升 1 级所需的碎片。</p>
     <div class="modal-btns">
       <button class="gbtn gbtn-sm" onclick="if(typeof isSubmodalOpen==='function'&&isSubmodalOpen())closeSubmodal();else openGirl('${id}')"><span>取消</span></button>
       <button class="gbtn gbtn-sm gbtn-primary" onclick="decomposeShards('${id}',${count})"><span>确认分解</span></button>
@@ -1591,13 +1594,72 @@ async function removeGem(id, slot) {
   toast("宝石已放回背包");
 }
 
-function talentMarkup(id, own, matKey) {
-  const rank = Math.min(3, Math.max(0, own.star - 2));
-  if (own.star < 3) return `<section class="talent-panel"><div class="mode-card-head"><b>角色天赋</b><span>升至 3 星解锁</span></div><p>选择一条专精路线，升星会自动强化天赋阶级。</p></section>`;
-  const cost = own.talent ? { gold: 1000, mat: 10 } : { gold: 500, mat: 5 };
-  const enough = SAVE.gold >= cost.gold && (SAVE.mats[matKey] || 0) >= cost.mat;
-  return `<section class="talent-panel"><div class="mode-card-head"><b>角色天赋 · ${own.talent ? `${TALENTS[own.talent].name} ${rank}/3 阶` : "尚未选择"}</b><span>3～5星强化专精，最高三阶</span></div>
-    <div class="talent-branches">${Object.entries(TALENTS).map(([key, talent]) => `<button type="button" class="talent-branch ${own.talent === key ? "selected" : ""}" style="--talent:${talent.color}" ${own.talent === key || !enough ? "disabled" : ""} onclick="chooseGirlTalent('${id}','${key}')"><b>${talent.name} · ${talent.style}</b><small>${talent.effect}</small><small class="build-tradeoff">${talent.tradeoff}</small><em>${own.talent === key ? `已激活 ${rank}/3` : `选择 ${cost.gold} 金币 + ${MATS[matKey].name} ${cost.mat}`}</em></button>`).join("")}</div></section>`;
+function roleAwakeningLabel(id, own) {
+  const state = roleAwakeningState(own);
+  const branch = state?.active && state.rules.cards[id]?.find(entry => entry.path === state.active);
+  return branch ? ` · ${esc(branch.name)} ${state.points}/${state.total}` : "";
+}
+
+function roleEffectText(effects, rank = 1, nextRank = null) {
+  const labels = {hp:"生命",atk:"双攻",def:"双防",spd:"速度",cr:"暴击率",cd:"暴伤",ehr:"效果命中",res:"抵抗"};
+  return Object.entries(effects).map(([stat, amount]) => {
+    const format = level => `+${amount * level / (["cr","cd","ehr","res"].includes(stat) ? 1 : 100)}%`;
+    return `<span>${labels[stat]} <b>${format(rank)}${nextRank == null ? "" : ` → ${format(nextRank)}`}</b></span>`;
+  }).join("");
+}
+
+function roleAwakeningMarkup(id, own, preview, layerIndex) {
+  const state = roleAwakeningState(own);
+  if (!state?.rules.cards?.[id]?.length) return "";
+  const { rules, unlocked, ranks, active, points, width, total, current, ready } = state;
+  const girl = GIRLS.find(card => card.id === id);
+  const branches = rules.cards[id], branch = branches.find(entry => entry.path === (active || preview)) || branches[0];
+  const key = branch.path, path = rules.paths[key];
+  const skill = girl.skills[branch.skill] || girl.skills[`${id}-skill-2`];
+  const color = route => route === branches[0] ? "#a54d30" : "#33638a";
+  const maxed = points === total, selected = layerIndex ?? Math.min(current, rules.layers.length - 1);
+  const layer = rules.layers[selected];
+  const progress = ranks.slice(selected * width, (selected + 1) * width).reduce((sum, rank) => sum + rank, 0);
+  const summary = levels => `<div class="ra-effects">${roleEffectText(roleAwakeningEffects(rules, path, levels))}</div>`;
+  const routes = branches.map(route => {
+    const spec = rules.paths[route.path];
+    return `<button type="button" data-role-path="${route.path}" style="--route:${color(route)}" aria-pressed="${branch === route}" onclick="previewRoleAwakening('${id}','${route.path}',${selected})"><i aria-hidden="true">${route === branches[0] ? "✹" : "☾"}</i><b>${esc(route.name)}</b><small>${esc(spec.style)}</small></button>`;
+  }).join("");
+  const steps = rules.layers.map((entry, index) => {
+    const status = index < current ? "已满" : index === current && unlocked ? "当前层" : "未开启";
+    return `<button type="button" data-role-layer="${index+1}" class="${index < current ? "is-full" : index === current && unlocked ? "is-current" : ""}" aria-label="第${index+1}层 ${esc(entry.name)} · ${status}" aria-pressed="${index === selected}" onclick="previewRoleAwakening('${id}','${key}',${index})">${index+1}</button>`;
+  }).join("");
+  const nodes = layer.nodes.map((nodeKey, offset) => {
+    const node = path.nodes[nodeKey], rank = ranks[selected * width + offset] || 0;
+    const full = rank === rules.node_max, locked = !unlocked || selected > current;
+    const label = full ? "已满级" : locked ? "未开启" : !ready ? `缺 ${layer.shards - (own.shards || 0)} 枚` : active ? `升级 · ${layer.shards} 枚` : `点亮 · ${layer.shards} 枚`;
+    const pips = Array.from({length:rules.node_max}, (_, index) => `<i class="${index < rank ? "lit" : ""}"></i>`).join("");
+    return `<article class="ra-node ${nodeKey === "crown" ? "is-crown" : ""}"><header><b>${esc(node.name)}</b><small>${rank}/${rules.node_max}</small></header>
+      <div class="ra-pips" aria-hidden="true">${pips}</div><div class="ra-effects">${roleEffectText(node.effects, rank, full ? null : rank+1)}</div>
+      <button type="button" data-role-node="${nodeKey}" ${!ready || locked || full ? "disabled" : ""} onclick="chooseRoleNode('${id}','${key}','${nodeKey}',${points+1})">${label}</button></article>`;
+  }).join("");
+  const gate = !unlocked ? `升至 ${rules.unlock_star} 星开启 · 当前 ${own.star} 星` : maxed ? "全部节点已满级" : selected > current ? `预览中 · 点满第 ${selected} 层后开启` : selected < current ? "本层已满级" : `本层 ${progress}/${state.capacity} · 全部满级后${selected === rules.layers.length-1 ? "完成觉醒" : "开启下一层"}`;
+  return `<section class="role-awakening" data-role-awakening="${id}" style="--route:${color(branch)}">
+    <header class="ra-title"><div><small>角色觉醒 · ${points}/${total}</small><h4>${active ? `${esc(branch.name)} · ${esc(path.style)}` : "选择觉醒路线"}</h4></div><b>本卡碎片 ×${own.shards || 0}</b></header>
+    ${active ? "" : `<p>${own.talent ? "旧专精已休眠，可重新选择。" : ""}${unlocked ? "" : `${rules.unlock_star} 星开启。`}点击路线可预览，首个节点点亮后锁定路线。</p><div class="ra-paths">${routes}</div>`}
+    <p class="ra-origin">源自「${esc(skill.name)}」 · <b>${esc(path.name)}</b><br>只提升${esc(girl.name)}自身属性，原技能效果不变。</p>
+    <div class="ra-track" aria-label="各层预览">${steps}</div>
+    <div class="ra-layer"><b>第 ${selected+1} 层 · ${esc(layer.name)}</b><span>${gate}</span></div>
+    <div class="ra-nodes">${nodes}</div>
+    ${maxed ? "" : `<p>${selected !== current ? `<button type="button" class="ra-back" onclick="previewRoleAwakening('${id}','${key}',${current})">回到第 ${current+1} 层</button>` : ""}每级消耗 ${layer.shards} 枚同卡碎片，本层还需 ${(state.capacity - progress) * layer.shards} 枚。</p>`}
+    ${active ? `<div class="ra-totals"><b>已获得</b>${summary(ranks)}</div>` : ""}
+    <details class="ra-totals" ${active ? "" : "open"}><summary>${esc(branch.name)} · 满级属性与消耗</summary>${summary(null)}<p>${rules.layers.length} 层，共 ${width*rules.layers.length} 个节点，每个 ${rules.node_max} 级。点满共消耗 ${rules.layers.reduce((sum, entry) => sum + entry.shards * state.capacity, 0)} 枚本卡碎片。双攻、双防同时提升物理与特殊属性，暴击率、效果命中和抵抗最高 100%。</p></details>
+  </section>`;
+}
+
+function previewRoleAwakening(id, path, layer) {
+  const own = SAVE.girls[id], state = roleAwakeningState(own);
+  if (!state?.rules.cards[id]?.some(entry => entry.path === path) || !state.rules.layers[layer] || state.active && path !== state.active) return;
+  const panel = document.querySelector(`[data-role-awakening="${id}"]`);
+  if (!panel) return;
+  const focusPath = document.activeElement?.hasAttribute("data-role-path");
+  panel.outerHTML = roleAwakeningMarkup(id, own, path, layer);
+  document.querySelector(focusPath ? `[data-role-path="${path}"]` : `[data-role-layer="${layer+1}"]`)?.focus({preventScroll:true});
 }
 
 function sigilHolder(id) {
@@ -1693,29 +1755,39 @@ function sigilInventoryMarkup() {
   const low = sigils.filter(s => s.quality === 1 && !sigilHolder(s.id)).length;
   const recipes = Object.entries(SIGIL_FAMILIES).map(([id, family]) => {
     const essence = SAVE.mats["essence_" + id] || 0;
-    const canCraft = essence >= 40 && (SAVE.mats.sigil_dust || 0) >= 15 && SAVE.gold >= 800 && sigils.length < capacity;
+    const canCraft = essence >= 40 && (SAVE.mats.sigil_dust || 0) >= 15 && SAVE.gold >= GOLD_COSTS.sigilCraft && sigils.length < capacity;
     return `<div class="sigil-recipe" style="--sigil:${family.color}"><b>${family.name}</b><small>${family.effect}</small><span>${family.mat} ${essence}/40</span><button class="gbtn gbtn-sm" onclick="confirmSigilCraft('${id}')" ${canCraft ? "" : "disabled"}><span>打造史诗</span></button></div>`;
   }).join("");
-  return `<section class="sigil-workshop"><div class="mode-card-head"><div><p class="social-kicker">六系核心 · 随机双词条</p><h3>灵印背包 ${sigils.length}/${capacity}</h3></div><button class="gbtn gbtn-sm" onclick="confirmLowSigilSalvage()" ${low ? "" : "disabled"}><span>分解未装备普通灵印</span></button></div><p class="mode-note">每枚有固定流派被动和两条随机属性。每位少女只装备一枚；拆下不消耗。打造额外需要粉尘15、金币800。</p><div class="sigil-recipes">${recipes}</div><div class="sigil-grid">${sigils.length ? sigils.map(sigil => sigilCard(sigil, `<button class="gbtn gbtn-sm" onclick="confirmSigilSalvage('${sigil.id}')"><span>分解 · ${SIGIL_DUST[sigil.quality]}粉尘</span></button>`)).join("") : '<p class="social-empty">去第五章六系裂隙寻找你的流派核心。</p>'}</div></section>`;
+  return `<section class="sigil-workshop"><div class="mode-card-head"><div><p class="social-kicker">六系核心 · 随机双词条</p><h3>灵印背包 ${sigils.length}/${capacity}</h3></div><button class="gbtn gbtn-sm" onclick="confirmLowSigilSalvage()" ${low ? "" : "disabled"}><span>分解未装备普通灵印</span></button></div><p class="mode-note">每枚有固定流派被动和两条随机属性。每位少女只装备一枚；拆下不消耗。打造额外需要粉尘15、金币${formatCurrency(GOLD_COSTS.sigilCraft)}。</p><div class="sigil-recipes">${recipes}</div><div class="sigil-grid">${sigils.length ? sigils.map(sigil => sigilCard(sigil, `<button class="gbtn gbtn-sm" onclick="confirmSigilSalvage('${sigil.id}')"><span>分解 · ${SIGIL_DUST[sigil.quality]}粉尘</span></button>`)).join("") : '<p class="social-empty">去第五章六系裂隙寻找你的流派核心。</p>'}</div></section>`;
 }
 
-function chooseGirlTalent(id, talent) {
-  if (!requireGame()) return;
-  const own = SAVE.girls[id], spec = TALENTS[talent];
-  if (!own || own.star < 3 || !spec || own.talent === talent) return;
-  const cost = own.talent ? { gold: 1000, mat: 10 } : { gold: 500, mat: 5 };
-  const rarity = GIRLS.find(g => g.id === id)?.rarity;
-  const matKey = MAT_BY_RARITY[rarity];
-  const body = `<div class="subm-body-pad"><div class="social-confirm"><p><b>${esc(spec.name)}</b>：${esc(spec.effect)}</p><p>${own.talent ? "切换专精" : "首次激活"}消耗 ${cost.gold} 金币与 ${MATS[matKey].name} ×${cost.mat}。</p></div><div class="modal-btns"><button class="gbtn" onclick="if(typeof isSubmodalOpen==='function'&&isSubmodalOpen())closeSubmodal();else openGirl('${id}')"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="confirmGirlTalent('${id}','${talent}')"><span>确认激活</span></button></div></div>`;
-  if (typeof showSmartOverlay === "function") return showSmartOverlay(`确认专精「${spec.name}」`, body);
-  showModal(`<h3>确认选择「${spec.name}」</h3>${body}`);
-}
-
-async function confirmGirlTalent(id, talent) {
-  if (!await Store.mutate("talent", { girl_id: id, item_id: talent })) return;
-  if (typeof closeSubmodal === "function") closeSubmodal();
+async function chooseRoleNode(id, path, key, count, confirmed = false) {
+  if (!requireGame() || Store.mutationBusy) return;
+  const state = roleAwakeningState(SAVE.girls[id]);
+  if (!state?.ready || state.points+1 !== count || state.active && state.active !== path) return;
+  const branch = state.rules.cards[id]?.find(entry => entry.path === path);
+  const spec = state.rules.paths[path], offset = state.rules.layers[state.current].nodes.indexOf(key);
+  if (!branch || !spec || offset < 0 || state.ranks[state.current*state.width+offset] >= state.rules.node_max) return;
+  const node = spec.nodes[key];
+  if (!state.active && !confirmed) {
+    const title = `锁定「${esc(branch.name)}」？`;
+    const body = `<div class="subm-body-pad"><div class="social-confirm"><p>消耗 ${state.cost} 枚${esc(GIRLS.find(card => card.id === id).name)}碎片，点亮「${esc(node.name)}」1 级。</p><div class="ra-effects">${roleEffectText(node.effects)}</div><p>确认后只能沿此路线升级。整卡重生会清空觉醒，按实际投入返还碎片。</p></div><div class="modal-btns"><button type="button" class="gbtn" onclick="if(typeof isSubmodalOpen==='function'&&isSubmodalOpen())closeSubmodal();else openWorkshop('${id}','talent')">取消</button><button type="button" class="gbtn gbtn-primary" data-role-confirm onclick="chooseRoleNode('${id}','${path}','${key}',1,true)">锁定并点亮</button></div></div>`;
+    if (typeof showSmartOverlay === "function") return showSmartOverlay(title, body, {kind:"role-awakening",girlId:id,kicker:"角色觉醒"});
+    return showModal(`<h3>${esc(title)}</h3>${body}`);
+  }
+  const epoch = Store.sessionEpoch, account = Store.authUserId, page = document.body.dataset.page;
+  const panel = () => document.querySelector("#modal-mask:not(.hidden) [data-cultivation-card]");
+  const host = panel(), confirmation = confirmed && document.querySelector("[data-role-confirm]");
+  const result = await Store.mutate("talent", {girl_id:id, item_id:path, choice:key, count});
+  if (!result || !Store.ready() || epoch !== Store.sessionEpoch || account !== Store.authUserId || page !== document.body.dataset.page || host !== panel()) return;
+  const updated = roleAwakeningState(SAVE.girls[id]);
+  if (updated?.active !== path || updated.points !== count) return;
+  if (confirmation?.isConnected && !confirmation.closest(".hidden")) {
+    if (typeof isSubmodalOpen === "function" && isSubmodalOpen()) closeSubmodal();
+    else openWorkshop(id, "talent");
+  }
   refreshCultivationViews(id);
-  toast(`已选择${TALENTS[talent].name}专精`);
+  toast(updated.points === updated.total ? `${branch.name} · 觉醒圆满` : updated.current > state.current ? `第 ${updated.current+1} 层「${state.rules.layers[updated.current].name}」已开启` : `${node.name} 升至 ${updated.ranks[state.current*state.width+offset]} 级`);
 }
 
 // Optional presentation estimate. Current reform ratings are supplied only by the server.
@@ -1738,8 +1810,9 @@ function starTrainingMarkup(id) {
   const step = growthStarStep(girl, own), mat = MAT_BY_RARITY[girl.rarity];
   const dedicated = !!cultivationRules()?.shards, shards = (own.shards || 0) + (dedicated ? 0 : growthDust(girl));
   const limit = growthStarMax();
-  const factors = starGrowthFactors(id), nextFactors = step && starGrowthFactors(id,{...own,star:step.next});
-  const radiance = cultivationRules()?.star_growth ? `<div class="growth-forecast-box" data-star-growth><b>星辉阶 ${factors.tier} · 生命／双攻／双防 ×${factors.radiance.toFixed(3)}${nextFactors ? ` → ×${nextFactors.radiance.toFixed(3)}` : ""}</b><p>速度 ×${factors.speed.toFixed(3)}${nextFactors ? ` → ×${nextFactors.speed.toFixed(3)}` : ""} · 自身培养收益 ×${factors.a.toFixed(3)} · 装配收益 ×${factors.b.toFixed(3)}</p><small>努力值产量 ×${factors.effort.toFixed(3)} · 喂经验 ×${factors.experience.toFixed(3)} · 突破金币及研训墨减免 ${Number(((1-factors.cost)*100).toFixed(2))}%</small></div>` : "";
+  const factors = starGrowthFactors(id), next = step && cultivationRules()?.star_growth?.routes?.[id]?.find(entry=>entry.star===step.next);
+  const current = Object.entries(factors.bonuses || {}).map(([stat,value])=>`${starStatLabel(stat)} +${value}%`).join(' · ');
+  const radiance = factors.bonuses ? `<div class="growth-forecast-box" data-star-growth><b>${next ? `${next.star} 星解锁 · ${starStatLabel(next.stat)} +${next.percent}%` : '星级路线已完成'}</b><p>累计加成：${current || '尚未解锁'}</p></div>` : '';
   const groups = [1,7].filter(first => first <= limit).map(first => `<span class="star-grade-group" data-star-tier="${first === 1 ? 1 : 2}">${Array.from({length:Math.min(6,limit - first + 1)}, (_, index) => `<i data-star-index="${first+index}" class="${first+index <= own.star ? "is-lit" : ""}">${first+index <= own.star ? "★" : "☆"}</i>`).join("")}</span>`).join("");
   let forecastHtml = radiance;
   if (step) {
@@ -1759,7 +1832,7 @@ function starTrainingMarkup(id) {
       </div>`;
     }
   }
-  return `<section class="cultivation-star at-star-training" data-current-star="${own.star}"><div><h4>星级突破 · ${own.star}/${limit} 星 ${typeof atelierCrest === "function" ? atelierCrest(own.star) : ""}</h4><div class="star-grades" aria-hidden="true">${groups}</div>${step ? `<p>${dedicated ? "本卡专属碎片" : "碎片与可用尘"} ${shards}/${step.shards} · ${MATS[mat].name} ${SAVE.mats[mat] || 0}/${step.material}${step.awakening ? ` · 角色觉醒 ${own.awakening || 0}/${step.awakening} 阶` : ""}</p>` : "<p>已达到最高星级</p>"}</div><button type="button" class="gbtn gbtn-sm gbtn-gold" data-cultivation-action="star" onclick="starUp('${id}')" ${step?.ready ? "" : "disabled"}><span>${step ? `升至 ${step.next} 星` : "已满星"}</span></button>${forecastHtml}${typeof atelierMilestones === "function" ? atelierMilestones(id) : ""}</section>`;
+  return `<section class="cultivation-star at-star-training" data-current-star="${own.star}"><div><h4>星级突破 · ${own.star}/${limit} 星 ${typeof atelierCrest === "function" ? atelierCrest(own.star) : ""}</h4><div class="star-grades" aria-hidden="true">${groups}</div>${step ? `<p>${dedicated ? "本卡专属碎片" : "碎片与可用尘"} ${shards}/${step.shards} · ${MATS[mat].name} ${SAVE.mats[mat] || 0}/${step.material}${step.awakening ? ` · 技能觉醒 ${own.awakening || 0}/${step.awakening} 阶` : ""}</p>` : "<p>已达到最高星级</p>"}</div><button type="button" class="gbtn gbtn-sm gbtn-gold" data-cultivation-action="star" onclick="starUp('${id}')" ${step?.ready ? "" : "disabled"}><span>${step ? `升至 ${step.next} 星` : "已满星"}</span></button>${forecastHtml}${typeof atelierMilestones === "function" ? atelierMilestones(id) : ""}</section>`;
 }
 
 function cultivationOptions(id) {
@@ -1771,7 +1844,7 @@ function cultivationOptions(id) {
   const mat = MAT_BY_RARITY[girl.rarity], matCount = SAVE.mats[mat] || 0;
   const options = [
     { action: "weapon_upgrade", label: level < levelCosts.length ? `强化至 +${level + 1}` : "专武已满级", detail: level < levelCosts.length ? `星锻矿 ${ore}/${levelCosts[level]}` : `强化 +${level}`, ready: level < levelCosts.length && ore >= levelCosts[level] },
-    { action: "weapon_awaken", label: awake < rules.weapon_cores.length ? `专武觉醒 ${awake + 1} 阶` : "专武觉醒已满", detail: awake < rules.weapon_cores.length ? `觉醒棱芯 ${cores}/${rules.weapon_cores[awake]} · 专武 +${rules.weapon_level_gates[awake]} · 角色觉醒 ${rules.weapon_awakening_gates[awake]} 阶` : `${awake} 阶`, ready: awake < rules.weapon_cores.length && cores >= rules.weapon_cores[awake] && level >= rules.weapon_level_gates[awake] && (own.awakening || 0) >= rules.weapon_awakening_gates[awake] },
+    { action: "weapon_awaken", label: awake < rules.weapon_cores.length ? `专武觉醒 ${awake + 1} 阶` : "专武觉醒已满", detail: awake < rules.weapon_cores.length ? `觉醒棱芯 ${cores}/${rules.weapon_cores[awake]} · 专武 +${rules.weapon_level_gates[awake]} · 技能觉醒 ${rules.weapon_awakening_gates[awake]} 阶` : `${awake} 阶`, ready: awake < rules.weapon_cores.length && cores >= rules.weapon_cores[awake] && level >= rules.weapon_level_gates[awake] && (own.awakening || 0) >= rules.weapon_awakening_gates[awake] },
     { action: "potential_unlock", label: potential < rules.potential_stars.length ? `解锁潜能 ${potential + 1}` : "潜能已全开", detail: potential < rules.potential_stars.length ? `${rules.potential_stars[potential]} 星 · ${MATS[mat].name} ${matCount}/${rules.potential_mats[potential]}` : `${potential} 个节点`, ready: potential < rules.potential_stars.length && own.star >= rules.potential_stars[potential] && matCount >= rules.potential_mats[potential] },
     { action: "use_manual", label: own.level < cardLevelLimit() ? "研读手记" : "已达卡级上限", detail: `持有 ${manuals} 份 · 每份 ${rules.manual_xp} 经验`, ready: own.level < cardLevelLimit() && manuals > 0 },
   ];
@@ -1943,7 +2016,7 @@ function openGirl(id) {
     ${collectionMarkup(id)}
     ${gemSocketMarkup(id, own, matKey)}
     ${sigilEquipmentMarkup(id, own)}
-    ${talentMarkup(id, own, matKey)}
+    ${roleAwakeningMarkup(id, own)}
     ${typeof awakeningDetailMarkup === "function" ? awakeningDetailMarkup(id, own) : ""}
     <div class="modal-btns">
       <button class="gbtn gbtn-sm" onclick="levelUp('${id}')" ${own.level >= cardLevelLimit() ? "disabled" : ""}>
@@ -2024,7 +2097,7 @@ function stageQuotaReward(point) {
   const low = point.win_quota ?? legacy?.quota_min, high = point.win_quota ?? legacy?.quota_max;
   if (!(high > 0) || !(low >= 0)) return '';
   const amount = low === high ? `${high / SITE.quotaPerE} E` : `${low / SITE.quotaPerE}–${high / SITE.quotaPerE} E`;
-  const detail = low === high ? '手动挑战胜利后存入站点余额，可用于站点消费或兑换游戏代币。' : '一星通关的站点余额范围，二星加成 10%，三星加成 20%。';
+  const detail = low === high ? '结算时存入站点余额，可用于站点消费或兑换游戏代币。' : '一星通关的站点余额范围，二星加成 10%，三星加成 20%。';
   return stageItemReward('site',amount,'','站点额度',{detail});
 }
 
@@ -2037,7 +2110,7 @@ function stageVictoryRewards(point) {
     for (const {item,amount} of point.prize) items.push(reward(item,amount,{detail:stageCurrencyUse[item]}));
   } else {
     const range = values => values?.[0] === values?.[1] ? values?.[0] : values?.join('–');
-    for (const [item,values] of [['token',point.tokenRange],['gold',point.gold],[point.matKey,point.mat]]) {
+    for (const [item,values] of [['token',point.tokenRange],['gold',point.gold?.map(value=>value*GAME_GOLD_UNIT)],[point.matKey,point.mat]]) {
       if (item && values?.[1] > 0) items.push(reward(item,range(values),{detail:stageCurrencyUse[item]}));
     }
     const profile = Store.profile || {}, kind = point.relicTier >= 2 ? 'nightmare' : point.relicTier === 1 ? 'rift' : point.hasBoss ? 'campaign_boss' : 'campaign';
@@ -2089,9 +2162,9 @@ function bindStageRail(rail) {
 }
 
 let stageSkipPreference = {epoch:-1, skip:true};
-function stageLaunchHTML(point, voyage) {
+function stageLaunchHTML(point, voyage, sweep) {
   if (stageSkipPreference.epoch !== Store.sessionEpoch) stageSkipPreference = {epoch:Store.sessionEpoch, skip:true};
-  return `<div class="stage-launch"><button type="button" class="gbtn gbtn-primary" ${voyage ? `data-voy-start="${esc(point.id)}"` : 'id="stage-start"'}><span>挑战</span><small>${point.cost} 体力</small></button>
+  return `<div class="stage-launch${sweep ? ' has-sweep' : ''}">${sweep?.toggle || ''}<button type="button" class="gbtn gbtn-primary" ${voyage ? `data-voy-start="${esc(point.id)}"` : 'id="stage-start"'}><span>挑战</span><small>${point.cost} 体力</small></button>${sweep?.panel || ''}
     <label class="stage-skip"><input type="checkbox" data-stage-skip ${stageSkipPreference.skip ? 'checked' : ''}>跳过布阵</label>
     <p class="voy-gate" ${voyage ? '' : 'id="stage-rest-note"'} role="status"></p><div data-stage-prep hidden></div></div>`;
 }
@@ -2103,7 +2176,7 @@ function stageSquadHold(launch) {
 
 function bindStageChallenge(root, point, current, begin) {
   root.querySelectorAll('.stage-reward-rail').forEach(bindStageRail);
-  const launch = root.querySelector('.stage-launch'), start = launch.querySelector('button'), skip = launch.querySelector('[data-stage-skip]'), prep = launch.querySelector('[data-stage-prep]');
+  const launch = root.querySelector('.stage-launch'), start = launch.querySelector('[data-voy-start], #stage-start'), skip = launch.querySelector('[data-stage-skip]'), prep = launch.querySelector('[data-stage-prep]');
   const epoch = Store.sessionEpoch;
   skip.onchange = () => {
     if (!skip.isConnected || epoch !== Store.sessionEpoch || !current()) return;
@@ -2224,7 +2297,7 @@ function renderModes() {
       ${typeof modeSquadPanel === "function" ? modeSquadPanel("expedition") : ""}<button type="button" class="gbtn gbtn-primary mode-start" onclick="startModeRun('expedition')" ${expeditionDone || !expedition.route || stamina < 12 + Math.min(expedition.floor,10) ? "disabled" : ""}><span>${expeditionDone ? "本周已通关" : !expedition.route ? "先选择本层路线" : stamina < 12 + Math.min(expedition.floor,10) ? "体力不足" : `挑战第 ${expedition.floor} 层`}</span><span class="sub">${expeditionDone ? "下周重置" : expedition.route ? routeEffects[expedition.route] : "胜利后推进一层，失败可重试"}</span></button></article>
     <article class="mode-card weekly-card"><div class="mode-card-head"><div><p class="social-kicker">每周 3 次 · 元素轮换</p><h3>星蚀巨像</h3></div><span class="boss-element" style="--element:${elem?.color || "#999"}">${elem?.name || "元素"}系</span></div>
       <p class="mode-note">本周首领 ${elem?.name || "元素"}系 · 已挑战 ${weekly.attempts || 0} / 3 次 · 最高伤害 ${(weekly.best_damage || 0).toLocaleString()}。击败可得金币与星屑，不发放站点额度。</p>
-      <div class="weekly-reward"><span>击败奖励</span><b>金币 +500</b><b>星屑 ×8</b></div>
+      <div class="weekly-reward"><span>击败奖励</span><b>金币 +${formatCurrency(500 * GAME_GOLD_UNIT)}</b><b>星屑 ×8</b></div>
       ${typeof modeSquadPanel === "function" ? modeSquadPanel("weekly_boss") : ""}<button type="button" class="gbtn gbtn-primary mode-start" onclick="startModeRun('weekly_boss')" ${weekly.cleared || (weekly.attempts || 0) >= 3 || stamina < 20 ? "disabled" : ""}><span>${weekly.cleared ? "本周首领已击败" : (weekly.attempts || 0) >= 3 ? "本周次数用完" : stamina < 20 ? "体力不足" : `挑战首领 · ${3 - (weekly.attempts || 0)} 次剩余`}</span><span class="sub">每次消耗 20 体力</span></button></article>
     <article class="mode-card bond-card"><div class="mode-card-head"><div><p class="social-kicker">组合编队 · 实战生效</p><h3>队伍羁绊</h3></div><button class="gbtn gbtn-sm" onclick="nav('page-squad')"><span>调整阵容</span></button></div><div class="guild-members">${bondLabels.map(x => `<span>${esc(x)}</span>`).join("")}</div><p class="mode-note">同元素共鸣、相同定位协奏和四种元素齐备会分别强化属性；效果进入战斗与战力计算。</p></article>
   </div><p class="mode-help">每周一北京时间零点刷新远征与首领。远征与普通副本的战斗代币按实际奖励到账，不设每日上限。</p><button type="button" class="gbtn gbtn-sm" onclick="refreshModes()"><span>刷新玩法与公会</span></button>`;
@@ -2273,7 +2346,7 @@ function showInventoryInfo(name, description, count) {
 
 function showShardInventory(id) {
   const girl = GIRLS.find(g => g.id === id), own = SAVE.girls[id];
-  if (girl && own) showInventoryInfo(`${girl.name}碎片`, `用于角色合成与升星。解锁需要 ${RARITY[girl.rarity].shardToUnlock} 片，请在伙伴或图鉴中操作。`, own.shards || 0);
+  if (girl && own) showInventoryInfo(`${girl.name}碎片`, `用于合成、升星与12星角色觉醒。解锁需要 ${RARITY[girl.rarity].shardToUnlock} 片，请在伙伴或图鉴中操作。`, own.shards || 0);
 }
 
 function renderBag() {

@@ -9,10 +9,10 @@ function curioXPNeed(i){return i.level>=150?0:Math.ceil(artifactXPNeed(i.level)*
 function curioIdentity(key){
   const r=curioRules();if(!r||typeof key!=='string'||key.length>240)return null;
   const p=key.split(':');if(p.length!==11||p[0]!=='c2')return null;
-  const t=r.templates[p[1]],grade=r.qualities.findIndex(q=>q.id===p[2]);if(!t||grade<0||t.annex&&grade>8)return null;
+  const t=r.templates[p[1]],grade=r.qualities.findIndex(q=>q.id===p[2]);if(!t||grade<0||t.annex&&grade>8&&p[2]!=='stellar')return null;
   const i={curio:true,chip:false,base:p[1],template:p[1],quality:p[2],grade,level:Number(p[3]),rank:Number(p[4]),xp:Number(p[5]),modules:p[6]?p[6].split(','):[],pending:Number(p[7]),candidates:p[8]?p[8].split(','):[],bound:p[9],open:p[10]==='1'};
   if(![i.level,i.rank,i.xp,i.pending].every(Number.isSafeInteger)||i.level<1||i.level>150||i.rank<1||i.rank>60||i.xp<0||(i.level===150?i.xp!==0:i.xp>=curioXPNeed(i))||!['0','1'].includes(p[10]))return null;
-  if(i.modules.length!==Math.max(0,r.qualities[grade].lines-2)||i.pending<0||i.pending>i.modules.length||i.candidates.length!==(i.pending?3:0))return null;
+  if(i.modules.length!==Math.max(0,r.qualities[grade].lines-2)&&!(r.qualities[grade].flat_only&&!i.modules.length)||i.pending<0||i.pending>i.modules.length||i.candidates.length!==(i.pending?3:0))return null;
   const chosen=i.modules.filter(k=>k!=='_');if(new Set([...t.directed,...chosen]).size!==t.directed.length+chosen.length||chosen.some(k=>!r.conversion[k]))return null;
   if(i.modules.includes('_')&&(!i.pending||i.modules[i.pending-1]!=='_'))return null;
   if(new Set(i.candidates).size!==i.candidates.length||i.candidates.some(k=>!r.conversion[k]||t.directed.includes(k)||i.modules.some((v,n)=>n!==i.pending-1&&v===k)))return null;
@@ -33,6 +33,10 @@ function curioItemIcon(target){
 }
 function curioBonuses(i){
   const r=curioRules(),q=r.qualities[i.grade],t=r.templates[i.template],l=i.level-1,flat={},bonus={};
+  if(q.flat_only){
+    for(const stat of Object.keys(r.bases[t.kind]))flat[stat]=q.base+i.level+i.rank-2;
+    return {flat,bonus};
+  }
   const value=Math.floor(12*q.base+1.2*q.growth*l+.005*q.acceleration*l*l+1e-9);
   for(const [k,v] of Object.entries(r.bases[t.kind]))flat[k]=Math.floor(value*v*(t.annex?.85:1)*(1+.1*Math.floor(i.rank/5))+1e-9);
   const shares=[[],[1],[.6,.4],[.5,.3,.2],[.4,.3,.2,.1]][q.lines],keys=[...t.directed,...i.modules];
@@ -50,6 +54,7 @@ function curioFormatStats(o,percent){
 }
 function curioDetails(i){
   const r=curioRules(),t=r.templates[i.template],q=r.qualities[i.grade],stats=curioBonuses(i);
+  if(q.flat_only)return `<div class="art-hero-card">${curioItemIcon(i)}<div><h5>${esc(curioName(i))}</h5><p>${esc(curioFormatStats(stats.flat,false))}</p><small>仅基础属性，每升一级或一阶 +1。</small></div></div>`;
   const cost={hp:`每次触发消耗自身${t.cost}%最大生命（至少保留1点）`,rage:`每次触发消耗${t.cost}怒气（不足扣至0）`,benefit_loss:`赠予增益折损${t.cost}%`}[t.cost_kind];
   const boundName=i.bound?GIRLS.find(g=>g.id===i.bound)?.name||i.bound:'';
   return `<div class="art-hero-card" data-artifact-quality="${esc(i.quality)}">
@@ -70,7 +75,7 @@ function curioDetails(i){
       <small class="art-note">可选模块：${i.modules.map((k,n)=>`#${n+1} ${CURIO_STATS[k]||'待选择'}`).join(' · ')||'此品质无可选模块'} · 下级经验 ${i.xp}/${curioXPNeed(i)||'已满级'}</small>
     </div>
   </div>
-  <details class="art-rule-drawer"><summary>? 觉醒效果与封存代价${i.grade<7?' · 星辉解锁':''}</summary>${(t.effects||[]).map(e=>`<p class="${i.grade<e.tier?'curio-locked':'is-active'}"><b>${esc(r.qualities[e.tier].name)}</b>：${esc(curioEffectText(e))}（基数）</p>`).join('')}<p><b>触发代价</b>：${esc(cost||'无额外消耗')}。实际效果随品质、等级、阶位与封存系数结算；单增益最高40%，复活生命最高40%。敌方减益可净化、可被减益免疫；2回合指当前及下一回合，同类取较强值。每种触发每回合最多一次。</p><p>黑蜡需启封才触发觉醒，启封后须重新封存才能卸下。登记与黑蜡在觉醒后绑定当前角色。</p></details>`;
+  <details class="art-rule-drawer"><summary>? 觉醒效果与封存代价${i.grade<7?' · 曜光解锁':''}</summary>${(t.effects||[]).map(e=>`<p class="${i.grade<e.tier?'curio-locked':'is-active'}"><b>${esc(r.qualities[e.tier].name)}</b>：${esc(curioEffectText(e))}（基数）</p>`).join('')}<p><b>触发代价</b>：${esc(cost||'无额外消耗')}。实际效果随品质、等级、阶位与封存系数结算；单增益最高40%，复活生命最高40%。敌方减益可净化、可被减益免疫；2回合指当前及下一回合，同类取较强值。每种触发每回合最多一次。</p><p>黑蜡需启封才触发觉醒，启封后须重新封存才能卸下。登记与黑蜡在觉醒后绑定当前角色。</p></details>`;
 }
 function curioBag(){return Object.entries(SAVE.curio_inventory||{}).map(([key,n])=>({key,n,i:curioIdentity(key)})).filter(v=>v.n>0&&v.i).sort((a,b)=>b.i.grade-a.i.grade||a.i.template.localeCompare(b.i.template)||a.i.rank-b.i.rank||a.i.level-b.i.level);}
 function curioContext(){const view=currentWorkshop();if(!view||view.tab!=='curios'||!curioRules())return null;const own=SAVE.girls[view.id],item=curioIdentity(own.curio);return {view,own,item,target:own.curio};}
@@ -88,7 +93,7 @@ function curioBagPanel(){
       ${curioItemIcon(v.i)}
       <b>${esc(r.qualities[v.i.grade].name)}·${esc(t.name)}</b>
       <strong>×${v.n}</strong>
-      <small>Lv.${v.i.level} · ${v.i.rank}阶 · ${esc(CURIO_HALLS[t.hall])} · ${esc(CURIO_SEALS[t.seal])}${bound?` · 绑${esc(bound)}`:''}</small>
+      <small>Lv.${v.i.level} · ${v.i.rank}阶 · ${r.qualities[v.i.grade].flat_only?'仅基础属性':`${esc(CURIO_HALLS[t.hall])} · ${esc(CURIO_SEALS[t.seal])}${bound?` · 绑${esc(bound)}`:''}`}</small>
       <small>${esc(curioFormatStats(stats.flat,false))}</small>
     </button>`;
   }).join('')||'<p class="art-empty-inline">暂时没有闲置奇物，可前往角色培养工坊的「奇物 · 寄存所」抽取。</p>'}</div>`;
@@ -96,6 +101,7 @@ function curioBagPanel(){
 function curioSelect(key){const ctx=curioContext();if(!ctx||!curioBag().some(v=>v.key===key))return;ctx.view.curioChoice=key;paintWorkshop();}
 function curioLinePreview(i,statKey,slotIndex){
   const r=curioRules(),q=r.qualities[i.grade];
+  if(q.flat_only)return '';
   const shares=[[],[1],[.6,.4],[.5,.3,.2],[.4,.3,.2,.1]][q.lines]||[];
   const share=shares[slotIndex]||0;if(!share||!r.conversion[statKey])return '';
   const milestone=i.rank>=60?1.7:i.rank>=45?1.4:i.rank>=30?1.2:i.rank>=15?1.1:1;
@@ -117,7 +123,8 @@ function curioWorkshopPanel(view){
     const lineKeys=[...t.directed,...i.modules].slice(0,q.lines);
     const redCopies=bag.filter(v=>v.i.template===i.template&&v.i.quality==='red');
     const redTotal=redCopies.reduce((sum,v)=>sum+v.n,0);
-    cultivateBody=`
+    cultivateBody=q.flat_only?`${curioDetails(i)}<div class="art-card-block">${feedUI}
+      ${i.rank<60?artifactRankPicker('curios',i,curioRankCost(i))+button('rank',`升至${i.rank+1}阶 · 同款 ×${curioRankCost(i)}`,!!artifactRankSelection('curios',i,curioRankCost(i))):'阶位已满'}</div>`:`
       ${curioDetails(i)}
       ${i.grade>=7&&t.seal==='wax'?`<div class="art-card-block art-wax-banner ${i.open?'is-open':''}">
         <div><b>${i.open?'🕯️ 黑蜡封缄已启封 · 觉醒机制生效中':'🕯️ 黑蜡奇物封存中'}</b><small>${i.open?'启封状态下不可卸下或替换，需先重新封存。':'启封后战斗内触发觉醒效果与对应代价。'}</small></div>
@@ -184,7 +191,7 @@ function curioWorkshopPanel(view){
     <h4>奇物库存 · ${bag.reduce((s,v)=>s+v.n,0)} 件</h4>
     <div class="curio-bag ws-inventory">${bag.map(v=>{
       const t=r.templates[v.i.template],bound=v.i.bound?GIRLS.find(g=>g.id===v.i.bound)?.name||v.i.bound:'';
-      return `<button type="button" data-curio-item="${esc(v.key)}" data-artifact-quality="${esc(v.i.quality)}" class="${selected?.key===v.key?'is-selected':''}" aria-pressed="${selected?.key===v.key}" onclick="curioSelect(this.dataset.curioItem)">${curioItemIcon(v.i)}<span><b>${esc(curioName(v.i))}</b><small>${t.annex?'附榜':'正榜'} · ${esc(CURIO_HALLS[t.hall])} · ${esc(CURIO_SEALS[t.seal])}${bound?` · 已绑定(${esc(bound)})`:''}</small></span><em>×${v.n}</em></button>`;
+      return `<button type="button" data-curio-item="${esc(v.key)}" data-artifact-quality="${esc(v.i.quality)}" class="${selected?.key===v.key?'is-selected':''}" aria-pressed="${selected?.key===v.key}" onclick="curioSelect(this.dataset.curioItem)">${curioItemIcon(v.i)}<span><b>${esc(curioName(v.i))}</b><small>${r.qualities[v.i.grade].flat_only?'仅基础属性':`${t.annex?'附榜':'正榜'} · ${esc(CURIO_HALLS[t.hall])} · ${esc(CURIO_SEALS[t.seal])}${bound?` · 已绑定(${esc(bound)})`:''}`}</small></span><em>×${v.n}</em></button>`;
     }).join('')||'<p class="art-empty-inline">暂时没有闲置奇物，可在右侧寄存所抽取。</p>'}</div>
     ${selected?`<div class="art-selected-preview">${curioDetails(selected.i)}</div>`:'<p class="art-note">点击库存奇物查看属性、装配或分解转码。</p>'}
   </section>`;
@@ -207,7 +214,7 @@ function curioWorkshopPanel(view){
       <output class="art-refund-preview" data-curio-salvage-preview>预计返还：存根 ×${salvageDust.toLocaleString()} · 奇物经验储备 +${salvageXP.toLocaleString()}</output>`:'<p class="art-empty-inline">请先在左侧点选一件背包奇物。</p>'}
       ${button('salvage',selected?'分解所选奇物 · 返还存根与70%经验':'分解所选1件',!!selected)}
     </div>
-    <div class="art-mgmt-card">
+    ${selected&&r.qualities[selected.i.grade].flat_only?'':`<div class="art-mgmt-card">
       <div class="art-sec-head"><h4>同榜奇物转码</h4><span class="art-pill-meta">保留等级/阶位/经验 · 未觉醒可用</span></div>
       ${selected?`<div class="art-core-grid">
         ${transcodePool.map(([id,t])=>`<button type="button" class="art-core-card ${transcodeChoice===id?'is-selected':''}" aria-pressed="${transcodeChoice===id}" onclick="pickCurioTranscode('${id}')">${typeof atelierIcon==='function'?atelierIcon('curio_'+t.kind,selected.i.quality,'curio_'+t.kind):''}<b>${esc(t.name)}</b><small>${esc(CURIO_HALLS[t.hall])} · ${esc(CURIO_SEALS[t.seal])}</small></button>`).join('')}
@@ -217,7 +224,7 @@ function curioWorkshopPanel(view){
         ${button('transcode',selected?`转码 · ${r.qualities[selected.i.grade].dust*3}存根`:'转码',!!selected&&selected.i.grade<7&&!selected.i.pending&&stubs>=r.qualities[selected.i.grade].dust*3)}
       </div>
       <small class="art-note">正榜与附榜各自内部互转；第 3 条起可选模块在转码后重新触发三选一。</small>
-    </div>
+    </div>`}
     ${curioDrawPanel()}
   </section>`;
   return `<div class="ws-folio curio-workshop">
@@ -243,11 +250,11 @@ function curioDrawPanel(){
     <p class="art-note">全馆 20 款奇物随机抽取。券够整批用券，否则整批用代币，已有券保留。</p>
     <div class="ws-actions">${[1,10].map(n=>{const quote=artifactDrawQuote('curio_ticket',n,r.token_cost);return `<button type="button" class="ws-command" data-curio-draw="${n}" onclick="curioAction('draw','',${n})" ${busy||!quote.available?'disabled':''}>寄存${n}次 · ${quote.amount}${quote.resource==='ticket'?'券':'代币'}</button>`;}).join('')}</div>
     <output class="art-refund-preview" data-curio-loot aria-live="polite">${esc((view?.curioLoot||[]).join(' · ')||'寄存结果将在此实时公示')}</output>
-    <details class="art-rule-drawer"><summary>? 寄存概率与升华规则公示</summary><p>全馆 20 款奇物等概率。每抽 80% 产出奇物、20% 产出奇物强化石（初/中/高级分别为 14% / 5% / 1%）。</p><p>${r.qualities.filter(q=>q.weight>0).map(q=>`${q.name} ${(q.weight*.008).toFixed(3)}%`).join(' · ')}</p><p>星辉、银河、天启仅可通过绯红满级升华获得，附榜最高升华至银河。</p></details>
+    <details class="art-rule-drawer"><summary>? 寄存概率与升华规则公示</summary><p>全馆 20 款奇物等概率。每抽 80% 产出奇物、20% 产出奇物强化石（初/中/高级分别为 14% / 5% / 1%）。</p><p>${r.qualities.filter(q=>q.weight>0).map(q=>`${q.name} ${(q.weight*.008).toFixed(3)}%`).join(' · ')}</p><p>曜光、银河、神谕可通过绯红满级升华或对应自选箱获得，附榜最高升华至银河。</p></details>
   </div>`;
 }
 function curioHandoverPanel(view,i){
-  if(!i||i.grade<7||!curioRules().templates[i.template].handover)return '';
+  if(!i||i.grade<7||curioRules().qualities[i.grade].flat_only||!curioRules().templates[i.template].handover)return '';
   const choices=GIRLS.filter(g=>g.id!==view.id&&SAVE.girls[g.id]?.star>0&&!curioIdentity(SAVE.girls[g.id].curio)?.open);
   const picked=view.curioHandoverHero&&choices.some(g=>g.id===view.curioHandoverHero)?view.curioHandoverHero:(choices[0]?.id||'');
   return `<section class="ws-paper art-card-block">
@@ -262,7 +269,7 @@ function curioHandoverPanel(view,i){
 }
 function curioTeamPanel(){
   const r=curioRules(),squadIds=SAVE.squad||[];
-  const equipped=squadIds.map(id=>curioIdentity(SAVE.girls?.[id]?.curio)).filter(Boolean);
+  const equipped=squadIds.map(id=>curioIdentity(SAVE.girls?.[id]?.curio)).filter(item=>item&&!r.qualities[item.grade].flat_only);
   const halls={},twins={};
   for(const item of equipped){
     const t=r.templates[item.template];
@@ -281,11 +288,11 @@ function curioTeamPanel(){
       ${activeTwins.map(([tpl])=>`<span class="art-badge is-gold">★ 双生共鸣：${esc(r.templates[tpl].name)}</span>`).join('')}
     </div>
     <div class="art-inline-bar">
-      <label class="art-compact-select"><span>队伍品质共鸣</span><select data-curio-resonance><option value="auto">自动选择满足2件的最高品质</option>${r.qualities.slice(3).map(q=>`<option value="${q.id}" ${SAVE.curio_resonance===q.id?'selected':''}>${esc(q.name)}</option>`).join('')}</select></label>
+      <label class="art-compact-select"><span>队伍品质共鸣</span><select data-curio-resonance><option value="auto">自动选择满足2件的最高品质</option>${r.qualities.slice(3).filter(q=>!q.flat_only).map(q=>`<option value="${q.id}" ${SAVE.curio_resonance===q.id?'selected':''}>${esc(q.name)}</option>`).join('')}</select></label>
       <button type="button" class="ws-command" onclick="curioAction('resonate')">保存共鸣</button>
     </div>
     <small class="art-note">不低于所选品质的 2 / 3 / 4 件累计：生命+3%、攻击+3%、防御+3% 与暴伤+4点（乘品质系数）；各独立玩法按锁定队伍实时核算。</small>
-    <details class="art-rule-drawer"><summary>? 馆风、榜册与双生共鸣规则</summary><p>馆风按第 2 / 3 / 4 高品质分别激活，绛紫起激活数值、星辉起解锁机制；#20 并窗扇同时计入雾林与悬天台。</p><p>榜册最多生效两条，按正榜、附榜、公柜、黑蜡、登记顺序自动取满足条件的协议。双生（08/09/20）需同队两名角色各佩一件已觉醒同名奇物（黑蜡须启封）。</p><p>单卡奇物百分比上限：攻击/生命/防御 45%，暴击 20%，速度 60%，吸血 30%，减伤 45%。</p></details>
+    <details class="art-rule-drawer"><summary>? 馆风、榜册与双生共鸣规则</summary><p>馆风按第 2 / 3 / 4 高品质分别激活，绛紫起激活数值、曜光起解锁机制；#20 并窗扇同时计入雾林与悬天台。</p><p>榜册最多生效两条，按正榜、附榜、公柜、黑蜡、登记顺序自动取满足条件的协议。双生（08/09/20）需同队两名角色各佩一件已觉醒同名奇物（黑蜡须启封）。</p><p>单卡奇物百分比上限：攻击/生命/防御 45%，暴击 20%，速度 60%，吸血 30%，减伤 45%。</p></details>
   </section>`;
 }
 function autoFillCurioAscend(need){
@@ -338,7 +345,7 @@ let curioPending=null;
 async function curioAction(action,choice='',count=1){
   const ctx=curioContext();if(!ctx||curioPending?.epoch===Store.sessionEpoch)return;const {view,item:i}=ctx,r=curioRules(),query=s=>document.querySelector(`[data-curio-${s}]`)?.value;
   let fields={girl_id:view.id,item_id:ctx.target};
-  if(action==='resonate'){fields={choice:query('resonance')};if(fields.choice!=='auto'&&!r.qualities.slice(3).some(q=>q.id===fields.choice))return;}
+  if(action==='resonate'){fields={choice:query('resonance')};if(fields.choice!=='auto'&&!r.qualities.slice(3).filter(q=>!q.flat_only).some(q=>q.id===fields.choice))return;}
   else if(action==='draw'){fields={choice:'all',item_id:'auto',count};if(!r.enabled||![1,10].includes(count))return;if(!artifactDrawQuote('curio_ticket',count,r.token_cost).available){toast('寄存材料不足');return;}}
   else if(['equip','salvage','transcode'].includes(action)){
     const selected=curioBag().find(v=>v.key===view.curioChoice);if(!selected)return;fields.item_id=selected.key;
@@ -351,6 +358,7 @@ async function curioAction(action,choice='',count=1){
     if(action!=='equip'&&!window.confirm(`确认${action==='salvage'?`分解 ${curioName(selected.i)} ×${fields.count}`:`转码 ${curioName(selected.i)}`}？${action==='transcode'?'原可选模块将重新选择。':'该奇物会被消耗，阶位不返还。'}`))return;
   } else {
     if(!i)return;
+    if(r.qualities[i.grade].flat_only&&!['remove','feed','rank'].includes(action))return;
     if(action==='remove'&&i.open)return;
     if(action==='handover'){
       const target=query('handover');if(i.grade<7||!r.templates[i.template].handover||target===view.id||!SAVE.girls[target]?.star||curioIdentity(SAVE.girls[target].curio)?.open)return;

@@ -28,7 +28,7 @@ function growthSecondaryMarkup(id){
   if(Store.profile?.progression?.features?.secondary===false)return '<p>副修培养暂未开放，已有分支仍可在编队切换。</p>';
   if(own.awakening!==3)return '<p>主修三阶后可培养副修，副修不增加升星所需的主修觉醒阶数。</p>';
   const rank=own.secondary?.rank||0,other=growthBranches(id).filter(b=>b.id!==own.branch),busy=secondaryBusyEpoch===Store.sessionEpoch&&secondaryBusyContext?.id===id&&validAwakeningView(secondaryBusyContext);
-  return `<section class="ws-paper"><h4>副修 · ${rank}/3 阶</h4><p>每场只使用一个分支，免费切换；每阶消耗 ${costs.join('／')} 契约印。副修阶数不用于升星。已开局战斗与已保存赛事配置保持原选择。</p><div class="growth-actions">${other.map(b=>`<button class="gbtn gbtn-sm" onclick="trainSecondary('${id}','${b.id}')" ${busy||rank>=3||SAVE.progression.marks<costs[rank]?'disabled':''}><span>${esc(b.name)} · ${rank>=3?'副修已满阶':`升至 ${rank+1} 阶 · ${costs[rank]} 印`}</span></button>`).join('')}${rank?`<button class="gbtn gbtn-sm" onclick="changeSecondaryBranch('${id}')" ${busy||SAVE.gold<250?'disabled':''}><span>交换主副修路线 · 250 金币</span></button>`:''}</div>${rank?'<p>改选时交换主副修的路线，双方阶位各自保留。</p>':''}${growthSecondarySelector(id)}</section>`;
+  return `<section class="ws-paper"><h4>副修 · ${rank}/3 阶</h4><p>每场只使用一个分支，免费切换；每阶消耗 ${costs.join('／')} 契约印。副修阶数不用于升星。已开局战斗与已保存赛事配置保持原选择。</p><div class="growth-actions">${other.map(b=>`<button class="gbtn gbtn-sm" onclick="trainSecondary('${id}','${b.id}')" ${busy||rank>=3||SAVE.progression.marks<costs[rank]?'disabled':''}><span>${esc(b.name)} · ${rank>=3?'副修已满阶':`升至 ${rank+1} 阶 · ${costs[rank]} 印`}</span></button>`).join('')}${rank?`<button class="gbtn gbtn-sm" onclick="changeSecondaryBranch('${id}')" ${busy||SAVE.gold<GOLD_COSTS.branch?'disabled':''}><span>交换主副修路线 · ${formatCurrency(GOLD_COSTS.branch)}金币</span></button>`:''}</div>${rank?'<p>改选时交换主副修的路线，双方阶位各自保留。</p>':''}${growthSecondarySelector(id)}</section>`;
 }
 function growthSecondarySelector(id){
   const own=SAVE.girls[id];if(!own?.secondary||!SAVE.squad.includes(id))return '';
@@ -48,7 +48,7 @@ async function mutateSecondary(action,fields){
   }
 }
 function trainSecondary(id,branch){const own=SAVE.girls[id];return mutateSecondary('secondary_train',{girl_id:id,choice:branch,count:own.secondary?.rank||0});}
-function changeSecondaryBranch(id){const own=SAVE.girls[id];if(!own?.secondary||!window.confirm('消耗250金币交换主副修路线，双方阶位保持原样？'))return;return mutateSecondary('secondary_branch',{girl_id:id,choice:own.branch,count:own.secondary.rank});}
+function changeSecondaryBranch(id){const own=SAVE.girls[id];if(!own?.secondary||!window.confirm(`消耗${formatCurrency(GOLD_COSTS.branch)}金币交换主副修路线，双方阶位保持原样？`))return;return mutateSecondary('secondary_branch',{girl_id:id,choice:own.branch,count:own.secondary.rank});}
 function selectSecondary(id,enabled){return mutateSecondary('secondary_select',{girl_id:id,count:SAVE.team_on,enabled});}
 function trialDiagnosisMarkup(d){return `<h3>专属试炼 · 功能诊断</h3><ul>${d.needs.map(n=>`<li>${esc(n.name)}：${n.covered?'已有技能覆盖':'当前队伍缺少'} · ${esc(n.reason)}</li>`).join('')}</ul><ul>${d.suggestions.map(s=>`<li>${esc(GIRLS.find(g=>g.id===s.girl_id)?.name||s.girl_id)} · ${esc(s.name)} ${s.rank}阶：可补充${s.needs.map(esc).join('、')}</li>`).join('')||'<li>当前队员没有额外可推荐的分支</li>'}</ul><p>包含该试炼角色，使用当前主队与主副修选择；缺口依据技能功能判断，装备和敌方抗性仍以实战为准。诊断不消耗资源。</p>`;}
 async function diagnosePersonalTrial(id,rank){
@@ -102,8 +102,10 @@ function awakeningPreviewComparison(preview){
   const labels={target:'目标',hits:'命中次数',mult:'伤害倍率',ignoreDefPct:'穿防百分比',ignoreSpDef:'特殊穿防',healMult:'治疗倍率',shieldMult:'护盾倍率',rageGain:'回怒',rageDrain:'减怒',stunChance:'控制概率',cleanse:'净化数量',shieldReflect:'反射比例',lowHPBonus:'低血增伤',lowHPShield:'低血护盾',dotPct:'持续伤害比例',dotCap:'持续伤害上限倍率',teamAtkUp:'全队攻击加成',defBreak:'削防',taunt:'嘲讽',extraTurn:'额外行动'};
   const targets={enemy:'单体敌人',allEnemies:'全体敌人',team:'全队',ally:'单体队友'};
   const value=(key,v)=>v===true?'是':v===false?'否':key==='target'?(targets[v]||String(v)):Number.isFinite(v)?String(Math.round(v*10000)/10000):String(v??0);
-  const rows=Object.entries(labels).filter(([key])=>(preview.before[key]??0)!==(preview.after[key]??0));
-  return `<section class="ws-paper"><h4>${esc(preview.before.name)} → ${esc(preview.after.name)} · ${preview.rank}阶预演</h4><table><thead><tr><th>技能项</th><th>当前</th><th>预演</th></tr></thead><tbody>${rows.map(([key,label])=>`<tr><td>${label}</td><td>${esc(value(key,preview.before[key]))}</td><td>${esc(value(key,preview.after[key]))}</td></tr>`).join('')||'<tr><td colspan="3">当前技能字段与预演相同</td></tr>'}</tbody></table><p>差异来自服务器技能定义；正式出战仍使用已培养的分支和阶位。</p></section>`;
+  const before=preview.previous_rank===0 ? {} : preview.before;
+  const girl=GIRLS.find(card=>card.id===preview.girl_id), base=girl?.skills && growthRageDefinition(girl);
+  const rows=Object.entries(labels).filter(([key])=>(before[key]??0)!==(preview.after[key]??0));
+  return `<section class="ws-paper">${base ? `<h4>原怒气技 · ${esc(base.name)}</h4><p>${esc(base.desc || '')}</p>` : ''}<h4>追加觉醒效果 · ${esc(preview.after.name)} · ${preview.rank}阶</h4><table><thead><tr><th>技能项</th><th>当前追加效果</th><th>预演追加效果</th></tr></thead><tbody>${rows.map(([key,label])=>`<tr><td>${label}</td><td>${esc(value(key,before[key]))}</td><td>${esc(value(key,preview.after[key]))}</td></tr>`).join('')||'<tr><td colspan="3">当前分支与预演效果相同</td></tr>'}</tbody></table></section>`;
 }
 async function startAwakeningPreview(id){
   if(awakeningPreviewPending(id)||!Store.ready())return;

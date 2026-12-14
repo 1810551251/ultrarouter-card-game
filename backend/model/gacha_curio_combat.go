@@ -29,11 +29,11 @@ func (u *gachaCombatUnit) curioValue(key string) float64 {
 	return u.curio.Bonus[key]
 }
 func curioAwake(i gachaCurio) bool {
-	return curioQuality(i.Quality) >= 7 && (gachaCurios.Templates[i.Template].Seal != "wax" || i.Open)
+	return !retiredQuality(i.Quality) && curioQuality(i.Quality) >= 7 && (gachaCurios.Templates[i.Template].Seal != "wax" || i.Open)
 }
 func curioEffectScale(i gachaCurio) float64 {
 	q := curioQuality(i.Quality)
-	if q < 7 {
+	if q < 7 || retiredQuality(i.Quality) {
 		return 0
 	}
 	t := gachaCurios.Templates[i.Template]
@@ -55,7 +55,7 @@ func curioEffectScale(i gachaCurio) float64 {
 }
 func curioCostScale(i gachaCurio) float64 {
 	q := curioQuality(i.Quality)
-	if q < 7 {
+	if q < 7 || retiredQuality(i.Quality) {
 		return 0
 	}
 	floor := .15
@@ -93,7 +93,7 @@ func curioTeamBonus(s *GachaGameState) gachaGemBonus {
 	items := []gachaCurio{}
 	for _, id := range s.Squad {
 		if own := s.Girls[id]; own != nil {
-			if i, ok := parseGachaCurio(own.Curio); ok {
+			if i, ok := parseGachaCurio(own.Curio); ok && !retiredQuality(i.Quality) {
 				items = append(items, i)
 			}
 		}
@@ -234,7 +234,8 @@ func curioTeamBonus(s *GachaGameState) gachaGemBonus {
 		}
 	}
 	q := curioQuality(s.CurioResonance)
-	if s.CurioResonance == "" {
+	if s.CurioResonance == "" || retiredQuality(s.CurioResonance) {
+		q = -1
 		for n := 9; n >= 3; n-- {
 			if threshold(items, 2) >= n {
 				q = n
@@ -277,14 +278,21 @@ func curioEquippedBonus(own *GachaOwnedGirl, team gachaGemBonus, growth ...gacha
 	curioAdd(bonus, team, 1)
 	if i, ok := parseGachaCurio(own.Curio); ok {
 		f, p := curioBonuses(i)
-		flat.add(f, factors.B)
-		curioAdd(bonus, gachaStarBonus(p, factors.B), 1)
+		if retiredQuality(i.Quality) {
+			flat.add(f, 1)
+		} else {
+			flat.add(f, factors.B)
+			curioAdd(bonus, gachaStarBonus(p, factors.B), 1)
+		}
 	}
 	curioCap(bonus, factors)
 	return flat, bonus
 }
 func applyGachaCurioCombat(u *gachaCombatUnit, own *GachaOwnedGirl, bonus gachaGemBonus, team *gachaCurioTeam) {
 	i, _ := parseGachaCurio(own.Curio)
+	if retiredQuality(i.Quality) {
+		i = gachaCurio{}
+	}
 	if i.Template == "" && len(team.Bonus) == 0 {
 		return
 	}

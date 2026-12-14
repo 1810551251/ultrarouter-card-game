@@ -25,7 +25,10 @@ test("mail attachments remain pending until the server receipt, with a single ID
   let finish; const calls = [];
   window.Store.mutate = (action,fields) => { calls.push(JSON.parse(JSON.stringify({action,...fields}))); return new Promise(resolve => finish=resolve); };
   assert.equal(document.querySelector("[data-harbor-mail-badge]").textContent,"1");
-  window.SAVE.gold = 1_000_000_000;
+  window.SAVE.gold = 1_000_000_000_000_000 - message.resources.gold;
+  window.renderHarborMailBadge();
+  assert.equal(document.querySelector('[data-harbor-mail-badge]').hidden,false,'attachments that exactly fit remain claimable');
+  window.SAVE.gold++;
   window.renderHarborMailBadge();
   assert.equal(document.querySelector("[data-harbor-mail-badge]").hidden,true);
   window.SAVE.gold = 0;
@@ -44,17 +47,17 @@ test("redeem form retains room for signed gifts and submits a trimmed catalog co
   const {window,document} = mailHarness(context);
   const calls = [];
   window.Store.mutate = async (action, fields) => {
-    calls.push({action, item_id: fields.item_id});
+    calls.push({action, ...fields});
     return {drops:["兑换成功"]};
   };
   document.querySelector('[data-mail-tab="redeem"]').click();
   const input = document.getElementById("harbor-code");
   assert.equal(input.maxLength, 8192);
   assert.equal(input.getAttribute("autocapitalize"), "none");
-  input.value = "  starfrostgift  ";
+  input.value = "  catalog-fixture  ";
   input.form.requestSubmit();
   await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(calls, [{action:"redeem_code", item_id:"starfrostgift"}]);
+  assert.deepEqual(calls, [{action:"redeem_code", item_id:"catalog-fixture"}]);
   assert.match(document.querySelector(".mail-status").textContent, /兑换成功/);
 });
 

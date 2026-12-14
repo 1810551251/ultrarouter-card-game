@@ -15,6 +15,7 @@ import (
 
 func TestJoineryRealBattlePresentationFixture(t *testing.T) {
 	state := battleTestState([]string{"xs039", "c13", "c01"}, 40, 5)
+	state.previousTalent = true
 	state.Girls["xs039"].Talent = "swift"
 	state.Girls["xs039"].WeaponLevel = 10
 	state.Girls["xs039"].WeaponAwake = 2

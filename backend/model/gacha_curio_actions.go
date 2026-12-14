@@ -192,6 +192,9 @@ func curioCandidates(i *gachaCurio, slot int) error {
 	return nil
 }
 func curioFillModules(i *gachaCurio) error {
+	if retiredQuality(i.Quality) {
+		return nil
+	}
 	count := max(0, gachaCurios.Qualities[curioQuality(i.Quality)].Lines-2)
 	old := len(i.Modules)
 	for len(i.Modules) < count {
@@ -220,6 +223,9 @@ func curioConsume(s *GachaGameState, materials map[string]int, want int) error {
 }
 func mutateGachaCurio(s *GachaGameState, in GachaActionIntent, out *GachaActionResult) error {
 	if in.Action == "curio_resonate" {
+		if retiredQuality(*in.Choice) {
+			return ErrGachaIntent
+		}
 		if *in.Choice == "auto" {
 			s.CurioResonance = ""
 		} else {
@@ -233,6 +239,9 @@ func mutateGachaCurio(s *GachaGameState, in GachaActionIntent, out *GachaActionR
 	i, _ := parseGachaCurio(*in.ItemID)
 	q := gachaCurios.Qualities[curioQuality(i.Quality)]
 	t := gachaCurios.Templates[i.Template]
+	if q.FlatOnly && !slices.Contains([]string{"curio_equip", "curio_remove", "curio_feed", "curio_rank", "curio_salvage"}, in.Action) {
+		return ErrGachaCultivationLocked
+	}
 	if in.Action == "curio_salvage" {
 		n := *in.Count
 		if s.CurioInventory[i.id()] < n {
@@ -294,7 +303,7 @@ func mutateGachaCurio(s *GachaGameState, in GachaActionIntent, out *GachaActionR
 			}
 		}
 		s.CurioInventory[i.id()]--
-		if curioQuality(i.Quality) >= 7 && (t.Seal != "public" || t.Handover) {
+		if !q.FlatOnly && curioQuality(i.Quality) >= 7 && (t.Seal != "public" || t.Handover) {
 			i.Bound = *in.GirlID
 		}
 		own.Curio = i.id()
@@ -501,7 +510,7 @@ func drawGachaCurios(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 }
 
 func gachaCurioDrawTemplates(quality string) []string {
-	grade := curioQuality(quality)
+	grade := curioQuality(historicalQuality(quality))
 	var templates []string
 	if grade < 0 {
 		return templates

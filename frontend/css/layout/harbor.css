@@ -222,7 +222,12 @@
 .mascot-plaque-btns { display:flex; flex-direction:column; gap:6px; }
 .mascot-plaque-btns .gbtn { min-width:86px; min-height:44px; padding:8px 12px; font-size:13px; letter-spacing:1px; text-indent:0; }
 .home-command-deck.harbor-home { display:grid; gap:14px; width:100%; padding:0; color:var(--text-1); }
-.home-todo-strip.harbor-today { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:0; border:0; }
+.home-todo-strip.harbor-today { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:0; border:0; }
+#home-online.is-ready::after { content:""; position:absolute; top:4px; right:5px; width:8px; height:8px; border-radius:50%; background:#eb5353; box-shadow:0 0 0 2px white; }
+.online-rewards progress { width:100%; accent-color:#27838b; }
+.online-tier { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid var(--border-subtle); }
+.online-tier small { display:block; margin-top:4px; }
+.online-tier .gbtn { flex:none; }
 .todo-capsule { position:relative; display:flex; align-items:center; min-width:0; gap:6px; min-height:64px; padding:8px; border:1px solid var(--border-subtle); border-radius:var(--radius-card); background:var(--surface-1); color:var(--text-1); cursor:pointer; text-align:left; }
 .todo-capsule > img { flex:none; width:32px; height:32px; object-fit:contain; }
 .todo-copy { min-width:0; display:grid; gap:3px; }
@@ -316,7 +321,7 @@ details.home-telemetry-strip #home-info,details.home-telemetry-strip #site-accou
   .mascot-plaque-btns { flex-direction:row; gap:4px; }
   .mascot-plaque-btns .gbtn { min-width:58px; padding:7px 9px; font-size:12px; }
   .home-command-deck.harbor-home { gap:8px; }
-  .home-todo-strip.harbor-today { gap:5px; }
+  .home-todo-strip.harbor-today { gap:5px; grid-template-columns:repeat(2,minmax(0,1fr)); }
   .todo-capsule { flex-direction:row; min-height:48px; gap:4px; padding:5px; text-align:left; }
   .todo-capsule > img { width:26px; height:26px; }
   .todo-copy b { font-size:11px; }

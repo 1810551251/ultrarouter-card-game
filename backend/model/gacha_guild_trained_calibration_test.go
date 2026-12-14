@@ -114,15 +114,18 @@ func guildTrainedReviewPlayer(t *testing.T, team []string, level int, band strin
 		}
 		card.Carry, card.CarryXP = carryIDs[index%len(carryIDs)], carryXP
 		card.Vigil = &GachaVigil{Path: "lantern", Rank: vigilRank, Marks: gachaVigil.Ranks[vigilRank-1].Marks, Aspect: "beacon"}
-		card.Talent = "siphon"
+		if rules := gachaCultivation.RoleAwakening; stars >= rules.UnlockStar {
+			card.Talent = rules.Cards[id][0].Path
+			card.TalentNodes = slices.Repeat([]int{rules.NodeMax}, len(rules.Layers)*gachaNodesPerLayer)
+		}
 		mainGem, extraGem, chip := "ruby", "amethyst", "edge"
 		switch gachaGirl(id).Role {
 		case "tank":
-			mainGem, extraGem, chip, card.Talent, card.WeaponRune = "jade", "sapphire", "aegis", "guardian", "ward"
+			mainGem, extraGem, chip, card.WeaponRune = "jade", "sapphire", "aegis", "ward"
 		case "heal":
-			mainGem, extraGem, chip, card.Talent, card.WeaponRune = "jade", "wind", "tempo", "oracle", "ward"
+			mainGem, extraGem, chip, card.WeaponRune = "jade", "wind", "tempo", "ward"
 		case "support":
-			mainGem, extraGem, chip, card.Talent, card.WeaponRune = "wind", "jade", "tempo", "swift", "tempo"
+			mainGem, extraGem, chip, card.WeaponRune = "wind", "jade", "tempo", "tempo"
 		}
 		card.Sockets = 0
 		for _, rule := range gachaCultivation.Artifacts.GemSockets {
@@ -315,7 +318,7 @@ func TestGuildRaidV4TrainedCombatCalibration(t *testing.T) {
 		"candidates": []int{1, 2, 3}, "base_attack_by_stable_id": baseAttack, "base_defense_by_stable_id": baseDefense,
 		"levels": levels, "bands": bands, "formations": highSeasReviewTeams(), "stage_order": guildRaidOrder,
 		"source_sha256": hashes, "runtime_rules_before_search": originalRules,
-		"fixture_policy":        "All bands explicitly choose each role's first legal awakening branch and pass artifact, captain, progression, build and investment validation. Baseline retains the historical seven-star numeric controls but adds legal branches, so it is not identical to the earlier 800-fight sample. Mature targets ten stars, best currently unlocked breakthrough, effort 2300/3600/5600/8500/8500, equipment level30 star8, weapon awakening1, gold artifact60/rank6, IV20, rank2 vigil, carry5, quality2 sigils. Max_investment targets twelve stars, unlocked breakthrough, effort33000, gear30/star15, weapon awakening2, red artifacts120/rank12, IV31, rank3 vigil, carry10, quality3 sigils. At level50 both mature and max are gated to seven stars, awakening2, gear star7, weapon awakening1, seven gem sockets and three potential nodes; no higher historical peak is assumed. Neither owns off-team cards or assumes an optimal roster, branch or artifact arrangement.",
+		"fixture_policy":        "All bands choose each card's first legal skill awakening branch and pass artifact, captain, progression, build and investment validation. Baseline retains the historical seven-star numeric controls with legal branches. Mature targets ten stars, best currently unlocked breakthrough, effort 2300/3600/5600/8500/8500, equipment level30 star8, weapon awakening1, gold artifact60/rank6, IV20, rank2 vigil, carry5, quality2 sigils. Max_investment targets twelve stars, the first role awakening route at full rank, unlocked breakthrough, effort258600, gear30/star15, weapon awakening2, red artifacts120/rank12, IV31, rank3 vigil, carry10, quality3 sigils. At level50 both mature and max are gated to seven stars, skill awakening2, gear star7, weapon awakening1, seven gem sockets and three potential nodes. Neither owns off-team cards or assumes an optimal roster, branch or artifact arrangement.",
 		"projection_limit":      "Full-HP sample damage repeated arithmetically. Every attempt is allocated to ONE boss; not continuous guild-clear evidence. Weekly reset prevents accumulation across weeks.",
 		"runtime_caps_expected": "Guild barrier total <= base ATK*8; regrowth <= base ATK*2 per action; reflected damage <= attacker maxHP*6% per impact. These are production engine behavior, not test overrides.",
 	})

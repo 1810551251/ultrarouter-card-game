@@ -230,6 +230,9 @@ func applyDualWings(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 		fresh := adventureDefense(&copy)
 		d.Teams[1].Squad[index] = *in.GirlID
 		d.Teams[1].Girls[*in.GirlID] = fresh.Girls[*in.GirlID]
+		if d.Teams[1].PowerVersion < gachaPowerVersion {
+			d.Teams[1].RoleSubstitute = *in.GirlID
+		}
 		if d.Teams[1].Sigils == nil {
 			d.Teams[1].Sigils = map[string]*GachaSigil{}
 		}
@@ -304,7 +307,8 @@ func applyDualWings(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 			} else {
 				gold, dust := dualWingsReward(d, r)
 				goldDelta, dustDelta := max(0, gold-d.GoldPaid), max(0, dust-d.DustPaid)
-				if s.Gold > gachaMaxResource-goldDelta || s.Mats["sigil_dust"] > gachaMaxResource-dustDelta {
+				goldDelta *= gachaGoldUnit
+				if s.Gold > gachaMaxGold-goldDelta || s.Mats["sigil_dust"] > gachaMaxResource-dustDelta {
 					return ErrGachaCapacity
 				}
 				s.Gold += goldDelta

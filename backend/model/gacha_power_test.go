@@ -5,6 +5,29 @@ import (
 	"time"
 )
 
+func TestPowerAtLevel80AndHighDefense(t *testing.T) {
+	for _, formation := range highSeasReviewFormations {
+		state := highSeasReviewPlayer(t, formation.team, 80, 80)
+		power, err := GachaSquadPower(state)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if power < 100000 || power >= 1000000 {
+			t.Fatalf("level 80 %s squad power: %d", formation.name, power)
+		}
+	}
+	unit := gachaCombatUnit{girl: gachaGirl("c01"), GachaBattleUnit: GachaBattleUnit{Level: 80, MaxHP: 150000, Atk: 22000, SpAtk: 25000, Def: 15000, SpDef: 12000, Spd: 180, CR: 40, CD: 160, Res: 25}}
+	base := gachaPowerRating(&unit)
+	if base.Total < 100000 || base.Total >= 1000000 {
+		t.Fatalf("level 80 reference power: %d", base.Total)
+	}
+	unit.Def, unit.SpDef, unit.MaxHP = 500000, 500000, 10000000
+	boosted := gachaPowerRating(&unit)
+	if boosted.Total <= base.Total || boosted.Total >= 1000000 {
+		t.Fatalf("high defense reference power: %d", boosted.Total)
+	}
+}
+
 func TestReformPowerSixDimensionsAreMonotone(t *testing.T) {
 	unit := gachaCombatUnit{girl: &GachaGirl{Skills: GachaSkills{Normal: GachaSkill{Mult: 1}, Skill: GachaSkill{Mult: 2}}}, GachaBattleUnit: GachaBattleUnit{MaxHP: 2000, Atk: 200, Def: 100, SpAtk: 250, SpDef: 120, Spd: 100, CR: 20, CD: 50, Res: 10}}
 	for _, channel := range []string{"physical", "magic"} {

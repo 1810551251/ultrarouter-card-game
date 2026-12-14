@@ -6,11 +6,12 @@
 <title>星霜少女</title>
 <style>html[data-starting-image-cache] body { display: none }</style>
 <script src="frontend/js/core/image-cache.js?v=d5cfbe942369"></script>
+<script src="frontend/js/core/viewport.js?v=7b18d7ee7f1f"></script>
 <link rel="stylesheet" href="frontend/css/base/tokens.css?v=dcb97c8e84b6">
 <link rel="stylesheet" href="frontend/css/base/style.css?v=077e328dfc21">
 <link rel="stylesheet" href="frontend/css/base/components.css?v=ebb2ef2edd26">
 <link rel="stylesheet" href="frontend/css/base/mobile.css?v=0cc886eb2ca6" media="(max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape)">
-<link rel="stylesheet" href="frontend/css/layout/harbor.css?v=5e096674c09e">
+<link rel="stylesheet" href="frontend/css/layout/harbor.css?v=b8b09a72a607">
 <link rel="stylesheet" href="frontend/css/features/voyage.css?v=43bf47605ada">
 <link rel="stylesheet" href="frontend/css/features/voyage-map.css?v=9a3a1b2bf1c9">
 <link rel="stylesheet" href="frontend/css/features/voyage-screen.css?v=d03abb061eb3">
@@ -34,10 +35,10 @@
 <link rel="stylesheet" href="frontend/css/features/adventure-reference.css?v=b10e5e23515f">
 <link rel="stylesheet" href="frontend/css/features/resource-menu.css?v=49b6949af564">
 <link rel="stylesheet" href="frontend/css/features/tower-scene.css?v=323b8662dc81">
-<link rel="stylesheet" href="frontend/css/features/optimization.css?v=f33ffc459716">
+<link rel="stylesheet" href="frontend/css/features/optimization.css?v=80dcbae7343f">
 <link rel="stylesheet" href="frontend/css/features/competition-shell.css?v=1e7a958876db">
 <link rel="stylesheet" href="frontend/css/layout/graphic-ui.css?v=d161f26024b6">
-<link rel="stylesheet" href="frontend/css/features/artifacts-ui.css?v=6b4a628d7bdd">
+<link rel="stylesheet" href="frontend/css/features/artifacts-ui.css?v=047c6cc91758">
 <link rel="stylesheet" href="frontend/css/features/migration.css?v=c27d46a31173">
 <link rel="stylesheet" href="frontend/css/features/item-icons.css?v=d22bd7f970ff">
 <link rel="stylesheet" href="frontend/css/features/ui-sequences.css?v=ce94e017ba46">
@@ -53,14 +54,19 @@
 <link rel="stylesheet" href="frontend/css/features/cultivation-buttons.css?v=1a74ba856763">
 <link rel="stylesheet" href="frontend/css/features/guild-harbor-replica.css?v=41e0ddabfec8">
   <link rel="stylesheet" href="frontend/css/features/bag-reference.css?v=12b4c18cc311">
-  <link rel="stylesheet" href="frontend/css/features/cultivation-sanctum.css?v=5dc46768335d">
+  <link rel="stylesheet" href="frontend/css/features/cultivation-sanctum.css?v=90920c0bd42e">
   <link rel="stylesheet" href="frontend/css/features/tower-replica.css?v=5485b6780aad">
   <link rel="stylesheet" href="frontend/css/features/three-module-integration.css?v=d542541ab6b6">
-  <link rel="stylesheet" href="frontend/css/layout/responsive.css?v=c947dcf59d8f">
+  <link rel="stylesheet" href="frontend/css/layout/responsive.css?v=df93d57be7d0">
   <link rel="stylesheet" href="frontend/css/features/bounty-reference.css?v=2c4317cd1bda">
   <link rel="stylesheet" href="frontend/css/features/market-reference.css?v=b3d06a1d73f1">
 </head>
 <body>
+
+<div id="landscape-controls" hidden>
+  <span>横屏畅玩</span>
+  <button id="landscape-fullscreen" type="button">点此全屏</button>
+</div>
 
 <!-- 登录校验层：确认站点账号与数据库档案后自动进入 -->
 <div id="title-screen">
@@ -235,6 +241,10 @@
 
         <div class="harbor-home home-command-deck">
           <div class="harbor-today home-todo-strip" aria-label="今日待领与快捷提醒">
+            <button class="todo-capsule" type="button" id="home-online" onclick="openOnlineRewards()" aria-describedby="online-summary">
+              <img loading="lazy" src="assets/ui/anime/icon-supply.webp" alt="" aria-hidden="true">
+              <span class="todo-copy"><b>在线礼包</b><small id="online-summary">时长待同步</small></span>
+            </button>
             <button class="todo-capsule" type="button" data-nav="page-captain" aria-label="每日任务与体力" aria-describedby="captain-summary">
               <img loading="lazy" src="assets/ui/stage2/nav-supply.webp" alt="" aria-hidden="true">
               <span class="todo-copy"><b>日常航务</b><small id="captain-summary">今日航务待同步</small></span>
@@ -361,9 +371,9 @@
       </div>
       <div id="gacha-pity"></div>
       <div class="gacha-btns">
-        <button class="gbtn" id="btn-gacha-1"><span>单次召唤</span><span class="sub">1 招募券 + 150 金币</span></button>
+        <button class="gbtn" id="btn-gacha-1"><span>单次召唤</span><span class="sub">1 招募券 + 150 万金币</span></button>
         <button class="gbtn gbtn-gold" id="btn-gacha-10">
-          <span class="gbtn-tag">必出SR</span><span>十连召唤</span><span class="sub">10 招募券 + 1400 金币</span>
+          <span class="gbtn-tag">必出SR</span><span>十连召唤</span><span class="sub">10 招募券 + 1400 万金币</span>
         </button>
       </div>
           <div id="gacha-result" aria-label="本次召唤结果" aria-live="polite" tabindex="-1"></div>
@@ -469,7 +479,7 @@
     </section>
 
     <section class="page social-page" id="page-modes">
-      <div class="social-heading"><div><p class="social-kicker">每周轮换 · 角色协作</p><h2>远征与协作</h2><p>专精角色、组合羁绊，挑战每周首领并与公会共同讨伐。</p></div><button class="gbtn gbtn-sm" data-nav="page-squad"><span>调整编队</span></button></div>
+      <div class="social-heading"><div><p class="social-kicker">每周轮换 · 角色协作</p><h2>远征与协作</h2><p>培养角色、组合羁绊，挑战每周首领并与公会共同讨伐。</p></div><button class="gbtn gbtn-sm" data-nav="page-squad"><span>调整编队</span></button></div>
       <div id="modes-body" aria-live="polite"></div>
       <button type="button" class="gbtn gbtn-primary growth-entry" data-nav="page-growth"><span>成长中心</span><span class="sub">经验训练 · 招募券 · 觉醒 · 双队试炼</span></button>
     </section>
@@ -705,41 +715,41 @@
 </div>
 
 <script src="frontend/js/core/config.js?v=ace06dba32b9"></script>
-<script src="frontend/js/core/store.js?v=9748fec9caa5"></script>
-<script src="frontend/js/data/data.js?v=fa5cec63c971"></script>
+<script src="frontend/js/core/store.js?v=e4b30f983062"></script>
+<script src="frontend/js/data/data.js?v=91a3c47c69c3"></script>
 <script src="frontend/js/data/migration.js?v=c62d6a3659a0"></script>
 <script src="frontend/js/data/monster-sequences.js?v=6e7beeb1b534"></script>
 <script src="frontend/js/features/voyage/migration-ui.js?v=cf4e379ccdc2"></script>
-<script src="frontend/js/shared/ui.js?v=95ee975193bd"></script>
+<script src="frontend/js/shared/ui.js?v=4d71565ddf20"></script>
 <script src="frontend/js/shared/ui-sequences.js?v=156fefa56fb5"></script>
 <script src="frontend/js/shared/sunlit-art.js?v=a317b22ecf79"></script>
-<script src="frontend/js/shared/item-icon-data.js?v=476370b853f6"></script>
-<script src="frontend/js/shared/item-icons.js?v=d712c87ca9f6"></script>
+<script src="frontend/js/shared/item-icon-data.js?v=edf9451b7adf"></script>
+<script src="frontend/js/shared/item-icons.js?v=12f951859e06"></script>
 <script src="frontend/js/shared/reward-chests.js?v=f814801dd6cb"></script>
-<script src="frontend/js/shared/choice-chests.js?v=d4ddf2edb3ee"></script>
+<script src="frontend/js/shared/choice-chests.js?v=b10f6c48c965"></script>
 <script src="frontend/js/features/collection/codex-data.js?v=3dbf0b62f8fb"></script>
 <script src="frontend/js/features/collection/codex-effects.js?v=75371f3ea3bf"></script>
 <script src="frontend/js/features/collection/codex.js?v=aac2b9063a64"></script>
 <script src="frontend/js/features/economy/market-view.js?v=91b5f16894db"></script>
 <script src="frontend/js/features/economy/market.js?v=88c2bdad1a80"></script>
 <script src="frontend/js/features/arena/ladder.js?v=820fdec071cd"></script>
-<script src="frontend/js/features/progression/progression.js?v=74427a0dca66"></script>
-<script src="frontend/js/features/progression/awakening-preview.js?v=4d36024b2311"></script>
-<script src="frontend/js/features/progression/dual-wings.js?v=a16617e3a430"></script>
-<script src="frontend/js/features/progression/friends.js?v=c4c89246424f"></script>
-<script src="frontend/js/features/progression/gems.js?v=6132f920aefa"></script>
-<script src="frontend/js/features/progression/chips-v4.js?v=0dd07825ae68"></script>
-<script src="frontend/js/features/progression/curios.js?v=37a5fcb7c057"></script>
-<script src="frontend/js/features/progression/atelier.js?v=b35c9acea693"></script>
-<script src="frontend/js/features/progression/training.js?v=d22092ba21b7"></script>
+<script src="frontend/js/features/progression/progression.js?v=6e9bc4dcc32c"></script>
+<script src="frontend/js/features/progression/awakening-preview.js?v=9e345629bb81"></script>
+<script src="frontend/js/features/progression/dual-wings.js?v=c182125f18ab"></script>
+<script src="frontend/js/features/progression/friends.js?v=cd7b11736fc3"></script>
+<script src="frontend/js/features/progression/gems.js?v=7cd2b9979496"></script>
+<script src="frontend/js/features/progression/chips-v4.js?v=56a545b1be1f"></script>
+<script src="frontend/js/features/progression/curios.js?v=b2371133877e"></script>
+<script src="frontend/js/features/progression/atelier.js?v=ac29cba2a85f"></script>
+<script src="frontend/js/features/progression/training.js?v=66b8995fb551"></script>
 <script src="frontend/js/features/progression/experience.js?v=fa9c6f38bb80"></script>
 <script src="frontend/js/features/progression/vigil.js?v=8c5cfbc26647"></script>
 <script src="frontend/js/features/activities/cases.js?v=46195cf717df"></script>
 <script src="frontend/js/features/activities/cipher.js?v=2057b054c698"></script>
-<script src="frontend/js/features/activities/dispatch.js?v=6f85596bd2e5"></script>
+<script src="frontend/js/features/activities/dispatch.js?v=3be180337595"></script>
 <script src="frontend/js/features/progression/carry.js?v=1bbf905ecf90"></script>
 <script src="frontend/js/features/activities/world.js?v=0fd8dfa317ed"></script>
-<script src="frontend/js/features/progression/workshop.js?v=3207df4dd7fd"></script>
+<script src="frontend/js/features/progression/workshop.js?v=4a5ab9d8810c"></script>
 <script src="frontend/js/features/activities/harbor-duty.js?v=3ee2f3436ba4"></script>
 <script src="frontend/js/features/battle/monster-motion.js?v=96d00c1fb0ab"></script>
 <script src="frontend/js/features/battle/battle-sfx.js?v=569671c351d3"></script>
@@ -747,25 +757,25 @@
 <script src="frontend/js/features/battle/battle-motion.js?v=9b6795260112"></script>
 <script src="frontend/js/features/battle/battle.js?v=d64920d88b1f"></script>
 <script src="frontend/js/features/activities/festival.js?v=42334318b4a9"></script>
-<script src="frontend/js/features/harbor/captain.js?v=0f923a90daeb"></script>
+<script src="frontend/js/features/harbor/captain.js?v=340a28c00580"></script>
 <script src="frontend/js/features/voyage/voyage-map.js?v=3774258df87e"></script>
-<script src="frontend/js/features/voyage/voyage.js?v=0733c0c3a451"></script>
+<script src="frontend/js/features/voyage/voyage.js?v=3d1d94f1e12d"></script>
 <script src="frontend/js/features/rankings/rankings.js?v=76b600c17d6e"></script>
-<script src="frontend/js/features/harbor/fleet.js?v=9e340c1c465b"></script>
-<script src="frontend/js/features/harbor/mail.js?v=84933dccdff0"></script>
-<script src="frontend/js/features/collection/card-exchange.js?v=f21e2d0bf122"></script>
+<script src="frontend/js/features/harbor/fleet.js?v=fbfb1003ce70"></script>
+<script src="frontend/js/features/harbor/mail.js?v=89b51fa7ed6b"></script>
+<script src="frontend/js/features/collection/card-exchange.js?v=9de0499d08da"></script>
 <script src="frontend/js/features/activities/adventure.js?v=113ece9b7e52"></script>
 <script src="frontend/js/features/activities/tower-scene.js?v=4db93316a91f"></script>
 <script src="frontend/js/features/activities/tower.js?v=fd0bb7c962ca"></script>
 <script src="frontend/js/features/activities/bounty.js?v=90b6ccfcbca4"></script>
 <script src="frontend/js/features/activities/guildwar.js?v=b2a23eb53a85"></script>
-<script src="frontend/js/features/progression/reform.js?v=daf402f8e88e"></script>
+<script src="frontend/js/features/progression/reform.js?v=cb7f6d0405ba"></script>
 <script src="frontend/js/features/progression/gold-draw.js?v=09ccba0569d2"></script>
 <script src="frontend/js/shared/formation-drag.js?v=50a9134153ff"></script>
-<script src="frontend/js/features/progression/workshop-overlays.js?v=dc531901068c"></script>
-<script src="frontend/js/features/collection/bag-reference.js?v=e99e921ce517"></script>
-<script src="frontend/js/features/progression/summon-reference.js?v=cc604e936a80"></script>
-<script src="frontend/js/core/main.js?v=7c5c56fded04"></script>
+<script src="frontend/js/features/progression/workshop-overlays.js?v=8d34787d7e48"></script>
+<script src="frontend/js/features/collection/bag-reference.js?v=9feb5e3a5f25"></script>
+<script src="frontend/js/features/progression/summon-reference.js?v=95453dd514cf"></script>
+<script src="frontend/js/core/main.js?v=4b5e4ac9aaaa"></script>
 <div id="ws-submodal-mask" class="ws-submodal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="ws-submodal-title"><div id="ws-submodal" class="ws-submodal-card" tabindex="-1"></div></div>
 </body>
 </html>

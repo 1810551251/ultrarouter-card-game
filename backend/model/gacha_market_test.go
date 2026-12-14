@@ -247,7 +247,7 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		hero, material := "c01", "effort_advanced"
 		state.Mats["training_ink"], state.Mats["effort_stone"], state.Mats[material] = 77, 50, 4
 		state.Daily.EffortSpent = map[string]int{hero: 10}
-		state.Gold = 10000
+		state.Gold = 10_000 * testGoldUnit
 		seedGachaState(t, user.Id, state)
 		for range 2 {
 			read := gachaState(t, user.Id, local)
@@ -258,11 +258,18 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		train := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "effort_train_max", GirlID: &hero, ItemID: &material}
 		out, err := model.ApplyGachaAction(user.Id, train, local)
 		require.NoError(t, err)
-		totalEffort := func(s *model.GachaGameState) int { n := 0; for _, value := range s.Girls[hero].Training.Effort { assert.LessOrEqual(t, value, 160); n += value }; return n }
+		totalEffort := func(s *model.GachaGameState) int {
+			n := 0
+			for _, value := range s.Girls[hero].Training.Effort {
+				assert.LessOrEqual(t, value, 160)
+				n += value
+			}
+			return n
+		}
 		advancedGain := totalEffort(out.Save)
 		assert.GreaterOrEqual(t, advancedGain, 4*35)
 		assert.LessOrEqual(t, advancedGain, 4*49)
-		assert.Equal(t, 8740, out.Save.Gold)
+		assert.Equal(t, (10_000-4*450)*testGoldUnit, out.Save.Gold)
 		assert.Zero(t, out.Save.Mats[material])
 		assert.Equal(t, 50, out.Save.Mats["effort_stone"])
 		assert.Equal(t, 77, out.Save.Mats["training_ink"])
@@ -277,7 +284,7 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		assert.GreaterOrEqual(t, totalEffort(out.Save)-advancedGain, 50*5)
 		assert.LessOrEqual(t, totalEffort(out.Save)-advancedGain, 50*9)
 		assert.Zero(t, out.Save.Mats[material], "all fifty ordinary sessions are allowed")
-		assert.Equal(t, 3490, out.Save.Gold)
+		assert.Equal(t, (10_000-4*450-50*150)*testGoldUnit, out.Save.Gold)
 		persisted := gachaState(t, user.Id, local)
 		assert.Equal(t, out.Save.Girls[hero].Training, persisted.Girls[hero].Training)
 		assert.Equal(t, out.Save.Mats, persisted.Mats)

@@ -7,6 +7,7 @@ import "time"
 func MigrateGachaTables() error {
 	if err := DB.AutoMigrate(
 		&GachaFriendLink{}, &GachaAssistDay{}, &GachaDualScore{},
+		&GachaLimitedStock{},
 		&GachaRun{}, &GachaCard{}, &GachaDaily{}, &GachaPlayer{}, &GachaAction{},
 		&GachaArenaGate{}, &GachaArenaSeat{}, &GachaArenaDuel{},
 		&GachaArenaEntry{}, &GachaArenaRoom{},

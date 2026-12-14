@@ -135,6 +135,16 @@ var gachaTraining = func() GachaTrainingRules {
 			seen[id] = true
 		}
 	}
+	rules.EffortGoldBase *= gachaGoldUnit
+	rules.EffortGoldStep *= gachaGoldUnit
+	rules.BreakCost.GoldBase *= gachaGoldUnit
+	rules.BreakCost.GoldStep *= gachaGoldUnit
+	rules.SkillPool.BuyGold *= gachaGoldUnit
+	rules.SkillPool.UpgradeGoldBase *= gachaGoldUnit
+	rules.SkillPool.UpgradeGoldStep *= gachaGoldUnit
+	for index := range rules.SkillGold {
+		rules.SkillGold[index] *= gachaGoldUnit
+	}
 	return rules
 }()
 
@@ -657,11 +667,14 @@ func applyGachaSkillTraining(unit *gachaCombatUnit, trained *GachaCardTraining, 
 	}
 	unit.girl.Skills.Normal.Mult *= 1 + normalBonus
 	boost := 1 + rageBonus
-	skill := &unit.girl.Skills.Skill
-	skill.Mult *= boost
-	skill.HealMult *= boost
-	skill.ShieldMult *= boost
-	skill.LowHPShield *= boost
+	for _, skill := range []*GachaSkill{&unit.girl.Skills.Skill, unit.baseRageSkill} {
+		if skill != nil {
+			skill.Mult *= boost
+			skill.HealMult *= boost
+			skill.ShieldMult *= boost
+			skill.LowHPShield *= boost
+		}
+	}
 	unit.castRefund = refund
 	unit.rageBonus += extra
 }

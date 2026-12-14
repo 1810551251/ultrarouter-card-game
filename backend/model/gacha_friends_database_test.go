@@ -184,7 +184,7 @@ func runGachaFriendsMatrix(t *testing.T, _ time.Time) {
 		require.Len(t, receipts, 1)
 		var resources map[string]int
 		require.NoError(t, common.Unmarshal([]byte(receipts[0].Resources), &resources))
-		require.Equal(t, map[string]int{"gold": 200}, resources)
+		require.Equal(t, map[string]int{"gold": 200 * testGoldUnit}, resources)
 	})
 	t.Run("failed_borrow_start_rolls_back_quota_and_lender_reward", func(t *testing.T) {
 		borrower, lender := gachaUser(t), gachaUser(t)

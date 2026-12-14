@@ -10,6 +10,12 @@ def replace(source, before, after):
 
 
 def patch(scripts, kind):
+    scripts[11] = scripts[11].replace("i.quality==='origin'", "i.quality==='genesis'").replace('特殊模块需要星辉', '特殊模块需要曜光')
+    scripts[12] = scripts[12].replace('芯片 · 天启', '芯片 · 神谕').replace('太初追加', '创世追加')
+    if kind == 'tower':
+        scripts[17] = scripts[17].replace('星辉研究档', '曜光研究档')
+        for old, new in [('stellar', 'radiant'), ('apocalypse', 'oracle'), ('origin', 'genesis')]:
+            scripts[17] = scripts[17].replace("'"+old+"'", "'"+new+"'")
     s = scripts[11]
     s = replace(s, "'chipProtocols'].includes(k)", "'chipProtocols','starGrowth'].includes(k)")
     s = replace(s, 'const row={};', '''const row={};

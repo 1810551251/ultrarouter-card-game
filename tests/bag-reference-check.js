@@ -51,6 +51,22 @@ test('reference bag lists server inventory and combines category, search and qua
   assert.deepEqual(plain(a.save),before);
 });
 
+test('card shards show the next role awakening price, including the last point and completed route', context=>{
+  const {d:document,a:api,calls}=fixture(context);
+  const own=api.save.girls.c01;
+  Object.assign(own,{star:12,level:60,shards:90,talent:'nova',talent_nodes:Array(30).fill(5)});
+  own.talent_nodes[29]=4;
+  document.querySelector('[data-bag-tab="shards"]').click();
+  document.querySelector('[data-bag-item="shard:c01"]').click();
+  assert.match(document.querySelector('.shard-progress-foot').textContent,/角色觉醒.*90 \/ 180/);
+  assert.equal(document.querySelector('.shard-progress-card .progress-fill').style.width,'50%');
+  assert.match(document.querySelector('.detail-actions button').getAttribute('onclick'),/openWorkshop\('c01','talent'\)/);
+  own.talent_nodes[29]=5;
+  api.renderBag();
+  assert.match(document.querySelector('.shard-progress-foot').textContent,/角色觉醒已满级.*90 枚/);
+  assert.deepEqual(calls,[]);
+});
+
 test('pack use waits for the server, suppresses repeated clicks and stops a failed batch without local rewards',async t=>{
   const {w,d,a,calls,pending}=fixture(t),before=plain(a.save);
   d.querySelector('[data-bag-item="stamina_pack_30"]').click();
@@ -70,16 +86,18 @@ test('pack use waits for the server, suppresses repeated clicks and stops a fail
   assert.deepEqual(plain(a.save),before);
 });
 
-test('two gold pouches preview one million gold and consume the selected quantity in one receipt',async t=>{
+test('gold pouches preview catalog amounts and consume the selected quantity in one receipt',async t=>{
   const {w,d,a,calls,pending}=fixture(t);
+  const goldPerPouch=a.Store.profile.items.items.gold_pouch.gold_value, balance=a.save.gold;
+  assert.equal(goldPerPouch,5_000_000_000);
   a.save.mats.gold_pouch=2;a.renderBag();
   d.querySelector('[data-bag-item="gold_pouch"]').click();
   const box=d.querySelector('#item-detail'), input=box.querySelector('[data-pack-quantity]');
   assert.match(box.querySelector('.item-symbol').src,/gold_pouch\.webp$/);
-  assert.equal(box.querySelector('[data-pack-gain]').textContent,'500,000');
+  assert.equal(box.querySelector('[data-pack-gain]').textContent,goldPerPouch.toLocaleString());
   input.value='2';input.dispatchEvent(new w.Event('input',{bubbles:true}));
-  assert.equal(box.querySelector('[data-pack-gain]').textContent,'1,000,000');
-  assert.equal(box.querySelector('[data-pack-after]').textContent,'1,010,000');
+  assert.equal(box.querySelector('[data-pack-gain]').textContent,(goldPerPouch*2).toLocaleString());
+  assert.equal(box.querySelector('[data-pack-after]').textContent,(balance+goldPerPouch*2).toLocaleString());
   const use=box.querySelector('[data-bag-use-pack]');use.click();use.click();
   assert.deepEqual(calls,[['use_gold_pouch',{item_id:'gold_pouch',count:2}]]);
   assert.equal(a.save.gold,10000);assert.equal(a.save.mats.gold_pouch,2);

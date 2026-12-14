@@ -308,7 +308,7 @@ func TestTowerChallengeChestsPayOnceWithoutClaimingHistory(t *testing.T) {
 	if err := awardTowerChests(s, 50, out, now); err != nil {
 		t.Fatal(err)
 	}
-	if s.Gold-before != 5000 || len(s.Tower.Chests) != 10 || len(s.Tower.Claims) != 0 || len(out.Drops) == 0 {
+	if s.Gold-before != 5000*gachaGoldUnit || len(s.Tower.Chests) != 10 || len(s.Tower.Claims) != 0 || len(out.Drops) == 0 {
 		t.Fatal("round rewards mixed with history", s.Tower)
 	}
 	paid := s.Gold

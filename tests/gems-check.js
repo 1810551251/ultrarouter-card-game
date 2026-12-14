@@ -62,9 +62,9 @@ test('equipped gems are excluded from the fodder inventory and maximum rank has 
   await f.api.gemAction('rank');assert.equal(f.calls.length,0);
   assert.match(f.api.workshopRefinementInfo(f.view,f.api.workshopSlotInfo(f.view)),/gemAction\('rank'\)" disabled>阶位已满/);
 });
-test('fixed growth matches specified white/red/stellar levels and stored keys preserve properties',()=>{
+test('fixed growth matches specified white/red/radiant levels and stored keys preserve properties',()=>{
   const f=fixture();
-  for(const [quality,want] of [['white',337],['red',5269],['stellar',8463]]){
+  for(const [quality,want] of [['white',337],['red',5269],['radiant',8463]]){
     const i=f.gem('ruby',quality,{level:150}),key=f.api.gemKey(i);
     assert.equal(f.api.gemBonuses(i).flat.atk,want);
     assert.equal(f.api.artifactProgressKey(f.api.artifactIdentity(key)),key);
@@ -76,10 +76,10 @@ test('fixed growth matches specified white/red/stellar levels and stored keys pr
 test('all core families render with persistent stats and are excluded from the summon pool',()=>{
   const f=fixture();
   for(const family of ['amber','obsidian','moon','garnet','orbit']){
-    const i=f.gem(family,'stellar',{level:150,rank:60}),key=f.equip(i);
+    const i=f.gem(family,'radiant',{level:150,rank:60}),key=f.equip(i);
     assert.ok(f.api.workshopItems('gems',1,true,[key]).some(v=>v.id===key));
     assert.ok(f.api.artifactGradeEffects(f.api.artifactIdentity(key)).length>0);
-    assert.match(f.api.atelierItemDetails(key),/星辉/);
+    assert.match(f.api.atelierItemDetails(key),/曜光/);
     assert.doesNotThrow(()=>f.api.workshopEquipment(f.view,{name:'测试',img:'',rarity:'SSR'}));
   }
   const pool=f.api.workshopItems('gems',undefined,false,[],'red');assert.equal(pool.length,10);assert.ok(pool.every(i=>!profile.gems.families[i.family].core));

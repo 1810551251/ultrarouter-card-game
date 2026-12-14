@@ -13,20 +13,21 @@ type GachaVoyagePrize struct {
 
 type GachaVoyagePoint struct {
 	GachaStage
-	Kind            string             `json:"kind"`
-	WinQuota        int                `json:"win_quota,omitempty"`
-	CardShardDrops  []GachaVoyagePrize `json:"card_shard_drops,omitempty"`
-	Description     string             `json:"description"`
-	Requires        []string           `json:"requires,omitempty"`
-	ChapterGate     string             `json:"chapter_gate,omitempty"`
-	CaptainMin      int                `json:"captain_min,omitempty"`
-	ScaleToCaptain  bool               `json:"scale_to_captain,omitempty"`
-	DailyLimit      int                `json:"daily_limit,omitempty"`
-	ExtraSweepPrice int                `json:"extra_sweep_price,omitempty"`
-	GroupID         string             `json:"group_id,omitempty"`
-	AttemptKey      string             `json:"attempt_key,omitempty"`
-	Prize           []GachaVoyagePrize `json:"prize,omitempty"`
-	SweepPrize      []GachaVoyagePrize `json:"sweep_prize,omitempty"`
+	Kind                 string             `json:"kind"`
+	WinQuota             int                `json:"win_quota,omitempty"`
+	CardShardDrops       []GachaVoyagePrize `json:"card_shard_drops,omitempty"`
+	Description          string             `json:"description"`
+	Requires             []string           `json:"requires,omitempty"`
+	ChapterGate          string             `json:"chapter_gate,omitempty"`
+	CaptainMin           int                `json:"captain_min,omitempty"`
+	ScaleToCaptain       bool               `json:"scale_to_captain,omitempty"`
+	DailyLimit           int                `json:"daily_limit,omitempty"`
+	AttemptPurchasePrice int                `json:"attempt_purchase_price,omitempty"`
+	SweepEnabled         bool               `json:"sweep_enabled,omitempty"`
+	GroupID              string             `json:"group_id,omitempty"`
+	AttemptKey           string             `json:"attempt_key,omitempty"`
+	Prize                []GachaVoyagePrize `json:"prize,omitempty"`
+	SweepPrize           []GachaVoyagePrize `json:"sweep_prize,omitempty"`
 }
 
 type GachaVoyageChest struct {
@@ -44,12 +45,14 @@ type GachaVoyageChapter struct {
 }
 
 type GachaVoyageCatalog struct {
-	Chapters    []GachaVoyageChapter         `json:"chapters"`
-	Stages      map[string]*GachaVoyagePoint `json:"stages"`
-	Resources   []string                     `json:"resources"`
-	DailyGroups []GachaDailyDungeonGroup     `json:"daily_groups,omitempty"`
-	FirstClear  []GachaVoyagePrize           `json:"first_clear"`
-	FirstThree  []GachaVoyagePrize           `json:"first_three"`
+	Chapters             []GachaVoyageChapter         `json:"chapters"`
+	Stages               map[string]*GachaVoyagePoint `json:"stages"`
+	Resources            []string                     `json:"resources"`
+	DailyGroups          []GachaDailyDungeonGroup     `json:"daily_groups,omitempty"`
+	FirstClear           []GachaVoyagePrize           `json:"first_clear"`
+	FirstThree           []GachaVoyagePrize           `json:"first_three"`
+	AttemptPackSize      int                          `json:"attempt_pack_size"`
+	AttemptPurchaseLimit int                          `json:"attempt_purchase_limit"`
 }
 
 func gachaVoyageCardShardCandidates(point *GachaVoyagePoint) []*GachaGirl {
@@ -177,9 +180,28 @@ func buildGachaVoyage() GachaVoyageCatalog {
 	configureVoyageRewards(&book)
 	addGachaDailyDungeons(&book)
 	configureVoyageShardDrops(&book)
-	for _, point := range book.Stages {
-		point.SweepPrize = gachaSweepPrizes(point)
+	scalePrizes := func(prizes []GachaVoyagePrize) {
+		for index, prize := range prizes {
+			if prize.Item == "gold" {
+				prizes[index].Amount *= gachaGoldUnit
+			}
+		}
 	}
+	for _, chapter := range book.Chapters {
+		for _, chests := range chapter.Chests {
+			for _, chest := range chests {
+				scalePrizes(chest.Prize)
+			}
+		}
+	}
+	for _, point := range book.Stages {
+		scalePrizes(point.Prize)
+		point.SweepEnabled = point.RelicTier == 0 && slices.Contains([]string{"story", "hard", "nightmare", "resources"}, point.Kind)
+		if point.SweepEnabled {
+			point.SweepPrize = slices.Clone(point.Prize)
+		}
+	}
+	book.AttemptPackSize, book.AttemptPurchaseLimit = 3, 10
 	return book
 }
 
@@ -201,7 +223,7 @@ func checkGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint) error
 	if point.ChapterGate != "" && !state.VoyagePasses[point.ID] && !state.Cleared[point.ID] && !state.Cleared[point.ChapterGate] {
 		return ErrGachaLocked
 	}
-	if point.DailyLimit > 0 && state.Daily.VoyageAttempts[gachaVoyageAttemptKey(point)] >= point.DailyLimit {
+	if point.DailyLimit > 0 && state.Daily.VoyageAttempts[gachaVoyageAttemptKey(point)] >= gachaVoyageAttemptLimit(state, point) {
 		return ErrGachaVoyageLimit
 	}
 	return nil
@@ -247,7 +269,7 @@ func grantGachaVoyagePrize(state *GachaGameState, prizes []GachaVoyagePrize) ([]
 			return nil, ErrGachaRunState
 		}
 		seen[prize.Item] = true
-		if prize.Amount < 1 || current < 0 || current > gachaMaxResource-prize.Amount {
+		if prize.Amount < 1 || current < 0 || current > gachaResourceLimit(prize.Item)-prize.Amount {
 			return nil, ErrGachaCapacity
 		}
 	}
@@ -330,10 +352,7 @@ func awardGachaVoyageMilestones(state *GachaGameState, point *GachaVoyagePoint, 
 	return err
 }
 
-func settleGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint, snapshot *GachaRunSnapshot, report *GachaBattleReport, result *GachaFinishResult) error {
-	if !result.Win || !report.Win {
-		return nil
-	}
+func awardGachaDirectedLoot(state *GachaGameState, point *GachaVoyagePoint, snapshot *GachaRunSnapshot, result *GachaFinishResult) error {
 	drops, err := grantGachaVoyagePrize(state, point.Prize)
 	if err != nil {
 		return err
@@ -346,7 +365,14 @@ func settleGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint, snap
 		}
 		result.Drops = append(result.Drops, cardDrops...)
 	}
-	if err := awardGachaExperience(state, snapshot.Squad, point.Exp, &result.Drops); err != nil {
+	return awardGachaExperience(state, snapshot.Squad, point.Exp, &result.Drops)
+}
+
+func settleGachaVoyagePoint(state *GachaGameState, point *GachaVoyagePoint, snapshot *GachaRunSnapshot, report *GachaBattleReport, result *GachaFinishResult) error {
+	if !result.Win || !report.Win {
+		return nil
+	}
+	if err := awardGachaDirectedLoot(state, point, snapshot, result); err != nil {
 		return err
 	}
 	result.Stars = report.Stars

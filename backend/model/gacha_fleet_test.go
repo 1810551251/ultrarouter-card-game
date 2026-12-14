@@ -56,6 +56,16 @@ func testGachaFleetDatabase(t *testing.T, now time.Time) {
 	yes := true
 	created := apply(leader.Id, item("guild_create", "冬港工坊"))
 	code := created.Guild.Code
+	require.Len(t, created.Guild.Members, 1)
+	leaderMember := created.Guild.Members[0]
+	require.NotNil(t, leaderMember.GachaGuildMemberStats)
+	require.Equal(t, created.Save.Captain.Level, leaderMember.Level)
+	var indexed model.GachaPlayer
+	require.NoError(t, model.DB.Select("power").Where("user_id = ?", leader.Id).First(&indexed).Error)
+	require.Equal(t, indexed.Power, leaderMember.Power)
+	require.Equal(t, created.Save.Squad[0], leaderMember.PortraitID)
+	require.Zero(t, leaderMember.Contribution)
+	require.Nil(t, created.Save.Guild.Members[0].GachaGuildMemberStats)
 	create := item("guild_create", "夏夜灯塔")
 	create.Enabled = &yes
 	otherCode := apply(other.Id, create).Guild.Code
@@ -114,7 +124,7 @@ func testGachaFleetDatabase(t *testing.T, now time.Time) {
 	_, err = model.ApplyGachaAction(observer.Id, claim, now)
 	require.ErrorIs(t, err, model.ErrGachaGuildLimit)
 	awarded := apply(member.Id, claim)
-	assert.Equal(t, first.Save.Gold+100, awarded.Save.Gold)
+	assert.Equal(t, first.Save.Gold+100*testGoldUnit, awarded.Save.Gold)
 	assert.Equal(t, first.Save.Mats["forge_ore"]+2, awarded.Save.Mats["forge_ore"])
 	if awarded.Save.Mailbox != nil {
 		assert.False(t, slices.ContainsFunc(awarded.Save.Mailbox.Messages, func(message *model.GachaMailMessage) bool {

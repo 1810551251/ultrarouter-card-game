@@ -1,6 +1,41 @@
 let captainBoundaryTimer = null;
 let captainClaimBatch = null;
 
+function renderOnlineRewards() {
+  const view = Store.profile?.online, summary = document.getElementById('online-summary');
+  if (!summary || !view?.tiers?.length || !SAVE) return;
+  const claimed = SAVE.daily?.date === view.day ? SAVE.daily.online_claimed || [] : [];
+  const pending = view.tiers.filter(tier=>!claimed.includes(tier.minutes));
+  const ready = pending.filter(tier=>view.minutes>=tier.minutes).length;
+  summary.textContent = ready ? `${ready} 份可领` : pending.length ? `${view.minutes}/${pending[0].minutes} 分钟` : '今日已领完';
+  document.getElementById('home-online')?.classList.toggle('is-ready',ready>0);
+  const panel = document.getElementById('online-rewards');
+  if (!panel || panel.dataset.epoch !== String(Store.sessionEpoch)) return;
+  const maxMinutes = view.tiers.at(-1).minutes;
+  panel.innerHTML = `<p>今日累计在线 <b>${view.minutes}</b> 分钟</p><progress aria-label="在线礼包进度" max="${maxMinutes}" value="${Math.min(maxMinutes,view.minutes)}"></progress>
+    ${view.tiers.map(tier=>{
+      const done = claimed.includes(tier.minutes), left = tier.minutes-view.minutes;
+      const reward = Object.entries(tier.resources).map(([key,value])=>key==='gold'?`金币 ×${formatCurrency(value)}`:`晋阶章 ×${value}`).join(' · ');
+      return `<div class="online-tier"><div><b>${tier.minutes} 分钟</b><small>${esc(reward)}</small></div><button type="button" class="gbtn gbtn-sm" data-online-minutes="${tier.minutes}" ${done||left>0||Store.mutationBusy?'disabled':''}><span>${done?'已领取':left>0?`还差 ${left} 分钟`:'领取'}</span></button></div>`;
+    }).join('')}<p>保持游戏在前台，每分钟同步一次。北京时间每日 00:00 重置，未领取的礼包不保留。</p>`;
+  panel.onclick = async event=>{
+    const button = event.target.closest('[data-online-minutes]');
+    if (!button || button.disabled || Store.mutationBusy || Store.pendingAction || panel.dataset.epoch !== String(Store.sessionEpoch)) return;
+    button.disabled = true;
+    try {
+      const receipt = await Store.mutate('online_claim',{item_id:view.day,count:Number(button.dataset.onlineMinutes)});
+      if (receipt && panel.dataset.epoch === String(Store.sessionEpoch)) toast(receipt.drops?.join(' · ') || '在线礼包已到账');
+    } finally { renderOnlineRewards(); }
+  };
+}
+
+function openOnlineRewards() {
+  if (!requireGame()) return;
+  if (!Store.profile?.online?.tiers?.length) return toast('在线时长待同步');
+  showModal(`<h3>在线礼包</h3><section id="online-rewards" class="online-rewards" data-epoch="${Store.sessionEpoch}"></section>`);
+  renderOnlineRewards();
+}
+
 // Reuse the dated, idempotent server claims. Stop at an uncertain receipt so retry
 // keeps the original request ID; never award resources or mark tasks locally.
 async function claimAllCaptainRewards() {

@@ -413,7 +413,7 @@ func issueGachaBorrow(tx *gorm.DB, userID int, s *GachaGameState, stage *GachaSt
 		if err := tx.Save(&lender).Error; err != nil {
 			return nil, err
 		}
-		if err := queueGachaCompetitionMail(tx, choice.FriendID, fmt.Sprintf("assist:%s:%d", gachaDay(now), userID), "好友助战酬谢", 0, map[string]int{"gold": 200}, now); err != nil {
+		if err := queueGachaCompetitionMail(tx, choice.FriendID, fmt.Sprintf("assist:%s:%d", gachaDay(now), userID), "好友助战酬谢", 0, map[string]int{"gold": 200 * gachaGoldUnit}, now); err != nil {
 			return nil, err
 		}
 	}

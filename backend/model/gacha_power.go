@@ -79,7 +79,7 @@ func gachaPowerRating(u *gachaCombatUnit) GachaPowerRating {
 	crit := 1 + clamp(float64(u.CR), 0, 100)*max(0, float64(u.CD))/10000
 	defK := float64(gachaCatalog.Formula.DefK + 60*gachaCatalog.Formula.DefLv)
 	mitigation := .5*defK/(defK+def) + .5*defK/(defK+sd)
-	ehp := (hp + float64(max(0, u.Shield))) / mitigation
+	ehp := (hp+float64(max(0, u.Shield)))*(2-mitigation) + 2*(def+sd)
 	normal, rage, ultimate := u.girl.Skills.Normal, u.girl.Skills.Skill, u.girl.Skills.JoineryUltimate
 	// Source profiles encode their actions in dedicated modules. Their ordinary
 	// attack still uses 100%; a missing generic multiplier does not mean zero.
@@ -137,7 +137,10 @@ func gachaPowerRating(u *gachaCombatUnit) GachaPowerRating {
 	}
 	reflection := supportFraction * supportAttack * max(1, u.healBoost) * max(0, rage.ShieldMult) * gachaPowerTargets(rage.Target) * clamp(rage.ShieldReflect, 0, 1) * .3
 	utility := support + effects + dot + reflection + survival*.1*clamp(float64(u.Res), 0, 100)/100 + damage*min(.5, max(0, u.lifeSteal))*.5 + def*min(2, max(0, u.counter))*.3
-	r := GachaPowerRating{Offense: int(math.Round(offense)), Survival: int(math.Round(survival)), Initiative: int(math.Round(initiative)), Utility: int(math.Round(utility)), Stats: GachaStats{HP: u.MaxHP, Atk: u.Atk, Def: u.Def, SpAtk: int(sa), SpDef: int(sd), Spd: u.Spd, CR: u.CR, CD: u.CD, EHR: u.EHR, Res: u.Res}}
+	points := func(value float64) int {
+		return int(math.Round(30000 * math.Log1p(value/15000)))
+	}
+	r := GachaPowerRating{Offense: points(offense), Survival: points(survival), Initiative: points(initiative), Utility: points(utility), Stats: GachaStats{HP: u.MaxHP, Atk: u.Atk, Def: u.Def, SpAtk: int(sa), SpDef: int(sd), Spd: u.Spd, CR: u.CR, CD: u.CD, EHR: u.EHR, Res: u.Res}}
 	r.Total = r.Offense + r.Survival + r.Initiative + r.Utility
 	return r
 }

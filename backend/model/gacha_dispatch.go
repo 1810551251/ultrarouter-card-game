@@ -101,6 +101,7 @@ var gachaDispatch = func() GachaDispatchRules {
 	if rules.ContractsV2.Orders != (GachaExclusiveOrderRules{Level: 4, RerollGold: 600, FreeLevel: 5, MaterialPercent: 150, Letters: 3, Shards: 3}) {
 		panic("invalid exclusive contract initial rules")
 	}
+	rules.ContractsV2.Orders.RerollGold *= gachaGoldUnit
 	return rules
 }()
 

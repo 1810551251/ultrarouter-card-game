@@ -617,6 +617,30 @@
       "sheet": "choice-chests",
       "cell": 17
     },
+    "gem_choice_chest_radiant": {
+      "sheet": "choice-chests",
+      "cell": 4
+    },
+    "chip_choice_chest_radiant": {
+      "sheet": "choice-chests",
+      "cell": 8
+    },
+    "chip_choice_chest_oracle": {
+      "sheet": "choice-chests",
+      "cell": 10
+    },
+    "chip_choice_chest_genesis": {
+      "sheet": "choice-chests",
+      "cell": 12
+    },
+    "curio_choice_chest_radiant": {
+      "sheet": "choice-chests",
+      "cell": 15
+    },
+    "curio_choice_chest_oracle": {
+      "sheet": "choice-chests",
+      "cell": 17
+    },
     "ssr_choice_chest": {
       "sheet": "standalone",
       "cell": 0
@@ -850,9 +874,16 @@
     "curio_choice_chest_apocalypse": "curio_choice_chest_apocalypse",
     "gold_pouch": "gold_pouch",
     "s_choice_chest": "s_choice_chest",
+    "all_card_choice_chest": "summon_sr_choice",
     "sr_choice_chest": "sr_choice_chest",
     "ssr_choice_chest": "ssr_choice_chest",
     "cultivation_choice_chest": "cultivation_choice_chest",
+    "gem_choice_chest_radiant": "gem_choice_chest_radiant",
+    "chip_choice_chest_radiant": "chip_choice_chest_radiant",
+    "curio_choice_chest_radiant": "curio_choice_chest_radiant",
+    "chip_choice_chest_oracle": "chip_choice_chest_oracle",
+    "curio_choice_chest_oracle": "curio_choice_chest_oracle",
+    "chip_choice_chest_genesis": "chip_choice_chest_genesis",
     "gold": "gold",
     "token": "token",
     "stamina": "stamina",
@@ -864,5 +895,5 @@
     "guild_xp": "field_notes",
     "site": "gold"
   },
-  "source_count": 196
+  "source_count": 203
 }
