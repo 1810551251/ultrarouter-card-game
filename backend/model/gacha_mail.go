@@ -327,7 +327,7 @@ func validateGachaMailIntent(intent GachaActionIntent) error {
 const gachaHarborGiftPrefix = "harbor-"
 const gachaHarborSupplyID = gachaHarborGiftPrefix + "daily-supply"
 
-var gachaHarborSupplyRecipient = "2cca76ba6d00b665e4bb9c8088ce924ef0a9abf58792b8d638856b97406c5bd4"
+var gachaHarborSupplyRecipient string
 
 func gachaSupplyAccountRef(userID int) string {
 	digest := sha256.Sum256([]byte(fmt.Sprintf("%s:%d", gachaHarborSupplyID, userID)))

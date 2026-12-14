@@ -8,6 +8,12 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestGachaRevokedOneTimeGiftCodePublicCatalogsContainNoActiveCodes(t *testing.T) {
+	require.Empty(t, gachaHarborSupplyRecipient)
+	require.Empty(t, gachaGiftCodes)
+	require.Empty(t, gachaLimitedCodes)
+}
+
 func TestGachaRevokedOneTimeGiftCodeStaysDisabled(t *testing.T) {
 	const id = "voyage-2026"
 	launch := time.Date(2026, 11, 27, 0, 0, 0, 0, gameZone)

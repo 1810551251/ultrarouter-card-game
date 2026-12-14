@@ -109,6 +109,7 @@ type GachaGameState struct {
 	StaminaTs              int64                      `json:"staminaTs"`
 	Token                  int                        `json:"token"`
 	Gold                   int                        `json:"gold"`
+	GoldUnitVersion        int                        `json:"gold_unit_version,omitempty"`
 	Multi                  int                        `json:"multi"`
 	MultiOn                bool                       `json:"multiOn"`
 	Daily                  GachaGameDaily             `json:"daily"`
@@ -151,7 +152,7 @@ type GachaGameState struct {
 }
 
 func newGachaState(now time.Time) *GachaGameState {
-	s := &GachaGameState{ReformEdition: 1, CardInvestmentEdition: gachaInvestmentEdition, Captain: &GachaCaptain{Level: 1}, EffortVersion: 1, Stamina: 120, StaminaMax: 120, StaminaTs: now.UnixMilli(), Gold: 600 * gachaGoldUnit, Multi: 1,
+	s := &GachaGameState{ReformEdition: 1, CardInvestmentEdition: gachaInvestmentEdition, Captain: &GachaCaptain{Level: 1}, EffortVersion: 1, Stamina: 120, StaminaMax: 120, StaminaTs: now.UnixMilli(), Gold: 600 * gachaGoldUnit, GoldUnitVersion: gachaGoldUnitVersion, Multi: 1,
 		SkillPool: &GachaSkillPool{Points: gachaTraining.SkillPool.Capacity, TickAt: now.UnixMilli()},
 		Daily:     GachaGameDaily{Date: gachaDay(now)}, Girls: map[string]*GachaOwnedGirl{}, Squad: []string{"c08", "c06", "c01", "c12"},
 		Cleared: map[string]bool{}, Stars: map[string]int{}, History: []GachaPullHistory{}, Mats: map[string]int{"mat_r": 0, "mat_sr": 0, "mat_ssr": 0, "shard_dust": 0}, GemInventory: map[string]int{}, ChipInventory: map[string]int{}, Sigils: map[string]*GachaSigil{}}

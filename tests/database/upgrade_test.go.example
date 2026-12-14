@@ -97,6 +97,7 @@ func reviewAccountAssets(state *model.GachaGameState) map[string]any {
 func reviewExpectedUpgradeAssets(t *testing.T, old *model.GachaGameState) map[string]any {
 	t.Helper()
 	expected := reviewAccountAssets(old)
+	expected["gold"] = float64(old.Gold / 10_000)
 	stock := expected["gem_inventory"].(map[string]any)
 	// This immutable corpus owns basic ruby gems. Verify the explicit wire-key
 	// conversion and fixed compensation rather than normalizing the expectation.
@@ -261,7 +262,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					var old model.GachaGameState
 					require.NoError(t, json.Unmarshal(record.Save, &old))
 					state := gachaState(t, record.ID, now)
-					require.Equal(t, reviewExpectedUpgradeAssets(t, &old), reviewAccountAssets(state), "upgrade preserves owned assets with the exact documented gem conversion")
+					require.Equal(t, reviewExpectedUpgradeAssets(t, &old), reviewAccountAssets(state), "upgrade applies the documented gold and gem conversions")
 					again := gachaState(t, record.ID, now)
 					require.Equal(t, reviewAccountAssets(state), reviewAccountAssets(again), "normalization is idempotent")
 					firstJSON, err := json.Marshal(state)
@@ -271,6 +272,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					require.JSONEq(t, string(firstJSON), string(againJSON), "new migration bookkeeping is also idempotent")
 					var migrated map[string]any
 					require.NoError(t, json.Unmarshal(firstJSON, &migrated))
+					require.EqualValues(t, 2, migrated["gold_unit_version"])
 					require.EqualValues(t, 3, migrated["card_investment_edition"])
 					var original map[string]any
 					require.NoError(t, json.Unmarshal(record.Save, &original))

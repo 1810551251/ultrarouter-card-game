@@ -49,6 +49,9 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	if state.Girls == nil || state.Mats == nil || state.Stars == nil || state.Cleared == nil || state.StaminaMax != 120 || state.Stamina < 0 || state.Stamina > gachaMaxResource || state.Gold < 0 || state.Gold > gachaMaxGold || state.Token < 0 || state.Token > gachaMaxResource || state.Multi < 0 || state.Multi > gachaMaxResource {
 		return nil, nil, ErrGachaRunState
 	}
+	if err := migrateGachaGold(&state); err != nil {
+		return nil, nil, err
+	}
 	if err := restoreGachaEquipment(&state); err != nil {
 		return nil, nil, err
 	}
@@ -182,6 +185,42 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	}
 	return &player, &state, nil
 }
+
+// Convert the saved balance and attachments before adding any new-unit rewards.
+func migrateGachaGold(state *GachaGameState) error {
+	if state.GoldUnitVersion == gachaGoldUnitVersion {
+		return nil
+	}
+	if state.GoldUnitVersion != 0 && state.GoldUnitVersion != 1 {
+		return ErrGachaRunState
+	}
+	if state.GoldUnitVersion == 0 && state.CardInvestmentEdition >= gachaInvestmentEdition {
+		// Edition 3 was already written with the restored one-gold unit before
+		// the explicit balance marker was added.
+		state.GoldUnitVersion = gachaGoldUnitVersion
+		return nil
+	}
+	// The first 10,000x release wrote edition 2 ledgers before gold had a
+	// version field. Earlier unversioned inbox gifts used base amounts.
+	scaledInbox := state.GoldUnitVersion == 1 || state.CardInvestmentEdition == 2
+	if scaledInbox && state.Mailbox != nil {
+		for _, message := range state.Mailbox.Messages {
+			if message == nil {
+				return ErrGachaRunState
+			}
+			if message.Claimed {
+				continue
+			}
+			if err := convertGachaResourceGold(message.Resources, gachaLegacyGoldUnit); err != nil {
+				return err
+			}
+		}
+	}
+	state.Gold /= gachaLegacyGoldUnit
+	state.GoldUnitVersion = gachaGoldUnitVersion
+	return nil
+}
+
 func storeGachaPlayer(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, now time.Time) error {
 	reconcileGachaCaptainDay(state)
 	// Any write path that moves girls in or out (squad, dual-team save, story

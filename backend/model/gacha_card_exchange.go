@@ -355,18 +355,16 @@ func initializeGachaInvestments(state *GachaGameState) error {
 		if err := validateGachaInvestments(state); err != nil {
 			return err
 		}
-		goldDivisor := 10_000
+		goldDivisor := gachaLegacyGoldUnit
 		if state.CardInvestmentEdition == 1 {
 			goldDivisor = 1_000_000
 		}
 		for _, own := range state.Girls {
-			if own.Investment == nil || own.Investment.Paid["gold"] == 0 {
+			if own.Investment == nil {
 				continue
 			}
-			paid := own.Investment.Paid
-			paid["gold"] /= goldDivisor
-			if paid["gold"] == 0 {
-				delete(paid, "gold")
+			if err := convertGachaResourceGold(own.Investment.Paid, goldDivisor); err != nil {
+				return err
 			}
 		}
 		state.CardInvestmentEdition = gachaInvestmentEdition

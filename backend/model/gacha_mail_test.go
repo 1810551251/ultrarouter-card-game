@@ -264,7 +264,7 @@ func TestGachaChoiceSupplyCalendarAndDurableMarkers(t *testing.T) {
 	state := newGachaState(beforeLaunch)
 	require.NoError(t, syncGachaCaptain(state))
 	require.NoError(t, normalizeGachaProgression(state, beforeLaunch, DefaultGachaProgressionConfig()))
-	daily := mailTestIntent("redeem_code", "  starfrostpilot  ")
+	daily := mailTestIntent("redeem_code", "  catalog-fixture  ")
 	require.ErrorIs(t, applyGachaMail(state, owner, daily, &GachaActionResult{}, beforeLaunch), ErrGachaRedeemCode)
 	gold := state.Gold
 	beforeMats := maps.Clone(state.Mats)
@@ -310,8 +310,16 @@ func TestGachaLimitedGoldUnits(t *testing.T) {
 func SetGachaHarborSupplyTestRecipient(t *testing.T, userID int) {
 	t.Helper()
 	previous := gachaHarborSupplyRecipient
+	catalog := gachaGiftCodes
 	gachaHarborSupplyRecipient = gachaSupplyAccountRef(userID)
-	t.Cleanup(func() { gachaHarborSupplyRecipient = previous })
+	gachaGiftCodes = []gachaGiftCode{{
+		ID: gachaHarborSupplyID, Code: "CATALOG-FIXTURE", Daily: true,
+		Starts: "2026-12-11", Ends: "9999-12-31", Resources: map[string]int{"gold": gachaGoldUnit},
+	}}
+	t.Cleanup(func() {
+		gachaHarborSupplyRecipient = previous
+		gachaGiftCodes = catalog
+	})
 }
 
 func TestGachaChoiceSupplyUnregisteredHarborGift(t *testing.T) {
@@ -337,7 +345,7 @@ func TestGachaChoiceSupplyTargetAccount(t *testing.T) {
 	state := newGachaState(launch)
 	before := maps.Clone(state.Mats)
 	gold, stamina := state.Gold, state.Stamina
-	intent := mailTestIntent("redeem_code", "  starfrostpilot  ")
+	intent := mailTestIntent("redeem_code", "  catalog-fixture  ")
 	require.ErrorIs(t, applyGachaMail(state, owner, intent, &GachaActionResult{}, launch.Add(-time.Second)), ErrGachaRedeemCode)
 	for _, other := range []int{0, owner - 1, owner + 1} {
 		receipt := &GachaActionResult{}
@@ -367,7 +375,7 @@ func TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility(t *testing.T) {
 	require.NoError(t, syncGachaMailbox(state))
 	const owner = 73
 	SetGachaHarborSupplyTestRecipient(t, owner)
-	exclusive := mailTestIntent("redeem_code", "STARFROSTPILOT")
+	exclusive := mailTestIntent("redeem_code", "CATALOG-FIXTURE")
 	state.Gold = gachaMaxGold
 	before, err := json.Marshal(state)
 	require.NoError(t, err)
