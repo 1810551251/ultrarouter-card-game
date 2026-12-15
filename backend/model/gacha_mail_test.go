@@ -313,7 +313,9 @@ func SetStarPassTestCode(t *testing.T, code string) {
 
 func TestGachaStarPassRequiresItsOwnCodeAndReceipt(t *testing.T) {
 	require.NotEmpty(t, gachaStarPassCode)
-	owned := &GachaGameState{Mailbox: &GachaMailbox{Redeemed: map[string]bool{gachaStarPassMarker: true}}}
+	owned := &GachaGameState{}
+	require.NoError(t, syncGachaMailbox(owned))
+	owned.Mailbox.Redeemed[gachaStarPassMarker] = true
 	intent := mailTestIntent("redeem_code", "  "+strings.ToLower(gachaStarPassCode)+"  ")
 	require.ErrorIs(t, redeemGachaMail(nil, owned, 1, intent, &GachaActionResult{}, time.Now()), ErrGachaStarPassOwned)
 	require.Equal(t, "TEST123", loadStarPassCode([]byte(`" test123 "`)))

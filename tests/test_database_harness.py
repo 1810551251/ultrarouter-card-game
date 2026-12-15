@@ -83,6 +83,7 @@ class DatabaseHarnessTests(unittest.TestCase):
                     'TestChoiceChestFixedShardsAwardOneAndKeepCardsLocked', 'TestChoiceChestAllCardsUseWholeCardUnlockCost',
                     'TestChoiceChestAllCultivationMaterialsAndAtomicBatch',
                     'TestGachaRedeemCodeLengthAndCatalogLookup', 'TestGachaLimitedGoldUnits',
+                    'TestGachaStarPassRequiresItsOwnCodeAndReceipt',
                     'TestGachaSignedGiftRequiresHostTrust', 'TestGachaSignedGiftValidatesAccountSignatureAndEnvelope',
                     'TestGachaSignedGiftIdentityAndCapacityAreAtomic',
                     'TestGachaChoiceSupplyCalendarAndDurableMarkers', 'TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility', 'TestGachaChoiceSupplyTargetAccount',

@@ -33,7 +33,7 @@ var (
 	ErrGachaStarPassSoldOut = fmt.Errorf("star pass: %w", ErrGachaSoldOut)
 )
 
-
+//go:embed catalogs/gacha_limited_codes.json
 var gachaLimitedJSON []byte
 
 var gachaLimitedCodes = loadGachaLimitedCodes(gachaLimitedJSON)
@@ -47,7 +47,7 @@ func validGachaLimitedCode(code string) bool {
 	return code != "" && len(code) <= 40 && !strings.HasPrefix(code, gachaSealedGiftPrefix) && !strings.HasPrefix(code, gachaLegacyGiftPrefix)
 }
 
-
+//go:embed catalogs/gacha_extra.json
 var starPassJSON []byte
 
 var gachaStarPassCode = loadStarPassCode(starPassJSON)
