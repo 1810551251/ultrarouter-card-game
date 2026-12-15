@@ -1,0 +1,98 @@
+{
+  "cardId": "xs232",
+  "batch": 12,
+  "entries": [
+    {
+      "name": "岑汲泉",
+      "skillKey": "skill",
+      "skillName": "汲一口",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs232-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch12.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_water_siphon_spring",
+      "palette": {
+        "primary": "#3EB8E6",
+        "accent": "#D9FAFF",
+        "tone": "#112B3B",
+        "vignette": "#205270"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#112B3B",
+        "vignette": "#205270",
+        "rim": "#75D6FA",
+        "accent": "#D9FAFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "岑汲泉",
+      "skillKey": "xs232-skill-2",
+      "skillName": "收余泉",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs232-ult-default",
+      "file": "assets/fx/sequence-v2/xs232-skill-2-batch12.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_water_siphon_spring",
+      "palette": {
+        "primary": "#3EB8E6",
+        "accent": "#D9FAFF",
+        "tone": "#112B3B",
+        "vignette": "#205270"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#112B3B",
+        "vignette": "#205270",
+        "rim": "#75D6FA",
+        "accent": "#D9FAFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

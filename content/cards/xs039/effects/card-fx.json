@@ -1,0 +1,286 @@
+{
+  "cardId": "xs039",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "解弦川",
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs039-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3300,
+      "hitTimes": [
+        1300,
+        2000
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "variant": "rescue",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-skill-rescue",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3300,
+      "hitTimes": [
+        1300,
+        2000
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "variant": "cut",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-skill-cut",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3300,
+      "hitTimes": [
+        1300,
+        2000
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "pierce",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs039-ult-pierce",
+      "file": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3100,
+      "hitTimes": [
+        1395
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "field",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-ult-field",
+      "file": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3100,
+      "hitTimes": [
+        1395
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-ult-default",
+      "file": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3100,
+      "hitTimes": [
+        1395
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "cardId": "xs078",
+  "batch": 3,
+  "entries": [
+    {
+      "name": "宗拾夜",
+      "skillKey": "skill",
+      "skillName": "牵梦",
+      "variant": "hunt",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs078-skill-hunt",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "dark_dream_indigo",
+      "palette": {
+        "primary": "#6678D8",
+        "accent": "#F5DDA8",
+        "tone": "#171E45",
+        "vignette": "#2C3A80"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#171E45",
+        "vignette": "#2C3A80",
+        "rim": "#97ABFF",
+        "accent": "#F5DDA8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2600,
+      "hitTimes": [],
+      "playbackRate": 1,
+      "scope": "flank",
+      "sizeFactor": 0.78,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "宗拾夜",
+      "skillKey": "skill",
+      "skillName": "牵梦",
+      "variant": "fear",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs078-skill-fear",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "dark_dream_indigo",
+      "palette": {
+        "primary": "#6678D8",
+        "accent": "#F5DDA8",
+        "tone": "#171E45",
+        "vignette": "#2C3A80"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#171E45",
+        "vignette": "#2C3A80",
+        "rim": "#97ABFF",
+        "accent": "#F5DDA8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2600,
+      "hitTimes": [],
+      "playbackRate": 1,
+      "scope": "flank",
+      "sizeFactor": 0.78,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "宗拾夜",
+      "skillKey": "skill",
+      "skillName": "牵梦",
+      "variant": "hunt-followup",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs078-skill-hunt-followup",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "dark_dream_indigo",
+      "palette": {
+        "primary": "#6678D8",
+        "accent": "#F5DDA8",
+        "tone": "#171E45",
+        "vignette": "#2C3A80"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#171E45",
+        "vignette": "#2C3A80",
+        "rim": "#97ABFF",
+        "accent": "#F5DDA8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1000,
+      "hitTimes": [
+        520
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "宗拾夜",
+      "skillKey": "skill",
+      "skillName": "牵梦",
+      "variant": "fear-followup",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs078-skill-fear-followup",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "dark_dream_indigo",
+      "palette": {
+        "primary": "#6678D8",
+        "accent": "#F5DDA8",
+        "tone": "#171E45",
+        "vignette": "#2C3A80"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#171E45",
+        "vignette": "#2C3A80",
+        "rim": "#97ABFF",
+        "accent": "#F5DDA8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1000,
+      "hitTimes": [
+        520
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "宗拾夜",
+      "skillKey": "skill",
+      "skillName": "牵梦",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs078-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "dark_dream_indigo",
+      "palette": {
+        "primary": "#6678D8",
+        "accent": "#F5DDA8",
+        "tone": "#171E45",
+        "vignette": "#2C3A80"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#171E45",
+        "vignette": "#2C3A80",
+        "rim": "#97ABFF",
+        "accent": "#F5DDA8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2600,
+      "hitTimes": [],
+      "playbackRate": 1,
+      "scope": "flank",
+      "sizeFactor": 0.78,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "宗拾夜",
+      "skillKey": "xs078-skill-2",
+      "skillName": "逐强",
+      "variant": "parade",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs078-ult-parade",
+      "file": "assets/fx/sequence-v2/xs078-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_dream_indigo",
+      "palette": {
+        "primary": "#6678D8",
+        "accent": "#F5DDA8",
+        "tone": "#171E45",
+        "vignette": "#2C3A80"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#171E45",
+        "vignette": "#2C3A80",
+        "rim": "#97ABFF",
+        "accent": "#F5DDA8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        2100
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "宗拾夜",
+      "skillKey": "xs078-skill-2",
+      "skillName": "逐强",
+      "variant": "reclaim",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs078-ult-reclaim",
+      "file": "assets/fx/sequence-v2/xs078-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_dream_indigo",
+      "palette": {
+        "primary": "#6678D8",
+        "accent": "#F5DDA8",
+        "tone": "#171E45",
+        "vignette": "#2C3A80"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#171E45",
+        "vignette": "#2C3A80",
+        "rim": "#97ABFF",
+        "accent": "#F5DDA8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1900,
+        2700,
+        3020
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "宗拾夜",
+      "skillKey": "xs078-skill-2",
+      "skillName": "逐强",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs078-ult-default",
+      "file": "assets/fx/sequence-v2/xs078-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_dream_indigo",
+      "palette": {
+        "primary": "#6678D8",
+        "accent": "#F5DDA8",
+        "tone": "#171E45",
+        "vignette": "#2C3A80"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#171E45",
+        "vignette": "#2C3A80",
+        "rim": "#97ABFF",
+        "accent": "#F5DDA8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        2100
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

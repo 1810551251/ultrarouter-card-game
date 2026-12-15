@@ -1,0 +1,100 @@
+{
+  "cardId": "xs077",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "严剪春",
+      "skillKey": "skill",
+      "skillName": "双桩",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs077-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs077_twin_stakes",
+      "palette": {
+        "primary": "#4AC47A",
+        "accent": "#FF8599",
+        "tone": "#142B1E",
+        "vignette": "#295238"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#142B1E",
+        "vignette": "#295238",
+        "rim": "#7CE0A3",
+        "accent": "#FF8599",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1500,
+        2300
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "严剪春",
+      "skillKey": "xs077-skill-2",
+      "skillName": "交枝笼",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs077-ult-default",
+      "file": "assets/fx/sequence-v2/xs077-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs077_twin_stakes",
+      "palette": {
+        "primary": "#4AC47A",
+        "accent": "#FF8599",
+        "tone": "#142B1E",
+        "vignette": "#295238"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#142B1E",
+        "vignette": "#295238",
+        "rim": "#7CE0A3",
+        "accent": "#FF8599",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

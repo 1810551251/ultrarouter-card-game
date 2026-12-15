@@ -1,0 +1,98 @@
+{
+  "cardId": "xs176",
+  "batch": 4,
+  "entries": [
+    {
+      "name": "钟麦饴",
+      "skillKey": "skill",
+      "skillName": "听实落",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs176-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch04.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "fire_spun_gold",
+      "palette": {
+        "primary": "#EAA642",
+        "accent": "#FFF4C7",
+        "tone": "#2E2112",
+        "vignette": "#69481E"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#2E2112",
+        "vignette": "#69481E",
+        "rim": "#FFC970",
+        "accent": "#FFF4C7",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1210
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "钟麦饴",
+      "skillKey": "xs176-skill-2",
+      "skillName": "送一手",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs176-ult-default",
+      "file": "assets/fx/sequence-v2/xs176-skill-2-batch04.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "fire_spun_gold",
+      "palette": {
+        "primary": "#EAA642",
+        "accent": "#FFF4C7",
+        "tone": "#2E2112",
+        "vignette": "#69481E"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#2E2112",
+        "vignette": "#69481E",
+        "rim": "#FFC970",
+        "accent": "#FFF4C7",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1880
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

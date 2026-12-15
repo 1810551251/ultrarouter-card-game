@@ -1,0 +1,52 @@
+{
+  "cardId": "xs077",
+  "atlasId": "xs077",
+  "name": "严剪春",
+  "element": "plant",
+  "role": "control",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "双桩高血捆绑流血 · 交枝笼缚敌连线",
+  "subPalette": {
+    "key": "b02_xs077_twin_stakes",
+    "label": "交枝棘笼",
+    "primary": "#4AC47A",
+    "accent": "#FF8599",
+    "tone": "#142B1E",
+    "vignette": "#295238",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "双桩",
+      "skillText": "240% 特攻，85% 概率捆绑，+1 层流血。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "mood": "fury",
+      "visualDirection": "碧绿荆桩交错钉落，带着绯红血刺的藤蔓瞬间缠紧高血目标引发流血与捆绑",
+      "durationMs": 3400,
+      "hitTimes": [
+        1500,
+        2300
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs077-skill-2",
+      "skillName": "交枝笼",
+      "skillText": "各 210% 特攻，流血 1 层；已捆绑者再 +1 层（上限 3）；被捆绑的敌人之间连丝线 2 回合。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "mood": "rage",
+      "visualDirection": "漫天交枝棘笼拔地而起，翠藤红刺将受缚敌群牢牢串连切割迸溅血花",
+      "durationMs": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

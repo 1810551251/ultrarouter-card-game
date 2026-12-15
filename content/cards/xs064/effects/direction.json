@@ -1,0 +1,53 @@
+{
+  "cardId": "xs064",
+  "atlasId": "xs064",
+  "name": "庄钉月",
+  "element": "dark",
+  "role": "control",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 钉月拖步",
+  "subPalette": {
+    "key": "r6_dark_nail_moon",
+    "label": "钉月拖步",
+    "primary": "#7D78D9",
+    "accent": "#D9EEFF",
+    "tone": "#161733",
+    "vignette": "#2E3066",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "沿影缝底",
+      "skillText": "造成 100% 特攻，80% 概率捆绑 1 回合。 【霜时重构】A卡锁步控！沿影缝底捆绑高攻+减速降攻，触发「绝对时滞」穿盾冰爆！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "沿影缝底捆绑敌方最高攻+减速降攻，触发绝对时滞穿盾冰爆",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs064-skill-2",
+      "skillName": "同线拖步",
+      "skillText": "主目标受 150% 特攻 并捆绑 1 回合；同列伙伴仅受减速 30% 1 回合，避免一技双封全部行动。 【霜时重构】同线拖步整列减速抽怒+碎盾55%并冻结敌方核心！",
+      "mood": "rage",
+      "branchTag": "xs064-skill-2-rage",
+      "visualDirection": "同线拖步整列减速抽怒+碎盾55%并冻结核心，A卡锁死全场",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

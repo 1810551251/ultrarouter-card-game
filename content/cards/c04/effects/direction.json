@@ -1,0 +1,36 @@
+{
+  "cardId": "c04",
+  "name": "龙音",
+  "element": "fire",
+  "role": "sdps",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c04_dragon_carmine",
+    "label": "龙焰葬红",
+    "primary": "#E63946",
+    "accent": "#FFD478",
+    "tone": "#2E1217",
+    "vignette": "#6B1A24",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "龙焰葬送",
+      "skillText": "对单体造成550%攻击伤害，无视目标20%防御",
+      "mood": "rage",
+      "visualDirection": "赤红炎龙真身盘旋俯冲吞噬单体目标，炽金龙息贯防爆发惊世重击",
+      "durationMs": 3100,
+      "hitTimes": [
+        1900
+      ],
+      "scope": "targets"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs264",
+  "atlasId": "xs264",
+  "name": "辛刺尾",
+  "element": "plant",
+  "role": "support",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 血棘狂花",
+  "subPalette": {
+    "key": "r7_plant_blood_briar",
+    "label": "血棘狂花",
+    "primary": "#3BBF78",
+    "accent": "#FF667D",
+    "tone": "#132B1E",
+    "vignette": "#3D2230",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "两伤分治",
+      "skillText": "治疗①或③的1名友方150%特攻；本人⑤且血棘至少2层时，可另耗2层，使①③各恢复最大生命6%。两次治疗分开，附加治疗不再触发针灸、血誓或产血棘；无血棘时仍能完成首次治疗。 【磁狱重构】两伤分治精准疗愈前排并将溢伤转为血棘，同步激活「磁极地牢」与毒棘弹幕！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "两伤分治精准疗愈并将溢伤化为血棘，激活磁极地牢与毒棘弹幕",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs264-skill-2",
+      "skillName": "血棘狂花",
+      "skillText": "【磁狱重构】【觉醒必杀】血棘狂花！漫天剧毒血棘绽放驱散敌盾、挂毒重伤并75%传导主核！",
+      "mood": "rage",
+      "branchTag": "xs264-skill-2-rage",
+      "visualDirection": "血棘狂花漫天剧毒血棘绽放驱散敌盾、挂毒重伤并75%传导主核",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

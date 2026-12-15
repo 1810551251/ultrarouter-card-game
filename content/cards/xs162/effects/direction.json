@@ -1,0 +1,53 @@
+{
+  "cardId": "xs162",
+  "atlasId": "xs162",
+  "name": "乌唤晴",
+  "element": "fire",
+  "role": "support",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 翻盆晴焰",
+  "subPalette": {
+    "key": "r5_fire_sunny_basin",
+    "label": "翻盆晴焰",
+    "primary": "#F5853B",
+    "accent": "#FFF0A8",
+    "tone": "#2E1E12",
+    "vignette": "#6B3E1B",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "落旧畦",
+      "skillText": "记下一个试种格。 【焚毒重构】将敌方残余护盾烧为灼烧，并为我方血量最低队友翠绿回血+套上晴焰余烬盾。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "暖阳赤铜火盆倾出炽焰灼烧敌盾，同时撒下金红暖辉回护队友",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs162-skill-2",
+      "skillName": "翻盆",
+      "skillText": "实付一层活余烬，放弃余跳，原格现占位者获得一层每跳30%特攻、持续3跳的梨斑。 【焚毒重构】翻盆倾焰席卷敌阵、碎裂85%护盾并引爆「烈毒燃爆」，同时为己方伤员大额回血护盾。",
+      "mood": "fury",
+      "branchTag": "xs162-skill-2-fury",
+      "visualDirection": "翻盆烈日火瀑横卷全场引爆烈毒燃爆，暖金余辉拂过我方全队回血授盾",
+      "durationMs": 3440,
+      "hitTimes": [
+        1740
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

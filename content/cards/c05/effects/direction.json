@@ -1,0 +1,36 @@
+{
+  "cardId": "c05",
+  "name": "霜音",
+  "element": "water",
+  "role": "adps",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c05_winter_whisper",
+    "label": "凛冬玄霜",
+    "primary": "#66C8F2",
+    "accent": "#EDF9FF",
+    "tone": "#12293D",
+    "vignette": "#204E73",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "凛冬低语",
+      "skillText": "对全体造成180%攻击伤害，并使目标速度降低25%，持续2回合",
+      "mood": "fury",
+      "visualDirection": "全屏覆上冰晶霜角，凛冬寒息化作漫天冰蓝雪花波纹席卷全体并压低敌速",
+      "durationMs": 3100,
+      "hitTimes": [
+        1750
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

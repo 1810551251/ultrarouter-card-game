@@ -84,6 +84,40 @@ test('reference squad filters combine; automatic lineup excludes other presets a
   pending.shift()(null);await clear;assert.equal(a.save.squad.length,6);
 });
 
+test('the cultivation page keeps the selected panel while switching, refreshing and removing cards',async t=>{
+  const {a,d,w,calls,pending,ids}=fixture(t);
+  a.save.skill_pool={points:a.Store.profile.training.skill_pool.capacity,tick_at:Date.now()};
+  a.renderSquad();
+  assert.equal(d.querySelector('#page-squad [onclick*="openWorkshop"],#page-squad .ts-gear'),null);
+  d.querySelector(`#owned-list [data-id="${ids[2]}"]`).click();
+  assert.deepEqual(calls[0],['squad',{squad:[ids[0],ids[1],ids[2]]}]);
+  pending.shift()(null);await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(d.querySelector('.in-other-team .quick-toggle').disabled,true);
+  w.nav('page-cultivation');
+  assert.ok(d.querySelector('#page-cultivation.active .hero-workshop'));
+  const portraits=[...d.querySelectorAll('[data-workshop-hero]')];
+  assert.equal(portraits.length,ids.length);
+  assert.ok(portraits.every(button=>button.textContent==='' && button.querySelector('img') && button.getAttribute('aria-label')));
+  const search=d.querySelector('.cultivation-search');
+  search.value=a.GIRLS[1].name;w.filterCultivationRoster(search.value);
+  assert.equal(d.querySelectorAll('[data-workshop-hero]:not([hidden])').length,1);
+  w.selectWorkshopTab('skills');w.switchWorkshopHero(ids[1]);
+  assert.ok(d.querySelector(`[data-training-sheet="${ids[1]}"] [data-skill-line]`));
+  assert.equal(d.querySelector('.cultivation-search').value,search.value);
+  const submit=w.actTraining('skill_point','normal');
+  assert.deepEqual(calls.at(-1),['skill_point',{girl_id:ids[1],choice:'normal'}]);
+  pending.shift()(null);await submit;
+  assert.equal(d.querySelector('[data-skill-up="normal"]').disabled,false);
+  w.selectWorkshopTab('effort');
+  assert.ok(d.querySelector('[data-effort-budget]'));
+  assert.equal(d.querySelector('[data-skill-line]'),null);
+  a.save.girls[ids[1]].star=0;
+  w.refreshCultivationViews(ids[1]);
+  assert.equal(a.currentWorkshop().id,ids[0]);
+  w.nav('page-squad');
+  assert.equal(d.querySelector('#page-cultivation .hero-workshop'),null);
+});
+
 test('cultivation overlays preserve the parent; tab switching, selection and failed equip stay usable',async t=>{
   const {a,d,w,calls,pending,ids}=fixture(t),id=ids[0];
   a.openWorkshop(id,'gems');

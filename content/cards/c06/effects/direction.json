@@ -1,0 +1,36 @@
+{
+  "cardId": "c06",
+  "name": "铃羽",
+  "element": "plant",
+  "role": "sdps",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c06_pierce_jade",
+    "label": "穿羽青矢",
+    "primary": "#42C79A",
+    "accent": "#DCFFF2",
+    "tone": "#122E27",
+    "vignette": "#20594A",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "贯穿之矢",
+      "skillText": "对单体造成320%攻击伤害",
+      "mood": "fury",
+      "visualDirection": "翠青风羽箭阵蓄势拉满，一道锐利碧白疾矢破空贯穿目标炸开风环",
+      "durationMs": 2800,
+      "hitTimes": [
+        1700
+      ],
+      "scope": "targets"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs079",
+  "atlasId": "xs079",
+  "name": "萧镞枝",
+  "element": "plant",
+  "role": "assault",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 贯锋追根",
+  "subPalette": {
+    "key": "r5_plant_arrow_branch",
+    "label": "贯锋追根",
+    "primary": "#3DC97A",
+    "accent": "#FFF2A6",
+    "tone": "#112E1D",
+    "vignette": "#1F5C39",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "交锋",
+      "skillText": "先驱散主目标 1 个可驱散的再生增益，再对本列各 2 段 130% 物攻；第一段破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【逆衡重构】无视星墙嘲讽！敌方单核越极限终伤越高（最高+75%），直接窃取敌盾45%并破嘲斩核！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "翠锋箭枝无视星墙嘲讽直刺敌方最高攻，穿甲窃盾同步触发逆衡裁决",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs079-skill-2",
+      "skillName": "追根",
+      "skillText": "各 2 段 160% 物攻；第一段击破护盾时，第二段 +60%。 【逆衡重构】追根溯源窃盾65%并发动「逆衡斩首」穿盾真伤直劈敌方最高攻，残血直接无视免死处决！",
+      "mood": "rage",
+      "branchTag": "xs079-skill-2-rage",
+      "visualDirection": "追根万箭穿列齐发，敌方单核越极限终伤越逆天，一击落铡斩首",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

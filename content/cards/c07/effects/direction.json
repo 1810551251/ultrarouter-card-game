@@ -1,0 +1,36 @@
+{
+  "cardId": "c07",
+  "name": "星墙",
+  "element": "star",
+  "role": "tank",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c07_constellation_wall",
+    "label": "星座壁垒",
+    "primary": "#9E7BFF",
+    "accent": "#FFF0B8",
+    "tone": "#1C173B",
+    "vignette": "#3B2E78",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "星座壁垒",
+      "skillText": "全队获得180%攻击护盾，自身嘲讽并提升30%防御1回合",
+      "mood": "calm",
+      "visualDirection": "璀璨星紫星轨穹顶笼罩全队，化作星穹壁垒护盾并激发自身嘲讽守阵",
+      "durationMs": 3000,
+      "hitTimes": [
+        1770
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

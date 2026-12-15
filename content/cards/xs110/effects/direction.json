@@ -1,0 +1,53 @@
+{
+  "cardId": "xs110",
+  "atlasId": "xs110",
+  "name": "沈空袖",
+  "element": "dark",
+  "role": "sniper",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 空袖暗响",
+  "subPalette": {
+    "key": "r6_dark_hollow_sleeve",
+    "label": "空袖暗响",
+    "primary": "#7863C9",
+    "accent": "#99FFB8",
+    "tone": "#17142B",
+    "vignette": "#2F2659",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "袖响",
+      "skillText": "造成 175% 物攻；施放后隐匿 1 回合。 【毒瘴重构】A卡暗狙！袖响隐匿无视嘲讽直切主C并触发「蚀日毒瘴」腐盾55%！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "袖响隐匿绕过星墙直击主核，腐盾55%并挂上蚀日剧毒",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs110-skill-2",
+      "skillName": "暗响再发",
+      "skillText": "造成 240% 物攻；若从隐匿状态开始本次行动，攻击前驱散目标1个闪避类增益。 【毒瘴重构】暗响再发驱散护盾+腐盾75%剧毒真伤，精准秒杀后排核心！",
+      "mood": "rage",
+      "branchTag": "xs110-skill-2-rage",
+      "visualDirection": "暗响再发驱散增益并引爆75%腐盾毒瘴，暗影精准收割",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

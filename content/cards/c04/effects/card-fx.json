@@ -1,0 +1,53 @@
+{
+  "cardId": "c04",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "龙音",
+      "skillKey": "skill",
+      "skillName": "龙焰葬送",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c04-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "c04_dragon_carmine",
+      "palette": {
+        "primary": "#E63946",
+        "accent": "#FFD478",
+        "tone": "#2E1217",
+        "vignette": "#6B1A24"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#2E1217",
+        "vignette": "#6B1A24",
+        "rim": "#FF6B78",
+        "accent": "#FFD478",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3100,
+      "hitTimes": [
+        1900
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "cardId": "xs193",
+  "atlasId": "xs193",
+  "name": "闻电枝",
+  "element": "thunder",
+  "role": "caster",
+  "batch": 3,
+  "mechanic": "阵位④/⑥导电链传 · 沿线引雷 / 跨街放电消电爆伤",
+  "subPalette": {
+    "key": "thunder_violet_gold",
+    "label": "紫电鎏金",
+    "primary": "#A070FF",
+    "accent": "#FFE074",
+    "tone": "#251A47",
+    "vignette": "#4B318C",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "沿线引雷",
+      "skillText": "自身位于④或⑥时，对同列1名敌人造成130%特攻伤害，附1层导电；导电每人上限2层、持续2轮。其他格仅造成伤害，选敌遵守前排规则。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "雷云暗压，紫电雷索沿战线奔涌而下劈中目标，在目标周身留下跃动鎏金电弧的导电印环",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs193-skill-2",
+      "skillName": "跨街放电",
+      "skillText": "对同列敌人各造成180%特攻伤害，先消耗各自全部导电，每层令该段倍率增加40%。冻结目标的导电可消耗，但不获得额外倍率。",
+      "mood": "rage",
+      "branchTag": "xs193-skill-2-rage",
+      "visualDirection": "苍穹裂开紫金电离风暴网，跨街高压雷龙沿导电链瞬间串联整列目标，爆出刺目白紫雷花与焦墨电痕",
+      "durationMs": 3500,
+      "hitTimes": [
+        1750
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

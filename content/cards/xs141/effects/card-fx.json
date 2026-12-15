@@ -1,0 +1,335 @@
+{
+  "cardId": "xs141",
+  "batch": 3,
+  "entries": [
+    {
+      "name": "黎梭音",
+      "skillKey": "skill",
+      "skillName": "错手活扣",
+      "variant": "control",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs141-skill-control",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "dark_puppet_lilac",
+      "palette": {
+        "primary": "#9E78C4",
+        "accent": "#F1E8FF",
+        "tone": "#22172E",
+        "vignette": "#483063"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#22172E",
+        "vignette": "#483063",
+        "rim": "#C5A8EA",
+        "accent": "#F1E8FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1150
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "黎梭音",
+      "skillKey": "skill",
+      "skillName": "错手活扣",
+      "variant": "resisted",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs141-skill-resisted",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "dark_puppet_lilac",
+      "palette": {
+        "primary": "#9E78C4",
+        "accent": "#F1E8FF",
+        "tone": "#22172E",
+        "vignette": "#483063"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#22172E",
+        "vignette": "#483063",
+        "rim": "#C5A8EA",
+        "accent": "#F1E8FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1150
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "黎梭音",
+      "skillKey": "skill",
+      "skillName": "错手活扣",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs141-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "dark_puppet_lilac",
+      "palette": {
+        "primary": "#9E78C4",
+        "accent": "#F1E8FF",
+        "tone": "#22172E",
+        "vignette": "#483063"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#22172E",
+        "vignette": "#483063",
+        "rim": "#C5A8EA",
+        "accent": "#F1E8FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1150
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "黎梭音",
+      "skillKey": "xs141-skill-2",
+      "skillName": "倒卷白幕",
+      "variant": "retain",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs141-ult-retain",
+      "file": "assets/fx/sequence-v2/xs141-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_puppet_lilac",
+      "palette": {
+        "primary": "#9E78C4",
+        "accent": "#F1E8FF",
+        "tone": "#22172E",
+        "vignette": "#483063"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#22172E",
+        "vignette": "#483063",
+        "rim": "#C5A8EA",
+        "accent": "#F1E8FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1650,
+        2250
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "黎梭音",
+      "skillKey": "xs141-skill-2",
+      "skillName": "倒卷白幕",
+      "variant": "one",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs141-ult-one",
+      "file": "assets/fx/sequence-v2/xs141-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_puppet_lilac",
+      "palette": {
+        "primary": "#9E78C4",
+        "accent": "#F1E8FF",
+        "tone": "#22172E",
+        "vignette": "#483063"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#22172E",
+        "vignette": "#483063",
+        "rim": "#C5A8EA",
+        "accent": "#F1E8FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1650,
+        2250,
+        2820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "黎梭音",
+      "skillKey": "xs141-skill-2",
+      "skillName": "倒卷白幕",
+      "variant": "two",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs141-ult-two",
+      "file": "assets/fx/sequence-v2/xs141-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_puppet_lilac",
+      "palette": {
+        "primary": "#9E78C4",
+        "accent": "#F1E8FF",
+        "tone": "#22172E",
+        "vignette": "#483063"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#22172E",
+        "vignette": "#483063",
+        "rim": "#C5A8EA",
+        "accent": "#F1E8FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1650,
+        2250,
+        2800,
+        3080
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "黎梭音",
+      "skillKey": "xs141-skill-2",
+      "skillName": "倒卷白幕",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs141-ult-default",
+      "file": "assets/fx/sequence-v2/xs141-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_puppet_lilac",
+      "palette": {
+        "primary": "#9E78C4",
+        "accent": "#F1E8FF",
+        "tone": "#22172E",
+        "vignette": "#483063"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#22172E",
+        "vignette": "#483063",
+        "rim": "#C5A8EA",
+        "accent": "#F1E8FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1650,
+        2250
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

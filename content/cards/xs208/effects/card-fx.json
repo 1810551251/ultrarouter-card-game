@@ -1,0 +1,98 @@
+{
+  "cardId": "xs208",
+  "batch": 21,
+  "entries": [
+    {
+      "name": "叶同枝",
+      "skillKey": "skill",
+      "skillName": "接同枝",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs208-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch21.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_plant_twin_branch",
+      "palette": {
+        "primary": "#4CC98E",
+        "accent": "#FFF0C2",
+        "tone": "#122E23",
+        "vignette": "#225942"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#122E23",
+        "vignette": "#225942",
+        "rim": "#7DE8B5",
+        "accent": "#FFF0C2",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "叶同枝",
+      "skillKey": "xs208-skill-2",
+      "skillName": "剪枝开花",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs208-ult-default",
+      "file": "assets/fx/sequence-v2/xs208-skill-2-batch21.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r7_plant_twin_branch",
+      "palette": {
+        "primary": "#4CC98E",
+        "accent": "#FFF0C2",
+        "tone": "#122E23",
+        "vignette": "#225942"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#122E23",
+        "vignette": "#225942",
+        "rim": "#7DE8B5",
+        "accent": "#FFF0C2",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

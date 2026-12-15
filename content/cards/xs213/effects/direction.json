@@ -1,0 +1,53 @@
+{
+  "cardId": "xs213",
+  "atlasId": "xs213",
+  "name": "江报风",
+  "element": "water",
+  "role": "assault",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 飓风抢港",
+  "subPalette": {
+    "key": "r7_water_hurricane_port",
+    "label": "飓风抢港",
+    "primary": "#38B2E6",
+    "accent": "#E0FAFF",
+    "tone": "#10283B",
+    "vignette": "#1C4E73",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "抢港",
+      "skillText": "造成140%物攻伤害；本人②且本轮赢得先机时，本次伤害增加30%，并将目标与同排相邻格交换，方向由己方选择；若移动失败则改为扣10怒。 【时劫重构】抢港极速先机强攻敌阵、剥盾70%并刻录「时债」，极易吃满「时劫偷回」额外回合！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "抢港极速先机强袭剥盾70%刻录时债，吃满时劫额外回合连斩",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs213-skill-2",
+      "skillName": "飓风抢港",
+      "skillText": "【时劫重构】【觉醒必杀】飓风抢港！无视星墙嘲讽极速斩向敌方最高攻、驱散护盾并叠满复利时债！",
+      "mood": "rage",
+      "branchTag": "xs213-skill-2-rage",
+      "visualDirection": "飓风抢港无视星墙嘲讽极速斩首敌方最高攻，驱散护盾叠满时债",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

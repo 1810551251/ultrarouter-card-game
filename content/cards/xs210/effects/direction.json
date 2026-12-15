@@ -1,0 +1,53 @@
+{
+  "cardId": "xs210",
+  "atlasId": "xs210",
+  "name": "程借秤",
+  "element": "star",
+  "role": "support",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 借秤怒库",
+  "subPalette": {
+    "key": "r6_star_borrowed_scale",
+    "label": "借秤怒库",
+    "primary": "#B092EB",
+    "accent": "#FFE58F",
+    "tone": "#1D1838",
+    "vignette": "#3D3173",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "先付明日",
+      "skillText": "站⑤且①或③有守护时，从怒库借至多45怒给④，实际到账记为债并等额扣库；受现存库量与目标怒气空额限制，选择①或③的1名守护抵押。下轮结束前该目标获得的怒气优先还库，不归目标；下轮末仍有债则清债、本人失去等额怒气，抵押守护损失债额×本人3%特攻的生命，不能致死。本人不够怒也不能再滚债。 自动借贷须令尚未行动、当前确能施放必杀的④在本轮达到实际必杀费用。本人满怒且清账开柜的20怒已足够时，优先使用无债必杀；仍差超过20怒且贷款足够时，可先借款、保留本人必杀到以后。战前可选择暂停借贷或始终借贷，已有债务与库量限制仍有效。 【星工重构】先付明日借怒库提速全队大招循环，加速「星工天网」高频倾泻！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "先付明日借怒库提速全队大招循环，加速星工天网高频倾泻",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs210-skill-2",
+      "skillName": "清账开柜",
+      "skillText": "给1名无债友方20怒，治疗150%特攻；有债则只还20债入库，不同时给怒。 【星工重构】清账开柜回血充怒并降下星焰合围激光碎盾65%，越打越顺！",
+      "mood": "normal",
+      "branchTag": "xs210-skill-2-normal",
+      "visualDirection": "清账开柜回血充怒并降下星焰合围激光碎盾65%，越打越顺",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

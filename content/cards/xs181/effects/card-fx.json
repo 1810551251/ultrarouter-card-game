@@ -1,0 +1,98 @@
+{
+  "cardId": "xs181",
+  "batch": 11,
+  "entries": [
+    {
+      "name": "连芍",
+      "skillKey": "skill",
+      "skillName": "借现壁",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs181-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch11.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_dark_phantom_mask",
+      "palette": {
+        "primary": "#A06BE6",
+        "accent": "#FFE6C2",
+        "tone": "#1D142B",
+        "vignette": "#40275E"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1D142B",
+        "vignette": "#40275E",
+        "rim": "#C79EFF",
+        "accent": "#FFE6C2",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "连芍",
+      "skillKey": "xs181-skill-2",
+      "skillName": "递假面",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs181-ult-default",
+      "file": "assets/fx/sequence-v2/xs181-skill-2-batch11.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r5_dark_phantom_mask",
+      "palette": {
+        "primary": "#A06BE6",
+        "accent": "#FFE6C2",
+        "tone": "#1D142B",
+        "vignette": "#40275E"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1D142B",
+        "vignette": "#40275E",
+        "rim": "#C79EFF",
+        "accent": "#FFE6C2",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

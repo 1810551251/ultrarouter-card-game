@@ -1,0 +1,54 @@
+{
+  "cardId": "c11",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "剑华",
+      "skillKey": "skill",
+      "skillName": "烈焰连击",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c11-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "c11_twin_flame_sword",
+      "palette": {
+        "primary": "#F55D3E",
+        "accent": "#FFE8A3",
+        "tone": "#2E1514",
+        "vignette": "#69251D"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2E1514",
+        "vignette": "#69251D",
+        "rim": "#FF8C70",
+        "accent": "#FFE8A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3000,
+      "hitTimes": [
+        1200,
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

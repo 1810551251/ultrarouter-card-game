@@ -1,0 +1,52 @@
+{
+  "cardId": "xs226",
+  "atlasId": "xs226",
+  "name": "衡分雨",
+  "element": "water",
+  "role": "support",
+  "batch": 6,
+  "mechanic": "阵位⑤摆平三盘血量均衡 · 先扶低处急救净化",
+  "subPalette": {
+    "key": "water_scale_rain",
+    "label": "三盘衡雨",
+    "primary": "#46B6E0",
+    "accent": "#E0FAFF",
+    "tone": "#122B3B",
+    "vignette": "#215270",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "摆平三盘",
+      "skillText": "本人⑤时建立盘面2轮。每轮末计算前排存活者生命比例平均值，各人向该平均比例移动一半差额；下降计自损，不能致死，上升计治疗受禁疗影响。不能通过少治一端把损失退给另一端。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "烟雨天平三盘在战场轻盈展开，澄蓝水幕平分前排生命波纹泛起柔润雨辉",
+      "durationMs": 2460,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "shared"
+    },
+    "ultimate": {
+      "skillKey": "xs226-skill-2",
+      "skillName": "先扶低处",
+      "skillText": "治疗最低者220%特攻；若在盘面内，再清除2个减益。",
+      "mood": "calm",
+      "branchTag": "xs226-skill-2-calm",
+      "visualDirection": "清冽甘霖倾注最低处，晶莹海蓝雨幕化作浩荡水莲涤净减益并大幅回血",
+      "durationMs": 3420,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs091",
+  "atlasId": "xs091",
+  "name": "田雾牙",
+  "element": "plant",
+  "role": "tank",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 雾牙毒帘",
+  "subPalette": {
+    "key": "r6_plant_mist_fang",
+    "label": "雾牙毒帘",
+    "primary": "#66C95E",
+    "accent": "#D9FFA8",
+    "tone": "#152B15",
+    "vignette": "#2A5728",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "半帘雾",
+      "skillText": "各造成 100% 物攻，60% 概率添加 1 层中毒；自身获得 10% 施放者最大生命 护盾。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【毒瘴重构】A卡毒坦神卡！半帘雾全体铺毒+腐盾55%+雾牙毒壁盾守护前排！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "半帘毒雾铺满敌前排挂剧毒腐盾，同时凝成雾牙毒壁盾护阵",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs091-skill-2",
+      "skillName": "掀背开场",
+      "skillText": "各造成 100% 特攻，70% 概率中毒 2 层；自己暴露 1 回合，受直接伤害 +20%。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【毒瘴重构】掀背开场双层剧毒席卷全场，腐盾75%化作致命毒伤反噬星墙！",
+      "mood": "rage",
+      "branchTag": "xs091-skill-2-rage",
+      "visualDirection": "掀背开场漫天翠绿毒幕笼罩全体，腐盾75%反噬成剧毒血水",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

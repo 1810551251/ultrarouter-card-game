@@ -1,0 +1,53 @@
+{
+  "cardId": "xs223",
+  "atlasId": "xs223",
+  "name": "连对影",
+  "element": "star",
+  "role": "support",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 对影双镜",
+  "subPalette": {
+    "key": "r6_star_twin_mirrors",
+    "label": "对影双镜",
+    "primary": "#8EA8F5",
+    "accent": "#FFF2CC",
+    "tone": "#161C3B",
+    "vignette": "#2E3A78",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "两面同照",
+      "skillText": "站⑤时选择1对镜位，持续2轮。①③同为守护则一人实际受直接伤害后，另一人获其40%数值盾，每端每轮1次、上限本人100%特攻；④⑥同为术师则一人单体小技能命中后，另一人下次同目标单体小技能追加40%原伤害，每轮只1次。 【星工重构】两面同照立起双镜反照护阵（40%限伤+星壳替死）并反击火网！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "两面同照立起双镜反照护阵（40%限伤+星壳替死）并反击火网",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs223-skill-2",
+      "skillName": "合两镜",
+      "skillText": "同时开启前后镜对1轮；各自倍率从40%降为30%，不刷新本轮已用次数。⑤以外只给自身100%特攻盾。 【星工重构】合两镜星光折射碎盾65%直劈敌方最高攻，全队续航拉满！",
+      "mood": "fury",
+      "branchTag": "xs223-skill-2-fury",
+      "visualDirection": "合两镜星光折射碎盾65%直劈敌方最高攻，全队续航拉满",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

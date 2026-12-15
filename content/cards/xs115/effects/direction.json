@@ -1,0 +1,53 @@
+{
+  "cardId": "xs115",
+  "atlasId": "xs115",
+  "name": "苗白檐",
+  "element": "ice",
+  "role": "control",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 迷门雪宿",
+  "subPalette": {
+    "key": "r5_ice_snow_eave",
+    "label": "迷门雪宿",
+    "primary": "#66CEF5",
+    "accent": "#F0FCFF",
+    "tone": "#12293D",
+    "vignette": "#214E73",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "迷门",
+      "skillText": "小技能给敌前排沾湿2次目标行动。沾湿后，梅尽弦（否则孟凫青）回50怒、清小技能冷却并预备额外行动。两人之一新冻住敌人时，每轮首次给施冻者回35怒、冷却减2，己方前排各得200%苗白檐特攻盾，另一位主攻最高的可行动队友预备额外行动。 【沧雷重构】迷门雪雾广铺潮湿与寒意，接雷即刻引爆「沧雷超导」并加速冻结敌方核心。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "迷门雪雾漫过敌阵广铺潮湿与寒意，瞬间为雷系铺就超导冰床",
+      "durationMs": 2440,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs115-skill-2",
+      "skillName": "雪宿",
+      "skillText": "各造成 170% 特攻并加2层寒意；目标已冰冻时不加层，改减怒15。 【沧雷重构】雪宿极寒强冻敌方核心并传导「沧雷超导链电」，令极限核在冰雷交加中全程断大！",
+      "mood": "rage",
+      "branchTag": "xs115-skill-2-rage",
+      "visualDirection": "极寒雪宿封锁天地，六角冰棱强冻敌方核心并传导高压超导链电",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

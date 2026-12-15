@@ -1,0 +1,98 @@
+{
+  "cardId": "xs053",
+  "batch": 16,
+  "entries": [
+    {
+      "name": "汪迎砖",
+      "skillKey": "skill",
+      "skillName": "潜墙游痕",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs053-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch16.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_water_brick_tide",
+      "palette": {
+        "primary": "#459EC9",
+        "accent": "#D9F5FF",
+        "tone": "#122433",
+        "vignette": "#234663"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#122433",
+        "vignette": "#234663",
+        "rim": "#75C2EB",
+        "accent": "#D9F5FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "汪迎砖",
+      "skillKey": "xs053-skill-2",
+      "skillName": "抱背出水",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs053-ult-default",
+      "file": "assets/fx/sequence-v2/xs053-skill-2-batch16.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_water_brick_tide",
+      "palette": {
+        "primary": "#459EC9",
+        "accent": "#D9F5FF",
+        "tone": "#122433",
+        "vignette": "#234663"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#122433",
+        "vignette": "#234663",
+        "rim": "#75C2EB",
+        "accent": "#D9F5FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

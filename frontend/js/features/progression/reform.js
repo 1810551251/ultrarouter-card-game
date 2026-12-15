@@ -274,13 +274,13 @@ function autoFillArtifactRank() {
   }
   if(left>0){if(typeof toast==='function')toast(`同款副本不足，还差 ${left} 件`);return;}
   ctx.view.rankMaterials={target:ctx.target,slot:ctx.view.slot,count:ctx.count,materials};
-  if(typeof paintWorkshop==='function'&&document.querySelector('#modal-mask:not(.hidden) .hero-workshop'))paintWorkshop('[data-rank-open]');
+  if(typeof paintWorkshop==='function'&&visibleWorkshop())paintWorkshop('[data-rank-open]');
   else refreshArtifactRankSlot();
 }
 function clearArtifactRankDraft() {
   const ctx=artifactRankContext();if(!ctx)return;
   delete ctx.view.rankMaterials;
-  if(typeof paintWorkshop==='function'&&document.querySelector('#modal-mask:not(.hidden) .hero-workshop'))paintWorkshop('[data-rank-open]');
+  if(typeof paintWorkshop==='function'&&visibleWorkshop())paintWorkshop('[data-rank-open]');
   else refreshArtifactRankSlot();
 }
 function artifactRankContext() {

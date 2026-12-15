@@ -1,0 +1,98 @@
+{
+  "cardId": "xs244",
+  "batch": 12,
+  "entries": [
+    {
+      "name": "闻共弦",
+      "skillKey": "skill",
+      "skillName": "前弦开音",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs244-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch12.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_star_tri_chorus",
+      "palette": {
+        "primary": "#9A7EF5",
+        "accent": "#FFF0A8",
+        "tone": "#1A173D",
+        "vignette": "#352D7A"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1A173D",
+        "vignette": "#352D7A",
+        "rim": "#C2AEFF",
+        "accent": "#FFF0A8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "闻共弦",
+      "skillKey": "xs244-skill-2",
+      "skillName": "三声合唱",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs244-ult-default",
+      "file": "assets/fx/sequence-v2/xs244-skill-2-batch12.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_star_tri_chorus",
+      "palette": {
+        "primary": "#9A7EF5",
+        "accent": "#FFF0A8",
+        "tone": "#1A173D",
+        "vignette": "#352D7A"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1A173D",
+        "vignette": "#352D7A",
+        "rim": "#C2AEFF",
+        "accent": "#FFF0A8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1880
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

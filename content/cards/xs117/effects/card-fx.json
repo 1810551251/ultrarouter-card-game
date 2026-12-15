@@ -1,0 +1,98 @@
+{
+  "cardId": "xs117",
+  "batch": 16,
+  "entries": [
+    {
+      "name": "闻起蛰",
+      "skillKey": "skill",
+      "skillName": "调息拍",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs117-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch16.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_water_spring_wake",
+      "palette": {
+        "primary": "#4EC9B0",
+        "accent": "#FFF2C2",
+        "tone": "#122E2A",
+        "vignette": "#225950"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#122E2A",
+        "vignette": "#225950",
+        "rim": "#82E8D4",
+        "accent": "#FFF2C2",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "闻起蛰",
+      "skillKey": "xs117-skill-2",
+      "skillName": "借醒",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs117-ult-default",
+      "file": "assets/fx/sequence-v2/xs117-skill-2-batch16.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r6_water_spring_wake",
+      "palette": {
+        "primary": "#4EC9B0",
+        "accent": "#FFF2C2",
+        "tone": "#122E2A",
+        "vignette": "#225950"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#122E2A",
+        "vignette": "#225950",
+        "rim": "#82E8D4",
+        "accent": "#FFF2C2",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

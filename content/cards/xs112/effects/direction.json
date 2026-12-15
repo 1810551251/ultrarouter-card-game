@@ -1,0 +1,53 @@
+{
+  "cardId": "xs112",
+  "atlasId": "xs112",
+  "name": "辛满潮",
+  "element": "water",
+  "role": "assault",
+  "batch": 13,
+  "archetype": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾）",
+  "mechanic": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾） · 赊潮卸浪",
+  "subPalette": {
+    "key": "r6_water_ebb_crimson",
+    "label": "赊潮卸浪",
+    "primary": "#2E8EC9",
+    "accent": "#FF8599",
+    "tone": "#102236",
+    "vignette": "#2E223D",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "赊潮",
+      "skillText": "消耗自身当前生命 12%（不致命），获得 2 层战意，再对敌人造成 170% 物攻；战意每次刷新不叠过 5 层。 【血潮重构】赊潮猛击触发「血潮溃堤」剥盾55%+重伤禁疗，直劈敌方最高攻！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "赊潮水刃撕裂敌方护盾并灌注绯红流血，锁定最高攻施压",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs112-skill-2",
+      "skillName": "卸潮",
+      "skillText": "造成 280% 物攻；消耗自身每一层战意追加 20% 物攻，施放后保留2层，其余清空。 【血潮重构】卸潮滔天血浪碎盾75%+穿盾斩杀，彻底融化星墙防线！",
+      "mood": "rage",
+      "branchTag": "xs112-skill-2-rage",
+      "visualDirection": "卸潮百丈血涛轰然砸落，碎盾75%并引爆已损生命穿盾血斩",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

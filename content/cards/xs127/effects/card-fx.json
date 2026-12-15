@@ -1,0 +1,98 @@
+{
+  "cardId": "xs127",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "靳飞灯",
+      "skillKey": "skill",
+      "skillName": "息灯驰",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs127-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_fire_flame_dragon",
+      "palette": {
+        "primary": "#FF5C38",
+        "accent": "#FFE594",
+        "tone": "#301512",
+        "vignette": "#702619"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#301512",
+        "vignette": "#702619",
+        "rim": "#FF8E70",
+        "accent": "#FFE594",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "靳飞灯",
+      "skillKey": "xs127-skill-2",
+      "skillName": "送焰龙",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs127-ult-default",
+      "file": "assets/fx/sequence-v2/xs127-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_fire_flame_dragon",
+      "palette": {
+        "primary": "#FF5C38",
+        "accent": "#FFE594",
+        "tone": "#301512",
+        "vignette": "#702619"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#301512",
+        "vignette": "#702619",
+        "rim": "#FF8E70",
+        "accent": "#FFE594",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3580,
+      "hitTimes": [
+        1860
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "cardId": "xs176",
+  "atlasId": "xs176",
+  "name": "钟麦饴",
+  "element": "fire",
+  "role": "support",
+  "batch": 4,
+  "mechanic": "听实落监听扣怒 · 熬糖存匣送怒",
+  "subPalette": {
+    "key": "fire_spun_gold",
+    "label": "熬糖鎏金",
+    "primary": "#EAA642",
+    "accent": "#FFF4C7",
+    "tone": "#2E2112",
+    "vignette": "#69481E",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "听实落",
+      "skillText": "监听敌方怒气最高者的一笔外来实扣。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "琥珀糖丝化作鎏金听弦缠绕目标，捕捉外泄怒气凝成晶亮金糖滴",
+      "durationMs": 2460,
+      "hitTimes": [
+        1210
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs176-skill-2",
+      "skillName": "送一手",
+      "skillText": "交出匣中真实存怒，每轮全队至多给20怒，受益者怒气上限100。",
+      "mood": "calm",
+      "branchTag": "xs176-skill-2-calm",
+      "visualDirection": "金糖宝匣开启，璀璨琥珀流光丝带化作暖金音浪漫过全队灌注丰沛怒气",
+      "durationMs": 3500,
+      "hitTimes": [
+        1880
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

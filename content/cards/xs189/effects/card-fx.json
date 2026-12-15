@@ -1,0 +1,98 @@
+{
+  "cardId": "xs189",
+  "batch": 5,
+  "entries": [
+    {
+      "name": "康千叶",
+      "skillKey": "skill",
+      "skillName": "各验一红",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs189-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch05.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "steel_red_thread",
+      "palette": {
+        "primary": "#E04F6B",
+        "accent": "#EBF4FF",
+        "tone": "#241826",
+        "vignette": "#54233B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#241826",
+        "vignette": "#54233B",
+        "rim": "#FF859D",
+        "accent": "#EBF4FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2580,
+      "hitTimes": [
+        1362
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "康千叶",
+      "skillKey": "xs189-skill-2",
+      "skillName": "择时剪",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs189-ult-default",
+      "file": "assets/fx/sequence-v2/xs189-skill-2-batch05.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "steel_red_thread",
+      "palette": {
+        "primary": "#E04F6B",
+        "accent": "#EBF4FF",
+        "tone": "#241826",
+        "vignette": "#54233B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#241826",
+        "vignette": "#54233B",
+        "rim": "#FF859D",
+        "accent": "#EBF4FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3680,
+      "hitTimes": [
+        2029
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

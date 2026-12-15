@@ -1,0 +1,53 @@
+{
+  "cardId": "xs265",
+  "atlasId": "xs265",
+  "name": "岑猎雾",
+  "element": "dark",
+  "role": "assault",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 猎雾追帆",
+  "subPalette": {
+    "key": "r6_dark_fog_hunter",
+    "label": "猎雾追帆",
+    "primary": "#8A5CE0",
+    "accent": "#85F5C2",
+    "tone": "#19132E",
+    "vignette": "#362461",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "雾背猎灯",
+      "skillText": "本人⑥时给敌方生命比例最低的可选本体挂猎雾印2轮，全队1枚；可越过前排，不越过潜行。造成140%物攻伤害。该印属于本人的猎印，不冒充罗瞭望的私有印。 【毒瘴重构】雾背猎灯锁低血挂毒瘴腐盾55%+重伤，轻松撕开星墙防线！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "雾背猎灯锁定残血目标挂毒瘴腐盾，瓦解星墙保护伞",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs265-skill-2",
+      "skillName": "沿灯追帆",
+      "skillText": "对本人猎雾印目标造成260%物攻伤害，可越过前排但仍受嘲讽；印不存在时按常规单体造成210%物攻。 【毒瘴重构】沿灯追帆引爆「蚀日毒瘴」腐盾75%+捆绑主C，追猎不休！",
+      "mood": "rage",
+      "branchTag": "xs265-skill-2-rage",
+      "visualDirection": "沿灯追帆暗紫毒刃贯空追猎，腐盾75%+捆绑绝杀极限主C",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

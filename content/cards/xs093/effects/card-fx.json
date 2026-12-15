@@ -1,0 +1,98 @@
+{
+  "cardId": "xs093",
+  "batch": 13,
+  "entries": [
+    {
+      "name": "濮鳃娘",
+      "skillKey": "skill",
+      "skillName": "涌齿",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs093-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch13.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_water_crimson_gill",
+      "palette": {
+        "primary": "#3B9FD9",
+        "accent": "#FF6E82",
+        "tone": "#122638",
+        "vignette": "#33243D"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#122638",
+        "vignette": "#33243D",
+        "rim": "#6CC9F5",
+        "accent": "#FF6E82",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "濮鳃娘",
+      "skillKey": "xs093-skill-2",
+      "skillName": "顺潮追",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs093-ult-default",
+      "file": "assets/fx/sequence-v2/xs093-skill-2-batch13.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_water_crimson_gill",
+      "palette": {
+        "primary": "#3B9FD9",
+        "accent": "#FF6E82",
+        "tone": "#122638",
+        "vignette": "#33243D"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#122638",
+        "vignette": "#33243D",
+        "rim": "#6CC9F5",
+        "accent": "#FF6E82",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

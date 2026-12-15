@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs149-skill-1",
       "name": "试干",
-      "desc": "登记一个已有墨印的目标。",
+      "desc": "登记一个已有墨印的目标。 【霜时重构】试干时序净化续航+铺减速降攻，稳固40%单次限伤防线！",
       "targetDescription": "一名带未用墨印的敌方",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs149-skill-2",
       "name": "换候签",
-      "desc": "移一印给怒气最高的无印敌人，来源、代价与剩余时限随印转移。",
+      "desc": "移一印给怒气最高的无印敌人，来源、代价与剩余时限随印转移。 【霜时重构】换候签全队充怒回血并触发「绝对时滞」穿盾冰爆抽怒！",
       "targetDescription": "旧签主人及另一名在场敌方",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -212,7 +212,7 @@
         "name": "试干",
         "type": "小技能",
         "target": "一名带未用墨印的敌方",
-        "text": "登记一个已有墨印的目标。",
+        "text": "登记一个已有墨印的目标。 【霜时重构】试干时序净化续航+铺减速降攻，稳固40%单次限伤防线！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -231,7 +231,7 @@
         "name": "换候签",
         "type": "必杀",
         "target": "旧签主人及另一名在场敌方",
-        "text": "移一印给怒气最高的无印敌人，来源、代价与剩余时限随印转移。",
+        "text": "移一印给怒气最高的无印敌人，来源、代价与剩余时限随印转移。 【霜时重构】换候签全队充怒回血并触发「绝对时滞」穿盾冰爆抽怒！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -339,8 +339,8 @@
       }
     },
     "mechanic": {
-      "title": "墨印封令",
-      "summary": "把尚未使用的墨印换到真正要开技能的人身上，不能拿已结清的印再罚一次。",
+      "title": "墨印封令 · 冰川时滞（冻结+减速+降攻 · 绝对零度）",
+      "summary": "【绝对时滞】减速35%+双攻削弱+高频叠寒冻结：命中附带11%最大生命穿盾冰爆真伤、剥盾55%与实扣18怒气，全队同步回怒续航，且同队≥2人时锁定我方单次直伤上限40%！（克制星墙：冻结+抽怒+55%碎盾让星墙根本开不出第二轮壁垒；克制极限流：大幅削弱极限主C双攻+40%单次限伤+冰冻罚站，彻底瘫痪单核输出）",
       "highlights": [
         "墨印",
         "移印",
@@ -373,10 +373,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "marked sign",
-    "ultimate": "marked transferInk"
+    "small": "team heal135 cleanse inspire",
+    "ultimate": "all m185 slow weaken"
   },
   "combatProfile": "company",
+  "round6Overhaul": {
+    "version": 1,
+    "batch": 16,
+    "archetype": "chrono_freeze",
+    "archetypeName": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+    "synergyRole": "enabler",
+    "antiStarWall": "冻结+抽怒+55%碎盾让星墙根本开不出第二轮壁垒",
+    "antiHypercarry": "大幅削弱极限主C双攻+40%单次限伤+冰冻罚站，彻底瘫痪单核输出"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

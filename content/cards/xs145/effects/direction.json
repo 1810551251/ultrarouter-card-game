@@ -1,0 +1,53 @@
+{
+  "cardId": "xs145",
+  "atlasId": "xs145",
+  "name": "陆荠",
+  "element": "earth",
+  "role": "tank",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 立脚认伴",
+  "subPalette": {
+    "key": "r5_earth_bedrock_stance",
+    "label": "立脚认伴",
+    "primary": "#B8894B",
+    "accent": "#FFE8B0",
+    "tone": "#241C12",
+    "vignette": "#4F3B1F",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "立脚",
+      "skillText": "在前排友方所在格立钉2轮，全队2钉。 【逆衡重构】立脚锁血壁垒（单次直伤≤40%并反震45%溢伤），顺手窃取星墙护盾转给脆皮！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "立脚生根震破前排护甲并构筑锁血山岳壁，反震极限核溢出爆发",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs145-skill-2",
+      "skillName": "认伴",
+      "skillText": "两枚本人钉仍在场，原格队友下次直接物伤降低30%。 【逆衡重构】认伴护阵回血授盾+破嘲窃盾65%，并联动主核向敌方最高攻挥出逆衡重击！",
+      "mood": "fury",
+      "branchTag": "xs145-skill-2-fury",
+      "visualDirection": "认伴岩盾与破壁重击齐发，强夺敌方护盾65%并直撼主核",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

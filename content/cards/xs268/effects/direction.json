@@ -1,0 +1,53 @@
+{
+  "cardId": "xs268",
+  "atlasId": "xs268",
+  "name": "陆定极",
+  "element": "steel",
+  "role": "support",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 磁暴坍缩",
+  "subPalette": {
+    "key": "r7_steel_mag_collapse",
+    "label": "磁暴坍缩",
+    "primary": "#5E9EE6",
+    "accent": "#FF6E7A",
+    "tone": "#142033",
+    "vignette": "#3B233B",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "锤与钉",
+      "skillText": "本人⑥、③为郑衡锤时，把他与敌方右列1名合法目标连为磁极2轮。该敌受到另一名友方的常规直接攻击后，锤手得1层蓄势，每轮1次、每次连极最多补2层。磁势兑现时锤手消耗的蓄势至多2层，剩余层保留；本效果不提高普通蓄势3层上限。任一端离列或本人退场则解极。 【磁狱重构】锤与钉强行钉入南北磁极：打星墙75%伤害直接化为磁暴真伤劈死后排主C！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "锤与钉强行钉入南北磁极：打星墙75%伤害化为磁暴真伤劈死后排主C",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs268-skill-2",
+      "skillName": "磁暴坍缩",
+      "skillText": "【磁狱重构】【觉醒必杀】磁暴坍缩！磁极剧烈坍缩震晕敌列、碎盾65%并触发75%磁极传导斩杀主核！",
+      "mood": "rage",
+      "branchTag": "xs268-skill-2-rage",
+      "visualDirection": "磁暴坍缩南北极轰然对撞震晕敌列、碎盾65%并75%传导斩杀主核",
+      "durationMs": 3600,
+      "hitTimes": [
+        1880
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

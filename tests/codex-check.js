@@ -10,7 +10,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const copy = value => JSON.parse(JSON.stringify(value));
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const prose = value => typeof value === "string" ? value : value?.text || value?.description || "";
-const loreFor = (api,id) => ({...(api.CODEX_LORE[id] || {}),...(api.GIRLS.find(girl=>girl.id===id)?.atlas || {})});
+const loreFor = (api,id) => api.GIRLS.find(girl=>girl.id===id).atlas;
 const normalized = value => String(value).replace(/\s+/g,"");
 function includesProse(node, value, message) {
   assert.ok(normalized(node.textContent).includes(normalized(prose(value))),message);
@@ -40,7 +40,7 @@ function harness(context) {
     function requireGame() { return Store.ready(); }
     renderTopbar = () => {};
     toast = () => {};
-    window.codexTest = { Store, GIRLS, CODEX_PREVIEWS, codexCards, RARITY, CODEX_LORE, currentCodex, renderCodex, openCodex, selectCodexHero,
+    window.codexTest = { Store, GIRLS, CODEX_PREVIEWS, codexCards, RARITY, currentCodex, renderCodex, openCodex, selectCodexHero,
       openCodexWorld, openCodexPreview, closeCodexDialogs,
       unlockCodexHero, codexOwnership, renderSquad, openGirl, nav, toggleSquad,
       get save() { return SAVE; }, setSave(value) { SAVE = value; } };
@@ -103,6 +103,8 @@ test("xs039 displays imported skills, keeps design-only milestones explicit, and
   assert.deepEqual(calls,["world"]);
   h.api.openCodex("xs039");
   assert.equal(h.action("unlock").disabled,true);
+  h.change("#codex-search",card.skills["xs039-skill-2"].name,"input");
+  assert.deepEqual(h.visibleIds(),[card.id]);
   assert.deepEqual(h.storage,[]);
 });
 
@@ -130,7 +132,7 @@ test("codex lists explicit previews and shard-only heroes never enter the format
   assert.equal(h.visibleIds().length,h.api.codexCards().length);
   assert.deepEqual(h.visibleIds(),copy(h.api.codexCards().map(girl => girl.id).sort()));
   assert(!h.card("c029") && !h.card("c29") && !h.card("c142"));
-  assert.deepEqual([...new Set([...Object.keys(h.api.CODEX_LORE),...h.api.codexCards().map(girl=>girl.id)])].sort(),h.visibleIds());
+  assert.deepEqual(copy(h.api.codexCards().filter(girl=>girl.atlas).map(girl=>girl.id).sort()),h.visibleIds());
   for (const [id,status,owned,shards] of [["c01","owned",true,0],["c02","missing",false,0],["c03","shards",false,79],["c11","ready",false,h.api.RARITY.SR.shardToUnlock]]) {
     const girl = h.api.GIRLS.find(entry => entry.id === id);
     assert.deepEqual(copy(h.api.codexOwnership(girl)),{owned,shards,need:h.api.RARITY[girl.rarity].shardToUnlock,status});
@@ -380,6 +382,18 @@ test("the world chronicle opens from the atlas and returns focus without adding 
   assert.deepEqual(h.errors,[]);
 });
 
+test("passive skills show their trigger rules without an active cast", context => {
+  const h = harness(context);
+  h.api.openCodex("xs042");
+  h.d.querySelector('[data-codex-tab="skills"]').click();
+  const passives = h.d.querySelectorAll('.cx-skill-card[data-kind="passive"]');
+  assert.equal(passives.length, 2);
+  for (const passive of passives) {
+    assert.match(passive.textContent, /条件触发/);
+    assert.ok(!passive.querySelector('[data-codex-preview]'));
+  }
+});
+
 test("skill previews use reference skills and support pause, speed, replay and close without battle mutations", context => {
   const h = harness(context);
   h.api.openCodex("c03");
@@ -396,6 +410,7 @@ test("skill previews use reference skills and support pause, speed, replay and c
   assert.equal(played[0].canvas,h.d.querySelector("#codex-effect-canvas"));
   assert.equal(played[0].options.caption,h.d.querySelector("#codex-effect-caption"));
   assert.equal(played[0].options.card.id,"c03");
+  assert.equal(played[0].options.card,h.api.GIRLS.find(girl=>girl.id==="c03"));
   assert.equal(played[0].options.card.name,lore.name);
   assert.equal(played[0].options.skill,skill);
   assert.equal(played[0].options.speed,1);

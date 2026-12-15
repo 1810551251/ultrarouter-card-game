@@ -53,6 +53,28 @@ func TestGachaWorldPullDistributionAndCurrency(t *testing.T) {
 	t.Logf("1000 players/100000 draws: %d single featured fragments, %d standard whole cards", shardTotal, cardsTotal)
 }
 
+func TestGachaWishRarityAndExistingTargets(t *testing.T) {
+	now := time.Date(2026, 12, 15, 0, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	rules := DefaultGachaProgressionConfig()
+	require.NoError(t, normalizeGachaProgression(state, now, rules))
+	state.Progression.Days[0].WishTargets = []string{"c07"}
+	require.NoError(t, normalizeGachaProgression(state, now, rules))
+	result := &GachaActionResult{}
+	wish := func(id string) error {
+		return applyGachaProgressionAction(nil, 1, state, GachaActionIntent{Action: "wish", GirlID: &id}, result, now)
+	}
+	for _, id := range []string{"c04", "c05", "c02"} {
+		require.ErrorIs(t, wish(id), ErrGachaCardSource)
+		require.Nil(t, state.Girls[id])
+	}
+	require.Empty(t, result.Drops)
+	require.Equal(t, []string{"c07"}, state.Progression.Days[0].WishTargets)
+	require.NoError(t, wish("xs115"))
+	require.Equal(t, rules.ShardsPerWish, state.Girls["xs115"].Shards)
+	require.ErrorIs(t, wish("c01"), ErrGachaProgressionLimit)
+}
+
 func TestGachaWorldCalendarSourcesAndManualSynthesis(t *testing.T) {
 	monday := time.Date(2026, 11, 22, 16, 0, 0, 0, time.UTC)
 	period := gachaWorldSchedule(monday)

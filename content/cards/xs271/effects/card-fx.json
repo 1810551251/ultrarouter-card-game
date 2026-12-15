@@ -1,0 +1,98 @@
+{
+  "cardId": "xs271",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "钟两程",
+      "skillKey": "skill",
+      "skillName": "两程名册",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs271-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "time_dual_track",
+      "palette": {
+        "primary": "#4CC4B0",
+        "accent": "#FFE08A",
+        "tone": "#14302E",
+        "vignette": "#255B56"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#14302E",
+        "vignette": "#255B56",
+        "rim": "#7EE6D4",
+        "accent": "#FFE08A",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2520,
+      "hitTimes": [
+        1260
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "钟两程",
+      "skillKey": "xs271-skill-2",
+      "skillName": "交班补给",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs271-ult-default",
+      "file": "assets/fx/sequence-v2/xs271-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "time_dual_track",
+      "palette": {
+        "primary": "#4CC4B0",
+        "accent": "#FFE08A",
+        "tone": "#14302E",
+        "vignette": "#255B56"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#14302E",
+        "vignette": "#255B56",
+        "rim": "#7EE6D4",
+        "accent": "#FFE08A",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

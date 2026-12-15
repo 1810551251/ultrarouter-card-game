@@ -29,6 +29,17 @@
 .mail-footer span { margin-right:auto; font-size:12px; color:var(--text-2); }
 .mail-redeem { max-width:600px; margin:30px auto; text-align:center; padding:30px 35px; border:double 4px var(--border-gold); background:linear-gradient(var(--surface-solid-1),var(--surface-solid-2)); box-shadow:0 12px 30px #57412620; }
 .mail-seal { font:54px var(--font-sans); color:var(--accent-gold); }
+.mail-star-pass {
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  width:min(100%,320px); margin:0 auto 22px; padding:7px 12px; box-sizing:border-box;
+  background:radial-gradient(circle at 22% 45%,#297da3,transparent 42%),linear-gradient(115deg,#163965,#102444);
+  border:1px solid #cca45d; border-radius:14px; box-shadow:inset 0 0 0 4px #142d53,inset 0 0 0 5px #e9c78070;
+  text-align:left; color:#fff0bf;
+}
+.mail-star-pass img { width:min(22vw,76px); height:auto; filter:drop-shadow(0 3px 4px #081b3b80); }
+.mail-star-pass strong { font-size:18px; letter-spacing:.04em; }
+.mail-star-pass small { margin-left:8px; padding:2px 5px; font-size:11px; border-radius:4px; color:#603a0d; background:#ffdc87; vertical-align:2px; }
+.mail-star-pass span { display:block; margin-top:6px; color:#ceefff; font-size:13px; letter-spacing:.05em; }
 .mail-redeem h3 { margin:8px 0; font-size:24px; }
 .mail-redeem form { display:grid; gap:10px; text-align:left; margin:24px 0; }
 .mail-redeem input { width:100%; min-width:0; padding:12px; border:1px solid var(--border-gold); background:var(--surface-solid-1); border-radius:4px; font:inherit; }

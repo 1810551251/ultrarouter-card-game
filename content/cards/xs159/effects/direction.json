@@ -1,0 +1,53 @@
+{
+  "cardId": "xs159",
+  "atlasId": "xs159",
+  "name": "奚逢雨",
+  "element": "plant",
+  "role": "support",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 紧弦毒藤",
+  "subPalette": {
+    "key": "r5_plant_tight_nest",
+    "label": "紧弦毒藤",
+    "primary": "#3BBF8C",
+    "accent": "#C9FFE6",
+    "tone": "#112E25",
+    "vignette": "#1D5946",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "描窝",
+      "skillText": "记录最低血线队友所在格3轮。 【焚毒重构】编织紧弦护窝为伤重队友回血授盾（自身单次承伤受护），并对敌方施加剧毒与重伤。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "青碧紧弦藤编织成光幕护住伤重队友，荆棘毒刺同步反刺敌阵",
+      "durationMs": 2420,
+      "hitTimes": [
+        1210
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs159-skill-2",
+      "skillName": "预紧",
+      "skillText": "预紧到下轮末，原格本体致命前以18%最大生命留场，每本体共享一次救助。 【焚毒重构】预紧毒弦令敌阵染毒禁疗、触发「烈毒燃爆」碎盾溅射，并为我方核心注入翠绿续航与花幕护盾。",
+      "mood": "normal",
+      "branchTag": "xs159-skill-2-normal",
+      "visualDirection": "漫天翡翠紧弦藤笼罩全场，既护全队翠绿回血又引爆敌身烈毒燃爆",
+      "durationMs": 3420,
+      "hitTimes": [
+        1720
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

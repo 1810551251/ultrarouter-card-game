@@ -1,0 +1,52 @@
+{
+  "cardId": "xs238",
+  "atlasId": "xs238",
+  "name": "乔反律",
+  "element": "star",
+  "role": "tank",
+  "batch": 6,
+  "mechanic": "阵位②立反律自盾挂印 · 回声裁定全体清印",
+  "subPalette": {
+    "key": "star_counter_prism",
+    "label": "反律星裁",
+    "primary": "#B589F5",
+    "accent": "#E8F7FF",
+    "tone": "#1F183B",
+    "vignette": "#423078",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "立反律",
+      "skillText": "本人②时给1名敌人附反噬印2轮，并给自身最大生命12%的盾2轮。同队每名敌人1印；只针对技能中明确使用特攻的主动效果。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "紫白星律结界护体成形，同时向敌方投下一枚熠熠生辉的反噬戒律星印",
+      "durationMs": 2460,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs238-skill-2",
+      "skillName": "回声裁定",
+      "skillText": "对全体带本人反噬印的敌人各造成180%物攻伤害，印全部移除；未带印敌人不受伤。",
+      "mood": "rage",
+      "branchTag": "xs238-skill-2-rage",
+      "visualDirection": "星穹戒律法典凌空展开，所有反噬印记同时共鸣炸裂降下凌厉银紫回声裁定",
+      "durationMs": 3550,
+      "hitTimes": [
+        1860
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

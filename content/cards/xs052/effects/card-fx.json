@@ -1,0 +1,322 @@
+{
+  "cardId": "xs052",
+  "batch": 3,
+  "entries": [
+    {
+      "name": "苗燧白",
+      "skillKey": "skill",
+      "skillName": "凉火熨伤",
+      "variant": "heal",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs052-skill-heal",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "fire_cool_ember",
+      "palette": {
+        "primary": "#68DFD4",
+        "accent": "#F8CA82",
+        "tone": "#17393D",
+        "vignette": "#29696E"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#17393D",
+        "vignette": "#29696E",
+        "rim": "#92EFE6",
+        "accent": "#F8CA82",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2300,
+      "hitTimes": [],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "苗燧白",
+      "skillKey": "skill",
+      "skillName": "凉火熨伤",
+      "variant": "low",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs052-skill-low",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "fire_cool_ember",
+      "palette": {
+        "primary": "#68DFD4",
+        "accent": "#F8CA82",
+        "tone": "#17393D",
+        "vignette": "#29696E"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#17393D",
+        "vignette": "#29696E",
+        "rim": "#92EFE6",
+        "accent": "#F8CA82",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2300,
+      "hitTimes": [],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "苗燧白",
+      "skillKey": "skill",
+      "skillName": "凉火熨伤",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs052-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "fire_cool_ember",
+      "palette": {
+        "primary": "#68DFD4",
+        "accent": "#F8CA82",
+        "tone": "#17393D",
+        "vignette": "#29696E"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#17393D",
+        "vignette": "#29696E",
+        "rim": "#92EFE6",
+        "accent": "#F8CA82",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2300,
+      "hitTimes": [],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "苗燧白",
+      "skillKey": "xs052-skill-2",
+      "skillName": "张翼托担",
+      "variant": "chase",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs052-ult-chase",
+      "file": "assets/fx/sequence-v2/xs052-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "fire_cool_ember",
+      "palette": {
+        "primary": "#68DFD4",
+        "accent": "#F8CA82",
+        "tone": "#17393D",
+        "vignette": "#29696E"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#17393D",
+        "vignette": "#29696E",
+        "rim": "#92EFE6",
+        "accent": "#F8CA82",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1750
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "苗燧白",
+      "skillKey": "xs052-skill-2",
+      "skillName": "张翼托担",
+      "variant": "escort",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs052-ult-escort",
+      "file": "assets/fx/sequence-v2/xs052-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "fire_cool_ember",
+      "palette": {
+        "primary": "#68DFD4",
+        "accent": "#F8CA82",
+        "tone": "#17393D",
+        "vignette": "#29696E"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#17393D",
+        "vignette": "#29696E",
+        "rim": "#92EFE6",
+        "accent": "#F8CA82",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1750
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "苗燧白",
+      "skillKey": "xs052-skill-2",
+      "skillName": "张翼托担",
+      "variant": "basic",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs052-ult-basic",
+      "file": "assets/fx/sequence-v2/xs052-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "fire_cool_ember",
+      "palette": {
+        "primary": "#68DFD4",
+        "accent": "#F8CA82",
+        "tone": "#17393D",
+        "vignette": "#29696E"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#17393D",
+        "vignette": "#29696E",
+        "rim": "#92EFE6",
+        "accent": "#F8CA82",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1750
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "苗燧白",
+      "skillKey": "xs052-skill-2",
+      "skillName": "张翼托担",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs052-ult-default",
+      "file": "assets/fx/sequence-v2/xs052-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "fire_cool_ember",
+      "palette": {
+        "primary": "#68DFD4",
+        "accent": "#F8CA82",
+        "tone": "#17393D",
+        "vignette": "#29696E"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#17393D",
+        "vignette": "#29696E",
+        "rim": "#92EFE6",
+        "accent": "#F8CA82",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1750
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

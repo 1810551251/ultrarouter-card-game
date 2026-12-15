@@ -1,0 +1,52 @@
+{
+  "cardId": "xs179",
+  "atlasId": "xs179",
+  "name": "葛枣",
+  "element": "ice",
+  "role": "control",
+  "batch": 4,
+  "mechanic": "摸住霜登记冻结 · 忍手留霜控场",
+  "subPalette": {
+    "key": "ice_vault_silver",
+    "label": "盘库留霜",
+    "primary": "#8CD4F2",
+    "accent": "#F7FDFF",
+    "tone": "#1A2D40",
+    "vignette": "#315475",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "摸住霜",
+      "skillText": "登记现有冻结的原人。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "银白盘库霜印悄然落于敌身，轻柔却刺骨的寒息绕体凝成透明冰纹",
+      "durationMs": 2520,
+      "hitTimes": [
+        1260
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs179-skill-2",
+      "skillName": "忍手",
+      "skillText": "在现有冻结上登记一次留霜资格，每个本体全场一次，冻结沿用公共破冰与行动规则。",
+      "mood": "fury",
+      "branchTag": "xs179-skill-2-fury",
+      "visualDirection": "玄霜冰库虚影封笼全场，层叠银白霜花将冻结气息锁入绝对零度",
+      "durationMs": 3320,
+      "hitTimes": [
+        1660
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs132",
+  "atlasId": "xs132",
+  "name": "魏月醒",
+  "element": "thunder",
+  "role": "sniper",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 满月追电",
+  "subPalette": {
+    "key": "r5_thunder_moon_bolt",
+    "label": "满月追电",
+    "primary": "#9C85FF",
+    "accent": "#FFF5B8",
+    "tone": "#1A183B",
+    "vignette": "#363075",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "月夜指电",
+      "skillText": "造成 170% 物攻 雷伤；第三回合起本技能附加感电 2 回合。 【沧雷重构】月夜雷矢精准标定敌方最高攻挂感电，触发「沧雷超导」绕过星墙定点爆杀。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "月夜指电无视嘲讽标定敌方最高攻，一道银紫雷箭穿空挂上感电",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs132-skill-2",
+      "skillName": "满月追奔",
+      "skillText": "各造成210%物攻雷伤；第4回合前伤害降为150%物攻，电月状态下可额外给最高攻击者感电。 【沧雷重构】满月追奔连射高压穿盾雷箭，借「沧雷超导」剥盾55%并抽干敌方主C怒气！",
+      "mood": "rage",
+      "branchTag": "xs132-skill-2-rage",
+      "visualDirection": "满月高悬倾泻连环雷矢，借沧雷超导剥盾抽怒定点狙杀极限核",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

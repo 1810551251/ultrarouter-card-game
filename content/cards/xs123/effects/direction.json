@@ -1,0 +1,52 @@
+{
+  "cardId": "xs123",
+  "atlasId": "xs123",
+  "name": "封砚秋",
+  "element": "star",
+  "role": "control",
+  "batch": 3,
+  "mechanic": "冷静糯壁技能无效 · 识破绽 / 压糕斩追伤",
+  "subPalette": {
+    "key": "star_porcelain_jade",
+    "label": "冷瓷霜玉",
+    "primary": "#B8D6E6",
+    "accent": "#EDB45C",
+    "tone": "#1E2B38",
+    "vignette": "#374F63",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "糯壁",
+      "skillText": "【糯团迎击】对敌方当前攻击最高者造成200%物攻；施放前可消耗1冷静，为自身获得1层技能无效，持续2次本人行动。已有技能无效则默认不再花冷静；无冷静时仍可攻击但没有保护。\n【识破破绽】糯壁的技能无效被敌方主动消耗时，给该施放者1枚可净化破绽，持续2次其行动；封砚秋下次主动直接攻击命中该人时额外50%物攻并消耗破绽，每大回合最多1次。过期、驱散或覆盖糯壁不生成破绽；附加段与原攻击共同受一次技能无效。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "素瓷冷玉般的光壁自脚下凝结成形，细密冰裂瓷纹折射月白微光，暗金破绽准星悄然映在来袭敌影胸前",
+      "durationMs": 2400,
+      "hitTimes": [
+        1100
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs123-skill-2",
+      "skillName": "压糕斩",
+      "skillText": "【终结】消耗100怒气，对固定对角造成340%物攻；若该人在本次攻击前已经被捆绑，追加50%物攻并解除该捆绑。主攻击与破绽追加最多各兑现一次，不会把一次预判复制成多段反击。\n【压进的代价】可额外消耗1冷静，将本次伤害提高15%；默认冷静为2且目标生命比例不高于40%时使用，否则保留。追加伤害仍不能绕过护盾、无敌或技能无效；若没能击杀，失去的冷静也不返还。",
+      "mood": "rage",
+      "branchTag": "xs123-skill-2-rage",
+      "visualDirection": "冷瓷星幕骤暗，一道月白砚墨重斩挟琥珀金裂纹自斜空劈落，精准引爆破绽星印，震碎漫天素瓷玉屑",
+      "durationMs": 3600,
+      "hitTimes": [
+        1950
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

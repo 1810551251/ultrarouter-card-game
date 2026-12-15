@@ -1,0 +1,36 @@
+{
+  "cardId": "c10",
+  "name": "绯破",
+  "element": "dark",
+  "role": "sdps",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c10_crimson_odachi",
+    "label": "破甲绯刃",
+    "primary": "#C94A74",
+    "accent": "#FFD6E3",
+    "tone": "#241421",
+    "vignette": "#54203B",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "破甲太刀",
+      "skillText": "对单体造成300%攻击伤害，并使其防御降低30%，持续3回合",
+      "mood": "fury",
+      "visualDirection": "暗绯太刀寒芒横掠斩裂甲胄，炸开绯红裂甲冲击波大幅削减目标防御",
+      "durationMs": 2850,
+      "hitTimes": [
+        1650
+      ],
+      "scope": "targets"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

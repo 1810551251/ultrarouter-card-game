@@ -1,0 +1,98 @@
+{
+  "cardId": "xs216",
+  "batch": 7,
+  "entries": [
+    {
+      "name": "蓝疫笺",
+      "skillKey": "skill",
+      "skillName": "写疫笺",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs216-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch07.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_plant_plague_slip",
+      "palette": {
+        "primary": "#49B87A",
+        "accent": "#C8FFB8",
+        "tone": "#122B20",
+        "vignette": "#21543C"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#122B20",
+        "vignette": "#21543C",
+        "rim": "#7AE0A6",
+        "accent": "#C8FFB8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "蓝疫笺",
+      "skillKey": "xs216-skill-2",
+      "skillName": "截传染",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs216-ult-default",
+      "file": "assets/fx/sequence-v2/xs216-skill-2-batch07.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_plant_plague_slip",
+      "palette": {
+        "primary": "#49B87A",
+        "accent": "#C8FFB8",
+        "tone": "#122B20",
+        "vignette": "#21543C"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#122B20",
+        "vignette": "#21543C",
+        "rim": "#7AE0A6",
+        "accent": "#C8FFB8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

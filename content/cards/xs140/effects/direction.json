@@ -1,0 +1,53 @@
+{
+  "cardId": "xs140",
+  "atlasId": "xs140",
+  "name": "荻望实",
+  "element": "water",
+  "role": "support",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 解结巨身",
+  "subPalette": {
+    "key": "r6_water_untie_giant",
+    "label": "解结巨身",
+    "primary": "#45C9C0",
+    "accent": "#E8FFF9",
+    "tone": "#112E2E",
+    "vignette": "#1E5959",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "两扣解结",
+      "skillText": "恢复 180% 特攻 生命，移除 1 个硬控制与 1 个周期伤害状态；同名周期状态一次移除全部层数。 费无恙或何满瓯的小技能实际治疗并持有痛球时，每轮首次按球当前记录量给伤者护盾，给持球者回30怒、小技能冷却减1；另给主攻最高的可行动队友25怒，预备一次额外行动。 【霜时重构】两扣解结大额翠绿回血授潮护盾+全队回怒，撑起「绝对时滞」铁壁！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "两扣解结大额翠绿回血授潮护盾+全队回怒，稳守绝对时滞铁壁",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs140-skill-2",
+      "skillName": "两步巨身",
+      "skillText": "变形 2 次行动：最大生命临时 +30%并同步增加等额当前生命，普攻变为前排各 120% 物攻；到期扣回额外当前生命但至少留 1。 【霜时重构】两步巨身群疗充怒并唤出霜时反噬碎盾55%+群体冻结！",
+      "mood": "normal",
+      "branchTag": "xs140-skill-2-normal",
+      "visualDirection": "两步巨身全队续航充怒并唤出霜时反噬碎盾55%+群体冻结",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

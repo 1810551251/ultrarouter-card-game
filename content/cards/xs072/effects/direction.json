@@ -1,0 +1,52 @@
+{
+  "cardId": "xs072",
+  "atlasId": "xs072",
+  "name": "鄂子磐",
+  "element": "earth",
+  "role": "control",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "签石前排重压减速 · 双刃浮岩侧翼造岩",
+  "subPalette": {
+    "key": "b02_xs072_stone_sign",
+    "label": "签石浮岩",
+    "primary": "#C9965B",
+    "accent": "#FCE8C2",
+    "tone": "#261F17",
+    "vignette": "#52402B",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "签石",
+      "skillText": "各 200% 物攻，重压 2 回合；生命最高者 60% 眩晕 1 回合。",
+      "mood": "fury",
+      "visualDirection": "古拙岩签重印压落前排，赭金重力岩纹震裂地面减速压制敌阵",
+      "durationMs": 3400,
+      "hitTimes": [
+        1600,
+        2400
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs072-skill-2",
+      "skillName": "双刃浮岩",
+      "skillText": "各 240% 特攻；在侧翼生成 1 块岩块（2 回合，继承 20% 施放者最大生命）。到期砸最高攻击敌人 200% 特攻并重压；最多一块。",
+      "mood": "rage",
+      "visualDirection": "双刃玄岩破土悬空齐斩，碎石金砂风暴席卷战阵并在侧翼凝成浮岩机关",
+      "durationMs": 3300,
+      "hitTimes": [
+        1661
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

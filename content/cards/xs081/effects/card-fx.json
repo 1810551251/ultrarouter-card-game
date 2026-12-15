@@ -1,0 +1,98 @@
+{
+  "cardId": "xs081",
+  "batch": 20,
+  "entries": [
+    {
+      "name": "安沧稚",
+      "skillKey": "skill",
+      "skillName": "试年",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs081-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch20.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_earth_seasoned_hand",
+      "palette": {
+        "primary": "#CFA058",
+        "accent": "#FFF2C7",
+        "tone": "#261E14",
+        "vignette": "#544024"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#261E14",
+        "vignette": "#544024",
+        "rim": "#EBBE7E",
+        "accent": "#FFF2C7",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "安沧稚",
+      "skillKey": "xs081-skill-2",
+      "skillName": "熟手",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs081-ult-default",
+      "file": "assets/fx/sequence-v2/xs081-skill-2-batch20.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r7_earth_seasoned_hand",
+      "palette": {
+        "primary": "#CFA058",
+        "accent": "#FFF2C7",
+        "tone": "#261E14",
+        "vignette": "#544024"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#261E14",
+        "vignette": "#544024",
+        "rim": "#EBBE7E",
+        "accent": "#FFF2C7",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs245",
+  "atlasId": "xs245",
+  "name": "桑点将",
+  "element": "steel",
+  "role": "support",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 点将夺时",
+  "subPalette": {
+    "key": "r7_steel_command_time",
+    "label": "点将夺时",
+    "primary": "#8EAEC9",
+    "accent": "#FFE894",
+    "tone": "#1A2430",
+    "vignette": "#364861",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "点第一人",
+      "skillText": "本人⑤且①②③均为突击时，选择1人：其尚未使用的常规行动移到本轮友方队列最前，其余两人维持相对顺序。所选者下一次直接伤害+30%，本轮有效；已行动者不能补动。 【时劫重构】点第一人钦点我方主核提速加伤30%，配合「时劫偷回」打出双倍连动！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "点第一人钦点主核提速加伤30%，配合时劫偷回打出双倍连动",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs245-skill-2",
+      "skillName": "点将夺时",
+      "skillText": "【时劫重构】【觉醒必杀】点将夺时！穿防震晕敌列+碎盾70%并刻录巨额时债，强夺战场节奏！",
+      "mood": "rage",
+      "branchTag": "xs245-skill-2-rage",
+      "visualDirection": "点将夺时穿防震晕敌列+碎盾70%刻录巨额时债，彻底接管节奏",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs266",
+  "atlasId": "xs266",
+  "name": "裴丝响",
+  "element": "star",
+  "role": "support",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 丝响三声",
+  "subPalette": {
+    "key": "r6_star_silk_resonance",
+    "label": "丝响三声",
+    "primary": "#B58EF2",
+    "accent": "#E0FAFF",
+    "tone": "#1E1738",
+    "vignette": "#3F2F73",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "听线受力",
+      "skillText": "本人⑤时连接同排相邻的1对友方2轮。任一端受直接单体伤害时，另一端分担20%，全队每轮至多2次、每次上限接收者最大生命10%；分担后本人获得1丝响，上限2。双方仍须相邻在原排，离位断线；不把派生伤害再分摊。 【雷音重构】听线受力丝网分摊+充能雷音，赋予全队丝响共鸣盾与续航！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "听线受力张开丝响共鸣盾分摊伤害，同步为雷音天爆蓄能",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs266-skill-2",
+      "skillName": "三声接台",
+      "skillText": "消耗目标真实3层回响，造成270%特攻伤害；不足3层则不能使用、不扣怒。丝响不能直接冒充敌方回响。 【雷音重构】三声接台引爆「雷音天爆」三段震波碎盾70%，同步回血回盾！",
+      "mood": "rage",
+      "branchTag": "xs266-skill-2-rage",
+      "visualDirection": "三声接台引爆三段穿盾雷音天爆碎盾70%，并回血护阵",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

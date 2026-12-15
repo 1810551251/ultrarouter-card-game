@@ -1,0 +1,53 @@
+{
+  "cardId": "xs228",
+  "atlasId": "xs228",
+  "name": "唐回环",
+  "element": "steel",
+  "role": "assault",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 无限弹环",
+  "subPalette": {
+    "key": "r7_steel_infinite_ring",
+    "label": "无限弹环",
+    "primary": "#78ACD6",
+    "accent": "#FFE38A",
+    "tone": "#162433",
+    "vignette": "#2B4766",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "起环",
+      "skillText": "站①时造成120%物攻伤害后，按敌方格序①②③⑥⑤④继续弹射3次，后续倍率80%、60%、40%；跳过空格，不重复命中已中者，无剩余目标即止。其他格仅首段。 【时劫重构】起环连续弹射敌方全阵并向每一名受击者刻录「时债」，回合末全屏复利二爆！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "起环高速弹射敌方全阵为全员刻录时债，回合末全屏复利二爆",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs228-skill-2",
+      "skillName": "无限弹射环",
+      "skillText": "【时劫重构】【觉醒必杀】无限弹射环！钢环全屏高速弹射驱散护盾、碎盾70%并引爆永动再动循环！",
+      "mood": "rage",
+      "branchTag": "xs228-skill-2-rage",
+      "visualDirection": "无限弹射环全屏疯狂弹射驱散护盾，引爆永动再动轮回",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

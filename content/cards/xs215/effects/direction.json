@@ -1,0 +1,53 @@
+{
+  "cardId": "xs215",
+  "atlasId": "xs215",
+  "name": "冉分界",
+  "element": "star",
+  "role": "support",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 分界神域",
+  "subPalette": {
+    "key": "r5_star_boundary_gate",
+    "label": "分界神域",
+    "primary": "#7B8CF5",
+    "accent": "#FFF2B8",
+    "tone": "#151A3D",
+    "vignette": "#2A347A",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "分左右",
+      "skillText": "本人⑤时设结界2轮：①④为左域，③⑥为右域，②⑤为公共域。双方左域角色的单体技能不能点右域，反之亦然；公共域可打两边，两边可打公共域。群体技能不受限，结界不占天候，全场仅1份。 【星律重构】神域法则主宰！展开结界并锁定敌方护盾-45%、我方单次承伤上限38%，彻底废除极限秒杀！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "分界星门展开改写战场法则，敌方护盾-45%且我方单次直伤封顶38%",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs215-skill-2",
+      "skillName": "重画门",
+      "skillText": "治疗全体110%特攻并解除本人结界；可交换己方同排2人，不触发敌方的强制换位惩罚，但会断开依赖原格的连接。 【星律重构】重画门群疗并强夺星墙80%护盾化为我方星壁，降下「星穹终裁」逆转战局！",
+      "mood": "normal",
+      "branchTag": "xs215-skill-2-normal",
+      "visualDirection": "重画门群疗并掠夺星墙80%护盾化为星穹壁，唤出星穹终裁定鼎乾坤",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

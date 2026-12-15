@@ -1,0 +1,53 @@
+{
+  "cardId": "xs037",
+  "atlasId": "xs037",
+  "name": "瞿砥潮",
+  "element": "water",
+  "role": "tank",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 湿甲横潮",
+  "subPalette": {
+    "key": "r5_water_wet_armor",
+    "label": "湿甲横潮",
+    "primary": "#36A8E0",
+    "accent": "#DFF8FF",
+    "tone": "#10283B",
+    "vignette": "#1C4D70",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "湿甲贯水",
+      "skillText": "各 140% 物攻，潮湿 2 回合；已有潮湿者再降速 15%（1 回合）。 【沧雷重构】湿甲海浪浸润敌阵挂潮湿+寒意，为己方套上海潮护盾并全队充怒，铺就超导雷场。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "沧蓝海浪贯甲而出浸湿敌阵挂满潮湿寒意，同时凝出海潮护盾守护己方",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs037-skill-2",
+      "skillName": "横潮慢步",
+      "skillText": "260% 物攻；潮湿时穿防 35%；随后移除目标 1 个攻击增益。 【沧雷重构】横潮冲垮高血敌方护盾并向最高攻泼洒潮湿，配合雷系瞬间引爆「沧雷超导链电」！",
+      "mood": "fury",
+      "branchTag": "xs037-skill-2-fury",
+      "visualDirection": "横潮怒浪拍碎高血敌人护盾并泼洒高压水幕，瞬间点燃沧雷超导雷链",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

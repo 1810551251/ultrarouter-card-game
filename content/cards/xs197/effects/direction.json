@@ -1,0 +1,52 @@
+{
+  "cardId": "xs197",
+  "atlasId": "xs197",
+  "name": "林影裁",
+  "element": "dark",
+  "role": "assault",
+  "batch": 6,
+  "mechanic": "阵位④/⑥潜行背光切后排 · 暴露收帆破防斩杀",
+  "subPalette": {
+    "key": "dark_backlit_shears",
+    "label": "背光影裁",
+    "primary": "#7B6ED6",
+    "accent": "#E6EBFF",
+    "tone": "#141529",
+    "vignette": "#2A2C57",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "背光开口",
+      "skillText": "站④⑥时可越过前排，对同列后排造成180%物攻伤害；无后排则打同列前排。仍受嘲讽；潜行状态下本次无视嘲讽并在攻击结束后暴露。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "幽靛背光月影无声绕过前排，银白影刃如裁黑布般精准劈向后排要害",
+      "durationMs": 2380,
+      "hitTimes": [
+        1160
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs197-skill-2",
+      "skillName": "收帆",
+      "skillText": "对1名敌人造成280%物攻伤害；若自己本轮刚暴露，额外忽略目标20%物防。此必杀不恢复潜行。",
+      "mood": "rage",
+      "branchTag": "xs197-skill-2-rage",
+      "visualDirection": "暗影巨帆骤然收束撕裂，一道冷冽银靛绝杀月弧贯穿防线无视护甲爆发重创",
+      "durationMs": 3480,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

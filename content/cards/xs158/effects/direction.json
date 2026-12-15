@@ -1,0 +1,53 @@
+{
+  "cardId": "xs158",
+  "atlasId": "xs158",
+  "name": "魏横笛",
+  "element": "earth",
+  "role": "caster",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 横笛养沉",
+  "subPalette": {
+    "key": "r5_earth_flute_meteor",
+    "label": "横笛养沉",
+    "primary": "#C98E4B",
+    "accent": "#FFE6A8",
+    "tone": "#261B12",
+    "vignette": "#573B22",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "圈落处",
+      "skillText": "圈住主攻最高敌人所在格。 【机梦重构】圈落处锁定高危格位充能万机，对持盾与破甲目标伤害大幅提升。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "横笛吹响沉重音圈锁定敌列破甲，高空凝结岩陨与机工充能",
+      "durationMs": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs158-skill-2",
+      "skillName": "养沉",
+      "skillText": "在原格挂石，第二次轮末对届时占位者造成330%特攻伤害。 【机梦重构】养沉陨石协同「万机噬梦齐射」轰碎70%护盾并破甲压制敌方核心！",
+      "mood": "rage",
+      "branchTag": "xs158-skill-2-rage",
+      "visualDirection": "养沉巨陨伴随蜂群弹幕轰然砸落，碎盾70%碾压敌方全体",
+      "durationMs": 3560,
+      "hitTimes": [
+        1860
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

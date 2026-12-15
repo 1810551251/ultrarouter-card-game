@@ -107,13 +107,12 @@ def main():
         if 'href="equipment-comparison.html"' not in html:
             html = html.replace('奇物品质预算与成长已同步。', '宝石和芯片的新老系列统一初始增强，同等级同阶位的高品质固定属性按跨系列、跨槽位保底。<a href="equipment-comparison.html">打开双栏对比与品质检查 →</a> 奇物品质预算与成长已同步。')
         backed_write(current, html)
-    for kind in ('tower', 'migration'):
-        path = ROOT / f'backend/model/catalogs/gacha_{kind}_runtime.json'
-        bundle = json.loads(path.read_text(encoding='utf-8'))
-        bundle['scripts'][11] = rules or patch_rules(bundle['scripts'][11])
-        bundle['scriptHashes'] = [hashlib.sha256(s.encode()).hexdigest() for s in bundle['scripts']]
-        path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print('Synchronized quality floors in both embedded equipment calculators.')
+    path = ROOT / 'backend/model/catalogs/gacha_battle_runtime.json'
+    bundle = json.loads(path.read_text(encoding='utf-8'))
+    bundle['scripts'][11] = rules or patch_rules(bundle['scripts'][11])
+    bundle['scriptHashes'] = [hashlib.sha256(s.encode()).hexdigest() for s in bundle['scripts']]
+    path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print('Synchronized quality floors in the shared battle runtime.')
 
 
 if __name__ == '__main__':

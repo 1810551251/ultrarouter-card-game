@@ -7,6 +7,11 @@
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+  const screenCoordinate = (value, size) => {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return size * 0.5;
+    return n >= 0 && n <= 1 ? n * size : n;
+  };
 
   const ELEM_COLORS = {
     fire: "#ff6454",
@@ -21,6 +26,7 @@
     steel: "#a9b7c4",
   };
 
+  let latestInstance = null;
 
   function reducedMotion() {
     return Boolean(root.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
@@ -38,11 +44,11 @@
   }
 
   function attach(battle) {
-    const sceneEl = document.getElementById("battle-scene");
-    const stageEl = sceneEl?.querySelector("#battle-stage");
-    if (!stageEl || reducedMotion()) return null;
-    const worldCanvas = sceneEl.querySelector("#vfx-canvas");
-    const screenCanvas = sceneEl.querySelector("#vfx-screen-canvas");
+    if (!battle?.scene || reducedMotion()) return null;
+    const sceneEl = battle.scene;
+    const stageEl = sceneEl.querySelector("#battle-stage, [data-battle-stage]") || sceneEl;
+    const worldCanvas = sceneEl.querySelector("#vfx-canvas, [data-vfx-world]");
+    const screenCanvas = sceneEl.querySelector("#vfx-screen-canvas, [data-vfx-screen]");
     if (!worldCanvas || !screenCanvas) return null;
     const worldCtx = worldCanvas.getContext("2d");
     const screenCtx = screenCanvas.getContext("2d");
@@ -54,7 +60,7 @@
     let dpr = 1;
     let rafId = 0;
     let destroyed = false;
-    let lastClock = battlePlaybackTime(battle);
+    let lastClock = typeof battle.playbackTime === "function" ? battle.playbackTime() : performance.now();
     let wallLast = performance.now();
     let resizeObs = null;
 
@@ -84,6 +90,10 @@
     const fissures = [];
     const screenSpeedlines = [];
     const screenFlashes = [];
+    const screenTints = [];
+    const screenShatters = [];
+    const envScenes = [];
+    const groundPools = [];
 
     function seedAmbient() {
       if (lockCamera || ambient.length >= 30) return;
@@ -103,8 +113,13 @@
       }
     }
 
+    function active() {
+      return !destroyed && sceneEl.isConnected && !battle.skip && !battle.playbackComplete &&
+        (battle.preview ? !battle.abort : battleCurrent(battle));
+    }
+
     function resize() {
-      if (destroyed || !sceneEl.isConnected || !battleCurrent(battle) || battle.skip || battle.playbackComplete) return;
+      if (!active()) return;
       const rect = sceneEl.getBoundingClientRect();
       width = Math.max(1, Math.round(sceneEl.clientWidth || rect.width));
       height = Math.max(1, Math.round(sceneEl.clientHeight || rect.height));
@@ -132,6 +147,10 @@
       fissures.length = 0;
       screenSpeedlines.length = 0;
       screenFlashes.length = 0;
+      screenTints.length = 0;
+      screenShatters.length = 0;
+      envScenes.length = 0;
+      groundPools.length = 0;
       worldCtx.clearRect(0, 0, width, height);
       screenCtx.clearRect(0, 0, width, height);
     }
@@ -171,9 +190,97 @@
       cam.hitStop = Math.max(cam.hitStop, ms / 1000);
     }
 
-    function spawnFlash(color = "#ffffff", alpha = 0.42, dur = 0.24, radial = false) {
+    function spawnFlash(color = "#ffffff", alpha = 0.42, dur = 0.24, radial = false, delay = 0) {
       if (destroyed || reducedMotion()) return;
-      screenFlashes.push({ color, alpha, dur, age: 0, radial });
+      screenFlashes.push({ color, alpha, dur, age: -Math.max(0, delay), radial });
+    }
+
+    // ── 全屏色调浸染（环境异色 Tone Shift）：按元素色全屏 multiply 混合
+    function spawnToneShift(color = "#3a5a8c", peak = 0.42, dur = 1.6, delay = 0) {
+      if (destroyed || reducedMotion()) return;
+      screenTints.push({ color, peak, dur, age: -delay, mode: "tone" });
+    }
+
+    // ── 边缘暗角爬满（Vignette Frost）：中心透明→边缘元素色渐变
+    function spawnVignette(color = "#4a7db8", peak = 0.5, dur = 1.8, delay = 0) {
+      if (destroyed || reducedMotion()) return;
+      screenTints.push({ color, peak, dur, age: -delay, mode: "vignette" });
+    }
+
+    // ── 元素光环潮汐（Aura Pulse）：从施放者位置扩散2-3次能量环
+    function spawnAuraPulse(x, y, color = "#ffe296", accent = "#ffffff", pulses = 3, dur = 1.4, delay = 0) {
+      if (destroyed || reducedMotion()) return;
+      const px = screenCoordinate(x, width);
+      const py = screenCoordinate(y, height);
+      screenTints.push({ color, accent, x: px, y: py, pulses, dur, age: -delay, mode: "aura" });
+    }
+
+    // ── 碎屏爆绽（Glass Shatter）：屏幕中心放射裂纹+白闪
+    function spawnScreenShatter(x, y, color = "#cfe8ff", dur = 0.9, delay = 0) {
+      if (destroyed || reducedMotion()) return;
+      const px = screenCoordinate(x, width);
+      const py = screenCoordinate(y, height);
+      const cracks = Array.from({ length: 11 }, (_, i) => {
+        const baseA = (Math.PI * 2 * i) / 11 + rand(-0.14, 0.14);
+        const segs = [];
+        let cx = px, cy = py, a = baseA;
+        const reach = Math.hypot(width, height) * rand(0.42, 0.62);
+        const segCount = 4 + (Math.random() * 3 | 0);
+        for (let sIdx = 0; sIdx < segCount; sIdx++) {
+          const step = reach / segCount * rand(0.7, 1.15);
+          a += rand(-0.22, 0.22);
+          cx += Math.cos(a) * step;
+          cy += Math.sin(a) * step;
+          segs.push({ x: cx, y: cy });
+        }
+        return { segs };
+      });
+      screenShatters.push({ x: px, y: py, color, cracks, dur, age: -Math.max(0, delay) });
+      spawnFlash("#ffffff", 0.55, 0.18, true, delay);
+    }
+
+    // ── 高精细环境渲染层（Batch 03 起）：支持专属主题大气、边缘结晶/墨雾/潮汐/雷网与地面光池
+    function spawnEnvironment(options = {}) {
+      if (destroyed || reducedMotion()) return;
+      const theme = options.theme || "starfield";
+      const dur = Math.max(0.6, Number(options.dur) || 2.4);
+      const delay = Math.max(0, Number(options.delay) || 0);
+      const mood = options.mood || "normal";
+      const moodGain = mood === "rage" ? 1.22 : mood === "fury" ? 1.12 : mood === "calm" ? 0.88 : 1.0;
+      const intensity = clamp((Number(options.intensity) || 0.85) * moodGain, 0.25, 1.35);
+      const tone = options.tone || "#233554";
+      const vignette = options.vignette || options.tone || "#365a8c";
+      const rim = options.rim || "#9ce0ff";
+      const accent = options.accent || "#fff1c8";
+      const moteCount = Math.max(12, Math.min(48, Math.round((options.motes || 26) * moodGain)));
+      const motes = Array.from({ length: moteCount }, (_, idx) => ({
+        x: Math.random(),
+        y: Math.random(),
+        vx: rand(-0.045, 0.045),
+        vy: theme === "tide_surge" ? rand(-0.03, 0.015) : theme === "chrono_sand" ? rand(-0.04, -0.01) : theme === "abyss" ? rand(-0.055, -0.015) : rand(-0.035, 0.035),
+        size: rand(1.6, theme === "frost_mirror" || theme === "starfield" ? 5.8 : 4.4),
+        phase: rand(0, Math.PI * 2),
+        spin: rand(-2.2, 2.2),
+        kind: idx % 3,
+      }));
+      const cornerBranches = theme === "frost_mirror" || theme === "abyss" || theme === "thunder_storm"
+        ? Array.from({ length: 16 }, (_, i) => {
+          const corner = i % 4;
+          const cx = corner % 2 === 0 ? 0 : 1;
+          const cy = corner < 2 ? 0 : 1;
+          const baseAng = Math.atan2(0.5 - cy, 0.5 - cx) + rand(-0.55, 0.55);
+          const len = rand(0.14, 0.29);
+          return { cx, cy, baseAng, len, midAng: baseAng + rand(-0.28, 0.28), twigAng: baseAng + rand(-0.65, 0.65) };
+        })
+        : [];
+      envScenes.push({ theme, tone, vignette, rim, accent, intensity, mood, dur, age: -delay, motes, cornerBranches });
+
+      if (options.groundPool !== false) {
+        const gx = screenCoordinate(options.poolX ?? 0.5, width);
+        const gy = screenCoordinate(options.poolY ?? 0.72, height);
+        const rx = Math.max(110, Math.min(width * 0.42, Number(options.poolRadius) || width * 0.28));
+        groundPools.push({ x: gx, y: gy, rx, ry: rx * 0.34, color: rim, accent, tone, theme, intensity, dur, age: -delay });
+      }
     }
 
     function spawnUltimateBackdrop(color = "#ff8a5c", accent = "#ffe296", isEnemy = false, dur = 0.72) {
@@ -598,9 +705,33 @@
         screenSpeedlines[i].age += dt;
         if (screenSpeedlines[i].age >= screenSpeedlines[i].dur) screenSpeedlines.splice(i, 1);
       }
+      for (let i = screenTints.length - 1; i >= 0; i--) {
+        screenTints[i].age += dt;
+        if (screenTints[i].age >= screenTints[i].dur) screenTints.splice(i, 1);
+      }
+      for (let i = screenShatters.length - 1; i >= 0; i--) {
+        screenShatters[i].age += dt;
+        if (screenShatters[i].age >= screenShatters[i].dur) screenShatters.splice(i, 1);
+      }
       for (let i = screenFlashes.length - 1; i >= 0; i--) {
         screenFlashes[i].age += dt;
         if (screenFlashes[i].age >= screenFlashes[i].dur) screenFlashes.splice(i, 1);
+      }
+      for (let i = envScenes.length - 1; i >= 0; i--) {
+        const env = envScenes[i];
+        env.age += dt;
+        if (env.age >= env.dur) { envScenes.splice(i, 1); continue; }
+        if (env.age >= 0) {
+          for (const m of env.motes) {
+            m.phase += dt * (env.theme === "thunder_storm" ? 7.5 : 2.6);
+            m.x = (m.x + m.vx * dt + 1) % 1;
+            m.y = (m.y + m.vy * dt + 1) % 1;
+          }
+        }
+      }
+      for (let i = groundPools.length - 1; i >= 0; i--) {
+        groundPools[i].age += dt;
+        if (groundPools[i].age >= groundPools[i].dur) groundPools.splice(i, 1);
       }
     }
 
@@ -625,6 +756,33 @@
           c.arc(a.x, a.y, a.size, 0, Math.PI * 2);
           c.fill();
         }
+        c.restore();
+      }
+
+      // ── 战场地面反射光池（Environment Ground Pool）
+      for (const gp of groundPools) {
+        if (gp.age < 0) continue;
+        const t = clamp(gp.age / gp.dur, 0, 1);
+        const env = (t < 0.16 ? t / 0.16 : t > 0.78 ? (1 - t) / 0.22 : 1) * clamp(gp.intensity, 0.3, 1.2);
+        c.save();
+        c.translate(gp.x, gp.y);
+        c.scale(1, gp.ry / Math.max(1, gp.rx));
+        const g = c.createRadialGradient(0, 0, gp.rx * 0.08, 0, 0, gp.rx);
+        g.addColorStop(0, hexToRgba(gp.accent, 0.28 * env));
+        g.addColorStop(0.5, hexToRgba(gp.color, 0.22 * env));
+        g.addColorStop(0.85, hexToRgba(gp.tone, 0.14 * env));
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        c.globalCompositeOperation = "screen";
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(0, 0, gp.rx, 0, Math.PI * 2);
+        c.fill();
+        // Crisp perspective aura rim on floor
+        c.strokeStyle = hexToRgba(gp.accent, 0.42 * env);
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.arc(0, 0, gp.rx * (0.68 + 0.08 * Math.sin(gp.age * 3.2)), 0, Math.PI * 2);
+        c.stroke();
         c.restore();
       }
 
@@ -931,6 +1089,7 @@
       }
 
       for (const fl of screenFlashes) {
+        if (fl.age < 0) continue;
         const t = clamp(fl.age / fl.dur, 0, 1);
         const alpha = fl.alpha * Math.pow(1 - t, 1.8);
         c.save();
@@ -945,22 +1104,204 @@
         c.fillRect(0, 0, width, height);
         c.restore();
       }
+
+      // ── 主题环境大气层（Environment Atmospheric Pass）
+      for (const env of envScenes) {
+        if (env.age < 0) continue;
+        const t = clamp(env.age / env.dur, 0, 1);
+        const fade = t < 0.14 ? t / 0.14 : t > 0.74 ? Math.pow((1 - t) / 0.26, 1.25) : 1;
+        const gain = fade * clamp(env.intensity, 0.25, 1.3);
+        const diag = Math.hypot(width, height);
+
+        c.save();
+        // 1) Atmospheric tone multiply wash (deepens backdrop so FX glow pops)
+        c.globalCompositeOperation = "multiply";
+        c.fillStyle = hexToRgba(env.tone, 0.34 * gain);
+        c.fillRect(0, 0, width, height);
+
+        // 2) Sculpted vignette frame
+        c.globalCompositeOperation = "source-over";
+        const vig = c.createRadialGradient(width * 0.5, height * 0.48, Math.min(width, height) * 0.24, width * 0.5, height * 0.48, diag * 0.62);
+        vig.addColorStop(0, "rgba(0,0,0,0)");
+        vig.addColorStop(0.68, hexToRgba(env.vignette, 0.18 * gain));
+        vig.addColorStop(1, hexToRgba(env.vignette, 0.58 * gain));
+        c.fillStyle = vig;
+        c.fillRect(0, 0, width, height);
+
+        // 3) Theme-specific atmospheric accents (screen blend)
+        c.globalCompositeOperation = "screen";
+        if (env.theme === "frost_mirror" || env.theme === "abyss" || env.theme === "thunder_storm") {
+          const grow = Math.min(1, t * 3.4);
+          c.lineCap = "round";
+          for (const br of env.cornerBranches) {
+            const sx = br.cx * width, sy = br.cy * height;
+            const mx = sx + Math.cos(br.baseAng) * diag * br.len * 0.55 * grow;
+            const my = sy + Math.sin(br.baseAng) * diag * br.len * 0.55 * grow;
+            const ex = mx + Math.cos(br.midAng) * diag * br.len * 0.45 * grow;
+            const ey = my + Math.sin(br.midAng) * diag * br.len * 0.45 * grow;
+            const tx = mx + Math.cos(br.twigAng) * diag * br.len * 0.32 * grow;
+            const ty = my + Math.sin(br.twigAng) * diag * br.len * 0.32 * grow;
+            const flicker = env.theme === "thunder_storm" ? (0.45 + 0.55 * Math.abs(Math.sin(env.age * 24 + br.baseAng * 7))) : 1;
+            c.strokeStyle = hexToRgba(env.rim, (env.theme === "abyss" ? 0.32 : 0.48) * gain * flicker);
+            c.lineWidth = env.theme === "frost_mirror" ? 2.2 : 1.7;
+            c.beginPath();
+            c.moveTo(sx, sy);
+            c.lineTo(mx, my);
+            c.lineTo(ex, ey);
+            c.moveTo(mx, my);
+            c.lineTo(tx, ty);
+            c.stroke();
+          }
+        } else if (env.theme === "chrono_sand") {
+          // Faint rotating astrolabe / clock-dial arcs
+          const rDial = Math.min(width, height) * 0.41;
+          c.strokeStyle = hexToRgba(env.accent, 0.24 * gain);
+          c.lineWidth = 1.6;
+          c.beginPath();
+          c.arc(width * 0.5, height * 0.5, rDial, env.age * 0.4, env.age * 0.4 + Math.PI * 1.35);
+          c.stroke();
+          c.strokeStyle = hexToRgba(env.rim, 0.28 * gain);
+          c.lineWidth = 1.2;
+          c.beginPath();
+          c.arc(width * 0.5, height * 0.5, rDial * 0.78, -env.age * 0.65, -env.age * 0.65 + Math.PI * 1.1);
+          c.stroke();
+        } else if (env.theme === "magnet_forge") {
+          // Curved magnetic flux bands between left and right poles
+          c.lineWidth = 1.6;
+          for (let b = -2; b <= 2; b++) {
+            const yOff = b * height * 0.085;
+            c.strokeStyle = hexToRgba(b % 2 === 0 ? env.rim : env.accent, 0.24 * gain);
+            c.beginPath();
+            c.moveTo(width * 0.14, height * 0.5 + yOff * 0.35);
+            c.lineTo(width * 0.5, height * 0.5 + yOff * (1.25 + 0.15 * Math.sin(env.age * 6 + b)));
+            c.lineTo(width * 0.86, height * 0.5 + yOff * 0.35);
+            c.stroke();
+          }
+        } else if (env.theme === "tide_surge" || env.theme === "astral_jade" || env.theme === "cool_ember") {
+          // Soft horizontal atmospheric caustics / mist bands
+          const bandY = env.theme === "tide_surge" ? height * 0.78 : height * 0.52;
+          const gBand = c.createRadialGradient(width * 0.5, bandY, width * 0.06, width * 0.5, bandY, width * 0.56);
+          gBand.addColorStop(0, hexToRgba(env.accent, 0.24 * gain));
+          gBand.addColorStop(0.55, hexToRgba(env.rim, 0.18 * gain));
+          gBand.addColorStop(1, "rgba(0,0,0,0)");
+          c.fillStyle = gBand;
+          c.fillRect(0, 0, width, height);
+        }
+
+        // 4) Fine atmospheric motes (stardust / snow crystals / silk sparks / sand grains)
+        for (const m of env.motes) {
+          const px = m.x * width;
+          const py = m.y * height;
+          const tw = 0.45 + 0.55 * Math.sin(m.phase);
+          const col = m.kind === 0 ? env.accent : env.rim;
+          c.fillStyle = hexToRgba(col, 0.62 * gain * tw);
+          c.beginPath();
+          c.arc(px, py, m.size * (0.7 + 0.45 * tw), 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      // ── 全屏色调层（Tone / Vignette / Aura）
+      for (const tint of screenTints) {
+        if (tint.age < 0) continue;
+        const t = clamp(tint.age / tint.dur, 0, 1);
+        // 三角包络：快进慢出
+        const env = Math.sin(Math.min(1, t) * Math.PI) ** 0.8;
+        const alpha = tint.peak * env;
+        c.save();
+        if (tint.mode === "tone") {
+          c.globalCompositeOperation = "multiply";
+          c.fillStyle = hexToRgba(tint.color, alpha);
+          c.fillRect(0, 0, width, height);
+        } else if (tint.mode === "vignette") {
+          const g = c.createRadialGradient(width * 0.5, height * 0.5, Math.min(width, height) * 0.22, width * 0.5, height * 0.5, Math.hypot(width, height) * 0.58);
+          g.addColorStop(0, hexToRgba(tint.color, 0));
+          g.addColorStop(1, hexToRgba(tint.color, alpha));
+          c.fillStyle = g;
+          c.fillRect(0, 0, width, height);
+        } else if (tint.mode === "aura") {
+          const maxR = Math.hypot(width, height) * 0.72;
+          for (let i = 0; i < tint.pulses; i++) {
+            const local = clamp((t * tint.pulses - i) / 1, 0, 1);
+            if (local <= 0 || local >= 1) continue;
+            const r = maxR * local;
+            const fade = Math.sin(local * Math.PI);
+            c.globalCompositeOperation = "screen";
+            const g = c.createRadialGradient(tint.x, tint.y, r * 0.62, tint.x, tint.y, r);
+            g.addColorStop(0, hexToRgba(tint.color, 0));
+            g.addColorStop(0.78, hexToRgba(tint.color, fade * 0.28));
+            g.addColorStop(0.94, hexToRgba(tint.accent || "#ffffff", fade * 0.5));
+            g.addColorStop(1, hexToRgba(tint.color, 0));
+            c.fillStyle = g;
+            c.beginPath();
+            c.arc(tint.x, tint.y, r, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+        c.restore();
+      }
+
+      // ── 碎屏裂纹（Glass Shatter）
+      for (const sh of screenShatters) {
+        if (sh.age < 0) continue;
+        const t = clamp(sh.age / sh.dur, 0, 1);
+        const grow = Math.min(1, t * 3.2);
+        const fade = t < 0.62 ? 1 : Math.pow(1 - (t - 0.62) / 0.38, 1.5);
+        c.save();
+        c.globalAlpha = fade;
+        c.lineCap = "round";
+        c.lineJoin = "round";
+        for (const crack of sh.cracks) {
+          const pts = [sh.x, sh.y];
+          const visible = Math.max(1, Math.ceil(crack.segs.length * grow));
+          for (let sIdx = 0; sIdx < visible; sIdx++) pts.push(crack.segs[sIdx].x, crack.segs[sIdx].y);
+          c.strokeStyle = "rgba(10,14,24,0.9)";
+          c.lineWidth = 5.2;
+          c.beginPath();
+          c.moveTo(pts[0], pts[1]);
+          for (let pIdx = 2; pIdx < pts.length; pIdx += 2) c.lineTo(pts[pIdx], pts[pIdx + 1]);
+          c.stroke();
+          c.strokeStyle = sh.color;
+          c.shadowColor = sh.color;
+          c.shadowBlur = 12;
+          c.lineWidth = 2.1;
+          c.stroke();
+        }
+        c.restore();
+      }
     }
 
     function loop(now) {
-      if (destroyed || !sceneEl.isConnected || !battleCurrent(battle) || battle.skip || battle.playbackComplete) {
+      if (!active()) {
         destroy();
         return;
       }
       rafId = root.requestAnimationFrame(loop);
       const wallDt = Math.min(0.05, Math.max(0, (now - wallLast) / 1000));
       wallLast = now;
-      const clock = battlePlaybackTime(battle);
-      let dt = Math.min(0.12, Math.max(0, (clock - lastClock) / 1000));
-      lastClock = clock;
-      if (battle.menuPaused || battle.waitingForStep) return;
+      const paused = Boolean(battle.menuPaused || battle.waitingForStep);
+      let dt = 0;
+      if (typeof battle.playbackTime === "function") {
+        const clk = battle.playbackTime();
+        dt = paused ? 0 : Math.min(0.06, Math.max(0, (clk - lastClock) / 1000));
+        lastClock = clk;
+      } else {
+        dt = paused ? 0 : wallDt;
+      }
+      // Keep ambient motes gently breathing during ready/finished states while battle stage is visible.
+      if (dt === 0 && !battle.menuOpen && (battle.status === "ready" || battle.status === "finished") && !lockCamera && !reducedMotion()) {
+        for (const a of ambient) {
+          a.phase += wallDt * 1.4;
+          a.x += (a.vx + Math.sin(a.phase) * 5) * wallDt * 0.55;
+          a.y += a.vy * wallDt * 0.55;
+          if (a.y < -40) { a.y = height + 30; a.x = Math.random() * width; }
+          if (a.x < -40) a.x = width + 30;
+          if (a.x > width + 40) a.x = -30;
+        }
+      }
 
-      if (cam.hitStop > 0) {
+      if (cam.hitStop > 0 && !paused) {
         cam.hitStop = Math.max(0, cam.hitStop - wallDt);
         dt *= 0.12;
       }
@@ -979,6 +1320,7 @@
       resizeObs = null;
       clearEffects();
       if (stageEl && stageEl !== sceneEl) stageEl.style.transform = "";
+      if (latestInstance === api) latestInstance = null;
     }
 
     resize();
@@ -1007,10 +1349,43 @@
       spawnElementalBurst,
       spawnHealBlessing,
       spawnBossTidal,
+      spawnToneShift,
+      spawnVignette,
+      spawnAuraPulse,
+      spawnScreenShatter,
+      spawnEnvironment,
       destroy,
     });
+    if (!lockCamera && !battle.preview) latestInstance = api;
     return api;
   }
 
-  root.BattleVFX = Object.freeze({ attach });
+  // Convenience global facade (delegates to latest non-training battle instance).
+  const delegate = name => (...args) => latestInstance?.[name]?.(...args);
+  root.BattleVFX = Object.freeze({
+    attach,
+    resize: delegate("resize"),
+    clearEffects: delegate("clearEffects"),
+    focusPoint: delegate("focusPoint"),
+    resetCamera: delegate("resetCamera"),
+    shake: delegate("shake"),
+    hitStop: delegate("hitStop"),
+    spawnFlash: delegate("spawnFlash"),
+    spawnUltimateBackdrop: delegate("spawnUltimateBackdrop"),
+    spawnInkSlash: delegate("spawnInkSlash"),
+    spawnMagicCircle: delegate("spawnMagicCircle"),
+    spawnRing: delegate("spawnRing"),
+    spawnProjectile: delegate("spawnProjectile"),
+    spawnLightning: delegate("spawnLightning"),
+    spawnFissure: delegate("spawnFissure"),
+    spawnHitSparks: delegate("spawnHitSparks"),
+    spawnElementalBurst: delegate("spawnElementalBurst"),
+    spawnHealBlessing: delegate("spawnHealBlessing"),
+    spawnBossTidal: delegate("spawnBossTidal"),
+    spawnToneShift: delegate("spawnToneShift"),
+    spawnVignette: delegate("spawnVignette"),
+    spawnAuraPulse: delegate("spawnAuraPulse"),
+    spawnScreenShatter: delegate("spawnScreenShatter"),
+    spawnEnvironment: delegate("spawnEnvironment"),
+  });
 })(window);

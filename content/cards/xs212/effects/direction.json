@@ -1,0 +1,53 @@
+{
+  "cardId": "xs212",
+  "atlasId": "xs212",
+  "name": "余守烛",
+  "element": "fire",
+  "role": "support",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 余烛续火",
+  "subPalette": {
+    "key": "r5_fire_eternal_candle",
+    "label": "余烛续火",
+    "primary": "#FF7B42",
+    "accent": "#FFF2B5",
+    "tone": "#301A12",
+    "vignette": "#70381F",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "留火",
+      "skillText": "治疗1名友方160%特攻；站⑤时给该人留火2轮，该人首次战斗退场额外留下1点薪火，不把撤离或召唤物退场当阵亡。 【星律重构】余守烛薪火不熄！在「星穹神域」下赋予全队首次濒死留25%血+20%盾，极限核彻底绝望！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "留火点亮不熄薪烛，赋予全队首次濒死留25%血+20%盾，极限核彻底绝望",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs212-skill-2",
+      "skillName": "续未绝的火",
+      "skillText": "本人⑤时消耗2点薪火，让1名非处决退场队友在原格以30%最大生命重新上阵，全队每场限1次，不刷新任何开场、复生或阵亡次数；原格被占则不能用，不扣资源。叙事上是战斗失能后的急救，不改变故事中死者不可复活的事实。 【星律重构】续未绝的火复活队友并强夺星墙80%护盾，降下「星穹终裁」满屏星焰逆风翻盘！",
+      "mood": "fury",
+      "branchTag": "xs212-skill-2-fury",
+      "visualDirection": "续未绝的火涅槃复活队友、掠夺星墙80%护盾并降下满屏星焰终裁",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

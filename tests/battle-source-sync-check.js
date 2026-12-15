@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8'),plain=v=>JSON.parse(JSON.stringify(v));
-const bundle=JSON.parse(read('backend/model/catalogs/gacha_migration_runtime.json'));
+const bundle=JSON.parse(read('backend/model/catalogs/gacha_battle_runtime.json'));
 function context(){const h={console:{log(){},warn(){},error(){}},addEventListener(){}};h.window=h;h.globalThis=h;vm.createContext(h);for(const s of bundle.scripts)vm.runInContext(s,h);return h;}
 function row(h,id,slot,side='ally',overrides={}){
   const c=h.FrostRoster.getCard(id),b=c.base;
@@ -25,6 +25,8 @@ test('every card executes on both sides with its original mechanics and replay-s
   const h=context();
   for(const c of h.FrostRoster.cards){
     const id=c.id,allies=[row(h,id,0),row(h,'c06',1)],foes=[row(h,'c24',0,'enemy'),row(h,id,1,'enemy')];
+    // Guarantee the actor gets its turn before opposing execution or bleed effects.
+    allies[0].unit.spd = 999;
     if(id==='c06')allies[1]=row(h,'c12',1);if(id==='c24')foes[0]=row(h,'c12',0,'enemy');
     try{const r=h.FrostNativeBattle.simulate(request(allies,foes));valid(r);assert(r.report.events.some(e=>e.kind==='action'&&e.src==='a0'),id+' never acted');}
     catch(error){throw new Error(id+': '+error.stack);}
@@ -33,6 +35,61 @@ test('every card executes on both sides with its original mechanics and replay-s
 test('multi-wave combat preserves ally state and uses authoritative native stats',()=>{
   const h=context(),a=row(h,'xs078',0,'ally',{atk:9000,spAtk:18000,maxHp:900000,hp:600000}),e=row(h,'c01',0,'enemy',{hp:100,maxHp:100});
   const r=h.FrostNativeBattle.simulate(request([a],[e],{pvp:false,waves:[[e],[e],[e]]}));valid(r);assert.equal(r.report.waves.length,3);assert(r.report.win);assert.equal(r.report.allies[0].hp,600000);assert.equal(r.report.allies[0].spAtk,18000);assert.equal(r.report.events.filter(e=>e.kind==='wave').length,3);assert.equal(r.final.length,4);
+});
+test('enemy synergies activate when the first eligible card appears in a later wave', () => {
+  const h = context();
+  const ally = row(h, 'c01', 0, 'ally', {hp:100000, maxHp:100000, spd:999});
+  const first = row(h, 'c06', 0, 'enemy', {hp:1, maxHp:1});
+  const second = row(h, 'xs146', 0, 'enemy', {uid:'e1', hp:500000, maxHp:500000});
+  const input = request([ally], [first], {pvp:false, waves:[[first],[second]], roundLimit:3});
+  const {events} = h.FrostNativeBattle.simulate(input).report;
+  assert.ok(events.some(e => e.wave === 1 && e.src === 'e1' && e.synergy && e.passive && e.targets.some(t => t.damage > 0)));
+  assert.ok(!events.some(e => e.wave === 0 && e.synergy));
+});
+test('multi-hit replay preserves the damage and shield absorption of each strike', () => {
+  const h = context();
+  const ally = row(h, 'xs042', 0, 'ally', {spd:999});
+  const enemy = row(h, 'xs146', 0, 'enemy', {hp:500000, maxHp:500000, shield:150});
+  const {events} = h.FrostNativeBattle.simulate(request([ally], [enemy], {roundLimit:1})).report;
+  const cast = events.find(e => e.skill_key === 'xs042-skill-2');
+  const hit = cast.targets[0];
+  assert.equal(hit.parts.length, 3);
+  assert.equal(hit.parts[0].absorbed, 150);
+  for (const key of ['damage', 'absorbed']) {
+    assert.equal(hit.parts.reduce((sum, part) => sum + part[key], 0), hit[key]);
+  }
+  assert.equal(cast.units.find(u => u.uid === hit.uid).hp, 500000 - hit.damage);
+});
+function openingActions(h, id, effects) {
+  const unit = (uid, side, hp, atk, spd = 0) => ({unit:{
+    uid, side, slot:Number(uid[1]), hp, alive:true, maxHp:10000, atk, def:40,
+    level:1, ehr:200, rage:0, shield:0, spd, girlId:'',
+  }});
+  const caster = unit('a0','ally',7000,100,200);
+  Object.assign(caster.unit, {girlId:id, rage:100}, effects);
+  const allies = [caster, unit('a1','ally',3000,200)];
+  const enemies = [unit('e0','enemy',9000,60,100), unit('e1','enemy',8000,60)];
+  const input = request(allies, enemies, {pvp:false, roundLimit:1});
+  return h.FrostNativeBattle.simulate(input).report.events.filter(e => e.kind === 'action');
+}
+test('silence preserves full rage until the following extra action', () => {
+  const h = context();
+  for (const id of ['c11','xs039']) {
+    const [first, next] = openingActions(h, id, {extra:true, silenceT:1});
+    assert.equal(first.src, 'a0');
+    assert.equal(first.skill_key, 'normal');
+    const after = first.units.find(u => u.uid === first.src);
+    assert.equal(after.rage, 100);
+    assert.equal(after.silenceT, 0);
+    assert.equal(next.src, 'a0');
+    assert.equal(next.skill, true);
+    assert.equal(next.units.find(u => u.uid === next.src).rage, 0);
+    if (id === 'xs039') assert.equal(next.skill_key, 'xs039-skill-2');
+  }
+});
+test('a teammate receives an extra action immediately and keeps their own turn', () => {
+  const actions = openingActions(context(), 'c09');
+  assert.deepEqual(Array.from(actions, action => action.src), ['a0','a1','e0','a1','e1']);
 });
 test('same seed is deterministic, equipment cuts reach replay, dead carried units stay dead',()=>{
   const h=context(),a=row(h,'xs238',0),ally=row(h,'c06',1,'ally',{hp:0,alive:false}),e=row(h,'c01',0,'enemy',{hp:50000,maxHp:50000,shield:20000});
@@ -61,7 +118,7 @@ test('equipment rescue and curio charges remain spent in the next tournament bou
 test('production Go bootstrap executes source profiles and rejects malformed server input',()=>{
   const {spawnSync}=require('node:child_process'),h=context(),go=read('backend/model/gacha_battle_runtime.go'),bootstrap=go.match(/const battleNodeBootstrap\s*=\s*`([^`]+)`/)[1];
   const input=request([row(h,'xs271',0)],[row(h,'xs238',1,'enemy')]);
-  const r=spawnSync(process.execPath,['--v8-pool-size=1','--max-old-space-size=256','-e',bootstrap],{input:JSON.stringify({scripts:bundle.scripts,request:input}),encoding:'utf8',timeout:25000,maxBuffer:32*1024*1024});assert.equal(r.status,0,r.stderr);valid(JSON.parse(r.stdout));
+  const r=spawnSync(process.execPath,['--v8-pool-size=1','--max-old-space-size=256','-e',bootstrap,'native'],{input:JSON.stringify({scripts:bundle.scripts,request:input}),encoding:'utf8',timeout:25000,maxBuffer:32*1024*1024});assert.equal(r.status,0,r.stderr);valid(JSON.parse(r.stdout));
   assert.throws(()=>h.FrostNativeBattle.simulate({...input,allies:[]}),/Invalid server encounter/);
 });
 test('paid awakening routes cast the native branch and retain the original source profile',()=>{
@@ -97,4 +154,276 @@ test('source opening rage combines with server rage once and is not granted agai
   assert.equal(a.carry.continuing,true);
   const two=h.FrostNativeBattle.simulate(request([a],[e],{roundLimit:1}));
   assert.equal(two.report.allies[0].rage,35);
+});
+
+const roles = JSON.parse(read('backend/model/catalogs/gacha_cultivation.json')).role_awakening;
+function crowned(h, id, slot, choice, side = 'ally') {
+  const routes = roles.cards[id];
+  const u = row(h,id,slot,side,{maxHp:30000,hp:30000});
+  u.star = 12;
+  u.roleAwakening = {path:routes[choice].path,tier:5,secondary:routes[1-choice].path};
+  return u;
+}
+test('all 542 paid routes run on both sides with their own crown and exactly one opening from the other route', () => {
+  const h = context(), ids = Object.keys(roles.cards);
+  vm.runInContext(read('frontend/js/features/progression/role-effects.js'),h);
+  for (const path of Object.keys(roles.paths)) {
+    assert.equal(h.ROLE_AWAKENING_EFFECTS[path].length,5);
+    assert(h.ROLE_AWAKENING_RARE[path]);
+  }
+  for (let offset=0; offset<ids.length; offset+=6) {
+    const group = ids.slice(offset,offset+6);
+    const team = group.map((id,i)=>crowned(h,id,i,0));
+    const enemies = group.map((id,i)=>crowned(h,id,i,1,'enemy'));
+    const result = h.FrostNativeBattle.simulate(request(team,enemies,{roundLimit:5}));
+    valid(result);
+    for (const u of [...team,...enemies]) {
+      const {path,secondary} = u.roleAwakening;
+      const events = result.report.events.filter(e=>e.src===u.unit.uid);
+      assert.equal(events.filter(e=>e.skill_name==='星冕·'+roles.paths[path].name).length,1,u.unit.girlId);
+      assert.equal(events.filter(e=>e.skill_name==='副轨微光·'+roles.paths[secondary].name).length,1,u.unit.girlId);
+    }
+  }
+});
+test('new role effects enter the same campaign and tower battle bridge as ordinary fights', () => {
+  const h = context(), team = ['c01','c04','c06','c08','c10','c13'];
+  const nativeUnits = team.map((id,i)=>crowned(h,id,i,0));
+  const input = {team,nativeUnits,equipment:{ally:{}},seed:76543};
+  const stage = h.FrostTower.floor(1);
+  const enemies = stage.team.map((id,i)=>{
+    const monster = row(h,'c01',i,'enemy');
+    monster.unit.girlId = id;
+    return monster;
+  });
+  const tower = h.FrostTowerServer.simulate(copy({...input,floor:1,route:'ward',blessing:'edge'}));
+  const campaign = h.FrostMigrationServer.simulate(copy({...input,enemies,environment:stage.environment,starRound:10}));
+  for (const r of [tower,campaign]) {
+    assert.equal(r.events.filter(e=>e.skill_name?.startsWith('副轨微光·')).length,6);
+    assert(r.events.some(e=>e.skill_name==='星冕·极昼连发'));
+  }
+});
+test('role nexuses produce real hits, rage, healing, rescue and extra turns', () => {
+  const h = context();
+  function simulate(path, {foe={},actor={},ally={},tier=5,rounds=1,extraEnemy=false} = {}) {
+    const unit = (slot,side,overrides) => row(h,'c01',slot,side,{
+      hp:10000,maxHp:10000,atk:1000,spAtk:1000,cr:0,def:0,spDef:0,spd:50,elem:'fire',...overrides
+    });
+    const a = unit(0,'ally',{spd:500,...actor});
+    a.roleAwakening = {path,tier};
+    const friend = unit(1,'ally',{spd:300,...ally});
+    const e = unit(0,'enemy',foe), enemies = [e];
+    if (extraEnemy) enemies.push(unit(1,'enemy',{atk:100,spAtk:100}));
+    const result = h.FrostNativeBattle.simulate(request([a,friend],enemies,{roundLimit:rounds}));
+    valid(result);
+    return result.report.events;
+  }
+  const find = (events,name) => {
+    const event = events.find(e=>e.skill_name===name);
+    assert.ok(event,name);
+    return event;
+  };
+  assert.equal(find(simulate('nova'),'星冕·极昼连发').targets[0].damage,550);
+  assert(!simulate('nova',{tier:4}).some(e=>e.skill_name==='星冕·极昼连发'));
+  const pierce = simulate('pierce',{foe:{shield:10}});
+  assert.equal(find(pierce,'星冕·贯日追斩').targets[0].rage_delta,50);
+  assert.equal(pierce.filter(e=>e.src==='a0' && e.kind==='action' && !e.passive).length,2);
+  const echo = simulate('echo',{actor:{rage:0}});
+  assert(find(echo,'弦影协战').targets[0].damage>0);
+  assert(find(echo,'星冕·千弦叠浪').targets[0].damage>0);
+  const fire = simulate('ember',{foe:{atk:40000,spAtk:40000}});
+  assert.equal(find(fire,'薪火引爆').targets[0].damage,600);
+  assert.equal(find(fire,'星冕·不灭薪火').targets[0].hp_set,1500);
+  assert.equal(find(simulate('hunt',{foe:{hp:100},extraEnemy:true}),'星冕·影猎收割').targets[0].rage_delta,60);
+  const seal = simulate('seal',{actor:{rage:0}});
+  assert.equal(find(seal,'明察·削怒').targets[0].rage_delta,-15);
+  assert(find(seal,'星冕·星律裁决').targets[0].damage>=600);
+  assert(find(simulate('mirror'),'坚壁反震').targets[0].damage>0);
+  assert.equal(find(simulate('array'),'星冕·不动如山').targets.length,2);
+  const rewind = simulate('rewind',{foe:{atk:40000,spAtk:40000}});
+  assert.equal(find(rewind,'星冕·逆拨生时').targets[0].hp_set,5000);
+  assert(find(simulate('garden'),'生机回响').targets.some(t=>t.rage_delta!==undefined));
+  assert.equal(find(simulate('encore'),'星冕·双拍协奏').targets[1].rage_delta,35);
+  assert(find(simulate('puppet',{actor:{rage:50},rounds:2}),'星冕·天工合阵').targets[0].damage>0);
+});
+
+function roleFighter(h, id, side, slot, stats = {}) {
+  return row(h, id, slot, side, {
+    hp:10000, maxHp:10000, atk:1000, spAtk:1000, def:0, spDef:0, cr:0, res:0,
+    spd:100, rage:0, elem:'fire', ...stats
+  });
+}
+
+function replayUnit(event, uid) {
+  const unit = event.units.find(u => u.uid === uid);
+  assert.ok(unit, `missing ${uid} in event ${event.seq}`);
+  return unit;
+}
+
+test('role hunt reacquires the highest attack in each wave before the first normal and follow-up', () => {
+  const h = context();
+  for (const tier of [2, 3]) {
+    const hunter = roleFighter(h, 'c06', 'ally', 0, {spd:500});
+    hunter.roleAwakening = {path:'hunt', tier};
+    const first = roleFighter(h, 'c01', 'enemy', 0, {hp:1});
+    const decoy = roleFighter(h, 'c01', 'enemy', 0);
+    const strongest = roleFighter(h, 'c04', 'enemy', 1, {atk:2000, spAtk:2000});
+    const waves = [[first], [decoy, strongest]];
+    const {events} = h.FrostNativeBattle.simulate(request([hunter], waves[0], {pvp:false, waves, roundLimit:2})).report;
+    const second = events.filter(e => e.wave === 1 && e.src === 'a0');
+    const normal = second.find(e => e.kind === 'action');
+    const follow = second.find(e => e.skill_name === '疾猎追击');
+    assert.equal(normal.targets[0].uid, 'e0');
+    assert.equal(follow?.targets[0].uid, 'e1', `tier ${tier}`);
+    assert.ok(follow.targets[0].damage > 0);
+    if (tier === 3) {
+      const mark = second.find(e => e.skill_name === '猎印');
+      assert.equal(mark?.targets[0].uid, 'e1');
+      assert.ok(mark.seq < normal.seq);
+    }
+    assert.equal(events.filter(e => e.skill_name === '初照·疾猎').length, 1);
+    assert.ok(!events.some(e => e.skill_name === '星冕·影猎收割'));
+  }
+});
+
+test('role mirror raises the shield cap at tier four and prevents stuns while shielded', () => {
+  const h = context();
+  for (const [tier, attack, cap, stun] of [[3, 1000, 5000, 1], [4, 1000, 8500, 0], [4, 9000, 8500, 1]]) {
+    const tank = roleFighter(h, 'c08', 'ally', 0, {spd:500, rage:100, atk:6000});
+    tank.roleAwakening = {path:'mirror', tier};
+    const caster = roleFighter(h, 'c14', 'enemy', 0, {rage:100, ehr:100, atk:attack, spAtk:attack});
+    const {events} = h.FrostNativeBattle.simulate(request([tank], [caster], {roundLimit:1})).report;
+    const [guard, strike] = events.filter(e => e.kind === 'action');
+    assert.equal(replayUnit(guard, 'a0').shield, cap);
+    assert.equal(replayUnit(strike, 'a0').shield, Math.max(0, cap - attack * 1.2));
+    assert.equal(replayUnit(strike, 'a0').stunT, stun);
+  }
+});
+
+test('role mirror replay spends the shield on hit and changes both health bars on reflection', () => {
+  const h = context();
+  const tank = roleFighter(h, 'c08', 'ally', 0, {hp:7500});
+  tank.roleAwakening = {path:'mirror', tier:3};
+  const enemy = roleFighter(h, 'c01', 'enemy', 0, {spd:500});
+  const {events} = h.FrostNativeBattle.simulate(request([tank], [enemy], {roundLimit:1})).report;
+  const attack = events.find(e => e.kind === 'action' && e.src === 'e0');
+  const reaction = events.find(e => e.skill_name === '坚壁反震');
+  assert.ok(attack.seq < reaction.seq);
+  assert.equal(attack.targets[0].absorbed, 1000);
+  assert.equal(replayUnit(attack, 'a0').shield, 1000);
+  assert.equal(replayUnit(attack, 'a0').hp, 7500);
+  assert.equal(replayUnit(attack, 'e0').hp, 10000);
+  assert.equal(reaction.targets.find(t => t.uid === 'e0').damage, 650);
+  assert.equal(reaction.targets.find(t => t.uid === 'a0').heal, 200);
+  assert.equal(replayUnit(reaction, 'e0').hp, 9350);
+  assert.equal(replayUnit(reaction, 'a0').hp, 7700);
+});
+
+test('role pierce reports the shield break, rage refund and extra attack in playback order', () => {
+  const h = context();
+  const striker = roleFighter(h, 'c06', 'ally', 0, {spd:500, rage:100});
+  striker.roleAwakening = {path:'pierce', tier:5};
+  const enemy = roleFighter(h, 'c01', 'enemy', 0, {shield:500});
+  const {events} = h.FrostNativeBattle.simulate(request([striker], [enemy], {roundLimit:1})).report;
+  const [cast, extra, reply] = events.filter(e => e.kind === 'action');
+  const refunds = events.filter(e => e.skill_name === '星冕·贯日追斩');
+  assert.equal(refunds.length, 1);
+  const refund = refunds[0];
+  assert.ok(cast.seq < refund.seq && refund.seq < extra.seq && extra.seq < reply.seq);
+  assert.equal(cast.targets[0].absorbed, 500);
+  const remaining = 10000 - cast.targets[0].damage;
+  assert.equal(replayUnit(cast, 'e0').hp, remaining);
+  assert.equal(replayUnit(cast, 'a0').rage, 0);
+  assert.equal(replayUnit(refund, 'a0').rage, 50);
+  assert.equal(replayUnit(refund, 'e0').hp, remaining);
+  assert.equal(extra.src, 'a0');
+  assert.equal(extra.skill_key, 'normal');
+  assert.equal(replayUnit(extra, 'e0').hp, remaining - extra.targets[0].damage);
+  assert.equal(reply.src, 'e0');
+});
+
+test('role puppet spends the same single opening doll on either a stun or a lethal blow', () => {
+  const h = context();
+  for (const stun of [false, true]) {
+    const owner = roleFighter(h, 'xs078', 'ally', 0);
+    owner.roleAwakening = {path:'puppet', tier:4};
+    const first = stun
+      ? roleFighter(h, 'c14', 'enemy', 0, {spd:500, rage:100, ehr:100})
+      : roleFighter(h, 'c01', 'enemy', 0, {spd:500, atk:40000, spAtk:40000});
+    const second = roleFighter(h, 'c06', 'enemy', 1, {spd:400, atk:40000, spAtk:40000});
+    const result = h.FrostNativeBattle.simulate(request([owner], [first, second], {roundLimit:1}));
+    const dolls = result.report.events.filter(e => e.skill_name === '星偶替身');
+    assert.equal(dolls.length, 1);
+    const saved = replayUnit(dolls[0], 'a0');
+    assert.equal(saved.stunT, 0);
+    assert.ok(saved.alive);
+    if (stun) assert.ok(saved.hp > 1);
+    else assert.equal(saved.hp, 1);
+    const final = result.final.find(u => u.uid === 'a0');
+    assert.equal(final.state.hp, 0);
+    assert.equal(final.carry.role.dolls, 0);
+  }
+});
+
+test('role ember resets a formation skill cooldown on the first lethal hit and cannot save a second hit', () => {
+  const h = context();
+  const caster = roleFighter(h, 'xs193', 'ally', 0, {spd:500});
+  caster.roleAwakening = {path:'ember', tier:5};
+  const enemies = ['c01', 'c06'].map((id, slot) => roleFighter(h, id, 'enemy', slot, {spd:300-slot, atk:40000, spAtk:40000}));
+  const result = h.FrostNativeBattle.simulate(request([caster], enemies, {roundLimit:1}));
+  const cast = result.report.events.find(e => e.kind === 'action' && e.src === 'a0');
+  assert.equal(cast.skill_key, 'skill');
+  assert.equal(replayUnit(cast, 'a0').combatState.formation.cooldown, 1);
+  const saves = result.report.events.filter(e => e.skill_name === '星冕·不灭薪火');
+  assert.equal(saves.length, 1);
+  const saved = replayUnit(saves[0], 'a0');
+  assert.equal(saved.hp, 1500);
+  assert.equal(saved.shield, 4000);
+  assert.equal(saved.rage, 100);
+  assert.equal(saved.joinery.cooldown, 0);
+  assert.equal(saved.combatState.formation?.cooldown ?? 0, 0);
+  assert.equal(result.final.find(u => u.uid === 'a0').state.hp, 0);
+});
+
+test('role rewind revives a teammate once and shields them from damage until their next turn', () => {
+  const h = context();
+  const ally = roleFighter(h, 'c01', 'ally', 0);
+  const healer = roleFighter(h, 'c12', 'ally', 1, {spd:50});
+  healer.roleAwakening = {path:'rewind', tier:5};
+  const enemies = [
+    roleFighter(h, 'c06', 'enemy', 0, {spd:300, atk:40000, spAtk:40000}),
+    roleFighter(h, 'c10', 'enemy', 3, {spd:200, atk:40000, spAtk:40000})
+  ];
+  const result = h.FrostNativeBattle.simulate(request([ally, healer], enemies, {roundLimit:2}));
+  const saves = result.report.events.filter(e => e.skill_name === '星冕·逆拨生时');
+  assert.equal(saves.length, 1);
+  const revived = replayUnit(saves[0], 'a0');
+  assert.equal(revived.hp, 5000);
+  assert.equal(revived.rage, 50);
+  assert.equal(revived.joinery.invulnerable, 1);
+  const follow = result.report.events.find(e => e.round === 1 && e.kind === 'action' && e.src === 'e3');
+  assert.ok(follow.seq > saves[0].seq);
+  assert.equal(follow.targets[0].uid, 'a0');
+  assert.ok(follow.targets[0].blocked);
+  assert.equal(replayUnit(follow, 'a0').hp, 5000);
+  assert.equal(result.final.find(u => u.uid === 'a0').state.hp, 0);
+});
+
+test('role nova earns exactly one energy stack per teammate ultimate across legacy and keyed skills', () => {
+  const h = context();
+  for (const id of ['c04', 'xs039', 'xs078', 'xs193']) {
+    for (const rage of [0, 100]) {
+      const observer = roleFighter(h, 'c01', 'ally', 0);
+      observer.roleAwakening = {path:'nova', tier:3};
+      const caster = roleFighter(h, id, 'ally', 1, {spd:500, rage});
+      const enemy = roleFighter(h, 'c06', 'enemy', 0, {hp:100000, maxHp:100000, spd:50});
+      const {events} = h.FrostNativeBattle.simulate(request([observer, caster], [enemy], {roundLimit:1})).report;
+      const cast = events.find(e => e.src === 'a1' && e.kind === 'action');
+      const stacks = events.filter(e => e.src === 'a0' && e.skill_name.startsWith('星能·'));
+      const basic = id === 'c04' ? 'normal' : 'skill';
+      const ultimate = id === 'c04' ? 'skill' : `${id}-skill-2`;
+      assert.equal(cast.skill_key, rage ? ultimate : basic, id);
+      assert.equal(stacks.length, rage ? 1 : 0, `${id} ${cast.skill_key}`);
+      if (rage) assert.ok(stacks[0].seq > cast.seq);
+    }
+  }
 });

@@ -1,0 +1,53 @@
+{
+  "cardId": "c03",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "寻宝女王",
+      "skillKey": "skill",
+      "skillName": "宝藏地图",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c03-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "c03_treasure_azure",
+      "palette": {
+        "primary": "#4AB8EB",
+        "accent": "#FFE082",
+        "tone": "#132B3D",
+        "vignette": "#215070"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#132B3D",
+        "vignette": "#215070",
+        "rim": "#7FD4FA",
+        "accent": "#FFE082",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2900,
+      "hitTimes": [
+        1750
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

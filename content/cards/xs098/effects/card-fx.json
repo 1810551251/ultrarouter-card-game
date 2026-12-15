@@ -1,0 +1,98 @@
+{
+  "cardId": "xs098",
+  "batch": 17,
+  "entries": [
+    {
+      "name": "万同纸",
+      "skillKey": "skill",
+      "skillName": "留刃样",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs098-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch17.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_steel_paper_needle",
+      "palette": {
+        "primary": "#9EB8CF",
+        "accent": "#FFE099",
+        "tone": "#1B232E",
+        "vignette": "#38485C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1B232E",
+        "vignette": "#38485C",
+        "rim": "#C9DEF0",
+        "accent": "#FFE099",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "万同纸",
+      "skillKey": "xs098-skill-2",
+      "skillName": "沿针透隙",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs098-ult-default",
+      "file": "assets/fx/sequence-v2/xs098-skill-2-batch17.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_paper_needle",
+      "palette": {
+        "primary": "#9EB8CF",
+        "accent": "#FFE099",
+        "tone": "#1B232E",
+        "vignette": "#38485C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1B232E",
+        "vignette": "#38485C",
+        "rim": "#C9DEF0",
+        "accent": "#FFE099",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

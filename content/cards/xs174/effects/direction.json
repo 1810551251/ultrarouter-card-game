@@ -1,0 +1,53 @@
+{
+  "cardId": "xs174",
+  "atlasId": "xs174",
+  "name": "田画眉",
+  "element": "dark",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 借目蒙阵",
+  "subPalette": {
+    "key": "r5_dark_thrush_veil",
+    "label": "借目蒙阵",
+    "primary": "#7D64C4",
+    "accent": "#FF9EB5",
+    "tone": "#1B142B",
+    "vignette": "#3B285E",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "借目色",
+      "skillText": "观察按主攻最高或血线最低选单体的敌人。 【控锁重构】借目色混乱敌方核心并破甲扣怒，触发「断拍处决」瓦解极限流阵型。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "暗影画眉羽影拂过敌核，施放混乱降攻并瓦解保护机制",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs174-skill-2",
+      "skillName": "蒙机关",
+      "skillText": "给己方在场机关装假面，诱导一次规则选敌，机关按实受伤害扣除生命。 【控锁重构】蒙机关剥除65%护盾、封锁敌方保护并引爆「断拍处决」真伤侵蚀！",
+      "mood": "fury",
+      "branchTag": "xs174-skill-2-fury",
+      "visualDirection": "蒙机关幽幕遮天，剥离星墙护盾并引爆断拍处决真伤侵蚀",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs043",
+  "batch": 7,
+  "entries": [
+    {
+      "name": "傅煤心",
+      "skillKey": "skill",
+      "skillName": "三叩开息",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs043-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch07.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_fire_coal_ash",
+      "palette": {
+        "primary": "#D94A2B",
+        "accent": "#FFC875",
+        "tone": "#291412",
+        "vignette": "#5E2216"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#291412",
+        "vignette": "#5E2216",
+        "rim": "#F77854",
+        "accent": "#FFC875",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "傅煤心",
+      "skillKey": "xs043-skill-2",
+      "skillName": "抱壳化火",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs043-ult-default",
+      "file": "assets/fx/sequence-v2/xs043-skill-2-batch07.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_fire_coal_ash",
+      "palette": {
+        "primary": "#D94A2B",
+        "accent": "#FFC875",
+        "tone": "#291412",
+        "vignette": "#5E2216"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#291412",
+        "vignette": "#5E2216",
+        "rim": "#F77854",
+        "accent": "#FFC875",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "cardId": "xs047",
+  "batch": 5,
+  "entries": [
+    {
+      "name": "乐斜明",
+      "skillKey": "skill",
+      "skillName": "先灯一步",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs047-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch05.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "dark_lantern_gold",
+      "palette": {
+        "primary": "#E5BC63",
+        "accent": "#FFF7D6",
+        "tone": "#161829",
+        "vignette": "#2E3154"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#161829",
+        "vignette": "#2E3154",
+        "rim": "#F7D78B",
+        "accent": "#FFF7D6",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2350,
+      "hitTimes": [
+        780,
+        1110,
+        1440
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "乐斜明",
+      "skillKey": "xs047-skill-2",
+      "skillName": "八束巡席",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs047-ult-default",
+      "file": "assets/fx/sequence-v2/xs047-skill-2-batch05.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_lantern_gold",
+      "palette": {
+        "primary": "#E5BC63",
+        "accent": "#FFF7D6",
+        "tone": "#161829",
+        "vignette": "#2E3154"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#161829",
+        "vignette": "#2E3154",
+        "rim": "#F7D78B",
+        "accent": "#FFF7D6",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3350,
+      "hitTimes": [
+        1100,
+        1420,
+        1740,
+        2060
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

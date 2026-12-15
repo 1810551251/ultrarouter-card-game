@@ -1,0 +1,53 @@
+{
+  "cardId": "xs066",
+  "atlasId": "xs066",
+  "name": "阮登盘",
+  "element": "steel",
+  "role": "tank",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 滚席截拍",
+  "subPalette": {
+    "key": "r6_steel_rolling_gong",
+    "label": "滚席截拍",
+    "primary": "#789EC4",
+    "accent": "#FFE599",
+    "tone": "#162230",
+    "vignette": "#2C435E",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "滚席",
+      "skillText": "造成160%物攻；对方若正在蓄力，减少其20怒气但不直接取消蓄力。 【雷音重构】滚席铁壁前排承伤并挂破甲感电，反手触发「雷音天爆」碎盾！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "滚席铁壁前排承伤并挂破甲感电，反手点爆雷音天爆",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs066-skill-2",
+      "skillName": "截拍",
+      "skillText": "主目标受 250% 物攻；自己当前生命≥70% 时攻击后恢复 15 怒气。 【雷音重构】截拍列击震碎70%护盾+抽怒18，彻底打断星墙节奏！",
+      "mood": "rage",
+      "branchTag": "xs066-skill-2-rage",
+      "visualDirection": "截拍列击震碎70%护盾+抽怒18，彻底打断星墙施法节拍",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

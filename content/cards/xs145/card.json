@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs145-skill-1",
       "name": "立脚",
-      "desc": "在前排友方所在格立钉2轮，全队2钉。",
+      "desc": "在前排友方所在格立钉2轮，全队2钉。 【逆衡重构】立脚锁血壁垒（单次直伤≤40%并反震45%溢伤），顺手窃取星墙护盾转给脆皮！",
       "targetDescription": "一个己方岩面格",
       "cooldown": 1,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs145-skill-2",
       "name": "认伴",
-      "desc": "两枚本人钉仍在场，原格队友下次直接物伤降低30%。",
+      "desc": "两枚本人钉仍在场，原格队友下次直接物伤降低30%。 【逆衡重构】认伴护阵回血授盾+破嘲窃盾65%，并联动主核向敌方最高攻挥出逆衡重击！",
       "targetDescription": "同一完整岩面的两个钉格",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "立脚",
         "type": "小技能",
         "target": "一个己方岩面格",
-        "text": "在前排友方所在格立钉2轮，全队2钉。",
+        "text": "在前排友方所在格立钉2轮，全队2钉。 【逆衡重构】立脚锁血壁垒（单次直伤≤40%并反震45%溢伤），顺手窃取星墙护盾转给脆皮！",
         "cooldown": 1,
         "rage": 0,
         "tags": [
@@ -233,7 +233,7 @@
         "name": "认伴",
         "type": "必杀",
         "target": "同一完整岩面的两个钉格",
-        "text": "两枚本人钉仍在场，原格队友下次直接物伤降低30%。",
+        "text": "两枚本人钉仍在场，原格队友下次直接物伤降低30%。 【逆衡重构】认伴护阵回血授盾+破嘲窃盾65%，并联动主核向敌方最高攻挥出逆衡重击！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -345,8 +345,8 @@
       }
     },
     "mechanic": {
-      "title": "地脉疆界",
-      "summary": "稳的是井边两处落脚地。把两钉接在整块岩面上，才能合用。",
+      "title": "地脉疆界 · 衡界猎杀（均贫斩核 · 破嘲窃盾）",
+      "summary": "【逆衡裁决】实时侦测敌方战力失衡度（敌最高攻÷敌均攻）：极限单核养得越肥，我方获得+22%~+75%动态终伤与高额破盾倍率，技能无视嘲讽直切敌方最高攻并直接窃取星墙45%~65%护盾转交己方、同步破除嘲讽！同队≥2人时触发【衡壁锁血】：我方单次直伤≤40%最大生命并将45%溢出伤害反震攻击者！（克制星墙：直接破嘲讽+没收星墙护盾给己方穿戴，星墙反成我方充电宝；克制极限流：越极限被斩得越惨，锁血40%+溢伤反震让高练单核一刀反震自残）",
       "highlights": [
         "地钉",
         "固定格",
@@ -379,10 +379,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "frontFriend nail",
-    "ultimate": "self rootPair"
+    "small": "front p160 armor brace",
+    "ultimate": "col p220 pierce30 strip"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 10,
+    "archetype": "equilibrium_hunt",
+    "archetypeName": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+    "synergyRole": "anchor",
+    "singleHitCap": 0.38,
+    "antiStarWall": "直接破嘲讽+没收星墙护盾给己方穿戴，星墙反成我方充电宝",
+    "antiHypercarry": "越极限被斩得越惨，锁血40%+溢伤反震让高练单核一刀反震自残"
+  },
   "cultivationRole": "tank",
   "cultivationSkill": {
     "name": "星座壁垒",

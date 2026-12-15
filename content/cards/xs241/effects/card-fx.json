@@ -1,0 +1,98 @@
+{
+  "cardId": "xs241",
+  "batch": 21,
+  "entries": [
+    {
+      "name": "何护线",
+      "skillKey": "skill",
+      "skillName": "一列一带",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs241-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch21.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_earth_guard_line",
+      "palette": {
+        "primary": "#BD8D54",
+        "accent": "#FFECC2",
+        "tone": "#241B14",
+        "vignette": "#4F3824"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#241B14",
+        "vignette": "#4F3824",
+        "rim": "#DBB27D",
+        "accent": "#FFECC2",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "何护线",
+      "skillKey": "xs241-skill-2",
+      "skillName": "铁壁联防",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs241-ult-default",
+      "file": "assets/fx/sequence-v2/xs241-skill-2-batch21.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r7_earth_guard_line",
+      "palette": {
+        "primary": "#BD8D54",
+        "accent": "#FFECC2",
+        "tone": "#241B14",
+        "vignette": "#4F3824"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#241B14",
+        "vignette": "#4F3824",
+        "rim": "#DBB27D",
+        "accent": "#FFECC2",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

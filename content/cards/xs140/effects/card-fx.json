@@ -1,0 +1,98 @@
+{
+  "cardId": "xs140",
+  "batch": 16,
+  "entries": [
+    {
+      "name": "荻望实",
+      "skillKey": "skill",
+      "skillName": "两扣解结",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs140-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch16.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_water_untie_giant",
+      "palette": {
+        "primary": "#45C9C0",
+        "accent": "#E8FFF9",
+        "tone": "#112E2E",
+        "vignette": "#1E5959"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#112E2E",
+        "vignette": "#1E5959",
+        "rim": "#7AE8E0",
+        "accent": "#E8FFF9",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "荻望实",
+      "skillKey": "xs140-skill-2",
+      "skillName": "两步巨身",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs140-ult-default",
+      "file": "assets/fx/sequence-v2/xs140-skill-2-batch16.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r6_water_untie_giant",
+      "palette": {
+        "primary": "#45C9C0",
+        "accent": "#E8FFF9",
+        "tone": "#112E2E",
+        "vignette": "#1E5959"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#112E2E",
+        "vignette": "#1E5959",
+        "rim": "#7AE8E0",
+        "accent": "#E8FFF9",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

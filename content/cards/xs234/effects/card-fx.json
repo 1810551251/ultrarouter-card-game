@@ -1,0 +1,98 @@
+{
+  "cardId": "xs234",
+  "batch": 21,
+  "entries": [
+    {
+      "name": "鹿三桩",
+      "skillKey": "skill",
+      "skillName": "一列一桩",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs234-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch21.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_plant_tri_totems",
+      "palette": {
+        "primary": "#45C97A",
+        "accent": "#FFE38A",
+        "tone": "#112E1D",
+        "vignette": "#205938"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#112E1D",
+        "vignette": "#205938",
+        "rim": "#77E8A4",
+        "accent": "#FFE38A",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "鹿三桩",
+      "skillKey": "xs234-skill-2",
+      "skillName": "万象图腾",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs234-ult-default",
+      "file": "assets/fx/sequence-v2/xs234-skill-2-batch21.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r7_plant_tri_totems",
+      "palette": {
+        "primary": "#45C97A",
+        "accent": "#FFE38A",
+        "tone": "#112E1D",
+        "vignette": "#205938"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#112E1D",
+        "vignette": "#205938",
+        "rim": "#77E8A4",
+        "accent": "#FFE38A",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

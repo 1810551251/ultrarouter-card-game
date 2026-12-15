@@ -1,0 +1,53 @@
+{
+  "cardId": "xs155",
+  "atlasId": "xs155",
+  "name": "白照葵",
+  "element": "steel",
+  "role": "support",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 两极磁盾",
+  "subPalette": {
+    "key": "r5_steel_bipolar_arc",
+    "label": "两极磁盾",
+    "primary": "#6EB8E6",
+    "accent": "#FFF0A6",
+    "tone": "#162838",
+    "vignette": "#2A4D6B",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "望直道",
+      "skillText": "记录同列两名敌人及其格位。 【沧雷重构】两极磁轨为全队充怒授雷磁盾并向敌方最高攻挂感电，随时点燃超导链电。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "两极磁环展开为我方套上雷磁护盾并充怒，同时在敌核身上埋下感电",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs155-skill-2",
+      "skillName": "分两极",
+      "skillText": "给原列两人赋极2轮，艾鹤年若有同列队友则优先友方赋极。直接物理损血的35%传向另一端，每轮一次，封顶100%本人物攻。 【沧雷重构】分极磁场强化全队续航与雷磁护壁，引爆「沧雷超导」重创敌方盾核！",
+      "mood": "fury",
+      "branchTag": "xs155-skill-2-fury",
+      "visualDirection": "南北磁极骤然翻转，强驱散敌盾并引爆全屏沧雷超导链电",
+      "durationMs": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

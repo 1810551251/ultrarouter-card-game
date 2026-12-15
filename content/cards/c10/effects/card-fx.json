@@ -1,0 +1,53 @@
+{
+  "cardId": "c10",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "绯破",
+      "skillKey": "skill",
+      "skillName": "破甲太刀",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c10-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "c10_crimson_odachi",
+      "palette": {
+        "primary": "#C94A74",
+        "accent": "#FFD6E3",
+        "tone": "#241421",
+        "vignette": "#54203B"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#241421",
+        "vignette": "#54203B",
+        "rim": "#EB789D",
+        "accent": "#FFD6E3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 2850,
+      "hitTimes": [
+        1650
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

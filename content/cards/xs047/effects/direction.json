@@ -1,0 +1,57 @@
+{
+  "cardId": "xs047",
+  "atlasId": "xs047",
+  "name": "乐斜明",
+  "element": "dark",
+  "role": "sniper",
+  "batch": 5,
+  "mechanic": "先灯一步三段破壁 · 八束巡席八道光雨",
+  "subPalette": {
+    "key": "dark_lantern_gold",
+    "label": "八束夜灯",
+    "primary": "#E5BC63",
+    "accent": "#FFF7D6",
+    "tone": "#161829",
+    "vignette": "#2E3154",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "先灯一步",
+      "skillText": "3 段各 100% 特攻；三段共同消耗一层技能无效；结束后获得 1 道光路。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "三道凌厉玄金夜灯光束依次贯落，连环点射穿透敌方防御并留光路",
+      "durationMs": 2350,
+      "hitTimes": [
+        780,
+        1110,
+        1440
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs047-skill-2",
+      "skillName": "八束巡席",
+      "skillText": "8 束各 65% 特攻，按 1→6 循环分配给存活本体，开局锁定；同一目标吃满 3 束或以上时，其 -10 怒。",
+      "mood": "rage",
+      "branchTag": "xs047-skill-2-rage",
+      "visualDirection": "夜幕骤垂，八束璀璨金白夜灯探照光柱自穹顶巡扫全场倾泻连环光雨",
+      "durationMs": 3350,
+      "hitTimes": [
+        1100,
+        1420,
+        1740,
+        2060
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

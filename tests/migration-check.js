@@ -24,12 +24,12 @@ test('every used portrait and skill sequence resolves without loading any image'
   for(const c of catalog.chapters)assert(fs.existsSync(c.image),c.image);
 });
 test('campaign subprocess produces typed six-unit replay with real monster skill keys (functional smoke, no balance assertions)',()=>{
-  const bundle=JSON.parse(read('backend/model/catalogs/gacha_migration_runtime.json')),go=read('backend/model/gacha_migration.go');
-  const bootstrap=go.match(/const migrationNodeBootstrap\s*=\s*`([^`]+)`/)[1];
+  const bundle=JSON.parse(read('backend/model/catalogs/gacha_battle_runtime.json')),go=read('backend/model/gacha_battle_runtime.go');
+  const bootstrap=go.match(/const battleNodeBootstrap\s*=\s*`([^`]+)`/)[1];
   const team=['c01','c02','c03','c04','c05','c06'],node=catalog.chapters[0].nodes.v5n2;
   const unit=(girlId,slot,enemy=false)=>({girlId,slot,level:60,hp:50000,maxHp:50000,atk:1400,spAtk:1300,def:600,spDef:500,spd:100+slot,cr:0,cd:0,ehr:0,res:10,rage:0,shield:0,img:enemy?catalog.monsters[girlId].portrait:'assets/test.webp',monsterId:enemy?girlId:'',boss:enemy&&[1,4].includes(slot),bossRole:enemy?(slot===1?'main':slot===4?'deputy':''):''});
   const request={team,seed:196613,environment:'daylight',starRound:20,equipment:{},nativeUnits:team.map((id,slot)=>({star:8,unit:unit(id,slot)})),enemies:node.team.map((id,slot)=>({star:8,unit:unit(id,slot,true)}))};
-  const result=spawnSync(process.execPath,['--v8-pool-size=1','--max-old-space-size=256','-e',bootstrap],{input:JSON.stringify({scripts:bundle.scripts,request}),encoding:'utf8',timeout:25000,maxBuffer:32*1024*1024});
+  const result=spawnSync(process.execPath,['--v8-pool-size=1','--max-old-space-size=256','-e',bootstrap,'migration'],{input:JSON.stringify({scripts:bundle.scripts,request}),encoding:'utf8',timeout:25000,maxBuffer:32*1024*1024});
   assert.equal(result.status,0,result.stderr);const report=JSON.parse(result.stdout);
   assert.equal(report.version,2);assert.equal(report.waves.length,1);assert.equal(report.waves[0].length,6);assert.equal(report.waves[0].filter(u=>u.boss).length,2);assert.equal(report.total_n,6);
   assert(report.events.some(e=>/^m\d+-s\d+$/.test(e.skill_key||'')),'monster abilities were not executed');

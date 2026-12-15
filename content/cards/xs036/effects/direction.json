@@ -1,0 +1,53 @@
+{
+  "cardId": "xs036",
+  "atlasId": "xs036",
+  "name": "房晚墨",
+  "element": "ice",
+  "role": "control",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 寒弓霜息",
+  "subPalette": {
+    "key": "r5_ice_glass_bow",
+    "label": "寒弓霜息",
+    "primary": "#78B9F0",
+    "accent": "#E8F7FF",
+    "tone": "#16243B",
+    "vignette": "#2A4670",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "寒弓刃",
+      "skillText": "各造成 140% 物攻 并添加 1 层寒意；对已有寒意者 60% 概率沉默 1 回合。 【沧雷重构】寒弓冰矢整列叠寒挂潮湿，快速触发冻结并为雷系队友打开「沧雷超导」窗口。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "寒弓连发晶蓝冰矢贯穿敌列，叠加寒意潮湿冻结前排",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs036-skill-2",
+      "skillName": "玻璃走息",
+      "skillText": "造成 140% 特攻 并各加 1 层寒意；最低怒气目标额外沉默 1 回合。 【沧雷重构】玻璃霜息笼罩全体高频冻结，与感电共振引发「沧雷超导」碎盾抽怒。",
+      "mood": "rage",
+      "branchTag": "xs036-skill-2-rage",
+      "visualDirection": "琉璃霜息席卷敌方全体高频冻结，与感电共振爆开超导冰雷碎镜",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

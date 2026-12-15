@@ -1,0 +1,53 @@
+{
+  "cardId": "xs187",
+  "atlasId": "xs187",
+  "name": "艾鹤年",
+  "element": "steel",
+  "role": "assault",
+  "batch": 22,
+  "archetype": "终焉三神 · 永夜雾界（60%灭盾 · 34%铁律 · 维度剥离）",
+  "mechanic": "终焉三神 · 永夜雾界（60%灭盾 · 34%铁律 · 维度剥离） · 极意维度斩",
+  "subPalette": {
+    "key": "r7_steel_dimension_edge",
+    "label": "极意维度斩",
+    "primary": "#66B8F5",
+    "accent": "#FF6685",
+    "tone": "#131D30",
+    "vignette": "#421C38",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "认己极",
+      "skillText": "登记以本人为一端的有效磁极。 【终焉重构】终焉剑极！认己极无视星墙嘲讽直接清零目标护盾，将护盾化为维度裂伤斩向极限主C！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "认己极无视星墙嘲讽直接清零护盾，化作维度裂伤斩向极限主C",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs187-skill-2",
+      "skillName": "舍牵",
+      "skillText": "解除原极，正面目标失去至多180%本人物攻的数值盾，拆盾不会造成生命伤害。 【终焉重构】舍牵终焉维度斩！对敌最高攻追加14%最大生命真伤+清零全场护盾，越级+15级照样一剑斩首！",
+      "mood": "rage",
+      "branchTag": "xs187-skill-2-rage",
+      "visualDirection": "舍牵终焉维度斩撕裂苍穹，清零全场护盾并对敌主C追加14%最大生命真伤斩首",
+      "durationMs": 3680,
+      "hitTimes": [
+        1900
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

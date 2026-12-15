@@ -1,0 +1,98 @@
+{
+  "cardId": "xs046",
+  "batch": 4,
+  "entries": [
+    {
+      "name": "戚流釉",
+      "skillKey": "skill",
+      "skillName": "釉入旧火",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs046-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch04.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "fire_kiln_crimson",
+      "palette": {
+        "primary": "#E8473C",
+        "accent": "#FFD599",
+        "tone": "#2E1418",
+        "vignette": "#6B1C24"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2E1418",
+        "vignette": "#6B1C24",
+        "rim": "#FF7666",
+        "accent": "#FFD599",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2560,
+      "hitTimes": [
+        1320
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "戚流釉",
+      "skillKey": "xs046-skill-2",
+      "skillName": "红雨追裂",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs046-ult-default",
+      "file": "assets/fx/sequence-v2/xs046-skill-2-batch04.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "fire_kiln_crimson",
+      "palette": {
+        "primary": "#E8473C",
+        "accent": "#FFD599",
+        "tone": "#2E1418",
+        "vignette": "#6B1C24"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2E1418",
+        "vignette": "#6B1C24",
+        "rim": "#FF7666",
+        "accent": "#FFD599",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3450,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

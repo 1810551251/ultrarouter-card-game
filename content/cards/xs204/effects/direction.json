@@ -1,0 +1,53 @@
+{
+  "cardId": "xs204",
+  "atlasId": "xs204",
+  "name": "阮贼鹊",
+  "element": "dark",
+  "role": "assault",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 贼鹊窃壁",
+  "subPalette": {
+    "key": "r5_dark_magpie_heist",
+    "label": "贼鹊窃壁",
+    "primary": "#8A5EE6",
+    "accent": "#FFD978",
+    "tone": "#1B142E",
+    "vignette": "#3A2663",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "中门取物",
+      "skillText": "站②时可无视嘲讽但仍按前排规则，对1人造成140%物攻伤害；窃取其1个可驱散增益，优先数值盾，盾量最多180%本人主攻，存作赃物2轮。每人只存1件，新件替换旧件。其他格只能驱散该增益，不能据为己有。 【逆衡重构】星墙头号梦魇！无视嘲讽没收星墙45%护盾与嘲讽转给己方，并向敌方主C补刀斩首！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "暗紫鹊影无视嘲讽直探中门，当面没收星墙护盾与嘲讽转交己方",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs204-skill-2",
+      "skillName": "散财",
+      "skillText": "把赃物交给1名友方并延长1轮，原效果不可再偷；若目标同列前排为守护，保留100%数值，否则保留50%。无赃物时只给120%物攻盾1轮。 【逆衡重构】散财将强夺的65%敌方巨盾戴在己方身上，同时发动「逆衡斩首」无视护盾直切主核！",
+      "mood": "rage",
+      "branchTag": "xs204-skill-2-rage",
+      "visualDirection": "散财光羽漫天飞舞，将抢来的巨额护盾套满己方并反手斩首敌核",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs179",
+  "batch": 4,
+  "entries": [
+    {
+      "name": "葛枣",
+      "skillKey": "skill",
+      "skillName": "摸住霜",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs179-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch04.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "ice_vault_silver",
+      "palette": {
+        "primary": "#8CD4F2",
+        "accent": "#F7FDFF",
+        "tone": "#1A2D40",
+        "vignette": "#315475"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#1A2D40",
+        "vignette": "#315475",
+        "rim": "#B8E8FF",
+        "accent": "#F7FDFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2520,
+      "hitTimes": [
+        1260
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "葛枣",
+      "skillKey": "xs179-skill-2",
+      "skillName": "忍手",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs179-ult-default",
+      "file": "assets/fx/sequence-v2/xs179-skill-2-batch04.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "ice_vault_silver",
+      "palette": {
+        "primary": "#8CD4F2",
+        "accent": "#F7FDFF",
+        "tone": "#1A2D40",
+        "vignette": "#315475"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#1A2D40",
+        "vignette": "#315475",
+        "rim": "#B8E8FF",
+        "accent": "#F7FDFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3320,
+      "hitTimes": [
+        1660
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs247",
+  "atlasId": "xs247",
+  "name": "谢值班",
+  "element": "star",
+  "role": "support",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 四司总律",
+  "subPalette": {
+    "key": "r7_star_four_duties",
+    "label": "四司总律",
+    "primary": "#9C85F0",
+    "accent": "#FFE89E",
+    "tone": "#1B173B",
+    "vignette": "#382F78",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "今日谁值班",
+      "skillText": "本人⑥且①守护、②突击、④术师、⑤支援均存活时，选1种值班持续1轮：守护班全队直接减伤15%；突击班全队普攻伤害+20%；术师班全队本轮首次伤害小技能追加目标最大生命3%真实伤害，上限来源主攻80%；支援班全队各8怒并各清1减益。每轮最多开1班，追加伤害全队仅1次。 【时劫重构】今日谁值班统筹攻防回怒，刻录敌方「时债」等待回合末复利二次核爆！",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "今日谁值班统筹全阵攻防回怒，刻录敌方时债静待复利二爆",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs247-skill-2",
+      "skillName": "四司总律",
+      "skillText": "【时劫重构】【觉醒必杀】四司总律！全屏裁决驱散敌盾、抽怒减速，并触发「时劫偷回」永动连打！",
+      "mood": "rage",
+      "branchTag": "xs247-skill-2-rage",
+      "visualDirection": "四司总律全屏星律裁决驱散敌盾抽怒，驱动永动再动轮回",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

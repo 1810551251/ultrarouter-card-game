@@ -90,7 +90,7 @@ async function quickHeroUpgrade(levels) {
     }
   } finally {
     heroQuickFeedBusy = false;
-    if (currentWorkshop() === view && document.querySelector('#modal-mask:not(.hidden) .hero-workshop')) paintWorkshop();
+    if (currentWorkshop() === view && visibleWorkshop()) paintWorkshop();
   }
 }
 
@@ -209,8 +209,7 @@ function openArtifactSubmodal(girlId, kind = "gems", slot = 1, mode = "equip") {
   if (!requireGame() || !SAVE.girls[girlId]?.star || !["gems", "chips", "curios"].includes(kind)) return;
   wsSubmodalPainting = true;
   try {
-    const modalHidden = document.getElementById("modal-mask")?.classList.contains("hidden");
-    if (modalHidden || currentWorkshop()?.id !== girlId) openWorkshop(girlId, kind);
+    if (!visibleWorkshop() || currentWorkshop()?.id !== girlId) openWorkshop(girlId, kind);
     const view = currentWorkshop();
     if (!view) return;
     view.tab = kind;

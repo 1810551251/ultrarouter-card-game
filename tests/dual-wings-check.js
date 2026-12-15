@@ -5,7 +5,7 @@ function fixture(t){
  const girls=Array.from({length:13},(_,i)=>({id:'c'+i,name:'成员'+i}));
  const save={stamina:30,cleared:{s6:true},girls:Object.fromEntries(girls.map(g=>[g.id,{level:60,star:5}])),progression:{trial_squad:['c0','c1','c2'],reserve_squad:['c3','c4','c5'],dual_wings:{week:'2026-W49',revision:7,phase:0,candidates:['barrier','venom','fury'],gold_paid:700,dust_paid:8,refunded:5,intel:0,will:0}}};
  const store={sessionEpoch:1,ready:()=>true,serverNow:()=>1000,profile:{progression:{dual_tiers:tiers,features:{dual:true}}},mutate:async(a,f)=>{calls.push([a,JSON.parse(JSON.stringify(f))]);return {};}};
- const ctx=vm.createContext({GAME_GOLD_UNIT:1,SAVE:save,Store:store,GIRLS:girls,document:dom.window.document,window:dom.window,esc:s=>String(s),toast:s=>messages.push(s),renderGrowth:()=>{},showActivityBattle:r=>plays.push(r)});
+ const ctx=vm.createContext({GAME_GOLD_UNIT:10_000,SAVE:save,Store:store,GIRLS:girls,document:dom.window.document,window:dom.window,esc:s=>String(s),toast:s=>messages.push(s),renderGrowth:()=>{},showActivityBattle:r=>plays.push(r)});
  const api=vm.runInContext(fs.readFileSync('frontend/js/features/progression/dual-wings.js','utf8')+';({growthDualWingsMarkup,prepareDualWings,replaceDualWing,fightDualWing,selectDualTier,stopDualWingsView})',ctx);
  const render=()=>dom.window.document.querySelector('main').innerHTML=api.growthDualWingsMarkup();render();return {save,store,calls,plays,messages,api,doc:dom.window.document,render};
 }

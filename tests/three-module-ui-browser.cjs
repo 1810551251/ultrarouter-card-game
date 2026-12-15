@@ -121,7 +121,7 @@ async function checkButtonText(page, viewport, label, selector) {
       towerFixture.history_rewards=Store.profile.tower.milestones.map(floor=>({floor,prizes:{effort_stone:floor/25,weapon_core:floor/10},claimed:false}));
       Store.api=async()=>towerFixture;Store.applyState=()=>{};
       window.confirm=()=>{throw Error('Unexpected native confirmation');};
-    },catalog('tower_runtime'));
+    },catalog('tower_design'));
     for (const viewport of [{width:1440,height:900},{width:768,height:1024},{width:390,height:844},{width:844,height:390},{width:320,height:640}]) {
       await page.setViewportSize(viewport);
       await page.evaluate(()=>{closeModal();nav('page-bag');});

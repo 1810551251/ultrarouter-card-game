@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs151-skill-1",
       "name": "摸尾牌",
-      "desc": "挂钩已工作的可撤机关，自然卸班时收一枚工种痕。",
+      "desc": "挂钩已工作的可撤机关，自然卸班时收一枚工种痕。 【机梦重构】铁舌收件充能机魂+回血护盾，协同全阵轮末自动蜂群穿盾集火！",
       "targetDescription": "一具己方侧位工作件",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs151-skill-2",
       "name": "收铁舌",
-      "desc": "提前卸下机关收一旧件，本次卸收只结一次。",
+      "desc": "提前卸下机关收一旧件，本次卸收只结一次。 【机梦重构】收铁舌引爆万机充能发动穿盾蜂群齐射，破甲20%+碎盾70%直击主核！",
       "targetDescription": "挂钩的可撤工作件",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "摸尾牌",
         "type": "小技能",
         "target": "一具己方侧位工作件",
-        "text": "挂钩已工作的可撤机关，自然卸班时收一枚工种痕。",
+        "text": "挂钩已工作的可撤机关，自然卸班时收一枚工种痕。 【机梦重构】铁舌收件充能机魂+回血护盾，协同全阵轮末自动蜂群穿盾集火！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -233,7 +233,7 @@
         "name": "收铁舌",
         "type": "必杀",
         "target": "挂钩的可撤工作件",
-        "text": "提前卸下机关收一旧件，本次卸收只结一次。",
+        "text": "提前卸下机关收一旧件，本次卸收只结一次。 【机梦重构】收铁舌引爆万机充能发动穿盾蜂群齐射，破甲20%+碎盾70%直击主核！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -347,8 +347,8 @@
       }
     },
     "mechanic": {
-      "title": "遗蜕／亡灵",
-      "summary": "布舌留最后一趟活，铁舌留能再装的件；一只尾篮只够钩回一样。",
+      "title": "遗蜕／亡灵 · 梦魇机工（万机蜂群 · 假面替死）",
+      "summary": "【万机噬梦】敌方每次获得护盾或回合结束时，同队≥2名梦魇机工自动召唤蜂群弹幕无视嘲讽集火敌方最高盾与最高攻，附带50%~70%碎盾与破甲睡眠；同队在场时每名友方首次濒死触发【假面替死】保留25%生命并获20%最大生命护盾！（克制星墙：星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设；克制极限流：全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀）",
       "highlights": [
         "工坊继件",
         "择材",
@@ -382,10 +382,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "self hook",
-    "ultimate": "self dismantle"
+    "small": "col p175 armor weaken",
+    "ultimate": "all p195 pierce30 strip"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 11,
+    "archetype": "swarm_nightmare",
+    "archetypeName": "梦魇机工（万机蜂群 · 假面替死）",
+    "synergyRole": "enabler",
+    "antiStarWall": "星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设",
+    "antiHypercarry": "全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs041",
+  "atlasId": "xs041",
+  "name": "甘檐声",
+  "element": "fire",
+  "role": "assault",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 断舷烈潮",
+  "subPalette": {
+    "key": "r5_fire_hull_breaker",
+    "label": "断舷烈潮",
+    "primary": "#E84B35",
+    "accent": "#FFE19C",
+    "tone": "#2B1519",
+    "vignette": "#6B1F24",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "敲骨海震",
+      "skillText": "170% 物攻；前排 +60%，并有 70% 概率破甲 2 回合；全体附潮湿 1 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【焚毒重构】命中必附加灼烧与中毒并碎裂45%护盾；若目标同时带火与毒，立即触发「烈毒燃爆」将敌方护盾炸为全体真实伤害！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "炽红断舷火焰与沸腾海潮震击敌阵，同时烙下灼烧、中毒并震碎护盾",
+      "durationMs": 2480,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs041-skill-2",
+      "skillName": "裂响递手·断舷",
+      "skillText": "220% 物攻；护盾额外损失 100% 物攻的吸收量（溢出不转生命）；前排破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【焚毒重构】全体35%破甲+高额碎盾并同步挂火毒，直接引爆全场「烈毒燃爆」与重伤禁疗，星墙群盾瞬间化作全屏炸药！",
+      "mood": "rage",
+      "branchTag": "xs041-skill-2-rage",
+      "visualDirection": "全屏赤焰怒涛翻涌，裂响巨浪横扫全体破甲并引爆烈毒燃爆碎盾焚天",
+      "durationMs": 3560,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

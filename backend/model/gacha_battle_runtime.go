@@ -5,6 +5,7 @@ package model
 import (
 	"bytes"
 	"context"
+	_ "embed"
 	"errors"
 	"fmt"
 	"io"
@@ -17,7 +18,43 @@ import (
 	"github.com/QuantumNous/new-api/common"
 )
 
-const battleNodeBootstrap = `const fs=require('node:fs'),vm=require('node:vm');const p=JSON.parse(fs.readFileSync(0,'utf8'));const h={console:{log(){},warn(){},error(){}},addEventListener(){}};h.window=h;h.globalThis=h;const c=vm.createContext(h);for(const s of p.scripts)vm.runInContext(s,c,{timeout:5000});c.request=p.request;const result=vm.runInContext('FrostNativeBattle.simulate(request)',c,{timeout:20000});process.stdout.write(JSON.stringify(result));`
+//go:embed catalogs/gacha_battle_runtime.json
+var gachaBattleRuntimeJSON []byte
+
+// Every encounter adapter reads the same immutable workbench scripts.
+var gachaBattleScripts = func() []byte {
+	var data struct {
+		Version string   `json:"sourceCombatVersion"`
+		Scripts []string `json:"scripts"`
+		Hashes  []string `json:"scriptHashes"`
+	}
+	if common.Unmarshal(gachaBattleRuntimeJSON, &data) != nil || data.Version == "" || len(data.Scripts) < 28 || len(data.Scripts) != len(data.Hashes) {
+		panic("invalid shared battle runtime")
+	}
+	return encodeGachaWorkerScripts(data.Scripts)
+}()
+
+// All modes share one worker limit and use a server-selected encounter adapter.
+var battleWorkerSlots = make(chan struct{}, 2)
+
+const battleNodeBootstrap = `
+const fs = require('node:fs'), vm = require('node:vm');
+const adapters = new Map([
+  ['native', 'FrostNativeBattle'],
+  ['migration', 'FrostMigrationServer'],
+  ['tower', 'FrostTowerServer'],
+]);
+const adapter = adapters.get(process.argv[1]);
+if (!adapter) throw Error('Invalid battle mode');
+const {scripts, request} = JSON.parse(fs.readFileSync(0, 'utf8'));
+const host = {console: {log(){}, warn(){}, error(){}}, addEventListener(){}};
+host.window = host.globalThis = host;
+const context = vm.createContext(host);
+for (const script of scripts) vm.runInContext(script, context, {timeout:5000});
+context.encounter = context[adapter];
+context.request = request;
+const result = vm.runInContext('encounter.simulate(request)', context, {timeout:20000});
+process.stdout.write(JSON.stringify(result));`
 
 var ErrGachaBattleBusy = errors.New("battle workers are busy")
 var ErrGachaBattleUnavailable = errors.New("battle worker unavailable")
@@ -30,12 +67,12 @@ func encodeGachaWorkerScripts(scripts []string) []byte {
 	return data
 }
 
-func runGachaBattleWorker(bootstrap string, scripts []byte, request any) ([]byte, error) {
+func runGachaBattleWorker(mode string, request any) ([]byte, error) {
 	wait := time.NewTimer(time.Second)
 	defer wait.Stop()
 	select {
-	case towerWorkerSlots <- struct{}{}:
-		defer func() { <-towerWorkerSlots }()
+	case battleWorkerSlots <- struct{}{}:
+		defer func() { <-battleWorkerSlots }()
 	case <-wait.C:
 		return nil, ErrGachaBattleBusy
 	}
@@ -45,8 +82,8 @@ func runGachaBattleWorker(bootstrap string, scripts []byte, request any) ([]byte
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "node", "--v8-pool-size=1", "--max-old-space-size=256", "-e", bootstrap)
-	cmd.Stdin = io.MultiReader(strings.NewReader(`{"scripts":`), bytes.NewReader(scripts), strings.NewReader(`,"request":`), bytes.NewReader(body), strings.NewReader(`}`))
+	cmd := exec.CommandContext(ctx, "node", "--v8-pool-size=1", "--max-old-space-size=256", "-e", battleNodeBootstrap, mode)
+	cmd.Stdin = io.MultiReader(strings.NewReader(`{"scripts":`), bytes.NewReader(gachaBattleScripts), strings.NewReader(`,"request":`), bytes.NewReader(body), strings.NewReader(`}`))
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
 		return nil, err
@@ -116,6 +153,9 @@ func (u *gachaCombatUnit) runtimeRow() (map[string]any, error) {
 			return nil, err
 		}
 		row["equipment"], row["star"] = equipment, own.Star
+		if role := gachaCultivation.RoleAwakening.battle(u.GirlID, own); role != nil {
+			row["roleAwakening"] = role
+		}
 		if u.starFactors.B > 0 {
 			equipment["starGrowth"] = row["starGrowth"]
 		}
@@ -130,7 +170,6 @@ func (u *gachaCombatUnit) runtimeRow() (map[string]any, error) {
 
 func (b *gachaCombat) run(starRound int) (*GachaBattleReport, error) {
 	// Every production mode uses the source rules, including original cards.
-	// The old native fight helper remains for historical unit-level fixtures.
 	rows := make([][]map[string]any, len(b.waves)+1)
 	for i, team := range append([][]*gachaCombatUnit{b.allies}, b.waves...) {
 		for _, u := range team {
@@ -155,9 +194,7 @@ func (b *gachaCombat) run(starRound int) (*GachaBattleReport, error) {
 		mechanics[key] = b.dualMechanicStrength(key)
 	}
 	request := map[string]any{"allies": rows[0], "waves": rows[1:], "seed": b.rng.Uint32(), "roundLimit": limit, "starRound": starRound, "pvp": b.pvp, "mechanics": mechanics, "dual": b.dual != nil, "guildAfflictions": b.guildAfflictions}
-	// The importer appends the native adapter to the same versioned source used
-	// by migration; no second hand-maintained copy of character mechanics exists.
-	data, err := runGachaBattleWorker(battleNodeBootstrap, gachaMigrationScripts, request)
+	data, err := runGachaBattleWorker("native", request)
 	if err != nil {
 		return nil, err
 	}

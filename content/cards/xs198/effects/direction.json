@@ -1,0 +1,53 @@
+{
+  "cardId": "xs198",
+  "atlasId": "xs198",
+  "name": "罗瞭望",
+  "element": "star",
+  "role": "support",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 猎灯合围",
+  "subPalette": {
+    "key": "r6_star_watchtower_hunt",
+    "label": "猎灯合围",
+    "primary": "#B88CF0",
+    "accent": "#FFE694",
+    "tone": "#1F1738",
+    "vignette": "#422F73",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "挂猎灯",
+      "skillText": "站⑤时选敌方1人挂猎印2轮，全队仅1枚；无视前排但不越过潜行。随后造成80%特攻伤害。已有猎印时换标会先移除旧印。 【星工重构】挂猎灯标定集火目标+敌盾-42%，触发「星工天网」穿盾合围！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "挂猎灯标定集火目标+敌盾-42%，触发星工天网穿盾合围",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs198-skill-2",
+      "skillName": "合围",
+      "skillText": "②④⑥本轮各自首次攻击猎印目标时伤害增加25%；同一目标由第2名不同队友命中时，再追加60%该队友主攻伤害，每轮仅1次。 【星工重构】合围全队增伤充怒并降下立体星焰火网，碎盾65%碾压敌阵！",
+      "mood": "rage",
+      "branchTag": "xs198-skill-2-rage",
+      "visualDirection": "合围全队增伤充怒并降下立体星焰火网，碎盾65%碾压敌阵",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

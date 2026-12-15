@@ -1,0 +1,98 @@
+{
+  "cardId": "xs256",
+  "batch": 20,
+  "entries": [
+    {
+      "name": "顾穿门",
+      "skillKey": "skill",
+      "skillName": "拔嘲闩",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs256-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch20.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_steel_taunt_breaker",
+      "palette": {
+        "primary": "#6E96BD",
+        "accent": "#FF788A",
+        "tone": "#16212E",
+        "vignette": "#3D2638"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#16212E",
+        "vignette": "#3D2638",
+        "rim": "#9BC0E0",
+        "accent": "#FF788A",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "顾穿门",
+      "skillKey": "xs256-skill-2",
+      "skillName": "断门破嘲",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs256-ult-default",
+      "file": "assets/fx/sequence-v2/xs256-skill-2-batch20.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_steel_taunt_breaker",
+      "palette": {
+        "primary": "#6E96BD",
+        "accent": "#FF788A",
+        "tone": "#16212E",
+        "vignette": "#3D2638"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#16212E",
+        "vignette": "#3D2638",
+        "rim": "#9BC0E0",
+        "accent": "#FF788A",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

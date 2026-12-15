@@ -1,0 +1,52 @@
+{
+  "cardId": "xs211",
+  "atlasId": "xs211",
+  "name": "焦熔芯",
+  "element": "fire",
+  "role": "caster",
+  "batch": 4,
+  "mechanic": "阵位④热量叠压 · 满热开炉全体喷焰",
+  "subPalette": {
+    "key": "fire_molten_core",
+    "label": "裂芯熔炉",
+    "primary": "#FF6B2B",
+    "accent": "#FFF1A8",
+    "tone": "#33150E",
+    "vignette": "#7A2B14",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "添压",
+      "skillText": "造成160%特攻伤害，随后热量+2，上限6。热量是本人资源；本人④时，每点热量令直接伤害增加5%。本技能在其他格不产热。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "裂纹炉心骤然加压，赤橙高压焰束轰向敌方同时在脚下亮起炽热炉纹",
+      "durationMs": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs211-skill-2",
+      "skillName": "开炉喷焰",
+      "skillText": "造成全体170%特攻伤害；施放前热量至少5时消耗全部热量，本次倍率提高至250%。不足5时不消耗热量。",
+      "mood": "rage",
+      "branchTag": "xs211-skill-2-rage",
+      "visualDirection": "全屏陷入熔芯红莲热浪，裂开的巨型炉心喷涌滔天赤金熔焰吞没敌方全体",
+      "durationMs": 3650,
+      "hitTimes": [
+        1920
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

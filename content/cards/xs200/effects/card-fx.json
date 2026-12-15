@@ -1,0 +1,98 @@
+{
+  "cardId": "xs200",
+  "batch": 9,
+  "entries": [
+    {
+      "name": "许断声",
+      "skillKey": "skill",
+      "skillName": "猜下一拍",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs200-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch09.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_dark_mute_tally",
+      "palette": {
+        "primary": "#8A5AC7",
+        "accent": "#F2C98A",
+        "tone": "#1B132B",
+        "vignette": "#3A235C"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B132B",
+        "vignette": "#3A235C",
+        "rim": "#B488EB",
+        "accent": "#F2C98A",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "许断声",
+      "skillKey": "xs200-skill-2",
+      "skillName": "截尾",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs200-ult-default",
+      "file": "assets/fx/sequence-v2/xs200-skill-2-batch09.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_dark_mute_tally",
+      "palette": {
+        "primary": "#8A5AC7",
+        "accent": "#F2C98A",
+        "tone": "#1B132B",
+        "vignette": "#3A235C"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B132B",
+        "vignette": "#3A235C",
+        "rim": "#B488EB",
+        "accent": "#F2C98A",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

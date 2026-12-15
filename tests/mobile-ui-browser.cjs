@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const root = path.resolve(__dirname, '..');
 const catalog = name => JSON.parse(fs.readFileSync(path.join(root, `backend/model/catalogs/gacha_${name}.json`), 'utf8'));
-const profile = Object.fromEntries(['cultivation','equipment','training','items','carry','artifact_grades','gems','chips_v4','curios','vigil','dispatch','cases','market','tower','tower_runtime','gold_draw','adventure','captain','festival'].map(name => [name,catalog(name)]));
+const profile = Object.fromEntries(['cultivation','equipment','training','items','carry','artifact_grades','gems','chips_v4','curios','vigil','dispatch','cases','market','tower','tower_design','gold_draw','adventure','captain','festival'].map(name => [name,catalog(name)]));
 const loadImages = process.env.UI_LOAD_IMAGES === '1';
 const captureDir = process.env.UI_CAPTURE_DIR;
 const report = {passed:false, imagesRead:loadImages, screenshots:0, blockedImages:0, imageResponses:0, imageFailures:[], errors:[], views:[], checks:[]};
@@ -100,12 +100,12 @@ async function seed(page) {
       daily:{date:'2026-12-09',tokenGained:1234,adventure:{round:1,cleared:2,turn:4,crew:{}},dispatch:{clock:{hints:[],guesses:[],solved:false},route:{tiles:[],track:[],status:'open',light:5,cargo:0},mirror:{roster:profile.dispatch.mirrors[0].pool,scene:0,attempts:0,won:false}}},
       dispatch:{relics:{},mosaic:{week:'2026-W50',cleared:0,marks:[0,4,8]}},casebook:{evidence:{ember:2,echo:2,key:2},endings:{}},
       progression:{marks:400,permits:20,days:[],weeks:[],reserve_squad:[],dual:{},trial_wins:{c01:3}},summon_chests:0,summon_points:0,
-      tower:{design_version:profile.tower_runtime.version,path:[],round:2,cleared:10,best:110,sweep_target:50,sweep_available:false,failed:false,chests:{},claims:{},bought:{}},
+      tower:{design_version:profile.tower_design.version,path:[],round:2,cleared:10,best:110,sweep_target:50,sweep_available:false,failed:false,chests:{},claims:{},bought:{}},
       bounty:{squads:[ids.slice(0,6),ids.slice(6,12),ids.slice(12,18)],bought:{}},skill_pool:{points:20,recovered_at:Store.serverNow(),bought:0}};
     SAVE.festival={week:'2026-W50',day:2,stamps:{},claimed:{},tries:{}};
     SAVE.daily.captain_log={date:'2026-12-09',progress:{},claimed:{},supplies:{},chests:{}};
     Store.api=async url=>{
-      if(url.includes('/tower'))return {design:profile.tower_runtime,rules:profile.tower,board:[],rank:8,next_stage:{mechanic:'mixed_tower'},next_trial:profile.tower_runtime.floors[10],history_rewards:[]};
+      if(url.includes('/tower'))return {design:profile.tower_design,rules:profile.tower,board:[],rank:8,next_stage:{mechanic:'mixed_tower'},next_trial:profile.tower_design.floors[10],history_rewards:[]};
       if(url.includes('/bounty'))return {day:{day:'2026-12-09',status:'open',round:0,wait_seconds:300},cutoff:Store.serverNow()+3600000,start:Store.serverNow()+5400000,lock_at:Store.serverNow()+5370000,can_edit:true,intent_choice:'2026-12-09:0',history:[],board:[],offers:[],rewards:[]};
       if(url.includes('/guildwar'))return {next:{id:'2026-12-14',start_at:Store.serverNow()+86400000},can_edit:true,guild:null,entries:[],history:[],board:[],matches:[],islands:[]};
       if(url.includes('/ladder'))return {me:{id:7,rank:101,best_rank:20,power:12345,squad:[],cooldown_until:0},best_rank:20,remaining:5,limit:5,total:101,next_settlement:Store.serverNow()+3600000,next_reset:Store.serverNow()+7200000,opponents:[{id:2,rank:50,name:'移动端测试对手',power:12345,squad:[]}],board:[],history:[],rewards:profile.market.ladder_rewards,best_rewards:[],mail:[]};

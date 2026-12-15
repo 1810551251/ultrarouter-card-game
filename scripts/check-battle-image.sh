@@ -18,5 +18,5 @@ exec sh "$wrapper" --run --rm --pull=never --network=none --read-only \
     --cap-drop=ALL --security-opt=no-new-privileges --memory=768m --pids-limit=128 \
     -v "$root/tests/battle-image-check.cjs:/probe/check.cjs:ro" \
     -v "$root/backend/model/gacha_battle_runtime.go:/probe/worker.go:ro" \
-    -v "$root/backend/model/catalogs/gacha_migration_runtime.json:/probe/runtime.json:ro" \
+    -v "$root/backend/model/catalogs/gacha_battle_runtime.json:/probe/runtime.json:ro" \
     --entrypoint=node "$image" --v8-pool-size=1 --max-old-space-size=256 /probe/check.cjs

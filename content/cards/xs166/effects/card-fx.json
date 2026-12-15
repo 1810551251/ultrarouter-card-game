@@ -1,0 +1,98 @@
+{
+  "cardId": "xs166",
+  "batch": 5,
+  "entries": [
+    {
+      "name": "涂白榆",
+      "skillKey": "skill",
+      "skillName": "开口",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs166-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch05.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "steel_tailor_crimson",
+      "palette": {
+        "primary": "#9BB8D1",
+        "accent": "#FF6B7F",
+        "tone": "#1D2530",
+        "vignette": "#3F2B3B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1D2530",
+        "vignette": "#3F2B3B",
+        "rim": "#C2D9ED",
+        "accent": "#FF6B7F",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2350,
+      "hitTimes": [
+        1109
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "涂白榆",
+      "skillKey": "xs166-skill-2",
+      "skillName": "跟一刀",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs166-ult-default",
+      "file": "assets/fx/sequence-v2/xs166-skill-2-batch05.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "steel_tailor_crimson",
+      "palette": {
+        "primary": "#9BB8D1",
+        "accent": "#FF6B7F",
+        "tone": "#1D2530",
+        "vignette": "#3F2B3B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1D2530",
+        "vignette": "#3F2B3B",
+        "rim": "#C2D9ED",
+        "accent": "#FF6B7F",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

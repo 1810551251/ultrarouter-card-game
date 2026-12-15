@@ -1,0 +1,53 @@
+{
+  "cardId": "xs101",
+  "atlasId": "xs101",
+  "name": "房绡生",
+  "element": "star",
+  "role": "tank",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 蜡墙烛笼",
+  "subPalette": {
+    "key": "r6_star_wax_cage",
+    "label": "蜡墙烛笼",
+    "primary": "#E6B566",
+    "accent": "#FFF5D1",
+    "tone": "#292114",
+    "vignette": "#594626",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "起蜡墙",
+      "skillText": "建立共用蜡壁：吸收240%特攻伤害、持续2回合；毒伤打墙时消耗减半，火伤打墙时消耗翻倍。蜡壁不是两份独立生命护盾。 【星工重构】A卡蜡墙控坦！起蜡墙授星笼列盾并触发「星工天网」减敌盾42%！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "起蜡墙授星笼列盾并触发星工天网减敌盾42%，A卡蜡墙控坦",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs101-skill-2",
+      "skillName": "夹烛笼",
+      "skillText": "造成 160% 特攻，80% 概率捆绑1回合；该目标受火系直接攻击后捆绑立即解除。 【星工重构】夹烛笼捆绑敌方高血核心并降下星焰合围激光碎盾65%！",
+      "mood": "rage",
+      "branchTag": "xs101-skill-2-rage",
+      "visualDirection": "夹烛笼捆绑敌方高血核心并降下星焰合围激光碎盾65%",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs180-skill-1",
       "name": "立纸",
-      "desc": "给对角友方立纸壁，拦一次符合条件的单体异能，维持至下轮末。",
+      "desc": "给对角友方立纸壁，拦一次符合条件的单体异能，维持至下轮末。 【磁狱重构】立纸构筑青壁护盾（36%限伤）并铺设破甲剧毒陷阱，专坑极限爆发流！",
       "targetDescription": "与本人构成对角的一格友方位置",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs180-skill-2",
       "name": "对角",
-      "desc": "将未耗纸壁移到新的对角占位者，保留原期限。",
+      "desc": "将未耗纸壁移到新的对角占位者，保留原期限。 【磁狱重构】对角重击穿盾65%并触发75%南北磁极传伤，前后排一起蒸发！",
       "targetDescription": "旧壁与另一处可见的己方对角格",
       "cooldown": 0,
       "rage": 100,
@@ -113,7 +113,7 @@
         "sha256": "cb7366cec706aa2ccdf32841985aa8a2d6cafd322eed1adb54d07f7f63c62b18",
         "width": 1024,
         "height": 1536,
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "file": "portrait.webp",
         "encoding": "lossless-webp"
       },
@@ -189,7 +189,7 @@
         "name": "立纸",
         "type": "小技能",
         "target": "与本人构成对角的一格友方位置",
-        "text": "给对角友方立纸壁，拦一次符合条件的单体异能，维持至下轮末。",
+        "text": "给对角友方立纸壁，拦一次符合条件的单体异能，维持至下轮末。 【磁狱重构】立纸构筑青壁护盾（36%限伤）并铺设破甲剧毒陷阱，专坑极限爆发流！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -208,7 +208,7 @@
         "name": "对角",
         "type": "必杀",
         "target": "旧壁与另一处可见的己方对角格",
-        "text": "将未耗纸壁移到新的对角占位者，保留原期限。",
+        "text": "将未耗纸壁移到新的对角占位者，保留原期限。 【磁狱重构】对角重击穿盾65%并触发75%南北磁极传伤，前后排一起蒸发！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -314,8 +314,8 @@
       }
     },
     "mechanic": {
-      "title": "偏转护壁",
-      "summary": "低费竖纸，贵的是改在这一刻护谁。对手也能先用小术挑破它。",
+      "title": "偏转护壁 · 磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+      "summary": "【南北磁狱 & 九宫雷桩】在前排大盾与后排最高攻间强行钉入磁极：击打星墙造成的75%伤害化为无视护盾防御的磁暴真伤直接传导至后排极限主C！敌方每次开盾立即踩爆「九宫雷桩」遭穿盾炸雷+65%碎盾；叠加30%破甲、剧毒重伤、轮末毒棘齐射与36%单次承伤上限！（克制星墙：星墙开嘲讽挨打反而把75%伤害传导劈死自家主C，开盾即踩雷炸裂；克制极限流：36%铁壁限伤+磁极传伤+主C眩晕捆绑，躲在后排一样被磁暴活活震死）",
       "highlights": [
         "对角",
         "一次异能",
@@ -348,10 +348,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "ownDiag paper",
-    "ultimate": "self fold"
+    "small": "front p165 shield115",
+    "ultimate": "col p215 poison2 strip"
   },
   "combatProfile": "company",
+  "round7Overhaul": {
+    "version": 1,
+    "batch": 21,
+    "archetype": "magnet_prison",
+    "archetypeName": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+    "synergyRole": "anchor",
+    "antiStarWall": "星墙开嘲讽挨打反而把75%伤害传导劈死自家主C，开盾即踩雷炸裂",
+    "antiHypercarry": "36%铁壁限伤+磁极传伤+主C眩晕捆绑，躲在后排一样被磁暴活活震死"
+  },
   "cultivationRole": "tank",
   "cultivationSkill": {
     "name": "立纸",

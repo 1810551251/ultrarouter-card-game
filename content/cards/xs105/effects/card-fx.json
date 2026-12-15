@@ -1,0 +1,98 @@
+{
+  "cardId": "xs105",
+  "batch": 14,
+  "entries": [
+    {
+      "name": "柳黛舟",
+      "skillKey": "skill",
+      "skillName": "疑黑",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs105-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch14.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_dark_jade_skiff",
+      "palette": {
+        "primary": "#6E5CC4",
+        "accent": "#70E8B0",
+        "tone": "#151329",
+        "vignette": "#2C2457"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#151329",
+        "vignette": "#2C2457",
+        "rim": "#9A8AE8",
+        "accent": "#70E8B0",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "柳黛舟",
+      "skillKey": "xs105-skill-2",
+      "skillName": "止争绿",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs105-ult-default",
+      "file": "assets/fx/sequence-v2/xs105-skill-2-batch14.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_dark_jade_skiff",
+      "palette": {
+        "primary": "#6E5CC4",
+        "accent": "#70E8B0",
+        "tone": "#151329",
+        "vignette": "#2C2457"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#151329",
+        "vignette": "#2C2457",
+        "rim": "#9A8AE8",
+        "accent": "#70E8B0",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

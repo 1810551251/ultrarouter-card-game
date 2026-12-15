@@ -1,0 +1,53 @@
+{
+  "cardId": "xs125",
+  "atlasId": "xs125",
+  "name": "麦青杏",
+  "element": "fire",
+  "role": "control",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 甜牢糖阶",
+  "subPalette": {
+    "key": "r7_fire_sugar_prison",
+    "label": "甜牢糖阶",
+    "primary": "#F27D4B",
+    "accent": "#FFF0B8",
+    "tone": "#2E1A14",
+    "vignette": "#693420",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "拉糖阶",
+      "skillText": "160% 特攻，80% 概率捆绑 1 回合；自身获得 10% 最大生命护盾；捆绑成功时与同列一人连丝线 1 回合。 【因果重构】拉糖阶牵丝捆绑敌方高血并偷录护盾入镜匣，反手轰炸敌阵！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "拉糖阶炽亮糖丝捆绑敌方高血并偷录护盾入因果镜匣",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs125-skill-2",
+      "skillName": "甜牢收口",
+      "skillText": "230% 特攻；目标被捆绑时，添加窒息倒计时 1 次行动，到期再受 100% 特攻。 【因果重构】甜牢收口反转敌盾80%+触发「因果倒置」，令星墙与极限核双双崩溃！",
+      "mood": "rage",
+      "branchTag": "xs125-skill-2-rage",
+      "visualDirection": "甜牢收口赤金糖牢轰然坍缩，反转80%敌盾并引爆因果倒置",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

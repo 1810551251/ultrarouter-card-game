@@ -559,6 +559,9 @@ func (before gachaCardSpend) record(state *GachaGameState, i GachaActionIntent) 
 }
 
 func resetGachaCard(state *GachaGameState, girl *GachaGirl, own *GachaOwnedGirl, out *GachaActionResult, dismantle bool) error {
+	if state.ChipForge != nil && state.ChipForge.GirlID == girl.ID {
+		return ErrGachaCultivationLocked
+	}
 	trained := own.Investment != nil && len(own.Investment.Paid) > 0 || own.Level != 1 || own.Exp != 0 || own.Star != gachaInitialStars(girl) || own.Vigil != nil || own.Training != nil || own.Sockets > 0 || own.Potential > 0 || own.WeaponLevel > 0 || len(own.Equipment) > 0 || own.Awakening > 0 || own.Talent != "" || len(own.IVValues) > 0
 	if !trained && !dismantle {
 		return ErrGachaCultivationLocked

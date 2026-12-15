@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs162-skill-1",
       "name": "落旧畦",
-      "desc": "记下一个试种格。",
+      "desc": "记下一个试种格。 【焚毒重构】将敌方残余护盾烧为灼烧，并为我方血量最低队友翠绿回血+套上晴焰余烬盾。",
       "targetDescription": "一个可见的敌方固定格",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs162-skill-2",
       "name": "翻盆",
-      "desc": "实付一层活余烬，放弃余跳，原格现占位者获得一层每跳30%特攻、持续3跳的梨斑。",
+      "desc": "实付一层活余烬，放弃余跳，原格现占位者获得一层每跳30%特攻、持续3跳的梨斑。 【焚毒重构】翻盆倾焰席卷敌阵、碎裂85%护盾并引爆「烈毒燃爆」，同时为己方伤员大额回血护盾。",
       "targetDescription": "一层活余烬与旧畦内的一名敌方",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "落旧畦",
         "type": "小技能",
         "target": "一个可见的敌方固定格",
-        "text": "记下一个试种格。",
+        "text": "记下一个试种格。 【焚毒重构】将敌方残余护盾烧为灼烧，并为我方血量最低队友翠绿回血+套上晴焰余烬盾。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -233,7 +233,7 @@
         "name": "翻盆",
         "type": "必杀",
         "target": "一层活余烬与旧畦内的一名敌方",
-        "text": "实付一层活余烬，放弃余跳，原格现占位者获得一层每跳30%特攻、持续3跳的梨斑。",
+        "text": "实付一层活余烬，放弃余跳，原格现占位者获得一层每跳30%特攻、持续3跳的梨斑。 【焚毒重构】翻盆倾焰席卷敌阵、碎裂85%护盾并引爆「烈毒燃爆」，同时为己方伤员大额回血护盾。",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -347,8 +347,8 @@
       }
     },
     "mechanic": {
-      "title": "余烬点燃",
-      "summary": "先认一畦，再决定把哪一层火彻底熄掉；同一盆热不能又养青又暖花。",
+      "title": "余烬点燃 · 焚毒爆裂（火+毒 · 裂盾融甲）",
+      "summary": "【烈毒燃爆】目标同时身负「灼烧」与「中毒/梨斑/疫」时即刻引爆：粉碎目标100%当前护盾，将粉碎盾量×85%+施法主攻×88%~125%化为无视防御的烈毒真伤溅射敌方全体，并附加重伤与25%破甲；同队≥2名焚毒成员时敌方护盾获取-30%、我方对持盾目标伤害+35%。（克制星墙：星墙群盾越厚、烈毒燃爆全屏溅射伤害越毁灭，彻底反噬群盾流；克制极限流：重伤封疗+破甲穿盾真伤直接融化护盾保护下的极限主核）",
       "highlights": [
         "毒蚀",
         "梨斑",
@@ -382,10 +382,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "one plot",
-    "ultimate": "self transplant"
+    "small": "front m130 burn strip",
+    "ultimate": "all m175 burn strip"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 7,
+    "archetype": "pyro_venom",
+    "archetypeName": "焚毒爆裂（火+毒 · 裂盾融甲）",
+    "synergyRole": "enabler",
+    "subElement": "fire",
+    "antiStarWall": "星墙群盾越厚、烈毒燃爆全屏溅射伤害越毁灭，彻底反噬群盾流",
+    "antiHypercarry": "重伤封疗+破甲穿盾真伤直接融化护盾保护下的极限主核"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

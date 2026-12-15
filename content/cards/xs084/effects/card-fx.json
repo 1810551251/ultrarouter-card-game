@@ -1,0 +1,98 @@
+{
+  "cardId": "xs084",
+  "batch": 11,
+  "entries": [
+    {
+      "name": "桑厘",
+      "skillKey": "skill",
+      "skillName": "过梁",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs084-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch11.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_overload_beam",
+      "palette": {
+        "primary": "#6E94FF",
+        "accent": "#FFE678",
+        "tone": "#151E3D",
+        "vignette": "#2A3C7A"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#151E3D",
+        "vignette": "#2A3C7A",
+        "rim": "#9CB8FF",
+        "accent": "#FFE678",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "桑厘",
+      "skillKey": "xs084-skill-2",
+      "skillName": "超载束",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs084-ult-default",
+      "file": "assets/fx/sequence-v2/xs084-skill-2-batch11.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_overload_beam",
+      "palette": {
+        "primary": "#6E94FF",
+        "accent": "#FFE678",
+        "tone": "#151E3D",
+        "vignette": "#2A3C7A"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#151E3D",
+        "vignette": "#2A3C7A",
+        "rim": "#9CB8FF",
+        "accent": "#FFE678",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

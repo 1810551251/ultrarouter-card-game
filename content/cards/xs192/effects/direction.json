@@ -1,0 +1,53 @@
+{
+  "cardId": "xs192",
+  "atlasId": "xs192",
+  "name": "夏秧",
+  "element": "steel",
+  "role": "support",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 验簿强拆",
+  "subPalette": {
+    "key": "r5_steel_audit_break",
+    "label": "验簿强拆",
+    "primary": "#88B0C9",
+    "accent": "#FFE399",
+    "tone": "#192530",
+    "vignette": "#334A5E",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "验旧簿",
+      "skillText": "查验已工作且卸班的旧机号。 【星律重构】验旧簿清算敌方增益并在「星穹神域」下削减敌盾45%，累积终裁星律！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "验旧簿清算敌方最高攻增益并破甲削盾，星墙防线应声崩裂",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs192-skill-2",
+      "skillName": "拆一次",
+      "skillText": "优先拆成一枚同类零件，仓满时可让另一具同类机关以60%原强度接一道工作，每个机号只拆一次。 【星律重构】拆一次强夺敌方80%护盾转给己方，并降下「星穹终裁」全体穿盾爆破与回血净化！",
+      "mood": "rage",
+      "branchTag": "xs192-skill-2-rage",
+      "visualDirection": "拆一次高穿防钢波席卷全体，掠夺80%护盾并引爆星穹终裁",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

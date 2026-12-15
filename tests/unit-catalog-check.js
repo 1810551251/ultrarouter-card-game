@@ -12,7 +12,7 @@ const catalog = json("backend/model/catalogs/gacha_catalog.json");
 const context = vm.createContext({});
 vm.runInContext(read("frontend/js/data/data.js") + ";globalThis.units = { GIRLS, CODEX_PREVIEWS, ENEMY_TPL, UNIT_ASSET_ALIASES, unitAsset };", context);
 
-test("card-owned definitions agree with both runtime catalogs and own their artwork", () => {
+test("card-owned definitions agree with the client and server catalogs and own their artwork", () => {
   const groups = {}, aliases = {}, identities = new Set();
   for (const [group, filename] of Object.entries({ cards: "card.json", enemies: "enemy.json", bosses: "boss.json" })) {
     const directory = `content/${group}`;

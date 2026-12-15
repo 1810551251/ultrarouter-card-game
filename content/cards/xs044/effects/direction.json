@@ -1,0 +1,52 @@
+{
+  "cardId": "xs044",
+  "atlasId": "xs044",
+  "name": "施凝脂",
+  "element": "dark",
+  "role": "control",
+  "batch": 5,
+  "mechanic": "自认成壳石化减攻 · 碎跟破石化蜡封",
+  "subPalette": {
+    "key": "dark_wax_ivory",
+    "label": "错模凝脂",
+    "primary": "#A688C4",
+    "accent": "#FAF0DC",
+    "tone": "#211A2B",
+    "vignette": "#463459",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "自认成壳",
+      "skillText": "240% 特攻，75% 概率石化 1 回合；未石化时改为双攻 -20%（2 回合）并 -15 怒。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "象牙凝脂白蜡与幽紫暗雾裹向目标，凝结成冰冷硬壳试图石化敌影",
+      "durationMs": 2520,
+      "hitTimes": [
+        1309
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs044-skill-2",
+      "skillName": "碎跟",
+      "skillText": "300% 物攻；石化目标追 120% 物攻并解除石化；未石化目标有 40% 概率「蜡封」，使其下次小技能冷却 +1。",
+      "mood": "rage",
+      "branchTag": "xs044-skill-2-rage",
+      "visualDirection": "幽紫蜡壳轰然崩裂，凌厉跟击震碎漫天象牙白瓷蜡片与紫雾封印",
+      "durationMs": 3680,
+      "hitTimes": [
+        2029
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

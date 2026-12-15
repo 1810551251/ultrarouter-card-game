@@ -1,0 +1,98 @@
+{
+  "cardId": "xs224",
+  "batch": 17,
+  "entries": [
+    {
+      "name": "邵穿云",
+      "skillKey": "skill",
+      "skillName": "穿云尺",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs224-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch17.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_steel_cloud_ruler",
+      "palette": {
+        "primary": "#6EB2DE",
+        "accent": "#FFF2B0",
+        "tone": "#142636",
+        "vignette": "#264B6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#142636",
+        "vignette": "#264B6B",
+        "rim": "#9ED4F5",
+        "accent": "#FFF2B0",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "邵穿云",
+      "skillKey": "xs224-skill-2",
+      "skillName": "量到尽头",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs224-ult-default",
+      "file": "assets/fx/sequence-v2/xs224-skill-2-batch17.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_cloud_ruler",
+      "palette": {
+        "primary": "#6EB2DE",
+        "accent": "#FFF2B0",
+        "tone": "#142636",
+        "vignette": "#264B6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#142636",
+        "vignette": "#264B6B",
+        "rim": "#9ED4F5",
+        "accent": "#FFF2B0",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

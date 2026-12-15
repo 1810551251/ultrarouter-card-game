@@ -1,0 +1,53 @@
+{
+  "cardId": "xs143",
+  "atlasId": "xs143",
+  "name": "温荇",
+  "element": "plant",
+  "role": "support",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 试肘交趟",
+  "subPalette": {
+    "key": "r5_plant_relay_trace",
+    "label": "试肘交趟",
+    "primary": "#45C98E",
+    "accent": "#E3FFCC",
+    "tone": "#122E23",
+    "vignette": "#205740",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "试肘",
+      "skillText": "登记最多两名友方，普攻实伤记推，主动实疗记扶，真实退场后收痕，手持2枚。每场首次队友的主动治疗为登记者实际回血时，另把一枚扶痕补入队仓。 【机梦重构】登记遗痕为万机充能+翠绿回血授盾，同队触发「假面替死」全员首死免疫秒杀！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "翠影机纹轻落队友身侧翠绿回血授盾，同时为万机充能蓄势",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs143-skill-2",
+      "skillName": "交趟",
+      "skillText": "将手中遗痕移入队仓，上限4枚，每轮最多入仓2枚。 【机梦重构】交趟大幅回血护阵并引爆「万机噬梦齐射」，无视嘲讽粉碎70%护盾并催眠主C！",
+      "mood": "normal",
+      "branchTag": "xs143-skill-2-normal",
+      "visualDirection": "交趟全队续航净化，并召唤万机蜂群弹幕无视嘲讽轰碎敌方护盾",
+      "durationMs": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

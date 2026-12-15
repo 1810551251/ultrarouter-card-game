@@ -1,0 +1,98 @@
+{
+  "cardId": "xs163",
+  "batch": 4,
+  "entries": [
+    {
+      "name": "苏焙月",
+      "skillKey": "skill",
+      "skillName": "看末边",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs163-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch04.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "fire_moon_cinder",
+      "palette": {
+        "primary": "#E6684C",
+        "accent": "#FFE8B8",
+        "tone": "#2B1B22",
+        "vignette": "#5E2E39"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1B22",
+        "vignette": "#5E2E39",
+        "rim": "#FA967D",
+        "accent": "#FFE8B8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2520,
+      "hitTimes": [
+        1260
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "苏焙月",
+      "skillKey": "xs163-skill-2",
+      "skillName": "撮余火",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs163-ult-default",
+      "file": "assets/fx/sequence-v2/xs163-skill-2-batch04.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "fire_moon_cinder",
+      "palette": {
+        "primary": "#E6684C",
+        "accent": "#FFE8B8",
+        "tone": "#2B1B22",
+        "vignette": "#5E2E39"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1B22",
+        "vignette": "#5E2E39",
+        "rim": "#FA967D",
+        "accent": "#FFE8B8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1900
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

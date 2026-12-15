@@ -1,0 +1,53 @@
+{
+  "cardId": "xs141",
+  "atlasId": "xs141",
+  "name": "黎梭音",
+  "element": "dark",
+  "role": "control",
+  "batch": 3,
+  "mechanic": "戏台活扣线标 · 混乱减攻 / 线轴倒卷白幕驱散",
+  "subPalette": {
+    "key": "dark_puppet_lilac",
+    "label": "戏幕藕银",
+    "primary": "#9E78C4",
+    "accent": "#F1E8FF",
+    "tone": "#22172E",
+    "vignette": "#483063",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "错手活扣",
+      "skillText": "【牵线】造成150%特攻，附加可净化的线标2次目标行动，并以65%基础概率混乱1次行动；目标已有捆绑时混乱基础概率提高10个百分点。无效与无敌可阻止整次牵线，控制保护仍能阻止混乱。\n【接不上也有代价】伤害成功但混乱因抵抗或控制保护失败时，目标双攻降低15%持续1次行动；不对已成功混乱者再附减攻。线标同时最多2人，新标优先替换最早的旧标，不能延长已有硬控或混乱。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "幽藕紫戏台暗幕垂落，数道锐利月白傀儡丝线交叉扣紧目标肩腕，凝成悬垂活扣线标并泛起迷乱紫晕",
+      "durationMs": 2400,
+      "hitTimes": [
+        1150
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs141-skill-2",
+      "skillName": "倒卷白幕",
+      "skillText": "【白线浪潮】消耗100怒气，对敌方后排各造成190%特攻；命中线标目标时额外35%特攻，每人一次。没有后排则攻击前排，不能自由越过无敌重新找人。\n【收紧或保留】可消耗最多2线轴，使本次对线标目标在伤害前各驱散1个可驱散增益，并每消耗1线轴给主目标额外25%特攻；该驱散仍在技能无效之后。主目标为目标排最小格号的线标者，没有线标则最小格号。自动模式生命高于50%时用2线轴，低于等于50%保留给缝合。\n【一根线一次兑现】施放结束后移除本次命中的己方线标；这些移除不再给线轴。多段追加不触发新的牵线与收线。",
+      "mood": "rage",
+      "branchTag": "xs141-skill-2-rage",
+      "visualDirection": "戏台白幕如狂潮自上倒卷席卷敌方后排，千百道银白丝线在藕紫暗域中绷直绞切，线轴骤收剥离敌方增益并炸裂墨银丝浪",
+      "durationMs": 3800,
+      "hitTimes": [
+        1650,
+        2250
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs116",
+  "batch": 5,
+  "entries": [
+    {
+      "name": "鞠沉碧",
+      "skillKey": "skill",
+      "skillName": "立毒影",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs116-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch05.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "dark_venom_jade",
+      "palette": {
+        "primary": "#8B5CE6",
+        "accent": "#69F09E",
+        "tone": "#181E2B",
+        "vignette": "#2F2452"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#181E2B",
+        "vignette": "#2F2452",
+        "rim": "#AE8AFF",
+        "accent": "#69F09E",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2360,
+      "hitTimes": [
+        1109
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "鞠沉碧",
+      "skillKey": "xs116-skill-2",
+      "skillName": "三层回毒",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs116-ult-default",
+      "file": "assets/fx/sequence-v2/xs116-skill-2-batch05.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_venom_jade",
+      "palette": {
+        "primary": "#8B5CE6",
+        "accent": "#69F09E",
+        "tone": "#181E2B",
+        "vignette": "#2F2452"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#181E2B",
+        "vignette": "#2F2452",
+        "rim": "#AE8AFF",
+        "accent": "#69F09E",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3680,
+      "hitTimes": [
+        2029
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

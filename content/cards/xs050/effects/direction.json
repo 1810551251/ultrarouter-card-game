@@ -1,0 +1,53 @@
+{
+  "cardId": "xs050",
+  "atlasId": "xs050",
+  "name": "鄂细沙",
+  "element": "water",
+  "role": "caster",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 干刃吞水",
+  "subPalette": {
+    "key": "r6_water_dry_sand",
+    "label": "干刃吞水",
+    "primary": "#4BA6BF",
+    "accent": "#D4FF8C",
+    "tone": "#14262E",
+    "vignette": "#274E59",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "干刃",
+      "skillText": "170% 特攻，重伤 2 回合。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。 【毒瘴重构】干刃全场挂重伤禁疗并触发「蚀日毒瘴」腐盾55%转剧毒真伤！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "干刃毒沙割裂护盾挂满重伤禁疗，令敌方奶阵彻底枯竭",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs050-skill-2",
+      "skillName": "地吞水",
+      "skillText": "190% 特攻，重伤 2 回合；潮湿目标伤害 -20% 并消耗潮湿。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。 【毒瘴重构】地吞水彻底封死敌方治疗并腐碎75%护盾反噬全队！",
+      "mood": "rage",
+      "branchTag": "xs050-skill-2-rage",
+      "visualDirection": "地吞水涡旋吞噬全场治疗与护盾，腐盾75%反噬剧毒真伤",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,52 @@
+{
+  "cardId": "xs164",
+  "atlasId": "xs164",
+  "name": "梅小甑",
+  "element": "fire",
+  "role": "tank",
+  "batch": 4,
+  "mechanic": "留眼火养夹层 · 暖甲披肩护盾",
+  "subPalette": {
+    "key": "fire_hearth_amber",
+    "label": "暖甲炊焰",
+    "primary": "#F08C3E",
+    "accent": "#FFF0C2",
+    "tone": "#2D1D14",
+    "vignette": "#663B1E",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "留眼火",
+      "skillText": "从活余烬扣除最后一跳，守到轮末养成夹层，最多保存2轮。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "灶眼暖金余烬聚拢凝为柔和暖光环，抽取余焰织就温润夹层护盾蓄势",
+      "durationMs": 2420,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs164-skill-2",
+      "skillName": "披肩",
+      "skillText": "消耗夹层，给予最低血线友方180%特攻护盾；首次直接受击后拆除余量，最迟下轮末到期。",
+      "mood": "calm",
+      "branchTag": "xs164-skill-2-calm",
+      "visualDirection": "琥珀暖焰化作半透明织锦火披肩轻覆伤重友方，亮起温厚抗击火盾光穹",
+      "durationMs": 3300,
+      "hitTimes": [
+        1660
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

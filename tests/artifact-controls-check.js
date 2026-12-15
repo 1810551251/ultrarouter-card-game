@@ -9,18 +9,97 @@ function fixture(t,tab){
   const state={girls:{c01:{star:6,level:60,sockets:9,gems:[],chips:[]}},squad:['c01'],mats:{gem_dust:99999,gem_shard:9999,chip_dust:99999},gem_inventory:{},chip_inventory:{},daily:{date:'2026-12-06',artifact_free:{}}};
   w.Store={profile,sessionEpoch:1,authUserId:7,ready:()=>true,serverNow:()=>Date.UTC(2026,11,6,4),mutate:async(action,fields)=>{calls.push([action,plain(fields)]);return null;}};
   w.confirm=()=>true;
-  w.eval(['data','atelier','workshop','gems','chips-v4','curios','reform'].map(name=>fs.readFileSync(scriptPath(name),'utf8')).join('\n;\n')+`
+  w.eval(['data','atelier','workshop','gems','chips-v4','curios','reform','card-exchange','recovery'].map(name=>fs.readFileSync(scriptPath(name),'utf8')).join('\n;\n')+`
     function esc(value){return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
     function toast(){} function refreshCultivationViews(){}
     function paintWorkshop(){ const view=currentWorkshop(); document.querySelector('main').innerHTML=view.tab==='gems'?gemSetLedger(SAVE.girls[view.id])+gemCultivationPanel(view,workshopSlotInfo(view)):chipWorkshopPanel(view,{}); }
     window.controls={gemTemplate,gemKey,gemAction,pickGemResonance,pickGemSmeltCore,pickGemSmeltQuality,pickGemTendency,toggleGemSubLock,setGemSalvageCount,
       chipTemplate,chipKey,chipAction,chipExchange,pickChipExchange,pickChipProgram,pickChipFrequency,pickChipOfferCard,pickChipLegacy,pickChipResonance,pickChipTranscodePos,
-      toggleChipProtocolCard,clearChipProtocolCards,selectChipBand,chipDraw,setChipSalvageCount,paintWorkshop,
+      toggleChipProtocolCard,clearChipProtocolCards,selectChipBand,chipDraw,setChipSalvageCount,paintWorkshop,openWorkshopRecovery,
       setup(save,view){SAVE=save;workshopView=view;}};
   `);
   const api=w.controls,view={id:'c01',tab,slot:1,item:'',epoch:1};api.setup(state,view);
   return {w,d:w.document,api,view,state,profile,calls};
 }
+
+test('recovery previews all eight actions, protects saved squads and submits once after confirmation',async t=>{
+  const {w,d,api,state,profile,calls}=fixture(t,'gems');
+  profile.market={card_exchange:JSON.parse(fs.readFileSync('backend/model/catalogs/gacha_card_exchange.json','utf8'))};
+  w.requireGame=()=>true;
+  w.itemIcon=()=>'';
+  w.showModal=html=>{d.querySelector('main').innerHTML=`<div id="modal-box">${html}</div>`;};
+  const gem=api.gemKey({...api.gemTemplate('ruby','red'),level:2,xp:7,rank:30});
+  const chip=api.chipKey({...api.chipTemplate('nova','stellar',2),level:2,xp:4});
+  const curio='c2:01:orange:1:3:9::0:::0';
+  state.gem_inventory[gem]=3;
+  state.chip_inventory[chip]=1;
+  state.curio_inventory={[curio]:2};
+  state.squad=[];
+  state.mode_squads={tower:['c01']};
+  state.girls.c01.investment={paid:{'shard:c01':75}};
+  state.girls.c01.talent='nova';
+  const before=plain(state);
+  const click=selector=>d.querySelector(selector).click();
+  const next=()=>new Promise(resolve=>setImmediate(resolve));
+  const submit='[data-recovery-submit]';
+  api.openWorkshopRecovery();
+  for(const [tab,key,salvage] of [['gems',gem,'gem2_salvage'],['chips',chip,'chip4_salvage'],['curios',curio,'curio_salvage']]){
+    for(const mode of ['rebirth','salvage']){
+      click(`[data-recovery-tab="${tab}"]`);
+      click(`[data-recovery-mode="${mode}"]`);
+      if(tab==='gems')click('[data-step="1"]');
+      if(tab==='chips' && mode==='rebirth')assert.match(d.querySelector('.recovery-preview').textContent,/按红色品质折算/);
+      const n=calls.length;
+      click(submit);
+      assert.equal(calls.length,n);
+      click(submit);
+      click(submit);
+      await next();
+      assert.equal(calls.length,n+1);
+      assert.deepEqual(calls.at(-1),[mode==='rebirth'?'artifact_rebirth':salvage,{item_id:key,count:tab==='gems'?2:1}]);
+    }
+  }
+  click('[data-recovery-tab="gems"]');
+  click('[data-step="1"]');
+  click(submit);
+  const savedCalls=calls.length;
+  delete state.gem_inventory[gem];
+  click(submit);
+  assert.equal(calls.length,savedCalls);
+  assert.equal(d.querySelector(submit),null);
+  state.gem_inventory[gem]=3;
+  click('[data-recovery-tab="cards"]');
+  assert.ok(d.querySelector(submit).disabled);
+  assert.match(d.querySelector('.recovery-preview').textContent,/编队/);
+  click('[data-recovery-mode="rebirth"]');
+  assert.match(d.querySelector('.recovery-preview').textContent,/角色觉醒的路线和节点将清空/);
+  click(submit);
+  click(submit);
+  await next();
+  assert.deepEqual(calls.at(-1),['card_rebirth',{girl_id:'c01'}]);
+  assert.deepEqual(plain(state),before);
+  state.chip_forge={girl_id:'c01'};
+  click('[data-recovery-mode="rebirth"]');
+  assert.ok(d.querySelector(submit).disabled);
+  delete state.chip_forge;
+  state.mode_squads={};
+  click('[data-recovery-mode="salvage"]');
+  click(submit);
+  click(submit);
+  await next();
+  assert.deepEqual(calls.at(-1),['card_dismantle',{girl_id:'c01',choice:'owned'}]);
+  state.girls.c01.copies=1;
+  click('[data-recovery-mode="salvage"]');
+  click(submit);
+  click(submit);
+  await next();
+  assert.deepEqual(calls.at(-1),['card_dismantle',{girl_id:'c01',choice:'copy'}]);
+  const n=calls.length;
+  click(submit);
+  w.Store.sessionEpoch++;
+  click(submit);
+  assert.equal(calls.length,n);
+});
 
 test('gem cultivation uses cards and ranges for locks, tuning, resonance, smelting and batch recovery',async t=>{
   const {api,d,view,state,calls}=fixture(t,'gems');

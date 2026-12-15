@@ -108,6 +108,10 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_MAIL_UNAVAILABLE", "附件已领取或邮件已更新，请同步邮箱"
 	case errors.Is(err, model.ErrGachaMailboxFull):
 		status, code, message = http.StatusConflict, "GACHA_MAILBOX_FULL", "邮箱待领附件已达200封，请先收取邮件再继续"
+	case errors.Is(err, model.ErrGachaStarPassOwned):
+		status, code, message = http.StatusConflict, "GACHA_STAR_PASS_OWNED", "您已拥有星海通行证。"
+	case errors.Is(err, model.ErrGachaStarPassSoldOut):
+		status, code, message = http.StatusConflict, "GACHA_REDEEM_CODE", "兑换码无效"
 	case errors.Is(err, model.ErrGachaSoldOut):
 		status, code, message = http.StatusConflict, "GACHA_SOLD_OUT", "来晚一步，这份限量礼包已被抢完"
 	case errors.Is(err, model.ErrGachaOnlineClaim):
@@ -168,7 +172,7 @@ func writeGachaError(c *gin.Context, err error) {
 	case errors.Is(err, model.ErrGachaTalentLocked):
 		status, code, message = http.StatusConflict, "GACHA_TALENT_LOCKED", "角色升至12星后才能开启角色觉醒"
 	case errors.Is(err, model.ErrGachaTalentPath):
-		status, code, message = http.StatusConflict, "GACHA_TALENT_PATH", "只能逐级提升已选的觉醒路线，请确认当前路线与等级"
+		status, code, message = http.StatusConflict, "GACHA_TALENT_PATH", "请检查当前星环进度。两颗星辉满级后可突破星枢，换路线需整卡重生"
 	case errors.Is(err, model.ErrGachaGuildNoticeConflict):
 		status, code, message = http.StatusConflict, "GACHA_GUILD_NOTICE_CONFLICT", "公告已更新，请查看最新内容后再保存；本次输入已保留"
 	case errors.Is(err, model.ErrGachaGuildNoticePermission):

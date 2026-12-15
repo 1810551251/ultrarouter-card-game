@@ -112,7 +112,7 @@ test('all subpages have a working return path and nested pages unwind without st
   for(const name of ['Home','Gacha','Squad','Stage','Modes','Bag','Shop','Arena','Captain','Festival','Fleet','HarborMail','Growth','Adventure','Tower','Bounty','GuildWar','Cases','Codex'])h.w['render'+name]=()=>{};
   h.w.refreshModes=()=>{};h.w.stopArenaPolling=()=>{};
   for(const page of h.d.querySelectorAll('.page')){
-    if(['page-home','page-squad','page-gacha','page-stage','page-captain','page-battle'].includes(page.id))continue;
+    if(['page-home','page-squad','page-cultivation','page-stage','page-captain','page-battle'].includes(page.id))continue;
     h.w.nav('page-home');h.w.nav(page.id);
     assert.equal(h.d.querySelector('#subpage-bar').hidden,false,page.id);
     h.w.navigateBackFromSubpage();assert.equal(h.d.body.dataset.page,'page-home',page.id);

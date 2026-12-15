@@ -1,0 +1,98 @@
+{
+  "cardId": "xs239",
+  "batch": 16,
+  "entries": [
+    {
+      "name": "叶双桨",
+      "skillKey": "skill",
+      "skillName": "定同渡",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs239-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch16.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_water_twin_oars",
+      "palette": {
+        "primary": "#3BB0D9",
+        "accent": "#D6FAFF",
+        "tone": "#102738",
+        "vignette": "#1D4B6B"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#102738",
+        "vignette": "#1D4B6B",
+        "rim": "#70D0F2",
+        "accent": "#D6FAFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "叶双桨",
+      "skillKey": "xs239-skill-2",
+      "skillName": "三桨齐下",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs239-ult-default",
+      "file": "assets/fx/sequence-v2/xs239-skill-2-batch16.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r6_water_twin_oars",
+      "palette": {
+        "primary": "#3BB0D9",
+        "accent": "#D6FAFF",
+        "tone": "#102738",
+        "vignette": "#1D4B6B"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#102738",
+        "vignette": "#1D4B6B",
+        "rim": "#70D0F2",
+        "accent": "#D6FAFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -190,7 +190,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -212,7 +212,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -796,7 +796,7 @@
     "revision": 6,
     "normal": "one m100",
     "small": "weak m260 burn glaze wound",
-    "ultimate": "all m210 shatter"
+    "ultimate": "all redRain"
   },
   "combatProfile": "company",
   "cultivationRole": "adps",

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs048",
+  "batch": 8,
+  "entries": [
+    {
+      "name": "温磬",
+      "skillKey": "skill",
+      "skillName": "前列铜波",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs048-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch08.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_water_bronze_bell",
+      "palette": {
+        "primary": "#45BFB8",
+        "accent": "#FFF2BF",
+        "tone": "#112E33",
+        "vignette": "#1E575E"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#112E33",
+        "vignette": "#1E575E",
+        "rim": "#7AE3DD",
+        "accent": "#FFF2BF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "温磬",
+      "skillKey": "xs048-skill-2",
+      "skillName": "吞钟现身",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs048-ult-default",
+      "file": "assets/fx/sequence-v2/xs048-skill-2-batch08.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r5_water_bronze_bell",
+      "palette": {
+        "primary": "#45BFB8",
+        "accent": "#FFF2BF",
+        "tone": "#112E33",
+        "vignette": "#1E575E"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#112E33",
+        "vignette": "#1E575E",
+        "rim": "#7AE3DD",
+        "accent": "#FFF2BF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

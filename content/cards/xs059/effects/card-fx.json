@@ -1,0 +1,99 @@
+{
+  "cardId": "xs059",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "翁笑函",
+      "skillKey": "skill",
+      "skillName": "摸腕借幕",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs059-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "b02_xs059_wrist_veil",
+      "palette": {
+        "primary": "#8E6DD4",
+        "accent": "#EDE3FF",
+        "tone": "#1B152E",
+        "vignette": "#3B2B63"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B152E",
+        "vignette": "#3B2B63",
+        "rim": "#B498ED",
+        "accent": "#EDE3FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2900,
+      "hitTimes": [
+        1400
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "翁笑函",
+      "skillKey": "xs059-skill-2",
+      "skillName": "谢幕契",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs059-ult-default",
+      "file": "assets/fx/sequence-v2/xs059-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs059_wrist_veil",
+      "palette": {
+        "primary": "#8E6DD4",
+        "accent": "#EDE3FF",
+        "tone": "#1B152E",
+        "vignette": "#3B2B63"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B152E",
+        "vignette": "#3B2B63",
+        "rim": "#B498ED",
+        "accent": "#EDE3FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3300,
+      "hitTimes": [
+        1661
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

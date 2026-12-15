@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs147-skill-1",
       "name": "护一斑",
-      "desc": "保护现有一层梨斑，抵挡一次普通净化。",
+      "desc": "保护现有一层梨斑，抵挡一次普通净化。 【焚毒重构】锁定高毒斑并施加2回合重伤封疗，令敌方星墙奶阵彻底失血。",
       "targetDescription": "一名已有梨斑的敌方",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs147-skill-2",
       "name": "换枝",
-      "desc": "将梨斑移到同排相邻敌人身上，继承来源、每跳数值和余跳。",
+      "desc": "将梨斑移到同排相邻敌人身上，继承来源、每跳数值和余跳。 【焚毒重构】换枝散毒覆盖多目标并引爆「烈毒燃爆」，将敌方厚盾反噬为全体真伤。",
       "targetDescription": "相邻的两名敌方本体",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "护一斑",
         "type": "小技能",
         "target": "一名已有梨斑的敌方",
-        "text": "保护现有一层梨斑，抵挡一次普通净化。",
+        "text": "保护现有一层梨斑，抵挡一次普通净化。 【焚毒重构】锁定高毒斑并施加2回合重伤封疗，令敌方星墙奶阵彻底失血。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -234,7 +234,7 @@
         "name": "换枝",
         "type": "必杀",
         "target": "相邻的两名敌方本体",
-        "text": "将梨斑移到同排相邻敌人身上，继承来源、每跳数值和余跳。",
+        "text": "将梨斑移到同排相邻敌人身上，继承来源、每跳数值和余跳。 【焚毒重构】换枝散毒覆盖多目标并引爆「烈毒燃爆」，将敌方厚盾反噬为全体真伤。",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -345,8 +345,8 @@
       }
     },
     "mechanic": {
-      "title": "毒蚀",
-      "summary": "替一层旧斑挡雨，或把旧斑移去邻枝；她不会凭空添斑。",
+      "title": "毒蚀 · 焚毒爆裂（火+毒 · 裂盾融甲）",
+      "summary": "【烈毒燃爆】目标同时身负「灼烧」与「中毒/梨斑/疫」时即刻引爆：粉碎目标100%当前护盾，将粉碎盾量×85%+施法主攻×88%~125%化为无视防御的烈毒真伤溅射敌方全体，并附加重伤与25%破甲；同队≥2名焚毒成员时敌方护盾获取-30%、我方对持盾目标伤害+35%。（克制星墙：星墙群盾越厚、烈毒燃爆全屏溅射伤害越毁灭，彻底反噬群盾流；克制极限流：重伤封疗+破甲穿盾真伤直接融化护盾保护下的极限主核）",
       "highlights": [
         "梨斑",
         "移层",
@@ -379,10 +379,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "pear guardPear",
-    "ultimate": "pear movePear"
+    "small": "highAtk m165 poison2 wound",
+    "ultimate": "all m185 poison2 silence65"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 7,
+    "archetype": "pyro_venom",
+    "archetypeName": "焚毒爆裂（火+毒 · 裂盾融甲）",
+    "synergyRole": "enabler",
+    "subElement": "plant",
+    "antiStarWall": "星墙群盾越厚、烈毒燃爆全屏溅射伤害越毁灭，彻底反噬群盾流",
+    "antiHypercarry": "重伤封疗+破甲穿盾真伤直接融化护盾保护下的极限主核"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

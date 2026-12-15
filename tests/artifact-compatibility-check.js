@@ -94,23 +94,21 @@ test('all families and slots keep every shared fixed stat strictly ordered by qu
 });
 test('campaign and tower equipment stats agree with the workshop for every expanded family',()=>{
  const {api}=fixture(),plain=v=>JSON.parse(JSON.stringify(v));
- for(const name of ['tower','migration']){
-  const bundle=catalog(`${name}_runtime`),scope=vm.createContext({});
-  for(const index of [10,11])vm.runInContext(bundle.scripts[index],scope);
-  const rules=scope.FrostEquipmentRules;
-  for(const [family,f] of Object.entries(profile.gems.families))for(const q of profile.gems.qualities){
-   if(f.core&&['white','green','blue'].includes(q.id))continue;
-   for(const [level,rank] of [[1,1],[20,10],[150,60]]){
-    const item={...api.gemTemplate(family,q.id),level,rank};
-    assert.deepEqual(plain(rules.gemItem(item).flat),plain(api.gemBonuses(item).flat),`${name}/${family}/${q.id}/${level}/${rank}`);
-   }
+ const bundle=catalog('battle_runtime'),scope=vm.createContext({});
+ for(const index of [10,11])vm.runInContext(bundle.scripts[index],scope);
+ const rules=scope.FrostEquipmentRules;
+ for(const [family,f] of Object.entries(profile.gems.families))for(const q of profile.gems.qualities){
+  if(f.core&&['white','green','blue'].includes(q.id))continue;
+  for(const [level,rank] of [[1,1],[20,10],[150,60]]){
+   const item={...api.gemTemplate(family,q.id),level,rank};
+   assert.deepEqual(plain(rules.gemItem(item).flat),plain(api.gemBonuses(item).flat),`${family}/${q.id}/${level}/${rank}`);
   }
-  for(const [family,f] of Object.entries(profile.chips_v4.families))for(const q of profile.chips_v4.qualities){
-   if(f.basic_only||f.core&&['white','green','blue'].includes(q.id))continue;
-   for(let slot=1;slot<=6;slot++)for(const [level,rank] of [[1,1],[20,10],[150,60]]){
-    const item={...api.chipTemplate(family,q.id,slot),level,rank};
-    assert.deepEqual(plain(rules.chipItem(item).flat),plain(api.chipFlat(item)),`${name}/${family}/${q.id}/${slot}/${level}/${rank}`);
-   }
+ }
+ for(const [family,f] of Object.entries(profile.chips_v4.families))for(const q of profile.chips_v4.qualities){
+  if(f.basic_only||f.core&&['white','green','blue'].includes(q.id))continue;
+  for(let slot=1;slot<=6;slot++)for(const [level,rank] of [[1,1],[20,10],[150,60]]){
+   const item={...api.chipTemplate(family,q.id,slot),level,rank};
+   assert.deepEqual(plain(rules.chipItem(item).flat),plain(api.chipFlat(item)),`${family}/${q.id}/${slot}/${level}/${rank}`);
   }
  }
 });

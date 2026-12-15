@@ -1,0 +1,98 @@
+{
+  "cardId": "xs133",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "阮冬眠",
+      "skillKey": "skill",
+      "skillName": "白肩掩步",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs133-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_star_winter_rescue",
+      "palette": {
+        "primary": "#88B8F0",
+        "accent": "#F0FAFF",
+        "tone": "#162438",
+        "vignette": "#2C4970"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#162438",
+        "vignette": "#2C4970",
+        "rim": "#B5D6FF",
+        "accent": "#F0FAFF",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "阮冬眠",
+      "skillKey": "xs133-skill-2",
+      "skillName": "空位救援",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs133-ult-default",
+      "file": "assets/fx/sequence-v2/xs133-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r7_star_winter_rescue",
+      "palette": {
+        "primary": "#88B8F0",
+        "accent": "#F0FAFF",
+        "tone": "#162438",
+        "vignette": "#2C4970"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#162438",
+        "vignette": "#2C4970",
+        "rim": "#B5D6FF",
+        "accent": "#F0FAFF",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -239,10 +239,13 @@ func mutateGachaChip(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 			if bank > int64(gachaMaxResource) {
 				return ErrGachaCapacity
 			}
-			if err := gemGrant(s, map[string]int{"chip_dust": chipCurrency(item, n), "chip_xp_bank": int(bank)}); err != nil {
+			dust := chipCurrency(item, n)
+			if err := gemGrant(s, map[string]int{"chip_dust": dust, "chip_xp_bank": int(bank)}); err != nil {
 				return err
 			}
 			s.ChipInventory[*in.ItemID] -= n
+			out.Drops = append(out.Drops, fmt.Sprintf("芯片码片 ×%d，返还经验 %d", dust, bank))
+			return nil
 		case "chip4_transcode":
 			slot, err := strconv.Atoi(*in.Choice)
 			if err != nil || slot < 1 || slot > 6 || slot == item.ChipV4.Slot {

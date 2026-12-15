@@ -1,0 +1,98 @@
+{
+  "cardId": "xs057",
+  "batch": 13,
+  "entries": [
+    {
+      "name": "郦还声",
+      "skillKey": "skill",
+      "skillName": "扶起两声",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs057-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch13.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_water_bronze_feather",
+      "palette": {
+        "primary": "#45CCB8",
+        "accent": "#FFF0B8",
+        "tone": "#112E2B",
+        "vignette": "#205952"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#112E2B",
+        "vignette": "#205952",
+        "rim": "#7AE8D8",
+        "accent": "#FFF0B8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "郦还声",
+      "skillKey": "xs057-skill-2",
+      "skillName": "铜羽止争",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs057-ult-default",
+      "file": "assets/fx/sequence-v2/xs057-skill-2-batch13.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r6_water_bronze_feather",
+      "palette": {
+        "primary": "#45CCB8",
+        "accent": "#FFF0B8",
+        "tone": "#112E2B",
+        "vignette": "#205952"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#112E2B",
+        "vignette": "#205952",
+        "rim": "#7AE8D8",
+        "accent": "#FFF0B8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3440,
+      "hitTimes": [
+        1740
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

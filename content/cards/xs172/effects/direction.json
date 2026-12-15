@@ -1,0 +1,53 @@
+{
+  "cardId": "xs172",
+  "atlasId": "xs172",
+  "name": "贝锦鲤",
+  "element": "water",
+  "role": "assault",
+  "batch": 13,
+  "archetype": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾）",
+  "mechanic": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾） · 着红锦鲤",
+  "subPalette": {
+    "key": "r6_water_scarlet_koi",
+    "label": "着红锦鲤",
+    "primary": "#E64964",
+    "accent": "#7AE3FF",
+    "tone": "#241426",
+    "vignette": "#541E36",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "看活扣",
+      "skillText": "记录一名受缚或在线上的敌人。 【血潮重构】看活扣精准挂流血潮湿并触发「血潮溃堤」碎盾55%，低血收割飙升！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "锦鲤绯影穿过水环精准挂上流血潮湿，剥离星墙护盾",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs172-skill-2",
+      "skillName": "着红",
+      "skillText": "原扣仍有效时造成190%物攻伤害，加每跳20%物攻伤线2跳。 【血潮重构】着红绯潮席卷敌阵碎盾75%+已损生命真伤，一击带走极限核！",
+      "mood": "rage",
+      "branchTag": "xs172-skill-2-rage",
+      "visualDirection": "双尾红鲤化作绯潮剑光横扫敌阵，血潮溃堤一击收割极限核",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

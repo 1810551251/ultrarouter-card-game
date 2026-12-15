@@ -301,7 +301,7 @@ func decodeGachaRoster(document GachaDocument, defaultVersion int) (*GachaGameSt
 		roster.previousReform = true
 	case 10:
 		roster.previousStarGrowth = true
-	case 11, gachaStarRoutesVersion, gachaRoleAwakeningVersion, gachaPowerVersion:
+	case 11, gachaStarRoutesVersion, gachaRoleAwakeningVersion, gachaEquipmentRestoreVersion, gachaPowerVersion:
 	default:
 		return nil, ErrGachaRunState
 	}

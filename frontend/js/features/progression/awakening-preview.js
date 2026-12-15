@@ -1,14 +1,14 @@
 let awakeningPreviewBusy=false,awakeningPreviewReceipt=null;
 let secondaryBusyEpoch=null,secondaryBusyContext=null,trialDiagnosisRequest=0;
 function awakeningViewContext(id){
-  const host=document.querySelector('#modal-mask:not(.hidden) .hero-workshop');
+  const host=document.querySelector('#page-cultivation.active .hero-workshop, #modal-mask:not(.hidden) .hero-workshop');
   const view=typeof currentWorkshop==='function'?currentWorkshop():null;
   if(host&&(!view||view.id!==id||host.dataset.cultivationCard!==id))return null;
   return {id,epoch:Store.sessionEpoch,account:Store.authUserId,page:document.body.dataset.page,host,view:host?view:null,growthHero:document.getElementById('growth-hero')?.value};
 }
 function validAwakeningView(context){
   if(!context||!Store.ready()||context.epoch!==Store.sessionEpoch||context.account!==Store.authUserId||context.page!==document.body.dataset.page)return false;
-  const host=document.querySelector('#modal-mask:not(.hidden) .hero-workshop');
+  const host=document.querySelector('#page-cultivation.active .hero-workshop, #modal-mask:not(.hidden) .hero-workshop');
   if(context.host)return host===context.host&&context.host.isConnected&&typeof currentWorkshop==='function'&&currentWorkshop()===context.view&&host.dataset.cultivationCard===context.id;
   return !host&&(context.page!=='page-growth'||context.growthHero===document.getElementById('growth-hero')?.value);
 }

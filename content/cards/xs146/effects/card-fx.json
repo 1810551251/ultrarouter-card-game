@@ -1,0 +1,98 @@
+{
+  "cardId": "xs146",
+  "batch": 15,
+  "entries": [
+    {
+      "name": "岑雀来",
+      "skillKey": "skill",
+      "skillName": "送叩",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs146-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch15.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_earth_sparrow_knock",
+      "palette": {
+        "primary": "#D9AD62",
+        "accent": "#FFF4C7",
+        "tone": "#292014",
+        "vignette": "#594429"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292014",
+        "vignette": "#594429",
+        "rim": "#F0CD8E",
+        "accent": "#FFF4C7",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "岑雀来",
+      "skillKey": "xs146-skill-2",
+      "skillName": "等答",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs146-ult-default",
+      "file": "assets/fx/sequence-v2/xs146-skill-2-batch15.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r6_earth_sparrow_knock",
+      "palette": {
+        "primary": "#D9AD62",
+        "accent": "#FFF4C7",
+        "tone": "#292014",
+        "vignette": "#594429"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292014",
+        "vignette": "#594429",
+        "rim": "#F0CD8E",
+        "accent": "#FFF4C7",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

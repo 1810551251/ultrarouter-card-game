@@ -1,0 +1,53 @@
+{
+  "cardId": "xs058",
+  "atlasId": "xs058",
+  "name": "邝烛跑",
+  "element": "fire",
+  "role": "sniper",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 燃脉破障",
+  "subPalette": {
+    "key": "r5_fire_dawn_runner",
+    "label": "燃脉破障",
+    "primary": "#F55139",
+    "accent": "#FFF0A8",
+    "tone": "#2E1412",
+    "vignette": "#6E231B",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "燃脉急送",
+      "skillText": "造成 180% 物攻；自身损失当前生命 8%（不致命），目标被标记时伤害 +25%。 【逆衡重构】燃脉急送绕过星墙嘲讽直狙敌方最高攻，敌核越肥斩首伤害越毁天灭地！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "燃脉火矢如流星绕过星墙嘲讽，直狙敌方最高攻碎盾破壁",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs058-skill-2",
+      "skillName": "黎明冲障",
+      "skillText": "主目标受 300% 物攻，邻格各 100% 物攻；自己失去 20% 施放者最大生命，最低保留 1；不把自损计为受击成长。 【逆衡重构】黎明冲障碎盾75%并发动「逆衡落铡」穿盾斩首，血线≤32%直接真斩无视复活！",
+      "mood": "rage",
+      "branchTag": "xs058-skill-2-rage",
+      "visualDirection": "黎明冲障赤金彗星贯空坠落，粉碎75%护盾并对残血主C发动真实斩首",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

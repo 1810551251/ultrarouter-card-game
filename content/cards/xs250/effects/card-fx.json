@@ -1,0 +1,98 @@
+{
+  "cardId": "xs250",
+  "batch": 15,
+  "entries": [
+    {
+      "name": "顾分弦",
+      "skillKey": "skill",
+      "skillName": "前系后系",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs250-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch15.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_star_split_chord",
+      "palette": {
+        "primary": "#8C84F0",
+        "accent": "#C7F2FF",
+        "tone": "#18183D",
+        "vignette": "#302F7A"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#18183D",
+        "vignette": "#302F7A",
+        "rim": "#B8B2FF",
+        "accent": "#C7F2FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "顾分弦",
+      "skillKey": "xs250-skill-2",
+      "skillName": "交台",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs250-ult-default",
+      "file": "assets/fx/sequence-v2/xs250-skill-2-batch15.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r6_star_split_chord",
+      "palette": {
+        "primary": "#8C84F0",
+        "accent": "#C7F2FF",
+        "tone": "#18183D",
+        "vignette": "#302F7A"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#18183D",
+        "vignette": "#302F7A",
+        "rim": "#B8B2FF",
+        "accent": "#C7F2FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

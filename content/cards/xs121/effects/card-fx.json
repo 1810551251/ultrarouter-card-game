@@ -1,0 +1,329 @@
+{
+  "cardId": "xs121",
+  "batch": 3,
+  "entries": [
+    {
+      "name": "段鸣铁",
+      "skillKey": "skill",
+      "skillName": "断臂拾铁",
+      "variant": "collect",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs121-skill-collect",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "earth_magnet_forge",
+      "palette": {
+        "primary": "#5E8CB2",
+        "accent": "#F08C5B",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B",
+        "rim": "#7EB4DB",
+        "accent": "#F08C5B",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        850
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "段鸣铁",
+      "skillKey": "skill",
+      "skillName": "断臂拾铁",
+      "variant": "assign",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs121-skill-assign",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "earth_magnet_forge",
+      "palette": {
+        "primary": "#5E8CB2",
+        "accent": "#F08C5B",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B",
+        "rim": "#7EB4DB",
+        "accent": "#F08C5B",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1100,
+        1280
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "段鸣铁",
+      "skillKey": "skill",
+      "skillName": "断臂拾铁",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs121-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "earth_magnet_forge",
+      "palette": {
+        "primary": "#5E8CB2",
+        "accent": "#F08C5B",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B",
+        "rim": "#7EB4DB",
+        "accent": "#F08C5B",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1100
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "段鸣铁",
+      "skillKey": "xs121-skill-2",
+      "skillName": "压芯远送",
+      "variant": "base",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs121-ult-base",
+      "file": "assets/fx/sequence-v2/xs121-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "earth_magnet_forge",
+      "palette": {
+        "primary": "#5E8CB2",
+        "accent": "#F08C5B",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B",
+        "rim": "#7EB4DB",
+        "accent": "#F08C5B",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        2050
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "段鸣铁",
+      "skillKey": "xs121-skill-2",
+      "skillName": "压芯远送",
+      "variant": "charged",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs121-ult-charged",
+      "file": "assets/fx/sequence-v2/xs121-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "earth_magnet_forge",
+      "palette": {
+        "primary": "#5E8CB2",
+        "accent": "#F08C5B",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B",
+        "rim": "#7EB4DB",
+        "accent": "#F08C5B",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        2050
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "段鸣铁",
+      "skillKey": "xs121-skill-2",
+      "skillName": "压芯远送",
+      "variant": "core",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs121-ult-core",
+      "file": "assets/fx/sequence-v2/xs121-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "earth_magnet_forge",
+      "palette": {
+        "primary": "#5E8CB2",
+        "accent": "#F08C5B",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B",
+        "rim": "#7EB4DB",
+        "accent": "#F08C5B",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        2050
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "段鸣铁",
+      "skillKey": "xs121-skill-2",
+      "skillName": "压芯远送",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs121-ult-default",
+      "file": "assets/fx/sequence-v2/xs121-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "earth_magnet_forge",
+      "palette": {
+        "primary": "#5E8CB2",
+        "accent": "#F08C5B",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1D2B3A",
+        "vignette": "#324E6B",
+        "rim": "#7EB4DB",
+        "accent": "#F08C5B",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        2050
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

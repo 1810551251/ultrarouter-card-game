@@ -1,0 +1,98 @@
+{
+  "cardId": "xs109",
+  "batch": 13,
+  "entries": [
+    {
+      "name": "鄂夜行",
+      "skillKey": "skill",
+      "skillName": "沿势狼爪",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs109-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch13.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_steel_wolf_talon",
+      "palette": {
+        "primary": "#7896B5",
+        "accent": "#FF6678",
+        "tone": "#17202B",
+        "vignette": "#3E2133"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#17202B",
+        "vignette": "#3E2133",
+        "rim": "#A3C0DE",
+        "accent": "#FF6678",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "鄂夜行",
+      "skillKey": "xs109-skill-2",
+      "skillName": "十趾合锋",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs109-ult-default",
+      "file": "assets/fx/sequence-v2/xs109-skill-2-batch13.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_wolf_talon",
+      "palette": {
+        "primary": "#7896B5",
+        "accent": "#FF6678",
+        "tone": "#17202B",
+        "vignette": "#3E2133"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#17202B",
+        "vignette": "#3E2133",
+        "rim": "#A3C0DE",
+        "accent": "#FF6678",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

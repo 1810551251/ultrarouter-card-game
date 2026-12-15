@@ -1,0 +1,52 @@
+{
+  "cardId": "xs199",
+  "atlasId": "xs199",
+  "name": "祝厌胜",
+  "element": "dark",
+  "role": "caster",
+  "batch": 6,
+  "mechanic": "落三更挂穿盾咒期 · 提前收签即时爆发",
+  "subPalette": {
+    "key": "dark_watch_talisman",
+    "label": "三更咒签",
+    "primary": "#9A59CC",
+    "accent": "#FF7085",
+    "tone": "#1B1329",
+    "vignette": "#42204D",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "落三更",
+      "skillText": "对1名敌人造成100%特攻伤害，附咒期：3次轮末倒数后造成目标最大生命20%的穿盾真实伤害，上限本人300%特攻。同队每名敌人仅1道，重挂只刷新倒数不叠伤；本人阵亡则解除。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "三更幽紫咒符伴随赤红朱砂印记破空贴落，在敌身刻下倒数鸣响的穿盾咒期",
+      "durationMs": 2480,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs199-skill-2",
+      "skillName": "提前收签",
+      "skillText": "消耗其咒期，立即结算原定到期伤害的75%，不再等待轮末；剩余倒数不会额外增加倍率。无咒期时只造成180%特攻伤害。",
+      "mood": "rage",
+      "branchTag": "xs199-skill-2-rage",
+      "visualDirection": "暗夜三更梆响震空，漫天紫绯咒签骤然收束引爆穿盾真伤裂纹",
+      "durationMs": 3580,
+      "hitTimes": [
+        1880
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs085",
+  "atlasId": "xs085",
+  "name": "花当午",
+  "element": "steel",
+  "role": "assault",
+  "batch": 13,
+  "archetype": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾）",
+  "mechanic": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾） · 寸心循裂",
+  "subPalette": {
+    "key": "r6_steel_noon_cleft",
+    "label": "寸心循裂",
+    "primary": "#98B4D1",
+    "accent": "#FF7885",
+    "tone": "#1B2430",
+    "vignette": "#452638",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "寸心",
+      "skillText": "230% 物攻，无视 20% 物防；目标有狙击标记时重伤 2 回合；目标流血时 +30%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。 【血潮重构】寸心穿防直击触发「血潮溃堤」剥盾55%+重伤，瓦解护盾保护！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "寸心寒锋高穿防直贯敌核，裂开护盾引出血潮溃堤",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs085-skill-2",
+      "skillName": "循裂",
+      "skillText": "330% 物攻，无视 30% 物防；目标有破甲时吸血 15%。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【血潮重构】循裂高穿防血潮爆发碎盾75%，双段斩透星墙与后排！",
+      "mood": "rage",
+      "branchTag": "xs085-skill-2-rage",
+      "visualDirection": "循裂两段银绯破甲斩劈穿星墙，穿盾真伤洞穿后排",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

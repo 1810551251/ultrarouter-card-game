@@ -1,0 +1,98 @@
+{
+  "cardId": "xs165",
+  "batch": 5,
+  "entries": [
+    {
+      "name": "聂绯",
+      "skillKey": "skill",
+      "skillName": "寻旧伤",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs165-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch05.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "water_shuttle_scarlet",
+      "palette": {
+        "primary": "#45A9D6",
+        "accent": "#FF7D8C",
+        "tone": "#152B3B",
+        "vignette": "#2E4663"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#152B3B",
+        "vignette": "#2E4663",
+        "rim": "#7ACCEB",
+        "accent": "#FF7D8C",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2500,
+      "hitTimes": [
+        1262
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "聂绯",
+      "skillKey": "xs165-skill-2",
+      "skillName": "走红梭",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs165-ult-default",
+      "file": "assets/fx/sequence-v2/xs165-skill-2-batch05.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "water_shuttle_scarlet",
+      "palette": {
+        "primary": "#45A9D6",
+        "accent": "#FF7D8C",
+        "tone": "#152B3B",
+        "vignette": "#2E4663"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#152B3B",
+        "vignette": "#2E4663",
+        "rim": "#7ACCEB",
+        "accent": "#FF7D8C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -9,7 +9,7 @@ function fixture(t){
   const dom=new JSDOM('<body data-page="page-tower"><main id="tower-body"></main></body>');t.after(()=>dom.window.close());
   const squad=['c01','c02','c03','c04','c05','c06'];
   const save={squad,girls:Object.fromEntries(squad.map(id=>[id,{level:80}])),daily:{date:'2026-12-05'},mats:{trial_coin:200},tower:{design_version:'tower-2',path:['ward','ward'],round:2,cleared:10,best:110,sweep_target:50,sweep_available:false,failed:true,chests:{},claims:{},bought:{}}};
-  const design=JSON.parse(read('backend/model/catalogs/gacha_tower_runtime.json'));
+  const design=JSON.parse(read('backend/model/catalogs/gacha_tower_design.json'));
   const view={design,rules:JSON.parse(read('backend/model/catalogs/gacha_tower.json')),board:[],rank:0,next_stage:{mechanic:'mixed_tower'},next_trial:design.floors[10]};
   view.history_rewards=view.rules.milestones.map(floor=>({floor,prizes:{effort_stone:floor/25,weapon_core:floor/10},claimed:false}));
   dom.window.HTMLDialogElement.prototype.showModal=function(){this.open=true;};

@@ -1,0 +1,52 @@
+{
+  "cardId": "xs157",
+  "atlasId": "xs157",
+  "name": "何满瓯",
+  "element": "fire",
+  "role": "healer",
+  "batch": 5,
+  "mechanic": "量松口治疗入痛球 · 压瓯倾泄定伤",
+  "subPalette": {
+    "key": "fire_blown_glass",
+    "label": "琉璃满瓯",
+    "primary": "#F28B66",
+    "accent": "#FFF0D6",
+    "tone": "#2E1C22",
+    "vignette": "#633742",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "量松口",
+      "skillText": "恢复最低血线者已损生命的38%，封顶220%特攻，仅实际治疗入空球，封顶180%特攻、保存2轮。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "吹制琉璃暖珊瑚光波柔和包裹伤员，翠暖愈光流转并凝成剔透玻璃痛球",
+      "durationMs": 2380,
+      "hitTimes": [
+        1159
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs157-skill-2",
+      "skillName": "压瓯",
+      "skillText": "消耗痛球，对敌列各造成120%特攻伤害，主目标另承受球内实量65%的定值伤害。",
+      "mood": "rage",
+      "branchTag": "xs157-skill-2-rage",
+      "visualDirection": "炽亮珊瑚玻璃痛球骤然压碎，漫天流火琉璃碎片携高温冲击波贯穿敌列",
+      "durationMs": 3550,
+      "hitTimes": [
+        1907
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs096",
+  "atlasId": "xs096",
+  "name": "梁荻青",
+  "element": "earth",
+  "role": "assault",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 短势直拳",
+  "subPalette": {
+    "key": "r7_earth_short_tempo",
+    "label": "短势直拳",
+    "primary": "#D98E45",
+    "accent": "#FFE8A6",
+    "tone": "#2B1B12",
+    "vignette": "#5E381E",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "踏短势",
+      "skillText": "造成 160% 物攻，行动后自身速度 +10% 持续 2 回合。 【时劫重构】A卡极速拳！踏短势自带加速回怒并劈落晴空落雷碎盾70%，完美契合永动再动！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "踏短势自带加速回怒并劈落晴空落雷碎盾70%，A卡永动拳核",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs096-skill-2",
+      "skillName": "直心拳",
+      "skillText": "各造成 230% 物攻；自身速度增益存在时消耗增益，主目标再受 70% 物攻；此为成长形态设计。 【时劫重构】直心拳穿列轰击刻录巨额时债，回合末复利二次核爆带走星墙与主核！",
+      "mood": "rage",
+      "branchTag": "xs096-skill-2-rage",
+      "visualDirection": "直心拳穿列轰击刻录巨额时债，回合末复利核爆带走星墙与主C",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

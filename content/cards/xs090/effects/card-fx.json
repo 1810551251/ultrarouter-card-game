@@ -1,0 +1,98 @@
+{
+  "cardId": "xs090",
+  "batch": 13,
+  "entries": [
+    {
+      "name": "卞剪夜",
+      "skillKey": "skill",
+      "skillName": "斜剪",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs090-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch13.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_steel_night_shears",
+      "palette": {
+        "primary": "#8BA6C4",
+        "accent": "#FF5E7A",
+        "tone": "#1A212E",
+        "vignette": "#422036"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1A212E",
+        "vignette": "#422036",
+        "rim": "#B5CFE8",
+        "accent": "#FF5E7A",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "卞剪夜",
+      "skillKey": "xs090-skill-2",
+      "skillName": "散爪",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs090-ult-default",
+      "file": "assets/fx/sequence-v2/xs090-skill-2-batch13.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_night_shears",
+      "palette": {
+        "primary": "#8BA6C4",
+        "accent": "#FF5E7A",
+        "tone": "#1A212E",
+        "vignette": "#422036"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1A212E",
+        "vignette": "#422036",
+        "rim": "#B5CFE8",
+        "accent": "#FF5E7A",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

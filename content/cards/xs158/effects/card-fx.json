@@ -1,0 +1,98 @@
+{
+  "cardId": "xs158",
+  "batch": 11,
+  "entries": [
+    {
+      "name": "魏横笛",
+      "skillKey": "skill",
+      "skillName": "圈落处",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs158-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch11.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_earth_flute_meteor",
+      "palette": {
+        "primary": "#C98E4B",
+        "accent": "#FFE6A8",
+        "tone": "#261B12",
+        "vignette": "#573B22"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#261B12",
+        "vignette": "#573B22",
+        "rim": "#E6B377",
+        "accent": "#FFE6A8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "魏横笛",
+      "skillKey": "xs158-skill-2",
+      "skillName": "养沉",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs158-ult-default",
+      "file": "assets/fx/sequence-v2/xs158-skill-2-batch11.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_earth_flute_meteor",
+      "palette": {
+        "primary": "#C98E4B",
+        "accent": "#FFE6A8",
+        "tone": "#261B12",
+        "vignette": "#573B22"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#261B12",
+        "vignette": "#573B22",
+        "rim": "#E6B377",
+        "accent": "#FFE6A8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1860
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

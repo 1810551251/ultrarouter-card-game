@@ -1,0 +1,53 @@
+{
+  "cardId": "c02",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "小满",
+      "skillKey": "skill",
+      "skillName": "丰收祝福",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c02-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "c02_harvest_emerald",
+      "palette": {
+        "primary": "#52D186",
+        "accent": "#FFF2B8",
+        "tone": "#142E1F",
+        "vignette": "#245938"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#142E1F",
+        "vignette": "#245938",
+        "rim": "#85EBA8",
+        "accent": "#FFF2B8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2800,
+      "hitTimes": [
+        1700
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs250",
+  "atlasId": "xs250",
+  "name": "顾分弦",
+  "element": "star",
+  "role": "support",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 分弦交台",
+  "subPalette": {
+    "key": "r6_star_split_chord",
+    "label": "分弦交台",
+    "primary": "#8C84F0",
+    "accent": "#C7F2FF",
+    "tone": "#18183D",
+    "vignette": "#302F7A",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "前系后系",
+      "skillText": "本人⑤时登记分系2轮：前排涂白榆、康千叶、贝锦鲤中至少2人，后排巴月琴、蔺三秋、贺紬中至少2人，分别作为伤线与回响岗位。前排伤线岗位主动伤害命中带伤线敌人后，后排回响岗位下一次同目标伤害主动技能追加60%特攻，全队每轮1次。 【雷音重构】前系后系联动充能雷音并强化输出，令敌方星墙疲于奔命！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "前系后系联动充能雷音并增幅伤害，星墙防线疲于奔命",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs250-skill-2",
+      "skillName": "交台",
+      "skillText": "治疗前排100%特攻，后排各15怒；分系有效时清除前后岗位各1人的1个减益。 【雷音重构】交台群疗返怒净化+触发「雷音天爆」三段穿盾抽怒！",
+      "mood": "normal",
+      "branchTag": "xs250-skill-2-normal",
+      "visualDirection": "交台群疗返怒净化，同时触发三段穿盾雷音天爆抽怒",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

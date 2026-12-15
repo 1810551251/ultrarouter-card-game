@@ -1,0 +1,53 @@
+{
+  "cardId": "xs053",
+  "atlasId": "xs053",
+  "name": "汪迎砖",
+  "element": "water",
+  "role": "tank",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 潜墙出水",
+  "subPalette": {
+    "key": "r6_water_brick_tide",
+    "label": "潜墙出水",
+    "primary": "#459EC9",
+    "accent": "#D9F5FF",
+    "tone": "#122433",
+    "vignette": "#234663",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "潜墙游痕",
+      "skillText": "造成 170% 物攻；自身获得 1 层战意，受到伤害 -15% 持续 1 回合。 【霜时重构】潜墙游痕前排厚盾承伤（40%限伤）并减速高血敌人触发「绝对时滞」！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "潜墙游痕前排厚盾承伤（40%限伤）并减速高血敌人触发绝对时滞",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs053-skill-2",
+      "skillName": "抱背出水",
+      "skillText": "造成 240% 物攻；自己本场累计承受直接伤害每达 25% 施放者最大生命，额外 +20% 物攻，最多 +100% 物攻。 【霜时重构】抱背出水重压高血星墙碎盾55%+抽怒冻结，瓦解敌方盾线！",
+      "mood": "rage",
+      "branchTag": "xs053-skill-2-rage",
+      "visualDirection": "抱背出水重压高血星墙碎盾55%+抽怒冻结，瓦解敌方防线",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

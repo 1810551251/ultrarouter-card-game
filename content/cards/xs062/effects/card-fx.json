@@ -1,0 +1,98 @@
+{
+  "cardId": "xs062",
+  "batch": 15,
+  "entries": [
+    {
+      "name": "商笃",
+      "skillKey": "skill",
+      "skillName": "扣头钱",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs062-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch15.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_steel_price_drain",
+      "palette": {
+        "primary": "#8BA8CC",
+        "accent": "#FFB86B",
+        "tone": "#1A2330",
+        "vignette": "#38415C"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#1A2330",
+        "vignette": "#38415C",
+        "rim": "#B8D0ED",
+        "accent": "#FFB86B",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "商笃",
+      "skillKey": "xs062-skill-2",
+      "skillName": "闻价签",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs062-ult-default",
+      "file": "assets/fx/sequence-v2/xs062-skill-2-batch15.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_price_drain",
+      "palette": {
+        "primary": "#8BA8CC",
+        "accent": "#FFB86B",
+        "tone": "#1A2330",
+        "vignette": "#38415C"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#1A2330",
+        "vignette": "#38415C",
+        "rim": "#B8D0ED",
+        "accent": "#FFB86B",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -33,7 +33,8 @@
         if(support){
           const lowHP=t.hp*2<t.maxHp,base=power(u),raw=base*(skill.healMult||0)*(ctx.healingMultiplier?.(u,t)??1)*(ctx.receivedHealing?.(t)??1)*(t.healBlockT>0?.5:1);
           const heal=Math.max(0,Math.min(t.maxHp-t.hp,Math.round(raw)));t.hp+=heal;if(heal)ctx.onActualHeal?.(u,t,heal,false);
-          const shieldBase=base*((skill.shieldMult||0)+(lowHP?skill.lowHPShield||0:0)),shield=Math.max(0,Math.min(Math.floor(t.maxHp*.5)-t.shield,Math.round(ctx.adjustShieldAmount?.(u,t,shieldBase)??shieldBase)));
+          ctx.roleOverflow?.(u,t,Math.round(raw),heal);
+          const shieldBase=base*((skill.shieldMult||0)+(lowHP?skill.lowHPShield||0:0)),shield=Math.max(0,Math.min(Math.floor(t.maxHp*(t.roleShieldCap??.5))-t.shield,Math.round(ctx.adjustShieldAmount?.(u,t,shieldBase)??shieldBase)));
           t.shield+=shield;if(shield)ctx.onActualShield?.(u,t,shield,false);
           if(skill.shieldReflect){t.reflectPct=Math.max(t.reflectPct||0,Math.round(skill.shieldReflect*100));t.reflectT=Math.max(t.reflectT||0,2);}
           if(skill.teamAtkUp){t.atkUp=Math.max(t.atkUp||0,skill.teamAtkUp);t.atkUpT=Math.max(t.atkUpT||0,1,skill.buffTurns||0);}
@@ -46,13 +47,13 @@
           for(let i=0;i<hits&&u.alive&&t.alive;i++){
             const hit=H.damage(u,t,(skill.mult||0)*(1+(t.hp*2<t.maxHp?skill.lowHPBonus||0:0))/hits,rng,0,ctx,{skill:true,hostAwakening:true,ignoreDefense:(skill.ignoreDefPct||0)/100});event.targets.push(hit);
             if(hit.blocked||!t.alive)continue;
-            if(skill.rageDrain){const loss=Math.min(t.rage,skill.rageDrain);t.rage-=loss;hit.rageDelta=(hit.rageDelta||0)-loss;}
-            if(skill.dotPct&&rng()<Math.min(1,Math.max(0,1+(u.ehr-t.res)/200))){t.dot=Math.max(t.dot,Math.round(Math.min(t.maxHp*skill.dotPct,H.effectiveAttack(u)*skill.dotCap)));t.dotT=Math.max(t.dotT,2);}
+            if(skill.rageDrain){const loss=Math.min(t.rage,skill.rageDrain);const delta=ctx.roleDrain?ctx.roleDrain(u,t,loss):-loss;if(!ctx.roleDrain)t.rage-=loss;hit.rageDelta=(hit.rageDelta||0)+delta;}
+            if(skill.dotPct&&rng()<Math.min(1,Math.max(0,1+(u.ehr-(ctx.roleResistance?.(u,t)??t.res))/200))){t.dot=Math.max(t.dot,Math.round(Math.min(t.maxHp*skill.dotPct,H.effectiveAttack(u)*skill.dotCap)));t.dotT=Math.max(t.dotT,2);}
           }
           if(t.alive&&!event.targets.at(-1)?.blocked){
             if(skill.slow)ctx.debuff?.(t,'slowT',Math.max(t.slowT||0,1,skill.slowTurns),Math.max(t.slow||0,skill.slow));
             if(skill.defBreak)ctx.debuff?.(t,'defBreakT',Math.max(t.defBreakT||0,1,skill.defBreakTurns),Math.max(t.defBreak||0,skill.defBreak));
-            if(skill.stunChance&&rng()<Math.min(1,Math.max(0,skill.stunChance+(u.ehr-t.res)/200)))ctx.debuff?.(t,'stunT',Math.max(t.stunT||0,1,skill.stunTurns));
+            if(skill.stunChance&&rng()<Math.min(1,Math.max(0,skill.stunChance+(u.ehr-(ctx.roleResistance?.(u,t)??t.res))/200)))ctx.debuff?.(t,'stunT',Math.max(t.stunT||0,1,skill.stunTurns));
           }
         }
       }

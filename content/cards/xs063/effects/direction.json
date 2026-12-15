@@ -1,0 +1,53 @@
+{
+  "cardId": "xs063",
+  "atlasId": "xs063",
+  "name": "芮扣",
+  "element": "steel",
+  "role": "assault",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 双环破甲",
+  "subPalette": {
+    "key": "r6_steel_twin_rings",
+    "label": "双环破甲",
+    "primary": "#8EAEC9",
+    "accent": "#FFE394",
+    "tone": "#1A242E",
+    "vignette": "#35485C",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "双环破甲",
+      "skillText": "造成 140% 物攻，50% 概率破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【破壁重构】B卡破甲神辅助！双环破甲35%+同列净化并强拆星墙护盾解除嘲讽！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "双环破甲35%强拆星墙护盾解除嘲讽，B卡破甲神辅助",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs063-skill-2",
+      "skillName": "初缚解扣",
+      "skillText": "该友方本场第一次被捆绑时，芮扣在自己行动结束后解除它；芮扣被硬控则等到恢复行动，不能场外救人。 【破壁重构】初缚解扣破壁穿刺直击主C并触发「星壁崩塌」溅射敌阵，B卡封神！",
+      "mood": "rage",
+      "branchTag": "xs063-skill-2-rage",
+      "visualDirection": "初缚解扣觉醒穿刺直击主C并触发星壁崩塌溅射敌阵",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

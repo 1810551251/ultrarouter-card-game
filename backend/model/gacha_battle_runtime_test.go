@@ -43,11 +43,11 @@ func TestGachaWorkbenchRuntimeRejectsUnavailableWorker(t *testing.T) {
 }
 
 func TestGachaWorkbenchWorkerSaturation(t *testing.T) {
-	for range cap(towerWorkerSlots) {
-		towerWorkerSlots <- struct{}{}
-		defer func() { <-towerWorkerSlots }()
+	for range cap(battleWorkerSlots) {
+		battleWorkerSlots <- struct{}{}
+		defer func() { <-battleWorkerSlots }()
 	}
-	_, err := runGachaBattleWorker(battleNodeBootstrap, gachaMigrationScripts, nil)
+	_, err := runGachaBattleWorker("native", nil)
 	require.ErrorIs(t, err, ErrGachaBattleBusy)
 }
 
@@ -58,7 +58,7 @@ func TestGachaEmptyEquipmentStillSupportsRoleAwakening(t *testing.T) {
 	base, err := gachaSquadUnits(state, "ally", "a")
 	require.NoError(t, err)
 	card.Talent, card.TalentNodes = "nova", make([]int, len(gachaCultivation.RoleAwakening.Layers)*gachaNodesPerLayer)
-	card.TalentNodes[2] = 5
+	card.TalentNodes[1] = 3
 	units, err := gachaSquadUnits(state, "ally", "a")
 	require.NoError(t, err)
 	require.Greater(t, units[0].Spd, base[0].Spd)

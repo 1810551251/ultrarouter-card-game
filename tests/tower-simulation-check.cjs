@@ -4,10 +4,10 @@ const {Game,catalogs}=require('../.local/simulator/game.cjs');
 const tower=require('../.local/simulator/tower.cjs');
 const act=(g,action,count,extra={})=>g.action({action,count,choice:String(g.save.tower.round),request_id:crypto.randomUUID(),...extra});
 test('manual five-floor challenge issues its chest in the battle receipt once, separate from lifetime history',()=>{
-  const g=new Game(),t=g.save.tower,route=catalogs.tower_runtime.routes[0].id;
+  const g=new Game(),t=g.save.tower,route=catalogs.tower_design.routes[0].id;
   t.cleared=4;t.path=[route];t.chests={};t.claims={};
   const beforeGold=g.save.gold,beforeCoins=g.save.mats.trial_coin;
-  const request={action:'tower_fight',choice:String(t.round),count:5,item_id:`${catalogs.tower_runtime.blessings[0].id}:${route}`,squad:g.save.squad,request_id:crypto.randomUUID()};
+  const request={action:'tower_fight',choice:String(t.round),count:5,item_id:`${catalogs.tower_design.blessings[0].id}:${route}`,squad:g.save.squad,request_id:crypto.randomUUID()};
   const result=g.action(request);
   assert.equal(g.save.tower.cleared,5);assert.equal(g.save.tower.chests[5],true);
   assert.equal(g.save.gold-beforeGold,500);assert.equal(g.save.mats.trial_coin-beforeCoins,10);

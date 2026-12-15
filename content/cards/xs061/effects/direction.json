@@ -1,0 +1,53 @@
+{
+  "cardId": "xs061",
+  "atlasId": "xs061",
+  "name": "廉载山",
+  "element": "earth",
+  "role": "assault",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 问墙投峰",
+  "subPalette": {
+    "key": "r6_earth_mountain_elbow",
+    "label": "问墙投峰",
+    "primary": "#D99A4E",
+    "accent": "#FFF0B8",
+    "tone": "#2B1E12",
+    "vignette": "#5E4022",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "冲肘问墙",
+      "skillText": "造成 190% 物攻；若目标有护盾，自身获得 1 层战意。 【破壁重构】冲肘问墙300%碎盾压制+35%破甲，击碎星墙瞬间触发「星壁崩塌」炸全场！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "冲肘问墙300%碎盾压制+35%破甲，击碎星墙瞬间触发星壁崩塌",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs061-skill-2",
+      "skillName": "投峰",
+      "skillText": "主目标受 280% 物攻，同列另一人受 100% 物攻；最高生命目标不因第一段掉血而改选。 【破壁重构】投峰重岳贯列崩碎敌盾并无视嘲讽直斩敌方最高攻！",
+      "mood": "rage",
+      "branchTag": "xs061-skill-2-rage",
+      "visualDirection": "投峰重岳贯列崩碎敌盾，无视嘲讽直斩敌方最高攻",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,52 @@
+{
+  "cardId": "xs165",
+  "atlasId": "xs165",
+  "name": "聂绯",
+  "element": "water",
+  "role": "support",
+  "batch": 5,
+  "mechanic": "寻旧伤登记伤线 · 走红梭同排挪伤",
+  "subPalette": {
+    "key": "water_shuttle_scarlet",
+    "label": "旧帆红梭",
+    "primary": "#45A9D6",
+    "accent": "#FF7D8C",
+    "tone": "#152B3B",
+    "vignette": "#2E4663",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "寻旧伤",
+      "skillText": "登记一道真实伤线。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "沧蓝帆影携一点绯红织梭掠过，精准勾住敌人身上的旧伤线头",
+      "durationMs": 2500,
+      "hitTimes": [
+        1262
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs165-skill-2",
+      "skillName": "走红梭",
+      "skillText": "将仍在发作的原层移给同排相邻者，保留来源、每跳数值及余跳。",
+      "mood": "fury",
+      "branchTag": "xs165-skill-2-fury",
+      "visualDirection": "绯红织梭化作流光在敌阵同排往复穿梭，牵动海蓝帆浪将旧伤瞬间移织扩散",
+      "durationMs": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

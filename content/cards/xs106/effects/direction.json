@@ -1,0 +1,53 @@
+{
+  "cardId": "xs106",
+  "atlasId": "xs106",
+  "name": "任迟沙",
+  "element": "water",
+  "role": "control",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 慢潮时沙",
+  "subPalette": {
+    "key": "r6_water_slow_sand",
+    "label": "慢潮时沙",
+    "primary": "#4AA8D9",
+    "accent": "#E0F7FF",
+    "tone": "#112638",
+    "vignette": "#1F4B6E",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "慢潮光",
+      "skillText": "各造成 90% 特攻，速度 -30% 持续 2 回合；不直接跳过行动。 【霜时重构】A卡减速神控！慢潮光全列35%减速叠寒+碎盾55%，冻结敌方节奏！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "慢潮光全列35%减速叠寒碎盾，A卡神控瞬间引爆绝对时滞",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs106-skill-2",
+      "skillName": "到拍碰",
+      "skillText": "各造成 160% 物攻；有减速者追加其减速百分点×3% 物攻，上限额外 90% 物攻，随后移除减速。 【霜时重构】到拍碰引爆「绝对时滞」11%最大生命真伤+高概率强冻主C！",
+      "mood": "rage",
+      "branchTag": "xs106-skill-2-rage",
+      "visualDirection": "到拍碰11%最大生命穿盾冰爆真伤+强冻主核，节奏全盘接管",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

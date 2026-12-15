@@ -33,14 +33,14 @@ function upgradeWorkshopSheet(view, girl, own) {
 function activeUpgradePicker() {
   const dialog = document.querySelector("dialog[data-upgrade-picker]"), view = currentWorkshop();
   const context = dialog?.upgradeContext;
-  const host = document.querySelector('#modal-mask:not(.hidden):not([hidden]) .hero-workshop[data-tab="upgrade"]');
+  const host = visibleWorkshop();
   return dialog?.open && host?.contains(dialog) && Store.ready() && view?.tab === "upgrade" && context?.view === view && context.page === document.body.dataset.page && context.account === Store.authUserId && dialog.dataset.upgradePicker === view.id && host.dataset.cultivationCard === view.id && dialog.dataset.epoch === String(Store.sessionEpoch) ? dialog : null;
 }
 
 function openUpgradePicker() {
   const view = currentWorkshop(), own = SAVE?.girls[view?.id], rules = upgradeRules();
   if (!Store.ready() || view?.tab !== "upgrade" || !own?.star || !rules || own.level >= cardLevelLimit() || activeUpgradePicker()) return;
-  const pane = document.querySelector(`#modal-mask:not(.hidden):not([hidden]) .hero-workshop[data-tab="upgrade"][data-cultivation-card="${view.id}"] [data-upgrade-sheet="${view.id}"]`);
+  const pane = visibleWorkshop()?.querySelector(`[data-upgrade-sheet="${view.id}"]`);
   if (!pane) return;
   const dialog = document.createElement("dialog");
   dialog.dataset.upgradePicker = view.id; dialog.dataset.epoch = String(Store.sessionEpoch);
@@ -157,7 +157,7 @@ async function confirmUpgradeFeed() {
     if (dialog.upgradeContext === context && currentWorkshop() === view && document.body.dataset.page === page && activeUpgradePicker() === dialog) {
       dialog.remove();
       refreshCultivationViews(id);
-      document.querySelector('#modal-mask:not(.hidden) .hero-workshop[data-tab="upgrade"] [data-upgrade-open]')?.focus({preventScroll:true});
+      visibleWorkshop()?.querySelector('[data-upgrade-open]')?.focus({preventScroll:true});
     }
     toast((result.drops || []).join(" · ") || "经验已到账");
   } finally {

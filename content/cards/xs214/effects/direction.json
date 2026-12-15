@@ -1,0 +1,53 @@
+{
+  "cardId": "xs214",
+  "atlasId": "xs214",
+  "name": "石反照",
+  "element": "earth",
+  "role": "tank",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 天镜覆界",
+  "subPalette": {
+    "key": "r7_earth_sky_mirror",
+    "label": "天镜覆界",
+    "primary": "#D9B062",
+    "accent": "#E8F7FF",
+    "tone": "#262015",
+    "vignette": "#524429",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "借镜面",
+      "skillText": "站③时登记1次回敬至下轮末：下个以本人为唯一目标的敌方小技能或必杀，按原本将对本人造成的直接伤害计算，阻止其中70%并将同数值反射给施放者；上限本人最大生命25%。状态仍只按原目标检查，不反射处决或持续伤害。 【因果重构】借镜面反弹敌方爆发并存入「因果镜匣」，触发36%限伤与「镜影替身」保命！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "借镜面展开天镜反照壁垒（36%限伤+镜影替身），将敌方爆发录入境匣",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs214-skill-2",
+      "skillName": "天镜覆界",
+      "skillText": "【因果重构】【觉醒必杀】天镜覆界！全前排套上天镜反照盾并震碎敌盾，把敌方护盾因果反转化为穿盾真伤！",
+      "mood": "rage",
+      "branchTag": "xs214-skill-2-rage",
+      "visualDirection": "天镜覆界千面星岩巨镜凌空反转，将星墙护盾直接化为穿盾真伤轰回敌阵",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

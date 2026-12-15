@@ -1,0 +1,53 @@
+{
+  "cardId": "xs108",
+  "atlasId": "xs108",
+  "name": "梁予渡",
+  "element": "star",
+  "role": "support",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 退位双门",
+  "subPalette": {
+    "key": "r6_star_twin_doorway",
+    "label": "退位双门",
+    "primary": "#8C9EF5",
+    "accent": "#E0FAFF",
+    "tone": "#161B3B",
+    "vignette": "#2E3978",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "退位门",
+      "skillText": "为目标留下门标2次行动；下一次被常规单体攻击锁定后，移至最小空后排并隐匿1次行动，门标消耗；已锁定攻击照常命中。无空位则将那次伤害延后到目标行动结束；固定对角与范围不触发。 【星工重构】退位门换位净化+回血充怒，协同「星工天网」降下穿盾星焰激光！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "退位门换位净化+回血充怒，协同星工天网降下穿盾星焰激光",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs108-skill-2",
+      "skillName": "同线双门",
+      "skillText": "交换同列两个存活友方，净化双方狙击标记；只有1人或受换位限制则不交换。两人下一次普攻各额外40%物攻，2次行动内有效，不能改变已经锁定的对角技能。 【星工重构】同线双门全队回血授盾+触发三目标星焰合围碎盾65%！",
+      "mood": "normal",
+      "branchTag": "xs108-skill-2-normal",
+      "visualDirection": "同线双门全队回血授盾+触发三目标星焰合围碎盾65%",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs032",
+  "batch": 14,
+  "entries": [
+    {
+      "name": "岑枝哨",
+      "skillKey": "skill",
+      "skillName": "噬鞋草",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs032-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch14.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_plant_whistle_vine",
+      "palette": {
+        "primary": "#52C482",
+        "accent": "#FFE894",
+        "tone": "#132B20",
+        "vignette": "#24543E"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132B20",
+        "vignette": "#24543E",
+        "rim": "#82E6AC",
+        "accent": "#FFE894",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "岑枝哨",
+      "skillKey": "xs032-skill-2",
+      "skillName": "拔响忘式",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs032-ult-default",
+      "file": "assets/fx/sequence-v2/xs032-skill-2-batch14.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_plant_whistle_vine",
+      "palette": {
+        "primary": "#52C482",
+        "accent": "#FFE894",
+        "tone": "#132B20",
+        "vignette": "#24543E"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132B20",
+        "vignette": "#24543E",
+        "rim": "#82E6AC",
+        "accent": "#FFE894",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

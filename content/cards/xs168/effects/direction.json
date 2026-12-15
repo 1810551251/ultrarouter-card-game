@@ -1,0 +1,53 @@
+{
+  "cardId": "xs168",
+  "atlasId": "xs168",
+  "name": "秦楝",
+  "element": "plant",
+  "role": "caster",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 毒斑抢开",
+  "subPalette": {
+    "key": "r5_plant_mottle_blight",
+    "label": "毒斑抢开",
+    "primary": "#5CD17A",
+    "accent": "#D6FF9E",
+    "tone": "#132E1F",
+    "vignette": "#22593B",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "投斑",
+      "skillText": "普攻每轮首次留楝斑，每跳20%特攻，共2跳。向有硬壳的原目标交一斑添一纹。 【焚毒重构】群体投掷高浓度毒斑并附加2回合重伤（治疗减半），为火系队友铺设「烈毒燃爆」引信。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "翠绿毒斑化作荧光孢雾弥散敌前排，封锁治疗并铺下剧毒引信",
+      "durationMs": 2440,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs168-skill-2",
+      "skillName": "抢开",
+      "skillText": "消耗原目标的一斑及一至两纹，打110%特攻，双防降低12%一次目标行动。 【焚毒重构】抢先催发全场毒斑与灼烧，命中带火目标立刻触发「烈毒燃爆」粉碎护盾并全体溅射真伤。",
+      "mood": "rage",
+      "branchTag": "xs168-skill-2-rage",
+      "visualDirection": "百朵剧毒碧花同时怒放爆裂，引燃全场火毒触发烈毒燃爆碎盾真伤",
+      "durationMs": 3540,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

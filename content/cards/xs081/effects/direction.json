@@ -1,0 +1,53 @@
+{
+  "cardId": "xs081",
+  "atlasId": "xs081",
+  "name": "安沧稚",
+  "element": "earth",
+  "role": "control",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 试年熟手",
+  "subPalette": {
+    "key": "r7_earth_seasoned_hand",
+    "label": "试年熟手",
+    "primary": "#CFA058",
+    "accent": "#FFF2C7",
+    "tone": "#261E14",
+    "vignette": "#544024",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "试年",
+      "skillText": "自身双攻 +25%（2 回合）；同列友方 +15 怒和免控 1 回合。 【时劫重构】试年给核心供怒免控，同步刻录敌方「时债」加速我方永动循环！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "试年供怒免控并刻录敌方时债，加速我方永动轮回",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs081-skill-2",
+      "skillName": "熟手",
+      "skillText": "下一次普攻可模仿同列友方普攻的伤害类型和目标规则，倍率固定 160%；模仿后获得对方 10 怒。 【时劫重构】熟手强力爆发碎盾70%并抢夺额外回合，让敌方在时间停滞中崩溃！",
+      "mood": "fury",
+      "branchTag": "xs081-skill-2-fury",
+      "visualDirection": "熟手爆发碎盾70%并抢夺额外回合，让敌方在时滞中崩盘",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

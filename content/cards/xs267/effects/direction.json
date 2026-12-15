@@ -1,0 +1,53 @@
+{
+  "cardId": "xs267",
+  "atlasId": "xs267",
+  "name": "虞分剂",
+  "element": "plant",
+  "role": "support",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 百草绝方",
+  "subPalette": {
+    "key": "r7_plant_dual_elixir",
+    "label": "百草绝方",
+    "primary": "#58CC82",
+    "accent": "#C9FFA8",
+    "tone": "#132E1E",
+    "vignette": "#245938",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "两瓶选一",
+      "skillText": "本人⑤时消费1剂，选择解方或守方：解方清1名友方的疫与毒并给100%特攻盾1轮；守方让同时带疫和梨斑的1名敌人的疫抵抗下次净化1次，持续1轮，同目标每场最多2次，梨斑仍可净化。开局2剂、上限2，每2次本人常规普攻补1剂；无剂时只治疗1友方100%特攻。 【磁狱重构】两瓶选一解毒授盾或保疫压制，同步叠加30%破甲与重伤封疗！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "两瓶选一解毒授盾或保疫压制，同步叠加30%破甲与重伤封疗",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs267-skill-2",
+      "skillName": "百草绝方",
+      "skillText": "【磁狱重构】【觉醒必杀】百草绝方！全队翠绿大回血授盾，同时撒出百草绝毒配合轮末毒棘齐射！",
+      "mood": "normal",
+      "branchTag": "xs267-skill-2-normal",
+      "visualDirection": "百草绝方全队翠绿大回血授盾，同时撒出百草绝毒配合毒棘齐射",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

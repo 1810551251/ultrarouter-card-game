@@ -1,0 +1,53 @@
+{
+  "cardId": "xs065",
+  "atlasId": "xs065",
+  "name": "禾阙",
+  "element": "steel",
+  "role": "assault",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 披脊追震",
+  "subPalette": {
+    "key": "r6_steel_ridge_cleave",
+    "label": "披脊追震",
+    "primary": "#789EC7",
+    "accent": "#FFD980",
+    "tone": "#162230",
+    "vignette": "#2D445E",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "披脊",
+      "skillText": "各 160% 物攻，目标有护盾时 +25%。 【破壁重构】披脊锐斩35%破甲强拆护盾并解除嘲讽，直追敌方核心！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "披脊锐斩35%破甲强拆护盾并解除嘲讽，直追敌方核心",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs065-skill-2",
+      "skillName": "追首震",
+      "skillText": "各 250% 物攻；有召唤物存活时，另对生命最低的召唤物造成 180%。 【破壁重构】追首震轰碎护盾引发「星壁崩塌」，全屏穿盾真伤碾压铁桶！",
+      "mood": "rage",
+      "branchTag": "xs065-skill-2-rage",
+      "visualDirection": "追首震轰碎护盾引发星壁崩塌，全屏穿盾真伤碾压铁桶",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs032",
+  "atlasId": "xs032",
+  "name": "岑枝哨",
+  "element": "plant",
+  "role": "sniper",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 噬草忘式",
+  "subPalette": {
+    "key": "r6_plant_whistle_vine",
+    "label": "噬草忘式",
+    "primary": "#52C482",
+    "accent": "#FFE894",
+    "tone": "#132B20",
+    "vignette": "#24543E",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "噬鞋草",
+      "skillText": "造成 150% 物攻，必定添加狙击标记 2 回合；已有标记时改为 70% 概率捆绑 1 回合。 【毒瘴重构】A卡毒狙！噬鞋草无视嘲讽捆绑敌方最高攻+腐盾55%+重伤禁疗！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "噬鞋草无视嘲讽捆绑敌方最高攻并腐盾挂毒，A卡精准封核",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs032-skill-2",
+      "skillName": "拔响忘式",
+      "skillText": "造成 220% 物攻，目标有狙击标记时清除标记并延长其小技能冷却 2（最高 5）。 【毒瘴重构】拔响忘式延长主C冷却并触发「蚀日毒瘴」腐盾75%穿防毒杀！",
+      "mood": "rage",
+      "branchTag": "xs032-skill-2-rage",
+      "visualDirection": "拔响忘式延长主C冷却并引爆蚀日毒瘴腐盾75%毒杀后排",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

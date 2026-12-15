@@ -1,0 +1,100 @@
+{
+  "cardId": "xs136",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "莫观岳",
+      "skillKey": "skill",
+      "skillName": "隔岭雷",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs136-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs136_ridge_thunder",
+      "palette": {
+        "primary": "#F2B84B",
+        "accent": "#FFF2B8",
+        "tone": "#261C3D",
+        "vignette": "#4E377A"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#261C3D",
+        "vignette": "#4E377A",
+        "rim": "#FFD37A",
+        "accent": "#FFF2B8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3200,
+      "hitTimes": [
+        1300,
+        1900
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "莫观岳",
+      "skillKey": "xs136-skill-2",
+      "skillName": "两层热衣",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs136-ult-default",
+      "file": "assets/fx/sequence-v2/xs136-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs136_ridge_thunder",
+      "palette": {
+        "primary": "#F2B84B",
+        "accent": "#FFF2B8",
+        "tone": "#261C3D",
+        "vignette": "#4E377A"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#261C3D",
+        "vignette": "#4E377A",
+        "rim": "#FFD37A",
+        "accent": "#FFF2B8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1907
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

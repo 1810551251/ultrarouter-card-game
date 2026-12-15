@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs181-skill-1",
       "name": "借现壁",
-      "desc": "登记一名已有纸壁或技能无效的友方。",
+      "desc": "登记一名已有纸壁或技能无效的友方。 【机梦重构】假面替死核心！为全队注入翠绿续航与影壁盾，确保首死必保命留25%血+20%盾！",
       "targetDescription": "一个已经有未用护壁的己方格",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs181-skill-2",
       "name": "递假面",
-      "desc": "赋予壁前友方一次高攻或低血选敌的改选资格，持续至下轮末。",
+      "desc": "赋予壁前友方一次高攻或低血选敌的改选资格，持续至下轮末。 【机梦重构】递假面护全队免暴毙，同时触发「万机噬梦齐射」碎盾70%并催眠敌方主核！",
       "targetDescription": "镜记中的现壁",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -220,7 +220,7 @@
         "name": "借现壁",
         "type": "小技能",
         "target": "一个已经有未用护壁的己方格",
-        "text": "登记一名已有纸壁或技能无效的友方。",
+        "text": "登记一名已有纸壁或技能无效的友方。 【机梦重构】假面替死核心！为全队注入翠绿续航与影壁盾，确保首死必保命留25%血+20%盾！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -239,7 +239,7 @@
         "name": "递假面",
         "type": "必杀",
         "target": "镜记中的现壁",
-        "text": "赋予壁前友方一次高攻或低血选敌的改选资格，持续至下轮末。",
+        "text": "赋予壁前友方一次高攻或低血选敌的改选资格，持续至下轮末。 【机梦重构】递假面护全队免暴毙，同时触发「万机噬梦齐射」碎盾70%并催眠敌方主核！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -353,8 +353,8 @@
       }
     },
     "mechanic": {
-      "title": "镜路假身",
-      "summary": "假面骗得第一眼，挡招得靠别人立好的墙；试面不反伤。",
+      "title": "镜路假身 · 梦魇机工（万机蜂群 · 假面替死）",
+      "summary": "【万机噬梦】敌方每次获得护盾或回合结束时，同队≥2名梦魇机工自动召唤蜂群弹幕无视嘲讽集火敌方最高盾与最高攻，附带50%~70%碎盾与破甲睡眠；同队在场时每名友方首次濒死触发【假面替死】保留25%生命并获20%最大生命护盾！（克制星墙：星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设；克制极限流：全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀）",
       "highlights": [
         "偏转护壁",
         "借壁",
@@ -388,10 +388,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "self borrowWall",
-    "ultimate": "self mirrorWall"
+    "small": "patient heal160 shield140 wall",
+    "ultimate": "team heal140 shield125 wall"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 11,
+    "archetype": "swarm_nightmare",
+    "archetypeName": "梦魇机工（万机蜂群 · 假面替死）",
+    "synergyRole": "anchor",
+    "antiStarWall": "星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设",
+    "antiHypercarry": "全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

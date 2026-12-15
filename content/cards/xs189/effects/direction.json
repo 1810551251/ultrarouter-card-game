@@ -1,0 +1,52 @@
+{
+  "cardId": "xs189",
+  "atlasId": "xs189",
+  "name": "康千叶",
+  "element": "steel",
+  "role": "assault",
+  "batch": 5,
+  "mechanic": "各验一红伤线牵连 · 择时剪断线追伤",
+  "subPalette": {
+    "key": "steel_red_thread",
+    "label": "红绳银剪",
+    "primary": "#E04F6B",
+    "accent": "#EBF4FF",
+    "tone": "#241826",
+    "vignette": "#54233B",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "各验一红",
+      "skillText": "连接两个各有伤线的敌人2轮，直接损血牵连25%，封顶80%本人物攻。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "绯红命运丝线如箭穿针，将带伤敌影紧密牵连并闪耀冷银剪影",
+      "durationMs": 2580,
+      "hitTimes": [
+        1362
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs189-skill-2",
+      "skillName": "择时剪",
+      "skillText": "预置剪口，在目标下一次行动开始检查旧线与旧伤，断线追200%物攻。",
+      "mood": "rage",
+      "branchTag": "xs189-skill-2-rage",
+      "visualDirection": "巨型月银裁剪虚影当空合拢，刹那剪断漫天红绳迸发出凌厉绯银断丝爆裂",
+      "durationMs": 3680,
+      "hitTimes": [
+        2029
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

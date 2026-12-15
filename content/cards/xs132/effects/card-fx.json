@@ -1,0 +1,98 @@
+{
+  "cardId": "xs132",
+  "batch": 8,
+  "entries": [
+    {
+      "name": "魏月醒",
+      "skillKey": "skill",
+      "skillName": "月夜指电",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs132-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch08.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_moon_bolt",
+      "palette": {
+        "primary": "#9C85FF",
+        "accent": "#FFF5B8",
+        "tone": "#1A183B",
+        "vignette": "#363075"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1A183B",
+        "vignette": "#363075",
+        "rim": "#C2B3FF",
+        "accent": "#FFF5B8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "魏月醒",
+      "skillKey": "xs132-skill-2",
+      "skillName": "满月追奔",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs132-ult-default",
+      "file": "assets/fx/sequence-v2/xs132-skill-2-batch08.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_moon_bolt",
+      "palette": {
+        "primary": "#9C85FF",
+        "accent": "#FFF5B8",
+        "tone": "#1A183B",
+        "vignette": "#363075"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1A183B",
+        "vignette": "#363075",
+        "rim": "#C2B3FF",
+        "accent": "#FFF5B8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs124",
+  "atlasId": "xs124",
+  "name": "游缺页",
+  "element": "dark",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 月影剪页",
+  "subPalette": {
+    "key": "r5_dark_missing_page",
+    "label": "月影剪页",
+    "primary": "#6E72CC",
+    "accent": "#FFE6B0",
+    "tone": "#151733",
+    "vignette": "#2B2F66",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "月影剪",
+      "skillText": "造成 110% 特攻，减少 25 怒气，小技能剩余冷却 +1（上限 5）。 【控锁重构】月影剪延长敌方最高攻冷却、沉默抽怒并叠加「断拍处决」条件。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "月影银剪剪断敌方最高攻技能页，延长冷却并沉默抽怒",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs124-skill-2",
+      "skillName": "错后一页",
+      "skillText": "其小技能剩余冷却变为3（已有更长则保留），减少30怒气；造成150%特攻，不倒退真实养成记录。 【控锁重构】错后一页重剪敌核怒气32点+剥盾65%，引爆「断拍处决」彻底断绝敌方爆发！",
+      "mood": "rage",
+      "branchTag": "xs124-skill-2-rage",
+      "visualDirection": "错后一页将敌核大招彻底剪空，剥盾65%并降下断拍处决真伤",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

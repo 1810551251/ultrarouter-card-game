@@ -1,0 +1,53 @@
+{
+  "cardId": "xs138",
+  "atlasId": "xs138",
+  "name": "晏向隅",
+  "element": "star",
+  "role": "tank",
+  "batch": 22,
+  "archetype": "终焉三神 · 永夜雾界（60%灭盾 · 34%铁律 · 维度剥离）",
+  "mechanic": "终焉三神 · 永夜雾界（60%灭盾 · 34%铁律 · 维度剥离） · 终焉狭壁拳",
+  "subPalette": {
+    "key": "r7_star_narrow_bastion",
+    "label": "终焉狭壁拳",
+    "primary": "#F0B84B",
+    "accent": "#C299FF",
+    "tone": "#241B2E",
+    "vignette": "#4F3663",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "双座窄障",
+      "skillText": "各 1 层技能无效（2 次行动）；保护格无人时只保护自己。 【终焉重构】终焉狭壁！双座窄障锁死全队34%单次承伤上限，每受击2次自动全屏反轰「拆席崩天拳」！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "双座窄障立起全服最强34%单次限伤狭壁，满2受击自动全屏轰出拆席崩天拳",
+      "durationMs": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs138-skill-2",
+      "skillName": "拆席一拳",
+      "skillText": "240% 物攻；可消耗己方 1 层屏障追 90% 物攻（默认生命 >60% 才拆盾）。 【终焉重构】拆席一拳崩天灭壁！清零星墙全部护盾并转化为无视防御真伤，同时为全队回血套上终焉狭壁盾！",
+      "mood": "rage",
+      "branchTag": "xs138-skill-2-rage",
+      "visualDirection": "拆席一拳崩天灭壁！清零星墙全部护盾转为穿盾真伤并回护我方全阵",
+      "durationMs": 3680,
+      "hitTimes": [
+        1900
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

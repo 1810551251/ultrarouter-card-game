@@ -1,0 +1,98 @@
+{
+  "cardId": "xs214",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "石反照",
+      "skillKey": "skill",
+      "skillName": "借镜面",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs214-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_earth_sky_mirror",
+      "palette": {
+        "primary": "#D9B062",
+        "accent": "#E8F7FF",
+        "tone": "#262015",
+        "vignette": "#524429"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#262015",
+        "vignette": "#524429",
+        "rim": "#F2D294",
+        "accent": "#E8F7FF",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "石反照",
+      "skillKey": "xs214-skill-2",
+      "skillName": "天镜覆界",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs214-ult-default",
+      "file": "assets/fx/sequence-v2/xs214-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_earth_sky_mirror",
+      "palette": {
+        "primary": "#D9B062",
+        "accent": "#E8F7FF",
+        "tone": "#262015",
+        "vignette": "#524429"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#262015",
+        "vignette": "#524429",
+        "rim": "#F2D294",
+        "accent": "#E8F7FF",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

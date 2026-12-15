@@ -13,7 +13,11 @@ function chipIdentity(key){
  const q=r.qualities[grade],pool=r.frequencies[i.position-1];if(i.frequencies.length>q.frequencies||new Set(i.frequencies).size!==i.frequencies.length||i.frequencies.some(k=>!pool.includes(k)||grade<6&&k===pool[7])||i.frequencies.filter(k=>pool.indexOf(k)>=6).length>1||i.modules.length>Math.max(0,q.modules-2)||new Set(i.modules).size!==i.modules.length||i.modules.some(k=>!r.modules[k]||r.modules[k].special&&grade<7))return null;
  return chipKey(i)===key?i:null;
 }
-function chipXPNeed(i){const q=chipRules().qualities[i.grade];return i.level>=150?0:Math.ceil((40+12*(i.level-1)+2*(i.level-1)**2)*q.cost*(chipRules().families[i.family].core?1.5:1));}
+function chipXPNeed(i){
+ if(i.level>=150)return 0;
+ const rules=chipRules(), scale=rules.qualities[i.grade].cost*(rules.families[i.family].core?1.5:1);
+ return Math.ceil((40+12*(i.level-1)+2*(i.level-1)**2)*scale);
+}
 function chipRankCost(i){return i.grade>=7||i.rank>=60?0:Math.ceil(Math.ceil(i.rank/5)*chipRules().rank_factors[i.grade]);}
 function chipInvestedXP(i){let xp=i.xp||0;for(let l=1;l<i.level;l++)xp+=chipXPNeed({...i,level:l});return xp;}
 function chipFodderXP(i){return 10*2**i.grade+Math.floor(chipInvestedXP(i)*7/100);}

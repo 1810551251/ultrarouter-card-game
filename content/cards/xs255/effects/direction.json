@@ -1,0 +1,53 @@
+{
+  "cardId": "xs255",
+  "atlasId": "xs255",
+  "name": "裘止甘",
+  "element": "plant",
+  "role": "caster",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 止甘截疗",
+  "subPalette": {
+    "key": "r6_plant_bitter_seal",
+    "label": "止甘截疗",
+    "primary": "#48BA72",
+    "accent": "#C2FF8A",
+    "tone": "#12291B",
+    "vignette": "#225233",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "止甘",
+      "skillText": "本人⑥时造成120%特攻伤害并附禁疗1轮：目标所受治疗和由过量治疗生成的护盾归零。普通直接授盾仍有效，禁疗可净化；同目标不能连续两轮被本人禁疗。 【毒瘴重构】止甘精准禁疗+「蚀日毒瘴」腐盾55%转剧毒真伤，圣愈星墙双双废掉！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "止甘苦叶毒印贴身禁疗100%，同步腐蚀55%星墙护盾反噬",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs255-skill-2",
+      "skillName": "截回甘",
+      "skillText": "对敌方全体各造成160%特攻伤害；本人⑥且该目标未以无敌或技能无效阻止本次命中时，附受疗降低60%，持续2轮。减疗可净化，不降低普通直接授盾，不是全体禁疗；小技能的同目标隔轮限制保留。 【毒瘴重构】截回甘全屏毒瘴腐盾75%+捆绑极限主C，令盾奶阵全面崩盘！",
+      "mood": "rage",
+      "branchTag": "xs255-skill-2-rage",
+      "visualDirection": "截回甘全屏碧毒风暴席卷敌阵，腐盾75%并捆绑极限主核",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

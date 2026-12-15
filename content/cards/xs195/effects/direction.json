@@ -1,0 +1,53 @@
+{
+  "cardId": "xs195",
+  "atlasId": "xs195",
+  "name": "严血誓",
+  "element": "earth",
+  "role": "tank",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 掌心血誓",
+  "subPalette": {
+    "key": "r6_earth_blood_oath",
+    "label": "掌心血誓",
+    "primary": "#CC6B4B",
+    "accent": "#FFE0A6",
+    "tone": "#291814",
+    "vignette": "#5C2F22",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "掌心立誓",
+      "skillText": "支付自身10%最大生命，生命不足时保留1点；成功支付完整数额后获得1层血誓，上限5层、本人退场清空。再对同列前排造成130%物攻伤害。站①③时血誓每层令自身直接减伤增加4%。 【破壁重构】掌心立誓铁血护阵（38%单次限伤）+破甲强拆敌方星墙护盾！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "掌心立誓铁血护阵（38%单次限伤）+破甲强拆敌方星墙护盾",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs195-skill-2",
+      "skillName": "还契",
+      "skillText": "消耗全部血誓，每层恢复自身最大生命4%，至多20%；正常受禁疗影响，不把失去的层数补回。 【破壁重构】还契大额自疗授岩甲盾并触发「破壁贯星」反推敌方主C！",
+      "mood": "rage",
+      "branchTag": "xs195-skill-2-rage",
+      "visualDirection": "还契大额自疗授岩甲盾并触发破壁贯星反推敌方主C",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

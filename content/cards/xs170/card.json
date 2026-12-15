@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs170-skill-1",
       "name": "押声印",
-      "desc": "给主攻最高敌人挂声印2轮，原人下一次主动伤害降低15%、实扣至多10怒，应令留下1回响。",
+      "desc": "给主攻最高敌人挂声印2轮，原人下一次主动伤害降低15%、实扣至多10怒，应令留下1回响。 【控锁重构】押声印眩晕敌方核心并实扣20怒，目标身负多控即触发「断拍处决」全队回怒。",
       "targetDescription": "本轮确实受过「声」技能的敌方本体",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs170-skill-2",
       "name": "先消",
-      "desc": "提前交还本人未启声印，造成210%特攻伤害，耗印。",
+      "desc": "提前交还本人未启声印，造成210%特攻伤害，耗印。 【控锁重构】先消重击剥除65%护盾、强晕主核并引爆「断拍处决」真伤，彻底掐断极限流大招！",
       "targetDescription": "仍持本人未启声印的敌方",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "押声印",
         "type": "小技能",
         "target": "本轮确实受过「声」技能的敌方本体",
-        "text": "给主攻最高敌人挂声印2轮，原人下一次主动伤害降低15%、实扣至多10怒，应令留下1回响。",
+        "text": "给主攻最高敌人挂声印2轮，原人下一次主动伤害降低15%、实扣至多10怒，应令留下1回响。 【控锁重构】押声印眩晕敌方核心并实扣20怒，目标身负多控即触发「断拍处决」全队回怒。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -233,7 +233,7 @@
         "name": "先消",
         "type": "必杀",
         "target": "仍持本人未启声印的敌方",
-        "text": "提前交还本人未启声印，造成210%特攻伤害，耗印。",
+        "text": "提前交还本人未启声印，造成210%特攻伤害，耗印。 【控锁重构】先消重击剥除65%护盾、强晕主核并引爆「断拍处决」真伤，彻底掐断极限流大招！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -345,8 +345,8 @@
       }
     },
     "mechanic": {
-      "title": "墨印封令",
-      "summary": "让对方正常启印，可以留一声给同伴；现在揭开，就只能得眼前的一响。",
+      "title": "墨印封令 · 宿命控锁（控+控 · 窒息链与断再动）",
+      "summary": "【断拍处决】敌方身负≥2项控制/减益时触发无视护盾与防御的12%最大生命真伤侵蚀并扣20怒、全队回10怒；同队≥2名控锁成员时，敌方任何单位企图触发「额外行动（再动）」将被强制截断并反手沉默+扣30怒+真伤惩罚！（克制星墙：高额剥盾与沉默封锁星墙开壁窗口，破甲连控拆解铁桶阵；克制极限流：彻底封死时雨拉条再动与极限主C爆发节奏，令极限核动弹不得）",
       "highlights": [
         "回响合鸣",
         "声印",
@@ -380,10 +380,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "highAtk soundInk",
-    "ultimate": "soundMarked dismiss"
+    "small": "highAtk m180 stun65 drain25",
+    "ultimate": "all m190 stun60 drain25 strip"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 9,
+    "archetype": "dominion_lock",
+    "archetypeName": "宿命控锁（控+控 · 窒息链与断再动）",
+    "synergyRole": "detonator",
+    "controlKind": "stun",
+    "antiStarWall": "高额剥盾与沉默封锁星墙开壁窗口，破甲连控拆解铁桶阵",
+    "antiHypercarry": "彻底封死时雨拉条再动与极限主C爆发节奏，令极限核动弹不得"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

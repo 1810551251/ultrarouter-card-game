@@ -1,0 +1,53 @@
+{
+  "cardId": "xs171",
+  "atlasId": "xs171",
+  "name": "马双星",
+  "element": "plant",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 双星缠锁",
+  "subPalette": {
+    "key": "r5_plant_twin_bind",
+    "label": "双星缠锁",
+    "primary": "#4EC996",
+    "accent": "#F2FFA8",
+    "tone": "#122E24",
+    "vignette": "#225944",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "对身",
+      "skillText": "记录敌方同列两人及其格号。 【控锁重构】双星缠锁捆绑敌方最高攻并附加破甲与扣怒，搭配队友连环触发「断拍处决」。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "双星翠藤同步捆锁敌方前排与主核，附加重伤与破甲",
+      "durationMs": 2440,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs171-skill-2",
+      "skillName": "挂一组",
+      "skillText": "原位仍有两人时挂线2轮。每轮首笔直接损血传25%给另一端，上限100%本人物攻。 【控锁重构】挂一组群控干扰并剥盾65%，触发「断拍处决」真伤侵蚀并封死敌方额外行动！",
+      "mood": "fury",
+      "branchTag": "xs171-skill-2-fury",
+      "visualDirection": "挂一组星藤迷阵笼罩敌阵全体，混乱减速并连环引爆断拍处决",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

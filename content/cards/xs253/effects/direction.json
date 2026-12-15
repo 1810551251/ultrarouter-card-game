@@ -1,0 +1,53 @@
+{
+  "cardId": "xs253",
+  "atlasId": "xs253",
+  "name": "苏晴伞",
+  "element": "star",
+  "role": "support",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 万里晴穹",
+  "subPalette": {
+    "key": "r7_star_clear_sky_umbrella",
+    "label": "万里晴穹",
+    "primary": "#5CC8FF",
+    "accent": "#FFF5B3",
+    "tone": "#12293D",
+    "vignette": "#215278",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "一日晴",
+      "skillText": "本人⑤时，每场1次清空天候槽并登记晴空2轮，其间双方均不能登记新天候；不清除结界、队伍阵法或攻守相。再次使用只为1名友方清1个减益。 【时劫重构】一日晴展开「万里晴空」全队免控、敌方护盾永久-55%，落雷劈碎70%敌盾！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "一日晴展开万里晴空令敌盾永久-55%，落雷劈碎70%敌方护盾",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs253-skill-2",
+      "skillName": "万里无云·破壁晴穹",
+      "skillText": "【时劫重构】【觉醒必杀】万里无云·破壁晴穹！全屏晴空神雷清扫敌方护盾并刻录巨额「时债」复利核爆！",
+      "mood": "rage",
+      "branchTag": "xs253-skill-2-rage",
+      "visualDirection": "万里无云·破壁晴穹全屏神雷扫空星墙护盾并刻录巨额复利时债",
+      "durationMs": 3600,
+      "hitTimes": [
+        1860
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

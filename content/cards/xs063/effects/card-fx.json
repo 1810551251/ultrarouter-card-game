@@ -1,0 +1,98 @@
+{
+  "cardId": "xs063",
+  "batch": 17,
+  "entries": [
+    {
+      "name": "芮扣",
+      "skillKey": "skill",
+      "skillName": "双环破甲",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs063-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch17.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_steel_twin_rings",
+      "palette": {
+        "primary": "#8EAEC9",
+        "accent": "#FFE394",
+        "tone": "#1A242E",
+        "vignette": "#35485C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1A242E",
+        "vignette": "#35485C",
+        "rim": "#B8D4EB",
+        "accent": "#FFE394",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "芮扣",
+      "skillKey": "xs063-skill-2",
+      "skillName": "初缚解扣",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs063-ult-default",
+      "file": "assets/fx/sequence-v2/xs063-skill-2-batch17.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_twin_rings",
+      "palette": {
+        "primary": "#8EAEC9",
+        "accent": "#FFE394",
+        "tone": "#1A242E",
+        "vignette": "#35485C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1A242E",
+        "vignette": "#35485C",
+        "rim": "#B8D4EB",
+        "accent": "#FFE394",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

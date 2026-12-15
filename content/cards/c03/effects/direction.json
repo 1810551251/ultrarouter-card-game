@@ -1,0 +1,36 @@
+{
+  "cardId": "c03",
+  "name": "寻宝女王",
+  "element": "water",
+  "role": "support",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c03_treasure_azure",
+    "label": "宝图沧金",
+    "primary": "#4AB8EB",
+    "accent": "#FFE082",
+    "tone": "#132B3D",
+    "vignette": "#215070",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "宝藏地图",
+      "skillText": "全队攻击提升20%（2回合），本次副本金币掉落+30%",
+      "mood": "normal",
+      "visualDirection": "鎏金航海罗盘与沧蓝星图在全队脚下展开，指引战意全面提升全队攻击",
+      "durationMs": 2900,
+      "hitTimes": [
+        1750
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

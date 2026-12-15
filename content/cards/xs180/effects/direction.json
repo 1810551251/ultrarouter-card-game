@@ -1,0 +1,53 @@
+{
+  "cardId": "xs180",
+  "atlasId": "xs180",
+  "name": "路眉初",
+  "element": "plant",
+  "role": "tank",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 立纸青壁",
+  "subPalette": {
+    "key": "r7_plant_paper_bastion",
+    "label": "立纸青壁",
+    "primary": "#66C98E",
+    "accent": "#F0FFE6",
+    "tone": "#152E22",
+    "vignette": "#285942",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "立纸",
+      "skillText": "给对角友方立纸壁，拦一次符合条件的单体异能，维持至下轮末。 【磁狱重构】立纸构筑青壁护盾（36%限伤）并铺设破甲剧毒陷阱，专坑极限爆发流！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "立纸构筑青壁护盾（36%限伤）并铺设破甲剧毒陷阱",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs180-skill-2",
+      "skillName": "对角",
+      "skillText": "将未耗纸壁移到新的对角占位者，保留原期限。 【磁狱重构】对角重击穿盾65%并触发75%南北磁极传伤，前后排一起蒸发！",
+      "mood": "fury",
+      "branchTag": "xs180-skill-2-fury",
+      "visualDirection": "对角重击穿盾65%并触发75%南北磁极传伤，前后排一起蒸发",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -27,6 +27,22 @@ function setup(context) {
   return {api:dom.window.worldTest, document:dom.window.document, store, day, now, view, save, calls, pending};
 }
 
+test("wishes require a growth source, S or below and a free target slot", context => {
+  const {api, save, document} = setup(context);
+  save.progression = {days:[{rules:{wishes_per_day:2}, wish_targets:["c01"]}]};
+  const select = document.createElement("select");
+  select.innerHTML = api.growthHeroOptions("xs115", false, true);
+  assert.equal(select.value, "xs115");
+  assert.deepEqual(Array.from(select.options, option => option.value), Array.from(api.girls)
+    .filter(g => g.sources?.includes("growth") && ["B", "A", "R", "S"].includes(g.rarity) && g.id !== "c01").map(g => g.id));
+  for (const id of ["c04", "c05"]) {
+    assert.doesNotMatch(api.cardSourceDescription(api.girls.find(g => g.id === id)), /许愿/);
+    assert.ok(api.growthHeroOptions(id).includes(`value="${id}"`));
+  }
+  save.progression.days[0].wish_targets.push("xs115");
+  assert.equal(api.growthHeroOptions("c06", false, true), "");
+});
+
 test("player sees the featured pool, can only spend tickets, and receives confirmed draws and chests", async context => {
   const {api,document,day,view,save,calls,pending} = setup(context);
   api.start(); await tick();

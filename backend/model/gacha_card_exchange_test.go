@@ -217,6 +217,19 @@ func TestGachaInvestmentGoldRoundingAndValidation(t *testing.T) {
 }
 
 func TestGachaCardRebirthPreflightsEntireRefund(t *testing.T) {
+	t.Run("pending_chip_forge", func(t *testing.T) {
+		state, id := newGachaState(time.Now()), "c01"
+		own := state.Girls[id]
+		own.Level = 2
+		own.Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 20}}
+		state.ChipForge = &GachaChipForge{GirlID: id, Slot: 1}
+		gold := state.Gold
+		for _, dismantle := range []bool{true, false} {
+			require.ErrorIs(t, resetGachaCard(state, gachaGirl(id), own, &GachaActionResult{}, dismantle), ErrGachaCultivationLocked)
+			require.Equal(t, gold, state.Gold)
+			require.Equal(t, 2, own.Level)
+		}
+	})
 	for _, overflow := range []string{"resource", "gem", "carry"} {
 		t.Run(overflow, func(t *testing.T) {
 			state, id := newGachaState(time.Now()), "c01"

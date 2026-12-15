@@ -1,0 +1,114 @@
+{
+  "unlock_star": 12,
+  "node_max": 5,
+  "layers": [
+    {"name": "初照", "shards": 10, "nodes": ["core", "art", "spark"]},
+    {"name": "引潮", "shards": 15, "nodes": ["core", "crest", "art"]},
+    {"name": "破雾", "shards": 20, "nodes": ["art", "spark", "crest"]},
+    {"name": "升弧", "shards": 30, "nodes": ["core", "art", "surge"]},
+    {"name": "双星", "shards": 40, "nodes": ["core", "spark", "crown"]},
+    {"name": "越界", "shards": 55, "nodes": ["art", "surge", "crest"]},
+    {"name": "交辉", "shards": 75, "nodes": ["core", "crest", "crown"]},
+    {"name": "凌霄", "shards": 100, "nodes": ["surge", "art", "spark"]},
+    {"name": "天穹", "shards": 135, "nodes": ["core", "art", "crest"]},
+    {"name": "星冕", "shards": 180, "nodes": ["core", "art", "crown"]}
+  ],
+  "paths": {
+    "nova": {
+      "name":"星辉", "style":"双攻·暴伤",
+      "nodes": {
+        "core":{"name":"星核","effects":{"atk":160}}, "art":{"name":"耀斑","effects":{"cd":1}},
+        "spark":{"name":"流光","effects":{"spd":70}}, "crest":{"name":"星衣","effects":{"hp":140}},
+        "surge":{"name":"白炽","effects":{"cr":1}}, "crown":{"name":"日冕","effects":{"atk":120,"def":120}}
+      }
+    },
+    "ember": {
+      "name":"炽心", "style":"生命·双攻",
+      "nodes": {
+        "core":{"name":"火种","effects":{"atk":140}}, "art":{"name":"心火","effects":{"hp":250}},
+        "spark":{"name":"烛明","effects":{"ehr":1}}, "crest":{"name":"赤甲","effects":{"def":100}},
+        "surge":{"name":"淬炼","effects":{"res":1}}, "crown":{"name":"炎翼","effects":{"atk":120,"spd":60}}
+      }
+    },
+    "pierce": {
+      "name":"锐锋", "style":"暴伤·双攻",
+      "nodes": {
+        "core":{"name":"锋芒","effects":{"atk":190}}, "art":{"name":"利刃","effects":{"cd":1}},
+        "spark":{"name":"鹰眼","effects":{"cr":1}}, "crest":{"name":"铁骨","effects":{"hp":120}},
+        "surge":{"name":"轻身","effects":{"spd":60}}, "crown":{"name":"寒锋","effects":{"atk":100,"cd":1}}
+      }
+    },
+    "echo": {
+      "name":"急弦", "style":"暴击·暴伤",
+      "nodes": {
+        "core":{"name":"弦音","effects":{"cr":1}}, "art":{"name":"强音","effects":{"atk":140}},
+        "spark":{"name":"急拍","effects":{"spd":90}}, "crest":{"name":"高音","effects":{"cd":1}},
+        "surge":{"name":"长调","effects":{"hp":150}}, "crown":{"name":"华彩","effects":{"atk":70,"cd":1}}
+      }
+    },
+    "seal": {
+      "name":"明察", "style":"命中·速度",
+      "nodes": {
+        "core":{"name":"笔锋","effects":{"atk":120}}, "art":{"name":"洞察","effects":{"ehr":1}},
+        "spark":{"name":"凝神","effects":{"res":1}}, "crest":{"name":"疾书","effects":{"spd":80}},
+        "surge":{"name":"墨池","effects":{"hp":230}}, "crown":{"name":"玉印","effects":{"atk":80,"def":150}}
+      }
+    },
+    "hunt": {
+      "name":"疾猎", "style":"速度·暴击",
+      "nodes": {
+        "core":{"name":"猎心","effects":{"atk":160}}, "art":{"name":"疾风","effects":{"spd":60}},
+        "spark":{"name":"远视","effects":{"ehr":1}}, "crest":{"name":"锐目","effects":{"cr":1}},
+        "surge":{"name":"潜息","effects":{"hp":200}}, "crown":{"name":"金隼","effects":{"atk":60,"cd":1}}
+      }
+    },
+    "mirror": {
+      "name":"坚壁", "style":"双防·生命",
+      "nodes": {
+        "core":{"name":"镜基","effects":{"hp":200}}, "art":{"name":"银铠","effects":{"def":180}},
+        "spark":{"name":"坚心","effects":{"res":1}}, "crest":{"name":"棱锋","effects":{"atk":110}},
+        "surge":{"name":"浮光","effects":{"spd":50}}, "crown":{"name":"明镜","effects":{"hp":100,"def":120}}
+      }
+    },
+    "rewind": {
+      "name":"恒心", "style":"生命·抵抗",
+      "nodes": {
+        "core":{"name":"长昼","effects":{"hp":220}}, "art":{"name":"恒定","effects":{"res":1}},
+        "spark":{"name":"秒针","effects":{"spd":80}}, "crest":{"name":"发条","effects":{"atk":150}},
+        "surge":{"name":"铜壳","effects":{"def":140}}, "crown":{"name":"年轮","effects":{"hp":100,"atk":90}}
+      }
+    },
+    "garden": {
+      "name":"繁花", "style":"双攻·抵抗",
+      "nodes": {
+        "core":{"name":"春雨","effects":{"atk":180}}, "art":{"name":"凌霜","effects":{"res":1}},
+        "spark":{"name":"晨露","effects":{"spd":60}}, "crest":{"name":"深根","effects":{"hp":190}},
+        "surge":{"name":"冬藏","effects":{"def":140}}, "crown":{"name":"盛放","effects":{"atk":110,"hp":90}}
+      }
+    },
+    "encore": {
+      "name":"轻灵", "style":"速度·抵抗",
+      "nodes": {
+        "core":{"name":"轻步","effects":{"spd":70}}, "art":{"name":"定音","effects":{"res":1}},
+        "spark":{"name":"音阶","effects":{"atk":160}}, "crest":{"name":"长歌","effects":{"hp":200}},
+        "surge":{"name":"舞衣","effects":{"def":160}}, "crown":{"name":"飞羽","effects":{"atk":120,"hp":100}}
+      }
+    },
+    "array": {
+      "name":"磐石", "style":"双防·抵抗",
+      "nodes": {
+        "core":{"name":"岩心","effects":{"def":170}}, "art":{"name":"不动","effects":{"res":1}},
+        "spark":{"name":"星移","effects":{"spd":80}}, "crest":{"name":"地脉","effects":{"hp":180}},
+        "surge":{"name":"石锋","effects":{"atk":150}}, "crown":{"name":"山岳","effects":{"def":110,"hp":110}}
+      }
+    },
+    "puppet": {
+      "name":"巧匠", "style":"双攻·双防",
+      "nodes": {
+        "core":{"name":"木心","effects":{"atk":170}}, "art":{"name":"铁架","effects":{"def":120}},
+        "spark":{"name":"金线","effects":{"cr":1}}, "crest":{"name":"榫骨","effects":{"hp":170}},
+        "surge":{"name":"巧手","effects":{"spd":70}}, "crown":{"name":"天工","effects":{"atk":110,"def":90}}
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs239",
+  "atlasId": "xs239",
+  "name": "叶双桨",
+  "element": "water",
+  "role": "support",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 同渡三桨",
+  "subPalette": {
+    "key": "r6_water_twin_oars",
+    "label": "同渡三桨",
+    "primary": "#3BB0D9",
+    "accent": "#D6FAFF",
+    "tone": "#102738",
+    "vignette": "#1D4B6B",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "定同渡",
+      "skillText": "本人⑤时选择1列为搭档，持续2轮；前排必须突击，后排必须术师或支援。同轮两人各自常规行动直接命中同一敌人后，后行动者追加前搭档80%物攻与后搭档60%特攻，两段合算1次合击，每列每轮1次。 【霜时重构】定同渡双桨护阵回血授盾+全队回怒，叠加「绝对时滞」压制！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "定同渡双桨护阵回血授盾+全队回怒，叠加绝对时滞压制",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs239-skill-2",
+      "skillName": "三桨齐下",
+      "skillText": "给全部3列登记搭档至下轮末，资格同小技能；下一轮3列均完成合击后，再由本人对敌全体造成100%特攻伤害，每场最多2次。施放当轮本人已用行动，不计算三列大奖；须留到下轮本人普攻接②。 【霜时重构】三桨齐下冰潮合击碎盾55%+高概率冻结敌方最高攻！",
+      "mood": "fury",
+      "branchTag": "xs239-skill-2-fury",
+      "visualDirection": "三桨齐下冰潮合击碎盾55%+高概率冻结敌方最高攻",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

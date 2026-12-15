@@ -1,0 +1,53 @@
+{
+  "cardId": "xs262",
+  "atlasId": "xs262",
+  "name": "梅换阵",
+  "element": "star",
+  "role": "support",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 奇门巡阵",
+  "subPalette": {
+    "key": "r7_star_qimen_shift",
+    "label": "奇门巡阵",
+    "primary": "#8A9AF5",
+    "accent": "#FFF2C2",
+    "tone": "#161B3B",
+    "vignette": "#2C3778",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "巡阵",
+      "skillText": "治疗1名友方140%特攻；目标本场曾被军师令交换时，再给60%特攻盾1轮，每轮最多1次。 【时劫重构】巡阵调换阵位赋予免控护盾，同步引动「晴空落雷」碎盾70%与减速抽怒！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "巡阵奇门换位赋予免控护盾，同步劈落晴空落雷碎盾抽怒",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs262-skill-2",
+      "skillName": "奇门遁甲",
+      "skillText": "【时劫重构】【觉醒必杀】奇门遁甲！全队回血授盾并触发「时劫偷回」赋予主核额外行动+25怒！",
+      "mood": "normal",
+      "branchTag": "xs262-skill-2-normal",
+      "visualDirection": "奇门遁甲全队回血授盾并触发时劫偷回，赋予主核额外行动+25怒",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

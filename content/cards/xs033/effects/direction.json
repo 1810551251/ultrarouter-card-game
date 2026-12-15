@@ -1,0 +1,53 @@
+{
+  "cardId": "xs033",
+  "atlasId": "xs033",
+  "name": "邱旋踵",
+  "element": "fire",
+  "role": "assault",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 点窑四步",
+  "subPalette": {
+    "key": "r5_fire_kiln_heel",
+    "label": "点窑四步",
+    "primary": "#E63946",
+    "accent": "#FFD199",
+    "tone": "#2B1218",
+    "vignette": "#661828",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "点窑踵",
+      "skillText": "190% 物攻火系物理伤害，+1 层灼烧；目标有狙击标记时自身 +15 怒。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】对角精准点火并碎裂45%护盾，搭配毒系瞬间引爆「烈毒燃爆」直炸后排。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "赤绯窑火踵印踏裂对角护盾，点起跳跃不熄的炽烈红焰",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs033-skill-2",
+      "skillName": "四拍火步",
+      "skillText": "4 段各 70% 物攻火伤；流血或灼烧时最后一段追 60%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】四拍火步连环爆裂，粉碎85%护盾并对灼烧/中毒目标触发全屏「烈毒燃爆」斩杀。",
+      "mood": "rage",
+      "branchTag": "xs033-skill-2-rage",
+      "visualDirection": "四拍火步连环踏破虚空，赤红焰浪引爆带火带毒目标炸开烈焰冲击",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

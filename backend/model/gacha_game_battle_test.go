@@ -119,22 +119,21 @@ func TestGachaBattleInitialUnits(t *testing.T) {
 	for i, unit := range report.Allies {
 		girl := gachaGirl(state.Squad[i])
 		growth := gachaCatalog.Growth
-		stat := func(base, gear int, levelGrow, starGrow, factor float64) int {
-			return int(math.Round((float64(base)*(1+6*levelGrow)*(1+2*starGrow) + float64(gear)*1.04) * factor))
+		stat := func(base, gear int, levelGrow, factor float64) int {
+			return int(math.Round((float64(base)*(1+6*levelGrow) + float64(gear)) * factor))
 		}
 		if unit.UID != "a"+strconv.Itoa(i) || unit.Side != "ally" || unit.GirlID != girl.ID ||
 			unit.Name != girl.Name || unit.Img != girl.Img || unit.AtkType != girl.AtkType || unit.Boss || unit.Level != 7 {
 			require.Failf(t, "battle invariant failed", "incorrect ally identity: %+v", unit)
 		}
-		// Three-star R: A=1.04, radiance=1.032, speed=1.0048. Collection stays flat.
-		if unit.MaxHP != stat(girl.Base.HP, 160, growth.LevelStatGrow.HP, growth.StarStatGrow.HP, 1.032) ||
-			unit.Atk != stat(girl.Base.Atk, 48, growth.LevelStatGrow.Atk, growth.StarStatGrow.Atk, 1.08*1.032)+6 ||
-			unit.Def != stat(girl.Base.Def, 16, growth.LevelStatGrow.Def, growth.StarStatGrow.Def, 1.032) ||
-			unit.Spd != stat(girl.Base.Spd, 2, growth.LevelStatGrow.Spd, growth.StarStatGrow.Spd, 1.0048) ||
-			unit.CR != girl.Base.CR || unit.CD != girl.Base.CD || unit.EHR != girl.Base.EHR || unit.Res != girl.Base.Res {
+		if unit.MaxHP != stat(girl.Base.HP, 160, growth.LevelStatGrow.HP, 1) ||
+			unit.Atk != stat(girl.Base.Atk, 48, growth.LevelStatGrow.Atk, []float64{1, 1.06}[i])+6 ||
+			unit.Def != stat(girl.Base.Def, 16, growth.LevelStatGrow.Def, 1) ||
+			unit.Spd != stat(girl.Base.Spd, 2, growth.LevelStatGrow.Spd, []float64{1.03, 1}[i]) ||
+			unit.CR != girl.Base.CR || unit.CD != girl.Base.CD+[]int{0, 7}[i] || unit.EHR != girl.Base.EHR || unit.Res != girl.Base.Res {
 			require.Failf(t, "battle invariant failed", "incorrect grown ally stats: %+v", unit)
 		}
-		if unit.HP != unit.MaxHP || !unit.Alive || unit.Rage != []int{6, 5}[i] || unit.Shield != 0 {
+		if unit.HP != unit.MaxHP || !unit.Alive || unit.Rage != 0 || unit.Shield != 0 {
 			require.Failf(t, "battle invariant failed", "initial ally snapshot is not pristine: %+v", unit)
 		}
 	}
@@ -357,7 +356,7 @@ func TestGachaBattleResultsMatchSnapshots(t *testing.T) {
 						card.Awakening, card.Branch = 3, GachaAwakeningBranches(id)[0].ID
 						card.Talent, card.Sigil = gachaCultivation.RoleAwakening.Cards[id][0].Path, sigilID
 						card.TalentNodes = make([]int, len(gachaCultivation.RoleAwakening.Layers)*gachaNodesPerLayer)
-						card.TalentNodes[0], card.TalentNodes[1], card.TalentNodes[2] = 5, 5, 5
+						card.TalentNodes[0], card.TalentNodes[1], card.TalentNodes[2] = 3, 3, 1
 						state.Sigils[sigilID] = &GachaSigil{ID: sigilID, Family: families[i], Quality: 3, Affixes: map[string]int{"atk": 8, "cr": 5}}
 					}
 				}
@@ -671,9 +670,8 @@ func TestGachaCultivationUsesWholeCollectionOnBothSides(t *testing.T) {
 	hero := state.Girls["c01"]
 	hero.Awakening, hero.Branch = 1, "focus"
 	state.Girls["c11"] = &GachaOwnedGirl{Shards: 250}
-	// Six-star R: weighted stars=5.4, A=1.2, B=1.16, radiance=1.24.
-	baseAttack := float64(gachaGirl("c01").Base.Atk) * (1 + 59*gachaCatalog.Growth.LevelStatGrow.Atk) * (1 + 5.4*gachaCatalog.Growth.StarStatGrow.Atk)
-	attack := (baseAttack + 48*1.2) * 1.20 * 1.24
+	baseAttack := float64(gachaGirl("c01").Base.Atk) * (1 + 59*gachaCatalog.Growth.LevelStatGrow.Atk)
+	attack := baseAttack + 48
 	unit := func(side string) *gachaCombatUnit {
 		units, err := gachaSquadUnits(state, side, "test")
 		require.NoError(t, err)
@@ -683,21 +681,21 @@ func TestGachaCultivationUsesWholeCollectionOnBothSides(t *testing.T) {
 	state.Girls["c11"] = &GachaOwnedGirl{Level: 1, Star: 2}
 	assert.Equal(t, int(math.Round(attack))+6, unit("ally").Atk, "two cards do not complete the crew")
 	state.Girls["c04"] = &GachaOwnedGirl{Level: 40, Star: 5}
-	assert.Equal(t, int(math.Round(attack*(1+.04*1.16)))+9, unit("ally").Atk, "neither remaining member is deployed")
+	assert.Equal(t, int(math.Round(attack*1.04))+9, unit("ally").Atk, "neither remaining member is deployed")
 	state.Girls["c11"] = &GachaOwnedGirl{Level: 40, Star: 6, Awakening: 1, Branch: "focus"}
-	assert.Equal(t, int(math.Round(attack*(1+.04*1.16)))+9, unit("enemy").Atk)
+	assert.Equal(t, int(math.Round(attack*1.04))+9, unit("enemy").Atk)
 	state.Girls["c04"].Star, state.Girls["c04"].Awakening = 6, 1
 	state.Girls["c08"] = &GachaOwnedGirl{Level: 1, Star: 1}
 	hero.Awakening, hero.WeaponLevel, hero.WeaponAwake, hero.Potential, hero.WeaponRune = 3, 10, 2, 3, "edge"
-	expected := int(math.Round((baseAttack+103*1.2)*1.20*1.24*(1+.07*1.16)*(1+.03*1.2)*(1+.05*1.2))) + 9
+	expected := int(math.Round((baseAttack+103)*1.07*1.03*1.05)) + 9
 	for _, side := range []string{"ally", "enemy"} {
 		built := unit(side)
 		assert.Equal(t, expected, built.Atk)
-		assert.Equal(t, 26, built.Rage)
+		assert.Equal(t, 20, built.Rage)
 	}
-	speed := (float64(gachaGirl("c01").Base.Spd)*(1+59*gachaCatalog.Growth.LevelStatGrow.Spd)*(1+5.4*gachaCatalog.Growth.StarStatGrow.Spd) + 2*1.2) * 1.036
+	speed := (float64(gachaGirl("c01").Base.Spd)*(1+59*gachaCatalog.Growth.LevelStatGrow.Spd) + 2) * 1.03
 	hero.WeaponRune = "tempo"
-	assert.Equal(t, int(math.Round(speed*(1+.04*1.2))), unit("ally").Spd)
+	assert.Equal(t, int(math.Round(speed*1.04)), unit("ally").Spd)
 	assert.Less(t, unit("ally").Atk, expected, "re-engraving replaces the attack rune")
 	hero.WeaponLevel = len(gachaEquipment.LevelCosts) + 1
 	_, err := gachaSquadUnits(state, "enemy", "e")
@@ -801,7 +799,7 @@ func TestGachaCarryPassivesCountOnlyDistinctDeployedItems(t *testing.T) {
 	assert.Equal(t, members[1].MaxHP*4/100, members[1].Shield)
 }
 
-func TestGachaAtelierStarsUnlockCombatPassivesAndPreserveV5Defense(t *testing.T) {
+func TestGachaAtelierStarsReplaceCombatPassivesAndPreserveOldDefenses(t *testing.T) {
 	state := battleTestState([]string{"c04"}, 60, 12)
 	state.Girls["c04"].Awakening, state.Girls["c04"].Branch = 3, "focus"
 	state.Girls["c04"].Equipment = map[string]GachaEquipmentPiece{"body": {Level: 10}, "feet": {Level: 10}}
@@ -811,7 +809,7 @@ func TestGachaAtelierStarsUnlockCombatPassivesAndPreserveV5Defense(t *testing.T)
 	assert.Equal(t, 42, state.collection().bonds["c04"].Atk, "current rules defer the bond cap until after amplification")
 	f := state.starFactors("c04", state.Girls["c04"])
 	_, bondedAttack, _, _ := state.collection().stats("c04", state.Girls["c04"], 0, 1000, 0, 0, f)
-	assert.InDelta(t, 1390, bondedAttack-float64(state.collection().flat.Atk), 1e-9, "twelve-star bonds cap at 39 percent")
+	assert.InDelta(t, 1300, bondedAttack-float64(state.collection().flat.Atk), 1e-9, "stars no longer amplify the bond cap")
 	oldData, err := common.Marshal(gachaFrozenRoster{state, 5})
 	require.NoError(t, err)
 	old, err := thawGachaRoster(GachaDocument(oldData))
@@ -825,16 +823,18 @@ func TestGachaAtelierStarsUnlockCombatPassivesAndPreserveV5Defense(t *testing.T)
 		require.NoError(t, err)
 		after, err := gachaSquadUnits(state, side, "new")
 		require.NoError(t, err)
-		assert.Greater(t, after[0].Atk, before[0].Atk)
-		assert.Greater(t, after[0].Def, before[0].Def)
+		assert.Equal(t, GachaStats{Atk: 18, CR: 9, CD: 16, Spd: 3, HP: 5}, after[0].starFactors.Bonuses)
 		v10, err := gachaSquadUnits(previous, side, "previous")
 		require.NoError(t, err)
 		assert.Equal(t, before[0].Spd+4, v10[0].Spd, "v10 boots add base 2 + level/5")
-		assert.Greater(t, after[0].Spd, v10[0].Spd, "current growth amplifies speed and gear")
-		assert.Equal(t, 5, after[0].Rage)
-		assert.Equal(t, 10, after[0].rageBonus)
-		assert.InDelta(t, 0.05, after[0].lifeSteal, 0.0001)
-		assert.InDelta(t, 0.08, after[0].skillBoost, 0.0001)
+		assert.Equal(t, 5, v10[0].Rage)
+		assert.Equal(t, 10, v10[0].rageBonus)
+		assert.InDelta(t, 0.05, v10[0].lifeSteal, 0.0001)
+		assert.InDelta(t, 0.08, v10[0].skillBoost, 0.0001)
+		assert.Zero(t, after[0].Rage)
+		assert.Zero(t, after[0].rageBonus)
+		assert.Zero(t, after[0].lifeSteal)
+		assert.Zero(t, after[0].skillBoost)
 		assert.Zero(t, before[0].Rage)
 		assert.Zero(t, before[0].lifeSteal)
 	}
@@ -842,11 +842,13 @@ func TestGachaAtelierStarsUnlockCombatPassivesAndPreserveV5Defense(t *testing.T)
 	state.Girls["c07"].Awakening, state.Girls["c07"].Branch = 3, "guard"
 	before, err := gachaSquadUnits(state, "ally", "a")
 	require.NoError(t, err)
-	assert.Equal(t, before[0].MaxHP*4/100, before[0].Shield)
+	assert.Zero(t, before[0].Shield)
 	state.Girls["c07"].Star++
 	after, err := gachaSquadUnits(state, "ally", "a")
 	require.NoError(t, err)
-	assert.Equal(t, after[0].MaxHP*4/100+after[0].MaxHP*12/100, after[0].Shield)
+	assert.Zero(t, after[0].Shield)
+	assert.Greater(t, after[0].Def, before[0].Def)
+	assert.Equal(t, before[0].MaxHP, after[0].MaxHP)
 }
 
 func TestGachaStarMilestoneThresholdsAreCumulativeForAllFiveRoles(t *testing.T) {
@@ -899,8 +901,8 @@ func TestGachaArtifactSetsApplyPerWearerOnBothSides(t *testing.T) {
 	for _, side := range []string{"ally", "enemy"} {
 		units, err := gachaSquadUnits(state, side, "test")
 		require.NoError(t, err)
-		assert.Equal(t, base.CD+24, units[0].CD)
-		assert.Equal(t, base.CR+6, units[0].CR)
+		assert.Equal(t, base.CD+6+24, units[0].CD)
+		assert.Equal(t, base.CR+7+6, units[0].CR)
 	}
 	full, err := GachaSquadPower(state)
 	require.NoError(t, err)
@@ -911,7 +913,7 @@ func TestGachaArtifactSetsApplyPerWearerOnBothSides(t *testing.T) {
 	hero.ChipLocks, hero.Gems[8], hero.Chips[5] = 0, "", ""
 	units, err := gachaSquadUnits(state, "ally", "a")
 	require.NoError(t, err)
-	assert.Equal(t, base.CD, units[0].CD, "both top-tier bonuses must disappear when the pieces return to the bag")
+	assert.Equal(t, base.CD+6, units[0].CD, "only the star bonus remains when the pieces return to the bag")
 	partial, err := GachaSquadPower(state)
 	require.NoError(t, err)
 	assert.Less(t, partial, full)
@@ -932,9 +934,8 @@ func TestGachaSigilCritAffixesChangeMaxLevelPowerAndBothCombatSides(t *testing.T
 	require.NoError(t, err)
 	enemies, err := gachaSquadUnits(state, "enemy", "e")
 	require.NoError(t, err)
-	// Five-star R multiplies each sigil benefit by B=1.064 before rounding.
-	assert.Equal(t, gachaGirl("c01").Base.CR+9, allies[0].CR)
-	assert.Equal(t, gachaGirl("c01").Base.CD+48, allies[0].CD)
+	assert.Equal(t, gachaGirl("c01").Base.CR+3+8, allies[0].CR)
+	assert.Equal(t, gachaGirl("c01").Base.CD+25+20, allies[0].CD)
 	assert.Equal(t, allies[0].CR, enemies[0].CR)
 	assert.Equal(t, allies[0].CD, enemies[0].CD)
 	assert.Equal(t, 60, state.Girls["c01"].Level)
@@ -969,7 +970,7 @@ func TestGachaLeechAndCounterUseRealHealthDamageAndDoNotRecurse(t *testing.T) {
 	dst.Shield = 0
 	impact := b.damage(src, dst, 1, 0)
 	assert.Positive(t, impact.Damage)
-	assert.Equal(t, int(math.Round(float64(impact.Damage)*0.23)), impact.SelfHeal)
+	assert.Equal(t, int(math.Round(float64(impact.Damage)*0.13)), impact.SelfHeal)
 	assert.Positive(t, impact.Reflected)
 	assert.Equal(t, before+impact.SelfHeal-impact.Reflected, src.HP)
 	assert.Equal(t, dst.MaxHP-impact.Damage, dst.HP)
@@ -991,9 +992,9 @@ func TestGachaBlightBypassesShieldsCapsDamageAndSuppressesRegrowth(t *testing.T)
 	impact := b.damage(src, dst, 1, 0)
 	assert.Zero(t, impact.Damage)
 	assert.Equal(t, 2, dst.DotT)
-	assert.Equal(t, 300, dst.Dot)
+	assert.Equal(t, 100, dst.Dot)
 	b.act(dst)
-	assert.Equal(t, before-300, dst.HP, "invasion ticks are health damage even behind a shield")
+	assert.Equal(t, before-100, dst.HP, "invasion ticks are health damage even behind a shield")
 	assert.Equal(t, "ailment", b.report.Events[0].Kind)
 	b.mechanic = "regrowth"
 	dst.HP, dst.Dot, dst.DotT = 5000, 300, 2
@@ -1004,7 +1005,7 @@ func TestGachaBlightBypassesShieldsCapsDamageAndSuppressesRegrowth(t *testing.T)
 	assert.Equal(t, 5700, dst.HP, "without invasion the full 800 regeneration returns")
 	src.Atk, dst.MaxHP, dst.HP, dst.Dot, dst.DotT = 20, 100_000, 100_000, 0, 0
 	b.damage(src, dst, 1, 0)
-	assert.Equal(t, 36, dst.Dot, "large bosses cannot bypass the caster attack-based damage cap")
+	assert.Equal(t, 12, dst.Dot, "large bosses cannot bypass the caster attack-based damage cap")
 }
 
 func TestGachaAreaSkillStopsWhenReflectionDefeatsCaster(t *testing.T) {
@@ -1044,7 +1045,7 @@ func TestGachaSwiftChronoComboProducesFasterSkillCycles(t *testing.T) {
 	for _, event := range b.report.Events {
 		flags = append(flags, event.Skill)
 	}
-	assert.Equal(t, []bool{false, true, false, true}, flags)
+	assert.Equal(t, []bool{false, true, false, false}, flags)
 }
 
 func TestGachaOracleStrengthensHealingAndCleansesOnlyOneAilment(t *testing.T) {
@@ -1064,7 +1065,7 @@ func TestGachaOracleStrengthensHealingAndCleansesOnlyOneAilment(t *testing.T) {
 	event := b.report.Events[0]
 	require.True(t, event.Skill)
 	require.Len(t, event.Targets, 2)
-	expected := int(math.Round(units[0].effectiveAttack()*gachaGirl("c13").Skills.Skill.HealMult*1.6)) / 2
+	expected := int(math.Round(units[0].effectiveAttack()*gachaGirl("c13").Skills.Skill.HealMult*1.3)) / 2
 	assert.Equal(t, expected, event.Targets[1].Heal)
 	assert.Zero(t, ally.DotT)
 	assert.Zero(t, ally.Dot)

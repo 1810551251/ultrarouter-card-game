@@ -56,7 +56,7 @@ function claimSummonChest(order) {
 
 function openSummonChoice() {
   const rules = cardExchangeRules();
-  if (!rules || !requireGame()) return;
+  if (!rules?.choice?.length || !requireGame()) return;
   const boxes = SAVE.mats?.summon_sr_choice || 0;
   showModal(`<h3>SR 卡自选箱</h3><p>持有 ${boxes} 个 · 选择一名伙伴。重复整卡转为该伙伴的碎片。</p>
     <div class="summon-choices">${rules.choice.map(id => GIRLS.find(g => g.id === id)).filter(Boolean).map(g =>
@@ -80,35 +80,58 @@ function receiveSummonChoice(id) {
   });
 }
 
+function cardInSavedTeam(id) {
+  const teams = [SAVE.squad, SAVE.progression?.reserve_squad, SAVE.progression?.trial_squad,
+    ...Object.values(SAVE.mode_squads || {}), ...(SAVE.teams || [])];
+  return teams.some(team => team?.includes(id));
+}
+
 function cardExchangeCommands(girl, own) {
   const rules = cardExchangeRules();
   if (!rules || !own?.star) return "";
-  const copy = own.copies>0, onTeam = SAVE.squad.includes(girl.id) || SAVE.progression?.reserve_squad?.includes(girl.id) || SAVE.progression?.trial_squad?.includes(girl.id) || SAVE.teams?.some(team => team.includes(girl.id));
+  const copy = own.copies>0, onTeam = cardInSavedTeam(girl.id);
   return `<section class="ws-paper"><h4>重生与分解</h4><div class="card-salvage">
     <button class="ws-command" onclick="previewCardReset('${girl.id}','rebirth')">重生 · 查看返还</button>
     <button class="ws-command" onclick="previewCardReset('${girl.id}','${copy ? "copy" : "owned"}')" ${!copy && onTeam ? "disabled" : ""}>${copy ? "分解留存副本" : onTeam ? "下阵后可分解" : "分解整卡"} · ${rules.stone_yield[girl.rarity]} ${girl.rarity} 石</button>
     <button class="ws-command" onclick="closeModal();openGameMarket('card')">前往卡牌商店</button></div></section>`;
 }
 
-function previewCardReset(id, mode) {
+function cardResetPreview(id, mode) {
   const girl=GIRLS.find(g=>g.id===id), own=SAVE.girls[id], rules=cardExchangeRules();
   if (!rules || !girl || !own?.star || !["rebirth","copy","owned"].includes(mode)) return;
   const rebirth = mode === "rebirth", copy = mode === "copy";
   const items = exchangeRewardText(own.investment?.paid);
-  const info = copy ? "消耗 1 张留存副本。" : rebirth ? "伙伴回到初始星级、等级 1。已装宝石、芯片、藏具和灵印回到背包。" : "分解后失去该整卡，保留碎片，配装回到背包。";
-  const awakening = !copy && own.talent_nodes?.length ? "<p>角色觉醒的路线和节点将清空，已投入的同卡碎片计入返还清单。</p>" : "";
+  const initial = girl.initialStars || RARITY[girl.rarity].baseStar;
+  const info = copy ? `消耗 1 张留存副本，保留当前角色及其培养进度。现有 ${own.copies || 0} 张副本。`
+    : rebirth ? `伙伴回到初始 ${initial} 星、等级 1。已装宝石、芯片、奇物、藏具和灵印回到背包。`
+    : "分解后失去该整卡，保留碎片，配装回到背包。";
+  const awakening = !copy && (own.talent || own.talent_nodes?.length) ? "<p>角色觉醒的路线和节点将清空，已投入的同卡碎片计入返还清单。</p>" : "";
   const stone = rebirth ? "" : `<p>获得 <b>${rules.stone_yield[girl.rarity]} 枚 ${girl.rarity} 万能石</b></p>`;
-  showModal(`<h3>${rebirth ? "重生" : "分解"} · ${esc(girl.name)}</h3><p>${info}</p>${awakening}${stone}${copy ? "" : "<p>返还培养资源 · "+esc(items || "无可返还材料")+"</p>"}
-    <div class="modal-btns"><button class="gbtn" onclick="openWorkshop('${id}')"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="commitCardReset('${id}','${mode}')"><span>确认${rebirth ? "重生" : "分解"}</span></button></div>`);
+  let blocked = "";
+  if (copy && !own.copies) blocked = "已无留存副本。";
+  else if (mode === "owned" && own.copies) blocked = "请先分解留存副本。";
+  else if (mode === "owned" && cardInSavedTeam(id)) blocked = "请先从所有已保存的编队中移除该角色。";
+  else if (!copy && SAVE.chip_forge?.girl_id === id) blocked = "请先结束该角色的芯片重铸。";
+  else if (!copy && own.curio && curioIdentity(own.curio)?.open) blocked = "请先将已启封的奇物重新封存。";
+  else if (rebirth && !items && own.level === 1 && !own.exp && own.star === initial && !own.vigil && !own.training && !own.sockets && !own.potential && !own.weapon_level && !Object.keys(own.equipment || {}).length && !own.awakening && !own.talent && !own.iv_values?.length) blocked = "该角色已处于初始状态。";
+  const refund = copy ? "" : `<p>返还培养资源 · ${esc(items || "无可返还材料")}</p>`;
+  return {label:rebirth ? "重生" : copy ? "分解留存副本" : "分解整卡", name:girl.name, blocked,
+    html:`<p>${info}</p>${awakening}${stone}${refund}${blocked ? `<p class="recovery-blocked">${blocked}</p>` : ""}`};
+}
+
+function previewCardReset(id, mode) {
+  const preview = cardResetPreview(id, mode);
+  if (!preview) return;
+  showModal(`<h3>${preview.label} · ${esc(preview.name)}</h3>${preview.html}
+    <div class="modal-btns"><button class="gbtn" onclick="closeModal();if(document.body.dataset.page!=='page-cultivation')openWorkshop('${id}')"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="commitCardReset('${id}','${mode}')" ${preview.blocked ? "disabled" : ""}><span>确认${preview.label}</span></button></div>`);
 }
 
 function commitCardReset(id,mode) {
   const rebirth=mode==="rebirth";
   return submitCardExchange(rebirth ? "card_rebirth" : "card_dismantle",rebirth ? {girl_id:id} : {girl_id:id,choice:mode},result => {
     closeModal();
-    renderTopbar();
-    if (document.body.dataset.page==="page-squad") renderSquad();
-    if (SAVE.girls[id]?.star) openWorkshop(id);
-    toast((result.drops || []).join(" · ") || "已重生");
+    refreshCultivationViews(id);
+    if (document.body.dataset.page!=="page-cultivation" && SAVE.girls[id]?.star) openWorkshop(id);
+    toast((result.drops || []).join(" · ") || (rebirth ? "已重生" : "已分解"));
   });
 }

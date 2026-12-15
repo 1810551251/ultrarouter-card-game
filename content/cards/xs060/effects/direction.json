@@ -1,0 +1,53 @@
+{
+  "cardId": "xs060",
+  "atlasId": "xs060",
+  "name": "唐止绯",
+  "element": "fire",
+  "role": "assault",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 烈处落剪",
+  "subPalette": {
+    "key": "r5_fire_shears_flame",
+    "label": "烈处落剪",
+    "primary": "#FF5747",
+    "accent": "#FFE5AD",
+    "tone": "#2E1415",
+    "vignette": "#70211F",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "平剪明焰",
+      "skillText": "各造成 150% 物攻；净化自身与同列友方的灼烧。 【焚毒重构】剪焰净阵并向敌方掷出破壁烈焰（剥盾85%+灼烧），强拆星墙护壁。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "朱红明焰双剪凌空合拢，剪碎敌方星墙护盾并烙下炽烧火痕",
+      "durationMs": 2400,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs060-skill-2",
+      "skillName": "烈处落剪",
+      "skillText": "各造成 240% 物攻；本次对灼烧目标伤害 +30%，随后移除其中 1 层灼烧。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】对灼烧/中毒/持盾敌人落剪重斩并粉碎85%护盾，触发「烈毒燃爆」清场。",
+      "mood": "rage",
+      "branchTag": "xs060-skill-2-rage",
+      "visualDirection": "巨型赤金烈焰神剪贯空斩落，将敌阵火毒与护盾一并剪爆焚尽",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

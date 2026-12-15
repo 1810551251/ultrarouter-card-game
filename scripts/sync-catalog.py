@@ -22,6 +22,50 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)
 
 
+def star_route(girl, rarity):
+    skill = girl.get('cultivationSkill') or girl['skills']['skill']
+    role = girl['role']
+    attack = 'spAtk' if girl['atkType'] == 'magic' else 'atk'
+    if not girl.get('combatProfile') and (skill.get('healMult') or skill.get('shieldMult')):
+        attack = 'atk'
+    defense = 'spDef' if girl['base'].get('spDef', 0) > girl['base']['def'] else 'def'
+    other = 'def' if defense == 'spDef' else 'spDef'
+    if skill.get('healMult') and skill.get('shieldMult'):
+        sequence = [(attack, 7), ('hp', 5), ('spd', 3), ('res', 5), (attack, 6), (defense, 4)]
+    elif skill.get('extraTurn'):
+        sequence = [('spd', 4), (attack, 6), ('res', 4), ('hp', 5), ('spd', 3), (attack, 5)]
+    elif skill.get('healMult') or role in ('healer', 'heal'):
+        sequence = [(attack, 6), ('spd', 3), ('hp', 5), ('res', 4), (attack, 5), ('spDef', 5)]
+    elif skill.get('shieldMult') and not skill.get('taunt'):
+        sequence = [(attack, 6), ('spd', 3), ('res', 4), (defense, 5), ('hp', 5), (attack, 5)]
+    elif skill.get('shieldMult') or skill.get('taunt'):
+        sequence = [('hp', 6), (attack, 5), (defense, 6), ('res', 4), (other, 5), ('spd', 2)]
+    elif role == 'tank':
+        sequence = [(defense, 6), ('hp', 7), (other, 5), ('res', 4), ('hp', 5), (attack, 4)]
+    elif role == 'control' or any(skill.get(k) for k in ('stunChance', 'slow', 'defBreak', 'rageDrain')):
+        sequence = [('ehr', 5), ('spd', 4), (attack, 5), ('hp', 4), ('ehr', 4), (defense, 4)]
+    elif role == 'support' or skill.get('teamAtkUp'):
+        sequence = [('spd', 4), ('res', 4), ('hp', 6), (defense, 5), (attack, 4), (other, 4)]
+    elif skill.get('dotPct'):
+        sequence = [(attack, 6), ('ehr', 4), ('spd', 3), ('hp', 5), (attack, 5), (defense, 4)]
+    elif skill.get('ignoreDefPct'):
+        sequence = [(attack, 6), ('cr', 4), ('cd', 7), (attack, 5), ('spd', 3), ('hp', 4)]
+    elif skill.get('target') == 'allEnemies':
+        sequence = [(attack, 5), ('spd', 3), ('cr', 3), ('hp', 4), (attack, 6), ('cd', 6)]
+    elif role == 'sniper' or skill.get('hits', 0) > 1:
+        sequence = [('cr', 4), (attack, 5), ('cd', 7), ('spd', 3), (attack, 5), ('hp', 4)]
+    else:
+        sequence = [(attack, 6), ('cd', 7), ('cr', 3), (defense, 4), (attack, 5), ('spd', 3)]
+    start = girl.get('initialStars') or rarity[girl['rarity']]['baseStar']
+    if 'starRoute' in girl:
+        route = girl['starRoute']
+        if len(route) != 12-start or any(node.get('star') != star or node.get('stat') not in ('hp','atk','spAtk','def','spDef','spd','cr','cd','ehr','res') or type(node.get('percent')) != int or not 1 <= node['percent'] <= 9 for star, node in enumerate(route,start+1)):
+            fail('Invalid custom star route: '+girl['id'])
+        return route
+    return [{'star': star, 'stat': stat, 'percent': min(9, value + (star >= 9) + (star == 12))}
+            for star in range(start + 1, 13) for stat, value in [sequence[(star-start-1) % len(sequence)]]]
+
+
 def load_units(root=ROOT):
     groups, aliases, all_ids = {}, {}, set()
     world = read_json(root/'backend/model/catalogs/gacha_world.json')
@@ -130,6 +174,15 @@ def outputs(root=ROOT):
             '\n\n// Resolve persisted battle-report image paths after the card folder migration.\n'
             'function unitAsset(src) { return UNIT_ASSET_ALIASES[src] || src; }')
     result = {catalog_path: encode(catalog)+'\n', source_path: source}
+    cultivation_path = root/'backend/model/catalogs/gacha_cultivation.json'
+    routes = {girl['id']: star_route(girl, catalog['RARITY']) for girl in girls}
+    compact = '{\n' + ',\n'.join(f'      "{key}": '+json.dumps(steps, separators=(',', ':')) for key, steps in routes.items()) + '\n    }'
+    cultivation = cultivation_path.read_text(encoding='utf-8')
+    anchor = re.search(r'"star_growth":\s*\{\s*"routes":\s*', cultivation)
+    if not anchor:
+        fail('Missing star_growth.routes in cultivation catalog')
+    _, end = json.JSONDecoder().raw_decode(cultivation, anchor.end())
+    result[cultivation_path] = cultivation[:anchor.end()] + compact + cultivation[end:]
     items_path = root/'backend/model/catalogs/gacha_items.json'
     items = read_json(items_path)
     for rarity, card_id in [('S', 'xs220'), ('SR', 'c24'), ('SSR', 'c16')]:

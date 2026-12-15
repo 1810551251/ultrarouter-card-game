@@ -1,0 +1,101 @@
+{
+  "cardId": "xs113",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "郗无烛",
+      "skillKey": "skill",
+      "skillName": "紫咬",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs113-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs113_venom_empty",
+      "palette": {
+        "primary": "#9A63E6",
+        "accent": "#72F09C",
+        "tone": "#19212E",
+        "vignette": "#372859"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#19212E",
+        "vignette": "#372859",
+        "rim": "#BC91FA",
+        "accent": "#72F09C",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1200,
+        1800,
+        2400
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "郗无烛",
+      "skillKey": "xs113-skill-2",
+      "skillName": "空座",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs113-ult-default",
+      "file": "assets/fx/sequence-v2/xs113-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs113_venom_empty",
+      "palette": {
+        "primary": "#9A63E6",
+        "accent": "#72F09C",
+        "tone": "#19212E",
+        "vignette": "#372859"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#19212E",
+        "vignette": "#372859",
+        "rim": "#BC91FA",
+        "accent": "#72F09C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3700,
+      "hitTimes": [
+        2029
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

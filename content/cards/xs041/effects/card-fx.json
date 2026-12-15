@@ -1,0 +1,98 @@
+{
+  "cardId": "xs041",
+  "batch": 7,
+  "entries": [
+    {
+      "name": "甘檐声",
+      "skillKey": "skill",
+      "skillName": "敲骨海震",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs041-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch07.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_fire_hull_breaker",
+      "palette": {
+        "primary": "#E84B35",
+        "accent": "#FFE19C",
+        "tone": "#2B1519",
+        "vignette": "#6B1F24"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1519",
+        "vignette": "#6B1F24",
+        "rim": "#FF7D66",
+        "accent": "#FFE19C",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2480,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "甘檐声",
+      "skillKey": "xs041-skill-2",
+      "skillName": "裂响递手·断舷",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs041-ult-default",
+      "file": "assets/fx/sequence-v2/xs041-skill-2-batch07.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_fire_hull_breaker",
+      "palette": {
+        "primary": "#E84B35",
+        "accent": "#FFE19C",
+        "tone": "#2B1519",
+        "vignette": "#6B1F24"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1519",
+        "vignette": "#6B1F24",
+        "rim": "#FF7D66",
+        "accent": "#FFE19C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

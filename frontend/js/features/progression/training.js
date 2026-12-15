@@ -89,23 +89,24 @@ function trainingSources(costs) {
 
 function selectEffortMaterial(id) {
   const view = currentWorkshop();
-  if (view?.tab !== "training" || !trainingRules()?.effort_materials?.some(item => item.id === id)) return;
+  if (view?.tab !== "effort" || !trainingRules()?.effort_materials?.some(item => item.id === id)) return;
   view.effortMaterial = id;
   paintWorkshop(`[data-effort-material="${id}"]`);
 }
 
 function selectTrainingPanel(panel) {
   const view = currentWorkshop();
-  if (view?.tab !== "training" || !["breakthrough","effort","skills"].includes(panel)) return;
-  view.trainingPanel = panel;
+  if (!["training","effort","skills"].includes(view?.tab) || !["breakthrough","effort","skills"].includes(panel)) return;
+  const tab = panel === "breakthrough" ? "training" : panel;
+  if (tab !== view.tab) return selectWorkshopTab(tab);
   delete view.promotedStage;
-  paintWorkshop(`[data-training-panel="${panel}"]`);
+  paintWorkshop(`[data-workshop-tab="${tab}"]`);
 }
 
 async function actTraining(action, choice) {
   if (["skill_point","skill_auto","skill_buy"].includes(action)) return actTrainingSkill(action,choice);
   const view = currentWorkshop();
-  if (view?.tab !== "training" || trainingBusy()) return;
+  if (view?.tab !== (action === "card_breakthrough" ? "training" : "effort") || trainingBusy()) return;
   const train = action === "effort_train" || action === "effort_train_max";
   const quote = trainingQuote(view.id,view.effortMaterial);
   if (!quote) return;
@@ -124,13 +125,13 @@ async function submitTrainingIntent(view, action, fields) {
   try {
     paintWorkshop();
     result = await Store.mutate(action,fields);
-    if (result && action === "effort_promote" && currentWorkshop() === view && view.trainingPanel === "effort" && trainingCard(SAVE.girls[view.id]).stage === previousStage+1) view.promotedStage = previousStage+1;
+    if (result && action === "effort_promote" && currentWorkshop() === view && view.tab === "effort" && trainingCard(SAVE.girls[view.id]).stage === previousStage+1) view.promotedStage = previousStage+1;
   } finally {
     if (pendingTrainingRequest === token) pendingTrainingRequest = null;
     if (Store.sessionEpoch === token.epoch && Store.ready()) {
       if (result) refreshCultivationViews(view.id);
-      const visible = document.querySelector("#modal-mask:not(.hidden) .hero-workshop");
-      if (visible?.dataset.tab === "training" && (!result || visible.dataset.cultivationCard !== view.id)) paintWorkshop();
+      const visible = visibleWorkshop();
+      if (["training","skills","effort"].includes(visible?.dataset.tab) && (!result || visible.dataset.cultivationCard !== view.id && document.body.dataset.page !== "page-cultivation")) paintWorkshop();
     }
   }
   if (result && Store.sessionEpoch === token.epoch && Store.ready()) toast((result.drops || []).join(" · ") || "研修已确认");
@@ -199,7 +200,7 @@ function trainingCanBuy(count) {
 
 function actTrainingSkill(action, value) {
   const view = currentWorkshop();
-  if (view?.tab !== "training" || view.trainingPanel !== "skills" || trainingBusy()) return;
+  if (view?.tab !== "skills" || trainingBusy()) return;
   if (action === "skill_buy") {
     if (trainingCanBuy(value)) return submitTrainingIntent(view,action,{count:value});
     return;
@@ -222,9 +223,9 @@ function scheduleTrainingClock() {
 
 async function updateTrainingClock() {
   trainingClockTimer = null;
-  const clock = document.querySelector('#modal-mask:not(.hidden) [data-skill-clock]'), view = currentWorkshop();
+  const clock = visibleWorkshop()?.querySelector('[data-skill-clock]'), view = currentWorkshop();
   const pool = SAVE?.skill_pool, rules = trainingRules()?.skill_pool;
-  if (!clock || view?.tab !== "training" || view.trainingPanel !== "skills" || !rules || !pool) return;
+  if (!clock || view?.tab !== "skills" || !rules || !pool) return;
   clock.textContent = trainingClockLabel(pool,rules);
   if (pool.points >= rules.capacity) return;
   const due = pool.tick_at+rules.interval_seconds*1000 <= Store.serverNow();
@@ -233,7 +234,7 @@ async function updateTrainingClock() {
     trainingClockRequest = token;
     try {
       const profile = await Store.refresh();
-      if (profile && Store.sessionEpoch === token.epoch && document.querySelector('#modal-mask:not(.hidden) [data-skill-clock]')) paintWorkshop();
+      if (profile && Store.sessionEpoch === token.epoch && visibleWorkshop()?.querySelector('[data-skill-clock]')) paintWorkshop();
     } finally {
       if (trainingClockRequest === token) trainingClockRequest = null;
       trainingClockRetry = performance.now()+1500;
@@ -309,6 +310,11 @@ function trainingSkillPanel(id) {
 }
 
 function trainingSheet(view, girl) {
-  const quote = trainingQuote(girl.id,view.effortMaterial), tab = view.trainingPanel || "breakthrough";
-  return `<div class="tr-sheet" data-training-sheet="${girl.id}"><div class="ws-paper"><nav class="ws-subtabs" aria-label="研修方式">${Object.entries({breakthrough:"卡牌突破",effort:"努力值",skills:"技能加点"}).map(([key,label]) => `<button type="button" data-training-panel="${key}" aria-pressed="${key === tab}" onclick="selectTrainingPanel('${key}')">${label}</button>`).join("")}</nav>${tab === "effort" ? trainingEffortPanel(view,quote) : tab === "skills" ? trainingSkillPanel(girl.id) : trainingBreakPanel(girl.id,quote)}</div></div>`;
+  let panel;
+  if (view.tab === "skills") panel = trainingSkillPanel(girl.id);
+  else {
+    const quote = trainingQuote(girl.id,view.effortMaterial);
+    panel = view.tab === "effort" ? trainingEffortPanel(view,quote) : trainingBreakPanel(girl.id,quote);
+  }
+  return `<div class="tr-sheet" data-training-sheet="${girl.id}"><div class="ws-paper">${panel}</div></div>`;
 }

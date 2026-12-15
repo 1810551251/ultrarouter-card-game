@@ -1,0 +1,53 @@
+{
+  "cardId": "xs144",
+  "atlasId": "xs144",
+  "name": "杜团",
+  "element": "earth",
+  "role": "support",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 配袖起衣",
+  "subPalette": {
+    "key": "r5_earth_sleeve_guard",
+    "label": "配袖起衣",
+    "primary": "#C79763",
+    "accent": "#FFF2D1",
+    "tone": "#261E16",
+    "vignette": "#543F29",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "配袖",
+      "skillText": "队仓查验一推一扶。 【逆衡重构】配袖共防触发「衡壁锁血」防一刀秒杀，并窃取敌方护盾回护己方伤员！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "暖岩流袖展开共防网护住全队锁血反震，并窃取敌盾净化友方",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs144-skill-2",
+      "skillName": "起衣",
+      "skillText": "实付一推一扶，占侧位造工作蜕2轮，生命为自身20%，轮末给同列最低血线者40%特攻盾。 【逆衡重构】起衣群疗授岩壁盾、破除敌方嘲讽并发动「逆衡裁决」反击敌方最高攻！",
+      "mood": "normal",
+      "branchTag": "xs144-skill-2-normal",
+      "visualDirection": "起衣厚土华光普照全队翠绿回血授岩盾，破嘲反击敌方最高攻",
+      "durationMs": 3440,
+      "hitTimes": [
+        1740
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

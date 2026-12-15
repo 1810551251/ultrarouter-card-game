@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs188-skill-1",
       "name": "候令印",
-      "desc": "给一目标挂墨印3轮，下一主动减伤15%，结算后扣至多10怒，实扣入匣。",
+      "desc": "给一目标挂墨印3轮，下一主动减伤15%，结算后扣至多10怒，实扣入匣。 【控锁重构】时令收息沉默敌方主核、抽怒20并加速全队回怒，助控锁体系无缝运转。",
       "targetDescription": "一名无墨印的敌方本体",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs188-skill-2",
       "name": "分单",
-      "desc": "将匣中实存怒气交给另一队友，每队每轮合计至多20怒。",
+      "desc": "将匣中实存怒气交给另一队友，每队每轮合计至多20怒。 【控锁重构】分单截拍剥盾65%+重扣32怒并触发「断拍处决」，让敌方星墙与主C永远凑不满怒！",
       "targetDescription": "自己以外一名存活的友方本体",
       "cooldown": 0,
       "rage": 100,
@@ -189,7 +189,7 @@
         "name": "候令印",
         "type": "小技能",
         "target": "一名无墨印的敌方本体",
-        "text": "给一目标挂墨印3轮，下一主动减伤15%，结算后扣至多10怒，实扣入匣。",
+        "text": "给一目标挂墨印3轮，下一主动减伤15%，结算后扣至多10怒，实扣入匣。 【控锁重构】时令收息沉默敌方主核、抽怒20并加速全队回怒，助控锁体系无缝运转。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -208,7 +208,7 @@
         "name": "分单",
         "type": "必杀",
         "target": "自己以外一名存活的友方本体",
-        "text": "将匣中实存怒气交给另一队友，每队每轮合计至多20怒。",
+        "text": "将匣中实存怒气交给另一队友，每队每轮合计至多20怒。 【控锁重构】分单截拍剥盾65%+重扣32怒并触发「断拍处决」，让敌方星墙与主C永远凑不满怒！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -322,8 +322,8 @@
       }
     },
     "mechanic": {
-      "title": "食息转怒",
-      "summary": "先等对手真的动用候印，再把实扣到的怒给下一名当班人。",
+      "title": "食息转怒 · 宿命控锁（控+控 · 窒息链与断再动）",
+      "summary": "【断拍处决】敌方身负≥2项控制/减益时触发无视护盾与防御的12%最大生命真伤侵蚀并扣20怒、全队回10怒；同队≥2名控锁成员时，敌方任何单位企图触发「额外行动（再动）」将被强制截断并反手沉默+扣30怒+真伤惩罚！（克制星墙：高额剥盾与沉默封锁星墙开壁窗口，破甲连控拆解铁桶阵；克制极限流：彻底封死时雨拉条再动与极限主C爆发节奏，令极限核动弹不得）",
       "highlights": [
         "墨印封令",
         "实际怒损",
@@ -357,10 +357,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "highRage ink",
-    "ultimate": "carry remit"
+    "small": "team heal130 shield100 inspire",
+    "ultimate": "team heal170 shield130 cleanse inspire"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 9,
+    "archetype": "dominion_lock",
+    "archetypeName": "宿命控锁（控+控 · 窒息链与断再动）",
+    "synergyRole": "anchor",
+    "controlKind": "silence",
+    "antiStarWall": "高额剥盾与沉默封锁星墙开壁窗口，破甲连控拆解铁桶阵",
+    "antiHypercarry": "彻底封死时雨拉条再动与极限主C爆发节奏，令极限核动弹不得"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

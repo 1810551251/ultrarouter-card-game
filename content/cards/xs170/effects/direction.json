@@ -1,0 +1,53 @@
+{
+  "cardId": "xs170",
+  "atlasId": "xs170",
+  "name": "尹如晤",
+  "element": "dark",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 押声先消",
+  "subPalette": {
+    "key": "r5_dark_mute_chime",
+    "label": "押声先消",
+    "primary": "#9C5ED6",
+    "accent": "#FFD99E",
+    "tone": "#1D142E",
+    "vignette": "#3E2561",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "押声印",
+      "skillText": "给主攻最高敌人挂声印2轮，原人下一次主动伤害降低15%、实扣至多10怒，应令留下1回响。 【控锁重构】押声印眩晕敌方核心并实扣20怒，目标身负多控即触发「断拍处决」全队回怒。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "幽紫押声印重重压下，眩晕敌方核心并抽干怒气打断节奏",
+      "durationMs": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs170-skill-2",
+      "skillName": "先消",
+      "skillText": "提前交还本人未启声印，造成210%特攻伤害，耗印。 【控锁重构】先消重击剥除65%护盾、强晕主核并引爆「断拍处决」真伤，彻底掐断极限流大招！",
+      "mood": "rage",
+      "branchTag": "xs170-skill-2-rage",
+      "visualDirection": "先消寂灭波席卷全屏，剥除星墙护盾并引爆断拍处决与群体震晕",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

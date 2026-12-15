@@ -1,0 +1,98 @@
+{
+  "cardId": "xs107",
+  "batch": 16,
+  "entries": [
+    {
+      "name": "舒皂白",
+      "skillKey": "skill",
+      "skillName": "洗力",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs107-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch16.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_water_soap_glaze",
+      "palette": {
+        "primary": "#52BFE0",
+        "accent": "#FFF2B8",
+        "tone": "#122B36",
+        "vignette": "#215469"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#122B36",
+        "vignette": "#215469",
+        "rim": "#85E0FA",
+        "accent": "#FFF2B8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "舒皂白",
+      "skillKey": "xs107-skill-2",
+      "skillName": "金滑",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs107-ult-default",
+      "file": "assets/fx/sequence-v2/xs107-skill-2-batch16.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_water_soap_glaze",
+      "palette": {
+        "primary": "#52BFE0",
+        "accent": "#FFF2B8",
+        "tone": "#122B36",
+        "vignette": "#215469"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#122B36",
+        "vignette": "#215469",
+        "rim": "#85E0FA",
+        "accent": "#FFF2B8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs186",
+  "atlasId": "xs186",
+  "name": "梁木棉",
+  "element": "earth",
+  "role": "tank",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 前坡镇压",
+  "subPalette": {
+    "key": "r5_earth_kapok_slope",
+    "label": "前坡镇压",
+    "primary": "#E0884C",
+    "accent": "#FFF0C7",
+    "tone": "#2B1B14",
+    "vignette": "#613824",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "选前坡",
+      "skillText": "在友方前排立钉2轮。 【逆衡重构】前坡镇压提供高额护盾续航与锁血反震，并窃取星墙护盾瓦解敌阵。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "暖橙木棉岩坡立起全阵护盾与锁血反震，压制敌方暴击核",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs186-skill-2",
+      "skillName": "压一场",
+      "skillText": "保护已钉格的队友，下次直接物伤降低35%。 【逆衡重构】压一场全阵破嘲窃盾65%并触发「逆衡斩首」，反手拍碎极限暴击队！",
+      "mood": "rage",
+      "branchTag": "xs186-skill-2-rage",
+      "visualDirection": "压一场巨岩崩落震晕敌阵，破嘲窃盾65%并发动逆衡斩首",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

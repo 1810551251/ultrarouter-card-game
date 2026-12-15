@@ -1,0 +1,53 @@
+{
+  "cardId": "xs113",
+  "atlasId": "xs113",
+  "name": "郗无烛",
+  "element": "plant",
+  "role": "caster",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "紫咬毒火反应爆伤 · 空座全体沉默扣怒",
+  "subPalette": {
+    "key": "b02_xs113_venom_empty",
+    "label": "紫咬空座",
+    "primary": "#9A63E6",
+    "accent": "#72F09C",
+    "tone": "#19212E",
+    "vignette": "#372859",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "紫咬",
+      "skillText": "各 140% 特攻；目标同时有中毒与灼烧时，各消耗 1 层并追 100% 特攻。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "mood": "fury",
+      "visualDirection": "紫毒幽火交错咬合，毒液与火层瞬间反应迸出紫绿剧毒爆环",
+      "durationMs": 3500,
+      "hitTimes": [
+        1200,
+        1800,
+        2400
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs113-skill-2",
+      "skillName": "空座",
+      "skillText": "各 180% 特攻并沉默 1 回合；潮湿者伤害 -20%；被沉默目标每有一种持续伤害，-8 怒。",
+      "mood": "rage",
+      "visualDirection": "幽紫空座幻境覆压全场，毒绿符咒漫天落下沉默敌阵并按持续伤害种类抽干敌怒",
+      "durationMs": 3700,
+      "hitTimes": [
+        2029
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

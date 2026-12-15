@@ -157,12 +157,10 @@ test('one or many acquisition paths always open a chooser before navigation',t =
   }
 });
 
-test('card rarities retain the original source across both embedded engines, browser and owned files',() => {
+test('card rarities retain the original source across the shared battle engine, browser and owned files',() => {
   const vm=require('node:vm'),h=vm.createContext({}),browser=vm.createContext({});
-  const bundle=JSON.parse(read('backend/model/catalogs/gacha_tower_runtime.json'));
+  const bundle=JSON.parse(read('backend/model/catalogs/gacha_battle_runtime.json'));
   vm.runInContext(bundle.scripts[0],h);
-  const migration=JSON.parse(read('backend/model/catalogs/gacha_migration_runtime.json'));
-  assert.equal(migration.scripts[0],bundle.scripts[0]);
   vm.runInContext(read('frontend/js/data/data.js')+';globalThis.cards=GIRLS;',browser);
   const source=new Map(h.STARFROST_CARD_CATALOG.cards.map(c=>[c.id,c.rarity]));
   for(const card of catalog.GIRLS) {

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs130",
+  "batch": 3,
+  "entries": [
+    {
+      "name": "凌若牙",
+      "skillKey": "skill",
+      "skillName": "雪牙守门",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs130-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "ice_frost_mirror",
+      "palette": {
+        "primary": "#68CCF5",
+        "accent": "#F0FAFF",
+        "tone": "#183857",
+        "vignette": "#2B6DA3"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#183857",
+        "vignette": "#2B6DA3",
+        "rim": "#9BE2FF",
+        "accent": "#F0FAFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1211.8
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "凌若牙",
+      "skillKey": "xs130-skill-2",
+      "skillName": "镜山冰甲",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs130-ult-default",
+      "file": "assets/fx/sequence-v2/xs130-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "ice_frost_mirror",
+      "palette": {
+        "primary": "#68CCF5",
+        "accent": "#F0FAFF",
+        "tone": "#183857",
+        "vignette": "#2B6DA3"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#183857",
+        "vignette": "#2B6DA3",
+        "rim": "#9BE2FF",
+        "accent": "#F0FAFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1783.8
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

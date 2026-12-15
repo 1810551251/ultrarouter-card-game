@@ -1,0 +1,98 @@
+{
+  "cardId": "xs218",
+  "batch": 20,
+  "entries": [
+    {
+      "name": "许轮岗",
+      "skillKey": "skill",
+      "skillName": "轮岗表",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs218-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch20.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_time_shift_roster",
+      "palette": {
+        "primary": "#56C4B8",
+        "accent": "#FFF0BD",
+        "tone": "#132C2B",
+        "vignette": "#245752"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#132C2B",
+        "vignette": "#245752",
+        "rim": "#8AE3D8",
+        "accent": "#FFF0BD",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "许轮岗",
+      "skillKey": "xs218-skill-2",
+      "skillName": "全域换班",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs218-ult-default",
+      "file": "assets/fx/sequence-v2/xs218-skill-2-batch20.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r7_time_shift_roster",
+      "palette": {
+        "primary": "#56C4B8",
+        "accent": "#FFF0BD",
+        "tone": "#132C2B",
+        "vignette": "#245752"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#132C2B",
+        "vignette": "#245752",
+        "rim": "#8AE3D8",
+        "accent": "#FFF0BD",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

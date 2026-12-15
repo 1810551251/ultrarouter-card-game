@@ -286,6 +286,43 @@ body.in-battle #page-battle.active {
   transform: scaleX(-1);
   animation-name: battle-breathe-l;
 }
+/* The crown stays behind the portrait and follows its movement and facing. */
+#battle-scene .u-star-crown {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 42%;
+  height: 80%;
+  max-width: 96%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffe6a5;
+  box-shadow: 0 0 5px #e6a539b5, inset 0 0 9px #f7c36d90;
+  background: radial-gradient(circle, #fff2bd66, #e9a13530 56%, transparent 70%);
+  transform: translate(-50%, -50%);
+  animation: battle-crown-turn 16s linear infinite;
+  pointer-events: none;
+}
+#battle-scene .u-star-crown::before,
+#battle-scene .u-star-crown::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: inherit;
+  border: 1px dashed #ffde86c7;
+}
+#battle-scene .u-star-crown::after {
+  inset: -9%;
+  border: none;
+  background: #fff3bd;
+  clip-path: polygon(50% 0, 52% 6%, 58% 8%, 52% 10%, 50% 16%, 48% 10%, 42% 8%, 48% 6%, 50% 0,
+    50% 100%, 48% 94%, 42% 92%, 48% 90%, 50% 84%, 52% 90%, 58% 92%, 52% 94%, 50% 100%);
+}
+@keyframes battle-crown-turn {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+#battle-scene .unit.dead .u-star-crown,
+#battle-scene .unit.bm-source .u-star-crown { visibility: hidden; }
 @keyframes battle-breathe {
   0%, 100% { transform: translateY(0) scale(1, 1); }
   50% { transform: translateY(-2.5px) scale(1.012, 0.986); }
@@ -732,6 +769,26 @@ body.in-battle #page-battle.active {
   border-top: 1px solid rgba(255, 214, 128, 0.72);
   border-bottom: 1px solid rgba(255, 214, 128, 0.72);
   animation: battle-banner-in 0.75s ease-out forwards;
+}
+#battle-scene #skill-banner .sk-star-crown {
+  max-width: 92%;
+  padding: 7px clamp(22px, 5vw, 55px);
+  color: #472602;
+  font-size: clamp(15px, 2.4vw, 22px);
+  text-shadow: 0 1px 0 #fffce1;
+  letter-spacing: .08em;
+  border-color: #fff1c9;
+  background: linear-gradient(90deg, transparent, #edc25e 10%, #fff1bd 37%, #fff9e5 50%, #fff1bd 63%, #edc25e 90%, transparent);
+  box-shadow: 0 3px 15px #28120259;
+  overflow-wrap: anywhere;
+}
+#page-battle .bl-star-crown {
+  display: block;
+  padding: 4px 8px;
+  border-inline-start: 2px solid #edc25e;
+  background: linear-gradient(90deg, #bd792b52, transparent);
+  color: #ffe593;
+  font-weight: 700;
 }
 @keyframes battle-banner-in {
   0% { transform: scaleX(0.35); opacity: 0; }
@@ -1645,16 +1702,6 @@ body.in-battle #page-battle.active {
 }
 
 #battle-scene .fx { position: absolute; transform: translate(-50%, -50%); }
-#battle-scene .fx-slash {
-  width: 84px; height: 10px; border-radius: 6px;
-  background: linear-gradient(90deg, transparent, #fff 35%, var(--fx-c, #ffd76e) 58%, transparent);
-  animation: battle-fx-slash 0.32s ease-out forwards;
-}
-@keyframes battle-fx-slash {
-  0% { transform: translate(-50%, -50%) scaleX(0.2) rotate(-20deg); opacity: 0; }
-  35% { opacity: 1; }
-  100% { transform: translate(-50%, -50%) scaleX(1.5) rotate(-20deg); opacity: 0; }
-}
 #battle-scene .fx-burst {
   width: 92px; height: 92px; border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.95), var(--fx-c, #7ea2ff) 34%, transparent 70%);
@@ -1897,6 +1944,8 @@ body.in-battle #page-battle.active {
   #battle-scene .u-body,
   #battle-scene .u-face,
   #battle-scene .u-ring,
+  #battle-scene .u-star-crown,
+  #battle-scene .sk-star-crown,
   #battle-scene .scene-mist,
   #battle-scene .auto-ring {
     animation: none !important;

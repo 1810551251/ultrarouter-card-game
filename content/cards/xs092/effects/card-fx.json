@@ -1,0 +1,98 @@
+{
+  "cardId": "xs092",
+  "batch": 15,
+  "entries": [
+    {
+      "name": "仝烟平",
+      "skillKey": "skill",
+      "skillName": "试壳",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs092-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch15.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_steel_cauldron_bell",
+      "palette": {
+        "primary": "#8DA4BA",
+        "accent": "#FFD475",
+        "tone": "#1B222B",
+        "vignette": "#384659"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1B222B",
+        "vignette": "#384659",
+        "rim": "#B8CEE3",
+        "accent": "#FFD475",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "仝烟平",
+      "skillKey": "xs092-skill-2",
+      "skillName": "锅底第三响",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs092-ult-default",
+      "file": "assets/fx/sequence-v2/xs092-skill-2-batch15.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_cauldron_bell",
+      "palette": {
+        "primary": "#8DA4BA",
+        "accent": "#FFD475",
+        "tone": "#1B222B",
+        "vignette": "#384659"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1B222B",
+        "vignette": "#384659",
+        "rim": "#B8CEE3",
+        "accent": "#FFD475",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

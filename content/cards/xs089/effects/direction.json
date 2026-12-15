@@ -1,0 +1,53 @@
+{
+  "cardId": "xs089",
+  "atlasId": "xs089",
+  "name": "勒天应",
+  "element": "fire",
+  "role": "assault",
+  "batch": 13,
+  "archetype": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾）",
+  "mechanic": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾） · 晨斧破壳",
+  "subPalette": {
+    "key": "r6_fire_dawn_axe",
+    "label": "晨斧破壳",
+    "primary": "#F05A3C",
+    "accent": "#FFE499",
+    "tone": "#2E1614",
+    "vignette": "#6E261E",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "晨斧",
+      "skillText": "造成 170% 物攻；目标生命高于 80% 时额外 30% 物攻。 【血潮重构】B卡破壳战神！晨斧猛劈碎盾55%引爆「血潮溃堤」，小卡劈翻大盾！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "晨斧炽锋重劈砸裂护盾外壳，B卡战神点燃血潮溃堤",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs089-skill-2",
+      "skillName": "破壳纹",
+      "skillText": "开局物攻 +20%，首次受到暴击后该增益永久消失，同时本轮物防 -20%；新手可利用暴击或拖过加成。 【血潮重构】破壳纹怒斧贯地碎盾75%+穿盾真伤，专拆星墙铁桶！",
+      "mood": "rage",
+      "branchTag": "xs089-skill-2-rage",
+      "visualDirection": "破壳纹赤金战斧开天斩落，碎盾75%携烈焰血浪横扫敌阵",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

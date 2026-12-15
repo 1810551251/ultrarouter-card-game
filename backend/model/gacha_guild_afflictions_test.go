@@ -368,7 +368,8 @@ func TestGuildSilenceExpiresBeforeAnExtraActionInTheSameRound(t *testing.T) {
 			}
 			caster.SilenceT, caster.Extra, caster.Spd = 1, true, 200
 			b.roundLimit = 1
-			report := b.fight(1)
+			report, err := b.run(1)
+			require.NoError(t, err)
 			actions := guildAfflictionActions(report.Events, caster.UID)
 			require.Len(t, actions, 2, "the real battle scheduler must execute the granted extra action exactly once")
 			require.Equal(t, 1, actions[0].Round)

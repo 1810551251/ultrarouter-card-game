@@ -1,0 +1,53 @@
+{
+  "cardId": "xs035",
+  "atlasId": "xs035",
+  "name": "蒲满箱",
+  "element": "thunder",
+  "role": "tank",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 三腔雷拳",
+  "subPalette": {
+    "key": "r5_thunder_three_chambers",
+    "label": "三腔雷拳",
+    "primary": "#7A70FF",
+    "accent": "#FFE680",
+    "tone": "#18183D",
+    "vignette": "#32307D",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "送拳穿襟",
+      "skillText": "消耗1点腔风造成220%物攻并破甲2回合；腔风为0时造成140%物攻，不破甲。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【沧雷重构】重拳破甲+挂感电并自构雷腔护盾、全队回怒，触湿即发「沧雷超导」跨墙电击主C！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "紫金雷拳轰穿前排护甲并挂上感电，同时立起雷腔护壁充能全队",
+      "durationMs": 2440,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs035-skill-2",
+      "skillName": "三腔齐放",
+      "skillText": "消耗全部腔风，造成 200% 物攻，每点腔风额外 35% 物攻；无腔风也可施放，但不击退。满 3 点时移除该列一个可驱散护盾。 【沧雷重构】三腔雷鸣强驱散整列护盾与增益并引爆「沧雷超导链电」，无视星墙嘲讽直劈敌方最高攻！",
+      "mood": "rage",
+      "branchTag": "xs035-skill-2-rage",
+      "visualDirection": "三腔雷霆共振爆发，整列强驱散星墙护盾并激射沧雷超导链电直劈后排主C",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

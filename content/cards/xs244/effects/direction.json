@@ -1,0 +1,53 @@
+{
+  "cardId": "xs244",
+  "atlasId": "xs244",
+  "name": "闻共弦",
+  "element": "star",
+  "role": "caster",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 三声合唱",
+  "subPalette": {
+    "key": "r5_star_tri_chorus",
+    "label": "三声合唱",
+    "primary": "#9A7EF5",
+    "accent": "#FFF0A8",
+    "tone": "#1A173D",
+    "vignette": "#352D7A",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "前弦开音",
+      "skillText": "造成150%特攻伤害。本人②且④⑥均为术师时，登记共振2轮；从本次技能起，这3名术师各完成1次直接伤害主动技能，才算三声齐。三声保留到共振到期，重复出手不能顶替缺席者。 【星律重构】前弦开音积蓄星律次数，对持盾与敌方最高攻伤害大幅提升，逼近「星穹终裁」！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "前弦开音奏响星穹清音，蓄积星律并对持盾与最高攻核心重击",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs244-skill-2",
+      "skillName": "三声合唱",
+      "skillText": "造成全体170%特攻伤害；施放前共振中的三声已齐则倍率提高至230%，消费三声，不再触发额外全体段。本次必杀不能给自己补声再回改倍率。 【星律重构】三声合唱夺取敌方80%护盾并降下「星穹终裁」：全体穿盾法伤+敌主C12%最大生命真伤+全队回血净化！",
+      "mood": "rage",
+      "branchTag": "xs244-skill-2-rage",
+      "visualDirection": "三声合唱震彻苍穹，夺盾80%并降下全屏星穹终裁真伤与全队回血净化",
+      "durationMs": 3600,
+      "hitTimes": [
+        1880
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

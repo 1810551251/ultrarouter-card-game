@@ -1,0 +1,52 @@
+{
+  "cardId": "xs271",
+  "atlasId": "xs271",
+  "name": "钟两程",
+  "element": "time",
+  "role": "support",
+  "batch": 6,
+  "mechanic": "阵位⑤两程名册登轨群盾 · 交班补给全疗净化",
+  "subPalette": {
+    "key": "time_dual_track",
+    "label": "两程总调",
+    "primary": "#4CC4B0",
+    "accent": "#FFE08A",
+    "tone": "#14302E",
+    "vignette": "#255B56",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "两程名册",
+      "skillText": "本人⑤时登记双轨：前轨须①荆九棘、③严血誓、②突击在位；后轨须④祝厌胜、⑥术师在位。开战前声明先前轨或先后轨，首次登记后持续至本人退场；主轨100%、副轨60%。只缩放对应排本体主动直接伤害与直接治疗，不缩放盾、状态、反伤、自损、咒期或资源。此技能已登记时改为治疗1人150%特攻。 首次登记时六岗位齐全，当前主轨三人各得自身最大生命10%的护盾，持续2轮；缺少岗位不补发，重复小技能只执行原治疗，不刷新登轨盾。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "青铜碧玉双轨星盘缓缓转动，鎏金名册光带连接前后阵位为主轨全员赋予时光盾",
+      "durationMs": 2520,
+      "hitTimes": [
+        1260
+      ],
+      "scope": "shared"
+    },
+    "ultimate": {
+      "skillKey": "xs271-skill-2",
+      "skillName": "交班补给",
+      "skillText": "治疗全体110%特攻，清除生命比例最低者2个减益；不能提前转轨，不能恢复已用次数。",
+      "mood": "calm",
+      "branchTag": "xs271-skill-2-calm",
+      "visualDirection": "时间总调双轮并转交班，璀璨青金时辉漫过六席全面疗愈并净化危急减益",
+      "durationMs": 3500,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

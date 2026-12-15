@@ -1,0 +1,98 @@
+{
+  "cardId": "xs226",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "衡分雨",
+      "skillKey": "skill",
+      "skillName": "摆平三盘",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs226-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "water_scale_rain",
+      "palette": {
+        "primary": "#46B6E0",
+        "accent": "#E0FAFF",
+        "tone": "#122B3B",
+        "vignette": "#215270"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#122B3B",
+        "vignette": "#215270",
+        "rim": "#7AD4F5",
+        "accent": "#E0FAFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "衡分雨",
+      "skillKey": "xs226-skill-2",
+      "skillName": "先扶低处",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs226-ult-default",
+      "file": "assets/fx/sequence-v2/xs226-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "water_scale_rain",
+      "palette": {
+        "primary": "#46B6E0",
+        "accent": "#E0FAFF",
+        "tone": "#122B3B",
+        "vignette": "#215270"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#122B3B",
+        "vignette": "#215270",
+        "rim": "#7AD4F5",
+        "accent": "#E0FAFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3420,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

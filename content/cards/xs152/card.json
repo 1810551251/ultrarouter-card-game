@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs152-skill-1",
       "name": "吃旧件",
-      "desc": "消费同类零件修复受损机关25%最大生命。",
+      "desc": "消费同类零件修复受损机关25%最大生命。 【机梦重构】宝瓶双修全队翠绿大回血+玄铁机盾，同时充能机魂守护「假面替死」防线！",
       "targetDescription": "一具受损且已查明接口的友方机关",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs152-skill-2",
       "name": "借旧趟",
-      "desc": "消耗扶痕修复38%机关最大生命。",
+      "desc": "消耗扶痕修复38%机关最大生命。 【机梦重构】借旧趟大额群疗授盾并驱动「万机噬梦齐射」，一边奶满全队一边蜂群拆盾！",
       "targetDescription": "一具受损的友方机关及一名帮工",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -220,7 +220,7 @@
         "name": "吃旧件",
         "type": "小技能",
         "target": "一具受损且已查明接口的友方机关",
-        "text": "消费同类零件修复受损机关25%最大生命。",
+        "text": "消费同类零件修复受损机关25%最大生命。 【机梦重构】宝瓶双修全队翠绿大回血+玄铁机盾，同时充能机魂守护「假面替死」防线！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -239,7 +239,7 @@
         "name": "借旧趟",
         "type": "必杀",
         "target": "一具受损的友方机关及一名帮工",
-        "text": "消耗扶痕修复38%机关最大生命。",
+        "text": "消耗扶痕修复38%机关最大生命。 【机梦重构】借旧趟大额群疗授盾并驱动「万机噬梦齐射」，一边奶满全队一边蜂群拆盾！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -353,8 +353,8 @@
       }
     },
     "mechanic": {
-      "title": "工坊继件",
-      "summary": "铁件能当场接牢；布痕能省下铁件，却得等另一个人来扎紧。",
+      "title": "工坊继件 · 梦魇机工（万机蜂群 · 假面替死）",
+      "summary": "【万机噬梦】敌方每次获得护盾或回合结束时，同队≥2名梦魇机工自动召唤蜂群弹幕无视嘲讽集火敌方最高盾与最高攻，附带50%~70%碎盾与破甲睡眠；同队在场时每名友方首次濒死触发【假面替死】保留25%生命并获20%最大生命护盾！（克制星墙：星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设；克制极限流：全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀）",
       "highlights": [
         "遗蜕／亡灵",
         "修理",
@@ -388,10 +388,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "self repairPart",
-    "ultimate": "self repairTrace"
+    "small": "patients heal165 shield110",
+    "ultimate": "team heal180 shield135 cleanse"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 11,
+    "archetype": "swarm_nightmare",
+    "archetypeName": "梦魇机工（万机蜂群 · 假面替死）",
+    "synergyRole": "anchor",
+    "antiStarWall": "星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设",
+    "antiHypercarry": "全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀"
+  },
   "cultivationRole": "heal",
   "cultivationSkill": {
     "name": "丰收祝福",

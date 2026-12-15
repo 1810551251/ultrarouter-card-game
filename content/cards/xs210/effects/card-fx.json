@@ -1,0 +1,98 @@
+{
+  "cardId": "xs210",
+  "batch": 18,
+  "entries": [
+    {
+      "name": "程借秤",
+      "skillKey": "skill",
+      "skillName": "先付明日",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs210-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch18.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_star_borrowed_scale",
+      "palette": {
+        "primary": "#B092EB",
+        "accent": "#FFE58F",
+        "tone": "#1D1838",
+        "vignette": "#3D3173"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#1D1838",
+        "vignette": "#3D3173",
+        "rim": "#D4BDFF",
+        "accent": "#FFE58F",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "程借秤",
+      "skillKey": "xs210-skill-2",
+      "skillName": "清账开柜",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs210-ult-default",
+      "file": "assets/fx/sequence-v2/xs210-skill-2-batch18.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r6_star_borrowed_scale",
+      "palette": {
+        "primary": "#B092EB",
+        "accent": "#FFE58F",
+        "tone": "#1D1838",
+        "vignette": "#3D3173"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#1D1838",
+        "vignette": "#3D3173",
+        "rim": "#D4BDFF",
+        "accent": "#FFE58F",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

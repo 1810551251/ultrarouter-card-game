@@ -1,0 +1,51 @@
+{
+  "cardId": "xs059",
+  "atlasId": "xs059",
+  "name": "翁笑函",
+  "element": "dark",
+  "role": "control",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "摸腕借幕沉默控场 · 谢幕契低血封印",
+  "subPalette": {
+    "key": "b02_xs059_wrist_veil",
+    "label": "谢幕暗纱",
+    "primary": "#8E6DD4",
+    "accent": "#EDE3FF",
+    "tone": "#1B152E",
+    "vignette": "#3B2B63",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "摸腕借幕",
+      "skillText": "造成 100% 特攻，80% 概率沉默 1 回合；目标生命比例低于 30% 时改为 65% 概率眩晕。",
+      "mood": "normal",
+      "visualDirection": "幽紫戏幕暗纱轻拂敌腕，银白封言印纹无声落下封锁技能",
+      "durationMs": 2900,
+      "hitTimes": [
+        1400
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs059-skill-2",
+      "skillName": "谢幕契",
+      "skillText": "造成 180% 特攻；生命≤35% 时 80% 概率使其行动替换为 1 次无伤害玩具动作，否则沉默 1 回合；首领 改削韧 1 格。",
+      "mood": "rage",
+      "visualDirection": "暗紫谢幕戏帷骤然合拢，契约印光锁死低血敌影令其动作哑火沉默",
+      "durationMs": 3300,
+      "hitTimes": [
+        1661
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

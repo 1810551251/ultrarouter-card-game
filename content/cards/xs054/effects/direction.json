@@ -1,0 +1,53 @@
+{
+  "cardId": "xs054",
+  "atlasId": "xs054",
+  "name": "卓井尺",
+  "element": "steel",
+  "role": "assault",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 定距贯梁",
+  "subPalette": {
+    "key": "r5_steel_arc_beam",
+    "label": "定距贯梁",
+    "primary": "#6E9FD1",
+    "accent": "#FFE08A",
+    "tone": "#172333",
+    "vignette": "#2D4566",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "弧风截梁",
+      "skillText": "各造成 150% 物攻，50% 概率破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【逆衡重构】弧风破甲+窃取星墙45%护盾破除嘲讽，无视阻挡向敌方最高攻追加逆衡斩击！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "弧风钢刃截梁破甲并窃取星墙护盾破除嘲讽，直追后排核心",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs054-skill-2",
+      "skillName": "定距·贯梁弧",
+      "skillText": "对前排造成 260% 物攻，对同列后排造成 180% 物攻；后排无人时其伤害不转移。 【逆衡重构】定距贯梁强拆护盾65%并按敌方单核失衡度暴涨伤害，两刀洞穿极限流主C！",
+      "mood": "rage",
+      "branchTag": "xs054-skill-2-rage",
+      "visualDirection": "定距贯梁弧划破天际，高穿防重斩按敌方失衡度暴涨洞穿极限单核",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

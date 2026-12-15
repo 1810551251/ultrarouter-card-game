@@ -1,0 +1,53 @@
+{
+  "cardId": "xs120",
+  "atlasId": "xs120",
+  "name": "厉闻笙",
+  "element": "steel",
+  "role": "caster",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 骨弦声痕",
+  "subPalette": {
+    "key": "r5_steel_bone_string",
+    "label": "骨弦声痕",
+    "primary": "#98B2C7",
+    "accent": "#FFE09E",
+    "tone": "#1B232E",
+    "vignette": "#36465C",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "骨弦",
+      "skillText": "各造成 140% 特攻；65% 概率沉默 1 回合。 【控锁重构】骨弦高频沉默后排并叠破甲扣怒，随时触发全屏「断拍处决」。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "冷钢骨弦骤然拨响，高频声刃沉默敌方后排并叠破甲扣怒",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs120-skill-2",
+      "skillName": "声痕爆",
+      "skillText": "造成3段各55%特攻：第一段减怒5，第二段添加声痕，第三段引爆声痕追加40%特攻；一次无效拦整首乐章。 【控锁重构】声痕爆全体三段震荡+剥盾65%并引爆「断拍处决」，收割受控敌阵！",
+      "mood": "rage",
+      "branchTag": "xs120-skill-2-rage",
+      "visualDirection": "声痕爆三段共振全屏炸裂，引爆回响与断拍处决收割敌阵",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

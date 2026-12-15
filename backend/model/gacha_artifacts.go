@@ -21,7 +21,7 @@ type GachaArtifactPayment struct {
 	Amount   int    `json:"amount"`
 }
 
-var gachaArtifactActions = []string{"chip_equip", "chip_remove", "chip_lock", "gem_refine", "chip_refine", "gem_level", "chip_level", "gem_rank", "chip_rank", "draw_gems", "draw_chips", "convert_tickets", "salvage_dust"}
+var gachaArtifactActions = []string{"chip_equip", "chip_remove", "chip_lock", "gem_refine", "chip_refine", "gem_level", "chip_level", "gem_rank", "chip_rank", "draw_gems", "draw_chips", "convert_tickets", "salvage_dust", "artifact_rebirth"}
 var gachaArtifactTicketNames = map[string]string{"gem_ticket": "宝石召唤券", "chip_ticket": "芯片召唤券"}
 
 func newGachaGemSlots() []string { return make([]string, len(gachaCultivation.Artifacts.GemSockets)) }
@@ -135,6 +135,16 @@ func validateGachaArtifactIntent(intent GachaActionIntent) error {
 		return ErrGachaIntent
 	}
 	switch intent.Action {
+	case "artifact_rebirth":
+		if intent.GirlID != nil || intent.Enabled != nil || intent.ItemID == nil || intent.Count == nil || *intent.Count < 1 || *intent.Count > 10000 {
+			return ErrGachaIntent
+		}
+		if curio, ok := parseGachaCurio(*intent.ItemID); ok && !curio.Open {
+			return nil
+		}
+		if item, ok := parseGachaArtifactKey(*intent.ItemID); !ok || item.ChipV4 == nil && item.Gem == nil {
+			return ErrGachaIntent
+		}
 	case "gem_refine", "chip_refine", "gem_level", "chip_level", "gem_rank", "chip_rank":
 		if intent.Enabled != nil {
 			return ErrGachaIntent
@@ -180,6 +190,11 @@ func validateGachaArtifactIntent(intent GachaActionIntent) error {
 
 func applyGachaArtifactAction(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult) error {
 	switch intent.Action {
+	case "artifact_rebirth":
+		if err := validateGachaArtifactIntent(intent); err != nil {
+			return err
+		}
+		return rebirthGachaArtifact(state, *intent.ItemID, *intent.Count, result)
 	case "gem_refine", "chip_refine", "gem_level", "chip_level", "gem_rank", "chip_rank":
 		return advanceGachaArtifact(state, intent, result)
 	case "salvage_dust":
@@ -264,6 +279,82 @@ func applyGachaArtifactAction(state *GachaGameState, intent GachaActionIntent, r
 		state.ChipInventory[next]--
 	}
 	own.Chips[index] = next
+	return nil
+}
+
+// Ascension requires a max-level red item and raises later upgrade costs. Items
+// have no purchase ledger, so value completed levels at no more than red cost
+// and always return the exact partial XP stored on the item.
+func rebirthGachaArtifact(s *GachaGameState, key string, count int, out *GachaActionResult) error {
+	var bag map[string]int
+	var bank, name, next string
+	var xp int64
+	if curio, ok := parseGachaCurio(key); ok {
+		if !gachaCurios.Enabled || curio.Open {
+			return ErrGachaCultivationLocked
+		}
+		bag, bank, name = s.CurioInventory, "curio_xp_bank", curio.name()
+		cost := curio
+		if curioQuality(cost.Quality) > curioQuality("red") {
+			cost.Quality = "red"
+		}
+		xp = cost.investedXP()
+		curio.Level, curio.XP = 1, 0
+		next = curio.id()
+	} else {
+		item, ok := parseGachaArtifactKey(key)
+		if !ok || item.ChipV4 == nil && item.Gem == nil {
+			return ErrGachaIntent
+		}
+		bag, bank, name = s.GemInventory, "gem_xp_bank", item.name()
+		qualityIndex := gemQualityIndex
+		if item.ChipV4 != nil {
+			if !gachaChips.Enabled {
+				return ErrGachaCultivationLocked
+			}
+			bag, bank, qualityIndex = s.ChipInventory, "chip_xp_bank", chipQualityIndex
+		}
+		cost := item
+		if qualityIndex(cost.Quality) > qualityIndex("red") {
+			cost.Quality = "red"
+		}
+		xp = gachaArtifactInvestedXP(cost)
+		item.Level, item.XP = 1, 0
+		next = item.id()
+	}
+	if bag[key] < count {
+		return ErrGachaFunds
+	}
+	if xp == 0 || next == key {
+		return ErrGachaCultivationLocked
+	}
+	refund := xp * int64(count)
+	if refund > int64(gachaMaxResource-s.Mats[bank]) {
+		return ErrGachaCapacity
+	}
+	if bank == "curio_xp_bank" {
+		curio, ok := parseGachaCurio(next)
+		if !ok {
+			return ErrGachaRunState
+		}
+		if err := curioGrant(s, curio, count); err != nil {
+			return err
+		}
+	} else {
+		if _, ok := parseGachaArtifactKey(next); !ok {
+			return ErrGachaRunState
+		}
+		if bag[next] > gachaMaxResource-count {
+			return ErrGachaCapacity
+		}
+		bag[next] += count
+	}
+	if s.Mats == nil {
+		s.Mats = map[string]int{}
+	}
+	bag[key] -= count
+	s.Mats[bank] += int(refund)
+	out.Drops = append(out.Drops, fmt.Sprintf("%s ×%d 已重生，返还%s ×%d", name, count, gachaMailResourceName(bank), refund))
 	return nil
 }
 

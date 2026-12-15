@@ -1,0 +1,53 @@
+{
+  "cardId": "xs242",
+  "atlasId": "xs242",
+  "name": "柳守夜",
+  "element": "star",
+  "role": "support",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 昼夜星灯",
+  "subPalette": {
+    "key": "r5_star_daynight_lamp",
+    "label": "昼夜星灯",
+    "primary": "#789CF0",
+    "accent": "#FFE49E",
+    "tone": "#151E38",
+    "vignette": "#2A3B70",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "点昼夜灯",
+      "skillText": "本人⑤时登记昼夜4轮，首轮选择白昼或黑夜；每经过2次轮末自动换面。白昼与黑夜共占同1天候槽，被覆盖就同时结束。 【星律重构】点昼夜灯切换神域节奏，维持敌盾-45%与我方38%单次限伤，护航全队输出！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "点昼夜灯流转星穹双相，维持敌盾-45%与38%限伤铁律护航全队",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs242-skill-2",
+      "skillName": "提早交班",
+      "skillText": "治疗全体100%特攻；本人昼夜存在时可立刻换面并重计2轮计时，每场仅能提前换面1次，之后本必杀只治疗。 【星律重构】提早交班群疗并掠夺80%敌方护盾化为星幕，同时降下「星穹终裁」清场定胜！",
+      "mood": "normal",
+      "branchTag": "xs242-skill-2-normal",
+      "visualDirection": "提早交班全队回血并强夺敌盾80%化为星幕，降下星穹终裁定胜",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

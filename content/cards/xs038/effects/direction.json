@@ -1,0 +1,52 @@
+{
+  "cardId": "xs038",
+  "atlasId": "xs038",
+  "name": "蓝叩",
+  "element": "fire",
+  "role": "assault",
+  "batch": 5,
+  "mechanic": "截次声驱散扣怒留响 · 远叩散势全体引爆",
+  "subPalette": {
+    "key": "fire_echo_vermilion",
+    "label": "次声赤响",
+    "primary": "#E8564A",
+    "accent": "#FFE4A3",
+    "tone": "#2B161B",
+    "vignette": "#632630",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "截次声",
+      "skillText": "270% 物攻；攻击前驱散 1 个增益；目标怒气 ≥75 时再 -25 怒；+1 层回响。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "赤绯次声波刃凌厉斩落，撕散目标增益并震荡出急促低频赤金声圈",
+      "durationMs": 2420,
+      "hitTimes": [
+        1162
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs038-skill-2",
+      "skillName": "远叩散势",
+      "skillText": "210% 物攻；怒气最高者 -40，其余 -10；引爆全体回响，每层追 20%；自身下次普攻追 100% 物攻。",
+      "mood": "rage",
+      "branchTag": "xs038-skill-2-rage",
+      "visualDirection": "全屏赤金声纹共振扩张，先拍重叩引爆敌阵全体回响并震散敌方怒气",
+      "durationMs": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs069",
+  "atlasId": "xs069",
+  "name": "诸迎舟",
+  "element": "star",
+  "role": "support",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 解网星潮",
+  "subPalette": {
+    "key": "r7_star_untie_tide",
+    "label": "解网星潮",
+    "primary": "#6EB2F5",
+    "accent": "#FFF0C2",
+    "tone": "#14233B",
+    "vignette": "#284675",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "解网歌",
+      "skillText": "恢复150%特攻；若目标被捆绑则先解除捆绑，治疗降为100%特攻。 【因果重构】解网歌解控护阵并叠加因果筹码，偷录敌盾化为己用！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "解网歌全队解控护阵并叠加因果筹码，偷录敌方护盾",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs069-skill-2",
+      "skillName": "远应",
+      "skillText": "在本次行动后召来一次海流，各造成 120% 特攻并潮湿 2 回合；我方被捆绑者各解除捆绑。不是每回合召唤一只可控海兽。 【因果重构】远应星潮席卷全体反炸80%敌方护盾，同步触发「因果倒置」抽血奶队！",
+      "mood": "fury",
+      "branchTag": "xs069-skill-2-fury",
+      "visualDirection": "远应星潮席卷敌阵反炸80%护盾，触发因果倒置抽血奶队",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

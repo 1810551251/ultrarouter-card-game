@@ -1,0 +1,53 @@
+{
+  "cardId": "xs225",
+  "atlasId": "xs225",
+  "name": "卫铡影",
+  "element": "steel",
+  "role": "assault",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 压线落铡",
+  "subPalette": {
+    "key": "r5_steel_guillotine",
+    "label": "压线落铡",
+    "primary": "#C9475E",
+    "accent": "#EBF2FF",
+    "tone": "#24141C",
+    "vignette": "#591F2E",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "压线",
+      "skillText": "造成150%物攻伤害并令其受疗降低50%持续1轮。本人②时，再挂斩线3轮；目标生命不高于30%才在线内，按处决前即时生命比例检查。 【逆衡重构】压线封疗并触发「逆衡裁决」无视嘲讽直击极限主C，破盾窃盾双管齐下！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "猩红斩线凌空压落封锁治疗，破嘲窃盾直锁极限流主核",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs225-skill-2",
+      "skillName": "落铡",
+      "skillText": "先造成250%物攻伤害；本人②且目标带本人斩线、伤后仍存活且生命不高于30%时，若无数值盾且非无敌，追加相当于其剩余生命的真实伤害，上限本人200%物攻。该追加致命时阻止1次致命救助；未致命则不阻止。BOSS只受普通伤害。每场最多成功阻救1次。 【逆衡重构】落铡绝杀粉碎75%护盾并执行真实斩首，彻底终结极限核的一切免死与护盾保命！",
+      "mood": "rage",
+      "branchTag": "xs225-skill-2-rage",
+      "visualDirection": "巨型银绯寒铡轰然斩下，粉碎75%护盾并对低血目标执行无视复活的真实斩首",
+      "durationMs": 3580,
+      "hitTimes": [
+        1860
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -116,7 +116,7 @@ func guildTrainedReviewPlayer(t *testing.T, team []string, level int, band strin
 		card.Vigil = &GachaVigil{Path: "lantern", Rank: vigilRank, Marks: gachaVigil.Ranks[vigilRank-1].Marks, Aspect: "beacon"}
 		if rules := gachaCultivation.RoleAwakening; stars >= rules.UnlockStar {
 			card.Talent = rules.Cards[id][0].Path
-			card.TalentNodes = slices.Repeat([]int{rules.NodeMax}, len(rules.Layers)*gachaNodesPerLayer)
+			card.TalentNodes = slices.Repeat([]int{rules.NodeMax, rules.NodeMax, 1}, len(rules.Layers))
 		}
 		mainGem, extraGem, chip := "ruby", "amethyst", "edge"
 		switch gachaGirl(id).Role {

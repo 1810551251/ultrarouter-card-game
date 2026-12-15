@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs168-skill-1",
       "name": "投斑",
-      "desc": "普攻每轮首次留楝斑，每跳20%特攻，共2跳。向有硬壳的原目标交一斑添一纹。",
+      "desc": "普攻每轮首次留楝斑，每跳20%特攻，共2跳。向有硬壳的原目标交一斑添一纹。 【焚毒重构】群体投掷高浓度毒斑并附加2回合重伤（治疗减半），为火系队友铺设「烈毒燃爆」引信。",
       "targetDescription": "同时有本人楝斑和硬釉的敌方",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs168-skill-2",
       "name": "抢开",
-      "desc": "消耗原目标的一斑及一至两纹，打110%特攻，双防降低12%一次目标行动。",
+      "desc": "消耗原目标的一斑及一至两纹，打110%特攻，双防降低12%一次目标行动。 【焚毒重构】抢先催发全场毒斑与灼烧，命中带火目标立刻触发「烈毒燃爆」粉碎护盾并全体溅射真伤。",
       "targetDescription": "带本人旧斑且仅有1或2道釉纹的敌方",
       "cooldown": 0,
       "rage": 100,
@@ -113,7 +113,7 @@
         "sha256": "d75a0be0a98df9c3bc355d43ff1c5ca645e3ee45035abb293b68ce552d31ff89",
         "width": 1024,
         "height": 1536,
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "file": "portrait.webp",
         "encoding": "lossless-webp"
       },
@@ -195,7 +195,7 @@
         "name": "投斑",
         "type": "小技能",
         "target": "同时有本人楝斑和硬釉的敌方",
-        "text": "普攻每轮首次留楝斑，每跳20%特攻，共2跳。向有硬壳的原目标交一斑添一纹。",
+        "text": "普攻每轮首次留楝斑，每跳20%特攻，共2跳。向有硬壳的原目标交一斑添一纹。 【焚毒重构】群体投掷高浓度毒斑并附加2回合重伤（治疗减半），为火系队友铺设「烈毒燃爆」引信。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -214,7 +214,7 @@
         "name": "抢开",
         "type": "必杀",
         "target": "带本人旧斑且仅有1或2道釉纹的敌方",
-        "text": "消耗原目标的一斑及一至两纹，打110%特攻，双防降低12%一次目标行动。",
+        "text": "消耗原目标的一斑及一至两纹，打110%特攻，双防降低12%一次目标行动。 【焚毒重构】抢先催发全场毒斑与灼烧，命中带火目标立刻触发「烈毒燃爆」粉碎护盾并全体溅射真伤。",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -326,8 +326,8 @@
       }
     },
     "mechanic": {
-      "title": "釉裂破甲",
-      "summary": "她用的是自己的斑。多等一纹，或现在拿一个较浅的破甲窗口，两种开法不能兼得。",
+      "title": "釉裂破甲 · 焚毒爆裂（火+毒 · 裂盾融甲）",
+      "summary": "【烈毒燃爆】目标同时身负「灼烧」与「中毒/梨斑/疫」时即刻引爆：粉碎目标100%当前护盾，将粉碎盾量×85%+施法主攻×88%~125%化为无视防御的烈毒真伤溅射敌方全体，并附加重伤与25%破甲；同队≥2名焚毒成员时敌方护盾获取-30%、我方对持盾目标伤害+35%。（克制星墙：星墙群盾越厚、烈毒燃爆全屏溅射伤害越毁灭，彻底反噬群盾流；克制极限流：重伤封疗+破甲穿盾真伤直接融化护盾保护下的极限主核）",
       "highlights": [
         "毒蚀",
         "私有楝斑",
@@ -361,10 +361,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "ownBlot feedGlaze",
-    "ultimate": "ownBlot shallow"
+    "small": "front m150 poison2 wound",
+    "ultimate": "all m195 poison2 wound armor"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 7,
+    "archetype": "pyro_venom",
+    "archetypeName": "焚毒爆裂（火+毒 · 裂盾融甲）",
+    "synergyRole": "detonator",
+    "subElement": "plant",
+    "antiStarWall": "星墙群盾越厚、烈毒燃爆全屏溅射伤害越毁灭，彻底反噬群盾流",
+    "antiHypercarry": "重伤封疗+破甲穿盾真伤直接融化护盾保护下的极限主核"
+  },
   "cultivationRole": "adps",
   "cultivationSkill": {
     "name": "投斑",

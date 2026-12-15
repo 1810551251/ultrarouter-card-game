@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs174-skill-1",
       "name": "借目色",
-      "desc": "观察按主攻最高或血线最低选单体的敌人。",
+      "desc": "观察按主攻最高或血线最低选单体的敌人。 【控锁重构】借目色混乱敌方核心并破甲扣怒，触发「断拍处决」瓦解极限流阵型。",
       "targetDescription": "一名尚未锁定下次目标的敌方",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs174-skill-2",
       "name": "蒙机关",
-      "desc": "给己方在场机关装假面，诱导一次规则选敌，机关按实受伤害扣除生命。",
+      "desc": "给己方在场机关装假面，诱导一次规则选敌，机关按实受伤害扣除生命。 【控锁重构】蒙机关剥除65%护盾、封锁敌方保护并引爆「断拍处决」真伤侵蚀！",
       "targetDescription": "一具已经在己方侧位的工作机关",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "借目色",
         "type": "小技能",
         "target": "一名尚未锁定下次目标的敌方",
-        "text": "观察按主攻最高或血线最低选单体的敌人。",
+        "text": "观察按主攻最高或血线最低选单体的敌人。 【控锁重构】借目色混乱敌方核心并破甲扣怒，触发「断拍处决」瓦解极限流阵型。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -233,7 +233,7 @@
         "name": "蒙机关",
         "type": "必杀",
         "target": "一具已经在己方侧位的工作机关",
-        "text": "给己方在场机关装假面，诱导一次规则选敌，机关按实受伤害扣除生命。",
+        "text": "给己方在场机关装假面，诱导一次规则选敌，机关按实受伤害扣除生命。 【控锁重构】蒙机关剥除65%护盾、封锁敌方保护并引爆「断拍处决」真伤侵蚀！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -345,8 +345,8 @@
       }
     },
     "mechanic": {
-      "title": "镜路假身",
-      "summary": "先知道对方第一眼在挑什么，才能把那一眼引去已有的侧架。",
+      "title": "镜路假身 · 宿命控锁（控+控 · 窒息链与断再动）",
+      "summary": "【断拍处决】敌方身负≥2项控制/减益时触发无视护盾与防御的12%最大生命真伤侵蚀并扣20怒、全队回10怒；同队≥2名控锁成员时，敌方任何单位企图触发「额外行动（再动）」将被强制截断并反手沉默+扣30怒+真伤惩罚！（克制星墙：高额剥盾与沉默封锁星墙开壁窗口，破甲连控拆解铁桶阵；克制极限流：彻底封死时雨拉条再动与极限主C爆发节奏，令极限核动弹不得）",
       "highlights": [
         "工坊继件",
         "假面",
@@ -380,10 +380,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "self studyMask",
-    "ultimate": "self dressMachine"
+    "small": "highAtk m165 confuse75 weaken",
+    "ultimate": "all m185 confuse70 strip drain20"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 9,
+    "archetype": "dominion_lock",
+    "archetypeName": "宿命控锁（控+控 · 窒息链与断再动）",
+    "synergyRole": "enabler",
+    "controlKind": "confuse",
+    "antiStarWall": "高额剥盾与沉默封锁星墙开壁窗口，破甲连控拆解铁桶阵",
+    "antiHypercarry": "彻底封死时雨拉条再动与极限主C爆发节奏，令极限核动弹不得"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

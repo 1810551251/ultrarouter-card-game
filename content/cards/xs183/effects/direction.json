@@ -1,0 +1,53 @@
+{
+  "cardId": "xs183",
+  "atlasId": "xs183",
+  "name": "卓素枕",
+  "element": "dark",
+  "role": "support",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 素枕熬更",
+  "subPalette": {
+    "key": "r6_dark_night_pillow",
+    "label": "素枕熬更",
+    "primary": "#7D70D4",
+    "accent": "#C7FFE0",
+    "tone": "#16152E",
+    "vignette": "#2F2C61",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "找梦脚",
+      "skillText": "守候一名已有友方梦源的敌人。 【毒瘴重构】找梦脚锁敌抽怒并铺设「蚀日毒瘴」腐盾55%+重伤禁疗！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "找梦脚锁敌抽怒并铺设蚀日毒瘴腐盾55%封疗",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs183-skill-2",
+      "skillName": "熬过更点",
+      "skillText": "预定一次轮末更点，原梦仍存时实扣至多15怒。 【毒瘴重构】熬过更点全队续航回血并引爆75%腐盾剧毒真伤！",
+      "mood": "fury",
+      "branchTag": "xs183-skill-2-fury",
+      "visualDirection": "熬过更点全队翠绿回血授盾，同步引爆75%腐盾剧毒真伤",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

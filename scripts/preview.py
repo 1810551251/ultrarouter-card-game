@@ -3,6 +3,7 @@ import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
+import re
 from urllib.parse import unquote, urlsplit
 
 
@@ -68,7 +69,10 @@ def preview_handler(root=ROOT):
                 self.send_error(404, 'Invalid game asset path.')
                 return
             allowed = relative == 'index.html' or relative in FRONTEND_FILES or (
-                parts[0] == 'assets' and relative.endswith('.webp')
+                relative in {'assets/battle/status-atlas.png', 'assets/battle/shield-barriers.png', 'content/shared/training-dummy.svg'}
+                or re.fullmatch(r'content/cards/[a-z][a-z0-9-]*/assets/fx/[a-z][a-z0-9-]*/[a-z0-9-]+\.(?:png|webp|gif|jpg)', relative)
+                or re.fullmatch(r'content/monsters/m\d{3}/(?:portrait|sequence/actions)\.(?:png|webp)', relative)
+                or parts[0] == 'assets' and relative.endswith('.webp')
             ) or (
                 (parts[:2] == ('assets', 'gen') or parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3'), ('assets', 'ui', 'module-replica')}) and relative.endswith('.png')
             ) or (

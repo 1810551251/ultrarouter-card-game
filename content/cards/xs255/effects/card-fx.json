@@ -1,0 +1,98 @@
+{
+  "cardId": "xs255",
+  "batch": 14,
+  "entries": [
+    {
+      "name": "裘止甘",
+      "skillKey": "skill",
+      "skillName": "止甘",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs255-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch14.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_plant_bitter_seal",
+      "palette": {
+        "primary": "#48BA72",
+        "accent": "#C2FF8A",
+        "tone": "#12291B",
+        "vignette": "#225233"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#12291B",
+        "vignette": "#225233",
+        "rim": "#7AE09E",
+        "accent": "#C2FF8A",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "裘止甘",
+      "skillKey": "xs255-skill-2",
+      "skillName": "截回甘",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs255-ult-default",
+      "file": "assets/fx/sequence-v2/xs255-skill-2-batch14.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_plant_bitter_seal",
+      "palette": {
+        "primary": "#48BA72",
+        "accent": "#C2FF8A",
+        "tone": "#12291B",
+        "vignette": "#225233"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#12291B",
+        "vignette": "#225233",
+        "rim": "#7AE09E",
+        "accent": "#C2FF8A",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

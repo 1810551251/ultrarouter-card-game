@@ -1,0 +1,102 @@
+{
+  "cardId": "xs030",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "段乌青",
+      "skillKey": "skill",
+      "skillName": "冷壳开眼",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs030-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs030_glaze_blade",
+      "palette": {
+        "primary": "#6F7CE0",
+        "accent": "#FF6B85",
+        "tone": "#161A33",
+        "vignette": "#2D3466"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#161A33",
+        "vignette": "#2D3466",
+        "rim": "#9BA6F5",
+        "accent": "#FF6B85",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3100,
+      "hitTimes": [
+        1400,
+        2000
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "段乌青",
+      "skillKey": "xs030-skill-2",
+      "skillName": "九影拆面",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs030-ult-default",
+      "file": "assets/fx/sequence-v2/xs030-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs030_glaze_blade",
+      "palette": {
+        "primary": "#6F7CE0",
+        "accent": "#FF6B85",
+        "tone": "#161A33",
+        "vignette": "#2D3466"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#161A33",
+        "vignette": "#2D3466",
+        "rim": "#9BA6F5",
+        "accent": "#FF6B85",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1350,
+        1750,
+        2150
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

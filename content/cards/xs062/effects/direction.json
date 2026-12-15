@@ -1,0 +1,53 @@
+{
+  "cardId": "xs062",
+  "atlasId": "xs062",
+  "name": "商笃",
+  "element": "steel",
+  "role": "assault",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 闻价抽怒",
+  "subPalette": {
+    "key": "r6_steel_price_drain",
+    "label": "闻价抽怒",
+    "primary": "#8BA8CC",
+    "accent": "#FFB86B",
+    "tone": "#1A2330",
+    "vignette": "#38415C",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "扣头钱",
+      "skillText": "造成 150% 物攻；芮扣在场时额外 30% 物攻。 【雷音重构】B卡抽怒神刺！扣头钱实扣敌怒+挂感电破甲，小成本点燃「雷音天爆」！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "扣头钱实扣敌怒+挂感电破甲，B卡刺客小成本引爆雷音天爆",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs062-skill-2",
+      "skillName": "闻价签",
+      "skillText": "开场为其登记悬赏标记 3 回合，商笃命中后从该目标抽取 5 怒气，每轮一次，目标不足则只抽剩余。 【雷音重构】闻价签精准抽干高攻怒气并引爆三段雷音天爆碎盾70%！",
+      "mood": "rage",
+      "branchTag": "xs062-skill-2-rage",
+      "visualDirection": "闻价签觉醒强抽高攻30怒并唤出三段雷音天爆碎盾70%",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

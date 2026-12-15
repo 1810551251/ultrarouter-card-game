@@ -1,0 +1,98 @@
+{
+  "cardId": "xs139",
+  "batch": 10,
+  "entries": [
+    {
+      "name": "蔺鹤龄",
+      "skillKey": "skill",
+      "skillName": "领第一拳",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs139-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch10.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_earth_gate_quake",
+      "palette": {
+        "primary": "#D9A04E",
+        "accent": "#FFF0C2",
+        "tone": "#2B1F12",
+        "vignette": "#5E4222"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#2B1F12",
+        "vignette": "#5E4222",
+        "rim": "#F0C078",
+        "accent": "#FFF0C2",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "蔺鹤龄",
+      "skillKey": "xs139-skill-2",
+      "skillName": "并门震",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs139-ult-default",
+      "file": "assets/fx/sequence-v2/xs139-skill-2-batch10.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_earth_gate_quake",
+      "palette": {
+        "primary": "#D9A04E",
+        "accent": "#FFF0C2",
+        "tone": "#2B1F12",
+        "vignette": "#5E4222"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#2B1F12",
+        "vignette": "#5E4222",
+        "rim": "#F0C078",
+        "accent": "#FFF0C2",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs254",
+  "atlasId": "xs254",
+  "name": "杜清帐",
+  "element": "star",
+  "role": "caster",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 清帐破壁",
+  "subPalette": {
+    "key": "r5_star_clear_ledger",
+    "label": "清帐破壁",
+    "primary": "#B085F5",
+    "accent": "#C2F7FF",
+    "tone": "#1E163B",
+    "vignette": "#3E2B78",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "揭一层",
+      "skillText": "本人④时对1人造成140%特攻伤害并驱散1个增益，优先数值盾，其次攻击、减伤、速度；护壁可被驱散但不转换成伤害。无增益时只造成伤害。 【星律重构】星墙专克！揭一层精准驱散护盾返怒，在「星穹神域」下令敌方护盾缩水45%！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "揭一层星棱光束精准剥除敌方护盾并为全队返怒，星墙瞬间见底",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs254-skill-2",
+      "skillName": "查同列",
+      "skillText": "对同列各造成160%特攻伤害并各驱散1增益，不解除无法驱散的私有资源、天候或阵法。 【星律重构】查同列强夺80%星墙护盾转成己方星穹盾，并降下「星穹终裁」全体穿盾轰杀+全队回血！",
+      "mood": "rage",
+      "branchTag": "xs254-skill-2-rage",
+      "visualDirection": "查同列星穹裁光扫过，掠夺80%星墙护盾转给己方并降下星穹终裁",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

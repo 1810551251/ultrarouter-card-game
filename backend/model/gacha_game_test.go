@@ -2083,7 +2083,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				changed.RequestID = first.RequestID
 				_, err = model.ApplyGachaAction(user.Id, changed, now)
 				require.ErrorIs(test, err, model.ErrGachaReplay)
-				for _, rejected := range []model.GachaActionIntent{upgrade("nova", "art", 1), upgrade("nova", "crest", 16), upgrade("ember", "core", 2)} {
+				for _, rejected := range []model.GachaActionIntent{upgrade("nova", "art", 1), upgrade("nova", "crest", 8), upgrade("ember", "core", 2)} {
 					_, err = model.ApplyGachaAction(user.Id, rejected, now)
 					require.ErrorIs(test, err, model.ErrGachaTalentPath)
 				}
@@ -2091,7 +2091,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				require.ErrorIs(test, err, model.ErrGachaIntent)
 				_, err = model.ApplyGachaAction(user.Id, upgrade("nova", "core", 2), now)
 				require.NoError(test, err)
-				_, err = model.ApplyGachaAction(user.Id, upgrade("nova", "spark", 3), now)
+				_, err = model.ApplyGachaAction(user.Id, upgrade("nova", "art", 3), now)
 				require.ErrorIs(test, err, model.ErrGachaFunds)
 				initDB()
 				repeat, err = model.ApplyGachaAction(user.Id, first, now)
@@ -2100,7 +2100,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				saved := gachaState(test, user.Id, now)
 				card = saved.Girls[girl]
 				require.Equal(test, "nova", card.Talent)
-				expected := make([]int, 30)
+				expected := make([]int, 15)
 				expected[0], expected[1] = 1, 1
 				require.Equal(test, expected, card.TalentNodes)
 				require.Equal(test, 9, card.Shards)
@@ -2109,7 +2109,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				require.Equal(test, state.Gold, saved.Gold)
 				require.Equal(test, state.Mats["mat_r"], saved.Mats["mat_r"])
 				for _, extra := range []string{"save", "talent_rank", "talent_nodes", "guild", "damage", "boss_hp"} {
-					body := map[string]any{"request_id": uuid.NewString(), "action": "talent", "girl_id": girl, "item_id": "nova", "choice": "spark", "count": 3, extra: 3}
+					body := map[string]any{"request_id": uuid.NewString(), "action": "talent", "girl_id": girl, "item_id": "nova", "choice": "art", "count": 3, extra: 3}
 					assert.Equal(test, http.StatusBadRequest, gachaRequest(test, user.Id, true, controller.ApplyGachaAction, body).Code)
 				}
 			})
@@ -2355,7 +2355,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, player.State, after.State)
 				assert.Equal(t, player.Revision, after.Revision)
 				assert.Greater(t, after.Power, 1)
-				assert.Equal(t, 14, after.PowerVersion)
+				assert.Equal(t, 15, after.PowerVersion)
 			})
 
 			t.Run("guild_kill_rewards_require_participation_and_cannot_be_claimed_twice", func(t *testing.T) {
@@ -2672,7 +2672,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, before.State, after.State)
 				assert.Equal(t, before.Revision, after.Revision)
 				assert.Equal(t, expected, after.Power)
-				assert.Equal(t, 14, after.PowerVersion)
+				assert.Equal(t, 15, after.PowerVersion)
 			})
 
 			t.Run("v10_star_growth_power_backfill_preserves_owned_items_and_is_idempotent", func(t *testing.T) {
@@ -2694,7 +2694,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
 				require.NoError(t, model.InitializeGachaPower())
 				require.NoError(t, model.DB.First(&first, "user_id = ?", user.Id).Error)
-				assert.Equal(t, 14, first.PowerVersion)
+				assert.Equal(t, 15, first.PowerVersion)
 				assert.Equal(t, expected, first.Power)
 				assert.Equal(t, before.State, first.State, "backfill must not rewrite inventory, equipment, resources or account state")
 				assert.Equal(t, before.Revision, first.Revision)
@@ -3021,7 +3021,7 @@ func runGachaProgressionMatrix(t *testing.T, now time.Time) {
 				require.NoError(t, err)
 				clock = time.UnixMilli(run.ReadyAt + 1).Add(time.Minute)
 			}
-			for _, girl := range []string{"c04", "c07"} {
+			for _, girl := range []string{"c01", "xs115"} {
 				_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "wish", GirlID: &girl}, clock)
 				require.NoError(t, err)
 			}
@@ -3147,7 +3147,8 @@ func runGachaProgressionMatrix(t *testing.T, now time.Time) {
 		id, week := "c04", state.Progression.Weeks[0].Week
 		_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "weekly_claim", GirlID: &id, ItemID: &week}, now)
 		assert.ErrorIs(t, err, model.ErrGachaProgressionLimit)
-		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "wish", GirlID: &id}, now)
+		wishID := "xs115"
+		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "wish", GirlID: &wishID}, now)
 		require.NoError(t, err)
 		weekly := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "weekly_claim", GirlID: &id, ItemID: &week}
 		out, err := model.ApplyGachaAction(user.Id, weekly, now)

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs125",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "麦青杏",
+      "skillKey": "skill",
+      "skillName": "拉糖阶",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs125-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_fire_sugar_prison",
+      "palette": {
+        "primary": "#F27D4B",
+        "accent": "#FFF0B8",
+        "tone": "#2E1A14",
+        "vignette": "#693420"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2E1A14",
+        "vignette": "#693420",
+        "rim": "#FFA882",
+        "accent": "#FFF0B8",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "麦青杏",
+      "skillKey": "xs125-skill-2",
+      "skillName": "甜牢收口",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs125-ult-default",
+      "file": "assets/fx/sequence-v2/xs125-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_fire_sugar_prison",
+      "palette": {
+        "primary": "#F27D4B",
+        "accent": "#FFF0B8",
+        "tone": "#2E1A14",
+        "vignette": "#693420"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2E1A14",
+        "vignette": "#693420",
+        "rim": "#FFA882",
+        "accent": "#FFF0B8",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

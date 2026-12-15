@@ -1,0 +1,98 @@
+{
+  "cardId": "xs069",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "诸迎舟",
+      "skillKey": "skill",
+      "skillName": "解网歌",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs069-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_star_untie_tide",
+      "palette": {
+        "primary": "#6EB2F5",
+        "accent": "#FFF0C2",
+        "tone": "#14233B",
+        "vignette": "#284675"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#14233B",
+        "vignette": "#284675",
+        "rim": "#9ED1FF",
+        "accent": "#FFF0C2",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "诸迎舟",
+      "skillKey": "xs069-skill-2",
+      "skillName": "远应",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs069-ult-default",
+      "file": "assets/fx/sequence-v2/xs069-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r7_star_untie_tide",
+      "palette": {
+        "primary": "#6EB2F5",
+        "accent": "#FFF0C2",
+        "tone": "#14233B",
+        "vignette": "#284675"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#14233B",
+        "vignette": "#284675",
+        "rim": "#9ED1FF",
+        "accent": "#FFF0C2",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

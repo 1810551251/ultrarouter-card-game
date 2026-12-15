@@ -1,0 +1,53 @@
+{
+  "cardId": "xs122",
+  "atlasId": "xs122",
+  "name": "桑阙音",
+  "element": "steel",
+  "role": "sniper",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 内旋深切",
+  "subPalette": {
+    "key": "r5_steel_spiral_edge",
+    "label": "内旋深切",
+    "primary": "#78B0CC",
+    "accent": "#FF9EAA",
+    "tone": "#16242E",
+    "vignette": "#2D4859",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "内旋刃",
+      "skillText": "210% 物攻，无视 25% 物防；目标捆绑时 +1 层流血。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【逆衡重构】内旋刃高穿防绕过嘲讽锁定敌方最高攻，随敌方失衡度最高获+75%终伤！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "内旋钢刃高速钻透护甲与嘲讽直切主核，敌核越肥伤害越高",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs122-skill-2",
+      "skillName": "深切",
+      "skillText": "300% 物攻，无视 40% 物防；自身损失当前生命 8%（不致命）。 【逆衡重构】深切破盾75%并发动「逆衡落铡」真实斩首，一击贯透极限流单核！",
+      "mood": "rage",
+      "branchTag": "xs122-skill-2-rage",
+      "visualDirection": "深切螺旋刃暴轰碎75%护盾，借逆衡落铡一击洞穿极限流单核",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

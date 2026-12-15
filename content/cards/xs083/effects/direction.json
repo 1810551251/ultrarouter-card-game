@@ -1,0 +1,53 @@
+{
+  "cardId": "xs083",
+  "atlasId": "xs083",
+  "name": "翟详生",
+  "element": "star",
+  "role": "support",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 三证轮班",
+  "subPalette": {
+    "key": "r5_star_tri_machine",
+    "label": "三证轮班",
+    "primary": "#9C85EB",
+    "accent": "#FFF0B0",
+    "tone": "#1B183B",
+    "vignette": "#383075",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "三证并机",
+      "skillText": "召唤支援机 3 回合，继承 20% 最大生命、50% 特攻，每轮末治疗最低生命友方 100% 继承特攻；治疗同时清 1 个减益。 支援机在场时，每轮首次由另一位队友的机关完成工作，给主攻最高的其他友方回35怒、180%特攻盾，并预备一次额外行动。 【机梦重构】三证并机召唤支援机并大幅充能万机、回血护盾，驱动全阵蜂群运转！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "三证星机悬空展开，为全队充能回血授盾并触发轮班协同",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs083-skill-2",
+      "skillName": "传拍",
+      "skillText": "给每人当前缺少的协同：小技能冷却 >0 者冷却 -1，否则回复 15 怒。 【机梦重构】传拍引爆万机充能发动3目标穿盾齐射，碎盾70%+睡眠主C彻底撕裂星墙！",
+      "mood": "fury",
+      "branchTag": "xs083-skill-2-fury",
+      "visualDirection": "传拍三机齐鸣，全屏星穹蜂群无视嘲讽粉碎70%护盾并催眠敌核",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

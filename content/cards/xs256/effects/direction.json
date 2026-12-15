@@ -1,0 +1,53 @@
+{
+  "cardId": "xs256",
+  "atlasId": "xs256",
+  "name": "顾穿门",
+  "element": "steel",
+  "role": "assault",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 断门破嘲",
+  "subPalette": {
+    "key": "r7_steel_taunt_breaker",
+    "label": "断门破嘲",
+    "primary": "#6E96BD",
+    "accent": "#FF788A",
+    "tone": "#16212E",
+    "vignette": "#3D2638",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "拔嘲闩",
+      "skillText": "站②时对1名带嘲讽的敌人造成150%物攻伤害，命中后解除该人的当前嘲讽；无嘲讽者也可选，但倍率只有110%。不使其未来所有嘲讽永久失效。 【时劫重构】星墙死敌！拔嘲闩一击废掉星墙嘲讽并劈落「晴空落雷」碎盾70%刻录时债！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "拔嘲闩一击废掉星墙嘲讽并劈落晴空落雷碎盾70%刻录时债",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs256-skill-2",
+      "skillName": "断门破嘲",
+      "skillText": "【时劫重构】【觉醒必杀】断门破嘲！无视嘲讽穿透40%防御直斩极限主C，顺手剥光护盾抽干怒气！",
+      "mood": "rage",
+      "branchTag": "xs256-skill-2-rage",
+      "visualDirection": "断门破嘲无视嘲讽穿防40%直斩极限主C，顺手剥光护盾抽干怒气",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

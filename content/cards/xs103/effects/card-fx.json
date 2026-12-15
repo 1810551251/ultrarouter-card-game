@@ -1,0 +1,98 @@
+{
+  "cardId": "xs103",
+  "batch": 10,
+  "entries": [
+    {
+      "name": "衡见素",
+      "skillKey": "skill",
+      "skillName": "裁身刃",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs103-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch10.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_steel_tailor_seam",
+      "palette": {
+        "primary": "#85A3BA",
+        "accent": "#FFB5C2",
+        "tone": "#1B232B",
+        "vignette": "#3A4352"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1B232B",
+        "vignette": "#3A4352",
+        "rim": "#B0CBE0",
+        "accent": "#FFB5C2",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "衡见素",
+      "skillKey": "xs103-skill-2",
+      "skillName": "碎线",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs103-ult-default",
+      "file": "assets/fx/sequence-v2/xs103-skill-2-batch10.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_steel_tailor_seam",
+      "palette": {
+        "primary": "#85A3BA",
+        "accent": "#FFB5C2",
+        "tone": "#1B232B",
+        "vignette": "#3A4352"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1B232B",
+        "vignette": "#3A4352",
+        "rim": "#B0CBE0",
+        "accent": "#FFB5C2",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

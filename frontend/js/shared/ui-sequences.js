@@ -111,13 +111,29 @@ function closeRewardReveal(restore = true) {
   if (restore && previous?.isConnected) previous.focus({preventScroll:true});
 }
 
+function rewardRevealContent(entry) {
+  if (entry.starPass) {
+    return `<div class="reward-star-pass">
+      <img src="assets/ui/stage3/star-pass.webp" width="180" height="180" alt="">
+      ${entry.drops.map(line => `<p>${esc(line)}</p>`).join('')}
+    </div>`;
+  }
+  const items = entry.items || [];
+  return `<ul class="reward-reveal-grid">${items.map(rewardItemMarkup).join('')}</ul>
+    ${items.length ? '' : '<img class="reward-empty-icon" src="assets/ui/items/chest.webp" alt="奖励已领取">'}
+    ${entry.drops?.length ? `<details class="reward-reveal-details" ${items.length ? '' : 'open'}><summary>查看收获明细</summary><ul>${entry.drops.map(drop => `<li>${esc(drop)}</li>`).join('')}</ul></details>` : ''}`;
+}
+
 function showRewardReveal(entry) {
   closeRewardReveal(false);
   const dialog = document.createElement('dialog');
   dialog.id = 'reward-reveal';
   dialog.setAttribute('aria-labelledby','reward-reveal-title');
   dialog._rewardPrevious = document.activeElement;
-  dialog.innerHTML = `<div class="reward-reveal-sparkles" aria-hidden="true">✦<i>✧</i><i>✦</i><i>✧</i></div><header><span>✦ 收获时刻 ✦</span><h2 id="reward-reveal-title">${esc(entry.title)}</h2><button type="button" class="reward-reveal-close" aria-label="关闭奖励展示">×</button></header><div class="reward-reveal-body" tabindex="0"><ul class="reward-reveal-grid">${(entry.items || []).map(rewardItemMarkup).join('')}</ul>${!(entry.items || []).length?'<img class="reward-empty-icon" src="assets/ui/items/chest.webp" alt="奖励已领取">':''}${entry.drops?.length?`<details class="reward-reveal-details" ${entry.items?.length?'':'open'}><summary>查看收获明细</summary><ul>${entry.drops.map(drop=>`<li>${esc(drop)}</li>`).join('')}</ul></details>`:''}</div><footer><p>奖励已到账 · 可在最近收获中回看</p><button type="button" class="reward-reveal-done">收下啦</button></footer>`;
+  dialog.innerHTML = `<div class="reward-reveal-sparkles" aria-hidden="true">✦<i>✧</i><i>✦</i><i>✧</i></div>
+    <header><span>✦ ${entry.starPass ? '传说' : '收获时刻'} ✦</span><h2 id="reward-reveal-title">${esc(entry.title)}</h2><button type="button" class="reward-reveal-close" aria-label="关闭奖励展示">×</button></header>
+    <div class="reward-reveal-body" tabindex="0">${rewardRevealContent(entry)}</div>
+    <footer><p>奖励已到账 · 可在最近收获中回看</p><button type="button" class="reward-reveal-done">收下啦</button></footer>`;
   dialog.querySelector('.reward-reveal-close').addEventListener('click',()=>closeRewardReveal());
   dialog.querySelector('.reward-reveal-done').addEventListener('click',()=>closeRewardReveal());
   dialog.addEventListener('cancel',event=>{event.preventDefault();closeRewardReveal();});
@@ -282,9 +298,10 @@ function playRewardReceipt(action, receipt, context = {}) {
   if (action === 'festival_play' && !receipt.drops?.length) return;
   const drops = Array.isArray(receipt.drops) ? receipt.drops.filter(text => typeof text === 'string' && text.trim()) : [];
   const title = draws.has(action) ? '抽奖收获' : action.includes('sweep') ? '扫荡收获' : action === 'battle_loot' ? '战斗收获' : action === 'captain_supply' || action === 'use_stamina_pack' ? '体力补给' : '奖励已领取';
-  const items = rewardReceiptItems(receipt,context.previous);
+  const starPass = action === 'redeem_code' && receipt.star_pass_granted === true;
+  const items = starPass ? [] : rewardReceiptItems(receipt,context.previous);
   if (!items.length && !drops.length) return;
-  const entry = {title, items, drops: drops.length ? drops : items.length ? [] : ['奖励已到账，请在对应玩法查看领取记录。']};
+  const entry = starPass ? {title:drops[0], items, drops:drops.slice(1), starPass} : {title, items, drops};
   if (rewardReceiptBatch?.epoch === Store.sessionEpoch && rewardReceiptBatch.owner === Store.authUserId) rewardReceiptBatch.entries.push(entry);
   else {
     // These views already present the confirmed result, including the shopkeeper's pack receipt.

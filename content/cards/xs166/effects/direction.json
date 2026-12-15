@@ -1,0 +1,52 @@
+{
+  "cardId": "xs166",
+  "atlasId": "xs166",
+  "name": "涂白榆",
+  "element": "steel",
+  "role": "assault",
+  "batch": 5,
+  "mechanic": "开口施加伤线流血 · 跟一刀耗旧伤追斩",
+  "subPalette": {
+    "key": "steel_tailor_crimson",
+    "label": "裁布寒锋",
+    "primary": "#9BB8D1",
+    "accent": "#FF6B7F",
+    "tone": "#1D2530",
+    "vignette": "#3F2B3B",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "开口",
+      "skillText": "单体185%物攻伤害，存活目标加一层每跳20%物攻的伤线，持续2跳。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "冷钢裁刃划出银白弧光，在目标身上割开一道滴落绯红血珠的锐利伤线",
+      "durationMs": 2350,
+      "hitTimes": [
+        1109
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs166-skill-2",
+      "skillName": "跟一刀",
+      "skillText": "单体235%物攻伤害，目标仍有旧伤时消耗一层追60%物攻。",
+      "mood": "rage",
+      "branchTag": "xs166-skill-2-rage",
+      "visualDirection": "银钢重斩沿旧伤线二段切入，绯红斩痕与寒铁火花交错撕裂整片视野",
+      "durationMs": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

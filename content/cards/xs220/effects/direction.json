@@ -1,0 +1,53 @@
+{
+  "cardId": "xs220",
+  "atlasId": "xs220",
+  "name": "陶投子",
+  "element": "star",
+  "role": "support",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 全押清算",
+  "subPalette": {
+    "key": "r7_star_causality_chips",
+    "label": "全押清算",
+    "primary": "#C985F0",
+    "accent": "#FFE478",
+    "tone": "#221638",
+    "vignette": "#4A2C75",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "押这一手",
+      "skillText": "站⑤时，指定④或⑥术师和1名合法敌人为赌约，押其现有全部筹码；若该术师本轮下一次常规行动直接命中指定敌人，筹码翻倍至多3；否则轮末失去全部。每次只1赌约。 【因果重构】押这一手派发暴击筹码并叠满「因果筹码」，随时触发残血反杀的「因果倒置」！",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "押这一手抛洒星金因果筹码强化全队暴击，快速蓄满因果倒置条件",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs220-skill-2",
+      "skillName": "全押清算",
+      "skillText": "【因果重构】【觉醒必杀】全押清算！全队大额回血授盾，耗尽因果筹码抽干敌方最高攻血条反哺我方伤员！",
+      "mood": "rage",
+      "branchTag": "xs220-skill-2-rage",
+      "visualDirection": "全押清算金紫筹码化作因果天平，直接抽干敌方最高攻血条反哺己方残血",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

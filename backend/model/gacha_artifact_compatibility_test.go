@@ -19,11 +19,11 @@ func TestGachaRoleAwakeningKeepsFrozenTalentVersions(t *testing.T) {
 	require.Equal(t, baseline, current)
 	currentUnits, err := gachaSquadUnits(state, "enemy", "e")
 	require.NoError(t, err)
-	for _, version := range []int{11, 12, 13, 14, 15} {
+	for _, version := range []int{11, 12, 13, 14, 15, 16} {
 		raw, err := common.Marshal(gachaFrozenRoster{state, version})
 		require.NoError(t, err)
 		frozen, err := thawGachaRoster(GachaDocument(raw))
-		if version == 15 {
+		if version == 16 {
 			require.ErrorIs(t, err, ErrGachaRunState)
 			continue
 		}
@@ -33,8 +33,11 @@ func TestGachaRoleAwakeningKeepsFrozenTalentVersions(t *testing.T) {
 		units, err := gachaSquadUnits(frozen, "enemy", "e")
 		require.NoError(t, err)
 		boost := currentUnits[0].skillBoost
-		if version < gachaRoleAwakeningVersion {
+		switch version {
+		case 11:
 			boost += .15 * frozen.starFactors("c01", frozen.Girls["c01"]).B
+		case 12:
+			boost += .05 * frozen.starFactors("c01", frozen.Girls["c01"]).B
 		}
 		require.InDelta(t, boost, units[0].skillBoost, 1e-9)
 		quoted, err := GachaSquadPower(frozen)
@@ -136,7 +139,7 @@ func TestGachaRoleAwakeningDefenseCopiesNodes(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 60, 12)
 	card := state.Girls["c01"]
 	card.Awakening, card.Branch = 3, GachaAwakeningBranches("c01")[0].ID
-	card.Talent, card.TalentNodes = "nova", make([]int, 30)
+	card.Talent, card.TalentNodes = "nova", make([]int, 15)
 	card.TalentNodes[0] = 1
 	defense := adventureDefense(state)
 	entry := &GachaLadderEntry{}

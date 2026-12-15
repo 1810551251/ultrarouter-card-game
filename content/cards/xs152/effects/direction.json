@@ -1,0 +1,53 @@
+{
+  "cardId": "xs152",
+  "atlasId": "xs152",
+  "name": "郁宝瓶",
+  "element": "earth",
+  "role": "healer",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 宝瓶修机",
+  "subPalette": {
+    "key": "r5_earth_treasure_vase",
+    "label": "宝瓶修机",
+    "primary": "#D9A85B",
+    "accent": "#A8FFCC",
+    "tone": "#262115",
+    "vignette": "#4F4228",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "吃旧件",
+      "skillText": "消费同类零件修复受损机关25%最大生命。 【机梦重构】宝瓶双修全队翠绿大回血+玄铁机盾，同时充能机魂守护「假面替死」防线！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "金陶宝瓶倾洒翠绿回血甘露与玄铁机盾，稳固我方假面不死防线",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs152-skill-2",
+      "skillName": "借旧趟",
+      "skillText": "消耗扶痕修复38%机关最大生命。 【机梦重构】借旧趟大额群疗授盾并驱动「万机噬梦齐射」，一边奶满全队一边蜂群拆盾！",
+      "mood": "normal",
+      "branchTag": "xs152-skill-2-normal",
+      "visualDirection": "借旧趟全队大幅回血净化授盾，同时驱动万机噬梦蜂群反扑敌阵",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

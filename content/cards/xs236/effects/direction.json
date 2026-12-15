@@ -1,0 +1,53 @@
+{
+  "cardId": "xs236",
+  "atlasId": "xs236",
+  "name": "顾烟筒",
+  "element": "dark",
+  "role": "support",
+  "batch": 22,
+  "archetype": "终焉三神 · 永夜雾界（60%灭盾 · 34%铁律 · 维度剥离）",
+  "mechanic": "终焉三神 · 永夜雾界（60%灭盾 · 34%铁律 · 维度剥离） · 永夜烟笼",
+  "subPalette": {
+    "key": "r7_dark_abyss_smoke",
+    "label": "永夜烟笼",
+    "primary": "#8A52F0",
+    "accent": "#E0C2FF",
+    "tone": "#150F2B",
+    "vignette": "#331A66",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "雾留后街",
+      "skillText": "本人⑤时登记迷雾2轮；己方④⑤⑥不能成为新猎印、瞄准、封声签或拓印指定观察的目标，已存在记录不清除，普通单体攻击仍可选中。迷雾会覆盖其他天候。 【终焉重构】终焉雾神！雾留后街展开永夜黑雾：敌方护盾获取永久-60%、我方34%单次限伤+全员首死维度留命！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "雾留后街展开永夜黑雾：敌方护盾永久-60%、我方34%限伤+全员维度留命",
+      "durationMs": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs236-skill-2",
+      "skillName": "永夜烟笼·维度吞噬",
+      "skillText": "【终焉重构】【觉醒必杀】永夜烟笼·维度吞噬！全屏黑雾吞噬清零星墙护盾、抽干敌全队25怒并每轮蚀去12%最大生命！",
+      "mood": "rage",
+      "branchTag": "xs236-skill-2-rage",
+      "visualDirection": "永夜烟笼·维度吞噬全屏黑雾吞没星墙护盾清零，抽干25怒并每轮吞噬12%生命",
+      "durationMs": 3700,
+      "hitTimes": [
+        1920
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

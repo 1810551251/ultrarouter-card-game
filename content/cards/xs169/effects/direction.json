@@ -1,0 +1,53 @@
+{
+  "cardId": "xs169",
+  "atlasId": "xs169",
+  "name": "方蛮",
+  "element": "earth",
+  "role": "support",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 借钉尾声",
+  "subPalette": {
+    "key": "r5_earth_echo_nail",
+    "label": "借钉尾声",
+    "primary": "#D9AE62",
+    "accent": "#FFF4CC",
+    "tone": "#292114",
+    "vignette": "#594729",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "养尾声",
+      "skillText": "对单体造成150%特攻伤害，留一层回响3轮，上限3层。 【星律重构】养尾声共鸣星穹神域（敌盾-45%+我方38%限伤），加速星律终裁落地！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "养尾声共鸣星穹神域，为全队套上铜壁盾并充怒蓄力终裁",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs169-skill-2",
+      "skillName": "借钉唱",
+      "skillText": "站在两钉之一时给远钉队友一声，其下次行动若从原格普攻实伤，则追130%方蛮特攻并留一响。 【星律重构】借钉唱强夺80%星墙护盾反哺前排，并触发「星穹终裁」全屏法伤与全队净化回血！",
+      "mood": "fury",
+      "branchTag": "xs169-skill-2-fury",
+      "visualDirection": "借钉唱金波横扫敌阵，强夺80%星墙护盾并触发星穹终裁真伤",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

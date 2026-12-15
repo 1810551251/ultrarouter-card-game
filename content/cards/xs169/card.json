@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs169-skill-1",
       "name": "养尾声",
-      "desc": "对单体造成150%特攻伤害，留一层回响3轮，上限3层。",
+      "desc": "对单体造成150%特攻伤害，留一层回响3轮，上限3层。 【星律重构】养尾声共鸣星穹神域（敌盾-45%+我方38%限伤），加速星律终裁落地！",
       "targetDescription": "一名在格内的敌方本体",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs169-skill-2",
       "name": "借钉唱",
-      "desc": "站在两钉之一时给远钉队友一声，其下次行动若从原格普攻实伤，则追130%方蛮特攻并留一响。",
+      "desc": "站在两钉之一时给远钉队友一声，其下次行动若从原格普攻实伤，则追130%方蛮特攻并留一响。 【星律重构】借钉唱强夺80%星墙护盾反哺前排，并触发「星穹终裁」全屏法伤与全队净化回血！",
       "targetDescription": "一对完整岩面地钉及远端友方",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -220,7 +220,7 @@
         "name": "养尾声",
         "type": "小技能",
         "target": "一名在格内的敌方本体",
-        "text": "对单体造成150%特攻伤害，留一层回响3轮，上限3层。",
+        "text": "对单体造成150%特攻伤害，留一层回响3轮，上限3层。 【星律重构】养尾声共鸣星穹神域（敌盾-45%+我方38%限伤），加速星律终裁落地！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -239,7 +239,7 @@
         "name": "借钉唱",
         "type": "必杀",
         "target": "一对完整岩面地钉及远端友方",
-        "text": "站在两钉之一时给远钉队友一声，其下次行动若从原格普攻实伤，则追130%方蛮特攻并留一响。",
+        "text": "站在两钉之一时给远钉队友一声，其下次行动若从原格普攻实伤，则追130%方蛮特攻并留一响。 【星律重构】借钉唱强夺80%星墙护盾反哺前排，并触发「星穹终裁」全屏法伤与全队净化回血！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -353,8 +353,8 @@
       }
     },
     "mechanic": {
-      "title": "回响合鸣",
-      "summary": "同一声是留在脚边，还是传到另一头，只能选一处。",
+      "title": "回响合鸣 · 星穹律令（神域锁血 · 破壁终裁）",
+      "summary": "【星穹神域】同队≥2名星穹成员即刻改写战场法则：敌方全队护盾获取量永久-45%、我方全队单次直接伤害上限锁定38%最大生命！必杀强夺敌方80%护盾化为己方星穹壁，且每施放2次主动技降下【星穹终裁】全体穿盾法伤+对敌最高攻12%最大生命真伤+全队回血净化！（克制星墙：永久削减星墙45%护盾量+必杀直接掠夺剩余80%护盾反哺己方；克制极限流：38%铁律限伤+薪火留命+星律终裁，彻底碾碎一切极限单核阵容）",
       "highlights": [
         "地脉疆界",
         "回响",
@@ -388,10 +388,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "one m150 echo",
-    "ultimate": "self sendEcho"
+    "small": "team shield115 inspire",
+    "ultimate": "all m190 strip armor"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 12,
+    "archetype": "astral_decree",
+    "archetypeName": "星穹律令（神域锁血 · 破壁终裁）",
+    "synergyRole": "enabler",
+    "antiStarWall": "永久削减星墙45%护盾量+必杀直接掠夺剩余80%护盾反哺己方",
+    "antiHypercarry": "38%铁律限伤+薪火留命+星律终裁，彻底碾碎一切极限单核阵容"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

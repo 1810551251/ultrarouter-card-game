@@ -1,0 +1,53 @@
+{
+  "cardId": "xs229",
+  "atlasId": "xs229",
+  "name": "闻西渡",
+  "element": "water",
+  "role": "support",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 择风过口",
+  "subPalette": {
+    "key": "r6_water_west_gale",
+    "label": "择风过口",
+    "primary": "#4AB8D9",
+    "accent": "#E6FCFF",
+    "tone": "#112938",
+    "vignette": "#204F6B",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "择风",
+      "skillText": "本人⑤时登记东风或西风2轮；每轮末推敌方1名可移动目标1列，东向右、西向左，同排对应格有人则交换；每轮全队只推1人。已在边界则不移动，改受100%本人特攻伤害。 【霜时重构】择风掀起寒风减速35%+降攻并触发「绝对时滞」穿盾真伤！",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "择风掀起寒风减速35%+降攻并触发绝对时滞穿盾真伤",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs229-skill-2",
+      "skillName": "过风口",
+      "skillText": "对1排各造成150%特攻伤害；本人天气存在时，改为优先命中顺风边列后排，但仍只1排，不追加整列。 【霜时重构】过风口冰风横扫碎盾55%+抽怒冻结，助全队稳步推平！",
+      "mood": "fury",
+      "branchTag": "xs229-skill-2-fury",
+      "visualDirection": "过风口冰风横扫碎盾55%+抽怒冻结，稳步接管战局",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

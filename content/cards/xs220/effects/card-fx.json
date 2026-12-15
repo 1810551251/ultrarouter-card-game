@@ -1,0 +1,98 @@
+{
+  "cardId": "xs220",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "陶投子",
+      "skillKey": "skill",
+      "skillName": "押这一手",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs220-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "r7_star_causality_chips",
+      "palette": {
+        "primary": "#C985F0",
+        "accent": "#FFE478",
+        "tone": "#221638",
+        "vignette": "#4A2C75"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#221638",
+        "vignette": "#4A2C75",
+        "rim": "#E3B0FF",
+        "accent": "#FFE478",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "陶投子",
+      "skillKey": "xs220-skill-2",
+      "skillName": "全押清算",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs220-ult-default",
+      "file": "assets/fx/sequence-v2/xs220-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_star_causality_chips",
+      "palette": {
+        "primary": "#C985F0",
+        "accent": "#FFE478",
+        "tone": "#221638",
+        "vignette": "#4A2C75"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#221638",
+        "vignette": "#4A2C75",
+        "rim": "#E3B0FF",
+        "accent": "#FFE478",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

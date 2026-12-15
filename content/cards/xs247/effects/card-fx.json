@@ -1,0 +1,98 @@
+{
+  "cardId": "xs247",
+  "batch": 20,
+  "entries": [
+    {
+      "name": "谢值班",
+      "skillKey": "skill",
+      "skillName": "今日谁值班",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs247-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch20.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "r7_star_four_duties",
+      "palette": {
+        "primary": "#9C85F0",
+        "accent": "#FFE89E",
+        "tone": "#1B173B",
+        "vignette": "#382F78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1B173B",
+        "vignette": "#382F78",
+        "rim": "#C4B3FF",
+        "accent": "#FFE89E",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "谢值班",
+      "skillKey": "xs247-skill-2",
+      "skillName": "四司总律",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs247-ult-default",
+      "file": "assets/fx/sequence-v2/xs247-skill-2-batch20.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_star_four_duties",
+      "palette": {
+        "primary": "#9C85F0",
+        "accent": "#FFE89E",
+        "tone": "#1B173B",
+        "vignette": "#382F78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1B173B",
+        "vignette": "#382F78",
+        "rim": "#C4B3FF",
+        "accent": "#FFE89E",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

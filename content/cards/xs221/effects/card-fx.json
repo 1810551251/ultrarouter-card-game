@@ -1,0 +1,98 @@
+{
+  "cardId": "xs221",
+  "batch": 12,
+  "entries": [
+    {
+      "name": "卫对衡",
+      "skillKey": "skill",
+      "skillName": "同列请战",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs221-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch12.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_steel_duel_balance",
+      "palette": {
+        "primary": "#78A8D9",
+        "accent": "#FFE094",
+        "tone": "#162436",
+        "vignette": "#2C486B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162436",
+        "vignette": "#2C486B",
+        "rim": "#A6CCF0",
+        "accent": "#FFE094",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "卫对衡",
+      "skillKey": "xs221-skill-2",
+      "skillName": "明面一击",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs221-ult-default",
+      "file": "assets/fx/sequence-v2/xs221-skill-2-batch12.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_steel_duel_balance",
+      "palette": {
+        "primary": "#78A8D9",
+        "accent": "#FFE094",
+        "tone": "#162436",
+        "vignette": "#2C486B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162436",
+        "vignette": "#2C486B",
+        "rim": "#A6CCF0",
+        "accent": "#FFE094",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

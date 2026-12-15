@@ -1,0 +1,53 @@
+{
+  "cardId": "xs129",
+  "atlasId": "xs129",
+  "name": "夏临丘",
+  "element": "ice",
+  "role": "tank",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 长牙雪足",
+  "subPalette": {
+    "key": "r6_ice_snow_tusk",
+    "label": "长牙雪足",
+    "primary": "#6BC7F0",
+    "accent": "#F0FCFF",
+    "tone": "#12293B",
+    "vignette": "#224F70",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "长牙开道",
+      "skillText": "各 150% 物攻，自身 +1 层战意并获得 8% 最大生命护盾。 【霜时重构】长牙开道立起雪足冰盾+40%单次限伤，同步铺寒减速35%触发「绝对时滞」！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "长牙开道立起雪足冰壁（40%限伤）并铺寒减速触发绝对时滞",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs129-skill-2",
+      "skillName": "雪足压阵",
+      "skillText": "各 240% 物攻，目标速度低于夏临丘时追 50%；自身下一次行动速度 -20%。 【霜时重构】雪足压阵全屏霜时反噬碎盾55%+冰冻主C，极限核动弹不得！",
+      "mood": "rage",
+      "branchTag": "xs129-skill-2-rage",
+      "visualDirection": "雪足压阵全屏霜时反噬碎盾55%+冰冻敌核，极限流寸步难行",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

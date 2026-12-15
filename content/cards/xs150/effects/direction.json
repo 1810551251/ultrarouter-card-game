@@ -1,0 +1,53 @@
+{
+  "cardId": "xs150",
+  "atlasId": "xs150",
+  "name": "蒲四喜",
+  "element": "steel",
+  "role": "support",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 车口还转",
+  "subPalette": {
+    "key": "r5_steel_gear_turn",
+    "label": "车口还转",
+    "primary": "#7AA8CC",
+    "accent": "#FFE28F",
+    "tone": "#182533",
+    "vignette": "#2F4A66",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "记车口",
+      "skillText": "登记已完成工作的机关。其真正损毁可留一件同类零件。 【机梦重构】机车轮转为万机充能、回血护盾，敌方每次开星墙护盾即遭万机自动反制碎盾！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "玄铁机轮飞旋破甲削盾并充能机魂，随时反制星墙开壁",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs150-skill-2",
+      "skillName": "还转",
+      "skillText": "支付同类旧件，机关以60%原强度工作一次。 【机梦重构】还转超频触发「万机噬梦蜂群齐射」，集火破甲并轰碎70%星墙护盾！",
+      "mood": "rage",
+      "branchTag": "xs150-skill-2-rage",
+      "visualDirection": "还转万机齿轮全屏超频，齐射穿盾钢幕粉碎70%星墙护盾",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

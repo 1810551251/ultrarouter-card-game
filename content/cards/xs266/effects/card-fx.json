@@ -1,0 +1,98 @@
+{
+  "cardId": "xs266",
+  "batch": 15,
+  "entries": [
+    {
+      "name": "裴丝响",
+      "skillKey": "skill",
+      "skillName": "听线受力",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs266-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch15.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_star_silk_resonance",
+      "palette": {
+        "primary": "#B58EF2",
+        "accent": "#E0FAFF",
+        "tone": "#1E1738",
+        "vignette": "#3F2F73"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E1738",
+        "vignette": "#3F2F73",
+        "rim": "#D9BAFF",
+        "accent": "#E0FAFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "裴丝响",
+      "skillKey": "xs266-skill-2",
+      "skillName": "三声接台",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs266-ult-default",
+      "file": "assets/fx/sequence-v2/xs266-skill-2-batch15.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_star_silk_resonance",
+      "palette": {
+        "primary": "#B58EF2",
+        "accent": "#E0FAFF",
+        "tone": "#1E1738",
+        "vignette": "#3F2F73"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E1738",
+        "vignette": "#3F2F73",
+        "rim": "#D9BAFF",
+        "accent": "#E0FAFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs138",
+  "batch": 22,
+  "entries": [
+    {
+      "name": "晏向隅",
+      "skillKey": "skill",
+      "skillName": "双座窄障",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs138-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch22.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_star_narrow_bastion",
+      "palette": {
+        "primary": "#F0B84B",
+        "accent": "#C299FF",
+        "tone": "#241B2E",
+        "vignette": "#4F3663"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#241B2E",
+        "vignette": "#4F3663",
+        "rim": "#FFD680",
+        "accent": "#C299FF",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "晏向隅",
+      "skillKey": "xs138-skill-2",
+      "skillName": "拆席一拳",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs138-ult-default",
+      "file": "assets/fx/sequence-v2/xs138-skill-2-batch22.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_star_narrow_bastion",
+      "palette": {
+        "primary": "#F0B84B",
+        "accent": "#C299FF",
+        "tone": "#241B2E",
+        "vignette": "#4F3663"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#241B2E",
+        "vignette": "#4F3663",
+        "rim": "#FFD680",
+        "accent": "#C299FF",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3680,
+      "hitTimes": [
+        1900
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

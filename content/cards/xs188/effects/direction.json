@@ -1,0 +1,53 @@
+{
+  "cardId": "xs188",
+  "atlasId": "xs188",
+  "name": "金粟",
+  "element": "time",
+  "role": "support",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 时令收息",
+  "subPalette": {
+    "key": "r5_time_grain_ledger",
+    "label": "时令收息",
+    "primary": "#5BC9B8",
+    "accent": "#FFE494",
+    "tone": "#132D2E",
+    "vignette": "#245759",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "候令印",
+      "skillText": "给一目标挂墨印3轮，下一主动减伤15%，结算后扣至多10怒，实扣入匣。 【控锁重构】时令收息沉默敌方主核、抽怒20并加速全队回怒，助控锁体系无缝运转。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "青金时令印监听敌方扣怒，一边沉默抽怒一边为我方回血套盾充能",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs188-skill-2",
+      "skillName": "分单",
+      "skillText": "将匣中实存怒气交给另一队友，每队每轮合计至多20怒。 【控锁重构】分单截拍剥盾65%+重扣32怒并触发「断拍处决」，让敌方星墙与主C永远凑不满怒！",
+      "mood": "normal",
+      "branchTag": "xs188-skill-2-normal",
+      "visualDirection": "分单时轮大开，全队净化回血加速并重扣敌核怒气触发断拍处决",
+      "durationMs": 3440,
+      "hitTimes": [
+        1740
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

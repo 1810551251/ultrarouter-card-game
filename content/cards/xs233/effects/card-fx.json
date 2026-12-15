@@ -1,0 +1,98 @@
+{
+  "cardId": "xs233",
+  "batch": 21,
+  "entries": [
+    {
+      "name": "周牵偶",
+      "skillKey": "skill",
+      "skillName": "立守列偶",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs233-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch21.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_steel_wire_puppet",
+      "palette": {
+        "primary": "#7EA6C9",
+        "accent": "#D6F5FF",
+        "tone": "#162330",
+        "vignette": "#2B465E"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162330",
+        "vignette": "#2B465E",
+        "rim": "#AACBF0",
+        "accent": "#D6F5FF",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "周牵偶",
+      "skillKey": "xs233-skill-2",
+      "skillName": "收线修偶",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs233-ult-default",
+      "file": "assets/fx/sequence-v2/xs233-skill-2-batch21.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r7_steel_wire_puppet",
+      "palette": {
+        "primary": "#7EA6C9",
+        "accent": "#D6F5FF",
+        "tone": "#162330",
+        "vignette": "#2B465E"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162330",
+        "vignette": "#2B465E",
+        "rim": "#AACBF0",
+        "accent": "#D6F5FF",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

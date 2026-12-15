@@ -1,0 +1,53 @@
+{
+  "cardId": "xs233",
+  "atlasId": "xs233",
+  "name": "周牵偶",
+  "element": "steel",
+  "role": "support",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 牵偶修线",
+  "subPalette": {
+    "key": "r7_steel_wire_puppet",
+    "label": "牵偶修线",
+    "primary": "#7EA6C9",
+    "accent": "#D6F5FF",
+    "tone": "#162330",
+    "vignette": "#2B465E",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "立守列偶",
+      "skillText": "本人⑤时在1列前方立傀儡2轮，生命为本人最大生命25%，同队最多2只且占侧翼位；该列前排为守护时，敌方下次试图单体选其后排改为命中傀儡。范围伤害同时打傀儡，护偶不是永久不可选。 【磁狱重构】立守列偶召唤钢偶分担伤害并触发九宫雷桩，令星墙开盾反成自爆！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "立守列偶召唤钢偶分担伤害并触发九宫雷桩，令星墙开盾即自爆",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs233-skill-2",
+      "skillName": "收线修偶",
+      "skillText": "恢复全部傀儡各自最大生命40%，并延长1轮，但每只只能延长1次。不复活已毁傀儡，不重置拦截或复述次数。 【磁狱重构】收线修偶修复全阵续航并协同磁极75%传伤与毒棘齐射收割！",
+      "mood": "fury",
+      "branchTag": "xs233-skill-2-fury",
+      "visualDirection": "收线修偶修复全阵续航并协同磁极75%传伤与毒棘齐射收割",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

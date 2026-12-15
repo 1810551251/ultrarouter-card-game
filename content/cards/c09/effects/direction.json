@@ -1,0 +1,36 @@
+{
+  "cardId": "c09",
+  "name": "时雨",
+  "element": "time",
+  "role": "support",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c09_rewind_clock",
+    "label": "回溯时砂",
+    "primary": "#4AC7BE",
+    "accent": "#FFE291",
+    "tone": "#142E30",
+    "vignette": "#245759",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "回溯指针",
+      "skillText": "使攻击最高的队友立即再次行动，并恢复其（100%攻击）生命",
+      "mood": "calm",
+      "visualDirection": "青碧时钟指针逆向疾转，金色时砂环绕核心友方恢复生命并赋予即刻再动",
+      "durationMs": 2700,
+      "hitTimes": [
+        1600
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

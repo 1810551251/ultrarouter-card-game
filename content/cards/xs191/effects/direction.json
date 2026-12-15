@@ -1,0 +1,53 @@
+{
+  "cardId": "xs191",
+  "atlasId": "xs191",
+  "name": "商孤灯",
+  "element": "time",
+  "role": "tank",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 孤灯星律",
+  "subPalette": {
+    "key": "r5_time_lone_lantern",
+    "label": "孤灯星律",
+    "primary": "#4EC9C0",
+    "accent": "#FFE89E",
+    "tone": "#122C2E",
+    "vignette": "#215459",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "举应牌",
+      "skillText": "举牌，至下轮末可改选一次按攻击最高或血线最低选择的单体技能。 【星律重构】孤灯展开「星穹神域」：敌方护盾获取永久-45%、我方单次直伤≤38%最大生命！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "青金孤灯亮起展开星穹神域，压制敌方45%护盾并锁定我方38%承伤上限",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs191-skill-2",
+      "skillName": "迟灯",
+      "skillText": "给本人预留迟账位，将下一笔直接损血延期，最多25%本人最大生命，下次行动末清账。 【星律重构】迟灯必杀强夺星墙80%护盾化为我方星穹壁，且触发「薪火留命」与「星穹终裁」全屏裁决！",
+      "mood": "fury",
+      "branchTag": "xs191-skill-2-fury",
+      "visualDirection": "迟灯光穹强夺星墙80%护盾化为己方星壁，携薪火留命降下星穹终裁",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

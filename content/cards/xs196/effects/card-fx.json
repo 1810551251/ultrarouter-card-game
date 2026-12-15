@@ -1,0 +1,98 @@
+{
+  "cardId": "xs196",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "荆九棘",
+      "skillKey": "skill",
+      "skillName": "扎墙",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs196-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "plant_briar_emerald",
+      "palette": {
+        "primary": "#48C97E",
+        "accent": "#D6FFE6",
+        "tone": "#122E1E",
+        "vignette": "#21593A"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#122E1E",
+        "vignette": "#21593A",
+        "rim": "#7CE8A8",
+        "accent": "#D6FFE6",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2450,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "荆九棘",
+      "skillKey": "xs196-skill-2",
+      "skillName": "倒棘",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs196-ult-default",
+      "file": "assets/fx/sequence-v2/xs196-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "plant_briar_emerald",
+      "palette": {
+        "primary": "#48C97E",
+        "accent": "#D6FFE6",
+        "tone": "#122E1E",
+        "vignette": "#21593A"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#122E1E",
+        "vignette": "#21593A",
+        "rim": "#7CE8A8",
+        "accent": "#D6FFE6",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1850
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

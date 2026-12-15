@@ -150,7 +150,7 @@ async function actAtelierGear(action) {
     if (atelierGearPending === token) atelierGearPending = null;
     if (token.epoch === Store.sessionEpoch && Store.ready()) {
       if (result) refreshCultivationViews(view.id);
-      const open = document.querySelector("#modal-mask:not(.hidden) .hero-workshop");
+      const open = visibleWorkshop();
       if (open?.dataset.tab === "weapon" && (!result || open.dataset.cultivationCard !== view.id)) paintWorkshop();
     }
   }

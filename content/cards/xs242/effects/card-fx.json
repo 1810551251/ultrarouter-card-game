@@ -1,0 +1,98 @@
+{
+  "cardId": "xs242",
+  "batch": 12,
+  "entries": [
+    {
+      "name": "柳守夜",
+      "skillKey": "skill",
+      "skillName": "点昼夜灯",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs242-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch12.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_star_daynight_lamp",
+      "palette": {
+        "primary": "#789CF0",
+        "accent": "#FFE49E",
+        "tone": "#151E38",
+        "vignette": "#2A3B70"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#151E38",
+        "vignette": "#2A3B70",
+        "rim": "#A6C2FF",
+        "accent": "#FFE49E",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "柳守夜",
+      "skillKey": "xs242-skill-2",
+      "skillName": "提早交班",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs242-ult-default",
+      "file": "assets/fx/sequence-v2/xs242-skill-2-batch12.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r5_star_daynight_lamp",
+      "palette": {
+        "primary": "#789CF0",
+        "accent": "#FFE49E",
+        "tone": "#151E38",
+        "vignette": "#2A3B70"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#151E38",
+        "vignette": "#2A3B70",
+        "rim": "#A6C2FF",
+        "accent": "#FFE49E",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs055",
+  "atlasId": "xs055",
+  "name": "麦昼更",
+  "element": "thunder",
+  "role": "assault",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 沿锋四响",
+  "subPalette": {
+    "key": "r6_thunder_edge_spark",
+    "label": "沿锋四响",
+    "primary": "#7085FF",
+    "accent": "#FFE678",
+    "tone": "#15193B",
+    "vignette": "#2C3378",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "沿锋生电",
+      "skillText": "190% 物攻雷伤；目标潮湿时附感电 2 回合。 【雷音重构】沿锋生电挂感电破甲并积蓄雷音，双层即发「雷音天爆」剥盾70%抽怒！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "沿锋生电疾斩挂感电破甲并充能雷音，快速点燃雷音天爆",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs055-skill-2",
+      "skillName": "月下第四响",
+      "skillText": "280% 物攻雷伤；第 4 回合后 +60%，施放后速度 -20%（1 回合）。 【雷音重构】月下第四响高频雷鸣引爆「雷音天爆」，跨过星墙直劈敌方最高攻！",
+      "mood": "rage",
+      "branchTag": "xs055-skill-2-rage",
+      "visualDirection": "月下第四响雷霆四连轰鸣，跨墙引爆三段雷音天爆碎盾70%",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

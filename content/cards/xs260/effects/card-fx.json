@@ -1,0 +1,98 @@
+{
+  "cardId": "xs260",
+  "batch": 12,
+  "entries": [
+    {
+      "name": "高倒钩",
+      "skillKey": "skill",
+      "skillName": "钩到前排",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs260-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch12.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_steel_barb_hook",
+      "palette": {
+        "primary": "#6E98BD",
+        "accent": "#FF8096",
+        "tone": "#16212E",
+        "vignette": "#333C57"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#16212E",
+        "vignette": "#333C57",
+        "rim": "#9BC0E0",
+        "accent": "#FF8096",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "高倒钩",
+      "skillKey": "xs260-skill-2",
+      "skillName": "拦回索",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs260-ult-default",
+      "file": "assets/fx/sequence-v2/xs260-skill-2-batch12.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_steel_barb_hook",
+      "palette": {
+        "primary": "#6E98BD",
+        "accent": "#FF8096",
+        "tone": "#16212E",
+        "vignette": "#333C57"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#16212E",
+        "vignette": "#333C57",
+        "rim": "#9BC0E0",
+        "accent": "#FF8096",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}
