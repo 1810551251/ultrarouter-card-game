@@ -1,16 +1,22 @@
-"""Import the battle workbench's text rules and cards; never decode images.
+"""Import the battle workbench's rules, cards, effects and per-card source files.
 
 Acquisition policy and legacy asset aliases belong to this game. Back up a
 working tree before importing; --check compares without modifying anything.
+Image imports require Pillow to check battle portrait transparency.
 """
 from pathlib import Path
 import argparse
+import ast
+import filecmp
 import hashlib
 import json
+import re
 import shutil
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT/'docs/2026-12-08-battle-balance-sync'
+CARD_FX_IMAGE = re.compile(r'assets/fx/[a-z][a-z0-9-]*/[a-z0-9-]+\.(?:png|webp|gif|jpg)')
+SYNERGIES = 'battle/round5-synergies.js'
 SCRIPTS = ['content/cards/catalog.js', 'content/monsters/catalog.js',
            'roster/roster.js', 'battle/growth.js', 'battle/specialists.js',
            'battle/company.js', 'battle/escort.js', 'battle/formation-actions.js',
@@ -40,16 +46,115 @@ def patch(text, old, new):
     return text.replace(old, new)
 
 
-def sync(source, check=False, text_only=False):
-    changes, assets, report, hashes = {}, [], [], {}
+def assigned_json(text, anchor):
+    return json.JSONDecoder().raw_decode(text, text.index(anchor) + len(anchor))[0]
+
+
+def transparent_portrait(path):
+    from PIL import Image
+    try:
+        with Image.open(path) as image:
+            if 'A' not in image.getbands():
+                return False
+            alpha = image.getchannel('A')
+            low, high = alpha.getextrema()
+            corners = (alpha.getpixel((0, 0)), alpha.getpixel((image.width - 1, 0)))
+            return low <= 16 < high and max(corners) <= 16
+    except OSError:
+        return False
+
+
+def card_effect_sources(source, identity):
+    card = Path('content/cards') / identity
+    for name in ('card-fx.json', 'direction.json', 'presentation.json'):
+        config = card/'effects'/name
+        if (source/config).is_file():
+            yield config
+    for path in (source/card/'assets/fx').glob('*/*'):
+        if path.is_file() and CARD_FX_IMAGE.fullmatch(path.relative_to(source/card).as_posix()):
+            yield path.relative_to(source)
+
+
+def import_effects(source, ids, changes, assets, text_only):
+    dest = Path('frontend/js/features/battle/fx')
+    for name in ['card-fx-overrides.js', 'dream-motifs.js', 'eleven-motifs.js',
+                 'layers.js', 'skills.js', 'spell-canvas.js']:
+        changes[dest/name] = read(source/'fx'/name)
+    # Keep the editable files and alternate takes alongside the active textures.
+    files = {path: path for identity in ids for path in card_effect_sources(source, identity)}
+
+    def add_asset(identity, filename):
+        if identity not in ids or not CARD_FX_IMAGE.fullmatch(filename):
+            raise ValueError(f'Invalid effect asset: {identity}/{filename}')
+        path = Path('content/cards')/identity/filename
+        files[path] = path
+
+    effects = assigned_json(changes[dest/'card-fx-overrides.js'], 'root.FrostCardFxOverrides = ')
+    for effect in effects:
+        if effect['mode'] in ('sheet', 'gif'):
+            add_asset(effect['cardId'], effect['file'])
+        elif effect['mode'] == 'keyframes':
+            for frame in effect['keyframes']:
+                add_asset(effect['cardId'], frame['file'])
+        else:
+            raise ValueError('Unknown effect mode: '+effect['mode'])
+
+    # The runtime plan lists only textures enabled by the workbench.
+    dream = read(source/'fx/dream-textures.js')
+    held = ast.literal_eval(dream.split('const heldSlugs=Object.freeze(', 1)[1].split(');', 1)[0])
+    changes[dest/'dream-textures.js'] = patch(dream, 'create(cardId,skillKey,variant,onChange)',
+                                              'create(cardId,skillKey,variant = "",onChange)')
+    plans = assigned_json(read(source/'fx/eleven-asset-plans.js'), 'const plans = ')
+    delivered = {}
+    for identity, plan in plans.items():
+        images = []
+        for item in plan['images']:
+            if item['status'] != 'delivered' or (identity == 'xs078' and item['slug'] in held):
+                continue
+            add_asset(identity, item['file'])
+            image = {k: item[k] for k in ['slug', 'file', 'skillKey', 'status']}
+            image['delivery'] = {'bounds': item['delivery']['bounds']}
+            images.append(image)
+        delivered[identity] = {'images': images}
+    changes[dest/'eleven-asset-plans.js'] = 'globalThis.FrostElevenAssetPlans = '+encode(delivered).rstrip()+';\n'
+    for skill in ['skill', 'xs039-skill-2']:
+        for phase in ['cast', 'impact']:
+            add_asset('xs039', f'assets/fx/{skill}/{phase}.webp')
+    for name in ['status-atlas.png', 'shield-barriers.png']:
+        files[Path('assets/battle')/name] = Path('fx/assets')/name
+    dummy = Path('content/shared/training-dummy.svg')
+    files[dummy] = dummy
+    for target, origin in files.items():
+        if not (source/origin).is_file():
+            raise ValueError('Missing source effect: '+str(origin))
+        if text_only and origin.suffix != '.json':
+            if not (ROOT/target).is_file():
+                raise ValueError('Text-only sync requires an existing asset: '+str(target))
+        elif not (ROOT/target).is_file() or not filecmp.cmp(source/origin, ROOT/target, shallow=False):
+            assets[target] = origin
+    return len(effects), len(files)
+
+
+def sync(source, check=False, text_only=False, comparison=None):
+    changes, assets, report, hashes = {}, {}, [], {}
     cultivation = load(ROOT/'backend/model/catalogs/gacha_cultivation.json')
     roles = {'assault': 'sdps', 'sniper': 'sdps', 'caster': 'adps', 'control': 'support', 'healer': 'heal'}
     templates = {role: load(source/f'content/cards/{identity}/card.json')['skills']['skill'] for role, identity in [('sdps', 'c11'), ('adps', 'c01'), ('tank', 'c07'), ('heal', 'c02'), ('support', 'c03')]}
     ids = load(source/'content/cards/index.json')['ids']
     local_ids = load(ROOT/'content/cards/index.json')['ids']
+    scripts = [read(source/f) for f in SCRIPTS]
+    # The engine consumes the catalog while the UI imports the individual cards.
+    cards = assigned_json(scripts[0], 'const data = ')['cards']
+    catalog = {card['id']: card for card in cards}
+    if len(catalog) != len(cards) or set(ids) != catalog.keys():
+        raise ValueError('Workbench card catalog and index disagree')
     for identity in ids:
+        if not re.fullmatch(r'[a-z][a-z0-9-]*', identity):
+            raise ValueError('Invalid card ID: '+identity)
         rel = Path('content/cards')/identity/'card.json'
         card, old = load(source/rel), load(ROOT/rel) if (ROOT/rel).exists() else {}
+        if card != catalog[identity]:
+            raise ValueError('Workbench catalog disagrees with '+str(rel))
         if card['id'] != identity or card.get('combatStatus') != 'configured':
             raise ValueError('Incomplete source card: '+identity)
         hashes[rel.as_posix()] = hashlib.sha256((source/rel).read_bytes()).hexdigest()
@@ -80,11 +185,17 @@ def sync(source, check=False, text_only=False):
                 raise ValueError('Unscoped art path: '+str(relasset))
             if not (source/relasset).is_file():
                 raise ValueError('Missing source asset: '+str(relasset))
-            # Existing art belongs to the working tree. Copy missing files only.
-            if not (ROOT/relasset).exists():
+            # Keep local artwork, repairing opaque placeholders in battle slots.
+            if field == 'battleImg' and not text_only:
+                if transparent_portrait(ROOT/relasset):
+                    continue
+                if not transparent_portrait(source/relasset):
+                    raise ValueError('Invalid source battle portrait: '+str(relasset))
+                assets[relasset] = relasset
+            elif not (ROOT/relasset).is_file():
                 if text_only:
                     raise ValueError('Text-only sync requires an existing asset: '+str(relasset))
-                assets.append(relasset)
+                assets[relasset] = relasset
         fields = sorted(k for k in card.keys() | old.keys() if card.get(k) != old.get(k))
         changes[rel] = encode(card)
         report.append({'id': identity, 'name': card['name'], 'new': not old,
@@ -92,8 +203,10 @@ def sync(source, check=False, text_only=False):
                        'profile': card.get('combatProfile', 'legacy'), 'sources': card['sources'],
                        'sourceRarity': source_rarity, 'gameRarity': card['rarity']})
     changes[Path('content/cards/index.json')] = encode({'schemaVersion': 1, 'ids': ids+[i for i in local_ids if i not in ids]})
-    changes[Path('backend/model/catalogs/gacha_cultivation.json')] = encode(cultivation)
-    scripts = [read(source/f) for f in SCRIPTS]
+    cultivation_path = Path('backend/model/catalogs/gacha_cultivation.json')
+    if cultivation != load(ROOT/cultivation_path):
+        changes[cultivation_path] = encode(cultivation)
+    effect_count, asset_count = import_effects(source, catalog, changes, assets, text_only)
     for f, text in zip(SCRIPTS, scripts):
         hashes[f] = hashlib.sha256(text.encode()).hexdigest()
     # Keep the live server equipment economy and the source's legacy base map.
@@ -115,6 +228,10 @@ def sync(source, check=False, text_only=False):
     scripts[13] = patch(scripts[13], "const company=allies.some", "const participants=[...allies,...waves.flat()];\n    const company=participants.some")
     scripts[13] = patch(scripts[13], "!allies.some(u=>u.pvp||", "!participants.some(u=>u.pvp||")
     scripts[13] = patch(scripts[13], "if(allies.some(u=>u.card?.combatProfile==='formation'))", "if(participants.some(u=>u.card?.combatProfile==='formation'))")
+    scripts[13] = patch(scripts[13], 'if(allies.some(u=>u.card?.round5Overhaul', 'if(participants.some(u=>u.card?.round5Overhaul')
+    synergies = read(source/SYNERGIES)
+    hashes[SYNERGIES] = hashlib.sha256(synergies.encode()).hexdigest()
+    synergies = patch(synergies, '!allUnits().some(u => cfgOf(u))', '![...roster, ...waves.flat()].some(u => cfgOf(u))')
     scripts[13] = patch(scripts[13], 'function createCombat(allies,waves,rng,options={}) {', 'function createCombat(allies,waves,rng,options={}) {\n    for(const u of [...allies,...waves.flat()]){u.serverInitialRage=u.rage;u.rage=0;}')
     scripts[13] = patch(scripts[13], 'function equipCombat(context,allies,waves,rng){', 'function equipCombat(context,allies,waves,rng){\n    for(const u of [...allies,...waves.flat()]){u.sourceOpeningRage=u.rage;u.rage=Math.min(100,(u.serverInitialRage||0)+(u.native?.carry?.continuing?0:u.sourceOpeningRage));delete u.serverInitialRage;}')
     # Paid awakening routes also apply when every equipment slot is empty.
@@ -135,40 +252,51 @@ def sync(source, check=False, text_only=False):
       }
       const old=Object.fromEntries(['adjustDamage'""")
     # A server-owned adapter is appended after source rules in every runtime.
-    adapters = [read(ROOT/'backend/runtime/battle-report.js'), read(ROOT/'backend/runtime/combat.js'), read(ROOT/'backend/runtime/cultivation.js'), read(ROOT/'backend/runtime/star-growth.js'), read(ROOT/'backend/runtime/equipment-counterplay.js')]
-    for kind in ['tower', 'migration']:
-        rel = Path(f'backend/model/catalogs/gacha_{kind}_runtime.json')
-        bundle = load(ROOT/rel)
-        bundle['sourceCombatVersion'] = 'workbench-20261208'
-        bundle['hashes'] = {f: hashes[f] for f in SCRIPTS[:20 if kind == 'tower' else 17]}
-        bundle['scripts'] = (scripts[:] if kind == 'tower' else scripts[:17]+[read(ROOT/'backend/runtime/migration.js')])+adapters
-        from star_growth_runtime import patch as patch_star_growth
-        patch_star_growth(bundle['scripts'], kind)
-        bundle['scriptHashes'] = [hashlib.sha256(text.encode()).hexdigest() for text in bundle['scripts']]
-        changes[rel] = encode(bundle)
+    adapters = [read(ROOT/'backend/runtime'/name) for name in (
+        'migration.js', 'battle-report.js', 'combat.js', 'cultivation.js', 'star-growth.js',
+        'role-awakening.js', 'equipment-counterplay.js')]
+    from star_growth_runtime import patch as patch_star_growth
+    patch_star_growth(scripts)
+    scripts.extend([synergies, *adapters])
+    bundle = {
+        'sourceCombatVersion': 'workbench-20261212',
+        'hashes': {f: hashes[f] for f in [*SCRIPTS, SYNERGIES]},
+        'scripts': scripts,
+        'scriptHashes': [hashlib.sha256(text.encode()).hexdigest() for text in scripts],
+    }
+    changes[Path('backend/model/catalogs/gacha_battle_runtime.json')] = encode(bundle)
     changed = [str(p) for p, value in changes.items() if not (ROOT/p).exists() or read(ROOT/p) != value]
     if check:
         if changed or assets:
             raise ValueError('Battle import out of date: '+', '.join(changed+list(map(str, assets))))
-        print('Battle source, cards and embedded engines verified.')
+        print(f'Verified {len(ids)} cards, {effect_count} effects, {asset_count} asset paths and the shared battle runtime.')
         return
+    for p, origin in assets.items():
+        target = ROOT/p
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as temp:
+            pending = Path(temp.name)
+        try:
+            shutil.copyfile(source/origin, pending)
+            pending.replace(target)
+        finally:
+            pending.unlink(missing_ok=True)
     for p, value in changes.items():
         if (ROOT/p).exists() and read(ROOT/p) == value:
             continue
         (ROOT/p).parent.mkdir(parents=True, exist_ok=True)
         (ROOT/p).write_text(value, encoding='utf-8')
-    for p in assets:
-        (ROOT/p).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source/p, ROOT/p)
-    DOC.mkdir(parents=True, exist_ok=True)
-    (DOC/'comparison.json').write_text(encode({'sourceCount': len(ids), 'previousCount': len(local_ids), 'newCount': sum(c['new'] for c in report), 'promotedCount': sum(c['promoted'] for c in report), 'imagesInspected': False, 'cards': report, 'sourceHashes': hashes}), encoding='utf-8')
-    print(f'Synchronized {len(ids)} cards; copied {len(assets)} missing opaque assets; updated both embedded engines.')
+    if comparison:
+        comparison.parent.mkdir(parents=True, exist_ok=True)
+        comparison.write_text(encode({'sourceCount': len(ids), 'previousCount': len(local_ids), 'newCount': sum(c['new'] for c in report), 'promotedCount': sum(c['promoted'] for c in report), 'imagesInspected': not text_only, 'cards': report, 'sourceHashes': hashes}), encoding='utf-8')
+    print(f'Synchronized {len(ids)} cards, {effect_count} effects and the shared battle runtime. Copied {len(assets)} assets.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--comparison', type=Path, help='Write the optional import comparison to this JSON file.')
     parser.add_argument('--text-only', action='store_true', help='Never read or copy image bytes; fail if an asset is missing.')
     args = parser.parse_args()
-    sync(args.source.resolve(), args.check, args.text_only)
+    sync(args.source.resolve(), args.check, args.text_only, args.comparison)

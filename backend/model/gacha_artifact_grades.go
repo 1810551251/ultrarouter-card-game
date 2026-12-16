@@ -254,9 +254,6 @@ func (item gachaArtifactKey) name() string {
 		return fmt.Sprintf("%s·%s·%d号", gachaChips.Qualities[chipQualityIndex(item.Quality)].Name, gachaChips.Families[item.Family].Name, item.ChipV4.Slot)
 	}
 	if item.Gem != nil {
-		if retiredQuality(item.Quality) {
-			return gachaGems.Qualities[gemQualityIndex(item.Quality)].Name + "·" + gachaGems.Families[item.Family].Name
-		}
 		return gachaGems.Qualities[gemQualityIndex(item.Quality)].Name + "·" + gachaGems.Families[item.Family].Name + "·" + gachaGems.Tendencies[item.Gem.Tendency].Name
 	}
 	return gachaArtifactGrades.Qualities[gachaArtifactGradeIndex(item.Quality)].Name + "·" + gachaItems.Items[item.Base].Name

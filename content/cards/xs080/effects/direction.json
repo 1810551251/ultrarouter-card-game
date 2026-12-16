@@ -1,0 +1,53 @@
+{
+  "cardId": "xs080",
+  "atlasId": "xs080",
+  "name": "佘藏晦",
+  "element": "dark",
+  "role": "control",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "借身约印混乱加注 · 转令敕令回怒/削怒",
+  "subPalette": {
+    "key": "b02_xs080_contract_edict",
+    "label": "借身转令",
+    "primary": "#D457B3",
+    "accent": "#FFE0F7",
+    "tone": "#241429",
+    "vignette": "#522254",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "借身",
+      "skillText": "【约印】造成150%特攻，并留下可净化约印2次目标行动；同时最多标记1人，新印替换旧印。随后以60%基础概率混乱1次行动；与所有硬控共用控制保护，不延长已有混乱。\n【契约加注】出手前可消耗1契约点，使本次混乱基础概率增加15个百分点，仍受95%成功率上限；默认目标怒气不低于75且没有控制保护时加注。没有契约仍能使用基础技能，一次技能无效会阻止伤害、约印和混乱，不退已付契约。\n【提案来源】本版用特殊能力标签管理契约，不因未证实的异能分类自动套用元素化免疫；可被净化的约印、控制保护与意志反制是明确的游戏规则。",
+      "mood": "fury",
+      "visualDirection": "绯紫幻影契约环绕敌身旋转，迷离双影漩涡触发混乱并烙下约印",
+      "durationMs": 3300,
+      "hitTimes": [
+        1300,
+        2100
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs080-skill-2",
+      "skillName": "转令",
+      "skillText": "【敕令】消耗100怒气，主目标受到220%特攻，并以75%基础概率混乱1次行动；同列另一人只受到100%特攻与双攻降低15%持续1次行动，不额外混乱。选择在伤害前锁定，不因第一段掉血改选另一位最高攻击者。\n【既有约印】若主目标原先带有本人的约印，施放后消耗该约印；混乱成功时佘藏晦获得10怒气，因抵抗或控制保护失败时改为令该目标减少15怒气。技能无效或无敌挡住时，两种结果均不产生。\n【支配边界】混乱只替换下一次行动，不改变卡牌所有权、出战阵营、羁绊与永久养成；首领按削韧处理。不能把借体、混乱、召唤拼成额外的免费行动。",
+      "mood": "rage",
+      "visualDirection": "全屏沉入绯紫敕令幻域，巨型契约转盘倒旋引爆约印震荡敌列神智与怒气",
+      "durationMs": 3600,
+      "hitTimes": [
+        1800,
+        2400
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

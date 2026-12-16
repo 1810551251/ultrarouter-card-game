@@ -37,6 +37,7 @@ type GachaActionResult struct {
 	ArtifactPayment  *GachaArtifactPayment      `json:"artifact_payment,omitempty"`
 	Save             *GachaGameState            `json:"save"`
 	Revision         int64                      `json:"revision"`
+	StarPassGranted  bool                       `json:"star_pass_granted,omitempty"`
 	Drops            []string                   `json:"drops,omitempty"`
 	Guild            *GachaGuildView            `json:"guild,omitempty"`
 	GuildBattle      *GachaGuildBattleResult    `json:"guild_battle,omitempty"`

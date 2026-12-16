@@ -1,0 +1,53 @@
+{
+  "cardId": "xs206",
+  "atlasId": "xs206",
+  "name": "白开鼓",
+  "element": "star",
+  "role": "support",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 开拍抬梁",
+  "subPalette": {
+    "key": "r6_star_four_beats",
+    "label": "开拍抬梁",
+    "primary": "#C494EB",
+    "accent": "#FFE89E",
+    "tone": "#211838",
+    "vignette": "#453173",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "开四拍",
+      "skillText": "本人④且①②③均为突击、⑥为术师时，开启拍至本轮末：本人行动后，要求接下来3次友方常规行动依次来自①②③，且均造成直接伤害；第2拍增伤20%、第3拍增伤40%。任一步次序错误、跳过或未命中则清空拍；敌方行动不算友方断序。 实战修订：本轮将使用开四拍且六岗位齐时，先在己方未使用行动的队列中排为④①②③⑥⑤；敌方行动相对顺序和穿插位置不变，不增加行动次数。硬控跳过、未命中仍会断拍。 【雷音重构】开四拍全队抢拍提速充能雷音，率先引爆「雷音天爆」抢占先手！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "开四拍全队抢拍提速充能雷音，率先引爆雷音天爆",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs206-skill-2",
+      "skillName": "抬梁声",
+      "skillText": "治疗前排各100%特攻并各给10怒；不更改速度，不绕过排拍顺序。 【雷音重构】抬梁声全队回血回怒并唤出三段穿盾雷音天爆压垮敌阵！",
+      "mood": "fury",
+      "branchTag": "xs206-skill-2-fury",
+      "visualDirection": "抬梁声全队回血回怒并唤出三段穿盾雷音震波压垮敌阵",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

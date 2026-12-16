@@ -1,0 +1,52 @@
+{
+  "cardId": "xs121",
+  "atlasId": "xs121",
+  "name": "段鸣铁",
+  "element": "earth",
+  "role": "assault",
+  "batch": 3,
+  "mechanic": "金属南北磁极赋予 · 同列传伤 / 战意压芯远送",
+  "subPalette": {
+    "key": "earth_magnet_forge",
+    "label": "玄铁赤磁",
+    "primary": "#5E8CB2",
+    "accent": "#F08C5B",
+    "tone": "#1D2B3A",
+    "vignette": "#324E6B",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "断臂拾铁",
+      "skillText": "【收集】默认对敌方前排各造成140%物攻；本次命中护盾的目标各让段鸣铁获得1层战意，每次最多2层；至少命中1名本体时再获得1块金属。没有护盾也能缓慢收集金属，不凭空获得战意。\n【赋予】出手前可消耗1块金属改选一列，对前后排各造成125%物攻；两个存活目标均未被技能无效／无敌挡住时，前排获北极、后排获南极，持续各自接下来2次行动。只有一人时只造成160%物攻，不产生连接，也不返还金属；该分支不获得收集分支的战意和金属。已有连接时自动收集，否则有完整敌列且有金属时自动赋予。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "冷钢玄铁碎屑在空中磁化排布，青蓝北极与赤铜南极磁弧在敌列首尾相吸交汇，金属火花沿磁感线飞溅",
+      "durationMs": 2400,
+      "hitTimes": [
+        850
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs121-skill-2",
+      "skillName": "压芯远送",
+      "skillText": "【架炮】消耗100怒气；有至少2层战意时消耗2层，对本列各造成260%物攻；不足时不消耗战意，倍率改为190%物攻。本次伤害按施放前战意加成快照，施放后已消耗层数不再提供攻击。\n【金属炮芯】可在锁定前额外消耗2块金属，使主目标本次穿防增加20%，总穿防不超过60%；不增加另一目标穿防。默认保留金属供11星双发，未解锁11星则有2块即使用。炮芯与双发互斥，同一块金属不能支付两种效果。\n【后坐力】攻击结束后速度降低20%持续1次行动；各段都受数值护盾和技能无效，一次无效阻止该目标整次炮击，不自动改打另一列。",
+      "mood": "rage",
+      "branchTag": "xs121-skill-2-rage",
+      "visualDirection": "全场充斥玄铁磁暴流线，南北双极磁环高速对旋压迫炉芯，赤金锻火与冷钢磁束化作贯列重炮轰穿防线",
+      "durationMs": 3800,
+      "hitTimes": [
+        2050
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

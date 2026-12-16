@@ -1,0 +1,52 @@
+{
+  "cardId": "xs196",
+  "atlasId": "xs196",
+  "name": "荆九棘",
+  "element": "plant",
+  "role": "tank",
+  "batch": 6,
+  "mechanic": "阵位①/②扎墙自盾嘲讽 · 倒棘耗刺印反击",
+  "subPalette": {
+    "key": "plant_briar_emerald",
+    "label": "九棘翠墙",
+    "primary": "#48C97E",
+    "accent": "#D6FFE6",
+    "tone": "#122E1E",
+    "vignette": "#21593A",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "扎墙",
+      "skillText": "获得自身最大生命15%的盾，持续2轮；站①②时嘲讽敌方前排，持续其1次行动。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "苍翠发光荆棘破土交织，迅速筑起护体翠棘壁垒并激起嘲讽威压",
+      "durationMs": 2450,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs196-skill-2",
+      "skillName": "倒棘",
+      "skillText": "消耗全部刺印，对前排各造成120%物攻伤害，每层刺印使倍率增加15%；上限180%。消耗后本轮不再生成刺印。",
+      "mood": "rage",
+      "branchTag": "xs196-skill-2-rage",
+      "visualDirection": "周身刺印全数绽放，漫天碧玉倒棘狂潮翻卷横扫敌方前排震裂战线",
+      "durationMs": 3550,
+      "hitTimes": [
+        1850
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

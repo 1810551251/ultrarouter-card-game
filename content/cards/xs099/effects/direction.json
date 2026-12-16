@@ -1,0 +1,53 @@
+{
+  "cardId": "xs099",
+  "atlasId": "xs099",
+  "name": "岑渐白",
+  "element": "dark",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 白索镇息",
+  "subPalette": {
+    "key": "r5_dark_white_rope",
+    "label": "白索镇息",
+    "primary": "#A8A2D6",
+    "accent": "#F5F2FF",
+    "tone": "#1C1B2E",
+    "vignette": "#3A385E",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "白索",
+      "skillText": "造成 150% 特攻，80% 概率捆绑 1 回合；岑渐白自身获得烟雾化 1 回合。该技能标记 异能，受异能压制时无法施放。 【控锁重构】白索精准捆绑敌方最高攻并破甲抽怒，使极限主C无法出手与再动。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "幽白拘魂索直锁敌方最高攻强行捆绑破甲，掐断一切机动",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs099-skill-2",
+      "skillName": "叉杖镇息",
+      "skillText": "先以烟雾突进造成 100% 特攻（异能），再用沉声石叉杖造成 170% 物攻（武器、沉声石）。第二段命中异能持有者后施加沉声石束缚 1 次行动：暂停 异能 技能、元素化和再生，不禁止体术／武器。若岑渐白被异能压制，本次仅允许叉杖段，消耗仍为 100 怒气。 【控锁重构】叉杖镇息剥盾65%+重绑控锁，触发「断拍处决」穿盾真伤与全队回怒！",
+      "mood": "rage",
+      "branchTag": "xs099-skill-2-rage",
+      "visualDirection": "叉杖镇息幽银巨索绞碎护盾，引爆断拍处决令极限核动弹不得",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

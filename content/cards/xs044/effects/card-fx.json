@@ -1,0 +1,98 @@
+{
+  "cardId": "xs044",
+  "batch": 5,
+  "entries": [
+    {
+      "name": "施凝脂",
+      "skillKey": "skill",
+      "skillName": "自认成壳",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs044-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch05.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "dark_wax_ivory",
+      "palette": {
+        "primary": "#A688C4",
+        "accent": "#FAF0DC",
+        "tone": "#211A2B",
+        "vignette": "#463459"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#211A2B",
+        "vignette": "#463459",
+        "rim": "#CCB3E6",
+        "accent": "#FAF0DC",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2520,
+      "hitTimes": [
+        1309
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "施凝脂",
+      "skillKey": "xs044-skill-2",
+      "skillName": "碎跟",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs044-ult-default",
+      "file": "assets/fx/sequence-v2/xs044-skill-2-batch05.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_wax_ivory",
+      "palette": {
+        "primary": "#A688C4",
+        "accent": "#FAF0DC",
+        "tone": "#211A2B",
+        "vignette": "#463459"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#211A2B",
+        "vignette": "#463459",
+        "rim": "#CCB3E6",
+        "accent": "#FAF0DC",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3680,
+      "hitTimes": [
+        2029
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

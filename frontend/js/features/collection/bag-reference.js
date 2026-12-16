@@ -9,7 +9,7 @@ const BAG_GROUPS = {
  shards:{all:'所有伙伴',SSR:'SSR',SR:'SR',S:'S',R:'R',A:'A',B:'B'}, evidence:{all:'调查证物'}
 };
 const INVENTORIES={gems:'gem_inventory',chips:'chip_inventory',curios:'curio_inventory',carry:'carry_inventory'};
-const BAG_DATA={frames:ITEM_ICON_DATA.frames.filter(id=>Object.hasOwn(ITEM_QUALITY_NAMES,id)).flatMap(id=>[id,...Object.keys(ITEM_FRAME_ALIAS).filter(key=>ITEM_FRAME_ALIAS[key]===id)]),
+const BAG_DATA={frames:ITEM_ICON_DATA.frames.filter(id=>Object.hasOwn(ITEM_QUALITY_NAMES,id)),
 organization: {
     supplies: {
       packs: ['summon_sr_choice', 'stamina_pack_30', 'stamina_pack_60', 'stamina_pack_120', 'gold_pouch'],
@@ -39,9 +39,6 @@ const QUALITY_PALETTE = {
   azure:      { accent: "#26bed4", ink: "#137a8c", bg: "#e5f8fb" },
   violet:     { accent: "#876ef0", ink: "#5941b8", bg: "#efecff" },
   stellar:    { accent: "#6e84f2", ink: "#4154b3", bg: "#ecefff" },
-  radiant:    { accent: "#6965bc", ink: "#54519a", bg: "#ecefff" },
-  oracle:     { accent: "#ba438b", ink: "#923c77", bg: "#ffebf7" },
-  genesis:    { accent: "#b17c15", ink: "#805512", bg: "#fff6df" },
   galaxy:     { accent: "#2fb1d4", ink: "#157794", bg: "#e6f7fc" },
   apocalypse: { accent: "#e356ab", ink: "#a82a76", bg: "#ffebf7" },
   chaos:      { accent: "#8c64f5", ink: "#5c39bd", bg: "#f0ebff" },

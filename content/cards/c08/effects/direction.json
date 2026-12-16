@@ -1,0 +1,36 @@
+{
+  "cardId": "c08",
+  "name": "小椛",
+  "element": "plant",
+  "role": "tank",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c08_sakura_bastion",
+    "label": "樱花铁壁",
+    "primary": "#F28CB8",
+    "accent": "#FFF0F6",
+    "tone": "#2B1824",
+    "vignette": "#5E2B48",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "樱花铁壁",
+      "skillText": "获得相当于220%攻击的护盾并嘲讽全体敌人1回合",
+      "mood": "calm",
+      "visualDirection": "漫天绯粉樱瓣旋绕成坚韧花壁护体，构筑樱花铁壁护盾并吸引全场火力",
+      "durationMs": 2800,
+      "hitTimes": [
+        1700
+      ],
+      "scope": "targets"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

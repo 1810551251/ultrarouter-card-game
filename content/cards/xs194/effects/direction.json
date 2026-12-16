@@ -1,0 +1,52 @@
+{
+  "cardId": "xs194",
+  "atlasId": "xs194",
+  "name": "汐衡",
+  "element": "water",
+  "role": "support",
+  "batch": 3,
+  "mechanic": "阵位⑤潮汐天候翻转（涨潮/退潮）· 归港钟全队疗愈净化",
+  "subPalette": {
+    "key": "water_tide_cerulean",
+    "label": "潮汐沧碧",
+    "primary": "#38B0D4",
+    "accent": "#DCF9FF",
+    "tone": "#13354A",
+    "vignette": "#1F6285",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "拨潮",
+      "skillText": "自身⑤时登记潮汐2轮，选择涨潮或退潮；已有己方潮汐则只翻面并刷新时限。使用当轮本人不能再普攻，每轮最多拨动1次。其他格改为治疗生命比例最低友方100%特攻。 实战修订：在⑤成功登记或翻面后，同时治疗生命比例最低友方100%特攻；本轮重复拨动或被晴空阻止登记时不触发这次治疗。治疗遵守重伤、减疗及禁疗，仍占用本人行动，不返怒、不增加回响次数。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "沧碧潮汐水轮自脚下荡开，海雾携月银浪沫翻转潮向，莹蓝水波轻柔托举并抚愈低血友方",
+      "durationMs": 2500,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "shared"
+    },
+    "ultimate": {
+      "skillKey": "xs194-skill-2",
+      "skillName": "归港钟",
+      "skillText": "治疗全体110%特攻；当前为本人登记的潮汐时，每人再清除1个减益。此必杀不登记或延长天候。",
+      "mood": "calm",
+      "branchTag": "xs194-skill-2-calm",
+      "visualDirection": "澄澈沧碧水幕化作巨型透明归港水钟悬空鸣响，圈圈银白潮音水波漫过全队，冲刷净化减益并激起粼粼海光",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

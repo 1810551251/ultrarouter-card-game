@@ -3,10 +3,11 @@
   'use strict';
   const numeric=['hp','maxHp','atk','spAtk','def','spDef','spd','cr','cd','ehr','res','rage','shield','slow','slowT','stunT','silenceT','taunt','defBreak','defBreakT','atkUp','atkUpT','defUp','defUpT','dot','dotT','reflectPct','reflectT'];
   const keep=new Set([...numeric,'uid','slot','position','side','girlId','name','img','elem','atkType','boss','monsterId','bossRole','level','awakening','branch','alive','extra','poison_layers','joinery','combatState','identity','monsterStates','healCut','healCutT','shieldCut','shieldCutT','counterCut','counterCutT']);
-  function compact(value,depth=0){
+  function compact(value,depth=0,key=''){
     if(depth>5)return undefined;
     if(Array.isArray(value)){const items=value.map(x=>compact(x,depth+1)).filter(x=>x!==undefined);return items.length?items:undefined;}
-    if(value&&typeof value==='object'){const pairs=Object.entries(value).filter(([k])=>!['once','used','turns','turn','roundHits'].includes(k)).map(([k,v])=>[k,compact(v,depth+1)]).filter(([,v])=>v!==undefined);return pairs.length?Object.fromEntries(pairs):undefined;}
+    if(value&&typeof value==='object'){const pairs=Object.entries(value).filter(([k])=>!['once','used','turn','roundHits'].includes(k)).map(([k,v])=>[k,compact(v,depth+1,k)]).filter(([,v])=>v!==undefined);return pairs.length?Object.fromEntries(pairs):undefined;}
+    if(value===0&&['slot','flankSlot','col','column','turns'].includes(key))return 0;
     return value===null||value===false||value===0||value===''?undefined:value;
   }
   function snapshot(u,round){
@@ -35,7 +36,7 @@
         const ids=new Set(team.map(u=>u.uid)),group=e.units.filter(u=>ids.has(u.uid)),used=new Set(group.filter(u=>u.alive).map(u=>u.position));
         for(const u of group.filter(u=>!u.alive)){if(used.has(u.position))u.position=[0,1,2,3,4,5].find(slot=>!used.has(slot));used.add(u.position);}
       }
-      for(const h of e.targets){
+      for(const h of e.targets.flatMap(hit=>[hit,...(hit.parts||[])])){
         for(const [from,to]of [['hpSet','hp_set'],['healthSet','hp_set'],['rageDelta','rage_delta'],['shieldRemoved','shield_removed']])if(h[from]!==undefined){h[to]=h[from];delete h[from];}
         for(const k of ['damage','heal','shield','absorbed','hp_set','self_heal','reflected','rage_delta','shield_removed'])if(h[k]!==undefined)h[k]=Math.round(h[k]);
         for(const k of ['blocked','cost','rescued','crit'])if(h[k]!==undefined)h[k]=!!h[k];

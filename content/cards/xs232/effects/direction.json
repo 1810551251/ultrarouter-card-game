@@ -1,0 +1,53 @@
+{
+  "cardId": "xs232",
+  "atlasId": "xs232",
+  "name": "岑汲泉",
+  "element": "water",
+  "role": "control",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 汲泉夺怒",
+  "subPalette": {
+    "key": "r5_water_siphon_spring",
+    "label": "汲泉夺怒",
+    "primary": "#3EB8E6",
+    "accent": "#D9FAFF",
+    "tone": "#112B3B",
+    "vignette": "#205270",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "汲一口",
+      "skillText": "本人④时造成120%特攻伤害并实际抽取目标至多20怒；本人获得实抽量的75%，向下取整。目标0怒不生收益，其他格只造成伤害。 【星律重构】汲一口实抽敌方20怒并削弱敌方45%护盾效率，令星墙与主C开不出大！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "汲一口清泉漩涡实抽敌方20怒并削弱敌盾，令星墙与主C开不出大",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs232-skill-2",
+      "skillName": "收余泉",
+      "skillText": "对同列各造成150%特攻伤害，各抽至多10怒；怒气全部记入夺息池，上限30。 【星律重构】收余泉整列抽怒+掠夺80%护盾并触发「星穹终裁」，一举击溃极限盾奶阵！",
+      "mood": "rage",
+      "branchTag": "xs232-skill-2-rage",
+      "visualDirection": "收余泉整列抽怒+夺盾80%，配合星穹终裁一举击溃极限盾奶阵",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

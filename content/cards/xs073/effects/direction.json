@@ -1,0 +1,53 @@
+{
+  "cardId": "xs073",
+  "atlasId": "xs073",
+  "name": "韩熨山",
+  "element": "steel",
+  "role": "tank",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 碎壳哑片",
+  "subPalette": {
+    "key": "r6_steel_iron_press",
+    "label": "碎壳哑片",
+    "primary": "#7EA3C9",
+    "accent": "#FFE08A",
+    "tone": "#172330",
+    "vignette": "#2E455E",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "白肘碎壳",
+      "skillText": "先驱散 1 个护盾，再 210% 物攻；对元素化目标 -15 怒。 【雷音重构】白肘碎壳驱散护盾+玄铁盾护阵，配合多段队友疯狂触发「雷音天爆」！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "白肘碎壳驱散星墙护盾并凝出玄铁盾护阵，为雷音充能",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs073-skill-2",
+      "skillName": "哑片",
+      "skillText": "各 220% 物攻；对主目标施加沉声石束缚 1 次行动；束缚成功时，目标额外 -15 怒，并 +1 层回响。 【雷音重构】哑片捆绑留响并轰出三段雷音穿盾震波，碎盾70%+实扣18怒！",
+      "mood": "rage",
+      "branchTag": "xs073-skill-2-rage",
+      "visualDirection": "哑片捆绑留响并轰出三段雷音天爆穿盾震波，碎盾70%抽怒",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

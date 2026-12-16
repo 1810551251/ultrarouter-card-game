@@ -1,0 +1,53 @@
+{
+  "cardId": "xs181",
+  "atlasId": "xs181",
+  "name": "连芍",
+  "element": "dark",
+  "role": "support",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 假面替死",
+  "subPalette": {
+    "key": "r5_dark_phantom_mask",
+    "label": "假面替死",
+    "primary": "#A06BE6",
+    "accent": "#FFE6C2",
+    "tone": "#1D142B",
+    "vignette": "#40275E",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "借现壁",
+      "skillText": "登记一名已有纸壁或技能无效的友方。 【机梦重构】假面替死核心！为全队注入翠绿续航与影壁盾，确保首死必保命留25%血+20%盾！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "幽紫戏面悬于队友身前赋予技能护壁与回血，激活全员假面替死",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs181-skill-2",
+      "skillName": "递假面",
+      "skillText": "赋予壁前友方一次高攻或低血选敌的改选资格，持续至下轮末。 【机梦重构】递假面护全队免暴毙，同时触发「万机噬梦齐射」碎盾70%并催眠敌方主核！",
+      "mood": "fury",
+      "branchTag": "xs181-skill-2-fury",
+      "visualDirection": "递假面化出千重幻影壁护全队免暴毙，同时召唤蜂群齐射催眠主C",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

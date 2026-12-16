@@ -1,0 +1,53 @@
+{
+  "cardId": "xs147",
+  "atlasId": "xs147",
+  "name": "乔佩兰",
+  "element": "plant",
+  "role": "control",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 换枝翠毒",
+  "subPalette": {
+    "key": "r5_plant_graft_venom",
+    "label": "换枝翠毒",
+    "primary": "#74CC4E",
+    "accent": "#E8FFB0",
+    "tone": "#192E14",
+    "vignette": "#335E24",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "护一斑",
+      "skillText": "保护现有一层梨斑，抵挡一次普通净化。 【焚毒重构】锁定高毒斑并施加2回合重伤封疗，令敌方星墙奶阵彻底失血。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "青黄毒枝缠绕敌方最高攻，注入不可驱散的剧毒与重伤印记",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs147-skill-2",
+      "skillName": "换枝",
+      "skillText": "将梨斑移到同排相邻敌人身上，继承来源、每跳数值和余跳。 【焚毒重构】换枝散毒覆盖多目标并引爆「烈毒燃爆」，将敌方厚盾反噬为全体真伤。",
+      "mood": "rage",
+      "branchTag": "xs147-skill-2-rage",
+      "visualDirection": "漫天换枝毒藤破土横扫，反噬敌方护盾触发全屏烈毒燃爆",
+      "durationMs": 3500,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

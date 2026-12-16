@@ -13,7 +13,6 @@ import (
 )
 
 type GachaGemQuality struct {
-	FlatOnly     bool    `json:"flat_only,omitempty"`
 	ID           string  `json:"id"`
 	Name         string  `json:"name"`
 	Budget       float64 `json:"budget"`
@@ -72,16 +71,11 @@ var gachaGems = func() GachaGemRules {
 	if err := common.Unmarshal(gachaGemJSON, &rules); err != nil {
 		panic(err)
 	}
-	if rules.Version != 1 || len(rules.Qualities) != 9 || len(rules.Families) != 15 || len(rules.Tendencies) != 38 || len(rules.Subs) != 24 {
+	if rules.Version != 1 || len(rules.Qualities) != 8 || len(rules.Families) != 15 || len(rules.Tendencies) != 38 || len(rules.Subs) != 24 {
 		panic("invalid gem rules")
 	}
 	if len(rules.RankCopies) != 59 || !slices.IsSorted(rules.RankCopies) || rules.RankCopies[0] < 1 || rules.RankCopies[58] > 10000 {
 		panic("invalid gem rank copies")
-	}
-	for _, quality := range rules.Qualities {
-		if quality.FlatOnly != retiredQuality(quality.ID) {
-			panic("invalid gem quality")
-		}
 	}
 	for _, family := range rules.Families {
 		if len(family.Quality) != 5 || len(family.Tendencies) < 1 {
@@ -135,7 +129,7 @@ func parseGachaGemKey(id string) (gachaArtifactKey, bool) {
 	if p[7] != "" {
 		item.Gem.Rolls = strings.Split(p[7], ",")
 	}
-	if len(item.Gem.Rolls) != max(0, gachaGems.Qualities[q].SubCount-2) && !((f.BasicOnly || retiredQuality(item.Quality)) && len(item.Gem.Rolls) == 0) {
+	if len(item.Gem.Rolls) != max(0, gachaGems.Qualities[q].SubCount-2) && !(f.BasicOnly && len(item.Gem.Rolls) == 0) {
 		return gachaArtifactKey{}, false
 	}
 	seen := map[string]bool{}
@@ -165,7 +159,7 @@ func gemRankCost(item gachaArtifactKey) int {
 	return gachaGems.RankCopies[item.Rank-1]
 }
 func rollGemSubs(item *gachaArtifactKey, keep int, random func(int) (int, error)) error {
-	if gachaGems.Families[item.Family].BasicOnly || retiredQuality(item.Quality) {
+	if gachaGems.Families[item.Family].BasicOnly {
 		item.Gem.Rolls = nil
 		return nil
 	}
@@ -220,7 +214,7 @@ func newGachaGem(family, quality string) (gachaArtifactKey, error) {
 	}
 	n := 0
 	var err error
-	if !f.BasicOnly && !retiredQuality(quality) {
+	if !f.BasicOnly {
 		n, err = gachaRandom(len(f.Tendencies))
 		if err != nil {
 			return gachaArtifactKey{}, err
@@ -328,9 +322,6 @@ func gemItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
 		return flat, bonus
 	}
 	q, f, t := gachaGems.Qualities[gemQualityIndex(item.Quality)], gachaGems.Families[item.Family], gachaGems.Tendencies[item.Gem.Tendency]
-	if q.FlatOnly {
-		return basicQualityStats(q.Base, item.Level, item.Rank, f.Flat), bonus
-	}
 	l := float64(item.Level - 1)
 	for stat, scale := range f.Flat {
 		flat[stat] = gemFixedStat(gemQualityIndex(item.Quality), item.Level, item.Rank, stat, scale) + math.Floor(float64(item.Gem.Legacy)*scale/4)
@@ -397,10 +388,6 @@ func gemEquippedBonus(own *GachaOwnedGirl, growth ...float64) (gachaGemBonus, ga
 			continue
 		}
 		f, b := gemItemBonus(item)
-		if retiredQuality(item.Quality) {
-			flat.add(f, 1)
-			continue
-		}
 		flat.add(f, factor)
 		bonus.add(gachaStarBonus(b, factor), 1)
 		families[item.Family]++
@@ -452,7 +439,7 @@ func gemEquippedBonus(own *GachaOwnedGirl, growth ...float64) (gachaGemBonus, ga
 			break
 		}
 	}
-	if i := gemQualityIndex(own.GemResonance); i >= 3 && i < len(grades) && grades[i] >= 3 {
+	if i := gemQualityIndex(own.GemResonance); i >= 3 && grades[i] >= 3 {
 		selected = own.GemResonance
 	}
 	if selected != "" {

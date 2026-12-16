@@ -1,0 +1,98 @@
+{
+  "cardId": "xs094",
+  "batch": 15,
+  "entries": [
+    {
+      "name": "燕勒青",
+      "skillKey": "skill",
+      "skillName": "一拍六落",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs094-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch15.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_steel_six_strikes",
+      "palette": {
+        "primary": "#66B5E6",
+        "accent": "#FFF08F",
+        "tone": "#142636",
+        "vignette": "#264C6B"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#142636",
+        "vignette": "#264C6B",
+        "rim": "#96D5FA",
+        "accent": "#FFF08F",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "燕勒青",
+      "skillKey": "xs094-skill-2",
+      "skillName": "三封门",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs094-ult-default",
+      "file": "assets/fx/sequence-v2/xs094-skill-2-batch15.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_six_strikes",
+      "palette": {
+        "primary": "#66B5E6",
+        "accent": "#FFF08F",
+        "tone": "#142636",
+        "vignette": "#264C6B"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#142636",
+        "vignette": "#264C6B",
+        "rim": "#96D5FA",
+        "accent": "#FFF08F",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "cardId": "xs175",
+  "atlasId": "xs175",
+  "name": "宋秋汐",
+  "element": "time",
+  "role": "tank",
+  "batch": 5,
+  "mechanic": "立柜登记友方格 · 迟一笔延迟承伤护盾吸收",
+  "subPalette": {
+    "key": "time_ledger_teal",
+    "label": "秋汐迟账",
+    "primary": "#52C4BE",
+    "accent": "#F7D98C",
+    "tone": "#152E33",
+    "vignette": "#28575E",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "立柜",
+      "skillText": "登记最低血线的友方所在格3轮。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "青铜碧玉时柜法阵在友方脚下展开，流金算珠轻响立起护持之约",
+      "durationMs": 2380,
+      "hitTimes": [
+        1159
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs175-skill-2",
+      "skillName": "迟一笔",
+      "skillText": "该格下次直接损血迟记40%，最多25%当事人最大生命，下次本人行动末清账，当时的盾可吸收。",
+      "mood": "calm",
+      "branchTag": "xs175-skill-2-calm",
+      "visualDirection": "剔透碧金时间账幕包覆阵位，将凶猛伤势化作缓流金沙延后结算并由盾承接",
+      "durationMs": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

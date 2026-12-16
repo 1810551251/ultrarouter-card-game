@@ -1,0 +1,100 @@
+{
+  "cardId": "xs072",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "鄂子磐",
+      "skillKey": "skill",
+      "skillName": "签石",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs072-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs072_stone_sign",
+      "palette": {
+        "primary": "#C9965B",
+        "accent": "#FCE8C2",
+        "tone": "#261F17",
+        "vignette": "#52402B"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#261F17",
+        "vignette": "#52402B",
+        "rim": "#E3B881",
+        "accent": "#FCE8C2",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1600,
+        2400
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "鄂子磐",
+      "skillKey": "xs072-skill-2",
+      "skillName": "双刃浮岩",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs072-ult-default",
+      "file": "assets/fx/sequence-v2/xs072-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs072_stone_sign",
+      "palette": {
+        "primary": "#C9965B",
+        "accent": "#FCE8C2",
+        "tone": "#261F17",
+        "vignette": "#52402B"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#261F17",
+        "vignette": "#52402B",
+        "rim": "#E3B881",
+        "accent": "#FCE8C2",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3300,
+      "hitTimes": [
+        1661
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

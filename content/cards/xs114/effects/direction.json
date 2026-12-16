@@ -1,0 +1,53 @@
+{
+  "cardId": "xs114",
+  "atlasId": "xs114",
+  "name": "陶青节",
+  "element": "steel",
+  "role": "tank",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 扣节连旗",
+  "subPalette": {
+    "key": "r6_steel_green_banner",
+    "label": "扣节连旗",
+    "primary": "#78A8B8",
+    "accent": "#E6FFE6",
+    "tone": "#16252B",
+    "vignette": "#2B4B54",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "扣节",
+      "skillText": "造成 180% 物攻，自身双防 +30% 持续 2 回合。 【破壁重构】扣节青节玄甲承伤（38%限伤）并顺手敲碎星墙护盾破嘲讽！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "扣节青节玄甲承伤（38%限伤）并敲碎星墙护盾破嘲讽",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs114-skill-2",
+      "skillName": "连旗",
+      "skillText": "各造成 260% 物攻；意志标签绕过雾化，但仍受屏障与护盾约束。 【破壁重构】连旗整列重击引爆「星壁崩塌」，护盾一碎全队重创！",
+      "mood": "fury",
+      "branchTag": "xs114-skill-2-fury",
+      "visualDirection": "连旗整列重击引爆星壁崩塌，护盾一碎敌阵重创",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

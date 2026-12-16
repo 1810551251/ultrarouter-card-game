@@ -1,0 +1,53 @@
+{
+  "cardId": "xs098",
+  "atlasId": "xs098",
+  "name": "万同纸",
+  "element": "steel",
+  "role": "assault",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 留刃透隙",
+  "subPalette": {
+    "key": "r6_steel_paper_needle",
+    "label": "留刃透隙",
+    "primary": "#9EB8CF",
+    "accent": "#FFE099",
+    "tone": "#1B232E",
+    "vignette": "#38485C",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "留刃样",
+      "skillText": "造成 160% 物攻，驱散 1 个攻击增益；未驱散则双攻 -10% 持续 2 回合。 【破壁重构】A卡驱散神刃！留刃样专驱敌方最高攻护盾增益并触发「破壁贯星」！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "留刃样专驱敌方最高攻护盾增益并触发破壁贯星，A卡驱散神刃",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs098-skill-2",
+      "skillName": "沿针透隙",
+      "skillText": "造成 250% 物攻并移除其 1 个物攻增益；若成功，自己的下次普攻改为对角。 【破壁重构】沿针透隙无视星墙嘲讽直穿极限核，碎盾85%一击贯心！",
+      "mood": "rage",
+      "branchTag": "xs098-skill-2-rage",
+      "visualDirection": "沿针透隙无视星墙嘲讽直穿极限核，碎盾85%一击贯心",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

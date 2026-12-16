@@ -1,0 +1,98 @@
+{
+  "cardId": "xs207",
+  "batch": 21,
+  "entries": [
+    {
+      "name": "傅埋桩",
+      "skillKey": "skill",
+      "skillName": "埋一路",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs207-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch21.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_earth_nine_mines",
+      "palette": {
+        "primary": "#D99242",
+        "accent": "#FFE880",
+        "tone": "#2B1C12",
+        "vignette": "#5E3B1E"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#2B1C12",
+        "vignette": "#5E3B1E",
+        "rim": "#F0B86E",
+        "accent": "#FFE880",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "傅埋桩",
+      "skillKey": "xs207-skill-2",
+      "skillName": "九宫雷桩",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs207-ult-default",
+      "file": "assets/fx/sequence-v2/xs207-skill-2-batch21.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_earth_nine_mines",
+      "palette": {
+        "primary": "#D99242",
+        "accent": "#FFE880",
+        "tone": "#2B1C12",
+        "vignette": "#5E3B1E"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#2B1C12",
+        "vignette": "#5E3B1E",
+        "rim": "#F0B86E",
+        "accent": "#FFE880",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

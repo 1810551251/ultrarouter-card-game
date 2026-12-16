@@ -1,0 +1,53 @@
+{
+  "cardId": "xs235",
+  "atlasId": "xs235",
+  "name": "沈拼文",
+  "element": "star",
+  "role": "support",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 拼文星符",
+  "subPalette": {
+    "key": "r5_star_tri_runes",
+    "label": "拼文星符",
+    "primary": "#C28AF0",
+    "accent": "#FFE8B5",
+    "tone": "#211638",
+    "vignette": "#452C73",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "排三个字",
+      "skillText": "本人⑤且④⑥均为术师时，登记拼文至下轮末，施放时本人先选火、水、风之一留下符文，作为⑤中字。登记期间④⑤⑥各在常规行动开始前选择1字，施放当次不重复留字；已经行动者本轮不补字。每轮按④⑤⑥位置拼1句，轮末残字清空，下轮须各自重新写。硬控未行动者不留字。 【星律重构】三字符文为后排护控并加速「星穹终裁」充能，稳守神域38%限伤防线！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "三字符文凌空排布，护持后排免疫控制并加速星律终裁落地",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs235-skill-2",
+      "skillName": "重抄中句",
+      "skillText": "治疗全体110%特攻，己方④⑥各得15怒；不补写缺失符文，不复制已结算法句。 【星律重构】重抄中句群疗充怒+强夺敌盾80%并降下「星穹终裁」，全队回血净化兼全屏穿盾轰炸！",
+      "mood": "normal",
+      "branchTag": "xs235-skill-2-normal",
+      "visualDirection": "重抄中句星符大放光明，群疗充怒、夺盾80%并降下全屏星穹终裁",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

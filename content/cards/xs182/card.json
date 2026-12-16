@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs182-skill-1",
       "name": "支空架",
-      "desc": "支付一份自带木料造侧架2轮，生命为本人22%，全场两份。",
+      "desc": "支付一份自带木料造侧架2轮，生命为本人22%，全场两份。 【机梦重构】支空架立起机关重壁（单次限伤+假面替死），为万机充能反制星墙！",
       "targetDescription": "一个己方空侧位",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs182-skill-2",
       "name": "引一眼",
-      "desc": "由在场空架诱导一次高攻或低血选敌，承受该次攻击。",
+      "desc": "由在场空架诱导一次高攻或低血选敌，承受该次攻击。 【机梦重构】引一眼吸火保核并引爆「万机噬梦蜂群齐射」，破盾70%直穿后排！",
       "targetDescription": "一副在场、未用过的本人空架",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -220,7 +220,7 @@
         "name": "支空架",
         "type": "小技能",
         "target": "一个己方空侧位",
-        "text": "支付一份自带木料造侧架2轮，生命为本人22%，全场两份。",
+        "text": "支付一份自带木料造侧架2轮，生命为本人22%，全场两份。 【机梦重构】支空架立起机关重壁（单次限伤+假面替死），为万机充能反制星墙！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -239,7 +239,7 @@
         "name": "引一眼",
         "type": "必杀",
         "target": "一副在场、未用过的本人空架",
-        "text": "由在场空架诱导一次高攻或低血选敌，承受该次攻击。",
+        "text": "由在场空架诱导一次高攻或低血选敌，承受该次攻击。 【机梦重构】引一眼吸火保核并引爆「万机噬梦蜂群齐射」，破盾70%直穿后排！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -351,8 +351,8 @@
       }
     },
     "mechanic": {
-      "title": "工坊继件",
-      "summary": "搭架、摆肩、骗一眼；提前拆能腾出侧位，却不能把那一眼和木料拿回来。",
+      "title": "工坊继件 · 梦魇机工（万机蜂群 · 假面替死）",
+      "summary": "【万机噬梦】敌方每次获得护盾或回合结束时，同队≥2名梦魇机工自动召唤蜂群弹幕无视嘲讽集火敌方最高盾与最高攻，附带50%~70%碎盾与破甲睡眠；同队在场时每名友方首次濒死触发【假面替死】保留25%生命并获20%最大生命护盾！（克制星墙：星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设；克制极限流：全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀）",
       "highlights": [
         "镜路假身",
         "空肩架",
@@ -386,10 +386,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "self decoy",
-    "ultimate": "self bait"
+    "small": "front p165 taunt brace",
+    "ultimate": "col p215 armor strip"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 11,
+    "archetype": "swarm_nightmare",
+    "archetypeName": "梦魇机工（万机蜂群 · 假面替死）",
+    "synergyRole": "anchor",
+    "singleHitCap": 0.42,
+    "antiStarWall": "星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设",
+    "antiHypercarry": "全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀"
+  },
   "cultivationRole": "tank",
   "cultivationSkill": {
     "name": "星座壁垒",

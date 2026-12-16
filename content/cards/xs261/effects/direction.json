@@ -1,0 +1,52 @@
+{
+  "cardId": "xs261",
+  "atlasId": "xs261",
+  "name": "温留烬",
+  "element": "fire",
+  "role": "tank",
+  "batch": 4,
+  "mechanic": "留引信自盾守位 · 提前泄压贯列爆燃",
+  "subPalette": {
+    "key": "fire_fuse_vermilion",
+    "label": "引信泄焰",
+    "primary": "#FF5C33",
+    "accent": "#FFE58F",
+    "tone": "#301612",
+    "vignette": "#732919",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "留引信",
+      "skillText": "给自身最大生命15%的盾2轮；本人①时装1枚引信，持续3轮，同队最多1枚。引信不叠加，新装只刷新。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "赤焰引信绕身盘旋点燃，炽亮朱金护壁凝成耐压火盾护住前排",
+      "durationMs": 2450,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs261-skill-2",
+      "skillName": "提前泄压",
+      "skillText": "本人存活时消费引信，对敌左列各造成180%物攻伤害，邻接中列各80%；本人支付当前生命30%，不能致死。主动泄压不触发阵亡收益，也不再留引信。",
+      "mood": "rage",
+      "branchTag": "xs261-skill-2-rage",
+      "visualDirection": "引信燃至临界轰然泄压，炽白烈焰高压气浪携熔金火星横扫整列敌阵",
+      "durationMs": 3550,
+      "hitTimes": [
+        1850
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

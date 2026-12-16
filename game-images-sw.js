@@ -1,5 +1,5 @@
 const cachePrefix = `starfrost-images:${self.registration.scope}:`;
-const imageCache = cachePrefix + 'v1';
+const imageCache = cachePrefix + 'v2';
 const gameRoot = new URL(self.registration.scope);
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));

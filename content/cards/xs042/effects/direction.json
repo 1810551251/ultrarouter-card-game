@@ -1,0 +1,54 @@
+{
+  "cardId": "xs042",
+  "atlasId": "xs042",
+  "name": "祁炊娘",
+  "element": "fire",
+  "role": "caster",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "双窑领唱火灼/雷感电切换 · 借排远雷三重协奏",
+  "subPalette": {
+    "key": "b02_xs042_twin_kiln",
+    "label": "双窑雷火",
+    "primary": "#FF6B3D",
+    "accent": "#B88CFF",
+    "tone": "#2B1829",
+    "vignette": "#5E2942",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "双窑领唱",
+      "skillText": "【选择伙伴】火窑：本列各受145%特攻火伤，添加1层灼烧；雷窑：本列各受135%特攻雷伤，添加感电2次行动。一次施放只能选择一种，同名元素状态不因窑灵名字不同超出上限。\n【接续节拍】若选择的元素与上次小技能不同，且本次成功造成至少一次生命伤害，返还10怒气，每大回合最多1次；初次施放不返还。默认有潮湿目标时用雷窑，否则无灼烧时用火窑、已有灼烧时用雷窑；相同局面不会同时施放两种。",
+      "mood": "fury",
+      "visualDirection": "赤焰火窑与紫电雷窑交相领唱，炽火灼烧与感电雷弧沿敌列轰然奔涌",
+      "durationMs": 3400,
+      "hitTimes": [
+        1600,
+        2200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs042-skill-2",
+      "skillName": "借排远雷",
+      "skillText": "【三重协奏】消耗100怒气，依次对本列造成80%物攻斩击、90%特攻火伤、90%特攻雷伤；火段命中已有灼烧者额外20%特攻，雷段可以触发感电传导。一次技能无效同时抵消三段及其追加，锁定后目标阵亡不会把后续伤害转到别人。\n【重唱】可在施放前消耗1气息，指定斩击／火／雷中的一段增加40%对应攻击；默认已有感电时选雷、只有灼烧时选火，否则选斩击。每次最多强化一段；重唱只提高这一段倍率，不重复添加状态或再传导。8星的扩面与重唱互斥，不能一气息支付两种效果。",
+      "mood": "rage",
+      "visualDirection": "全屏雷火双窑共振，物斩、赤焰与九天紫雷三重协奏依次贯列爆裂震撼全场",
+      "durationMs": 3800,
+      "hitTimes": [
+        1400,
+        2050,
+        2800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

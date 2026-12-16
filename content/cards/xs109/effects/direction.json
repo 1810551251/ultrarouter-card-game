@@ -1,0 +1,53 @@
+{
+  "cardId": "xs109",
+  "atlasId": "xs109",
+  "name": "鄂夜行",
+  "element": "steel",
+  "role": "tank",
+  "batch": 13,
+  "archetype": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾）",
+  "mechanic": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾） · 十趾合锋",
+  "subPalette": {
+    "key": "r6_steel_wolf_talon",
+    "label": "十趾合锋",
+    "primary": "#7896B5",
+    "accent": "#FF6678",
+    "tone": "#17202B",
+    "vignette": "#3E2133",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "沿势狼爪",
+      "skillText": "造成 180% 物攻，自己减伤 20% 持续 1 回合；首次受普攻后反击 80% 物攻，每轮限 1 次。 【血潮重构】狼爪撕裂护盾55%挂流血潮湿，叠满血潮狂意持续压血！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "寒钢狼爪撕开敌前排护盾并烙下深度伤线",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs109-skill-2",
+      "skillName": "十趾合锋",
+      "skillText": "造成 270% 物攻，若目标流血≥2层，再造成 50% 物攻并清除一层流血。 【血潮重构】十趾合锋残血追斩碎盾75%+已损生命真伤，精准收割极限核！",
+      "mood": "rage",
+      "branchTag": "xs109-skill-2-rage",
+      "visualDirection": "十趾合锋十道绯银巨爪齐下，碎盾75%按已损生命穿盾处决",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

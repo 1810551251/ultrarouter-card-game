@@ -1,0 +1,53 @@
+{
+  "cardId": "xs241",
+  "atlasId": "xs241",
+  "name": "何护线",
+  "element": "earth",
+  "role": "support",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 铁壁联防",
+  "subPalette": {
+    "key": "r7_earth_guard_line",
+    "label": "铁壁联防",
+    "primary": "#BD8D54",
+    "accent": "#FFECC2",
+    "tone": "#241B14",
+    "vignette": "#4F3824",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "一列一带",
+      "skillText": "本人⑤时登记护线2轮：每名①②③守护保护同列后排，使其下次直接单体伤害由守护分担50%，每列每轮最多2次。每次分担给守护1层过劳，上限4；到4层暂停该护线，不能用换位清层。 【磁狱重构】一列一带建立铁壁联防分摊爆发（36%单次限伤），敌方开盾即踩爆九宫雷桩！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "一列一带建立铁壁联防（36%限伤），敌方开盾即踩爆九宫雷桩",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs241-skill-2",
+      "skillName": "铁壁联防",
+      "skillText": "【磁狱重构】【觉醒必杀】铁壁联防！全队大额回血授铁壁盾，同时向敌核倾泻磁暴破甲与剧毒！",
+      "mood": "normal",
+      "branchTag": "xs241-skill-2-normal",
+      "visualDirection": "铁壁联防全队回血授铁壁盾，同时向敌核倾泻磁暴破甲与剧毒",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

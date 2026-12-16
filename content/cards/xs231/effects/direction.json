@@ -1,0 +1,52 @@
+{
+  "cardId": "xs231",
+  "atlasId": "xs231",
+  "name": "尤转相",
+  "element": "time",
+  "role": "support",
+  "batch": 6,
+  "mechanic": "阵位⑤翻相切换攻守态 · 整甲全疗增怒/增伤",
+  "subPalette": {
+    "key": "time_phase_armor",
+    "label": "翻相双甲",
+    "primary": "#56BDA6",
+    "accent": "#F2C974",
+    "tone": "#182E2D",
+    "vignette": "#2E5954",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "翻相",
+      "skillText": "本人⑤时切换攻相或守相，首次自由选，之后切换间隔至少2轮。攻相：后排主动伤害+25%，前排直接受伤+10%；守相：前排直接减伤25%，后排主动伤害-15%。相为队内状态，不占天候。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "青碧与鎏金双面时甲虚影凌空翻转，战场瞬时切换攻守双相律动光环",
+      "durationMs": 2460,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "shared"
+    },
+    "ultimate": {
+      "skillKey": "xs231-skill-2",
+      "skillName": "整甲",
+      "skillText": "治疗全体100%特攻；当前守相时再给每人10怒，攻相时改为本轮首个主动伤害+10%，两者互斥。",
+      "mood": "calm",
+      "branchTag": "xs231-skill-2-calm",
+      "visualDirection": "双相整甲金碧光轮齐鸣展开，为全队修补伤势并依当前攻守相态灌注战势",
+      "durationMs": 3460,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

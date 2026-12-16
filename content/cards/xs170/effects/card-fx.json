@@ -1,0 +1,98 @@
+{
+  "cardId": "xs170",
+  "batch": 9,
+  "entries": [
+    {
+      "name": "尹如晤",
+      "skillKey": "skill",
+      "skillName": "押声印",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs170-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch09.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_dark_mute_chime",
+      "palette": {
+        "primary": "#9C5ED6",
+        "accent": "#FFD99E",
+        "tone": "#1D142E",
+        "vignette": "#3E2561"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1D142E",
+        "vignette": "#3E2561",
+        "rim": "#C28EFF",
+        "accent": "#FFD99E",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "尹如晤",
+      "skillKey": "xs170-skill-2",
+      "skillName": "先消",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs170-ult-default",
+      "file": "assets/fx/sequence-v2/xs170-skill-2-batch09.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_dark_mute_chime",
+      "palette": {
+        "primary": "#9C5ED6",
+        "accent": "#FFD99E",
+        "tone": "#1D142E",
+        "vignette": "#3E2561"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1D142E",
+        "vignette": "#3E2561",
+        "rim": "#C28EFF",
+        "accent": "#FFD99E",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

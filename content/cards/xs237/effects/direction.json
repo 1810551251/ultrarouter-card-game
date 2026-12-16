@@ -1,0 +1,53 @@
+{
+  "cardId": "xs237",
+  "atlasId": "xs237",
+  "name": "葛磨暮",
+  "element": "time",
+  "role": "control",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 磨暮疲劳",
+  "subPalette": {
+    "key": "r6_time_dusk_grind",
+    "label": "磨暮疲劳",
+    "primary": "#58B8B0",
+    "accent": "#F2D085",
+    "tone": "#152B2B",
+    "vignette": "#2A5452",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "磨两转",
+      "skillText": "本人④时造成120%特攻伤害并附2层疲劳，每层令该目标主动伤害-6%，每轮末受到最大生命2%的真实伤害；每次轮末总伤害上限本人100%特攻。上限4层、持续2轮，重挂刷新时限。 【霜时重构】磨两转叠加疲劳削弱敌方技伤+减速35%，引爆「绝对时滞」真伤！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "磨两转叠加疲劳减速35%削弱敌方技伤，引爆绝对时滞真伤",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs237-skill-2",
+      "skillName": "换累的人",
+      "skillText": "将1人疲劳移给另1人，保留层数和期限，超上限部分消失；再对原目标造成180%特攻。不复制疲劳。 【霜时重构】换累的人冻结抽怒18+碎盾55%，彻底拖垮极限爆发流！",
+      "mood": "rage",
+      "branchTag": "xs237-skill-2-rage",
+      "visualDirection": "换累的人冻结抽怒18+碎盾55%，把极限爆发队拖入泥潭",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

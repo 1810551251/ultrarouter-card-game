@@ -1,0 +1,98 @@
+{
+  "cardId": "xs060",
+  "batch": 7,
+  "entries": [
+    {
+      "name": "唐止绯",
+      "skillKey": "skill",
+      "skillName": "平剪明焰",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs060-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch07.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_fire_shears_flame",
+      "palette": {
+        "primary": "#FF5747",
+        "accent": "#FFE5AD",
+        "tone": "#2E1415",
+        "vignette": "#70211F"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#2E1415",
+        "vignette": "#70211F",
+        "rim": "#FF8A7D",
+        "accent": "#FFE5AD",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "唐止绯",
+      "skillKey": "xs060-skill-2",
+      "skillName": "烈处落剪",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs060-ult-default",
+      "file": "assets/fx/sequence-v2/xs060-skill-2-batch07.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_fire_shears_flame",
+      "palette": {
+        "primary": "#FF5747",
+        "accent": "#FFE5AD",
+        "tone": "#2E1415",
+        "vignette": "#70211F"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#2E1415",
+        "vignette": "#70211F",
+        "rim": "#FF8A7D",
+        "accent": "#FFE5AD",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

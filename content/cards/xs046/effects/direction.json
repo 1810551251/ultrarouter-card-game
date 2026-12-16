@@ -1,0 +1,52 @@
+{
+  "cardId": "xs046",
+  "atlasId": "xs046",
+  "name": "戚流釉",
+  "element": "fire",
+  "role": "caster",
+  "batch": 4,
+  "mechanic": "窑火灼烧升级熔伤 · 釉裂叠层 / 红雨追裂引爆",
+  "subPalette": {
+    "key": "fire_kiln_crimson",
+    "label": "窑底红雨",
+    "primary": "#E8473C",
+    "accent": "#FFD599",
+    "tone": "#2E1418",
+    "vignette": "#6B1C24",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "釉入旧火",
+      "skillText": "260% 特攻，重伤 2 回合，+1 层灼烧、+1 层釉裂。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "赤红釉浆伴随窑底火星涌向目标，烙下灼烧与龟裂红釉纹路并封锁治疗",
+      "durationMs": 2560,
+      "hitTimes": [
+        1320
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs046-skill-2",
+      "skillName": "红雨追裂",
+      "skillText": "210% 特攻火伤；生命 <35% 者追 80% 特攻；每层釉裂可提前引爆，每层追 15% 特攻。",
+      "mood": "rage",
+      "branchTag": "xs046-skill-2-rage",
+      "visualDirection": "全屏化作赤窑炽域，漫天红釉火雨倾泻贯穿敌阵，引爆全场釉裂绽开烈焰红莲",
+      "durationMs": 3450,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs143",
+  "batch": 11,
+  "entries": [
+    {
+      "name": "温荇",
+      "skillKey": "skill",
+      "skillName": "试肘",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs143-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch11.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_plant_relay_trace",
+      "palette": {
+        "primary": "#45C98E",
+        "accent": "#E3FFCC",
+        "tone": "#122E23",
+        "vignette": "#205740"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#122E23",
+        "vignette": "#205740",
+        "rim": "#77E8B5",
+        "accent": "#E3FFCC",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "温荇",
+      "skillKey": "xs143-skill-2",
+      "skillName": "交趟",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs143-ult-default",
+      "file": "assets/fx/sequence-v2/xs143-skill-2-batch11.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r5_plant_relay_trace",
+      "palette": {
+        "primary": "#45C98E",
+        "accent": "#E3FFCC",
+        "tone": "#122E23",
+        "vignette": "#205740"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#122E23",
+        "vignette": "#205740",
+        "rim": "#77E8B5",
+        "accent": "#E3FFCC",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

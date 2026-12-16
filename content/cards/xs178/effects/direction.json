@@ -1,0 +1,52 @@
+{
+  "cardId": "xs178",
+  "atlasId": "xs178",
+  "name": "孟凫青",
+  "element": "ice",
+  "role": "control",
+  "batch": 4,
+  "mechanic": "认水皮铺潮湿 · 凝痕叠寒冻结",
+  "subPalette": {
+    "key": "ice_spring_cerulean",
+    "label": "守泉凝痕",
+    "primary": "#4CC5F0",
+    "accent": "#E8FCFF",
+    "tone": "#112E42",
+    "vignette": "#1F5678",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "认水皮",
+      "skillText": "给一名敌人施潮湿2次目标行动。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "清冽泉蓝水膜在目标脚下荡开，细密冰蓝水皮涟漪浸润全身挂上潮湿",
+      "durationMs": 2360,
+      "hitTimes": [
+        1120
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs178-skill-2",
+      "skillName": "凝痕",
+      "skillText": "湿处加2寒意，自留湿处再加1，满3清层尝试冻结一次行动，基础概率65%，受命中抵抗及控制保护影响。",
+      "mood": "rage",
+      "branchTag": "xs178-skill-2-rage",
+      "visualDirection": "全屏霜雾骤降，澄蓝水皮瞬间凝结成锋利六角寒冰棱痕封锁目标",
+      "durationMs": 3550,
+      "hitTimes": [
+        1900
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

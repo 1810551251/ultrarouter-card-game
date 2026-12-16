@@ -1,0 +1,98 @@
+{
+  "cardId": "xs101",
+  "batch": 18,
+  "entries": [
+    {
+      "name": "房绡生",
+      "skillKey": "skill",
+      "skillName": "起蜡墙",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs101-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch18.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_star_wax_cage",
+      "palette": {
+        "primary": "#E6B566",
+        "accent": "#FFF5D1",
+        "tone": "#292114",
+        "vignette": "#594626"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#292114",
+        "vignette": "#594626",
+        "rim": "#FAD593",
+        "accent": "#FFF5D1",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "房绡生",
+      "skillKey": "xs101-skill-2",
+      "skillName": "夹烛笼",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs101-ult-default",
+      "file": "assets/fx/sequence-v2/xs101-skill-2-batch18.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_star_wax_cage",
+      "palette": {
+        "primary": "#E6B566",
+        "accent": "#FFF5D1",
+        "tone": "#292114",
+        "vignette": "#594626"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#292114",
+        "vignette": "#594626",
+        "rim": "#FAD593",
+        "accent": "#FFF5D1",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

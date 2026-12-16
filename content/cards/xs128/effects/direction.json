@@ -1,0 +1,53 @@
+{
+  "cardId": "xs128",
+  "atlasId": "xs128",
+  "name": "尉琥珀",
+  "element": "plant",
+  "role": "caster",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 斑鼓毒浪",
+  "subPalette": {
+    "key": "r5_plant_amber_drum",
+    "label": "斑鼓毒浪",
+    "primary": "#6BC46D",
+    "accent": "#FFE08A",
+    "tone": "#1B2E1A",
+    "vignette": "#345C2E",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "斑鼓赶人",
+      "skillText": "各 130% 特攻，75% 中毒 1 层并重伤 2 回合。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。 【焚毒重构】斑鼓轰击敌方后排群体挂剧毒与重伤，彻底瓦解后排恢复窗口。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "琥珀毒鼓轰出墨绿声浪席卷后排，挂满剧毒孢子与重伤封疗",
+      "durationMs": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs128-skill-2",
+      "skillName": "铜身借弯",
+      "skillText": "240% 物攻，捆绑 1 回合；期间尉琥珀受目标同列另一人攻击时额外承伤 20%。 【焚毒重构】毒藤缠锁高血/高盾目标并触发「烈毒燃爆」，连人带盾一并腐蚀殆尽。",
+      "mood": "rage",
+      "branchTag": "xs128-skill-2-rage",
+      "visualDirection": "古铜毒鼓全屏震鸣，剧毒音环锁死高盾目标并炸开烈毒燃爆",
+      "durationMs": 3520,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

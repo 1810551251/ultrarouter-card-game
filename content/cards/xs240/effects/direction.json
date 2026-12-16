@@ -1,0 +1,53 @@
+{
+  "cardId": "xs240",
+  "atlasId": "xs240",
+  "name": "丁延更",
+  "element": "time",
+  "role": "control",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 五更停摆",
+  "subPalette": {
+    "key": "r7_time_fifth_watch",
+    "label": "五更停摆",
+    "primary": "#45C9C0",
+    "accent": "#FFE48A",
+    "tone": "#112D2E",
+    "vignette": "#205759",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "再等一更",
+      "skillText": "本人⑥时给敌方右列1人迟滞至下轮末；其下次登记兑现或所属机关下次工作延后1轮，只延后1件，记为待办。机关待办挤掉下轮同一时点原定的1次正常工作，不延长造物寿命；机关先到期则待办作废。同一来源每2轮最多迟滞1次。无登记或机关时改为速度-15%持续1轮。 实战修订：优先给敌方右列1人迟滞；右列没有可延后的登记或机关来源时，可选择其他列1名实际来源。迟滞保留2轮；待办兑现或取消都占掉原定的那次工作，不重置冷却或次数。 【时劫重构】再等一更强制迟滞敌方关键技能并刻录「时债账簿」，累计两层直接抢夺额外回合！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "再等一更强制迟滞敌技并刻录时债账簿，累计两层强夺额外回合",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs240-skill-2",
+      "skillName": "五更停摆",
+      "skillText": "【时劫重构】【觉醒必杀】五更停摆！时间骤停穿防震晕敌列、碎盾70%抽怒，并抢夺一次时空额外回合！",
+      "mood": "rage",
+      "branchTag": "xs240-skill-2-rage",
+      "visualDirection": "五更停摆时间骤停穿防震晕敌列、碎盾70%并抢夺时空额外回合",
+      "durationMs": 3600,
+      "hitTimes": [
+        1880
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

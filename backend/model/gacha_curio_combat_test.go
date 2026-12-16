@@ -13,18 +13,18 @@ func TestCurioTeamThresholdsUseEachGateAndDistinctArchive(t *testing.T) {
 	s.Girls = map[string]*GachaOwnedGirl{}
 	s.Squad = []string{"c01", "c02", "c03"}
 	for n, id := range s.Squad {
-		i := curioTestItem(t, []string{"07", "14", "20"}[n], []string{"galaxy", "radiant", "blue"}[n])
+		i := curioTestItem(t, []string{"07", "14", "20"}[n], []string{"galaxy", "stellar", "blue"}[n])
 		s.Girls[id] = &GachaOwnedGirl{Star: 1, Curio: i.id()}
 	}
 	b := curioTeamBonus(s)
 	require.InDelta(t, 1.2*2.4*1.25, b["regen"], 1e-9)
 	require.Zero(t, b["forest_shield"], "third piece below purple cannot enable mechanics")
-	i := curioTestItem(t, "20", "radiant")
+	i := curioTestItem(t, "20", "stellar")
 	s.Girls["c03"].Curio = i.id()
 	b = curioTeamBonus(s)
 	require.Equal(t, 6.0, b["forest_shield"])
 	for _, id := range s.Squad {
-		s.Girls[id].Curio = curioTestItem(t, "07", "radiant").id()
+		s.Girls[id].Curio = curioTestItem(t, "07", "stellar").id()
 	}
 	b = curioTeamBonus(s)
 	require.InDelta(t, 1.2*2.4, b["regen"], 1e-9, "duplicates count toward gates but cannot complete the archive")
@@ -87,7 +87,7 @@ func TestCurioBlackWaxAndRescueAreBoundedAcrossSources(t *testing.T) {
 	require.False(t, b.joineryLethal(u))
 }
 func TestCurioBorrowNeverExceedsAvailableRageOrFifteenPerRound(t *testing.T) {
-	b, u, _ := curioCombatFixture(t, "08", "oracle")
+	b, u, _ := curioCombatFixture(t, "08", "apocalypse")
 	friend := &gachaCombatUnit{GachaBattleUnit: GachaBattleUnit{GachaBattleSnapshot: GachaBattleSnapshot{UID: "a1", Alive: true, HP: 1000, Rage: 50}, Side: "ally", MaxHP: 1000}}
 	b.allies = append(b.allies, friend)
 	b.curioEffect(u, GachaCurioEffect{Kind: "borrow"}, 100)
@@ -138,7 +138,7 @@ func TestCurioFrozenDefenseKeepsChoicesAndDoesNotAliasTrainingOrEquipment(t *tes
 }
 
 func TestCurioCleanseSharesAllOrdinaryAilmentsAndClearsPoisonLayers(t *testing.T) {
-	combat, owner, _ := curioCombatFixture(t, "20", "radiant")
+	combat, owner, _ := curioCombatFixture(t, "20", "stellar")
 	owner.Dot, owner.DotT, owner.PoisonLayers = 20, 2, 3
 	owner.SilenceT = 2
 	owner.DefBreak, owner.DefBreakT = 10, 2

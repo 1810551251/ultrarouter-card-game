@@ -150,6 +150,23 @@ test('festival stamp rewards and starter selections celebrate, unsuccessful gues
   assert.equal(h.d.querySelectorAll('#reward-reveal .reward-character img').length,1);
 });
 
+test('only the star pass grant shows its artwork, even when the holder redeems other gifts', t => {
+  const h = fixture(t);
+  const save = {mailbox:{redeemed:{'limited:star_pass_unique':true}}};
+  const drops = ['恭喜获得「星海通行证」','全服唯一 · NO.0001','永久有效，已绑定当前账号。'];
+  h.api.playRewardReceipt('redeem_code', {star_pass_granted:true, save, drops});
+  h.next();
+  const dialog = h.d.querySelector('#reward-reveal');
+  assert.equal(dialog.querySelector('.reward-star-pass img').getAttribute('src'), 'assets/ui/stage3/star-pass.webp');
+  for (const line of drops) assert.ok(dialog.textContent.includes(line));
+  assert.equal(dialog.querySelector('.reward-reveal-item'), null);
+  h.api.closeRewardReveal();
+  h.api.playRewardReceipt('redeem_code', {save, drops:['金币 +10']}, {previous:save});
+  h.next();
+  assert.equal(h.d.querySelector('.reward-star-pass'), null);
+  assert.match(h.d.querySelector('#reward-reveal').textContent, /金币.*×10/);
+});
+
 test('mail all and batched claims share one dismissible receipt', t => {
   const h=fixture(t), batch=h.api.beginRewardReceiptBatch('每日任务收获');
   h.api.playRewardReceipt('mail_all',{drops:['金币 +10']});

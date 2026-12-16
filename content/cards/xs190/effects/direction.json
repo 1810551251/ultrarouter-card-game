@@ -1,0 +1,52 @@
+{
+  "cardId": "xs190",
+  "atlasId": "xs190",
+  "name": "蔺三秋",
+  "element": "star",
+  "role": "caster",
+  "batch": 5,
+  "mechanic": "定听处锁回响 · 合三声三响齐爆",
+  "subPalette": {
+    "key": "star_chime_lavender",
+    "label": "校钟三秋",
+    "primary": "#A884EB",
+    "accent": "#FFF1C7",
+    "tone": "#211A3D",
+    "vignette": "#46367A",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "定听处",
+      "skillText": "记录一个已有回响的目标。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "星紫校钟罗盘在目标脚下定音，三道淡金星弦精准锁定回响频率",
+      "durationMs": 2540,
+      "hitTimes": [
+        1312
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs190-skill-2",
+      "skillName": "合三声",
+      "skillText": "消耗原目标真实3层回响，造成单段300%特攻伤害。",
+      "mood": "rage",
+      "branchTag": "xs190-skill-2-rage",
+      "visualDirection": "星穹三钟虚影齐鸣，三圈紫金交叠音环向心合拢迸发出震彻星空的合鸣重击",
+      "durationMs": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

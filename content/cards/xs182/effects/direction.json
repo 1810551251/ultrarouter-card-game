@@ -1,0 +1,53 @@
+{
+  "cardId": "xs182",
+  "atlasId": "xs182",
+  "name": "柴戎",
+  "element": "earth",
+  "role": "tank",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 空架引目",
+  "subPalette": {
+    "key": "r5_earth_timber_frame",
+    "label": "空架引目",
+    "primary": "#C49456",
+    "accent": "#FFF0C2",
+    "tone": "#261D12",
+    "vignette": "#523C22",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "支空架",
+      "skillText": "支付一份自带木料造侧架2轮，生命为本人22%，全场两份。 【机梦重构】支空架立起机关重壁（单次限伤+假面替死），为万机充能反制星墙！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "玄木空架立起铁壁吸火承伤，与假面替死联手令极限核束手无策",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs182-skill-2",
+      "skillName": "引一眼",
+      "skillText": "由在场空架诱导一次高攻或低血选敌，承受该次攻击。 【机梦重构】引一眼吸火保核并引爆「万机噬梦蜂群齐射」，破盾70%直穿后排！",
+      "mood": "fury",
+      "branchTag": "xs182-skill-2-fury",
+      "visualDirection": "引一眼重架震列破甲碎盾，驱动万机噬梦弹幕轰穿星墙",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

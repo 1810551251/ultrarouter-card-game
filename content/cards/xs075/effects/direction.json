@@ -1,0 +1,53 @@
+{
+  "cardId": "xs075",
+  "atlasId": "xs075",
+  "name": "熊归尺",
+  "element": "steel",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 趾书命丝",
+  "subPalette": {
+    "key": "r5_steel_fate_thread",
+    "label": "趾书命丝",
+    "primary": "#8DA8C9",
+    "accent": "#FF8DA1",
+    "tone": "#1A2230",
+    "vignette": "#353C57",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "趾书",
+      "skillText": "240% 特攻，85% 概率捆绑 1 回合，附狙击标记 2 回合；捆绑成功时，目标与同列另一名敌人连丝线 2 回合。 【控锁重构】对角捆绑+牵命丝并直锁敌方最高攻扣怒破甲，身负双控即刻触发「断拍处决」真伤！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "银钢命丝斜刺贯穿对角捆绑目标，并将敌方最高攻拉入窒息控链",
+      "durationMs": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs075-skill-2",
+      "skillName": "折返",
+      "skillText": "340% 特攻，捆绑 1 回合；对狙击标记者 +60% 并移除标记；对角为空按统一补位。 【控锁重构】折返绝锁剥离敌方65%护盾并引爆「断拍处决」，同队在场直接截断敌方再动拉条！",
+      "mood": "rage",
+      "branchTag": "xs075-skill-2-rage",
+      "visualDirection": "宿命钢丝骤然收紧折返，剥盾引爆断拍处决真伤并截断敌方再动",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

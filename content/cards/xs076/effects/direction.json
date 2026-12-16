@@ -1,0 +1,53 @@
+{
+  "cardId": "xs076",
+  "atlasId": "xs076",
+  "name": "曲泊金",
+  "element": "fire",
+  "role": "assault",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "首嗅前排三连流血 · 封足主邻重击",
+  "subPalette": {
+    "key": "b02_xs076_crimson_hunt",
+    "label": "首嗅封足",
+    "primary": "#EB5244",
+    "accent": "#FFD6A8",
+    "tone": "#2B1516",
+    "vignette": "#632325",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "首嗅",
+      "skillText": "依次对三名敌人各 200% 物攻；第一目标驱散 1 个增益、第二目标流血 1 层、第三目标 -10 怒。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "mood": "fury",
+      "visualDirection": "赤绯猎刃如疾风三连掠过前排，接连划开流血伤痕与炽金火星",
+      "durationMs": 3400,
+      "hitTimes": [
+        900,
+        1500,
+        2100
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs076-skill-2",
+      "skillName": "封足",
+      "skillText": "主目标 330% 物攻，邻格各 150% 物攻；无邻格时不堆回主目标。",
+      "mood": "rage",
+      "visualDirection": "炽红猎爪重踏封锁足迹，暴烈赤金地裂冲击波横扫主目标与相邻阵位",
+      "durationMs": 3300,
+      "hitTimes": [
+        1661
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

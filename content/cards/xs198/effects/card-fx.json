@@ -1,0 +1,98 @@
+{
+  "cardId": "xs198",
+  "batch": 18,
+  "entries": [
+    {
+      "name": "罗瞭望",
+      "skillKey": "skill",
+      "skillName": "挂猎灯",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs198-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch18.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_star_watchtower_hunt",
+      "palette": {
+        "primary": "#B88CF0",
+        "accent": "#FFE694",
+        "tone": "#1F1738",
+        "vignette": "#422F73"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1F1738",
+        "vignette": "#422F73",
+        "rim": "#DBB8FF",
+        "accent": "#FFE694",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "罗瞭望",
+      "skillKey": "xs198-skill-2",
+      "skillName": "合围",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs198-ult-default",
+      "file": "assets/fx/sequence-v2/xs198-skill-2-batch18.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_star_watchtower_hunt",
+      "palette": {
+        "primary": "#B88CF0",
+        "accent": "#FFE694",
+        "tone": "#1F1738",
+        "vignette": "#422F73"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1F1738",
+        "vignette": "#422F73",
+        "rim": "#DBB8FF",
+        "accent": "#FFE694",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

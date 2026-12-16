@@ -1,0 +1,98 @@
+{
+  "cardId": "xs175",
+  "batch": 5,
+  "entries": [
+    {
+      "name": "宋秋汐",
+      "skillKey": "skill",
+      "skillName": "立柜",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs175-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch05.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "time_ledger_teal",
+      "palette": {
+        "primary": "#52C4BE",
+        "accent": "#F7D98C",
+        "tone": "#152E33",
+        "vignette": "#28575E"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#152E33",
+        "vignette": "#28575E",
+        "rim": "#85E3DD",
+        "accent": "#F7D98C",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2380,
+      "hitTimes": [
+        1159
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "宋秋汐",
+      "skillKey": "xs175-skill-2",
+      "skillName": "迟一笔",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs175-ult-default",
+      "file": "assets/fx/sequence-v2/xs175-skill-2-batch05.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "time_ledger_teal",
+      "palette": {
+        "primary": "#52C4BE",
+        "accent": "#F7D98C",
+        "tone": "#152E33",
+        "vignette": "#28575E"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#152E33",
+        "vignette": "#28575E",
+        "rim": "#85E3DD",
+        "accent": "#F7D98C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3450,
+      "hitTimes": [
+        1784
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

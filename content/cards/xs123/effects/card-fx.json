@@ -1,0 +1,424 @@
+{
+  "cardId": "xs123",
+  "batch": 3,
+  "entries": [
+    {
+      "name": "封砚秋",
+      "skillKey": "skill",
+      "skillName": "糯壁",
+      "variant": "guard",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs123-skill-guard",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "star_porcelain_jade",
+      "palette": {
+        "primary": "#B8D6E6",
+        "accent": "#EDB45C",
+        "tone": "#1E2B38",
+        "vignette": "#374F63"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E2B38",
+        "vignette": "#374F63",
+        "rim": "#D4ECFA",
+        "accent": "#EDB45C",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1100
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "封砚秋",
+      "skillKey": "skill",
+      "skillName": "糯壁",
+      "variant": "attack",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs123-skill-attack",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "star_porcelain_jade",
+      "palette": {
+        "primary": "#B8D6E6",
+        "accent": "#EDB45C",
+        "tone": "#1E2B38",
+        "vignette": "#374F63"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E2B38",
+        "vignette": "#374F63",
+        "rim": "#D4ECFA",
+        "accent": "#EDB45C",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1100
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "封砚秋",
+      "skillKey": "skill",
+      "skillName": "糯壁",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs123-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "star_porcelain_jade",
+      "palette": {
+        "primary": "#B8D6E6",
+        "accent": "#EDB45C",
+        "tone": "#1E2B38",
+        "vignette": "#374F63"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E2B38",
+        "vignette": "#374F63",
+        "rim": "#D4ECFA",
+        "accent": "#EDB45C",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1100
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "封砚秋",
+      "skillKey": "xs123-skill-2",
+      "skillName": "压糕斩",
+      "variant": "plain",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs123-ult-plain",
+      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "star_porcelain_jade",
+      "palette": {
+        "primary": "#B8D6E6",
+        "accent": "#EDB45C",
+        "tone": "#1E2B38",
+        "vignette": "#374F63"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E2B38",
+        "vignette": "#374F63",
+        "rim": "#D4ECFA",
+        "accent": "#EDB45C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1950
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "封砚秋",
+      "skillKey": "xs123-skill-2",
+      "skillName": "压糕斩",
+      "variant": "press",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs123-ult-press",
+      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "star_porcelain_jade",
+      "palette": {
+        "primary": "#B8D6E6",
+        "accent": "#EDB45C",
+        "tone": "#1E2B38",
+        "vignette": "#374F63"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E2B38",
+        "vignette": "#374F63",
+        "rim": "#D4ECFA",
+        "accent": "#EDB45C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1950
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "封砚秋",
+      "skillKey": "xs123-skill-2",
+      "skillName": "压糕斩",
+      "variant": "bound",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs123-ult-bound",
+      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "star_porcelain_jade",
+      "palette": {
+        "primary": "#B8D6E6",
+        "accent": "#EDB45C",
+        "tone": "#1E2B38",
+        "vignette": "#374F63"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E2B38",
+        "vignette": "#374F63",
+        "rim": "#D4ECFA",
+        "accent": "#EDB45C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1950,
+        2550
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "封砚秋",
+      "skillKey": "xs123-skill-2",
+      "skillName": "压糕斩",
+      "variant": "breach",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs123-ult-breach",
+      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "star_porcelain_jade",
+      "palette": {
+        "primary": "#B8D6E6",
+        "accent": "#EDB45C",
+        "tone": "#1E2B38",
+        "vignette": "#374F63"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E2B38",
+        "vignette": "#374F63",
+        "rim": "#D4ECFA",
+        "accent": "#EDB45C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1950,
+        3000
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "封砚秋",
+      "skillKey": "xs123-skill-2",
+      "skillName": "压糕斩",
+      "variant": "combined",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs123-ult-combined",
+      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "star_porcelain_jade",
+      "palette": {
+        "primary": "#B8D6E6",
+        "accent": "#EDB45C",
+        "tone": "#1E2B38",
+        "vignette": "#374F63"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E2B38",
+        "vignette": "#374F63",
+        "rim": "#D4ECFA",
+        "accent": "#EDB45C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1950,
+        2550,
+        3000
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "封砚秋",
+      "skillKey": "xs123-skill-2",
+      "skillName": "压糕斩",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs123-ult-default",
+      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "star_porcelain_jade",
+      "palette": {
+        "primary": "#B8D6E6",
+        "accent": "#EDB45C",
+        "tone": "#1E2B38",
+        "vignette": "#374F63"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1E2B38",
+        "vignette": "#374F63",
+        "rim": "#D4ECFA",
+        "accent": "#EDB45C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1950
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs036",
+  "batch": 8,
+  "entries": [
+    {
+      "name": "房晚墨",
+      "skillKey": "skill",
+      "skillName": "寒弓刃",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs036-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch08.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_ice_glass_bow",
+      "palette": {
+        "primary": "#78B9F0",
+        "accent": "#E8F7FF",
+        "tone": "#16243B",
+        "vignette": "#2A4670"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#16243B",
+        "vignette": "#2A4670",
+        "rim": "#A8D4FF",
+        "accent": "#E8F7FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "房晚墨",
+      "skillKey": "xs036-skill-2",
+      "skillName": "玻璃走息",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs036-ult-default",
+      "file": "assets/fx/sequence-v2/xs036-skill-2-batch08.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_ice_glass_bow",
+      "palette": {
+        "primary": "#78B9F0",
+        "accent": "#E8F7FF",
+        "tone": "#16243B",
+        "vignette": "#2A4670"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#16243B",
+        "vignette": "#2A4670",
+        "rim": "#A8D4FF",
+        "accent": "#E8F7FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

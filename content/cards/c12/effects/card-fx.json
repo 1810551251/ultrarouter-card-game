@@ -1,0 +1,53 @@
+{
+  "cardId": "c12",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "苺",
+      "skillKey": "skill",
+      "skillName": "生命花束",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c12-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "c12_life_bouquet",
+      "palette": {
+        "primary": "#66DB8F",
+        "accent": "#FFE6F0",
+        "tone": "#162E21",
+        "vignette": "#28593D"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#162E21",
+        "vignette": "#28593D",
+        "rim": "#96F0B5",
+        "accent": "#FFE6F0",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2700,
+      "hitTimes": [
+        1600
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

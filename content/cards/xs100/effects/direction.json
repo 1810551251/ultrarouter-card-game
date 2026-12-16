@@ -1,0 +1,53 @@
+{
+  "cardId": "xs100",
+  "atlasId": "xs100",
+  "name": "谭滚银",
+  "element": "star",
+  "role": "tank",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 腹坊银机",
+  "subPalette": {
+    "key": "r6_star_silver_workshop",
+    "label": "腹坊银机",
+    "primary": "#9CB2E6",
+    "accent": "#FFF0B8",
+    "tone": "#182038",
+    "vignette": "#314270",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "腹坊",
+      "skillText": "召唤拼装兵 2 回合，继承 20% 施放者最大生命、50% 物攻，每轮末造成 70% 继承物攻；无空位时自身恢复 10% 施放者最大生命。 【星工重构】A卡腹坊机甲坦！召兵立起银星护壁+全员首死替死，轮末星焰齐射破盾！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "腹坊召兵立起银星护壁+全员首死替死，A卡机甲坦撑起神阵",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs100-skill-2",
+      "skillName": "拆仆还力",
+      "skillText": "消耗己方一只拼装兵，各造成 200% 物攻；没有拼装兵时倍率为 140%，不吞同伴本体。 【星工重构】拆仆还力驱动全阵造物发射65%碎盾星焰激光，A卡撑起神阵！",
+      "mood": "rage",
+      "branchTag": "xs100-skill-2-rage",
+      "visualDirection": "拆仆还力驱动全阵造物发射65%碎盾星焰激光，轮末持续清场",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

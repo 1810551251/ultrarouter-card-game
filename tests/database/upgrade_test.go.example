@@ -94,16 +94,32 @@ func reviewAccountAssets(state *model.GachaGameState) map[string]any {
 	return out
 }
 
-func reviewExpectedUpgradeAssets(t *testing.T, old *model.GachaGameState) map[string]any {
+func reviewExpectedUpgradeAssets(t *testing.T, old *model.GachaGameState, original json.RawMessage) map[string]any {
 	t.Helper()
+	// The fixture is also compiled against models that predate gold versioning.
+	var units struct {
+		Gold       int `json:"gold_unit_version"`
+		Investment int `json:"card_investment_edition"`
+	}
+	require.NoError(t, json.Unmarshal(original, &units))
 	expected := reviewAccountAssets(old)
-	expected["gold"] = float64(old.Gold) * 10000
-	mailbox := expected["mailbox"].(map[string]any)
-	if messages, ok := mailbox["messages"].([]any); ok {
-		for _, entry := range messages {
-			if resources, ok := entry.(map[string]any)["resources"].(map[string]any); ok {
-				if gold, ok := resources["gold"].(float64); ok {
-					resources["gold"] = gold * 10000
+	if units.Gold == 1 || (units.Gold == 0 && units.Investment == 2) {
+		expected["gold"] = float64(old.Gold / 10_000)
+		mailbox := expected["mailbox"].(map[string]any)
+		if messages, ok := mailbox["messages"].([]any); ok {
+			for _, entry := range messages {
+				message := entry.(map[string]any)
+				if message["claimed"] == true {
+					continue
+				}
+				if resources, ok := message["resources"].(map[string]any); ok {
+					if gold, ok := resources["gold"].(float64); ok {
+						if amount := int64(gold) / 10_000; amount > 0 {
+							resources["gold"] = float64(amount)
+						} else {
+							delete(resources, "gold")
+						}
+					}
 				}
 			}
 		}
@@ -236,10 +252,17 @@ func reviewExpectedInvestment(prior map[string]any, edition float64) any {
 	investment, _ := prior["investment"].(map[string]any)
 	paid, _ := investment["paid"].(map[string]any)
 	gold, ok := paid["gold"].(float64)
-	if !ok || edition != 1 {
+	if !ok || edition != 2 {
 		return prior["investment"]
 	}
-	paid["gold"] = gold * 10000
+	if amount := int64(gold) / 10_000; amount > 0 {
+		paid["gold"] = float64(amount)
+	} else {
+		delete(paid, "gold")
+		if len(paid) == 0 {
+			delete(investment, "paid")
+		}
+	}
 	return investment
 }
 
@@ -261,7 +284,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					var old model.GachaGameState
 					require.NoError(t, json.Unmarshal(record.Save, &old))
 					state := gachaState(t, record.ID, now)
-					require.Equal(t, reviewExpectedUpgradeAssets(t, &old), reviewAccountAssets(state), "upgrade preserves owned assets at the converted gold and gem denominations")
+					require.Equal(t, reviewExpectedUpgradeAssets(t, &old, record.Save), reviewAccountAssets(state), "upgrade applies the documented gold and gem conversions")
 					again := gachaState(t, record.ID, now)
 					require.Equal(t, reviewAccountAssets(state), reviewAccountAssets(again), "normalization is idempotent")
 					firstJSON, err := json.Marshal(state)
@@ -271,7 +294,8 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					require.JSONEq(t, string(firstJSON), string(againJSON), "new migration bookkeeping is also idempotent")
 					var migrated map[string]any
 					require.NoError(t, json.Unmarshal(firstJSON, &migrated))
-					require.EqualValues(t, 2, migrated["card_investment_edition"])
+					require.EqualValues(t, 2, migrated["gold_unit_version"])
+					require.EqualValues(t, 3, migrated["card_investment_edition"])
 					var original map[string]any
 					require.NoError(t, json.Unmarshal(record.Save, &original))
 					edition, _ := original["card_investment_edition"].(float64)
@@ -342,7 +366,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 						claim := model.GachaActionIntent{Action: "mail_claim", ItemID: &record.MailID, RequestID: uuid.NewString()}
 						paid, err := model.ApplyGachaAction(record.ID, claim, now.Add(3*time.Second))
 						require.NoError(t, err)
-						require.Equal(t, before+300*10000, paid.Save.Gold)
+						require.Equal(t, before+300, paid.Save.Gold)
 						replay, err := model.ApplyGachaAction(record.ID, claim, now.Add(4*time.Second))
 						require.NoError(t, err)
 						reviewRequireReceiptEqual(t, paid, replay)

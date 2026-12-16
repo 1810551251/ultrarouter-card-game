@@ -1,0 +1,53 @@
+{
+  "cardId": "xs119",
+  "atlasId": "xs119",
+  "name": "邰九禾",
+  "element": "star",
+  "role": "control",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 剑塔双禾",
+  "subPalette": {
+    "key": "r7_star_sword_pagoda",
+    "label": "剑塔双禾",
+    "primary": "#B092EB",
+    "accent": "#FFF2B8",
+    "tone": "#1D1838",
+    "vignette": "#3E3173",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "双禾挡灾",
+      "skillText": "获得 1 层技能无效（2 回合），消耗后向最高生命敌人造成 100% 特攻。 【因果重构】双禾挡灾立起双禾星壁（36%限伤+镜影替身），将挡下的爆发存入镜匣反噬！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "双禾挡灾立起双禾星壁（36%限伤），挡下的爆发全额录入境匣",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs119-skill-2",
+      "skillName": "剑塔星",
+      "skillText": "固定种子等概率抽取：剑 280% 物攻 / 塔 180% 特攻并 -30 怒 / 星 160% 特攻并自疗 120%；抽签结果先公开再结算。 【因果重构】剑塔星万剑齐落反转敌方80%护盾为真伤，并引爆「因果倒置」收割敌核！",
+      "mood": "rage",
+      "branchTag": "xs119-skill-2-rage",
+      "visualDirection": "剑塔星万道星剑逆天齐落，反转敌方80%护盾化为穿盾真伤",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

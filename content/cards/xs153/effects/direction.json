@@ -1,0 +1,53 @@
+{
+  "cardId": "xs153",
+  "atlasId": "xs153",
+  "name": "董青箬",
+  "element": "earth",
+  "role": "tank",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 生钉守沿",
+  "subPalette": {
+    "key": "r7_earth_iron_nail",
+    "label": "生钉守沿",
+    "primary": "#C4944B",
+    "accent": "#FFF0C2",
+    "tone": "#261D12",
+    "vignette": "#523C20",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "生钉",
+      "skillText": "在当前格立靴钉2轮。 【磁狱重构】生钉锁死前排并立起生钉岩壁盾（36%限伤），把承受的火力借磁极传导至后排！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "生钉锁死前排立起生钉岩壁盾（36%限伤），将承受火力借磁极传至后排",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs153-skill-2",
+      "skillName": "守沿",
+      "skillText": "己方有钉时，钉格及本人同排邻格队友下次所受直接物伤降低35%。 【磁狱重构】守沿全阵固防并触发「九宫雷桩」碎盾65%+30%破甲与剧毒重伤！",
+      "mood": "rage",
+      "branchTag": "xs153-skill-2-rage",
+      "visualDirection": "守沿全阵固防并触发九宫雷桩碎盾65%+30%破甲与剧毒重伤",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs153-skill-1",
       "name": "生钉",
-      "desc": "在当前格立靴钉2轮。",
+      "desc": "在当前格立靴钉2轮。 【磁狱重构】生钉锁死前排并立起生钉岩壁盾（36%限伤），把承受的火力借磁极传导至后排！",
       "targetDescription": "本人所站岩格",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs153-skill-2",
       "name": "守沿",
-      "desc": "己方有钉时，钉格及本人同排邻格队友下次所受直接物伤降低35%。",
+      "desc": "己方有钉时，钉格及本人同排邻格队友下次所受直接物伤降低35%。 【磁狱重构】守沿全阵固防并触发「九宫雷桩」碎盾65%+30%破甲与剧毒重伤！",
       "targetDescription": "钉格及同段岩沿的一名相邻友方",
       "cooldown": 0,
       "rage": 100,
@@ -113,7 +113,7 @@
         "sha256": "18e1a0c43c05b27465b1dcf41efc9fae94ce43993e17357d3c626d95d1e475a9",
         "width": 1024,
         "height": 1536,
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "file": "portrait.webp",
         "encoding": "lossless-webp"
       },
@@ -189,7 +189,7 @@
         "name": "生钉",
         "type": "小技能",
         "target": "本人所站岩格",
-        "text": "在当前格立靴钉2轮。",
+        "text": "在当前格立靴钉2轮。 【磁狱重构】生钉锁死前排并立起生钉岩壁盾（36%限伤），把承受的火力借磁极传导至后排！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -208,7 +208,7 @@
         "name": "守沿",
         "type": "必杀",
         "target": "钉格及同段岩沿的一名相邻友方",
-        "text": "己方有钉时，钉格及本人同排邻格队友下次所受直接物伤降低35%。",
+        "text": "己方有钉时，钉格及本人同排邻格队友下次所受直接物伤降低35%。 【磁狱重构】守沿全阵固防并触发「九宫雷桩」碎盾65%+30%破甲与剧毒重伤！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -314,8 +314,8 @@
       }
     },
     "mechanic": {
-      "title": "地脉疆界",
-      "summary": "她得自己站完这班，井沿里侧的人才站得稳。",
+      "title": "地脉疆界 · 磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+      "summary": "【南北磁狱 & 九宫雷桩】在前排大盾与后排最高攻间强行钉入磁极：击打星墙造成的75%伤害化为无视护盾防御的磁暴真伤直接传导至后排极限主C！敌方每次开盾立即踩爆「九宫雷桩」遭穿盾炸雷+65%碎盾；叠加30%破甲、剧毒重伤、轮末毒棘齐射与36%单次承伤上限！（克制星墙：星墙开嘲讽挨打反而把75%伤害传导劈死自家主C，开盾即踩雷炸裂；克制极限流：36%铁壁限伤+磁极传伤+主C眩晕捆绑，躲在后排一样被磁暴活活震死）",
       "highlights": [
         "站定",
         "前排",
@@ -348,10 +348,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "self boot",
-    "ultimate": "self rim"
+    "small": "front p170 armor brace",
+    "ultimate": "all p195 armor strip"
   },
   "combatProfile": "company",
+  "round7Overhaul": {
+    "version": 1,
+    "batch": 21,
+    "archetype": "magnet_prison",
+    "archetypeName": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+    "synergyRole": "anchor",
+    "antiStarWall": "星墙开嘲讽挨打反而把75%伤害传导劈死自家主C，开盾即踩雷炸裂",
+    "antiHypercarry": "36%铁壁限伤+磁极传伤+主C眩晕捆绑，躲在后排一样被磁暴活活震死"
+  },
   "cultivationRole": "tank",
   "cultivationSkill": {
     "name": "生钉",

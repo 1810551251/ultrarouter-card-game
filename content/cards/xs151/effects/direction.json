@@ -1,0 +1,53 @@
+{
+  "cardId": "xs151",
+  "atlasId": "xs151",
+  "name": "罗茴",
+  "element": "steel",
+  "role": "support",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 尾牌铁舌",
+  "subPalette": {
+    "key": "r5_steel_iron_tongue",
+    "label": "尾牌铁舌",
+    "primary": "#8BA0BF",
+    "accent": "#FFD08A",
+    "tone": "#1B222E",
+    "vignette": "#36445C",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "摸尾牌",
+      "skillText": "挂钩已工作的可撤机关，自然卸班时收一枚工种痕。 【机梦重构】铁舌收件充能机魂+回血护盾，协同全阵轮末自动蜂群穿盾集火！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "铁舌机簧弹出钢束破甲降攻，同步回收零件充能万机矩阵",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs151-skill-2",
+      "skillName": "收铁舌",
+      "skillText": "提前卸下机关收一旧件，本次卸收只结一次。 【机梦重构】收铁舌引爆万机充能发动穿盾蜂群齐射，破甲20%+碎盾70%直击主核！",
+      "mood": "rage",
+      "branchTag": "xs151-skill-2-rage",
+      "visualDirection": "收铁舌引发全阵蜂群穿盾齐射，轰碎敌盾并重创敌方核心",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

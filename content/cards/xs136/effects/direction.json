@@ -1,0 +1,52 @@
+{
+  "cardId": "xs136",
+  "atlasId": "xs136",
+  "name": "莫观岳",
+  "element": "thunder",
+  "role": "tank",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "隔岭雷眩晕重击 · 两层热衣双层灼烧",
+  "subPalette": {
+    "key": "b02_xs136_ridge_thunder",
+    "label": "隔岭紫雷",
+    "primary": "#F2B84B",
+    "accent": "#FFF2B8",
+    "tone": "#261C3D",
+    "vignette": "#4E377A",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "隔岭雷",
+      "skillText": "260% 物攻，70% 概率眩晕 1 回合；本次受到的最终减伤 -20%。",
+      "mood": "fury",
+      "visualDirection": "金紫山岭落雷劈空而下，轰鸣雷环震慑目标触发强力眩晕",
+      "durationMs": 3200,
+      "hitTimes": [
+        1300,
+        1900
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs136-skill-2",
+      "skillName": "两层热衣",
+      "skillText": "340% 特攻火伤，+2 层灼烧；随后自身速度 -10%（1 回合）。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "mood": "rage",
+      "visualDirection": "雷云化作双层炽金热焰披覆战场，狂雷烈火交织引爆两层灼烧火环",
+      "durationMs": 3550,
+      "hitTimes": [
+        1907
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs148",
+  "atlasId": "xs148",
+  "name": "巴月琴",
+  "element": "star",
+  "role": "caster",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 扶杯星音",
+  "subPalette": {
+    "key": "r6_star_moon_qin",
+    "label": "扶杯星音",
+    "primary": "#A882F5",
+    "accent": "#FFF0A8",
+    "tone": "#1D173B",
+    "vignette": "#3C2F78",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "扶杯",
+      "skillText": "登记已有1至2层回响的敌人。 【雷音重构】扶杯星音挂感电破甲并加速充能「雷音天爆」，压制敌方主C！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "扶杯奏响星穹雷音挂感电破甲，迅速积蓄雷音天爆层数",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs148-skill-2",
+      "skillName": "收梢",
+      "skillText": "消耗该人现有1至2层回响，造成一段（150＋25×实耗层数）%特攻伤害。 【雷音重构】收梢全屏星雷共鸣，三段穿盾天爆碎盾70%并抽干敌阵怒气！",
+      "mood": "rage",
+      "branchTag": "xs148-skill-2-rage",
+      "visualDirection": "收梢满屏星雷共鸣炸裂，三段穿盾震波剥盾70%并抽干敌怒",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

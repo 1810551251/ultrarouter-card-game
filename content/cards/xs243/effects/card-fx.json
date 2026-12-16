@@ -1,0 +1,98 @@
+{
+  "cardId": "xs243",
+  "batch": 17,
+  "entries": [
+    {
+      "name": "唐并盾",
+      "skillKey": "skill",
+      "skillName": "两门相接",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs243-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch17.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_earth_twin_bastion",
+      "palette": {
+        "primary": "#D9A65C",
+        "accent": "#FFF2CC",
+        "tone": "#292014",
+        "vignette": "#594426"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292014",
+        "vignette": "#594426",
+        "rim": "#F0C888",
+        "accent": "#FFF2CC",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "唐并盾",
+      "skillKey": "xs243-skill-2",
+      "skillName": "补最薄的边",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs243-ult-default",
+      "file": "assets/fx/sequence-v2/xs243-skill-2-batch17.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r6_earth_twin_bastion",
+      "palette": {
+        "primary": "#D9A65C",
+        "accent": "#FFF2CC",
+        "tone": "#292014",
+        "vignette": "#594426"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292014",
+        "vignette": "#594426",
+        "rim": "#F0C888",
+        "accent": "#FFF2CC",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

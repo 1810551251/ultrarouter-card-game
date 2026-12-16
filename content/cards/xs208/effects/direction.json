@@ -1,0 +1,53 @@
+{
+  "cardId": "xs208",
+  "atlasId": "xs208",
+  "name": "叶同枝",
+  "element": "plant",
+  "role": "support",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 同枝开花",
+  "subPalette": {
+    "key": "r7_plant_twin_branch",
+    "label": "同枝开花",
+    "primary": "#4CC98E",
+    "accent": "#FFF0C2",
+    "tone": "#122E23",
+    "vignette": "#225942",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "接同枝",
+      "skillText": "站⑤时连接同排相邻2人，生成藤3轮，全队1组；任一端实际获得治疗或数值盾时，另一端得到50%同类收益，每轮各转送1次，盾上限接收者最大生命15%。传送收益不再传送。 【磁狱重构】接同枝同枝转送治疗与护盾并稳守36%限伤防线，敌方动弹即踩雷！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "接同枝同枝转送治疗护盾并稳守36%限伤防线，敌方动弹即踩雷",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs208-skill-2",
+      "skillName": "剪枝开花",
+      "skillText": "藤已存续2次轮末时，消耗藤给两端各25怒并清1个减益；未满时间则治疗两端100%特攻，保留原计时。 【磁狱重构】剪枝开花全队充怒净化回血，同步引爆磁极地牢碎盾65%与眩晕主C！",
+      "mood": "fury",
+      "branchTag": "xs208-skill-2-fury",
+      "visualDirection": "剪枝开花全队充怒净化回血，同步引爆磁极地牢碎盾65%与眩晕主C",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

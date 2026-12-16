@@ -1,0 +1,53 @@
+{
+  "cardId": "xs258",
+  "atlasId": "xs258",
+  "name": "裴换班",
+  "element": "time",
+  "role": "support",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 预写换班",
+  "subPalette": {
+    "key": "r6_time_shift_gate",
+    "label": "预写换班",
+    "primary": "#52C4C4",
+    "accent": "#FFE8A6",
+    "tone": "#122C2E",
+    "vignette": "#225459",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "预写替班",
+      "skillText": "治疗⑥队友150%特攻；本人⑤且处于第1–3轮时，给⑥回营签至第3轮末，消耗后恢复其最大生命30%。回营不是阵亡，不产薪火。 【霜时重构】预写替班大额护盾回血+全队回怒，让「绝对时滞」越打越稳！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "预写替班大额护盾回血+全队回怒，撑起绝对时滞防线",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs258-skill-2",
+      "skillName": "清空通道",
+      "skillText": "给全体80%特攻盾1轮，并清除⑥的1个控制；不重置换班次数。 【霜时重构】清空通道全队护盾净化+引爆霜时反噬碎盾55%与冰冻封场！",
+      "mood": "normal",
+      "branchTag": "xs258-skill-2-normal",
+      "visualDirection": "清空通道全队护盾净化+引爆霜时反噬碎盾55%与冰冻封场",
+      "durationMs": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

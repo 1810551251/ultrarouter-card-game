@@ -73,7 +73,7 @@ body[data-voyage="open"]:not(.in-battle) #subpage-bar:not([hidden]) { display:fl
 /* One scrolling shell; long pages must not be clipped by desktop fixed heights. */
 body:not(.in-battle) #app { height:100dvh; min-height:0; }
 body:not(.in-battle) #pages { flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; padding-bottom:calc(104px + env(safe-area-inset-bottom)); scroll-padding-bottom:110px; }
-body:not(.in-battle) #pages > .page.active:not(#page-stage):not(#page-tower):not(#page-bag):not(#page-squad) { height:auto; min-height:100%; overflow:visible; }
+body:not(.in-battle) #pages > .page.active:not(#page-stage):not(#page-tower):not(#page-bag):not(#page-squad):not(#page-cultivation) { height:auto; min-height:100%; overflow:visible; }
 body:not(.in-battle) #page-squad #owned-list { mask-image:none; -webkit-mask-image:none; }
 @media (min-width:901px) {
   body[data-page="page-squad"]:not(.in-battle) #pages { overflow:hidden; }

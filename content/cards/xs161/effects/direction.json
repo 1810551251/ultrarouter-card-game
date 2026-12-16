@@ -1,0 +1,52 @@
+{
+  "cardId": "xs161",
+  "atlasId": "xs161",
+  "name": "蓝翠微",
+  "element": "plant",
+  "role": "caster",
+  "batch": 5,
+  "mechanic": "点青种梨斑持续掉血 · 合成重斑封疗",
+  "subPalette": {
+    "key": "plant_pear_blight",
+    "label": "青梨翠斑",
+    "primary": "#4CC98A",
+    "accent": "#E0FFB8",
+    "tone": "#132E24",
+    "vignette": "#235943",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "点青",
+      "skillText": "施一层梨斑，每次目标行动末扣施术时20%特攻，共3跳，同来源至多3层。普攻实际损血也补一层，已有重斑时普攻不补种。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "翠青梨叶携荧光毒孢掠过目标，在敌身点染出蔓延生长的青碧梨斑",
+      "durationMs": 2460,
+      "hitTimes": [
+        1212
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs161-skill-2",
+      "skillName": "合成重斑",
+      "skillText": "消耗本人留在原目标的2或3斑，停止旧跳数，对应减疗30%或45%，持续2次目标行动；重斑未退时不能再合。",
+      "mood": "rage",
+      "branchTag": "xs161-skill-2-rage",
+      "visualDirection": "散落青斑骤然收束合流，绽开一朵妖异璀璨的翡翠毒梨花阵重压敌方治疗",
+      "durationMs": 3550,
+      "hitTimes": [
+        1907
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

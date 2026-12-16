@@ -121,7 +121,7 @@ function harness(t, { signedIn = true, responder, url = "https://example.test/ga
       get save(){return SAVE;}, setSave(s){SAVE=s;}, get battle(){return BAT;},
       get running(){return battleRunning;},
       get account(){return SITE_ACCOUNT;},
-      setSleep(fn){sleep=fn;}, setStrike(fn){playStrike=fn; if (window.BattleMotion) window.BattleMotion = { ...window.BattleMotion, beginBattleAction: fn };},
+      setSleep(fn){sleep=fn;}, setStrike(fn){window.BattleMotion = { ...window.BattleMotion, beginBattleAction: fn };},
       battleControl(...args){return battleControl(...args);},
       stopPlayback(){playServerBattle=async()=>{};} };
   `);

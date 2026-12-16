@@ -1,0 +1,53 @@
+{
+  "cardId": "xs218",
+  "atlasId": "xs218",
+  "name": "许轮岗",
+  "element": "time",
+  "role": "support",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 全域换班",
+  "subPalette": {
+    "key": "r7_time_shift_roster",
+    "label": "全域换班",
+    "primary": "#56C4B8",
+    "accent": "#FFF0BD",
+    "tone": "#132C2B",
+    "vignette": "#245752",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "轮岗表",
+      "skillText": "本人⑤且前排3人均为守护时，安排本轮末①→②→③→①循环，按同一快照同时移位；若任一人不可移动，整次取消。轮岗后到下轮末：①首击嘲讽1人1次行动，②每轮首个物攻受击反击60%物攻，③立刻回复自身最大生命8%。 【时劫重构】轮岗表驱动全队无缝换班护阵（38%单次限伤），同步劈落「晴空落雷」碎盾70%！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "轮岗表驱动全队无缝换班护阵（38%限伤），同步劈落晴空落雷碎盾",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs218-skill-2",
+      "skillName": "全域换班",
+      "skillText": "【时劫重构】【觉醒必杀】全域换班！全队大回血套上轮岗时壁盾，同时触发「时劫偷回」让主核再动！",
+      "mood": "normal",
+      "branchTag": "xs218-skill-2-normal",
+      "visualDirection": "全域换班全队回血授轮岗时壁盾，触发时劫偷回让主核再动",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

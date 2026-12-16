@@ -1,0 +1,98 @@
+{
+  "cardId": "xs161",
+  "batch": 5,
+  "entries": [
+    {
+      "name": "蓝翠微",
+      "skillKey": "skill",
+      "skillName": "点青",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs161-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch05.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "plant_pear_blight",
+      "palette": {
+        "primary": "#4CC98A",
+        "accent": "#E0FFB8",
+        "tone": "#132E24",
+        "vignette": "#235943"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132E24",
+        "vignette": "#235943",
+        "rim": "#7FE8B0",
+        "accent": "#E0FFB8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1212
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "蓝翠微",
+      "skillKey": "xs161-skill-2",
+      "skillName": "合成重斑",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs161-ult-default",
+      "file": "assets/fx/sequence-v2/xs161-skill-2-batch05.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "plant_pear_blight",
+      "palette": {
+        "primary": "#4CC98A",
+        "accent": "#E0FFB8",
+        "tone": "#132E24",
+        "vignette": "#235943"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132E24",
+        "vignette": "#235943",
+        "rim": "#7FE8B0",
+        "accent": "#E0FFB8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1907
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

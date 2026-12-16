@@ -1,0 +1,53 @@
+{
+  "cardId": "xs093",
+  "atlasId": "xs093",
+  "name": "濮鳃娘",
+  "element": "water",
+  "role": "assault",
+  "batch": 13,
+  "archetype": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾）",
+  "mechanic": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾） · 涌齿绯潮",
+  "subPalette": {
+    "key": "r6_water_crimson_gill",
+    "label": "涌齿绯潮",
+    "primary": "#3B9FD9",
+    "accent": "#FF6E82",
+    "tone": "#122638",
+    "vignette": "#33243D",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "涌齿",
+      "skillText": "造成 190% 物攻，目标潮湿时额外 60% 物攻。 【血潮重构】涌齿挂潮湿+流血触发「血潮溃堤」，无视星墙剥盾55%并叠加全队血潮狂意！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "涌齿蓝涛裹挟绯红血浪拍碎护盾，铺满潮湿流血并叠加血潮狂意",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs093-skill-2",
+      "skillName": "顺潮追",
+      "skillText": "造成 300% 物攻，击杀后把溢出伤害的 30% 传给同列后排，最多 100% 物攻，不继续溢出。 【血潮重构】顺潮追连斩碎盾75%并附带已损生命18%穿盾血斩，越战越狂！",
+      "mood": "rage",
+      "branchTag": "xs093-skill-2-rage",
+      "visualDirection": "顺潮绯红巨浪滔天连斩，穿盾真伤席卷星墙与残血主核",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

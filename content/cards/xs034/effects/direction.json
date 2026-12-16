@@ -1,0 +1,53 @@
+{
+  "cardId": "xs034",
+  "atlasId": "xs034",
+  "name": "雁十指",
+  "element": "dark",
+  "role": "control",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 百腕毒锁",
+  "subPalette": {
+    "key": "r6_dark_ten_fingers",
+    "label": "百腕毒锁",
+    "primary": "#8F52C7",
+    "accent": "#A6FF94",
+    "tone": "#1B1229",
+    "vignette": "#3B2057",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "壁手扣节",
+      "skillText": "150% 特攻，80% 概率捆绑 1 回合；目标有重压时再 -15 怒。 【毒瘴重构】壁手扣节高血捆绑+「蚀日毒瘴」腐盾55%转毒伤，锁死前排大盾！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "壁手扣节锁死高血大盾并挂蚀日毒瘴腐盾55%反噬",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs034-skill-2",
+      "skillName": "百腕合掌",
+      "skillText": "250% 特攻；目标被捆绑时，额外造成最大生命 5% 的伤害（封顶 150% 特攻，首领封顶 1%），并消耗捆绑。 【毒瘴重构】百腕合掌毒雾绞杀腐盾75%+高攻捆绑，令极限流寸步难行！",
+      "mood": "rage",
+      "branchTag": "xs034-skill-2-rage",
+      "visualDirection": "百腕合掌剧毒影掌合击绞杀，腐盾75%+捆绑碾碎极限流",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

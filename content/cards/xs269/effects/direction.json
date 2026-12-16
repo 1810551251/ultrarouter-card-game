@@ -1,0 +1,53 @@
+{
+  "cardId": "xs269",
+  "atlasId": "xs269",
+  "name": "曹借面",
+  "element": "dark",
+  "role": "support",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 借面撤灯",
+  "subPalette": {
+    "key": "r6_dark_borrowed_veil",
+    "label": "借面撤灯",
+    "primary": "#A87AE0",
+    "accent": "#FFE8C2",
+    "tone": "#1F162E",
+    "vignette": "#422C61",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "借一个影",
+      "skillText": "本人⑤时建立1具镜偶至下轮末，生命为本人最大生命15%，占1个侧翼位；无空位则失败。下一次敌方单体小技能或必杀锁定己方本体时，可把这次锁定改给镜偶，每轮1次；群攻、持续伤害和处决不能改。镜偶被击中后消失，不留零件或薪火。 【毒瘴重构】借一个影护阵回血授盾并扩散「蚀日毒瘴」腐盾55%反噬敌人！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "借一个影护阵回血授盾，顺势将蚀日毒瘴扩散至敌阵",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs269-skill-2",
+      "skillName": "拆面撤灯",
+      "skillText": "撤去本人镜偶，治疗全体100%特攻；若确实撤去未受击镜偶，再清全队各1个减益。不会刷新镜偶改锁次数。 【毒瘴重构】拆面撤灯全队回血净化+腐盾75%剧毒爆发，攻防一体！",
+      "mood": "normal",
+      "branchTag": "xs269-skill-2-normal",
+      "visualDirection": "拆面撤灯全队净化续航并引爆75%腐盾毒瘴重创星墙",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

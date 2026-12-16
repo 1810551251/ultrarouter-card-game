@@ -1,0 +1,98 @@
+{
+  "cardId": "xs100",
+  "batch": 18,
+  "entries": [
+    {
+      "name": "谭滚银",
+      "skillKey": "skill",
+      "skillName": "腹坊",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs100-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch18.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_star_silver_workshop",
+      "palette": {
+        "primary": "#9CB2E6",
+        "accent": "#FFF0B8",
+        "tone": "#182038",
+        "vignette": "#314270"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#182038",
+        "vignette": "#314270",
+        "rim": "#C7D6FA",
+        "accent": "#FFF0B8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "谭滚银",
+      "skillKey": "xs100-skill-2",
+      "skillName": "拆仆还力",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs100-ult-default",
+      "file": "assets/fx/sequence-v2/xs100-skill-2-batch18.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_star_silver_workshop",
+      "palette": {
+        "primary": "#9CB2E6",
+        "accent": "#FFF0B8",
+        "tone": "#182038",
+        "vignette": "#314270"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#182038",
+        "vignette": "#314270",
+        "rim": "#C7D6FA",
+        "accent": "#FFF0B8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

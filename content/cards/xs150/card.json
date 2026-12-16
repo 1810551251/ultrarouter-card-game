@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs150-skill-1",
       "name": "记车口",
-      "desc": "登记已完成工作的机关。其真正损毁可留一件同类零件。",
+      "desc": "登记已完成工作的机关。其真正损毁可留一件同类零件。 【机梦重构】机车轮转为万机充能、回血护盾，敌方每次开星墙护盾即遭万机自动反制碎盾！",
       "targetDescription": "一具仍在工作的友方机关",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs150-skill-2",
       "name": "还转",
-      "desc": "支付同类旧件，机关以60%原强度工作一次。",
+      "desc": "支付同类旧件，机关以60%原强度工作一次。 【机梦重构】还转超频触发「万机噬梦蜂群齐射」，集火破甲并轰碎70%星墙护盾！",
       "targetDescription": "另一具同接口的在场友方机关",
       "cooldown": 0,
       "rage": 100,
@@ -113,7 +113,7 @@
         "sha256": "295fe2f46e0f0484a8b4bc16e05c1c151b3f7dbd5d5a04b667c09c201d6a46f0",
         "width": 1024,
         "height": 1536,
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "file": "portrait.webp",
         "encoding": "lossless-webp"
       },
@@ -195,7 +195,7 @@
         "name": "记车口",
         "type": "小技能",
         "target": "一具仍在工作的友方机关",
-        "text": "登记已完成工作的机关。其真正损毁可留一件同类零件。",
+        "text": "登记已完成工作的机关。其真正损毁可留一件同类零件。 【机梦重构】机车轮转为万机充能、回血护盾，敌方每次开星墙护盾即遭万机自动反制碎盾！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -214,7 +214,7 @@
         "name": "还转",
         "type": "必杀",
         "target": "另一具同接口的在场友方机关",
-        "text": "支付同类旧件，机关以60%原强度工作一次。",
+        "text": "支付同类旧件，机关以60%原强度工作一次。 【机梦重构】还转超频触发「万机噬梦蜂群齐射」，集火破甲并轰碎70%星墙护盾！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -328,8 +328,8 @@
       }
     },
     "mechanic": {
-      "title": "工坊继件",
-      "summary": "先看旧机怎样做工，毁后才留件；那一圈转劲只能交给另一具合机。",
+      "title": "工坊继件 · 梦魇机工（万机蜂群 · 假面替死）",
+      "summary": "【万机噬梦】敌方每次获得护盾或回合结束时，同队≥2名梦魇机工自动召唤蜂群弹幕无视嘲讽集火敌方最高盾与最高攻，附带50%~70%碎盾与破甲睡眠；同队在场时每名友方首次濒死触发【假面替死】保留25%生命并获20%最大生命护盾！（克制星墙：星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设；克制极限流：全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀）",
       "highlights": [
         "登记",
         "零件",
@@ -362,10 +362,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "self registerMachine",
-    "ultimate": "self repeatWork"
+    "small": "highAtk p175 armor strip",
+    "ultimate": "all p190 pierce25 strip"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 11,
+    "archetype": "swarm_nightmare",
+    "archetypeName": "梦魇机工（万机蜂群 · 假面替死）",
+    "synergyRole": "enabler",
+    "antiStarWall": "星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设",
+    "antiHypercarry": "全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "记车口",

@@ -1,0 +1,50 @@
+{
+  "cardId": "xs052",
+  "atlasId": "xs052",
+  "name": "苗燧白",
+  "element": "fire",
+  "role": "support",
+  "batch": 3,
+  "mechanic": "苍青凉火净化 · 余温减伤 / 体力张翼托担自救",
+  "subPalette": {
+    "key": "fire_cool_ember",
+    "label": "苍青凉焰",
+    "primary": "#68DFD4",
+    "accent": "#F8CA82",
+    "tone": "#17393D",
+    "vignette": "#29696E",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "凉火熨伤",
+      "skillText": "【急救】消耗1点凉火体力，先净化1个重伤或周期伤害状态，优先重伤、再取剩余总伤害最高的周期状态；同名状态一次清完。随后恢复220%特攻，并留下凉火余温2次本人行动：下次周期伤害结算降低50%，随后移除；同一时点的所有周期层合计算一次。\n【有限的火焰】体力为0时只能恢复70%特攻，无净化、无余温；不因治疗落空返还体力。凉火不添加普通灼烧，不引爆毒火，余温可被驱散。自动模式优先保留2点供余烬，但有友方生命不高于35%时允许动用预留体力。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "独一无二的苍青凉焰如纱拂过伤者，驱散暗红重伤浊气，化作柔和暖玉余温光环轻覆周身",
+      "durationMs": 2300,
+      "hitTimes": [],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs052-skill-2",
+      "skillName": "张翼托担",
+      "skillText": "【凤凰踢击】消耗100怒气，对固定对角造成240%物攻（异能、意志），65%基础概率眩晕1次行动；一次技能无效同时阻止伤害和控制。\n【两种落点】有体力时出手前选其一：追炎消耗1点，踢击后给生命比例最低友方恢复140%特攻；护航消耗2点，踢击倍率改为190%物攻，己方前排各恢复120%特攻并得到凉火余温。体力不足则仅基础踢击，没有治疗；有前排低于50%生命且体力足够时自动护航，否则追炎。\n【共享节奏】本次治疗不会回体力或重复触发再生，踢击与治疗只占一次行动。异能压制下不能变形施放本招，意志标签不让凤凰形态无视压制。",
+      "mood": "fury",
+      "branchTag": "xs052-skill-2-fury",
+      "visualDirection": "苍青凉焰舒展成一对半透明羽翼光穹横贯战场，暖玉金灰与青白火羽齐扬，一面抚护友军、一面以凉焰余波席卷敌阵",
+      "durationMs": 3600,
+      "hitTimes": [
+        1750
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

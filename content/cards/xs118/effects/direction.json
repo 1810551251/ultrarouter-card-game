@@ -1,0 +1,53 @@
+{
+  "cardId": "xs118",
+  "atlasId": "xs118",
+  "name": "焦檐祖",
+  "element": "star",
+  "role": "tank",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 檐祖窗偶",
+  "subPalette": {
+    "key": "r6_star_eave_citadel",
+    "label": "檐祖窗偶",
+    "primary": "#9C85E0",
+    "accent": "#FFE4A3",
+    "tone": "#1B1736",
+    "vignette": "#382F6E",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "入堡避难",
+      "skillText": "该友方进入城内 1 次行动，不能主动行动、不被常规选中，范围伤害的 30% 由焦檐祖承担；被压制时立即出城。 【星工重构】入堡避难赋予全队坚固护壁（40%限伤）并唤醒「星工天网」反击！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "入堡避难赋予全队坚固护壁（40%限伤）并唤醒星工天网反击",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs118-skill-2",
+      "skillName": "窗偶还手",
+      "skillText": "各 150% 物攻；每只己方召唤物额外发射 50% 继承攻击，最多 2 次。 【星工重构】窗偶还手全屏造物反射穿盾激光碎盾65%，专治极限核强攻！",
+      "mood": "fury",
+      "branchTag": "xs118-skill-2-fury",
+      "visualDirection": "窗偶还手全屏造物反射穿盾激光碎盾65%，专治极限核强攻",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

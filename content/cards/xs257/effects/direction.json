@@ -1,0 +1,53 @@
+{
+  "cardId": "xs257",
+  "atlasId": "xs257",
+  "name": "易虚枝",
+  "element": "dark",
+  "role": "support",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 千盒反噬",
+  "subPalette": {
+    "key": "r7_dark_empty_box",
+    "label": "千盒反噬",
+    "primary": "#8A5CE6",
+    "accent": "#FFB3C6",
+    "tone": "#1B132E",
+    "vignette": "#3D2461",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "先摆空盒",
+      "skillText": "本人⑤时登记虚招1轮，伪装成1次可兑现的技能记录；该记录公开标为“未验”，敌人选择迟滞或拓印它时反制落空并损失20怒，每场最多惩罚2次。正常驱散可拆虚招而不受惩罚，普通伤害照常命中。 【因果重构】先摆空盒设下虚实诈术并偷录敌方护盾，触发「镜界偷技」无视嘲讽反噬主核！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "先摆空盒布下虚实诈术并偷录敌盾入镜匣，令敌方无从下手",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs257-skill-2",
+      "skillName": "千盒反噬",
+      "skillText": "【因果重构】【觉醒必杀】千盒反噬！无视星墙嘲讽直狙敌方最高攻、驱散护盾并引爆因果镜匣反噬！",
+      "mood": "rage",
+      "branchTag": "xs257-skill-2-rage",
+      "visualDirection": "千盒反噬暗紫幻盒吞噬星墙护盾，无视嘲讽直轰敌方极限主C",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

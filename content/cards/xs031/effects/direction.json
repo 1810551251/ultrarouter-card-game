@@ -1,0 +1,53 @@
+{
+  "cardId": "xs031",
+  "atlasId": "xs031",
+  "name": "费青瓷",
+  "element": "thunder",
+  "role": "caster",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 青瓷养雷",
+  "subPalette": {
+    "key": "r5_thunder_porcelain_cloud",
+    "label": "青瓷养雷",
+    "primary": "#5EB2FF",
+    "accent": "#FFF199",
+    "tone": "#142342",
+    "vignette": "#264480",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "杖顶养云",
+      "skillText": "各造成 120% 特攻 雷系伤害，70% 概率感电 2 回合。 【沧雷重构】杖顶雷云直覆后排挂感电，目标带潮湿/寒意时即刻激发无视嘲讽的「沧雷超导链电」！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "杖顶青瓷雷云飘落敌方后排，洒下高频感电电弧并削弱敌防",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs031-skill-2",
+      "skillName": "雷循足迹",
+      "skillText": "各造成 180% 特攻 雷伤；消耗目标感电标记后再打一次 60% 特攻，不触发传导；没有感电时仅第一段。 【沧雷重构】九霄雷弧循湿追踪，引爆全场感电与「沧雷超导」，剥盾55%+抽怒22并麻痹敌方极限主核！",
+      "mood": "rage",
+      "branchTag": "xs031-skill-2-rage",
+      "visualDirection": "九霄苍雷循湿追踪，高压超导链电无视星墙直贯敌方极限主C并麻痹抽怒",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

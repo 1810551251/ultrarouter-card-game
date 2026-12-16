@@ -129,7 +129,7 @@ test("compact portrait switcher lists owned heroes and preserves the selected tr
   const {w,doc,calls}=fixture(t);
   w.GIRLS=[{id:"c01",name:"先行者",rarity:"SR",img:"first.webp"},{id:"c02",name:"守望者",rarity:"SSR",img:"second.webp"},{id:"c03",name:"未拥有",rarity:"SSR",img:"third.webp"}];
   w.SAVE.girls={c01:{star:2,level:15},c02:{star:5,level:22},c03:{star:0,shards:4}};
-  const initial={epoch:1,id:"c01",tab:"training",trainingPanel:"skills",effortMaterial:"effort_advanced"};
+  const initial={epoch:1,id:"c01",tab:"skills",effortMaterial:"effort_advanced"};
   w.navigationWorkshop.set(initial);
   w.paintWorkshop=()=>calls.push(["paint",w.navigationWorkshop.get().id]);
   doc.querySelector("#modal-box").innerHTML=w.workshopHeader(initial,w.GIRLS[0],w.SAVE.girls.c01);
@@ -137,7 +137,7 @@ test("compact portrait switcher lists owned heroes and preserves the selected tr
   assert.equal(doc.querySelectorAll("[data-workshop-hero]").length,2);
   assert.equal(doc.querySelector(".ws-character-picker").open,false);
   doc.querySelector('[data-workshop-hero="c02"]').click();
-  assert.equal(w.navigationWorkshop.get().id,"c02");assert.equal(w.navigationWorkshop.get().trainingPanel,"skills");
+  assert.equal(w.navigationWorkshop.get().id,"c02");assert.equal(w.navigationWorkshop.get().tab,"skills");
   assert.equal(w.navigationWorkshop.get().effortMaterial,"effort_advanced");
   w.cycleWorkshopHero(1);assert.equal(w.navigationWorkshop.get().id,"c01");
   w.switchWorkshopHero("c03");assert.equal(w.navigationWorkshop.get().id,"c01");
@@ -209,7 +209,7 @@ test("breakthrough shortages navigate to the exact ordinary stage, expose both l
   doc.querySelector("[data-material-return]").click();
   assert.equal(doc.body.dataset.page,"page-squad");
   assert.equal(doc.querySelector(".hero-workshop").dataset.cultivationCard,"c01");
-  assert.equal(api.currentWorkshop().trainingPanel,"breakthrough");
+  assert.equal(api.currentWorkshop().tab,"training");
   assert.match(doc.querySelector("[data-break-cost]").textContent,/2 \/ 18 还差 16/);
   assert.equal(api.materialReturnLabel(),"");
   assert.equal(book.stages.v7s1.prize[0].amount,2);
@@ -230,11 +230,11 @@ test("all twenty colored materials have functioning exact-stage destinations and
         assert.equal(doc.querySelector("[data-voy-detail]").dataset.voyDetail,stage);
         assert.equal(api.voyageSession().chapter,6+tier*4);
         assert.equal(api.voyageSession().mode,"story");
-        assert.match(doc.querySelector("[data-voy-home]").getAttribute("aria-label"),/返回.*研修/);
+        assert.match(doc.querySelector("[data-voy-home]").getAttribute("aria-label"),/返回.*突破/);
         api.closeModal();
         doc.querySelector("[data-voy-home]").click();
         assert.equal(doc.querySelector(".hero-workshop").dataset.cultivationCard,"c01");
-        assert.equal(api.currentWorkshop().trainingPanel,"breakthrough");
+        assert.equal(api.currentWorkshop().tab,"training");
       }
     }
   }
@@ -315,8 +315,8 @@ test("Stage 2 shell: 5 primary tabs, subpage return bar, dynamic summon pill, st
   const navBtns = [...doc.querySelectorAll("#navbar .nav-btn")];
   assert.deepEqual(navBtns.map(b => [b.dataset.nav, b.querySelector(".nav-caption")?.textContent]), [
     ["page-home", "港湾"],
-    ["page-squad", "伙伴"],
-    ["page-gacha", "召唤"],
+    ["page-squad", "编队"],
+    ["page-cultivation", "培养"],
     ["page-stage", "出航"],
     ["page-captain", "补给"],
   ]);
@@ -365,6 +365,8 @@ test("Stage 2 shell: 5 primary tabs, subpage return bar, dynamic summon pill, st
   assert.equal(doc.getElementById("res-token-pill").hidden, false);
   assert.equal(doc.getElementById("res-summon-pill").hidden, true);
   w.nav("page-gacha");
+  assert.equal(doc.getElementById("subpage-bar").hidden, false);
+  assert.equal(doc.getElementById("subpage-title").textContent, "召唤");
   assert.equal(doc.getElementById("res-token-pill").hidden, true);
   assert.equal(doc.getElementById("res-summon-pill").hidden, false);
   assert.equal(doc.getElementById("res-summon-label").textContent, "招募券");

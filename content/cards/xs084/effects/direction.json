@@ -1,0 +1,53 @@
+{
+  "cardId": "xs084",
+  "atlasId": "xs084",
+  "name": "桑厘",
+  "element": "thunder",
+  "role": "caster",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 过梁超载",
+  "subPalette": {
+    "key": "r5_thunder_overload_beam",
+    "label": "过梁超载",
+    "primary": "#6E94FF",
+    "accent": "#FFE678",
+    "tone": "#151E3D",
+    "vignette": "#2A3C7A",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "过梁",
+      "skillText": "各造成 160% 特攻 雷伤；感电目标额外失去 10 怒气。 【机梦重构】过梁雷束充能万机并对持盾敌人伤害+40%，迅速叠满蜂群弹幕！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "过梁高能雷束贯穿敌列充能万机，对持盾目标造成巨额破盾伤",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs084-skill-2",
+      "skillName": "超载束",
+      "skillText": "各造成 250% 特攻 雷伤；消耗己方一只支援机时额外 70% 特攻，可选择不消耗，默认保留。 【机梦重构】超载束驱动万机双倍齐射，碎盾70%+破甲直轰敌方最高盾与最高攻！",
+      "mood": "rage",
+      "branchTag": "xs084-skill-2-rage",
+      "visualDirection": "超载束将全场机关推至极限，漫天电磁弹幕轰碎星墙防线",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

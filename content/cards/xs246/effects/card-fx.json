@@ -1,0 +1,98 @@
+{
+  "cardId": "xs246",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "季独奏",
+      "skillKey": "skill",
+      "skillName": "独奏一曲",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs246-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "star_solo_guqin",
+      "palette": {
+        "primary": "#C49AF0",
+        "accent": "#FFF2C9",
+        "tone": "#201936",
+        "vignette": "#453470"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#201936",
+        "vignette": "#453470",
+        "rim": "#DFC2FF",
+        "accent": "#FFF2C9",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2480,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "季独奏",
+      "skillKey": "xs246-skill-2",
+      "skillName": "换气间奏",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs246-ult-default",
+      "file": "assets/fx/sequence-v2/xs246-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "star_solo_guqin",
+      "palette": {
+        "primary": "#C49AF0",
+        "accent": "#FFF2C9",
+        "tone": "#201936",
+        "vignette": "#453470"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#201936",
+        "vignette": "#453470",
+        "rim": "#DFC2FF",
+        "accent": "#FFF2C9",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

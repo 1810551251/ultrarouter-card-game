@@ -1,0 +1,52 @@
+{
+  "cardId": "xs202",
+  "atlasId": "xs202",
+  "name": "秦薪炉",
+  "element": "fire",
+  "role": "support",
+  "batch": 4,
+  "mechanic": "阵位⑤双叶双灰配药（治疗/药毒/净化盾）· 开炉全疗",
+  "subPalette": {
+    "key": "fire_herb_cinder",
+    "label": "行炉叶灰",
+    "primary": "#D97B48",
+    "accent": "#8DF2B5",
+    "tone": "#242921",
+    "vignette": "#4A442E",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "配两味",
+      "skillText": "站⑤时消耗2份药材配药：双叶治疗1名友方180%特攻；双灰对1名敌人造成160%特攻并附毒，每轮40%特攻、持续2轮；叶灰清友方2个减益并给100%特攻盾2轮。不足2份时只获得1份叶，不给免费药效。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "行炉药鼎旋转调和青叶与暖灰，翠绿生机与赤橙炉火交织化作药光落向目标",
+      "durationMs": 2480,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs202-skill-2",
+      "skillName": "开炉",
+      "skillText": "治疗全体100%特攻，获得1叶1灰；库存满时自行选择丢弃旧材，不能把溢出材料转成额外治疗。",
+      "mood": "calm",
+      "branchTag": "xs202-skill-2-calm",
+      "visualDirection": "丹炉大开漫洒清翠药雾与暖金炉辉，拂过全队舒缓伤势并凝出新材光点",
+      "durationMs": 3450,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

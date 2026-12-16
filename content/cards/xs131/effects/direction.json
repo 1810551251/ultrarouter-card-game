@@ -1,0 +1,53 @@
+{
+  "cardId": "xs131",
+  "atlasId": "xs131",
+  "name": "步逢蒲",
+  "element": "fire",
+  "role": "assault",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 燃线红梭",
+  "subPalette": {
+    "key": "r5_fire_seam_ember",
+    "label": "燃线红梭",
+    "primary": "#F05D42",
+    "accent": "#FFD9A0",
+    "tone": "#2E1618",
+    "vignette": "#6E2622",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "轻开线",
+      "skillText": "260% 物攻，破甲 2 回合；目标已有破甲时，改为无视 35% 物防。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【焚毒重构】锁定持盾/高攻目标点燃高伤灼烧并剥除45%护盾，目标带毒时立刻触发「烈毒燃爆」溅射敌阵。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "炽亮朱红火线穿针引燃目标，剥离护盾并留下高热灼痕",
+      "durationMs": 2420,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs131-skill-2",
+      "skillName": "重走旧线",
+      "skillText": "340% 物攻，兽化目标追 60%；攻击后受伤害 +10% 直到下次行动开始。 【焚毒重构】多段穿线烈焰直击敌阵、碎裂85%护盾并引爆「烈毒燃爆」，对持盾与灼烧目标伤害大幅飙升。",
+      "mood": "rage",
+      "branchTag": "xs131-skill-2-rage",
+      "visualDirection": "漫天赤焰经纬交错穿织敌阵，瞬间点燃全屏烈毒燃爆红莲",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

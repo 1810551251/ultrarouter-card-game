@@ -1,0 +1,98 @@
+{
+  "cardId": "xs074",
+  "batch": 4,
+  "entries": [
+    {
+      "name": "郎旦虎",
+      "skillKey": "skill",
+      "skillName": "踏仓霜",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs074-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch04.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "ice_thunder_tiger",
+      "palette": {
+        "primary": "#66B4FF",
+        "accent": "#FFE47A",
+        "tone": "#192247",
+        "vignette": "#323F80"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#192247",
+        "vignette": "#323F80",
+        "rim": "#99CCFF",
+        "accent": "#FFE47A",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1160
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "郎旦虎",
+      "skillKey": "xs074-skill-2",
+      "skillName": "第二雷",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs074-ult-default",
+      "file": "assets/fx/sequence-v2/xs074-skill-2-batch04.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "ice_thunder_tiger",
+      "palette": {
+        "primary": "#66B4FF",
+        "accent": "#FFE47A",
+        "tone": "#192247",
+        "vignette": "#323F80"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#192247",
+        "vignette": "#323F80",
+        "rim": "#99CCFF",
+        "accent": "#FFE47A",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3450,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

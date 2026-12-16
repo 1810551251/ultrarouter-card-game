@@ -231,14 +231,16 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
 		id := state.Squad[0]
-		state.CardInvestmentEdition = 1
-		state.Girls[id].Investment = &model.GachaCardInvestment{Paid: map[string]int{"gold": 500, "field_notes": 2}}
+		state.Gold, state.GoldUnitVersion = 5_000_000_000, 0
+		state.CardInvestmentEdition = 2
+		state.Girls[id].Investment = &model.GachaCardInvestment{Paid: map[string]int{"gold": 5_000_000, "field_notes": 2}}
 		seedGachaState(t, user.Id, state)
 		for range 2 {
 			preview := gachaState(t, user.Id, now)
-			require.Equal(t, 2, preview.CardInvestmentEdition)
-			require.Equal(t, state.Gold, preview.Gold)
-			require.Equal(t, map[string]int{"gold": 5_000_000, "field_notes": 2}, preview.Girls[id].Investment.Paid)
+			require.Equal(t, 3, preview.CardInvestmentEdition)
+			require.Equal(t, 2, preview.GoldUnitVersion)
+			require.Equal(t, 500_000, preview.Gold)
+			require.Equal(t, map[string]int{"gold": 500, "field_notes": 2}, preview.Girls[id].Investment.Paid)
 		}
 		intent := model.GachaActionIntent{Action: "card_rebirth", RequestID: uuid.NewString(), GirlID: &id}
 		result, err := model.ApplyGachaAction(user.Id, intent, now)
@@ -247,7 +249,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, err)
 		requireGachaWireEqual(t, result, replay, "retry must not refund twice")
 		after := gachaState(t, user.Id, now)
-		require.Equal(t, state.Gold+5_000_000, after.Gold)
+		require.Equal(t, 500_500, after.Gold)
 		require.Equal(t, state.Mats["field_notes"]+2, after.Mats["field_notes"])
 		require.Empty(t, after.Girls[id].Investment.Paid)
 	})

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs129",
+  "batch": 16,
+  "entries": [
+    {
+      "name": "夏临丘",
+      "skillKey": "skill",
+      "skillName": "长牙开道",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs129-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch16.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_ice_snow_tusk",
+      "palette": {
+        "primary": "#6BC7F0",
+        "accent": "#F0FCFF",
+        "tone": "#12293B",
+        "vignette": "#224F70"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#12293B",
+        "vignette": "#224F70",
+        "rim": "#9EE0FF",
+        "accent": "#F0FCFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "夏临丘",
+      "skillKey": "xs129-skill-2",
+      "skillName": "雪足压阵",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs129-ult-default",
+      "file": "assets/fx/sequence-v2/xs129-skill-2-batch16.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_ice_snow_tusk",
+      "palette": {
+        "primary": "#6BC7F0",
+        "accent": "#F0FCFF",
+        "tone": "#12293B",
+        "vignette": "#224F70"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#12293B",
+        "vignette": "#224F70",
+        "rim": "#9EE0FF",
+        "accent": "#F0FCFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

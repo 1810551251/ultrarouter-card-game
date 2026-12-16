@@ -180,7 +180,6 @@ test("collection and partner bonuses use ownership, not the four deployed slots"
   const mine = state.girls.c01, girl = catalog.GIRLS.find(entry => entry.id === "c01");
   mine.star = 6;
   state.squad = [];
-  // c01's star route boosts special attack; physical attack keeps level growth only.
   const attack = girl.base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk);
   state.girls.c11 = { ...owned(0, 0), shards: 250 };
   assert.deepEqual(plain(view.codexBonuses()), { hp: 0, atk: 3, def: 0 });
@@ -207,7 +206,7 @@ test("collection and partner bonuses use ownership, not the four deployed slots"
   }
 });
 
-test("fellowships add before the per-stat cap; card star routes describe live effects", context => {
+test("fellowships add before the per-stat cap and card star routes describe live effects", context => {
   const { view, state, document } = workshop(context);
   const hero = catalog.GIRLS.find(girl => girl.id === "c04");
   state.squad = [];
@@ -219,12 +218,12 @@ test("fellowships add before the per-stat cap; card star routes describe live ef
   assert.equal(bonuses.length, 6);
   assert.ok(bonuses.filter(bond => bond.spec.stat === "atk").reduce((total, bond) => total + bond.percent, 0) > rules.bond_cap);
   const rawAtk = hero.base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk);
-  // c04 gains 6%, 5%, and 7% attack at stars 4, 7, and 10, after flat bonuses.
+  // The attack ranks on c04's own route apply after flat collection bonuses.
   assert.equal(view.finalStats(hero.id).atk, Math.round((rawAtk * 1.30 + view.codexBonuses().atk) * 1.18));
   state.girls.c04.star = 9;
   view.openWorkshop("c04");
   const steps = view.starMilestones("c04");
-  assert.deepEqual(plain(steps.map(({star,stat,percent}) => ({star,stat,percent}))), rules.star_growth.routes.c04);
+  assert.deepEqual(plain(steps.map(({star, stat, percent}) => ({star, stat, percent}))), rules.star_growth.routes.c04);
   assert.deepEqual(plain(steps.map(step => step.active)), [true, true, true, true, true, true, false, false, false]);
   for (const step of steps) {
     const node = document.querySelector(`#modal-box [data-star-milestone="${step.star}"]`);
@@ -232,14 +231,14 @@ test("fellowships add before the per-stat cap; card star routes describe live ef
   }
   view.openGirl("c28");
   assert.equal(document.body.dataset.page, "page-codex", "an unowned card opens its atlas dossier");
-  assert.equal(document.querySelectorAll("#codex-detail [data-star-milestone]").length, 4, "an unowned card retains its four design milestones in the codex");
+  assert.equal(document.querySelectorAll("#codex-detail [data-star-milestone]").length, 4, "even an unowned card previews its route in the codex");
   assert.ok(document.querySelector("#modal-mask").classList.contains("hidden"));
 });
 
 test("the item guide includes stellar quality and covers actual equipment and draw pools", () => {
   const tiers = Object.entries(atlas.qualities).sort(([, first], [, second]) => first.rank - second.rank);
-  assert.deepEqual(tiers.map(([id]) => id), ["white", "green", "blue", "purple", "gold", "orange", "red", "radiant", "stellar", "galaxy", "oracle", "apocalypse", "chaos", "genesis", "origin"]);
-  assert.equal(new Set(tiers.map(([, tier]) => tier.color.toLowerCase())).size, 15);
+  assert.deepEqual(tiers.map(([id]) => id), ["white", "green", "blue", "purple", "gold", "orange", "red", "stellar", "galaxy", "apocalypse", "chaos", "origin"]);
+  assert.equal(new Set(tiers.map(([, tier]) => tier.color.toLowerCase())).size, 12);
   for (const [, { name, emblem, color }] of tiers) assert.ok(name && emblem && /^#[a-f\d]{6}$/i.test(color));
   const realIds = [...Object.keys(equipment.materials), ...equipment.slots.map(slot => `gear_${slot.id}`), ...Object.keys(rules.artifacts.gem_sets), "gem_ticket", "chip_ticket", "forge_ore", "training_manual", "weapon_core", "shard_dust", "mat_r", "mat_sr", "mat_ssr"];
   for (const family of Object.keys(rules.artifacts.chip_sets)) for (const index of rules.artifacts.chip_stars.keys()) realIds.push(`${family}_${index + 1}`);
@@ -252,7 +251,7 @@ test("the item guide includes stellar quality and covers actual equipment and dr
   for (const rewards of [equipment.drops.campaign_boss, equipment.drops.rift, equipment.drops.nightmare]) assert.ok(rewards.gear_rivet > 0);
 });
 
-test("the bag shows real forge stock and complete recipes, with distinct rank emblems and five gem cuts", context => {
+test("the bag shows real forge stock and complete recipes, with distinct quality emblems and five gem cuts", context => {
   const { view, state, document } = workshop(context);
   state.mats = { gear_plate: 4, gear_thread: 1, gear_rivet: 0, shard_dust: 9, shard_dust_sr: 13 };
   view.renderBag();
@@ -270,16 +269,14 @@ test("the bag shows real forge stock and complete recipes, with distinct rank em
     box.innerHTML = view.atelierIcon(id);
     return box.firstElementChild;
   };
-  const emblems = new Map();
+  const emblems = new Set();
   for (const [quality, grade] of Object.entries(atlas.qualities)) {
     const [id] = Object.entries(atlas.items).find(([, item]) => item.quality === quality);
     const mark = icon(id);
     assert.ok(mark.getAttribute("aria-label").includes(grade.name));
-    const emblem = mark.querySelector(".at-emblem").dataset.art;
-    if (emblems.has(grade.rank)) assert.equal(emblem,emblems.get(grade.rank),"legacy quality aliases retain the same rank emblem");
-    emblems.set(grade.rank,emblem);
+    emblems.add(mark.querySelector(".at-emblem").dataset.art);
   }
-  assert.equal(new Set(emblems.values()).size, new Set(Object.values(atlas.qualities).map(grade=>grade.rank)).size);
+  assert.equal(emblems.size, Object.keys(atlas.qualities).length);
   const shapes = Object.keys(rules.artifacts.gem_sets).map(id => icon(id).querySelector(".at-plate").getAttribute("style"));
   assert.equal(new Set(shapes).size, 5, "element is shown by the cut, not by the quality frame");
 });
@@ -577,13 +574,14 @@ test("12-star quotes protect next-star shards and the last potential node", cont
 });
 
 test("all 271 cards have two distinct awakening routes tied to their own original skills", context => {
-  const { view, document } = workshop(context);
+  const { view, document } = workshop(context, ["role-effects"]);
   const { cards, paths, layers, node_max, unlock_star } = rules.role_awakening;
   assert.equal(unlock_star, 12);
-  assert.equal(node_max, 5);
-  assert.deepEqual(layers.map(layer => layer.shards), [10, 15, 20, 30, 40, 55, 75, 100, 135, 180]);
-  assert.equal(layers.reduce((cost, layer) => cost + layer.shards * layer.nodes.length * node_max, 0), 9900);
-  assert.equal(layers.at(-1).nodes.at(-1), "crown");
+  assert.equal(node_max, 3);
+  assert.deepEqual(layers.map(layer => layer.shards), [10, 15, 20, 25, 30]);
+  assert.deepEqual(layers.map(layer => layer.nexus_shards), [30, 60, 90, 100, 110]);
+  assert.equal(layers.reduce((cost, layer) => cost + layer.shards * 2 * node_max + layer.nexus_shards, 0), 990);
+  assert.ok(layers.every(layer => layer.nodes.length === 3 && layer.nodes[2] === "nexus"));
   const attributes = new Set(["hp", "atk", "def", "spd", "cr", "cd", "ehr", "res"]);
   for (const [route, spec] of Object.entries(paths)) {
     for (const [key, node] of Object.entries(spec.nodes)) {
@@ -608,6 +606,9 @@ test("all 271 cards have two distinct awakening routes tied to their own origina
       const markup = view.roleAwakeningMarkup(girl.id, owned(12), branch.path);
       assert.ok(markup.includes(source.name), `${girl.id} ${branch.path} must show ${source.name}`);
       assert.ok(markup.includes(branch.name), `${girl.id} ${branch.path} must show ${branch.name}`);
+      for (const effect of document.defaultView.ROLE_AWAKENING_EFFECTS[branch.path]) {
+        assert.ok(markup.includes(effect), `${girl.id} ${branch.path} must show ${effect}`);
+      }
     }
   }
   const preview = document.createElement("section");
@@ -626,8 +627,8 @@ test("role awakening previews stay locked below 12 stars and legacy talents gran
   assert.match(document.querySelector(".ra-origin").textContent, /火焰乱舞/);
   assert.match(document.querySelector(".ra-layer").textContent, /12\s*星/);
   assert.equal(document.querySelectorAll("[data-role-node]:disabled").length, 3);
-  view.previewRoleAwakening("c01", "ember", 9);
-  assert.ok(document.querySelector('[data-role-layer="10"][aria-pressed="true"]'));
+  view.previewRoleAwakening("c01", "ember", 4);
+  assert.ok(document.querySelector('[data-role-layer="5"][aria-pressed="true"]'));
   assert.equal(document.querySelectorAll("[data-role-node]:disabled").length, 3);
   await view.chooseRoleNode("c01", "nova", "core", 1, true);
   card.star = 12;
@@ -657,15 +658,18 @@ test("the first role node requires confirmation and only the server can spend sh
   view.openWorkshop("c01", "talent");
   assert.ok(document.querySelector('[data-workshop-tab="talent"].has-dot'));
   assert.deepEqual([...document.querySelectorAll("[data-role-path] b")].map(label => label.textContent), ["万焰归灯", "舞火传薪"]);
-  assert.match(document.querySelector("details.ra-totals").textContent, /9,?900/);
+  assert.match(document.querySelector("details.ra-totals").textContent, /990 枚/);
   view.previewRoleAwakening("c01", "ember", 1);
   assert.equal(document.querySelectorAll("[data-role-node]:disabled").length, 3);
   view.previewRoleAwakening("c01", "ember", 0);
   assert.ok(document.querySelector('[data-role-path="ember"][aria-pressed="true"]'));
-  assert.equal(document.querySelectorAll("[data-role-node]:enabled").length, 3);
-  assert.match(document.querySelector('[data-role-node="art"]').closest("article").textContent, /0%\s*→\s*\+2\.5%/);
+  assert.equal(document.querySelectorAll("[data-role-node]:enabled").length, 2);
+  assert.ok(document.querySelector('[data-role-node="nexus"]:disabled'));
+  assert.match(document.querySelector('[data-role-node="art"]').closest("article").textContent, /0%\s*→\s*\+6%/);
   const before = structuredClone(state);
   await view.chooseRoleNode("c01", "hunt", "art", 1, true);
+  await view.chooseRoleNode("c01", "ember", "nexus", 1, true);
+  await view.chooseRoleNode("c01", "ember", "ring", 1, true);
   await view.chooseRoleNode("c01", "ember", "art", 1);
   assert.deepEqual(calls, []);
   assert.ok(dialog.querySelector("[data-role-confirm]"));
@@ -675,12 +679,12 @@ test("the first role node requires confirmation and only the server can spend sh
   await view.chooseRoleNode("c01", "ember", "art", 1, true);
   assert.deepEqual(calls, [["talent", { girl_id: "c01", item_id: "ember", choice: "art", count: 1 }]]);
   assert.deepEqual(state, before);
-  Object.assign(card, { talent: "ember", talent_nodes: Array(30).fill(0), shards: 10 });
+  Object.assign(card, { talent: "ember", talent_nodes: Array(15).fill(0), shards: 10 });
   card.talent_nodes[1] = 1;
   view.openWorkshop("c01", "talent");
   assert.equal(document.querySelector("[data-role-path]"), null);
-  assert.match(document.querySelector('[data-role-node="art"]').closest("article").textContent, /2\.5%\s*→\s*\+5%/);
-  assert.equal(view.roleAwakeningEffects(rules.role_awakening, rules.role_awakening.paths.ember, card.talent_nodes).hp, 250);
+  assert.match(document.querySelector('[data-role-node="art"]').closest("article").textContent, /6%\s*→\s*\+12%/);
+  assert.equal(view.roleAwakeningEffects(rules.role_awakening, rules.role_awakening.paths.ember, card.talent_nodes).atk, 600);
   await view.chooseRoleNode("c01", "nova", "core", 2, true);
   await view.chooseRoleNode("c01", "ember", "art", 1, true);
   await view.chooseRoleNode("c01", "ember", "art", 2);
@@ -692,7 +696,7 @@ test("the first role node requires confirmation and only the server can spend sh
 
 test("role awakening receipts close the confirmation, unlock the next layer and refresh the shard balance", async context => {
   const { state, view, document } = workshop(context, ["experience", "workshop-overlays"]);
-  Object.assign(state.girls.c01, { star: 12, shards: 165 });
+  Object.assign(state.girls.c01, { star: 12, shards: 105 });
   const requests = [];
   let accept;
   view.Store.submitPendingAction = pending => {
@@ -701,7 +705,7 @@ test("role awakening receipts close the confirmation, unlock the next layer and 
   };
   const receipt = (revision, ranks, shards) => {
     const save = structuredClone(state);
-    Object.assign(save.girls.c01, { talent: "nova", talent_nodes: [...ranks, ...Array(30-ranks.length).fill(0)], shards });
+    Object.assign(save.girls.c01, { talent: "nova", talent_nodes: [...ranks, ...Array(15-ranks.length).fill(0)], shards });
     return { save, revision };
   };
   view.openWorkshop("c01", "talent");
@@ -711,30 +715,56 @@ test("role awakening receipts close the confirmation, unlock the next layer and 
   await view.chooseRoleNode("c01", "nova", "core", 1, true);
   assert.equal(requests.length, 1);
   assert.ok(document.querySelector("[data-role-path]"));
-  accept(receipt(1, [1], 155));
+  accept(receipt(1, [1], 95));
   await first;
   assert.equal(document.querySelector("[data-role-confirm]"), null);
   assert.equal(document.querySelector("[data-role-path]"), null);
-  assert.match(document.querySelector(".ra-title").textContent, /1\/150.*155/);
-  view.Store.applyState(receipt(14, [5, 5, 4], 25));
+  assert.match(document.querySelector(".ra-title").textContent, /1\/35.*95/);
+  assert.match(document.querySelector("[data-role-ring]").textContent, /80 枚/);
+  view.Store.applyState(receipt(6, [3, 3, 0], 45));
   view.openWorkshop("c01", "talent");
-  document.querySelector('[data-role-node="spark"]').focus();
-  const last = view.chooseRoleNode("c01", "nova", "spark", 15);
-  accept(receipt(15, [5, 5, 5], 15));
+  document.querySelector('[data-role-node="nexus"]').focus();
+  assert.equal(document.querySelectorAll("[data-role-node]:enabled").length, 1);
+  assert.equal(document.querySelector('[data-material-source="shards:c01"]'), null);
+  assert.match(document.querySelector('[data-role-node="nexus"]').textContent, /30 枚/);
+  const last = view.chooseRoleNode("c01", "nova", "nexus", 7);
+  accept(receipt(7, [3, 3, 1], 15));
   await last;
   assert.ok(document.querySelector('[data-role-layer="2"][aria-pressed="true"]'));
-  assert.equal(document.activeElement.dataset.roleNode, "core");
-  assert.equal(document.querySelectorAll("[data-role-node]:enabled").length, 3);
+  assert.equal(document.activeElement.dataset.roleNode, "spark");
+  assert.equal(document.querySelectorAll("[data-role-node]:enabled").length, 2);
   assert.ok(document.querySelector('[data-workshop-tab="talent"].has-dot'));
   assert.match(document.querySelector('[data-role-node="crest"]').textContent, /15 枚/);
-  const next = view.chooseRoleNode("c01", "nova", "crest", 16);
-  accept(receipt(16, [5, 5, 5, 0, 1], 0));
+  const next = view.chooseRoleNode("c01", "nova", "crest", 8);
+  accept(receipt(8, [3, 3, 1, 0, 1], 0));
   await next;
-  assert.deepEqual(requests.map(request => request.count), [1, 15, 16]);
+  assert.deepEqual(requests.map(request => request.count), [1, 7, 8]);
   assert.equal(document.querySelectorAll("[data-role-node]:enabled").length, 0);
   assert.equal(document.querySelector('[data-workshop-tab="talent"].has-dot'), null);
   assert.match(document.querySelector('[data-material-source="shards:c01"]').textContent, /0\/15/);
-  assert.match(document.querySelector(".ra-title").textContent, /16\/150.*×0/);
+  assert.match(document.querySelector(".ra-title").textContent, /8\/35.*×0/);
+});
+
+test("one-click ring requires a route lock, submits the next point, and applies only the server receipt", async context => {
+  const { state, view, document } = workshop(context, ["experience", "workshop-overlays"]);
+  const card = state.girls.c01, requests = [];
+  Object.assign(card, {star:12, shards:240});
+  view.openWorkshop("c01", "talent");
+  view.Store.mutate = async (action, fields) => {
+    requests.push([action, plain(fields)]);
+    Object.assign(card, {talent: "nova", talent_nodes:[3, 3, 1, ...Array(12).fill(0)], shards:150});
+    return {save:state};
+  };
+  await view.chooseRoleNode("c01", "nova", "ring", 1);
+  assert.equal(requests.length, 0);
+  assert.match(document.querySelector("#ws-submodal").textContent, /90 枚.*整卡重生/s);
+  assert.equal(card.shards, 240);
+  await view.chooseRoleNode("c01", "nova", "ring", 1, true);
+  assert.deepEqual(requests, [["talent", {girl_id:"c01", item_id:"nova", choice:"ring", count:1}]]);
+  assert.equal(document.querySelector("[data-role-confirm]"), null);
+  assert.equal(document.querySelector("[data-role-path]"), null);
+  assert.match(document.querySelector('[data-role-ring="2"]').textContent, /150 枚/);
+  assert.match(document.querySelector(".ra-title").textContent, /7\/35.*150/);
 });
 
 test("a late role awakening receipt leaves another card's open route preview intact", async context => {
@@ -751,7 +781,7 @@ test("a late role awakening receipt leaves another card's open route preview int
   await view.chooseRoleNode("c04", "pierce", "core", 1);
   const confirmation = document.querySelector("#ws-submodal [data-role-confirm]");
   assert.ok(confirmation);
-  Object.assign(state.girls.c01, { talent: "nova", talent_nodes: [1, ...Array(29).fill(0)], shards: 0 });
+  Object.assign(state.girls.c01, { talent: "nova", talent_nodes: [1, ...Array(14).fill(0)], shards: 0 });
   accept({save:state});
   await first;
   assert.equal(document.querySelector("#ws-submodal [data-role-confirm]"), confirmation);
@@ -760,29 +790,47 @@ test("a late role awakening receipt leaves another card's open route preview int
 });
 
 test("each completed awakening layer advances shard prices and the last point finishes personal stat bonuses", context => {
-  const { view, state, document } = workshop(context), card = state.girls.c01;
+  const { view, state, document } = workshop(context, ["role-effects"]), card = state.girls.c01;
   const girl = view.GIRLS.find(entry => entry.id === "c01");
   const panel = document.createElement("section"), awakening = rules.role_awakening;
-  Object.assign(card, { star: 12, shards: 1000, talent: "nova", talent_nodes: Array(30).fill(0) });
+  Object.assign(card, { star: 12, shards: 1000, talent: "nova", talent_nodes: Array(15).fill(0) });
   card.talent_nodes[0] = 1;
-  assert.deepEqual(plain(view.roleAwakeningEffects(awakening, awakening.paths.nova, card.talent_nodes)), { atk: 160 });
+  assert.deepEqual(plain(view.roleAwakeningEffects(awakening, awakening.paths.nova, card.talent_nodes)), { atk: 700 });
   for (let tier = 1; tier <= awakening.layers.length; tier++) {
-    for (const points of [tier * 15 - 1, tier * 15]) {
-      card.talent_nodes = Array.from({ length: 30 }, (_, index) => Math.max(0, Math.min(5, points - index * 5)));
-      const finished = Math.floor(points / 15);
+    for (const nexus of [0, 1]) {
+      card.talent_nodes = awakening.layers.flatMap((_, i) => i < tier ? [3, 3, i === tier-1 ? nexus : 1] : [0, 0, 0]);
+      const finished = tier - 1 + nexus;
       panel.innerHTML = view.roleAwakeningMarkup("c01", card);
       assert.equal(panel.querySelectorAll(".ra-track .is-full").length, finished);
-      assert.equal(panel.querySelectorAll("[data-role-node]:enabled").length, points === 150 ? 0 : points % 15 ? 1 : 3);
-      assert.equal(view.shardReserve(girl, card), awakening.layers[finished]?.shards || 0);
+      assert.equal(panel.querySelectorAll("[data-role-node]:enabled").length, finished === 5 ? 0 : nexus ? 2 : 1);
+      assert.equal(view.shardReserve(girl, card), nexus ? awakening.layers[finished]?.shards || 0 : awakening.layers[finished].nexus_shards);
     }
   }
   view.openWorkshop("c01", "talent");
   assert.ok(document.querySelector('[data-role-node="crown"]:disabled'));
-  assert.deepEqual(plain(view.roleAwakeningEffects(awakening, awakening.paths.nova, card.talent_nodes)), { atk: 7400, cd: 40, spd: 1400, hp: 3500, cr: 15, def: 1800 });
-  assert.match(document.querySelector(".ra-title").textContent, /150\/150/);
+  assert.deepEqual(plain(view.roleAwakeningEffects(awakening, awakening.paths.nova, card.talent_nodes)), { atk: 11100, cd: 78, spd: 1800, hp: 3600, cr: 30, def: 3000 });
+  assert.match(document.querySelector(".ra-title").textContent, /35\/35/);
+  assert.match(document.querySelector("div.ra-totals").textContent, /每溢出 1 点暴击率转化为 1.5 点暴伤/);
+  assert.equal(document.querySelectorAll("details.ra-totals p > b").length, 5);
+  assert.match(document.querySelector(".ra-secondary").textContent, /星冕已觉醒.*副轨微光.*舞火传薪/);
   assert.equal(document.querySelector('[data-workshop-tab="talent"].has-dot'), null);
   assert.equal(document.querySelector('[data-material-source="shards:c01"]'), null);
   assert.equal(view.shardReserve(girl, card), 0);
+});
+
+test("nova converts excess crit at the fourth nexus and uses the server's final stats directly", context => {
+  const { view, state } = workshop(context);
+  const card = state.girls.c01;
+  Object.assign(card, { star: 12, talent: "nova", talent_nodes: [3,3,1, 3,3,1, 3,3,1, 3,3,0, 0,0,0] });
+  const baseline = view.finalStats("c01");
+  card.sigil = "boost";
+  state.sigils.boost = { family: "ember", affixes: { cr: 105 - baseline.cr } };
+  assert.equal(view.finalStats("c01").cr, 100);
+  assert.equal(view.finalStats("c01").cd, baseline.cd);
+  card.talent_nodes[11] = 1;
+  assert.equal(view.finalStats("c01").cd, baseline.cd + 8);
+  state.card_power = { c01: { stats: { cr: 100, cd: 314 } } };
+  assert.deepEqual(plain(view.finalStats("c01")), { cr: 100, cd: 314 });
 });
 
 test("growth controls send only intents and a rejected or missing receipt never spends locally", async context => {
@@ -830,8 +878,7 @@ test("artifact sets use equipped pieces on one card, accumulate thresholds and s
   assert.deepEqual(plain(view.artifactBonuses(hero)), { hp: 0, atk: 15, def: 0, spd: 1, cr: 6, cd: 0 });
   const mixed = view.finalStats("c01");
   assert.ok(mixed.atk < full.atk);
-  const baseSpeed = catalog.GIRLS.find(girl=>girl.id==='c01').base.spd * (1 + 59 * catalog.GROWTH.levelStatGrow.spd);
-  // The 3% and 4% star bonuses apply after gem and set additions, before rounding.
+  const baseSpeed = catalog.GIRLS.find(girl => girl.id === "c01").base.spd * (1 + 59 * catalog.GROWTH.levelStatGrow.spd);
   assert.equal(full.spd, Math.round(baseSpeed * 1.07));
   assert.equal(mixed.spd, Math.round((baseSpeed + 4 + equipment.refinement.gems.wind.base) * 1.07));
   assert.equal(mixed.cd, full.cd - 24);

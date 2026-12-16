@@ -1,0 +1,53 @@
+{
+  "cardId": "xs224",
+  "atlasId": "xs224",
+  "name": "邵穿云",
+  "element": "steel",
+  "role": "assault",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 穿云量尽",
+  "subPalette": {
+    "key": "r6_steel_cloud_ruler",
+    "label": "穿云量尽",
+    "primary": "#6EB2DE",
+    "accent": "#FFF2B0",
+    "tone": "#142636",
+    "vignette": "#264B6B",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "穿云尺",
+      "skillText": "站③时对前排1人造成170%物攻伤害，并对其同列后排造成60%物攻的贯穿段；后排单独按自己的防御结算，不继承前排减伤。其他格只有前段。 【破壁重构】穿云尺贯穿前排星墙直伤后排主C，触发「破壁贯星」碎盾85%！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "穿云尺贯穿前排星墙直伤后排主C，触发破壁贯星碎盾85%",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs224-skill-2",
+      "skillName": "量到尽头",
+      "skillText": "对1列两人各造成210%物攻伤害；不绕过无效，单人列仍只结算1段。 【破壁重构】量到尽头整列穿云破壁，震碎护盾引爆「星壁崩塌」绝杀单核！",
+      "mood": "rage",
+      "branchTag": "xs224-skill-2-rage",
+      "visualDirection": "量到尽头整列穿云破壁，震碎护盾引爆星壁崩塌绝杀单核",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

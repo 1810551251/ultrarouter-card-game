@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs167-skill-1",
       "name": "试片",
-      "desc": "用随身两份釉样之一标定目标硬壳。",
+      "desc": "用随身两份釉样之一标定目标硬壳。 【机梦重构】试片挂硬壳釉纹并充能万机，敌方每次叠盾即被万机反制碎盾！",
       "targetDescription": "一名敌方本体",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs167-skill-2",
       "name": "攒纹",
-      "desc": "在已验壳叩两纹。普攻命中该壳也添一纹，三纹开片清层，追80%特攻、双防降低20%两次目标行动。",
+      "desc": "在已验壳叩两纹。普攻命中该壳也添一纹，三纹开片清层，追80%特攻、双防降低20%两次目标行动。 【机梦重构】攒纹开片引爆「万机噬梦齐射」，瞬间剥碎70%护盾并叠满破甲！",
       "targetDescription": "一名仍有硬釉的敌方",
       "cooldown": 0,
       "rage": 100,
@@ -113,7 +113,7 @@
         "sha256": "4b45b2c25f86087c69c71c0976ef22ef67bec34300bc19a2d9dec10015e2566c",
         "width": 1024,
         "height": 1536,
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "file": "portrait.webp",
         "encoding": "lossless-webp"
       },
@@ -189,7 +189,7 @@
         "name": "试片",
         "type": "小技能",
         "target": "一名敌方本体",
-        "text": "用随身两份釉样之一标定目标硬壳。",
+        "text": "用随身两份釉样之一标定目标硬壳。 【机梦重构】试片挂硬壳釉纹并充能万机，敌方每次叠盾即被万机反制碎盾！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -208,7 +208,7 @@
         "name": "攒纹",
         "type": "必杀",
         "target": "一名仍有硬釉的敌方",
-        "text": "在已验壳叩两纹。普攻命中该壳也添一纹，三纹开片清层，追80%特攻、双防降低20%两次目标行动。",
+        "text": "在已验壳叩两纹。普攻命中该壳也添一纹，三纹开片清层，追80%特攻、双防降低20%两次目标行动。 【机梦重构】攒纹开片引爆「万机噬梦齐射」，瞬间剥碎70%护盾并叠满破甲！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -320,8 +320,8 @@
       }
     },
     "mechanic": {
-      "title": "釉裂破甲",
-      "summary": "一盏、一层壳、三道真纹；碎松之后的窗口留给同伴加工。",
+      "title": "釉裂破甲 · 梦魇机工（万机蜂群 · 假面替死）",
+      "summary": "【万机噬梦】敌方每次获得护盾或回合结束时，同队≥2名梦魇机工自动召唤蜂群弹幕无视嘲讽集火敌方最高盾与最高攻，附带50%~70%碎盾与破甲睡眠；同队在场时每名友方首次濒死触发【假面替死】保留25%生命并获20%最大生命护盾！（克制星墙：星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设；克制极限流：全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀）",
       "highlights": [
         "釉纹",
         "三层开片",
@@ -354,10 +354,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "one shell",
-    "ultimate": "shell glaze2"
+    "small": "front m170 armor strip",
+    "ultimate": "all m200 pierce30 armor"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 11,
+    "archetype": "swarm_nightmare",
+    "archetypeName": "梦魇机工（万机蜂群 · 假面替死）",
+    "synergyRole": "breaker",
+    "antiStarWall": "星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设",
+    "antiHypercarry": "全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀"
+  },
   "cultivationRole": "adps",
   "cultivationSkill": {
     "name": "试片",

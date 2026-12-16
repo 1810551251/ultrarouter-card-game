@@ -1,0 +1,98 @@
+{
+  "cardId": "xs236",
+  "batch": 22,
+  "entries": [
+    {
+      "name": "顾烟筒",
+      "skillKey": "skill",
+      "skillName": "雾留后街",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs236-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch22.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_dark_abyss_smoke",
+      "palette": {
+        "primary": "#8A52F0",
+        "accent": "#E0C2FF",
+        "tone": "#150F2B",
+        "vignette": "#331A66"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#150F2B",
+        "vignette": "#331A66",
+        "rim": "#B588FF",
+        "accent": "#E0C2FF",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "顾烟筒",
+      "skillKey": "xs236-skill-2",
+      "skillName": "永夜烟笼·维度吞噬",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs236-ult-default",
+      "file": "assets/fx/sequence-v2/xs236-skill-2-batch22.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_dark_abyss_smoke",
+      "palette": {
+        "primary": "#8A52F0",
+        "accent": "#E0C2FF",
+        "tone": "#150F2B",
+        "vignette": "#331A66"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#150F2B",
+        "vignette": "#331A66",
+        "rim": "#B588FF",
+        "accent": "#E0C2FF",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3700,
+      "hitTimes": [
+        1920
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

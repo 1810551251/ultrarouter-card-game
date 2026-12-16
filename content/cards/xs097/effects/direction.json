@@ -1,0 +1,53 @@
+{
+  "cardId": "xs097",
+  "atlasId": "xs097",
+  "name": "尹螺红",
+  "element": "steel",
+  "role": "sniper",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 螺红侧切",
+  "subPalette": {
+    "key": "r6_steel_crimson_spiral",
+    "label": "螺红侧切",
+    "primary": "#D95B6E",
+    "accent": "#D6EDFF",
+    "tone": "#241621",
+    "vignette": "#54263B",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "侧切",
+      "skillText": "造成 140% 物攻；梁荻青在场时伤害 +20%。 【破壁重构】B卡后排神狙！侧切无视嘲讽直狙后排主C+全队供怒并碎盾85%！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "侧切无视嘲讽直狙后排主C并碎盾85%，B卡后排神狙",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs097-skill-2",
+      "skillName": "接右手",
+      "skillText": "此人完成小技能后，尹螺红下次普攻附带 20% 物攻；上限一次，不叠成永久增攻。 【破壁重构】接右手精准点杀极限核并引发「星壁崩塌」，小身板拆穿顶级大盾！",
+      "mood": "rage",
+      "branchTag": "xs097-skill-2-rage",
+      "visualDirection": "接右手觉醒全屏穿盾点杀极限核并引发星壁崩塌、全队供怒",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

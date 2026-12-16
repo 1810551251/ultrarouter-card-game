@@ -1,0 +1,53 @@
+{
+  "cardId": "xs149",
+  "atlasId": "xs149",
+  "name": "谢绛",
+  "element": "time",
+  "role": "support",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 换候时签",
+  "subPalette": {
+    "key": "r6_time_crimson_tally",
+    "label": "换候时签",
+    "primary": "#66BFB5",
+    "accent": "#FFBF85",
+    "tone": "#182B2B",
+    "vignette": "#33524E",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "试干",
+      "skillText": "登记一个已有墨印的目标。 【霜时重构】试干时序净化续航+铺减速降攻，稳固40%单次限伤防线！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "试干时序净化续航+铺减速降攻，稳固40%单次限伤防线",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs149-skill-2",
+      "skillName": "换候签",
+      "skillText": "移一印给怒气最高的无印敌人，来源、代价与剩余时限随印转移。 【霜时重构】换候签全队充怒回血并触发「绝对时滞」穿盾冰爆抽怒！",
+      "mood": "fury",
+      "branchTag": "xs149-skill-2-fury",
+      "visualDirection": "换候签全队充怒回血并触发绝对时滞穿盾冰爆抽怒",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

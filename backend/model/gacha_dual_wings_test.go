@@ -88,8 +88,16 @@ func TestDualWingsLocksCompleteTeamsAndRejectsStaleIntents(t *testing.T) {
 }
 
 func TestDualWingsReplacementKeepsOnlyOriginalMembersOnFrozenTalents(test *testing.T) {
-	for _, path := range []string{"power", "nova"} {
-		test.Run(path, func(test *testing.T) {
+	for _, tc := range []struct {
+		name, path string
+		nodes      []int
+		bonus      gachaRoleBonus
+	}{
+		{"power", "power", nil, nil},
+		{"legacy_nova", "nova", append([]int{5}, make([]int, 29)...), gachaRoleBonus{"atk": 800}},
+		{"nova", "nova", append([]int{3, 3, 1}, make([]int, 12)...), gachaRoleBonus{"atk": 2100, "cd": 18, "spd": 300}},
+	} {
+		test.Run(tc.name, func(test *testing.T) {
 			state, now := dispatchTestState(test)
 			state.ProgressionRules = DefaultGachaProgressionConfig()
 			require.NoError(test, normalizeGachaProgression(state, now, state.ProgressionRules))
@@ -102,11 +110,7 @@ func TestDualWingsReplacementKeepsOnlyOriginalMembersOnFrozenTalents(test *testi
 			wings.Phase, wings.Rules, wings.Mechanic = 1, &gachaDualTiers[0], wings.Candidates[0]
 			outgoing, incoming, revision := wings.Week+":c04", "c01", wings.Revision
 			card := roleNodeTestState(incoming).Girls[incoming]
-			card.Talent = path
-			if path == "nova" {
-				card.TalentNodes = make([]int, 30)
-				card.TalentNodes[0] = 5
-			}
+			card.Talent, card.TalentNodes = tc.path, tc.nodes
 			state.Girls[incoming] = card
 			intent := GachaActionIntent{Action: "dual_replace", Count: &revision, ItemID: &outgoing, GirlID: &incoming}
 			require.NoError(test, applyDualWings(state, intent, &GachaActionResult{}, now))
@@ -119,11 +123,7 @@ func TestDualWingsReplacementKeepsOnlyOriginalMembersOnFrozenTalents(test *testi
 			require.NoError(test, err)
 			require.Zero(test, units[0].skillBoost)
 			require.InDelta(test, .05, units[1].skillBoost, 1e-9)
-			if path == "nova" {
-				require.Equal(test, gachaRoleBonus{"atk": 800}, frozen.roleAwakeningBonus(0))
-			} else {
-				require.Empty(test, frozen.roleAwakeningBonus(0))
-			}
+			require.Equal(test, tc.bonus, frozen.roleAwakeningBonus(0))
 		})
 	}
 }

@@ -603,7 +603,7 @@
         "text": "赤紫两色一同蹭上他的衣角，他得自己先挨那一下，燕尾服和看戏人的衣服没有两样。"
       }
     ],
-    "designNote": "基础属性按实测代际预算校准，技能已有具体结算数值；本卡复杂机制仍待实现，不计入已实装SSR胜率。",
+    "designNote": "实装普通中毒与灼烧的逐层消费、赤哄扩面、空座及收场。6星专精在反应命中后施加重伤。",
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "蓝灰为主，雾紫为辅，绯红与月白点缀",
@@ -621,7 +621,7 @@
     "skillRevision": {
       "id": "skill-optimization-2026-11-29",
       "source": "技能优化.md",
-      "status": "design-updated",
+      "status": "implemented",
       "skillCount": 4
     },
     "numericRevision": {
@@ -715,8 +715,8 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "col m140",
-    "ultimate": "front m180 silence65"
+    "small": "col m140 poisonFire",
+    "ultimate": "front emptySeats"
   },
   "combatProfile": "company",
   "cultivationRole": "adps",

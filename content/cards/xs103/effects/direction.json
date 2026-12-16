@@ -1,0 +1,53 @@
+{
+  "cardId": "xs103",
+  "atlasId": "xs103",
+  "name": "衡见素",
+  "element": "steel",
+  "role": "tank",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 裁身碎线",
+  "subPalette": {
+    "key": "r5_steel_tailor_seam",
+    "label": "裁身碎线",
+    "primary": "#85A3BA",
+    "accent": "#FFB5C2",
+    "tone": "#1B232B",
+    "vignette": "#3A4352",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "裁身刃",
+      "skillText": "造成 190% 物攻，破甲 2 回合；自身物理减伤 +20% 持续 1 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【逆衡重构】裁身刃破甲裂盾并窃取45%护盾，无视嘲讽直追敌方主C。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "冷钢裁身刃破甲裂盾并窃取护盾，直逼敌方最高攻",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs103-skill-2",
+      "skillName": "碎线",
+      "skillText": "各造成 250% 物攻；有流血者额外承受 50% 物攻；破甲不重复降低超过统一上限。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【逆衡重构】碎线贯列粉碎75%护盾并发动「逆衡落铡」斩首，护盾越厚死得越快！",
+      "mood": "rage",
+      "branchTag": "xs103-skill-2-rage",
+      "visualDirection": "碎线整列寒光贯通，粉碎75%护盾并触发逆衡落铡重创主C",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

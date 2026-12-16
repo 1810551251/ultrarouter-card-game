@@ -1,0 +1,51 @@
+{
+  "cardId": "xs134",
+  "atlasId": "xs134",
+  "name": "范筠关",
+  "element": "steel",
+  "role": "sniper",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "墨线禁言扣怒墨印 · 迟一拍回响引爆返怒",
+  "subPalette": {
+    "key": "b02_xs134_ink_silence",
+    "label": "墨线禁言",
+    "primary": "#7D99BA",
+    "accent": "#E8F2FF",
+    "tone": "#18212E",
+    "vignette": "#2E425C",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "墨线禁言",
+      "skillText": "270% 物攻，-20 怒，并施加墨印；对狙击标记者 75% 概率沉默 1 回合。",
+      "mood": "fury",
+      "visualDirection": "冷钢墨线贯空疾射，精准点中对角削减怒气并打上幽蓝墨印",
+      "durationMs": 3000,
+      "hitTimes": [
+        1700
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs134-skill-2",
+      "skillName": "迟一拍的回响",
+      "skillText": "380% 物攻；目标带墨印时，引爆并追 80% 物攻；对刚释放过必杀的目标，返还自身 30 怒（每轮一次）。",
+      "mood": "rage",
+      "visualDirection": "万千玄钢水墨准线瞬息收束，迟拍重击引爆墨印炸开寒银墨浪返还自身怒气",
+      "durationMs": 3700,
+      "hitTimes": [
+        2029
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

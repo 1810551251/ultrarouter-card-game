@@ -1,0 +1,53 @@
+{
+  "cardId": "c05",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "霜音",
+      "skillKey": "skill",
+      "skillName": "凛冬低语",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c05-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "c05_winter_whisper",
+      "palette": {
+        "primary": "#66C8F2",
+        "accent": "#EDF9FF",
+        "tone": "#12293D",
+        "vignette": "#204E73"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#12293D",
+        "vignette": "#204E73",
+        "rim": "#99E0FF",
+        "accent": "#EDF9FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3100,
+      "hitTimes": [
+        1750
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

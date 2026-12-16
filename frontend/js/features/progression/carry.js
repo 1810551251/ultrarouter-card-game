@@ -123,7 +123,7 @@ async function carryWorkshopAction(action) {
     if (carryPending === token) carryPending = null;
     if (Store.ready() && Store.sessionEpoch === token.epoch) {
       if (result) refreshCultivationViews(view.id);
-      if (currentWorkshop()?.tab === "carry" && document.querySelector('#modal-mask:not(.hidden) .hero-workshop') && (!result || currentWorkshop().id !== view.id)) paintWorkshop();
+      if (currentWorkshop()?.tab === "carry" && visibleWorkshop() && (!result || currentWorkshop().id !== view.id)) paintWorkshop();
     }
   }
   if (result && Store.ready() && Store.sessionEpoch === token.epoch) toast((result.drops || []).join(" · ") || "随身藏具已更新");

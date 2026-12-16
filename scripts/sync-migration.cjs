@@ -49,22 +49,9 @@ for(const f of ['catalog.js','sequences.js'])write('content/monsters/'+f,read(pa
 write('frontend/js/data/monster-sequences.js',read(path.join(source,'content/monsters/sequences.js')));
 const used=new Set(chapters.flatMap(c=>Object.values(c.nodes).flatMap(n=>n.team)));
 for(const id of used){if(!sequences[id])throw Error('Missing sequence: '+id);for(const relative of [byId[id].battleImg,sequences[id].file]){if(!relative.startsWith(`content/monsters/${id}/`)||relative.includes('..'))throw Error('Invalid asset path');const dest=path.join(root,relative);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(source,relative),dest);}}
-const tower=json(path.join(root,'backend/model/catalogs/gacha_tower_runtime.json'));
-// Reuse the imported card/equipment implementation, with the current monster rules.
-const scripts=tower.scripts.slice(0,17);
+// Combat scripts are imported by sync-battle-source.py for all modes.
 const sources={1:'content/monsters/catalog.js',14:'battle/monsters/rules.js',15:'battle/monsters/combat.js',16:'battle/tower/mixed.js'};
-const hashes={};for(const [i,f]of Object.entries(sources)){scripts[i]=read(path.join(source,f));hashes[f]=hash(scripts[i]);}
-// Keep skill identity in every cast/damage event for the original sprite track.
-scripts[16]=scripts[16].replace("let insideMonster=false;","let insideMonster=false;let activeMonsterSkill=null;")
- .replace("monster:true,detail:e", "skill_key:activeMonsterSkill?.id||e.skill||'',monster:true,detail:e")
- .replace("passive:true,targets:[hit],monster:true", "passive:true,skill_key:activeMonsterSkill?.id||'',targets:[hit],monster:true")
- .replace("const chosen=b.choose(u);const success=chosen&&b.cast(u,chosen.id);", "const chosen=b.choose(u);let success;activeMonsterSkill=chosen;try{success=chosen&&b.cast(u,chosen.id);}finally{activeMonsterSkill=null;}")
- .replace("skill:chosen?.type==='主动',skill_name", "skill_key:chosen?.id,skill:chosen?.type==='主动',skill_name");
-if(!scripts[16].includes('activeMonsterSkill=chosen'))throw Error('Mixed engine anchor changed');
-scripts[13]=scripts[13].replace('if(unit.equipment)result.equipment=', "if(unit.status)result.monsterStates=Object.entries(unit.status).map(([id,s])=>({id,name:rootMonsterLabel(id),turns:Math.max(0,Math.round(s.turns||0))}));\n    if(unit.equipment)result.equipment=");
-scripts[13]='function rootMonsterLabel(id){return globalThis.FrostMonsterCombat?.labels?.[id]||id;}\n'+scripts[13];
-scripts.push(read(path.join(root,'backend/runtime/migration.js')));
-output('backend/model/catalogs/gacha_migration_runtime.json',{version:'migration-1',scripts});
+const hashes=Object.fromEntries(Object.values(sources).map(f=>[f,hash(read(path.join(source,f)))]));
 output('docs/地图扩展设计/导入记录.json',{date:'2026-12-06',version:manifest.version,chapters:19,stages:152,usedMonsters:[...used].sort(),deferredMonsters:deferred,documentSha256:hash(doc),rankingSha256:hash(rankingText),sourceTextHashes:hashes,imagesInspected:false,balanceSimulations:0,notes:['排名只用于选怪，未当作属性倍率','每关一场六单位战斗，普通／困难／噩梦收官关均为双Boss','保留原关卡ID、奖励来源和解锁依赖','未完整桥接人物交互的四种怪物不编入本次关卡，其余候选保持原强度顺序']});
 write('docs/地图扩展设计/章节与Boss.md','# 章节与 Boss\n\n排名数字越小表示原图鉴测得的综合强度越高。各怪按对应等级培养，排名不参与伤害乘算。\n\n|章节|等级|地图|正 Boss（排名）|副 Boss（排名）|\n|---|---|---|---|---|\n'+chapters.map(c=>`|${c.id}|${c.level}|${c.name}|${byId[c.boss].name}（${c.bossRank}）|${byId[c.deputy].name}（${c.deputyRank}）|`).join('\n')+'\n');
-console.log(JSON.stringify({chapters:chapters.length,stages:chapters.reduce((n,c)=>n+Object.keys(c.nodes).length,0),monsters:used.size,scripts:scripts.length}));
+console.log(JSON.stringify({chapters:chapters.length,stages:chapters.reduce((n,c)=>n+Object.keys(c.nodes).length,0),monsters:used.size}));

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs240",
+  "batch": 20,
+  "entries": [
+    {
+      "name": "丁延更",
+      "skillKey": "skill",
+      "skillName": "再等一更",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs240-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch20.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_time_fifth_watch",
+      "palette": {
+        "primary": "#45C9C0",
+        "accent": "#FFE48A",
+        "tone": "#112D2E",
+        "vignette": "#205759"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#112D2E",
+        "vignette": "#205759",
+        "rim": "#7AE8E0",
+        "accent": "#FFE48A",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "丁延更",
+      "skillKey": "xs240-skill-2",
+      "skillName": "五更停摆",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs240-ult-default",
+      "file": "assets/fx/sequence-v2/xs240-skill-2-batch20.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_time_fifth_watch",
+      "palette": {
+        "primary": "#45C9C0",
+        "accent": "#FFE48A",
+        "tone": "#112D2E",
+        "vignette": "#205759"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#112D2E",
+        "vignette": "#205759",
+        "rim": "#7AE8E0",
+        "accent": "#FFE48A",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1880
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

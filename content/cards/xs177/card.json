@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs177-skill-1",
       "name": "请旧件",
-      "desc": "消费队仓一件旧件，为自己的吐釉台装弹。台占侧位、生命为本人20%。",
+      "desc": "消费队仓一件旧件，为自己的吐釉台装弹。台占侧位、生命为本人20%。 【沧雷重构】水银钢弹精准挂感电并穿透护盾，触湿即刻引爆「沧雷超导链电」。",
       "targetDescription": "登记在册的己方吐釉台",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs177-skill-2",
       "name": "响一岸",
-      "desc": "消费已装釉珠，单体190%物攻并添一纹，三纹按开片规则结算。",
+      "desc": "消费已装釉珠，单体190%物攻并添一纹，三纹按开片规则结算。 【沧雷重构】响一岸高压磁轨贯通敌阵，借「沧雷超导」无视嘲讽狙击极限主C并碎盾抽怒！",
       "targetDescription": "约定岸格的一名敌方本体",
       "cooldown": 0,
       "rage": 100,
@@ -113,7 +113,7 @@
         "sha256": "4c6592904ddf863152ade50be603a89b3e949790888aabe3c41d456fd80caef3",
         "width": 1024,
         "height": 1536,
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "file": "portrait.webp",
         "encoding": "lossless-webp"
       },
@@ -195,7 +195,7 @@
         "name": "请旧件",
         "type": "小技能",
         "target": "登记在册的己方吐釉台",
-        "text": "消费队仓一件旧件，为自己的吐釉台装弹。台占侧位、生命为本人20%。",
+        "text": "消费队仓一件旧件，为自己的吐釉台装弹。台占侧位、生命为本人20%。 【沧雷重构】水银钢弹精准挂感电并穿透护盾，触湿即刻引爆「沧雷超导链电」。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -214,7 +214,7 @@
         "name": "响一岸",
         "type": "必杀",
         "target": "约定岸格的一名敌方本体",
-        "text": "消费已装釉珠，单体190%物攻并添一纹，三纹按开片规则结算。",
+        "text": "消费已装釉珠，单体190%物攻并添一纹，三纹按开片规则结算。 【沧雷重构】响一岸高压磁轨贯通敌阵，借「沧雷超导」无视嘲讽狙击极限主C并碎盾抽怒！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -327,8 +327,8 @@
       }
     },
     "mechanic": {
-      "title": "工坊继件",
-      "summary": "台座、旧件、工作机会各须一份；一声能留一纹，不是听见就碎甲。",
+      "title": "工坊继件 · 沧雷超导（湿+电+冰 · 感电破墙链）",
+      "summary": "【沧雷超导】目标同时身负「潮湿/寒意/冰冻」与「感电/导电」时触发高压超导链电：完全无视嘲讽，高压雷弧跨阵精准锁定敌方攻击最高者与高盾单位，造成高额穿盾真伤、剥除55%护盾、抽干22点怒气并高概率麻痹/冻结主核；对受潮湿/感电/持盾目标伤害最高+55%。（克制星墙：把开嘲讽的星墙直接当导体，高压链电瞬间传至后排并剥盾；克制极限流：无视嘲讽定点抽怒+麻痹冻结极限主C，令其全程断大）",
       "highlights": [
         "釉裂破甲",
         "零件",
@@ -362,10 +362,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "self load",
-    "ultimate": "one fireGlaze"
+    "small": "highAtk p210 pierce30 shock",
+    "ultimate": "col p245 pierce35 shock strip"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 8,
+    "archetype": "hydro_electro",
+    "archetypeName": "沧雷超导（湿+电+冰 · 感电破墙链）",
+    "synergyRole": "detonator",
+    "subElement": "thunder",
+    "antiStarWall": "把开嘲讽的星墙直接当导体，高压链电瞬间传至后排并剥盾",
+    "antiHypercarry": "无视嘲讽定点抽怒+麻痹冻结极限主C，令其全程断大"
+  },
   "cultivationRole": "sdps",
   "cultivationSkill": {
     "name": "请旧件",

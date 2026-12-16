@@ -1,0 +1,98 @@
+{
+  "cardId": "xs061",
+  "batch": 17,
+  "entries": [
+    {
+      "name": "廉载山",
+      "skillKey": "skill",
+      "skillName": "冲肘问墙",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs061-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch17.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_earth_mountain_elbow",
+      "palette": {
+        "primary": "#D99A4E",
+        "accent": "#FFF0B8",
+        "tone": "#2B1E12",
+        "vignette": "#5E4022"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#2B1E12",
+        "vignette": "#5E4022",
+        "rim": "#F0BC78",
+        "accent": "#FFF0B8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "廉载山",
+      "skillKey": "xs061-skill-2",
+      "skillName": "投峰",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs061-ult-default",
+      "file": "assets/fx/sequence-v2/xs061-skill-2-batch17.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_earth_mountain_elbow",
+      "palette": {
+        "primary": "#D99A4E",
+        "accent": "#FFF0B8",
+        "tone": "#2B1E12",
+        "vignette": "#5E4022"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#2B1E12",
+        "vignette": "#5E4022",
+        "rim": "#F0BC78",
+        "accent": "#FFF0B8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

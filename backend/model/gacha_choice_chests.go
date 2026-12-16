@@ -52,6 +52,27 @@ func validateGachaChoiceChestIntent(in GachaActionIntent) error {
 	return nil
 }
 
+func choiceChestRewardQuality(item GachaItemDesign, choice string) string {
+	if !item.ChoiceChest.MinimumQuality {
+		return item.Quality
+	}
+	switch item.ChoiceChest.Kind {
+	case "gems":
+		if gachaGems.Families[choice].Core {
+			return gachaGems.Qualities[3].ID
+		}
+		return gachaGems.Qualities[0].ID
+	case "chips":
+		if gachaChips.Families[choice].Core {
+			return gachaChips.Qualities[3].ID
+		}
+		return gachaChips.Qualities[0].ID
+	case "curios":
+		return gachaCurios.Qualities[0].ID
+	}
+	return item.Quality
+}
+
 // Invoked inside ApplyGachaAction's existing locked, idempotent transaction.
 // Stage all changes so capacity or random-generation errors consume no chest.
 func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaActionResult) error {
@@ -164,9 +185,10 @@ func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaAc
 		next.CurioInventory = map[string]int{}
 	}
 	var key, name string
+	quality := choiceChestRewardQuality(item, *in.Choice)
 	switch item.ChoiceChest.Kind {
 	case "gems":
-		gem, err := newGachaGem(*in.Choice, item.Quality)
+		gem, err := newGachaGem(*in.Choice, quality)
 		if err != nil {
 			return err
 		}
@@ -175,9 +197,9 @@ func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaAc
 			return ErrGachaCapacity
 		}
 		next.GemInventory[key]++
-		name = gachaGems.Qualities[gemQualityIndex(item.Quality)].Name + "·" + gachaGems.Families[*in.Choice].Name
+		name = gachaGems.Qualities[gemQualityIndex(quality)].Name + "·" + gachaGems.Families[*in.Choice].Name
 	case "chips":
-		chip, err := newGachaChip(*in.Choice, item.Quality, *in.Count)
+		chip, err := newGachaChip(*in.Choice, quality, *in.Count)
 		if err != nil {
 			return err
 		}
@@ -185,9 +207,9 @@ func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaAc
 			return err
 		}
 		key = chip.id()
-		name = fmt.Sprintf("%s·%s芯片 %d号位", gachaChips.Qualities[chipQualityIndex(item.Quality)].Name, gachaChips.Families[*in.Choice].Name, *in.Count)
+		name = fmt.Sprintf("%s·%s芯片 %d号位", gachaChips.Qualities[chipQualityIndex(quality)].Name, gachaChips.Families[*in.Choice].Name, *in.Count)
 	case "curios":
-		curio := gachaCurio{Template: *in.Choice, Quality: item.Quality, Level: 1, Rank: 1}
+		curio := gachaCurio{Template: *in.Choice, Quality: quality, Level: 1, Rank: 1}
 		if err := curioFillModules(&curio); err != nil {
 			return err
 		}

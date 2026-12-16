@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs173-skill-1",
       "name": "截中段",
-      "desc": "截断连在己方的共担线，取得一次换线资格。",
+      "desc": "截断连在己方的共担线，取得一次换线资格。 【机梦重构】截中段为全队回血护盾并充能机魂，稳固「假面替死」不死阵型！",
       "targetDescription": "一组已辨明两端的活线",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs173-skill-2",
       "name": "换搭子",
-      "desc": "消费资格给己方同列两人牵线，每轮首笔损血分担20%，封顶100%本人特攻。",
+      "desc": "消费资格给己方同列两人牵线，每轮首笔损血分担20%，封顶100%本人特攻。 【机梦重构】换搭子续航护阵并唤出「万机噬梦齐射」，碎盾破甲反推极限队！",
       "targetDescription": "本人经手的旧线与两名愿接线的友方",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -220,7 +220,7 @@
         "name": "截中段",
         "type": "小技能",
         "target": "一组已辨明两端的活线",
-        "text": "截断连在己方的共担线，取得一次换线资格。",
+        "text": "截断连在己方的共担线，取得一次换线资格。 【机梦重构】截中段为全队回血护盾并充能机魂，稳固「假面替死」不死阵型！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -240,7 +240,7 @@
         "name": "换搭子",
         "type": "必杀",
         "target": "本人经手的旧线与两名愿接线的友方",
-        "text": "消费资格给己方同列两人牵线，每轮首笔损血分担20%，封顶100%本人特攻。",
+        "text": "消费资格给己方同列两人牵线，每轮首笔损血分担20%，封顶100%本人特攻。 【机梦重构】换搭子续航护阵并唤出「万机噬梦齐射」，碎盾破甲反推极限队！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -353,8 +353,8 @@
       }
     },
     "mechanic": {
-      "title": "丝线共担",
-      "summary": "剪绳只解开下一次牵连。重排搭子还要找到愿意接两头的人。",
+      "title": "丝线共担 · 梦魇机工（万机蜂群 · 假面替死）",
+      "summary": "【万机噬梦】敌方每次获得护盾或回合结束时，同队≥2名梦魇机工自动召唤蜂群弹幕无视嘲讽集火敌方最高盾与最高攻，附带50%~70%碎盾与破甲睡眠；同队在场时每名友方首次濒死触发【假面替死】保留25%生命并获20%最大生命护盾！（克制星墙：星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设；克制极限流：全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀）",
       "highlights": [
         "断线",
         "重牵",
@@ -387,10 +387,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "self sever",
-    "ultimate": "ownCol retie"
+    "small": "team heal120 shield100 cleanse",
+    "ultimate": "team heal165 shield125 inspire"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 11,
+    "archetype": "swarm_nightmare",
+    "archetypeName": "梦魇机工（万机蜂群 · 假面替死）",
+    "synergyRole": "enabler",
+    "antiStarWall": "星墙每次开盾立刻招致万机反制碎盾齐射，护盾形同虚设",
+    "antiHypercarry": "全员首死假面保命+44%单次限伤，彻底废掉极限核单点秒杀"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

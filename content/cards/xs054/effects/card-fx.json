@@ -1,0 +1,98 @@
+{
+  "cardId": "xs054",
+  "batch": 10,
+  "entries": [
+    {
+      "name": "卓井尺",
+      "skillKey": "skill",
+      "skillName": "弧风截梁",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs054-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch10.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_steel_arc_beam",
+      "palette": {
+        "primary": "#6E9FD1",
+        "accent": "#FFE08A",
+        "tone": "#172333",
+        "vignette": "#2D4566"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#172333",
+        "vignette": "#2D4566",
+        "rim": "#9CC4EB",
+        "accent": "#FFE08A",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "卓井尺",
+      "skillKey": "xs054-skill-2",
+      "skillName": "定距·贯梁弧",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs054-ult-default",
+      "file": "assets/fx/sequence-v2/xs054-skill-2-batch10.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_steel_arc_beam",
+      "palette": {
+        "primary": "#6E9FD1",
+        "accent": "#FFE08A",
+        "tone": "#172333",
+        "vignette": "#2D4566"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#172333",
+        "vignette": "#2D4566",
+        "rim": "#9CC4EB",
+        "accent": "#FFE08A",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

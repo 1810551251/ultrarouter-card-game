@@ -1,0 +1,53 @@
+{
+  "cardId": "xs216",
+  "atlasId": "xs216",
+  "name": "蓝疫笺",
+  "element": "plant",
+  "role": "caster",
+  "batch": 7,
+  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
+  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 疫笺传毒",
+  "subPalette": {
+    "key": "r5_plant_plague_slip",
+    "label": "疫笺传毒",
+    "primary": "#49B87A",
+    "accent": "#C8FFB8",
+    "tone": "#122B20",
+    "vignette": "#21543C",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "写疫笺",
+      "skillText": "站④时对1人造成100%特攻伤害并附疫3轮；每轮末造成目标最大生命6%的真实伤害，上限本人100%特攻。每人只1疫，重复附加只刷新时限。 【焚毒重构】写下高烈度瘟疫毒笺附加重伤与火毒双引信，随时触发「烈毒燃爆」。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "青碧疫笺凌空飞落贴于敌身，释放剧毒烟丝并同步铺设火毒引信",
+      "durationMs": 2460,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs216-skill-2",
+      "skillName": "截传染",
+      "skillText": "对1排各造成160%特攻伤害；其中带疫者受疗降低40%持续1轮，不延长疫。 【焚毒重构】截传瘟疫横排爆发+深度减疗并引爆全场「烈毒燃爆」，令盾奶阵彻底崩溃。",
+      "mood": "rage",
+      "branchTag": "xs216-skill-2-rage",
+      "visualDirection": "万道疫笺化作毒墨风暴横扫敌排，引爆烈毒燃爆并彻底截断敌方回血",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs212",
+  "batch": 12,
+  "entries": [
+    {
+      "name": "余守烛",
+      "skillKey": "skill",
+      "skillName": "留火",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs212-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch12.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_fire_eternal_candle",
+      "palette": {
+        "primary": "#FF7B42",
+        "accent": "#FFF2B5",
+        "tone": "#301A12",
+        "vignette": "#70381F"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#301A12",
+        "vignette": "#70381F",
+        "rim": "#FFA87D",
+        "accent": "#FFF2B5",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "余守烛",
+      "skillKey": "xs212-skill-2",
+      "skillName": "续未绝的火",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs212-ult-default",
+      "file": "assets/fx/sequence-v2/xs212-skill-2-batch12.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r5_fire_eternal_candle",
+      "palette": {
+        "primary": "#FF7B42",
+        "accent": "#FFF2B5",
+        "tone": "#301A12",
+        "vignette": "#70381F"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#301A12",
+        "vignette": "#70381F",
+        "rim": "#FFA87D",
+        "accent": "#FFF2B5",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

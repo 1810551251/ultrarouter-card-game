@@ -1,0 +1,53 @@
+{
+  "cardId": "xs270",
+  "atlasId": "xs270",
+  "name": "沈动静",
+  "element": "earth",
+  "role": "support",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 太极乾坤",
+  "subPalette": {
+    "key": "r7_earth_taiji_turn",
+    "label": "太极乾坤",
+    "primary": "#D6A85C",
+    "accent": "#D9F5FF",
+    "tone": "#242018",
+    "vignette": "#4D4230",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "一静两动",
+      "skillText": "本人⑤、①董青箬有靴钉且②③均为守护或突击时，安排本轮末②③交换，或选择双方均留岗；一人不可移动则整体取消。成功交换后至下轮末，②下次普攻附嘲讽1次行动，③下次受直接物攻反击60%物攻1次。不能只让1人跳过而与另一人叠格。 【磁狱重构】一静两动以静制动护持全队（36%限伤），反手在敌阵布下磁极与毒棘陷阱！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "一静两动以静制动护持全队（36%限伤），反手布下磁极与毒棘陷阱",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs270-skill-2",
+      "skillName": "太极乾坤转",
+      "skillText": "【磁狱重构】【觉醒必杀】太极乾坤转！乾坤震荡碎盾65%+全前排套太极岩盾，75%磁极传伤震碎主C！",
+      "mood": "rage",
+      "branchTag": "xs270-skill-2-rage",
+      "visualDirection": "太极乾坤转全前排套太极岩盾并碎盾65%，75%磁极传伤震碎主C",
+      "durationMs": 3580,
+      "hitTimes": [
+        1860
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

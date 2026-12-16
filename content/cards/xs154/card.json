@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs154-skill-1",
       "name": "报岔",
-      "desc": "记录一名敌人的原格，保留2轮。",
+      "desc": "记录一名敌人的原格，保留2轮。 【沧雷重构】铁轨报岔扰乱敌阵并挂感电，令敌方护盾防线暴露在「沧雷超导」之下。",
       "targetDescription": "一名敌方本体与其相邻的空格",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs154-skill-2",
       "name": "翻列",
-      "desc": "将仍在原格且未受钉保护者移至同排相邻空格。",
+      "desc": "将仍在原格且未受钉保护者移至同排相邻空格。 【沧雷重构】翻列磁暴强行撕裂星墙护阵，触发「沧雷超导链电」直劈敌方主C并削怒麻痹。",
       "targetDescription": "已听铃且未入岔的敌方",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "报岔",
         "type": "小技能",
         "target": "一名敌方本体与其相邻的空格",
-        "text": "记录一名敌人的原格，保留2轮。",
+        "text": "记录一名敌人的原格，保留2轮。 【沧雷重构】铁轨报岔扰乱敌阵并挂感电，令敌方护盾防线暴露在「沧雷超导」之下。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -233,7 +233,7 @@
         "name": "翻列",
         "type": "必杀",
         "target": "已听铃且未入岔的敌方",
-        "text": "将仍在原格且未受钉保护者移至同排相邻空格。",
+        "text": "将仍在原格且未受钉保护者移至同排相邻空格。 【沧雷重构】翻列磁暴强行撕裂星墙护阵，触发「沧雷超导链电」直劈敌方主C并削怒麻痹。",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -345,8 +345,8 @@
       }
     },
     "mechanic": {
-      "title": "磁极列阵",
-      "summary": "先敲铃，留给两边退开的时间；选择扳岔，就失去这声铃能拦车的机会。",
+      "title": "磁极列阵 · 沧雷超导（湿+电+冰 · 感电破墙链）",
+      "summary": "【沧雷超导】目标同时身负「潮湿/寒意/冰冻」与「感电/导电」时触发高压超导链电：完全无视嘲讽，高压雷弧跨阵精准锁定敌方攻击最高者与高盾单位，造成高额穿盾真伤、剥除55%护盾、抽干22点怒气并高概率麻痹/冻结主核；对受潮湿/感电/持盾目标伤害最高+55%。（克制星墙：把开嘲讽的星墙直接当导体，高压链电瞬间传至后排并剥盾；克制极限流：无视嘲讽定点抽怒+麻痹冻结极限主C，令其全程断大）",
       "highlights": [
         "地脉疆界",
         "预告换列",
@@ -380,10 +380,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "one bell",
-    "ultimate": "one switchLane"
+    "small": "col p170 shock armor",
+    "ultimate": "all p195 shock strip stun55"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 8,
+    "archetype": "hydro_electro",
+    "archetypeName": "沧雷超导（湿+电+冰 · 感电破墙链）",
+    "synergyRole": "breaker",
+    "subElement": "thunder",
+    "antiStarWall": "把开嘲讽的星墙直接当导体，高压链电瞬间传至后排并剥盾",
+    "antiHypercarry": "无视嘲讽定点抽怒+麻痹冻结极限主C，令其全程断大"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

@@ -1,0 +1,53 @@
+{
+  "cardId": "xs260",
+  "atlasId": "xs260",
+  "name": "高倒钩",
+  "element": "steel",
+  "role": "caster",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 倒钩拦索",
+  "subPalette": {
+    "key": "r5_steel_barb_hook",
+    "label": "倒钩拦索",
+    "primary": "#6E98BD",
+    "accent": "#FF8096",
+    "tone": "#16212E",
+    "vignette": "#333C57",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "钩到前排",
+      "skillText": "本人④或⑥时，交换敌方同列前后排两人的位置，再对换到前排者造成120%特攻伤害；任一格空缺或有人免疫位移则交换失败，只对原前排造成100%特攻。每轮全队最多成功钩1次。 【星律重构】高倒钩直接把躲在星墙后面的极限主C钩至前排挂20%易伤！神域下敌盾-45%！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "寒钢倒钩无视星墙阻挡，直接把敌方后排极限主C钩至前排挂易伤",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs260-skill-2",
+      "skillName": "拦回索",
+      "skillText": "造成230%特攻伤害并令目标定身1次行动；本轮未成功钩人时按常规前排单体造成180%特攻。 【星律重构】拦回索捆绑被钩主C、强夺80%护盾并降下「星穹终裁」12%最大生命真伤绝杀！",
+      "mood": "rage",
+      "branchTag": "xs260-skill-2-rage",
+      "visualDirection": "拦回索捆锁被钩主C、强夺80%护盾并降下星穹终裁12%生命真伤绝杀",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

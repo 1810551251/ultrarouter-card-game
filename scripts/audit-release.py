@@ -23,12 +23,12 @@ SCOPED_FILES = {
         'backend/model/gacha_balance_sync_test.go',
         'backend/model/gacha_carry_fusion_test.go', 'backend/model/gacha_choice_chests.go',
         'backend/model/gacha_quality.go',
-        'backend/model/gacha_online.go', 'backend/model/gacha_limited_codes.go', 'backend/model/catalogs/gacha_limited_codes.json',
+        'backend/model/gacha_online.go', 'backend/model/gacha_limited_codes.go', 'backend/model/catalogs/gacha_limited_codes.json', 'backend/model/catalogs/gacha_extra.json',
         'backend/model/gacha_choice_chests_test.go', 'backend/model/gacha_daily_dungeons.go',
         'backend/model/gacha_daily_dungeons_test.go', 'backend/model/gacha_draw_batch_test.go',
         'backend/model/gacha_equipment_effects_test.go', 'backend/model/gacha_fleet_visibility_test.go',
         'backend/model/gacha_review_regression_test.go', 'backend/model/gacha_tower_runtime.go',
-        'backend/model/catalogs/gacha_daily_dungeons.json', 'backend/model/catalogs/gacha_tower_runtime.json',
+        'backend/model/catalogs/gacha_daily_dungeons.json', 'backend/model/catalogs/gacha_tower_design.json',
         'backend/model/gacha_tower_shop_test.go', 'backend/model/gacha_tower_shop_database_test.go',
         'backend/model/gacha_battle_runtime.go', 'backend/model/gacha_battle_runtime_test.go',
         'backend/runtime/combat.js', 'backend/runtime/battle-report.js', 'backend/runtime/cultivation.js', 'backend/runtime/star-growth.js',
@@ -65,7 +65,7 @@ SCOPED_FILES = {
         'backend/model/gacha_adventure_test.go', 'backend/model/gacha_adventure_database_test.go',
         'backend/model/gacha_card_exchange.go', 'backend/model/catalogs/gacha_card_exchange.json',
         'backend/model/gacha_card_exchange_test.go', 'backend/model/gacha_card_exchange_database_test.go',
-        'backend/model/gacha_migration.go', 'backend/model/gacha_migration_test.go', 'backend/model/catalogs/gacha_migration.json', 'backend/model/catalogs/gacha_migration_runtime.json', 'backend/runtime/migration.js',
+        'backend/model/gacha_migration.go', 'backend/model/gacha_migration_test.go', 'backend/model/catalogs/gacha_migration.json', 'backend/model/catalogs/gacha_battle_runtime.json', 'backend/runtime/migration.js',
         'backend/model/gacha_voyage_shards.go', 'backend/model/gacha_voyage_shards_test.go', 'backend/model/catalogs/gacha_voyage_shards.json',
         'backend/model/gacha_high_seas.go', 'backend/model/catalogs/gacha_high_seas.json', 'backend/model/catalogs/gacha_high_seas_scale.json',
         'backend/model/gacha_high_seas_test.go',
@@ -89,6 +89,7 @@ SCOPED_FILES = {
         'backend/model/gacha_exchange_database_test.go',
         'backend/model/gacha_cultivation.go', 'backend/model/catalogs/gacha_cultivation.json',
         'backend/model/gacha_role_awakening.go', 'backend/model/gacha_role_awakening_test.go',
+        'backend/model/catalogs/gacha_role_awakening_legacy.json', 'backend/runtime/role-awakening.js',
         'backend/model/gacha_cultivation_test.go', 'backend/model/gacha_artifacts.go', 'backend/model/gacha_artifacts_test.go',
         'backend/model/gacha_items.go', 'backend/model/catalogs/gacha_items.json',
         'backend/model/gacha_power.go', 'backend/model/gacha_power_test.go', 'backend/model/gacha_star_growth.go', 'backend/model/gacha_star_growth_test.go', 'backend/model/gacha_reform.go', 'backend/model/catalogs/gacha_reform_legacy.json', 'backend/model/gacha_reform_test.go', 'backend/model/gacha_reform_database_test.go',
@@ -205,6 +206,7 @@ def release_files():
         if relative.parts[0] == 'assets' and path.suffix.lower() != '.webp':
             generated_png = path.suffix == '.png' and (
                 relative.parts[:2] == ('assets', 'gen')
+                or relative.as_posix() in {'assets/battle/status-atlas.png', 'assets/battle/shield-barriers.png'}
                 or relative.parts[:3] == ('assets', 'maps', 'migration')
                 or relative.parts[:4] == ('assets', 'ui', 'module-replica', 'bounty')
                 or relative.parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3')}
@@ -223,10 +225,12 @@ def release_files():
         if relative.parts[0] == 'content':
             unit_source = re.fullmatch(r'content/(cards|enemies|bosses)/[a-z][a-z0-9-]*/(card|enemy|boss)\.json', relative.as_posix())
             unit_art = re.fullmatch(r'content/(cards|enemies|bosses)/[a-z][a-z0-9-]*/assets/(?:fx/[a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*\.webp', relative.as_posix())
+            unit_fx = re.fullmatch(r'content/cards/[a-z][a-z0-9-]*/assets/fx/[a-z][a-z0-9-]*/[a-z0-9-]+\.(?:png|webp|gif|jpg)', relative.as_posix())
+            fx_config = re.fullmatch(r'content/cards/[a-z][a-z0-9-]*/effects/(?:card-fx|direction|presentation)\.json', relative.as_posix())
             unit_index = relative.as_posix() in {'content/README.md', 'content/ART-SPEC.md', 'content/cards/index.json', 'content/enemies/index.json', 'content/bosses/index.json'}
             monster_art = re.fullmatch(r'content/monsters/m\d{3}/(?:portrait\.(?:png|webp)|sequence/actions\.(?:png|webp))', relative.as_posix())
             monster_index = relative.as_posix() in {'content/monsters/catalog.js', 'content/monsters/sequences.js'}
-            if not (unit_source or unit_art or unit_index or monster_art or monster_index):
+            if not (unit_source or unit_art or unit_fx or fx_config or unit_index or monster_art or monster_index or relative.as_posix() == 'content/shared/training-dummy.svg'):
                 raise RuntimeError('File is not card-game content: '+relative.as_posix())
         if path.suffix.lower() in PRIVATE_SUFFIXES or '.bak' in path.name:
             raise RuntimeError('Private or backup file in a source directory: '+relative.as_posix())

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs097",
+  "batch": 17,
+  "entries": [
+    {
+      "name": "尹螺红",
+      "skillKey": "skill",
+      "skillName": "侧切",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs097-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch17.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_steel_crimson_spiral",
+      "palette": {
+        "primary": "#D95B6E",
+        "accent": "#D6EDFF",
+        "tone": "#241621",
+        "vignette": "#54263B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#241621",
+        "vignette": "#54263B",
+        "rim": "#F58C9C",
+        "accent": "#D6EDFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "尹螺红",
+      "skillKey": "xs097-skill-2",
+      "skillName": "接右手",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs097-ult-default",
+      "file": "assets/fx/sequence-v2/xs097-skill-2-batch17.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_crimson_spiral",
+      "palette": {
+        "primary": "#D95B6E",
+        "accent": "#D6EDFF",
+        "tone": "#241621",
+        "vignette": "#54263B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#241621",
+        "vignette": "#54263B",
+        "rim": "#F58C9C",
+        "accent": "#D6EDFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

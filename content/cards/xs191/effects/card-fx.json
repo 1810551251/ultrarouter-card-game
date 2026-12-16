@@ -1,0 +1,98 @@
+{
+  "cardId": "xs191",
+  "batch": 12,
+  "entries": [
+    {
+      "name": "商孤灯",
+      "skillKey": "skill",
+      "skillName": "举应牌",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs191-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch12.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_time_lone_lantern",
+      "palette": {
+        "primary": "#4EC9C0",
+        "accent": "#FFE89E",
+        "tone": "#122C2E",
+        "vignette": "#215459"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#122C2E",
+        "vignette": "#215459",
+        "rim": "#82E8E0",
+        "accent": "#FFE89E",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "商孤灯",
+      "skillKey": "xs191-skill-2",
+      "skillName": "迟灯",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs191-ult-default",
+      "file": "assets/fx/sequence-v2/xs191-skill-2-batch12.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r5_time_lone_lantern",
+      "palette": {
+        "primary": "#4EC9C0",
+        "accent": "#FFE89E",
+        "tone": "#122C2E",
+        "vignette": "#215459"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#122C2E",
+        "vignette": "#215459",
+        "rim": "#82E8E0",
+        "accent": "#FFE89E",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

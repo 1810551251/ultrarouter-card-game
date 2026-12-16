@@ -1,0 +1,98 @@
+{
+  "cardId": "xs222",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "樊独灯",
+      "skillKey": "skill",
+      "skillName": "供一盏",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs222-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_star_lone_lamp_fate",
+      "palette": {
+        "primary": "#C494F0",
+        "accent": "#FFE8A6",
+        "tone": "#201738",
+        "vignette": "#453073"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#201738",
+        "vignette": "#453073",
+        "rim": "#E0BDFF",
+        "accent": "#FFE8A6",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "樊独灯",
+      "skillKey": "xs222-skill-2",
+      "skillName": "独灯照因果",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs222-ult-default",
+      "file": "assets/fx/sequence-v2/xs222-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r7_star_lone_lamp_fate",
+      "palette": {
+        "primary": "#C494F0",
+        "accent": "#FFE8A6",
+        "tone": "#201738",
+        "vignette": "#453073"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#201738",
+        "vignette": "#453073",
+        "rim": "#E0BDFF",
+        "accent": "#FFE8A6",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

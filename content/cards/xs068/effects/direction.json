@@ -1,0 +1,53 @@
+{
+  "cardId": "xs068",
+  "atlasId": "xs068",
+  "name": "葛枕秋",
+  "element": "steel",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 满堂冷怒",
+  "subPalette": {
+    "key": "r5_steel_autumn_chill",
+    "label": "满堂冷怒",
+    "primary": "#7899BA",
+    "accent": "#D9EEFF",
+    "tone": "#172230",
+    "vignette": "#2E435E",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "降兴",
+      "skillText": "造成120%特攻，双攻降低25%持续2次行动并减少20怒气。只锁一次当前最高攻击者，不因减攻中途换人；遇到岑枝哨仍造成伤害，但不减攻或减怒。 【控锁重构】降兴精准削弱敌方最高攻并沉默抽怒，快速触发「断拍处决」压垮主核。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "寒钢秋风精准扑向敌方最高攻，降攻沉默并强抽怒气",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs068-skill-2",
+      "skillName": "满堂冷",
+      "skillText": "各造成150%特攻并减少15怒气；施放前怒气已为0者改为造成伤害降低20%持续1次行动。岑枝哨只受直接伤害，怒气不足不凭空回收。 【控锁重构】满堂冷寒潮席卷后排抽怒32+剥盾65%，配合「断拍处决」令敌方全员哑火！",
+      "mood": "rage",
+      "branchTag": "xs068-skill-2-rage",
+      "visualDirection": "满堂冷寒潮覆盖敌方后排，重扣32怒+剥盾引爆断拍处决",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

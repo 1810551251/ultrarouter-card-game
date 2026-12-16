@@ -1,0 +1,98 @@
+{
+  "cardId": "xs245",
+  "batch": 20,
+  "entries": [
+    {
+      "name": "桑点将",
+      "skillKey": "skill",
+      "skillName": "点第一人",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs245-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch20.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_steel_command_time",
+      "palette": {
+        "primary": "#8EAEC9",
+        "accent": "#FFE894",
+        "tone": "#1A2430",
+        "vignette": "#364861"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#1A2430",
+        "vignette": "#364861",
+        "rim": "#B8D4EB",
+        "accent": "#FFE894",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "桑点将",
+      "skillKey": "xs245-skill-2",
+      "skillName": "点将夺时",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs245-ult-default",
+      "file": "assets/fx/sequence-v2/xs245-skill-2-batch20.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_steel_command_time",
+      "palette": {
+        "primary": "#8EAEC9",
+        "accent": "#FFE894",
+        "tone": "#1A2430",
+        "vignette": "#364861"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#1A2430",
+        "vignette": "#364861",
+        "rim": "#B8D4EB",
+        "accent": "#FFE894",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

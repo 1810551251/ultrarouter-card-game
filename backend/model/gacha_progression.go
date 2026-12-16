@@ -643,7 +643,7 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 		return ErrGachaProgressionLimit
 	case "wish":
 		girl := gachaGirl(*intent.GirlID)
-		if !gachaCardHasSource(girl, "growth") {
+		if !gachaCardHasSource(girl, "growth") || !slices.Contains([]string{"B", "A", "R", "S"}, girl.Rarity) {
 			return ErrGachaCardSource
 		}
 		for i := range p.Days {

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs110",
+  "batch": 14,
+  "entries": [
+    {
+      "name": "沈空袖",
+      "skillKey": "skill",
+      "skillName": "袖响",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs110-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch14.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_dark_hollow_sleeve",
+      "palette": {
+        "primary": "#7863C9",
+        "accent": "#99FFB8",
+        "tone": "#17142B",
+        "vignette": "#2F2659"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#17142B",
+        "vignette": "#2F2659",
+        "rim": "#A391EB",
+        "accent": "#99FFB8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "沈空袖",
+      "skillKey": "xs110-skill-2",
+      "skillName": "暗响再发",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs110-ult-default",
+      "file": "assets/fx/sequence-v2/xs110-skill-2-batch14.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_dark_hollow_sleeve",
+      "palette": {
+        "primary": "#7863C9",
+        "accent": "#99FFB8",
+        "tone": "#17142B",
+        "vignette": "#2F2659"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#17142B",
+        "vignette": "#2F2659",
+        "rim": "#A391EB",
+        "accent": "#99FFB8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

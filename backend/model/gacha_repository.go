@@ -52,7 +52,7 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	if err := migrateGachaGold(&state); err != nil {
 		return nil, nil, err
 	}
-	if err := stripRetiredEquipment(&state); err != nil {
+	if err := restoreGachaEquipment(&state); err != nil {
 		return nil, nil, err
 	}
 	if err := normalizeGachaArtifacts(&state); err != nil {
@@ -191,24 +191,29 @@ func migrateGachaGold(state *GachaGameState) error {
 	if state.GoldUnitVersion == gachaGoldUnitVersion {
 		return nil
 	}
-	if state.GoldUnitVersion != 0 {
+	if state.GoldUnitVersion != 0 && state.GoldUnitVersion != 1 {
 		return ErrGachaRunState
 	}
-	gold, err := upgradeGachaGold(state.Gold)
-	if err != nil {
-		return err
-	}
-	if state.Mailbox != nil {
+	// Pre-#28 saves and the restored unit both use base amounts. The preview
+	// that used scaled gold without a version marker wrote edition 2 ledgers.
+	scaled := state.GoldUnitVersion == 1 || state.CardInvestmentEdition == 2
+	if scaled && state.Mailbox != nil {
 		for _, message := range state.Mailbox.Messages {
 			if message == nil {
 				return ErrGachaRunState
 			}
-			if err := upgradeGachaResourceGold(message.Resources); err != nil {
+			if message.Claimed {
+				continue
+			}
+			if err := convertGachaResourceGold(message.Resources, gachaLegacyGoldUnit); err != nil {
 				return err
 			}
 		}
 	}
-	state.Gold, state.GoldUnitVersion = gold, gachaGoldUnitVersion
+	if scaled {
+		state.Gold /= gachaLegacyGoldUnit
+	}
+	state.GoldUnitVersion = gachaGoldUnitVersion
 	return nil
 }
 

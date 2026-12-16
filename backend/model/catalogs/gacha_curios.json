@@ -115,8 +115,8 @@
       "fodder": 640
     },
     {
-      "id": "radiant",
-      "name": "曜光",
+      "id": "stellar",
+      "name": "星辉",
       "base": 12.5,
       "growth": 21,
       "acceleration": 46,
@@ -147,8 +147,8 @@
       "fodder": 2560
     },
     {
-      "id": "oracle",
-      "name": "神谕",
+      "id": "apocalypse",
+      "name": "天启",
       "base": 26,
       "growth": 52,
       "acceleration": 140,
@@ -161,9 +161,7 @@
       "weight": 0,
       "rank_factor": 0.12,
       "fodder": 5120
-    },
-    {"id":"stellar","name":"星辉","flat_only":true,"base":3,"growth":1,"cost":14,"lines":3,"dust":128,"weight":0,"rank_factor":0.12,"fodder":1280},
-    {"id":"apocalypse","name":"天启","flat_only":true,"base":5,"growth":1,"cost":31,"lines":4,"dust":512,"weight":0,"rank_factor":0.12,"fodder":5120}
+    }
   ],
   "templates": {
     "01": {

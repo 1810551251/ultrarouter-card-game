@@ -1,0 +1,53 @@
+{
+  "cardId": "xs185",
+  "atlasId": "xs185",
+  "name": "游佩桐",
+  "element": "plant",
+  "role": "tank",
+  "batch": 10,
+  "archetype": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+  "mechanic": "衡界猎杀（均贫斩核 · 破嘲窃盾） · 在座退席",
+  "subPalette": {
+    "key": "r5_plant_seat_rebut",
+    "label": "在座退席",
+    "primary": "#52B878",
+    "accent": "#E0FFD1",
+    "tone": "#142B1E",
+    "vignette": "#255438",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "认在座",
+      "skillText": "登记另一名友方的受托格2轮。 【逆衡重构】认在座盯死敌方高盾高攻，破嘲窃盾45%并强化全队衡壁反震！",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "青桐护壁盯死敌方高盾高攻，破除嘲讽并窃取45%护盾护阵",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs185-skill-2",
+      "skillName": "付退座",
+      "skillText": "若原格本体遭致命，交出本人座位、永久退场，让其以最大生命20%留场，每本体共享一次救助。 【逆衡重构】付退座强夺敌盾65%回护全队，并按敌方失衡度对极限主C打出穿盾斩首！",
+      "mood": "fury",
+      "branchTag": "xs185-skill-2-fury",
+      "visualDirection": "付退座翠浪席卷敌阵，夺盾65%并借逆衡裁决重创极限主C",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

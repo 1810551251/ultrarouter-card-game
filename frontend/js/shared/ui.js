@@ -9,11 +9,11 @@ function esc(value) {
 }
 
 /* ---------- 页面路由 ---------- */
-const PRIMARY_PAGES = new Set(["page-home", "page-squad", "page-gacha", "page-stage", "page-captain"]);
+const PRIMARY_PAGES = new Set(["page-home", "page-squad", "page-cultivation", "page-stage", "page-captain"]);
 const PRIMARY_LABELS = {
   "page-home": "港湾",
-  "page-squad": "伙伴",
-  "page-gacha": "召唤",
+  "page-squad": "编队",
+  "page-cultivation": "培养",
   "page-stage": "出航",
   "page-captain": "补给",
 };
@@ -22,6 +22,7 @@ const pageReturnTrail = [];
 let returningToPage = false;
 
 const SUBPAGE_META = {
+  "page-gacha": { title: "召唤", kicker: "星霜召唤厅", parent: "page-home", rule: "gacha", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
   "page-shop": { title: "补给商店", kicker: "星霜补给站", parent: "page-home", rule: "shop", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
   "page-arena": { title: "演武竞技场", kicker: "星霜演武场", parent: "page-stage", rule: "arena", currency: () => ["竞技币", formatCurrency(SAVE?.mats?.arena_coin ?? 0)] },
   "page-codex": { title: "伙伴图鉴名册", kicker: "角色档案库", parent: "page-squad", rule: "codex", currency: () => ["已解锁", `${Object.values(SAVE?.girls || {}).filter(g => g?.star > 0).length}/${typeof GIRLS !== "undefined" ? GIRLS.length : 0}`] },
@@ -33,7 +34,7 @@ const SUBPAGE_META = {
   "page-fleet": { title: "公会驻地", kicker: "星霜公会署", parent: "page-home", rule: "fleet", currency: () => ["公会贡献", formatCurrency(SAVE?.mats?.guild_coin ?? 0)] },
   "page-mail": { title: "邮箱与兑换码", kicker: "星霜邮务署", parent: "page-home", rule: "mail", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
   "page-modes": { title: "远征与协作", kicker: "每周轮换首领", parent: "page-stage", rule: "modes", currency: () => ["远征币", formatCurrency(SAVE?.mats?.expedition_coin ?? 0)] },
-  "page-growth": { title: "成长与契约中心", kicker: "契约 · 觉醒 · 试炼", parent: "page-squad", rule: "growth", currency: () => ["契约印", formatCurrency(SAVE?.progression?.marks ?? 0)] },
+  "page-growth": { title: "成长与契约中心", kicker: "契约 · 觉醒 · 试炼", parent: "page-cultivation", rule: "growth", currency: () => ["契约印", formatCurrency(SAVE?.progression?.marks ?? 0)] },
   "page-bag": { title: "物资背包", kicker: "后勤整备仓", parent: "page-captain", rule: "bag", currency: () => ["金币", formatCurrency(SAVE?.gold ?? 0)] },
   "page-cases": { title: "异闻调查", kicker: "星霜调查局", parent: "page-stage", rule: "cases", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
 };
@@ -90,7 +91,7 @@ function quickLaunchPage(pageId) {
   nav(pageId);
 }
 
-function nav(pageId) {
+function nav(pageId, cultivationId) {
   if (!requireGame() || !(PRIMARY_PAGES.has(pageId) || Object.hasOwn(SUBPAGE_META, pageId) || pageId === 'page-battle')) return;
   if (typeof battleRunning !== 'undefined' && battleRunning && pageId !== "page-battle") return toast("战斗进行中，等结算后再离开");
   const previous = document.body.dataset.page;
@@ -100,6 +101,13 @@ function nav(pageId) {
     else { pageReturnTrail.push(previous); if (pageReturnTrail.length > 30) pageReturnTrail.shift(); }
   }
   if (previous === "page-shop" && typeof marketView !== "undefined") marketView.leave();
+  if (previous === "page-cultivation" && previous !== pageId) {
+    closeModal();
+    document.getElementById("page-cultivation")?.replaceChildren();
+  }
+  if (pageId === "page-cultivation" && document.querySelector("#modal-box .hero-workshop")) {
+    document.getElementById("modal-box").replaceChildren();
+  }
   cancelSquadDrag();
   if (typeof cancelFormationDrag === 'function') cancelFormationDrag();
   if (pageId !== "page-codex" && typeof closeCodexDialogs === "function") closeCodexDialogs(false);
@@ -133,6 +141,7 @@ function nav(pageId) {
   document.body.dataset.page = pageId;                                    // 供样式按页面微调
   renderSubpageBar(pageId);
   const R = { "page-home": renderHome, "page-gacha": renderGacha,
+              "page-cultivation": typeof renderCultivation === "function" ? () => renderCultivation(cultivationId) : null,
               "page-squad": renderSquad, "page-codex": typeof renderCodex === "function" ? renderCodex : null, "page-stage": renderStage,
               "page-modes": renderModes, "page-growth": typeof renderGrowth === "function" ? renderGrowth : null,
               "page-bag": renderBag, "page-shop": renderShop, "page-arena": renderArena,
@@ -403,18 +412,19 @@ function uiModeHeroHTML(opts = {}) {
 }
 
 const PAGE_RULES = {
+  gacha: { title: "召唤说明", summary: "切换召唤池查看可获得的伙伴或装备。", items: ["点击召唤池内的规则与概率查看当前产出。", "召唤前请核对本次消耗的道具和数量。"] },
   shop: { title: "补给商店说明", summary: "个人专属补给货架，全服统一服务端结算扣款。", items: ["每日北京时间 09:00、14:00、21:00 自动刷新常规货架库存。", "代币、竞技币、试炼币、远征币等分舱商店各自使用对应玩法专属货币。", "购买体力补给包后可直接点击顶栏体力右侧「+」随时开启使用。"] },
   arena: { title: "演武竞技说明", summary: "包含每日天梯排位挑战、自由余额匹配与自定义房间。", items: ["排名挑战每日享有基础挑战次数，击败高排名对手可互换名次并解锁历史最高突破奖。", "每日北京时间 21:00 按当前天梯排名结算竞技奖励并通过邮箱发放。", "匹配对战与房间切磋支持自选档位，所有战果均由服务端权威演算。"] },
   codex: { title: "伙伴图鉴说明", summary: "查看伙伴立绘、技能、故事与碎片进度。", items: ["集齐指定数量的角色碎片即可在图鉴合成伙伴。", "获得整卡可贡献图鉴常驻属性；集齐羁绊所需整组伙伴后，为对应组员激活羁绊，无需上阵。"] },
   adventure: { title: "冒险之路说明", summary: "节点式海域探索玩法，产出冒险币与高阶养成物资。", items: ["按航线推进探索节点，遭遇守护敌舰、随机事件与补给宝箱。", "获得的冒险币可在冒险商店兑换珍稀突破与星盘材料。"] },
   tower: { title: "试炼之塔说明", summary: "500 层逐级攀登挑战，每 5 层设有里程碑实体宝箱。", items: ["首次开战锁定本轮攀登阵容，每通过一层立即记录最高层数。", "每日享有 1 次重置机会，重置后可对已达成扫荡条件的层数一键扫荡。", "每逢 5 的倍数层解锁突破宝箱，产出试炼币与高阶养成材料。"] },
   bounty: { title: "赏金竞技场说明", summary: "三支队伍三局两胜制每日淘汰赛事。", items: ["北京时间每日 19:30 报名截止，20:00 首轮自动开战；三队各 6 人，18 名角色不得重复。", "每轮开战前 30 秒锁定角色、站位与队序。三局两胜，2:0 时不打第三局；败者淘汰，同轮淘汰者并列名次。", "比赛结束且到达 21:00 后以邮件发奖，第 1 名奖励 1000 赏金币。赏金商店每周一 00:00 重置限购；自选箱在背包开启。"] },
-  guildwar: { title: "公会战与资源岛说明", summary: "每周全名次排名赛，参赛成员获得独立资源岛权益。", items: ["北京时间每周一 20:00 截止报名并自动开战。每名成员保存一支最多 6 人的队伍，培养或换装后需重新保存。", "同场公会对战残血接力，阵亡成员退出；新的公会对战恢复全员。胜者争夺高名次，败者继续争夺较低名次。", "新届第 1 名每名有效参赛成员每日获得 2 亿金币，初级宝石、芯片、奇物强化石各 20；后续名次按比例递减，仅一家参赛也按冠军发放。", "权益从周一 20:00 累计 168 小时，到期未领收益保留。退出或换会不影响已锁定权益，旧届按原配置结算。悬停、聚焦或轻触岛屿可查看名字与收益。"] },
+  guildwar: { title: "公会战与资源岛说明", summary: "每周全名次排名赛，参赛成员获得独立资源岛权益。", items: ["北京时间每周一 20:00 截止报名并自动开战。每名成员保存一支最多 6 人的队伍，培养或换装后需重新保存。", "同场公会对战残血接力，阵亡成员退出；新的公会对战恢复全员。胜者争夺高名次，败者继续争夺较低名次。", "新届第 1 名每名有效参赛成员每日获得 20000 金币，初级宝石、芯片、奇物强化石各 20；后续名次按比例递减，仅一家参赛也按冠军发放。", "权益从周一 20:00 累计 168 小时，到期未领收益保留。退出或换会不影响已锁定权益，旧届按原配置结算。悬停、聚焦或轻触岛屿可查看名字与收益。"] },
   festival: { title: "港口活动说明", summary: "周期庆典日历、每日集章与限时港口委托。", items: ["完成当日庆典指定目标即可盖章领奖，累计集章数可开启阶段大奖。", "部分常驻特色委托（如异闻调查、强者世界）也可由此快速进入。"] },
   fleet: { title: "公会驻地说明", summary: "与伙伴共建母港，协力讨伐首领，参加每周公会战。", items: ["加入公会后可捐献、参与协力副本及公会战。公会成长会开放更多副本，已开放副本保留。", "协力副本每日共用挑战次数，伤害由成员共同累计；每周一 00:00 重置。剩余次数与阶段奖励可在副本页查看。", "个人公会币用于公会商店兑换，每日北京时间 09:00、14:00、21:00 自动补货。", "公会战需要单独编队并报名，每周一 20:00 自动开战；排名决定个人资源岛产出。成员与职位页可查看成员和管理权限。"] },
   mail: { title: "邮箱与兑换码说明", summary: "查收竞技结算、维护补给信件，或输入礼包兑换码。", items: ["带附件的信件点击领取后直接入库，已读无附件信件可统一清理。", "在兑换码分页输入有效口令即可实时核验并发放奖励。"] },
   modes: { title: "远征与协作说明", summary: "每周轮换首领讨伐、航线抉择与队伍搭配。", items: ["根据每周首领特性选择路线增益与角色羁绊，挑战更高伤害评级。", "完成周常目标可获取远征币与契约成长资源。"] },
-  growth: { title: "成长与契约中心说明", summary: "汇聚经验训练、招募券契约簿、技能觉醒与双队试炼。", items: ["完成日常、周常与七宿契约可稳定获取角色招募券与契约印。", "伙伴达到指定等级后可在此开启技能觉醒与双队试炼挑战。", "伙伴满 12 星后可在培养舱选择角色觉醒路线，消耗同卡碎片逐级提升自身属性。"] },
+  growth: { title: "成长与契约中心说明", summary: "汇聚经验训练、招募券契约簿、技能觉醒与双队试炼。", items: ["完成日常、周常与七宿契约可稳定获取角色招募券与契约印。", "伙伴达到指定等级后可在此开启技能觉醒与双队试炼挑战。", "伙伴达到 12 星后可在培养页点亮星辉、突破星枢核。首次投入碎片即锁定路线，需整卡重生才能改选。"] },
   bag: { title: "物资背包说明", summary: "集中检视货币、突破材料、角色碎片及宝石/芯片/奇物库存。", items: ["点击材料或圣物可查看详细词条属性、持有数量与用途。角色装备与培养请在伙伴页面操作。", "缺少突破材料时可通过获取途径一键直达对应掉落关卡。"] },
   cases: { title: "异闻调查说明", summary: "独立于单卡养成的港口推理解密与线索收集玩法。", items: ["每日可开启调查卷宗，搜集证物并推演真相结局以赢取代币与培养物资。"] },
   default: { title: "星霜航务指南", summary: "所有战斗、养成与掉落均由服务端权威实时存档。", items: ["通过底部 5 大主导航可随时切换港湾、伙伴、召唤、出航与补给中心。", "点击右上角九宫格导览图标可在任意子模块间一键快跳。"] },
@@ -701,13 +711,7 @@ function openHomeMascotPicker(opener = document.activeElement) {
 
 function openHomeMascotCultivate() {
   if (!requireGame()) return;
-  const girl = currentHomeMascot();
-  if (!girl || !(SAVE.girls?.[girl.id]?.star > 0)) return nav("page-squad");
-  if (typeof openWorkshop === "function" && typeof workshopRules === "function" && workshopRules()) {
-    return openWorkshop(girl.id);
-  }
-  if (typeof openGirl === "function") return openGirl(girl.id);
-  nav("page-squad");
+  nav("page-cultivation", currentHomeMascot()?.id);
 }
 
 function renderHome() {
@@ -1165,7 +1169,7 @@ function collectionAlbumMarkup() {
   const crews = rules.crews || rules.fellowships || rules.bonds, active = crews.filter(spec => spec.members.every(id => SAVE.girls[id]?.star > 0)).length;
   return `<details class="collection-album"><summary>收藏图鉴 · 羁绊 ${active}/${crews.length} <small>全员 ${codexSummary()}</small></summary><p>获得同组全部整卡，即为组员激活羁绊；碎片不计，也不要求上阵。</p><div class="at-squad-bonds">${SAVE.squad.map(id => {
     const girl = GIRLS.find(entry => entry.id === id), bonds = collectionBonds(id);
-    return `<button type="button" class="collection-partner" onclick="${typeof openWorkshop === "function" && workshopRules() ? `openWorkshop('${id}','bonds')` : `openGirl('${id}')`}"><img src="${girl.img}" alt="" loading="lazy"><span><b>${esc(girl.name)}</b><small>羁绊 ${bonds.filter(bond => bond.percent).length}/${bonds.length}</small></span></button>`;
+    return `<button type="button" class="collection-partner" onclick="openCodex('${id}','bonds')"><img src="${girl.img}" alt="" loading="lazy"><span><b>${esc(girl.name)}</b><small>羁绊 ${bonds.filter(bond => bond.percent).length}/${bonds.length}</small></span></button>`;
   }).join("")}</div></details>`;
 }
 const SQUAD_LIMIT = 6;
@@ -1238,7 +1242,7 @@ function renderSquad() {
       <img src="${g.img}" loading="lazy" draggable="false" alt="">
       <div class="tn-name">${g.name}</div>
       <div class="tn-sub"><span>Lv${own.level} · ${own.star}星</span>${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}</div>
-      </button>${typeof growthSecondarySelector === "function" ? growthSecondarySelector(id) : ""}<button type="button" class="ts-gear" onclick="event.stopPropagation();openWorkshop('${id}')" title="培养${esc(g.name)}" aria-label="培养${esc(g.name)}">培养</button><button type="button" class="ts-x" onclick="unslot(${i})" aria-label="移出${esc(g.name)}">×</button>
+      </button>${typeof growthSecondarySelector === "function" ? growthSecondarySelector(id) : ""}<button type="button" class="ts-x" onclick="unslot(${i})" aria-label="移出${esc(g.name)}">×</button>
     </div>`;
   }).join("");
   if (typeof formationContext !== "function") bindSquadDrag(slots);
@@ -1298,16 +1302,14 @@ function renderSquad() {
       ${elsewhere ? `<span class="team-flag team-flag-other">队伍${owner}</span>` : ""}
       <span class="shard-n">${ELEM[g.elem]?.name || ""}·${roleLabel} · 战力 ${formatCurrency(powerOf(id))}</span>
       ${typeof atelierCrest === "function" ? atelierCrest(own.star) : ""}
-      <div class="name">${g.name} ${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}<i>Lv${own.level} · ${own.star}星${roleAwakeningLabel(g.id, own)} · 点击培养 ›</i></div>
-      <button type="button" class="quick-toggle" aria-label="${inSquad ? "移出队伍" : "加入队伍"}" ${elsewhere || squadMutation?.epoch === Store.sessionEpoch ? "disabled" : ""} title="${inSquad ? "移出队伍" : elsewhere ? "已在队伍" + owner : "加入队伍"}">${inSquad ? "−" : "+"}</button>
+      <div class="name">${g.name} ${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}<i>Lv${own.level} · ${own.star}星${roleAwakeningLabel(g.id, own)}</i></div>
+      <button type="button" class="quick-toggle" aria-label="${inSquad ? "移出队伍" : "加入队伍"} ${esc(g.name)}" ${elsewhere || squadMutation?.epoch === Store.sessionEpoch ? "disabled" : ""} title="${inSquad ? "移出队伍" : elsewhere ? "已在队伍" + owner : "加入队伍"}">${inSquad ? "−" : "+"}</button>
     </div>`;
   }).join("") || '<p class="squad-empty">没有符合筛选条件的伙伴，可清空筛选条件或前往伙伴图鉴查看。</p>';
 
-  // 事件委托：点角标快速上下阵，点卡片打开详情
   document.querySelectorAll("#owned-list .card").forEach(card => {
-    card.addEventListener("click", e => {
-      if (e.target.closest(".quick-toggle")) { if (!e.target.closest(".quick-toggle").disabled) toggleSquad(card.dataset.id); return; }
-      openGirl(card.dataset.id);
+    card.addEventListener("click", () => {
+      if (!card.querySelector(".quick-toggle").disabled) toggleSquad(card.dataset.id);
     });
   });
 }
@@ -1316,7 +1318,7 @@ function setSquadBusy(busy) {
   if (!slots) return;
   slots.setAttribute("aria-busy", String(busy));
   slots.querySelectorAll("button").forEach(button => { button.disabled = busy; });
-  document.querySelectorAll("#team-tabs button, .team-quick-btns button, #owned-list .quick-toggle").forEach(button => { button.disabled = busy; });
+  document.querySelectorAll("#team-tabs button, .team-quick-btns button, #owned-list .card:not(.in-other-team) .quick-toggle").forEach(button => { button.disabled = busy; });
 }
 async function persistSquad(squad, epoch = Store.sessionEpoch) {
   if (!requireGame() || epoch !== Store.sessionEpoch || squadMutation?.epoch === epoch) return false;
@@ -1611,55 +1613,69 @@ function roleEffectText(effects, rank = 1, nextRank = null) {
 function roleAwakeningMarkup(id, own, preview, layerIndex) {
   const state = roleAwakeningState(own);
   if (!state?.rules.cards?.[id]?.length) return "";
-  const { rules, unlocked, ranks, active, points, width, total, current, ready } = state;
+  if (state.stale) return '<p class="role-awakening">觉醒数据已更新，请刷新后查看五重星环。</p>';
+  const { rules, unlocked, ranks, active, points, width, total, current, remaining, ready, ringCost } = state;
   const girl = GIRLS.find(card => card.id === id);
   const branches = rules.cards[id], branch = branches.find(entry => entry.path === (active || preview)) || branches[0];
+  const secondary = branches.find(entry => entry !== branch);
   const key = branch.path, path = rules.paths[key];
   const skill = girl.skills[branch.skill] || girl.skills[`${id}-skill-2`];
-  const color = route => route === branches[0] ? "#a54d30" : "#33638a";
+  const color = route => route === branches[0] ? "#ad493a" : "#22618e";
   const maxed = points === total, selected = layerIndex ?? Math.min(current, rules.layers.length - 1);
-  const layer = rules.layers[selected];
-  const progress = ranks.slice(selected * width, (selected + 1) * width).reduce((sum, rank) => sum + rank, 0);
+  const layer = rules.layers[selected], shards = own.shards || 0;
+  const complete = selected < current, available = unlocked && selected === current;
+  const ringPrice = entry => 2 * rules.node_max * entry.shards + entry.nexus_shards;
+  const totalCost = rules.layers.reduce((sum, entry) => sum + ringPrice(entry), 0);
+  const tierEffect = (route, tier) => esc(globalThis.ROLE_AWAKENING_EFFECTS?.[route.path]?.[tier] || `${route.name} · ${rules.layers[tier].name}`);
+  const rare = globalThis.ROLE_AWAKENING_RARE?.[key];
   const summary = levels => `<div class="ra-effects">${roleEffectText(roleAwakeningEffects(rules, path, levels))}</div>`;
-  const routes = branches.map(route => {
-    const spec = rules.paths[route.path];
-    return `<button type="button" data-role-path="${route.path}" style="--route:${color(route)}" aria-pressed="${branch === route}" onclick="previewRoleAwakening('${id}','${route.path}',${selected})"><i aria-hidden="true">${route === branches[0] ? "✹" : "☾"}</i><b>${esc(route.name)}</b><small>${esc(spec.style)}</small></button>`;
-  }).join("");
+  const overview = rules.layers.map((entry, index) => `<p><b>${esc(entry.name)} · ${ringPrice(entry)} 枚${index < current ? " · 已激活" : ""}</b><br>${tierEffect(branch, index)}</p>`).join("");
+  const routes = branches.map(route => `<button type="button" data-role-path="${route.path}" style="--route:${color(route)}" aria-pressed="${branch === route}" onclick="previewRoleAwakening('${id}','${route.path}',${selected})">
+    <b>${esc(route.name)}</b><small>${esc(rules.paths[route.path].style)}</small></button>`).join("");
   const steps = rules.layers.map((entry, index) => {
-    const status = index < current ? "已满" : index === current && unlocked ? "当前层" : "未开启";
-    return `<button type="button" data-role-layer="${index+1}" class="${index < current ? "is-full" : index === current && unlocked ? "is-current" : ""}" aria-label="第${index+1}层 ${esc(entry.name)} · ${status}" aria-pressed="${index === selected}" onclick="previewRoleAwakening('${id}','${key}',${index})">${index+1}</button>`;
+    const status = index < current ? "已突破" : index === current && unlocked ? "当前星环" : "未开启";
+    return `<button type="button" data-role-layer="${index+1}" class="${index < current ? "is-full" : index === current && unlocked ? "is-current" : ""}" aria-label="第${index+1}阶 ${esc(entry.name)} · ${status}" aria-pressed="${index === selected}" onclick="previewRoleAwakening('${id}','${key}',${index})"><i aria-hidden="true">${index < current ? "✦" : index+1}</i>${esc(entry.name)}</button>`;
   }).join("");
-  const nodes = layer.nodes.map((nodeKey, offset) => {
+  const stars = layer.nodes.slice(0, 2).map((nodeKey, offset) => {
     const node = path.nodes[nodeKey], rank = ranks[selected * width + offset] || 0;
-    const full = rank === rules.node_max, locked = !unlocked || selected > current;
-    const label = full ? "已满级" : locked ? "未开启" : !ready ? `缺 ${layer.shards - (own.shards || 0)} 枚` : active ? `升级 · ${layer.shards} 枚` : `点亮 · ${layer.shards} 枚`;
+    const full = rank === rules.node_max;
+    const label = full ? "已满级" : !available ? `每级 ${layer.shards} 枚` : !ready ? `还缺 ${layer.shards - shards} 枚` : `${rank ? "升级" : "点亮"} · ${layer.shards} 枚`;
     const pips = Array.from({length:rules.node_max}, (_, index) => `<i class="${index < rank ? "lit" : ""}"></i>`).join("");
-    return `<article class="ra-node ${nodeKey === "crown" ? "is-crown" : ""}"><header><b>${esc(node.name)}</b><small>${rank}/${rules.node_max}</small></header>
+    return `<article class="ra-node"><header><b>${esc(node.name)}</b><small>${rank}/${rules.node_max}</small></header>
       <div class="ra-pips" aria-hidden="true">${pips}</div><div class="ra-effects">${roleEffectText(node.effects, rank, full ? null : rank+1)}</div>
-      <button type="button" data-role-node="${nodeKey}" ${!ready || locked || full ? "disabled" : ""} onclick="chooseRoleNode('${id}','${key}','${nodeKey}',${points+1})">${label}</button></article>`;
+      <button type="button" data-role-node="${nodeKey}" ${!ready || !available || full ? "disabled" : ""} onclick="chooseRoleNode('${id}','${key}','${nodeKey}',${points+1})">${label}</button></article>`;
   }).join("");
-  const gate = !unlocked ? `升至 ${rules.unlock_star} 星开启 · 当前 ${own.star} 星` : maxed ? "全部节点已满级" : selected > current ? `预览中 · 点满第 ${selected} 层后开启` : selected < current ? "本层已满级" : `本层 ${progress}/${state.capacity} · 全部满级后${selected === rules.layers.length-1 ? "完成觉醒" : "开启下一层"}`;
-  return `<section class="role-awakening" data-role-awakening="${id}" style="--route:${color(branch)}">
-    <header class="ra-title"><div><small>角色觉醒 · ${points}/${total}</small><h4>${active ? `${esc(branch.name)} · ${esc(path.style)}` : "选择觉醒路线"}</h4></div><b>本卡碎片 ×${own.shards || 0}</b></header>
-    ${active ? "" : `<p>${own.talent ? "旧专精已休眠，可重新选择。" : ""}${unlocked ? "" : `${rules.unlock_star} 星开启。`}点击路线可预览，首个节点点亮后锁定路线。</p><div class="ra-paths">${routes}</div>`}
-    <p class="ra-origin">源自「${esc(skill.name)}」 · <b>${esc(path.name)}</b><br>只提升${esc(girl.name)}自身属性，原技能效果不变。</p>
-    <div class="ra-track" aria-label="各层预览">${steps}</div>
-    <div class="ra-layer"><b>第 ${selected+1} 层 · ${esc(layer.name)}</b><span>${gate}</span></div>
-    <div class="ra-nodes">${nodes}</div>
-    ${maxed ? "" : `<p>${selected !== current ? `<button type="button" class="ra-back" onclick="previewRoleAwakening('${id}','${key}',${current})">回到第 ${current+1} 层</button>` : ""}每级消耗 ${layer.shards} 枚同卡碎片，本层还需 ${(state.capacity - progress) * layer.shards} 枚。</p>`}
-    ${active ? `<div class="ra-totals"><b>已获得</b>${summary(ranks)}</div>` : ""}
-    <details class="ra-totals" ${active ? "" : "open"}><summary>${esc(branch.name)} · 满级属性与消耗</summary>${summary(null)}<p>${rules.layers.length} 层，共 ${width*rules.layers.length} 个节点，每个 ${rules.node_max} 级。点满共消耗 ${rules.layers.reduce((sum, entry) => sum + entry.shards * state.capacity, 0)} 枚本卡碎片。双攻、双防同时提升物理与特殊属性，暴击率、效果命中和抵抗最高 100%。</p></details>
+  const gate = !unlocked ? `升至 ${rules.unlock_star} 星开启 · 当前 ${own.star} 星` : complete ? "已突破" : !available ? `突破「${esc(rules.layers[selected - 1].name)}」后开启` : remaining ? "两颗星辉升满后可突破" : "星辉已满 · 可突破星枢核";
+  const nexusLabel = complete ? "已激活" : available && !remaining && !ready ? `还缺 ${layer.nexus_shards - shards} 枚` : `突破 · ${layer.nexus_shards} 枚`;
+  const rings = rules.layers.map((_, index) => `<i class="${index < current ? "lit" : ""}" style="inset:${index * 8}%"></i>`).join("");
+  const toCurrent = !maxed && selected !== current ? `<button type="button" class="ra-back" onclick="previewRoleAwakening('${id}','${key}',${current})">回到「${esc(rules.layers[current].name)}」</button>` : "";
+  return `<section class="role-awakening${maxed ? " is-crowned" : ""}" data-role-awakening="${id}" style="--route:${color(branch)}">
+    <header class="ra-title"><div class="ra-orbit" aria-hidden="true">${rings}<b>${current}</b></div><div><small>角色觉醒 · ${points}/${total}</small><h4>${active ? esc(branch.name) : "选择觉醒路线"}</h4></div><b>本卡碎片 ×${shards}</b></header>
+    ${active ? "" : `<div class="ra-paths">${routes}</div>`}
+    <p class="ra-origin"><b>源自「${esc(skill.name)}」 · ${esc(path.name)}</b><span>${!active && own.talent ? "旧专精已休眠。" : ""}${active ? "路线已锁定" : "首次投入即锁定路线"}，整卡重生后可改选。</span></p>
+    <div class="ra-track" aria-label="五重星环预览">${steps}</div>
+    <div class="ra-layer"><b>第 ${selected+1} 阶 · ${esc(layer.name)}</b><span>${gate}</span>${toCurrent}</div>
+    <div class="ra-nodes">${stars}
+      <article class="ra-node ra-nexus"><header><b>星枢核</b><small>${complete ? "已激活" : "突破效果"}</small></header>
+        <p>${tierEffect(branch, selected)}</p>
+        <button type="button" data-role-node="nexus" ${!available || remaining || !ready ? "disabled" : ""} onclick="chooseRoleNode('${id}','${key}','nexus',${points+1})">${nexusLabel}</button></article>
+    </div>
+    ${available && remaining ? `<button type="button" class="ra-ring" data-role-ring="${selected+1}" ${shards < ringCost ? "disabled" : ""} onclick="chooseRoleNode('${id}','${key}','ring',${points+1})">一键升满本环 · ${ringCost} 枚${shards < ringCost ? `（还缺 ${ringCost-shards} 枚）` : ""}</button>` : ""}
+    ${active ? `<div class="ra-totals"><b>当前加成</b>${summary(ranks)}${key === "nova" && current >= 4 && selected !== 3 ? `<p>${tierEffect(branch, 3)}</p>` : ""}</div>` : ""}
+    <div class="ra-secondary"><b>${maxed ? "星冕已觉醒" : "五阶解锁"} · 副轨微光「${esc(secondary.name)}」</b><p>${tierEffect(secondary, 0)}</p>${rare ? `<p>主轨星冕 · ${esc(rare)}</p>` : ""}</div>
+    <details class="ra-totals"><summary>${esc(branch.name)} · 五环效果与满阶加成</summary>${summary(null)}<p>共 ${totalCost} 枚本卡碎片。双攻、双防同时提升物理与特殊属性，暴击率、效果命中和抵抗最高 100%。</p>${overview}</details>
   </section>`;
 }
 
 function previewRoleAwakening(id, path, layer) {
   const own = SAVE.girls[id], state = roleAwakeningState(own);
   if (!state?.rules.cards[id]?.some(entry => entry.path === path) || !state.rules.layers[layer] || state.active && path !== state.active) return;
-  const panel = document.querySelector(`[data-role-awakening="${id}"]`);
+  const selector = `[data-role-awakening="${id}"]`;
+  const panel = document.querySelector(`#modal-mask:not(.hidden) ${selector}`) || document.querySelector(`#page-cultivation.active ${selector}`) || document.querySelector(selector);
   if (!panel) return;
-  const focusPath = document.activeElement?.hasAttribute("data-role-path");
+  const parent = panel.parentElement, focusPath = document.activeElement?.hasAttribute("data-role-path");
   panel.outerHTML = roleAwakeningMarkup(id, own, path, layer);
-  document.querySelector(focusPath ? `[data-role-path="${path}"]` : `[data-role-layer="${layer+1}"]`)?.focus({preventScroll:true});
+  parent.querySelector(focusPath ? `[data-role-path="${path}"]` : `[data-role-layer="${layer+1}"]`)?.focus({preventScroll:true});
 }
 
 function sigilHolder(id) {
@@ -1700,7 +1716,7 @@ async function confirmSigilEquip(girlId, sigilId) {
   if (!requireGame()) return;
   const epoch = Store.sessionEpoch;
   if (!await Store.mutate("sigil_equip", { girl_id: girlId, item_id: sigilId }) || epoch !== Store.sessionEpoch) return;
-  if (typeof isSubmodalOpen === "function" && isSubmodalOpen()) refreshCultivationViews(girlId);
+  if (document.body.dataset.page === "page-cultivation" || typeof isSubmodalOpen === "function" && isSubmodalOpen()) refreshCultivationViews(girlId);
   else openGirl(girlId);
   renderTopbar();
   if (document.body.dataset.page === "page-squad") renderSquad();
@@ -1710,7 +1726,7 @@ async function removeSigil(girlId) {
   if (!requireGame()) return;
   const epoch = Store.sessionEpoch;
   if (!await Store.mutate("sigil_remove", { girl_id: girlId }) || epoch !== Store.sessionEpoch) return;
-  if (typeof isSubmodalOpen === "function" && isSubmodalOpen()) refreshCultivationViews(girlId);
+  if (document.body.dataset.page === "page-cultivation" || typeof isSubmodalOpen === "function" && isSubmodalOpen()) refreshCultivationViews(girlId);
   else openGirl(girlId);
   renderTopbar();
   if (document.body.dataset.page === "page-squad") renderSquad();
@@ -1763,31 +1779,43 @@ function sigilInventoryMarkup() {
 
 async function chooseRoleNode(id, path, key, count, confirmed = false) {
   if (!requireGame() || Store.mutationBusy) return;
-  const state = roleAwakeningState(SAVE.girls[id]);
+  const own = SAVE.girls[id], state = roleAwakeningState(own);
   if (!state?.ready || state.points+1 !== count || state.active && state.active !== path) return;
   const branch = state.rules.cards[id]?.find(entry => entry.path === path);
-  const spec = state.rules.paths[path], offset = state.rules.layers[state.current].nodes.indexOf(key);
-  if (!branch || !spec || offset < 0 || state.ranks[state.current*state.width+offset] >= state.rules.node_max) return;
-  const node = spec.nodes[key];
+  const layer = state.rules.layers[state.current], offset = layer.nodes.indexOf(key);
+  const ring = key === "ring", nexus = key === "nexus";
+  if (!branch || !ring && offset < 0 || nexus && state.remaining || ring && own.shards < state.ringCost) return;
+  const index = state.current * state.width + offset;
+  if (!ring && state.ranks[index] >= state.rules.node_max) return;
+  const node = state.rules.paths[path].nodes[key];
   if (!state.active && !confirmed) {
-    const title = `锁定「${esc(branch.name)}」？`;
-    const body = `<div class="subm-body-pad"><div class="social-confirm"><p>消耗 ${state.cost} 枚${esc(GIRLS.find(card => card.id === id).name)}碎片，点亮「${esc(node.name)}」1 级。</p><div class="ra-effects">${roleEffectText(node.effects)}</div><p>确认后只能沿此路线升级。整卡重生会清空觉醒，按实际投入返还碎片。</p></div><div class="modal-btns"><button type="button" class="gbtn" onclick="if(typeof isSubmodalOpen==='function'&&isSubmodalOpen())closeSubmodal();else openWorkshop('${id}','talent')">取消</button><button type="button" class="gbtn gbtn-primary" data-role-confirm onclick="chooseRoleNode('${id}','${path}','${key}',1,true)">锁定并点亮</button></div></div>`;
+    const title = `锁定「${branch.name}」？`;
+    const cost = ring ? state.ringCost : state.cost;
+    const effect = ring ? `升满「${esc(layer.name)}」并突破星枢核` : `点亮「${esc(node.name)}」1 级`;
+    const body = `<div class="subm-body-pad"><div class="social-confirm"><p>消耗 ${cost} 枚${esc(GIRLS.find(card => card.id === id).name)}碎片，${effect}。</p>
+      ${ring ? "" : `<div class="ra-effects">${roleEffectText(node.effects)}</div>`}
+      <p>首次投入后锁定路线。只有整卡重生才能改选，重生会清空培养进度并返还实际投入的碎片。</p></div>
+      <div class="modal-btns"><button type="button" class="gbtn" onclick="if(typeof isSubmodalOpen==='function'&&isSubmodalOpen())closeSubmodal();else openWorkshop('${id}','talent')">取消</button>
+      <button type="button" class="gbtn gbtn-primary" data-role-confirm onclick="chooseRoleNode('${id}','${path}','${key}',1,true)">${ring ? "锁定并升满本环" : "锁定并点亮"}</button></div></div>`;
     if (typeof showSmartOverlay === "function") return showSmartOverlay(title, body, {kind:"role-awakening",girlId:id,kicker:"角色觉醒"});
     return showModal(`<h3>${esc(title)}</h3>${body}`);
   }
   const epoch = Store.sessionEpoch, account = Store.authUserId, page = document.body.dataset.page;
-  const panel = () => document.querySelector("#modal-mask:not(.hidden) [data-cultivation-card]");
+  const panel = () => document.querySelector("#page-cultivation.active [data-cultivation-card], #modal-mask:not(.hidden) [data-cultivation-card]");
   const host = panel(), confirmation = confirmed && document.querySelector("[data-role-confirm]");
   const result = await Store.mutate("talent", {girl_id:id, item_id:path, choice:key, count});
   if (!result || !Store.ready() || epoch !== Store.sessionEpoch || account !== Store.authUserId || page !== document.body.dataset.page || host !== panel()) return;
   const updated = roleAwakeningState(SAVE.girls[id]);
-  if (updated?.active !== path || updated.points !== count) return;
+  const expected = ring ? (state.current+1) * state.capacity : count;
+  if (updated?.active !== path || updated.points !== expected) return;
   if (confirmation?.isConnected && !confirmation.closest(".hidden")) {
     if (typeof isSubmodalOpen === "function" && isSubmodalOpen()) closeSubmodal();
     else openWorkshop(id, "talent");
   }
   refreshCultivationViews(id);
-  toast(updated.points === updated.total ? `${branch.name} · 觉醒圆满` : updated.current > state.current ? `第 ${updated.current+1} 层「${state.rules.layers[updated.current].name}」已开启` : `${node.name} 升至 ${updated.ranks[state.current*state.width+offset]} 级`);
+  if (updated.points === updated.total) toast(`${branch.name} · 星冕觉醒，副轨微光已激活`);
+  else if (updated.current > state.current) toast(`「${layer.name}」星枢已激活，开启「${state.rules.layers[updated.current].name}」`);
+  else toast(`${node.name} 升至 ${updated.ranks[index]} 级`);
 }
 
 // Optional presentation estimate. Current reform ratings are supplied only by the server.
@@ -1896,11 +1924,12 @@ function refreshCultivationViews(id) {
   }
   if (page === "page-bag") renderBag();
   if (page === "page-squad") renderSquad();
+  if (page === "page-cultivation") renderCultivation();
   if (page === "page-codex" && typeof renderCodex === "function") renderCodex();
   if (page === "page-captain" && typeof renderCaptain === "function") renderCaptain();
   if (page === "page-home") renderGrowthSummary();
   renderTopbar();
-  if (document.querySelector("#modal-mask:not(.hidden) [data-cultivation-card]")?.dataset.cultivationCard === id) {
+  if (id && document.querySelector("#modal-mask:not(.hidden) [data-cultivation-card]")?.dataset.cultivationCard === id) {
     if (document.querySelector("#modal-box .hero-workshop") && typeof paintWorkshop === "function") { paintWorkshop(); return; }
     const scrollTop = document.querySelector("#modal-box .mb-scroll").scrollTop;
     const runesOpen = document.querySelector("#modal-box .cultivation-runes")?.open;
@@ -1939,7 +1968,7 @@ function openGirl(id) {
   const s = finalStats(id);
   const el = ELEM[g.elem], rar = RARITY[g.rarity];
   const shards = own?.shards || 0;
-  const rageSkill = typeof growthSkill === "function" ? growthSkill(id) : { name: g.skills.skill.name, desc: g.skills.skill.desc };
+  const rageSkill = typeof growthSkill === "function" ? growthSkill(id) : g.skills.ultimate || g.skills[`${id}-skill-2`] || g.skills.skill;
   const decomposableShards = recyclableShards(g, own);
   const salvageNote = cultivationRules()?.shards ? `回收 ${decomposableShards / cultivationRules().shards.per_ore[g.rarity]} 枚星锻矿` : "获得同等数量共鸣尘";
 
@@ -1963,7 +1992,7 @@ function openGirl(id) {
         </div>
         <div class="gc-skills">
           <div>普攻 · ${g.skills.normal.name}：${g.skills.normal.desc}</div>
-          <div>怒气 · ${g.skills.skill.name}：${g.skills.skill.desc}</div>
+          <div>怒气 · ${esc(rageSkill.name)}：${esc(rageSkill.desc)}</div>
         </div>
       </div>
       ${collectionMarkup(id)}

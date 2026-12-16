@@ -1,0 +1,53 @@
+{
+  "cardId": "c09",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "时雨",
+      "skillKey": "skill",
+      "skillName": "回溯指针",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c09-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "c09_rewind_clock",
+      "palette": {
+        "primary": "#4AC7BE",
+        "accent": "#FFE291",
+        "tone": "#142E30",
+        "vignette": "#245759"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#142E30",
+        "vignette": "#245759",
+        "rim": "#7FE6DF",
+        "accent": "#FFE291",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2700,
+      "hitTimes": [
+        1600
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

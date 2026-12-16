@@ -1,0 +1,53 @@
+{
+  "cardId": "xs087",
+  "atlasId": "xs087",
+  "name": "薛耳石",
+  "element": "earth",
+  "role": "tank",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 摊山耳石",
+  "subPalette": {
+    "key": "r6_earth_earstone_palm",
+    "label": "摊山耳石",
+    "primary": "#BA9A64",
+    "accent": "#FFF0C7",
+    "tone": "#241E15",
+    "vignette": "#4F412B",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "摊山掌",
+      "skillText": "造成160%物攻，减少20怒气；若其正在蓄力再减少10怒气，不自动免疫下一次攻击。 【破壁重构】摊山掌扣高攻20怒+35%破甲拆盾，彻底瘫痪星墙与主C！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "摊山掌扣高攻20怒+35%破甲拆盾，瘫痪星墙与主C",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs087-skill-2",
+      "skillName": "扶尾音",
+      "skillText": "后排各净化沉默，下一次受到固定对角技能时伤害 -50%，持续 2 回合；仅减伤，不阻止状态。 【破壁重构】扶尾音净化后排授耳石岩盾并引爆「星壁崩塌」反攻！",
+      "mood": "rage",
+      "branchTag": "xs087-skill-2-rage",
+      "visualDirection": "扶尾音净化后排授耳石岩盾并引爆星壁崩塌反攻",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

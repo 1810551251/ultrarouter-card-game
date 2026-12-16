@@ -1,0 +1,53 @@
+{
+  "cardId": "xs056",
+  "atlasId": "xs056",
+  "name": "宁饼炉",
+  "element": "star",
+  "role": "tank",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 饼炉合围",
+  "subPalette": {
+    "key": "r6_star_biscuit_furnace",
+    "label": "饼炉合围",
+    "primary": "#E0A35C",
+    "accent": "#FFF2C2",
+    "tone": "#291E14",
+    "vignette": "#594126",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "硬饼请席",
+      "skillText": "召唤饼干兵 3 个大回合，继承 30% 最大生命、55% 物攻；满位时改为修复最低生命饼干兵 20%。 【星工重构】硬饼请席造物护阵+星壳替死防秒杀，同步减敌盾42%并回击火网！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "硬饼请席造物护阵+星壳替死防秒杀，同步减敌盾42%并回击火网",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs056-skill-2",
+      "skillName": "两席合围",
+      "skillText": "本体各 140% 物攻；每只未潮湿的饼干兵，再对前排生命比例最低者追 90% 继承物攻（最多 2 只；潮湿兵 45%）。 【星工重构】两席合围双造物超频齐射碎盾65%，令星墙铁桶寸草不生！",
+      "mood": "fury",
+      "branchTag": "xs056-skill-2-fury",
+      "visualDirection": "两席合围双造物超频齐射碎盾65%，令星墙铁桶寸草不生",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

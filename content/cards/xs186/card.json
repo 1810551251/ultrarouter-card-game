@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs186-skill-1",
       "name": "选前坡",
-      "desc": "在友方前排立钉2轮。",
+      "desc": "在友方前排立钉2轮。 【逆衡重构】前坡镇压提供高额护盾续航与锁血反震，并窃取星墙护盾瓦解敌阵。",
       "targetDescription": "己方一处前排岩格",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs186-skill-2",
       "name": "压一场",
-      "desc": "保护已钉格的队友，下次直接物伤降低35%。",
+      "desc": "保护已钉格的队友，下次直接物伤降低35%。 【逆衡重构】压一场全阵破嘲窃盾65%并触发「逆衡斩首」，反手拍碎极限暴击队！",
       "targetDescription": "短钉所在的前排格",
       "cooldown": 0,
       "rage": 100,
@@ -183,7 +183,7 @@
         "name": "选前坡",
         "type": "小技能",
         "target": "己方一处前排岩格",
-        "text": "在友方前排立钉2轮。",
+        "text": "在友方前排立钉2轮。 【逆衡重构】前坡镇压提供高额护盾续航与锁血反震，并窃取星墙护盾瓦解敌阵。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -202,7 +202,7 @@
         "name": "压一场",
         "type": "必杀",
         "target": "短钉所在的前排格",
-        "text": "保护已钉格的队友，下次直接物伤降低35%。",
+        "text": "保护已钉格的队友，下次直接物伤降低35%。 【逆衡重构】压一场全阵破嘲窃盾65%并触发「逆衡斩首」，反手拍碎极限暴击队！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -314,8 +314,8 @@
       }
     },
     "mechanic": {
-      "title": "地脉疆界",
-      "summary": "守前坡的重钉让两副肩担借同一份力；先挨到的那边用掉这次支撑。",
+      "title": "地脉疆界 · 衡界猎杀（均贫斩核 · 破嘲窃盾）",
+      "summary": "【逆衡裁决】实时侦测敌方战力失衡度（敌最高攻÷敌均攻）：极限单核养得越肥，我方获得+22%~+75%动态终伤与高额破盾倍率，技能无视嘲讽直切敌方最高攻并直接窃取星墙45%~65%护盾转交己方、同步破除嘲讽！同队≥2人时触发【衡壁锁血】：我方单次直伤≤40%最大生命并将45%溢出伤害反震攻击者！（克制星墙：直接破嘲讽+没收星墙护盾给己方穿戴，星墙反成我方充电宝；克制极限流：越极限被斩得越惨，锁血40%+溢伤反震让高练单核一刀反震自残）",
       "highlights": [
         "重力养场",
         "前排固定格",
@@ -349,10 +349,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "frontFriend hillNail",
-    "ultimate": "self slope"
+    "small": "front p165 armor",
+    "ultimate": "all p195 stun55 strip"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 10,
+    "archetype": "equilibrium_hunt",
+    "archetypeName": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+    "synergyRole": "anchor",
+    "singleHitCap": 0.38,
+    "antiStarWall": "直接破嘲讽+没收星墙护盾给己方穿戴，星墙反成我方充电宝",
+    "antiHypercarry": "越极限被斩得越惨，锁血40%+溢伤反震让高练单核一刀反震自残"
+  },
   "cultivationRole": "tank",
   "cultivationSkill": {
     "name": "星座壁垒",

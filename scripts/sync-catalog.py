@@ -194,18 +194,6 @@ def outputs(root=ROOT):
         chest['effect'] = f"固定奖励：{girl['name']}碎片 ×1。"
         chest['choice_chest'] = {'kind': 'shards', 'choices': [card_id]}
     items['items']['all_card_choice_chest']['choice_chest']['choices'] = [girl['id'] for girl in girls]
-    for old, new, name in [('stellar', 'radiant', '曜光'), ('apocalypse', 'oracle', '神谕'), ('origin', 'genesis', '创世')]:
-        for kind, label in [('gem', '宝石'), ('chip', '芯片'), ('curio', '奇物')]:
-            prefix = kind + '_choice_chest_'
-            original = items['items'].get(prefix + old)
-            if not original:
-                continue
-            original['effect'] = '旧品质，仅提供固定基础属性，每升一级或一阶 +1。无特殊效果和共鸣。'
-            original['use'] = '自选一件' + items['qualities'][old]['name'] + label + '。' + original['effect']
-            title = name + label
-            items['items'][prefix + new] = {**original, 'quality': new, 'sprite': prefix + new,
-                'name': title + '自选宝箱', 'source': '活动礼包', 'use': '自选一件' + title + '，初始等级 1、阶位 1。',
-                'effect': '品质固定，属性与成长按所选系列结算。'}
     if 'cultivation_choice_chest' in items['items']:
         growth = {'skill_credit', 'effort_stone', 'effort_advanced', 'training_ink', 'break_seal', 'mat_r', 'mat_sr', 'mat_ssr', 'training_manual'}
         choices = [key for key, item in items['items'].items()

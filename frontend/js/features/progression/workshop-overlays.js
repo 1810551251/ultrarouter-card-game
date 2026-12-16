@@ -90,7 +90,7 @@ async function quickHeroUpgrade(levels) {
     }
   } finally {
     heroQuickFeedBusy = false;
-    if (currentWorkshop() === view && document.querySelector('#modal-mask:not(.hidden) .hero-workshop')) paintWorkshop();
+    if (currentWorkshop() === view && visibleWorkshop()) paintWorkshop();
   }
 }
 
@@ -209,8 +209,7 @@ function openArtifactSubmodal(girlId, kind = "gems", slot = 1, mode = "equip") {
   if (!requireGame() || !SAVE.girls[girlId]?.star || !["gems", "chips", "curios"].includes(kind)) return;
   wsSubmodalPainting = true;
   try {
-    const modalHidden = document.getElementById("modal-mask")?.classList.contains("hidden");
-    if (modalHidden || currentWorkshop()?.id !== girlId) openWorkshop(girlId, kind);
+    if (!visibleWorkshop() || currentWorkshop()?.id !== girlId) openWorkshop(girlId, kind);
     const view = currentWorkshop();
     if (!view) return;
     view.tab = kind;
@@ -271,7 +270,7 @@ function renderArtifactSubmodalContent() {
         <button type="button" class="art-preset-btn" data-subm-owned="0" aria-pressed="${!st.invOwnedOnly}" onclick="setSubmodalInvFilter('owned',false)">全部图谱</button>
       </div>
       <div class="art-preset-group">
-        ${[["all", "全部品质"], ["mythic", "神话及旧品质"], ["legend", "红·橙"], ["epic", "金·紫"], ["common", "蓝·绿·白"]].map(([k, n]) => `<button type="button" class="art-preset-btn" data-subm-tier="${k}" aria-pressed="${(st.invTier || "all") === k}" onclick="setSubmodalInvFilter('tier','${k}')">${n}</button>`).join("")}
+        ${[["all", "全部品质"], ["mythic", "神话+"], ["legend", "红·橙"], ["epic", "金·紫"], ["common", "蓝·绿·白"]].map(([k, n]) => `<button type="button" class="art-preset-btn" data-subm-tier="${k}" aria-pressed="${(st.invTier || "all") === k}" onclick="setSubmodalInvFilter('tier','${k}')">${n}</button>`).join("")}
       </div>
       <output data-subm-inv-count class="art-pill-meta"></output>
     </div>`;
@@ -310,7 +309,7 @@ function applySubmodalInventoryFilters() {
   if (!host || !wsSubmodalState) return;
   const q = (wsSubmodalState.invQuery || "").trim().toLowerCase();
   const ownedOnly = !!wsSubmodalState.invOwnedOnly, tier = wsSubmodalState.invTier || "all";
-  const tierMap = { mythic: ["stellar", "galaxy", "apocalypse", "chaos", "origin", "radiant", "oracle", "genesis"], legend: ["red", "orange"], epic: ["gold", "purple"], common: ["blue", "green", "white", ""] };
+  const tierMap = { mythic: ["stellar", "galaxy", "apocalypse", "chaos", "origin"], legend: ["red", "orange"], epic: ["gold", "purple"], common: ["blue", "green", "white", ""] };
   const buttons = [...host.querySelectorAll(".ws-inventory>button,.curio-bag>button")];
   buttons.forEach(btn => {
     const em = btn.querySelector("em,strong")?.textContent || "";
@@ -420,11 +419,10 @@ async function autoEquipHeroArtifacts(girlId, kind) {
       if (!own?.star) return;
       if (own[kind]?.[slot - 1] || kind === 'chips' && own.star < stars[slot - 1]) continue;
       const inventory = kind === 'gems' ? SAVE.gem_inventory : SAVE.chip_inventory;
-      const qualities = (kind === 'gems' ? gemRules() : chipRules()).qualities;
       const best = Object.entries(inventory || {}).filter(([,n]) => n > 0)
         .map(([key]) => ({key,item:kind === 'gems' ? gemIdentity(key) : chipIdentity(key)}))
         .filter(x => x.item && (kind === 'gems' || x.item.position === slot))
-        .sort((a,b) => Number(!!qualities[a.item.grade].flat_only) - Number(!!qualities[b.item.grade].flat_only) || b.item.grade - a.item.grade || b.item.level - a.item.level || b.item.rank - a.item.rank)[0];
+        .sort((a,b) => b.item.grade - a.item.grade || b.item.level - a.item.level || b.item.rank - a.item.rank)[0];
       if (!best) continue;
       const result = await Store.mutate(kind === 'gems' ? 'gem_equip' : 'chip_equip', {girl_id:girlId,count:slot,item_id:best.key});
       if (pending.epoch !== Store.sessionEpoch || !Store.ready()) return;

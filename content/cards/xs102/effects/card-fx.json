@@ -1,0 +1,98 @@
+{
+  "cardId": "xs102",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "余映棠",
+      "skillKey": "skill",
+      "skillName": "堤上换名",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs102-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_star_crane_heel",
+      "palette": {
+        "primary": "#9C94F0",
+        "accent": "#E6FAFF",
+        "tone": "#18183B",
+        "vignette": "#333175"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#18183B",
+        "vignette": "#333175",
+        "rim": "#C7C0FF",
+        "accent": "#E6FAFF",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "余映棠",
+      "skillKey": "xs102-skill-2",
+      "skillName": "鹤踵",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs102-ult-default",
+      "file": "assets/fx/sequence-v2/xs102-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r7_star_crane_heel",
+      "palette": {
+        "primary": "#9C94F0",
+        "accent": "#E6FAFF",
+        "tone": "#18183B",
+        "vignette": "#333175"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#18183B",
+        "vignette": "#333175",
+        "rim": "#C7C0FF",
+        "accent": "#E6FAFF",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs203",
+  "batch": 3,
+  "entries": [
+    {
+      "name": "计漏",
+      "skillKey": "skill",
+      "skillName": "存此刻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs203-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch03.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "time_chrono_bronze",
+      "palette": {
+        "primary": "#4EBBA8",
+        "accent": "#F5CE7A",
+        "tone": "#183333",
+        "vignette": "#2B5C5A"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#183333",
+        "vignette": "#2B5C5A",
+        "rim": "#7EE0CF",
+        "accent": "#F5CE7A",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2500,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "计漏",
+      "skillKey": "xs203-skill-2",
+      "skillName": "留一息",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs203-ult-default",
+      "file": "assets/fx/sequence-v2/xs203-skill-2-batch03.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "time_chrono_bronze",
+      "palette": {
+        "primary": "#4EBBA8",
+        "accent": "#F5CE7A",
+        "tone": "#183333",
+        "vignette": "#2B5C5A"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#183333",
+        "vignette": "#2B5C5A",
+        "rim": "#7EE0CF",
+        "accent": "#F5CE7A",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1720
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.74,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

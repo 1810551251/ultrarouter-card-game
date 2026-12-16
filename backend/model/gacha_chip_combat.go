@@ -629,7 +629,7 @@ func (b *gachaCombat) chipRepeatSkill(u *gachaCombatUnit, original GachaBattleEv
 		event = b.castStandardSkill(u, team, foes, u.girl.Skills.Skill)
 	}
 	event.Passive = true
-	event.SkillName += " · 创世追加"
+	event.SkillName += " · 太初追加"
 	b.record(event)
 }
 
@@ -753,5 +753,5 @@ func (b *gachaCombat) chipCheckTeamRescue(target *gachaCombatUnit) {
 		u.HP += heal
 		hits = append(hits, GachaBattleTarget{UID: u.UID, Heal: heal, Shield: b.chipShield(u, owner.chipValue("team_low_shield"))})
 	}
-	b.record(GachaBattleEvent{Kind: "aura", Wave: b.wave, Round: b.rounds, Src: owner.UID, SkillName: "神谕", Targets: hits})
+	b.record(GachaBattleEvent{Kind: "aura", Wave: b.wave, Round: b.rounds, Src: owner.UID, SkillName: "天启", Targets: hits})
 }

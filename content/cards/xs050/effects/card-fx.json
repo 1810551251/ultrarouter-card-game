@@ -1,0 +1,98 @@
+{
+  "cardId": "xs050",
+  "batch": 14,
+  "entries": [
+    {
+      "name": "鄂细沙",
+      "skillKey": "skill",
+      "skillName": "干刃",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs050-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch14.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_water_dry_sand",
+      "palette": {
+        "primary": "#4BA6BF",
+        "accent": "#D4FF8C",
+        "tone": "#14262E",
+        "vignette": "#274E59"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#14262E",
+        "vignette": "#274E59",
+        "rim": "#7CCCE0",
+        "accent": "#D4FF8C",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "鄂细沙",
+      "skillKey": "xs050-skill-2",
+      "skillName": "地吞水",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs050-ult-default",
+      "file": "assets/fx/sequence-v2/xs050-skill-2-batch14.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_water_dry_sand",
+      "palette": {
+        "primary": "#4BA6BF",
+        "accent": "#D4FF8C",
+        "tone": "#14262E",
+        "vignette": "#274E59"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#14262E",
+        "vignette": "#274E59",
+        "rim": "#7CCCE0",
+        "accent": "#D4FF8C",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

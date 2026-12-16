@@ -1,0 +1,98 @@
+{
+  "cardId": "xs268",
+  "batch": 21,
+  "entries": [
+    {
+      "name": "陆定极",
+      "skillKey": "skill",
+      "skillName": "锤与钉",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs268-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch21.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_steel_mag_collapse",
+      "palette": {
+        "primary": "#5E9EE6",
+        "accent": "#FF6E7A",
+        "tone": "#142033",
+        "vignette": "#3B233B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#142033",
+        "vignette": "#3B233B",
+        "rim": "#8CC4FF",
+        "accent": "#FF6E7A",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "陆定极",
+      "skillKey": "xs268-skill-2",
+      "skillName": "磁暴坍缩",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs268-ult-default",
+      "file": "assets/fx/sequence-v2/xs268-skill-2-batch21.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_steel_mag_collapse",
+      "palette": {
+        "primary": "#5E9EE6",
+        "accent": "#FF6E7A",
+        "tone": "#142033",
+        "vignette": "#3B233B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#142033",
+        "vignette": "#3B233B",
+        "rim": "#8CC4FF",
+        "accent": "#FF6E7A",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1880
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

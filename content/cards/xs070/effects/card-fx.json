@@ -1,0 +1,98 @@
+{
+  "cardId": "xs070",
+  "batch": 14,
+  "entries": [
+    {
+      "name": "霍幺娘",
+      "skillKey": "skill",
+      "skillName": "拆梦结",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs070-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch14.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_dark_moon_string",
+      "palette": {
+        "primary": "#9C75E6",
+        "accent": "#A8FFDC",
+        "tone": "#1B1530",
+        "vignette": "#382963"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1B1530",
+        "vignette": "#382963",
+        "rim": "#C4A3FF",
+        "accent": "#A8FFDC",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "霍幺娘",
+      "skillKey": "xs070-skill-2",
+      "skillName": "月下调弦",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs070-ult-default",
+      "file": "assets/fx/sequence-v2/xs070-skill-2-batch14.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r6_dark_moon_string",
+      "palette": {
+        "primary": "#9C75E6",
+        "accent": "#A8FFDC",
+        "tone": "#1B1530",
+        "vignette": "#382963"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1B1530",
+        "vignette": "#382963",
+        "rim": "#C4A3FF",
+        "accent": "#A8FFDC",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

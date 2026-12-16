@@ -1,0 +1,98 @@
+{
+  "cardId": "xs201",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "莫抄谱",
+      "skillKey": "skill",
+      "skillName": "借一段",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs201-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_star_mimic_score",
+      "palette": {
+        "primary": "#A882F5",
+        "accent": "#FFF0B8",
+        "tone": "#1C163B",
+        "vignette": "#3E2D78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1C163B",
+        "vignette": "#3E2D78",
+        "rim": "#D1B3FF",
+        "accent": "#FFF0B8",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "莫抄谱",
+      "skillKey": "xs201-skill-2",
+      "skillName": "万谱终章",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs201-ult-default",
+      "file": "assets/fx/sequence-v2/xs201-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_star_mimic_score",
+      "palette": {
+        "primary": "#A882F5",
+        "accent": "#FFF0B8",
+        "tone": "#1C163B",
+        "vignette": "#3E2D78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1C163B",
+        "vignette": "#3E2D78",
+        "rim": "#D1B3FF",
+        "accent": "#FFF0B8",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1860
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

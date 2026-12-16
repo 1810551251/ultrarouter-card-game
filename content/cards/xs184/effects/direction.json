@@ -1,0 +1,52 @@
+{
+  "cardId": "xs184",
+  "atlasId": "xs184",
+  "name": "穆春杪",
+  "element": "water",
+  "role": "healer",
+  "batch": 4,
+  "mechanic": "量回息实疗录珠 · 回瓯转数值护盾",
+  "subPalette": {
+    "key": "water_pearl_jade",
+    "label": "回息玉瓯",
+    "primary": "#3EC4B8",
+    "accent": "#E5FFF9",
+    "tone": "#123338",
+    "vignette": "#1F6068",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "量回息",
+      "skillText": "发生迟伤实损后给原人150%特攻治疗，空珠只记录实疗，上限100%特攻。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "碧玉水瓯倾洒清澈翠蓝灵液，柔和玉光化作盈润治疗涟漪并凝入空珠",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs184-skill-2",
+      "skillName": "回瓯",
+      "skillText": "消耗珠中实量，等额转为原人的数值盾。",
+      "mood": "calm",
+      "branchTag": "xs184-skill-2-calm",
+      "visualDirection": "盈满灵息的玉瓯倒悬洒下琉璃水幕，凝结为温润剔透的翠蓝玉盾护住友方",
+      "durationMs": 3550,
+      "hitTimes": [
+        1920
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

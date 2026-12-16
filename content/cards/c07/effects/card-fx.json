@@ -1,0 +1,53 @@
+{
+  "cardId": "c07",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "星墙",
+      "skillKey": "skill",
+      "skillName": "星座壁垒",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c07-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "c07_constellation_wall",
+      "palette": {
+        "primary": "#9E7BFF",
+        "accent": "#FFF0B8",
+        "tone": "#1C173B",
+        "vignette": "#3B2E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1C173B",
+        "vignette": "#3B2E78",
+        "rim": "#C2A8FF",
+        "accent": "#FFF0B8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3000,
+      "hitTimes": [
+        1770
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

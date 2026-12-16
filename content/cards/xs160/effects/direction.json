@@ -1,0 +1,53 @@
+{
+  "cardId": "xs160",
+  "atlasId": "xs160",
+  "name": "桑雪泥",
+  "element": "dark",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 雪泥候印",
+  "subPalette": {
+    "key": "r5_dark_snow_seal",
+    "label": "雪泥候印",
+    "primary": "#866FD9",
+    "accent": "#E6E0FF",
+    "tone": "#18152E",
+    "vignette": "#332B61",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "铺候印",
+      "skillText": "挂一枚候印3轮，下一主动伤害降低15%，结算后实扣至多10怒。 【控锁重构】铺候印无视嘲讽沉默敌方最高攻并扣20怒+破甲，轻松叠出「断拍处决」窒息链。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "幽紫候印悄然封锁敌方最高攻喉舌，施加沉默抽怒并叠控锁",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs160-skill-2",
+      "skillName": "看破边",
+      "skillText": "敌方亲自清掉候印后，对揭印者造成220%特攻伤害，使其下次受击增加10%。 【控锁重构】看破边强剥敌方65%护盾、沉默高攻并触发「断拍处决」12%最大生命真伤！",
+      "mood": "rage",
+      "branchTag": "xs160-skill-2-rage",
+      "visualDirection": "看破边幽光一闪剥尽敌方增益护盾，延长冷却并降下断拍处决真伤",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

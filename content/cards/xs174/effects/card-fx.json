@@ -1,0 +1,98 @@
+{
+  "cardId": "xs174",
+  "batch": 9,
+  "entries": [
+    {
+      "name": "田画眉",
+      "skillKey": "skill",
+      "skillName": "借目色",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs174-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch09.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "r5_dark_thrush_veil",
+      "palette": {
+        "primary": "#7D64C4",
+        "accent": "#FF9EB5",
+        "tone": "#1B142B",
+        "vignette": "#3B285E"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B142B",
+        "vignette": "#3B285E",
+        "rim": "#A891E6",
+        "accent": "#FF9EB5",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "田画眉",
+      "skillKey": "xs174-skill-2",
+      "skillName": "蒙机关",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs174-ult-default",
+      "file": "assets/fx/sequence-v2/xs174-skill-2-batch09.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r5_dark_thrush_veil",
+      "palette": {
+        "primary": "#7D64C4",
+        "accent": "#FF9EB5",
+        "tone": "#1B142B",
+        "vignette": "#3B285E"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B142B",
+        "vignette": "#3B285E",
+        "rim": "#A891E6",
+        "accent": "#FF9EB5",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

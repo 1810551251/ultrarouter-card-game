@@ -12,7 +12,7 @@ func roleNodeTestState(ids ...string) *GachaGameState {
 	state := battleTestState(ids, 60, 12)
 	for id, card := range state.Girls {
 		card.Awakening, card.Branch = 3, GachaAwakeningBranches(id)[0].ID
-		card.Shards = 9900
+		card.Shards = 990
 	}
 	return state
 }
@@ -34,7 +34,8 @@ func roleNodeTestRejected(test *testing.T, state *GachaGameState, intent GachaAc
 func TestGachaRoleAwakeningPaysForEveryNodeAndRefundsOnce(test *testing.T) {
 	rules := gachaCultivation.RoleAwakening
 	require.True(test, rules.valid())
-	costs := []int{10, 15, 20, 30, 40, 55, 75, 100, 135, 180}
+	costs := []int{10, 15, 20, 25, 30}
+	nexuses := []int{30, 60, 90, 100, 110}
 	owners := map[string]string{}
 	for _, girl := range gachaCatalog.Girls {
 		branches := rules.Cards[girl.ID]
@@ -53,50 +54,59 @@ func TestGachaRoleAwakeningPaysForEveryNodeAndRefundsOnce(test *testing.T) {
 			card := state.Girls[id]
 			balances := gachaCardBalances(state, id)
 			branch := rules.branch(id, path)
-			expected := make([]int, 30)
+			expected := make([]int, 15)
 			points, spent := 0, 0
 			bonus := gachaRoleBonus{}
 			for layer, cost := range costs {
-				for rank := 1; rank <= 5; rank++ {
-					for _, offset := range []int{2, 0, 1} {
-						node := rules.Layers[layer].Nodes[offset]
-						intent := roleNodeTestIntent(id, path, node, points+1)
-						require.NoError(test, ValidateGachaAction(intent))
-						require.Equal(test, cost, rules.nextCost(card))
-						before := beginGachaCardSpend(state, intent)
-						result := &GachaActionResult{}
-						require.NoError(test, applyGachaRoleAwakening(state, intent, result))
-						require.NoError(test, before.record(state, intent))
-						require.Len(test, result.Drops, 1)
-						require.Contains(test, result.Drops[0], branch.Name)
-						points++
-						spent += cost
-						for stat, gain := range rules.Paths[path].Nodes[node].Effects {
-							bonus[stat] += gain
-						}
-						expected[3*layer+offset] = rank
-						require.Equal(test, path, card.Talent)
-						require.Equal(test, expected, card.TalentNodes)
-						require.Equal(test, points, card.awakeningPoints())
-						require.Equal(test, 9900-spent, card.Shards)
-						require.True(test, validGachaCultivationState(card))
-						require.Equal(test, bonus, state.roleAwakeningBonus(0))
+				for _, offset := range []int{1, 0, 1, 0, 1, 0, 2} {
+					if offset == 2 {
+						cost = nexuses[layer]
+					}
+					node := rules.Layers[layer].Nodes[offset]
+					intent := roleNodeTestIntent(id, path, node, points+1)
+					require.NoError(test, ValidateGachaAction(intent))
+					require.Equal(test, cost, rules.nextCost(card))
+					before := beginGachaCardSpend(state, intent)
+					result := &GachaActionResult{}
+					require.NoError(test, applyGachaRoleAwakening(state, intent, result))
+					require.NoError(test, before.record(state, intent))
+					require.Len(test, result.Drops, 1)
+					require.Contains(test, result.Drops[0], branch.Name)
+					points++
+					spent += cost
+					for stat, gain := range rules.Paths[path].Nodes[node].Effects {
+						bonus[stat] += gain
+					}
+					expected[3*layer+offset]++
+					require.Equal(test, path, card.Talent)
+					require.Equal(test, expected, card.TalentNodes)
+					require.Equal(test, points, card.awakeningPoints())
+					require.Equal(test, 990-spent, card.Shards)
+					require.True(test, validGachaCultivationState(card))
+					require.Equal(test, bonus, state.roleAwakeningBonus(0))
+					combat := rules.battle(id, card)
+					if points < 7 {
+						require.Nil(test, combat)
+					} else {
+						require.Equal(test, points/7, combat["tier"])
+						require.Equal(test, path, combat["path"])
+						require.Equal(test, points == 35, combat["secondary"] != "")
 					}
 				}
 			}
-			require.Equal(test, 150, points)
+			require.Equal(test, 35, points)
 			require.Zero(test, card.Shards)
 			require.Zero(test, rules.nextCost(card))
 			require.NotNil(test, card.Investment)
-			require.Equal(test, map[string]int{"shard:" + id: 9900}, card.Investment.Paid)
-			roleNodeTestRejected(test, state, roleNodeTestIntent(id, path, "crown", 150), ErrGachaTalentPath)
+			require.Equal(test, map[string]int{"shard:" + id: 990}, card.Investment.Paid)
+			roleNodeTestRejected(test, state, roleNodeTestIntent(id, path, "nexus", 35), ErrGachaTalentPath)
 			require.NoError(test, resetGachaCard(state, gachaGirl(id), card, &GachaActionResult{}, false))
 			require.Empty(test, card.Talent)
 			require.Empty(test, card.TalentNodes)
 			require.Empty(test, state.roleAwakeningBonus(0))
 			require.Equal(test, balances, gachaCardBalances(state, id))
 			require.ErrorIs(test, resetGachaCard(state, gachaGirl(id), card, &GachaActionResult{}, false), ErrGachaCultivationLocked)
-			require.Equal(test, 9900, card.Shards)
+			require.Equal(test, 990, card.Shards)
 		})
 	}
 }
@@ -115,44 +125,125 @@ func TestGachaRoleAwakeningRequiresCurrentLayerAndPaidPath(test *testing.T) {
 	card.Star, card.Shards = 12, 0
 	require.Empty(test, state.roleAwakeningBonus(0))
 	roleNodeTestRejected(test, state, first, ErrGachaFunds)
-	card.Shards = 164
+	card.Shards = 104
 	foreign := roleNodeTestIntent("c01", "pierce", "core", 1)
 	require.ErrorIs(test, applyGachaRoleAwakening(state, foreign, &GachaActionResult{}), ErrGachaIntent)
 	require.Equal(test, "power", card.Talent)
 	require.Empty(test, card.TalentNodes)
 	require.NoError(test, applyGachaRoleAwakening(state, first, &GachaActionResult{}))
 	require.Equal(test, "nova", card.Talent)
-	require.Equal(test, gachaRoleBonus{"cd": 1}, state.roleAwakeningBonus(0))
+	require.Equal(test, gachaRoleBonus{"cd": 6, "spd": 100}, state.roleAwakeningBonus(0))
 	roleNodeTestRejected(test, state, first, ErrGachaTalentPath)
 	roleNodeTestRejected(test, state, roleNodeTestIntent("c01", "ember", "core", 2), ErrGachaTalentPath)
-	for point := 2; point <= 15; point++ {
-		if point == 6 {
-			roleNodeTestRejected(test, state, roleNodeTestIntent("c01", "nova", "art", 6), ErrGachaTalentPath)
+	roleNodeTestRejected(test, state, roleNodeTestIntent("c01", "nova", "nexus", 2), ErrGachaTalentPath)
+	for i, node := range []string{"art", "art", "core", "core", "core", "nexus"} {
+		if i == 2 {
+			roleNodeTestRejected(test, state, roleNodeTestIntent("c01", "nova", "art", 4), ErrGachaTalentPath)
 		}
-		if point == 15 {
-			roleNodeTestRejected(test, state, roleNodeTestIntent("c01", "nova", "crest", 16), ErrGachaTalentPath)
+		if node == "nexus" {
+			roleNodeTestRejected(test, state, roleNodeTestIntent("c01", "nova", "crest", 8), ErrGachaTalentPath)
 		}
-		node := []string{"art", "core", "spark"}[(point-1)/5]
-		intent := roleNodeTestIntent("c01", "nova", node, point)
+		intent := roleNodeTestIntent("c01", "nova", node, i+2)
 		require.NoError(test, ValidateGachaAction(intent))
 		require.NoError(test, applyGachaRoleAwakening(state, intent, &GachaActionResult{}))
 	}
-	secondLayer := roleNodeTestIntent("c01", "nova", "crest", 16)
+	secondLayer := roleNodeTestIntent("c01", "nova", "crest", 8)
 	require.Equal(test, 14, card.Shards)
 	roleNodeTestRejected(test, state, secondLayer, ErrGachaFunds)
 	card.Shards++
 	require.NoError(test, applyGachaRoleAwakening(state, secondLayer, &GachaActionResult{}))
-	require.Equal(test, []int{5, 5, 5, 0, 1, 0}, card.TalentNodes[:6])
-	require.Equal(test, gachaRoleBonus{"atk": 800, "cd": 5, "spd": 350, "hp": 140}, state.roleAwakeningBonus(0))
+	require.Equal(test, []int{3, 3, 1, 0, 1, 0}, card.TalentNodes[:6])
+	require.Equal(test, gachaRoleBonus{"atk": 2600, "cd": 18, "spd": 300, "cr": 5}, state.roleAwakeningBonus(0))
 	require.Zero(test, card.Shards)
-	require.Equal(test, 9900, state.Girls["c06"].Shards)
+	require.Equal(test, 990, state.Girls["c06"].Shards)
+}
+
+func TestGachaRoleAwakeningRingPaymentAndRouteReset(t *testing.T) {
+	state := roleNodeTestState("c01")
+	card := state.Girls["c01"]
+	pay := func(node string) {
+		t.Helper()
+		intent := roleNodeTestIntent("c01", "nova", node, card.awakeningPoints()+1)
+		require.NoError(t, ValidateGachaAction(intent))
+		before := beginGachaCardSpend(state, intent)
+		require.NoError(t, applyGachaRoleAwakening(state, intent, &GachaActionResult{}))
+		require.NoError(t, before.record(state, intent))
+	}
+	card.Shards = 89
+	roleNodeTestRejected(t, state, roleNodeTestIntent("c01", "nova", "ring", 1), ErrGachaFunds)
+	pay("core")
+	roleNodeTestRejected(t, state, roleNodeTestIntent("c01", "nova", "ring", 2), ErrGachaFunds)
+	roleNodeTestRejected(t, state, roleNodeTestIntent("c01", "ember", "ring", 2), ErrGachaTalentPath)
+	card.Shards = 980
+	for i, spent := range []int{90, 240, 450, 700, 990} {
+		pay("ring")
+		require.Equal(t, (i+1)*7, card.awakeningPoints())
+		require.Equal(t, 990-spent, card.Shards)
+		require.Equal(t, spent, card.Investment.Paid["shard:c01"])
+	}
+	require.Equal(t, map[string]any{"path": "nova", "tier": 5, "secondary": "ember"}, gachaCultivation.RoleAwakening.battle("c01", card))
+	require.NoError(t, resetGachaCard(state, gachaGirl("c01"), card, &GachaActionResult{}, false))
+	require.Equal(t, 990, card.Shards)
+	card.Star = 12
+	require.NoError(t, applyGachaRoleAwakening(state, roleNodeTestIntent("c01", "ember", "ring", 1), &GachaActionResult{}))
+	require.Equal(t, "ember", card.Talent)
+	require.Equal(t, 900, card.Shards)
+}
+
+func TestGachaRoleAwakeningConvertsLiveLegacySpendOnce(t *testing.T) {
+	rules := gachaCultivation.RoleAwakening
+	for _, tc := range []struct {
+		name                  string
+		ranks                 []int
+		spent, refund, points int
+	}{
+		{"incomplete_nexus", []int{5, 3, 0}, 80, 20, 6},
+		{"next_ring", []int{5, 5, 5}, 150, 0, 11},
+		{"complete", slices.Repeat([]int{5}, 30), 9900, 8910, 35},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			state := roleNodeTestState("c01")
+			card := state.Girls["c01"]
+			card.Talent, card.TalentNodes = "nova", make([]int, 30)
+			copy(card.TalentNodes, tc.ranks)
+			card.Shards = 7
+			const starSpend = 700
+			card.Investment = &GachaCardInvestment{Paid: map[string]int{"shard:c01": tc.spent + starSpend}}
+			require.True(t, rules.validCard(card))
+			require.Nil(t, rules.battle("c01", card))
+			doc, err := encodeGachaCipherDocument(state)
+			require.NoError(t, err)
+			live := &GachaGameState{}
+			require.NoError(t, decodeGachaCipherDocument(doc, live))
+			card = live.Girls["c01"]
+			require.Len(t, card.TalentNodes, 15)
+			require.True(t, rules.validCard(card))
+			require.Equal(t, "nova", card.Talent)
+			require.Equal(t, tc.points, card.awakeningPoints())
+			require.NoError(t, migrateGachaRoleAwakening(live))
+			require.Equal(t, 7+tc.refund, card.Shards)
+			require.Equal(t, starSpend+tc.spent-tc.refund, card.Investment.Paid["shard:c01"])
+			require.NoError(t, resetGachaCard(live, gachaGirl("c01"), card, &GachaActionResult{}, false))
+			require.Equal(t, 7+starSpend+tc.spent, card.Shards)
+		})
+	}
+	state := roleNodeTestState("c01")
+	card := state.Girls["c01"]
+	card.Talent, card.TalentNodes = "nova", slices.Repeat([]int{5}, 30)
+	card.Investment = &GachaCardInvestment{Paid: map[string]int{"shard:c01": 9899}}
+	require.ErrorIs(t, migrateGachaRoleAwakening(state), ErrGachaRunState)
+	card.Investment.Paid["shard:c01"]++
+	card.Shards = gachaMaxResource
+	require.ErrorIs(t, migrateGachaRoleAwakening(state), ErrGachaCapacity)
+	require.Len(t, card.TalentNodes, 30)
+	require.Equal(t, 9900, card.Investment.Paid["shard:c01"])
 }
 
 func TestGachaRoleAwakeningRejectsInvalidRequestsAndSaves(test *testing.T) {
 	for _, intent := range []GachaActionIntent{
 		roleNodeTestIntent("c01", "unknown", "core", 1), roleNodeTestIntent("c01", "nova", "crown", 1),
 		roleNodeTestIntent("c01", "nova", "spark", 16), roleNodeTestIntent("c01", "nova", "art", 0),
-		roleNodeTestIntent("c01", "nova", "core", 151), roleNodeTestIntent("c01", "power", "core", 1),
+		roleNodeTestIntent("c01", "nova", "ring", 36), roleNodeTestIntent("c01", "power", "core", 1),
 		roleNodeTestIntent("c01", "pierce", "core", 1), roleNodeTestIntent("c04", "nova", "core", 1),
 	} {
 		require.ErrorIs(test, ValidateGachaAction(intent), ErrGachaIntent)
@@ -175,17 +266,19 @@ func TestGachaRoleAwakeningRejectsInvalidRequestsAndSaves(test *testing.T) {
 		func(card *GachaOwnedGirl) { card.Talent = "unknown" },
 		func(card *GachaOwnedGirl) { card.Talent = "power" },
 		func(card *GachaOwnedGirl) { card.TalentNodes = nil },
-		func(card *GachaOwnedGirl) { card.TalentNodes = card.TalentNodes[:29] },
+		func(card *GachaOwnedGirl) { card.TalentNodes = card.TalentNodes[:14] },
 		func(card *GachaOwnedGirl) { card.TalentNodes = append(card.TalentNodes, 0) },
 		func(card *GachaOwnedGirl) { card.TalentNodes[0] = 0 },
 		func(card *GachaOwnedGirl) { card.TalentNodes[0] = -1 },
-		func(card *GachaOwnedGirl) { card.TalentNodes[0] = 6 },
+		func(card *GachaOwnedGirl) { card.TalentNodes[0] = 4 },
+		func(card *GachaOwnedGirl) { card.TalentNodes[2] = 1 },
+		func(card *GachaOwnedGirl) { card.TalentNodes[0], card.TalentNodes[1], card.TalentNodes[2] = 3, 3, 2 },
 		func(card *GachaOwnedGirl) { card.TalentNodes[3] = 1 },
-		func(card *GachaOwnedGirl) { card.TalentNodes[29] = 1 },
+		func(card *GachaOwnedGirl) { card.TalentNodes[14] = 1 },
 	} {
 		state := roleNodeTestState("c01")
 		card := state.Girls["c01"]
-		card.Talent, card.TalentNodes = "nova", make([]int, 30)
+		card.Talent, card.TalentNodes = "nova", make([]int, 15)
 		card.TalentNodes[0] = 1
 		mutate(card)
 		require.False(test, validGachaCultivationState(card))
@@ -195,7 +288,7 @@ func TestGachaRoleAwakeningRejectsInvalidRequestsAndSaves(test *testing.T) {
 	state := roleNodeTestState("c01")
 	card := state.Girls["c01"]
 	state.TeamOn, state.Teams = 1, [][]string{state.Squad, {}, {}, {}}
-	card.Talent, card.TalentNodes = "nova", make([]int, 30)
+	card.Talent, card.TalentNodes = "nova", make([]int, 15)
 	card.TalentNodes[0] = 1
 	require.NoError(test, validateGachaBuildState(state))
 	card.Talent = "pierce"
@@ -210,14 +303,14 @@ func TestGachaRoleAwakeningOnlyRaisesOwnerStats(test *testing.T) {
 		path := rules.Cards[id][0].Path
 		test.Run(path, func(test *testing.T) {
 			self := gachaRoleBonus{}
-			for node, points := range map[string]int{"core": 35, "art": 40, "spark": 20, "crest": 25, "surge": 15, "crown": 15} {
-				for stat, gain := range rules.Paths[path].Nodes[node].Effects {
+			for _, node := range rules.Paths[path].Nodes {
+				for stat, gain := range node.Effects {
 					require.Contains(test, []string{"hp", "atk", "def", "spd", "cr", "cd", "ehr", "res"}, stat)
-					self[stat] += points * gain
+					self[stat] += rules.NodeMax * gain
 				}
 			}
 			if path == "nova" {
-				require.Equal(test, gachaRoleBonus{"atk": 7400, "cd": 40, "spd": 1400, "hp": 3500, "cr": 15, "def": 1800}, self)
+				require.Equal(test, gachaRoleBonus{"atk": 11100, "cd": 78, "spd": 1800, "hp": 3600, "cr": 30, "def": 3000}, self)
 			}
 			for _, source := range []int{0, 3} {
 				state := roleNodeTestState(id, "c02", "c08", "c06")
@@ -227,7 +320,7 @@ func TestGachaRoleAwakeningOnlyRaisesOwnerStats(test *testing.T) {
 				power, err := GachaSquadPower(state)
 				require.NoError(test, err)
 				card := state.Girls[state.Squad[source]]
-				card.Talent, card.TalentNodes = path, slices.Repeat([]int{5}, 30)
+				card.Talent, card.TalentNodes = path, slices.Repeat([]int{3, 3, 1}, 5)
 				boosted, err := GachaSquadPower(state)
 				require.NoError(test, err)
 				require.Greater(test, boosted, power)

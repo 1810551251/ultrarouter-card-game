@@ -79,39 +79,50 @@ type GachaBattleUnit struct {
 }
 
 type GachaBattleTarget struct {
-	ShieldRemoved int    `json:"shield_removed,omitempty"`
-	Cost          bool   `json:"cost,omitempty"`
-	Blocked       bool   `json:"blocked,omitempty"`
-	Rescued       bool   `json:"rescued,omitempty"`
-	HPSet         int    `json:"hp_set,omitempty"`
-	UID           string `json:"uid"`
-	Damage        int    `json:"damage"`
-	Heal          int    `json:"heal"`
-	Shield        int    `json:"shield"`
-	Absorbed      int    `json:"absorbed"`
-	Crit          bool   `json:"crit"`
-	Elemental     string `json:"elemental,omitempty"`
-	SelfHeal      int    `json:"self_heal,omitempty"`
-	Reflected     int    `json:"reflected,omitempty"`
-	RageDelta     int    `json:"rage_delta,omitempty"`
+	Parts         []GachaBattleTarget `json:"parts,omitempty"`
+	ShieldRemoved int                 `json:"shield_removed,omitempty"`
+	Cost          bool                `json:"cost,omitempty"`
+	Blocked       bool                `json:"blocked,omitempty"`
+	Rescued       bool                `json:"rescued,omitempty"`
+	HPSet         int                 `json:"hp_set,omitempty"`
+	UID           string              `json:"uid"`
+	Damage        int                 `json:"damage"`
+	Heal          int                 `json:"heal"`
+	Shield        int                 `json:"shield"`
+	Absorbed      int                 `json:"absorbed"`
+	Crit          bool                `json:"crit"`
+	Elemental     string              `json:"elemental,omitempty"`
+	SelfHeal      int                 `json:"self_heal,omitempty"`
+	Reflected     int                 `json:"reflected,omitempty"`
+	RageDelta     int                 `json:"rage_delta,omitempty"`
 }
 
 type GachaBattleEvent struct {
-	SkillKey   string                `json:"skill_key,omitempty"`
-	Variant    string                `json:"variant,omitempty"`
-	Passive    bool                  `json:"passive,omitempty"`
-	Seq        int                   `json:"seq"`
-	Order      []string              `json:"order,omitempty"`
-	Kind       string                `json:"kind"`
-	Wave       int                   `json:"wave"`
-	Round      int                   `json:"round"`
-	Src        string                `json:"src"`
-	Skill      bool                  `json:"skill"`
-	SkillName  string                `json:"skill_name"`
-	Skipped    bool                  `json:"skipped"`
-	Targets    []GachaBattleTarget   `json:"targets"`
-	Units      []GachaBattleSnapshot `json:"units"`
-	DurationMS int                   `json:"duration_ms"`
+	Synergy            bool                  `json:"synergy,omitempty"`
+	Waited             bool                  `json:"waited,omitempty"`
+	Reason             string                `json:"reason,omitempty"`
+	Nightmare          map[string]any        `json:"nightmare,omitempty"`
+	ConsumedNightmares []map[string]any      `json:"consumedNightmares,omitempty"`
+	FXRegistrations    []map[string]any      `json:"fxRegistrations,omitempty"`
+	FXFlags            map[string]any        `json:"fxFlags,omitempty"`
+	FXOutcomes         map[string]string     `json:"fxOutcomes,omitempty"`
+	FXHeals            []string              `json:"fxHeals,omitempty"`
+	FXMarked           []string              `json:"fxMarked,omitempty"`
+	SkillKey           string                `json:"skill_key,omitempty"`
+	Variant            string                `json:"variant,omitempty"`
+	Passive            bool                  `json:"passive,omitempty"`
+	Seq                int                   `json:"seq"`
+	Order              []string              `json:"order,omitempty"`
+	Kind               string                `json:"kind"`
+	Wave               int                   `json:"wave"`
+	Round              int                   `json:"round"`
+	Src                string                `json:"src"`
+	Skill              bool                  `json:"skill"`
+	SkillName          string                `json:"skill_name"`
+	Skipped            bool                  `json:"skipped"`
+	Targets            []GachaBattleTarget   `json:"targets"`
+	Units              []GachaBattleSnapshot `json:"units"`
+	DurationMS         int                   `json:"duration_ms"`
 }
 
 type GachaBattleReport struct {
@@ -587,7 +598,7 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			for _, slots := range [][]string{own.Gems, own.Chips} {
 				for _, key := range slots {
 					item, ok := parseGachaArtifactKey(key)
-					if !ok || item.Gem != nil || retiredQuality(item.Quality) {
+					if !ok || item.Gem != nil {
 						continue
 					}
 					n := item.Rank - 1
@@ -701,6 +712,9 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 		}
 		if cr > 100 {
 			cd += gemBonusRound(float64(cr-100) * (gemBonus["crit_overflow"] + chipLedger.Bonus["crit_overflow"]))
+			if own.Talent == "nova" && gachaCultivation.RoleAwakening.tier(own) >= 4 {
+				cd += gemBonusRound(float64(cr-100) * 1.5)
+			}
 		}
 		combatGirl.Skills.Skill = gachaAwakeningSkill(girl, own)
 		activeRank, activeBranch := selectedAwakening(own)
@@ -788,86 +802,6 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 		applyMirrorTactic(units, state.mirrorTactic)
 	}
 	return units, nil
-}
-
-func (b *gachaCombat) fight(starRound int) *GachaBattleReport {
-	report := b.report
-	b.initJoinery()
-	report.Version = gachaBattleReportVersion
-	roundLimit := b.roundLimit
-	if roundLimit <= 0 || roundLimit > 60 {
-		roundLimit = 60
-	}
-battle:
-	for b.wave = 0; b.wave < len(b.waves); b.wave++ {
-		b.record(GachaBattleEvent{Kind: "wave", Wave: b.wave, Round: b.rounds, DurationMS: 600, Targets: []GachaBattleTarget{}})
-		for len(gachaLivingUnits(b.waves[b.wave])) > 0 && len(gachaLivingUnits(b.allies)) > 0 {
-			// A healing/shield stalemate cannot generate an unbounded saved report.
-			if b.rounds >= roundLimit {
-				report.TimedOut = true
-				break battle
-			}
-			b.rounds++
-			b.equipmentCounterplayRoundStart()
-			b.gemRoundStart()
-			b.chipRoundStart()
-			b.curioRoundStart()
-			order := append(gachaLivingUnits(b.allies), gachaLivingUnits(b.waves[b.wave])...)
-			if b.pvp {
-				b.rng.Shuffle(len(order), func(i, j int) { order[i], order[j] = order[j], order[i] })
-			}
-			slices.SortStableFunc(order, func(a, c *gachaCombatUnit) int {
-				aSpeed := b.gemSpeed(a)
-				cSpeed := b.gemSpeed(c)
-				if aSpeed > cSpeed {
-					return -1
-				}
-				if aSpeed < cSpeed {
-					return 1
-				}
-				return 0
-			})
-			turnOrder := make([]string, 0, len(order))
-			for _, u := range order {
-				turnOrder = append(turnOrder, u.UID)
-			}
-			// The browser replays this order; speed controls never recalculate it.
-			b.record(GachaBattleEvent{Kind: "round", Wave: b.wave, Round: b.rounds, Order: turnOrder, Targets: []GachaBattleTarget{}})
-			for _, u := range order {
-				if !u.Alive {
-					continue
-				}
-				b.act(u)
-				if len(gachaLivingUnits(b.waves[b.wave])) == 0 || len(gachaLivingUnits(b.allies)) == 0 {
-					break
-				}
-				if u.Extra {
-					u.Extra = false
-					b.act(u)
-				}
-			}
-			b.chipBurnRoundEnd()
-			b.joineryEndRound()
-		}
-		if len(gachaLivingUnits(b.allies)) == 0 {
-			break
-		}
-	}
-	report.Rounds = b.rounds
-	report.AliveN = len(gachaLivingUnits(b.allies))
-	report.TotalN = len(b.allies)
-	report.Win = b.wave == len(b.waves) && report.AliveN > 0 && !report.TimedOut
-	if report.Win {
-		report.Stars = 1
-		if report.AliveN == report.TotalN {
-			report.Stars++
-		}
-		if report.Rounds <= starRound {
-			report.Stars++
-		}
-	}
-	report.MaterialBonus = b.materialBonus()
-	return report
 }
 
 func gachaLivingUnits(units []*gachaCombatUnit) []*gachaCombatUnit {

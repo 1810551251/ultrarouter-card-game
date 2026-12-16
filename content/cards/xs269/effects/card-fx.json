@@ -1,0 +1,98 @@
+{
+  "cardId": "xs269",
+  "batch": 14,
+  "entries": [
+    {
+      "name": "曹借面",
+      "skillKey": "skill",
+      "skillName": "借一个影",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs269-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch14.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_dark_borrowed_veil",
+      "palette": {
+        "primary": "#A87AE0",
+        "accent": "#FFE8C2",
+        "tone": "#1F162E",
+        "vignette": "#422C61"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1F162E",
+        "vignette": "#422C61",
+        "rim": "#CFA6FF",
+        "accent": "#FFE8C2",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "曹借面",
+      "skillKey": "xs269-skill-2",
+      "skillName": "拆面撤灯",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs269-ult-default",
+      "file": "assets/fx/sequence-v2/xs269-skill-2-batch14.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r6_dark_borrowed_veil",
+      "palette": {
+        "primary": "#A87AE0",
+        "accent": "#FFE8C2",
+        "tone": "#1F162E",
+        "vignette": "#422C61"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1F162E",
+        "vignette": "#422C61",
+        "rim": "#CFA6FF",
+        "accent": "#FFE8C2",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

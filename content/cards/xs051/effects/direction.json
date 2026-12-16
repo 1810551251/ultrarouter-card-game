@@ -1,0 +1,53 @@
+{
+  "cardId": "xs051",
+  "atlasId": "xs051",
+  "name": "燕差池",
+  "element": "dark",
+  "role": "caster",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 空席合影",
+  "subPalette": {
+    "key": "r6_dark_shadow_troupe",
+    "label": "空席合影",
+    "primary": "#8568D9",
+    "accent": "#FFE09E",
+    "tone": "#18142E",
+    "vignette": "#342861",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "空席起影",
+      "skillText": "召唤影兵 3 回合，继承 25% 最大生命、60% 物攻，每轮末以 80% 打敌前排最低生命者；影兵消失时，对敌方最低生命者造成 30% 特攻。 【星工重构】空席起影召唤影兵并激活「星工天网」火网无视嘲讽点杀最高攻！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "空席起影召唤影兵并激活星工天网无视嘲讽点杀最高攻",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs051-skill-2",
+      "skillName": "合影压台",
+      "skillText": "消耗最多 2 只己方影兵，每只 +1 层战意；全体 150% 物攻，每只被消耗的影兵追 60%。 【星工重构】合影压台万影齐射碎盾65%穿盾真伤，星墙与极限核瞬间蒸发！",
+      "mood": "rage",
+      "branchTag": "xs051-skill-2-rage",
+      "visualDirection": "合影压台万影齐射碎盾65%穿盾真伤，星墙与极限核瞬间蒸发",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

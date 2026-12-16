@@ -1,0 +1,53 @@
+{
+  "cardId": "xs111",
+  "atlasId": "xs111",
+  "name": "曲补春",
+  "element": "star",
+  "role": "support",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 补构领偶",
+  "subPalette": {
+    "key": "r6_star_spring_mender",
+    "label": "补构领偶",
+    "primary": "#78C9B8",
+    "accent": "#FFF2C2",
+    "tone": "#142C2B",
+    "vignette": "#265752",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "补构",
+      "skillText": "修复 200% 特攻；没有召唤物时改治疗生命最低本体 100% 特攻。 【星工重构】A卡修机神奶！补构翠绿大回血+修复造物并触发「星工天网」穿盾火网！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "补构翠绿大回血+修复造物并触发星工天网穿盾火网，A卡修机神奶",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs111-skill-2",
+      "skillName": "领偶",
+      "skillText": "恢复该召唤物 50% 继承生命，持续2回合；每只每场一次，没有记录则治疗最低生命友方 160% 特攻，不复活本体卡。 【星工重构】领偶全队回血授盾回怒+引爆立体星焰合围，攻防续航全拉满！",
+      "mood": "normal",
+      "branchTag": "xs111-skill-2-normal",
+      "visualDirection": "领偶全队回血授盾回怒+引爆立体星焰合围，攻防续航全拉满",
+      "durationMs": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

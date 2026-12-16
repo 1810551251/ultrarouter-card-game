@@ -1,0 +1,36 @@
+{
+  "cardId": "c12",
+  "name": "苺",
+  "element": "plant",
+  "role": "heal",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c12_life_bouquet",
+    "label": "生命花束",
+    "primary": "#66DB8F",
+    "accent": "#FFE6F0",
+    "tone": "#162E21",
+    "vignette": "#28593D",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "生命花束",
+      "skillText": "治疗当前生命最低的队友（260%攻击）",
+      "mood": "calm",
+      "visualDirection": "莹翠花束绽开漫天嫩粉与翠绿生机光瓣，轻盈聚拢治愈最虚弱的队友",
+      "durationMs": 2700,
+      "hitTimes": [
+        1600
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

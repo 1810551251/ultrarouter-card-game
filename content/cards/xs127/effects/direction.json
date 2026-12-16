@@ -1,0 +1,53 @@
+{
+  "cardId": "xs127",
+  "atlasId": "xs127",
+  "name": "靳飞灯",
+  "element": "fire",
+  "role": "tank",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 息灯焰龙",
+  "subPalette": {
+    "key": "r7_fire_flame_dragon",
+    "label": "息灯焰龙",
+    "primary": "#FF5C38",
+    "accent": "#FFE594",
+    "tone": "#301512",
+    "vignette": "#702619",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "息灯驰",
+      "skillText": "各 170% 物攻火伤；无火态命中时主目标 -15 怒，有火态命中时自身回复 80% 特攻；随后按背灯衣切换姿态。 【因果重构】息灯驰抽怒并构筑飞灯焰甲盾（36%限伤），受击积攒因果筹码！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "息灯驰抽怒并立起飞灯焰甲盾（36%限伤），受击狂攒因果筹码",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs127-skill-2",
+      "skillName": "送焰龙",
+      "skillText": "各 280% 特攻火伤并灼烧 1 层；施放后背火熄灭，进入速度态。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【因果重构】送焰龙赤龙穿列反炸镜匣储存伤害与80%敌盾，触发因果清算！",
+      "mood": "rage",
+      "branchTag": "xs127-skill-2-rage",
+      "visualDirection": "送焰龙火龙贯列腾空，将镜匣存储的爆发与80%敌盾反炸全场",
+      "durationMs": 3580,
+      "hitTimes": [
+        1860
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

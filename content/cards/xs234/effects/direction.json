@@ -1,0 +1,53 @@
+{
+  "cardId": "xs234",
+  "atlasId": "xs234",
+  "name": "鹿三桩",
+  "element": "plant",
+  "role": "support",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 万象图腾",
+  "subPalette": {
+    "key": "r7_plant_tri_totems",
+    "label": "万象图腾",
+    "primary": "#45C97A",
+    "accent": "#FFE38A",
+    "tone": "#112E1D",
+    "vignette": "#205938",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "一列一桩",
+      "skillText": "本人⑤时立或更换该列图腾，选红、蓝、绿，持续3轮；红使该列直接伤害+15%，蓝使直接减伤+15%，绿每轮末回复该列最大生命6%。每列1座，全队最多3座；图腾是可选中的格附属物，不占侧翼，生命为本人最大生命20%。 定向拆桩使用1次常规普攻，按攻击者普攻倍率、攻击类型和暴击结算，图腾无防御；仍受敌方嘲讽限制。只伤图腾及分担者，不向人物附加命中标记，也不产生人物受击协作。范围技能仍可伤其覆盖列的图腾。 【磁狱重构】一列一桩竖起三色图腾增伤减伤回血，并令全阵进入「磁极地牢」36%单次限伤！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "一列一桩竖起三色图腾增伤护阵，令全阵进入磁极地牢36%限伤",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs234-skill-2",
+      "skillName": "万象图腾",
+      "skillText": "【磁狱重构】【觉醒必杀】万象图腾！全队翠绿回血授盾并强化磁极传伤与轮末毒棘齐射！",
+      "mood": "normal",
+      "branchTag": "xs234-skill-2-normal",
+      "visualDirection": "万象图腾全队翠绿回血授盾，全面强化磁极传伤与轮末毒棘齐射",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

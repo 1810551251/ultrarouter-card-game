@@ -1,0 +1,98 @@
+{
+  "cardId": "xs156",
+  "batch": 11,
+  "entries": [
+    {
+      "name": "石绵绵",
+      "skillKey": "skill",
+      "skillName": "系梦脚",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs156-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch11.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_dark_dream_tether",
+      "palette": {
+        "primary": "#8063DB",
+        "accent": "#F0C7FF",
+        "tone": "#18132E",
+        "vignette": "#332561"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#18132E",
+        "vignette": "#332561",
+        "rim": "#AC94F5",
+        "accent": "#F0C7FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "石绵绵",
+      "skillKey": "xs156-skill-2",
+      "skillName": "提早收",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs156-ult-default",
+      "file": "assets/fx/sequence-v2/xs156-skill-2-batch11.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_dark_dream_tether",
+      "palette": {
+        "primary": "#8063DB",
+        "accent": "#F0C7FF",
+        "tone": "#18132E",
+        "vignette": "#332561"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#18132E",
+        "vignette": "#332561",
+        "rim": "#AC94F5",
+        "accent": "#F0C7FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "cardId": "c11",
+  "name": "剑华",
+  "element": "fire",
+  "role": "sdps",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c11_twin_flame_sword",
+    "label": "烈焰双华",
+    "primary": "#F55D3E",
+    "accent": "#FFE8A3",
+    "tone": "#2E1514",
+    "vignette": "#69251D",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "烈焰连击",
+      "skillText": "对单体造成两段210%攻击伤害",
+      "mood": "rage",
+      "visualDirection": "赤金双焰剑华交错连斩两段，烈焰弧光在目标身周接连爆绽",
+      "durationMs": 3000,
+      "hitTimes": [
+        1200,
+        1800
+      ],
+      "scope": "targets"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

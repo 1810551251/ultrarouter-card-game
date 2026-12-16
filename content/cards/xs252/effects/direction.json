@@ -1,0 +1,52 @@
+{
+  "cardId": "xs252",
+  "atlasId": "xs252",
+  "name": "宋终幕",
+  "element": "dark",
+  "role": "caster",
+  "batch": 6,
+  "mechanic": "阵位⑥三幕演进增伤 · 三幕落合破减伤群攻",
+  "subPalette": {
+    "key": "dark_finale_curtain",
+    "label": "三幕终局",
+    "primary": "#B85A8B",
+    "accent": "#FFE099",
+    "tone": "#211424",
+    "vignette": "#4F2442",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "留终句",
+      "skillText": "造成160%特攻伤害；本人⑥且进入第3幕时，伤害提高到220%。幕按轮次固定：1–2轮序幕、3–4轮中场、5轮起终幕。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "绯紫剧幕微启，鎏金终句台词光痕化作凌厉星刃直刺目标",
+      "durationMs": 2480,
+      "hitTimes": [
+        1240
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs252-skill-2",
+      "skillName": "三幕落合",
+      "skillText": "造成全体180%特攻伤害；终幕时忽略目标20%伤害减免，不能忽略护壁无效或无敌。",
+      "mood": "rage",
+      "branchTag": "xs252-skill-2-rage",
+      "visualDirection": "全场化作华丽暗绯剧场，三重鎏金帷幕轰然合拢爆发终幕震天星焰冲击",
+      "durationMs": 3650,
+      "hitTimes": [
+        1920
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

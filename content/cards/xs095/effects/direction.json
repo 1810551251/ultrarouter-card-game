@@ -1,0 +1,53 @@
+{
+  "cardId": "xs095",
+  "atlasId": "xs095",
+  "name": "斐贡珠",
+  "element": "star",
+  "role": "tank",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 散瓷星壳",
+  "subPalette": {
+    "key": "r6_star_porcelain_shell",
+    "label": "散瓷星壳",
+    "primary": "#A88EF0",
+    "accent": "#FFF2C9",
+    "tone": "#1B1738",
+    "vignette": "#3B2F73",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "散瓷",
+      "skillText": "获得 1 层技能无效 2 回合；首次受到斩击普攻时伤害降低 70%，每轮限 1 次。 【星工重构】散瓷立起星壳护壁（40%限伤+全员首死替死），同步展开「星工天网」压制敌盾42%！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "散瓷立起星壳护壁（40%限伤+首死替死），同步展开星工天网减敌盾42%",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs095-skill-2",
+      "skillName": "空壳报灾",
+      "skillText": "各造成 210% 物攻 爆炸伤害；命中后斐贡珠下一次普攻伤害降到 70% 物攻，体现备弹空档。 【星工重构】空壳报灾唤出星焰交叉火网碎盾65%直劈最高攻，并回血充能全队！",
+      "mood": "rage",
+      "branchTag": "xs095-skill-2-rage",
+      "visualDirection": "空壳报灾唤出星焰交叉火网碎盾65%直劈最高攻，并回血充能全队",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

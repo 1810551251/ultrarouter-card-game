@@ -1,0 +1,98 @@
+{
+  "cardId": "xs108",
+  "batch": 18,
+  "entries": [
+    {
+      "name": "梁予渡",
+      "skillKey": "skill",
+      "skillName": "退位门",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs108-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch18.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_star_twin_doorway",
+      "palette": {
+        "primary": "#8C9EF5",
+        "accent": "#E0FAFF",
+        "tone": "#161B3B",
+        "vignette": "#2E3978"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#161B3B",
+        "vignette": "#2E3978",
+        "rim": "#B8C6FF",
+        "accent": "#E0FAFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "梁予渡",
+      "skillKey": "xs108-skill-2",
+      "skillName": "同线双门",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs108-ult-default",
+      "file": "assets/fx/sequence-v2/xs108-skill-2-batch18.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r6_star_twin_doorway",
+      "palette": {
+        "primary": "#8C9EF5",
+        "accent": "#E0FAFF",
+        "tone": "#161B3B",
+        "vignette": "#2E3978"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#161B3B",
+        "vignette": "#2E3978",
+        "rim": "#B8C6FF",
+        "accent": "#E0FAFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs204",
+  "batch": 10,
+  "entries": [
+    {
+      "name": "阮贼鹊",
+      "skillKey": "skill",
+      "skillName": "中门取物",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs204-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch10.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_dark_magpie_heist",
+      "palette": {
+        "primary": "#8A5EE6",
+        "accent": "#FFD978",
+        "tone": "#1B142E",
+        "vignette": "#3A2663"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B142E",
+        "vignette": "#3A2663",
+        "rim": "#B591FF",
+        "accent": "#FFD978",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "阮贼鹊",
+      "skillKey": "xs204-skill-2",
+      "skillName": "散财",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs204-ult-default",
+      "file": "assets/fx/sequence-v2/xs204-skill-2-batch10.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_dark_magpie_heist",
+      "palette": {
+        "primary": "#8A5EE6",
+        "accent": "#FFD978",
+        "tone": "#1B142E",
+        "vignette": "#3A2663"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B142E",
+        "vignette": "#3A2663",
+        "rim": "#B591FF",
+        "accent": "#FFD978",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),crypto=require('node:crypto');
 const read=p=>fs.readFileSync(p,'utf8'),config=name=>JSON.parse(read(`backend/model/catalogs/gacha_${name}.json`));
 const plain=value=>JSON.parse(JSON.stringify(value));
-function runtime(kind='migration'){
-  const bundle=config(`${kind}_runtime`),h={console:{log(){},warn(){},error(){}},addEventListener(){}};
+function runtime(){
+  const bundle=config('battle_runtime'),h={console:{log(){},warn(){},error(){}},addEventListener(){}};
   h.window=h;h.globalThis=h;vm.createContext(h);for(const s of bundle.scripts)vm.runInContext(s,h);return h;
 }
 test('star previews use card-specific unlocks and do not multiply training or discount prices',()=>{
@@ -65,12 +65,10 @@ test('a server battle applies cultivation life steal only once at the expanded c
   assert(damage>0);
   assert.equal(healing,Math.round(damage*.39));
 });
-test('both bundles retain valid hashes and use configured enemy growth',()=>{
-  for(const kind of ['tower','migration']){
-    const b=config(`${kind}_runtime`);assert.deepEqual(b.scriptHashes,b.scripts.map(s=>crypto.createHash('sha256').update(s).digest('hex')));
-    const h=runtime(kind),card=h.FrostRoster.getCard('xs039'),p={level:150,star:12,steps:28,effort:33000,gear:30,nodes:6};
-    const rules=config('cultivation').star_growth,base=h.FrostStarGrowth.stats(card,{...p,star:5},rules),next=h.FrostStarGrowth.stats(card,p,rules);
-    for(const key of ['hp','spAtk','spDef','spd','res'])assert(next[key]>base[key],key);
-    for(const key of ['atk','def'])assert.equal(next[key],base[key]);
-  }
+test('shared battle runtime retains valid hashes and uses configured enemy growth',()=>{
+  const b=config('battle_runtime');assert.deepEqual(b.scriptHashes,b.scripts.map(s=>crypto.createHash('sha256').update(s).digest('hex')));
+  const h=runtime(),card=h.FrostRoster.getCard('xs039'),p={level:150,star:12,steps:28,effort:33000,gear:30,nodes:6};
+  const rules=config('cultivation').star_growth,base=h.FrostStarGrowth.stats(card,{...p,star:5},rules),next=h.FrostStarGrowth.stats(card,p,rules);
+  for(const key of ['hp','spAtk','spDef','spd','res'])assert(next[key]>base[key],key);
+  for(const key of ['atk','def'])assert.equal(next[key],base[key]);
 });

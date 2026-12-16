@@ -1,0 +1,53 @@
+{
+  "cardId": "xs201",
+  "atlasId": "xs201",
+  "name": "莫抄谱",
+  "element": "star",
+  "role": "support",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 万谱盗影",
+  "subPalette": {
+    "key": "r7_star_mimic_score",
+    "label": "万谱盗影",
+    "primary": "#A882F5",
+    "accent": "#FFF0B8",
+    "tone": "#1C163B",
+    "vignette": "#3E2D78",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "借一段",
+      "skillText": "站⑤时记录最近1次敌方伤害小技能或必杀的目标形状及倍率，形成拓印，保留2轮。只记录直接伤害，排除状态、处决、真实伤害、复生、召唤和再次复制；没有合法事件则自身得10怒。 指定观察的对象是最近合法伤害记录的施放者。若其当前后排受迷雾遮蔽，改读同列前排守护最近一次合法伤害记录；没有守护或其从未留下合法记录则视为无事件并得10怒。已形成的拓印不因后来起雾而清除。 【因果重构】借一段拓印敌方大招并存入「因果镜匣」，反手复制轰炸并叠加因果筹码！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "借一段紫金乐谱凌空拓印敌方大招存入因果镜匣，叠加因果筹码",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs201-skill-2",
+      "skillName": "万谱终章",
+      "skillText": "【因果重构】【觉醒必杀】万谱终章！展开因果镜界驱散敌阵护盾，将镜匣偷录的敌方爆发与星墙护盾反炸敌方全体并触发「因果倒置」！",
+      "mood": "rage",
+      "branchTag": "xs201-skill-2-rage",
+      "visualDirection": "万谱终章展开漫天因果镜谱，将敌方护盾与爆发反炸敌阵并触发因果倒置",
+      "durationMs": 3600,
+      "hitTimes": [
+        1860
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

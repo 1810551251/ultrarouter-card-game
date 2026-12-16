@@ -1,0 +1,53 @@
+{
+  "cardId": "xs146",
+  "atlasId": "xs146",
+  "name": "岑雀来",
+  "element": "earth",
+  "role": "support",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 送叩等答",
+  "subPalette": {
+    "key": "r6_earth_sparrow_knock",
+    "label": "送叩等答",
+    "primary": "#D9AD62",
+    "accent": "#FFF4C7",
+    "tone": "#292014",
+    "vignette": "#594429",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "送叩",
+      "skillText": "站在两钉之一向远端送叩，等待普攻答声。 【雷音重构】送叩传递声波快速叠满「雷音天爆」，顺手为伤重队友回血护盾！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "送叩传递暖金声波叠满雷音层数，顺手为伤重队友回血护盾",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs146-skill-2",
+      "skillName": "等答",
+      "skillText": "两钉仍在且答声有效，给远端队友25怒和一次15%直接减伤。 【雷音重构】等答全屏回响共振，引爆三段穿盾天爆碎盾70%并压制主C！",
+      "mood": "fury",
+      "branchTag": "xs146-skill-2-fury",
+      "visualDirection": "等答全屏回响共振，引爆三段穿盾雷音天爆碎盾70%",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

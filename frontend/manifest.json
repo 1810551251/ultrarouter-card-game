@@ -14,6 +14,7 @@
     "frontend/css/features/arena-ladder.css",
     "frontend/css/features/harbor-mail.css",
     "frontend/css/features/battle-motion.css",
+    "frontend/css/features/battle-status-vfx.css",
     "frontend/css/features/battle-menu.css",
     "frontend/css/features/battle.css",
     "frontend/css/features/world.css",
@@ -52,7 +53,9 @@
     "frontend/css/features/three-module-integration.css",
     "frontend/css/layout/responsive.css",
     "frontend/css/features/bounty-reference.css",
-    "frontend/css/features/market-reference.css"
+    "frontend/css/features/market-reference.css",
+    "frontend/css/features/recovery.css",
+    "frontend/css/features/cultivation-page.css"
   ],
   "scripts": [
     "frontend/js/core/image-cache.js",
@@ -63,6 +66,7 @@
     "frontend/js/data/migration.js",
     "frontend/js/data/monster-sequences.js",
     "frontend/js/features/voyage/migration-ui.js",
+    "frontend/js/features/progression/role-effects.js",
     "frontend/js/shared/ui.js",
     "frontend/js/shared/ui-sequences.js",
     "frontend/js/shared/sunlit-art.js",
@@ -95,9 +99,27 @@
     "frontend/js/features/progression/workshop.js",
     "frontend/js/features/activities/harbor-duty.js",
     "frontend/js/features/battle/monster-motion.js",
+    "frontend/js/features/battle/fx/skills.js",
+    "frontend/js/features/battle/fx/joinery-design.js",
+    "frontend/js/features/battle/fx/atlas-designs.js",
+    "frontend/js/features/battle/fx/eleven-designs.js",
+    "frontend/js/features/battle/fx/eleven-asset-plans.js",
+    "frontend/js/features/battle/fx/model.js",
+    "frontend/js/features/battle/fx/card-fx-overrides.js",
+    "frontend/js/features/battle/fx/sequence-effects.js",
+    "frontend/js/features/battle/fx/spell-canvas.js",
+    "frontend/js/features/battle/fx/layers.js",
     "frontend/js/features/battle/battle-sfx.js",
     "frontend/js/features/battle/battle-vfx.js",
     "frontend/js/features/battle/battle-motion.js",
+    "frontend/js/features/battle/status-vfx.js",
+    "frontend/js/features/battle/fx/dream-textures.js",
+    "frontend/js/features/battle/fx/delivered-textures.js",
+    "frontend/js/features/battle/fx/dream-motifs.js",
+    "frontend/js/features/battle/dream-effects.js",
+    "frontend/js/features/battle/fx/eleven-motifs.js",
+    "frontend/js/features/battle/specialist-effects.js",
+    "frontend/js/features/battle/sequence-effects.js",
     "frontend/js/features/battle/battle.js",
     "frontend/js/features/activities/festival.js",
     "frontend/js/features/harbor/captain.js",
@@ -107,6 +129,7 @@
     "frontend/js/features/harbor/fleet.js",
     "frontend/js/features/harbor/mail.js",
     "frontend/js/features/collection/card-exchange.js",
+    "frontend/js/features/progression/recovery.js",
     "frontend/js/features/activities/adventure.js",
     "frontend/js/features/activities/tower-scene.js",
     "frontend/js/features/activities/tower.js",
@@ -120,5 +143,7 @@
     "frontend/js/features/progression/summon-reference.js",
     "frontend/js/core/main.js"
   ],
-  "workers": ["game-images-sw.js"]
+  "workers": [
+    "game-images-sw.js"
+  ]
 }

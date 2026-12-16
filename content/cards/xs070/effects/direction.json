@@ -1,0 +1,53 @@
+{
+  "cardId": "xs070",
+  "atlasId": "xs070",
+  "name": "霍幺娘",
+  "element": "dark",
+  "role": "support",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 月弦拆梦",
+  "subPalette": {
+    "key": "r6_dark_moon_string",
+    "label": "月弦拆梦",
+    "primary": "#9C75E6",
+    "accent": "#A8FFDC",
+    "tone": "#1B1530",
+    "vignette": "#382963",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "拆梦结",
+      "skillText": "各净化 1 个减益，恢复 90% 特攻。 【毒瘴重构】A卡暗辅！拆梦结全队净化回血授梦结盾，同时催化「蚀日毒瘴」腐盾！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "拆梦结翠紫弦音净化回血授梦结盾，同步催化敌身蚀日毒瘴",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs070-skill-2",
+      "skillName": "月下调弦",
+      "skillText": "全体小技能剩余冷却 -1；当前生命比例最低者恢复 180% 特攻，霍幺娘自己本次不获得施法回怒。 【毒瘴重构】月下调弦全队减冷却充怒并引爆75%腐盾毒瘴，无限循环压制！",
+      "mood": "normal",
+      "branchTag": "xs070-skill-2-normal",
+      "visualDirection": "月下调弦全队减冷却回怒，驱动蚀日毒瘴腐盾75%滚雪球",
+      "durationMs": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,52 @@
+{
+  "cardId": "xs163",
+  "atlasId": "xs163",
+  "name": "苏焙月",
+  "element": "fire",
+  "role": "caster",
+  "batch": 4,
+  "mechanic": "看末边锁定余烬 · 撮余火一次结清灼烧",
+  "subPalette": {
+    "key": "fire_moon_cinder",
+    "label": "焙月余烬",
+    "primary": "#E6684C",
+    "accent": "#FFE8B8",
+    "tone": "#2B1B22",
+    "vignette": "#5E2E39",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "看末边",
+      "skillText": "记下仍在燃烧的一层余烬。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "绯金焙月环在敌身亮起，精准锁定将熄余烬勾勒出炽亮红月焦痕",
+      "durationMs": 2520,
+      "hitTimes": [
+        1260
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs163-skill-2",
+      "skillName": "撮余火",
+      "skillText": "移除已验原层并一次结清，用该层记录的每跳伤害乘真实余跳，不再过防或点燃。",
+      "mood": "rage",
+      "branchTag": "xs163-skill-2-rage",
+      "visualDirection": "绯红弯月倒卷收拢所有余火，刹那间在目标中心坍缩爆绽出璀璨金红焰花",
+      "durationMs": 3550,
+      "hitTimes": [
+        1900
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

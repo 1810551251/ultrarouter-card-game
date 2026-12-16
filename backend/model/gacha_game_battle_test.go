@@ -356,7 +356,7 @@ func TestGachaBattleResultsMatchSnapshots(t *testing.T) {
 						card.Awakening, card.Branch = 3, GachaAwakeningBranches(id)[0].ID
 						card.Talent, card.Sigil = gachaCultivation.RoleAwakening.Cards[id][0].Path, sigilID
 						card.TalentNodes = make([]int, len(gachaCultivation.RoleAwakening.Layers)*gachaNodesPerLayer)
-						card.TalentNodes[0], card.TalentNodes[1], card.TalentNodes[2] = 5, 5, 5
+						card.TalentNodes[0], card.TalentNodes[1], card.TalentNodes[2] = 3, 3, 1
 						state.Sigils[sigilID] = &GachaSigil{ID: sigilID, Family: families[i], Quality: 3, Affixes: map[string]int{"atk": 8, "cr": 5}}
 					}
 				}

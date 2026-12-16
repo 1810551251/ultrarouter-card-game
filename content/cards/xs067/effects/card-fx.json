@@ -1,0 +1,98 @@
+{
+  "cardId": "xs067",
+  "batch": 8,
+  "entries": [
+    {
+      "name": "危昙",
+      "skillKey": "skill",
+      "skillName": "递雷",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs067-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch08.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_cloud_embrace",
+      "palette": {
+        "primary": "#8A66F5",
+        "accent": "#E0FAFF",
+        "tone": "#1A163D",
+        "vignette": "#372B7A"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#1A163D",
+        "vignette": "#372B7A",
+        "rim": "#B499FF",
+        "accent": "#E0FAFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "危昙",
+      "skillKey": "xs067-skill-2",
+      "skillName": "抱云",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs067-ult-default",
+      "file": "assets/fx/sequence-v2/xs067-skill-2-batch08.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_cloud_embrace",
+      "palette": {
+        "primary": "#8A66F5",
+        "accent": "#E0FAFF",
+        "tone": "#1A163D",
+        "vignette": "#372B7A"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#1A163D",
+        "vignette": "#372B7A",
+        "rim": "#B499FF",
+        "accent": "#E0FAFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1880
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

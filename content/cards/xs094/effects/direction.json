@@ -1,0 +1,53 @@
+{
+  "cardId": "xs094",
+  "atlasId": "xs094",
+  "name": "燕勒青",
+  "element": "steel",
+  "role": "assault",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 一拍六落",
+  "subPalette": {
+    "key": "r6_steel_six_strikes",
+    "label": "一拍六落",
+    "primary": "#66B5E6",
+    "accent": "#FFF08F",
+    "tone": "#142636",
+    "vignette": "#264C6B",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "一拍六落",
+      "skillText": "造成 6 段各 30% 物攻；不会逐段触发反击与回怒。 【雷音重构】A卡六连战神！一拍六落高频六段狂斩瞬间叠爆「雷音天爆」剥盾70%！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "一拍六落六段高频狂斩疯狂叠加雷音，A卡战神瞬间点爆天爆",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs094-skill-2",
+      "skillName": "三封门",
+      "skillText": "各受 6 段 35% 物攻，六段共享一次暴击判定；不可刷六次受击怒气。 【雷音重构】三封门六连穿盾音爆直贯星墙与主C，A卡打出SSR级毁灭爆发！",
+      "mood": "rage",
+      "branchTag": "xs094-skill-2-rage",
+      "visualDirection": "三封门六连穿盾音爆贯通敌阵，碎盾70%直轰星墙与极限主C",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

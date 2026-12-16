@@ -1,0 +1,53 @@
+{
+  "cardId": "xs102",
+  "atlasId": "xs102",
+  "name": "余映棠",
+  "element": "star",
+  "role": "support",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 换名鹤踵",
+  "subPalette": {
+    "key": "r7_star_crane_heel",
+    "label": "换名鹤踵",
+    "primary": "#9C94F0",
+    "accent": "#E6FAFF",
+    "tone": "#18183B",
+    "vignette": "#333175",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "堤上换名",
+      "skillText": "复制该友方外观1回合：敌方下一次最高攻击或最低生命锁定改选余映棠，消耗伪装；固定对角和范围不改写。 【因果重构】堤上换名借敌索敌触发「镜界偷技」，偷录敌方爆发反炸并叠加因果筹码！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "堤上换名借敌索敌偷录爆发入镜匣，同步为全队回血叠筹码",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs102-skill-2",
+      "skillName": "鹤踵",
+      "skillText": "造成 240% 物攻；复制目标当前一个可复制的速度／双防增益给自己，持续 2 回合，不能复制无敌或致命救助。 【因果重构】鹤踵凌空反踢碎盾80%，触发「因果倒置」直接抽干极限主C血线！",
+      "mood": "fury",
+      "branchTag": "xs102-skill-2-fury",
+      "visualDirection": "鹤踵星羽倒悬碎盾80%，引爆因果倒置抽干敌方极限主C",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

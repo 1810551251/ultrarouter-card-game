@@ -25,6 +25,61 @@ func curioTestItem(t *testing.T, template, quality string) gachaCurio {
 	require.True(t, ok)
 	return i
 }
+func TestGachaArtifactRebirth(t *testing.T) {
+	s, _ := dispatchTestState(t)
+	s.GemInventory, s.ChipInventory, s.CurioInventory = map[string]int{}, map[string]int{}, map[string]int{}
+	gem := gemTestItem(t, "ruby", "red")
+	chip, err := newGachaChip("nova", "stellar", 1)
+	require.NoError(t, err)
+	curio := curioTestItem(t, "01", "orange")
+	gem.Rank, chip.Rank, curio.Rank = 30, 60, 10
+	gemNext, chipNext, curioNext := gem.id(), chip.id(), curio.id()
+	gem.Level, gem.XP = 2, 27
+	chip.Level, chip.XP = 2, 17
+	curio.XP = 1
+	redCost := chip
+	redCost.Quality = "red"
+	for _, tc := range []struct {
+		bank, key, next string
+		bag             map[string]int
+		xp              int
+	}{
+		{"gem_xp_bank", gem.id(), gemNext, s.GemInventory, int(gachaArtifactInvestedXP(gem))},
+		{"chip_xp_bank", chip.id(), chipNext, s.ChipInventory, chipInvestedXP(redCost)},
+		{"curio_xp_bank", curio.id(), curioNext, s.CurioInventory, 1},
+	} {
+		t.Run(tc.bank, func(t *testing.T) {
+			out := &GachaActionResult{}
+			in := dispatchTestIntent("artifact_rebirth", tc.key, "", 2)
+			require.NoError(t, ValidateGachaAction(in))
+			require.ErrorIs(t, applyGachaArtifactAction(s, in, out), ErrGachaFunds)
+			tc.bag[tc.key], tc.bag[tc.next] = 3, gachaMaxResource-1
+			require.ErrorIs(t, applyGachaArtifactAction(s, in, out), ErrGachaCapacity)
+			tc.bag[tc.next], s.Mats[tc.bank] = 1, gachaMaxResource-1
+			require.ErrorIs(t, applyGachaArtifactAction(s, in, out), ErrGachaCapacity)
+			require.Equal(t, 3, tc.bag[tc.key])
+			require.Equal(t, 1, tc.bag[tc.next])
+			require.Empty(t, out.Drops)
+			s.Mats[tc.bank] = 3
+			require.NoError(t, applyGachaArtifactAction(s, in, out))
+			require.Equal(t, 1, tc.bag[tc.key])
+			require.Equal(t, 3, tc.bag[tc.next])
+			require.Equal(t, 3+tc.xp*2, s.Mats[tc.bank])
+			in.ItemID = &tc.next
+			require.ErrorIs(t, applyGachaArtifactAction(s, in, out), ErrGachaCultivationLocked)
+			require.Equal(t, 3, tc.bag[tc.next])
+		})
+	}
+	for _, in := range []GachaActionIntent{
+		dispatchTestIntent("artifact_rebirth", "edge_1!150.60", "", 1),
+		dispatchTestIntent("artifact_rebirth", gem.id(), "", 10001),
+		dispatchTestIntent("artifact_rebirth", gem.id(), "", 0),
+		dispatchTestIntent("artifact_rebirth", gem.id(), "other", 1),
+	} {
+		require.ErrorIs(t, ValidateGachaAction(in), ErrGachaIntent)
+	}
+}
+
 func TestEquipmentFeedingRejectsEveryOtherEquipmentType(t *testing.T) {
 	gems := gemTestItem(t, "ruby", "white")
 	curio := curioTestItem(t, "01", "white")
@@ -69,7 +124,7 @@ func TestCurioIndependentSlotAndReturnPreserveCarry(t *testing.T) {
 	require.Equal(t, 1, s.CurioInventory[b.id()])
 }
 func TestCurioRankAcceptsTrainedCopiesAndNeverUsesStubs(t *testing.T) {
-	for _, quality := range []string{"white", "red", "radiant", "galaxy", "oracle"} {
+	for _, quality := range []string{"white", "red", "stellar", "galaxy", "apocalypse"} {
 		s := newGachaState(time.Unix(1, 0))
 		s.CurioInventory = map[string]int{}
 		id := "c01"
@@ -160,9 +215,9 @@ func TestCurioHandoverMovesOneItemAtomicallyAndPreservesBothCarries(t *testing.T
 	if !gachaCardOwned(s.Girls[to]) {
 		s.Girls[to] = &GachaOwnedGirl{Star: 1, Level: 1, Gems: newGachaGemSlots()}
 	}
-	i, old := curioTestItem(t, "08", "radiant"), curioTestItem(t, "01", "white")
+	i, old := curioTestItem(t, "08", "stellar"), curioTestItem(t, "01", "white")
 	i.Bound = from
-	locked := curioTestItem(t, "10", "radiant")
+	locked := curioTestItem(t, "10", "stellar")
 	locked.Open = true
 	locked.Bound = to
 	s.Girls[from].Curio = i.id()

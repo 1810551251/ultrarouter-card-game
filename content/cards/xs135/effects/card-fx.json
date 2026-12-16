@@ -1,0 +1,98 @@
+{
+  "cardId": "xs135",
+  "batch": 7,
+  "entries": [
+    {
+      "name": "祝野杏",
+      "skillKey": "skill",
+      "skillName": "双灯拳·押火",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs135-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch07.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_fire_apricot_lamp",
+      "palette": {
+        "primary": "#FF6F3C",
+        "accent": "#FFF0B3",
+        "tone": "#301912",
+        "vignette": "#73321C"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#301912",
+        "vignette": "#73321C",
+        "rim": "#FF9C75",
+        "accent": "#FFF0B3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "祝野杏",
+      "skillKey": "xs135-skill-2",
+      "skillName": "摘尽余烬",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs135-ult-default",
+      "file": "assets/fx/sequence-v2/xs135-skill-2-batch07.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_fire_apricot_lamp",
+      "palette": {
+        "primary": "#FF6F3C",
+        "accent": "#FFF0B3",
+        "tone": "#301912",
+        "vignette": "#73321C"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#301912",
+        "vignette": "#73321C",
+        "rim": "#FF9C75",
+        "accent": "#FFF0B3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

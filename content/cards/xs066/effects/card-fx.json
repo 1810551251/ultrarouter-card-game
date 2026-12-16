@@ -1,0 +1,98 @@
+{
+  "cardId": "xs066",
+  "batch": 15,
+  "entries": [
+    {
+      "name": "阮登盘",
+      "skillKey": "skill",
+      "skillName": "滚席",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs066-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch15.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_steel_rolling_gong",
+      "palette": {
+        "primary": "#789EC4",
+        "accent": "#FFE599",
+        "tone": "#162230",
+        "vignette": "#2C435E"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162230",
+        "vignette": "#2C435E",
+        "rim": "#A3C5E8",
+        "accent": "#FFE599",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "阮登盘",
+      "skillKey": "xs066-skill-2",
+      "skillName": "截拍",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs066-ult-default",
+      "file": "assets/fx/sequence-v2/xs066-skill-2-batch15.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_steel_rolling_gong",
+      "palette": {
+        "primary": "#789EC4",
+        "accent": "#FFE599",
+        "tone": "#162230",
+        "vignette": "#2C435E"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162230",
+        "vignette": "#2C435E",
+        "rim": "#A3C5E8",
+        "accent": "#FFE599",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs157",
+  "batch": 5,
+  "entries": [
+    {
+      "name": "何满瓯",
+      "skillKey": "skill",
+      "skillName": "量松口",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs157-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch05.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "fire_blown_glass",
+      "palette": {
+        "primary": "#F28B66",
+        "accent": "#FFF0D6",
+        "tone": "#2E1C22",
+        "vignette": "#633742"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#2E1C22",
+        "vignette": "#633742",
+        "rim": "#FFB396",
+        "accent": "#FFF0D6",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2380,
+      "hitTimes": [
+        1159
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "何满瓯",
+      "skillKey": "xs157-skill-2",
+      "skillName": "压瓯",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs157-ult-default",
+      "file": "assets/fx/sequence-v2/xs157-skill-2-batch05.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "fire_blown_glass",
+      "palette": {
+        "primary": "#F28B66",
+        "accent": "#FFF0D6",
+        "tone": "#2E1C22",
+        "vignette": "#633742"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#2E1C22",
+        "vignette": "#633742",
+        "rim": "#FFB396",
+        "accent": "#FFF0D6",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1907
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

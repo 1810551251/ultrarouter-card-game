@@ -1,0 +1,53 @@
+{
+  "cardId": "c01",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "灯里",
+      "skillKey": "skill",
+      "skillName": "火焰乱舞",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c01-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "c01_lantern_blaze",
+      "palette": {
+        "primary": "#FF6A3D",
+        "accent": "#FFE699",
+        "tone": "#2E1614",
+        "vignette": "#6B241A"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2E1614",
+        "vignette": "#6B241A",
+        "rim": "#FF9466",
+        "accent": "#FFE699",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3000,
+      "hitTimes": [
+        1750
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

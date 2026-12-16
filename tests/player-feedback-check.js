@@ -157,12 +157,10 @@ test('one or many acquisition paths always open a chooser before navigation',t =
   }
 });
 
-test('card rarities retain the original source across both embedded engines, browser and owned files',() => {
+test('card rarities retain the original source across the shared battle engine, browser and owned files',() => {
   const vm=require('node:vm'),h=vm.createContext({}),browser=vm.createContext({});
-  const bundle=JSON.parse(read('backend/model/catalogs/gacha_tower_runtime.json'));
+  const bundle=JSON.parse(read('backend/model/catalogs/gacha_battle_runtime.json'));
   vm.runInContext(bundle.scripts[0],h);
-  const migration=JSON.parse(read('backend/model/catalogs/gacha_migration_runtime.json'));
-  assert.equal(migration.scripts[0],bundle.scripts[0]);
   vm.runInContext(read('frontend/js/data/data.js')+';globalThis.cards=GIRLS;',browser);
   const source=new Map(h.STARFROST_CARD_CATALOG.cards.map(c=>[c.id,c.rarity]));
   for(const card of catalog.GIRLS) {
@@ -180,7 +178,7 @@ test('higher curio qualities improve both the initial percentage and rank growth
   const {a}=fixture(t),r=a.Store.profile.curios;
   for(const [template,tpl] of Object.entries(r.templates)) {
     let previous=null;
-    for(const q of r.qualities.filter(q=>q.lines&&!q.flat_only&&(!tpl.annex||q.id!=='oracle'))) {
+    for(const q of r.qualities.filter(q=>q.lines&&(!tpl.annex||q.id!=='apocalypse'))) {
       const modules=Object.keys(r.conversion).filter(k=>!tpl.directed.includes(k)).slice(0,Math.max(0,q.lines-2));
       const item=rank=>a.curioIdentity(a.curioKey({template,quality:q.id,level:1,rank,xp:0,modules,pending:0,candidates:[],bound:'',open:false}));
       const first=a.curioBonuses(item(1)).bonus[tpl.directed[0]],next=a.curioBonuses(item(2)).bonus[tpl.directed[0]];

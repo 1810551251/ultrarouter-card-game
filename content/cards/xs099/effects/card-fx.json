@@ -1,0 +1,98 @@
+{
+  "cardId": "xs099",
+  "batch": 9,
+  "entries": [
+    {
+      "name": "岑渐白",
+      "skillKey": "skill",
+      "skillName": "白索",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs099-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch09.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_dark_white_rope",
+      "palette": {
+        "primary": "#A8A2D6",
+        "accent": "#F5F2FF",
+        "tone": "#1C1B2E",
+        "vignette": "#3A385E"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1C1B2E",
+        "vignette": "#3A385E",
+        "rim": "#CFCBFF",
+        "accent": "#F5F2FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "岑渐白",
+      "skillKey": "xs099-skill-2",
+      "skillName": "叉杖镇息",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs099-ult-default",
+      "file": "assets/fx/sequence-v2/xs099-skill-2-batch09.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_dark_white_rope",
+      "palette": {
+        "primary": "#A8A2D6",
+        "accent": "#F5F2FF",
+        "tone": "#1C1B2E",
+        "vignette": "#3A385E"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1C1B2E",
+        "vignette": "#3A385E",
+        "rim": "#CFCBFF",
+        "accent": "#F5F2FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

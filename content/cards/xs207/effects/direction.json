@@ -1,0 +1,53 @@
+{
+  "cardId": "xs207",
+  "atlasId": "xs207",
+  "name": "傅埋桩",
+  "element": "earth",
+  "role": "control",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 九宫雷桩",
+  "subPalette": {
+    "key": "r7_earth_nine_mines",
+    "label": "九宫雷桩",
+    "primary": "#D99242",
+    "accent": "#FFE880",
+    "tone": "#2B1C12",
+    "vignette": "#5E3B1E",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "埋一路",
+      "skillText": "站⑥时在敌方1列放1枚暗桩，持续2轮，全队最多2枚；该列敌人下一次常规行动前或被换入时触发，对其造成130%特攻并定身1次行动，随后销毁。每目标每轮只触发1桩，潜行者不触发。 【磁狱重构】埋一路布下九宫暗桩：敌方每次开盾立即踩雷遭穿盾炸雷+65%碎盾！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "埋一路布下九宫暗桩：敌方每次开盾即踩雷遭穿盾炸雷+65%碎盾",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs207-skill-2",
+      "skillName": "九宫雷桩",
+      "skillText": "【磁狱重构】【觉醒必杀】九宫雷桩！引爆全场地下磁雷驱散护盾、全员30%破甲并眩晕极限主C！",
+      "mood": "rage",
+      "branchTag": "xs207-skill-2-rage",
+      "visualDirection": "九宫雷桩全场地下磁雷齐爆驱散护盾、30%破甲并眩晕极限主C",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

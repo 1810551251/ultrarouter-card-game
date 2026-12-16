@@ -1,0 +1,98 @@
+{
+  "cardId": "xs051",
+  "batch": 18,
+  "entries": [
+    {
+      "name": "燕差池",
+      "skillKey": "skill",
+      "skillName": "空席起影",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs051-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch18.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_dark_shadow_troupe",
+      "palette": {
+        "primary": "#8568D9",
+        "accent": "#FFE09E",
+        "tone": "#18142E",
+        "vignette": "#342861"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#18142E",
+        "vignette": "#342861",
+        "rim": "#B096F5",
+        "accent": "#FFE09E",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "燕差池",
+      "skillKey": "xs051-skill-2",
+      "skillName": "合影压台",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs051-ult-default",
+      "file": "assets/fx/sequence-v2/xs051-skill-2-batch18.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_dark_shadow_troupe",
+      "palette": {
+        "primary": "#8568D9",
+        "accent": "#FFE09E",
+        "tone": "#18142E",
+        "vignette": "#342861"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#18142E",
+        "vignette": "#342861",
+        "rim": "#B096F5",
+        "accent": "#FFE09E",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

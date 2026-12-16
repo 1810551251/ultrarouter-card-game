@@ -1,0 +1,53 @@
+{
+  "cardId": "xs243",
+  "atlasId": "xs243",
+  "name": "唐并盾",
+  "element": "earth",
+  "role": "tank",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 并盾两门",
+  "subPalette": {
+    "key": "r6_earth_twin_bastion",
+    "label": "并盾两门",
+    "primary": "#D9A65C",
+    "accent": "#FFF2CC",
+    "tone": "#292014",
+    "vignette": "#594426",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "两门相接",
+      "skillText": "本人①且③为守护时，建立盾墙2轮，全队直接物伤降低15%；敌方受两位守护的嘲讽时，可在①③中选择目标，不再同时锁向一人。本人离开①则墙失效。 【破壁重构】两门相接立起并盾铁门（38%限伤）并震碎敌盾解除嘲讽！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "两门相接立起并盾铁门（38%限伤）并震碎敌盾解除嘲讽",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs243-skill-2",
+      "skillName": "补最薄的边",
+      "skillText": "治疗双盾中生命比例较低者180%物攻并给100%物攻盾1轮；无盾墙时只治疗本人。 【破壁重构】补最薄的边回血授并盾+引爆「星壁崩塌」全屏穿盾溅射！",
+      "mood": "fury",
+      "branchTag": "xs243-skill-2-fury",
+      "visualDirection": "补最薄的边回血授并盾+引爆星壁崩塌全屏穿盾溅射",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

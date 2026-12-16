@@ -29,6 +29,12 @@
     const units=()=>[...allies,...current],team=u=>units().filter(t=>t.side===u.side),foes=u=>live(units().filter(t=>t.side!==u.side));
     const record=e=>{report.events.push({seq:report.events.length+1,wave:waveIndex,round:report.rounds,src:'',skill:false,skill_name:'',skipped:false,targets:[],duration_ms:0,...e,units:e.units||units().map(C.snapshot)});};
     ctx.record=record;
+    // The guild silence blocks the cast, while the normal attack still earns a peg.
+    const filterAction=ctx.filterAction;
+    ctx.filterAction=(actor,key)=>{
+      const planned=actor.girlId==='xs039' && actor.silenceT>0 ? 'normal' : key;
+      return filterAction?.(actor,planned) || planned;
+    };
     for(const u of all){
       const carry=u.native.carry;
       if(carry){u.rescueUsed=!!carry.rescueUsed;if(u.equipment)for(const k of carryKeys)if(carry.equipment?.[k]!=null)u.equipment.state[k]=copy(carry.equipment[k]);}
@@ -52,7 +58,7 @@
       else if(id==='anchor'&&trigger==='ready'){const shield=Math.round(low.maxHp*v/100*(1-cut(low,'shield_cut',80)));low.shield+=shield;targets.push(C.impact(low,{shield}));}
       else if(id==='mirror'&&trigger==='ready'){n.counter=(n.counter||0)+v/100;}
       else if(id==='flare'&&trigger==='strike'){const amount=Math.min(100-u.rage,v);u.rage+=amount;targets.push(C.impact(u,{rageDelta:amount}));}
-      else if(id==='undertow'&&trigger==='cast'){for(const t of foes(u)){const amount=Math.min(t.rage,v);t.rage-=amount;targets.push(C.impact(t,{rageDelta:-amount}));}}
+      else if(id==='undertow'&&trigger==='cast'){for(const t of foes(u)){const amount=Math.min(t.rage,v);const delta=ctx.roleDrain?.(u,t,amount)??-amount;if(!ctx.roleDrain)t.rage-=amount;targets.push(C.impact(t,{rageDelta:delta}));}}
       else return;
       n.vigilAspect='';record({kind:'aura',src:u.uid,skill_name:'守夜共鸣',targets,duration_ms:330});
     }
@@ -83,7 +89,7 @@
         const allowed=()=>rng()*100>=(t.equipment?.chip.bonus.debuff_immune||0);
         if(guild.length&&a.boss)for(const effect of guild){if(rng()>=Math.min(1,Math.max(.1,.8+(a.ehr-t.res)/200)))continue;if(effect==='silence')t.silenceT=Math.max(t.silenceT||0,1);if(effect==='armor_break'){t.defBreak=Math.max(t.defBreak,30);t.defBreakT=Math.max(t.defBreakT,2);}if(effect==='slow'){t.slow=Math.max(t.slow,20);t.slowT=Math.max(t.slowT,2);}if(effect==='venom'){t.dot=Math.max(t.dot,Math.max(1,Math.round(Math.min(t.maxHp*.02,C.effectiveAttack(a)*.35))));t.dotT=Math.max(t.dotT,2);}}
         if(!guild.length&&mechanics.venom&&rng()<Math.max(.1,.8-t.res/150)&&allowed()){if(input.dual)t.poison_layers=Math.min(10,(t.poison_layers||0)+1);t.dot=Math.max(t.dot,Math.max(1,Math.round(Math.min(t.maxHp*.02,C.effectiveAttack(a)*.75)*mechanics.venom)*(input.dual?t.poison_layers:1)));t.dotT=2;}
-        if(!guild.length&&mechanics.silence&&sourceAlive()&&ctx.round%2===0){const delta=Math.min(t.rage,Math.round(15*mechanics.silence));t.rage-=delta;h.rageDelta=(h.rageDelta||0)-delta;}
+        if(!guild.length&&mechanics.silence&&sourceAlive()&&ctx.round%2===0){const loss=Math.min(t.rage,Math.round(15*mechanics.silence));const delta=ctx.roleDrain?.(a,t,loss)??-loss;if(!ctx.roleDrain)t.rage-=loss;h.rageDelta=(h.rageDelta||0)+delta;}
       }
     };
     ctx.afterAction=(u,event)=>{
@@ -92,10 +98,11 @@
       vigil(u,event.skill?'cast':'strike');
       if(u.side==='ally'&&event.skill&&u.card?.skills.skill.goldBonus)report.gold_bonus=Math.max(report.gold_bonus,u.card.skills.skill.goldBonus);
     };
+    root.FrostRoleAwakening.install(ctx,allies,waves,rng);
     function step(u){
       if(!u.alive||!live(allies).length||!live(current).length||!ctx.startTurn(u))return;
       const friends=live(team(u)),targets=foes(u);if(!targets.length)return;
-      ctx.beginAction(u);const e=C.act(u,friends,targets,rng,0,ctx);ctx.afterAction(u,e);ctx.expireTurn(u);record(e);ctx.flush();ctx.finishTurn(u);ctx.flush();
+      ctx.beginAction(u);const e=C.act(u,friends,targets,rng,0,ctx);ctx.afterAction(u,e);ctx.expireTurn(u);ctx.roleReplay?.(e);record(e);ctx.flush();ctx.finishTurn(u);ctx.flush();
     }
     for(waveIndex=0;waveIndex<waves.length;waveIndex++){
       current=waves[waveIndex];ctx.setWave(current);record({kind:'wave',duration_ms:600});ctx.flush();
@@ -105,7 +112,18 @@
         const order=live(units()).sort((a,b)=>ctx.speed(b)-ctx.speed(a)||tie.get(a.uid)-tie.get(b.uid)),remaining=[...order];record({kind:'round',order:order.map(u=>u.uid)});
         ctx.promote=u=>{const i=remaining.indexOf(u);if(i>=0){remaining.splice(i,1);remaining.unshift(u);}};ctx.requestOrdered=ctx.promote;
         ctx.reorderFriendly=list=>{const ordered=[...list.filter(u=>remaining.includes(u)),...remaining.filter(u=>u.side===list[0]?.side&&!list.includes(u))];let i=0;for(let k=0;k<remaining.length;k++)if(remaining[k].side===list[0]?.side)remaining[k]=ordered[i++];};
-        ctx.orderRound?.();while(remaining.length){const u=remaining.shift();step(u);if(u.extra&&u.alive){u.extra=false;ctx.extraAction=true;step(u);ctx.extraAction=false;}}
+        ctx.roleOrder?.(remaining);
+        ctx.orderRound?.();
+        while(remaining.length){
+          step(remaining.shift());
+          for(const recipient of live(units()).filter(u=>u.extra)){
+            recipient.extra=false;
+            ctx.extraAction=true;
+            step(recipient);
+            ctx.extraAction=false;
+          }
+          if(!live(allies).length || !live(current).length)break;
+        }
         ctx.endRound();ctx.flush();
       }
       record({kind:'state',units:units().map(C.snapshot)});
@@ -114,7 +132,7 @@
     }
     report.alive_n=live(allies).length;report.win=!!report.alive_n&&waves.every(w=>!live(w).length)&&!report.timed_out;report.stars=report.win?1+Number(report.alive_n===allies.length)+Number(report.rounds<=input.starRound):0;
     report.material_bonus=live(allies).reduce((sum,u)=>sum+(u.native.matBonus||0),0);
-    const final=all.map(u=>({uid:u.uid,wave:u.nativeWave,maxHp:Math.round(u.maxHp),state:root.FrostBattleReport.snapshot(C.snapshot(u),ctx.round),carry:{continuing:true,...ctx.serverEquipmentCarry?.(u),rescueUsed:!!u.rescueUsed,equipment:Object.fromEntries(carryKeys.filter(k=>u.equipment?.state[k]!==undefined).map(k=>[k,copy(u.equipment.state[k])]))}}));
+    const final=all.map(u=>({uid:u.uid,wave:u.nativeWave,maxHp:Math.round(u.maxHp),state:root.FrostBattleReport.snapshot(C.snapshot(u),ctx.round),carry:{continuing:true,...ctx.serverEquipmentCarry?.(u),...ctx.serverRoleCarry?.(u),rescueUsed:!!u.rescueUsed,equipment:Object.fromEntries(carryKeys.filter(k=>u.equipment?.state[k]!==undefined).map(k=>[k,copy(u.equipment.state[k])]))}}));
     for(const u of [...report.allies,...report.waves.flat()]){delete u.native;delete u.nativeWave;delete u.equipment;}
     return {report:root.FrostBattleReport.normalize(report),final};
   }

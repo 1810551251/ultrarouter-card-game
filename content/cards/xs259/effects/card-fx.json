@@ -1,0 +1,98 @@
+{
+  "cardId": "xs259",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "伏禁格",
+      "skillKey": "skill",
+      "skillName": "封一格",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs259-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "earth_forbidden_tile",
+      "palette": {
+        "primary": "#D49E52",
+        "accent": "#FFF0C2",
+        "tone": "#292014",
+        "vignette": "#594224"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292014",
+        "vignette": "#594224",
+        "rim": "#EDBF7B",
+        "accent": "#FFF0C2",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2480,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "伏禁格",
+      "skillKey": "xs259-skill-2",
+      "skillName": "压住界线",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs259-ult-default",
+      "file": "assets/fx/sequence-v2/xs259-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "earth_forbidden_tile",
+      "palette": {
+        "primary": "#D49E52",
+        "accent": "#FFF0C2",
+        "tone": "#292014",
+        "vignette": "#594224"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292014",
+        "vignette": "#594224",
+        "rim": "#EDBF7B",
+        "accent": "#FFF0C2",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1860
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

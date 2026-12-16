@@ -734,24 +734,6 @@ body {
 }
 @keyframes hit-flash { 0% { filter: brightness(3.4) saturate(.2) drop-shadow(0 0 10px #fff); } 100% { filter: none; } }
 
-/* 攻击：蓄力回身 -> 冲刺 -> 收势 */
-.unit.attacking { z-index: 4; }
-.unit.attacking .u-body { animation: dash-r .44s cubic-bezier(.25,.9,.3,1); }
-.unit.enemy.attacking .u-body { animation: dash-l .44s cubic-bezier(.25,.9,.3,1); }
-@keyframes dash-r {
-  0% { transform: translateX(0) rotate(0); }
-  20% { transform: translateX(-12px) rotate(3deg); }
-  50% { transform: translateX(34px) rotate(-7deg) scale(1.04); }
-  72% { transform: translateX(26px) rotate(-4deg); }
-  100% { transform: translateX(0) rotate(0); }
-}
-@keyframes dash-l {
-  0% { transform: scale(-1,1) translateX(0) rotate(0); }
-  20% { transform: scale(-1,1) translateX(-12px) rotate(-3deg); }
-  50% { transform: scale(-1,1) translateX(34px) rotate(7deg) scale(1.04); }
-  72% { transform: scale(-1,1) translateX(26px) rotate(4deg); }
-  100% { transform: scale(-1,1) translateX(0) rotate(0); }
-}
 .unit.shielded .u-face { animation: shield-pop .5s; }
 @keyframes shield-pop {
   0% { filter: drop-shadow(0 0 0 rgba(110,160,255,0)); }
@@ -764,31 +746,10 @@ body {
 .unit.dead .u-face { transform: rotate(-72deg) translateY(14px); transform-origin: bottom center;
   transition: transform .55s cubic-bezier(.4,1.4,.6,1); }
 
-/* 冲刺残影 */
-.fx-dash {
-  width: 90px; height: 4px; border-radius: 4px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.85));
-  animation: fx-dash .3s ease-out forwards;
-}
-@keyframes fx-dash {
-  0% { opacity: .9; transform: translate(-50%,-50%) scaleX(.3); }
-  100% { opacity: 0; transform: translate(-50%,-50%) scaleX(1.4); }
-}
 
 /* 战场特效层 */
 #fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
 .fx { position: absolute; transform: translate(-50%,-50%); }
-.fx-slash {
-  width: 84px; height: 10px; border-radius: 6px;
-  background: linear-gradient(90deg, transparent, #fff 35%, var(--fx-c,#ffd76e) 58%, transparent);
-  box-shadow: 0 0 14px var(--fx-c,#ffd76e);
-  animation: fx-slash .32s ease-out forwards;
-}
-@keyframes fx-slash {
-  0% { transform: translate(-50%,-50%) scaleX(.2) rotate(-20deg); opacity: 0; }
-  35% { opacity: 1; }
-  100% { transform: translate(-50%,-50%) scaleX(1.5) rotate(-20deg); opacity: 0; }
-}
 .fx-burst {
   width: 92px; height: 92px; border-radius: 50%;
   background: radial-gradient(circle, rgba(255,255,255,.95) 0%, var(--fx-c,#7ea2ff) 34%, transparent 70%);
@@ -961,19 +922,6 @@ body {
   100% { transform: scale(-1,1) translateX(0); opacity: 1; }
 }
 
-/* 远程：拉弓后仰 */
-.unit.lean { z-index: 4; }
-.unit.lean .u-body { animation: lean-r .4s ease-out; }
-.unit.enemy.lean .u-body { animation-name: lean-l; }
-@keyframes lean-r {
-  0%,100% { transform: translateX(0) rotate(0); }
-  35% { transform: translateX(-11px) rotate(-5deg); }
-}
-@keyframes lean-l {
-  0%,100% { transform: scale(-1,1) translateX(0) rotate(0); }
-  35% { transform: scale(-1,1) translateX(-11px) rotate(-5deg); }
-}
-
 /* 法术：浮空施法 + 全身发光 */
 .unit.casting { z-index: 4; }
 .unit.casting .u-body { animation: cast-rise .62s ease-out; }
@@ -993,22 +941,6 @@ body {
         drop-shadow(0 6px 10px rgba(0,0,0,.65)); }
 }
 
-/* 重击：跳起下砸 */
-.unit.attacking-jump { z-index: 4; }
-.unit.attacking-jump .u-body { animation: jump-r .56s cubic-bezier(.3,.5,.45,1); }
-.unit.enemy.attacking-jump .u-body { animation-name: jump-l; }
-@keyframes jump-r {
-  0% { transform: translate(0,0); }
-  38% { transform: translate(20px,-48px) scale(1.03); }
-  62% { transform: translate(34px,6px) scale(1.07); }
-  100% { transform: translate(0,0); }
-}
-@keyframes jump-l {
-  0% { transform: scale(-1,1) translate(0,0); }
-  38% { transform: scale(-1,1) translate(20px,-48px) scale(1.03); }
-  62% { transform: scale(-1,1) translate(34px,6px) scale(1.07); }
-  100% { transform: scale(-1,1) translate(0,0); }
-}
 
 /* 胜利欢呼 */
 .unit.victory .u-body { animation: victory-hop 1s ease-in-out infinite; }
@@ -1019,27 +951,6 @@ body {
   30% { transform: translateY(-15px) scale(1.04); }
   52% { transform: translateY(0); }
   68% { transform: translateY(-7px); }
-}
-
-/* 冲刺残影 */
-.fx-ghost {
-  background: var(--g-img) center bottom / contain no-repeat;
-  filter: brightness(2.4) saturate(.25) drop-shadow(0 0 10px rgba(160,200,255,.8));
-  opacity: .55;
-  animation: ghost-fade .38s ease-out forwards;
-}
-@keyframes ghost-fade {
-  0% { opacity: .55; transform: translate(-50%,-50%) translateX(var(--g-dx,0)) scale(.98); }
-  100% { opacity: 0; transform: translate(-50%,-50%) translateX(var(--g-dx,0)) scale(.9); }
-}
-
-/* 远程弹道 */
-.fx-orb {
-  width: 15px; height: 15px; border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, var(--fx-c,#ffd76e) 42%, transparent 75%);
-  box-shadow: 0 0 12px var(--fx-c,#ffd76e), 0 0 4px #fff;
-  transform: translate(-50%,-50%);
-  transition: transform .19s linear;
 }
 
 /* 撤退按钮（战斗画面左上角） */

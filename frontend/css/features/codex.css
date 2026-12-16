@@ -354,13 +354,16 @@ dialog.cx-world-dialog,dialog.cx-preview-dialog { margin:auto; max-width:calc(10
 .cx-world-closing span { display:block; color:var(--text-3); font:9px/1.9 var(--cx-sans); margin-top:8px; }
 .cx-preview-dialog { width:800px; }
 .cx-preview-heading { padding:27px 33px 22px; }
-.cx-preview-heading .cx-eyebrow { color:var(--text-2); margin-bottom:7px; }
 .cx-preview-heading h2 { margin:0; color:var(--text-1); font:500 27px/1.6 var(--cx-serif); padding-right:44px; }
 .cx-preview-heading > p:last-child { color:var(--text-2); font-size:11px; margin-top:4px; }
 .cx-preview-stage { position:relative; width:100%; aspect-ratio:16/9; min-height:210px; background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--accent-ice) 18%,transparent),transparent 60%),var(--surface-solid-2); border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle); overflow:hidden; }
-.cx-preview-stage canvas { display:block; width:100%; height:100%; }
-.cx-stage-label { display:none; }
-.cx-effect-caption { position:absolute; left:20px; right:20px; bottom:20px; text-align:center; color:var(--text-1); font:14px/1.7 var(--cx-serif); letter-spacing:.07em; text-shadow:0 1px 3px var(--bg-void); pointer-events:none; }
+.cx-preview-stage [data-battle-stage],.cx-preview-stage canvas { position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+.cx-preview-stage [data-vfx-world] { z-index:38; }
+.cx-preview-stage [data-vfx-screen] { z-index:54; }
+.cx-preview-unit { position:absolute; transform:translate(-50%,-100%); aspect-ratio:1; }
+.cx-preview-unit::before { content:""; position:absolute; inset:90% 14% -4%; border-radius:50%; background:radial-gradient(ellipse,#071525a8,transparent 72%); }
+.cx-preview-unit .u-body,.cx-preview-unit img { display:block; width:100%; height:100%; position:relative; object-fit:contain; object-position:center bottom; }
+.cx-effect-caption { position:absolute; z-index:60; left:20px; right:20px; bottom:20px; text-align:center; color:var(--text-1); font:14px/1.7 var(--cx-serif); letter-spacing:.07em; text-shadow:0 1px 3px var(--bg-void); pointer-events:none; }
 .cx-preview-controls { padding:21px 28px 13px; display:flex; align-items:center; flex-wrap:wrap; gap:9px; }
 .cx-world-dialog :is(.cx-primary,.cx-secondary,.cx-primary-button,.cx-secondary-button),.cx-preview-dialog :is(.cx-primary,.cx-secondary,.cx-primary-button,.cx-secondary-button) { display:inline-flex; gap:6px; align-items:center; justify-content:center; min-height:36px; padding:7px 15px; border-radius:var(--radius-control); font-size:11px; }
 .cx-world-dialog :is(.cx-primary,.cx-primary-button),.cx-preview-dialog :is(.cx-primary,.cx-primary-button) { color:var(--bg-void); border:1px solid var(--border-ice); background:var(--accent-ice); }
@@ -369,8 +372,7 @@ dialog.cx-world-dialog,dialog.cx-preview-dialog { margin:auto; max-width:calc(10
 .cx-world-dialog :is(.cx-secondary,.cx-secondary-button):hover,.cx-preview-dialog :is(.cx-secondary,.cx-secondary-button):hover { color:var(--text-1); border-color:var(--border-ice); background:var(--surface-solid-2); }
 .cx-speed-control { display:inline-flex; align-items:center; gap:9px; margin-left:auto; color:var(--text-3); font-size:10px; }
 .cx-speed-control select { width:78px; min-height:34px; padding:4px 9px; color:var(--text-1); background:var(--surface-solid-1); border:1px solid var(--border-subtle); border-radius:var(--radius-control); }
-.cx-preview-mechanic { padding:0 29px; color:var(--text-2); font-size:12px; line-height:1.95; white-space:pre-line; }
-.cx-preview-note { color:var(--text-3); font-size:10px; padding:13px 29px 22px; }
+.cx-preview-mechanic { padding:0 29px 22px; color:var(--text-2); font-size:12px; line-height:1.95; white-space:pre-line; }
 
 @media(min-width:1650px) {
   .cx-hero { grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr); min-height:390px; }
@@ -412,7 +414,7 @@ dialog.cx-world-dialog,dialog.cx-preview-dialog { margin:auto; max-width:calc(10
   .cx-preview-heading { padding:25px 24px 20px; }
   .cx-preview-heading h2 { font-size:24px; }
   .cx-preview-controls { padding-left:22px; padding-right:22px; }
-  .cx-preview-mechanic,.cx-preview-note { padding-left:23px; padding-right:23px; }
+  .cx-preview-mechanic { padding-left:23px; padding-right:23px; }
 }
 @media(max-width:520px) {
   .cx-visual-caption { font-size:8px; letter-spacing:.08em; left:7px; right:7px; bottom:22px; }
@@ -456,7 +458,7 @@ dialog.cx-world-dialog,dialog.cx-preview-dialog { margin:auto; max-width:calc(10
   .cx-speed-control { gap:6px; }
   .cx-speed-control > span { display:none; }
   .cx-speed-control select { width:66px; font-size:11px; }
-  .cx-preview-mechanic,.cx-preview-note { padding-left:19px; padding-right:19px; }
+  .cx-preview-mechanic { padding-left:19px; padding-right:19px; }
 }
 @media(max-width:360px) {
   .cx-skill-card { padding:14px 12px; }

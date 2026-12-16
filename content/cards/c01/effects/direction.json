@@ -1,0 +1,36 @@
+{
+  "cardId": "c01",
+  "name": "灯里",
+  "element": "fire",
+  "role": "adps",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c01_lantern_blaze",
+    "label": "灯火乱舞",
+    "primary": "#FF6A3D",
+    "accent": "#FFE699",
+    "tone": "#2E1614",
+    "vignette": "#6B241A",
+    "envTheme": "cool_ember"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "火焰乱舞",
+      "skillText": "对全体造成160%攻击伤害",
+      "mood": "rage",
+      "visualDirection": "炽亮灯焰化作漫天旋舞火环席卷敌方全体，火花迸溅映红夜空",
+      "durationMs": 3000,
+      "hitTimes": [
+        1750
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

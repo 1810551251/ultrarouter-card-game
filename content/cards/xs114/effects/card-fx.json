@@ -1,0 +1,98 @@
+{
+  "cardId": "xs114",
+  "batch": 17,
+  "entries": [
+    {
+      "name": "陶青节",
+      "skillKey": "skill",
+      "skillName": "扣节",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs114-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch17.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r6_steel_green_banner",
+      "palette": {
+        "primary": "#78A8B8",
+        "accent": "#E6FFE6",
+        "tone": "#16252B",
+        "vignette": "#2B4B54"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#16252B",
+        "vignette": "#2B4B54",
+        "rim": "#A3D1E0",
+        "accent": "#E6FFE6",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "陶青节",
+      "skillKey": "xs114-skill-2",
+      "skillName": "连旗",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs114-ult-default",
+      "file": "assets/fx/sequence-v2/xs114-skill-2-batch17.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r6_steel_green_banner",
+      "palette": {
+        "primary": "#78A8B8",
+        "accent": "#E6FFE6",
+        "tone": "#16252B",
+        "vignette": "#2B4B54"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#16252B",
+        "vignette": "#2B4B54",
+        "rim": "#A3D1E0",
+        "accent": "#E6FFE6",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

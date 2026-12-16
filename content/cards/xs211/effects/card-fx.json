@@ -1,0 +1,98 @@
+{
+  "cardId": "xs211",
+  "batch": 4,
+  "entries": [
+    {
+      "name": "焦熔芯",
+      "skillKey": "skill",
+      "skillName": "添压",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs211-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch04.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "fire_molten_core",
+      "palette": {
+        "primary": "#FF6B2B",
+        "accent": "#FFF1A8",
+        "tone": "#33150E",
+        "vignette": "#7A2B14"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#33150E",
+        "vignette": "#7A2B14",
+        "rim": "#FF985C",
+        "accent": "#FFF1A8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "焦熔芯",
+      "skillKey": "xs211-skill-2",
+      "skillName": "开炉喷焰",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs211-ult-default",
+      "file": "assets/fx/sequence-v2/xs211-skill-2-batch04.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "fire_molten_core",
+      "palette": {
+        "primary": "#FF6B2B",
+        "accent": "#FFF1A8",
+        "tone": "#33150E",
+        "vignette": "#7A2B14"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#33150E",
+        "vignette": "#7A2B14",
+        "rim": "#FF985C",
+        "accent": "#FFF1A8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3650,
+      "hitTimes": [
+        1920
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "cardId": "xs030",
+  "atlasId": "xs030",
+  "name": "段乌青",
+  "element": "dark",
+  "role": "assault",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "冷壳开眼添釉裂 · 九影拆面三段流血",
+  "subPalette": {
+    "key": "b02_xs030_glaze_blade",
+    "label": "冷壳九影",
+    "primary": "#6F7CE0",
+    "accent": "#FF6B85",
+    "tone": "#161A33",
+    "vignette": "#2D3466",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "冷壳开眼",
+      "skillText": "160% 物攻；+1 层釉裂；对破甲或冰冻目标追 50%（仅一次）。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "mood": "fury",
+      "visualDirection": "靛蓝冷瓷刃光破壳开眼，在敌列刻下冰裂釉纹与绯红破口",
+      "durationMs": 3100,
+      "hitTimes": [
+        1400,
+        2000
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs030-skill-2",
+      "skillName": "九影拆面",
+      "skillText": "3 段各 115% 物攻；每段 +1 层流血（上限 3）；目标有釉裂时，第三段引爆，每层 +20%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "mood": "rage",
+      "visualDirection": "九道靛银暗影连环拆面斩击，绯红流血痕与碎裂釉片随三段斩势齐爆",
+      "durationMs": 3550,
+      "hitTimes": [
+        1350,
+        1750,
+        2150
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

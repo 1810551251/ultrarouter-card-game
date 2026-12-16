@@ -1,0 +1,98 @@
+{
+  "cardId": "xs199",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "祝厌胜",
+      "skillKey": "skill",
+      "skillName": "落三更",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs199-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "dark_watch_talisman",
+      "palette": {
+        "primary": "#9A59CC",
+        "accent": "#FF7085",
+        "tone": "#1B1329",
+        "vignette": "#42204D"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B1329",
+        "vignette": "#42204D",
+        "rim": "#BF85ED",
+        "accent": "#FF7085",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2480,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "祝厌胜",
+      "skillKey": "xs199-skill-2",
+      "skillName": "提前收签",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs199-ult-default",
+      "file": "assets/fx/sequence-v2/xs199-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_watch_talisman",
+      "palette": {
+        "primary": "#9A59CC",
+        "accent": "#FF7085",
+        "tone": "#1B1329",
+        "vignette": "#42204D"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B1329",
+        "vignette": "#42204D",
+        "rim": "#BF85ED",
+        "accent": "#FF7085",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3580,
+      "hitTimes": [
+        1880
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

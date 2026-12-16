@@ -1,0 +1,36 @@
+{
+  "cardId": "c02",
+  "name": "小满",
+  "element": "plant",
+  "role": "support",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "subPalette": {
+    "key": "c02_harvest_emerald",
+    "label": "丰收翠穗",
+    "primary": "#52D186",
+    "accent": "#FFF2B8",
+    "tone": "#142E1F",
+    "vignette": "#245938",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "丰收祝福",
+      "skillText": "治疗全队（80%攻击），并提升本次副本材料掉落",
+      "mood": "calm",
+      "visualDirection": "翡翠麦穗与暖金祝福光幕拂过全队，温柔绿辉涌动恢复全员生命",
+      "durationMs": 2800,
+      "hitTimes": [
+        1700
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png"
+  ],
+  "status": "delivered"
+}

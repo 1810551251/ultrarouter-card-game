@@ -1,0 +1,53 @@
+{
+  "cardId": "xs173",
+  "atlasId": "xs173",
+  "name": "沈借青",
+  "element": "plant",
+  "role": "support",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 截段换搭",
+  "subPalette": {
+    "key": "r5_plant_borrow_green",
+    "label": "截段换搭",
+    "primary": "#56CC86",
+    "accent": "#DEFFE6",
+    "tone": "#132E1F",
+    "vignette": "#24593C",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "截中段",
+      "skillText": "截断连在己方的共担线，取得一次换线资格。 【机梦重构】截中段为全队回血护盾并充能机魂，稳固「假面替死」不死阵型！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "青竹缎带截断敌方连结，为全队净化回血授盾并充能万机",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs173-skill-2",
+      "skillName": "换搭子",
+      "skillText": "消费资格给己方同列两人牵线，每轮首笔损血分担20%，封顶100%本人特攻。 【机梦重构】换搭子续航护阵并唤出「万机噬梦齐射」，碎盾破甲反推极限队！",
+      "mood": "normal",
+      "branchTag": "xs173-skill-2-normal",
+      "visualDirection": "换搭子翠辉漫洒全队续航充怒，同步唤醒万机噬梦齐射破盾",
+      "durationMs": 3440,
+      "hitTimes": [
+        1740
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

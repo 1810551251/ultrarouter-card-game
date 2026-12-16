@@ -20,11 +20,7 @@ function codexOwnership(girl) {
 }
 
 function codexLore(id) {
-  const fallback = typeof CODEX_LORE === "undefined" ? {} : CODEX_LORE[id] || {};
-  const card = codexCards().find(girl => girl.id === id), source = card?.atlas || {};
-  const note = card?.availability === "preview" ? "图鉴预览：已收录战斗工作台的数值和技能，专属机制尚未接入本游戏服务端，暂不可获取或上阵。" : card?.development?.status === "draft" ? "基础适配：本页完整技能为战斗工作台参考。当前游戏仅结算下列基础普攻与怒气技；专属机制和高星强化尚未接入。" : source.implementationNote;
-  const number = source.number ?? fallback.number ?? (codexCards().findIndex(girl => girl.id === id) + 1);
-  return {...fallback,...source,number,...(note ? {implementationNote:note} : {}),runtimeSkills:card?.development?.status === "draft" ? card.skills : null};
+  return codexCards().find(girl => girl.id === id)?.atlas || {};
 }
 
 function codexRarity(girl) {
@@ -34,16 +30,21 @@ function codexRarity(girl) {
 function codexMatches() {
   const state = currentCodex(), query = state.query.trim().toLocaleLowerCase();
   return codexCards().filter(girl => {
-    const own = codexOwnership(girl), lore = codexLore(girl.id);
+    const own = codexOwnership(girl), lore = girl.atlas || {};
     const status = state.status === "all" || state.status === "owned" && own.owned || state.status === "missing" && !own.owned || state.status === "shards" && !own.owned && own.shards > 0 || state.status === "ready" && own.status === "ready";
-    return status && (state.rarity === "all" || codexRarity(girl) === state.rarity) && (state.role === "all" || girl.role === state.role) && (!query || [girl.name,girl.desc,lore.title,lore.faction,lore.address,girl.skills.normal.name,girl.skills.skill.name,...(lore.abilities || []).map(entry => entry.name)].join(" ").toLocaleLowerCase().includes(query));
+    if (!status || (state.rarity !== "all" && codexRarity(girl) !== state.rarity) || (state.role !== "all" && girl.role !== state.role)) return false;
+    if (!query) return true;
+    return [girl.name, girl.desc, lore.title, lore.faction, lore.address, girl.skills.normal.name,
+      ...(lore.skills || []).map(entry => entry.name), ...(lore.abilities || []).map(entry => entry.name)
+    ].join(" ").toLocaleLowerCase().includes(query);
   });
 }
 
-function openCodex(id) {
+function openCodex(id, tab) {
   if (!requireGame() || id && !codexCards().some(girl => girl.id === id)) return;
   const state = currentCodex();
   if (id) { state.id=id; state.mobileDetail=true; state.query=""; state.rarity=state.role=state.status="all"; }
+  if (Object.hasOwn(CODEX_TABS,tab)) state.tab=tab;
   closeModal();
   nav("page-codex");
   if (id) document.getElementById("codex-detail")?.focus({preventScroll:true});
@@ -120,17 +121,17 @@ function codexSkillMarkup(skill, index, basic = false) {
   const content = skill.text || "", long = content.length > 280;
   let intro = content.split(/\n+/).filter(Boolean)[0] || "";
   if (intro.length > 280) intro=intro.slice(0,240)+"…";
-  return `<article class="cx-skill-card" data-kind="${kind}"><div class="cx-skill-heading"><span class="cx-skill-index" aria-hidden="true">${basic ? "◇" : String(index+1).padStart(2,"0")}</span><div class="cx-skill-title"><small>${esc(skill.type || (basic ? "普攻" : "技能"))}</small><h4>${esc(skill.name)}</h4></div><button type="button" class="cx-preview-button" data-codex-preview="${basic ? "basic" : index}" aria-label="演示${esc(skill.name)}"><span aria-hidden="true">▷</span> 演示</button></div>
+  const preview = kind === "passive" ? "" : `<button type="button" class="cx-preview-button" data-codex-preview="${basic ? "basic" : index}" aria-label="演示${esc(skill.name)}"><span aria-hidden="true">▷</span> 演示</button>`;
+  return `<article class="cx-skill-card" data-kind="${kind}"><div class="cx-skill-heading"><span class="cx-skill-index" aria-hidden="true">${basic ? "◇" : String(index+1).padStart(2,"0")}</span><div class="cx-skill-title"><small>${esc(skill.type || (basic ? "普攻" : "技能"))}</small><h4>${esc(skill.name)}</h4></div>${preview}</div>
     <div class="cx-skill-meta">${skill.target ? `<span>${esc(skill.target)}</span>` : ""}${Number(skill.rage)>0 ? `<span>${skill.rage} 怒气</span>` : ""}${Number(skill.cooldown)>0 ? `<span>冷却 ${skill.cooldown} 次行动</span>` : ""}${kind === "passive" ? "<span>条件触发</span>" : ""}</div><div class="cx-skill-text">${codexParagraphs(long ? intro : content)}</div>
     ${long ? `<details class="cx-skill-rules"><summary>展开完整结算规则</summary>${codexParagraphs(content)}</details>` : ""}${skill.upgrade ? `<div class="cx-skill-enhancement"><strong>✧ 星霜演化</strong>${codexParagraphs(skill.upgrade)}</div>` : ""}${skill.visual ? `<p class="cx-skill-visual"><span>施放意象</span>${esc(skill.visual)}</p>` : ""}</article>`;
 }
 
 function codexSkillsTab(lore) {
   const skills=lore.skills || [], stars=lore.highStars || [];
-  const implemented=lore.runtimeSkills ? `<article class="cx-story-card"><h3>当前游戏基础效果</h3>${Object.values(lore.runtimeSkills).map(skill=>`<h4>${esc(skill.name)}</h4>${codexParagraphs(skill.desc)}`).join("")}</article>` : "";
   const separate=lore.basic && !skills.some(skill => skill.id === lore.basic.id);
   const designNote = lore.implementationNote || lore.designNote;
-  return `${lore.implementationNote ? `<p class="cx-pair-note" data-implementation-note>${esc(lore.implementationNote)}</p>` : ""}${implemented}${codexHeading("把本领，写成星光","THE ART OF STARS",`${skills.length} 项技能 · ${separate ? "另含独立普攻" : "含基础普攻"}`)}<div class="cx-skill-list">${separate ? codexSkillMarkup(lore.basic,-1,true) : ""}${skills.map((skill,index)=>codexSkillMarkup(skill,index)).join("")}</div>
+  return `${codexHeading("把本领，写成星光","THE ART OF STARS",`${skills.length} 项技能 · ${separate ? "另含独立普攻" : "含基础普攻"}`)}<div class="cx-skill-list">${separate ? codexSkillMarkup(lore.basic,-1,true) : ""}${skills.map((skill,index)=>codexSkillMarkup(skill,index)).join("")}</div>
     ${stars.length ? `${codexHeading("星阶共鸣","",designNote ? "设计预览 · 尚未启用" : "依培养阶段解锁")}<div class="cx-awakening-grid">${stars.map(step=>`<article class="cx-awakening-card" data-star-milestone="${step.star}"><span class="cx-star-level">${step.star} ✦</span><h4>${esc(step.name)}</h4>${codexParagraphs(step.text)}</article>`).join("")}</div>` : ""}
     ${lore.counter ? `<article class="cx-story-card cx-combat-note"><span class="cx-eyebrow">知其所长，也知其所限</span><h3>应对与边界</h3>${codexParagraphs(lore.counter)}</article>` : ""}
     <div class="cx-pair-note"><span aria-hidden="true">✧</span><p>${esc(designNote || "演示展现招式的施放意象；具体目标、费用与次数以技能条目为准。星霜演化是此图鉴的融合设计，尚未接入实战结算。")}</p></div>`;
@@ -183,15 +184,26 @@ function openCodexPreview(key) {
   if (!requireGame() || document.body.dataset.page !== "page-codex") return;
   const state=currentCodex(), girl=codexCards().find(hero=>hero.id === state.id), lore=codexLore(state.id);
   const skill=key === "basic" ? lore.basic : lore.skills?.[Number(key)];
-  if (!girl || !skill) return;
-  const view=codexDialog("preview","codex-preview-title",`<header class="cx-preview-heading"><p class="cx-eyebrow">A MOMENT OF STARRIME</p><h2 id="codex-preview-title">${esc(skill.name)}</h2><p>${esc(girl.name)} / ${esc(skill.type || "技能")} · ${esc(skill.target || "施放意象")}</p></header><div class="cx-preview-stage"><canvas id="codex-effect-canvas" aria-label="技能施放视觉演示"></canvas><div id="codex-effect-caption" class="cx-effect-caption" aria-live="polite"></div><span class="cx-stage-label" aria-hidden="true">✦ SKILL PREVIEW</span></div><div class="cx-preview-controls"><button type="button" class="cx-primary-button" data-codex-preview-control="replay"><span aria-hidden="true">↻</span> 再次施放</button><button type="button" class="cx-secondary-button" data-codex-preview-control="pause" aria-pressed="false">暂停</button><label class="cx-speed-control"><span>播放速度</span><select data-codex-preview-speed aria-label="技能演示播放速度"><option value="0.65">0.65×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div><p class="cx-preview-mechanic">${esc(skill.visual || `${girl.name}施展${skill.name}。`)}</p><p class="cx-preview-note">视觉演示用于呈现技能意象；具体效果请以技能条目为准。</p>`);
+  if (!girl || !skill || /被动|特性/.test(skill.type)) return;
+  const view=codexDialog("preview","codex-preview-title",`
+    <header class="cx-preview-heading"><h2 id="codex-preview-title">${esc(skill.name)}</h2><p>${esc(girl.name)} / ${esc(skill.type || "技能")} · ${esc(skill.target || "施放意象")}</p></header>
+    <div class="cx-preview-stage">
+      <div data-battle-stage><canvas id="codex-effect-canvas" data-vfx-world aria-label="技能施放视觉演示"></canvas></div>
+      <canvas data-vfx-screen aria-hidden="true"></canvas>
+      <div id="codex-effect-caption" class="cx-effect-caption" aria-live="polite"></div>
+    </div>
+    <div class="cx-preview-controls">
+      <button type="button" class="cx-primary-button" data-codex-preview-control="replay"><span aria-hidden="true">↻</span> 再次施放</button>
+      <button type="button" class="cx-secondary-button" data-codex-preview-control="pause" aria-pressed="false">暂停</button>
+      <label class="cx-speed-control"><span>播放速度</span><select data-codex-preview-speed aria-label="技能演示播放速度"><option value="0.65">0.65×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label>
+    </div><p class="cx-preview-mechanic">${esc(skill.visual || skill.text)}</p>`);
   const {dialog}=view, pause=dialog.querySelector('[data-codex-preview-control="pause"]'), speed=dialog.querySelector("[data-codex-preview-speed]"), caption=dialog.querySelector("#codex-effect-caption");
   const valid=()=>codexDialogState === view && Store.ready() && view.epoch === Store.sessionEpoch && view.owner === Store.authUserId && document.body.dataset.page === "page-codex";
   const play=()=>{
     if (!valid()) { if (codexDialogState === view) closeCodexDialogs(false); return; }
     pause.disabled=false; pause.textContent="暂停"; pause.setAttribute("aria-pressed","false");
     if (!window.CodexEffects) { caption.textContent="此浏览器暂不能播放演示，请阅读下方施放意象。"; pause.disabled=true; return; }
-    window.CodexEffects.play(dialog.querySelector("canvas"),{card:{...lore,id:girl.id},skill,caption,speed:Number(speed.value),onEnd(){if (valid()) {pause.textContent="已播放";pause.disabled=true;}}});
+    window.CodexEffects.play(dialog.querySelector("#codex-effect-canvas"),{card:girl,skill,caption,speed:Number(speed.value),onEnd(){if (valid()) {pause.textContent="已播放";pause.disabled=true;}}});
   };
   dialog.querySelector('[data-codex-preview-control="replay"]').onclick=play;
   pause.onclick=()=>{
@@ -295,7 +307,7 @@ function codexClick(event) {
   if (action === "source") return openCardSource(state.id);
   if (action === "world") return openCodexWorld();
   if (action === "squad") return nav("page-squad");
-  if (action === "workshop" && SAVE.girls[state.id]?.star > 0) return openGirl(state.id);
+  if (action === "workshop" && SAVE.girls[state.id]?.star > 0) return nav("page-cultivation",state.id);
   if (action === "reset") { state.query=""; state.rarity=state.role=state.status="all"; renderCodexRoster(); return; }
   if (action === "roster") {
     state.mobileDetail=false; document.getElementById("codex-root").dataset.mobileDetail="false";

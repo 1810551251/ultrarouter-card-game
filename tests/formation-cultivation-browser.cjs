@@ -16,6 +16,11 @@ const server = http.createServer((req,res) => {
   const file = path.resolve(root, '.' + (relative === '/' ? '/index.html' : relative));
   if (!file.startsWith(root + path.sep)) {res.writeHead(403);return res.end();}
   if (relative.startsWith('/api/')) {res.writeHead(401,{'Content-Type':'application/json'});return res.end('{"success":false}');}
+  if (/\.(png|webp|svg|gif|jpe?g)$/i.test(relative)) {
+    report.blockedImages++;
+    res.writeHead(204);
+    return res.end();
+  }
   try {
     let body = fs.readFileSync(file);
     if (relative === '/frontend/js/core/main.js') body = body.toString().replace(/boot\(\);\s*$/,'');
@@ -51,7 +56,6 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
     page.on('pageerror',error => report.errors.push(error.message));
     await page.route('**/*',route => {
       const request = route.request(), url = new URL(request.url());
-      if (request.resourceType() === 'image' || /\.(png|webp|svg|gif|jpe?g)(\?|$)/i.test(url.pathname)) { report.blockedImages++; return route.abort(); }
       if (url.hostname !== '127.0.0.1') return route.abort();
       return route.continue();
     });
@@ -63,7 +67,7 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
       const rating = total => ({total,offense:400,survival:350,initiative:150,utility:100,
         stats:{hp:3000,atk:200,def:120,spAtk:180,spDef:110,spd:95,cr:10,cd:150,ehr:5,res:5}});
       SAVE={gold:100000,token:10000,stamina:100,staminaMax:120,multi:2,multiOn:false,pity:12,totalPull:42,
-        girls:{c01:own(60),c04:own(50)},squad:['c01'],captain:{level:100,xp:0},
+        girls:{c01:own(60),c04:own(50)},squad:['c01'],captain:{level:100,xp:0},skill_pool:{points:5,tick_at:Date.now()},
         card_power:{c01:rating(1000),c04:rating(2000)},
         mats:Object.fromEntries(Object.keys(profile.items.items).map(id=>[id,20])),sigils:{},
         gem_inventory:{},chip_inventory:{},curio_inventory:{},carry_inventory:{},cleared:{s1:true},stars:{s1:3},history:[],activity:{},voyage_claims:{},
@@ -82,8 +86,34 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
       await page.locator('#squad-search-input').fill('');
       assert.equal(await page.locator('#owned-list .card').count(),2);
       await recordLayout(page,viewport,'squad','#page-squad');
-      await page.locator('#owned-list .card[data-id="c01"]').click();
-      await page.locator('.ws-loadout-btn').click();
+      await page.locator('#navbar [data-nav="page-cultivation"]').click();
+      await recordLayout(page,viewport,'cultivation','#page-cultivation');
+      assert.equal(await page.locator('#page-cultivation [data-workshop-hero]').count(),2);
+      assert.equal(await page.locator('#page-cultivation [data-workshop-hero]').allTextContents().then(values => values.join('')),'');
+      assert.equal(await page.locator('#page-cultivation [data-workshop-module]').count(),0);
+      assert.equal(await page.locator('#page-cultivation .ws-rail [data-workshop-tab]').count(),17);
+      const portraits=await page.locator('#page-cultivation [data-workshop-hero]').evaluateAll(buttons=>buttons.map(b=>b.getBoundingClientRect().left));
+      assert.equal(new Set(portraits).size,1);
+      await page.locator('[data-workshop-tab="effort"]').click();
+      await page.locator('[data-workshop-hero="c04"]').click();
+      assert.equal(await page.locator('.hero-workshop').getAttribute('data-tab'),'effort');
+      assert.ok(await page.locator('[data-effort-budget]').isVisible());
+      if (viewport.width < 768) {
+        const relativeY = await page.locator('.cultivation-center').evaluate(center =>
+          center.querySelector('.ws-work-pane').getBoundingClientRect().top - center.getBoundingClientRect().top);
+        assert.ok(Math.abs(relativeY) <= 2, `switching characters displaced the effort controls by ${relativeY}px`);
+      }
+      await page.locator('[data-workshop-tab="skills"]').click();
+      await page.locator('[data-workshop-hero="c01"]').click();
+      assert.equal(await page.locator('[data-skill-line]').count(),3);
+      await page.locator('[data-workshop-tab="weapon"]').click();
+      const gear = page.locator('[data-atelier-gear="weapon"]');
+      await gear.scrollIntoViewIfNeeded();
+      const bounds = await gear.boundingBox();
+      await gear.hover({position:{x:5,y:5}});
+      await gear.evaluate(node=>Promise.allSettled(node.getAnimations().map(animation=>animation.finished)));
+      assert.deepEqual(await gear.boundingBox(),bounds,'hover must preserve the equipment hitbox');
+      await page.locator('.hud-action-btn.is-loadout').click();
       await recordLayout(page,viewport,'loadout-overlay','#ws-submodal');
       await page.locator('.loadout-slot-grid.is-nine button').first().click();
       assert.equal(await page.locator('.hero-workshop').getAttribute('data-tab'),'gems');
@@ -94,7 +124,8 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
       }
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#ws-submodal-mask').evaluate(n=>n.classList.contains('hidden')),true);
-      assert.equal(await page.locator('#modal-mask').evaluate(n=>n.classList.contains('hidden')),false);
+      assert.equal(await page.locator('#modal-mask').evaluate(n=>n.classList.contains('hidden')),true);
+      assert.equal(await page.locator('#page-cultivation.active').count(),1);
       for (const kind of ['chips','curios']) {
         await page.evaluate(kind=>openArtifactSubmodal('c01',kind,1,'equip'),kind);
         await recordLayout(page,viewport,`${kind}-picker`,'#ws-submodal');
@@ -112,22 +143,23 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
       }
       await page.evaluate(()=>{
         closeModal();
+        nav('page-squad');
         Store.api=async url=>url.includes('bounty')?{day:{day:'2026-12-07'},board:[{rank:1,name:'测试冠军',round:3,status:'champion'}],me:null}
           :{board:'power',entries:[{name:'突破展示',value:1000,team:[{id:'c01',level:70,star:9,training:{grade:6,plus:5}},{id:'c04',level:60,star:6,training:{grade:3,plus:2}}]}]};
         return openFleetRanking('power');
       });
-      await recordLayout(page,viewport,'rank-breakthrough','#fleet-rank-hall');
-      const colors=await page.locator('.rank-card').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).borderTopColor));
-      assert.equal(new Set(colors).size,2);
+      await recordLayout(page,viewport,'rank-team','#fleet-rank-hall');
+      const faces=await page.locator('.rank-row .rank-faces img').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src')));
+      assert.deepEqual(faces,await page.evaluate(()=>['c01','c04'].map(id=>GIRLS.find(g=>g.id===id).img)));
       await page.locator('[data-rank-row]').click();
-      assert.match(await page.locator('#fleet-rank-detail').textContent(),/绯红 \+5/);
+      assert.deepEqual(await page.locator('#fleet-rank-detail .rank-faces small').allTextContents(),['Lv.70','Lv.60']);
       await page.locator('[data-rank-action="close-detail"]').click();
       await page.locator('[data-fleet-tab="arena"]').click();
       await page.locator('.rank-bounty-row').waitFor();
       await recordLayout(page,viewport,'bounty-list','#fleet-rank-hall');
       assert.equal(await page.evaluate(()=>document.body.dataset.page),'page-squad');
       await page.evaluate(()=>closeFleetRanking());
-      report.checks.push(`formation, loadout, gems/chips/curios equip/manage/draw, carry, sigils, rank colors and bounty list ${viewport.width}x${viewport.height}`);
+      report.checks.push(`formation, equipment hover, loadout, gems/chips/curios equip/manage/draw, carry, sigils, ranked teams and bounty list ${viewport.width}x${viewport.height}`);
     }
     assert.deepEqual(await page.evaluate(()=>browserMutationCalls),[]);
     await page.evaluate(()=>{openWorkshop('c01');openQuickLoadoutSubmodal('c01');lockGame('测试会话已退出');});

@@ -1,0 +1,53 @@
+{
+  "cardId": "c08",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "小椛",
+      "skillKey": "skill",
+      "skillName": "樱花铁壁",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c08-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "c08_sakura_bastion",
+      "palette": {
+        "primary": "#F28CB8",
+        "accent": "#FFF0F6",
+        "tone": "#2B1824",
+        "vignette": "#5E2B48"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#2B1824",
+        "vignette": "#5E2B48",
+        "rim": "#FFB5D4",
+        "accent": "#FFF0F6",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2800,
+      "hitTimes": [
+        1700
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

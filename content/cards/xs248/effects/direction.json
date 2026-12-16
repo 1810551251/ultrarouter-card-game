@@ -1,0 +1,53 @@
+{
+  "cardId": "xs248",
+  "atlasId": "xs248",
+  "name": "齐同袍",
+  "element": "earth",
+  "role": "tank",
+  "batch": 17,
+  "archetype": "破壁铁骑（300%碎盾 · 穿云破甲崩壁）",
+  "mechanic": "破壁铁骑（300%碎盾 · 穿云破甲崩壁） · 同袍并肩",
+  "subPalette": {
+    "key": "r6_earth_comrade_column",
+    "label": "同袍并肩",
+    "primary": "#C99852",
+    "accent": "#FFEAB5",
+    "tone": "#261E14",
+    "vignette": "#543F24",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "认一列",
+      "skillText": "本人④⑥时，同列前排与本人同职业则互记同袍2轮；该对任一人受直接单体伤害，另一人分担30%，每人每轮最多1次；自己也要承担分担。 【破壁重构】认一列同袍并肩分摊爆发（38%限伤），反手破甲拆盾护全队！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "认一列同袍并肩分摊爆发（38%限伤），反手破甲拆盾护全队",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs248-skill-2",
+      "skillName": "同袍并肩",
+      "skillText": "为所有前后职业相同的列登记同袍1轮。1列时只分担；2列时所有同袍直接伤害+10%；3列时改为+15%，并各得10怒，每场3列返怒只触发1次。 【破壁重构】同袍并肩全阵护盾+触发「破壁贯星」直刺敌方最高攻！",
+      "mood": "fury",
+      "branchTag": "xs248-skill-2-fury",
+      "visualDirection": "同袍并肩全阵护盾+触发破壁贯星直刺敌方最高攻",
+      "durationMs": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

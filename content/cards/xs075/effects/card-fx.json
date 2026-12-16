@@ -1,0 +1,98 @@
+{
+  "cardId": "xs075",
+  "batch": 9,
+  "entries": [
+    {
+      "name": "熊归尺",
+      "skillKey": "skill",
+      "skillName": "趾书",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs075-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch09.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_steel_fate_thread",
+      "palette": {
+        "primary": "#8DA8C9",
+        "accent": "#FF8DA1",
+        "tone": "#1A2230",
+        "vignette": "#353C57"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1A2230",
+        "vignette": "#353C57",
+        "rim": "#B8CFE8",
+        "accent": "#FF8DA1",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "熊归尺",
+      "skillKey": "xs075-skill-2",
+      "skillName": "折返",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs075-ult-default",
+      "file": "assets/fx/sequence-v2/xs075-skill-2-batch09.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_steel_fate_thread",
+      "palette": {
+        "primary": "#8DA8C9",
+        "accent": "#FF8DA1",
+        "tone": "#1A2230",
+        "vignette": "#353C57"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1A2230",
+        "vignette": "#353C57",
+        "rim": "#B8CFE8",
+        "accent": "#FF8DA1",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

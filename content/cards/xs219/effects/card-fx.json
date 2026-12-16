@@ -1,0 +1,98 @@
+{
+  "cardId": "xs219",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "隋望远",
+      "skillKey": "skill",
+      "skillName": "照准一环",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs219-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "star_observatory_gold",
+      "palette": {
+        "primary": "#8B7AE8",
+        "accent": "#FFE494",
+        "tone": "#181A3D",
+        "vignette": "#33367A"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#181A3D",
+        "vignette": "#33367A",
+        "rim": "#B5A8FF",
+        "accent": "#FFE494",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "隋望远",
+      "skillKey": "xs219-skill-2",
+      "skillName": "三环落星",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs219-ult-default",
+      "file": "assets/fx/sequence-v2/xs219-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "star_observatory_gold",
+      "palette": {
+        "primary": "#8B7AE8",
+        "accent": "#FFE494",
+        "tone": "#181A3D",
+        "vignette": "#33367A"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#181A3D",
+        "vignette": "#33367A",
+        "rim": "#B5A8FF",
+        "accent": "#FFE494",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3650,
+      "hitTimes": [
+        1950
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

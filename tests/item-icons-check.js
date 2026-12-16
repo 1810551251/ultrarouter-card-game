@@ -25,12 +25,11 @@ test('all static items resolve to generated assets and every card/artifact quali
     const sheet=manifest.sprites[info.sprite].sheet;
     const asset=sheet==='choice-chests'?'assets/gen/choice-chests-atlas.webp':`assets/ui/items/${sheet==='expansion'?'expansion-icons.webp':info.sprite+'.webp'}`;
     assert.ok(fs.existsSync(path.join(__dirname,'..',asset)),id);
-    const frame={radiant:'stellar',oracle:'apocalypse',genesis:'origin'}[info.quality]||info.quality;
-    assert.ok(fs.existsSync(path.join(__dirname,'../assets/ui/items',`frame-${frame}.webp`)),id);
+    assert.ok(fs.existsSync(path.join(__dirname,'../assets/ui/items',`frame-${info.quality}.webp`)),id);
     const node=f.doc.createElement('div');node.innerHTML=f.api.itemIcon(id);
     if(node.querySelector('img'))assert.equal(node.querySelector('img').getAttribute('alt'),'');else assert.ok(node.querySelector('.item-expansion-symbol[aria-hidden],.item-choice-chest-symbol[aria-hidden]'));assert.ok(node.querySelector('[aria-label]'));
   }
-  for(const q of [...f.profile.training.grades,...f.profile.chips_v4.qualities,...f.profile.gems.qualities,...f.profile.curios.qualities])assert.ok(Object.hasOwn(manifest.frames,{radiant:'stellar',oracle:'apocalypse',genesis:'origin'}[q.id]||q.id),q.id);
+  for(const q of [...f.profile.training.grades,...f.profile.chips_v4.qualities,...f.profile.gems.qualities,...f.profile.curios.qualities])assert.ok(Object.hasOwn(manifest.frames,q.id),q.id);
   assert.equal(f.errors.length,0);
 });
 test('material shelves show the use in a compact, escaped tooltip',async t=>{

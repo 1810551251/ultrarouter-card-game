@@ -1,0 +1,98 @@
+{
+  "cardId": "xs083",
+  "batch": 11,
+  "entries": [
+    {
+      "name": "翟详生",
+      "skillKey": "skill",
+      "skillName": "三证并机",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs083-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch11.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_star_tri_machine",
+      "palette": {
+        "primary": "#9C85EB",
+        "accent": "#FFF0B0",
+        "tone": "#1B183B",
+        "vignette": "#383075"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1B183B",
+        "vignette": "#383075",
+        "rim": "#C4B3FF",
+        "accent": "#FFF0B0",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "翟详生",
+      "skillKey": "xs083-skill-2",
+      "skillName": "传拍",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs083-ult-default",
+      "file": "assets/fx/sequence-v2/xs083-skill-2-batch11.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r5_star_tri_machine",
+      "palette": {
+        "primary": "#9C85EB",
+        "accent": "#FFF0B0",
+        "tone": "#1B183B",
+        "vignette": "#383075"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1B183B",
+        "vignette": "#383075",
+        "rim": "#C4B3FF",
+        "accent": "#FFF0B0",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

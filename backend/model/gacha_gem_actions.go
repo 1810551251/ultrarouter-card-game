@@ -164,9 +164,6 @@ func mutateGachaGem(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 	case "gem2_resonate":
 		own := s.Girls[*in.GirlID]
 		choice := *in.Choice
-		if retiredQuality(choice) {
-			return ErrGachaIntent
-		}
 		if choice == "auto" {
 			own.GemResonance = ""
 			return nil
@@ -174,7 +171,7 @@ func mutateGachaGem(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 		n := 0
 		for _, key := range own.Gems {
 			item, ok := parseGachaGemKey(key)
-			if ok && !retiredQuality(item.Quality) && !gachaGems.Families[item.Family].BasicOnly && gemQualityIndex(item.Quality) >= gemQualityIndex(choice) {
+			if ok && !gachaGems.Families[item.Family].BasicOnly && gemQualityIndex(item.Quality) >= gemQualityIndex(choice) {
 				n++
 			}
 		}
@@ -220,9 +217,6 @@ func mutateGachaGem(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 	}
 	item, _ := parseGachaGemKey(*in.ItemID)
 	q := gachaGems.Qualities[gemQualityIndex(item.Quality)]
-	if q.FlatOnly && !slices.Contains([]string{"gem2_feed", "gem2_rank", "gem2_salvage"}, in.Action) {
-		return ErrGachaCultivationLocked
-	}
 	if gachaGems.Families[item.Family].BasicOnly && (in.Action == "gem2_tune" || in.Action == "gem2_reforge") {
 		return ErrGachaCultivationLocked
 	}
@@ -266,11 +260,7 @@ func mutateGachaGem(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 		if err := gemConsumeCopies(s, in.Materials, item.Quality, item.Family, gemRankCost(item), true); err != nil {
 			return err
 		}
-		label := "同系列、同品质、同倾向宝石"
-		if q.FlatOnly {
-			label = "同系列、同品质宝石"
-		}
-		out.Drops = append(out.Drops, fmt.Sprintf("%s −%d", label, gemRankCost(item)))
+		out.Drops = append(out.Drops, fmt.Sprintf("同系列、同品质、同倾向宝石 −%d", gemRankCost(item)))
 		item.Rank++
 	case "gem2_tune":
 		if err := gemSpend(s, map[string]int{"gem_dust": q.Dust * 4}); err != nil {
@@ -299,7 +289,7 @@ func mutateGachaGem(s *GachaGameState, in GachaActionIntent, out *GachaActionRes
 		if err := gemSpend(s, map[string]int{"gem_shard": 500, "gem_stellar_core": 1}); err != nil {
 			return err
 		}
-		item.Quality = "radiant"
+		item.Quality = "stellar"
 		// Preserve rolled slots 3/4; only roll the newly introduced fifth slot.
 		old := slices.Clone(item.Gem.Rolls)
 		if err := rollGemSubs(&item, -1, gachaRandom); err != nil {

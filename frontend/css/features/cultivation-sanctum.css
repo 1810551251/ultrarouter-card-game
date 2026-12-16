@@ -3,7 +3,7 @@
    Luminous sunlit parchment + gilded champagne filigree + celestial sapphire
    ========================================================================== */
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) {
   --an-paper: #fffaf0;
   --an-paper-soft: #f7eedb;
   --an-paper-deep: #ecdec0;
@@ -29,7 +29,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) {
 }
 
 /* Override base admin palette tokens inside cultivation view */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) {
   --ui-ink: var(--an-ink);
   --ui-ink-soft: var(--an-ink-soft);
   --ui-teal: var(--an-azure);
@@ -115,7 +115,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sr-only {
 /* ==========================================================================
    1. UNIFIED FLOATING ANIME GAME TOP HUD (#topbar)
    ========================================================================== */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .sanctum-topbar {
   position: relative !important;
   flex: none !important;
   z-index: 160 !important;
@@ -131,11 +131,11 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar {
   backdrop-filter: blur(8px);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid).in-battle .sanctum-topbar {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active).in-battle .sanctum-topbar {
   display: none !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cultivation-brand {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .cultivation-brand {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -143,7 +143,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cultivation-brand {
   user-select: none;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-crest {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-crest {
   width: 48px;
   height: 48px;
   flex: none;
@@ -156,19 +156,19 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-crest {
   padding: 4px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-crest img {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-crest img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 1px 2px rgba(72, 42, 12, 0.35));
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-titles {
   display: grid;
   line-height: 1.1;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles strong {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-titles strong {
   font-size: 23px;
   font-weight: 900;
   letter-spacing: 2px;
@@ -176,7 +176,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles strong {
   text-shadow: 0 2px 0 #fffaf0, 0 3px 10px rgba(255, 248, 224, 0.9);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-titles small {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 2.2px;
@@ -184,7 +184,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles small {
   margin-top: 3px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-right {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-right {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -192,7 +192,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-right {
 }
 
 /* Tactile Currency Capsules */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .res.hud-currency {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .sanctum-topbar .res.hud-currency {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -206,7 +206,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .res.hud
   min-width: 136px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-ic {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-ic {
   width: 32px;
   height: 32px;
   flex: none;
@@ -219,13 +219,13 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-ic {
   padding: 2px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-ic img {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-ic img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-copy {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-copy {
   display: flex;
   flex-direction: column;
   line-height: 1.05;
@@ -233,20 +233,20 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-copy {
   padding-right: 4px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .hud-copy .res-label {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .sanctum-topbar .hud-copy .res-label {
   font-size: 10px;
   font-weight: 700;
   color: #9a7d58;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .hud-copy .res-val {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .sanctum-topbar .hud-copy .res-val {
   font-size: 15px;
   font-weight: 800;
   color: #543a24;
   font-variant-numeric: tabular-nums;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-plus {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-plus {
   width: 24px;
   height: 24px;
   flex: none;
@@ -264,17 +264,17 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-plus {
   transition: transform 0.12s ease, filter 0.14s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-plus:hover {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-plus:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-plus:active {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-plus:active {
   transform: translateY(1px);
 }
 
 /* Top HUD Game Pill Actions */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-action-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -289,14 +289,14 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn {
   white-space: nowrap;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn img {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-action-btn img {
   width: 24px;
   height: 24px;
   object-fit: contain;
   filter: drop-shadow(0 1px 2px rgba(20, 12, 4, 0.25));
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn.is-loadout {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-action-btn.is-loadout {
   border: 1.5px solid #2b6796;
   background: linear-gradient(180deg, #52a4db 0%, #2a71a7 100%);
   color: #fffef9;
@@ -304,7 +304,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn.is-loado
   box-shadow: inset 0 1.5px 0 rgba(210, 242, 255, 0.7), 0 3px 0 #18476b, 0 8px 18px rgba(24, 71, 107, 0.24);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn.is-supply {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-action-btn.is-supply {
   border: 1.5px solid #a96d24;
   background: linear-gradient(180deg, #f7cf70 0%, #d38b2d 100%);
   color: #fffdf5;
@@ -312,12 +312,12 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn.is-suppl
   box-shadow: inset 0 1.5px 0 rgba(255, 249, 218, 0.78), 0 3px 0 #8a531a, 0 8px 18px rgba(138, 83, 26, 0.24);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn:hover {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-action-btn:hover {
   filter: brightness(1.07);
   transform: translateY(-1px);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn:active {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-action-btn:active {
   transform: translateY(1.5px);
 }
 
@@ -377,7 +377,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-wor
 }
 
 /* 3-Column Anime Game Room Grid: Hero Stage | Cultivation Desk | Right Bookmark Rail */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-workshop.anime-workshop-grid {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-workshop.anime-workshop-grid {
   flex: 1 1 auto;
   min-height: 0;
   height: 100%;
@@ -393,7 +393,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-workshop.anime-wor
 /* ==========================================================================
    3. LEFT COLUMN — HERO LIVE SHOWCASE STAGE
    ========================================================================== */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-sanctum-stage {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-sanctum-stage {
   position: relative;
   min-width: 0;
   min-height: 0;
@@ -408,7 +408,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-sanctum-stage {
   overflow: hidden;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-topline {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -417,14 +417,14 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-topline {
   flex: none;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-rarity-wrap,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-grade-wrap {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-rarity-wrap,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-grade-wrap {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-rarity-crest {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-rarity-crest {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -441,19 +441,19 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-rarity-crest {
   box-shadow: 0 2px 0 #183d5e, 0 4px 10px rgba(32, 76, 118, 0.25);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-rarity-crest.r-SR {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-rarity-crest.r-SR {
   background: linear-gradient(155deg, #9862d4, #63349b);
   border-color: #d6b2ff;
   box-shadow: 0 2px 0 #421f6d, 0 4px 10px rgba(98, 52, 155, 0.3);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-rarity-crest.r-SSR {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-rarity-crest.r-SSR {
   background: linear-gradient(155deg, #f4b84a, #c87220);
   border-color: #ffea9c;
   box-shadow: 0 2px 0 #7a420f, 0 4px 12px rgba(212, 126, 30, 0.36);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-meta-pill {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-meta-pill {
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 12px;
@@ -464,7 +464,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-meta-pill {
   box-shadow: 0 2px 6px rgba(92, 64, 30, 0.08);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-awake-pill {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-awake-pill {
   padding: 3px 9px;
   border-radius: 999px;
   font-size: 11px;
@@ -474,8 +474,8 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-awake-pill {
   border: 1px solid #f6b58f;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-grade-wrap .tr-grade-tag,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-grade-tag {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-grade-wrap .tr-grade-tag,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-grade-tag {
   border-radius: 999px !important;
   padding: 3px 10px !important;
   font-size: 11px !important;
@@ -488,7 +488,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-grade-tag {
 }
 
 /* Stylized Luminous Anime Nameplate */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-nameplate {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-nameplate {
   flex: none;
   display: flex;
   align-items: center;
@@ -503,7 +503,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-nameplate {
   box-shadow: 0 4px 14px rgba(132, 96, 48, 0.12);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-title-name {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-title-name {
   margin: 0 !important;
   font-size: 27px;
   font-weight: 900;
@@ -513,7 +513,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-title-name {
   text-shadow: 0 1px 0 #fff;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-lv-badge {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-lv-badge {
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 13px;
@@ -526,7 +526,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-lv-badge {
 }
 
 /* Live Cutout Character Stage — Full Body Floating with Celestial Halo */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-live-stage {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-live-stage {
   position: relative;
   flex: 1 1 240px;
   min-height: 210px;
@@ -538,7 +538,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-live-stage {
   margin: 2px 0;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-glow {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-halo-glow {
   position: absolute;
   left: 50%;
   top: 52%;
@@ -551,7 +551,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-glow {
   pointer-events: none;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-halo-ring {
   position: absolute;
   left: 50%;
   top: 52%;
@@ -568,7 +568,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring {
   pointer-events: none;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring::before {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-halo-ring::before {
   content: "";
   position: absolute;
   inset: 14px;
@@ -581,7 +581,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring::before 
 }
 
 /* Floating Golden Star Crown */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-stars {
   position: absolute;
   top: 0;
   left: 50%;
@@ -596,7 +596,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars {
   white-space: nowrap;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars i {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-stars i {
   font-style: normal;
   font-size: 22px;
   line-height: 1;
@@ -604,17 +604,17 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars i {
   text-shadow: 0 1px 0 #fffdf4;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars i.is-lit {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-stars i.is-lit {
   color: #efb035;
   text-shadow: 0 1px 0 #fff9df, 0 2px 6px rgba(212, 134, 24, 0.45);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars i.is-ascended {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-stars i.is-ascended {
   color: #e45d42;
   text-shadow: 0 1px 0 #fff1d8, 0 2px 8px rgba(224, 82, 54, 0.5);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-stars small {
   margin-left: 5px;
   padding: 1px 6px;
   border-radius: 999px;
@@ -625,7 +625,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-stars small {
 }
 
 /* Full-body Cutout Image + Luminous Ground Pedestal */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-live-stage::after {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-live-stage::after {
   content: "";
   position: absolute;
   bottom: 2px;
@@ -639,7 +639,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-live-stage::after 
   pointer-events: none;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-cutout {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-cutout {
   position: relative;
   z-index: 2;
   max-height: calc(100% - 14px);
@@ -660,7 +660,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-cutout {
 }
 
 /* Floating Bottom-Right Relic Orb (Inspired by inspo-1440.png .portrait-prop) */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-relic-orb {
   position: absolute;
   right: 4px;
   bottom: 10px;
@@ -679,13 +679,12 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb {
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb:hover {
-  transform: translateY(-3px);
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-relic-orb:hover {
   border-color: #d89634;
   box-shadow: 0 8px 18px rgba(176, 114, 30, 0.26), inset 0 1px 0 #fff;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-art {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-relic-art {
   width: 40px;
   height: 40px;
   display: grid;
@@ -697,14 +696,14 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-art {
   padding: 3px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-art img,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-art .at-icon {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-relic-art img,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-relic-art .at-icon {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-relic-orb b {
   font-size: 11px;
   font-weight: 800;
   color: #6b431d;
@@ -714,7 +713,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb b {
   white-space: nowrap;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-relic-orb small {
   font-size: 9px;
   font-weight: 700;
   color: #937855;
@@ -725,7 +724,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-relic-orb small {
 }
 
 /* Combat Power Heroic Plaque */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-power-plaque {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-power-plaque {
   position: relative;
   flex: none;
   display: flex;
@@ -735,14 +734,14 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-power-plaque {
   padding: 2px 12px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-crest-ic {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .power-crest-ic {
   width: 30px;
   height: 30px;
   object-fit: contain;
   filter: drop-shadow(0 2px 5px rgba(216, 126, 20, 0.35));
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-label {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .power-label {
   font-size: 16px;
   font-weight: 900;
   color: #c66a16;
@@ -750,7 +749,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-label {
   text-shadow: 0 1px 0 #fffaf0;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-value {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .power-value {
   font-size: 32px;
   font-weight: 900;
   line-height: 1;
@@ -760,7 +759,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-value {
   text-shadow: 0 2px 0 #fff9e2, 0 4px 12px rgba(226, 120, 16, 0.24);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-power-plaque.is-rising .power-value {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-power-plaque.is-rising .power-value {
   animation: power-pop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
 }
 
@@ -770,7 +769,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-power-plaque.is-ri
   100% { transform: scale(1); }
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-delta {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .power-delta {
   position: absolute;
   right: 12px;
   top: -10px;
@@ -795,7 +794,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-delta {
 }
 
 /* Inline EXP Ribbon + 1-Click +1级 Button */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-xp-strip {
   flex: none;
   display: grid !important;
   gap: 4px !important;
@@ -805,21 +804,21 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip {
   border: 1px solid rgba(204, 174, 122, 0.58);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-meta {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-xp-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-meta small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-xp-meta small {
   font-size: 11px;
   font-weight: 700;
   color: #7c6246;
   font-variant-numeric: tabular-nums;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-quick-lv-btn {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-quick-lv-btn {
   padding: 2px 10px;
   border-radius: 999px;
   border: 1px solid #b57726;
@@ -832,12 +831,12 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-quick-lv-btn {
   transition: transform 0.12s ease, filter 0.12s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-quick-lv-btn:hover {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-quick-lv-btn:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip progress {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-xp-strip progress {
   width: 100%;
   height: 8px !important;
   appearance: none;
@@ -847,18 +846,18 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip progress 
   background: #e2d3b2 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip progress::-webkit-progress-bar {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-xp-strip progress::-webkit-progress-bar {
   background: #e2d3b2;
   border-radius: 999px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-xp-strip progress::-webkit-progress-value {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-xp-strip progress::-webkit-progress-value {
   background: linear-gradient(90deg, #57b5e2, #f1bd56);
   border-radius: 999px;
 }
 
 /* 4 Big Circular Tactile Game Medallion Shortcuts (Directly Inspired by inspo-1440.png) */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-shortcuts {
   flex: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -866,7 +865,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts {
   padding: 4px 2px 2px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-shortcuts button {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -879,11 +878,10 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button {
   transition: transform 0.15s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button:hover {
-  transform: translateY(-2px);
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-shortcuts button:hover {
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .shortcut-orb {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .shortcut-orb {
   width: 50px;
   height: 50px;
   display: grid;
@@ -896,20 +894,20 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .shortcut-orb {
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .shortcut-orb img {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .shortcut-orb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   filter: drop-shadow(0 1px 2px rgba(64, 38, 12, 0.25));
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button.is-current .shortcut-orb {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-shortcuts button.is-current .shortcut-orb {
   border-color: #d48224;
   background: radial-gradient(circle at 32% 28%, #fff7cc, #f1ad44);
   box-shadow: inset 0 0 0 2px rgba(255, 250, 224, 0.85), 0 3px 0 #8b5116, 0 0 16px rgba(238, 162, 52, 0.45);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-shortcuts button b {
   font-size: 13px;
   font-weight: 800;
   color: #5e442c;
@@ -917,7 +915,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button b
   line-height: 1.1;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-shortcuts button small {
   font-size: 10px;
   font-weight: 700;
   color: #937855;
@@ -925,7 +923,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-shortcuts button s
 }
 
 /* Actionable Notification Dot */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .has-dot::after {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .has-dot::after {
   content: "";
   position: absolute;
   top: 3px;
@@ -940,7 +938,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .has-dot::after {
 }
 
 /* Compact 4x2 Core Stat Pills */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-stat-grid {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-card-values.hero-stat-grid {
   flex: none;
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -951,7 +949,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-sta
   background: none !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-stat-grid > div {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-card-values.hero-stat-grid > div {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -964,13 +962,13 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-sta
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-stat-grid dt {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-card-values.hero-stat-grid dt {
   font-size: 10px !important;
   font-weight: 700;
   color: #8f7757 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-stat-grid dd {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-card-values.hero-stat-grid dd {
   margin: 0 !important;
   font-size: 13px !important;
   font-weight: 800 !important;
@@ -981,7 +979,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-card-values.hero-sta
 /* ==========================================================================
    4. CENTER COLUMN — OPEN LUMINOUS CULTIVATION DESK (.ws-work-pane)
    ========================================================================== */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-work-pane {
   min-width: 0;
   min-height: 0;
   height: 100%;
@@ -998,7 +996,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane {
   overflow: hidden;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-top {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-top {
   flex: none;
   display: flex;
   align-items: center;
@@ -1010,20 +1008,20 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-top {
   border-bottom: 1.5px solid rgba(204, 171, 114, 0.55);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-heading {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-heading {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-ic {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-ic {
   width: 34px;
   height: 34px;
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgba(102, 68, 24, 0.22));
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-kicker {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-kicker {
   display: block;
   font-size: 9px;
   font-weight: 800;
@@ -1032,7 +1030,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-kicker {
   line-height: 1.1;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-title {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-title {
   margin: 1px 0 0 !important;
   font-size: 20px;
   font-weight: 900;
@@ -1042,7 +1040,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-title {
 }
 
 /* Sub-tab Game Bookmarks inside the Desk Header */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-module-sections {
   display: inline-flex !important;
   align-items: center;
   gap: 6px !important;
@@ -1054,7 +1052,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections {
   margin: 0 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections button {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-module-sections button {
   position: relative;
   min-height: 32px !important;
   padding: 5px 15px !important;
@@ -1069,19 +1067,19 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections butt
   box-shadow: none !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections button.has-dot::after {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-module-sections button.has-dot::after {
   top: 2px;
   right: 4px;
   width: 7px;
   height: 7px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections button:hover {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-module-sections button:hover {
   color: #53361a !important;
   background: rgba(255, 250, 236, 0.72) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections button[aria-pressed="true"] {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-module-sections button[aria-pressed="true"] {
   color: #fffef8 !important;
   border-color: #a96d24 !important;
   background: linear-gradient(180deg, #f1bd59 0%, #ce862b 100%) !important;
@@ -1090,7 +1088,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-module-sections butt
 }
 
 /* Smooth Internal Scroll Area */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -1104,11 +1102,11 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body {
   scrollbar-color: #c99d5a transparent;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body::-webkit-scrollbar {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-body::-webkit-scrollbar {
   width: 7px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body::-webkit-scrollbar-thumb {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-body::-webkit-scrollbar-thumb {
   background: rgba(196, 150, 82, 0.55);
   border-radius: 999px;
 }
@@ -1117,7 +1115,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body::-webkit-s
    5. RIGHT COLUMN — PROTRUDING VERTICAL ANIME GAME BOOKMARK RAIL (.ws-rail)
       Directly inspired by inspo-1440.png's iconic right-edge game tabs!
    ========================================================================== */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-rail {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-rail {
   min-width: 0;
   min-height: 0;
   display: flex;
@@ -1127,7 +1125,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-rail {
   border-left: 3px dashed rgba(186, 150, 96, 0.62);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav {
   display: flex !important;
   flex-direction: column !important;
   gap: 12px !important;
@@ -1137,7 +1135,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-n
   border: 0 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab {
   position: relative;
   width: 100% !important;
   min-height: 68px !important;
@@ -1157,14 +1155,13 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-n
   transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab:hover {
-  transform: translateX(3px);
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab:hover {
   background: linear-gradient(135deg, #f6dca2 0%, #fffbe8 52%, #f4d694 100%) !important;
   border-color: #c98f3a !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab[aria-pressed="true"],
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.is-active {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab[aria-pressed="true"],
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab.is-active {
   transform: translateX(5px);
   color: #fffdf2 !important;
   border-color: #9e631f !important;
@@ -1175,7 +1172,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-n
     0 10px 22px rgba(164, 102, 24, 0.34) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.is-active::before {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab.is-active::before {
   content: "";
   position: absolute;
   left: -17px;
@@ -1188,12 +1185,12 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-n
   box-shadow: 0 0 10px rgba(245, 195, 100, 0.85);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.has-dot::after {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab.has-dot::after {
   top: 7px;
   right: 8px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-ic {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab-ic {
   width: 34px;
   height: 34px;
   flex: none;
@@ -1205,37 +1202,37 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-ic {
   padding: 3px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab.is-active .rail-tab-ic {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab.is-active .rail-tab-ic {
   background: rgba(255, 248, 224, 0.28);
   border-color: rgba(255, 243, 198, 0.65);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-ic img {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab-ic img {
   width: 100% !important;
   height: 100% !important;
   object-fit: contain;
   filter: drop-shadow(0 1px 2px rgba(72, 42, 12, 0.28));
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab-copy {
   display: grid;
   min-width: 0;
   line-height: 1.15;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab-copy b {
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 1px;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab.is-active .rail-tab-copy b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab.is-active .rail-tab-copy b {
   color: #fffef5;
   text-shadow: 0 1.5px 1px rgba(114, 62, 12, 0.65);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab-copy small {
   font-size: 10px;
   font-weight: 700;
   color: #91734d;
@@ -1243,7 +1240,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy small {
   white-space: nowrap;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab.is-active .rail-tab-copy small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab.is-active .rail-tab-copy small {
   color: #fff3cf;
 }
 
@@ -1253,20 +1250,20 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab.is-active .rai
    ========================================================================== */
 
 /* Cards & Parchment Sections */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-paper,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-card-block,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-mgmt-card,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-quick-card,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-card,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-title,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-ledger,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-info,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-owner,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-signature,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-feed-box.is-compact-feed,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-hero-card,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-detail,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-list {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-paper,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-card-block,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-mgmt-card,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-quick-card,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .mode-card,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-slot-title,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-ledger,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-gear-info,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-owner,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-signature,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-feed-box.is-compact-feed,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-hero-card,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-detail,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-list {
   border-radius: 14px !important;
   border: 1.5px solid rgba(202, 168, 114, 0.6) !important;
   background: linear-gradient(165deg, rgba(255, 253, 246, 0.94), rgba(248, 240, 222, 0.9)) !important;
@@ -1274,32 +1271,32 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-list {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(84, 58, 24, 0.06) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-paper h4,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-card-block h4,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-card-block h5,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-mgmt-card h4,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-mgmt-card h5,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-title h4,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-ledger h4,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-info h4,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-card h3,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-detail h4,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-list h4 {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-paper h4,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-card-block h4,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-card-block h5,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-mgmt-card h4,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-mgmt-card h5,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-slot-title h4,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-ledger h4,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-gear-info h4,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .mode-card h3,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-detail h4,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-list h4 {
   color: #623f1f !important;
   font-weight: 800 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-kicker,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-label,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .social-kicker {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-kicker,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-label,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .social-kicker {
   color: #ad7b35 !important;
   font-weight: 800 !important;
   letter-spacing: 1.2px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-paper p,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-note,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-note {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-paper p,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-note,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .mode-note {
   color: #776049 !important;
 }
 
@@ -1307,7 +1304,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-note {
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 9px;
   min-width: 0;
   color: var(--an-ink, #463529);
   line-height: 1.55;
@@ -1326,14 +1323,32 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-note {
   gap: 4px 10px;
 }
 .ra-title h4 { margin: 2px 0 0; font-size: 18px; }
+.ra-title { justify-content: flex-start; }
+.ra-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 30%, #f9f0df 73%);
+  color: var(--route);
+}
+.ra-orbit i { position: absolute; border: 1px solid #e2cba3; border-radius: 50%; }
+.ra-orbit i.lit { border-color: var(--route); }
+.ra-orbit b { position: relative; font-size: 15px; }
+.is-crowned .ra-orbit { box-shadow: 0 0 12px #f7d170a1; background: radial-gradient(circle,#fff,#f9e3a1); }
+.is-crowned .ra-orbit i { border-color: #c68a22; }
 .ra-title > b {
+  margin-left: auto;
   padding: 5px 10px;
   border: 1px solid var(--an-line, #d6bc8e);
   border-radius: 16px;
   color: #77481a;
   background: linear-gradient(#fffdf6, #faebc4);
 }
-.ra-origin { padding: 7px 10px; border-inline-start: 3px solid var(--route); background: #f7eedb; }
+.ra-origin { display: flex; gap: 2px 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.ra-origin span { color: #795634; font-size: 12px; }
 .ra-origin b, .ra-layer b, .ra-node header b { color: var(--route); font-size: 14px; }
 .role-awakening button {
   min-width: 0;
@@ -1352,25 +1367,25 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-note {
 .role-awakening :is(button, summary):focus-visible { outline: 2px solid #1a4d74; outline-offset: 2px; }
 .ra-paths, .ra-nodes { display: grid; gap: 8px; }
 .ra-paths { grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); }
-.ra-paths button { display: grid; align-content: center; gap: 2px; padding-block: 9px; }
-.ra-paths i { color: var(--route); font: 22px/1.1 system-ui; }
+.ra-paths button { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1px 8px; padding-block: 7px; }
 .ra-paths b { color: var(--route); font-size: 14px; }
 .ra-paths button[aria-pressed="true"] {
   border-color: var(--route);
   box-shadow: inset 0 0 0 1px var(--route);
   background: color-mix(in srgb, var(--route) 9%, #fffcf3);
 }
-.ra-track { display: grid; gap: 6px; grid-template-columns: repeat(10, minmax(0, 1fr)); }
-.ra-track button { padding-inline: 0; color: #725d49; }
+.ra-track { display: grid; align-items: center; gap: 6px; grid-template-columns: repeat(5, minmax(0, 1fr)); background: linear-gradient(90deg, #ddc293, #f0dcaf, #ddc293) center / 90% 2px no-repeat; }
+.ra-track button { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 5px; padding-inline: 0; color: #725d49; }
+.ra-track i { font-size: 12px; font-style: normal; }
 .ra-track .is-full { background: #e1f1df; border-color: #73a380; color: #246346; }
 .ra-track .is-current { border-color: var(--route); color: var(--route); box-shadow: inset 0 -3px var(--route); }
-.ra-track button[aria-pressed="true"], .ra-node button:not(:disabled) {
+.ra-track button[aria-pressed="true"], .ra-node button:not(:disabled), .role-awakening .ra-ring:not(:disabled) {
   border-color: var(--route);
   background: var(--route);
   color: #fff;
   box-shadow: inset 0 1px 1px #ffffff52, 0 2px 0 #46352940;
 }
-.ra-nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ra-nodes { grid-template-columns: 1fr 1fr 1.4fr; }
 .ra-node, .ra-totals {
   min-width: 0;
   padding: 10px;
@@ -1379,36 +1394,47 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .mode-note {
   background: var(--an-card-solid, #fffcf3);
 }
 .ra-node { display: flex; flex-direction: column; gap: 8px; }
-.ra-node.is-crown { border-color: #c59a57; background: #fff6df; }
+.ra-node.ra-nexus { border-color: #c59a57; background: linear-gradient(120deg, #fffdf3, #fff2cb); }
+.ra-nexus p { font-size: 12px; }
+.ra-secondary { padding: 8px 10px; border-radius: 10px; border: 1px solid #bad6e6; background: linear-gradient(105deg, #edf8ff, #fffdfa); }
+.ra-secondary b { color: #256187; }
+.is-crowned .ra-secondary { border-color: #dca843; background: linear-gradient(105deg, #fff1c4, #fffdfa); }
+.is-crowned .ra-secondary b { color: #865811; }
 .ra-pips { display: flex; gap: 4px; }
 .ra-pips i { flex: 1; height: 5px; border-radius: 3px; background: #eadfc9; }
 .ra-pips .lit { background: var(--route); }
 .ra-effects { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: 12px; }
 .ra-effects b { display: inline-block; color: var(--route, #8b561b); }
 .ra-node button { margin-top: auto; }
-.ra-node button:disabled { color: #7b674e; background: #eee7d8; border-color: #e4d7c2; cursor: not-allowed; }
+.role-awakening button:disabled { color: #74604a; background: #eee7d8; border-color: #e4d7c2; cursor: not-allowed; }
 .role-awakening .ra-back { margin-inline-end: 8px; color: var(--route); border-color: var(--route); }
 .ra-totals summary { font-weight: 700; color: var(--route); cursor: pointer; }
 .ra-totals .ra-effects, .ra-totals p { margin-top: 7px; }
 .subm-body-pad .ra-effects { justify-content: center; font-size: 14px; }
 
-@container (max-width: 480px) {
-  .ra-track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .ra-nodes { grid-template-columns: minmax(0, 1fr); }
+@container (max-width: 620px) {
+  .ra-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ra-node.ra-nexus { grid-column: 1 / -1; }
   .ra-paths { grid-template-columns: repeat(auto-fit, minmax(min(100%, 84px), 1fr)); gap: 5px; }
   .ra-paths button { padding-inline: 4px; }
 }
 
+@container (max-width: 360px) {
+  .ra-orbit, .ra-track i { display: none; }
+  .ra-track { gap: 3px; }
+  .ra-node { padding: 7px; }
+  .ra-title > b { margin-left: 0; padding: 4px 6px; font-size: 12px; }
+  .ra-node button { padding-inline: 3px; }
+}
+
 @media (max-width: 520px) {
   .ws-paper.ws-specialty { padding: 10px; }
-  .ra-nodes { grid-template-columns: minmax(0, 1fr); }
-  .ra-track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .role-awakening button { min-height: 42px; }
 }
 
 /* Tactile 3D Beveled Anime Game Buttons */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-command,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn {
   border-radius: 10px !important;
   border: 1.5px solid #c69f62 !important;
   background: linear-gradient(180deg, #fffdf6 0%, #f2e4c4 100%) !important;
@@ -1419,8 +1445,8 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn {
   transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.12s ease, border-color 0.14s ease !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command:hover:not(:disabled),
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn:hover:not(:disabled) {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-command:hover:not(:disabled),
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn:hover:not(:disabled) {
   border-color: #d69635 !important;
   background: linear-gradient(180deg, #fffef9 0%, #fce8b5 100%) !important;
   color: #533112 !important;
@@ -1428,17 +1454,17 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn:hover:not(:disable
   box-shadow: inset 0 1.5px 0 #ffffff, 0 3.5px 0 #b18d54, 0 6px 14px rgba(176, 122, 42, 0.2) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command:active:not(:disabled),
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn:active:not(:disabled) {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-command:active:not(:disabled),
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn:active:not(:disabled) {
   transform: translateY(1.5px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 0 #9f7c46 !important;
 }
 
 /* Primary Golden Game CTA */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command.is-accent,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-gold,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-primary,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-quick-btns .ws-command.is-accent {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-command.is-accent,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn.gbtn-gold,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn.gbtn-primary,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-quick-btns .ws-command.is-accent {
   border: 1.5px solid #a86a20 !important;
   background: linear-gradient(180deg, #f8cf6e 0%, #d4892a 100%) !important;
   color: #fffef5 !important;
@@ -1446,23 +1472,23 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-quick-btns .ws-comma
   box-shadow: inset 0 1.5px 0 rgba(255, 249, 218, 0.8), 0 3px 0 #8a5118, 0 6px 16px rgba(176, 108, 28, 0.26) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command.is-accent:hover:not(:disabled),
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-gold:hover:not(:disabled),
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-primary:hover:not(:disabled) {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-command.is-accent:hover:not(:disabled),
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn.gbtn-gold:hover:not(:disabled),
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn.gbtn-primary:hover:not(:disabled) {
   filter: brightness(1.07);
   border-color: #bd7a27 !important;
   background: linear-gradient(180deg, #ffdb82 0%, #df9534 100%) !important;
   color: #ffffff !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command.is-accent small,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-gold .sub,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn.gbtn-primary .sub {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-command.is-accent small,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn.gbtn-gold .sub,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn.gbtn-primary .sub {
   color: #fff6db !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-command:disabled,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn:disabled {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-command:disabled,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gbtn:disabled {
   background: #ede4d1 !important;
   border-color: #d6c7aa !important;
   color: #a4937a !important;
@@ -1474,10 +1500,10 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gbtn:disabled {
 }
 
 /* Chip / Pill Secondary Controls */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-chip-btn,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-preset-btn,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-subtabs button,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-link {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-chip-btn,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-preset-btn,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-subtabs button,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-link {
   border-radius: 999px !important;
   border: 1px solid #cca870 !important;
   background: #fffaf0 !important;
@@ -1486,51 +1512,51 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-link {
   transition: all 0.14s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-chip-btn:hover:not(:disabled),
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-preset-btn:hover:not(:disabled),
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-subtabs button:hover:not(:disabled),
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-link:hover:not(:disabled) {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-chip-btn:hover:not(:disabled),
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-preset-btn:hover:not(:disabled),
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-subtabs button:hover:not(:disabled),
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-link:hover:not(:disabled) {
   border-color: #d49032 !important;
   background: #ffefc8 !important;
   color: #533112 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-chip-btn.is-accent,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-preset-btn[aria-pressed="true"],
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-subtabs button[aria-pressed="true"] {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-chip-btn.is-accent,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-preset-btn[aria-pressed="true"],
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-subtabs button[aria-pressed="true"] {
   border-color: #256494 !important;
   background: linear-gradient(180deg, #4b9ed4, #286ea3) !important;
   color: #fffef9 !important;
   box-shadow: 0 2px 0 #18476b !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-chip-btn.is-ghost {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-chip-btn.is-ghost {
   background: #f3e7ce !important;
   color: #7c6347 !important;
 }
 
 /* Star Training Hero Section */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cultivation-star.at-star-training {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .cultivation-star.at-star-training {
   padding: 12px 14px;
   border-radius: 12px;
   background: linear-gradient(135deg, rgba(255, 246, 220, 0.85), rgba(246, 232, 198, 0.72));
   border: 1px solid rgba(212, 168, 92, 0.58);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .star-grades i {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .star-grades i {
   font-size: 20px;
   color: #cfc0a2;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .star-grades i.is-lit {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .star-grades i.is-lit {
   color: #e9a326;
   text-shadow: 0 1px 0 #fff7d8, 0 2px 6px rgba(224, 146, 24, 0.35);
 }
 
 /* Details Disclosures (Power Breakdown, Stock Drawer, Fusion) */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.ws-paper > summary,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-stock-drawer > summary,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-rule-drawer > summary {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) details.ws-paper > summary,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-stock-drawer > summary,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-rule-drawer > summary {
   cursor: pointer;
   font-weight: 800;
   color: #785028;
@@ -1540,25 +1566,25 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-rule-drawer > summa
   justify-content: space-between;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.ws-paper > summary::-webkit-details-marker {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) details.ws-paper > summary::-webkit-details-marker {
   display: none;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.ws-paper > summary::after {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) details.ws-paper > summary::after {
   content: "展开 ▾";
   font-size: 11px;
   color: #a48252;
   font-weight: 700;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.ws-paper[open] > summary::after {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) details.ws-paper[open] > summary::after {
   content: "收起 ▴";
 }
 
 /* Progress Bars & XP Gauges */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane progress,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-xp-bar,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-gauge {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-work-pane progress,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-xp-bar,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-gauge {
   height: 11px !important;
   border-radius: 999px !important;
   background: #e2d3b3 !important;
@@ -1566,24 +1592,24 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-gauge {
   overflow: hidden;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane progress::-webkit-progress-bar {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-work-pane progress::-webkit-progress-bar {
   background: #e2d3b3;
   border-radius: 999px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane progress::-webkit-progress-value,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-xp-fill,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-gauge > i {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-work-pane progress::-webkit-progress-value,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-xp-fill,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-gauge > i {
   background: linear-gradient(90deg, #d79634, #f5cb6a) !important;
   border-radius: 999px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-xp-gain {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-xp-gain {
   background: linear-gradient(90deg, #56b5e0, #88dcf8) !important;
 }
 
 /* Equipment Blueprint & 5-Piece Rack */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-blueprint {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-blueprint {
   border-radius: 16px !important;
   border: 1.5px solid #c49c5d !important;
   background:
@@ -1592,28 +1618,28 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-blueprint {
   box-shadow: inset 0 0 0 1px rgba(255, 232, 178, 0.25), 0 12px 28px rgba(17, 34, 56, 0.24) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-rack-piece {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-rack-piece {
   border-radius: 12px !important;
   border: 1.5px solid rgba(224, 188, 120, 0.45) !important;
   background: rgba(20, 42, 68, 0.84) !important;
   color: #fff3d6 !important;
-  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-rack-piece:hover {
-  transform: translateY(-2px);
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-rack-piece:hover {
   border-color: #f4c868 !important;
+  box-shadow: 0 0 0 2px rgba(244, 200, 104, 0.35);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-rack-piece[aria-pressed="true"] {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-rack-piece[aria-pressed="true"] {
   border-color: #ffd87d !important;
   background: linear-gradient(160deg, rgba(46, 98, 148, 0.95), rgba(24, 58, 94, 0.96)) !important;
   box-shadow: 0 0 0 2px rgba(255, 216, 125, 0.45), 0 8px 18px rgba(12, 26, 46, 0.4) !important;
 }
 
 /* Astrolabe Dial (Gems, Chips, Potential, Curios) — Celestial Starry Indigo framed in Antique Gold */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-visual,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-instrument {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-slot-visual,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-instrument {
   border-radius: 16px !important;
   border: 2px solid #c99e56 !important;
   background:
@@ -1623,34 +1649,34 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-instrument {
   box-shadow: inset 0 0 0 1px rgba(255, 234, 184, 0.25), 0 12px 26px rgba(16, 31, 54, 0.26) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-visual small,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-instrument-title small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-slot-visual small,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-instrument-title small {
   color: #8fd2f6 !important;
   letter-spacing: 1.5px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-visual h4,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-instrument-title b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-slot-visual h4,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-instrument-title b {
   color: #ffefc4 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-slot-visual p {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-slot-visual p {
   color: #c2d7ec !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-visual-subbtns {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-visual-subbtns {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 7px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-visual-subbtns > button {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-visual-subbtns > button {
   grid-column: auto !important;
   font-size: 12px !important;
   padding: 7px 8px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-curio-slot {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-curio-slot {
   width: 100% !important;
   max-width: 240px;
   aspect-ratio: auto !important;
@@ -1666,28 +1692,27 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-curio-slot {
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-curio-slot:hover {
-  transform: translateY(-2px);
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-curio-slot:hover {
   border-color: #ffe08c !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-curio-slot strong {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-curio-slot strong {
   color: #fff3d2 !important;
   font-size: 15px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-curio-slot small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-curio-slot small {
   color: #bdd4ec !important;
   font-size: 11px !important;
 }
 
 /* Star Milestones, XP Ledger, Training, Individual Values, Equipment Readouts */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route ol {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-route ol {
   gap: 8px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-route li,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-set-ledger li {
   border-radius: 10px !important;
   border: 1px solid rgba(202, 168, 114, 0.55) !important;
   border-left: 3.5px solid #c9ab78 !important;
@@ -1696,33 +1721,33 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li {
   color: var(--an-ink-soft) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li.is-active,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li.is-active {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-route li.is-active,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-set-ledger li.is-active {
   border-color: #d6a244 !important;
   border-left-color: #d68d24 !important;
   background: linear-gradient(135deg, #fff5d4, #fbe6b0) !important;
   color: #6b4319 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li.is-active em,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li.is-active em {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-route li.is-active em,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-set-ledger li.is-active em {
   color: #2e7e55 !important;
   font-weight: 800 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li.is-next,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li.is-next {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-route li.is-next,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-set-ledger li.is-next {
   border-color: #5eaad6 !important;
   border-left-color: #2e7aad !important;
   background: linear-gradient(135deg, #f4fbff, #e6f3fb) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-route li b,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-set-ledger li b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-route li b,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-set-ledger li b {
   color: #5b3a1b !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-ledger {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-ledger {
   border-radius: 14px !important;
   border: 1.5px solid #c99d54 !important;
   border-left: 4px solid #f5c663 !important;
@@ -1731,33 +1756,33 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-ledger {
   box-shadow: inset 0 1px 0 rgba(255, 236, 186, 0.22), 0 8px 20px rgba(20, 39, 64, 0.22) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-ledger small,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-ledger span {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-ledger small,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-ledger span {
   color: #c8def2 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-ledger em {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-ledger em {
   color: #f6cf78 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-chapters > div {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-chapters > div {
   border-radius: 10px !important;
   border: 1px solid rgba(202, 168, 114, 0.55) !important;
   background: rgba(255, 252, 244, 0.9) !important;
   padding: 9px 11px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-chapters b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-chapters b {
   color: #6b431d !important;
 }
 
 /* Training Panels (Breakthrough / Effort / Skills) */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-panel {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-panel {
   border-block: 0 !important;
   padding: 10px 0 4px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-cost {
   max-width: none !important;
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)) !important;
@@ -1765,7 +1790,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost {
   margin: 10px 0 14px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost > div {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-cost > div {
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -1775,7 +1800,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost > div {
   background: #fffcf4 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost dt {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-cost dt {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1784,23 +1809,23 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost dt {
   color: #846a4a;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost dd {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-cost dd {
   font-size: 15px;
   font-weight: 800;
   color: #54371b;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost dd small.is-met {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-cost dd small.is-met {
   color: #2e7e55 !important;
   font-weight: 800;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-cost dd small.is-miss {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-cost dd small.is-miss {
   color: #c44a3c !important;
   font-weight: 800;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-effort button {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-effort button {
   border-radius: 10px !important;
   border: 1px solid rgba(202, 168, 114, 0.45) !important;
   background: rgba(255, 252, 244, 0.86) !important;
@@ -1808,23 +1833,23 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-effort button {
   margin-bottom: 4px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-effort button[aria-pressed="true"] {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-effort button[aria-pressed="true"] {
   border-color: #d48c28 !important;
   background: #fff2cc !important;
   box-shadow: inset 4px 0 0 #d48c28 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-effort-route .current,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-effort-route .done {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-effort-route .current,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-effort-route .done {
   background: linear-gradient(180deg, #e7a742, #c67c22) !important;
   border-color: #a9671c !important;
   color: #fffef5 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-budget,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-promote,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-energy,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-lines > section {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-budget,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-promote,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-energy,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-skill-lines > section {
   padding: 12px 14px !important;
   border-radius: 12px !important;
   border: 1.5px solid #d5ba8b !important;
@@ -1832,14 +1857,14 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-lines > sectio
 }
 
 /* Equipment Readout & Forecast Tiles */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-readout {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-readout {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 8px !important;
   margin: 10px 0 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-readout > div {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-readout > div {
   padding: 8px 10px;
   border-radius: 10px;
   border: 1px solid #d8bf92;
@@ -1847,19 +1872,19 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-readout > div {
   text-align: center;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-readout dt {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-readout dt {
   font-size: 11px;
   color: #8c7353;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-readout dd {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-readout dd {
   margin: 2px 0 0;
   font-size: 15px !important;
   font-weight: 900;
   color: #5c3a1a;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-forecast {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-forecast {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 5px 10px;
@@ -1871,65 +1896,65 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-forecast {
   font-size: 12px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-forecast span { color: #8c7252; font-weight: 700; }
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-forecast b { color: #2b7a52; font-weight: 800; }
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-forecast span { color: #8c7252; font-weight: 700; }
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-forecast b { color: #2b7a52; font-weight: 800; }
 
 /* Individual Values (潜能 · 个体洗练) Full Sunlit Harmony */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual {
   border-radius: 14px !important;
   border: 1.5px solid rgba(202, 168, 114, 0.6) !important;
   background: linear-gradient(165deg, rgba(255, 253, 246, 0.95), rgba(248, 240, 222, 0.92)) !important;
   color: var(--an-ink) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .radar-stat strong {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual .radar-stat strong {
   color: #24689a !important;
   font-weight: 900 !important;
   text-shadow: 0 1px 0 #fffef8;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .radar-stat > span {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual .radar-stat > span {
   color: #6b5239 !important;
   font-weight: 800 !important;
   opacity: 1 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .radar-lock {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual .radar-lock {
   background: #f6ead0 !important;
   border: 1px solid #cfb27f !important;
   color: #7d5d36 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .radar-stat.locked .radar-lock {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual .radar-stat.locked .radar-lock {
   background: #ffeaad !important;
   border-color: #d28a2c !important;
   color: #9e5c14 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .iv-summary strong {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual .iv-summary strong {
   color: #b66c18 !important;
   font-weight: 900 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .table-head {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual .table-head {
   background: #efe2c4 !important;
   color: #6f5333 !important;
   font-weight: 800 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .iv-row {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual .iv-row {
   color: #4f3a26 !important;
   border-top-color: rgba(196, 162, 108, 0.4) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .lock-prices > span {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual .lock-prices > span {
   border-radius: 8px !important;
   border-color: #d4b888 !important;
   background: #fffcf4 !important;
   color: #775c3e !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .lock-prices .active {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-individual .lock-prices .active {
   border-color: #d48c28 !important;
   background: #ffefc2 !important;
   color: #8b5012 !important;
@@ -1937,8 +1962,8 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-individual .lock-pri
 }
 
 /* Submodal Inventory Quantity Accent */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-bag-stage .ws-inventory > button em,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-bag-stage .curio-bag > button em {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .subm-bag-stage .ws-inventory > button em,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .subm-bag-stage .curio-bag > button em {
   margin-left: auto;
   padding: 2px 7px;
   border-radius: 999px;
@@ -1952,75 +1977,75 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .subm-bag-stage .curio-b
 
 /* Tablet Equipment Single Column Comfort */
 @media (max-width: 1180px) {
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout,
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-equip-layout,
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-equip-layout.is-clean-equip {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-signature,
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-sets-strip,
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-weapon-extra {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-signature,
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-sets-strip,
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-weapon-extra {
     grid-column: 1 !important;
   }
 }
 
 /* Never let floating item tooltips block clicks */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .item-tooltip {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .item-tooltip {
   pointer-events: none !important;
 }
 
 /* Clean 2-Column Equipment Layout (No awkward rune sidebar!) */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-equip-layout.is-clean-equip {
   display: grid !important;
   grid-template-columns: minmax(238px, 0.88fr) minmax(0, 1.32fr) !important;
   gap: 14px !important;
   align-items: start !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip > .at-blueprint {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-equip-layout.is-clean-equip > .at-blueprint {
   grid-column: 1;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip > .at-gear-info {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-equip-layout.is-clean-equip > .at-gear-info {
   grid-column: 2;
   padding: 14px 16px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip > .at-sets-strip {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-equip-layout.is-clean-equip > .at-sets-strip {
   grid-column: 1 / -1 !important;
   order: 3 !important;
   padding: 12px 14px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-sets-strip .at-set-ledger ol {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-sets-strip .at-set-ledger ol {
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)) !important;
   gap: 8px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-equip-layout.is-clean-equip > .at-weapon-extra {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-equip-layout.is-clean-equip > .at-weapon-extra {
   grid-column: 1 / -1 !important;
   order: 4 !important;
   display: grid;
   gap: 12px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-weapon-extra > .at-signature {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-weapon-extra > .at-signature {
   grid-column: auto !important;
   padding: 14px 16px !important;
   margin: 0 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rune-reform-drawer {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rune-reform-drawer {
   padding: 10px 14px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rune-reform-drawer > summary {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rune-reform-drawer > summary {
   cursor: pointer;
   font-size: 13px;
   font-weight: 800;
   color: #7a5228;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rune-reform-drawer > .ws-paper {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rune-reform-drawer > .ws-paper {
   margin-top: 10px;
   border: 0 !important;
   padding: 6px 0 0 !important;
@@ -2029,7 +2054,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rune-reform-drawer > .w
 }
 
 /* Equipment Upgrade & Star-Up Stat/Power Forecast Cards */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-forecast-grid {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-forecast-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -2037,12 +2062,12 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-forecast-grid {
 }
 
 @media (max-width: 640px) {
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-forecast-grid {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-forecast-grid {
     grid-template-columns: 1fr;
   }
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-card {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-card {
   display: grid;
   gap: 6px;
   align-content: start;
@@ -2053,12 +2078,12 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-card {
   box-shadow: inset 0 1px 0 #ffffff;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-card.is-star {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-card.is-star {
   border-color: #c9a670;
   background: linear-gradient(160deg, #fffdf7, #f5e6cb);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-head {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2067,19 +2092,19 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-head {
   border-bottom: 1px dashed rgba(190, 152, 92, 0.45);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-head b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-head b {
   font-size: 12px;
   font-weight: 900;
   color: #6b431c;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-head small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-head small {
   font-size: 10px;
   font-weight: 700;
   color: #997950;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -2087,21 +2112,21 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row {
   font-size: 12px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row span {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-row span {
   color: #856b4c;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row strong {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-row strong {
   color: #54371b;
   font-weight: 800;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row em {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-row em {
   font-style: normal;
   display: inline-block;
   margin-left: 4px;
@@ -2113,61 +2138,61 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row em {
   font-weight: 900;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row.is-auto {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-row.is-auto {
   padding-top: 4px;
   border-top: 1px dotted rgba(190, 152, 92, 0.4);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-row.is-auto em {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-row.is-auto em {
   background: #ffefc4;
   color: #a15d12;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-reqs {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-reqs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   padding-top: 3px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-reqs span {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-reqs span {
   font-size: 11px;
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 999px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-reqs span.is-met {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-reqs span.is-met {
   background: #e6f6ec;
   color: #26784c;
   border: 1px solid #9bd1b2;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-reqs span.is-miss {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-reqs span.is-miss {
   background: #fceee9;
   color: #b74736;
   border: 1px solid #e6b4a9;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .gear-fc-max {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .gear-fc-max {
   margin: 4px 0 !important;
   font-size: 12px;
   font-weight: 700;
   color: #2b7a52 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-actions {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-gear-actions {
   display: grid !important;
   gap: 8px !important;
   margin-top: 4px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-actions button {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-gear-actions button {
   min-height: 44px !important;
   padding: 8px 14px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-actions button.is-star-btn:not(:disabled) {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-gear-actions button.is-star-btn:not(:disabled) {
   border-color: #276696 !important;
   background: linear-gradient(180deg, #52a4db 0%, #2a71a7 100%) !important;
   color: #fffef9 !important;
@@ -2175,12 +2200,12 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-actions button.
   box-shadow: inset 0 1.5px 0 rgba(210, 242, 255, 0.72), 0 3px 0 #18476b !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .at-gear-actions button.is-star-btn:not(:disabled) small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .at-gear-actions button.is-star-btn:not(:disabled) small {
   color: #e4f5ff !important;
 }
 
 /* Character Star-Up Attribute & Power Forecast Box */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .growth-forecast-box {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .growth-forecast-box {
   grid-column: 1 / -1;
   display: grid;
   gap: 8px;
@@ -2192,7 +2217,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .growth-forecast-box {
   box-shadow: inset 0 1px 0 #ffffff;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-head {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .fc-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2200,20 +2225,20 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-head {
   flex-wrap: wrap;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-head > span {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .fc-head > span {
   font-size: 13px;
   font-weight: 900;
   color: #7c4d1a;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-power {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .fc-power {
   font-size: 14px;
   font-weight: 900;
   color: #c26a12;
   font-variant-numeric: tabular-nums;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-power em {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .fc-power em {
   font-style: normal;
   display: inline-block;
   margin-left: 5px;
@@ -2226,13 +2251,13 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-power em {
   font-weight: 900;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-grid {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .fc-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 6px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-stat {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .fc-stat {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2245,64 +2270,64 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-stat {
   font-variant-numeric: tabular-nums;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-stat b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .fc-stat b {
   color: #7f6343;
   font-weight: 800;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-stat span {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .fc-stat span {
   color: #553b22;
   font-weight: 700;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .fc-stat em {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .fc-stat em {
   font-style: normal;
   color: #217548;
   font-weight: 900;
 }
 
 /* Dedicated Skills Tab Polish */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-energy {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-skills .tr-energy {
   margin-bottom: 12px;
   display: grid;
   gap: 8px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-pool-head {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-skills .tr-pool-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-pool-head h4 {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-skills .tr-pool-head h4 {
   margin: 0 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-pool-head b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-skills .tr-pool-head b {
   color: #c86d16;
   font-size: 18px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skills .tr-pool-buy {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-skills .tr-pool-buy {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-comparison th {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-skill-comparison th {
   background: #efe2c4 !important;
   color: #694b2a !important;
   font-weight: 800;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-comparison td {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-skill-comparison td {
   background: #fffdf7 !important;
   color: #4f3822 !important;
   font-weight: 700;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-actions {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .tr-skill-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2311,12 +2336,12 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .tr-skill-actions {
 }
 
 /* Collapsible Chip Resonance & Dual-Protocol Config Drawer with Guidance */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.art-config-drawer {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) details.art-config-drawer {
   padding: 0 !important;
   overflow: hidden;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-summary {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-summary {
   list-style: none;
   display: flex;
   align-items: center;
@@ -2329,15 +2354,15 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-summary {
   transition: background 0.14s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-summary::-webkit-details-marker {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-summary::-webkit-details-marker {
   display: none;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-summary:hover {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-summary:hover {
   background: linear-gradient(90deg, rgba(250, 232, 190, 0.88), rgba(255, 252, 244, 0.95));
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-title {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-title {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2345,21 +2370,21 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-title {
   min-width: 0;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-title h5 {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-title h5 {
   margin: 0 !important;
   font-size: 14px !important;
   font-weight: 900 !important;
   color: #623f1f !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-badges {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-badges {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-toggle {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-toggle {
   flex: none;
   font-size: 12px;
   font-weight: 800;
@@ -2371,15 +2396,15 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-toggle {
   white-space: nowrap;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-toggle::after {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-toggle::after {
   content: "展开配置 ▾";
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) details.art-config-drawer[open] .art-config-toggle::after {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) details.art-config-drawer[open] .art-config-toggle::after {
   content: "收起配置 ▴";
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-guide-banner {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-guide-banner {
   margin: 0 !important;
   padding: 9px 14px;
   font-size: 12px !important;
@@ -2390,22 +2415,22 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-guide-banner {
   border-bottom: 1px dashed rgba(202, 168, 114, 0.52);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-guide-banner b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-guide-banner b {
   color: #9c5b15;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-body {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-body {
   display: grid;
   gap: 14px;
   padding: 12px 14px 14px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-section {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-section {
   display: grid;
   gap: 8px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-subhead {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-subhead {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -2413,35 +2438,35 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-subhead {
   flex-wrap: wrap;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-subhead b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-subhead b {
   font-size: 13px;
   font-weight: 900;
   color: #5c3a1a;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-subhead small {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-subhead small {
   font-size: 11px;
   color: #8b7252;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-resonance-pills {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-resonance-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-resonance-pills .art-preset-btn {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-resonance-pills .art-preset-btn {
   padding: 5px 11px !important;
   font-size: 12px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-protocol-grid {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-protocol-grid {
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
   gap: 8px !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-body .art-inline-bar {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-config-body .art-inline-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2450,7 +2475,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-config-body .art-in
   padding-top: 2px;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-quick-slot {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-quick-slot {
   border-radius: 10px !important;
   border: 1.5px solid #d4b98a !important;
   background: #fffbf2 !important;
@@ -2458,18 +2483,18 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-quick-slot {
   transition: all 0.14s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-quick-slot:hover {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-quick-slot:hover {
   border-color: #d69635 !important;
   background: #fff2cf !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-quick-slot[aria-pressed="true"] {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-quick-slot[aria-pressed="true"] {
   border-color: #c97f22 !important;
   background: linear-gradient(180deg, #fff5d4, #fbe3a3) !important;
   box-shadow: inset 0 0 0 1px #d48928 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-empty-stage {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-empty-stage {
   border-radius: 14px !important;
   border: 1.5px dashed #caa972 !important;
   background: rgba(255, 249, 234, 0.78) !important;
@@ -2477,34 +2502,34 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-empty-stage {
 }
 
 /* Awakening Branches & Skill Cards */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .growth-branch,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-skills article,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-affix-card,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-choice-card,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .iv-table {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .growth-branch,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-skills article,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-affix-card,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-choice-card,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .iv-table {
   border-radius: 12px !important;
   border: 1.5px solid #d5ba8b !important;
   background: rgba(255, 251, 242, 0.92) !important;
   color: var(--an-ink) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .growth-branch.selected,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-choice-card.is-selected {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .growth-branch.selected,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-choice-card.is-selected {
   border-color: #d28a2c !important;
   background: linear-gradient(160deg, #fff7dd, #fae6b4) !important;
   box-shadow: inset 0 0 0 1px rgba(210, 138, 44, 0.45) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-pill-meta,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .xp-mini-chip,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .art-tag {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-pill-meta,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .xp-mini-chip,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .art-tag {
   background: #f5ead2 !important;
   border: 1px solid #d4b98b !important;
   color: #6b4b2b !important;
 }
 
 /* Missing Material Quick-Supply Strip */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cultivation-sources.is-compact-strip {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .cultivation-sources.is-compact-strip {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2515,13 +2540,13 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cultivation-sources.is-
   background: linear-gradient(90deg, rgba(255, 245, 218, 0.92), rgba(255, 250, 236, 0.92)) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-tag {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .cs-tag {
   font-size: 12px;
   font-weight: 800;
   color: #a66218 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-pill-group {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .cs-pill-group {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
@@ -2531,7 +2556,7 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-pill-group {
   box-shadow: 0 2px 5px rgba(112, 74, 24, 0.08);
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-pill-group .cs-pill-btn {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .cs-pill-group .cs-pill-btn {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -2539,11 +2564,11 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-pill-group .cs-pill-
   color: #5c4024 !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-pill-group .cs-pill-btn b {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .cs-pill-group .cs-pill-btn b {
   color: #2b6f9e !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-instant-btn {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .cs-instant-btn {
   border: 0;
   border-left: 1px solid #dfc18c;
   background: linear-gradient(180deg, #f8cf70, #d88f2d);
@@ -2556,22 +2581,22 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-instant-btn {
   transition: filter 0.12s ease;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .cs-instant-btn:hover {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .cs-instant-btn:hover {
   filter: brightness(1.08);
 }
 
 /* ==========================================================================
    7. UNIFIED ANIME GAME SUBMODALS & DIALOGS (#ws-submodal, dialog)
    ========================================================================== */
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-submodal-mask {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-submodal-mask {
   background: rgba(18, 30, 48, 0.56) !important;
   backdrop-filter: blur(6px) !important;
 }
 
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-submodal-card,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) dialog.xp-picker,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) dialog.ws-growth-confirm,
-body:has(#modal-mask:not(.hidden) .anime-workshop-grid) dialog.workshop-confirm {
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-submodal-card,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) dialog.xp-picker,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) dialog.ws-growth-confirm,
+:is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) dialog.workshop-confirm {
   border-radius: 20px !important;
   border: 3px solid #bd9356 !important;
   background: linear-gradient(175deg, #fffdf6 0%, #f6ebd4 100%) !important;
@@ -2675,51 +2700,51 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ui-toast {
    8. RESPONSIVE TABLET (<= 1120px) & MOBILE (<= 767px)
    ========================================================================== */
 @media (max-width: 1120px) {
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .sanctum-topbar {
     min-height: 58px;
     padding: 6px 14px !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-crest { width: 38px; height: 38px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles strong { font-size: 18px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles small { display: none; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop) {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-crest { width: 38px; height: 38px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-titles strong { font-size: 18px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-titles small { display: none; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) #modal-box:has(.hero-workshop) {
     padding: 4px 12px 10px !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-workshop.anime-workshop-grid {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-workshop.anime-workshop-grid {
     grid-template-columns: 300px minmax(0, 1fr) !important;
     grid-template-rows: auto minmax(0, 1fr) !important;
     gap: 10px 14px !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-rail {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-rail {
     grid-column: 1 / -1;
     grid-row: 1;
     border-left: 0;
     padding: 0;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav {
     flex-direction: row !important;
     gap: 8px !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab {
     flex: 1 1 0;
     min-height: 48px !important;
     padding: 6px 10px !important;
     border-radius: 12px !important;
     justify-content: center !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.is-active {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab.is-active {
     transform: translateY(-1px);
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab.is-active::before {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab.is-active::before {
     display: none;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy small { display: none; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-sanctum-stage { grid-column: 1; grid-row: 2; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane { grid-column: 2; grid-row: 2; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab-copy small { display: none; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-sanctum-stage { grid-column: 1; grid-row: 2; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-work-pane { grid-column: 2; grid-row: 2; }
 }
 
 @media (max-width: 767px) {
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .sanctum-topbar {
     display: flex !important;
     height: auto !important;
     min-height: 0 !important;
@@ -2727,10 +2752,10 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ui-toast {
     gap: 6px !important;
     flex-wrap: wrap !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-crest { width: 32px; height: 32px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .brand-titles strong { font-size: 16px; letter-spacing: 1px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-right { gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .res.hud-currency {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-crest { width: 32px; height: 32px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .brand-titles strong { font-size: 16px; letter-spacing: 1px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-right { gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .sanctum-topbar .res.hud-currency {
     display: inline-flex !important;
     height: 30px !important;
     min-height: 30px !important;
@@ -2738,51 +2763,51 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ui-toast {
     padding: 2px 4px 2px 2px !important;
     gap: 4px !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-ic { width: 22px; height: 22px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .hud-copy .res-label { display: none !important; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .sanctum-topbar .hud-copy .res-val { font-size: 12px !important; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-plus { width: 19px; height: 19px; font-size: 12px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-ic { width: 22px; height: 22px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .sanctum-topbar .hud-copy .res-label { display: none !important; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .sanctum-topbar .hud-copy .res-val { font-size: 12px !important; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-plus { width: 19px; height: 19px; font-size: 12px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-action-btn {
     height: 30px;
     padding: 0 8px 0 6px;
     font-size: 11px;
     gap: 4px;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hud-action-btn img { width: 17px; height: 17px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hud-action-btn img { width: 17px; height: 17px; }
 
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop) {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) #modal-box:has(.hero-workshop) {
     padding: 4px 8px 10px !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) #modal-box:has(.hero-workshop) > .mb-scroll {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) #modal-box:has(.hero-workshop) > .mb-scroll {
     overflow-y: auto !important;
     overflow-x: hidden !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-workshop.anime-workshop-grid {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-workshop.anime-workshop-grid {
     height: auto !important;
     grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: auto auto auto !important;
     gap: 10px !important;
     padding-bottom: 18px !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-sanctum-stage {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-sanctum-stage {
     grid-column: 1;
     grid-row: 1;
     height: auto;
     padding: 2px 4px 2px !important;
     gap: 5px !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-live-stage {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-live-stage {
     flex: none;
     height: 192px;
     min-height: 192px;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring { width: 176px; height: 176px; margin-left: -88px; margin-top: -88px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-glow { width: 196px; height: 196px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-nameplate { margin: 0 8px; padding: 4px 16px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-title-name { font-size: 21px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-value { font-size: 25px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .shortcut-orb { width: 42px; height: 42px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-rail {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-halo-ring { width: 176px; height: 176px; margin-left: -88px; margin-top: -88px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-halo-glow { width: 196px; height: 196px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-nameplate { margin: 0 8px; padding: 4px 16px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-title-name { font-size: 21px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .power-value { font-size: 25px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .shortcut-orb { width: 42px; height: 42px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-rail {
     grid-column: 1;
     grid-row: 2;
     position: sticky;
@@ -2792,36 +2817,36 @@ body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ui-toast {
     background: linear-gradient(180deg, rgba(246, 236, 214, 0.96), rgba(246, 236, 214, 0.88));
     backdrop-filter: blur(8px);
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav {
     display: grid !important;
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     gap: 5px !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-modules.anime-rail-nav .rail-tab {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-modules.anime-rail-nav .rail-tab {
     flex-direction: column !important;
     min-height: 54px !important;
     padding: 5px 2px !important;
     gap: 3px !important;
     text-align: center !important;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-ic { width: 24px; height: 24px; padding: 2px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .rail-tab-copy b { font-size: 11px; letter-spacing: 0; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-work-pane {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab-ic { width: 24px; height: 24px; padding: 2px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .rail-tab-copy b { font-size: 11px; letter-spacing: 0; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-work-pane {
     grid-column: 1;
     grid-row: 3;
     height: auto;
     overflow: visible;
   }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-top { padding: 10px 12px; gap: 8px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-title { font-size: 17px; }
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .ws-pane-body { overflow: visible; padding: 12px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-top { padding: 10px 12px; gap: 8px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-title { font-size: 17px; }
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .ws-pane-body { overflow: visible; padding: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-halo-ring,
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-cutout,
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .hero-power-plaque.is-rising .power-value,
-  body:has(#modal-mask:not(.hidden) .anime-workshop-grid) .power-delta {
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-halo-ring,
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-cutout,
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .hero-power-plaque.is-rising .power-value,
+  :is(body:has(#modal-mask:not(.hidden) .anime-workshop-grid), #page-cultivation.active) .power-delta {
     animation: none !important;
   }
 }

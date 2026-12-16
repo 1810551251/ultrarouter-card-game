@@ -28,7 +28,7 @@ func TestGoldDrawEveryTicketAndVersion(t *testing.T) {
 	s := newGachaState(time.Now())
 	s.Gold = 5000 * gachaGoldUnit
 	n := 1
-	version := "gold-20261205-v2"
+	version := "gold-20261213-v3"
 	in := GachaActionIntent{Action: "gold_draw", Choice: &s.Daily.Date, Count: &n, ItemID: &version}
 	if err := validateGachaGoldDraw(in); err != nil {
 		t.Fatal("must allow receipt lookup for old versions", err)

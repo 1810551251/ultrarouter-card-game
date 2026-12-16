@@ -54,15 +54,9 @@ func TestJoineryWoundedEntryRescuePresentation(t *testing.T) {
 	// Isolate rescue selection with a wounded ally at entry and an early caster.
 	allies[0].Spd = 200
 	allies[2].HP = allies[2].MaxHP / 10
-	report := &GachaBattleReport{Waves: [][]GachaBattleUnit{{}}}
-	for _, unit := range allies {
-		report.Allies = append(report.Allies, unit.GachaBattleUnit)
-	}
-	for _, unit := range foes {
-		report.Waves[0] = append(report.Waves[0], unit.GachaBattleUnit)
-	}
-	b := &gachaCombat{allies: allies, waves: [][]*gachaCombatUnit{foes}, formula: gachaCatalog.Formula, rng: battleTestRNG(), report: report}
-	b.fight(60)
+	b := &gachaCombat{allies: allies, waves: [][]*gachaCombatUnit{foes}, formula: gachaCatalog.Formula, rng: battleTestRNG(), report: &GachaBattleReport{}}
+	report, err := b.run(60)
+	require.NoError(t, err)
 	index := slices.IndexFunc(report.Events, func(event GachaBattleEvent) bool { return event.Variant == "rescue" })
 	require.GreaterOrEqual(t, index, 0)
 	event := report.Events[index]

@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -386,7 +386,7 @@
     "revision": 6,
     "normal": "one m100",
     "small": "burned sampleFire",
-    "ultimate": "burned settleFire"
+    "ultimate": "sampledFire settleFire"
   },
   "combatProfile": "company",
   "cultivationRole": "adps",

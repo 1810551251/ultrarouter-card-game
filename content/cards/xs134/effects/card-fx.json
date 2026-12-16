@@ -1,0 +1,99 @@
+{
+  "cardId": "xs134",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "范筠关",
+      "skillKey": "skill",
+      "skillName": "墨线禁言",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs134-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs134_ink_silence",
+      "palette": {
+        "primary": "#7D99BA",
+        "accent": "#E8F2FF",
+        "tone": "#18212E",
+        "vignette": "#2E425C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#18212E",
+        "vignette": "#2E425C",
+        "rim": "#A8C2E0",
+        "accent": "#E8F2FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3000,
+      "hitTimes": [
+        1700
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "范筠关",
+      "skillKey": "xs134-skill-2",
+      "skillName": "迟一拍的回响",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs134-ult-default",
+      "file": "assets/fx/sequence-v2/xs134-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs134_ink_silence",
+      "palette": {
+        "primary": "#7D99BA",
+        "accent": "#E8F2FF",
+        "tone": "#18212E",
+        "vignette": "#2E425C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#18212E",
+        "vignette": "#2E425C",
+        "rim": "#A8C2E0",
+        "accent": "#E8F2FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3700,
+      "hitTimes": [
+        2029
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs128",
+  "batch": 7,
+  "entries": [
+    {
+      "name": "尉琥珀",
+      "skillKey": "skill",
+      "skillName": "斑鼓赶人",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs128-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch07.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_plant_amber_drum",
+      "palette": {
+        "primary": "#6BC46D",
+        "accent": "#FFE08A",
+        "tone": "#1B2E1A",
+        "vignette": "#345C2E"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B2E1A",
+        "vignette": "#345C2E",
+        "rim": "#97E699",
+        "accent": "#FFE08A",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "尉琥珀",
+      "skillKey": "xs128-skill-2",
+      "skillName": "铜身借弯",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs128-ult-default",
+      "file": "assets/fx/sequence-v2/xs128-skill-2-batch07.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_plant_amber_drum",
+      "palette": {
+        "primary": "#6BC46D",
+        "accent": "#FFE08A",
+        "tone": "#1B2E1A",
+        "vignette": "#345C2E"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B2E1A",
+        "vignette": "#345C2E",
+        "rim": "#97E699",
+        "accent": "#FFE08A",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

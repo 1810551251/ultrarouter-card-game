@@ -1,0 +1,53 @@
+{
+  "cardId": "c06",
+  "batch": 1,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "铃羽",
+      "skillKey": "skill",
+      "skillName": "贯穿之矢",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "c06-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "c06_pierce_jade",
+      "palette": {
+        "primary": "#42C79A",
+        "accent": "#DCFFF2",
+        "tone": "#122E27",
+        "vignette": "#20594A"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#122E27",
+        "vignette": "#20594A",
+        "rim": "#78E8C0",
+        "accent": "#DCFFF2",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 2800,
+      "hitTimes": [
+        1700
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

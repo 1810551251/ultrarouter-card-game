@@ -1,0 +1,98 @@
+{
+  "cardId": "xs031",
+  "batch": 8,
+  "entries": [
+    {
+      "name": "费青瓷",
+      "skillKey": "skill",
+      "skillName": "杖顶养云",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs031-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch08.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_porcelain_cloud",
+      "palette": {
+        "primary": "#5EB2FF",
+        "accent": "#FFF199",
+        "tone": "#142342",
+        "vignette": "#264480"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#142342",
+        "vignette": "#264480",
+        "rim": "#8FD0FF",
+        "accent": "#FFF199",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "费青瓷",
+      "skillKey": "xs031-skill-2",
+      "skillName": "雷循足迹",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs031-ult-default",
+      "file": "assets/fx/sequence-v2/xs031-skill-2-batch08.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_porcelain_cloud",
+      "palette": {
+        "primary": "#5EB2FF",
+        "accent": "#FFF199",
+        "tone": "#142342",
+        "vignette": "#264480"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#142342",
+        "vignette": "#264480",
+        "rim": "#8FD0FF",
+        "accent": "#FFF199",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

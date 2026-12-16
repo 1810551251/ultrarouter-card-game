@@ -42,7 +42,7 @@ func decodeGachaCipherDocument(document []byte, state *GachaGameState) error {
 		return err
 	}
 	state.cipherSeed = record.CipherSeed
-	return nil
+	return migrateGachaRoleAwakening(state)
 }
 
 func cipherLimit(round int) int {

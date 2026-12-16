@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs171-skill-1",
       "name": "对身",
-      "desc": "记录敌方同列两人及其格号。",
+      "desc": "记录敌方同列两人及其格号。 【控锁重构】双星缠锁捆绑敌方最高攻并附加破甲与扣怒，搭配队友连环触发「断拍处决」。",
       "targetDescription": "同阵营两名在各自格内的本体",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs171-skill-2",
       "name": "挂一组",
-      "desc": "原位仍有两人时挂线2轮。每轮首笔直接损血传25%给另一端，上限100%本人物攻。",
+      "desc": "原位仍有两人时挂线2轮。每轮首笔直接损血传25%给另一端，上限100%本人物攻。 【控锁重构】挂一组群控干扰并剥盾65%，触发「断拍处决」真伤侵蚀并封死敌方额外行动！",
       "targetDescription": "仍站在所记原格的两名本体",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "对身",
         "type": "小技能",
         "target": "同阵营两名在各自格内的本体",
-        "text": "记录敌方同列两人及其格号。",
+        "text": "记录敌方同列两人及其格号。 【控锁重构】双星缠锁捆绑敌方最高攻并附加破甲与扣怒，搭配队友连环触发「断拍处决」。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -233,7 +233,7 @@
         "name": "挂一组",
         "type": "必杀",
         "target": "仍站在所记原格的两名本体",
-        "text": "原位仍有两人时挂线2轮。每轮首笔直接损血传25%给另一端，上限100%本人物攻。",
+        "text": "原位仍有两人时挂线2轮。每轮首笔直接损血传25%给另一端，上限100%本人物攻。 【控锁重构】挂一组群控干扰并剥盾65%，触发「断拍处决」真伤侵蚀并封死敌方额外行动！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -345,8 +345,8 @@
       }
     },
     "mechanic": {
-      "title": "丝线共担",
-      "summary": "一组戏只挂两头；一人先跌，另一人有限地跟跌一次，不会互相扯个没完。",
+      "title": "丝线共担 · 宿命控锁（控+控 · 窒息链与断再动）",
+      "summary": "【断拍处决】敌方身负≥2项控制/减益时触发无视护盾与防御的12%最大生命真伤侵蚀并扣20怒、全队回10怒；同队≥2名控锁成员时，敌方任何单位企图触发「额外行动（再动）」将被强制截断并反手沉默+扣30怒+真伤惩罚！（克制星墙：高额剥盾与沉默封锁星墙开壁窗口，破甲连控拆解铁桶阵；克制极限流：彻底封死时雨拉条再动与极限主C爆发节奏，令极限核动弹不得）",
       "highlights": [
         "两人",
         "直接损血",
@@ -379,10 +379,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "col fitLine",
-    "ultimate": "self tieLine"
+    "small": "highAtk m165 bind80 wound",
+    "ultimate": "all m180 confuse70 slow armor"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 9,
+    "archetype": "dominion_lock",
+    "archetypeName": "宿命控锁（控+控 · 窒息链与断再动）",
+    "synergyRole": "enabler",
+    "controlKind": "bound",
+    "antiStarWall": "高额剥盾与沉默封锁星墙开壁窗口，破甲连控拆解铁桶阵",
+    "antiHypercarry": "彻底封死时雨拉条再动与极限主C爆发节奏，令极限核动弹不得"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

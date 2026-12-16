@@ -1,0 +1,53 @@
+{
+  "cardId": "xs048",
+  "atlasId": "xs048",
+  "name": "温磬",
+  "element": "water",
+  "role": "support",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 吞钟铜潮",
+  "subPalette": {
+    "key": "r5_water_bronze_bell",
+    "label": "吞钟铜潮",
+    "primary": "#45BFB8",
+    "accent": "#FFF2BF",
+    "tone": "#112E33",
+    "vignette": "#1E575E",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "前列铜波",
+      "skillText": "敌前排各 150% 特攻；我方前排各移除 1 个减益，获得免控 1 回合和 8% 温磬最大生命的护盾。 【沧雷重构】铜波水幕浸湿敌方前排与最高攻，同时为伤重队友翠绿回血、授水幕盾并全队回怒！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "青铜水波荡开潮湿水环浸润敌阵，暖翠回息同步为我方回血充怒",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs048-skill-2",
+      "skillName": "吞钟现身",
+      "skillText": "200% 特攻，并将我方怒气低于 25 者补到 25；全队获得「钟鸣」：下一次受到的直接伤害 -10%。 【沧雷重构】吞钟沧浪横扫全场铺潮湿叠寒、触发「沧雷超导」，并为全队大额回血充能。",
+      "mood": "normal",
+      "branchTag": "xs048-skill-2-normal",
+      "visualDirection": "巨型琉璃水钟现身共鸣，碧波荡碎敌盾并联动沧雷超导润泽全队",
+      "durationMs": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

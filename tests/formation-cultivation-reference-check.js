@@ -44,12 +44,12 @@ test('rebirth and dismantling preview the converted refund without rescaling or 
   const {a,w,d,ids,calls}=fixture(t),id=ids[0];
   a.Store.profile.market={card_exchange:{stone_yield:{[a.GIRLS[0].rarity]:10}}};
   Object.assign(a.save.girls[id],{star:12,talent:'nova',talent_nodes:[1,...Array(29).fill(0)],copies:1,
-    investment:{paid:{gold:5_000_000,field_notes:2,['shard:'+id]:10}}});
+    investment:{paid:{gold:500,field_notes:2,['shard:'+id]:10}}});
   const before=plain(a.save);
   for(const mode of ['rebirth','owned']) {
     w.previewCardReset(id,mode);
     const preview=d.querySelector('#modal-box').textContent;
-    assert.match(preview,/金币 ×5000000(?!\d)/);
+    assert.match(preview,/金币 ×500(?!\d)/);
     assert.match(preview,/角色觉醒的路线和节点将清空/);
     assert.ok(preview.includes(a.GIRLS[0].name+'碎片 ×10'));
     assert.ok(preview.includes(a.Store.profile.items.items.field_notes.name+' ×2'));
@@ -82,6 +82,40 @@ test('reference squad filters combine; automatic lineup excludes other presets a
   assert.equal(d.querySelectorAll('#squad-slots .filled').length,6);
   const clear=a.clearCurrentSquad();assert.deepEqual(calls.at(-1),['squad',{squad:[]}]);
   pending.shift()(null);await clear;assert.equal(a.save.squad.length,6);
+});
+
+test('the cultivation page keeps the selected panel while switching, refreshing and removing cards',async t=>{
+  const {a,d,w,calls,pending,ids}=fixture(t);
+  a.save.skill_pool={points:a.Store.profile.training.skill_pool.capacity,tick_at:Date.now()};
+  a.renderSquad();
+  assert.equal(d.querySelector('#page-squad [onclick*="openWorkshop"],#page-squad .ts-gear'),null);
+  d.querySelector(`#owned-list [data-id="${ids[2]}"]`).click();
+  assert.deepEqual(calls[0],['squad',{squad:[ids[0],ids[1],ids[2]]}]);
+  pending.shift()(null);await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(d.querySelector('.in-other-team .quick-toggle').disabled,true);
+  w.nav('page-cultivation');
+  assert.ok(d.querySelector('#page-cultivation.active .hero-workshop'));
+  const portraits=[...d.querySelectorAll('[data-workshop-hero]')];
+  assert.equal(portraits.length,ids.length);
+  assert.ok(portraits.every(button=>button.textContent==='' && button.querySelector('img') && button.getAttribute('aria-label')));
+  const search=d.querySelector('.cultivation-search');
+  search.value=a.GIRLS[1].name;w.filterCultivationRoster(search.value);
+  assert.equal(d.querySelectorAll('[data-workshop-hero]:not([hidden])').length,1);
+  w.selectWorkshopTab('skills');w.switchWorkshopHero(ids[1]);
+  assert.ok(d.querySelector(`[data-training-sheet="${ids[1]}"] [data-skill-line]`));
+  assert.equal(d.querySelector('.cultivation-search').value,search.value);
+  const submit=w.actTraining('skill_point','normal');
+  assert.deepEqual(calls.at(-1),['skill_point',{girl_id:ids[1],choice:'normal'}]);
+  pending.shift()(null);await submit;
+  assert.equal(d.querySelector('[data-skill-up="normal"]').disabled,false);
+  w.selectWorkshopTab('effort');
+  assert.ok(d.querySelector('[data-effort-budget]'));
+  assert.equal(d.querySelector('[data-skill-line]'),null);
+  a.save.girls[ids[1]].star=0;
+  w.refreshCultivationViews(ids[1]);
+  assert.equal(a.currentWorkshop().id,ids[0]);
+  w.nav('page-squad');
+  assert.equal(d.querySelector('#page-cultivation .hero-workshop'),null);
 });
 
 test('cultivation overlays preserve the parent; tab switching, selection and failed equip stay usable',async t=>{

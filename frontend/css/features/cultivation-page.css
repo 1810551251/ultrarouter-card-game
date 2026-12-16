@@ -1,0 +1,140 @@
+﻿/* The game dock stays live alongside the original cultivation stage. */
+body[data-page="page-cultivation"] #pages { overflow:hidden; }
+body[data-page="page-cultivation"] #topbar { display:none !important; }
+#page-cultivation.active {
+  display:flex; flex-direction:column; gap:6px; height:100%; min-height:0; max-width:none; padding:4px 12px 10px;
+  background:linear-gradient(120deg,#fff8e9ad,#f3e7d498),url("../../../assets/ui/anime/stage-bg.webp") center / cover !important;
+}
+#pages #page-cultivation .sanctum-topbar { padding:5px 12px !important; min-height:52px; gap:8px; }
+#pages #page-cultivation .hud-action-btn.is-recovery { background:linear-gradient(#b76b48,#94442c); color:white; border-color:#843d24; }
+#pages #page-cultivation .cultivation-frame {
+  grid-template-columns:clamp(62px,5.4vw,80px) minmax(0,1fr) clamp(112px,9vw,138px) !important;
+  grid-template-rows:minmax(0,1fr) !important; gap:10px !important; height:100% !important;
+  padding:0 !important; min-height:0; flex:1 1 auto;
+}
+.cultivation-center { position:relative; min-height:0; min-width:0; display:grid; grid-template-columns:clamp(252px,26vw,410px) minmax(0,1fr); grid-template-rows:minmax(0,1fr); gap:14px; }
+.cultivation-current { display:none; }
+#pages #page-cultivation .brand-crest { cursor:pointer; }
+#pages #page-cultivation .hud-copy .res-val { margin-left:0; white-space:nowrap; }
+#pages #page-cultivation .hud-currency::before { display:none; }
+#pages #page-cultivation .hero-title-name { white-space:nowrap; }
+#pages #page-cultivation .hero-sanctum-stage { grid-column:1; grid-row:1; min-height:0; overflow:auto; scrollbar-width:thin; }
+#pages #page-cultivation .ws-work-pane { grid-column:2; grid-row:1; }
+#pages #page-cultivation .ws-pane-body { min-width:0; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+#page-cultivation .cultivation-roster {
+  min-height:0; display:grid; grid-template-rows:auto minmax(0,1fr); gap:4px; padding:4px;
+  background:#fff8e7cf; border:1px solid #c9a677; border-radius:14px;
+}
+.cultivation-search {
+  width:100%; min-width:0; border:1px solid #d5b98e; border-radius:8px; min-height:34px; padding:4px;
+  background:#fffdf7; color:var(--an-ink); text-align:center; font:600 12px var(--an-font);
+}
+.cultivation-portraits { display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:max-content; align-content:start; gap:8px; padding:3px; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
+.cultivation-portraits button {
+  position:relative; width:100%; min-width:0; aspect-ratio:1; padding:0; border-radius:10px; border:2px solid #d7bd8b; background:#f9efd9;
+  box-shadow:0 2px 4px #71533036; cursor:pointer; overflow:hidden;
+}
+.cultivation-portraits img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 14%; transform:scale(1.36); transform-origin:50% 20%; }
+.cultivation-portraits button:hover { border-color:#338bb4; }
+.cultivation-portraits button[aria-pressed="true"] { border-color:#fff4bd; box-shadow:0 0 0 3px #206da5; }
+.cultivation-empty { max-width:480px; margin:8vh auto; padding:24px; text-align:center; }
+.cultivation-empty button { margin:6px; }
+#pages #page-cultivation .ws-rail {
+  grid-column:3; grid-row:1; flex-direction:column; background:none; border:0; min-width:0;
+  padding:2px 3px 6px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
+}
+#pages #page-cultivation .ws-modules.anime-rail-nav { display:flex !important; flex-direction:column !important; gap:6px !important; width:100%; }
+#pages #page-cultivation .ws-modules.anime-rail-nav .rail-tab {
+  flex:0 0 auto; min-height:clamp(32px,3.85dvh,42px) !important; width:100%; padding:2px 4px !important;
+  flex-direction:row !important; justify-content:flex-start !important; gap:5px !important; transform:none;
+  box-shadow:inset 0 0 0 1px #fff9eaaa,0 2px #967445 !important;
+}
+#pages #page-cultivation .rail-tab-ic { width:24px; height:24px; padding:1px; }
+#pages #page-cultivation .rail-tab-copy b { font-size:14px; letter-spacing:0; white-space:nowrap; }
+#pages #page-cultivation .rail-tab.is-active::before { display:none; }
+#pages #page-cultivation .rail-tab.has-dot::after { top:3px; right:5px; width:6px; height:6px; }
+#page-cultivation .ws-archive .ws-stats { grid-template-columns:repeat(auto-fit,minmax(88px,1fr)); }
+#page-cultivation .ws-skills p { white-space:pre-line; }
+#page-cultivation [data-gear-action="gear_auto_all"] { display:grid; width:100%; gap:4px; }
+#page-cultivation .gear-fc-card { min-width:0; }
+#page-cultivation :is(.gear-fc-row,.gear-fc-head) { flex-wrap:wrap; }
+#pages #page-cultivation .at-gear-info :is(.ws-command,.gbtn) { height:auto; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+#pages #page-cultivation :is(button,input):focus-visible { outline:2px solid #276b9e; outline-offset:1px; }
+@media (max-width:1120px) {
+  #pages #page-cultivation .hud-right { gap:6px; }
+  #pages #page-cultivation .hud-action-btn { padding-inline:9px; font-size:12px; gap:4px; }
+  #pages #page-cultivation .hud-currency { min-width:0; padding-inline:4px; }
+  #pages #page-cultivation .cultivation-frame { grid-template-columns:58px minmax(0,1fr) 99px !important; gap:6px !important; }
+  .cultivation-center { grid-template-columns:clamp(198px,26vw,274px) minmax(0,1fr); gap:6px; }
+  #pages #page-cultivation .rail-tab-copy b { font-size:12px; }
+  #pages #page-cultivation .ws-pane-body { padding:8px; }
+  #pages #page-cultivation :is(.at-equip-layout,.ws-layout,.ws-slot-layout,.ws-iv-layout,.growth-branches) { grid-template-columns:minmax(0,1fr) !important; }
+  #pages #page-cultivation .at-equip-layout.is-clean-equip > * { grid-column:1 !important; min-width:0; }
+  #pages #page-cultivation .hero-nameplate { margin:0; padding:5px 2px; gap:6px; }
+  #pages #page-cultivation .hero-title-name { font-size:20px; letter-spacing:0; }
+  #pages #page-cultivation .ws-slot-visual { position:static; }
+}
+@media (max-width:767px) {
+  #pages #page-cultivation { padding:2px; gap:4px; }
+  #pages #page-cultivation .sanctum-topbar { flex-direction:row !important; min-height:0; padding:2px !important; gap:4px; }
+  #pages #page-cultivation .cultivation-brand, #pages #page-cultivation .hud-ic, #pages #page-cultivation .hud-action-btn img { display:none; }
+  #pages #page-cultivation .hud-right { display:flex; flex:1; min-width:0; gap:4px; justify-content:space-between; }
+  #pages #page-cultivation .hud-currency { flex:1; height:36px !important; width:auto; padding:2px 4px !important; gap:2px; }
+  #pages #page-cultivation .hud-copy { padding-right:0; align-items:center; flex:1; }
+  #pages #page-cultivation .hud-copy .res-label { display:block !important; color:#815223; }
+  #pages #page-cultivation .hud-action-btn { font-size:11px; min-width:0; height:36px; padding:3px 5px !important; white-space:nowrap; }
+  #pages #page-cultivation .cultivation-frame { grid-template-columns:50px minmax(0,1fr) 68px !important; gap:3px !important; }
+  #page-cultivation .cultivation-roster { padding:2px 1px; }
+  #pages #page-cultivation .ws-rail { padding-inline:1px; }
+  #pages #page-cultivation .rail-tab-ic { display:none; }
+  #pages #page-cultivation .ws-modules.anime-rail-nav .rail-tab { min-height:36px !important; justify-content:center !important; }
+  #pages #page-cultivation .ws-modules.anime-rail-nav .rail-tab.has-dot::after { top:3px; right:3px; }
+  #pages #page-cultivation .cultivation-center { display:block; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
+  #pages #page-cultivation .hero-sanctum-stage { overflow:hidden; }
+  #pages #page-cultivation .ws-work-pane { min-height:100%; height:auto; overflow:hidden; }
+  #pages #page-cultivation .ws-pane-top { padding:7px; gap:4px; }
+  #pages #page-cultivation .ws-pane-ic { width:22px; height:22px; }
+  #pages #page-cultivation .ws-pane-heading { gap:4px; }
+  #pages #page-cultivation .ws-pane-title { font-size:16px; }
+  #pages #page-cultivation .cultivation-current { display:block; font-size:12px; color:#815223; }
+  #pages #page-cultivation .ws-pane-body { padding:4px; overflow:visible; }
+  #pages #page-cultivation :is(.ws-slot-visual,.tr-skill-lines,.tr-effort-materials,.tr-effort-actions,.tr-cost) { min-width:0; grid-template-columns:minmax(0,1fr); }
+  #pages #page-cultivation :is(.ws-paper,.ws-slot-visual,.ws-individual) { min-width:0; padding:7px !important; }
+  #pages #page-cultivation .ws-visual-subbtns { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #pages #page-cultivation .hero-shortcuts { grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; }
+  #pages #page-cultivation .hero-shortcuts button { min-width:0; padding:1px; }
+  #pages #page-cultivation .shortcut-orb { width:36px; height:36px; }
+  #pages #page-cultivation .hero-shortcuts small { font-size:9px; }
+  #pages #page-cultivation .hero-live-stage { height:166px; min-height:166px; }
+  #pages #page-cultivation .hero-relic-orb { width:60px; right:2px; padding-inline:1px; }
+  #pages #page-cultivation .at-gear-info { padding:8px !important; }
+  #pages #page-cultivation .gear-forecast-grid { grid-template-columns:minmax(0,1fr); }
+  #pages #page-cultivation .at-rack { min-height:290px; }
+  #pages #page-cultivation .at-rack-piece>span:not(.at-icon) { font-size:10px; padding-inline:1px; }
+  #pages #page-cultivation .at-blueprint-title small { display:none; }
+  #pages #page-cultivation .tr-effort [data-effort-stat] { grid-template-columns:2.3em minmax(0,1fr) auto; }
+  #pages #page-cultivation .tr-effort [data-effort-stat] small { grid-column:2/-1; }
+  #pages #page-cultivation .ws-visual-subbtns button { min-width:0; padding-inline:2px !important; }
+  #pages #page-cultivation :is(.individual-top,.iv-controls) { min-width:0; }
+  #pages #page-cultivation .iv-radar-wrap { width:min(100%,250px); height:auto; aspect-ratio:1; margin-block:12px; }
+  #pages #page-cultivation .ws-individual :is(.iv-row,.table-head) { padding:8px 4px; gap:2px; grid-template-columns:1fr 1.25fr 1fr 35px; }
+}
+@media (max-width:355px) {
+  #pages #page-cultivation .cultivation-frame { grid-template-columns:46px minmax(0,1fr) 60px !important; }
+  #pages #page-cultivation .hud-currency .hud-plus, #pages #page-cultivation .hero-shortcuts small { display:none; }
+  #pages #page-cultivation .hud-copy .res-val { font-size:10px !important; }
+  #pages #page-cultivation .at-sets-strip .at-set-ledger ol,
+  #pages #page-cultivation .art-protocol-grid { grid-template-columns:minmax(0,1fr) !important; }
+  #pages #page-cultivation .at-gear-info .at-readout { grid-template-columns:minmax(0,1fr); }
+  #pages #page-cultivation :is(.art-sec-head,.art-inline-bar) { flex-wrap:wrap; }
+}
+@media (max-height:520px) and (min-width:768px) {
+  #pages #page-cultivation .sanctum-topbar { min-height:0; padding-block:2px !important; }
+  #pages #page-cultivation .hero-live-stage { min-height:145px; }
+  #pages #page-cultivation .hero-halo-ring { transform:none; width:144px; height:144px; margin:-72px; }
+  #pages #page-cultivation .hero-halo-glow { width:152px; height:152px; }
+  #pages #page-cultivation .hero-topline { flex-wrap:nowrap; }
+  #pages #page-cultivation .hero-grade-wrap { display:none; }
+  #pages #page-cultivation .hero-relic-orb { width:54px; padding-inline:1px; }
+  #pages #page-cultivation .ws-pane-top { padding:4px 12px; }
+}

@@ -13,9 +13,6 @@ import (
 //go:embed catalogs/gacha_migration.json
 var gachaMigrationJSON []byte
 
-//go:embed catalogs/gacha_migration_runtime.json
-var gachaMigrationRuntimeJSON []byte
-
 type GachaMonsterStatus struct {
 	ID    string `json:"id"`
 	Name  string `json:"name"`
@@ -80,16 +77,6 @@ var gachaMigration = func() struct {
 		}
 	}
 	return data
-}()
-var gachaMigrationScripts = func() []byte {
-	var data struct {
-		Version string   `json:"version"`
-		Scripts []string `json:"scripts"`
-	}
-	if common.Unmarshal(gachaMigrationRuntimeJSON, &data) != nil || data.Version != "migration-1" || len(data.Scripts) < 20 {
-		panic("invalid migration runtime")
-	}
-	return encodeGachaWorkerScripts(data.Scripts)
 }()
 
 func configureMigration(book *GachaVoyageCatalog) {
@@ -217,8 +204,6 @@ func migrationEnemy(id string, slot, level int, role string, starGrowth ...bool)
 	return u, star
 }
 
-const migrationNodeBootstrap = `const fs=require('node:fs'),vm=require('node:vm');const p=JSON.parse(fs.readFileSync(0,'utf8'));const h={console:{log(){},warn(){},error(){}},addEventListener(){}};h.window=h;h.globalThis=h;const c=vm.createContext(h);for(const s of p.scripts)vm.runInContext(s,c,{timeout:5000});c.request=p.request;const result=vm.runInContext('FrostMigrationServer.simulate(request)',c,{timeout:20000});process.stdout.write(JSON.stringify(result));`
-
 func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*GachaBattleReport, error) {
 	units, err := gachaSquadUnits(state, "ally", "a")
 	if err != nil {
@@ -263,7 +248,7 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 		enemies = append(enemies, map[string]any{"unit": u, "star": star, "normalTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.NormalBPS) * f.A / 10000, "rageTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.RageBPS) * f.A / 10000})
 	}
 	request := map[string]any{"team": state.Squad, "nativeUnits": native, "enemies": enemies, "equipment": map[string]any{"ally": equipment}, "environment": environment, "starRound": stage.StarRound, "seed": binary.LittleEndian.Uint32(seed[:])}
-	data, err := runGachaBattleWorker(migrationNodeBootstrap, gachaMigrationScripts, request)
+	data, err := runGachaBattleWorker("migration", request)
 	if err != nil {
 		return nil, err
 	}

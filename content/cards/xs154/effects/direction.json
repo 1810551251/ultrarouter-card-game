@@ -1,0 +1,53 @@
+{
+  "cardId": "xs154",
+  "atlasId": "xs154",
+  "name": "郎小站",
+  "element": "steel",
+  "role": "control",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 铁轨翻列",
+  "subPalette": {
+    "key": "r5_steel_rail_spark",
+    "label": "铁轨翻列",
+    "primary": "#7AA6D6",
+    "accent": "#FFD970",
+    "tone": "#1A2433",
+    "vignette": "#314563",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "报岔",
+      "skillText": "记录一名敌人的原格，保留2轮。 【沧雷重构】铁轨报岔扰乱敌阵并挂感电，令敌方护盾防线暴露在「沧雷超导」之下。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "玄铁道岔骤然扳动迸发磁暴感电，震裂敌列护甲",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs154-skill-2",
+      "skillName": "翻列",
+      "skillText": "将仍在原格且未受钉保护者移至同排相邻空格。 【沧雷重构】翻列磁暴强行撕裂星墙护阵，触发「沧雷超导链电」直劈敌方主C并削怒麻痹。",
+      "mood": "rage",
+      "branchTag": "xs154-skill-2-rage",
+      "visualDirection": "磁轨翻列强行震垮星墙护阵，高压电弧直奔后排主C碎盾眩晕",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

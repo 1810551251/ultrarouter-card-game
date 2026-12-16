@@ -1,0 +1,53 @@
+{
+  "cardId": "xs263",
+  "atlasId": "xs263",
+  "name": "段跳鸢",
+  "element": "thunder",
+  "role": "assault",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 冰电跨桥",
+  "subPalette": {
+    "key": "r5_thunder_ice_bridge",
+    "label": "冰电跨桥",
+    "primary": "#5CE0FF",
+    "accent": "#FFE169",
+    "tone": "#13273D",
+    "vignette": "#244A75",
+    "envTheme": "thunder_storm"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "搭冰桥",
+      "skillText": "本人②时对1名带导电敌人造成130%物攻伤害，可选择不破冰；消耗其1层导电，给相邻列同排1名敌人转入1层导电，保留剩余时限。没有合格邻敌则不转移、不耗层；本技能不生成寒意。 【沧雷重构】搭冰电桥跨位传导导电与感电，无视星墙阻隔引爆「沧雷超导链电」！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "凌空架起玄冰雷桥，将高压导电跨位传导至敌方后排核心",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs263-skill-2",
+      "skillName": "跨两岸",
+      "skillText": "造成前排各180%物攻伤害，带电冰者本段增伤20%；不自动引爆电冰，留给支援决定何时解除冻结。 【沧雷重构】跨岸雷冰齐爆，对冰电目标造成毁灭性额外雷伤并剥盾抽怒麻痹敌核。",
+      "mood": "rage",
+      "branchTag": "xs263-skill-2-rage",
+      "visualDirection": "冰雷双岸轰然贯通，电冰齐爆撕碎星墙护壁并麻痹敌方主C",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

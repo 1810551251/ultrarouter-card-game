@@ -10,7 +10,7 @@ import (
 )
 
 func TestStarGrowthUnlocksDifferentCardStats(t *testing.T) {
-	state := battleTestState([]string{"c01", "c07", "c14", "xs039"}, 80, 5)
+	state := battleTestState([]string{"c01", "c07", "c13", "c14", "xs039"}, 80, 5)
 	for _, example := range []struct {
 		id   string
 		star int

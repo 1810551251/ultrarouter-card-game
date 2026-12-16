@@ -1,0 +1,53 @@
+{
+  "cardId": "xs126",
+  "atlasId": "xs126",
+  "name": "颜晚汀",
+  "element": "water",
+  "role": "support",
+  "batch": 14,
+  "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
+  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 返色毒蝶",
+  "subPalette": {
+    "key": "r6_water_venom_butterfly",
+    "label": "返色毒蝶",
+    "primary": "#4CC9B8",
+    "accent": "#B875FF",
+    "tone": "#142930",
+    "vignette": "#332854",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "揭活釉",
+      "skillText": "移除所有中毒层，每层恢复 45% 特攻，最多 225% 特攻；无中毒者时治疗最低生命者 100% 特攻。 【毒瘴重构】揭活釉净化群疗并展开「蚀日毒瘴」腐盾55%转为剧毒真伤反噬敌阵！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "揭活釉彩蝶净毒回血，同步将敌方星墙护盾腐蚀为剧毒真伤",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs126-skill-2",
+      "skillName": "返色蝶",
+      "skillText": "各造成180%特攻；消耗最多3点毒储，每点给主目标中毒1层，无毒储时不添加毒。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【毒瘴重构】返色蝶毒翼漫天腐盾75%+全屏重伤禁疗，星墙越厚炸得越惨！",
+      "mood": "rage",
+      "branchTag": "xs126-skill-2-rage",
+      "visualDirection": "返色蝶漫天紫碧毒翼齐振，腐盾75%化作致命毒雨反噬敌阵",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

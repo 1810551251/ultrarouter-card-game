@@ -1,0 +1,53 @@
+{
+  "cardId": "xs222",
+  "atlasId": "xs222",
+  "name": "樊独灯",
+  "element": "star",
+  "role": "support",
+  "batch": 19,
+  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
+  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 独灯因果",
+  "subPalette": {
+    "key": "r7_star_lone_lamp_fate",
+    "label": "独灯因果",
+    "primary": "#C494F0",
+    "accent": "#FFE8A6",
+    "tone": "#201738",
+    "vignette": "#453073",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "供一盏",
+      "skillText": "本人⑤、①②③为守护、④为术师且⑥为支援时，给④1层供养并治疗其最大生命8%；上限5层，每层直接伤害+12%，与其他直接增伤合计最高50%。任一非④队员本轮造成主动直接伤害，轮末供养减少2层；反伤不算主动输出。 【因果重构】供一盏定向强化主核并蓄积因果筹码，稳守36%限伤防线！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "供一盏定向强化主核并蓄积因果筹码，稳固36%限伤防线",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs222-skill-2",
+      "skillName": "独灯照因果",
+      "skillText": "【因果重构】【觉醒必杀】独灯照因果！全队翠绿回血授护盾，将镜匣存储的敌方大招反照轰回敌阵！",
+      "mood": "normal",
+      "branchTag": "xs222-skill-2-normal",
+      "visualDirection": "独灯照因果全队翠绿回血授盾，将敌方大招镜面反照回敌阵",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

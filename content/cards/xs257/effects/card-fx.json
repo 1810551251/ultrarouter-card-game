@@ -1,0 +1,98 @@
+{
+  "cardId": "xs257",
+  "batch": 19,
+  "entries": [
+    {
+      "name": "易虚枝",
+      "skillKey": "skill",
+      "skillName": "先摆空盒",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs257-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch19.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_dark_empty_box",
+      "palette": {
+        "primary": "#8A5CE6",
+        "accent": "#FFB3C6",
+        "tone": "#1B132E",
+        "vignette": "#3D2461"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B132E",
+        "vignette": "#3D2461",
+        "rim": "#B58CFF",
+        "accent": "#FFB3C6",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "易虚枝",
+      "skillKey": "xs257-skill-2",
+      "skillName": "千盒反噬",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs257-ult-default",
+      "file": "assets/fx/sequence-v2/xs257-skill-2-batch19.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_dark_empty_box",
+      "palette": {
+        "primary": "#8A5CE6",
+        "accent": "#FFB3C6",
+        "tone": "#1B132E",
+        "vignette": "#3D2461"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#1B132E",
+        "vignette": "#3D2461",
+        "rim": "#B58CFF",
+        "accent": "#FFB3C6",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

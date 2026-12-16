@@ -167,8 +167,8 @@ func mutateGachaChip(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 		switch {
 		case key == "chip_shard":
 			cost["chip_dust"] = 2 * n
-		case strings.HasPrefix(key, "chip_core_") && gachaItems.Items[key].Name != "" && chipQualityIndex(historicalQuality(strings.TrimPrefix(key, "chip_core_"))) >= 7:
-			cost["chip_dust"] = 4096 * (chipQualityIndex(historicalQuality(strings.TrimPrefix(key, "chip_core_"))) - 6) * n
+		case strings.HasPrefix(key, "chip_core_") && chipQualityIndex(strings.TrimPrefix(key, "chip_core_")) >= 7:
+			cost["chip_dust"] = 4096 * (chipQualityIndex(strings.TrimPrefix(key, "chip_core_")) - 6) * n
 		case key == "chip_xp_2" || key == "chip_xp_3":
 			cost["chip_xp_1"] = gachaChips.Stones[key] / gachaChips.Stones["chip_xp_1"] * n
 		default:
@@ -191,7 +191,7 @@ func mutateGachaChip(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 			return nil
 		}
 		if in.Action == "chip4_resonate" {
-			if retiredQuality(*in.Choice) || chipQualityIndex(*in.Choice) < 0 {
+			if chipQualityIndex(*in.Choice) < 0 {
 				return ErrGachaIntent
 			}
 			own.ChipResonance = *in.Choice
@@ -212,9 +212,6 @@ func mutateGachaChip(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 		return nil
 	}
 	item, _ := parseGachaArtifactKey(*in.ItemID)
-	if retiredQuality(item.Quality) && !slices.Contains([]string{"chip4_feed", "chip4_rank", "chip4_salvage"}, in.Action) {
-		return ErrGachaCultivationLocked
-	}
 	if gachaChips.Families[item.Family].BasicOnly && slices.Contains([]string{"chip4_program", "chip4_frequency", "chip4_reforge", "chip4_choose"}, in.Action) {
 		return ErrGachaCultivationLocked
 	}
@@ -242,10 +239,13 @@ func mutateGachaChip(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 			if bank > int64(gachaMaxResource) {
 				return ErrGachaCapacity
 			}
-			if err := gemGrant(s, map[string]int{"chip_dust": chipCurrency(item, n), "chip_xp_bank": int(bank)}); err != nil {
+			dust := chipCurrency(item, n)
+			if err := gemGrant(s, map[string]int{"chip_dust": dust, "chip_xp_bank": int(bank)}); err != nil {
 				return err
 			}
 			s.ChipInventory[*in.ItemID] -= n
+			out.Drops = append(out.Drops, fmt.Sprintf("芯片码片 ×%d，返还经验 %d", dust, bank))
+			return nil
 		case "chip4_transcode":
 			slot, err := strconv.Atoi(*in.Choice)
 			if err != nil || slot < 1 || slot > 6 || slot == item.ChipV4.Slot {
@@ -388,7 +388,7 @@ func mutateGachaChip(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 		if gachaChips.Families[item.Family].Core {
 			shards = (shards*3 + 1) / 2
 		}
-		if err := gemSpend(s, map[string]int{"chip_core_" + qualityCore(next): 1, "chip_shard": shards}); err != nil {
+		if err := gemSpend(s, map[string]int{"chip_core_" + next: 1, "chip_shard": shards}); err != nil {
 			return err
 		}
 		item.Quality = next

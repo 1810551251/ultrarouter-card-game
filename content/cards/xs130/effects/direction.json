@@ -1,0 +1,52 @@
+{
+  "cardId": "xs130",
+  "atlasId": "xs130",
+  "name": "凌若牙",
+  "element": "ice",
+  "role": "tank",
+  "batch": 3,
+  "mechanic": "雪牙守门叠寒自盾 · 镜山冰甲破盾反击与硬控免疫",
+  "subPalette": {
+    "key": "ice_frost_mirror",
+    "label": "冰镜玄霜",
+    "primary": "#68CCF5",
+    "accent": "#F0FAFF",
+    "tone": "#183857",
+    "vignette": "#2B6DA3",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "雪牙守门",
+      "skillText": "各 200% 特攻，+1 层寒意；自身获得 20% 最大生命的护盾。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "屏幕四角爬满冰镜玄霜蕨纹，数道锯齿冰牙自冻裂地面穿刺而出封锁敌列，寒雾凝为棱晶霜环",
+      "durationMs": 2460,
+      "hitTimes": [
+        1211.8
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs130-skill-2",
+      "skillName": "镜山冰甲",
+      "skillText": "生成冰甲 2 回合，吸收 260% 特攻伤害；被击破时对攻击者造成 180% 物攻并 +1 层寒意（每份冰甲反击一次）。冰甲存在期间，首次受到的硬控时长缩短为 0。",
+      "mood": "rage",
+      "branchTag": "xs130-skill-2-rage",
+      "visualDirection": "全屏冻结入玄霜冰境，层叠六角冰镜化作巍峨镜山冰甲巍然矗立，折射出冷冽虹白棱光与漫天碎晶雪华",
+      "durationMs": 3400,
+      "hitTimes": [
+        1783.8
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

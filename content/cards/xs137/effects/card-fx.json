@@ -1,0 +1,383 @@
+{
+  "cardId": "xs137",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "梅尽弦",
+      "skillKey": "skill",
+      "skillName": "逆梳成霜",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs137-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs137_frost_comb",
+      "palette": {
+        "primary": "#5ECBF5",
+        "accent": "#F0FBFF",
+        "tone": "#132C42",
+        "vignette": "#22547D"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#132C42",
+        "vignette": "#22547D",
+        "rim": "#91E0FF",
+        "accent": "#F0FBFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1500,
+        2200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "梅尽弦",
+      "skillKey": "skill",
+      "skillName": "逆梳成霜",
+      "variant": "chill",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs137-skill-chill",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs137_frost_comb",
+      "palette": {
+        "primary": "#5ECBF5",
+        "accent": "#F0FBFF",
+        "tone": "#132C42",
+        "vignette": "#22547D"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#132C42",
+        "vignette": "#22547D",
+        "rim": "#91E0FF",
+        "accent": "#F0FBFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1500,
+        2200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "梅尽弦",
+      "skillKey": "skill",
+      "skillName": "逆梳成霜",
+      "variant": "freeze",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs137-skill-freeze",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs137_frost_comb",
+      "palette": {
+        "primary": "#5ECBF5",
+        "accent": "#F0FBFF",
+        "tone": "#132C42",
+        "vignette": "#22547D"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#132C42",
+        "vignette": "#22547D",
+        "rim": "#91E0FF",
+        "accent": "#F0FBFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1500,
+        2200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "梅尽弦",
+      "skillKey": "skill",
+      "skillName": "逆梳成霜",
+      "variant": "resist",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs137-skill-resist",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs137_frost_comb",
+      "palette": {
+        "primary": "#5ECBF5",
+        "accent": "#F0FBFF",
+        "tone": "#132C42",
+        "vignette": "#22547D"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#132C42",
+        "vignette": "#22547D",
+        "rim": "#91E0FF",
+        "accent": "#F0FBFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1500,
+        2200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "梅尽弦",
+      "skillKey": "xs137-skill-2",
+      "skillName": "三叠封步",
+      "variant": "freeze",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs137-ult-freeze",
+      "file": "assets/fx/sequence-v2/xs137-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs137_frost_comb",
+      "palette": {
+        "primary": "#5ECBF5",
+        "accent": "#F0FBFF",
+        "tone": "#132C42",
+        "vignette": "#22547D"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#132C42",
+        "vignette": "#22547D",
+        "rim": "#91E0FF",
+        "accent": "#F0FBFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1850,
+        2450
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "梅尽弦",
+      "skillKey": "xs137-skill-2",
+      "skillName": "三叠封步",
+      "variant": "protected",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs137-ult-protected",
+      "file": "assets/fx/sequence-v2/xs137-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs137_frost_comb",
+      "palette": {
+        "primary": "#5ECBF5",
+        "accent": "#F0FBFF",
+        "tone": "#132C42",
+        "vignette": "#22547D"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#132C42",
+        "vignette": "#22547D",
+        "rim": "#91E0FF",
+        "accent": "#F0FBFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1850,
+        2450
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "梅尽弦",
+      "skillKey": "xs137-skill-2",
+      "skillName": "三叠封步",
+      "variant": "frozen",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs137-ult-frozen",
+      "file": "assets/fx/sequence-v2/xs137-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs137_frost_comb",
+      "palette": {
+        "primary": "#5ECBF5",
+        "accent": "#F0FBFF",
+        "tone": "#132C42",
+        "vignette": "#22547D"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#132C42",
+        "vignette": "#22547D",
+        "rim": "#91E0FF",
+        "accent": "#F0FBFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1850,
+        2450
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "梅尽弦",
+      "skillKey": "xs137-skill-2",
+      "skillName": "三叠封步",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs137-ult-default",
+      "file": "assets/fx/sequence-v2/xs137-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs137_frost_comb",
+      "palette": {
+        "primary": "#5ECBF5",
+        "accent": "#F0FBFF",
+        "tone": "#132C42",
+        "vignette": "#22547D"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#132C42",
+        "vignette": "#22547D",
+        "rim": "#91E0FF",
+        "accent": "#F0FBFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3600,
+      "hitTimes": [
+        1850,
+        2450
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

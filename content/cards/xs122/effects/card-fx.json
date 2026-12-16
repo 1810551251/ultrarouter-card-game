@@ -1,0 +1,98 @@
+{
+  "cardId": "xs122",
+  "batch": 10,
+  "entries": [
+    {
+      "name": "桑阙音",
+      "skillKey": "skill",
+      "skillName": "内旋刃",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs122-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch10.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_steel_spiral_edge",
+      "palette": {
+        "primary": "#78B0CC",
+        "accent": "#FF9EAA",
+        "tone": "#16242E",
+        "vignette": "#2D4859"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#16242E",
+        "vignette": "#2D4859",
+        "rim": "#A3D2EB",
+        "accent": "#FF9EAA",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "桑阙音",
+      "skillKey": "xs122-skill-2",
+      "skillName": "深切",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs122-ult-default",
+      "file": "assets/fx/sequence-v2/xs122-skill-2-batch10.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_steel_spiral_edge",
+      "palette": {
+        "primary": "#78B0CC",
+        "accent": "#FF9EAA",
+        "tone": "#16242E",
+        "vignette": "#2D4859"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#16242E",
+        "vignette": "#2D4859",
+        "rim": "#A3D2EB",
+        "accent": "#FF9EAA",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

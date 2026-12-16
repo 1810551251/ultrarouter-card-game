@@ -88,9 +88,9 @@ func TestRandomArtifactPoolsIncludeEveryEligibleCategory(t *testing.T) {
 		}
 		require.Len(t, all, want)
 	}
-	for _, quality := range gachaCurios.Qualities {
+	for grade, quality := range gachaCurios.Qualities {
 		pool := gachaCurioDrawTemplates(quality.ID)
-		if curioQuality(historicalQuality(quality.ID)) <= 8 {
+		if grade <= 8 {
 			require.Len(t, pool, 20, "normal and annex curios share one draw pool")
 		} else {
 			require.Len(t, pool, 10, "annex curios do not support the final quality")

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs035",
+  "batch": 8,
+  "entries": [
+    {
+      "name": "蒲满箱",
+      "skillKey": "skill",
+      "skillName": "送拳穿襟",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs035-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch08.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_three_chambers",
+      "palette": {
+        "primary": "#7A70FF",
+        "accent": "#FFE680",
+        "tone": "#18183D",
+        "vignette": "#32307D"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#18183D",
+        "vignette": "#32307D",
+        "rim": "#A69EFF",
+        "accent": "#FFE680",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "蒲满箱",
+      "skillKey": "xs035-skill-2",
+      "skillName": "三腔齐放",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs035-ult-default",
+      "file": "assets/fx/sequence-v2/xs035-skill-2-batch08.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_three_chambers",
+      "palette": {
+        "primary": "#7A70FF",
+        "accent": "#FFE680",
+        "tone": "#18183D",
+        "vignette": "#32307D"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#18183D",
+        "vignette": "#32307D",
+        "rim": "#A69EFF",
+        "accent": "#FFE680",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

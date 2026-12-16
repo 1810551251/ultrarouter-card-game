@@ -1,0 +1,53 @@
+{
+  "cardId": "xs088",
+  "atlasId": "xs088",
+  "name": "喻琥珀",
+  "element": "water",
+  "role": "tank",
+  "batch": 13,
+  "archetype": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾）",
+  "mechanic": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾） · 走珠回潮",
+  "subPalette": {
+    "key": "r6_water_amber_pearl",
+    "label": "走珠回潮",
+    "primary": "#4AC4D9",
+    "accent": "#FFE394",
+    "tone": "#132B33",
+    "vignette": "#265461",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "走珠",
+      "skillText": "获得一次物理主动伤害减免 80%，2 回合内消耗；不能免疫状态。 【血潮重构】B卡战神！走珠触发全队42%单次限伤护壁+「血潮溃堤」穿盾碎盾回血！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "走珠碧潮凝成42%限伤潮壁盾护住全队，反手拍碎敌盾挂流血",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs088-skill-2",
+      "skillName": "回潮摔",
+      "skillText": "受到普通物理攻击后下次常规普攻改打同列后排，造成 120% 物攻，每轮一次；不能把对角攻击滑给无关友方。 【血潮重构】回潮摔怒涛反摔碎盾75%并授走珠潮壁盾，硬扛极限核反手斩杀！",
+      "mood": "rage",
+      "branchTag": "xs088-skill-2-rage",
+      "visualDirection": "回潮摔怒涛反卷碎盾75%，B卡觉醒掀翻星墙铁桶",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

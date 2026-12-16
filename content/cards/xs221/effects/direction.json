@@ -1,0 +1,53 @@
+{
+  "cardId": "xs221",
+  "atlasId": "xs221",
+  "name": "卫对衡",
+  "element": "steel",
+  "role": "assault",
+  "batch": 12,
+  "archetype": "星穹律令（神域锁血 · 破壁终裁）",
+  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 对衡请战",
+  "subPalette": {
+    "key": "r5_steel_duel_balance",
+    "label": "对衡请战",
+    "primary": "#78A8D9",
+    "accent": "#FFE094",
+    "tone": "#162436",
+    "vignette": "#2C486B",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "同列请战",
+      "skillText": "本人前排时，对同列前排发起决斗1轮，双方单体攻击只能选对方，彼此直接伤害增加20%；只隔绝外部单体指向，群攻仍可命中。全场最多1场，双方决斗中不能换位。 成功开斗后立刻对决斗对手造成120%物攻伤害，该击同样享受决斗增伤。潜行、无敌、一次技能无效或其他列的嘲讽使请战不成立；任一决斗者退场立即解除双方决斗。 【星律重构】同列请战锁死敌方核心，在「星穹神域」38%限伤保护下正面碾压极限核！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "同列请战划出星钢决斗环锁死敌核，依托38%限伤神域正面硬刚极限C",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs221-skill-2",
+      "skillName": "明面一击",
+      "skillText": "对1人造成290%物攻伤害；若是当前决斗对手，命中后立刻结束决斗，不能继续享受锁敌。 【星律重构】明面一击掠夺敌方80%护盾反哺全队，触发「星穹终裁」穿盾重斩敌方最高攻！",
+      "mood": "rage",
+      "branchTag": "xs221-skill-2-rage",
+      "visualDirection": "明面一击堂皇斩落，强夺星墙80%护盾并引动星穹终裁穿盾重斩",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

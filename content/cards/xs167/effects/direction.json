@@ -1,0 +1,53 @@
+{
+  "cardId": "xs167",
+  "atlasId": "xs167",
+  "name": "井阿缃",
+  "element": "earth",
+  "role": "caster",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 试片开釉",
+  "subPalette": {
+    "key": "r5_earth_glaze_crack",
+    "label": "试片开釉",
+    "primary": "#D6985C",
+    "accent": "#9CF0E0",
+    "tone": "#241E19",
+    "vignette": "#4D3D30",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "试片",
+      "skillText": "用随身两份釉样之一标定目标硬壳。 【机梦重构】试片挂硬壳釉纹并充能万机，敌方每次叠盾即被万机反制碎盾！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "窑片釉壳紧裹前排瞬间开片碎盾，叠加破甲与万机充能",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs167-skill-2",
+      "skillName": "攒纹",
+      "skillText": "在已验壳叩两纹。普攻命中该壳也添一纹，三纹开片清层，追80%特攻、双防降低20%两次目标行动。 【机梦重构】攒纹开片引爆「万机噬梦齐射」，瞬间剥碎70%护盾并叠满破甲！",
+      "mood": "rage",
+      "branchTag": "xs167-skill-2-rage",
+      "visualDirection": "攒纹开片全屏爆裂，漫天青釉碎瓷配合万机齐射剥碎70%护盾",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

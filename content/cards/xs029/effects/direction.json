@@ -1,0 +1,52 @@
+{
+  "cardId": "xs029",
+  "atlasId": "xs029",
+  "name": "贺紬",
+  "element": "earth",
+  "role": "assault",
+  "batch": 5,
+  "mechanic": "回槌叠战意留回响 · 五圈鼓地引爆眩晕",
+  "subPalette": {
+    "key": "earth_bronze_bell",
+    "label": "古铜五鼓",
+    "primary": "#D5A667",
+    "accent": "#FFF2C5",
+    "tone": "#292218",
+    "vignette": "#59472C",
+    "envTheme": "chrono_sand"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "回槌",
+      "skillText": "260% 物攻；自身 +1 战意；目标 +1 层回响。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "双层错拍古铜声浪环在目标周身骤然震荡，金色音纹叠起回响涟漪",
+      "durationMs": 2610,
+      "hitTimes": [
+        1362
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs029-skill-2",
+      "skillName": "五圈鼓地",
+      "skillText": "320% 物攻。消耗全部战意，每层 +25%；主目标眩晕概率 50%，每层 +5%，上限 75%。引爆主目标回响，每层追 25%。",
+      "mood": "rage",
+      "branchTag": "xs029-skill-2-rage",
+      "visualDirection": "五道铜金钟纹沉入大地，半透明古铜巨钟虚影拔地而起五圈声浪轰然炸裂",
+      "durationMs": 3700,
+      "hitTimes": [
+        2029
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

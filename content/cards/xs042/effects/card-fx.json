@@ -1,0 +1,388 @@
+{
+  "cardId": "xs042",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "祁炊娘",
+      "skillKey": "skill",
+      "skillName": "双窑领唱",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs042-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs042_twin_kiln",
+      "palette": {
+        "primary": "#FF6B3D",
+        "accent": "#B88CFF",
+        "tone": "#2B1829",
+        "vignette": "#5E2942"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#2B1829",
+        "vignette": "#5E2942",
+        "rim": "#FF9875",
+        "accent": "#B88CFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1600,
+        2200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "祁炊娘",
+      "skillKey": "skill",
+      "skillName": "双窑领唱",
+      "variant": "fire",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs042-skill-fire",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs042_twin_kiln",
+      "palette": {
+        "primary": "#FF6B3D",
+        "accent": "#B88CFF",
+        "tone": "#2B1829",
+        "vignette": "#5E2942"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#2B1829",
+        "vignette": "#5E2942",
+        "rim": "#FF9875",
+        "accent": "#B88CFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1600,
+        2200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "祁炊娘",
+      "skillKey": "skill",
+      "skillName": "双窑领唱",
+      "variant": "thunder",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs042-skill-thunder",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs042_twin_kiln",
+      "palette": {
+        "primary": "#FF6B3D",
+        "accent": "#B88CFF",
+        "tone": "#2B1829",
+        "vignette": "#5E2942"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#2B1829",
+        "vignette": "#5E2942",
+        "rim": "#FF9875",
+        "accent": "#B88CFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1600,
+        2200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "祁炊娘",
+      "skillKey": "xs042-skill-2",
+      "skillName": "借排远雷",
+      "variant": "plain",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs042-ult-plain",
+      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs042_twin_kiln",
+      "palette": {
+        "primary": "#FF6B3D",
+        "accent": "#B88CFF",
+        "tone": "#2B1829",
+        "vignette": "#5E2942"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#2B1829",
+        "vignette": "#5E2942",
+        "rim": "#FF9875",
+        "accent": "#B88CFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1400,
+        2050,
+        2800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "祁炊娘",
+      "skillKey": "xs042-skill-2",
+      "skillName": "借排远雷",
+      "variant": "slash",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs042-ult-slash",
+      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs042_twin_kiln",
+      "palette": {
+        "primary": "#FF6B3D",
+        "accent": "#B88CFF",
+        "tone": "#2B1829",
+        "vignette": "#5E2942"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#2B1829",
+        "vignette": "#5E2942",
+        "rim": "#FF9875",
+        "accent": "#B88CFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1400,
+        2050,
+        2800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "祁炊娘",
+      "skillKey": "xs042-skill-2",
+      "skillName": "借排远雷",
+      "variant": "fire",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs042-ult-fire",
+      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs042_twin_kiln",
+      "palette": {
+        "primary": "#FF6B3D",
+        "accent": "#B88CFF",
+        "tone": "#2B1829",
+        "vignette": "#5E2942"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#2B1829",
+        "vignette": "#5E2942",
+        "rim": "#FF9875",
+        "accent": "#B88CFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1400,
+        2050,
+        2800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "祁炊娘",
+      "skillKey": "xs042-skill-2",
+      "skillName": "借排远雷",
+      "variant": "thunder",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs042-ult-thunder",
+      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs042_twin_kiln",
+      "palette": {
+        "primary": "#FF6B3D",
+        "accent": "#B88CFF",
+        "tone": "#2B1829",
+        "vignette": "#5E2942"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#2B1829",
+        "vignette": "#5E2942",
+        "rim": "#FF9875",
+        "accent": "#B88CFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1400,
+        2050,
+        2800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "祁炊娘",
+      "skillKey": "xs042-skill-2",
+      "skillName": "借排远雷",
+      "variant": "default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs042-ult-default",
+      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs042_twin_kiln",
+      "palette": {
+        "primary": "#FF6B3D",
+        "accent": "#B88CFF",
+        "tone": "#2B1829",
+        "vignette": "#5E2942"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#2B1829",
+        "vignette": "#5E2942",
+        "rim": "#FF9875",
+        "accent": "#B88CFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3800,
+      "hitTimes": [
+        1400,
+        2050,
+        2800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

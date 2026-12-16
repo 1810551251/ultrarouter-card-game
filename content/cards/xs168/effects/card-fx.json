@@ -1,0 +1,98 @@
+{
+  "cardId": "xs168",
+  "batch": 7,
+  "entries": [
+    {
+      "name": "秦楝",
+      "skillKey": "skill",
+      "skillName": "投斑",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs168-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch07.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_plant_mottle_blight",
+      "palette": {
+        "primary": "#5CD17A",
+        "accent": "#D6FF9E",
+        "tone": "#132E1F",
+        "vignette": "#22593B"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132E1F",
+        "vignette": "#22593B",
+        "rim": "#8BF0A3",
+        "accent": "#D6FF9E",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "秦楝",
+      "skillKey": "xs168-skill-2",
+      "skillName": "抢开",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs168-ult-default",
+      "file": "assets/fx/sequence-v2/xs168-skill-2-batch07.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_plant_mottle_blight",
+      "palette": {
+        "primary": "#5CD17A",
+        "accent": "#D6FF9E",
+        "tone": "#132E1F",
+        "vignette": "#22593B"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132E1F",
+        "vignette": "#22593B",
+        "rim": "#8BF0A3",
+        "accent": "#D6FF9E",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3540,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs155-skill-1",
       "name": "望直道",
-      "desc": "记录同列两名敌人及其格位。",
+      "desc": "记录同列两名敌人及其格位。 【沧雷重构】两极磁轨为全队充怒授雷磁盾并向敌方最高攻挂感电，随时点燃超导链电。",
       "targetDescription": "同一阵营同一列的两名本体",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs155-skill-2",
       "name": "分两极",
-      "desc": "给原列两人赋极2轮，艾鹤年若有同列队友则优先友方赋极。直接物理损血的35%传向另一端，每轮一次，封顶100%本人物攻。",
+      "desc": "给原列两人赋极2轮，艾鹤年若有同列队友则优先友方赋极。直接物理损血的35%传向另一端，每轮一次，封顶100%本人物攻。 【沧雷重构】分极磁场强化全队续航与雷磁护壁，引爆「沧雷超导」重创敌方盾核！",
       "targetDescription": "仍在原列的两名轨记者",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "望直道",
         "type": "小技能",
         "target": "同一阵营同一列的两名本体",
-        "text": "记录同列两名敌人及其格位。",
+        "text": "记录同列两名敌人及其格位。 【沧雷重构】两极磁轨为全队充怒授雷磁盾并向敌方最高攻挂感电，随时点燃超导链电。",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -233,7 +233,7 @@
         "name": "分两极",
         "type": "必杀",
         "target": "仍在原列的两名轨记者",
-        "text": "给原列两人赋极2轮，艾鹤年若有同列队友则优先友方赋极。直接物理损血的35%传向另一端，每轮一次，封顶100%本人物攻。",
+        "text": "给原列两人赋极2轮，艾鹤年若有同列队友则优先友方赋极。直接物理损血的35%传向另一端，每轮一次，封顶100%本人物攻。 【沧雷重构】分极磁场强化全队续航与雷磁护壁，引爆「沧雷超导」重创敌方盾核！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -347,8 +347,8 @@
       }
     },
     "mechanic": {
-      "title": "磁极列阵",
-      "summary": "铁叶只认一列两端。给敌人配极可分伤，给自家搭手配极则要承担同样风险。",
+      "title": "磁极列阵 · 沧雷超导（湿+电+冰 · 感电破墙链）",
+      "summary": "【沧雷超导】目标同时身负「潮湿/寒意/冰冻」与「感电/导电」时触发高压超导链电：完全无视嘲讽，高压雷弧跨阵精准锁定敌方攻击最高者与高盾单位，造成高额穿盾真伤、剥除55%护盾、抽干22点怒气并高概率麻痹/冻结主核；对受潮湿/感电/持盾目标伤害最高+55%。（克制星墙：把开嘲讽的星墙直接当导体，高压链电瞬间传至后排并剥盾；克制极限流：无视嘲讽定点抽怒+麻痹冻结极限主C，令其全程断大）",
       "highlights": [
         "同列",
         "异极",
@@ -381,10 +381,20 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "col track",
-    "ultimate": "self poles"
+    "small": "team shield110 inspire",
+    "ultimate": "all m185 shock strip drain20"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 8,
+    "archetype": "hydro_electro",
+    "archetypeName": "沧雷超导（湿+电+冰 · 感电破墙链）",
+    "synergyRole": "enabler",
+    "subElement": "thunder",
+    "antiStarWall": "把开嘲讽的星墙直接当导体，高压链电瞬间传至后排并剥盾",
+    "antiHypercarry": "无视嘲讽定点抽怒+麻痹冻结极限主C，令其全程断大"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

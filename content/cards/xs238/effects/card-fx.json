@@ -1,0 +1,98 @@
+{
+  "cardId": "xs238",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "乔反律",
+      "skillKey": "skill",
+      "skillName": "立反律",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs238-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "star_counter_prism",
+      "palette": {
+        "primary": "#B589F5",
+        "accent": "#E8F7FF",
+        "tone": "#1F183B",
+        "vignette": "#423078"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1F183B",
+        "vignette": "#423078",
+        "rim": "#D4B5FF",
+        "accent": "#E8F7FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2460,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "乔反律",
+      "skillKey": "xs238-skill-2",
+      "skillName": "回声裁定",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs238-ult-default",
+      "file": "assets/fx/sequence-v2/xs238-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "star_counter_prism",
+      "palette": {
+        "primary": "#B589F5",
+        "accent": "#E8F7FF",
+        "tone": "#1F183B",
+        "vignette": "#423078"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1F183B",
+        "vignette": "#423078",
+        "rim": "#D4B5FF",
+        "accent": "#E8F7FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1860
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

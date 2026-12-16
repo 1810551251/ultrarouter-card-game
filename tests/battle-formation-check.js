@@ -88,6 +88,57 @@ function run(version = 2) {
   } };
 }
 
+test("star-crown rings belong to the recorded fighter, persist across waves and reset on replacement or replay", async t => {
+  const h = harness(t), value = run();
+  value.result.waves.push([unit(0, "enemy")]);
+  value.result.events = [
+    {kind:"status", wave:0, round:0, src:"a1", skill_name:"星冕·星辉", passive:true, duration_ms:200, units:[]},
+    {kind:"status", wave:0, round:0, src:"e0", skill_name:"星冕·星垒", passive:true, duration_ms:200, units:[]},
+    {kind:"wave", wave:1, round:1, duration_ms:200, units:[]},
+    {kind:"status", wave:1, round:1, src:"a1", skill_name:"星冕·极昼连发", passive:true, duration_ms:200, units:[]},
+  ];
+  await h.api.capture(value);
+  const ring = uid => h.document.querySelector(`#u-${uid} .u-star-crown`);
+  assert.ok(ring("a1"));
+  assert.ok(ring("e0"));
+  assert.equal(ring("a0"), null);
+  const playing = h.api.play(h.api.battle);
+  await flush();
+  assert.match(h.document.querySelector("#skill-banner .sk-star-crown").textContent, /ally1 · 星冕·星辉/);
+  h.api.skipBattlePlayback();
+  await h.advance(1000);
+  await playing;
+  assert.equal(h.document.querySelector(".sk-star-crown"), null);
+  assert.equal(h.document.querySelectorAll(".bl-star-crown").length, 3);
+  assert.ok(ring("a1"));
+  assert.equal(ring("e0"), null, "reused enemy UID has a new fighter in the next wave");
+  h.api.mergeBattleEvent(h.api.battle, {round:2, units:[{uid:"a1", identity:{girlId:"xs271", name:"替补"}}]});
+  assert.equal(ring("a1"), null);
+  h.api.reset();
+  await h.api.capture(value);
+  assert.ok(ring("a1"));
+  h.api.reset();
+  await h.api.capture(run());
+  assert.equal(h.document.querySelectorAll(".u-star-crown,.bl-star-crown").length, 0);
+});
+
+test("expired combat and joinery states clear the labels and effect inputs", async t => {
+  const h = harness(t);
+  await h.api.capture(run());
+  const battle = h.api.battle, ally = battle.allies[0];
+  const labels = () => h.document.querySelector("#u-a0 .u-states").textContent;
+  h.api.mergeBattleEvent(battle, { round: 1, units: [{
+    uid: "a0", combatState: { sleepT: 1, nightmares: [{ owner: "e0" }] }, joinery: { nullify: 1, mark: true },
+  }] });
+  assert.match(labels(), /沉眠 1/);
+  assert.match(labels(), /梦魇 1/);
+  assert.match(labels(), /榫印/);
+  assert.equal(ally.skillNullify, 1);
+  h.api.mergeBattleEvent(battle, { round: 2, units: [{ uid: "a0" }] });
+  assert.doesNotMatch(labels(), /沉眠|梦魇|榫印/);
+  for (const field of ["sleepT", "nightmares", "skillNullify", "joinery"]) assert.equal(ally[field], undefined);
+});
+
 test("server replacement identity refreshes the cached card and portrait path", async t => {
   const h = harness(t);
   await h.api.capture(run());

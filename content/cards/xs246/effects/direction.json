@@ -1,0 +1,52 @@
+{
+  "cardId": "xs246",
+  "atlasId": "xs246",
+  "name": "季独奏",
+  "element": "star",
+  "role": "support",
+  "batch": 6,
+  "mechanic": "阵位⑤独奏一曲强疗加盾 · 换气间奏全队疗愈净化",
+  "subPalette": {
+    "key": "star_solo_guqin",
+    "label": "星弦独奏",
+    "primary": "#C49AF0",
+    "accent": "#FFF2C9",
+    "tone": "#201936",
+    "vignette": "#453470",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "独奏一曲",
+      "skillText": "治疗1人160%特攻并给80%特攻盾1轮。本人⑤且全队仅本人1名支援、无疗愈职业时，进入独奏：这两项数值乘1.5，可选②④⑥或①③对角，不可选自己。",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "紫金星琴弦光轻拨，流泻出清澈星音涟漪治愈友方并织就晶莹星幕护盾",
+      "durationMs": 2480,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs246-skill-2",
+      "skillName": "换气间奏",
+      "skillText": "治疗全体100%特攻并清各1个减益；独奏时只有②④⑥获得1.5倍治疗，其他位置正常，净化数量不增加。",
+      "mood": "calm",
+      "branchTag": "xs246-skill-2-calm",
+      "visualDirection": "七道璀璨星弦横贯战场缓缓拨动，清越间奏化作净澈星辉光雨涤荡减益回复全队",
+      "durationMs": 3480,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

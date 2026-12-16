@@ -1,0 +1,98 @@
+{
+  "cardId": "xs230",
+  "batch": 20,
+  "entries": [
+    {
+      "name": "卢照径",
+      "skillKey": "skill",
+      "skillName": "照三路",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs230-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch20.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r7_star_three_paths",
+      "palette": {
+        "primary": "#B09CF5",
+        "accent": "#FFF5C2",
+        "tone": "#1C193B",
+        "vignette": "#3B3478"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1C193B",
+        "vignette": "#3B3478",
+        "rim": "#D6C7FF",
+        "accent": "#FFF5C2",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "卢照径",
+      "skillKey": "xs230-skill-2",
+      "skillName": "三路星辉",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs230-ult-default",
+      "file": "assets/fx/sequence-v2/xs230-skill-2-batch20.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "normal",
+      "subPalette": "r7_star_three_paths",
+      "palette": {
+        "primary": "#B09CF5",
+        "accent": "#FFF5C2",
+        "tone": "#1C193B",
+        "vignette": "#3B3478"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#1C193B",
+        "vignette": "#3B3478",
+        "rim": "#D6C7FF",
+        "accent": "#FFF5C2",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

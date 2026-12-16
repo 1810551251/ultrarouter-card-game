@@ -30,7 +30,7 @@ const request = {
   allies: [row('c01', 'a0', 'ally')], waves: [[row('c06', 'e0', 'enemy')]],
   seed: 196613, roundLimit: 4, starRound: 4, pvp: true,
 };
-const output = execFileSync(process.execPath, ['--v8-pool-size=1', '--max-old-space-size=256', '-e', bootstrap], {
+const output = execFileSync(process.execPath, ['--v8-pool-size=1', '--max-old-space-size=256', '-e', bootstrap, 'native'], {
   input: JSON.stringify({ scripts, request }), timeout: 25000, maxBuffer: 32 * 1024 * 1024, encoding: 'utf8',
 });
 const { report, final } = JSON.parse(output);

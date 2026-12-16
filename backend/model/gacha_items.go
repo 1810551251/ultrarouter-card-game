@@ -21,19 +21,20 @@ type GachaItemCategory struct {
 type GachaItemDesign struct {
 	ChoiceChest *GachaChoiceChestDesign `json:"choice_chest,omitempty"`
 	GoldValue   int                     `json:"gold_value,omitempty"`
-	Name        string                 `json:"name"`
-	Category    string                 `json:"category"`
-	Quality     string                 `json:"quality"`
-	Icon        string                 `json:"icon"`
-	Source      string                 `json:"source"`
-	Use         string                 `json:"use"`
-	Effect      string                 `json:"effect"`
+	Name        string                  `json:"name"`
+	Category    string                  `json:"category"`
+	Quality     string                  `json:"quality"`
+	Icon        string                  `json:"icon"`
+	Source      string                  `json:"source"`
+	Use         string                  `json:"use"`
+	Effect      string                  `json:"effect"`
 }
 
 // Choice chests have no acquisition source until explicitly configured.
 type GachaChoiceChestDesign struct {
-	Kind    string   `json:"kind"`
-	Choices []string `json:"choices"`
+	Kind           string   `json:"kind"`
+	MinimumQuality bool     `json:"minimum_quality,omitempty"`
+	Choices        []string `json:"choices"`
 }
 
 type GachaItemAtlas struct {

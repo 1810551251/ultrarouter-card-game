@@ -186,7 +186,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -208,7 +208,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -779,8 +779,8 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "highHp p260 stun70",
-    "ultimate": "col m340 burn"
+    "small": "highHp dragonStrike",
+    "ultimate": "col dragonBurn"
   },
   "combatProfile": "company",
   "cultivationRole": "tank",

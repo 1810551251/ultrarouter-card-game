@@ -1,0 +1,98 @@
+{
+  "cardId": "xs045",
+  "batch": 4,
+  "entries": [
+    {
+      "name": "许单舟",
+      "skillKey": "skill",
+      "skillName": "等重·贯锋",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs045-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch04.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "fire_scale_scarlet",
+      "palette": {
+        "primary": "#D93B4E",
+        "accent": "#FFE0B5",
+        "tone": "#28131B",
+        "vignette": "#5C1B2C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#28131B",
+        "vignette": "#5C1B2C",
+        "rim": "#F76A7B",
+        "accent": "#FFE0B5",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2500,
+      "hitTimes": [
+        1300
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "许单舟",
+      "skillKey": "xs045-skill-2",
+      "skillName": "等重裁锋",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs045-ult-default",
+      "file": "assets/fx/sequence-v2/xs045-skill-2-batch04.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "fire_scale_scarlet",
+      "palette": {
+        "primary": "#D93B4E",
+        "accent": "#FFE0B5",
+        "tone": "#28131B",
+        "vignette": "#5C1B2C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#28131B",
+        "vignette": "#5C1B2C",
+        "rim": "#F76A7B",
+        "accent": "#FFE0B5",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1900
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

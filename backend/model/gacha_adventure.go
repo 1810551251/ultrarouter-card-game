@@ -186,7 +186,19 @@ func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 func (d *GachaAdventureDefense) state() *GachaGameState {
 	s := &GachaGameState{previousStarGrowth: !d.StarGrowth, previousReform: !d.Reform, GemProtectionActive: d.GemProtectionActive, CurioResonance: d.CurioResonance, Squad: d.Squad, Girls: d.Girls, Sigils: d.Sigils}
 	s.previousBalance = d.PowerVersion < gachaStarRoutesVersion
-	s.previousTalent = d.PowerVersion < gachaPowerVersion
+	s.previousTalent = d.PowerVersion < gachaRoleAwakeningVersion
+	if d.PowerVersion < gachaEquipmentRestoreVersion {
+		s.Girls = maps.Clone(d.Girls)
+		for id, girl := range d.Girls {
+			if girl != nil {
+				card := *girl
+				card.Gems = slices.Clone(girl.Gems)
+				card.Chips = slices.Clone(girl.Chips)
+				s.Girls[id] = &card
+			}
+		}
+		restoreRosterEquipment(s)
+	}
 	s.roleSubstitute = d.RoleSubstitute
 	if d.Relic != "" {
 		s.Dispatch = &GachaDispatchState{Active: d.Relic, Relics: map[string]bool{d.Relic: true}}

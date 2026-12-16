@@ -1,0 +1,98 @@
+{
+  "cardId": "xs228",
+  "batch": 20,
+  "entries": [
+    {
+      "name": "唐回环",
+      "skillKey": "skill",
+      "skillName": "起环",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs228-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch20.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r7_steel_infinite_ring",
+      "palette": {
+        "primary": "#78ACD6",
+        "accent": "#FFE38A",
+        "tone": "#162433",
+        "vignette": "#2B4766"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162433",
+        "vignette": "#2B4766",
+        "rim": "#A6CEF0",
+        "accent": "#FFE38A",
+        "intensity": 0.88,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "唐回环",
+      "skillKey": "xs228-skill-2",
+      "skillName": "无限弹射环",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs228-ult-default",
+      "file": "assets/fx/sequence-v2/xs228-skill-2-batch20.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r7_steel_infinite_ring",
+      "palette": {
+        "primary": "#78ACD6",
+        "accent": "#FFE38A",
+        "tone": "#162433",
+        "vignette": "#2B4766"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162433",
+        "vignette": "#2B4766",
+        "rim": "#A6CEF0",
+        "accent": "#FFE38A",
+        "intensity": 1.15,
+        "motes": 42,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

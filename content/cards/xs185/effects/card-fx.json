@@ -1,0 +1,98 @@
+{
+  "cardId": "xs185",
+  "batch": 10,
+  "entries": [
+    {
+      "name": "游佩桐",
+      "skillKey": "skill",
+      "skillName": "认在座",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs185-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch10.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "r5_plant_seat_rebut",
+      "palette": {
+        "primary": "#52B878",
+        "accent": "#E0FFD1",
+        "tone": "#142B1E",
+        "vignette": "#255438"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#142B1E",
+        "vignette": "#255438",
+        "rim": "#80DB9F",
+        "accent": "#E0FFD1",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "游佩桐",
+      "skillKey": "xs185-skill-2",
+      "skillName": "付退座",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs185-ult-default",
+      "file": "assets/fx/sequence-v2/xs185-skill-2-batch10.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r5_plant_seat_rebut",
+      "palette": {
+        "primary": "#52B878",
+        "accent": "#E0FFD1",
+        "tone": "#142B1E",
+        "vignette": "#255438"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#142B1E",
+        "vignette": "#255438",
+        "rim": "#80DB9F",
+        "accent": "#E0FFD1",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

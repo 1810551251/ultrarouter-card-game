@@ -1,0 +1,53 @@
+{
+  "cardId": "xs156",
+  "atlasId": "xs156",
+  "name": "石绵绵",
+  "element": "dark",
+  "role": "caster",
+  "batch": 11,
+  "archetype": "梦魇机工（万机蜂群 · 假面替死）",
+  "mechanic": "梦魇机工（万机蜂群 · 假面替死） · 系梦提收",
+  "subPalette": {
+    "key": "r5_dark_dream_tether",
+    "label": "系梦提收",
+    "primary": "#8063DB",
+    "accent": "#F0C7FF",
+    "tone": "#18132E",
+    "vignette": "#332561",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "系梦脚",
+      "skillText": "守候已有梦源，每个有效轮末积一惊意，最多2份。 【机梦重构】系梦脚锁敌叠困倦并充能万机，对睡眠与持盾敌人伤害飙升！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "梦丝缠绕敌方最高攻抽怒降攻，叠加困倦与万机充能",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs156-skill-2",
+      "skillName": "提早收",
+      "skillText": "早收消耗全部惊意，对梦主造成一段（70×实耗份数）%特攻伤害。 【机梦重构】提早收梦引爆「万机噬梦齐射」，无视嘲讽碎盾70%并高概率催眠极限主C！",
+      "mood": "rage",
+      "branchTag": "xs156-skill-2-rage",
+      "visualDirection": "提早收梦引爆幽紫噩梦潮汐，无视护盾碎盾70%并催眠极限主C",
+      "durationMs": 3560,
+      "hitTimes": [
+        1840
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

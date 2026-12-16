@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs144-skill-1",
       "name": "配袖",
-      "desc": "队仓查验一推一扶。",
+      "desc": "队仓查验一推一扶。 【逆衡重构】配袖共防触发「衡壁锁血」防一刀秒杀，并窃取敌方护盾回护己方伤员！",
       "targetDescription": "队仓内两枚相容遗痕",
       "cooldown": 2,
       "rage": 0,
@@ -51,7 +51,7 @@
     "ultimate": {
       "atlasSkillId": "xs144-skill-2",
       "name": "起衣",
-      "desc": "实付一推一扶，占侧位造工作蜕2轮，生命为自身20%，轮末给同列最低血线者40%特攻盾。",
+      "desc": "实付一推一扶，占侧位造工作蜕2轮，生命为自身20%，轮末给同列最低血线者40%特攻盾。 【逆衡重构】起衣群疗授岩壁盾、破除敌方嘲讽并发动「逆衡裁决」反击敌方最高攻！",
       "targetDescription": "所选旧车道的空侧位",
       "cooldown": 0,
       "rage": 100,
@@ -117,7 +117,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -139,7 +139,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +214,7 @@
         "name": "配袖",
         "type": "小技能",
         "target": "队仓内两枚相容遗痕",
-        "text": "队仓查验一推一扶。",
+        "text": "队仓查验一推一扶。 【逆衡重构】配袖共防触发「衡壁锁血」防一刀秒杀，并窃取敌方护盾回护己方伤员！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -233,7 +233,7 @@
         "name": "起衣",
         "type": "必杀",
         "target": "所选旧车道的空侧位",
-        "text": "实付一推一扶，占侧位造工作蜕2轮，生命为自身20%，轮末给同列最低血线者40%特攻盾。",
+        "text": "实付一推一扶，占侧位造工作蜕2轮，生命为自身20%，轮末给同列最低血线者40%特攻盾。 【逆衡重构】起衣群疗授岩壁盾、破除敌方嘲讽并发动「逆衡裁决」反击敌方最高攻！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -347,8 +347,8 @@
       }
     },
     "mechanic": {
-      "title": "遗蜕／亡灵",
-      "summary": "她做的是替手，不是替身。一推一扶、一条旧路和一个空侧位都要备好。",
+      "title": "遗蜕／亡灵 · 衡界猎杀（均贫斩核 · 破嘲窃盾）",
+      "summary": "【逆衡裁决】实时侦测敌方战力失衡度（敌最高攻÷敌均攻）：极限单核养得越肥，我方获得+22%~+75%动态终伤与高额破盾倍率，技能无视嘲讽直切敌方最高攻并直接窃取星墙45%~65%护盾转交己方、同步破除嘲讽！同队≥2人时触发【衡壁锁血】：我方单次直伤≤40%最大生命并将45%溢出伤害反震攻击者！（克制星墙：直接破嘲讽+没收星墙护盾给己方穿戴，星墙反成我方充电宝；克制极限流：越极限被斩得越惨，锁血40%+溢伤反震让高练单核一刀反震自残）",
       "highlights": [
         "遗痕",
         "侧翼",
@@ -381,10 +381,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one m100",
-    "small": "self pairTraces",
-    "ultimate": "self stitch"
+    "small": "team shield120 cleanse",
+    "ultimate": "team heal165 shield130 inspire"
   },
   "combatProfile": "company",
+  "round5Overhaul": {
+    "version": 1,
+    "batch": 10,
+    "archetype": "equilibrium_hunt",
+    "archetypeName": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
+    "synergyRole": "anchor",
+    "antiStarWall": "直接破嘲讽+没收星墙护盾给己方穿戴，星墙反成我方充电宝",
+    "antiHypercarry": "越极限被斩得越惨，锁血40%+溢伤反震让高练单核一刀反震自残"
+  },
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",

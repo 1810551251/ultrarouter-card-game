@@ -1,0 +1,98 @@
+{
+  "cardId": "xs155",
+  "batch": 8,
+  "entries": [
+    {
+      "name": "白照葵",
+      "skillKey": "skill",
+      "skillName": "望直道",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs155-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch08.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_steel_bipolar_arc",
+      "palette": {
+        "primary": "#6EB8E6",
+        "accent": "#FFF0A6",
+        "tone": "#162838",
+        "vignette": "#2A4D6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162838",
+        "vignette": "#2A4D6B",
+        "rim": "#9ED4F5",
+        "accent": "#FFF0A6",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "白照葵",
+      "skillKey": "xs155-skill-2",
+      "skillName": "分两极",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs155-ult-default",
+      "file": "assets/fx/sequence-v2/xs155-skill-2-batch08.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r5_steel_bipolar_arc",
+      "palette": {
+        "primary": "#6EB8E6",
+        "accent": "#FFF0A6",
+        "tone": "#162838",
+        "vignette": "#2A4D6B"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#162838",
+        "vignette": "#2A4D6B",
+        "rim": "#9ED4F5",
+        "accent": "#FFF0A6",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3460,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

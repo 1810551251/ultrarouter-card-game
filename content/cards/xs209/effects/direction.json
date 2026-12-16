@@ -1,0 +1,53 @@
+{
+  "cardId": "xs209",
+  "atlasId": "xs209",
+  "name": "孟三釉",
+  "element": "star",
+  "role": "support",
+  "batch": 18,
+  "archetype": "星工合围（星造物+护壁+火网 · 降维清屏）",
+  "mechanic": "星工合围（星造物+护壁+火网 · 降维清屏） · 三色合釉",
+  "subPalette": {
+    "key": "r6_star_tri_glaze",
+    "label": "三色合釉",
+    "primary": "#C785E8",
+    "accent": "#99F5E0",
+    "tone": "#201736",
+    "vignette": "#422D6E",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "三色入格",
+      "skillText": "本人⑤时发色印岗位2轮：①守护普攻后给敌前排挂红；②突击普攻后给敌中列挂蓝；③突击普攻后给敌右列挂黄。每个岗位每轮1次，色印各1枚、持续2轮。蓝红交于②，黄不在同列，因此黄岗位额外允许改投已有红蓝的1人；必须主动选择，不能假称三列天然相交。 【星工重构】三色入格铺色印并展开「星工天网」减敌盾42%、全队回血充怒！",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "三色入格铺色印并展开星工天网减敌盾42%、全队回血充怒",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs209-skill-2",
+      "skillName": "合釉",
+      "skillText": "消耗同一敌人的红蓝黄各1枚，造成250%特攻伤害并降双防15%持续2轮；缺色时仅150%特攻，不消耗已有色印。 【星工重构】合釉爆发穿盾星焰火网碎盾65%+破防，立体火力瞬间清场！",
+      "mood": "rage",
+      "branchTag": "xs209-skill-2-rage",
+      "visualDirection": "合釉爆发穿盾星焰火网碎盾65%+破防，立体火力瞬间清场",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

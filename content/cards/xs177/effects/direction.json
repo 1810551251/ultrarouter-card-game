@@ -1,0 +1,53 @@
+{
+  "cardId": "xs177",
+  "atlasId": "xs177",
+  "name": "樊水银",
+  "element": "steel",
+  "role": "sniper",
+  "batch": 8,
+  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
+  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 水银响岸",
+  "subPalette": {
+    "key": "r5_steel_mercury_pulse",
+    "label": "水银响岸",
+    "primary": "#9EC4DE",
+    "accent": "#A8F5FF",
+    "tone": "#1A2733",
+    "vignette": "#334C63",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "请旧件",
+      "skillText": "消费队仓一件旧件，为自己的吐釉台装弹。台占侧位、生命为本人20%。 【沧雷重构】水银钢弹精准挂感电并穿透护盾，触湿即刻引爆「沧雷超导链电」。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "液态水银高速凝聚成穿盾弹束，精准击穿敌方最高攻并挂感电",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs177-skill-2",
+      "skillName": "响一岸",
+      "skillText": "消费已装釉珠，单体190%物攻并添一纹，三纹按开片规则结算。 【沧雷重构】响一岸高压磁轨贯通敌阵，借「沧雷超导」无视嘲讽狙击极限主C并碎盾抽怒！",
+      "mood": "rage",
+      "branchTag": "xs177-skill-2-rage",
+      "visualDirection": "银涛磁脉冲横贯两岸，无视护盾引爆沧雷超导重创极限主C",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs202",
+  "batch": 4,
+  "entries": [
+    {
+      "name": "秦薪炉",
+      "skillKey": "skill",
+      "skillName": "配两味",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs202-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch04.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "normal",
+      "subPalette": "fire_herb_cinder",
+      "palette": {
+        "primary": "#D97B48",
+        "accent": "#8DF2B5",
+        "tone": "#242921",
+        "vignette": "#4A442E"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#242921",
+        "vignette": "#4A442E",
+        "rim": "#F2A879",
+        "accent": "#8DF2B5",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2480,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "秦薪炉",
+      "skillKey": "xs202-skill-2",
+      "skillName": "开炉",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs202-ult-default",
+      "file": "assets/fx/sequence-v2/xs202-skill-2-batch04.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "calm",
+      "subPalette": "fire_herb_cinder",
+      "palette": {
+        "primary": "#D97B48",
+        "accent": "#8DF2B5",
+        "tone": "#242921",
+        "vignette": "#4A442E"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#242921",
+        "vignette": "#4A442E",
+        "rim": "#F2A879",
+        "accent": "#8DF2B5",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3450,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

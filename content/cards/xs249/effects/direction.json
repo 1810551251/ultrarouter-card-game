@@ -1,0 +1,53 @@
+{
+  "cardId": "xs249",
+  "atlasId": "xs249",
+  "name": "郁同调",
+  "element": "star",
+  "role": "support",
+  "batch": 15,
+  "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
+  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 同调星旗",
+  "subPalette": {
+    "key": "r6_star_harmonic_flag",
+    "label": "同调星旗",
+    "primary": "#9E7EEB",
+    "accent": "#FFF2B8",
+    "tone": "#1A173B",
+    "vignette": "#362E78",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "立同调旗",
+      "skillText": "本人⑤时立同系旗2轮。本旗仅认回响合鸣名册：贺紬、蓝叩、韩熨山、巴月琴、方蛮、尹如晤、蔺三秋及本人；须前后排各至少1名。名册存活2/4/6人时，全队直接伤害分别+8%/12%/16%，只取最高档，不叠三档。 【雷音重构】立同调旗全队增伤授星旗盾并驱动「雷音天爆」高频轰鸣！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "立同调旗全队增伤授星旗盾，驱动全阵雷音共振高频爆发",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs249-skill-2",
+      "skillName": "换调不换人",
+      "skillText": "给名册成员各10怒，并给180%本人特攻的盾1轮；非名册成员无效，不能把其他卡临时改进名册。 【雷音重构】换调不换人全队充怒授盾+引爆三段雷音天爆碎盾70%！",
+      "mood": "fury",
+      "branchTag": "xs249-skill-2-fury",
+      "visualDirection": "换调不换人全队充怒授盾，同步引爆三段雷音天爆碎盾70%",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

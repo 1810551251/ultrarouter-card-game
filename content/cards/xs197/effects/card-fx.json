@@ -1,0 +1,98 @@
+{
+  "cardId": "xs197",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "林影裁",
+      "skillKey": "skill",
+      "skillName": "背光开口",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs197-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "dark_backlit_shears",
+      "palette": {
+        "primary": "#7B6ED6",
+        "accent": "#E6EBFF",
+        "tone": "#141529",
+        "vignette": "#2A2C57"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#141529",
+        "vignette": "#2A2C57",
+        "rim": "#A79CFF",
+        "accent": "#E6EBFF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2380,
+      "hitTimes": [
+        1160
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "林影裁",
+      "skillKey": "xs197-skill-2",
+      "skillName": "收帆",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs197-ult-default",
+      "file": "assets/fx/sequence-v2/xs197-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_backlit_shears",
+      "palette": {
+        "primary": "#7B6ED6",
+        "accent": "#E6EBFF",
+        "tone": "#141529",
+        "vignette": "#2A2C57"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#141529",
+        "vignette": "#2A2C57",
+        "rim": "#A79CFF",
+        "accent": "#E6EBFF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3480,
+      "hitTimes": [
+        1820
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

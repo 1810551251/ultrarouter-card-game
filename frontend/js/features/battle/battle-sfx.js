@@ -1,4 +1,4 @@
-/* Procedural Web Audio SFX synthesizer. Zero external assets; offline file:// safe. */
+/* Procedural Web Audio SFX synthesizer for Starfrost Battle System. Zero external assets; offline file:// safe. */
 (function (root) {
   "use strict";
   let ctx = null;
@@ -91,6 +91,11 @@
         case "heavy":
           tone(ac, "sine", 145, 38, 0.26, 0.18);
           filteredNoise(ac, 0.22, "lowpass", 520, 90, 0.16, 0.01);
+          break;
+        case "bell":
+          tone(ac, "sine", 210, 185, 0.44, 0.14);
+          tone(ac, "triangle", 420, 412, 0.38, 0.06, 0.01);
+          tone(ac, "sine", 635, 622, 0.28, 0.04, 0.02);
           break;
         case "hit":
           tone(ac, "triangle", 220, 68, 0.11, 0.12);

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs261",
+  "batch": 4,
+  "entries": [
+    {
+      "name": "温留烬",
+      "skillKey": "skill",
+      "skillName": "留引信",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs261-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch04.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "fire_fuse_vermilion",
+      "palette": {
+        "primary": "#FF5C33",
+        "accent": "#FFE58F",
+        "tone": "#301612",
+        "vignette": "#732919"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#301612",
+        "vignette": "#732919",
+        "rim": "#FF8A66",
+        "accent": "#FFE58F",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2450,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "温留烬",
+      "skillKey": "xs261-skill-2",
+      "skillName": "提前泄压",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs261-ult-default",
+      "file": "assets/fx/sequence-v2/xs261-skill-2-batch04.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "fire_fuse_vermilion",
+      "palette": {
+        "primary": "#FF5C33",
+        "accent": "#FFE58F",
+        "tone": "#301612",
+        "vignette": "#732919"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#301612",
+        "vignette": "#732919",
+        "rim": "#FF8A66",
+        "accent": "#FFE58F",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1850
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

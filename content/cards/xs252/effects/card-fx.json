@@ -1,0 +1,98 @@
+{
+  "cardId": "xs252",
+  "batch": 6,
+  "entries": [
+    {
+      "name": "宋终幕",
+      "skillKey": "skill",
+      "skillName": "留终句",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs252-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch06.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "dark_finale_curtain",
+      "palette": {
+        "primary": "#B85A8B",
+        "accent": "#FFE099",
+        "tone": "#211424",
+        "vignette": "#4F2442"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#211424",
+        "vignette": "#4F2442",
+        "rim": "#DF87B3",
+        "accent": "#FFE099",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2480,
+      "hitTimes": [
+        1240
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "宋终幕",
+      "skillKey": "xs252-skill-2",
+      "skillName": "三幕落合",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs252-ult-default",
+      "file": "assets/fx/sequence-v2/xs252-skill-2-batch06.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "dark_finale_curtain",
+      "palette": {
+        "primary": "#B85A8B",
+        "accent": "#FFE099",
+        "tone": "#211424",
+        "vignette": "#4F2442"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#211424",
+        "vignette": "#4F2442",
+        "rim": "#DF87B3",
+        "accent": "#FFE099",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3650,
+      "hitTimes": [
+        1920
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

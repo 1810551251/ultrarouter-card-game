@@ -221,7 +221,7 @@ func applyGachaCardExchange(tx *gorm.DB, userID int, state *GachaGameState, i Ga
 	return nil
 }
 
-const gachaInvestmentEdition = 2
+const gachaInvestmentEdition = 3
 
 type GachaCardInvestment struct {
 	Paid map[string]int `json:"paid,omitempty"`
@@ -305,11 +305,7 @@ func validateGachaInvestments(state *GachaGameState) error {
 			continue
 		}
 		for resource, amount := range own.Investment.Paid {
-			limit := gachaResourceLimit(resource)
-			if state.CardInvestmentEdition == 1 {
-				limit = gachaMaxResource
-			}
-			if !gachaCardOwned(own) || amount < 1 || amount > limit || !validGachaInvestmentResource(girl, resource) {
+			if !gachaCardOwned(own) || amount < 1 || amount > gachaResourceLimit(resource) || !validGachaInvestmentResource(girl, resource) {
 				return ErrGachaRunState
 			}
 		}
@@ -355,16 +351,18 @@ func initializeGachaInvestments(state *GachaGameState) error {
 	switch state.CardInvestmentEdition {
 	case gachaInvestmentEdition:
 		return validateGachaInvestments(state)
-	case 1:
+	case 1, 2:
 		if err := validateGachaInvestments(state); err != nil {
 			return err
 		}
-		for _, own := range state.Girls {
-			if own.Investment == nil || own.Investment.Paid["gold"] == 0 {
-				continue
-			}
-			if err := upgradeGachaResourceGold(own.Investment.Paid); err != nil {
-				return err
+		if state.CardInvestmentEdition == 2 {
+			for _, own := range state.Girls {
+				if own.Investment == nil {
+					continue
+				}
+				if err := convertGachaResourceGold(own.Investment.Paid, gachaLegacyGoldUnit); err != nil {
+					return err
+				}
 			}
 		}
 		state.CardInvestmentEdition = gachaInvestmentEdition
@@ -559,6 +557,9 @@ func (before gachaCardSpend) record(state *GachaGameState, i GachaActionIntent) 
 }
 
 func resetGachaCard(state *GachaGameState, girl *GachaGirl, own *GachaOwnedGirl, out *GachaActionResult, dismantle bool) error {
+	if state.ChipForge != nil && state.ChipForge.GirlID == girl.ID {
+		return ErrGachaCultivationLocked
+	}
 	trained := own.Investment != nil && len(own.Investment.Paid) > 0 || own.Level != 1 || own.Exp != 0 || own.Star != gachaInitialStars(girl) || own.Vigil != nil || own.Training != nil || own.Sockets > 0 || own.Potential > 0 || own.WeaponLevel > 0 || len(own.Equipment) > 0 || own.Awakening > 0 || own.Talent != "" || len(own.IVValues) > 0
 	if !trained && !dismantle {
 		return ErrGachaCultivationLocked

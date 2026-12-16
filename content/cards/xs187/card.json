@@ -36,7 +36,7 @@
     "skill": {
       "atlasSkillId": "xs187-skill-1",
       "name": "认己极",
-      "desc": "登记以本人为一端的有效磁极。",
+      "desc": "登记以本人为一端的有效磁极。 【终焉重构】终焉剑极！认己极无视星墙嘲讽直接清零目标护盾，将护盾化为维度裂伤斩向极限主C！",
       "targetDescription": "自己所处的有效磁极对",
       "cooldown": 2,
       "rage": 0,
@@ -50,7 +50,7 @@
     "ultimate": {
       "atlasSkillId": "xs187-skill-2",
       "name": "舍牵",
-      "desc": "解除原极，正面目标失去至多180%本人物攻的数值盾，拆盾不会造成生命伤害。",
+      "desc": "解除原极，正面目标失去至多180%本人物攻的数值盾，拆盾不会造成生命伤害。 【终焉重构】舍牵终焉维度斩！对敌最高攻追加14%最大生命真伤+清零全场护盾，越级+15级照样一剑斩首！",
       "targetDescription": "自己记录的极对与正面一名敌方",
       "cooldown": 0,
       "rage": 100,
@@ -109,7 +109,7 @@
         "sha256": "d5e96394ed825612333e361305669dbb689378d04b60ae3b80c4ea498a5ea192",
         "width": 1024,
         "height": 1536,
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "file": "portrait.webp",
         "encoding": "lossless-webp"
       },
@@ -185,7 +185,7 @@
         "name": "认己极",
         "type": "小技能",
         "target": "自己所处的有效磁极对",
-        "text": "登记以本人为一端的有效磁极。",
+        "text": "登记以本人为一端的有效磁极。 【终焉重构】终焉剑极！认己极无视星墙嘲讽直接清零目标护盾，将护盾化为维度裂伤斩向极限主C！",
         "cooldown": 2,
         "rage": 0,
         "tags": [
@@ -203,7 +203,7 @@
         "name": "舍牵",
         "type": "必杀",
         "target": "自己记录的极对与正面一名敌方",
-        "text": "解除原极，正面目标失去至多180%本人物攻的数值盾，拆盾不会造成生命伤害。",
+        "text": "解除原极，正面目标失去至多180%本人物攻的数值盾，拆盾不会造成生命伤害。 【终焉重构】舍牵终焉维度斩！对敌最高攻追加14%最大生命真伤+清零全场护盾，越级+15级照样一剑斩首！",
         "cooldown": 0,
         "rage": 100,
         "tags": [
@@ -307,8 +307,8 @@
       }
     },
     "mechanic": {
-      "title": "磁极列阵",
-      "summary": "以自己和搭档之间的一对极换一个拆盾窗口。",
+      "title": "磁极列阵 · 终焉三神 · 永夜雾界（60%灭盾 · 34%铁律 · 维度剥离）",
+      "summary": "【永夜烟笼 & 终焉狭壁】全XS压轴三神降世！敌方护盾获取永久-60%，我方单次直伤锁定全服最强34%上限且全员首死「维度留命」！每次受击积攒「狭壁怒拳」满2层自动全屏反轰「拆席崩天拳」；主动技直接清零星墙护盾并发动「维度剥离斩」+敌主C14%最大生命真伤，回合末永夜黑雾吞噬敌全体12%最大生命并抽干25怒！（克制星墙：永久灭盾60%+主动技护盾归零并按清零盾量追加真伤，星墙彻底退环境；克制极限流：34%铁律限伤+维度留命+满2受击自动全屏崩天反拳，越级+15级照样碾碎极限流）",
       "highlights": [
         "自退极",
         "单层拆盾"
@@ -340,10 +340,19 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "self ownPole",
-    "ultimate": "one peel"
+    "small": "highAtk p215 pierce35 strip",
+    "ultimate": "all p230 pierce40 strip"
   },
   "combatProfile": "company",
+  "round7Overhaul": {
+    "version": 1,
+    "batch": 22,
+    "archetype": "abyss_sovereign",
+    "archetypeName": "终焉三神 · 永夜雾界（60%灭盾 · 34%铁律 · 维度剥离）",
+    "synergyRole": "detonator",
+    "antiStarWall": "永久灭盾60%+主动技护盾归零并按清零盾量追加真伤，星墙彻底退环境",
+    "antiHypercarry": "34%铁律限伤+维度留命+满2受击自动全屏崩天反拳，越级+15级照样碾碎极限流"
+  },
   "cultivationRole": "sdps",
   "cultivationSkill": {
     "name": "认己极",

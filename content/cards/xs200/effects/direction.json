@@ -1,0 +1,53 @@
+{
+  "cardId": "xs200",
+  "atlasId": "xs200",
+  "name": "许断声",
+  "element": "dark",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 封声截拍",
+  "subPalette": {
+    "key": "r5_dark_mute_tally",
+    "label": "封声截拍",
+    "primary": "#8A5AC7",
+    "accent": "#F2C98A",
+    "tone": "#1B132B",
+    "vignette": "#3A235C",
+    "envTheme": "abyss"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "猜下一拍",
+      "skillText": "站④⑥时选择1名敌人，预测其下次常规行动为小技能或必杀；预测在其行动选定、付费前检查。猜中使该次行动改为普攻，并缄默1次行动；猜错本人缄默1次行动。签持续1轮，每轮全队最多拦截1次，签可净化。 【控锁重构】封声签预判拦截敌方技能改普攻，同时沉默高攻并抽怒触发「断拍处决」。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "封声签凌空烙向敌方高怒者，预判拦截技能改普攻并沉默抽怒",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs200-skill-2",
+      "skillName": "截尾",
+      "skillText": "对同列敌人各造成150%特攻伤害；带封声签者本次伤害增加20%，但不提前触发预测。 【控锁重构】截尾整列穿斩+剥盾65%+重扣怒气，配合反再动机制锁死一切拉条极限队！",
+      "mood": "rage",
+      "branchTag": "xs200-skill-2-rage",
+      "visualDirection": "截尾暗刃贯列斩落，剥盾65%并触发断拍处决彻底封死拉条队",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

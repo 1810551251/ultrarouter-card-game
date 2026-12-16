@@ -1,0 +1,53 @@
+{
+  "cardId": "xs057",
+  "atlasId": "xs057",
+  "name": "郦还声",
+  "element": "water",
+  "role": "support",
+  "batch": 13,
+  "archetype": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾）",
+  "mechanic": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾） · 铜羽回潮",
+  "subPalette": {
+    "key": "r6_water_bronze_feather",
+    "label": "铜羽回潮",
+    "primary": "#45CCB8",
+    "accent": "#FFF0B8",
+    "tone": "#112E2B",
+    "vignette": "#205952",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "扶起两声",
+      "skillText": "各恢复 60% 特攻；最低怒气的两名友方各 +15 怒气，排除郦还声本人。 【血潮重构】A卡神奶！扶起两声群疗回怒并铺潮湿触发「血潮溃堤」碎盾禁疗！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "清翠回潮声浪为全队翠绿回血回怒，同步泼洒潮湿引爆血潮",
+      "durationMs": 2400,
+      "hitTimes": [
+        1180
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs057-skill-2",
+      "skillName": "铜羽止争",
+      "skillText": "敌人双攻 -20% 持续 1 回合；我方当前怒气最高者 +25 怒气（不含郦还声），不造成直接伤害。 【血潮重构】铜羽止争全队大额回血授潮息盾，引爆血潮溃堤终结星墙！",
+      "mood": "normal",
+      "branchTag": "xs057-skill-2-normal",
+      "visualDirection": "铜羽止争暖辉护阵授潮息盾，助全队血潮狂意持续飙升",
+      "durationMs": 3440,
+      "hitTimes": [
+        1740
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

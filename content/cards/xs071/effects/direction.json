@@ -1,0 +1,53 @@
+{
+  "cardId": "xs071",
+  "atlasId": "xs071",
+  "name": "祝掩灯",
+  "element": "star",
+  "role": "control",
+  "batch": 9,
+  "archetype": "宿命控锁（控+控 · 窒息链与断再动）",
+  "mechanic": "宿命控锁（控+控 · 窒息链与断再动） · 错认迷灯",
+  "subPalette": {
+    "key": "r5_star_mistaken_lamp",
+    "label": "错认迷灯",
+    "primary": "#C991F2",
+    "accent": "#FFE8A3",
+    "tone": "#211738",
+    "vignette": "#452E73",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "错认",
+      "skillText": "各 120% 特攻，55% 混乱 1 回合；混乱失败的目标，回响 +1 层。 【控锁重构】错认迷灯混乱敌方后排与最高攻（让极限核反手劈队友！）并扣怒触发「断拍处决」。",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "迷幻星灯照向敌方后排，令极限流主C陷入混乱与回响漩涡",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs071-skill-2",
+      "skillName": "同席",
+      "skillText": "各 140% 特攻，60% 沉默 1 回合；开始维持歌场 2 次行动，期间自身不能普攻回怒。 【控锁重构】同席全场沉默混乱+剥盾65%，引爆多目标「断拍处决」真伤并全队回怒！",
+      "mood": "rage",
+      "branchTag": "xs071-skill-2-rage",
+      "visualDirection": "同席千灯齐暗齐明，全场沉默剥盾并触发多目标断拍处决真伤",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

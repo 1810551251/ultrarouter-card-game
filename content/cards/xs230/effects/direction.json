@@ -1,0 +1,53 @@
+{
+  "cardId": "xs230",
+  "atlasId": "xs230",
+  "name": "卢照径",
+  "element": "star",
+  "role": "support",
+  "batch": 20,
+  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
+  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 三路星辉",
+  "subPalette": {
+    "key": "r7_star_three_paths",
+    "label": "三路星辉",
+    "primary": "#B09CF5",
+    "accent": "#FFF5C2",
+    "tone": "#1C193B",
+    "vignette": "#3B3478",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "照三路",
+      "skillText": "本人⑤时选择光环1种持续2轮：增伤15%、直接减伤15%、每轮末回复目标最大生命5%。直接辐射②④⑥，不含本人；同队只能1种光环。 【时劫重构】照三路展开全阵光环并持续劈落「晴空落雷」碎盾70%与减速抽怒！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "照三路展开全阵光环并持续劈落晴空落雷碎盾70%与减速抽怒",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs230-skill-2",
+      "skillName": "三路星辉",
+      "skillText": "【时劫重构】【觉醒必杀】三路星辉！全队大幅回血授盾，驱动「时劫偷回」与轮末时债复利核爆！",
+      "mood": "normal",
+      "branchTag": "xs230-skill-2-normal",
+      "visualDirection": "三路星辉全队回血授盾，驱动时劫偷回与回合末时债复利核爆",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

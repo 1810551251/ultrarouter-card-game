@@ -1,0 +1,53 @@
+{
+  "cardId": "xs142",
+  "atlasId": "xs142",
+  "name": "叶刻湾",
+  "element": "steel",
+  "role": "tank",
+  "batch": 21,
+  "archetype": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
+  "mechanic": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩） · 刻湾卸重",
+  "subPalette": {
+    "key": "r7_steel_hull_ram",
+    "label": "刻湾卸重",
+    "primary": "#789EC2",
+    "accent": "#FFE09E",
+    "tone": "#16222E",
+    "vignette": "#2B445C",
+    "envTheme": "magnet_forge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "钝角顶舱",
+      "skillText": "180% 物攻，自身嘲讽 1 次行动；期间首个物理暴击伤害改为普通伤害。 【磁狱重构】钝角顶舱重甲顶阵（36%限伤）+30%破甲重撞，引爆九宫暗桩碎盾！",
+      "mood": "calm",
+      "branchTag": "skill-calm",
+      "visualDirection": "钝角顶舱重甲顶阵（36%限伤）+30%破甲重撞，引爆九宫暗桩碎盾",
+      "durationMs": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs142-skill-2",
+      "skillName": "卸重前冲",
+      "skillText": "各 200% 物攻；受攻击最少的前排敌人 70% 概率眩晕，仅选一个。 【磁狱重构】卸重前冲全速撞穿星墙护壁，75%磁暴传伤直震后排主核眩晕！",
+      "mood": "rage",
+      "branchTag": "xs142-skill-2-rage",
+      "visualDirection": "卸重前冲全速撞穿星墙护壁，75%磁暴传伤直震后排主核眩晕",
+      "durationMs": 3540,
+      "hitTimes": [
+        1820
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

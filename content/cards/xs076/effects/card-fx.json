@@ -1,0 +1,101 @@
+{
+  "cardId": "xs076",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "entries": [
+    {
+      "name": "曲泊金",
+      "skillKey": "skill",
+      "skillName": "首嗅",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs076-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs076_crimson_hunt",
+      "palette": {
+        "primary": "#EB5244",
+        "accent": "#FFD6A8",
+        "tone": "#2B1516",
+        "vignette": "#632325"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1516",
+        "vignette": "#632325",
+        "rim": "#FF8275",
+        "accent": "#FFD6A8",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        900,
+        1500,
+        2100
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "曲泊金",
+      "skillKey": "xs076-skill-2",
+      "skillName": "封足",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs076-ult-default",
+      "file": "assets/fx/sequence-v2/xs076-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs076_crimson_hunt",
+      "palette": {
+        "primary": "#EB5244",
+        "accent": "#FFD6A8",
+        "tone": "#2B1516",
+        "vignette": "#632325"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1516",
+        "vignette": "#632325",
+        "rim": "#FF8275",
+        "accent": "#FFD6A8",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3300,
+      "hitTimes": [
+        1661
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

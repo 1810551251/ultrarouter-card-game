@@ -16,8 +16,8 @@ import (
 	"github.com/QuantumNous/new-api/common"
 )
 
-//go:embed catalogs/gacha_tower_runtime.json
-var gachaTowerRuntimeJSON []byte
+//go:embed catalogs/gacha_tower_design.json
+var gachaTowerDesignJSON []byte
 
 type GachaTowerOption struct {
 	ID   string `json:"id"`
@@ -42,7 +42,6 @@ type GachaTowerDesign struct {
 	Blessings  []GachaTowerOption   `json:"blessings"`
 	Routes     []GachaTowerOption   `json:"routes"`
 	Floors     []GachaTowerFloor    `json:"-"`
-	Scripts    []string             `json:"-"`
 }
 type GachaTowerDifficulty struct {
 	PressurePerLevel  float64 `json:"pressurePerLevel"`
@@ -56,15 +55,12 @@ var gachaTowerDesign = func() GachaTowerDesign {
 		Blessings  []GachaTowerOption   `json:"blessings"`
 		Routes     []GachaTowerOption   `json:"routes"`
 		Floors     []GachaTowerFloor    `json:"floors"`
-		Scripts    []string             `json:"scripts"`
 	}
-	if common.Unmarshal(gachaTowerRuntimeJSON, &raw) != nil || raw.Version != "tower-2" || len(raw.Floors) != 500 || len(raw.Routes) != 3 || len(raw.Blessings) != 4 || len(raw.Scripts) < 20 {
-		panic("invalid tower runtime")
+	if common.Unmarshal(gachaTowerDesignJSON, &raw) != nil || raw.Version != "tower-2" || len(raw.Floors) != 500 || len(raw.Routes) != 3 || len(raw.Blessings) != 4 {
+		panic("invalid tower design")
 	}
-	return GachaTowerDesign{Version: raw.Version, Difficulty: raw.Difficulty, Blessings: raw.Blessings, Routes: raw.Routes, Floors: raw.Floors, Scripts: raw.Scripts}
+	return GachaTowerDesign{Version: raw.Version, Difficulty: raw.Difficulty, Blessings: raw.Blessings, Routes: raw.Routes, Floors: raw.Floors}
 }()
-
-var gachaTowerWorkerScripts = encodeGachaWorkerScripts(gachaTowerDesign.Scripts)
 
 func towerRouteChoice(t *GachaTowerState, item string) error {
 	parts := strings.Split(item, ":")
@@ -123,7 +119,7 @@ func towerEquipment(own *GachaOwnedGirl) (map[string]any, error) {
 			}
 			// Native attributes already include legacy equipment. Only current
 			// identities carry the newer triggered effects into the shared engine.
-			if retiredQuality(item.Quality) || item.ChipV4 == nil && item.Gem == nil {
+			if item.ChipV4 == nil && item.Gem == nil {
 				continue
 			}
 			items[i] = x
@@ -135,14 +131,12 @@ func towerEquipment(own *GachaOwnedGirl) (map[string]any, error) {
 		if !ok {
 			return nil, ErrGachaRunState
 		}
-		if !retiredQuality(i.Quality) {
-			row["curio"] = map[string]any{"template": i.Template, "quality": i.Quality, "level": i.Level, "rank": i.Rank, "modules": i.Modules, "open": i.Open}
-		}
+		row["curio"] = map[string]any{"template": i.Template, "quality": i.Quality, "level": i.Level, "rank": i.Rank, "modules": i.Modules, "open": i.Open}
 	}
-	if own.ChipResonance != "" && !retiredQuality(own.ChipResonance) {
+	if own.ChipResonance != "" {
 		row["chipResonance"] = own.ChipResonance
 	}
-	if own.GemResonance != "" && !retiredQuality(own.GemResonance) {
+	if own.GemResonance != "" {
 		row["gemResonance"] = own.GemResonance
 	}
 	if len(own.ChipProtocols) > 0 {
@@ -150,12 +144,6 @@ func towerEquipment(own *GachaOwnedGirl) (map[string]any, error) {
 	}
 	return row, nil
 }
-
-// Bound concurrent child processes and total runtime. A worker error returns an
-// error to the transaction, so it never consumes a run or grants a win.
-var towerWorkerSlots = make(chan struct{}, 2)
-
-const towerNodeBootstrap = `const fs=require('node:fs'),vm=require('node:vm');const p=JSON.parse(fs.readFileSync(0,'utf8'));const h={console:{log(){},warn(){},error(){}},addEventListener(){}};h.window=h;h.globalThis=h;const c=vm.createContext(h);for(const s of p.scripts)vm.runInContext(s,c,{timeout:5000});c.request=p.request;const result=vm.runInContext('FrostTowerServer.simulate(request)',c,{timeout:20000});process.stdout.write(JSON.stringify(result));`
 
 func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 	if t.Locked == nil || len(t.Locked.Squad) != 6 {
@@ -192,7 +180,7 @@ func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 		}
 		request["starGrowthRules"] = rules
 	}
-	data, err := runGachaBattleWorker(towerNodeBootstrap, gachaTowerWorkerScripts, request)
+	data, err := runGachaBattleWorker("tower", request)
 	if err != nil {
 		return nil, err
 	}

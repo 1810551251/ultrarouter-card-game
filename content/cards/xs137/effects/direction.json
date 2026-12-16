@@ -1,0 +1,53 @@
+{
+  "cardId": "xs137",
+  "atlasId": "xs137",
+  "name": "梅尽弦",
+  "element": "ice",
+  "role": "control",
+  "batch": 2,
+  "upgradedToRound4Std": true,
+  "mechanic": "逆梳成霜铺寒意 · 三叠封步冻结控场与冰盾",
+  "subPalette": {
+    "key": "b02_xs137_frost_comb",
+    "label": "逆梳玄冰",
+    "primary": "#5ECBF5",
+    "accent": "#F0FBFF",
+    "tone": "#132C42",
+    "vignette": "#22547D",
+    "envTheme": "frost_mirror"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "逆梳成霜",
+      "skillText": "【铺开寒意】对前排各造成130%特攻，并添加2层寒意；目标已有潮湿时按统一规则再加1层，每技能最多一次。达到3层后消耗3层，以75%基础概率冰冻1次行动；即使冻结抵抗也不返还寒意。\n【不重复封冻】已冰冻的目标不再加寒意，改为减少10怒气；有控制保护者仍可获得寒意与减速，但不能在保护期间再次冻结。一次技能无效会阻止该目标全部伤害与状态。",
+      "mood": "fury",
+      "visualDirection": "玄冰霜梳逆掠前排，寒雾如丝缠绕目标急剧叠寒并凝结霜花",
+      "durationMs": 3600,
+      "hitTimes": [
+        1500,
+        2200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs137-skill-2",
+      "skillName": "三叠封步",
+      "skillText": "【锁住威胁】消耗100怒气，主目标受到230%特攻，并以80%基础概率冰冻1次行动；同列另一人受到150%特攻与1层寒意。主目标已经冰冻时不延长控制，改为额外失去20怒气。\n【压速留路】主目标有控制保护时不判冰冻，只添加1层寒意；该追加仍遵守潮湿每技能最多加1层。冻结成功后不自动用物理追击打碎冰，给队伍留下选择破冰时机的空间。",
+      "mood": "rage",
+      "visualDirection": "全屏霜纹封锁，三重六角玄冰封印层叠镇落将目标彻底冰封并激荡冰镜护辉",
+      "durationMs": 3600,
+      "hitTimes": [
+        1850,
+        2450
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

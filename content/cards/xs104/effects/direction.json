@@ -1,0 +1,53 @@
+{
+  "cardId": "xs104",
+  "atlasId": "xs104",
+  "name": "芒织雨",
+  "element": "plant",
+  "role": "assault",
+  "batch": 13,
+  "archetype": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾）",
+  "mechanic": "绯血斩潮（流血+潮湿 · 血潮溃堤穿盾） · 逆丛穿隙",
+  "subPalette": {
+    "key": "r6_plant_briar_rain",
+    "label": "逆丛穿隙",
+    "primary": "#42BF78",
+    "accent": "#FF7A8F",
+    "tone": "#122B1E",
+    "vignette": "#2D4A3B",
+    "envTheme": "astral_jade"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "逆丛",
+      "skillText": "造成 150% 物攻，添加 1 层流血；自身下次反击 +30% 物攻，2 回合内有效。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【血潮重构】A卡流血手！逆丛铺满流血与重伤并触发「血潮溃堤」碎盾55%！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "逆丛血棘钻入护盾缝隙挂满流血重伤，削减星墙厚度",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs104-skill-2",
+      "skillName": "穿隙",
+      "skillText": "造成 240% 物攻，目标有数值护盾时无视其 25% 吸收量；不绕过技能无效。 【血潮重构】穿隙血藤穿透防线碎盾75%，协同全队血潮狂意集火收割！",
+      "mood": "rage",
+      "branchTag": "xs104-skill-2-rage",
+      "visualDirection": "穿隙千藤化作翡翠绯雨贯阵爆发，血潮溃堤收割全场",
+      "durationMs": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

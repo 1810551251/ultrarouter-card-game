@@ -1,0 +1,98 @@
+{
+  "cardId": "xs151",
+  "batch": 11,
+  "entries": [
+    {
+      "name": "罗茴",
+      "skillKey": "skill",
+      "skillName": "摸尾牌",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs151-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch11.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_steel_iron_tongue",
+      "palette": {
+        "primary": "#8BA0BF",
+        "accent": "#FFD08A",
+        "tone": "#1B222E",
+        "vignette": "#36445C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1B222E",
+        "vignette": "#36445C",
+        "rim": "#B5C7E0",
+        "accent": "#FFD08A",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2440,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "罗茴",
+      "skillKey": "xs151-skill-2",
+      "skillName": "收铁舌",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs151-ult-default",
+      "file": "assets/fx/sequence-v2/xs151-skill-2-batch11.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_steel_iron_tongue",
+      "palette": {
+        "primary": "#8BA0BF",
+        "accent": "#FFD08A",
+        "tone": "#1B222E",
+        "vignette": "#36445C"
+      },
+      "env": {
+        "theme": "magnet_forge",
+        "tone": "#1B222E",
+        "vignette": "#36445C",
+        "rim": "#B5C7E0",
+        "accent": "#FFD08A",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

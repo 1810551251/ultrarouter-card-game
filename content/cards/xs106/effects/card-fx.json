@@ -1,0 +1,98 @@
+{
+  "cardId": "xs106",
+  "batch": 16,
+  "entries": [
+    {
+      "name": "任迟沙",
+      "skillKey": "skill",
+      "skillName": "慢潮光",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs106-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch16.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_water_slow_sand",
+      "palette": {
+        "primary": "#4AA8D9",
+        "accent": "#E0F7FF",
+        "tone": "#112638",
+        "vignette": "#1F4B6E"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#112638",
+        "vignette": "#1F4B6E",
+        "rim": "#7DC8F2",
+        "accent": "#E0F7FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "任迟沙",
+      "skillKey": "xs106-skill-2",
+      "skillName": "到拍碰",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs106-ult-default",
+      "file": "assets/fx/sequence-v2/xs106-skill-2-batch16.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_water_slow_sand",
+      "palette": {
+        "primary": "#4AA8D9",
+        "accent": "#E0F7FF",
+        "tone": "#112638",
+        "vignette": "#1F4B6E"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#112638",
+        "vignette": "#1F4B6E",
+        "rim": "#7DC8F2",
+        "accent": "#E0F7FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3500,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

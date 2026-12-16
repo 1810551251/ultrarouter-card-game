@@ -1,0 +1,53 @@
+{
+  "cardId": "xs107",
+  "atlasId": "xs107",
+  "name": "舒皂白",
+  "element": "water",
+  "role": "control",
+  "batch": 16,
+  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
+  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 洗力金滑",
+  "subPalette": {
+    "key": "r6_water_soap_glaze",
+    "label": "洗力金滑",
+    "primary": "#52BFE0",
+    "accent": "#FFF2B8",
+    "tone": "#122B36",
+    "vignette": "#215469",
+    "envTheme": "tide_surge"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "洗力",
+      "skillText": "各造成 110% 特攻，双攻 -20% 持续 2 回合；给友方最低生命者净化 1 个减益。 【霜时重构】洗力大幅削弱敌方双攻+减速35%+「绝对时滞」碎盾55%，砍废极限主C！",
+      "mood": "fury",
+      "branchTag": "skill-fury",
+      "visualDirection": "洗力大幅削弱敌方双攻+35%减速碎盾，直接砍废极限主C输出",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs107-skill-2",
+      "skillName": "金滑",
+      "skillText": "造成 180% 特攻，物攻 -40%1回合；潮湿存在时洗去潮湿并恢复其物攻减益（不造成额外伤害）。 【霜时重构】金滑锁死最高攻降攻冻结+抽怒18，令满练核打不出伤害！",
+      "mood": "rage",
+      "branchTag": "xs107-skill-2-rage",
+      "visualDirection": "金滑锁死敌方最高攻降攻强冻+抽怒18，令满练核毫无威胁",
+      "durationMs": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}

@@ -1,0 +1,98 @@
+{
+  "cardId": "xs263",
+  "batch": 8,
+  "entries": [
+    {
+      "name": "段跳鸢",
+      "skillKey": "skill",
+      "skillName": "搭冰桥",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs263-skill-default",
+      "file": "assets/fx/sequence-v2/skill-batch08.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_ice_bridge",
+      "palette": {
+        "primary": "#5CE0FF",
+        "accent": "#FFE169",
+        "tone": "#13273D",
+        "vignette": "#244A75"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#13273D",
+        "vignette": "#244A75",
+        "rim": "#8FEBFF",
+        "accent": "#FFE169",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    },
+    {
+      "name": "段跳鸢",
+      "skillKey": "xs263-skill-2",
+      "skillName": "跨两岸",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "sheet",
+      "slug": "xs263-ult-default",
+      "file": "assets/fx/sequence-v2/xs263-skill-2-batch08.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_ice_bridge",
+      "palette": {
+        "primary": "#5CE0FF",
+        "accent": "#FFE169",
+        "tone": "#13273D",
+        "vignette": "#244A75"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#13273D",
+        "vignette": "#244A75",
+        "rim": "#8FEBFF",
+        "accent": "#FFE169",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3520,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      }
+    }
+  ]
+}

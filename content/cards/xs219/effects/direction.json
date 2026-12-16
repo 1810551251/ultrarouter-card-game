@@ -1,0 +1,52 @@
+{
+  "cardId": "xs219",
+  "atlasId": "xs219",
+  "name": "隋望远",
+  "element": "star",
+  "role": "caster",
+  "batch": 6,
+  "mechanic": "阵位⑥照准一环叠瞄准 · 三环落星必暴狙杀",
+  "subPalette": {
+    "key": "star_observatory_gold",
+    "label": "三环落星",
+    "primary": "#8B7AE8",
+    "accent": "#FFE494",
+    "tone": "#181A3D",
+    "vignette": "#33367A",
+    "envTheme": "starfield"
+  },
+  "skills": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "照准一环",
+      "skillText": "站⑥时选择敌方1人并获得1层瞄准，上限3；这次不造成伤害、不回怒。下一轮仍选同人可继续叠层，换目标清空后从1层开始。目标换位默认清空，阵亡也清空。",
+      "mood": "normal",
+      "branchTag": "skill-normal",
+      "visualDirection": "观星铜金准星在敌影胸前逐层锁定，靛紫星轨收束刻下璀璨瞄准环",
+      "durationMs": 2420,
+      "hitTimes": [
+        1200
+      ],
+      "scope": "targets"
+    },
+    "ultimate": {
+      "skillKey": "xs219-skill-2",
+      "skillName": "三环落星",
+      "skillText": "至少3层瞄准时消耗全部层数，对该目标造成280%特攻伤害并必定暴击；可越过前排但仍受嘲讽。不足3层时不能使用，不扣怒气。",
+      "mood": "rage",
+      "branchTag": "xs219-skill-2-rage",
+      "visualDirection": "全屏沉入深空观星台，三道星环同轴对齐，一颗耀眼金紫坠星贯空直落精准必暴",
+      "durationMs": 3650,
+      "hitTimes": [
+        1950
+      ],
+      "scope": "shared"
+    }
+  },
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png"
+  ],
+  "status": "in_progress"
+}
