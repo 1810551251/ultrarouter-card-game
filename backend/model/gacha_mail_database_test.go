@@ -72,17 +72,34 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		require.Equal(t, 600, upgraded.Gold)
 		require.Equal(t, 2, upgraded.GoldUnitVersion)
 	})
-	t.Run("sub_unit_balance_rounds_down_once", func(t *testing.T) {
+	t.Run("unversioned_base_unit_preserves_balance_inbox_outbox_and_investment", func(t *testing.T) {
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
 		state.Gold, state.GoldUnitVersion = 9_999, 0
 		state.CardInvestmentEdition = 1
+		card := state.Squad[0]
+		state.Girls[card].Investment = &model.GachaCardInvestment{Paid: map[string]int{"gold": 17}}
+		state.Mailbox.Messages = append(state.Mailbox.Messages, &model.GachaMailMessage{
+			ID: "unversioned-inbox", CreatedAt: now.UnixMilli(), Resources: map[string]int{"gold": 23},
+		})
 		seedGachaState(t, user.Id, state)
+		require.NoError(t, model.DB.Create(&model.GachaCompetitionMail{
+			UserID: user.Id, ID: "unversioned-outbox", Title: "Old reward", SettledAt: now.UnixMilli(),
+			Resources: model.GachaDocument(`{"gold":29,"gem_choice_chest_radiant":1}`),
+		}).Error)
 		for range 2 {
 			upgraded := gachaState(t, user.Id, now)
-			require.Zero(t, upgraded.Gold)
+			require.Equal(t, 9_999, upgraded.Gold)
 			require.Equal(t, 2, upgraded.GoldUnitVersion)
+			require.Equal(t, 17, upgraded.Girls[card].Investment.Paid["gold"])
 		}
+		inbox, err := model.ApplyGachaAction(user.Id, command("mail_claim", "unversioned-inbox"), now)
+		require.NoError(t, err)
+		require.Equal(t, 10_022, inbox.Save.Gold)
+		outbox, err := model.ApplyGachaAction(user.Id, command("mail_claim", "daily:competition:unversioned-outbox"), now)
+		require.NoError(t, err)
+		require.Equal(t, 10_051, outbox.Save.Gold)
+		require.Equal(t, state.Mats["gem_choice_chest_stellar"]+1, outbox.Save.Mats["gem_choice_chest_stellar"])
 	})
 	type attempt struct {
 		user   int

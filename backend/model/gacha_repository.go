@@ -194,16 +194,10 @@ func migrateGachaGold(state *GachaGameState) error {
 	if state.GoldUnitVersion != 0 && state.GoldUnitVersion != 1 {
 		return ErrGachaRunState
 	}
-	if state.GoldUnitVersion == 0 && state.CardInvestmentEdition >= gachaInvestmentEdition {
-		// Edition 3 was already written with the restored one-gold unit before
-		// the explicit balance marker was added.
-		state.GoldUnitVersion = gachaGoldUnitVersion
-		return nil
-	}
-	// The first 10,000x release wrote edition 2 ledgers before gold had a
-	// version field. Earlier unversioned inbox gifts used base amounts.
-	scaledInbox := state.GoldUnitVersion == 1 || state.CardInvestmentEdition == 2
-	if scaledInbox && state.Mailbox != nil {
+	// Pre-#28 saves and the restored unit both use base amounts. The preview
+	// that used scaled gold without a version marker wrote edition 2 ledgers.
+	scaled := state.GoldUnitVersion == 1 || state.CardInvestmentEdition == 2
+	if scaled && state.Mailbox != nil {
 		for _, message := range state.Mailbox.Messages {
 			if message == nil {
 				return ErrGachaRunState
@@ -216,7 +210,9 @@ func migrateGachaGold(state *GachaGameState) error {
 			}
 		}
 	}
-	state.Gold /= gachaLegacyGoldUnit
+	if scaled {
+		state.Gold /= gachaLegacyGoldUnit
+	}
 	state.GoldUnitVersion = gachaGoldUnitVersion
 	return nil
 }

@@ -58,6 +58,9 @@ func loadStarPassCode(data []byte) string {
 		panic(err)
 	}
 	code = strings.ToUpper(strings.TrimSpace(code))
+	if code == "" {
+		return ""
+	}
 	if _, exists := gachaLimitedCodes[code]; exists || !validStarPassCode(code) {
 		panic("无效的兑换码")
 	}

@@ -75,12 +75,16 @@ func syncGachaCompetitionMailbox(tx *gorm.DB, userID int, s *GachaGameState, now
 		if err := common.Unmarshal([]byte(mail.Resources), &resources); err != nil {
 			return false, err
 		}
+		if err := restoreEquipmentChests(resources); err != nil {
+			return false, err
+		}
 		switch mail.GoldUnitVersion {
-		case 0, 1:
+		case 0, gachaGoldUnitVersion:
+			// Unversioned outbox rewards were issued at the original gold unit.
+		case 1:
 			if err := convertGachaResourceGold(resources, gachaLegacyGoldUnit); err != nil {
 				return false, err
 			}
-		case gachaGoldUnitVersion:
 		default:
 			return false, ErrGachaRunState
 		}
