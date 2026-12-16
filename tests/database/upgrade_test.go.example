@@ -94,10 +94,16 @@ func reviewAccountAssets(state *model.GachaGameState) map[string]any {
 	return out
 }
 
-func reviewExpectedUpgradeAssets(t *testing.T, old *model.GachaGameState) map[string]any {
+func reviewExpectedUpgradeAssets(t *testing.T, old *model.GachaGameState, original json.RawMessage) map[string]any {
 	t.Helper()
+	// The fixture is also compiled against models that predate gold versioning.
+	var units struct {
+		Gold       int `json:"gold_unit_version"`
+		Investment int `json:"card_investment_edition"`
+	}
+	require.NoError(t, json.Unmarshal(original, &units))
 	expected := reviewAccountAssets(old)
-	if old.GoldUnitVersion == 1 || (old.GoldUnitVersion == 0 && old.CardInvestmentEdition == 2) {
+	if units.Gold == 1 || (units.Gold == 0 && units.Investment == 2) {
 		expected["gold"] = float64(old.Gold / 10_000)
 		mailbox := expected["mailbox"].(map[string]any)
 		if messages, ok := mailbox["messages"].([]any); ok {
@@ -278,7 +284,7 @@ func TestReviewUpgradeLegacy(t *testing.T) {
 					var old model.GachaGameState
 					require.NoError(t, json.Unmarshal(record.Save, &old))
 					state := gachaState(t, record.ID, now)
-					require.Equal(t, reviewExpectedUpgradeAssets(t, &old), reviewAccountAssets(state), "upgrade applies the documented gold and gem conversions")
+					require.Equal(t, reviewExpectedUpgradeAssets(t, &old, record.Save), reviewAccountAssets(state), "upgrade applies the documented gold and gem conversions")
 					again := gachaState(t, record.ID, now)
 					require.Equal(t, reviewAccountAssets(state), reviewAccountAssets(again), "normalization is idempotent")
 					firstJSON, err := json.Marshal(state)
