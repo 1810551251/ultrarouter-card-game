@@ -37,7 +37,7 @@ function choiceChestOption(spec, choice, slot = 1) {
     return {id:choice,name:info.name,quality:info.quality,detail:Store.profile.items.items[choice]?.use || '用于技能觉醒，每份增加1枚契约印。'};
   }
   const family = (spec.rules.families || spec.rules.templates)[choice];
-  const quality = spec.minimum_quality ? spec.rules.qualities[family.core ? 3 : 0].id : spec.item.quality;
+  const quality = spec.item.quality;
   let id, detail;
   if (spec.kind === 'gems') {
     const gem = gemTemplate(choice, quality);
@@ -52,7 +52,6 @@ function choiceChestOption(spec, choice, slot = 1) {
     id = `curio_${choice}`;
     detail = CURIO_KINDS[family.kind] || '奇物';
   }
-  if (spec.minimum_quality) detail = `${ITEM_QUALITY_NAMES[quality]} · ${detail}`;
   return {id, name:family.name, detail, quality};
 }
 
@@ -81,7 +80,7 @@ function renderChoiceChest() {
   const cards = spec.kind === 'cards', materials = spec.kind === 'materials', searchable = cards || materials;
   const spent = materials ? view.quantity : 1;
   const confirmText = count > 0 ? `确认自选 · 消耗 ${spent} 个${materials?'礼包':'宝箱'}` : '暂无宝箱';
-  const gradeText = spec.minimum_quality ? '所选品类的最低品质' : `${ITEM_QUALITY_NAMES[spec.item.quality]}品质`;
+  const gradeText = `${ITEM_QUALITY_NAMES[spec.item.quality]}品质`;
   showModal(`<h3>${esc(spec.item.name)}</h3><section class="choice-chest-dialog" data-choice-chest-id="${esc(view.id)}">
     <header class="choice-chest-intro">${itemIcon(view.id)}<div><b>${cards?`自选 ${spec.rarity} 整卡 ×1`:materials?'每个礼包自选 1 份培养材料':`自选一件 · ${esc(gradeText)}`}</b><p>持有 ${count} 个</p><small>${cards?esc(spec.item.use+spec.item.effect):materials?'支持批量选择同一种材料，确认后直接入库。':esc(spec.item.effect)}</small></div></header>
     ${spec.kind==='chips'?`<label class="choice-chest-slot">芯片位置<select data-choice-chest-slot aria-label="选择芯片位置">${Array.from({length:6},(_,i)=>`<option value="${i+1}" ${view.slot===i+1?'selected':''}>${i+1} 号位</option>`).join('')}</select></label>`:''}

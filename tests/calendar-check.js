@@ -20,19 +20,40 @@ test('monthly chests send only the server date and wait for a single accepted re
   const cell=()=>d.querySelector('[aria-current="date"]');
   assert.equal(d.querySelectorAll('[data-checkin-day]').length,31);
   assert.equal(d.querySelectorAll('[data-checkin-day]:enabled').length,1);
+  assert.equal(d.querySelector('.checkin-gold strong').textContent,'1,000');
+  assert.equal(d.querySelectorAll('[data-state="missed"]:disabled').length,15);
   assert.match(d.querySelector('[data-checkin-detail]').textContent,/10%.*暴击.*翻倍/);
   assert.match(d.querySelector('.rebate-banner').textContent,/1,045.*522/);
-  cell().click();cell().click();
+  const claim=()=>d.querySelector('[data-checkin-claim]');
+  claim().click();cell().click();claim().click();
+  assert.equal(claim().disabled,true);
   assert.equal(calls.length,1);assert.equal(calls[0].action,'checkin_claim');
   assert.deepEqual(calls[0].fields,{item_id:'2026-12-16'});
   assert.equal(cell().dataset.state,'ready');assert.equal(cell().disabled,true);
   assert.deepEqual(w.SAVE.checkins,{});
-  w.SAVE.checkins['2026-12-16']={gold:200,chip_xp_1:5};
+  w.SAVE.checkins['2026-12-16']={gold:1000,chip_xp_1:5};
   calls[0].resolve({save:w.SAVE});await new Promise(setImmediate);
   assert.equal(cell().dataset.state,'claimed');assert.match(cell().textContent,/✓/);
   assert.equal(d.querySelector('[data-checkin-badge]').hidden,true);
+  assert.equal(claim().disabled,true);
+  assert.equal(cell().getAttribute('aria-pressed'),'true');
   cell().click();assert.equal(calls.length,1);
   assert.match(d.querySelector('[data-checkin-detail]').textContent,/chip_xp_1/);
+});
+
+test('a received chest and older gold totals come from the recorded date', t=>{
+  const {w,d,calls}=calendarFixture(t);
+  w.SAVE.checkins={'2026-12-15':{gold:200,forge_ore:5},'2026-12-16':{gold:1000,chip_xp_1:6,chip_choice_chest_origin:1}};
+  w.renderCheckinBadge();
+  const detail=()=>d.querySelector('[data-checkin-detail]').textContent;
+  assert.match(detail(),/chip_choice_chest_origin/);
+  d.querySelector('[data-checkin-day="2026-12-15"]').click();
+  assert.match(detail(),/200/);
+  assert.doesNotMatch(detail(),/chip_choice_chest_origin/);
+  assert.equal(d.querySelector('.checkin-gold strong').textContent,'1,000');
+  d.querySelector('[aria-current="date"]').click();
+  assert.match(detail(),/chip_choice_chest_origin/);
+  assert.equal(calls.length,0);
 });
 
 test('account changes discard late check-in results and a stale month never sends the old date',async t=>{
@@ -55,6 +76,7 @@ test('a rejected claim does not mark a chest, and a previous day opens its exist
   d.querySelector('[aria-current="date"]').click();
   calls[0].resolve(null);await new Promise(setImmediate);
   assert.equal(d.querySelector('[aria-current="date"]').disabled,false);
+  assert.equal(d.querySelector('[data-checkin-claim]').disabled,false);
   d.querySelector('[data-checkin-day="2026-12-15"]').click();
   assert.match(d.querySelector('[data-checkin-detail]').textContent,/forge_ore/);
   assert.equal(calls.length,1);

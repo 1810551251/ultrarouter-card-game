@@ -20,49 +20,44 @@ func TestChoiceChestEveryQualityMatchesReward(t *testing.T) {
 			continue
 		}
 		count++
-		t.Run(id, func(t *testing.T) {
-			in := GachaActionIntent{RequestID: "11111111-1111-4111-8111-111111111111", Action: "choice_chest_open", ItemID: choiceChestString(id), Choice: choiceChestString(item.ChoiceChest.Choices[0])}
-			if item.ChoiceChest.Kind == "chips" {
-				in.Count = choiceChestInt(6)
-			}
-			if err := ValidateGachaAction(in); err != nil {
-				t.Fatal(err)
-			}
-			state := GachaGameState{Mats: map[string]int{id: 2}}
-			var result GachaActionResult
-			if err := applyGachaChoiceChest(&state, in, &result); err != nil {
-				t.Fatal(err)
-			}
-			if state.Mats[id] != 1 || len(result.ArtifactLoot) != 1 || result.ArtifactLoot[0].Quantity != 1 {
-				t.Fatal("one chest must produce exactly one item")
-			}
-			key := result.ArtifactLoot[0].ItemID
-			quality := item.Quality
-			switch item.Quality {
-			case "stellar", "apocalypse", "origin":
-				quality = "white"
-				if item.ChoiceChest.Kind == "gems" && gachaGems.Families[*in.Choice].Core || item.ChoiceChest.Kind == "chips" && gachaChips.Families[*in.Choice].Core {
-					quality = "purple"
+		for _, choice := range item.ChoiceChest.Choices {
+			t.Run(id+"/"+choice, func(t *testing.T) {
+				in := GachaActionIntent{RequestID: "11111111-1111-4111-8111-111111111111", Action: "choice_chest_open", ItemID: choiceChestString(id), Choice: choiceChestString(choice)}
+				if item.ChoiceChest.Kind == "chips" {
+					in.Count = choiceChestInt(6)
 				}
-			}
-			switch item.ChoiceChest.Kind {
-			case "gems":
-				reward, ok := parseGachaGemKey(key)
-				if !ok || reward.Quality != quality || reward.Family != *in.Choice || reward.Level != 1 || reward.Rank != 1 || state.GemInventory[key] != 1 {
-					t.Fatal("incorrect gem reward")
+				if err := ValidateGachaAction(in); err != nil {
+					t.Fatal(err)
 				}
-			case "chips":
-				reward, ok := parseGachaChipV4(key)
-				if !ok || reward.Quality != quality || reward.Family != *in.Choice || reward.ChipV4.Slot != 6 || state.ChipInventory[key] != 1 {
-					t.Fatal("incorrect chip reward")
+				state := GachaGameState{Mats: map[string]int{id: 2}}
+				var result GachaActionResult
+				if err := applyGachaChoiceChest(&state, in, &result); err != nil {
+					t.Fatal(err)
 				}
-			case "curios":
-				reward, ok := parseGachaCurio(key)
-				if !ok || reward.Quality != quality || reward.Template != *in.Choice || reward.Level != 1 || reward.Rank != 1 || state.CurioInventory[key] != 1 {
-					t.Fatal("incorrect curio reward")
+				if state.Mats[id] != 1 || len(result.ArtifactLoot) != 1 || result.ArtifactLoot[0].Quantity != 1 {
+					t.Fatal("one chest must produce exactly one item")
 				}
-			}
-		})
+				key := result.ArtifactLoot[0].ItemID
+				quality := item.Quality
+				switch item.ChoiceChest.Kind {
+				case "gems":
+					reward, ok := parseGachaGemKey(key)
+					if !ok || reward.Quality != quality || reward.Family != *in.Choice || reward.Level != 1 || reward.Rank != 1 || state.GemInventory[key] != 1 {
+						t.Fatal("incorrect gem reward")
+					}
+				case "chips":
+					reward, ok := parseGachaChipV4(key)
+					if !ok || reward.Quality != quality || reward.Family != *in.Choice || reward.ChipV4.Slot != 6 || state.ChipInventory[key] != 1 {
+						t.Fatal("incorrect chip reward")
+					}
+				case "curios":
+					reward, ok := parseGachaCurio(key)
+					if !ok || reward.Quality != quality || reward.Template != *in.Choice || reward.Level != 1 || reward.Rank != 1 || state.CurioInventory[key] != 1 {
+						t.Fatal("incorrect curio reward")
+					}
+				}
+			})
+		}
 	}
 	if count != 18 {
 		t.Fatalf("got %d chests, want 18", count)
@@ -101,7 +96,7 @@ func TestChoiceChestInvalidChoicesAndFields(t *testing.T) {
 func TestChoiceChestFailureDoesNotConsumeInventory(t *testing.T) {
 	id := "chip_choice_chest_origin"
 	in := GachaActionIntent{Action: "choice_chest_open", ItemID: &id, Choice: choiceChestString("quantum"), Count: choiceChestInt(1)}
-	chip, err := newGachaChip("quantum", "purple", 1)
+	chip, err := newGachaChip("quantum", "origin", 1)
 	if err != nil {
 		t.Fatal(err)
 	}

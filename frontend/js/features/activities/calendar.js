@@ -29,9 +29,9 @@ function openCheckinCalendar() {
   showModal(`<h3>每日签到</h3><section id="checkin-calendar" data-epoch="${Store.sessionEpoch}"></section>`);
   const panel = document.getElementById('checkin-calendar');
   panel.onclick = event => {
-    const control = event.target.closest('[data-checkin-day], [data-checkin-sync]');
+    const control = event.target.closest('[data-checkin-day], [data-checkin-claim], [data-checkin-sync]');
     if (!control || control.disabled || panel.busy) return;
-    const key = control.dataset.checkinDay;
+    const key = control.dataset.checkinDay || control.dataset.checkinClaim;
     if (!key) return submitCheckin(panel);
     if (SAVE.checkins?.[key]) return showCheckinReward(panel, key);
     if (key === checkinToday()) return submitCheckin(panel, key);
@@ -45,14 +45,19 @@ function showCheckinReward(panel, key) {
   const detail = panel.querySelector('[data-checkin-detail]');
   const reward = SAVE.checkins?.[key];
   if (!reward || !detail) return;
-  detail.innerHTML = `<b>${Number(key.slice(-2))} 日已签到</b>${itemRewards(reward)}`;
+  panel.querySelectorAll('[data-state="claimed"]').forEach(cell => {
+    cell.setAttribute('aria-pressed', String(cell.dataset.checkinDay === key));
+  });
+  detail.innerHTML = `<b>${key === panel.dataset.day ? '今日' : Number(key.slice(-2)) + ' 日'}已领</b>${itemRewards(reward)}`;
+  panel.parentElement.scrollTop = 0;
 }
 
 function renderCheckinCalendar(panel) {
   const day = checkinToday();
   panel.dataset.day = day;
   panel.dataset.savedDay = SAVE.daily.date;
-  panel.dataset.claimed = String(Boolean(SAVE.checkins?.[day]));
+  const received = SAVE.checkins?.[day];
+  panel.dataset.claimed = String(Boolean(received));
   if (!day || day !== SAVE.daily.date) {
     panel.innerHTML = '<p role="status">新一天的宝箱待同步</p><button type="button" class="harbor-link" data-checkin-sync>同步日历</button>';
     return;
@@ -65,18 +70,25 @@ function renderCheckinCalendar(panel) {
     const key = `${day.slice(0, 8)}${String(index + 1).padStart(2, '0')}`;
     const claimed = Boolean(SAVE.checkins?.[key]), today = key === day;
     if (claimed) signed++;
-    const status = claimed ? '已签到' : today ? '点击签到' : key < day ? '已错过' : '未开放';
-    const state = claimed ? 'claimed' : today ? 'ready' : 'locked';
+    const state = claimed ? 'claimed' : today ? 'ready' : key < day ? 'missed' : 'locked';
+    const status = {claimed:'已签到', ready:'点击签到', missed:'已错过', locked:'未开放'}[state];
     return `<button type="button" data-checkin-day="${key}" data-state="${state}" aria-label="${month}月${index + 1}日，${status}" title="${status}"
       ${index === 0 ? `style="grid-column-start:${start + 1}"` : ''} ${today ? 'aria-current="date"' : ''} ${today || claimed ? '' : 'disabled'}>
-      <span>${today ? '今天' : index + 1}</span>${rewardChestArt({tier:2, state})}${claimed ? '<i aria-hidden="true">✓</i>' : ''}
+      <span>${today ? '今天' : index + 1}</span>${state === 'missed' ? '' : rewardChestArt({tier:today ? 3 : 2, state})}${claimed ? '<i aria-hidden="true">✓</i>' : ''}
     </button>`;
   }).join('');
-  panel.innerHTML = `<header><strong>${year} 年 ${month} 月</strong><span>已签 ${signed} 天</span></header>
+  const gold = received?.gold ?? 1000;
+  panel.innerHTML = `<div class="checkin-hero">
+      <div class="checkin-gold"><img src="assets/gen/ui-coin.webp" alt="" width="56" height="56"><strong>${gold.toLocaleString('zh-CN')}</strong> 金币</div>
+      <button type="button" data-checkin-claim="${day}" ${received ? 'disabled' : ''}>${received ? '今日已签' : '立即签到'}</button>
+    </div>
+    <div class="checkin-detail" role="status" data-checkin-detail>
+      <span>随机加赠培养材料或召唤券</span><b>10% 暴击翻倍</b>
+    </div>
+    <header><strong>${year} 年 ${month} 月</strong><span>本月已签 <b>${signed}</b> 天</span></header>
     <div class="checkin-grid" role="group" aria-label="签到宝箱">${[...'一二三四五六日'].map(label => `<b>${label}</b>`).join('')}${cells}</div>
-    <div class="checkin-detail" role="status" data-checkin-detail>领取金币、培养材料或召唤券。10% 概率暴击，奖励翻倍</div>
-    <footer><span>北京时间每日 00:00 刷新</span><button type="button" class="harbor-link" data-checkin-sync>同步日历</button></footer>
-    ${goldRebateBanner(SAVE.festival?.day === 2)}`;
+    ${goldRebateBanner(SAVE.festival?.day === 2)}
+    <footer><span>北京时间每日 00:00 刷新</span><button type="button" class="harbor-link" data-checkin-sync>同步日历</button></footer>`;
   showCheckinReward(panel, day);
 }
 
@@ -85,6 +97,8 @@ async function submitCheckin(panel, day) {
   if (!current() || panel.busy || Store.mutationBusy) return;
   panel.busy = true;
   panel.setAttribute('aria-busy', 'true');
+  const claim = panel.querySelector('[data-checkin-claim]');
+  if (day && claim) claim.textContent = '领取中…';
   panel.querySelectorAll('button').forEach(button => { button.disabled = true; });
   try {
     if (day) {

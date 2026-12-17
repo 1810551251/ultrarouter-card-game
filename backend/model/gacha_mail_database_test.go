@@ -165,11 +165,11 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 		for _, owned := range []bool{true, false} {
 			user := gachaUser(t).Id
 			before := gachaState(t, user, now)
-			units := 5
+			bonus := 0
 			if owned {
 				before.Mailbox.Redeemed["limited:star_pass_unique"] = true
 				seedGachaState(t, user, before)
-				units++
+				bonus++
 			}
 			require.Equal(t, owned, model.HasStarPass(gachaState(t, user, now)))
 			response := gachaRequest(t, user, true, controller.ApplyGachaAction, command("redeem_code", uuid.NewString()))
@@ -182,36 +182,37 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 			require.Equal(t, owned, model.HasStarPass(paid.Save))
 			crit := 1
 			for _, drop := range paid.Drops {
-				if drop == "签到暴击！本次奖励翻倍" {
+				if drop == "签到暴击！随机补给翻倍" {
 					crit = 2
 					break
 				}
 			}
-			require.Equal(t, before.Gold+40*units*crit*testGoldUnit, paid.Save.Gold)
+			require.Equal(t, before.Gold+1000*testGoldUnit, paid.Save.Gold)
 			rewards := paid.Save.Checkins[before.Daily.Date]
-			require.Len(t, rewards, 2)
+			require.Equal(t, 1000*testGoldUnit, rewards["gold"])
+			chests := 0
 			for id, amount := range rewards {
-				if id != "gold" {
-					wantAmount := 1
-					switch id {
-					case "chip_xp_1", "gem_xp_1", "curio_xp_1", "training_ink", "forge_ore", "training_manual", "gear_rivet":
-						wantAmount = units
-					default:
-						if owned {
-							wantAmount++
-						}
-					}
-					if crit == 2 {
-						wantAmount *= crit
-					}
-					require.Equal(t, wantAmount, amount)
-					if id == "permits" {
-						require.Equal(t, before.Progression.Permits+amount, paid.Save.Progression.Permits)
-					} else {
-						require.Equal(t, before.Mats[id]+amount, paid.Save.Mats[id])
-					}
+				if id == "gold" {
+					continue
+				}
+				switch id {
+				case "gem_choice_chest_stellar", "chip_choice_chest_origin", "curio_choice_chest_apocalypse":
+					require.True(t, owned)
+					require.Equal(t, 1, amount)
+					chests++
+				case "chip_xp_1", "gem_xp_1", "curio_xp_1", "training_ink", "forge_ore", "training_manual", "gear_rivet":
+					require.Equal(t, (5+bonus)*crit, amount)
+				default:
+					require.Equal(t, (1+bonus)*crit, amount)
+				}
+				if id == "permits" {
+					require.Equal(t, before.Progression.Permits+amount, paid.Save.Progression.Permits)
+				} else {
+					require.Equal(t, before.Mats[id]+amount, paid.Save.Mats[id])
 				}
 			}
+			require.LessOrEqual(t, chests, 1)
+			require.Len(t, rewards, 2+chests)
 			replay, err := model.ApplyGachaAction(user, claim, now)
 			require.NoError(t, err)
 			assertGachaWireEqual(t, paid, replay)
@@ -220,6 +221,36 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 			restored := gachaState(t, user, now.AddDate(1, 0, 0))
 			require.Equal(t, owned, model.HasStarPass(restored))
 			require.Equal(t, paid.Save.Gold, restored.Gold)
+		}
+	})
+	t.Run("equipment_chest_inventory_replay", func(t *testing.T) {
+		user := gachaUser(t).Id
+		state := gachaState(t, user, now)
+		require.False(t, model.HasStarPass(state))
+		slot := 6
+		for _, test := range []struct {
+			id, choice, prefix string
+			count              *int
+		}{
+			{"gem_choice_chest_stellar", "ruby", "g2:ruby:stellar:", nil},
+			{"chip_choice_chest_origin", "quantum", "c4:quantum:origin:6:", &slot},
+			{"curio_choice_chest_apocalypse", "01", "c2:01:apocalypse:", nil},
+		} {
+			state.Mats[test.id] = 1
+			seedGachaState(t, user, state)
+			in := command("choice_chest_open", test.id)
+			in.Choice, in.Count = &test.choice, test.count
+			out, err := model.ApplyGachaAction(user, in, now)
+			require.NoError(t, err)
+			require.Len(t, out.ArtifactLoot, 1)
+			key := out.ArtifactLoot[0].ItemID
+			require.Contains(t, key, test.prefix)
+			replay, err := model.ApplyGachaAction(user, in, now)
+			require.NoError(t, err)
+			assertGachaWireEqual(t, out, replay)
+			state = gachaState(t, user, now)
+			require.Zero(t, state.Mats[test.id])
+			require.Equal(t, 1, state.GemInventory[key]+state.ChipInventory[key]+state.CurioInventory[key])
 		}
 	})
 	t.Run("online_rewards_skip_gaps_and_reset_at_midnight", func(t *testing.T) {

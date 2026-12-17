@@ -9,12 +9,16 @@ import (
 var ErrGachaCheckin = errors.New("daily check-in unavailable")
 
 const (
+	gachaCheckinGold            = 1000 * gachaGoldUnit
 	gachaCheckinRewardRollRange = 10_000
 	gachaCheckinCritRollRange   = 100
 	gachaCheckinCritChance      = 10
+	gachaCheckinChestRollRange  = 100
 )
 
-const gachaCheckinCritMessage = "签到暴击！本次奖励翻倍"
+const gachaCheckinCritMessage = "签到暴击！随机补给翻倍"
+
+var gachaCheckinChests = [...]string{"gem_choice_chest_stellar", "chip_choice_chest_origin", "curio_choice_chest_apocalypse"}
 
 type gachaCheckinReward struct {
 	ID     string
@@ -72,31 +76,38 @@ func claimGachaCheckin(s *GachaGameState, day string, out *GachaActionResult, no
 	if err != nil {
 		return err
 	}
-	return claimGachaCheckinWithRolls(s, day, out, now, rewardRoll, critRoll)
+	chestRoll := 0
+	if HasStarPass(s) {
+		chestRoll, err = gachaRandom(gachaCheckinChestRollRange)
+		if err != nil {
+			return err
+		}
+	}
+	return claimGachaCheckinWithRolls(s, day, out, now, rewardRoll, critRoll, chestRoll)
 }
 
-func claimGachaCheckinWithRolls(s *GachaGameState, day string, out *GachaActionResult, now time.Time, rewardRoll, critRoll int) error {
+func claimGachaCheckinWithRolls(s *GachaGameState, day string, out *GachaActionResult, now time.Time, rewardRoll, critRoll, chestRoll int) error {
 	if _, claimed := s.Checkins[day]; claimed || day != s.Daily.Date || day != gachaDay(now) {
 		return ErrGachaCheckin
 	}
-	if critRoll < 0 || critRoll >= gachaCheckinCritRollRange {
+	if critRoll < 0 || critRoll >= gachaCheckinCritRollRange || chestRoll < 0 || chestRoll >= gachaCheckinChestRollRange {
 		return ErrGachaIntent
 	}
 	reward, ok := gachaCheckinRewardAt(rewardRoll)
 	if !ok {
 		return ErrGachaIntent
 	}
-	hasStarPass := HasStarPass(s)
-	goldUnits, itemAmount := 5, reward.Amount
-	if hasStarPass {
-		goldUnits++
-		itemAmount++
+	rewards := map[string]int{"gold": gachaCheckinGold, reward.ID: reward.Amount}
+	if HasStarPass(s) {
+		rewards[reward.ID]++
+		if chestRoll < len(gachaCheckinChests) {
+			rewards[gachaCheckinChests[chestRoll]] = 1
+		}
 	}
-	critMultiplier := 1
-	if critRoll < gachaCheckinCritChance {
-		critMultiplier = 2
+	crit := critRoll < gachaCheckinCritChance
+	if crit {
+		rewards[reward.ID] *= 2
 	}
-	rewards := map[string]int{"gold": 40 * gachaGoldUnit * goldUnits * critMultiplier, reward.ID: itemAmount * critMultiplier}
 	if err := grantGachaDirectResources(s, rewards, out, now); err != nil {
 		return err
 	}
@@ -104,7 +115,7 @@ func claimGachaCheckinWithRolls(s *GachaGameState, day string, out *GachaActionR
 		s.Checkins = make(map[string]map[string]int)
 	}
 	s.Checkins[day] = rewards
-	if critMultiplier > 1 {
+	if crit {
 		out.Drops = append([]string{gachaCheckinCritMessage}, out.Drops...)
 	}
 	return nil

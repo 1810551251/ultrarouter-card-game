@@ -36,9 +36,9 @@ func TestCalendarCheckinDayAndMonth(t *testing.T) {
 	rewardRoll := 0
 	reward, ok := gachaCheckinRewardAt(rewardRoll)
 	require.True(t, ok)
-	require.NoError(t, claimGachaCheckinWithRolls(s, day, out, now, rewardRoll, gachaCheckinCritChance))
+	require.NoError(t, claimGachaCheckinWithRolls(s, day, out, now, rewardRoll, gachaCheckinCritChance, 0))
 	require.Len(t, s.Checkins[day], 2)
-	require.Equal(t, before+200*gachaGoldUnit, s.Gold)
+	require.Equal(t, before+1000*gachaGoldUnit, s.Gold)
 	require.Equal(t, reward.Amount, s.Checkins[day][reward.ID])
 	require.Len(t, out.Drops, 2)
 	require.ErrorIs(t, claimGachaCheckin(s, day, out, now), ErrGachaCheckin)
@@ -102,13 +102,12 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 		rewardID   string
 		starPass   bool
 		critRoll   int
-		wantGold   int
 		wantAmount int
 	}{
-		{name: "common", rewardID: "chip_xp_1", critRoll: 10, wantGold: 200, wantAmount: 5},
-		{name: "star pass common", rewardID: "gem_xp_1", starPass: true, critRoll: 10, wantGold: 240, wantAmount: 6},
-		{name: "star pass adds one voucher", rewardID: "limited_ticket", starPass: true, critRoll: 10, wantGold: 240, wantAmount: 2},
-		{name: "critical doubles pass voucher", rewardID: "curio_ticket", starPass: true, critRoll: gachaCheckinCritChance - 1, wantGold: 480, wantAmount: 4},
+		{name: "common", rewardID: "chip_xp_1", critRoll: 10, wantAmount: 5},
+		{name: "star pass common", rewardID: "gem_xp_1", starPass: true, critRoll: 10, wantAmount: 6},
+		{name: "star pass adds one voucher", rewardID: "limited_ticket", starPass: true, critRoll: 10, wantAmount: 2},
+		{name: "critical doubles pass voucher", rewardID: "curio_ticket", starPass: true, critRoll: gachaCheckinCritChance - 1, wantAmount: 4},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -122,8 +121,8 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 			}
 			beforeGold := state.Gold
 			out := &GachaActionResult{}
-			require.NoError(t, claimGachaCheckinWithRolls(state, day, out, now, findRoll(test.rewardID), test.critRoll))
-			require.Equal(t, beforeGold+test.wantGold*gachaGoldUnit, state.Gold)
+			require.NoError(t, claimGachaCheckinWithRolls(state, day, out, now, findRoll(test.rewardID), test.critRoll, 99))
+			require.Equal(t, beforeGold+1000*gachaGoldUnit, state.Gold)
 			require.Equal(t, test.wantAmount, state.Checkins[day][test.rewardID])
 			require.Len(t, state.Checkins[day], 2)
 			if test.critRoll < gachaCheckinCritChance {
@@ -133,6 +132,49 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestCheckinChestRolls(t *testing.T) {
+	now := time.Date(2028, 2, 28, 12, 0, 0, 0, gameZone)
+	for _, owned := range []bool{false, true} {
+		counts := map[string]int{}
+		for roll := range gachaCheckinChestRollRange {
+			s := newGachaState(now)
+			s.Mailbox = &GachaMailbox{Redeemed: map[string]bool{gachaStarPassMarker: owned}}
+			day, gold := s.Daily.Date, s.Gold
+			out := &GachaActionResult{}
+			require.NoError(t, claimGachaCheckinWithRolls(s, day, out, now, 0, 0, roll))
+			require.Equal(t, gold+1000*gachaGoldUnit, s.Gold)
+			require.Equal(t, 1000*gachaGoldUnit, s.Checkins[day]["gold"])
+			for id, n := range s.Checkins[day] {
+				if id == "gold" || id == "chip_xp_1" {
+					continue
+				}
+				require.Equal(t, 1, n)
+				require.Equal(t, n, s.Mats[id])
+				counts[id]++
+			}
+		}
+		if owned {
+			require.Equal(t, map[string]int{"gem_choice_chest_stellar": 1, "chip_choice_chest_origin": 1, "curio_choice_chest_apocalypse": 1}, counts)
+		} else {
+			require.Empty(t, counts)
+		}
+	}
+}
+
+func TestCheckinChestCapacity(t *testing.T) {
+	now := time.Now()
+	s := newGachaState(now)
+	s.Mailbox = &GachaMailbox{Redeemed: map[string]bool{gachaStarPassMarker: true}}
+	s.Mats[gachaCheckinChests[0]] = gachaMaxResource
+	gold, amount := s.Gold, s.Mats["chip_xp_1"]
+	out := &GachaActionResult{}
+	require.ErrorIs(t, claimGachaCheckinWithRolls(s, s.Daily.Date, out, now, 0, 0, 0), ErrGachaCapacity)
+	require.Empty(t, s.Checkins)
+	require.Empty(t, out.Drops)
+	require.Equal(t, gold, s.Gold)
+	require.Equal(t, amount, s.Mats["chip_xp_1"])
 }
 
 func TestCalendarGoldRebateBoundariesAndRefund(t *testing.T) {
