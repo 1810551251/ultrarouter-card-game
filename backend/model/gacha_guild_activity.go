@@ -15,6 +15,7 @@ type GachaGuildActivity struct {
 	Claimed       map[string]bool `json:"claimed"`
 	MissionClaims int             `json:"mission_claims"`
 	Contributions map[string]int  `json:"contributions"`
+	WarReward     string          `json:"war_reward,omitempty"`
 }
 
 type GachaGuildMissions struct {
@@ -50,6 +51,88 @@ type GachaGuildActivityView struct {
 	Missions     []GachaGuildActivityTask `json:"missions"`
 	Sources      []GachaGuildXPSource     `json:"sources"`
 	Contribution int                      `json:"contribution"`
+	War          GachaGuildWarTask        `json:"war"`
+	Tree         GachaGuildTreeView       `json:"tree"`
+}
+
+const guildWarContribution = 2
+
+type GachaGuildWarTask struct {
+	Edition      string `json:"edition"`
+	Registered   bool   `json:"registered"`
+	Rewarded     bool   `json:"rewarded"`
+	Contribution int    `json:"contribution"`
+}
+
+type GachaGuildWaterTier struct {
+	ID           string `json:"id"`
+	Name         string `json:"name"`
+	Gold         int    `json:"gold"`
+	BonusBP      int    `json:"bonus_bp"`
+	Score        int    `json:"score"`
+	Contribution int    `json:"contribution"`
+	Eligible     bool   `json:"eligible"`
+}
+
+type GachaGuildTreeView struct {
+	Unlocked bool                  `json:"unlocked"`
+	Watered  bool                  `json:"watered"`
+	BonusBP  int                   `json:"bonus_bp"`
+	Tiers    []GachaGuildWaterTier `json:"tiers"`
+}
+
+const (
+	guildTreeLevel    = 3
+	guildTreeStepBP   = 20
+	guildTreeMaxBonus = 300
+	guildTreeMaxBP    = guildTreeMaxBonus + (len(guildLevelXP)-guildTreeLevel)*guildTreeStepBP
+)
+
+var guildWaterTiers = [...]GachaGuildWaterTier{
+	{ID: "dew", Name: "晨露", Gold: 200 * gachaGoldUnit, BonusBP: 100, Score: 2, Contribution: 1},
+	{ID: "spring", Name: "清泉", Gold: 500 * gachaGoldUnit, BonusBP: 200, Score: 4, Contribution: 2},
+	{ID: "rain", Name: "星雨", Gold: 1000 * gachaGoldUnit, BonusBP: guildTreeMaxBonus, Score: 6, Contribution: 3},
+}
+
+func guildTreeView(state *GachaGameState, owner *GachaGuildState) GachaGuildTreeView {
+	level := guildLevel(owner)
+	v := GachaGuildTreeView{Unlocked: level >= guildTreeLevel, Watered: state.Daily.GuildWatered, BonusBP: state.Daily.GuildTreeBP}
+	for _, tier := range guildWaterTiers {
+		tier.BonusBP += max(0, level-guildTreeLevel) * guildTreeStepBP
+		tier.Eligible = v.Unlocked && !v.Watered && state.Gold >= tier.Gold
+		v.Tiers = append(v.Tiers, tier)
+	}
+	return v
+}
+
+func applyGuildWater(state *GachaGameState, owner *GachaGuildState, id string, result *GachaActionResult, now time.Time) error {
+	if state.Guild == nil || state.Guild.Code != owner.Code || state.Daily.Date != gachaDay(now) {
+		return ErrGachaGuild
+	}
+	tree := guildTreeView(state, owner)
+	if !tree.Unlocked || tree.Watered {
+		return ErrGachaGuildLimit
+	}
+	for _, tier := range tree.Tiers {
+		if tier.ID != id {
+			continue
+		}
+		if !tier.Eligible {
+			return ErrGachaFunds
+		}
+		if owner.TreeScore > gachaMaxResource-tier.Score {
+			return ErrGachaCapacity
+		}
+		if err := recordGuildSharedActivity(state, owner, "water", tier.Contribution, now); err != nil {
+			return err
+		}
+		state.Gold -= tier.Gold
+		state.Daily.GuildWatered, state.Daily.GuildTreeBP = true, tier.BonusBP
+		owner.TreeScore += tier.Score
+		result.Drops = append(result.Drops, fmt.Sprintf("%s浇灌 · 今日全队生命、双攻与双防 +%.1f%% · 航绩 +%d · 个人贡献 +%d", tier.Name, float64(tier.BonusBP)/100, tier.Score, tier.Contribution))
+		return nil
+	}
+	return ErrGachaIntent
 }
 
 var guildDailyTasks = []GachaGuildActivityTask{
@@ -81,6 +164,9 @@ func syncGuildActivity(state *GachaGameState, now time.Time) error {
 		}
 	}
 	if a.Week != "" && (!validGachaWeek(a.Week) || a.Week > week) {
+		return ErrGachaRunState
+	}
+	if a.WarReward != "" && !validGuildWarEdition(a.WarReward) {
 		return ErrGachaRunState
 	}
 	if a.MissionClaims < 0 || a.MissionClaims > 7 || len(a.Contributions) > 64 {
@@ -184,6 +270,35 @@ func recordGuildTrainingAction(state *GachaGameState, action string, now time.Ti
 	return nil
 }
 
+func (a *GachaGuildActivity) addContribution(code string, amount int) error {
+	if _, exists := a.Contributions[code]; !exists && len(a.Contributions) >= 64 {
+		return ErrGachaGuildLimit
+	}
+	a.Contributions[code] = min(10000, a.Contributions[code]+amount)
+	return nil
+}
+
+func recordGuildWarSignup(state *GachaGameState, result *GachaActionResult, now time.Time) error {
+	if state.Guild == nil {
+		return ErrGachaGuild
+	}
+	guildProgress(state, now)
+	if err := syncGuildActivity(state, now); err != nil {
+		return err
+	}
+	a := state.GuildProgress.Activity
+	edition := gachaDay(guildWarNextStart(now))
+	if a.WarReward >= edition {
+		return nil
+	}
+	if err := a.addContribution(state.Guild.Code, guildWarContribution); err != nil {
+		return err
+	}
+	a.WarReward = edition
+	result.Drops = append(result.Drops, fmt.Sprintf("本届公会战首次报名 · 个人贡献 +%d", guildWarContribution))
+	return nil
+}
+
 // Shared missions have a permanent-in-this-week XP marker; individual reward
 // collection never grants shared XP again. Both live in the caller transaction.
 func recordGuildSharedActivity(state *GachaGameState, owner *GachaGuildState, kind string, amount int, now time.Time) error {
@@ -200,8 +315,9 @@ func recordGuildSharedActivity(state *GachaGameState, owner *GachaGuildState, ki
 	if amount < 1 || amount > 100 {
 		return ErrGachaRunState
 	}
-	a := state.GuildProgress.Activity
-	a.Contributions[owner.Code] = min(10000, a.Contributions[owner.Code]+amount)
+	if err := state.GuildProgress.Activity.addContribution(owner.Code, amount); err != nil {
+		return err
+	}
 	for _, rule := range guildWeeklyMissions {
 		if rule.ID != kind {
 			continue
@@ -213,7 +329,7 @@ func recordGuildSharedActivity(state *GachaGameState, owner *GachaGuildState, ki
 		}
 		return nil
 	}
-	if kind == "checkin" {
+	if kind == "checkin" || kind == "water" {
 		return nil
 	}
 	return ErrGachaRunState
@@ -226,6 +342,9 @@ func guildActivityView(state *GachaGameState, owner *GachaGuildState, now time.T
 	}
 	a := state.GuildProgress.Activity
 	v := &GachaGuildActivityView{Day: a.Day, Week: a.Week, Contribution: a.Contributions[owner.Code], Tasks: []GachaGuildActivityTask{}, Missions: []GachaGuildActivityTask{}}
+	edition := gachaDay(guildWarNextStart(now))
+	v.War = GachaGuildWarTask{Edition: edition, Rewarded: a.WarReward == edition, Contribution: guildWarContribution}
+	v.Tree = guildTreeView(state, owner)
 	for _, rule := range guildDailyTasks {
 		rule.Progress = a.Progress[rule.ID]
 		if rule.ID == "checkin" {

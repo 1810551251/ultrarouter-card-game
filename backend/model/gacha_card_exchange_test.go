@@ -3,6 +3,7 @@ package model
 import (
 	"maps"
 	"slices"
+	"strconv"
 	"testing"
 	"time"
 
@@ -10,32 +11,97 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestGachaCardShopOffersEveryOrdinarySRAndRejectsWorldSourceChanges(t *testing.T) {
-	now := time.Date(2026, 12, 3, 10, 0, 0, 0, gameZone)
-	offers := map[string]GachaShopItem{}
-	for _, offer := range gachaCardOffers() {
-		offers[offer.ID] = offer
+func TestGoldSummonEveryPercentAndCandidate(t *testing.T) {
+	counts := map[string]int{}
+	for roll := range 100 {
+		var rarity string
+		candidates := 1
+		for i := 0; i < candidates; i++ {
+			first := true
+			girl, err := pickGoldSummonGirl(func(n int) (int, error) {
+				if first {
+					first = false
+					require.Equal(t, 100, n)
+					return roll, nil
+				}
+				candidates = n
+				return i, nil
+			})
+			require.NoError(t, err)
+			if i == 0 {
+				rarity = girl.Rarity
+				counts[rarity]++
+			}
+			require.Equal(t, rarity, girl.Rarity)
+			require.True(t, gachaCardHasSource(girl, "summon"))
+		}
 	}
-	count := 0
-	for _, girl := range gachaCatalog.Girls {
-		if girl.Rarity != "SR" || gachaCardHasSource(&girl, "world") {
+	require.Equal(t, map[string]int{"B": 55, "A": 38, "R": 5, "S": 2}, counts)
+	choice, n := "gold", 1
+	in := GachaActionIntent{RequestID: "11111111-1111-4111-8111-111111111111", Action: "gacha", Choice: &choice, Count: &n}
+	require.ErrorIs(t, ValidateGachaAction(in), ErrGachaIntent)
+	n = 10
+	require.NoError(t, ValidateGachaAction(in))
+	choice = "other"
+	require.ErrorIs(t, ValidateGachaAction(in), ErrGachaIntent)
+}
+
+func TestGachaCardShopRotatesShardsAndRejectsWorldSourceChanges(t *testing.T) {
+	now := time.Date(2026, 12, 3, 10, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	require.NoError(t, syncGachaMarket(state, now))
+	first := slices.Clone(state.Market.Cards)
+	require.Len(t, first, 14)
+	require.NoError(t, syncGachaMarket(state, now.Add(time.Hour)))
+	require.Equal(t, first, state.Market.Cards)
+	grades := map[string]bool{}
+	shown := []string{}
+	for _, offer := range gachaMarketView(state.Market).Offers {
+		if offer.Shop != "card" {
 			continue
 		}
-		count++
-		t.Run(girl.ID, func(t *testing.T) {
-			offer, present := offers["card_offer_"+girl.ID]
-			require.True(t, present, "every ordinary SR keeps an intact-card offer")
-			state := newGachaState(now)
-			state.Market = GachaMarketStock{Bought: map[string]int{}}
-			state.Mats[cardStone("SR")] = offer.Price
-			require.NoError(t, buyGachaShopItem(state, offer.ID, now))
-			require.True(t, gachaCardOwned(state.Girls[girl.ID]))
-			require.Equal(t, gachaInitialStars(&girl), state.Girls[girl.ID].Star)
-			require.Zero(t, state.Mats[cardStone("SR")])
-			require.Equal(t, 1, state.Market.Bought[offer.ID])
-		})
+		require.NotContains(t, shown, offer.ID)
+		shown = append(shown, offer.ID)
+		girl := gachaGirl(offer.Resource)
+		require.True(t, gachaCardShopEligible(girl))
+		grades[girl.Rarity] = true
+		state.Mats[offer.Currency] = offer.Price
+		require.NoError(t, buyGachaShopItem(state, offer.ID, 1, now))
+		require.False(t, gachaCardOwned(state.Girls[girl.ID]))
+		require.Equal(t, 5, state.Girls[girl.ID].Shards)
+		require.Zero(t, state.Mats[offer.Currency])
+		require.ErrorIs(t, buyGachaShopItem(state, offer.ID, 1, now), ErrGachaShopLimit)
 	}
-	require.Positive(t, count)
+	require.Equal(t, first, shown)
+	require.Equal(t, map[string]bool{"B": true, "A": true, "R": true, "S": true, "SR": true}, grades)
+	for _, offer := range gachaCardOffers() {
+		if !slices.Contains(first, offer.ID) {
+			state.Mats[offer.Currency] = offer.Price
+			require.ErrorIs(t, buyGachaShopItem(state, offer.ID, 1, now), ErrGachaCardSource)
+			require.Equal(t, offer.Price, state.Mats[offer.Currency])
+			break
+		}
+	}
+	state.Token = 100
+	state.Market.Bought["dungeon_wash"] = 1
+	shop, slot := "card", strconv.FormatInt(state.Market.CardSlot, 10)
+	refresh := GachaActionIntent{Action: "shop_refresh", ItemID: &shop, Choice: &slot}
+	require.NoError(t, applyGachaMarketIntent(state, refresh, &GachaActionResult{}, now))
+	require.Equal(t, 100-gachaMarket.RefreshPrice, state.Token)
+	require.Equal(t, map[string]int{"dungeon_wash": 1}, state.Market.Bought)
+	require.ErrorIs(t, applyGachaMarketIntent(state, refresh, &GachaActionResult{}, now), ErrGachaShopLimit)
+	require.ErrorIs(t, applyGachaMarketIntent(state, GachaActionIntent{Action: "shop", ItemID: &first[0], Choice: &slot}, &GachaActionResult{}, now), ErrGachaShopLimit)
+	require.Equal(t, 100-gachaMarket.RefreshPrice, state.Token)
+	next := state.Market.Next
+	require.NoError(t, syncGachaMarket(state, time.UnixMilli(next)))
+	require.Greater(t, state.Market.CardSlot, next)
+	require.Len(t, state.Market.Cards, 14)
+	require.Empty(t, state.Market.Bought)
+	left, err := drawGachaCardShelf(func(int) (int, error) { return 0, nil })
+	require.NoError(t, err)
+	right, err := drawGachaCardShelf(func(n int) (int, error) { return n - 1, nil })
+	require.NoError(t, err)
+	require.NotEqual(t, left, right)
 
 	t.Run("world_source_blocks_new_and_already_published_offers", func(t *testing.T) {
 		girl := gachaGirl("c11")
@@ -49,11 +115,11 @@ func TestGachaCardShopOffersEveryOrdinarySRAndRejectsWorldSourceChanges(t *testi
 		offer := gachaShopItem("card_offer_" + girl.ID)
 		require.NotNil(t, offer, "exercise the stale published offer as well as shelf filtering")
 		state := newGachaState(now)
-		state.Market = GachaMarketStock{Bought: map[string]int{}}
+		state.Market = GachaMarketStock{Cards: []string{offer.ID}, Bought: map[string]int{}}
 		state.Mats[cardStone("SR")] = offer.Price
 		before, err := common.Marshal(state)
 		require.NoError(t, err)
-		require.ErrorIs(t, buyGachaShopItem(state, offer.ID, now), ErrGachaCardSource)
+		require.ErrorIs(t, buyGachaShopItem(state, offer.ID, 1, now), ErrGachaCardSource)
 		after, err := common.Marshal(state)
 		require.NoError(t, err)
 		require.Equal(t, before, after, "a rejected purchase preserves cards, stones, inventory and daily state")
@@ -66,22 +132,25 @@ func TestGachaCardStoneOffersRejectCrossQualityAndDiscountedStaleQuotes(t *testi
 		girl := gachaGirl(offer.Resource)
 		require.NotNil(t, girl, "stone conversion offers are not published")
 		require.Equal(t, cardStone(girl.Rarity), offer.Currency)
-		require.Greater(t, offer.Price, gachaCardExchange.StoneYield[girl.Rarity])
+		require.Equal(t, 5, offer.Amount)
+		require.Greater(t, offer.Price*girl.DupGain, gachaCardExchange.StoneYield[girl.Rarity]*offer.Amount)
 	}
 	prior := gachaMarket.Offers
 	t.Cleanup(func() { gachaMarket.Offers = prior })
 	for _, offer := range []GachaShopItem{
 		{ID: "stale_stone_trade", Shop: "card", Resource: "card_stone_sr", Currency: "card_stone_r", Amount: 3, Price: 12, Limit: 8},
-		{ID: "wrong_quality_card", Shop: "card", Resource: "c11", Currency: "card_stone_s", Amount: 1, Price: 60, Limit: 1},
-		{ID: "lossless_card", Shop: "card", Resource: "c11", Currency: "card_stone_sr", Amount: 1, Price: 12, Limit: 1},
+		{ID: "wrong_quality_card", Shop: "card", Resource: "c11", Currency: "card_stone_s", Amount: 5, Price: 20, Limit: 1},
+		{ID: "lossless_card", Shop: "card", Resource: "c11", Currency: "card_stone_sr", Amount: 5, Price: 4, Limit: 1},
+		{ID: "retired_whole_card", Shop: "card", Resource: "c11", Currency: "card_stone_sr", Amount: 1, Price: 60, Limit: 1},
 	} {
 		t.Run(offer.ID, func(t *testing.T) {
 			gachaMarket.Offers = append(slices.Clone(prior), offer)
 			state := newGachaState(now)
+			state.Market.Cards = []string{offer.ID}
 			state.Mats[offer.Currency] = 100
 			before, err := common.Marshal(state)
 			require.NoError(t, err)
-			require.ErrorIs(t, buyGachaShopItem(state, offer.ID, now), ErrGachaCardSource)
+			require.ErrorIs(t, buyGachaShopItem(state, offer.ID, 1, now), ErrGachaCardSource)
 			after, err := common.Marshal(state)
 			require.NoError(t, err)
 			require.Equal(t, before, after)

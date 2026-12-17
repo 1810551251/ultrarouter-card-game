@@ -85,13 +85,6 @@
 
 ![每日成长中的公会战报名提醒和公会树](https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/10-guild-tasks.png)
 
-### 公会战星级仅本人可见
-
-编辑自己的出战队伍、挑选替补，以及从报名名单点开自己的「阵容」时，都能看到实际星级。点开其他人的「阵容」时，只展示出战伙伴和站位，隐藏星级。下图两支队伍使用相同的六名伙伴。
-
-| 查看本人阵容 | 查看队友阵容 |
-| --- | --- |
-| ![本人可见六名伙伴的星级](https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/12-own-squad.png) | ![队友阵容不展示星级](https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/13-other-squad.png) |
 
 ## 六、公会审批与长老权限
 

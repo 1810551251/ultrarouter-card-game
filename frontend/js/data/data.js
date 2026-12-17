@@ -132545,7 +132545,7 @@ function cardSourceDescription(girl) {
   if (!canWishForCard(girl)) labels.growth = "周常与七宿自选碎片";
   const labelsForGirl = cardSources(girl).map(key => labels[key]);
   if (typeof Store !== "undefined" && Object.values(Store.profile?.voyage?.stages || {}).some(stage => stage.card_shard_drops?.some(drop => drop.item === "shard:"+girl.id)) && !cardSources(girl).includes("voyage")) labelsForGirl.push("副本固定碎片");
-  if (girl.rarity === "SR") labelsForGirl.push("卡牌商店");
+  if (["B", "A", "R", "S", "SR"].includes(girl.rarity) && !cardSources(girl).includes("world")) labelsForGirl.push("卡牌商店随机碎片");
   return labelsForGirl.join("、");
 }
 
@@ -133621,8 +133621,9 @@ const STAGES = [
 
 /* ---------- 抽卡配置 ---------- */
 const GACHA = {
-  cost1: 150 * GAME_GOLD_UNIT,
-  cost10: 1400 * GAME_GOLD_UNIT,
+  cost1: 1000 * GAME_GOLD_UNIT,
+  cost10: 10000 * GAME_GOLD_UNIT,
+  goldRates: { B: 55, A: 38, R: 5, S: 2 },
   weightR: 0.795,  // R 概率
   weightSR: 0.18,  // SR 概率
   weightSSR: 0.025,// SSR 概率（基础）

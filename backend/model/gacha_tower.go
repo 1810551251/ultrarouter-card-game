@@ -334,7 +334,7 @@ func validateGachaTowerIntent(in GachaActionIntent) error {
 			return nil
 		}
 	case "tower_shop":
-		if in.ItemID != nil && *in.Count == 1 {
+		if in.ItemID != nil && *in.Count > 0 && *in.Count <= gachaMaxResource {
 			return nil
 		}
 	}
@@ -504,9 +504,9 @@ func applyTowerState(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 		if index < 0 {
 			return ErrGachaIntent
 		}
-		offer := offers[index]
-		if t.Bought[offer.ID] >= offer.Limit {
-			return ErrGachaShopLimit
+		offer, err := offers[index].purchase(*in.Count, t.Bought[*in.ItemID])
+		if err != nil {
+			return err
 		}
 		if s.Mats["trial_coin"] < offer.Price {
 			return ErrGachaFunds
@@ -521,7 +521,7 @@ func applyTowerState(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 			return err
 		}
 		s.Mats["trial_coin"] -= offer.Price
-		t.Bought[offer.ID]++
+		t.Bought[offer.ID] += *in.Count
 	default:
 		return ErrGachaIntent
 	}

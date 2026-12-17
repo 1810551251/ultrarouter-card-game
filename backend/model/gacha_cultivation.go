@@ -31,6 +31,8 @@ type GachaStarMilestone struct {
 }
 
 type GachaShardRules struct {
+	FirstUpgrade     map[string]int `json:"first_upgrade"`
+	UpgradeStep      int            `json:"upgrade_step"`
 	PerOre           map[string]int `json:"per_ore"`
 	LegacyDustPerOre int            `json:"legacy_dust_per_ore"`
 }
@@ -121,6 +123,12 @@ var gachaCultivation = func() GachaCultivationRules {
 	}
 	if !validGachaStarGrowthRules(rules.StarGrowth) {
 		panic("invalid star growth rules")
+	}
+	for rarity := range gachaCatalog.Rarity {
+		costs := rules.AdvancedShards[rarity]
+		if rules.Shards.FirstUpgrade[rarity] <= 0 || rules.Shards.UpgradeStep <= 0 || len(costs) != gachaCatalog.Growth.StarMax-gachaFirstAdvancedStar+1 || slices.ContainsFunc(costs, func(cost int) bool { return cost <= 0 }) {
+			panic("invalid star shard costs")
+		}
 	}
 	if !rules.RoleAwakening.valid() {
 		panic("invalid role awakening rules")

@@ -2,8 +2,8 @@
 function rankingNumber(value) { return Number(value || 0).toLocaleString("zh-CN"); }
 
 const fleetRankKinds = {
-  power: ["战斗力", "POWER", "战力", "当前上阵编队的综合战力。"], collection: ["收藏率", "COLLECTION", "收藏率", "已获得的不同整卡占图鉴总数的比例，碎片不计。"],
-  guild: ["公会排行", "UNION", "本周航绩", "所有有效公会均可上榜，包括关闭招募和本周零航绩的公会。每 100 点讨伐伤害计 1 航绩，每次共建计 2 航绩。"], arena: ["赏金排行榜", "BOUNTY", "赛事名次", "最近一期已完赛的名次，同轮淘汰者并列。"],
+  power: ["战斗力", "POWER", "战力", "按当前上阵编队的常驻战力排名，公会树当日加成仅影响实战和个人战力显示。"], collection: ["收藏率", "COLLECTION", "收藏率", "已获得的不同整卡占图鉴总数的比例，碎片不计。"],
+  guild: ["公会排行", "UNION", "本周航绩", "所有有效公会均可上榜，包括关闭招募和本周零航绩的公会。每 100 点讨伐伤害计 1 航绩，每次共建计 2 航绩，公会树浇灌按档位计 2、4 或 6 航绩。"], arena: ["赏金排行榜", "BOUNTY", "赛事名次", "最近一期已完赛的名次，同轮淘汰者并列。"],
   stars: ["副本星级榜", "ADVENTURE", "副本星数", "四章剧情、困难、噩梦逐关取历史最高星。同一关不重复计数；资源副本与裂隙不计。"],
 };
 const fleetRank = { mode: "", board: "power", request: 0, view: null, opener: null, detailRow: null, fromLive: false };

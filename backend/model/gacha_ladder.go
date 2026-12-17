@@ -415,11 +415,27 @@ func gachaLadderDefense(entry *GachaLadderEntry, state *GachaGameState) error {
 	entry.Defense, entry.Power = GachaDocument(data), power
 	return nil
 }
-func gachaLadderPublic(entry *GachaLadderEntry) error {
-	var state GachaGameState
-	if err := common.Unmarshal([]byte(entry.Defense), &state); err != nil {
+func ladderDefenseAt(entry *GachaLadderEntry, member gachaGuildMembership, now time.Time) (*GachaGameState, error) {
+	state, err := thawGachaLadderDefense(entry.Defense)
+	if err != nil {
+		return nil, err
+	}
+	if state.Daily.GuildTreeBP > 0 && (state.Daily.Date != gachaDay(now) || state.Guild == nil || state.Guild.Code != member.Code || state.Daily.GuildTreeBP != member.TreeBP) {
+		state.Daily.GuildTreeBP = 0
+		entry.Power, err = GachaSquadPower(state)
+		if err != nil {
+			return nil, err
+		}
+	}
+	return state, nil
+}
+
+func gachaLadderPublic(entry *GachaLadderEntry, member gachaGuildMembership, now time.Time) error {
+	state, err := ladderDefenseAt(entry, member, now)
+	if err != nil {
 		return err
 	}
+	entry.GuildName = member.Name
 	entry.Squad = []GachaPublicGirl{}
 	for _, id := range state.Squad {
 		if girl := state.Girls[id]; girl != nil {
@@ -485,9 +501,6 @@ func GetGachaLadder(userID int, now time.Time) (*GachaLadderView, error) {
 			if me.Day == gachaLadderBoundary(now, 5).Format("2006-01-02") {
 				view.Remaining = max(0, GachaLadderDailyLimit-me.Used)
 			}
-			if err := gachaLadderPublic(&me); err != nil {
-				return err
-			}
 			// Server-chosen rank bands; refresh samples one entry per band.
 			low := max(1, me.Rank*40/100)
 			high := min(int(view.Total), max(6, me.Rank+2))
@@ -512,13 +525,6 @@ func GetGachaLadder(userID int, now time.Time) (*GachaLadderView, error) {
 				}
 			}
 		}
-		for _, entries := range [][]GachaLadderEntry{view.Board, view.Opponents} {
-			for i := range entries {
-				if err := gachaLadderPublic(&entries[i]); err != nil {
-					return err
-				}
-			}
-		}
 		ids := []int{userID}
 		for _, entries := range [][]GachaLadderEntry{view.Board, view.Opponents} {
 			for _, entry := range entries {
@@ -527,16 +533,20 @@ func GetGachaLadder(userID int, now time.Time) (*GachaLadderView, error) {
 				}
 			}
 		}
-		guilds, err := gachaGuildNames(tx, ids)
+		guilds, err := gachaGuildMemberships(tx, ids, now)
 		if err != nil {
 			return err
 		}
 		if view.Me != nil {
-			view.Me.GuildName = guilds[userID]
+			if err := gachaLadderPublic(view.Me, guilds[userID], now); err != nil {
+				return err
+			}
 		}
 		for _, entries := range [][]GachaLadderEntry{view.Board, view.Opponents} {
 			for i := range entries {
-				entries[i].GuildName = guilds[entries[i].ID]
+				if err := gachaLadderPublic(&entries[i], guilds[entries[i].ID], now); err != nil {
+					return err
+				}
 			}
 		}
 		if err := tx.Select("id", "attacker_id", "defender_id", "attacker_name", "defender_name", "attacker_before", "attacker_after", "defender_before", "defender_after", "attack_win", "played_at").Where("attacker_id = ? OR defender_id = ?", userID, userID).Order("played_at DESC, id DESC").Limit(20).Find(&view.History).Error; err != nil {
@@ -759,14 +769,20 @@ func challengeGachaLadder(tx *gorm.DB, me *GachaLadderEntry, attack *GachaGameSt
 	if opponent.Rank != expectedRank || opponent.Rank < max(1, me.Rank*40/100) || opponent.Rank > max(6, me.Rank+2) {
 		return nil, ErrGachaLadder
 	}
+	var member gachaGuildMembership
 	if opponentID > 0 {
 		name, err := gachaLadderIdentity(tx, opponentID)
 		if err != nil {
 			return nil, ErrGachaLadder
 		}
 		opponent.Name = name
+		members, err := gachaGuildMemberships(tx, []int{opponentID}, now)
+		if err != nil {
+			return nil, err
+		}
+		member = members[opponentID]
 	}
-	defense, err := thawGachaLadderDefense(opponent.Defense)
+	defense, err := ladderDefenseAt(&opponent, member, now)
 	if err != nil {
 		return nil, err
 	}

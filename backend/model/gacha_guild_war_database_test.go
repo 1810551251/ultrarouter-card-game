@@ -49,11 +49,125 @@ func finishGuildWarTest(t *testing.T, edition string, now time.Time) model.Gacha
 
 // The caller supplies a real SQLite/MySQL/PostgreSQL database, never a mock.
 func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
+	t.Run("guild_approval_defaults_off_and_elder_reviews_only_current_applications", func(t *testing.T) {
+		leader, elder, member, applicant := gachaUser(t), gachaUser(t), gachaUser(t), gachaUser(t)
+		apply := func(id int, in model.GachaActionIntent) *model.GachaActionResult {
+			t.Helper()
+			if in.RequestID == "" {
+				in.RequestID = uuid.NewString()
+			}
+			out, err := model.ApplyGachaAction(id, in, now)
+			require.NoError(t, err)
+			return out
+		}
+		denied := func(id int, in model.GachaActionIntent) {
+			t.Helper()
+			in.RequestID = uuid.NewString()
+			_, err := model.ApplyGachaAction(id, in, now)
+			require.Error(t, err)
+		}
+		created := apply(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: ptrTo("长老议事厅"), Enabled: ptrTo(true)})
+		require.False(t, created.Guild.ManualApproval)
+		join := model.GachaActionIntent{Action: "guild_join", ItemID: &created.Guild.Code}
+		require.NotNil(t, apply(elder.Id, join).Guild)
+		require.NotNil(t, apply(member.Id, join).Guild)
+		role := model.GachaActionIntent{Action: "guild_role", OpponentID: &elder.Id, ItemID: ptrTo("elder")}
+		apply(leader.Id, role)
+		policy := model.GachaActionIntent{Action: "guild_approval", Enabled: ptrTo(true)}
+		denied(elder.Id, policy)
+		denied(elder.Id, model.GachaActionIntent{Action: "guild_listing", Enabled: ptrTo(false)})
+		denied(elder.Id, model.GachaActionIntent{Action: "guild_kick", OpponentID: &member.Id})
+		require.True(t, apply(leader.Id, policy).Guild.ManualApproval)
+		pending := apply(applicant.Id, join)
+		require.Nil(t, pending.Guild)
+		require.NotNil(t, pending.Save.GuildRequest)
+		denied(applicant.Id, join)
+		ordinary, err := model.GetGachaProfile(member.Id, now)
+		require.NoError(t, err)
+		require.Empty(t, ordinary.Guild.Applicants)
+		posted := apply(elder.Id, model.GachaActionIntent{Action: "guild_notice", Count: ptrTo(0), ItemID: ptrTo("周一集合")})
+		require.Equal(t, "elder", posted.Guild.Notice.EditorRole)
+		require.True(t, posted.Guild.CanReview)
+		require.False(t, posted.Guild.CanManage)
+		require.Len(t, posted.Guild.Applicants, 1)
+		review := model.GachaActionIntent{Action: "guild_review", OpponentID: &applicant.Id, ItemID: &pending.Save.GuildRequest.ID, Enabled: ptrTo(true)}
+		denied(member.Id, review)
+		apply(applicant.Id, model.GachaActionIntent{Action: "guild_withdraw", ItemID: join.ItemID, Choice: review.ItemID})
+		newRequest := apply(applicant.Id, join).Save.GuildRequest
+		denied(elder.Id, review)
+		review.ItemID, review.Enabled = &newRequest.ID, ptrTo(false)
+		apply(elder.Id, review)
+		require.Nil(t, gachaState(t, applicant.Id, now).GuildRequest)
+		pending = apply(applicant.Id, join)
+		review.ItemID, review.Enabled, review.RequestID = &pending.Save.GuildRequest.ID, ptrTo(true), uuid.NewString()
+		role.ItemID = ptrTo("deputy")
+		apply(leader.Id, role)
+		denied(elder.Id, policy)
+		role.ItemID = ptrTo("member")
+		apply(leader.Id, role)
+		denied(elder.Id, review)
+		role.ItemID = ptrTo("elder")
+		apply(leader.Id, role)
+		policy.Enabled = ptrTo(false)
+		require.Len(t, apply(leader.Id, policy).Guild.Applicants, 1)
+		accepted := apply(elder.Id, review)
+		require.Empty(t, accepted.Guild.Applicants)
+		require.Len(t, accepted.Guild.Members, 4)
+		require.Equal(t, accepted.Revision, apply(elder.Id, review).Revision)
+		denied(leader.Id, review)
+		joined := gachaState(t, applicant.Id, now)
+		require.Nil(t, joined.GuildRequest)
+		require.Equal(t, created.Guild.Code, joined.Guild.Code)
+		require.NotNil(t, apply(gachaUser(t).Id, join).Guild)
+	})
 	local := now.In(time.FixedZone("CST", 8*3600)).AddDate(0, 0, 120)
 	base := time.Date(local.Year(), local.Month(), local.Day(), 19, 0, 0, 0, local.Location())
 	for base.Weekday() != time.Monday {
 		base = base.AddDate(0, 0, 1)
 	}
+	t.Run("guild_tree_member_cost_and_owner_score_commit_once", func(t *testing.T) {
+		leader, member := gachaUser(t), gachaUser(t)
+		created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: ptrTo("星海树庭"), RequestID: uuid.NewString()}, base)
+		require.NoError(t, err)
+		join := model.GachaActionIntent{Action: "guild_join", ItemID: &created.Guild.Code, RequestID: uuid.NewString()}
+		joined, err := model.ApplyGachaAction(member.Id, join, base)
+		require.NoError(t, err)
+		require.False(t, joined.Guild.Activity.Tree.Unlocked)
+		water := model.GachaActionIntent{Action: "guild_water", ItemID: ptrTo("spring"), RequestID: uuid.NewString()}
+		_, err = model.ApplyGachaAction(member.Id, water, base)
+		require.ErrorIs(t, err, model.ErrGachaGuildLimit)
+		owner := gachaState(t, leader.Id, base)
+		owner.Guild.XP = 6000
+		seedGachaState(t, leader.Id, owner)
+		before := gachaState(t, member.Id, base)
+		before.Gold = 2000
+		seedGachaState(t, member.Id, before)
+		water.RequestID = uuid.NewString()
+		for range 2 {
+			receipt, err := model.ApplyGachaAction(member.Id, water, base)
+			require.NoError(t, err)
+			require.Equal(t, 1500, receipt.Save.Gold)
+			require.Equal(t, 200, receipt.Guild.Activity.Tree.BonusBP)
+			require.Equal(t, 2, receipt.Guild.Activity.Contribution)
+			require.Equal(t, 4, receipt.Guild.Harbor.Score)
+			require.Greater(t, receipt.Save.Power, before.Power)
+			require.Equal(t, receipt.Save.Power, receipt.Guild.Members[1].Power)
+		}
+		var indexed model.GachaPlayer
+		require.NoError(t, model.DB.Select("power").Where("user_id = ?", member.Id).First(&indexed).Error)
+		require.Equal(t, before.Power, indexed.Power)
+		require.Equal(t, 4, gachaState(t, leader.Id, base).Guild.TreeScore)
+		left, err := model.ApplyGachaAction(member.Id, model.GachaActionIntent{Action: "guild_leave", RequestID: uuid.NewString()}, base)
+		require.NoError(t, err)
+		require.Zero(t, left.Save.Daily.GuildTreeBP)
+		join.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(member.Id, join, base)
+		require.NoError(t, err)
+		water.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(member.Id, water, base)
+		require.ErrorIs(t, err, model.ErrGachaGuildLimit)
+		require.Equal(t, 1500, gachaState(t, member.Id, base).Gold)
+	})
 	t.Run("guildwar_pagination_and_saved_health", func(t *testing.T) {
 		at := base.AddDate(0, 0, 7*120)
 		user := gachaUser(t)
@@ -158,17 +272,30 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 		users, edition := guildWarTestEnroll(t, 2, at)
 		uid := users[0]
 		start := at.Add(time.Hour)
+		registered, err := model.GetGachaProfile(uid, at)
+		require.NoError(t, err)
+		require.True(t, registered.Guild.Activity.War.Registered)
+		require.True(t, registered.Guild.Activity.War.Rewarded)
+		require.Equal(t, 2, registered.Guild.Activity.Contribution)
 		// An old UUID may replay after cancellation, but cannot re-enroll.
 		cancel := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "guildwar_cancel", Choice: &edition, Count: ptrTo(1)}
-		_, err := model.ApplyGachaAction(uid, cancel, at)
+		_, err = model.ApplyGachaAction(uid, cancel, at)
 		require.NoError(t, err)
 		_, err = model.ApplyGachaAction(uid, cancel, at)
 		require.NoError(t, err)
+		cancelled, err := model.GetGachaProfile(uid, at)
+		require.NoError(t, err)
+		require.False(t, cancelled.Guild.Activity.War.Registered)
+		require.True(t, cancelled.Guild.Activity.War.Rewarded)
 		ids := []string{"c01", "c08"}
 		_, err = model.ApplyGachaAction(uid, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "guildwar_save", Choice: &edition, Count: ptrTo(1), Squad: &ids}, at)
 		require.ErrorIs(t, err, model.ErrGachaGuildWar)
 		_, err = model.ApplyGachaAction(uid, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "guildwar_save", Choice: &edition, Count: ptrTo(2), Squad: &ids}, start.Add(-time.Millisecond))
 		require.NoError(t, err)
+		rejoined, err := model.GetGachaProfile(uid, start.Add(-time.Millisecond))
+		require.NoError(t, err)
+		require.True(t, rejoined.Guild.Activity.War.Registered)
+		require.Equal(t, 2, rejoined.Guild.Activity.Contribution)
 		_, err = model.ApplyGachaAction(uid, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "guildwar_cancel", Choice: &edition, Count: ptrTo(3)}, start)
 		require.ErrorIs(t, err, model.ErrGachaGuildWar)
 		// A leave at the boundary freezes the original roster first.

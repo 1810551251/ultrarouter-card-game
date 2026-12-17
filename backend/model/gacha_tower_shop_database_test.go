@@ -50,13 +50,13 @@ func runGachaTowerShopMatrix(t *testing.T, now time.Time) {
 		s := view.Save
 		s.Mats["trial_coin"] = offer.Price * offer.Limit
 		seedGachaState(t, owner.Id, s)
-		count, round := 1, fmt.Sprint(s.Tower.Round)
+		count, round := 2, fmt.Sprint(s.Tower.Round)
 		intent := model.GachaActionIntent{Action: "tower_shop", RequestID: uuid.NewString(), ItemID: &offer.ID, Count: &count, Choice: &round}
 		out, err := model.ApplyGachaAction(owner.Id, intent, now)
 		require.NoError(t, err)
-		require.Equal(t, offer.Price*(offer.Limit-1), out.Save.Mats["trial_coin"])
+		require.Equal(t, offer.Price*(offer.Limit-count), out.Save.Mats["trial_coin"])
 		id := strings.TrimPrefix(offer.Resource, "shard:")
-		require.Equal(t, offer.Amount, out.Save.Girls[id].Shards)
+		require.Equal(t, offer.Amount*count, out.Save.Girls[id].Shards)
 		retry, err := model.ApplyGachaAction(owner.Id, intent, now)
 		require.NoError(t, err)
 		// Compare the API receipt. Runtime-only feature maps and omitted empty
@@ -66,11 +66,15 @@ func runGachaTowerShopMatrix(t *testing.T, now time.Time) {
 		retryJSON, err := common.Marshal(retry)
 		require.NoError(t, err)
 		require.JSONEq(t, string(firstJSON), string(retryJSON))
-		for i := 1; i < offer.Limit; i++ {
-			intent.RequestID = uuid.NewString()
-			out, err = model.ApplyGachaAction(owner.Id, intent, now)
-			require.NoError(t, err)
-		}
+		count = offer.Limit - count + 1
+		intent.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(owner.Id, intent, now)
+		require.ErrorIs(t, err, model.ErrGachaShopLimit)
+		count--
+		intent.RequestID = uuid.NewString()
+		out, err = model.ApplyGachaAction(owner.Id, intent, now)
+		require.NoError(t, err)
+		count = 1
 		intent.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(owner.Id, intent, now)
 		require.ErrorIs(t, err, model.ErrGachaShopLimit)

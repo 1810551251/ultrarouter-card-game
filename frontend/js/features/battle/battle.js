@@ -1315,7 +1315,7 @@ async function retryBattle(id) {
       pickStage(id);
     }
     const launch = document.querySelector(point ? '#modal-mask:not(.hidden) [data-voy-detail] .stage-launch' : '#stage-detail .stage-launch');
-    if (launch && !launch.querySelector('[data-stage-skip]').checked) launch.querySelector('button').click();
+    if (launch && !launch.querySelector('[data-stage-skip]').checked) launch.querySelector('[data-voy-start], #stage-start')?.click();
     return;
   }
   startBattle(id);

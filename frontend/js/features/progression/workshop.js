@@ -99,8 +99,18 @@ function workshopSectionIcon(tab) {
   const anime = {upgrade:"upgrade", skills:"skills", awakening:"awakening", potential:"power", individual:"astrolabe"};
   return `assets/ui/anime/icon-${anime[tab] || "growth"}.webp`;
 }
+function cultivationRoster() {
+  const deployed = new Set(SAVE.squad);
+  const quality = { B: 1, A: 2, R: 3, S: 4, SR: 5, SSR: 6 };
+  return GIRLS.filter(card => SAVE.girls[card.id]?.star > 0)
+    .map(card => ({ card, active: deployed.has(card.id), power: powerOf(card.id) }))
+    .sort((a, b) => b.active - a.active || b.power - a.power ||
+      quality[b.card.rarity] - quality[a.card.rarity] || SAVE.girls[b.card.id].star - SAVE.girls[a.card.id].star)
+    .map(entry => entry.card);
+}
+
 function workshopHeader(view,girl,own) {
-  const cards = GIRLS.filter(card => SAVE.girls[card.id]?.star);
+  const cards = cultivationRoster();
   const iconSrc = workshopSectionIcon(view.tab);
   return `<header class="ws-head ws-commandbar"><button type="button" class="ws-command ws-return" onclick="closeModal()">‹ 返回编队</button><div class="ws-partner-switch"><button type="button" class="ws-partner-arrow" data-workshop-cycle="-1" aria-label="上一位角色" onclick="cycleWorkshopHero(-1)" ${cards.length < 2 ? "disabled" : ""}>‹</button><details class="ws-character-picker"><summary aria-label="切换培养角色"><img src="${esc(girl.img)}" alt=""><span><b>${esc(girl.name)}</b><small>${esc(girl.rarity)} · Lv.${own.level} · ${own.star}星</small></span><i>切换伙伴 ⌄</i></summary><div class="ws-character-grid" aria-label="选择已拥有角色">${cards.map(card => `<button type="button" data-workshop-hero="${card.id}" aria-pressed="${card.id === girl.id}" onclick="switchWorkshopHero('${card.id}')"><img src="${esc(card.img)}" alt="" loading="lazy"><span>${esc(card.name)}</span><small>Lv.${SAVE.girls[card.id].level}</small></button>`).join("")}</div></details><button type="button" class="ws-partner-arrow" data-workshop-cycle="1" aria-label="下一位角色" onclick="cycleWorkshopHero(1)" ${cards.length < 2 ? "disabled" : ""}>›</button></div><div class="ws-head-right"><button type="button" class="ws-command ws-loadout-btn" onclick="openQuickLoadoutSubmodal('${girl.id}')" title="一屏总览芯片、宝石、奇物、藏具与灵印"><img src="assets/gen/ui-loadout.webp" alt=""><span>装配总览</span></button><span class="ws-header-seal"><img src="${iconSrc}" alt=""><span>${esc(workshopTabName(view.tab))}</span></span></div></header>`;
 }
@@ -113,7 +123,7 @@ function switchWorkshopHero(id) {
 function cycleWorkshopHero(direction) {
   const view=currentWorkshop();
   if (!view || ![-1,1].includes(direction)) return;
-  const cards=GIRLS.filter(card => SAVE.girls[card.id]?.star), index=cards.findIndex(card => card.id === view.id);
+  const cards=cultivationRoster(), index=cards.findIndex(card => card.id === view.id);
   if (cards.length > 1) switchWorkshopHero(cards[(index+direction+cards.length)%cards.length].id);
 }
 
@@ -555,7 +565,7 @@ function renderCultivation(selectedId) {
   const view = currentWorkshop();
   if (selectedId && SAVE.girls[selectedId]?.star && workshopRules()) return openWorkshop(selectedId);
   if (view && workshopTabKeys().includes(view.tab)) return paintWorkshop();
-  const id = SAVE.squad.find(id => SAVE.girls[id]?.star) || GIRLS.find(card => SAVE.girls[card.id]?.star)?.id;
+  const id = cultivationRoster()[0]?.id;
   if (id && workshopRules()) return openWorkshop(id);
   page.innerHTML = `<div class="cultivation-empty"><h2>角色培养</h2><p>${id ? "等待培养规则同步" : "召唤伙伴后即可开始培养"}</p>
     <button type="button" class="ws-command" onclick="nav('page-gacha')">前往召唤</button>
@@ -575,7 +585,7 @@ function filterCultivationRoster(query) {
 }
 
 function cultivationPageMarkup(view, girl, own, content, readyMap, delta) {
-  const cards = GIRLS.filter(card => SAVE.girls[card.id]?.star);
+  const cards = cultivationRoster();
   const portraits = cards.map(card => `<button type="button" title="${esc(card.name)}" aria-label="${esc(card.name)}" data-workshop-hero="${card.id}" aria-pressed="${card.id === girl.id}" onclick="switchWorkshopHero('${card.id}')"><img src="${esc(card.img)}" loading="lazy" alt="" draggable="false"></button>`).join("");
   const tabs = workshopTabKeys();
   const actions = tabs.map(tab => {
@@ -1263,7 +1273,7 @@ function materialSources(id) {
     else if (paths.includes("growth")) add("weekly","成长自选碎片","完成周常或七宿后选择角色","page","page-growth");
     if (paths.includes("starter")) add("starter","首核心自选","在成长委托中领取首核心角色","page","page-growth");
     if (profile.card_exchange?.choice?.includes(card?.id) || paths.includes("choice")) add("choice","常驻召唤积分自选箱","积累召唤积分取得自选箱，再选择此角色","draw","heroes");
-    if (card && (card.rarity === "SR" || profile.card_exchange?.ssr_shop?.includes(card.id))) add("card-shop","角色商店","消耗同稀有度魂石兑换整卡；重复获得转换碎片","shop","card");
+    if (card && ["B","A","R","S","SR"].includes(card.rarity) && !paths.includes("world")) add("card-shop","卡牌商店","每期随机上架 14 位伙伴的碎片，分解卡牌可获得同品质万能石，每份兑换 5 枚碎片","shop","card");
     if (!sources.length && card) add("codex","人物图鉴 · 获取说明","查看这位角色当前开放的获取方式","page","page-codex");
   }
   return sources;

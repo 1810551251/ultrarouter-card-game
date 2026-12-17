@@ -26,7 +26,7 @@ test('main token stamina prices allow a high doubled roll to repay its cost with
 
 test('higher IV gold and per-lock solvent costs are reflected in the level-40 budget and activity tradeoffs', () => {
   const { full, noArena, noCaravan, noGuild, noExpedition, noFestival, holdSeat, staminaFirst, noSupplyPacks, treasureSquad, cooperativeGuild, maxTokenStamina, noAdventure, partialAdventure } = simulate(512);
-  assert(full.goldCoverage[1] >= 75 && full.goldCoverage[1] <= 85, String(full.goldCoverage));
+  assert(full.goldCoverage[1] >= 60 && full.goldCoverage[1] <= 70, String(full.goldCoverage));
   assert(full.tokenCoverage[1] >= 110 && full.tokenCoverage[1] <= 120, String(full.tokenCoverage));
   assert.equal(full.solventPlanPerDay,[1,2,3,3].reduce((n,locks)=>n+cultivation.individual.solvent+locks*cultivation.individual.solvent_per_lock,0));
   assert.equal(full.budgetFeasiblePct, 0, 'four daily locked rolls at the requested price need more gold than the old plan earns');
@@ -41,9 +41,9 @@ test('higher IV gold and per-lock solvent costs are reflected in the level-40 bu
   assert.equal(full.adventureShardsPerDay, 48);
   assert(full.adventureCoinsPerDay >= 895 && full.adventureCoinsPerDay <= 905);
   assert(full.adventureGoldPerDay >= 1495 && full.adventureGoldPerDay <= 1505);
-  assert.equal(full.dailyPoints, 175);
+  assert.equal(full.dailyPoints, 185);
   assert.equal(full.dailyChestTokens, 80);
-  assert.equal(noAdventure.dailyPoints, 160);
+  assert.equal(noAdventure.dailyPoints, 170);
   assert.equal(noAdventure.adventureCoinsPerDay, 0);
   assert.equal(partialAdventure.adventureTokensPerDay, 1);
   assert(partialAdventure.adventureCoinsPerDay > 0 && partialAdventure.adventureCoinsPerDay < full.adventureCoinsPerDay);
@@ -86,11 +86,11 @@ test('adventure grants and task tiers count only the activities in the plan', ()
   assert.equal(all.gold - absent.gold, all.adventureGold + 7 * 30, 'include the island grants and earned adventure task, without changing unrelated random rolls');
   assert.equal(all.tokens - absent.tokens, 7 * 30);
   const basic = captainPlan({challenges:false,festival:false,adventureIslands:0,skippedTasks:['relic']});
-  assert.equal(basic.points, 120);
-  assert.equal(basic.chest('token'), 40);
+  assert.equal(basic.points, 130);
+  assert.equal(basic.chest('token'), 58);
   const extra = captainPlan({challenges:false,festival:false,adventureIslands:1});
-  assert.equal(extra.points, 145);
-  assert.equal(extra.chest('token'), 58);
+  assert.equal(extra.points, 155);
+  assert.equal(extra.chest('token'), 80);
 });
 
 test('production 60–80 sweeps retain gold and token gaps while equipment remains farmable', { skip: !process.env.GACHA_VOYAGE_CATALOG }, () => {
@@ -100,7 +100,7 @@ test('production 60–80 sweeps retain gold and token gaps while equipment remai
   for (const [name, result] of Object.entries(results)) {
     // The current plan includes five gold summons daily; gold has a larger gap
     // than tokens. Preserve separate bounded budgets rather than changing payouts.
-    assert(result.goldCoverage[1] >= 55 && result.goldCoverage[1] <= 85, `${name}/gold: ${result.goldCoverage}`);
+    assert(result.goldCoverage[1] >= 45 && result.goldCoverage[1] <= 75, `${name}/gold: ${result.goldCoverage}`);
     assert(result.tokenCoverage[1] >= 70 && result.tokenCoverage[1] <= 95, `${name}/token: ${result.tokenCoverage}`);
     assert.equal(result.budgetFeasiblePct, 0, `${name} cannot fund the full plan even by buying gold with tokens`);
     // Arena-funded stamina may leave spare equipment materials. Their surplus
@@ -117,7 +117,7 @@ test('production 60–80 sweeps retain gold and token gaps while equipment remai
           point.sweep_prize.some(prize => prize.item === item && prize.amount > 0);
       }), `${name}/${item} needs an unlocked unlimited ordinary source in the played plan`);
     }
-    assert.equal(result.dailyPoints,175);
+    assert.equal(result.dailyPoints,185);
     assert.equal(result.adventureTokensPerDay,30);
     assert(result.staminaUnspentPerDay >= 0 && result.staminaUnspentPerDay < 5);
     for (const [id, runs] of Object.entries(result.voyageRunsPerDay)) if (voyage.stages[id].daily_limit) assert(runs <= voyage.stages[id].daily_limit, id);
@@ -191,8 +191,8 @@ test('captain progression retains published costs across level 75 and actual con
   assert.equal(schedule.natural, 264);
   assert.equal(schedule.meals, 90);
   assert.equal(schedule.dailyPack, 30);
-  assert.equal(report.taskXP, 160);
-  assert.equal(report.baselineXPPerDay, 544);
+  assert.equal(report.taskXP, 165);
+  assert.equal(report.baselineXPPerDay, 549);
   assert.equal(report.multiplierFromLevel, 75);
   assert.equal(report.multiplier, 1);
   assert.equal(report.intervals.find(interval => interval.from === 70).xp, 3700);

@@ -378,6 +378,7 @@ func issueGachaBorrow(tx *gorm.DB, userID int, s *GachaGameState, stage *GachaSt
 	}
 	capLevel := level/len(snap.Squad) + 5
 	source.Squad = []string{choice.GirlID}
+	source.Daily.GuildTreeBP = s.Daily.GuildTreeBP
 	defense := adventureDefense(source)
 	defense.Girls[choice.GirlID].Level = min(defense.Girls[choice.GirlID].Level, capLevel)
 	units, err := gachaSquadUnits(defense.state(), "ally", "a")

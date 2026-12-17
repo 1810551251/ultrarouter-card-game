@@ -27,6 +27,9 @@ function goldToday() {
   return Number.isFinite(now) ? new Date(now + 8 * 3600000).toISOString().slice(0,10) : SAVE.daily?.date;
 }
 function goldRemaining() { return Math.max(0, (Store.profile?.gold_draw?.daily_limit || 0) - (SAVE.daily?.gold_draws || 0)); }
+function goldDrawNetCost(rules) {
+  return SAVE.festival?.day === 2 && SAVE.daily.date === goldToday() ? rules.cost / 2 : rules.cost;
+}
 function goldRewardArt(prize) {
   const ranks = [...(Store.profile?.gold_draw?.prizes || [])].sort((a,b)=>a.gold-b.gold);
   return goldArt(`reward-${Math.max(1, Math.min(7, ranks.findIndex(p=>p.gold === prize)+1))}`);
@@ -35,9 +38,9 @@ function goldRulesContent() {
   const rules = Store.profile?.gold_draw;
   if (!rules) return '';
   const expected = rules.prizes.reduce((sum,p)=>sum+p.gold*p.weight/100,0);
-  return `<p>每次消耗 <b>${goldNumber(rules.cost)}</b> 金币，每天最多 ${rules.daily_limit} 次。北京时间 00:00 刷新，次数不累积。</p>
-    <table><thead><tr><th>奖励金币</th><th>概率</th><th>净变化</th></tr></thead><tbody>${rules.prizes.map(p=>`<tr><td>${goldNumber(p.gold)}</td><td>${p.weight}%</td><td class="${p.gold>=rules.cost?'gl-positive':'gl-negative'}">${goldSigned(p.gold-rules.cost)}</td></tr>`).join('')}</tbody></table>
-    <p>每次独立抽取。长期平均奖励 ${goldNumber(expected)} 金币，平均净变化 ${goldSigned(expected-rules.cost)}；平均值不代表每次或每日保底。</p><p>结果确认后自动入账，无需再次领取。关闭动画不影响已经获得的奖励。</p>`;
+  return `<p>每次消耗 <b>${goldNumber(rules.cost)}</b> 金币，每天最多 ${rules.daily_limit} 次。北京时间 00:00 刷新，次数不累积。${goldDrawNetCost(rules) < rules.cost ? '今天参加消耗有礼，净变化已计入返还金额。' : ''}</p>
+    <table><thead><tr><th>奖励金币</th><th>概率</th><th>净变化</th></tr></thead><tbody>${rules.prizes.map(p=>`<tr><td>${goldNumber(p.gold)}</td><td>${p.weight}%</td><td class="${p.gold>=goldDrawNetCost(rules)?'gl-positive':'gl-negative'}">${goldSigned(p.gold-goldDrawNetCost(rules))}</td></tr>`).join('')}</tbody></table>
+    <p>每次独立抽取。长期平均奖励 ${goldNumber(expected)} 金币，平均净变化 ${goldSigned(expected-goldDrawNetCost(rules))}；平均值不代表每次或每日保底。</p><p>结果确认后自动入账，无需再次领取。关闭动画不影响已经获得的奖励。</p>`;
 }
 function goldHistoryContent(limit) {
   const history = (SAVE.gold_draw_history || []).slice(0,limit);
@@ -69,7 +72,7 @@ function renderGoldDraw(body) {
       <p class="gl-status" role="status">${esc(state.message || (spinning?'奖励已入账，正在揭晓…':Store.pendingAction?.body.action==='gold_draw'?'上次结果尚未确认，点击恢复继续查询。':'每次独立抽取 · 奖励自动到账'))}</p>
       <div class="gl-bottom"><section class="gl-recent"><header><h3>最近的好运</h3><button type="button" class="gl-text-button" onclick="selectGoldView('history')">全部记录 →</button></header>${goldHistoryContent(3)}</section><aside class="gl-tip"><span aria-hidden="true">✧</span><h3>一点幸运，刚刚好</h3><p>每次抽奖消耗 ${goldNumber(rules.cost)} 金币，奖励可能高于或低于费用。</p><small>点击奖励图标，可查看概率与本次净变化。</small></aside></div>
     </div>
-    <section class="gl-panel" ${state.view!=='rewards'?'hidden':''}><div class="gl-section-heading"><h3>奖励图鉴</h3><p>${rules.prizes.length} 档金币奖励 · 点击查看详情</p></div><div class="gl-rewards">${rules.prizes.map((p,i)=>`<button type="button" class="gl-reward gl-tier-${Math.min(i,6)}" onclick="openGoldReward(${i})" title="${goldNumber(p.gold)} 金币 · 概率 ${p.weight}% · 净变化 ${goldSigned(p.gold-rules.cost)}" aria-label="${goldNumber(p.gold)} 金币，概率 ${p.weight}%，查看详情"><img src="${goldRewardArt(p.gold)}" alt="" loading="lazy"><strong>${goldNumber(p.gold)}</strong><small>${p.weight}%</small>${p.gold===max?'<span class="gl-jackpot">最高奖励</span>':''}</button>`).join('')}</div><details class="gl-rules"><summary>完整概率与抽奖规则</summary>${goldRulesContent()}</details></section>
+    <section class="gl-panel" ${state.view!=='rewards'?'hidden':''}><div class="gl-section-heading"><h3>奖励图鉴</h3><p>${rules.prizes.length} 档金币奖励 · 点击查看详情</p></div><div class="gl-rewards">${rules.prizes.map((p,i)=>`<button type="button" class="gl-reward gl-tier-${Math.min(i,6)}" onclick="openGoldReward(${i})" title="${goldNumber(p.gold)} 金币 · 概率 ${p.weight}% · 净变化 ${goldSigned(p.gold-goldDrawNetCost(rules))}" aria-label="${goldNumber(p.gold)} 金币，概率 ${p.weight}%，查看详情"><img src="${goldRewardArt(p.gold)}" alt="" loading="lazy"><strong>${goldNumber(p.gold)}</strong><small>${p.weight}%</small>${p.gold===max?'<span class="gl-jackpot">最高奖励</span>':''}</button>`).join('')}</div><details class="gl-rules"><summary>完整概率与抽奖规则</summary>${goldRulesContent()}</details></section>
     <section class="gl-panel" ${state.view!=='history'?'hidden':''}><div class="gl-section-heading"><h3>我的记录 <small>${history.length} / 30</small></h3><p>最近 30 次 · 显示奖励金额与扣除费用后的净变化</p></div>${goldHistoryContent(30)}</section>
   </section>`;
   if (goldViewActive(state)) {
@@ -169,12 +172,12 @@ function showGoldDialog(title, content) {
 function openGoldRules() { if(Store.profile?.gold_draw) showGoldDialog('玩法说明',`<div class="gl-rules">${goldRulesContent()}</div>`); }
 function openGoldReward(index) {
   const rules=Store.profile?.gold_draw,p=rules?.prizes[index]; if(!p)return;
-  showGoldDialog('奖励详情',`<img class="gl-result-art" src="${goldRewardArt(p.gold)}" alt=""><strong class="gl-result-amount">${goldNumber(p.gold)} <small>金币</small></strong><dl class="gl-receipt"><div><dt>抽中概率</dt><dd>${p.weight}%</dd></div><div><dt>每次费用</dt><dd>${goldNumber(rules.cost)}</dd></div><div><dt>本次净变化</dt><dd class="${p.gold>=rules.cost?'gl-positive':'gl-negative'}">${goldSigned(p.gold-rules.cost)}</dd></div></dl><p class="gl-dialog-note">奖励随机抽取，图鉴展示不代表已获得。</p>`);
+  showGoldDialog('奖励详情',`<img class="gl-result-art" src="${goldRewardArt(p.gold)}" alt=""><strong class="gl-result-amount">${goldNumber(p.gold)} <small>金币</small></strong><dl class="gl-receipt"><div><dt>抽中概率</dt><dd>${p.weight}%</dd></div><div><dt>每次费用</dt><dd>${goldNumber(rules.cost)}</dd></div><div><dt>本次净变化</dt><dd class="${p.gold>=goldDrawNetCost(rules)?'gl-positive':'gl-negative'}">${goldSigned(p.gold-goldDrawNetCost(rules))}</dd></div></dl><p class="gl-dialog-note">奖励随机抽取，图鉴展示不代表已获得。</p>`);
 }
 function openGoldResult(receipt) {
   if (!receipt) return;
   const canDraw=goldRemaining()>0 && SAVE.gold>=Store.profile.gold_draw.cost;
-  showGoldDialog('金币奖励已到账',`<img class="gl-result-art" src="${goldRewardArt(receipt.prize)}" alt=""><strong class="gl-result-amount">${goldNumber(receipt.prize)} <small>金币</small></strong><dl class="gl-receipt"><div><dt>本次费用</dt><dd>${goldNumber(receipt.cost)}</dd></div><div><dt>本次净变化</dt><dd class="${receipt.net>=0?'gl-positive':'gl-negative'}">${goldSigned(receipt.net)}</dd></div><div><dt>结算后余额</dt><dd>${goldNumber(receipt.balance)}</dd></div><div><dt>今日剩余</dt><dd>${goldRemaining()} 次</dd></div></dl><p class="gl-dialog-note">${esc(receipt.day)} · 第 ${receipt.ordinal} 次 · 无需领取</p><div class="gl-dialog-actions"><button type="button" class="gl-secondary" onclick="closeGoldDialog()">收下好运</button><button type="button" class="gl-draw" onclick="closeGoldDialog();drawGold()" ${canDraw?'':'disabled'}>${canDraw?'再抽一次':goldRemaining()===0?'明天再来':'金币不足'}${canDraw?`<small>${goldNumber(Store.profile.gold_draw.cost)} 金币</small>`:''}</button></div>`);
+  showGoldDialog('金币奖励已到账',`<img class="gl-result-art" src="${goldRewardArt(receipt.prize)}" alt=""><strong class="gl-result-amount">${goldNumber(receipt.prize)} <small>金币</small></strong><dl class="gl-receipt"><div><dt>本次费用</dt><dd>${goldNumber(receipt.cost)}</dd></div>${receipt.rebate ? `<div><dt>消耗有礼</dt><dd>+${goldNumber(receipt.rebate)}</dd></div>` : ''}<div><dt>本次净变化</dt><dd class="${receipt.net>=0?'gl-positive':'gl-negative'}">${goldSigned(receipt.net)}</dd></div><div><dt>结算后余额</dt><dd>${goldNumber(receipt.balance)}</dd></div><div><dt>今日剩余</dt><dd>${goldRemaining()} 次</dd></div></dl><p class="gl-dialog-note">${esc(receipt.day)} · 第 ${receipt.ordinal} 次 · 无需领取</p><div class="gl-dialog-actions"><button type="button" class="gl-secondary" onclick="closeGoldDialog()">收下好运</button><button type="button" class="gl-draw" onclick="closeGoldDialog();drawGold()" ${canDraw?'':'disabled'}>${canDraw?'再抽一次':goldRemaining()===0?'明天再来':'金币不足'}${canDraw?`<small>${goldNumber(Store.profile.gold_draw.cost)} 金币</small>`:''}</button></div>`);
 }
 document.addEventListener('keydown',event=>{if(event.key==='Escape' && goldLottery?.phase==='spinning')finishGoldReveal();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden && goldLottery?.phase==='spinning')finishGoldReveal();});

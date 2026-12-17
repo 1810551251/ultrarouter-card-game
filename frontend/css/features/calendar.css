@@ -1,0 +1,38 @@
+.captain-mast-actions [data-home-mail] { position:relative; }
+#home-mail-badge { position:absolute; top:-3px; right:-3px; z-index:2; padding-inline:4px; }
+#modal-box:has(#checkin-calendar) { width:min(536px,calc(100vw - 16px)); }
+#modal-box:has(#checkin-calendar) > .mb-scroll { padding:4px clamp(8px,3vw,20px) 14px; }
+#checkin-calendar { color:var(--text-1); font-size:14px; text-align:center; }
+#checkin-calendar header, #checkin-calendar footer { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+#checkin-calendar header strong { font-size:18px; letter-spacing:.03em; }
+#checkin-calendar header span { color:#176052; font-weight:700; background:#d6ede6; padding:4px 10px; border-radius:20px; }
+#checkin-calendar footer { color:var(--text-2); font-size:12px; }
+#checkin-calendar [data-checkin-sync] { min-height:36px; font-size:12px; padding:4px 9px; }
+.checkin-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(3px,1vw,7px); margin:10px 0; }
+.checkin-grid > b { color:var(--text-2); font-size:12px; }
+.checkin-grid > button {
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:0; min-height:46px; padding:3px 0; border-radius:8px; border:1px solid #c8d4dc;
+  background:linear-gradient(160deg,#f7fafc,#e1eaf0); color:#485c70; font:700 12px/1.2 var(--font-sans);
+}
+.checkin-grid > button:disabled { opacity:.75; }
+.checkin-grid > button:not(:disabled) { cursor:pointer; }
+.checkin-grid > button:focus-visible { outline:3px solid #096c87; outline-offset:1px; }
+.checkin-grid > button[data-state="claimed"] { background:#dbf1e9; border-color:#88b8ae; color:#195447; }
+.checkin-grid > button[data-state="ready"] { background:linear-gradient(#fff3c5,#f1c368); border-color:#b47823; color:#683707; box-shadow:0 2px 9px #c8923466,inset 0 0 0 2px #fff6d8; }
+.checkin-grid .reward-chest-art { width:clamp(26px,8vw,40px); height:clamp(26px,8vw,40px); max-width:100%; }
+.checkin-grid .reward-chest-art img { filter:drop-shadow(0 2px 2px #28242244); }
+.checkin-grid i { position:absolute; bottom:1px; right:1px; background:#16725a; color:white; border:1px solid white; border-radius:50%; font:800 12px/16px system-ui; width:18px; }
+.checkin-detail { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; min-height:44px; margin-bottom:4px; padding:5px; background:#f4e6ca; border-radius:8px; color:#573d21; font-size:13px; }
+.rebate-banner { display:flex; align-items:center; gap:10px; padding:10px 14px; margin:12px 0 4px; text-align:left; border:1px solid #627689; border-radius:12px; background:linear-gradient(112deg,#233e57,#18314b); color:#fff1c5; }
+.rebate-banner.is-active { border-color:#d1a14d; background:radial-gradient(circle at left,#725132,transparent 52%),linear-gradient(112deg,#344964,#142c44); }
+.rebate-banner img { flex:none; object-fit:contain; }
+.rebate-banner strong { font-size:16px; color:#ffda87; margin-right:10px; }
+.rebate-banner span,.rebate-banner small { font-size:13px; line-height:1.6; }
+.rebate-banner small { display:block; color:#e0eefb; }
+@media (max-width:480px) {
+  .rebate-banner { padding:8px; gap:6px; }
+  .rebate-banner strong { display:block; font-size:14px; }
+  .rebate-banner span,.rebate-banner small { font-size:12px; }
+  .checkin-grid > button { font-size:11px; }
+}

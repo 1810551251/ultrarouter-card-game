@@ -499,6 +499,10 @@ func guildCanManage(guild *GachaGuildState, id int) bool {
 	return slices.Contains([]string{"leader", "deputy"}, guildRole(guild, id))
 }
 
+func guildCanReview(guild *GachaGuildState, id int) bool {
+	return slices.Contains([]string{"leader", "deputy", "elder"}, guildRole(guild, id))
+}
+
 func guildCanKick(guild *GachaGuildState, actor, target int) bool {
 	if guild == nil || actor == target || target == guild.LeaderID {
 		return false
@@ -513,6 +517,7 @@ func applyGuildKick(owner *GachaGuildState, actor, target int, state *GachaGameS
 	}
 	owner.Members = slices.DeleteFunc(owner.Members, func(member GachaGuildMember) bool { return member.UserID == target })
 	state.Guild = nil
+	state.Daily.GuildTreeBP = 0
 	return nil
 }
 
@@ -596,6 +601,12 @@ func guildProgress(state *GachaGameState, now time.Time) *GachaGuildProgress {
 }
 
 func syncGachaGuildProgress(state *GachaGameState, now time.Time) error {
+	if state.Guild == nil || state.Daily.Date != gachaDay(now) {
+		state.Daily.GuildTreeBP = 0
+	}
+	if bonus := state.Daily.GuildTreeBP; bonus < 0 || bonus > guildTreeMaxBP || bonus > 0 && (!state.Daily.GuildWatered || bonus < guildWaterTiers[0].BonusBP || bonus%guildTreeStepBP != 0) {
+		return ErrGachaRunState
+	}
 	if state.Guild != nil && len(state.Guild.Members) > 0 && !migrateGuildOwner(state.Guild) {
 		return ErrGachaRunState
 	}
@@ -641,16 +652,25 @@ func validateGachaGuildIntent(intent GachaActionIntent) error {
 	if slices.Contains([]string{"guild_checkin", "guild_activity_claim", "guild_mission_claim"}, intent.Action) {
 		return validateGuildActivityIntent(intent)
 	}
-	if intent.Materials != nil || intent.GirlID != nil || intent.Squad != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil || intent.Choice != nil || intent.Config != nil {
+	if intent.Materials != nil || intent.GirlID != nil || intent.Squad != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil || intent.Config != nil {
 		return ErrGachaIntent
+	}
+	if intent.Action == "guild_withdraw" && intent.Choice != nil && validateGachaUUID(*intent.Choice) && intent.ItemID != nil && gachaGuildLeaderFromCode(*intent.ItemID) > 0 && intent.OpponentID == nil && intent.Enabled == nil && intent.Count == nil {
+		return nil
+	}
+	if intent.Choice != nil {
+		return ErrGachaIntent
+	}
+	if intent.Action == "guild_review" && intent.ItemID != nil && validateGachaUUID(*intent.ItemID) && intent.OpponentID != nil && *intent.OpponentID > 0 && intent.Enabled != nil && intent.Count == nil {
+		return nil
 	}
 	if intent.Action != "guild_role" && intent.Action != "guild_kick" && intent.OpponentID != nil {
 		return ErrGachaIntent
 	}
-	if intent.Action != "guild_create" && intent.Action != "guild_listing" && intent.Enabled != nil {
+	if intent.Action != "guild_create" && intent.Action != "guild_listing" && intent.Action != "guild_approval" && intent.Enabled != nil {
 		return ErrGachaIntent
 	}
-	if intent.Action != "guild_claim" && intent.Action != "guild_supply_claim" && intent.Action != "guild_attack" && intent.Count != nil {
+	if intent.Action != "guild_claim" && intent.Action != "guild_supply_claim" && intent.Action != "guild_attack" && intent.Action != "guild_shop" && intent.Count != nil {
 		return ErrGachaIntent
 	}
 	switch intent.Action {
@@ -662,8 +682,12 @@ func validateGachaGuildIntent(intent GachaActionIntent) error {
 		if intent.ItemID != nil && gachaGuildLeaderFromCode(*intent.ItemID) > 0 {
 			return nil
 		}
-	case "guild_listing":
+	case "guild_listing", "guild_approval":
 		if intent.ItemID == nil && intent.Enabled != nil {
+			return nil
+		}
+	case "guild_water":
+		if intent.ItemID != nil && slices.ContainsFunc(guildWaterTiers[:], func(tier GachaGuildWaterTier) bool { return tier.ID == *intent.ItemID }) {
 			return nil
 		}
 	case "guild_supply":
@@ -687,7 +711,8 @@ func validateGachaGuildIntent(intent GachaActionIntent) error {
 			return nil
 		}
 	case "guild_shop":
-		if intent.ItemID != nil && slices.ContainsFunc(guildShop[:], func(item GachaGuildShopItem) bool { return item.ID == *intent.ItemID }) {
+		count := gachaShopQuantity(intent.Count)
+		if intent.ItemID != nil && count > 0 && slices.ContainsFunc(guildShop[:], func(item GachaGuildShopItem) bool { return item.ID == *intent.ItemID && count <= item.Limit }) {
 			return nil
 		}
 	case "guild_role":
@@ -785,15 +810,20 @@ func applyGuildRole(owner *GachaGuildState, userID, target int, role string) err
 	return nil
 }
 
-func applyGuildShop(state *GachaGameState, owner *GachaGuildState, id string, result *GachaActionResult, now time.Time) error {
+func applyGuildShop(state *GachaGameState, owner *GachaGuildState, id string, count int, result *GachaActionResult, now time.Time) error {
 	p := guildProgress(state, now)
 	for _, item := range guildShopViews(state, owner, now) {
 		if item.ID != id {
 			continue
 		}
-		if !item.CanBuy {
+		if !item.CanBuy || count < 1 || count > item.Remaining || count > p.Coins/item.Cost {
 			return ErrGachaGuildLimit
 		}
+		if item.Amount > gachaMaxResource/count {
+			return ErrGachaCapacity
+		}
+		item.Amount *= count
+		item.Cost *= count
 		value := state.Mats[item.Resource]
 		if item.Resource == "token" {
 			value = state.Token
@@ -802,7 +832,7 @@ func applyGuildShop(state *GachaGameState, owner *GachaGuildState, id string, re
 			return ErrGachaCapacity
 		}
 		p.Coins -= item.Cost
-		p.Bought[id]++
+		p.Bought[id] += count
 		if item.Resource == "token" {
 			state.Token += item.Amount
 		} else {
@@ -970,30 +1000,40 @@ func applyGuildRaidStage(state *GachaGameState, owner *GachaGuildState, userID i
 	return nil
 }
 
+type gachaGuildMembership struct {
+	Name, Code string
+	LeaderID   int
+	TreeBP     int
+}
+
 // Read-only batch lookup. No row locks, including when called by ranked arena.
 // A membership pointer alone never proves membership: the owner's roster does.
-func gachaGuildNames(tx *gorm.DB, ids []int) (map[int]string, error) {
-	names := map[int]string{}
+func gachaGuildMemberships(tx *gorm.DB, ids []int, now time.Time) (map[int]gachaGuildMembership, error) {
+	verified := map[int]gachaGuildMembership{}
 	if len(ids) == 0 {
-		return names, nil
+		return verified, nil
 	}
 	var players []GachaPlayer
 	if err := tx.Select("user_id", "state").Where("user_id IN ?", ids).Find(&players).Error; err != nil {
 		return nil, err
 	}
-	members := map[int]*GachaGuildState{}
+	members := map[int]gachaGuildMembership{}
 	leaders := []int{}
 	for _, player := range players {
 		var state GachaGameState
 		if common.Unmarshal([]byte(player.State), &state) == nil && state.Guild != nil {
-			members[player.UserID] = state.Guild
+			member := gachaGuildMembership{Code: state.Guild.Code, LeaderID: state.Guild.LeaderID}
+			if state.Daily.Date == gachaDay(now) && state.Daily.GuildWatered {
+				member.TreeBP = state.Daily.GuildTreeBP
+			}
+			members[player.UserID] = member
 			if !slices.Contains(leaders, state.Guild.LeaderID) {
 				leaders = append(leaders, state.Guild.LeaderID)
 			}
 		}
 	}
 	if len(leaders) == 0 {
-		return names, nil
+		return verified, nil
 	}
 	var owners []GachaPlayer
 	if err := tx.Select("user_id", "state").Where("user_id IN ?", leaders).Find(&owners).Error; err != nil {
@@ -1006,9 +1046,10 @@ func gachaGuildNames(tx *gorm.DB, ids []int) (map[int]string, error) {
 		}
 		for id, member := range members {
 			if member.LeaderID == player.UserID && member.Code == state.Guild.Code && guildRole(state.Guild, id) != "" {
-				names[id] = state.Guild.Name
+				member.Name = state.Guild.Name
+				verified[id] = member
 			}
 		}
 	}
-	return names, nil
+	return verified, nil
 }

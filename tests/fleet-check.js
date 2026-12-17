@@ -40,6 +40,16 @@ function setup(context, guild = null, hash = "") {
   return { window, document, store, reads, calls, click, notices };
 }
 
+test('pending applicants can withdraw the original request and cannot apply twice',async context=>{
+  const {window,document,calls,click}=setup(context);
+  window.SAVE.guild_request={id:'pending',code:'00000002',name:'晨光公会'};
+  await window.renderFleet();
+  assert.match(document.querySelector('.guild-admission').textContent,/晨光公会/);
+  assert.equal(document.querySelector('[data-fleet-act="recruit"], [data-fleet-form]'),null);
+  await click('[data-fleet-act="withdraw"]');
+  assert.deepEqual(calls,[['guild_withdraw',{item_id:'00000002',choice:'pending'}]]);
+});
+
 test("directory shows safe public entries, pages by cursor, and posts only the join intent", async context => {
   const { window, document, reads, calls, click } = setup(context);
   await window.renderFleet();

@@ -1,0 +1,139 @@
+package model
+
+import (
+	"errors"
+	"fmt"
+	"time"
+)
+
+var ErrGachaCheckin = errors.New("daily check-in unavailable")
+
+const (
+	gachaCheckinRewardRollRange = 10_000
+	gachaCheckinCritRollRange   = 100
+	gachaCheckinCritChance      = 10
+)
+
+const gachaCheckinCritMessage = "签到暴击！本次奖励翻倍"
+
+type gachaCheckinReward struct {
+	ID     string
+	Weight int
+	Amount int
+}
+
+var gachaCheckinRewards = [...]gachaCheckinReward{
+	{ID: "chip_xp_1", Weight: 1308, Amount: 5},
+	{ID: "gem_xp_1", Weight: 1307, Amount: 5},
+	{ID: "curio_xp_1", Weight: 1307, Amount: 5},
+	{ID: "training_ink", Weight: 1307, Amount: 5},
+	{ID: "forge_ore", Weight: 1307, Amount: 5},
+	{ID: "training_manual", Weight: 1307, Amount: 5},
+	{ID: "gear_rivet", Weight: 1307, Amount: 5},
+	{ID: "limited_ticket", Weight: 50, Amount: 1},
+	{ID: "permits", Weight: 200, Amount: 1},
+	{ID: "gem_ticket", Weight: 200, Amount: 1},
+	{ID: "chip_ticket", Weight: 200, Amount: 1},
+	{ID: "curio_ticket", Weight: 200, Amount: 1},
+}
+
+func gachaCheckinRewardAt(roll int) (gachaCheckinReward, bool) {
+	if roll < 0 || roll >= gachaCheckinRewardRollRange {
+		return gachaCheckinReward{}, false
+	}
+	for _, reward := range gachaCheckinRewards {
+		if roll < reward.Weight {
+			return reward, true
+		}
+		roll -= reward.Weight
+	}
+	return gachaCheckinReward{}, false
+}
+
+func validateGachaCheckin(in GachaActionIntent) error {
+	if in.ItemID == nil || in.Count != nil || in.GirlID != nil || in.Squad != nil || in.Enabled != nil || in.Choice != nil || in.Config != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil || in.Materials != nil || in.StopOnContract != nil {
+		return ErrGachaIntent
+	}
+	if _, err := gachaCalendarDay(*in.ItemID); err != nil {
+		return ErrGachaIntent
+	}
+	return nil
+}
+
+func claimGachaCheckin(s *GachaGameState, day string, out *GachaActionResult, now time.Time) error {
+	if _, claimed := s.Checkins[day]; claimed || day != s.Daily.Date || day != gachaDay(now) {
+		return ErrGachaCheckin
+	}
+	rewardRoll, err := gachaRandom(gachaCheckinRewardRollRange)
+	if err != nil {
+		return err
+	}
+	critRoll, err := gachaRandom(gachaCheckinCritRollRange)
+	if err != nil {
+		return err
+	}
+	return claimGachaCheckinWithRolls(s, day, out, now, rewardRoll, critRoll)
+}
+
+func claimGachaCheckinWithRolls(s *GachaGameState, day string, out *GachaActionResult, now time.Time, rewardRoll, critRoll int) error {
+	if _, claimed := s.Checkins[day]; claimed || day != s.Daily.Date || day != gachaDay(now) {
+		return ErrGachaCheckin
+	}
+	if critRoll < 0 || critRoll >= gachaCheckinCritRollRange {
+		return ErrGachaIntent
+	}
+	reward, ok := gachaCheckinRewardAt(rewardRoll)
+	if !ok {
+		return ErrGachaIntent
+	}
+	hasStarPass := HasStarPass(s)
+	goldUnits, itemAmount := 5, reward.Amount
+	if hasStarPass {
+		goldUnits++
+		itemAmount++
+	}
+	critMultiplier := 1
+	if critRoll < gachaCheckinCritChance {
+		critMultiplier = 2
+	}
+	rewards := map[string]int{"gold": 40 * gachaGoldUnit * goldUnits * critMultiplier, reward.ID: itemAmount * critMultiplier}
+	if err := grantGachaDirectResources(s, rewards, out, now); err != nil {
+		return err
+	}
+	if s.Checkins == nil {
+		s.Checkins = make(map[string]map[string]int)
+	}
+	s.Checkins[day] = rewards
+	if critMultiplier > 1 {
+		out.Drops = append([]string{gachaCheckinCritMessage}, out.Drops...)
+	}
+	return nil
+}
+
+// Return only the newly earned share, carrying odd coins across purchases.
+func applyGachaGoldRebate(s *GachaGameState, spent int, out *GachaActionResult) error {
+	if spent <= 0 {
+		return nil
+	}
+	day, err := gachaCalendarDay(s.Daily.Date)
+	if err != nil {
+		return err
+	}
+	if day.Weekday() != time.Wednesday {
+		return nil
+	}
+	if s.Daily.GoldSpent < 0 || s.Daily.GoldSpent > 2*gachaMaxGold-spent {
+		return ErrGachaCapacity
+	}
+	amount := (s.Daily.GoldSpent+spent)/2 - s.Daily.GoldSpent/2
+	if s.Gold > gachaMaxGold-amount {
+		return ErrGachaCapacity
+	}
+	s.Daily.GoldSpent += spent
+	s.Gold += amount
+	if amount > 0 {
+		out.GoldRebate = amount
+		out.Drops = append(out.Drops, fmt.Sprintf("消耗有礼 · 金币 +%d", amount))
+	}
+	return nil
+}

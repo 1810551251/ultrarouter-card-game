@@ -106,7 +106,7 @@ function cardResetPreview(id, mode) {
     : rebirth ? `伙伴回到初始 ${initial} 星、等级 1。已装宝石、芯片、奇物、藏具和灵印回到背包。`
     : "分解后失去该整卡，保留碎片，配装回到背包。";
   const awakening = !copy && (own.talent || own.talent_nodes?.length) ? "<p>角色觉醒的路线和节点将清空，已投入的同卡碎片计入返还清单。</p>" : "";
-  const stone = rebirth ? "" : `<p>获得 <b>${rules.stone_yield[girl.rarity]} 枚 ${girl.rarity} 万能石</b></p>`;
+  const stone = rebirth ? "" : `<p>获得 <b>${rules.stone_yield[girl.rarity]} 枚 ${girl.rarity} 万能石</b>${girl.rarity === 'SSR' ? '。卡牌商店仅提供 B 至 SR 碎片，SSR 万能石将保留在背包。' : ''}</p>`;
   let blocked = "";
   if (copy && !own.copies) blocked = "已无留存副本。";
   else if (mode === "owned" && own.copies) blocked = "请先分解留存副本。";

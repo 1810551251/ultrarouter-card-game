@@ -59,6 +59,26 @@ function harness(context) {
   return {w,Store,document:w.document,calls,reads,notices,click,forged};
 }
 
+test('elder reviews applications and edits notices without controlling the admission mode',async context=>{
+  const h=harness(context),guild=h.Store.profile.guild;
+  Object.assign(guild,{role:'elder',can_manage:false,can_assign:false,can_review:true,manual_approval:true,applicants:[{id:'a1',user_id:91,name:'<申请人>'}]});
+  h.Store.profile.user_id=22;
+  await h.w.renderFleet();assert.ok(h.document.querySelector('[data-fleet-act="notice"]'));
+  await h.click('[data-fleet-tab="members"]');
+  assert.match(h.document.querySelector('.guild-admission').textContent,/手动审批.*1 人待审核/);
+  assert.equal(h.document.querySelector('[data-fleet-act="approval"]'),null);
+  await h.forged('approval','auto');await h.forged('approve','old');assert.equal(h.calls.length,0);
+  const approve=h.click('[data-fleet-act="approve"]');await h.click('[data-fleet-act="decline"]');
+  assert.equal(h.calls.length,1);assert.equal(h.calls[0].action,'guild_review');
+  assert.deepEqual(h.calls[0].fields,{opponent_id:91,item_id:'a1',enabled:true});
+  guild.applicants=[];h.calls[0].resolve({});await approve;
+  assert.equal(h.document.querySelector('[data-fleet-act="approve"]'),null);
+  h.Store.profile.user_id=14;guild.role='leader';guild.can_manage=true;delete guild.manual_approval;
+  await h.w.fleetLoad();assert.match(h.document.querySelector('.guild-admission').textContent,/自动审批/);
+  const toggle=h.click('[data-fleet-act="approval"]');assert.equal(h.calls[1].action,'guild_approval');
+  assert.deepEqual(h.calls[1].fields,{enabled:true});h.calls[1].resolve(null);await toggle;
+});
+
 test('guild presence uses server time and exact minute/hour/day boundaries',context=>{
   const h=harness(context), now=1800000000000;
   for(const [seconds,label] of [[0,'刚刚'],[59,'刚刚'],[60,'1 分钟前'],[3599,'59 分钟前'],[3600,'1 小时前'],[86399,'23 小时前'],[86400,'1 天前'],[172800,'2 天前']]) {
@@ -202,6 +222,65 @@ test("unknown, disabled and now-ineligible task IDs cannot be submitted by forge
   for(const id of ["unknown","raid","active","sortie","supply "])await h.forged("missionClaim",id);
   assert.equal(h.calls.length,0);
   assert.equal(h.w.SAVE.token,5);
+});
+
+test("guild war reminder follows registration and contribution status independently", async context => {
+  const h = harness(context), routes = [];
+  h.w.nav = page => routes.push(page);
+  const war = h.Store.profile.guild.activity.war = {edition:"2026-11-30", registered:false, rewarded:false, contribution:2};
+  await h.w.renderFleet();
+  await h.click('[data-fleet-tab="growth"]');
+  const task = () => h.document.querySelector('.fleet-war-task');
+  assert.match(task().textContent, /2026-11-30 20:00 截止/);
+  assert.match(task().textContent, /2 点个人贡献/);
+  await h.click('.fleet-war-task [data-nav="page-guildwar"]');
+  assert.deepEqual(routes, ["page-guildwar"]);
+  war.registered = war.rewarded = true;
+  await h.w.fleetLoad();
+  assert.match(task().textContent, /已报名/);
+  assert.match(task().textContent, /贡献 \+2 已到账/);
+  war.registered = false;
+  await h.w.fleetLoad();
+  assert.match(task().textContent, /前往报名/);
+  assert.match(task().textContent, /贡献 \+2 已到账/);
+  assert.equal(h.calls.length, 0);
+});
+
+test("guild tree blocks locked, unaffordable, stale and duplicate watering intents", async context => {
+  const h = harness(context), guild = h.Store.profile.guild;
+  h.w.SAVE.gold = 500;
+  guild.level = 2;
+  const tree = guild.activity.tree = {unlocked:false, watered:false, bonus_bp:0, tiers:[
+    {id:"dew",name:"晨露",gold:200,bonus_bp:100,score:2,contribution:1,eligible:true},
+    {id:"spring",name:"清泉",gold:500,bonus_bp:200,score:4,contribution:2,eligible:true},
+    {id:"rain",name:"星雨",gold:1000,bonus_bp:300,score:6,contribution:3,eligible:false}
+  ]};
+  await h.w.renderFleet();
+  await h.click('[data-fleet-tab="growth"]');
+  assert.match(h.document.querySelector('.guild-tree').textContent, /3 级后开放/);
+  await h.forged("water", "dew");
+  guild.level = 3;
+  tree.unlocked = true;
+  await h.w.fleetLoad();
+  assert.equal(h.document.querySelectorAll('.guild-tree-tiers article').length, 3);
+  assert.ok(h.document.querySelector('[data-fleet-act="water"][data-value="rain"]').disabled);
+  await h.forged("water", "rain");
+  await h.forged("water", "unknown");
+  const pending = h.click('[data-fleet-act="water"][data-value="spring"]');
+  await h.forged("water", "dew");
+  assert.equal(h.calls.length, 1);
+  assert.equal(h.calls[0].action, "guild_water");
+  assert.deepEqual(h.calls[0].fields, {item_id:"spring"});
+  assert.equal(h.w.SAVE.gold, 500);
+  tree.watered = true;
+  tree.bonus_bp = 200;
+  h.w.SAVE.gold = 0;
+  h.calls[0].resolve({drops:["浇灌完成"]});
+  await pending;
+  assert.match(h.document.querySelector('.guild-tree').textContent, /全队 \+2%/);
+  assert.equal(h.document.querySelectorAll('[data-fleet-act="water"]:enabled').length, 0);
+  await h.forged("water", "dew");
+  assert.equal(h.calls.length, 1);
 });
 
 test("daily check-in sends no client reward values and becomes unavailable when server eligibility expires",async context=>{

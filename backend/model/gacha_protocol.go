@@ -24,6 +24,7 @@ type GachaPullResult struct {
 	Shards int    `json:"shards"`
 }
 type GachaActionResult struct {
+	GoldRebate       int                        `json:"gold_rebate,omitempty"`
 	Sweep            *GachaVoyageSweepReceipt   `json:"sweep,omitempty"`
 	TrialDiagnosis   *GachaContractDiagnosis    `json:"trial_diagnosis,omitempty"`
 	ContractPreview  *GachaContractPreview      `json:"contract_preview,omitempty"`
@@ -37,7 +38,7 @@ type GachaActionResult struct {
 	ArtifactPayment  *GachaArtifactPayment      `json:"artifact_payment,omitempty"`
 	Save             *GachaGameState            `json:"save"`
 	Revision         int64                      `json:"revision"`
-	StarPassGranted  bool                       `json:"star_pass_granted,omitempty"`
+	StarPassGranted  bool                       `json:"star_pass_granted,omitempty"` // Read back historic action receipts only.
 	Drops            []string                   `json:"drops,omitempty"`
 	Guild            *GachaGuildView            `json:"guild,omitempty"`
 	GuildBattle      *GachaGuildBattleResult    `json:"guild_battle,omitempty"`

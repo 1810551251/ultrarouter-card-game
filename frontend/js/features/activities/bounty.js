@@ -1715,23 +1715,16 @@ async function bountyClick(event) {
     return;
   }
 
-  const runMutation = async (action, fields, quantity = 1) => {
+  const runMutation = async (action, fields) => {
     bountyUI.busy = true;
     const request = ++bountyUI.request;
     clearTimeout(bountyUI.timer);
     paintBounty();
     try {
-      let completed = 0;
-      let receipt;
-      while (completed < quantity && request === bountyUI.request && epoch === Store.sessionEpoch && document.body.dataset.page === "page-bounty") {
-        const result = await Store.mutate(action, fields);
-        if (!result || epoch !== Store.sessionEpoch) break;
-        receipt = result;
-        completed++;
-      }
-      if (!completed || epoch !== Store.sessionEpoch) return;
+      const receipt = await Store.mutate(action, fields);
+      if (!receipt || request !== bountyUI.request || epoch !== Store.sessionEpoch || document.body.dataset.page !== "page-bounty") return;
       if (action !== "bounty_shop") bountyUI.dirty = false;
-      toast(quantity > 1 ? `已兑换 ${completed} / ${quantity} 份` : receipt.drops?.join(" · ") || "操作已完成", "gold");
+      toast(receipt.drops?.join(" · ") || "操作已完成", "gold");
     } finally {
       if (epoch === Store.sessionEpoch) {
         bountyUI.busy = false;
@@ -1748,7 +1741,7 @@ async function bountyClick(event) {
     const remaining = offer.limit - (SAVE.bounty?.bought?.[offerId] || 0);
     const affordable = Math.min(remaining, Math.floor((SAVE.mats.bounty_coin || 0) / offer.price));
     if (affordable < 1) return;
-    return runMutation("bounty_shop", {choice: v.day.day, count: 1, item_id: offerId}, control.dataset.bountyBuyMax ? affordable : 1);
+    return runMutation("bounty_shop", {choice: v.day.day, count: control.dataset.bountyBuyMax ? affordable : 1, item_id: offerId});
   }
 
   if (!bountyEditable() || !bountyDraftCurrent()) return;

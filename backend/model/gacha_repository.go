@@ -238,6 +238,14 @@ func storeGachaPlayer(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, n
 		return err
 	}
 	state.Power = power
+	if state.Daily.GuildTreeBP > 0 {
+		permanent := *state
+		permanent.Daily.GuildTreeBP = 0
+		power, err = GachaSquadPower(&permanent)
+		if err != nil {
+			return err
+		}
+	}
 	if err := refreshGachaPowerRatings(state); err != nil {
 		return err
 	}

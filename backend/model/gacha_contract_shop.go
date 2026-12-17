@@ -57,7 +57,10 @@ func normalizeContractShop(s *GachaGameState, now time.Time) error {
 	return nil
 }
 func validateContractShopIntent(in GachaActionIntent) error {
-	if in.Choice == nil || in.Count != nil || in.ItemID != nil || in.Squad != nil || in.Materials != nil || in.Config != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil {
+	if in.Choice == nil || in.ItemID != nil || in.Squad != nil || in.Materials != nil || in.Config != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil {
+		return ErrGachaIntent
+	}
+	if in.Count != nil && (in.Action != "contract_shop" || *in.Choice != "shard" || *in.Count < 1 || *in.Count > 10) {
 		return ErrGachaIntent
 	}
 	if in.Action == "contract_style" {
@@ -97,17 +100,18 @@ func applyContractShop(s *GachaGameState, in GachaActionIntent, out *GachaAction
 		if offer.ID != *in.Choice {
 			continue
 		}
-		if s.Progression.Marks < offer.Cost {
+		count := gachaShopQuantity(in.Count)
+		if s.Progression.Marks < offer.Cost*count {
 			return ErrGachaFunds
 		}
 		if offer.ID == "shard" {
-			if shop.Shards >= 10 || !gachaCardOwned(s.Girls[*in.GirlID]) {
+			if shop.Shards > 10-count || !gachaCardOwned(s.Girls[*in.GirlID]) {
 				return ErrGachaProgressionLimit
 			}
-			if err := grantGachaSourceShards(s, gachaGirl(*in.GirlID), "growth", 1); err != nil {
+			if err := grantGachaSourceShards(s, gachaGirl(*in.GirlID), "growth", count); err != nil {
 				return err
 			}
-			shop.Shards++
+			shop.Shards += count
 		} else {
 			if shop.Owned[offer.ID] {
 				return ErrGachaProgressionLimit
@@ -115,8 +119,8 @@ func applyContractShop(s *GachaGameState, in GachaActionIntent, out *GachaAction
 			shop.Owned[offer.ID] = true
 			shop.Active[offer.ID] = true
 		}
-		s.Progression.Marks -= offer.Cost
-		out.Drops = append(out.Drops, fmt.Sprintf("%s已兑换，契约印 -%d", offer.Name, offer.Cost))
+		s.Progression.Marks -= offer.Cost * count
+		out.Drops = append(out.Drops, fmt.Sprintf("%s ×%d，契约印 -%d", offer.Name, count, offer.Cost*count))
 		return nil
 	}
 	return ErrGachaIntent

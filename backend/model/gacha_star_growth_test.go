@@ -9,6 +9,26 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestStarShardCostsStartAtEachCardsInitialStars(t *testing.T) {
+	first := map[string]int{"B": 30, "A": 40, "R": 50, "S": 60, "SR": 70, "SSR": 80}
+	for i := range gachaCatalog.Girls {
+		girl := &gachaCatalog.Girls[i]
+		base := gachaInitialStars(girl)
+		require.Zero(t, gachaStarShardCost(girl, base), girl.ID)
+		cost := gachaStarShardCost(girl, base+1)
+		require.Equal(t, first[girl.Rarity], cost, girl.ID)
+		for star := base + 2; star <= gachaCatalog.Growth.StarMax; star++ {
+			next := gachaStarShardCost(girl, star)
+			require.Greater(t, next, cost, girl.ID)
+			cost = next
+		}
+		require.Zero(t, gachaStarShardCost(girl, gachaCatalog.Growth.StarMax+1))
+	}
+	require.Equal(t, 20, legacyGachaStarShardCost(gachaGirl("c01"), 2))
+	require.Equal(t, 40, legacyGachaStarShardCost(gachaGirl("c05"), 3))
+	require.Equal(t, 240, legacyGachaStarShardCost(gachaGirl("xs039"), 6))
+}
+
 func TestStarGrowthUnlocksDifferentCardStats(t *testing.T) {
 	state := battleTestState([]string{"c01", "c07", "c13", "c14", "xs039"}, 80, 5)
 	for _, example := range []struct {

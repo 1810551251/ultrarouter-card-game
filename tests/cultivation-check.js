@@ -152,7 +152,10 @@ test("cultivation covers every implemented card while the codex can include draf
     assert.equal(list.length, count);
     assert.ok(list.every((value, index) => Number.isSafeInteger(value) && value > 0 && (!index || value >= list[index - 1])));
   }
-  assert.deepEqual(rules.advanced_shards.SSR, Array.from({ length: count }, (_, index) => catalog.GROWTH.starCost[index + 6]));
+  for (let tier = 0; tier < count; tier++) {
+    const costs = ['B','A','R','S','SR','SSR'].map(rarity => rules.advanced_shards[rarity][tier]);
+    assert.ok(costs.every((amount, i) => !i || amount - costs[i-1] === 10));
+  }
   assert.equal(rules.potential_stars.at(-1), 12);
   assert.equal(rules.potential_mats.length, rules.potential_stars.length);
   assert.equal(rules.weapon_cores.length, rules.weapon_awakening_gates.length);
@@ -171,6 +174,24 @@ test("cultivation covers every implemented card while the codex can include draf
         assert.ok(["hp", "atk", "def", "spd", "cr", "cd"].includes(effect.stat));
         assert.ok(Number.isInteger(effect.value) && effect.value > 0);
       }
+    }
+  }
+});
+
+test('first star cost follows rarity from each card’s actual starting star and reserves match later upgrades', context => {
+  const {view}=workshop(context);
+  const first={B:30,A:40,R:50,S:60,SR:70,SSR:80};
+  for (const girl of view.GIRLS) {
+    const base = girl.initialStars || catalog.RARITY[girl.rarity].baseStar;
+    assert.equal(view.growthStarCost(girl,base),0,girl.id);
+    assert.equal(view.growthStarCost(girl,base+1),first[girl.rarity],girl.id);
+    let last=0;
+    for (let star=base;star<view.growthStarMax();star++) {
+      const hero=owned(star), cost=view.growthStarCost(girl,star+1);
+      assert.ok(cost>last,`${girl.id} ${star}→${star+1}`);
+      assert.equal(view.growthStarStep(girl,hero).shards,cost);
+      assert.equal(view.shardReserve(girl,hero),cost);
+      last=cost;
     }
   }
 });

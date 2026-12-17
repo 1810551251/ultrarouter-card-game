@@ -198,6 +198,7 @@ function renderTopbar() {
   if(typeof applyContractAppearance === "function")applyContractAppearance();
   if (!SAVE) return;
   if (typeof renderHarborMailBadge === "function") renderHarborMailBadge();
+  if (typeof renderCheckinBadge === "function") renderCheckinBadge();
   if (typeof renderOnlineRewards === 'function') renderOnlineRewards();
   if (typeof renderCaptainSummary === "function") renderCaptainSummary();
   if (typeof renderFestivalToday === "function") renderFestivalToday();
@@ -983,6 +984,8 @@ function openGachaRatesModal(opener = document.activeElement) {
   }));
   showModal(`<h3>常驻召唤概率与奖池一览</h3>
     <section class="gacha-rates-modal" aria-label="常驻召唤出率与名单">
+      <p><b>金币十连</b>　${goldSummonRates()}。每次仅消耗 ${formatCurrency(GACHA.cost10)} 金币，不出 SR 和 SSR，不计招募券保底及积分。</p>
+      <h4>招募券召唤</h4>
       <div class="gacha-rate-cards">
         ${poolByRarity.map(group => `<article class="gacha-rate-card is-${group.rar}">
           <small>${group.rar} 基础概率</small>
@@ -991,8 +994,8 @@ function openGachaRatesModal(opener = document.activeElement) {
         </article>`).join("")}
       </div>
       <ul class="ui-rule-list">
-        <li><i>1</i><span><b>硬保底机制</b>：常驻池累计最多 <b>${GACHA.pitySSR} 抽</b> 必出 SSR 整卡，出金后保底计数重置。</span></li>
-        <li><i>2</i><span><b>十连保底</b>：十连召唤固定优惠消耗 ${GACHA.cost10} 金币 + 10 张招募券，且至少必出 1 名 SR 或以上伙伴。</span></li>
+        <li><i>1</i><span><b>硬保底机制</b>　使用招募券累计最多 <b>${GACHA.pitySSR} 抽</b> 必出 SSR 整卡，出金后保底计数重置。</span></li>
+        <li><i>2</i><span><b>十连保底</b>　每次招募券十连消耗 ${formatCurrency(GACHA.cost10)} 金币和 10 张招募券，至少获得 1 名 SR 或以上伙伴。</span></li>
         <li><i>3</i><span><b>重复转化</b>：已拥有角色再次抽出时，按服务端规则自动转化为对应专属碎片或留存副本。</span></li>
       </ul>
       ${poolByRarity.map(group => `<div class="gacha-pool-group">
@@ -1048,6 +1051,10 @@ function renderStandardSummonResults() {
     <span class="name">${esc(r.g.name)}</span></button>`).join("")}`;
 }
 
+function goldSummonRates() {
+  return Object.entries(GACHA.goldRates).map(([rarity,rate]) => `${rarity} ${rate}%`).join(' · ');
+}
+
 function renderGacha() {
   if (!requireGame()) return;
   if (typeof renderArtifactPool === "function" && renderArtifactPool()) return;
@@ -1066,7 +1073,7 @@ function renderGacha() {
       </div>
       <div class="pity-stage-main">
         <div class="pity-row">
-          <span>累计已召 <b>${SAVE.totalPull}</b> 抽 · 距离 SSR 硬保底还差 <b>${GACHA.pitySSR - pityDone}</b> 抽</span>
+          <span>招募券累计 <b>${SAVE.totalPull}</b> 抽 · 距离 SSR 硬保底还差 <b>${GACHA.pitySSR - pityDone}</b> 抽</span>
           <span class="pity-n">${pityDone}/${GACHA.pitySSR}</span>
         </div>
         <div class="pity-bar" role="progressbar" aria-label="SSR 保底进度" aria-valuemin="0" aria-valuemax="${GACHA.pitySSR}" aria-valuenow="${pityDone}"><i style="width:${pityPct}%"></i></div>
@@ -1078,8 +1085,15 @@ function renderGacha() {
       </div>
     </div>`;
   const summon = currentStandardSummon();
-  document.getElementById("btn-gacha-1").disabled = summon.busy || permits < 1 || SAVE.gold < GACHA.cost1;
-  document.getElementById("btn-gacha-10").disabled = summon.busy || permits < 10 || SAVE.gold < GACHA.cost10;
+  for (const count of [1, 10]) {
+    const button = document.getElementById(`btn-gacha-${count}`), cost = GACHA[`cost${count}`];
+    button.querySelector('.sub').textContent = `${count} 招募券 + ${formatCurrency(cost)} 金币`;
+    button.disabled = summon.busy || permits < count || SAVE.gold < cost;
+  }
+  const goldButton = document.getElementById('btn-gacha-gold');
+  goldButton.querySelector('.sub').textContent = `${formatCurrency(GACHA.cost10)} 金币 · 免券 · 最高 S`;
+  goldButton.title = `${goldSummonRates()}，不计保底及积分`;
+  goldButton.disabled = summon.busy || SAVE.gold < GACHA.cost10;
   renderStandardSummonResults();
 
   const pct = n => (n * 100).toFixed(1) + "%";
@@ -1087,7 +1101,7 @@ function renderGacha() {
   document.getElementById("gacha-extra").innerHTML = `
     ${typeof summonChestShelf === "function" ? summonChestShelf() : ""}
     <div class="gx-bar">
-      <span class="gx-k">出率</span>
+      <span class="gx-k">招募券出率</span>
       <span class="rr r-SSR">SSR ${pct(GACHA.weightSSR)}</span>
       <span class="rr r-SR">SR ${pct(GACHA.weightSR)}</span>
       <span class="rr r-R">B / A / R / S 合计 ${pct(GACHA.weightR)}</span>
@@ -1100,14 +1114,15 @@ function renderGacha() {
     </div>`;
 }
 
-async function doGacha(times) {
+async function doGacha(times, choice) {
   if (!requireGame() || ![1, 10].includes(times) || !standardPoolVisible()) return;
+  if (choice !== undefined && (choice !== 'gold' || times !== 10 || SAVE.gold < GACHA.cost10)) return;
   const state = currentStandardSummon();
   if (state.busy) return;
   state.busy = true;
   renderGacha();
   try {
-    const outcome = await Store.mutate("gacha", { count: times });
+    const outcome = await Store.mutate("gacha", { count: times, ...(choice === 'gold' ? {choice} : {}) });
     if (!outcome || state !== currentStandardSummon() || !Store.ready()) return;
     state.results = (outcome.results || []).map(r => ({
       g: GIRLS.find(g => g.id === r.girl_id), isNew: r.is_new, dup: r.dup, shards: r.shards,
@@ -2207,25 +2222,46 @@ function bindStageChallenge(root, point, current, begin) {
   root.querySelectorAll('.stage-reward-rail').forEach(bindStageRail);
   const launch = root.querySelector('.stage-launch'), start = launch.querySelector('[data-voy-start], #stage-start'), skip = launch.querySelector('[data-stage-skip]'), prep = launch.querySelector('[data-stage-prep]');
   const epoch = Store.sessionEpoch;
+  const canStart = button => {
+    if (!button.isConnected || epoch !== Store.sessionEpoch || !Store.ready() || document.body.dataset.page !== 'page-stage' || !current()) return false;
+    updateStageRunLimits();
+    return button.isConnected && !button.disabled && !stageSquadHold(launch) && !Store.mutationBusy && !Store.activeRun;
+  };
+  const cancel = () => {
+    const confirm = launch.querySelector('[data-stage-confirm]');
+    if (confirm) {
+      prep.replaceWith(start);
+      confirm.replaceWith(prep);
+    }
+    launch.classList.remove('is-preparing');
+    prep.hidden = true; prep.replaceChildren(); delete launch.dataset.saveFailed;
+    updateStageRunLimits();
+  };
   skip.onchange = () => {
     if (!skip.isConnected || epoch !== Store.sessionEpoch || !current()) return;
     stageSkipPreference.skip = skip.checked;
-    prep.hidden = true; prep.replaceChildren(); delete launch.dataset.saveFailed;
-    start.querySelector('span').textContent = '挑战'; updateStageRunLimits();
+    cancel();
   };
   start.onclick = () => {
-    if (!start.isConnected || epoch !== Store.sessionEpoch || !Store.ready() || document.body.dataset.page !== 'page-stage' || !current()) return;
-    updateStageRunLimits();
-    if (start.disabled || stageSquadHold(launch) || Store.mutationBusy) return;
-    if (!skip.checked && prep.hidden) {
-      if (typeof modeSquadPanel !== 'function') { toast('编队尚未就绪'); return; }
-      delete modeSquadUI.selection.voyage;
-      prep.innerHTML = modeSquadPanel('voyage'); prep.hidden = false;
-      start.querySelector('span').textContent = '确认出战';
-      prep.querySelector('[data-mode-slot]')?.focus({preventScroll:true});
-      return;
-    }
-    begin(point.id);
+    if (!canStart(start)) return;
+    if (skip.checked) return begin(point.id);
+    if (typeof modeSquadPanel !== 'function') { toast('编队尚未就绪'); return; }
+    delete modeSquadUI.selection.voyage;
+    prep.innerHTML = `<button type="button" class="harbor-link" data-stage-back>‹ 返回关卡</button>${modeSquadPanel('voyage')}`;
+    prep.hidden = false;
+    launch.classList.add('is-preparing');
+    const confirm = start.cloneNode(true);
+    confirm.dataset.stageConfirm = '';
+    confirm.querySelector('span').textContent = '确认出战';
+    confirm.onclick = () => {
+      if (!canStart(confirm) || prep.hidden || !prep.querySelector('[data-mode-formation="voyage"]')) return;
+      begin(point.id);
+    };
+    start.replaceWith(prep);
+    launch.append(confirm);
+    prep.querySelector('[data-stage-back]').onclick = () => { cancel(); start.focus(); };
+    prep.querySelector('[data-mode-slot]')?.focus({preventScroll:true});
+    prep.scrollIntoView?.({block:'nearest'});
   };
 }
 

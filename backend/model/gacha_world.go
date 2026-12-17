@@ -50,6 +50,20 @@ func pickGachaSourceGirl(rarity, source, element string, random func(int) (int, 
 	return pickGachaSourceGirlWithCommon(rarity, source, element, []string{"B", "A", "S"}, random)
 }
 
+func pickGoldSummonGirl(random func(int) (int, error)) (*GachaGirl, error) {
+	roll, err := random(100)
+	if err != nil {
+		return nil, err
+	}
+	for _, rarity := range []string{"B", "A", "R", "S"} {
+		roll -= gachaCatalog.Gacha.GoldRates[rarity]
+		if roll < 0 {
+			return pickGachaSourceGirlWithCommon(rarity, "summon", "", nil, random)
+		}
+	}
+	return nil, ErrGachaCardSource
+}
+
 func pickGachaSourceGirlWithCommon(rarity, source, element string, common []string, random func(int) (int, error)) (*GachaGirl, error) {
 	var pool, preferred []*GachaGirl
 	for index := range gachaCatalog.Girls {
@@ -420,7 +434,10 @@ func (rules gachaWorldRules) roll(state *GachaGameState, hero *GachaGirl, count 
 		// S has its own probability band; it must not also appear in the common band.
 		common := []string{"B", "A", "S"}
 		for _, odds := range rules.Cards {
-			if odds.Rarity == "S" { common = []string{"B", "A"}; break }
+			if odds.Rarity == "S" {
+				common = []string{"B", "A"}
+				break
+			}
 		}
 		girl, err := pickGachaSourceGirlWithCommon(rarity, source, "", common, random)
 		if err != nil {

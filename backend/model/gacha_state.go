@@ -44,6 +44,7 @@ type GachaOwnedGirl struct {
 	Equipment     map[string]GachaEquipmentPiece `json:"equipment,omitempty"`
 }
 type GachaGameDaily struct {
+	GoldSpent       int                `json:"gold_spent,omitempty"`
 	OnlineClaimed   []int              `json:"online_claimed,omitempty"`
 	GoldDraws       int                `json:"gold_draws,omitempty"`
 	Adventure       *GachaAdventureDay `json:"adventure,omitempty"`
@@ -62,6 +63,8 @@ type GachaGameDaily struct {
 	ArenaPlayed     int                `json:"arenaPlayed"`
 	GuildAttacked   bool               `json:"guild_attacked"`
 	GuildSupplied   bool               `json:"guild_supplied,omitempty"`
+	GuildWatered    bool               `json:"guild_watered,omitempty"`
+	GuildTreeBP     int                `json:"guild_tree_bp,omitempty"`
 	RelicRuns       int                `json:"relic_runs"`
 }
 type GachaPullHistory struct {
@@ -69,7 +72,8 @@ type GachaPullHistory struct {
 	Rarity string `json:"r"`
 }
 type GachaGameState struct {
-	Friends                *GachaFriendState `json:"friends,omitempty"`
+	Checkins               map[string]map[string]int `json:"checkins,omitempty"`
+	Friends                *GachaFriendState         `json:"friends,omitempty"`
 	borrowUnit             *gachaCombatUnit
 	dualCombat             *gachaDualCombat
 	ContractFeatures       map[string]bool             `json:"-"`
@@ -138,6 +142,7 @@ type GachaGameState struct {
 	Expedition             GachaExpeditionState       `json:"expedition,omitempty"`
 	WeeklyBoss             GachaWeeklyBossState       `json:"weekly_boss,omitempty"`
 	Guild                  *GachaGuildState           `json:"guild,omitempty"`
+	GuildRequest           *GachaGuildRequest         `json:"guild_request,omitempty"`
 	GuildProgress          *GachaGuildProgress        `json:"guild_progress,omitempty"`
 	GuildRewardWeek        string                     `json:"guild_reward_week,omitempty"`
 	FleetClaims            *GachaFleetClaims          `json:"fleet_claims,omitempty"`
@@ -290,6 +295,9 @@ func dedupeGachaTeams(s *GachaGameState) {
 func regenGachaState(s *GachaGameState, now time.Time) {
 	if s.Daily.Date != gachaDay(now) {
 		archiveGachaContract(s, now)
+		if len(s.Daily.Date) != len(time.DateOnly) || s.Daily.Date[:7] != gachaDay(now)[:7] {
+			s.Checkins = nil
+		}
 		s.Daily = GachaGameDaily{Date: gachaDay(now)}
 	}
 	nowMS := now.UnixMilli()

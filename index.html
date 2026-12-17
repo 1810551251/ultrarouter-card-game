@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="frontend/css/features/fleet.css?v=5985231e4a4e">
 <link rel="stylesheet" href="frontend/css/features/arena-ladder.css?v=558f363f67d5">
 <link rel="stylesheet" href="frontend/css/features/harbor-mail.css?v=1dbc00133ffc">
+<link rel="stylesheet" href="frontend/css/features/calendar.css?v=2d9a5595f3ff">
 <link rel="stylesheet" href="frontend/css/features/battle-motion.css?v=4749ef02d9fd">
 <link rel="stylesheet" href="frontend/css/features/battle-status-vfx.css?v=1dee0f592434">
 <link rel="stylesheet" href="frontend/css/features/battle-menu.css?v=e731c1f75f5a">
@@ -36,7 +37,7 @@
 <link rel="stylesheet" href="frontend/css/features/adventure-reference.css?v=b10e5e23515f">
 <link rel="stylesheet" href="frontend/css/features/resource-menu.css?v=49b6949af564">
 <link rel="stylesheet" href="frontend/css/features/tower-scene.css?v=323b8662dc81">
-<link rel="stylesheet" href="frontend/css/features/optimization.css?v=80dcbae7343f">
+<link rel="stylesheet" href="frontend/css/features/optimization.css?v=c75457423008">
 <link rel="stylesheet" href="frontend/css/features/competition-shell.css?v=1e7a958876db">
 <link rel="stylesheet" href="frontend/css/layout/graphic-ui.css?v=d161f26024b6">
 <link rel="stylesheet" href="frontend/css/features/artifacts-ui.css?v=6b4a628d7bdd">
@@ -47,20 +48,20 @@
 <link rel="stylesheet" href="frontend/css/features/gold-draw.css?v=6f06341a3fd6">
   <link rel="stylesheet" href="frontend/css/features/cultivation-reference.css?v=a5c697720b14">
 <link rel="stylesheet" href="frontend/css/features/adventure-journey-replica.css?v=fc4059aeec43">
-<link rel="stylesheet" href="frontend/css/features/summon-reference.css?v=de602ae19977">
+<link rel="stylesheet" href="frontend/css/features/summon-reference.css?v=8877e906cc40">
 <link rel="stylesheet" href="frontend/css/features/daylight.css?v=5c4d70258c13">
 <link rel="stylesheet" href="frontend/css/features/choice-chests.css?v=84f3366f76a6">
 <link rel="stylesheet" href="frontend/css/layout/sunlit-art.css?v=6b500de81777">
 <link rel="stylesheet" href="frontend/css/features/final-polish.css?v=c8a33a62dc0a">
 <link rel="stylesheet" href="frontend/css/features/cultivation-buttons.css?v=1a74ba856763">
-<link rel="stylesheet" href="frontend/css/features/guild-harbor-replica.css?v=41e0ddabfec8">
+<link rel="stylesheet" href="frontend/css/features/guild-harbor-replica.css?v=cb42b201ffd9">
   <link rel="stylesheet" href="frontend/css/features/bag-reference.css?v=12b4c18cc311">
   <link rel="stylesheet" href="frontend/css/features/cultivation-sanctum.css?v=72f675f942c3">
-  <link rel="stylesheet" href="frontend/css/features/tower-replica.css?v=5485b6780aad">
+  <link rel="stylesheet" href="frontend/css/features/tower-replica.css?v=4f41df2e5a2c">
   <link rel="stylesheet" href="frontend/css/features/three-module-integration.css?v=d542541ab6b6">
   <link rel="stylesheet" href="frontend/css/layout/responsive.css?v=fc89458c653e">
   <link rel="stylesheet" href="frontend/css/features/bounty-reference.css?v=2c4317cd1bda">
-  <link rel="stylesheet" href="frontend/css/features/market-reference.css?v=b3d06a1d73f1">
+  <link rel="stylesheet" href="frontend/css/features/market-reference.css?v=53b8151a3b33">
   <link rel="stylesheet" href="frontend/css/features/recovery.css?v=50a293307bb0">
   <link rel="stylesheet" href="frontend/css/features/cultivation-page.css?v=8f2c3b060c81">
 </head>
@@ -164,6 +165,11 @@
     <!-- 主页 -->
     <section class="page active" id="page-home">
   <nav id="home-tools" class="home-tools" aria-label="主页快捷工具栏">
+    <button type="button" data-home-checkin aria-label="签到" aria-describedby="home-tool-checkin" aria-haspopup="dialog" onclick="openCheckinCalendar()">
+      <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-checkin.webp" alt="" aria-hidden="true">
+      <small class="tool-badge" data-checkin-badge aria-hidden="true" hidden>1</small>
+      <span id="home-tool-checkin" class="icon-label" role="tooltip">签到</span>
+    </button>
     <button type="button" data-nav="page-shop" aria-label="商店" aria-describedby="home-tool-shop">
       <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-shop.webp" alt="" aria-hidden="true">
       <span id="home-tool-shop" class="icon-label" role="tooltip">商店</span>
@@ -175,11 +181,6 @@
     <button type="button" data-home-ranking aria-label="排行榜" aria-describedby="home-tool-ranking" aria-haspopup="dialog" onclick="openHomeRanking(this)">
       <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-ranking.webp" alt="" aria-hidden="true">
       <span id="home-tool-ranking" class="icon-label" role="tooltip">排行榜</span>
-    </button>
-    <button type="button" data-home-mail aria-label="邮箱" aria-describedby="home-tool-mail" onclick="openHomeMail('inbox')">
-      <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-mail.webp" alt="" aria-hidden="true">
-      <small id="home-mail-badge" class="tool-badge" data-harbor-mail-badge hidden></small>
-      <span id="home-tool-mail" class="icon-label" role="tooltip">邮箱</span>
     </button>
     <button type="button" data-home-friends aria-label="好友" aria-describedby="home-tool-friends" aria-haspopup="dialog" onclick="openHomeFriends(this)">
       <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-friends.webp" alt="" aria-hidden="true">
@@ -208,9 +209,10 @@
                 <img loading="lazy" src="assets/gen/ui-codex.webp" alt="" aria-hidden="true">
                 <span>图鉴</span>
               </button>
-              <button type="button" class="stage-pill-btn" onclick="openHarborMail('redeem')" aria-label="兑换码" title="礼包兑换码">
-                <img loading="lazy" src="assets/ui/stage3/mast-redeem.webp" alt="" aria-hidden="true">
-                <span>兑换码</span>
+              <button type="button" class="stage-pill-btn" data-home-mail onclick="openHomeMail('inbox')" aria-label="邮箱" title="邮箱与兑换码">
+                <img loading="lazy" src="assets/ui/stage3/tool-mail.webp" alt="" aria-hidden="true">
+                <small id="home-mail-badge" data-harbor-mail-badge hidden></small>
+                <span>邮箱</span>
               </button>
               <button type="button" class="stage-pill-btn stage-switch-btn" onclick="openHomeMascotPicker(this)" aria-haspopup="dialog" aria-label="切换看板少女" title="切换看板少女">
                 <img loading="lazy" src="assets/ui/stage3/mascot-switch.webp" alt="" aria-hidden="true">
@@ -368,16 +370,17 @@
         <div class="gb-text">
           <span class="gb-kicker">✦ STANDARD SUMMON · 星海常驻召唤</span>
           <div class="gb-title">常驻召唤 · <b>龙音</b></div>
-          <div class="gb-sub">SSR 概率 2.5% · 90 抽硬保底 · 十连必出 SR 以上</div>
+          <div class="gb-sub">招募券召唤 · SSR 概率 2.5% · 90 抽硬保底 · 券十连必出 SR 以上</div>
           <div class="gb-featured-row" id="gacha-featured-row" aria-label="常驻 SSR 角色预览"></div>
         </div>
       </div>
       <div id="gacha-pity"></div>
       <div class="gacha-btns">
-        <button class="gbtn" id="btn-gacha-1"><span>单次召唤</span><span class="sub">1 招募券 + 150 万金币</span></button>
+        <button class="gbtn" id="btn-gacha-1"><span>单次召唤</span><span class="sub"></span></button>
         <button class="gbtn gbtn-gold" id="btn-gacha-10">
-          <span class="gbtn-tag">必出SR</span><span>十连召唤</span><span class="sub">10 招募券 + 1400 万金币</span>
+          <span class="gbtn-tag">必出SR</span><span>招募券十连</span><span class="sub"></span>
         </button>
+        <button class="gbtn" type="button" id="btn-gacha-gold"><span>金币十连</span><span class="sub"></span></button>
       </div>
           <div id="gacha-result" aria-label="本次召唤结果" aria-live="polite" tabindex="-1"></div>
       <div id="gacha-extra"></div>
@@ -719,26 +722,26 @@
 
 <script src="frontend/js/core/config.js?v=ace06dba32b9"></script>
 <script src="frontend/js/core/store.js?v=e4b30f983062"></script>
-<script src="frontend/js/data/data.js?v=2bd540d4c7c9"></script>
+<script src="frontend/js/data/data.js?v=6a098088c486"></script>
 <script src="frontend/js/data/migration.js?v=c62d6a3659a0"></script>
 <script src="frontend/js/data/monster-sequences.js?v=6e7beeb1b534"></script>
 <script src="frontend/js/features/voyage/migration-ui.js?v=cf4e379ccdc2"></script>
 <script src="frontend/js/features/progression/role-effects.js?v=279cd16e2abe"></script>
-<script src="frontend/js/shared/ui.js?v=ec7cc4de4f94"></script>
+<script src="frontend/js/shared/ui.js?v=ba63d02828e1"></script>
 <script src="frontend/js/shared/ui-sequences.js?v=6d68e368193b"></script>
 <script src="frontend/js/shared/sunlit-art.js?v=a317b22ecf79"></script>
-<script src="frontend/js/shared/item-icon-data.js?v=eca13e1e233c"></script>
+<script src="frontend/js/shared/item-icon-data.js?v=9ee45e95e0cd"></script>
 <script src="frontend/js/shared/item-icons.js?v=d84026377bff"></script>
 <script src="frontend/js/shared/reward-chests.js?v=f814801dd6cb"></script>
 <script src="frontend/js/shared/choice-chests.js?v=51222e85a699"></script>
 <script src="frontend/js/features/collection/codex-data.js?v=cd7f57f04adb"></script>
 <script src="frontend/js/features/collection/codex-effects.js?v=5a0cf0cbd3fc"></script>
 <script src="frontend/js/features/collection/codex.js?v=4b0770e74fca"></script>
-<script src="frontend/js/features/economy/market-view.js?v=91b5f16894db"></script>
-<script src="frontend/js/features/economy/market.js?v=88c2bdad1a80"></script>
+<script src="frontend/js/features/economy/market-view.js?v=89443e406b62"></script>
+<script src="frontend/js/features/economy/market.js?v=78177bd22a0a"></script>
 <script src="frontend/js/features/arena/ladder.js?v=820fdec071cd"></script>
-<script src="frontend/js/features/progression/progression.js?v=02f39ada624c"></script>
-<script src="frontend/js/features/progression/awakening-preview.js?v=8a27c11aaf9c"></script>
+<script src="frontend/js/features/progression/progression.js?v=76e18418a337"></script>
+<script src="frontend/js/features/progression/awakening-preview.js?v=a0bb87749617"></script>
 <script src="frontend/js/features/progression/dual-wings.js?v=c182125f18ab"></script>
 <script src="frontend/js/features/progression/friends.js?v=c4c89246424f"></script>
 <script src="frontend/js/features/progression/gems.js?v=7af29ee6e8e2"></script>
@@ -753,7 +756,7 @@
 <script src="frontend/js/features/activities/dispatch.js?v=3be180337595"></script>
 <script src="frontend/js/features/progression/carry.js?v=4840d83cfda8"></script>
 <script src="frontend/js/features/activities/world.js?v=0fd8dfa317ed"></script>
-<script src="frontend/js/features/progression/workshop.js?v=a3472fd77c2d"></script>
+<script src="frontend/js/features/progression/workshop.js?v=c60f4b3bd63a"></script>
 <script src="frontend/js/features/activities/harbor-duty.js?v=3ee2f3436ba4"></script>
 <script src="frontend/js/features/battle/monster-motion.js?v=96d00c1fb0ab"></script>
 <script src="frontend/js/features/battle/fx/skills.js?v=645a9abae3e4"></script>
@@ -777,28 +780,29 @@
 <script src="frontend/js/features/battle/fx/eleven-motifs.js?v=dc41c4b4bd19"></script>
 <script src="frontend/js/features/battle/specialist-effects.js?v=af46e8a8ef2b"></script>
 <script src="frontend/js/features/battle/sequence-effects.js?v=1e989f668287"></script>
-<script src="frontend/js/features/battle/battle.js?v=e693603c5356"></script>
-<script src="frontend/js/features/activities/festival.js?v=42334318b4a9"></script>
+<script src="frontend/js/features/battle/battle.js?v=9067af58ff37"></script>
+<script src="frontend/js/features/activities/festival.js?v=2fad851ba679"></script>
+<script src="frontend/js/features/activities/calendar.js?v=06cee03cd536"></script>
 <script src="frontend/js/features/harbor/captain.js?v=340a28c00580"></script>
 <script src="frontend/js/features/voyage/voyage-map.js?v=3774258df87e"></script>
 <script src="frontend/js/features/voyage/voyage.js?v=3d1d94f1e12d"></script>
-<script src="frontend/js/features/rankings/rankings.js?v=76b600c17d6e"></script>
-<script src="frontend/js/features/harbor/fleet.js?v=fbfb1003ce70"></script>
+<script src="frontend/js/features/rankings/rankings.js?v=413d19df7629"></script>
+<script src="frontend/js/features/harbor/fleet.js?v=32912d08c101"></script>
 <script src="frontend/js/features/harbor/mail.js?v=f001f7b69eac"></script>
-<script src="frontend/js/features/collection/card-exchange.js?v=2d03fcd7d5d2"></script>
+<script src="frontend/js/features/collection/card-exchange.js?v=82f23feb225a"></script>
 <script src="frontend/js/features/progression/recovery.js?v=33ff28cbb047"></script>
-<script src="frontend/js/features/activities/adventure.js?v=113ece9b7e52"></script>
+<script src="frontend/js/features/activities/adventure.js?v=8df58fc60908"></script>
 <script src="frontend/js/features/activities/tower-scene.js?v=4db93316a91f"></script>
-<script src="frontend/js/features/activities/tower.js?v=fd0bb7c962ca"></script>
-<script src="frontend/js/features/activities/bounty.js?v=90b6ccfcbca4"></script>
-<script src="frontend/js/features/activities/guildwar.js?v=b2a23eb53a85"></script>
+<script src="frontend/js/features/activities/tower.js?v=edccf59b86fd"></script>
+<script src="frontend/js/features/activities/bounty.js?v=367a12ad8ff3"></script>
+<script src="frontend/js/features/activities/guildwar.js?v=6adc69e39692"></script>
 <script src="frontend/js/features/progression/reform.js?v=21d894677f56"></script>
-<script src="frontend/js/features/progression/gold-draw.js?v=09ccba0569d2"></script>
+<script src="frontend/js/features/progression/gold-draw.js?v=aa0cacff41ad"></script>
 <script src="frontend/js/shared/formation-drag.js?v=50a9134153ff"></script>
 <script src="frontend/js/features/progression/workshop-overlays.js?v=056a2f44857d"></script>
-<script src="frontend/js/features/collection/bag-reference.js?v=c67dd58659d1"></script>
+<script src="frontend/js/features/collection/bag-reference.js?v=5510690a2ec6"></script>
 <script src="frontend/js/features/progression/summon-reference.js?v=cc604e936a80"></script>
-<script src="frontend/js/core/main.js?v=4b5e4ac9aaaa"></script>
+<script src="frontend/js/core/main.js?v=18313589bb96"></script>
 <div id="ws-submodal-mask" class="ws-submodal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="ws-submodal-title"><div id="ws-submodal" class="ws-submodal-card" tabindex="-1"></div></div>
 </body>
 </html>

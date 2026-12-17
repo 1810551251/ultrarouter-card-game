@@ -14,6 +14,28 @@ function fixture(t){
   api.guildWarUI.view=view;api.guildWarUI.epoch=1;api.resetGuildWarDraft(view);api.paintGuildWar();return {api,view,save,calls,reads,plays,timers,delays,alerts,modals,store,document:dom.window.document};
 }
 
+test('guild war shows stars only on the owner’s lineup, bench and signed squad',async t=>{
+  const f=fixture(t);
+  f.store.authUserId=7;
+  f.save.girls.c02.star=12;
+  f.view.entries=[{user_id:8,name:'同名',squad:['c02','c01']},{user_id:7,name:'同名',squad:['c02','c01']}];
+  f.api.paintGuildWar();
+  for(const selector of ['.war-six-grid','.war-bench-grid']) {
+    const el=f.document.querySelector(selector);
+    assert.match(el.textContent,/12 星/);assert.match(el.textContent,/3 星/);
+  }
+  await f.api.guildWarClick({target:f.document.querySelector('[data-gw-roster="0"]')});
+  assert.doesNotMatch(f.document.querySelector('dialog[open]').textContent,/★|\d\s*星/);
+  await f.api.guildWarClick({target:f.document.querySelector('[data-gw-roster="1"]')});
+  assert.match(f.document.querySelector('dialog[open]').textContent,/12 星/);
+  delete f.store.authUserId;
+  await f.api.guildWarClick({target:f.document.querySelector('[data-gw-roster="1"]')});
+  assert.equal(f.document.querySelectorAll('dialog[open] .slot-stars').length,0);
+  assert.equal(f.api.guildWarLegal(),true);
+  f.save.girls.c01.star=0;
+  assert.equal(f.api.guildWarLegal(),false);
+});
+
 test('reference tabs support the keyboard and opening rules or restoring the inline draft never registers',async t=>{
   const {api,document,calls}=fixture(t);
   assert.ok(document.querySelector('.war-hero-stage').style.getPropertyValue('--hero-art').includes('https://game.test/gacha/assets/guild-v2/banner-guildwar.webp'));

@@ -2,6 +2,7 @@ package model
 
 import (
 	_ "embed"
+	"slices"
 
 	"github.com/QuantumNous/new-api/common"
 )
@@ -168,12 +169,13 @@ type GachaEnemyTemplate struct {
 	Boss    bool    `json:"boss"`
 }
 type GachaSummonConfig struct {
-	Cost1     int     `json:"cost1"`
-	Cost10    int     `json:"cost10"`
-	WeightR   float64 `json:"weightR"`
-	WeightSR  float64 `json:"weightSR"`
-	WeightSSR float64 `json:"weightSSR"`
-	PitySSR   int     `json:"pitySSR"`
+	GoldRates map[string]int `json:"goldRates"`
+	Cost1     int            `json:"cost1"`
+	Cost10    int            `json:"cost10"`
+	WeightR   float64        `json:"weightR"`
+	WeightSR  float64        `json:"weightSR"`
+	WeightSSR float64        `json:"weightSSR"`
+	PitySSR   int            `json:"pitySSR"`
 }
 type GachaCatalog struct {
 	ActivityPayouts GachaActivityPayouts   `json:"ACTIVITY_PAYOUTS"`
@@ -201,6 +203,17 @@ var gachaCatalog = func() *GachaCatalog {
 	}
 	catalog.Gacha.Cost1 *= gachaGoldUnit
 	catalog.Gacha.Cost10 *= gachaGoldUnit
+	goldWeight := 0
+	for _, rarity := range []string{"B", "A", "R", "S"} {
+		weight := catalog.Gacha.GoldRates[rarity]
+		if weight < 1 || weight > 100 || !slices.ContainsFunc(catalog.Girls, func(g GachaGirl) bool { return g.Rarity == rarity && gachaCardHasSource(&g, "summon") }) {
+			panic("invalid gold summon pool")
+		}
+		goldWeight += weight
+	}
+	if goldWeight != 100 || len(catalog.Gacha.GoldRates) != 4 {
+		panic("invalid gold summon rates")
+	}
 	return &catalog
 }()
 

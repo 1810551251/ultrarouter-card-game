@@ -87,6 +87,20 @@ test('closing a cultivation preview result invalidates its replay button',async 
   assert.equal(f.plays.length,0);
 });
 
+test('mark shop batches shards up to the lower of remaining funds and weekly allowance',async t=>{
+  const f=fixture(t);
+  f.ctx.GIRLS[0].sources=['growth'];
+  f.store.profile={progression:{mark_offers:[{id:'shard',name:'碎片',cost:20}],features:{shop:true}}};
+  f.save.progression.marks=85;f.save.progression.mark_shop={shards:7,owned:{},active:{}};
+  f.doc.body.innerHTML=f.api.growthMarkShopMarkup();
+  const field=f.doc.querySelector('#contract-shop-count');
+  assert.equal(field.options.length,3);
+  field.value='3';await f.api.buyContractOffer('shard');
+  assert.deepEqual(f.calls,[['contract_shop',{choice:'shard',girl_id:'c01',count:3}]]);
+  assert.equal(f.save.progression.marks,85);
+  f.save.progression.marks=55;f.doc.body.innerHTML=f.api.growthMarkShopMarkup();
+  assert.equal(f.doc.querySelector('#contract-shop-count').options.length,2);
+});
 test('mark shop uses server prices, shared weekly limits and cosmetic toggles without local spending',async t=>{
   const f=fixture(t);f.store.profile={progression:{mark_offers:[{id:'title',name:'守约之星',cost:150},{id:'shard',name:'碎片',cost:20}],features:{shop:true}}};f.save.progression.marks=300;f.save.progression.mark_shop={shards:10,owned:{title:true},active:{title:true}};
   const html=f.api.growthMarkShopMarkup();assert.match(html,/10\/10/);assert.match(html,/已拥有/);assert.match(html,/关闭守约之星/);

@@ -18,13 +18,13 @@ func TestGachaLadderSixSlotGuardsAndLegacyDefense(t *testing.T) {
 		entry := &GachaLadderEntry{ID: -rank, Rank: rank}
 		require.NoError(t, gachaLadderDefense(entry, state))
 		require.Positive(t, entry.Power)
-		require.NoError(t, gachaLadderPublic(entry))
+		require.NoError(t, gachaLadderPublic(entry, gachaGuildMembership{}, now))
 		require.Len(t, entry.Squad, GachaSquadLimit)
 		legacy := battleTestState([]string{"c08", "c06", "c01", "c12"}, 40, 3)
 		oldEntry := &GachaLadderEntry{ID: 1, Rank: 101}
 		require.NoError(t, gachaLadderDefense(oldEntry, legacy))
 		frozen := oldEntry.Defense
-		require.NoError(t, gachaLadderPublic(oldEntry))
+		require.NoError(t, gachaLadderPublic(oldEntry, gachaGuildMembership{}, now))
 		require.Len(t, oldEntry.Squad, 4)
 		report, err := simulateGachaArena(state, legacy, battleTestRNG())
 		require.NoError(t, err)

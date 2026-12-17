@@ -19,6 +19,39 @@ func runGachaDailyEconomyMatrix(t *testing.T, clock time.Time) {
 		}
 		return intent
 	}
+	t.Run("calendar_checkin_and_rebate_replay", func(t *testing.T) {
+		owner := gachaUser(t)
+		wednesday := time.Date(2026, 12, 16, 18, 0, 0, 0, local.Location())
+		s := gachaState(t, owner.Id, wednesday)
+		s.Gold, s.Progression.Permits = 10_000, 10
+		seedGachaState(t, owner.Id, s)
+		claim := command("checkin_claim", s.Daily.Date)
+		out, err := model.ApplyGachaAction(owner.Id, claim, wednesday)
+		require.NoError(t, err)
+		require.Len(t, out.Save.Checkins[s.Daily.Date], 2)
+		again, err := model.ApplyGachaAction(owner.Id, claim, wednesday)
+		require.NoError(t, err)
+		requireGachaWireEqual(t, out, again)
+		claim.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(owner.Id, claim, wednesday)
+		require.ErrorIs(t, err, model.ErrGachaCheckin)
+		count := 10
+		pull := command("gacha", "")
+		pull.Count = &count
+		receipt, err := model.ApplyGachaAction(owner.Id, pull, wednesday)
+		require.NoError(t, err)
+		require.Equal(t, 5000, receipt.GoldRebate)
+		require.Equal(t, out.Save.Gold-5000, receipt.Save.Gold)
+		replay, err := model.ApplyGachaAction(owner.Id, pull, wednesday)
+		require.NoError(t, err)
+		requireGachaWireEqual(t, receipt, replay)
+		reloaded := gachaState(t, owner.Id, wednesday.Add(time.Hour))
+		require.Equal(t, 10_000, reloaded.Daily.GoldSpent)
+		require.Equal(t, receipt.Save.Gold, reloaded.Gold)
+		tomorrow := gachaState(t, owner.Id, wednesday.AddDate(0, 0, 1))
+		require.Zero(t, tomorrow.Daily.GoldSpent)
+		require.Equal(t, out.Save.Checkins, tomorrow.Checkins)
+	})
 	t.Run("daily_real_gear_and_skill_actions_to_direct_task_and_chest_rewards", func(t *testing.T) {
 		owner, other := gachaUser(t), gachaUser(t)
 		profile, err := model.GetGachaProfile(owner.Id, now)

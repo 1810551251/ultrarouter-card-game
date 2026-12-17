@@ -26,6 +26,7 @@ type GachaGoldDrawReceipt struct {
 	Day       string `json:"day"`
 	Ordinal   int    `json:"ordinal"`
 	Cost      int    `json:"cost"`
+	Rebate    int    `json:"rebate,omitempty"`
 	Prize     int    `json:"prize"`
 	Net       int    `json:"net"`
 	Balance   int    `json:"balance"`
@@ -113,7 +114,12 @@ func applyGachaGoldDraw(s *GachaGameState, in GachaActionIntent, out *GachaActio
 		return ErrGachaFunds
 	}
 	// Reserve room for every possible result before charging or drawing.
-	if s.Gold-rules.Cost > gachaMaxGold-rules.Prizes[len(rules.Prizes)-1].Gold {
+	next := *s
+	next.Gold -= rules.Cost
+	if err := applyGachaGoldRebate(&next, rules.Cost, out); err != nil {
+		return err
+	}
+	if next.Gold > gachaMaxGold-rules.Prizes[len(rules.Prizes)-1].Gold {
 		return ErrGachaCapacity
 	}
 	roll, err := gachaRandom(100)
@@ -124,9 +130,10 @@ func applyGachaGoldDraw(s *GachaGameState, in GachaActionIntent, out *GachaActio
 	if err != nil {
 		return err
 	}
-	s.Gold += prize - rules.Cost
+	s.Gold = next.Gold + prize
+	s.Daily.GoldSpent = next.Daily.GoldSpent
 	s.Daily.GoldDraws++
-	receipt := GachaGoldDrawReceipt{RequestID: in.RequestID, Version: rules.Version, Day: s.Daily.Date, Ordinal: s.Daily.GoldDraws, Cost: rules.Cost, Prize: prize, Net: prize - rules.Cost, Balance: s.Gold}
+	receipt := GachaGoldDrawReceipt{RequestID: in.RequestID, Version: rules.Version, Day: s.Daily.Date, Ordinal: s.Daily.GoldDraws, Cost: rules.Cost, Rebate: out.GoldRebate, Prize: prize, Net: prize - rules.Cost + out.GoldRebate, Balance: s.Gold}
 	s.GoldDrawHistory = append([]GachaGoldDrawReceipt{receipt}, s.GoldDrawHistory...)
 	if len(s.GoldDrawHistory) > 30 {
 		s.GoldDrawHistory = s.GoldDrawHistory[:30]

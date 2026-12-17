@@ -81,6 +81,41 @@ test("migration stage opens with a ready challenge, compact star rules and a sin
   find('[data-voy-start]').click();assert.equal(dom.window.started,'v5s3');
 });
 
+test('legacy stage opens the formation before its separate battle confirmation', context=>{
+  const {dom,api,save,find}=voyageHarness(context);
+  delete api.Store.profile.voyage;
+  save.girls.c08={star:1};
+  api.renderStage();
+  find('#stage-detail [data-stage-skip]').click();
+  find('#stage-start').click();
+  assert.equal(dom.window.started,undefined);
+  assert.equal(find('#stage-detail [data-mode-formation]').dataset.modeFormation,'voyage');
+  find('#stage-start[data-stage-confirm]').click();
+  assert.equal(dom.window.started,'s1');
+});
+
+test('formation confirmation is a separate button and backing out preserves the skip preference',context=>{
+  const {dom,api,save,find,calls}=voyageHarness(context);
+  save.girls.c08={star:1};
+  api.openVoyage('story','s1');
+  find('[data-stage-skip]').click();
+  const challenge=find('[data-voy-start]');
+  challenge.click();challenge.click();
+  assert.equal(challenge.isConnected,false);
+  assert.equal(dom.window.started,undefined);
+  assert.equal(find('[data-mode-formation]').dataset.modeFormation,'voyage');
+  const confirm=find('[data-stage-confirm]');
+  assert.equal(confirm,find('[data-voy-start]'));
+  find('[data-stage-back]').click();confirm.click();
+  assert.equal(dom.window.started,undefined);
+  assert.equal(find('[data-voy-start]'),challenge);
+  assert.equal(find('[data-stage-skip]').checked,false);
+  assert.equal(find('[data-mode-formation]'),null);
+  assert.deepEqual(calls,[]);
+  find('[data-stage-skip]').click();challenge.click();
+  assert.equal(dom.window.started,'s1');
+});
+
 test('unchecking skip prepares without a run, waits for a successful save, and rechecks stamina before confirming',async context=>{
   const {dom,api,save,find}=voyageHarness(context);
   save.squad=['c08','c01']; save.girls={c08:{star:1},c01:{star:1}};

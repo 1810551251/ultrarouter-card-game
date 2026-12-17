@@ -122,6 +122,7 @@ document.querySelectorAll("[data-nav]").forEach(el => {
 /* 召唤按钮 */
 document.getElementById("btn-gacha-1").addEventListener("click", () => doGacha(1));
 document.getElementById("btn-gacha-10").addEventListener("click", () => doGacha(10));
+document.getElementById("btn-gacha-gold").addEventListener("click", () => doGacha(10, 'gold'));
 document.getElementById("gacha-pools")?.addEventListener("click", () => {
   if (typeof renderTopbar === "function") renderTopbar();
 });
@@ -209,6 +210,7 @@ setInterval(async () => {
     if(epoch===Store.sessionEpoch && Store.ready() && heartbeat?.online){
       Store.profile.online = heartbeat.online;
       renderOnlineRewards();
+      if (typeof renderCheckinBadge === 'function') renderCheckinBadge();
     }
     if(epoch===Store.sessionEpoch && document.body.dataset.page==="page-fleet" && !Store.mutationBusy) await refreshFleetPresence();
   } catch (_) { /* A failed heartbeat never fabricates offline roster entries. */ }

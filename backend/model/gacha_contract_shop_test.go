@@ -11,9 +11,13 @@ func TestContractShopWeeklyCapOwnershipAndCapacity(t *testing.T) {
 	s.Progression = &GachaProgressionState{Marks: 1000}
 	id, choice := "c01", "shard"
 	in := GachaActionIntent{Action: "contract_shop", Choice: &choice, GirlID: &id}
-	for range 10 {
-		require.NoError(t, applyContractShop(s, in, &GachaActionResult{}, now))
-	}
+	count := 7
+	in.Count = &count
+	require.NoError(t, applyContractShop(s, in, &GachaActionResult{}, now))
+	require.ErrorIs(t, applyContractShop(s, in, &GachaActionResult{}, now), ErrGachaProgressionLimit)
+	count = 3
+	require.NoError(t, applyContractShop(s, in, &GachaActionResult{}, now))
+	in.Count = nil
 	require.Equal(t, 800, s.Progression.Marks)
 	require.ErrorIs(t, applyContractShop(s, in, &GachaActionResult{}, now), ErrGachaProgressionLimit)
 	require.NoError(t, normalizeContractShop(s, now.Add(7*24*time.Hour)))

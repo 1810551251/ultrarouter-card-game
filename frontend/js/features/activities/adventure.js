@@ -220,9 +220,15 @@ function journeyFormationPanel() {
         const offer=rules().offers.find(item=>item.id===button.dataset.offer);
         if (!offer) return;
         const girl=offer.resource.startsWith("card:")&&partner(offer.resource.slice(5)), dup=girl&&SAVE.girls[girl.id]?.star>0;
-        return modal("确认兑换",`<p>使用 ${offer.price} 冒险币兑换${esc(offerName(offer))} ×${offer.amount}。${dup?`已拥有该伙伴，将转为 ${girl.dupGain} 枚同名碎片。`:""}</p>${actButton("确认购买","buy",`data-offer="${esc(offer.id)}"`)} ${actButton("返回商店","shop")}`);
+        const max=Math.min(offer.limit-(day.bought?.[offer.id]||0),Math.floor(balance()/offer.price));
+        if(max<1)return;
+        const quantity=max>1?`<p><label>兑换份数 <select id="adventure-buy-count">${Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1} 份 · 共 ${offer.amount*(i+1)} 件 · ${offer.price*(i+1)} 冒险币</option>`).join("")}</select></label></p>`:"";
+        return modal("确认兑换",`<p>每份使用 ${offer.price} 冒险币兑换${esc(offerName(offer))} ×${offer.amount}。${dup?`已拥有该伙伴，将转为 ${girl.dupGain} 枚同名碎片。`:""}</p>${quantity}${actButton("确认购买","buy",`data-offer="${esc(offer.id)}"`)} ${actButton("返回商店","shop")}`);
       }
-      case "buy":return send("buy",{item_id:button.dataset.offer});
+      case "buy":{
+        const count=Number(document.getElementById("adventure-buy-count")?.value||1);
+        return send("buy",{item_id:button.dataset.offer,...(count>1?{count}:{})});
+      }
       case "confirm-reset":return modal("重置航程",`<p>今日剩余 1 次重置。全队恢复，重新匹配第 1 岛的守军。${day.first_clear?"首轮已通关，可扫荡第二轮。":"首轮尚未通关，第二轮需要亲自挑战。"}</p>${actButton("确认重置","reset")} ${actButton("保留当前航程","close")}`);
       case "confirm-sweep":return modal("扫荡群岛",`<p>一次打开余下 ${15-day.cleared} 座岛的宝箱，按各岛奖励分别抽取。</p>${actButton("确认扫荡","sweep")} ${actButton("返回海图","close")}`);
       case "start":case "reset":case "sweep":case "fight":return send(action);

@@ -49,7 +49,7 @@ func applyGuildNotice(owner *GachaGuildState, actor int, in GachaActionIntent, n
 	if err := validateGuildNoticeIntent(in); err != nil {
 		return err
 	}
-	if owner == nil || !guildCanManage(owner, actor) {
+	if owner == nil || !guildCanReview(owner, actor) {
 		return ErrGachaGuildNoticePermission
 	}
 	version := 0
@@ -100,12 +100,20 @@ func guildMemberProfiles(tx *gorm.DB, members []GachaGuildMember, code string, n
 		var profile struct {
 			Captain       *GachaCaptain       `json:"captain"`
 			GuildProgress *GachaGuildProgress `json:"guild_progress"`
+			Power         int                 `json:"power"`
+			Daily         struct {
+				Date        string `json:"date"`
+				GuildTreeBP int    `json:"guild_tree_bp"`
+			} `json:"daily"`
 		}
 		if err := common.Unmarshal([]byte(player.State), &profile); err != nil {
 			return err
 		}
 		member := byID[player.UserID]
 		member.GachaGuildMemberStats = &GachaGuildMemberStats{Level: gachaCaptainLevel(&GachaGameState{Captain: profile.Captain}), Power: player.Power}
+		if profile.Daily.Date == gachaDay(now) && profile.Daily.GuildTreeBP > 0 {
+			member.Power = profile.Power
+		}
 		var portrait GachaFleetPortrait
 		if player.FleetPortrait != "" && common.Unmarshal([]byte(player.FleetPortrait), &portrait) == nil {
 			if profile.Captain == nil && portrait.Level > 0 {

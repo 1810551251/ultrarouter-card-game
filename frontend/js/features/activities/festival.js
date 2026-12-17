@@ -16,7 +16,7 @@ function renderFestivalToday() {
   if (!target) return;
   const current = Boolean(rules && log?.week === rules.week && festivalDateCurrent());
   const todayEvents = current ? rules.events.slice(log.day * 2, log.day * 2 + 2) : [];
-  target.textContent = current ? todayEvents.map(event => event.name).join(" · ") : "本周日历 · 集章奖励";
+  target.textContent = current && log.day === 2 ? "消耗有礼 · 金币返半" : current ? todayEvents.map(event => event.name).join(" · ") : "本周日历 · 集章奖励";
   const entry = target.closest("button");
   if (entry) {
     const stamps = current ? Object.keys(log.stamps || {}).length : 0;
@@ -124,6 +124,9 @@ function renderFestival() {
     attributes:{"data-album":threshold}
   })).join("");
   body.innerHTML = `<figure class="activity-illustration"><img src="assets/gen/ui-festival-harbor.webp" alt="星霜港活动码头与庆典灯火"><figcaption>港口航务 · 每一天都有新的委托</figcaption></figure><div class="fest-date"><strong>${esc(log.week)} 航务日历</strong><span>北京时间 · 每日两场</span><button class="harbor-link" type="button" onclick="refreshFestival()">同步</button></div><nav class="fest-week" aria-label="活动星期">${festivalDays.map((label, index) => `<button type="button" data-day="${index}" aria-pressed="${view.day === index}">${label}<small>${index === log.day ? "今日" : index < log.day ? "已结束" : "预告"}</small></button>`).join("")}</nav><div class="fest-events">${events.map(event => festivalEventCard(event, log, live)).join("")}</div><p role="status" class="fest-notice">${esc(view.note)}</p><section class="fest-album"><h3>航务集章册 <small>${stamps} / 14</small></h3><div class="reward-chest-grid" tabindex="0" role="group" aria-label="航章宝箱奖励">${album}</div></section>`;
+  if (typeof goldRebateBanner === 'function') {
+    body.querySelector('.fest-week').insertAdjacentHTML('afterend', goldRebateBanner(log.day === 2));
+  }
   body.querySelectorAll("[data-day]").forEach(button => button.onclick = () => { view.day = Number(button.dataset.day); view.note = ""; renderFestival(); body.querySelector(`[data-day="${view.day}"]`).focus(); });
   body.querySelectorAll("[data-album]").forEach(button => button.onclick = () => submitFestival("festival_album", {item_id:log.week, count:Number(button.dataset.album)}));
   body.querySelectorAll("form[data-fest-id]").forEach(form => {

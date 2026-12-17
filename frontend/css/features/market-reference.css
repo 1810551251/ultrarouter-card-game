@@ -714,6 +714,7 @@ body[data-page="page-shop"] #app #pages { padding: 0; overflow: hidden auto; bac
 }
 
 :is(#page-shop #shop-body, #modal-box .market-dialog) .stone-chip {
+  cursor: help;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1982,6 +1983,27 @@ body[data-page="page-shop"] #app #pages { padding: 0; overflow: hidden auto; bac
   color: var(--accent-sky-deep);
   font-size: 11.5px;
   font-weight: 800;
+}
+
+#modal-box .market-dialog .market-quantity {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-1);
+}
+
+#modal-box .market-dialog .market-quantity select {
+  padding: 6px 10px;
+  border: 1px solid #adcee4;
+  border-radius: 10px;
+  background: white;
+  color: #184b73;
+  font: inherit;
 }
 
 :is(#page-shop #shop-body, #modal-box .market-dialog) .modal-ledger {

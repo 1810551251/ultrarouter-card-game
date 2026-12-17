@@ -463,8 +463,20 @@ func gachaStarShardCost(girl *GachaGirl, nextStar int) int {
 	if nextStar < 2 || nextStar > gachaCatalog.Growth.StarMax || girl == nil {
 		return 0
 	}
+	upgrades := nextStar - gachaInitialStars(girl)
+	first := gachaCultivation.Shards.FirstUpgrade[girl.Rarity]
+	if upgrades <= 0 || first <= 0 {
+		return 0
+	}
+	if upgrades == 1 || nextStar < gachaFirstAdvancedStar {
+		return first + (upgrades-1)*gachaCultivation.Shards.UpgradeStep
+	}
+	return gachaCultivation.AdvancedShards[girl.Rarity][nextStar-gachaFirstAdvancedStar]
+}
+
+func legacyGachaStarShardCost(girl *GachaGirl, nextStar int) int {
 	if nextStar >= gachaFirstAdvancedStar {
-		return gachaCultivation.AdvancedShards[girl.Rarity][nextStar-gachaFirstAdvancedStar]
+		return gachaReformLegacy.Cultivation.AdvancedShards[girl.Rarity][nextStar-gachaFirstAdvancedStar]
 	}
 	if girl.Rarity == "R" || girl.Rarity == "S" {
 		return [4]int{20, 40, 60, 80}[nextStar-2]

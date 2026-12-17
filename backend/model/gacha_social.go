@@ -130,6 +130,7 @@ func InitializeGachaPower() error {
 			if decodeGachaCipherDocument([]byte(player.State), &state) == nil && restoreGachaEquipment(&state) == nil && migrateGachaEffort(&state) == nil {
 				// Index-only projection: do not persist a ledger or any migrated assets.
 				state.CardInvestmentEdition = gachaInvestmentEdition
+				state.Daily.GuildTreeBP = 0
 				if migrateGachaReform(&state) == nil {
 					power, _ = GachaSquadPower(&state)
 				}
