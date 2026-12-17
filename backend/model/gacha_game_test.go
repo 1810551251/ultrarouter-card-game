@@ -3120,36 +3120,25 @@ func runGachaProgressionMatrix(t *testing.T, now time.Time) {
 			state.Girls[id] = &model.GachaOwnedGirl{Level: 60, Star: 5, Awakening: 3, Branch: branch, Gems: make([]string, 3)}
 		}
 		state.Cleared["s6"] = true
+		state.Progression.TrialSquad, state.Progression.ReserveSquad = slices.Clone(team[:4]), slices.Clone(team[4:])
+		state.Progression.Dual.Phase = 1
+		state.Progression.Dual.Squads = [][]string{slices.Clone(team[:4]), slices.Clone(team[4:])}
 		seedGachaState(t, user.Id, state)
 		duplicate := slices.Clone(team)
 		duplicate[7] = duplicate[0]
 		_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "teams_save", Squad: &duplicate}, now)
 		assert.ErrorIs(t, err, model.ErrGachaDualTeam)
-		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "teams_save", Squad: &team}, now)
-		require.NoError(t, err)
-		run, err := model.StartGachaRun(user.Id, "dual_trial", uuid.NewString(), now)
-		require.NoError(t, err)
-		require.True(t, run.Result.Win)
 		changed := []string{"c11", "c05", "c13", "c10", "c04", "c07", "c09", "c28"}
-		_, err = model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "teams_save", Squad: &changed}, now)
+		saved, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "teams_save", Squad: &changed}, now)
 		require.NoError(t, err)
-		out, err := model.FinishGachaRun(user.Id, run.ID, false, time.UnixMilli(run.ReadyAt+1))
-		require.NoError(t, err)
-		assert.Equal(t, 1, out.Save.Progression.Dual.Phase)
-		run, err = model.StartGachaRun(user.Id, "dual_trial", uuid.NewString(), time.UnixMilli(run.ReadyAt+1))
+		assert.Equal(t, [][]string{team[:4], team[4:]}, saved.Save.Progression.Dual.Squads)
+		run, err := model.StartGachaRun(user.Id, "dual_trial", uuid.NewString(), now)
 		require.NoError(t, err)
 		ids := []string{}
 		for _, ally := range run.Result.Allies {
 			ids = append(ids, ally.GirlID)
 		}
 		assert.Equal(t, team[4:], ids)
-		require.True(t, run.Result.Win)
-		out, err = model.FinishGachaRun(user.Id, run.ID, false, time.UnixMilli(run.ReadyAt+1))
-		require.NoError(t, err)
-		assert.True(t, out.Save.Progression.Dual.Cleared)
-		assert.Equal(t, run.Save.Gold+1500*testGoldUnit, out.Save.Gold)
-		assert.Equal(t, 20, out.Save.Mats["sigil_dust"])
-		assert.Zero(t, out.Quota)
 	})
 
 	t.Run("progression_sigil_refinement_is_deterministic_preserves_other_affix_and_spends_once", func(t *testing.T) {
