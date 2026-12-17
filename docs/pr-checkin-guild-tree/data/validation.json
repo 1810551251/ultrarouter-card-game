@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-17",
+  "base": "fecb3de6051c6b8f364c16afc51cd8c28db6a1b5",
+  "scope": "Local working tree, targeted regression tests",
+  "frontend": {
+    "runtime": "Node.js 24",
+    "files": [
+      "tests/economy-check.js",
+      "tests/calendar-check.js",
+      "tests/gold-draw-check.js",
+      "tests/guild-growth-check.js",
+      "tests/guildwar-check.js",
+      "tests/festival-check.js",
+      "tests/mail-check.js",
+      "tests/layout-check.js",
+      "tests/ladder-rewards-check.js",
+      "tests/friends-check.js",
+      "tests/stage3-check.js",
+      "tests/training-check.js",
+      "tests/unit-catalog-check.js",
+      "tests/battle-formation-check.js",
+      "tests/battle-menu-check.js",
+      "tests/fleet-check.js",
+      "tests/squad-drag-check.js",
+      "tests/adventure-reference-check.js",
+      "tests/awakening-preview-check.js",
+      "tests/bounty-check.js",
+      "tests/cultivation-check.js",
+      "tests/guild-demo-check.js",
+      "tests/market-check.js",
+      "tests/navigation-check.js",
+      "tests/server-authority-check.js",
+      "tests/summon-reference-check.js",
+      "tests/tower-check.js",
+      "tests/voyage-check.js",
+      "tests/formation-cultivation-reference-check.js"
+    ],
+    "tests": 446,
+    "pass": 446,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "model": {
+    "runtime": "Go 1.25",
+    "filter": "^Test(GoldSummon|GachaFleetIntent|GuildNotice|CheckinReward|Calendar|GuildTree|StarShard|GuildWarSignup|BountyShop|GachaCardShop|GuildShop|GuildMarket|GachaAdventureShop|ContractShop|ReformGoldDraw|GoldDraw)",
+    "topLevel": [
+      "TestGachaAdventureShopAndRoundEligibility",
+      "TestBountyShopExcludesWorldAndDedicatedShops",
+      "TestCalendarCheckinDayAndMonth",
+      "TestCheckinRewardRatesAndCriticalDouble",
+      "TestCalendarGoldRebateBoundariesAndRefund",
+      "TestCalendarLotteryCountsCostOnce",
+      "TestGoldSummonEveryPercentAndCandidate",
+      "TestGachaCardShopRotatesShardsAndRejectsWorldSourceChanges",
+      "TestContractShopWeeklyCapOwnershipAndCapacity",
+      "TestGoldDrawEveryTicketAndVersion",
+      "TestGuildNoticePermissionsVersionsAndUnicode",
+      "TestGuildWarSignupContributesOncePerEditionAcrossResetsAndGuilds",
+      "TestGuildTreeTiersAndDailyEligibility",
+      "TestGuildTreeStatsApplyToBothChannelsAndFreezeWithSquad",
+      "TestGuildTreeLadderDefenseExpiresForOfflineAndDepartedPlayers",
+      "TestGuildMarketStockSurvivesMidnightAndRefreshesSeparately",
+      "TestGuildShopDebitsOnlyAfterCapacityAndRetainsWeeklyStock",
+      "TestReformGoldDrawOrdinalAndCapacity",
+      "TestStarShardCostsStartAtEachCardsInitialStars",
+      "TestGachaFleetIntentShapes"
+    ],
+    "passedNodes": 25,
+    "failed": 0,
+    "skipped": 0
+  },
+  "database": {
+    "filter": "^TestGachaAuthorityDatabaseMatrix$/(sqlite|mysql|postgres)/^(guild_approval|card_gold_ten|progression_ten_pulls|guild_tree|fleet_boards|guildwar_deadline|fresh_and_released_schema|card_shelf|bulk_purchases|calendar_checkin|trial_shop)",
+    "engines": {
+      "sqlite": {
+        "version": "3.41.2",
+        "scenarios": [
+          "fresh_and_released_schema_migrate_twice",
+          "fleet_boards_backfill_and_cooperative_rewards",
+          "progression_ten_pulls_require_full_gold_and_ten_permits",
+          "calendar_checkin_and_rebate_replay",
+          "bulk_purchases_are_atomic_and_share_stock_with_single_orders",
+          "card_gold_ten_without_permits_preserves_pity_and_replays_once",
+          "card_shelf_upgrade_and_paid_refresh_persist_only_the_quoted_stock",
+          "guild_approval_defaults_off_and_elder_reviews_only_current_applications",
+          "guild_tree_member_cost_and_owner_score_commit_once",
+          "guildwar_deadline_membership_claim_and_capacity",
+          "trial_shop_legacy_state_upgrade_keeps_material_limits",
+          "trial_shop_persistence_replay_rollover_and_atomicity",
+          "trial_shop_concurrent_purchases_cannot_exceed_limit"
+        ]
+      },
+      "mysql": {
+        "version": "8.4.13",
+        "scenarios": [
+          "fresh_and_released_schema_migrate_twice",
+          "fleet_boards_backfill_and_cooperative_rewards",
+          "progression_ten_pulls_require_full_gold_and_ten_permits",
+          "calendar_checkin_and_rebate_replay",
+          "bulk_purchases_are_atomic_and_share_stock_with_single_orders",
+          "card_gold_ten_without_permits_preserves_pity_and_replays_once",
+          "card_shelf_upgrade_and_paid_refresh_persist_only_the_quoted_stock",
+          "guild_approval_defaults_off_and_elder_reviews_only_current_applications",
+          "guild_tree_member_cost_and_owner_score_commit_once",
+          "guildwar_deadline_membership_claim_and_capacity",
+          "trial_shop_legacy_state_upgrade_keeps_material_limits",
+          "trial_shop_persistence_replay_rollover_and_atomicity",
+          "trial_shop_concurrent_purchases_cannot_exceed_limit"
+        ]
+      },
+      "postgres": {
+        "version": "16.16",
+        "scenarios": [
+          "fresh_and_released_schema_migrate_twice",
+          "fleet_boards_backfill_and_cooperative_rewards",
+          "progression_ten_pulls_require_full_gold_and_ten_permits",
+          "calendar_checkin_and_rebate_replay",
+          "bulk_purchases_are_atomic_and_share_stock_with_single_orders",
+          "card_gold_ten_without_permits_preserves_pity_and_replays_once",
+          "card_shelf_upgrade_and_paid_refresh_persist_only_the_quoted_stock",
+          "guild_approval_defaults_off_and_elder_reviews_only_current_applications",
+          "guild_tree_member_cost_and_owner_score_commit_once",
+          "guildwar_deadline_membership_claim_and_capacity",
+          "trial_shop_legacy_state_upgrade_keeps_material_limits",
+          "trial_shop_persistence_replay_rollover_and_atomicity",
+          "trial_shop_concurrent_purchases_cannot_exceed_limit"
+        ]
+      }
+    },
+    "passedNodes": 49,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "runtime": "Chromium",
+    "source": "Local game UI with simulated player data",
+    "calendarWidths": [
+      {
+        "viewport": 320,
+        "clientWidth": 255,
+        "scrollWidth": 255
+      },
+      {
+        "viewport": 390,
+        "clientWidth": 321,
+        "scrollWidth": 321
+      },
+      {
+        "viewport": 1366,
+        "clientWidth": 454,
+        "scrollWidth": 454
+      }
+    ],
+    "guildWar": {
+      "squadSize": 6,
+      "ownStarLabels": 6,
+      "otherStarLabels": 0
+    },
+    "cardOffers": 14,
+    "zeroPermitDraw": {
+      "action": "gacha",
+      "count": 10,
+      "choice": "gold"
+    }
+  },
+  "checks": {
+    "syncedCatalog": true,
+    "releaseScanFiles": 4940,
+    "versionedFrontendAssets": 27
+  },
+  "screenshots": {
+    "manifest": "screenshots.json",
+    "count": 16,
+    "verified": "image/png and SHA-256",
+    "commit": "7b4ca674ab88776f8eb1484f349fd97397cc37af"
+  }
+}
