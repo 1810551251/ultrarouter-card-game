@@ -345,7 +345,9 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 	if board == "directory" || board == "guild" {
 		projection += ", gacha_players.fleet_members AS members, gacha_players.fleet_week AS week, gacha_players.state AS state"
 	}
-	if board != "directory" {
+	if board == "power" {
+		projection += ", gacha_players.power_portrait AS portrait"
+	} else if board != "directory" {
 		projection += ", gacha_players.fleet_portrait AS portrait"
 	}
 	if board == "directory" {

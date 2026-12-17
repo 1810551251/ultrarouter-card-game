@@ -90,6 +90,20 @@ test("cooperative commands use server eligibility and wait for confirmed grants"
   assert.equal(guild.harbor.beacons[0].claimed, undefined);
 });
 
+test("power ranking shows the server's strongest team even when another team is active", async context => {
+  const { window, document, store, click } = setup(context);
+  store.api = async () => ({ board: "power", my_rank: 1, my_value: 48321, entries: [
+    { name: "船长", mine: true, value: 48321, team: [{ id: "c04", level: 60, star: 6 }] },
+  ] });
+  await window.openFleetRanking("power", document.getElementById("opener"));
+  assert.match(document.querySelector(".rank-standing").textContent, /48,321/);
+  await click('[data-rank-row="0"]');
+  const detail = document.getElementById("fleet-rank-detail");
+  assert.match(detail.textContent, /最高战力编队/);
+  assert.equal(detail.querySelector(".rank-faces img").alt, window.GIRLS.find(g => g.id === "c04").name);
+  assert.deepEqual(window.SAVE.squad, ["c01"]);
+});
+
 test("older rankings and late session responses cannot replace the current tab", async context => {
   const { window, document, click, store } = setup(context);
   await window.renderFleet();

@@ -148,14 +148,11 @@ test("cultivation covers every implemented card while the codex can include draf
   }
   const count = catalog.GROWTH.starMax - 5;
   assert.equal(count, 7);
-  for (const list of [...Object.values(rules.advanced_shards), rules.advanced_awakening, rules.advanced_mat_multiplier]) {
+  for (const list of [rules.advanced_awakening, rules.advanced_mat_multiplier]) {
     assert.equal(list.length, count);
     assert.ok(list.every((value, index) => Number.isSafeInteger(value) && value > 0 && (!index || value >= list[index - 1])));
   }
-  for (let tier = 0; tier < count; tier++) {
-    const costs = ['B','A','R','S','SR','SSR'].map(rarity => rules.advanced_shards[rarity][tier]);
-    assert.ok(costs.every((amount, i) => !i || amount - costs[i-1] === 10));
-  }
+  assert.equal(rules.shards.upgrade_growth_percent, 30);
   assert.equal(rules.potential_stars.at(-1), 12);
   assert.equal(rules.potential_mats.length, rules.potential_stars.length);
   assert.equal(rules.weapon_cores.length, rules.weapon_awakening_gates.length);
@@ -178,21 +175,19 @@ test("cultivation covers every implemented card while the codex can include draf
   }
 });
 
-test('first star cost follows rarity from each card’s actual starting star and reserves match later upgrades', context => {
-  const {view}=workshop(context);
-  const first={B:30,A:40,R:50,S:60,SR:70,SSR:80};
+test("star costs and recycling reserves follow the 2 to 3 star baseline for every card", context => {
+  const { view } = workshop(context);
+  const prices = { B: 30, A: 40, R: 50, S: 60, SR: 70, SSR: 80 };
   for (const girl of view.GIRLS) {
-    const base = girl.initialStars || catalog.RARITY[girl.rarity].baseStar;
-    assert.equal(view.growthStarCost(girl,base),0,girl.id);
-    assert.equal(view.growthStarCost(girl,base+1),first[girl.rarity],girl.id);
-    let last=0;
-    for (let star=base;star<view.growthStarMax();star++) {
-      const hero=owned(star), cost=view.growthStarCost(girl,star+1);
-      assert.ok(cost>last,`${girl.id} ${star}→${star+1}`);
-      assert.equal(view.growthStarStep(girl,hero).shards,cost);
-      assert.equal(view.shardReserve(girl,hero),cost);
-      last=cost;
+    const start = girl.initialStars || catalog.RARITY[girl.rarity].baseStar;
+    assert.equal(view.growthStarCost(girl, start), 0, girl.id);
+    for (let star = start; star < view.growthStarMax(); star++) {
+      const hero = owned(star), cost = Math.round(prices[girl.rarity] * 1.3 ** (star - 2));
+      assert.equal(view.growthStarCost(girl, star + 1), cost, girl.id);
+      assert.equal(view.growthStarStep(girl, hero).shards, cost);
+      assert.equal(view.shardReserve(girl, hero), cost);
     }
+    assert.equal(view.growthStarCost(girl, 13), 0, girl.id);
   }
 });
 
@@ -443,7 +438,7 @@ test("recycling reserves unlock or next-star shards, leaves remainders and canno
     await view.decomposeShards(id, 2 * rate);
     assert.equal(hero.shards, reserved + 3 * rate - 1);
   }
-  Object.assign(state.girls.c01, { star: 5, level: 50, awakening: 1, shards: 99 });
+  Object.assign(state.girls.c01, { star: 5, level: 50, awakening: 1, shards: 109 });
   state.mats = { mat_r: 100, shard_dust: 90, shard_dust_r: 99, shard_dust_ssr: 9, forge_ore: 9999 };
   const before = structuredClone(state);
   await view.starUp("c01");
@@ -554,17 +549,17 @@ test("12-star quotes protect next-star shards and the last potential node", cont
   const { state, view, document } = workshop(context);
   const girl = view.GIRLS.find(entry => entry.id === "c01"), card = state.girls.c01;
   const button = action => document.querySelector(`#modal-box [data-cultivation-action="${action}"]`);
-  Object.assign(card, { star: 11, shards: 359, awakening: 3, branch: "focus", potential: 5 });
+  Object.assign(card, { star: 11, shards: 529, awakening: 3, branch: "focus", potential: 5 });
   state.mats.mat_r = catalog.MAT_STAR_COST.R * 8;
   state.mats.shard_dust_sr = 1000;
   assert.equal(view.growthStarMax(), 12);
-  assert.equal(view.shardReserve(girl, card), 360);
+  assert.equal(view.shardReserve(girl, card), 530);
   assert.equal(view.growthStarStep(girl, card).ready, false);
   state.mats.shard_dust_r = 1;
   state.mats.shard_dust = 500;
   view.openGirl("c01");
   assert.equal(button("star").disabled, true);
-  assert.match(document.querySelector(".cultivation-star").textContent, /359\s*\/\s*360/);
+  assert.match(document.querySelector(".cultivation-star").textContent, /529\s*\/\s*530/);
   card.shards++;
   view.openGirl("c01");
   assert.equal(button("star").disabled, false);

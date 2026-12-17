@@ -322,6 +322,37 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, state.Mats["field_notes"]+2, after.Mats["field_notes"])
 		require.Empty(t, after.Girls[id].Investment.Paid)
 	})
+	t.Run("card_rebirth_preserves_historical_star_prices", func(t *testing.T) {
+		for _, oldCost := range []int{240, 80} {
+			t.Run(strconv.Itoa(oldCost), func(t *testing.T) {
+				user := gachaUser(t)
+				state := gachaState(t, user.Id, now)
+				id := "xs039"
+				card := &model.GachaOwnedGirl{Level: 60, Star: 6, Awakening: 2, Branch: model.GachaAwakeningBranches(id)[0].ID, Shards: 228}
+				state.Girls[id], state.Mats["mat_ssr"] = card, 150
+				if oldCost == 240 {
+					state.CardInvestmentEdition = 0 // No ledger yet. Reconstruct from the historical schedule.
+				} else {
+					card.Investment = &model.GachaCardInvestment{Paid: map[string]int{"shard:" + id: oldCost}}
+				}
+				seedGachaState(t, user.Id, state)
+				require.Equal(t, oldCost, gachaState(t, user.Id, now).Girls[id].Investment.Paid["shard:"+id])
+				up, err := model.ApplyGachaAction(user.Id, cultivationIntent("star", id), now)
+				require.NoError(t, err)
+				require.Zero(t, up.Save.Girls[id].Shards)
+				require.Equal(t, oldCost+228, up.Save.Girls[id].Investment.Paid["shard:"+id])
+				intent := cultivationIntent("card_rebirth", id)
+				out, err := model.ApplyGachaAction(user.Id, intent, now)
+				require.NoError(t, err)
+				require.Equal(t, 5, out.Save.Girls[id].Star)
+				require.Equal(t, oldCost+228, out.Save.Girls[id].Shards)
+				require.Empty(t, out.Save.Girls[id].Investment.Paid)
+				_, err = model.ApplyGachaAction(user.Id, intent, now)
+				require.NoError(t, err)
+				require.Equal(t, oldCost+228, gachaState(t, user.Id, now).Girls[id].Shards)
+			})
+		}
+	})
 	t.Run("card_rebirth_legacy_conversion_once", func(t *testing.T) {
 		user := gachaUser(t)
 		s := gachaState(t, user.Id, now)

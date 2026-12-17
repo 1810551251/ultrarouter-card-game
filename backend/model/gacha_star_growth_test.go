@@ -9,18 +9,22 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestStarShardCostsStartAtEachCardsInitialStars(t *testing.T) {
-	first := map[string]int{"B": 30, "A": 40, "R": 50, "S": 60, "SR": 70, "SSR": 80}
+func TestStarShardCostsFollowTargetStar(t *testing.T) {
+	// Targets 2 through 12. A higher starting star skips the earlier prices.
+	prices := map[string][]int{
+		"B":   {23, 30, 39, 51, 66, 86, 111, 145, 188, 245, 318},
+		"A":   {31, 40, 52, 68, 88, 114, 149, 193, 251, 326, 424},
+		"R":   {38, 50, 65, 85, 110, 143, 186, 241, 314, 408, 530},
+		"S":   {46, 60, 78, 101, 132, 171, 223, 290, 376, 489, 636},
+		"SR":  {54, 70, 91, 118, 154, 200, 260, 338, 439, 571, 742},
+		"SSR": {62, 80, 104, 135, 176, 228, 297, 386, 502, 653, 848},
+	}
 	for i := range gachaCatalog.Girls {
 		girl := &gachaCatalog.Girls[i]
 		base := gachaInitialStars(girl)
 		require.Zero(t, gachaStarShardCost(girl, base), girl.ID)
-		cost := gachaStarShardCost(girl, base+1)
-		require.Equal(t, first[girl.Rarity], cost, girl.ID)
-		for star := base + 2; star <= gachaCatalog.Growth.StarMax; star++ {
-			next := gachaStarShardCost(girl, star)
-			require.Greater(t, next, cost, girl.ID)
-			cost = next
+		for star := base + 1; star <= gachaCatalog.Growth.StarMax; star++ {
+			require.Equal(t, prices[girl.Rarity][star-2], gachaStarShardCost(girl, star), "%s -> %d", girl.ID, star)
 		}
 		require.Zero(t, gachaStarShardCost(girl, gachaCatalog.Growth.StarMax+1))
 	}

@@ -14,6 +14,7 @@ type GachaPlayer struct {
 	State           GachaDocument `gorm:"not null"`
 	Revision        int64         `gorm:"not null"`
 	Power           int           `gorm:"not null;default:0;index:idx_gacha_power"`
+	PowerPortrait   string        `gorm:"type:varchar(1024);not null;default:''"`
 	PowerVersion    int           `gorm:"not null;default:0"`
 	ArenaPoints     int           `gorm:"not null;default:0;index:idx_gacha_arena_points"`
 	FleetIndexed    bool          `gorm:"not null;default:false"`

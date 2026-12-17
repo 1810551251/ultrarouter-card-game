@@ -2,7 +2,7 @@
 function rankingNumber(value) { return Number(value || 0).toLocaleString("zh-CN"); }
 
 const fleetRankKinds = {
-  power: ["战斗力", "POWER", "战力", "按当前上阵编队的常驻战力排名，公会树当日加成仅影响实战和个人战力显示。"], collection: ["收藏率", "COLLECTION", "收藏率", "已获得的不同整卡占图鉴总数的比例，碎片不计。"],
+  power: ["战斗力", "POWER", "战力", "按四支已保存编队中最高的常驻战力排名。公会树当日加成仅影响实战和个人战力显示。"], collection: ["收藏率", "COLLECTION", "收藏率", "已获得的不同整卡占图鉴总数的比例，碎片不计。"],
   guild: ["公会排行", "UNION", "本周航绩", "所有有效公会均可上榜，包括关闭招募和本周零航绩的公会。每 100 点讨伐伤害计 1 航绩，每次共建计 2 航绩，公会树浇灌按档位计 2、4 或 6 航绩。"], arena: ["赏金排行榜", "BOUNTY", "赛事名次", "最近一期已完赛的名次，同轮淘汰者并列。"],
   stars: ["副本星级榜", "ADVENTURE", "副本星数", "四章剧情、困难、噩梦逐关取历史最高星。同一关不重复计数；资源副本与裂隙不计。"],
 };
@@ -103,7 +103,7 @@ function showFleetRankDetail(row, button) {
   if (!entry || !button || document.getElementById("fleet-rank-detail")) return;
   const dialog = document.createElement("dialog"), kind = fleetRankKinds[view.board], cards = fleetRankCards(entry);
   dialog.id = "fleet-rank-detail"; dialog.className = "rank-detail"; dialog.setAttribute("aria-labelledby", "rank-detail-name");
-  dialog.innerHTML = `<header><small>${fleetRank.mode === "demo" ? "演示榜 · 虚构档案" : "正式榜 · 公开档案"}</small><h3 id="rank-detail-name">${esc(entry.name)}</h3></header><p>第 ${rankingNumber(row + 1)} 名 · ${kind[2]} ${fleetRankScore(view.board, entry.value, view)}</p><h4>${view.board === "guild" ? "会长编队" : "上阵队伍"}</h4>${fleetRankFaces(cards)}<p class="rank-rule">${kind[3]}</p><button type="button" data-rank-action="close-detail">返回排行榜</button>`;
+  dialog.innerHTML = `<header><small>${fleetRank.mode === "demo" ? "演示榜 · 虚构档案" : "正式榜 · 公开档案"}</small><h3 id="rank-detail-name">${esc(entry.name)}</h3></header><p>第 ${rankingNumber(row + 1)} 名 · ${kind[2]} ${fleetRankScore(view.board, entry.value, view)}</p><h4>${view.board === "guild" ? "会长编队" : view.board === "power" ? "最高战力编队" : "上阵队伍"}</h4>${fleetRankFaces(cards)}<p class="rank-rule">${kind[3]}</p><button type="button" data-rank-action="close-detail">返回排行榜</button>`;
   fleetRank.detailRow = button;
   document.getElementById("fleet-rank-hall").append(dialog);
   dialog.addEventListener("cancel", event => { event.preventDefault(); closeFleetRankDetail(); });

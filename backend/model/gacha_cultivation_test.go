@@ -410,7 +410,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		state := gachaState(t, user.Id, now)
 		id := "c01"
 		own := state.Girls[id]
-		own.Level, own.Star, own.Shards = 60, 5, 110
+		own.Level, own.Star, own.Shards = 60, 5, 120
 		state.Mats["mat_r"], state.Mats["shard_dust"] = 1000, 2000
 		seedGachaState(t, user.Id, state)
 		apply := func(action string) (*model.GachaActionResult, error) {
@@ -427,7 +427,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		require.ErrorIs(t, err, model.ErrGachaIntent)
 		out, err := decompose(10)
 		require.NoError(t, err)
-		assert.Equal(t, 100, out.Save.Girls[id].Shards)
+		assert.Equal(t, 110, out.Save.Girls[id].Shards)
 		assert.Equal(t, 1, out.Save.Mats["forge_ore"])
 		for node, cost := range []int{4, 8} {
 			before := out.Save.Mats["mat_r"]
@@ -438,7 +438,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		}
 		_, err = apply("potential_unlock")
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
-		for tier, shards := range []int{100, 140, 180, 220, 260, 300, 360} {
+		for tier, shards := range []int{110, 143, 186, 241, 314, 408, 530} {
 			if tier < 3 {
 				_, err = apply("star")
 				require.ErrorIs(t, err, model.ErrGachaCultivationLocked)

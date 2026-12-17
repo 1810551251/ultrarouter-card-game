@@ -4,6 +4,7 @@ import (
 	cryptorand "crypto/rand"
 	"encoding/binary"
 	"errors"
+	"maps"
 	"math"
 	"math/rand/v2"
 
@@ -16,6 +17,7 @@ const gachaStarRoutesVersion = 12
 const gachaRoleAwakeningVersion = 13
 const gachaEquipmentRestoreVersion = 14
 const gachaPowerVersion = 15
+const gachaPowerIndexVersion = 16 // Ranking changes do not change frozen battle formats.
 
 var (
 	ErrGachaShopLimit    = errors.New("personal shop stock is unavailable")
@@ -112,13 +114,65 @@ func GachaSquadPower(state *GachaGameState) (int, error) {
 	return power, nil
 }
 
+// Compare the four saved presets in slot order. The active power is already
+// computed for the live profile and can be reused unless it has a daily buff.
+func gachaPowerIndex(state *GachaGameState, activePower int) (int, string, error) {
+	best := 0
+	portrait := GachaFleetPortrait{}
+	if state.Captain != nil {
+		portrait.Level = min(gachaCatalog.Growth.MaxLevel, max(1, state.Captain.Level))
+	}
+	active := state.TeamOn - 1
+	if active < 0 || active >= len(state.AwakeningPresets) {
+		active = 0
+	}
+	for slot := range state.AwakeningPresets {
+		candidate := *state
+		if slot != active {
+			if slot >= len(state.Teams) || len(state.Teams[slot]) == 0 {
+				continue
+			}
+			candidate.TeamOn, candidate.Squad = slot+1, state.Teams[slot]
+			if len(state.AwakeningPresets[slot]) > 0 {
+				// Restoring another preset must not change the player's active route.
+				candidate.Girls = maps.Clone(state.Girls)
+				for _, id := range candidate.Squad {
+					if own := state.Girls[id]; own != nil {
+						copy := *own
+						candidate.Girls[id] = &copy
+					}
+				}
+				restoreSecondaryPreset(&candidate)
+			}
+		}
+		power := activePower
+		if slot != active || power < 0 || candidate.Daily.GuildTreeBP > 0 {
+			candidate.Daily.GuildTreeBP = 0
+			var err error
+			power, err = GachaSquadPower(&candidate)
+			if err != nil {
+				return 0, "", err
+			}
+		}
+		if power > best {
+			best = power
+			portrait.Team = portrait.Team[:0]
+			for _, id := range candidate.Squad {
+				portrait.Team = append(portrait.Team, gachaPublicGirl(id, candidate.Girls[id]))
+			}
+		}
+	}
+	encoded, err := common.Marshal(portrait)
+	return best, string(encoded), err
+}
+
 // Backfill only derived indexes. A revision condition protects concurrent saves;
 // gameplay JSON and resources are never rewritten by this migration.
 func InitializeGachaPower() error {
 	var cursor int
 	for {
 		var players []GachaPlayer
-		if err := DB.Where("power_version < ? AND user_id > ?", gachaPowerVersion, cursor).Order("user_id ASC").Limit(100).Find(&players).Error; err != nil {
+		if err := DB.Where("power_version < ? AND user_id > ?", gachaPowerIndexVersion, cursor).Order("user_id ASC").Limit(100).Find(&players).Error; err != nil {
 			return err
 		}
 		if len(players) == 0 {
@@ -126,17 +180,17 @@ func InitializeGachaPower() error {
 		}
 		for _, player := range players {
 			var state GachaGameState
-			power := 0
+			power, portrait := 0, ""
 			if decodeGachaCipherDocument([]byte(player.State), &state) == nil && restoreGachaEquipment(&state) == nil && migrateGachaEffort(&state) == nil {
 				// Index-only projection: do not persist a ledger or any migrated assets.
 				state.CardInvestmentEdition = gachaInvestmentEdition
-				state.Daily.GuildTreeBP = 0
+				normalizeGachaTeams(&state)
 				if migrateGachaReform(&state) == nil {
-					power, _ = GachaSquadPower(&state)
+					power, portrait, _ = gachaPowerIndex(&state, -1)
 				}
 			}
-			if err := DB.Model(&GachaPlayer{}).Where("user_id = ? AND revision = ? AND power_version < ?", player.UserID, player.Revision, gachaPowerVersion).
-				UpdateColumns(map[string]any{"power": power, "power_version": gachaPowerVersion, "arena_points": state.Arena.Points}).Error; err != nil {
+			if err := DB.Model(&GachaPlayer{}).Where("user_id = ? AND revision = ? AND power_version < ?", player.UserID, player.Revision, gachaPowerIndexVersion).
+				UpdateColumns(map[string]any{"power": power, "power_portrait": portrait, "power_version": gachaPowerIndexVersion, "arena_points": state.Arena.Points}).Error; err != nil {
 				return err
 			}
 			cursor = player.UserID
@@ -163,30 +217,19 @@ func GetGachaSocial(userID int) (*GachaSocialView, error) {
 	}
 	view := &GachaSocialView{PowerBoard: []GachaCompetitor{}, ArenaBoard: []GachaCompetitor{}, Opponents: []GachaCompetitor{}, ArenaLimit: GachaArenaDailyLimit}
 	view.ArenaEnabled = GachaArenaEnabled()
-	for i, target := range []*[]GachaCompetitor{&view.PowerBoard} {
-		query := gachaCompetitors(DB).Select("gacha_players.user_id, gacha_players.power, gacha_players.arena_points, gacha_players.state, COALESCE(users.display_name, '') AS name")
-		switch i {
-		case 0:
-			query = query.Order("gacha_players.power DESC, gacha_players.user_id ASC").Limit(50)
-		}
-		if err := query.Scan(target).Error; err != nil {
+	query := gachaCompetitors(DB).Select("gacha_players.user_id, gacha_players.power, gacha_players.arena_points, gacha_players.power_portrait AS state, COALESCE(users.display_name, '') AS name")
+	if err := query.Order("gacha_players.power DESC, gacha_players.user_id ASC").Limit(fleetBoardLimit).Scan(&view.PowerBoard).Error; err != nil {
+		return nil, err
+	}
+	for i := range view.PowerBoard {
+		entry := &view.PowerBoard[i]
+		entry.Name = fleetPublicName(entry.Name, entry.UserID)
+		var portrait GachaFleetPortrait
+		if err := common.Unmarshal([]byte(entry.State), &portrait); err != nil {
 			return nil, err
 		}
-		for j := range *target {
-			entry := &(*target)[j]
-			entry.Name = fleetPublicName(entry.Name, entry.UserID)
-			var state GachaGameState
-			if err := common.Unmarshal([]byte(entry.State), &state); err != nil {
-				return nil, err
-			}
-			entry.Squad = []GachaPublicGirl{}
-			for _, id := range state.Squad {
-				if own := state.Girls[id]; own != nil {
-					entry.Squad = append(entry.Squad, gachaPublicGirl(id, own))
-				}
-			}
-			entry.State = ""
-		}
+		entry.Squad = portrait.Team
+		entry.State = ""
 	}
 	if player.Power > 0 {
 		if err := gachaCompetitors(DB).Where("gacha_players.power > ? OR (gacha_players.power = ? AND gacha_players.user_id < ?)", player.Power, player.Power, userID).Count(&view.PowerRank).Error; err != nil {

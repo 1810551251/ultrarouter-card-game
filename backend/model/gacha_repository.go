@@ -238,13 +238,9 @@ func storeGachaPlayer(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, n
 		return err
 	}
 	state.Power = power
-	if state.Daily.GuildTreeBP > 0 {
-		permanent := *state
-		permanent.Daily.GuildTreeBP = 0
-		power, err = GachaSquadPower(&permanent)
-		if err != nil {
-			return err
-		}
+	power, portrait, err := gachaPowerIndex(state, power)
+	if err != nil {
+		return err
 	}
 	if err := refreshGachaPowerRatings(state); err != nil {
 		return err
@@ -268,7 +264,7 @@ func storeGachaPlayer(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, n
 	}
 	document := GachaDocument(data)
 	columns["state"], columns["revision"], columns["updated_at"] = document, player.Revision+1, now.UnixMilli()
-	columns["power"], columns["power_version"], columns["arena_points"] = power, gachaPowerVersion, state.Arena.Points
+	columns["power"], columns["power_portrait"], columns["power_version"], columns["arena_points"] = power, portrait, gachaPowerIndexVersion, state.Arena.Points
 	result := tx.Model(&GachaPlayer{}).Where("user_id = ? AND revision = ?", player.UserID, player.Revision).Updates(columns)
 	if result.Error != nil {
 		return result.Error
