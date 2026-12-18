@@ -49,7 +49,7 @@ func applyGuildNotice(owner *GachaGuildState, actor int, in GachaActionIntent, n
 	if err := validateGuildNoticeIntent(in); err != nil {
 		return err
 	}
-	if owner == nil || !guildCanManage(owner, actor) {
+	if owner == nil || !guildCanReview(owner, actor) {
 		return ErrGachaGuildNoticePermission
 	}
 	version := 0
@@ -86,7 +86,7 @@ func guildMemberProfiles(tx *gorm.DB, members []GachaGuildMember, code string, n
 		ids[i] = m.UserID
 		byID[m.UserID] = &members[i]
 	}
-	rows, err := tx.Model(&GachaPlayer{}).Select("user_id", "last_seen_at", "power", "fleet_portrait", "state").Where("user_id IN ?", ids).Rows()
+	rows, err := tx.Model(&GachaPlayer{}).Select("user_id", "last_seen_at", "fleet_portrait", "state").Where("user_id IN ?", ids).Rows()
 	if err != nil {
 		return err
 	}
@@ -94,18 +94,37 @@ func guildMemberProfiles(tx *gorm.DB, members []GachaGuildMember, code string, n
 	week := gachaWeekKey(now)
 	for rows.Next() {
 		var player GachaPlayer
-		if err := rows.Scan(&player.UserID, &player.LastSeenAt, &player.Power, &player.FleetPortrait, &player.State); err != nil {
+		if err := rows.Scan(&player.UserID, &player.LastSeenAt, &player.FleetPortrait, &player.State); err != nil {
 			return err
 		}
 		var profile struct {
 			Captain       *GachaCaptain       `json:"captain"`
 			GuildProgress *GachaGuildProgress `json:"guild_progress"`
+			Power         *int                `json:"power"`
+			Daily         struct {
+				Date        string `json:"date"`
+				GuildTreeBP int    `json:"guild_tree_bp"`
+			} `json:"daily"`
 		}
 		if err := common.Unmarshal([]byte(player.State), &profile); err != nil {
 			return err
 		}
 		member := byID[player.UserID]
-		member.GachaGuildMemberStats = &GachaGuildMemberStats{Level: gachaCaptainLevel(&GachaGameState{Captain: profile.Captain}), Power: player.Power}
+		// The guild portrait shows the active team, including today's tree bonus.
+		member.GachaGuildMemberStats = &GachaGuildMemberStats{Level: gachaCaptainLevel(&GachaGameState{Captain: profile.Captain})}
+		if profile.Power != nil && (profile.Daily.GuildTreeBP == 0 || profile.Daily.Date == gachaDay(now)) {
+			member.Power = *profile.Power
+		} else {
+			var state GachaGameState
+			if err := common.Unmarshal([]byte(player.State), &state); err != nil {
+				return err
+			}
+			state.Daily.GuildTreeBP = 0
+			member.Power, err = GachaSquadPower(&state)
+			if err != nil {
+				return err
+			}
+		}
 		var portrait GachaFleetPortrait
 		if player.FleetPortrait != "" && common.Unmarshal([]byte(player.FleetPortrait), &portrait) == nil {
 			if profile.Captain == nil && portrait.Level > 0 {

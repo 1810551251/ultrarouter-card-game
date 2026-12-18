@@ -40,6 +40,16 @@ function setup(context, guild = null, hash = "") {
   return { window, document, store, reads, calls, click, notices };
 }
 
+test('pending applicants can withdraw the original request and cannot apply twice',async context=>{
+  const {window,document,calls,click}=setup(context);
+  window.SAVE.guild_request={id:'pending',code:'00000002',name:'晨光公会'};
+  await window.renderFleet();
+  assert.match(document.querySelector('.guild-admission').textContent,/晨光公会/);
+  assert.equal(document.querySelector('[data-fleet-act="recruit"], [data-fleet-form]'),null);
+  await click('[data-fleet-act="withdraw"]');
+  assert.deepEqual(calls,[['guild_withdraw',{item_id:'00000002',choice:'pending'}]]);
+});
+
 test("directory shows safe public entries, pages by cursor, and posts only the join intent", async context => {
   const { window, document, reads, calls, click } = setup(context);
   await window.renderFleet();
@@ -78,6 +88,20 @@ test("cooperative commands use server eligibility and wait for confirmed grants"
   assert.deepEqual(calls, [["guild_supply", { item_id: "charts" }], ["guild_supply_claim", { count: 1 }], ["guild_listing", { enabled: true }]]);
   assert.equal(guild.harbor.lines[0].done, 1);
   assert.equal(guild.harbor.beacons[0].claimed, undefined);
+});
+
+test("power ranking shows the server's strongest team even when another team is active", async context => {
+  const { window, document, store, click } = setup(context);
+  store.api = async () => ({ board: "power", my_rank: 1, my_value: 48321, entries: [
+    { name: "船长", mine: true, value: 48321, team: [{ id: "c04", level: 60, star: 6 }] },
+  ] });
+  await window.openFleetRanking("power", document.getElementById("opener"));
+  assert.match(document.querySelector(".rank-standing").textContent, /48,321/);
+  await click('[data-rank-row="0"]');
+  const detail = document.getElementById("fleet-rank-detail");
+  assert.match(detail.textContent, /最高战力编队/);
+  assert.equal(detail.querySelector(".rank-faces img").alt, window.GIRLS.find(g => g.id === "c04").name);
+  assert.deepEqual(window.SAVE.squad, ["c01"]);
 });
 
 test("older rankings and late session responses cannot replace the current tab", async context => {

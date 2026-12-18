@@ -154,8 +154,19 @@ function towerShopMarkup(view) {
     const girl = shards ? GIRLS.find(g => g.id === o.resource.slice(6)) : null, bought = t.bought[o.id] || 0, sold = bought >= o.limit, canAfford = balance >= o.price;
     const pct = Math.min(100, Math.round((bought / Math.max(1, o.limit)) * 100));
     const btnLabel = sold ? '本周售罄' : `${o.price.toLocaleString('zh-CN')} 试炼币`;
-    return `<article class="shop-card ${sold ? 'is-sold' : ''}">${girl ? `<div class="tower-shop-hero"><div class="shop-hero-frame r-${esc(girl.rarity)}"><img src="${esc(girl.img)}" alt="" loading="lazy"></div><div><span class="shop-rar-pill r-${esc(girl.rarity)}">${esc(girl.rarity || '')} · 碎片</span><h4>${esc(girl.name)}</h4><span class="shop-amt">×${o.amount} 枚</span></div></div>` : `<div class="shop-mat-box">${towerLoot({ [o.resource]: o.amount })}</div>`}<div class="shop-limit-row"><small>本周已购 ${bought}/${o.limit}</small><span class="shop-limit-bar"><i style="width:${pct}%"></i></span></div><button type="button" class="shop-buy-btn ${sold ? 'is-sold' : !canAfford ? 'is-short' : ''}" data-tower-action="tower_shop" data-count="1" data-item="${esc(o.id)}" ${sold || !canAfford || towerUI.busy ? 'disabled' : ''}>${!sold ? towerArt('coin', 'btn-coin') : ''}<span>${btnLabel}</span></button></article>`;
+    const max = Math.min(o.limit - bought, Math.floor(balance / o.price));
+    const quantity = max > 1 ? `<div class="tower-buy-quantity"><label>份数 <select data-tower-quantity>${Array.from({length:max}, (_,i) => `<option value="${i+1}">${i+1} 份 · 共 ${o.amount*(i+1)}</option>`).join('')}</select></label><button type="button" data-tower-max="${max}">最大</button></div>` : '';
+    return `<article class="shop-card ${sold ? 'is-sold' : ''}">${girl ? `<div class="tower-shop-hero"><div class="shop-hero-frame r-${esc(girl.rarity)}"><img src="${esc(girl.img)}" alt="" loading="lazy"></div><div><span class="shop-rar-pill r-${esc(girl.rarity)}">${esc(girl.rarity || '')} · 碎片</span><h4>${esc(girl.name)}</h4><span class="shop-amt">×${o.amount} 枚</span></div></div>` : `<div class="shop-mat-box">${towerLoot({ [o.resource]: o.amount })}</div>`}<div class="shop-limit-row"><small>本周已购 ${bought}/${o.limit}</small><span class="shop-limit-bar"><i style="width:${pct}%"></i></span></div>${quantity}<button type="button" class="shop-buy-btn ${sold ? 'is-sold' : !canAfford ? 'is-short' : ''}" data-tower-action="tower_shop" data-count="1" data-item="${esc(o.id)}" ${sold || !canAfford || towerUI.busy ? 'disabled' : ''}>${!sold ? towerArt('coin', 'btn-coin') : ''}<span>${btnLabel}</span></button></article>`;
   }).join('') || '<p class="tower-panel-note">本周货架暂未取得，请重新打开商店。</p>'}</div>`;
+}
+
+function towerUpdateQuantity(select) {
+  const buy = select.closest('.shop-card').querySelector('[data-tower-action="tower_shop"]');
+  const offer = towerUI.view.rules.offers.find(o => o.id === buy.dataset.item);
+  const count = Number(select.value);
+  if (!offer || !Number.isSafeInteger(count) || count < 1) return;
+  buy.dataset.count = String(count);
+  buy.querySelector('span').textContent = `${(offer.price * count).toLocaleString('zh-CN')} 试炼币`;
 }
 
 function towerOpenPanel(kind, { scrollTop } = {}) {
@@ -168,6 +179,9 @@ function towerOpenPanel(kind, { scrollTop } = {}) {
   dialog.innerHTML = `<header class="tower-panel-head"><div class="panel-head-title">${towerArt(kind, 'panel-head-ico')}<h3 id="tower-panel-title">${title}</h3></div><button type="button" data-tower-close aria-label="关闭${title}">✕</button></header><div class="tower-panel-scroll">${kind === 'history' ? towerHistoryMarkup(towerUI.view) : kind === 'ranking' ? towerRankMarkup(towerUI.view) : towerShopMarkup(towerUI.view)}</div>`;
   document.getElementById('tower-body').append(dialog); towerUI.panel = dialog;
   dialog.addEventListener('close', () => { if (towerUI.panel === dialog) towerUI.panel = null; dialog.remove(); });
+  dialog.onchange = event => {
+    if (event.target.matches('[data-tower-quantity]')) towerUpdateQuantity(event.target);
+  };
   dialog.onclick = event => {
     event.stopPropagation();
     if (event.target.closest('[data-tower-close]') || event.target === dialog) { dialog.close(); return; }
@@ -618,6 +632,11 @@ async function towerClick(event) {
   if (button.dataset.nav) return nav(button.dataset.nav);
   if (button.dataset.towerTab) return towerOpenPanel(button.dataset.towerTab);
   if (button.dataset.towerShopTab) { towerUI.shopTab = button.dataset.towerShopTab; return towerOpenPanel('shop'); }
+  if (button.dataset.towerMax) {
+    const field = button.closest('.shop-card').querySelector('[data-tower-quantity]');
+    field.value = button.dataset.towerMax;
+    return towerUpdateQuantity(field);
+  }
   if (button.dataset.towerOpenPrep !== undefined) {
     towerUI.mobilePrepOpen = true;
     refreshTowerDeck();

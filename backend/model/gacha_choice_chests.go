@@ -32,8 +32,8 @@ func validateGachaChoiceChestIntent(in GachaActionIntent) error {
 			return ErrGachaIntent
 		}
 	case "gems":
-		family, exists := gachaGems.Families[*in.Choice]
-		if in.Count != nil || !exists || gemQualityIndex(item.Quality) < 3 || family.Core && gemQualityIndex(item.Quality) < 3 {
+		_, exists := gachaGems.Families[*in.Choice]
+		if in.Count != nil || !exists || gemQualityIndex(item.Quality) < 3 {
 			return ErrGachaIntent
 		}
 	case "chips":
@@ -50,27 +50,6 @@ func validateGachaChoiceChestIntent(in GachaActionIntent) error {
 		return ErrGachaIntent
 	}
 	return nil
-}
-
-func choiceChestRewardQuality(item GachaItemDesign, choice string) string {
-	if !item.ChoiceChest.MinimumQuality {
-		return item.Quality
-	}
-	switch item.ChoiceChest.Kind {
-	case "gems":
-		if gachaGems.Families[choice].Core {
-			return gachaGems.Qualities[3].ID
-		}
-		return gachaGems.Qualities[0].ID
-	case "chips":
-		if gachaChips.Families[choice].Core {
-			return gachaChips.Qualities[3].ID
-		}
-		return gachaChips.Qualities[0].ID
-	case "curios":
-		return gachaCurios.Qualities[0].ID
-	}
-	return item.Quality
 }
 
 // Invoked inside ApplyGachaAction's existing locked, idempotent transaction.
@@ -185,7 +164,7 @@ func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaAc
 		next.CurioInventory = map[string]int{}
 	}
 	var key, name string
-	quality := choiceChestRewardQuality(item, *in.Choice)
+	quality := item.Quality
 	switch item.ChoiceChest.Kind {
 	case "gems":
 		gem, err := newGachaGem(*in.Choice, quality)

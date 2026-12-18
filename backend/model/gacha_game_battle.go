@@ -710,6 +710,10 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			atk *= 1.1
 			def *= 1.1
 		}
+		if state.Daily.GuildTreeBP > 0 {
+			factor := 1 + float64(state.Daily.GuildTreeBP)/10000
+			hp, atk, def = hp*factor, atk*factor, def*factor
+		}
 		if cr > 100 {
 			cd += gemBonusRound(float64(cr-100) * (gemBonus["crit_overflow"] + chipLedger.Bonus["crit_overflow"]))
 			if own.Talent == "nova" && gachaCultivation.RoleAwakening.tier(own) >= 4 {

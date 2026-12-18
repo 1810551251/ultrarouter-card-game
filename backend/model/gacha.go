@@ -247,7 +247,7 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 		}
 		profile.GoldDraw = &gachaGoldDrawRules
 		profile.Carry = &gachaCarry
-		profile.Market = &gachaMarket
+		profile.Market = gachaMarketView(state.Market)
 		profile.AdventureRules = &gachaAdventure
 		profile.Items = &gachaItems
 		profile.Voyage = &gachaVoyage

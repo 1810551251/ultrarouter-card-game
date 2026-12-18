@@ -48,6 +48,18 @@ test('leaving during animation clears timers/dialog and changing accounts cannot
 test('reduced motion opens the result immediately with no animation timeout',async t=>{
   const f=fixture(t);f.window.matchMedia=()=>({matches:true});f.store.mutate=async()=>({gold_draw:receipt({prize:100000,net:95000,balance:110000})});await f.api.drawGold();assert.equal(f.timers.size,0);assert.match(f.document.querySelector('dialog').textContent,/95,000/);
 });
+test('Wednesday draw forecasts include the rebate and result shows the credited amount', async t=>{
+  const f=fixture(t);
+  f.save.daily.date='2026-12-09'; f.save.festival={day:2};
+  f.store.serverNow=()=>Date.UTC(2026,11,9,2);
+  f.window.matchMedia=()=>({matches:true});
+  f.api.openGoldRules();
+  assert.match(f.document.querySelector('dialog tbody tr').textContent,/-1,500/);
+  f.api.closeGoldDialog();
+  f.store.mutate=async()=>({gold_draw:receipt({day:f.save.daily.date,rebate:2500,net:-1500,balance:13500})});
+  await f.api.drawGold();
+  assert.match(f.document.querySelector('dialog').textContent,/消耗有礼\+2,500.*-1,500.*13,500/);
+});
 test('midnight refreshes server state once and never resets attempts locally',async t=>{
   const f=fixture(t);f.save.daily.gold_draws=3;f.store.serverNow=()=>Date.UTC(2026,11,6,16);let resolve,refreshes=0;
   f.store.refresh=()=>{refreshes++;return new Promise(done=>resolve=done);};f.api.updateGoldClock();f.api.updateGoldClock();assert.equal(refreshes,1);assert.equal(f.save.daily.gold_draws,3);assert.equal(f.intervals.size,1);

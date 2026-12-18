@@ -18,6 +18,52 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 	intent := func(action, item string) model.GachaActionIntent {
 		return model.GachaActionIntent{RequestID: uuid.NewString(), Action: action, ItemID: &item}
 	}
+	t.Run("bulk_purchases_are_atomic_and_share_stock_with_single_orders", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, local)
+		state.Token, state.Stamina = 90, 60
+		state.StaminaTs = local.UnixMilli()
+		state.Daily.ShopBought = map[string]int{"mat_r": 17}
+		state.Mats["arena_coin"] = 64
+		seedGachaState(t, user.Id, state)
+		order := func(id string, count int, slot int64) model.GachaActionIntent {
+			i := intent("shop", id)
+			quote := strconv.FormatInt(slot, 10)
+			i.Choice, i.Count = &quote, &count
+			return i
+		}
+		for _, count := range []int{-1, 0, 21} {
+			require.ErrorIs(t, model.ValidateGachaAction(order("gold", count, state.Market.TokenSlot)), model.ErrGachaIntent)
+		}
+		_, err := model.ApplyGachaAction(user.Id, order("stamina_supply", 3, state.Market.TokenSlot), local)
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		_, err = model.ApplyGachaAction(user.Id, order("multi", 2, state.Market.TokenSlot), local)
+		require.ErrorIs(t, err, model.ErrGachaFunds)
+		_, err = model.ApplyGachaAction(user.Id, order("gold", 4, state.Market.TokenSlot), local)
+		require.ErrorIs(t, err, model.ErrGachaShopLimit)
+		before := gachaState(t, user.Id, local)
+		require.Equal(t, state.Daily.ShopBought, before.Daily.ShopBought)
+		require.Equal(t, state.Token, before.Token)
+		require.Equal(t, state.Stamina, before.Stamina)
+		require.Equal(t, state.Multi, before.Multi)
+		require.Equal(t, state.Gold, before.Gold)
+		purchase := order("gold", 3, state.Market.TokenSlot)
+		first, err := model.ApplyGachaAction(user.Id, purchase, local)
+		require.NoError(t, err)
+		require.Equal(t, state.Gold+450*testGoldUnit, first.Save.Gold)
+		require.Zero(t, first.Save.Token)
+		require.Equal(t, 3, first.Save.Daily.ShopBought["gold"])
+		replay, err := model.ApplyGachaAction(user.Id, purchase, local)
+		require.NoError(t, err)
+		requireGachaWireEqual(t, first, replay)
+		packs, err := model.ApplyGachaAction(user.Id, order("arena_pack_30", 2, state.Market.Slot), local)
+		require.NoError(t, err)
+		require.Zero(t, packs.Save.Mats["arena_coin"])
+		require.Equal(t, state.Mats["stamina_pack_30"]+2, packs.Save.Mats["stamina_pack_30"])
+		require.Equal(t, 2, packs.Save.Market.Bought["arena_pack_30"])
+		_, err = model.ApplyGachaAction(user.Id, intent("shop", "arena_pack_30"), local)
+		require.ErrorIs(t, err, model.ErrGachaShopLimit)
+	})
 	t.Run("special_currency_stock_changes_at_09_14_21_not_midnight", func(t *testing.T) {
 		user := gachaUser(t)
 		start := day.Add(-2 * time.Hour)

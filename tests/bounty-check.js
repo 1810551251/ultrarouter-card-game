@@ -186,7 +186,7 @@ test('a failed configuration reload preserves unsaved edits until a successful r
   }
 });
 
-test('buy max stops at an unconfirmed receipt or an account switch',async t=>{
+test('buy max sends one bounded request across account switches',async t=>{
   for(const switchAccount of [false,true]){
     const {api,document,store,view,save,calls}=fixture(t);
     view.offers=[{id:'bounty:c01',resource:'shard:c01',price:100,limit:4,amount:5}];save.mats.bounty_coin=350;
@@ -197,6 +197,6 @@ test('buy max stops at an unconfirmed receipt or an account switch',async t=>{
       return calls.length===1?{drops:['碎片 +5']}:null;
     };
     await api.bountyClick({target:document.querySelector('[data-bounty-buy-max]')});
-    assert.deepEqual(calls,Array.from({length:switchAccount?1:2},()=>['bounty_shop',1]));
+    assert.deepEqual(calls,[['bounty_shop',3]]);
   }
 });

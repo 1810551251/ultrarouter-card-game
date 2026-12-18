@@ -33,24 +33,75 @@ test("token purchases share the daily allowance and quote the game day with main
  assert.deepEqual(calls,[["shop",{item_id:"stamina_supply",choice:"500"}]]);
 });
 
-test("card shop quotes same-quality stones and the reduced duplicate fragment return",t=>{
- const {w,state,body,modal}=player(t);
+test("card shop quotes only same-quality shards and explains how to obtain stones",async t=>{
+ const {w,state,body,modal,calls}=player(t);
  const girl=JSON.parse(read("content/cards/c11/card.json"));
  const rules=JSON.parse(read("backend/model/catalogs/gacha_card_exchange.json"));
  w.GIRLS=[girl];
- w.Store.profile.market={...market,card_exchange:rules,offers:[{id:"card_offer_c11",shop:"card",resource:girl.id,amount:1,price:rules.shop_price.SR,currency:"card_stone_sr",limit:1}]};
+ w.Store.profile.market={...market,card_exchange:rules,offers:[{id:"card_offer_c11",shop:"card",resource:girl.id,amount:5,price:rules.shop_price.SR,currency:"card_stone_sr",limit:1}]};
+ state.market.card_slot=1001;
+ const tip=w.document.createElement('div');tip.id='market-item-tip';tip.hidden=true;w.document.body.append(tip);
  state.mats.card_stone_sr=60;
  w.openGameMarket("card");w.paintShop();
  assert.match(body.textContent,/不可跨品质兑换/);
- assert.match(body.textContent,/兑换有损耗/);
- assert.match(body.textContent,/重复获得 15 枚同卡碎片/);
- assert.doesNotMatch(body.textContent,/低品质石可兑换|换 3 SR/);
+ assert.match(body.textContent,/同卡碎片 ×5/);
+ assert.doesNotMatch(body.textContent,/整卡|签约|重复获得|SSR 万能石/);
+ assert.deepEqual([...body.querySelectorAll('[data-stone]')].map(element=>element.dataset.stone),['B','A','R','S','SR']);
+ body.querySelector('[data-stone="A"]').focus();
+ assert.equal(tip.hidden,false);assert.match(tip.textContent,/分解卡牌可以得到同品质万能石/);
  assert.equal(body.querySelectorAll(".shop-item").length,1);
  w.confirmShopItem("card_offer_c11");
- assert.match(modal.textContent,/60 SR 万能石/);
+ assert.match(modal.textContent,/20 SR 万能石/);
+ assert.doesNotMatch(modal.textContent,/整卡|签约/);
+ modal.querySelector('.gbtn-primary').click();
+ assert.deepEqual(calls,[["shop",{item_id:"card_offer_c11",choice:"1001"}]]);
+ body.querySelector('[data-market-action="restock"]').click();
+ assert.match(modal.textContent,/重新随机抽取 14 位/);
+ modal.querySelector('.gbtn-primary').click();
+ assert.deepEqual(calls.at(-1),["shop_refresh",{item_id:"card",choice:"1001"}]);
  state.mats.card_stone_sr=0;state.mats.card_stone_r=9999;state.mats.card_stone_s=9999;
  w.paintShop();
  assert.equal(body.querySelector(".shop-item button").disabled,true,"lower-quality stock cannot pay for SR goods");
+});
+
+test('a pack receipt showing another device changed the card shelf reloads offers once before quoting',async t=>{
+ const {w,state,body,modal}=player(t);
+ w.GIRLS=['c11','c14'].map(id=>JSON.parse(read(`content/cards/${id}/card.json`)));
+ const shelf=id=>({...market,offers:[{id:'card_offer_'+id,shop:'card',resource:id,amount:5,price:20,currency:'card_stone_sr',limit:1}]});
+ w.Store.profile.market=shelf('c11');
+ state.mats.card_stone_sr=60;
+ Object.assign(state.market,{cards:['card_offer_c11'],card_slot:1001});
+ w.openGameMarket('card');w.paintShop();
+ assert.ok(body.querySelector('[data-buy="card_offer_c11"]'));
+ let loads=0;
+ w.Store.mutate=async action=>{
+   assert.equal(action,'use_stamina_pack');
+   Object.assign(state.market,{cards:['card_offer_c14'],card_slot:1002});
+   return {drops:[]};
+ };
+ w.Store.refresh=async()=>{loads++;w.Store.profile.market=shelf('c14');return w.Store.profile;};
+ await w.openStaminaPack('stamina_pack_30',3);
+ assert.equal(loads,1);
+ assert.equal(body.querySelector('[data-buy="card_offer_c11"]'),null);
+ body.querySelector('[data-buy="card_offer_c14"]').click();
+ assert.match(modal.querySelector('.gbtn-primary').getAttribute('onclick'),/card_offer_c14',1002,3/);
+ state.market.cards=['card_offer_c11'];
+ await w.paintShop();
+ assert.equal(loads,2);
+ assert.match(body.textContent,/重新同步/);
+});
+
+test('bulk purchase uses a single quoted intent bounded by currency, shared limit and capacity',t=>{
+ const {w,state,modal,calls}=player(t);
+ state.daily.shopBought={gold:14};w.paintShop();w.confirmShopItem('gold');
+ assert.equal(modal.querySelector('#market-buy-count').options.length,6);
+ modal.querySelector('#market-buy-max').click();
+ assert.match(modal.textContent,/金币 ×900/);assert.match(modal.textContent,/消耗 180 代币/);assert.match(modal.textContent,/本次占用 6 次/);
+ modal.querySelector('.gbtn-primary').click();
+ assert.deepEqual(calls,[['shop',{item_id:'gold',choice:'500',count:6}]]);
+ assert.equal(state.token,300);assert.equal(w.tokenShopUsed(),14);
+ w.confirmShopItem('stamina_supply');assert.equal(modal.querySelector('#market-buy-count').options.length,2);
+ state.token=90;w.confirmShopItem('gold');assert.equal(modal.querySelector('#market-buy-count').options.length,3);
 });
 
 test("new currency shelves retain their windows and refresh without a token-store reset",async t=>{
@@ -92,7 +143,7 @@ test('card search and ownership filters distinguish a shard-only account from a 
  const {w,state,body}=player(t);
  const girls=['c05','c11'].map(id=>JSON.parse(read(`content/cards/${id}/card.json`)));
  w.GIRLS=girls;
- w.Store.profile.market={...market,offers:girls.map(g=>({id:'card_offer_'+g.id,shop:'card',resource:g.id,amount:1,price:60,currency:'card_stone_sr',limit:1}))};
+ w.Store.profile.market={...market,offers:girls.map(g=>({id:'card_offer_'+g.id,shop:'card',resource:g.id,amount:5,price:20,currency:'card_stone_sr',limit:1}))};
  state.girls={c05:{star:0,shards:20},c11:{star:3,shards:5}};
  state.mats.card_stone_sr=60;
  w.openGameMarket('card');w.paintShop();

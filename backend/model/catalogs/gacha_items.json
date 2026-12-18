@@ -338,7 +338,7 @@
       "quality": "blue",
       "icon": "ore",
       "source": "角色工坊分解同品质整卡。",
-      "use": "在卡牌商店兑换。",
+      "use": "分解卡牌可获得同品质万能石，用于在卡牌商店兑换 R 伙伴碎片。",
       "effect": "按货架标示的品质和价格扣除。"
     },
     "card_stone_s": {
@@ -347,7 +347,7 @@
       "quality": "green",
       "icon": "ore",
       "source": "角色工坊分解同品质整卡。",
-      "use": "在卡牌商店兑换。",
+      "use": "分解卡牌可获得同品质万能石，用于在卡牌商店兑换 S 伙伴碎片。",
       "effect": "按货架标示的品质和价格扣除。"
     },
     "card_stone_sr": {
@@ -356,7 +356,7 @@
       "quality": "purple",
       "icon": "ore",
       "source": "角色工坊分解同品质整卡。",
-      "use": "在卡牌商店兑换。",
+      "use": "分解卡牌可获得同品质万能石，用于在卡牌商店兑换 SR 伙伴碎片。",
       "effect": "按货架标示的品质和价格扣除。"
     },
     "card_stone_ssr": {
@@ -365,8 +365,8 @@
       "quality": "gold",
       "icon": "ore",
       "source": "角色工坊分解同品质整卡。",
-      "use": "在卡牌商店兑换。",
-      "effect": "按货架标示的品质和价格扣除。"
+      "use": "分解 SSR 卡牌可获得。卡牌商店本期仅提供 B 至 SR 伙伴碎片。",
+      "effect": "保留在背包中，不能跨品质兑换。"
     },
     "summon_sr_choice": {
       "name": "SR 卡自选箱",
@@ -1670,7 +1670,7 @@
       "quality": "blue",
       "icon": "ore",
       "source": "角色工坊分解同品质整卡。",
-      "use": "在卡牌商店兑换。",
+      "use": "分解卡牌可获得同品质万能石，用于在卡牌商店兑换 B 伙伴碎片。",
       "effect": "按货架标示的品质和价格扣除。"
     },
     "card_stone_a": {
@@ -1679,7 +1679,7 @@
       "quality": "blue",
       "icon": "ore",
       "source": "角色工坊分解同品质整卡。",
-      "use": "在卡牌商店兑换。",
+      "use": "分解卡牌可获得同品质万能石，用于在卡牌商店兑换 A 伙伴碎片。",
       "effect": "按货架标示的品质和价格扣除。"
     },
     "gem_choice_chest_purple": {
@@ -1808,11 +1808,10 @@
       "quality": "stellar",
       "icon": "choice_chest",
       "source": "兑换码礼包与 GM 专属补给。",
-      "use": "消耗1个宝箱，自选1件宝石。",
-      "effect": "暂时只获得所选品类的最低品质。普通宝石为素白，核心宝石为绛紫。",
+      "use": "在背包中使用，消耗1个宝箱，自选1件星辉品质宝石。",
+      "effect": "奖励品质固定，与宝箱品质一致。初始等级1、阶位1。宝石倾向和附词按现有规则生成。",
       "choice_chest": {
         "kind": "gems",
-        "minimum_quality": true,
         "choices": [
           "amber",
           "amethyst",
@@ -1929,11 +1928,10 @@
       "quality": "stellar",
       "icon": "choice_chest",
       "source": "",
-      "use": "消耗1个宝箱，自选1件芯片，可选择1–6号位。",
-      "effect": "暂时只获得所选品类的最低品质。普通芯片为素白，核心芯片为绛紫。",
+      "use": "在背包中使用，消耗1个宝箱，自选1件星辉品质芯片。芯片可同时选择1–6号位。",
+      "effect": "奖励品质固定，与宝箱品质一致。初始等级1、阶位1。",
       "choice_chest": {
         "kind": "chips",
-        "minimum_quality": true,
         "choices": [
           "aegis",
           "bastion",
@@ -1990,11 +1988,10 @@
       "quality": "apocalypse",
       "icon": "choice_chest",
       "source": "",
-      "use": "消耗1个宝箱，自选1件芯片，可选择1–6号位。",
-      "effect": "暂时只获得所选品类的最低品质。普通芯片为素白，核心芯片为绛紫。",
+      "use": "在背包中使用，消耗1个宝箱，自选1件天启品质芯片。芯片可同时选择1–6号位。",
+      "effect": "奖励品质固定，与宝箱品质一致。初始等级1、阶位1。",
       "choice_chest": {
         "kind": "chips",
-        "minimum_quality": true,
         "choices": [
           "aegis",
           "bastion",
@@ -2051,11 +2048,10 @@
       "quality": "origin",
       "icon": "choice_chest",
       "source": "兑换码礼包与 GM 专属补给。",
-      "use": "消耗1个宝箱，自选1件芯片，可选择1–6号位。",
-      "effect": "暂时只获得所选品类的最低品质。普通芯片为素白，核心芯片为绛紫。",
+      "use": "在背包中使用，消耗1个宝箱，自选1件太初品质芯片。芯片可同时选择1–6号位。",
+      "effect": "奖励品质固定，与宝箱品质一致。初始等级1、阶位1。",
       "choice_chest": {
         "kind": "chips",
-        "minimum_quality": true,
         "choices": [
           "aegis",
           "bastion",
@@ -2152,11 +2148,10 @@
       "quality": "stellar",
       "icon": "choice_chest",
       "source": "",
-      "use": "消耗1个宝箱，自选1件奇物。",
-      "effect": "暂时只获得奇物的最低品质，即素白。",
+      "use": "在背包中使用，消耗1个宝箱，自选1件星辉品质奇物。",
+      "effect": "奖励品质固定，与宝箱品质一致。初始等级1、阶位1。奇物封印与词条按现有规则生成。",
       "choice_chest": {
         "kind": "curios",
-        "minimum_quality": true,
         "choices": [
           "01",
           "02",
@@ -2223,11 +2218,10 @@
       "quality": "apocalypse",
       "icon": "choice_chest",
       "source": "兑换码礼包与 GM 专属补给。",
-      "use": "消耗1个宝箱，自选1件奇物。",
-      "effect": "暂时只获得奇物的最低品质，即素白。",
+      "use": "在背包中使用，消耗1个宝箱，自选1件天启品质奇物。",
+      "effect": "奖励品质固定，与宝箱品质一致。初始等级1、阶位1。奇物封印与词条按现有规则生成。",
       "choice_chest": {
         "kind": "curios",
-        "minimum_quality": true,
         "choices": [
           "01",
           "02",

@@ -305,22 +305,7 @@ func TestGachaLimitedGoldUnits(t *testing.T) {
 	require.Equal(t, 10_000*gachaGoldUnit, codes["TEST-SCALED"].Resources["gold"])
 }
 
-func SetStarPassTestCode(t *testing.T, code string) {
-	previous := gachaStarPassCode
-	t.Cleanup(func() { gachaStarPassCode = previous })
-	gachaStarPassCode = strings.ToUpper(code)
-}
-
-func TestGachaStarPassRequiresItsOwnCodeAndReceipt(t *testing.T) {
-	require.Empty(t, gachaStarPassCode)
-	require.Empty(t, loadStarPassCode([]byte(`""`)))
-	SetStarPassTestCode(t, "test-star-pass")
-	owned := &GachaGameState{}
-	require.NoError(t, syncGachaMailbox(owned))
-	owned.Mailbox.Redeemed[gachaStarPassMarker] = true
-	intent := mailTestIntent("redeem_code", "  "+strings.ToLower(gachaStarPassCode)+"  ")
-	require.ErrorIs(t, redeemGachaMail(nil, owned, 1, intent, &GachaActionResult{}, time.Now()), ErrGachaStarPassOwned)
-	require.Equal(t, "TEST123", loadStarPassCode([]byte(`" test123 "`)))
+func TestGachaStarPassOnlyFromExistingReceipt(t *testing.T) {
 	require.False(t, HasStarPass(nil))
 	state := &GachaGameState{}
 	require.False(t, HasStarPass(state))
@@ -331,9 +316,15 @@ func TestGachaStarPassRequiresItsOwnCodeAndReceipt(t *testing.T) {
 	require.Panics(t, func() {
 		loadGachaLimitedCodes([]byte(`[{"id":"star_pass_unique","code":"test","stock":2,"starts":"2026-01-01","ends":"2026-12-31","resources":{"gold":1}}]`))
 	})
-	SetGachaHarborSupplyTestRecipient(t, 73)
-	for _, code := range []string{"", "   ", "SG2.TEST", "SG3.TEST", "CATALOG-FIXTURE", "STARFROST73DAILY"} {
-		require.False(t, validStarPassCode(strings.TrimSpace(code)))
+	for _, owned := range []bool{false, true} {
+		s := newGachaState(time.Now())
+		require.NoError(t, syncGachaMailbox(s))
+		s.Mailbox.Redeemed[gachaStarPassMarker] = owned
+		out := &GachaActionResult{}
+		intent := mailTestIntent("redeem_code", "  test-star-pass  ")
+		require.ErrorIs(t, redeemGachaMail(nil, s, 1, intent, out, time.Now()), ErrGachaRedeemCode)
+		require.Equal(t, owned, HasStarPass(s))
+		require.False(t, out.StarPassGranted)
 	}
 }
 

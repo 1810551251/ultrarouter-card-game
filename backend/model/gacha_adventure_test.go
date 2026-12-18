@@ -94,9 +94,9 @@ func TestGachaAdventureShopAndRoundEligibility(t *testing.T) {
 	require.ErrorIs(t, applyGachaAdventure(nil, 1, st, sweep, out, now), ErrGachaAdventure)
 	rain := adventureOffer("rain")
 	st.Mats["adventure_coin"] = rain.Price * 2
-	require.NoError(t, buyGachaAdventure(st, d, rain, out, now))
+	require.NoError(t, buyGachaAdventure(st, d, rain, 1, out, now))
 	require.True(t, gachaCardOwned(st.Girls["c24"]))
-	require.ErrorIs(t, buyGachaAdventure(st, d, rain, out, now), ErrGachaShopLimit)
+	require.ErrorIs(t, buyGachaAdventure(st, d, rain, 1, out, now), ErrGachaShopLimit)
 	require.Equal(t, rain.Price, st.Mats["adventure_coin"])
 	regenGachaState(st, now.AddDate(0, 0, 1))
 	require.Nil(t, st.Daily.Adventure)

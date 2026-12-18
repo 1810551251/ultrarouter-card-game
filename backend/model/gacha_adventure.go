@@ -115,6 +115,7 @@ type GachaAdventureDefense struct {
 	PowerVersion        int                        `json:"power_version,omitempty"`
 	RoleSubstitute      string                     `json:"role_substitute,omitempty"`
 	GemProtectionActive bool                       `json:"gem_protection_active,omitempty"`
+	GuildTreeBP         int                        `json:"guild_tree_bp,omitempty"`
 	CurioResonance      string                     `json:"curio_resonance,omitempty"`
 	Reform              bool                       `json:"reform,omitempty"`
 	StarGrowth          bool                       `json:"star_growth,omitempty"`
@@ -127,6 +128,7 @@ type GachaAdventureDefense struct {
 func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 	d := GachaAdventureDefense{StarGrowth: s.starGrowthEnabled(), Reform: s.reformEnabled(), GemProtectionActive: s.GemProtectionActive, CurioResonance: s.CurioResonance, Squad: slices.Clone(s.Squad), Girls: make(map[string]*GachaOwnedGirl)}
 	d.PowerVersion = gachaPowerVersion
+	d.GuildTreeBP = s.Daily.GuildTreeBP
 	d.RoleSubstitute = s.roleSubstitute
 	if s.previousBalance {
 		d.PowerVersion = 11
@@ -186,6 +188,7 @@ func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 func (d *GachaAdventureDefense) state() *GachaGameState {
 	s := &GachaGameState{previousStarGrowth: !d.StarGrowth, previousReform: !d.Reform, GemProtectionActive: d.GemProtectionActive, CurioResonance: d.CurioResonance, Squad: d.Squad, Girls: d.Girls, Sigils: d.Sigils}
 	s.previousBalance = d.PowerVersion < gachaStarRoutesVersion
+	s.Daily.GuildTreeBP = d.GuildTreeBP
 	s.previousTalent = d.PowerVersion < gachaRoleAwakeningVersion
 	if d.PowerVersion < gachaEquipmentRestoreVersion {
 		s.Girls = maps.Clone(d.Girls)
@@ -330,16 +333,16 @@ func adventureOffer(id string) *GachaShopItem {
 }
 
 func validateGachaAdventureIntent(in GachaActionIntent) error {
-	if in.Choice == nil || len(*in.Choice) > 48 || in.Count != nil || in.GirlID != nil || in.Squad != nil || in.Enabled != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil || in.Config != nil || in.Materials != nil {
+	if in.Choice == nil || len(*in.Choice) > 48 || in.GirlID != nil || in.Squad != nil || in.Enabled != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil || in.Config != nil || in.Materials != nil {
 		return ErrGachaIntent
 	}
 	switch in.Action {
 	case "adventure_buy":
-		if in.ItemID != nil && adventureOffer(*in.ItemID) != nil {
+		if in.ItemID != nil && adventureOffer(*in.ItemID) != nil && gachaShopQuantity(in.Count) > 0 && gachaShopQuantity(in.Count) <= gachaMaxResource {
 			return nil
 		}
 	case "adventure_start", "adventure_reset", "adventure_fight", "adventure_sweep":
-		if in.ItemID == nil {
+		if in.ItemID == nil && in.Count == nil {
 			return nil
 		}
 	}
@@ -354,7 +357,7 @@ func adventureRoute(n int) []int {
 	return route
 }
 
-func newAdventureRoute(tx *gorm.DB, userID int, day *GachaAdventureDay) error {
+func newAdventureRoute(tx *gorm.DB, userID int, day *GachaAdventureDay, now time.Time) error {
 	var me GachaLadderEntry
 	if err := tx.Select("position").Where("id = ? AND position > 0", userID).Take(&me).Error; err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return err
@@ -399,8 +402,19 @@ func newAdventureRoute(tx *gorm.DB, userID int, day *GachaAdventureDay) error {
 		day.Opponents = append(day.Opponents, GachaAdventureOpponent{ID: -100000 - missing, Practice: true, Rank: rank, Name: fmt.Sprintf("群岛演练队 %02d", len(day.Opponents)+1), Power: power, Defense: adventureDefense(defender)})
 	}
 	slices.Reverse(lower)
-	for _, entry := range append(lower, upper...) {
-		defender, err := thawGachaLadderDefense(entry.Defense)
+	entries := append(lower, upper...)
+	var ids []int
+	for _, entry := range entries {
+		if entry.ID > 0 {
+			ids = append(ids, entry.ID)
+		}
+	}
+	guilds, err := gachaGuildMemberships(tx, ids, now)
+	if err != nil {
+		return err
+	}
+	for _, entry := range entries {
+		defender, err := ladderDefenseAt(&entry, guilds[entry.ID], now)
 		if err != nil {
 			return err
 		}
@@ -431,7 +445,7 @@ func applyGachaAdventure(tx *gorm.DB, userID int, state *GachaGameState, in Gach
 		if *in.Choice != state.Daily.Date {
 			return ErrGachaAdventure
 		}
-		return buyGachaAdventure(state, d, adventureOffer(*in.ItemID), out, now)
+		return buyGachaAdventure(state, d, adventureOffer(*in.ItemID), gachaShopQuantity(in.Count), out, now)
 	}
 	if *in.Choice != adventureQuote(state, d) {
 		return ErrGachaAdventure
@@ -441,7 +455,7 @@ func applyGachaAdventure(tx *gorm.DB, userID int, state *GachaGameState, in Gach
 		if in.Action == "adventure_start" && d.Round != 0 || in.Action == "adventure_reset" && d.Round != 1 {
 			return ErrGachaAdventure
 		}
-		return newAdventureRoute(tx, userID, d)
+		return newAdventureRoute(tx, userID, d, now)
 	case "adventure_fight":
 		if d.Round < 1 || d.Cleared >= adventureIslandCount || len(d.Route) != adventureIslandCount {
 			return ErrGachaAdventure
@@ -591,19 +605,20 @@ func awardAdventureIslands(state *GachaGameState, d *GachaAdventureDay, count in
 	return nil
 }
 
-func buyGachaAdventure(state *GachaGameState, d *GachaAdventureDay, offer *GachaShopItem, out *GachaActionResult, now time.Time) error {
-	if offer == nil {
+func buyGachaAdventure(state *GachaGameState, d *GachaAdventureDay, item *GachaShopItem, count int, out *GachaActionResult, now time.Time) error {
+	if item == nil {
 		return ErrGachaIntent
+	}
+	offer, err := item.purchase(count, d.Bought[item.ID])
+	if err != nil {
+		return err
 	}
 	if state.Mats["adventure_coin"] < offer.Price {
 		return ErrGachaFunds
 	}
-	if d.Bought[offer.ID] >= offer.Limit {
-		return ErrGachaShopLimit
-	}
 	if id, whole := strings.CutPrefix(offer.Resource, "card:"); whole {
 		girl := gachaGirl(id)
-		if girl == nil || girl.Rarity != "SR" || gachaCardHasSource(girl, "world") {
+		if offer.Amount != 1 || girl == nil || girl.Rarity != "SR" || gachaCardHasSource(girl, "world") {
 			return ErrGachaCardSource
 		}
 		pull, err := grantGachaExchangeCard(state, girl)
@@ -631,6 +646,6 @@ func buyGachaAdventure(state *GachaGameState, d *GachaAdventureDay, offer *Gacha
 	if d.Bought == nil {
 		d.Bought = map[string]int{}
 	}
-	d.Bought[offer.ID]++
+	d.Bought[offer.ID] += count
 	return nil
 }

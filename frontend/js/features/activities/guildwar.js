@@ -76,7 +76,11 @@ function guildWarMatchKey(m){return `${m.round},${m.slot}`;}
 function guildWarMatchVisible(m,v){const code=guildWarUI.filter==='mine'?v.my_guild_code:guildWarUI.filter==='guild'?v.guild?.code:null;return guildWarUI.filter==='all'||!!code&&(m.left_code===code||m.right_code===code);}
 function guildWarCanReport(m,v){return ['played','bye'].includes(m.status)||[v.my_guild_code,v.guild?.code].filter(Boolean).some(code=>code===m.left_code||code===m.right_code);}
 function guildWarHeading(kicker,title,extra=''){return `<header class="g-panel-heading"><div><span class="g-overline">${kicker}</span><h3>${title}</h3></div>${extra}</header>`;}
-function guildWarCharacter(id,i,editable=false){const g=GIRLS.find(g=>g.id===id);return `<${editable?'button type="button"':'div'} class="war-character" ${editable && typeof trainingFrame === "function" ? trainingFrame(SAVE.girls[id]) : ""} ${editable?`data-gw-edit="${i}" data-gw-slot="${i}" draggable="${!!id}" ${guildWarEditable()&&!guildWarUI.busy?'':'disabled'}`:''}><span class="war-position">${i<3?'前排':'后排'} ${i%3+1}</span>${g?.img?`<img src="${esc(g.img)}" alt="" loading="lazy">`:'<span class="war-empty-slot">＋</span>'}<strong>${esc(g?.name||'空位待命')}</strong><small>${g?`${esc(g.rarity||'')} · ${SAVE.girls[id]?.star||0} 星`:'选择伙伴'}</small></${editable?'button':'div'}>`;}
+function guildWarStars(id) {
+  const stars = SAVE.girls[id]?.star;
+  return Number.isInteger(stars) && stars > 0 ? `${stars} 星` : '';
+}
+function guildWarCharacter(id,i,editable=false){const g=GIRLS.find(g=>g.id===id);return `<${editable?'button type="button"':'div'} class="war-character" ${editable && typeof trainingFrame === "function" ? trainingFrame(SAVE.girls[id]) : ""} ${editable?`data-gw-edit="${i}" data-gw-slot="${i}" draggable="${!!id}" ${guildWarEditable()&&!guildWarUI.busy?'':'disabled'}`:''}><span class="war-position">${i<3?'前排':'后排'} ${i%3+1}</span>${g?.img?`<img src="${esc(g.img)}" alt="" loading="lazy">`:'<span class="war-empty-slot">＋</span>'}<strong>${esc(g?.name||'空位待命')}</strong><small>${g?`${esc(g.rarity||'')}${editable ? ' '+guildWarStars(id) : ''}`:'选择伙伴'}</small></${editable?'button':'div'}>`;}
 function guildWarMatchesMarkup(matches, v) {
   const code = v.my_guild_code || v.guild?.code;
   return matches.filter(m => m.left_code || m.right_code).map(m => {
@@ -513,7 +517,7 @@ function guildWarMarkup(v) {
   `;
 }
 function guildWarOpenDialog(content){const dialog=document.querySelector('#guildwar-body .war-team-dialog');dialog.innerHTML=`<header class="g-dialog-heading"><div><span class="g-overline">GUILD WAR FORMATION</span><h2>编成你的出战队伍</h2></div><button class="g-icon-button" data-gw-close aria-label="关闭">×</button></header>${content}`;if(!dialog.open)dialog.showModal();}
-function guildWarRenderPicker(){const p=guildWarUI.picker;if(!p)return;guildWarOpenDialog(`<p class="war-muted">先选择位置，再选择角色替换。截止 ${guildWarTime(guildWarUI.view.next.start_at)}</p><div class="war-editor-toolbar"><span>独立编成你的出战队伍</span><button class="g-text-button" data-gw-copy>复制当前编队</button></div><div class="war-editor-slots">${p.squad.map((id,i)=>`<div class="war-editor-slot ${p.slot===i?'is-selected':''}">${guildWarCharacter(id,i,true)}</div>`).join('')}</div><div class="war-editor-toolbar"><h3>可上阵角色</h3><button class="g-text-button g-danger" data-gw-remove>移除所选位置</button></div><div class="war-card-picker" data-formation-bench="guildwar">${GIRLS.filter(g=>SAVE.girls[g.id]?.star>0).map(g=>`<button class="war-pick-card ${p.squad.includes(g.id)?'is-used':''}" draggable="true" data-gw-pick="${esc(g.id)}">${g.img?`<img src="${esc(g.img)}" alt="" loading="lazy">`:''}<span><strong>${esc(g.name)}</strong><small>${esc(g.rarity||'')} · ${SAVE.girls[g.id].star} 星</small></span><em>${p.squad.includes(g.id)?'已上阵':'选择'}</em></button>`).join('')}</div><footer class="g-dialog-actions"><span>${p.squad.filter(Boolean).length} / 6 位</span><button class="g-button" data-gw-close>取消</button><button class="g-button g-button-primary" data-gw-apply>保存并报名</button></footer>`);}
+function guildWarRenderPicker(){const p=guildWarUI.picker;if(!p)return;guildWarOpenDialog(`<p class="war-muted">先选择位置，再选择角色替换。截止 ${guildWarTime(guildWarUI.view.next.start_at)}</p><div class="war-editor-toolbar"><span>独立编成你的出战队伍</span><button class="g-text-button" data-gw-copy>复制当前编队</button></div><div class="war-editor-slots">${p.squad.map((id,i)=>`<div class="war-editor-slot ${p.slot===i?'is-selected':''}">${guildWarCharacter(id,i,true)}</div>`).join('')}</div><div class="war-editor-toolbar"><h3>可上阵角色</h3><button class="g-text-button g-danger" data-gw-remove>移除所选位置</button></div><div class="war-card-picker" data-formation-bench="guildwar">${GIRLS.filter(g=>SAVE.girls[g.id]?.star>0).map(g=>`<button class="war-pick-card ${p.squad.includes(g.id)?'is-used':''}" draggable="true" data-gw-pick="${esc(g.id)}">${g.img?`<img src="${esc(g.img)}" alt="" loading="lazy">`:''}<span><strong>${esc(g.name)}</strong><small>${esc(g.rarity||'')} ${guildWarStars(g.id)}</small></span><em>${p.squad.includes(g.id)?'已上阵':'选择'}</em></button>`).join('')}</div><footer class="g-dialog-actions"><span>${p.squad.filter(Boolean).length} / 6 位</span><button class="g-button" data-gw-close>取消</button><button class="g-button g-button-primary" data-gw-apply>保存并报名</button></footer>`);}
 
 function guildWarReportMarkup(){
   const r=guildWarUI.report;if(!r)return '';
@@ -594,14 +598,8 @@ document.addEventListener('visibilitychange',()=>{if(document.body.dataset.page=
 window.addEventListener('online',()=>{if(document.body.dataset.page==='page-guildwar'&&!document.hidden){guildWarUI.failures=0;renderGuildWar();}});
 
 
-function guildWarStars(count) {
-  const n = Math.max(0, Math.min(7, Number(count) || 0));
-  return n ? `${"★".repeat(Math.min(n, 5))}${n > 5 ? `+${n - 5}` : ""}` : "";
-}
-
-function guildWarFormationSlot(id, i, editable = false) {
+function guildWarFormationSlot(id, i, editable = false, own = editable) {
   const g = GIRLS.find(entry => entry.id === id);
-  const star = id ? (SAVE.girls[id]?.star || 0) : 0;
   const rarity = (g?.rarity || "EMPTY").toLowerCase();
   const isSelected = editable && guildWarUI.activeSlot === i;
   const locked = !guildWarEditable() || guildWarUI.busy;
@@ -616,7 +614,7 @@ function guildWarFormationSlot(id, i, editable = false) {
         : `<div class="slot-empty-stage"><span>＋</span><small>点击下方角色上阵</small></div>`}
       <div class="slot-caption">
         <strong>${esc(g?.name || "待命空位")}</strong>
-        <small class="slot-stars">${g ? guildWarStars(star) : "拖入或点选"}</small>
+        ${own && g ? `<small class="slot-stars">${guildWarStars(id)}</small>` : ''}
       </div>
     </div>
   `;
@@ -643,7 +641,6 @@ function guildWarBenchMarkup() {
       <div class="war-bench-grid">
         ${filtered.map(g => {
           const inSquadIdx = guildWarUI.draft.indexOf(g.id);
-          const star = SAVE.girls[g.id]?.star || 0;
           const r = (g.rarity || "r").toLowerCase();
           return `
             <button type="button"
@@ -657,7 +654,7 @@ function guildWarBenchMarkup() {
                 ${inSquadIdx >= 0 ? `<em class="bench-deployed-tag">${inSquadIdx < 3 ? "前" : "后"}${inSquadIdx % 3 + 1}</em>` : ""}
               </div>
               <strong>${esc(g.name)}</strong>
-              <small>${star}星</small>
+              <small class="slot-stars">${guildWarStars(g.id)}</small>
             </button>
           `;
         }).join("")}
@@ -688,6 +685,8 @@ function guildWarMove(id, slot) {
 
 
 function guildWarOpenRosterDialog(member) {
+  const ownerID = Store.authUserId || Store.profile?.user_id || guildWarUI.view?.me?.user_id;
+  const own = Number.isSafeInteger(ownerID) && ownerID > 0 && ownerID === member.user_id;
   const dialog = document.querySelector("#guildwar-body .war-team-dialog");
   if (!dialog) return;
   dialog.innerHTML = `
@@ -699,7 +698,7 @@ function guildWarOpenRosterDialog(member) {
       <button type="button" class="dialog-close-btn" data-gw-close aria-label="关闭">×</button>
     </header>
     <div class="war-six-grid is-readonly">
-      ${Array.from({ length: 6 }, (_, i) => guildWarFormationSlot(member.squad?.[i] || "", i, false)).join("")}
+      ${Array.from({ length: 6 }, (_, i) => guildWarFormationSlot(member.squad?.[i] || "", i, false, own)).join("")}
     </div>
   `;
   if (!dialog.open) dialog.showModal();

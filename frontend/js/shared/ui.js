@@ -198,6 +198,7 @@ function renderTopbar() {
   if(typeof applyContractAppearance === "function")applyContractAppearance();
   if (!SAVE) return;
   if (typeof renderHarborMailBadge === "function") renderHarborMailBadge();
+  if (typeof renderCheckinBadge === "function") renderCheckinBadge();
   if (typeof renderOnlineRewards === 'function') renderOnlineRewards();
   if (typeof renderCaptainSummary === "function") renderCaptainSummary();
   if (typeof renderFestivalToday === "function") renderFestivalToday();
@@ -983,6 +984,8 @@ function openGachaRatesModal(opener = document.activeElement) {
   }));
   showModal(`<h3>常驻召唤概率与奖池一览</h3>
     <section class="gacha-rates-modal" aria-label="常驻召唤出率与名单">
+      <p><b>金币十连</b>　${goldSummonRates()}。每次仅消耗 ${formatCurrency(GACHA.cost10)} 金币，不出 SR 和 SSR，不计招募券保底及积分。</p>
+      <h4>招募券召唤</h4>
       <div class="gacha-rate-cards">
         ${poolByRarity.map(group => `<article class="gacha-rate-card is-${group.rar}">
           <small>${group.rar} 基础概率</small>
@@ -991,8 +994,8 @@ function openGachaRatesModal(opener = document.activeElement) {
         </article>`).join("")}
       </div>
       <ul class="ui-rule-list">
-        <li><i>1</i><span><b>硬保底机制</b>：常驻池累计最多 <b>${GACHA.pitySSR} 抽</b> 必出 SSR 整卡，出金后保底计数重置。</span></li>
-        <li><i>2</i><span><b>十连保底</b>：十连召唤固定优惠消耗 ${GACHA.cost10} 金币 + 10 张招募券，且至少必出 1 名 SR 或以上伙伴。</span></li>
+        <li><i>1</i><span><b>硬保底机制</b>　使用招募券累计最多 <b>${GACHA.pitySSR} 抽</b> 必出 SSR 整卡，出金后保底计数重置。</span></li>
+        <li><i>2</i><span><b>十连保底</b>　每次招募券十连消耗 ${formatCurrency(GACHA.cost10)} 金币和 10 张招募券，至少获得 1 名 SR 或以上伙伴。</span></li>
         <li><i>3</i><span><b>重复转化</b>：已拥有角色再次抽出时，按服务端规则自动转化为对应专属碎片或留存副本。</span></li>
       </ul>
       ${poolByRarity.map(group => `<div class="gacha-pool-group">
@@ -1048,6 +1051,10 @@ function renderStandardSummonResults() {
     <span class="name">${esc(r.g.name)}</span></button>`).join("")}`;
 }
 
+function goldSummonRates() {
+  return Object.entries(GACHA.goldRates).map(([rarity,rate]) => `${rarity} ${rate}%`).join(' · ');
+}
+
 function renderGacha() {
   if (!requireGame()) return;
   if (typeof renderArtifactPool === "function" && renderArtifactPool()) return;
@@ -1066,7 +1073,7 @@ function renderGacha() {
       </div>
       <div class="pity-stage-main">
         <div class="pity-row">
-          <span>累计已召 <b>${SAVE.totalPull}</b> 抽 · 距离 SSR 硬保底还差 <b>${GACHA.pitySSR - pityDone}</b> 抽</span>
+          <span>招募券累计 <b>${SAVE.totalPull}</b> 抽 · 距离 SSR 硬保底还差 <b>${GACHA.pitySSR - pityDone}</b> 抽</span>
           <span class="pity-n">${pityDone}/${GACHA.pitySSR}</span>
         </div>
         <div class="pity-bar" role="progressbar" aria-label="SSR 保底进度" aria-valuemin="0" aria-valuemax="${GACHA.pitySSR}" aria-valuenow="${pityDone}"><i style="width:${pityPct}%"></i></div>
@@ -1078,8 +1085,15 @@ function renderGacha() {
       </div>
     </div>`;
   const summon = currentStandardSummon();
-  document.getElementById("btn-gacha-1").disabled = summon.busy || permits < 1 || SAVE.gold < GACHA.cost1;
-  document.getElementById("btn-gacha-10").disabled = summon.busy || permits < 10 || SAVE.gold < GACHA.cost10;
+  for (const count of [1, 10]) {
+    const button = document.getElementById(`btn-gacha-${count}`), cost = GACHA[`cost${count}`];
+    button.querySelector('.sub').textContent = `${count} 招募券 + ${formatCurrency(cost)} 金币`;
+    button.disabled = summon.busy || permits < count || SAVE.gold < cost;
+  }
+  const goldButton = document.getElementById('btn-gacha-gold');
+  goldButton.querySelector('.sub').textContent = `${formatCurrency(GACHA.cost10)} 金币 · 免券 · 最高 S`;
+  goldButton.title = `${goldSummonRates()}，不计保底及积分`;
+  goldButton.disabled = summon.busy || SAVE.gold < GACHA.cost10;
   renderStandardSummonResults();
 
   const pct = n => (n * 100).toFixed(1) + "%";
@@ -1087,7 +1101,7 @@ function renderGacha() {
   document.getElementById("gacha-extra").innerHTML = `
     ${typeof summonChestShelf === "function" ? summonChestShelf() : ""}
     <div class="gx-bar">
-      <span class="gx-k">出率</span>
+      <span class="gx-k">招募券出率</span>
       <span class="rr r-SSR">SSR ${pct(GACHA.weightSSR)}</span>
       <span class="rr r-SR">SR ${pct(GACHA.weightSR)}</span>
       <span class="rr r-R">B / A / R / S 合计 ${pct(GACHA.weightR)}</span>
@@ -1100,14 +1114,15 @@ function renderGacha() {
     </div>`;
 }
 
-async function doGacha(times) {
+async function doGacha(times, choice) {
   if (!requireGame() || ![1, 10].includes(times) || !standardPoolVisible()) return;
+  if (choice !== undefined && (choice !== 'gold' || times !== 10 || SAVE.gold < GACHA.cost10)) return;
   const state = currentStandardSummon();
   if (state.busy) return;
   state.busy = true;
   renderGacha();
   try {
-    const outcome = await Store.mutate("gacha", { count: times });
+    const outcome = await Store.mutate("gacha", { count: times, ...(choice === 'gold' ? {choice} : {}) });
     if (!outcome || state !== currentStandardSummon() || !Store.ready()) return;
     state.results = (outcome.results || []).map(r => ({
       g: GIRLS.find(g => g.id === r.girl_id), isNew: r.is_new, dup: r.dup, shards: r.shards,
@@ -2207,25 +2222,46 @@ function bindStageChallenge(root, point, current, begin) {
   root.querySelectorAll('.stage-reward-rail').forEach(bindStageRail);
   const launch = root.querySelector('.stage-launch'), start = launch.querySelector('[data-voy-start], #stage-start'), skip = launch.querySelector('[data-stage-skip]'), prep = launch.querySelector('[data-stage-prep]');
   const epoch = Store.sessionEpoch;
+  const canStart = button => {
+    if (!button.isConnected || epoch !== Store.sessionEpoch || !Store.ready() || document.body.dataset.page !== 'page-stage' || !current()) return false;
+    updateStageRunLimits();
+    return button.isConnected && !button.disabled && !stageSquadHold(launch) && !Store.mutationBusy && !Store.activeRun;
+  };
+  const cancel = () => {
+    const confirm = launch.querySelector('[data-stage-confirm]');
+    if (confirm) {
+      prep.replaceWith(start);
+      confirm.replaceWith(prep);
+    }
+    launch.classList.remove('is-preparing');
+    prep.hidden = true; prep.replaceChildren(); delete launch.dataset.saveFailed;
+    updateStageRunLimits();
+  };
   skip.onchange = () => {
     if (!skip.isConnected || epoch !== Store.sessionEpoch || !current()) return;
     stageSkipPreference.skip = skip.checked;
-    prep.hidden = true; prep.replaceChildren(); delete launch.dataset.saveFailed;
-    start.querySelector('span').textContent = '挑战'; updateStageRunLimits();
+    cancel();
   };
   start.onclick = () => {
-    if (!start.isConnected || epoch !== Store.sessionEpoch || !Store.ready() || document.body.dataset.page !== 'page-stage' || !current()) return;
-    updateStageRunLimits();
-    if (start.disabled || stageSquadHold(launch) || Store.mutationBusy) return;
-    if (!skip.checked && prep.hidden) {
-      if (typeof modeSquadPanel !== 'function') { toast('编队尚未就绪'); return; }
-      delete modeSquadUI.selection.voyage;
-      prep.innerHTML = modeSquadPanel('voyage'); prep.hidden = false;
-      start.querySelector('span').textContent = '确认出战';
-      prep.querySelector('[data-mode-slot]')?.focus({preventScroll:true});
-      return;
-    }
-    begin(point.id);
+    if (!canStart(start)) return;
+    if (skip.checked) return begin(point.id);
+    if (typeof modeSquadPanel !== 'function') { toast('编队尚未就绪'); return; }
+    delete modeSquadUI.selection.voyage;
+    prep.innerHTML = `<button type="button" class="harbor-link" data-stage-back>‹ 返回关卡</button>${modeSquadPanel('voyage')}`;
+    prep.hidden = false;
+    launch.classList.add('is-preparing');
+    const confirm = start.cloneNode(true);
+    confirm.dataset.stageConfirm = '';
+    confirm.querySelector('span').textContent = '确认出战';
+    confirm.onclick = () => {
+      if (!canStart(confirm) || prep.hidden || !prep.querySelector('[data-mode-formation="voyage"]')) return;
+      begin(point.id);
+    };
+    start.replaceWith(prep);
+    launch.append(confirm);
+    prep.querySelector('[data-stage-back]').onclick = () => { cancel(); start.focus(); };
+    prep.querySelector('[data-mode-slot]')?.focus({preventScroll:true});
+    prep.scrollIntoView?.({block:'nearest'});
   };
 }
 
@@ -2554,7 +2590,7 @@ function paintArenaRanking() {
   if (!Store.ready() || arenaTab !== "power") return;
   const board = arenaBoard(), pages = Math.max(1, Math.ceil(board.length / arenaRankPageSize));
   arenaRankPage = Math.max(0, Math.min(arenaRankPage, pages - 1));
-  document.getElementById("arena-body").innerHTML = `<div class="arena-section-heading"><div><p class="social-kicker">星霜群英</p><h3>战力风云榜</h3><p>展示当前编队战力前 50 名</p></div><button type="button" class="social-refresh" onclick="renderArena()">刷新榜单</button></div>
+  document.getElementById("arena-body").innerHTML = `<div class="arena-section-heading"><div><p class="social-kicker">星霜群英</p><h3>战力风云榜</h3><p>按已保存编队的最高常驻战力展示前 50 名</p></div><button type="button" class="social-refresh" onclick="renderArena()">刷新榜单</button></div>
     <div class="arena-podium">${board.slice(0, 3).map((entry, i) => {
       const leader = GIRLS.find(g => g.id === entry.squad?.[0]?.id);
       return `<button type="button" class="arena-podium-card podium-${i + 1}" onclick="${entry.user_id === Store.authUserId ? "nav('page-squad')" : `previewOpponent(${entry.user_id})`}" aria-label="第 ${i + 1} 名 ${esc(entry.name)}，查看阵容"><span class="arena-podium-place">0${i + 1}</span><span class="arena-podium-title">${["星霜之巅", "耀星之席", "逐光之席"][i]}</span>${leader ? `<img src="${leader.img}" alt="${leader.name}" loading="lazy">` : '<span class="arena-emblem" aria-hidden="true">✦</span>'}<strong>${esc(entry.name)}</strong><span>战力 <b>${entry.power.toLocaleString()}</b></span></button>`;
@@ -2565,7 +2601,7 @@ function paintArenaRanking() {
     return `<article class="arena-row ${self ? "is-self" : ""}" ${self ? 'tabindex="-1" aria-label="我的排名"' : ""}><span class="arena-rank">${arenaRankPage * arenaRankPageSize + i + 1}</span><div class="arena-player"><strong>${esc(entry.name)}${self ? " · 我" : ""}</strong><p>战力 <b>${entry.power.toLocaleString()}</b></p><div class="arena-squad">${arenaSquadHTML(entry.squad)}</div></div><button class="gbtn gbtn-sm" onclick="${self ? "nav('page-squad')" : `previewOpponent(${id})`}"><span>${self ? "编队" : "查看阵容"}</span></button></article>`;
   }).join("") || '<p class="social-empty">暂时没有玩家的可用阵容，稍后刷新看看。</p>'}</div>
     <div class="arena-pagination"><button type="button" class="social-refresh" onclick="setArenaRankPage(${arenaRankPage - 1})" ${arenaRankPage === 0 ? "disabled" : ""}>上一页</button><span>第 ${arenaRankPage + 1} / ${pages} 页 · 当前展示 ${board.length} 人</span><button type="button" class="social-refresh" onclick="setArenaRankPage(${arenaRankPage + 1})" ${arenaRankPage + 1 >= pages ? "disabled" : ""}>下一页</button></div>
-    <p class="social-note">战力综合当前编队的攻防、生命、速度、暴击与效果命中/抵抗；流派被动和技能搭配也会影响胜负。排行榜仅展示阵容，不能指定玩家发起对战。</p>`;
+    <p class="social-note">榜单取已保存编队中的最高常驻战力，综合攻防、生命、速度、暴击与效果命中/抵抗。流派被动和技能搭配也会影响胜负。排行榜仅展示阵容，不能指定玩家发起对战。</p>`;
 }
 function setArenaRankPage(page) {
   if (!Number.isInteger(page)) return;
@@ -2603,12 +2639,12 @@ function previewOpponent(id) {
   if (!entry || id === Store.authUserId) return;
   const power = SAVE.power || 0;
   const compatible = power > 0 && Math.max(power, entry.power) * 5 <= Math.min(power, entry.power) * 6;
-  showModal(`<h3>阵容对照</h3><div class="social-confirm"><div class="arena-comparison"><section><p class="social-kicker">对方阵容</p><h4>${esc(entry.name)}</h4><p>编队战力 <b>${entry.power.toLocaleString()}</b></p><div class="arena-squad arena-preview">${arenaSquadHTML(entry.squad)}</div></section><section><p class="social-kicker">我的阵容</p><h4>${esc(SITE_ACCOUNT?.name || "星霜旅人")}</h4><p>编队战力 <b>${power.toLocaleString()}</b></p><div class="arena-squad arena-preview">${arenaSquadHTML(arenaOwnSquad()) || "尚未编队"}</div></section></div><p class="arena-compare-note">${!power ? "先配置出战阵容，再来切磋吧。" : compatible ? "双方战力在可匹配范围内，技能与搭配也会影响胜负。" : "双方战力差超过较低方的 20%，暂不符合对战条件。"}</p><p>仅查看阵容。对战需双方主动匹配，或进入同一房间并分别准备。</p></div><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="closeModal()"><span>返回排行榜</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="closeModal();nav('page-squad')"><span>调整我的编队</span></button></div>`);
+  showModal(`<h3>阵容对照</h3><div class="social-confirm"><div class="arena-comparison"><section><p class="social-kicker">对方最高战力编队</p><h4>${esc(entry.name)}</h4><p>编队战力 <b>${entry.power.toLocaleString()}</b></p><div class="arena-squad arena-preview">${arenaSquadHTML(entry.squad)}</div></section><section><p class="social-kicker">我的当前编队</p><h4>${esc(SITE_ACCOUNT?.name || "星霜旅人")}</h4><p>编队战力 <b>${power.toLocaleString()}</b></p><div class="arena-squad arena-preview">${arenaSquadHTML(arenaOwnSquad()) || "尚未编队"}</div></section></div><p class="arena-compare-note">${!power ? "先配置出战阵容，再来切磋吧。" : compatible ? "这两支编队的战力差在 20% 以内，实际匹配以入队阵容为准。" : "这两支编队的战力差超过较低方的 20%，实际匹配以入队阵容为准。"}</p><p>仅查看阵容。对战需双方主动匹配，或进入同一房间并分别准备。</p></div><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="closeModal()"><span>返回排行榜</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="closeModal();nav('page-squad')"><span>调整我的编队</span></button></div>`);
 }
 function showArenaRules() {
   if (!requireGame()) return;
   if (arenaTab.startsWith("ladder")) { showLadderRules(); return; }
-  showModal(`<h3>竞技场规则</h3><div class="arena-rules"><section><h4>01 · 选择对战方式</h4><p>随机匹配优先选择同金额、战力最接近的玩家；也可创建或加入公开房间，双方分别准备后开战。战力差不能超过较低方的 20%，等待不会放宽范围。</p></section><section><h4>02 · 出战阵容与次数</h4><p>随机匹配按入队时、房间按进入时保存阵容。两种模式合计每天最多 5 场，北京时间零点刷新。双方自动战斗，60 回合未分胜负判平局。</p></section><section><h4>03 · 余额与退出</h4><p>每场选择 1～5 E：胜利增加本场金额，失败扣除本场金额，平局退回预留余额。入队或确认房间准备时预留；创建和加入房间不扣款。</p><p>随机匹配等待最多 2 分钟，房间最多保留 5 分钟。开战前取消或超时会退款。离开页面不会立即取消排队或准备，仍可能开战。</p></section><section><h4>04 · 排行与战报</h4><p>战力榜展示当前编队前 50 名，可查看和对照阵容。排名不代表胜负，也不发放排名奖励。最近 10 场战报可重复观看，回放不再次扣款。</p></section></div><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="closeModal()"><span>知道了</span></button></div>`);
+  showModal(`<h3>竞技场规则</h3><div class="arena-rules"><section><h4>01 · 选择对战方式</h4><p>随机匹配优先选择同金额、战力最接近的玩家；也可创建或加入公开房间，双方分别准备后开战。战力差不能超过较低方的 20%，等待不会放宽范围。</p></section><section><h4>02 · 出战阵容与次数</h4><p>随机匹配按入队时、房间按进入时保存阵容。两种模式合计每天最多 5 场，北京时间零点刷新。双方自动战斗，60 回合未分胜负判平局。</p></section><section><h4>03 · 余额与退出</h4><p>每场选择 1～5 E：胜利增加本场金额，失败扣除本场金额，平局退回预留余额。入队或确认房间准备时预留；创建和加入房间不扣款。</p><p>随机匹配等待最多 2 分钟，房间最多保留 5 分钟。开战前取消或超时会退款。离开页面不会立即取消排队或准备，仍可能开战。</p></section><section><h4>04 · 排行与战报</h4><p>战力榜按每位玩家已保存编队中的最高常驻战力排列，展示前 50 名及对应阵容。排名不代表胜负，也不发放排名奖励。最近 10 场战报可重复观看，回放不再次扣款。</p></section></div><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="closeModal()"><span>知道了</span></button></div>`);
 }
 function arenaDelta(quota) {
   const value = Number(quota) || 0;

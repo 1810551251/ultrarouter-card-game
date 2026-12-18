@@ -108,14 +108,12 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_MAIL_UNAVAILABLE", "附件已领取或邮件已更新，请同步邮箱"
 	case errors.Is(err, model.ErrGachaMailboxFull):
 		status, code, message = http.StatusConflict, "GACHA_MAILBOX_FULL", "邮箱待领附件已达200封，请先收取邮件再继续"
-	case errors.Is(err, model.ErrGachaStarPassOwned):
-		status, code, message = http.StatusConflict, "GACHA_STAR_PASS_OWNED", "您已拥有星海通行证。"
-	case errors.Is(err, model.ErrGachaStarPassSoldOut):
-		status, code, message = http.StatusConflict, "GACHA_REDEEM_CODE", "兑换码无效"
 	case errors.Is(err, model.ErrGachaSoldOut):
 		status, code, message = http.StatusConflict, "GACHA_SOLD_OUT", "来晚一步，这份限量礼包已被抢完"
 	case errors.Is(err, model.ErrGachaOnlineClaim):
 		status, code, message = http.StatusConflict, "GACHA_ONLINE_CLAIM", "在线时长不足、已领取或日期已更新，请同步后再试"
+	case errors.Is(err, model.ErrGachaCheckin):
+		status, code, message = http.StatusConflict, "GACHA_CHECKIN", "今日已签到或日期已更新，请同步签到日历"
 	case errors.Is(err, model.ErrGachaRedeemCode):
 		status, code, message = http.StatusConflict, "GACHA_REDEEM_CODE", "兑换码无效、已过期或本账号已领取，请核对兑换码"
 	case errors.Is(err, model.ErrGachaFestivalDate):
@@ -179,6 +177,8 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusForbidden, "GACHA_GUILD_NOTICE_PERMISSION", "你的公会职务已变更，暂时无法编辑公告"
 	case errors.Is(err, model.ErrGachaGuildNoticeText):
 		status, code, message = http.StatusBadRequest, "GACHA_GUILD_NOTICE_TEXT", "请输入公告内容，最多支持500个字符（按Unicode码点计数）"
+	case errors.Is(err, model.ErrGachaGuildRequest):
+		status, code, message = http.StatusConflict, "GACHA_GUILD_REQUEST", "入会申请或审核权限已变化，请刷新公会页面。已有待审申请时请先撤回。"
 	case errors.Is(err, model.ErrGachaGuild):
 		status, code, message = http.StatusConflict, "GACHA_GUILD", "公会不存在、邀请码无效，或你已加入公会"
 	case errors.Is(err, model.ErrGachaGuildLimit):

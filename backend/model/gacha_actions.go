@@ -22,6 +22,9 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 	if intent.Action == "online_claim" {
 		return validateOnlineClaim(intent)
 	}
+	if intent.Action == "checkin_claim" {
+		return validateGachaCheckin(intent)
+	}
 	if intent.Action == "choice_chest_open" {
 		return validateGachaChoiceChestIntent(intent)
 	}
@@ -140,7 +143,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 	if strings.HasPrefix(intent.Action, "carry_") {
 		return validateGachaCarryIntent(intent)
 	}
-	if intent.Choice != nil || intent.Config != nil {
+	if intent.Choice != nil && !(intent.Action == "gacha" && *intent.Choice == "gold" && intent.Count != nil && *intent.Count == 10) || intent.Config != nil {
 		return ErrGachaIntent
 	}
 	roomAction := slices.Contains([]string{"room_create", "room_join", "room_ready", "room_leave"}, intent.Action)
@@ -302,8 +305,13 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 		if !allowContractAction(state, intent) {
 			return ErrGachaCultivationLocked
 		}
+		goldBefore := state.Gold
 		investment := beginGachaCardSpend(state, intent)
 		switch intent.Action {
+		case "checkin_claim":
+			if err := claimGachaCheckin(state, *intent.ItemID, result, now); err != nil {
+				return err
+			}
 		case "online_claim":
 			if err := claimOnlineReward(player, state, intent, result, now); err != nil {
 				return err
@@ -458,20 +466,35 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			}
 		case "gacha":
 			count := *intent.Count
-			if state.Progression.Permits < count {
+			goldOnly := intent.Choice != nil
+			if !goldOnly && state.Progression.Permits < count {
 				return ErrGachaPermits
 			}
 			cost := gachaCatalog.Gacha.Cost1
 			if count == 10 {
 				cost = gachaCatalog.Gacha.Cost10
 			}
-			if state.Gold < cost || state.TotalPull > gachaMaxResource-count {
+			if state.Gold < cost || !goldOnly && state.TotalPull > gachaMaxResource-count {
 				return ErrGachaFunds
 			}
 			state.Gold -= cost
-			state.Progression.Permits -= count
+			if !goldOnly {
+				state.Progression.Permits -= count
+			}
 			tenGotSR := false
 			for i := range count {
+				if goldOnly {
+					girl, err := pickGoldSummonGirl(gachaRandom)
+					if err != nil {
+						return err
+					}
+					pull, err := grantGachaWholeCard(state, girl, "summon")
+					if err != nil {
+						return err
+					}
+					result.Results = append(result.Results, pull)
+					continue
+				}
 				rarity := "R"
 				if state.Pity >= gachaCatalog.Gacha.PitySSR-1 {
 					rarity = "SSR"
@@ -703,6 +726,11 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			state.MultiOn = *intent.Enabled
 		default:
 			if err := applyGachaProgressionAction(tx, userID, state, intent, result, now); err != nil {
+				return err
+			}
+		}
+		if result.GoldDraw == nil {
+			if err := applyGachaGoldRebate(state, goldBefore-state.Gold, result); err != nil {
 				return err
 			}
 		}

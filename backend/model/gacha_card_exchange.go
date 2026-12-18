@@ -19,11 +19,17 @@ type GachaSummonMilestone struct {
 
 type GachaCardExchangeRules struct {
 	Choice        []string               `json:"choice"`
-	SSRShop       []string               `json:"ssr_shop"`
 	StoneYield    map[string]int         `json:"stone_yield"`
 	ShopPrice     map[string]int         `json:"shop_price"`
 	SummonRewards []GachaSummonMilestone `json:"summon_rewards"`
 }
+
+const (
+	gachaCardShelfSize   = 14
+	gachaCardOfferShards = 5
+)
+
+var gachaCardShopRarities = []string{"B", "A", "R", "S", "SR"}
 
 //go:embed catalogs/gacha_card_exchange.json
 var gachaCardExchangeJSON []byte
@@ -35,11 +41,6 @@ var gachaCardExchange = func() GachaCardExchangeRules {
 	for i, id := range rules.Choice {
 		if g := gachaGirl(id); g == nil || g.Rarity != "SR" || gachaCardHasSource(g, "world") || slices.Contains(rules.Choice[:i], id) {
 			panic("invalid SR choice roster")
-		}
-	}
-	for i, id := range rules.SSRShop {
-		if g := gachaGirl(id); g == nil || g.Rarity != "SSR" || gachaCardHasSource(g, "world") || slices.Contains(rules.SSRShop[:i], id) {
-			panic("invalid SSR shop roster")
 		}
 	}
 	if len(rules.SummonRewards) == 0 || len(rules.Choice) == 0 {
@@ -60,20 +61,17 @@ var gachaCardExchange = func() GachaCardExchangeRules {
 			panic("invalid card stone yield")
 		}
 	}
-	if rules.ShopPrice["SR"] <= rules.StoneYield["SR"] || rules.ShopPrice["SSR"] <= rules.StoneYield["SSR"] || rules.ShopPrice["SR"] > gachaMaxResource || rules.ShopPrice["SSR"] > gachaMaxResource {
-		panic("invalid card stone price")
+	for _, rarity := range gachaCardShopRarities {
+		if rules.ShopPrice[rarity] < 1 || rules.ShopPrice[rarity] > gachaMaxResource {
+			panic("invalid card stone price")
+		}
 	}
 	// Even when exchanging between two cards of the same rarity, fragments
 	// obtained through dismantling must be fewer than recycling the copy.
 	for _, source := range gachaCatalog.Girls {
-		for _, target := range gachaCatalog.Girls {
-			price := rules.ShopPrice[target.Rarity]
-			if source.Rarity != target.Rarity || price == 0 {
-				continue
-			}
-			if source.DupGain < 1 || target.DupGain < 1 || int64(rules.StoneYield[source.Rarity])*int64(target.DupGain) >= int64(price)*int64(source.DupGain) {
-				panic("card stone exchange must lose fragment value")
-			}
+		price := rules.ShopPrice[source.Rarity]
+		if price > 0 && int64(rules.StoneYield[source.Rarity])*gachaCardOfferShards >= int64(price)*int64(source.DupGain) {
+			panic("card stone exchange must lose fragment value")
 		}
 	}
 	return rules
@@ -82,18 +80,54 @@ var gachaCardExchange = func() GachaCardExchangeRules {
 func cardStone(rarity string) string { return "card_stone_" + strings.ToLower(rarity) }
 
 func gachaCardShopEligible(girl *GachaGirl) bool {
-	return girl != nil && !gachaCardHasSource(girl, "world") &&
-		(girl.Rarity == "SR" || girl.Rarity == "SSR" && slices.Contains(gachaCardExchange.SSRShop, girl.ID))
+	return girl != nil && !gachaCardHasSource(girl, "world") && slices.Contains(gachaCardShopRarities, girl.Rarity)
 }
 
 func gachaCardOffers() []GachaShopItem {
 	var items []GachaShopItem
 	for _, girl := range gachaCatalog.Girls {
 		if gachaCardShopEligible(&girl) {
-			items = append(items, GachaShopItem{ID: "card_offer_" + girl.ID, Shop: "card", Resource: girl.ID, Amount: 1, Limit: 1, Price: gachaCardExchange.ShopPrice[girl.Rarity], Currency: cardStone(girl.Rarity)})
+			items = append(items, GachaShopItem{ID: "card_offer_" + girl.ID, Shop: "card", Resource: girl.ID, Amount: gachaCardOfferShards, Limit: 1, Price: gachaCardExchange.ShopPrice[girl.Rarity], Currency: cardStone(girl.Rarity)})
 		}
 	}
 	return items
+}
+
+func drawGachaCardShelf(random func(int) (int, error)) ([]string, error) {
+	pool := gachaCardOffers()
+	if len(pool) < gachaCardShelfSize {
+		return nil, ErrGachaRunState
+	}
+	// Give even small rarity pools a slot, then fill the shelf without replacement.
+	for i := 0; i < gachaCardShelfSize; i++ {
+		candidates := make([]int, 0, len(pool)-i)
+		for j := i; j < len(pool); j++ {
+			if i >= len(gachaCardShopRarities) || pool[j].Currency == cardStone(gachaCardShopRarities[i]) {
+				candidates = append(candidates, j)
+			}
+		}
+		if len(candidates) == 0 {
+			return nil, ErrGachaRunState
+		}
+		pick, err := random(len(candidates))
+		if err != nil {
+			return nil, err
+		}
+		if pick < 0 || pick >= len(candidates) {
+			return nil, ErrGachaRunState
+		}
+		j := candidates[pick]
+		pool[i], pool[j] = pool[j], pool[i]
+	}
+	ids := make([]string, 0, gachaCardShelfSize)
+	for _, rarity := range gachaCardShopRarities {
+		for _, offer := range pool[:gachaCardShelfSize] {
+			if offer.Currency == cardStone(rarity) {
+				ids = append(ids, offer.ID)
+			}
+		}
+	}
+	return ids, nil
 }
 
 // Callers authorize the offered ID before granting an intact card.
@@ -409,7 +443,7 @@ func reconstructGachaInvestments(state *GachaGameState) error {
 		}
 		mat := gachaCatalog.MatByRarity[girl.Rarity]
 		for star := gachaInitialStars(girl) + 1; star <= own.Star; star++ {
-			add("shard:"+id, gachaStarShardCost(girl, star))
+			add("shard:"+id, legacyGachaStarShardCost(girl, star))
 			cost := gachaCatalog.MatStarCost[girl.Rarity]
 			if star >= gachaFirstAdvancedStar {
 				cost *= gachaReformLegacy.Cultivation.AdvancedMatMultiplier[star-gachaFirstAdvancedStar]

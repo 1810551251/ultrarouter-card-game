@@ -133441,8 +133441,14 @@
     }
   },
   "GACHA": {
-    "cost1": 150,
-    "cost10": 1400,
+    "cost1": 1000,
+    "cost10": 10000,
+    "goldRates": {
+      "B": 55,
+      "A": 38,
+      "R": 5,
+      "S": 2
+    },
     "weightR": 0.795,
     "weightSR": 0.18,
     "weightSSR": 0.025,

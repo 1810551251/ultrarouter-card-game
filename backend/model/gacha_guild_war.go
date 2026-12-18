@@ -296,6 +296,11 @@ func applyGachaGuildWarAction(userID int, in GachaActionIntent, now time.Time) (
 				return err
 			}
 			out.Drops = []string{map[bool]string{true: "公会战完整配置已保存，到时自动参赛", false: "已取消下届报名"}[in.Action == "guildwar_save"]}
+			if in.Action == "guildwar_save" {
+				if err := recordGuildWarSignup(s, out, now); err != nil {
+					return err
+				}
+			}
 		}
 		if err := storeGachaPlayer(tx, p, s, now); err != nil {
 			return err

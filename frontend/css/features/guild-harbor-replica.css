@@ -2479,7 +2479,6 @@ body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#p
 }
 
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar,#modal-mask) .slot-caption strong { display: block; font-size: 12.5px; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar,#modal-mask) .slot-stars { display: block; font-size: 10.5px; color: var(--gold); letter-spacing: 0.5px; }
 
 /* 替补席 */
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar,#modal-mask) .war-bench-panel {
@@ -2549,7 +2548,6 @@ body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#p
 }
 
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar,#modal-mask) .bench-char-card strong { font-size: 11.5px; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar,#modal-mask) .bench-char-card small { font-size: 10.5px; color: var(--gold); }
 
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar,#modal-mask) .formation-save-bar {
   display: flex;
@@ -3098,6 +3096,41 @@ body:is([data-page="page-fleet"],[data-page="page-guildwar"]) #page-guildwar #gu
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar) .guildwar-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar) :is(.war-slot-card,.bench-char-card) {touch-action:none}
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar) .formation-dragging {opacity:.45}
+body[data-page="page-fleet"] #page-fleet .fleet-war-task {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+  background:linear-gradient(115deg,#fff8e5,#fffdf9 46%,#ebf5ff);
+}
+body[data-page="page-fleet"] #page-fleet .fleet-war-task > div {flex:1 1 200px}
+body[data-page="page-fleet"] #page-fleet .fleet-war-task button {margin-left:auto}
+body[data-page="page-fleet"] #page-fleet .guild-tree {
+  display:flex; align-items:stretch; flex-wrap:wrap; overflow:hidden; padding:0;
+  background:linear-gradient(120deg,#edf9f2,#fffdfa);
+}
+body[data-page="page-fleet"] #page-fleet .guild-tree-canopy {
+  flex:1 1 300px; min-height:236px; display:flex; align-items:flex-end; padding:106px 16px 14px;
+  background:linear-gradient(0deg,#092736fa,#123944d9 37%,transparent 68%),url("../../../assets/guild-v2/guild-tree.webp") center 35% / cover;
+  text-shadow:0 1px 4px #08293b;
+}
+body[data-page="page-fleet"] #page-fleet .guild-tree-canopy h3 {color:white; font-size:20px; margin-bottom:5px}
+body[data-page="page-fleet"] #page-fleet .guild-tree-canopy .sf-kicker {color:#fcedac}
+body[data-page="page-fleet"] #page-fleet .guild-tree-canopy .sf-desc {color:#f1fffb}
+body[data-page="page-fleet"] #page-fleet .guild-tree-options {flex:3 1 530px; padding:16px; min-width:0; display:flex; flex-direction:column; justify-content:center; container-type:inline-size}
+body[data-page="page-fleet"] #page-fleet .guild-tree-balance {display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; margin-bottom:10px}
+body[data-page="page-fleet"] #page-fleet .guild-tree-balance span {color:var(--gold); font-size:13px}
+body[data-page="page-fleet"] #page-fleet .guild-tree-tiers {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(157px,100%),1fr)); gap:10px}
+body[data-page="page-fleet"] #page-fleet .guild-tree-tiers article {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:12px; gap:10px;
+  border-radius:var(--radius-md); border:1px solid #b8d8d1; background:#ffffffd9;
+}
+body[data-page="page-fleet"] #page-fleet .guild-tree-tiers h4 {font-size:15px; margin-bottom:3px}
+body[data-page="page-fleet"] #page-fleet .guild-tree-tiers b {color:var(--emerald); padding-left:5px}
+body[data-page="page-fleet"] #page-fleet .guild-tree-tiers small {color:var(--text-2); font-size:12px}
+body[data-page="page-fleet"] #page-fleet .guild-tree-tiers .sf-btn {flex:1 1 130px; padding:9px 5px; font-size:12px}
+@container (max-width:500px) {
+  body[data-page="page-fleet"] #page-fleet .guild-tree-tiers {grid-template-columns:1fr}
+  body[data-page="page-fleet"] #page-fleet .guild-tree-tiers article {padding:10px 12px}
+  body[data-page="page-fleet"] #page-fleet .guild-tree-tiers .sf-btn {flex:1 1 110px; max-width:160px; min-height:40px}
+}
 @media(max-width:820px) {
   body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar) .war-prep-layout {grid-template-columns:minmax(0,1fr)}
   body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar) :is(.war-prep-main,.war-prep-side,.sf-card-head>div) {min-width:0}
@@ -3111,3 +3144,9 @@ body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#p
 @media(prefers-reduced-motion:reduce) {
   body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar,#modal-mask) * {animation:none!important;transition:none!important}
 }
+#page-fleet .guild-admission .admission-row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
+#page-fleet .guild-admission .applicant {margin-top:12px;padding-top:12px;border-top:1px solid #d6e4ec}
+#page-fleet .guild-admission .fleet-actions {display:flex;gap:8px;flex-wrap:wrap;margin:0}
+#page-fleet .guild-admission .sf-desc {margin:5px 0 0}
+#page-fleet .guild-admission .applicant strong {flex:1;min-width:70px}
+#page-guildwar .slot-stars {display:block;margin-top:2px;color:#926019;font-size:11px;font-weight:700;line-height:1.2}

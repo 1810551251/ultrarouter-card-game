@@ -1,0 +1,146 @@
+[
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/01-home.png",
+    "sha256": "6f3ec8e5efe5a3f1e11ec4d48ca125765e5455883919e0278404da9c6a612b60",
+    "dimensions": [
+      1440,
+      960
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/02-calendar-rewards.png",
+    "sha256": "1aebc4e727cad50727662548fc2b0123334ec6b27523f92c84ae78063760786d",
+    "dimensions": [
+      390,
+      844
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/03-signed.png",
+    "sha256": "06677abeb5d69394403f146e75d89bb7c6049bfd6af633173727ccb88494d811",
+    "dimensions": [
+      390,
+      844
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/04-summon.png",
+    "sha256": "eacdc9079e21f4874f010c8eafbb74a68134e76c309c8ff52c413c46bfd25486",
+    "dimensions": [
+      1440,
+      960
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/05-summon-no-permits.png",
+    "sha256": "242ae9bc032a577430af1626ad76bd7a18daac678823e8e8d126cf092a9f23ef",
+    "dimensions": [
+      390,
+      844
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/06-card-shop.png",
+    "sha256": "44dfe103da1611ab7cf28579be2d66c750b38f5cf211a5a32113e4952184479b",
+    "dimensions": [
+      1440,
+      1110
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/07-trial-bulk.png",
+    "sha256": "5b673504e1abe6a2c97c6a3f30e767beb7a8ff5ba1a3fcb8f32dadf2c15b13ea",
+    "dimensions": [
+      840,
+      776
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/08-cultivation.png",
+    "sha256": "b441b184049ea11fa51696dd738c867fe77ec8776ff8cdbeae52b5066e196919",
+    "dimensions": [
+      1440,
+      1060
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/09-formation.png",
+    "sha256": "1236717eaba2b6b14dcf5fd33b9a2f8e809508f1f06632ba97ba0c2e4a9f9928",
+    "dimensions": [
+      480,
+      688
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/10-guild-tasks.png",
+    "sha256": "b971d53ce35161346eec251d4dfa14bb4537919b175f35626c2e53442285755b",
+    "dimensions": [
+      1440,
+      960
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/11-guild-tree.png",
+    "sha256": "41b332778fd8aadcd2ee2a5534161e1e0b14a3c9487cee48f69462bb3fb2fa89",
+    "dimensions": [
+      390,
+      527
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/12-own-squad.png",
+    "sha256": "0f785c98257127427fadcdf7ffac8dab9ecbe0dab6f70ec5903247a3acc6591e",
+    "dimensions": [
+      760,
+      328
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/13-other-squad.png",
+    "sha256": "6647e1ec3b2d12c2341351684ae09fc49df6c9b15c4d4ee47f9c2fc2277517b2",
+    "dimensions": [
+      760,
+      314
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/14-auto-approval.png",
+    "sha256": "f09c8ce1cf1c6908ac455a60f8fd4891fc21523a796a7928aa59520528a7a736",
+    "dimensions": [
+      1140,
+      112
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/15-elder-review.png",
+    "sha256": "101d99b6d48dd87a456cfcd34af23babd7345d07fa9953d8c8e5701271e6a991",
+    "dimensions": [
+      1140,
+      269
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  },
+  {
+    "url": "https://1810551251.github.io/ultrarouter-card-game-screenshots/checkin-guild-tree-20261217/16-elder-mobile.png",
+    "sha256": "8479118fe2599f0e01e7c634e9aa8b405ee0869cda17751133c3e5ef7b07d2f8",
+    "dimensions": [
+      390,
+      844
+    ],
+    "source": "Chromium, local game UI with simulated player data"
+  }
+]

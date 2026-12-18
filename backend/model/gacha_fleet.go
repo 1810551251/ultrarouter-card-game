@@ -100,7 +100,7 @@ func fleetResource(state *GachaGameState, resource string) int {
 }
 
 func fleetScore(guild *GachaGuildState) int {
-	return guild.TotalDamage/100 + (guild.Cargo[0]+guild.Cargo[1]+guild.Cargo[2])*2
+	return guild.TotalDamage/100 + (guild.Cargo[0]+guild.Cargo[1]+guild.Cargo[2])*2 + guild.TreeScore
 }
 
 func fleetHarborView(state *GachaGameState, guild *GachaGuildState, week string) GachaFleetHarbor {
@@ -254,13 +254,14 @@ func initializeGachaFleetIndexes() error {
 
 type GachaFleetEntry struct {
 	GachaFleetPortrait
-	GuildLevel  int    `json:"guild_level,omitempty"`
-	MemberLimit int    `json:"member_limit,omitempty"`
-	Name        string `json:"name"`
-	Value       int    `json:"value"`
-	Mine        bool   `json:"mine,omitempty"`
-	Members     int    `json:"members,omitempty"`
-	Code        string `json:"code,omitempty"`
+	ManualApproval bool   `json:"manual_approval,omitempty"`
+	GuildLevel     int    `json:"guild_level,omitempty"`
+	MemberLimit    int    `json:"member_limit,omitempty"`
+	Name           string `json:"name"`
+	Value          int    `json:"value"`
+	Mine           bool   `json:"mine,omitempty"`
+	Members        int    `json:"members,omitempty"`
+	Code           string `json:"code,omitempty"`
 }
 
 type GachaFleetBoard struct {
@@ -344,7 +345,9 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 	if board == "directory" || board == "guild" {
 		projection += ", gacha_players.fleet_members AS members, gacha_players.fleet_week AS week, gacha_players.state AS state"
 	}
-	if board != "directory" {
+	if board == "power" {
+		projection += ", gacha_players.power_portrait AS portrait"
+	} else if board != "directory" {
 		projection += ", gacha_players.fleet_portrait AS portrait"
 	}
 	if board == "directory" {
@@ -411,6 +414,7 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 				continue
 			}
 			entry.Code, entry.Members = fmt.Sprintf("%08X", row.UserID), len(owner.Guild.Members)
+			entry.ManualApproval = owner.Guild.ManualApproval
 			entry.Name = owner.Guild.Name
 			if row.Week != week {
 				entry.Value = 0

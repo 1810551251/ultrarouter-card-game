@@ -21,9 +21,10 @@ NON_GAME_ROOT_FILES = {'Dockerfile', 'compose.yml', 'compose.yaml', 'docker-comp
 SCOPED_FILES = {
     'backend': {
         'backend/model/gacha_balance_sync_test.go',
+        'backend/model/gacha_calendar.go', 'backend/model/gacha_calendar_test.go',
         'backend/model/gacha_carry_fusion_test.go', 'backend/model/gacha_choice_chests.go',
         'backend/model/gacha_quality.go',
-        'backend/model/gacha_online.go', 'backend/model/gacha_limited_codes.go', 'backend/model/catalogs/gacha_limited_codes.json', 'backend/model/catalogs/gacha_extra.json',
+        'backend/model/gacha_online.go', 'backend/model/gacha_limited_codes.go', 'backend/model/catalogs/gacha_limited_codes.json',
         'backend/model/gacha_choice_chests_test.go', 'backend/model/gacha_daily_dungeons.go',
         'backend/model/gacha_daily_dungeons_test.go', 'backend/model/gacha_draw_batch_test.go',
         'backend/model/gacha_equipment_effects_test.go', 'backend/model/gacha_fleet_visibility_test.go',
@@ -162,7 +163,7 @@ SCOPED_FILES = {
         'tests/refinement-check.js', 'tests/training-check.js',
         'tests/artifact-grades-check.js', 'tests/cases-check.js', 'tests/vigil-check.js', 'tests/dispatch-check.js', 'tests/cipher-check.js',
         'tests/test_release_privacy.py', 'tests/test_preview.py', 'tests/test_expansion_evidence.py', 'tests/test_release_selection.py', 'tests/viewport-check.js',
-        'tests/festival-check.js', 'tests/captain-check.js', 'tests/voyage-check.js', 'tests/fleet-check.js', 'tests/mail-check.js',
+        'tests/festival-check.js', 'tests/calendar-check.js', 'tests/captain-check.js', 'tests/voyage-check.js', 'tests/fleet-check.js', 'tests/mail-check.js',
         'tests/ladder-rewards-check.js', 'tests/squad-drag-check.js', 'tests/guild-growth-check.js',
         'tests/unit-catalog-check.js', 'tests/battle-formation-check.js', 'tests/battle-motion-check.js', 'tests/battle-menu-check.js',
         'tests/world-check.js', 'tests/economy-check.js', 'tests/codex-check.js', 'tests/xs039-check.js',

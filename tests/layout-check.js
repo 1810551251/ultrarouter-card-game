@@ -35,12 +35,13 @@ test("home tools are ordered, uniquely placed, labelled and dispatch independent
     Store: { ready: () => true, connecting: false }, BAT: null, battleRunning: false, pageReturnTrail: [],
     nav: page => calls.push(page), syncSiteAccount() {}, doGacha() {}, toast() {},
     openFleetRanking: async (board, opener) => calls.push([board, opener.getAttribute("aria-label")]),
+    openCheckinCalendar: () => calls.push('checkin'),
     openHarborMail: tab => calls.push(["mail", tab]),
     openGameFriends: opener => calls.push(["friends", opener.getAttribute("aria-label")]),
   });
   w.eval(read(scriptPath("main")).replace(/boot\(\);\s*$/, ""));
   const buttons = [...doc.querySelectorAll("#home-tools > button")];
-  assert.deepEqual(buttons.map(button => button.getAttribute("aria-label")), ["商店", "公会", "排行榜", "邮箱", "好友"]);
+  assert.deepEqual(buttons.map(button => button.getAttribute("aria-label")), ["签到", "商店", "公会", "排行榜", "好友"]);
   for (const button of buttons) {
     assert.equal(doc.getElementById(button.getAttribute("aria-describedby")).textContent, button.getAttribute("aria-label"));
     const icon = button.querySelector('img.tool-ic[aria-hidden="true"]');
@@ -48,17 +49,21 @@ test("home tools are ordered, uniquely placed, labelled and dispatch independent
     assert.ok(fs.existsSync(path.join(root, icon.getAttribute("src"))));
     button.click();
   }
-  assert.deepEqual(calls, ["page-shop", "page-fleet", ["power", "排行榜"], ["mail", "inbox"], ["friends", "好友"]]);
+  assert.deepEqual(calls, ['checkin', "page-shop", "page-fleet", ["power", "排行榜"], ["friends", "好友"]]);
+  const mail = doc.querySelector('.captain-mast-actions [data-home-mail]');
+  assert.ok(mail.querySelector('[data-harbor-mail-badge]'));
+  mail.click();
+  assert.deepEqual(calls.pop(), ['mail', 'inbox']);
   for (const page of ["page-shop", "page-fleet"]) assert.equal(doc.querySelectorAll(`[data-nav="${page}"]`).length, 1);
   assert.equal(doc.querySelectorAll("[data-home-ranking]").length, 1);
   assert.equal(doc.querySelector("#page-home > #home-tools")?.id, "home-tools", "home tools belong exclusively to the home page");
   assert.doesNotMatch(doc.querySelector("#page-fleet").textContent, /排行榜|风云榜/);
   w.battleRunning = true;
-  buttons[2].click();
+  buttons[3].click();
   assert.equal(calls.length, 5);
   w.battleRunning = false;
   w.Store.ready = () => false;
-  buttons[2].click();
+  buttons[3].click();
   assert.equal(calls.length, 5);
   assert.ok(doc.querySelector("#app").classList.contains("hidden"));
 });

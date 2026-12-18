@@ -108,9 +108,6 @@ func bountyShardSource(girl *GachaGirl) string {
 	if girl == nil || gachaCardHasSource(girl, "world") || gachaCardHasSource(girl, "shop") || gachaCardHasSource(girl, "choice") {
 		return ""
 	}
-	if slices.Contains(gachaCardExchange.SSRShop, girl.ID) {
-		return ""
-	}
 	// Preserve the dedicated shard rosters of other currency shops.
 	for _, offers := range [][]GachaShopItem{gachaAdventure.Offers, gachaMarket.Offers} {
 		if slices.ContainsFunc(offers, func(o GachaShopItem) bool { return o.Resource == "shard:"+girl.ID }) {
@@ -233,7 +230,7 @@ func validateGachaBountyIntent(in GachaActionIntent) error {
 			return nil
 		}
 	case "bounty_shop":
-		if in.Squad == nil && in.ItemID != nil && *in.Count == 1 {
+		if in.Squad == nil && in.ItemID != nil && *in.Count > 0 && *in.Count <= gachaMaxResource {
 			return nil
 		}
 	}
@@ -269,9 +266,9 @@ func applyGachaBountyAction(userID int, in GachaActionIntent, now time.Time) (*G
 			if index < 0 {
 				return ErrGachaIntent
 			}
-			o := offers[index]
-			if s.Bounty.Bought[o.ID] >= o.Limit {
-				return ErrGachaShopLimit
+			o, err := offers[index].purchase(*in.Count, s.Bounty.Bought[*in.ItemID])
+			if err != nil {
+				return err
 			}
 			if s.Mats["bounty_coin"] < o.Price {
 				return ErrGachaFunds
@@ -290,7 +287,7 @@ func applyGachaBountyAction(userID int, in GachaActionIntent, now time.Time) (*G
 				return err
 			}
 			s.Mats["bounty_coin"] -= o.Price
-			s.Bounty.Bought[o.ID]++
+			s.Bounty.Bought[o.ID] += *in.Count
 		} else {
 			day, round, err := bountyIntentRound(*in.Choice)
 			if err != nil {

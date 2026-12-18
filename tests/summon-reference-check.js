@@ -50,9 +50,29 @@ test('retrying an uncertain curio intent restores its accepted receipt without a
 test('opening a pool from a workshop preserves that pool receipt and its return destination',t=>{
  const {a}=fixture(t);a.selectDrawPool('gems');a.drawPoolState().loot=[{item_id:'gem_ticket',quantity:2}];a.selectDrawPool('curios');a.openArtifactDraw('gems');assert.equal(a.drawPoolState().loot.length,1);a.selectDrawPool('curios');a.selectDrawPool('gems');assert.equal(a.drawPoolState().loot[0].quantity,2);
 });
+test('gold-only ten uses no permits, has a separate rate table and shares the draw lock',async t=>{
+ const {a,w,d,calls,pending}=fixture(t),button=d.querySelector('#btn-gacha-gold');
+ a.save.progression.permits=0;a.save.gold=9999;a.renderGacha();assert.equal(button.disabled,true);
+ a.save.gold=10000;a.renderGacha();assert.equal(button.disabled,false);assert.equal(d.querySelector('#btn-gacha-10').disabled,true);
+ assert.match(button.textContent,/免券.*最高 S/);assert.match(button.title,/B 55% · A 38% · R 5% · S 2%/);
+ assert.deepEqual(JSON.parse(read('backend/model/catalogs/gacha_catalog.json')).GACHA.goldRates,{B:55,A:38,R:5,S:2});
+ w.openGachaRatesModal();assert.match(d.querySelector('#modal-box').textContent,/金币十连.*R 5% · S 2%.*不出 SR 和 SSR/);
+ await a.doGacha(1,'gold');assert.equal(calls.length,0);
+ const pull=a.doGacha(10,'gold');await a.doGacha(10);assert.equal(button.disabled,true);
+ assert.deepEqual(calls,[['gacha',{count:10,choice:'gold'}]]);
+ const girl=a.GIRLS.find(g=>g.rarity==='B');
+ pending.shift()({results:Array.from({length:10},()=>({girl_id:girl.id,dup:true,shards:girl.dupGain}))});await pull;
+ assert.equal(d.querySelectorAll('#gacha-result .r-B').length,10);assert.equal(button.disabled,false);
+});
+
 test('standard summons render every preserved rarity and safely ignore an unknown receipt card',async t=>{
  const {a,d,calls,pending}=fixture(t);
  const rules=JSON.parse(read('backend/model/catalogs/gacha_catalog.json')).GACHA;
+ assert.equal(rules.cost1,1000);assert.equal(rules.cost10,10000);
+ assert.equal(d.querySelector('#btn-gacha-1 .sub').textContent,'1 招募券 + 1000 金币');
+ assert.equal(d.querySelector('#btn-gacha-10 .sub').textContent,'10 招募券 + 1万 金币');
+ a.save.progression.permits=9;a.renderGacha();assert.equal(d.getElementById('btn-gacha-10').disabled,true);
+ a.save.progression.permits=10;
  a.save.gold=rules.cost1-1;
  a.renderGacha();assert.equal(d.getElementById('btn-gacha-1').disabled,true);
  a.save.gold++;

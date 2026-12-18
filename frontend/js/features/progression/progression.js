@@ -36,8 +36,20 @@ function growthStarMax() {
 }
 
 function growthStarCost(girl, nextStar) {
-  if (nextStar < 2 || nextStar > growthStarMax()) return 0;
-  if (nextStar > 5) return cultivationRules().advanced_shards[girl.rarity][nextStar - 6];
+  if (!girl || nextStar < 2 || nextStar > growthStarMax()) return 0;
+  const rules = cultivationRules(), shards = rules?.shards;
+  const upgrades = nextStar - (girl.initialStars || RARITY[girl.rarity].baseStar);
+  if (upgrades <= 0) return 0;
+  if (shards?.cost_to_three_stars) {
+    const base = shards.cost_to_three_stars[girl.rarity] || 0;
+    return Math.round(base * (1 + shards.upgrade_growth_percent / 100) ** (nextStar - 3));
+  }
+  // Older hosts still quote the fixed step and the separate 6–12 star table.
+  const first = shards?.first_upgrade?.[girl.rarity];
+  if (first) {
+    if (upgrades === 1 || nextStar <= 5) return first + (upgrades - 1) * rules.shards.upgrade_step;
+  }
+  if (nextStar > 5) return rules.advanced_shards[girl.rarity][nextStar - 6];
   if (["R","S"].includes(girl.rarity)) return [20, 40, 60, 80][nextStar - 2];
   if (girl.rarity === "SR") return ({ 3: 40, 4: 80, 5: 120 })[nextStar] || 0;
   return GROWTH.starCost[nextStar] || 0;

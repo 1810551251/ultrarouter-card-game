@@ -64,14 +64,14 @@ func TestGuildMarketStockSurvivesMidnightAndRefreshesSeparately(t *testing.T) {
 	state.Daily.ShopBought = map[string]int{"gold": 2}
 	state.Market.Bought["dungeon_wash"] = 1
 	for range 3 {
-		require.NoError(t, applyGuildShop(state, owner, "tokens", &GachaActionResult{}, sunday))
+		require.NoError(t, applyGuildShop(state, owner, "tokens", 1, &GachaActionResult{}, sunday))
 	}
 	require.NoError(t, syncGachaMarket(state, monday))
 	regenGachaState(state, monday)
 	assert.Nil(t, state.Daily.ShopBought, "only the token shop resets at midnight")
-	require.NoError(t, buyGachaShopItem(state, "gold", monday))
+	require.NoError(t, buyGachaShopItem(state, "gold", 1, monday))
 	require.NoError(t, syncGachaGuildProgress(state, monday))
-	require.ErrorIs(t, applyGuildShop(state, owner, "tokens", &GachaActionResult{}, monday), ErrGachaGuildLimit)
+	require.ErrorIs(t, applyGuildShop(state, owner, "tokens", 1, &GachaActionResult{}, monday), ErrGachaGuildLimit)
 	shop, period := "guild", strconv.FormatInt(state.Market.Slot, 10)
 	intent := GachaActionIntent{Action: "shop_refresh", ItemID: &shop, Choice: &period}
 	before := state.Token
@@ -82,7 +82,7 @@ func TestGuildMarketStockSurvivesMidnightAndRefreshesSeparately(t *testing.T) {
 	assert.Equal(t, map[string]int{"gold": 1}, state.Daily.ShopBought)
 	assert.Equal(t, map[string]int{"dungeon_wash": 1}, state.Market.Bought)
 	require.ErrorIs(t, applyGachaMarketIntent(state, intent, &GachaActionResult{}, monday), ErrGachaShopLimit)
-	require.NoError(t, applyGuildShop(state, owner, "tokens", &GachaActionResult{}, monday))
+	require.NoError(t, applyGuildShop(state, owner, "tokens", 1, &GachaActionResult{}, monday))
 	opening := time.Date(2026, 11, 30, 9, 0, 0, 0, gameZone)
 	require.NoError(t, syncGachaMarket(state, opening))
 	require.NoError(t, syncGachaGuildProgress(state, opening))
@@ -148,17 +148,17 @@ func TestGuildShopDebitsOnlyAfterCapacityAndRetainsWeeklyStock(t *testing.T) {
 	state, owner := guildTestState(now)
 	state.GuildProgress.Coins = 500
 	state.Token = gachaMaxResource
-	require.ErrorIs(t, applyGuildShop(state, owner, "tokens", &GachaActionResult{}, now), ErrGachaCapacity)
+	require.ErrorIs(t, applyGuildShop(state, owner, "tokens", 1, &GachaActionResult{}, now), ErrGachaCapacity)
 	assert.Equal(t, 500, state.GuildProgress.Coins)
 	assert.Zero(t, state.GuildProgress.Bought["tokens"])
 	state.Token = 0
-	for range 3 {
-		require.NoError(t, applyGuildShop(state, owner, "tokens", &GachaActionResult{}, now))
-	}
+	require.NoError(t, applyGuildShop(state, owner, "tokens", 2, &GachaActionResult{}, now))
+	require.ErrorIs(t, applyGuildShop(state, owner, "tokens", 2, &GachaActionResult{}, now), ErrGachaGuildLimit)
+	require.NoError(t, applyGuildShop(state, owner, "tokens", 1, &GachaActionResult{}, now))
 	assert.Equal(t, 120, state.Token)
 	assert.Equal(t, 260, state.GuildProgress.Coins)
 	owner.Code = "00000007"
-	require.ErrorIs(t, applyGuildShop(state, owner, "tokens", &GachaActionResult{}, now), ErrGachaGuildLimit)
+	require.ErrorIs(t, applyGuildShop(state, owner, "tokens", 1, &GachaActionResult{}, now), ErrGachaGuildLimit)
 }
 
 func TestGuildRaidUsesReportHealthAndDoesNotMutateSimulationInputs(t *testing.T) {

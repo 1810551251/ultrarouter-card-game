@@ -3,6 +3,7 @@ package model
 import (
 	"errors"
 	"fmt"
+	"math"
 	"slices"
 	"strings"
 	"time"
@@ -463,8 +464,19 @@ func gachaStarShardCost(girl *GachaGirl, nextStar int) int {
 	if nextStar < 2 || nextStar > gachaCatalog.Growth.StarMax || girl == nil {
 		return 0
 	}
+	base := gachaCultivation.Shards.CostToThreeStars[girl.Rarity]
+	if nextStar <= gachaInitialStars(girl) || base <= 0 {
+		return 0
+	}
+	// Price by target star, even for cards that start above the 2 -> 3 baseline.
+	factor := 1 + float64(gachaCultivation.Shards.UpgradeGrowthPercent)/100
+	return int(math.Round(float64(base) * math.Pow(factor, float64(nextStar-3))))
+}
+
+// Only saves predating the investment ledger use the original price schedule.
+func legacyGachaStarShardCost(girl *GachaGirl, nextStar int) int {
 	if nextStar >= gachaFirstAdvancedStar {
-		return gachaCultivation.AdvancedShards[girl.Rarity][nextStar-gachaFirstAdvancedStar]
+		return gachaReformLegacy.Cultivation.AdvancedShards[girl.Rarity][nextStar-gachaFirstAdvancedStar]
 	}
 	if girl.Rarity == "R" || girl.Rarity == "S" {
 		return [4]int{20, 40, 60, 80}[nextStar-2]

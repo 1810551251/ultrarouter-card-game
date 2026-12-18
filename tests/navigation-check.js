@@ -10,7 +10,7 @@ function fixture(t) {
   const w=dom.window, calls=[];
   Object.assign(w,{CULTIVATION_STATS:{},MATS:{},GIRLS:[{id:"c01",name:"领队",sources:["summon"]}],STAGES:[],CHAPTERS:[],battleRunning:false,
     Store:{sessionEpoch:1,profile:{items:{items:{effort_stone:{name:"普通努力值"},effort_advanced:{name:"高级努力值"}}},market:{offers:[{id:"ordinary",resource:"effort_stone",shop:"arena"},{id:"advanced",resource:"effort_advanced",shop:"arena"}]},training:{drops:{campaign:{effort_stone:2},rift:{effort_advanced:1}}}},ready:()=>true},
-    SAVE:{gold:0,token:0,mats:{},girls:{c01:{star:1}},squad:["c01"]},esc:value=>String(value).replaceAll("<","&lt;"),requireGame:()=>true,
+    SAVE:{gold:0,token:0,mats:{},girls:{c01:{star:1}},squad:["c01"]},powerOf:()=>0,esc:value=>String(value).replaceAll("<","&lt;"),requireGame:()=>true,
     showModal:html=>{w.document.querySelector("#modal-mask").classList.remove("hidden");w.document.querySelector("#modal-box").innerHTML=html;},
     closeModal:()=>w.document.querySelector("#modal-mask").classList.add("hidden"),
     nav:page=>{w.document.body.dataset.page=page;calls.push(["page",page]);},
@@ -267,7 +267,7 @@ test("Stage 2 shell: 5 primary tabs, subpage return bar, dynamic summon pill, st
   const w = dom.window, doc = w.document, mutations = [];
   Object.assign(w, {
     GIRLS: [{ id: "c01", name: "龙音", rarity: "SSR", elem: "fire", img: "content/cards/c04/assets/portrait.webp" }],
-    GACHA: { pitySSR: 90, cost1: 150, cost10: 1400, weightSSR: 0.025, weightSR: 0.15, weightR: 0.825 },
+    GACHA: { pitySSR: 90, cost1: 1000, cost10: 10000, weightSSR: 0.025, weightSR: 0.15, weightR: 0.825 },
     GROWTH: { maxLevel: 150 },
     BAT: null, battleRunning: false, arenaTab: "ladder",
     SITE_ACCOUNT: { name: "星霜舰长", quota: 500000 },

@@ -84,6 +84,24 @@ test('reference squad filters combine; automatic lineup excludes other presets a
   pending.shift()(null);await clear;assert.equal(a.save.squad.length,6);
 });
 
+test('cultivation puts the active squad first, then sorts by power, rarity and stars within each group', t=>{
+  const {a,d,w}=fixture(t);
+  const ids=['c01','c02','c04','c05','c06','c08'];
+  const powers=[1000,2000,4000,4000,4000,5000];
+  a.save.girls=Object.fromEntries(ids.map((id,i)=>[id,{...a.save.girls[id],star:[5,5,4,7,5,5][i]}]));
+  ids.forEach((id,i)=>{a.save.card_power[id].total=powers[i];});
+  a.save.girls.c12={...a.save.girls.c06,star:8};
+  a.save.card_power.c12={...a.save.card_power.c06};
+  const before=plain(a.save);
+  w.nav('page-cultivation');
+  assert.deepEqual([...d.querySelectorAll('[data-workshop-hero]')].map(button=>button.dataset.workshopHero),
+    ['c02','c01','c08','c04','c05','c12','c06']);
+  assert.equal(a.currentWorkshop().id,'c02');
+  w.cycleWorkshopHero(-1);
+  assert.equal(a.currentWorkshop().id,'c06');
+  assert.deepEqual(plain(a.save),before);
+});
+
 test('the cultivation page keeps the selected panel while switching, refreshing and removing cards',async t=>{
   const {a,d,w,calls,pending,ids}=fixture(t);
   a.save.skill_pool={points:a.Store.profile.training.skill_pool.capacity,tick_at:Date.now()};
@@ -194,7 +212,7 @@ test('automatic socket filling consumes only confirmed inventory and stops on ac
   assert.equal(calls.length,2,'late response cannot fill another account');
 });
 
-test('all real atlas cards and every detail tab render without undefined or NaN',t=>{
+test('all real atlas cards and every detail tab render without undefined or NaN',async t=>{
   const {a,d}=fixture(t);d.body.dataset.page='page-codex';a.renderCodex();
   assert.doesNotMatch(d.querySelector('#codex-grid').textContent,/undefined|NaN/);
   for(const girl of a.codexCards()){
@@ -204,6 +222,7 @@ test('all real atlas cards and every detail tab render without undefined or NaN'
       assert.doesNotMatch(d.querySelector('#codex-detail').textContent,/undefined|NaN/,`${girl.id} ${tab}`);
       assert.ok(d.querySelector('.cx-hero'));assert.ok(d.querySelector('[data-codex-tab="skills"]'));
     }
+    await new Promise(resolve=>setImmediate(resolve));
   }
 });
 

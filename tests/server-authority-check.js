@@ -32,7 +32,7 @@ async function until(predicate) {
 function initialState() {
   const d = new Date();
   return {
-    stamina: 120, staminaMax: 120, staminaTs: Date.now(), token: 0, gold: 600,
+    stamina: 120, staminaMax: 120, staminaTs: Date.now(), token: 0, gold: 1600,
     multi: 1, multiOn: false, daily: { date: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, tokenGained: 0 },
     pity: 0, totalPull: 0, girls: Object.fromEntries(["c08", "c06", "c01", "c12"].map(id => [id, { star: 1, level: 1, exp: 0, shards: 0 }])),
     squad: ["c08", "c06", "c01", "c12"], cleared: {}, stars: {}, history: [], mats: { mat_r: 0, mat_sr: 0, mat_ssr: 0 },
@@ -69,7 +69,7 @@ function harness(t, { signedIn = true, responder, url = "https://example.test/ga
     if (call.path === ep.action) {
       const b = call.body;
       if (b.action === "gacha") {
-        const cost = b.count === 10 ? 1400 : 150;
+        const cost = b.count === 10 ? 10000 : 1000;
         if (database.state.gold < cost) return fail(409, "GACHA_RESOURCES_REQUIRED");
         database.state.gold -= cost; database.state.totalPull += b.count;
       }
@@ -192,7 +192,7 @@ test("pending login keeps game locked and does not hydrate the malicious local s
   assertPrivateStorage(h);
   auth.resolve(h.defaultRespond(h.calls[0]));
   await until(() => h.game.Store.ready());
-  assert.equal(h.game.save.gold, 600);
+  assert.equal(h.game.save.gold, 1600);
   assert.ok(!h.d.getElementById("app").classList.contains("hidden"));
   assert.ok(h.d.getElementById("title-screen").classList.contains("hidden"));
 });
@@ -216,7 +216,7 @@ test("tampered display assets are neither uploaded nor credited by a summon", as
   const call = h.calls.find(call => call.path === ep.action);
   assertIntentOnly(call, ["action", "count", "request_id"]);
   assert.equal(call.body.action, "gacha");
-  assert.equal(h.game.save.gold, 450);
+  assert.equal(h.game.save.gold, 600);
   assert.equal(h.game.save.mats.mat_r, 0);
   assert.deepEqual(copy(h.game.save.squad), ["c08", "c06", "c01", "c12"]);
   assert.deepEqual(copy(h.game.save.stars), {});
@@ -280,7 +280,7 @@ test("a lost response recovers the committed receipt without resubmitting the sp
   });
   assert.ok(await h.game.Store.mutate("gacha", {count:1}));
   assert.equal(h.count(ep.action),1); assert.equal(h.count(ep.receipt),1);
-  assert.equal(h.game.save.gold,450); assert.equal(h.game.Store.pendingAction,null);
+  assert.equal(h.game.save.gold,600); assert.equal(h.game.Store.pendingAction,null);
 });
 
 test("an empty receipt after an internal error retries the same intent once", async t => {
@@ -291,7 +291,7 @@ test("an empty receipt after an internal error retries the same intent once", as
   const requests=h.calls.filter(call=>call.path===ep.action || call.path===ep.receipt);
   assert.deepEqual(requests.map(call=>call.path),[ep.action,ep.receipt,ep.action]);
   assert.ok(requests.every(call=>call.body.request_id===requests[0].body.request_id));
-  assert.equal(h.game.save.gold,450);
+  assert.equal(h.game.save.gold,600);
   h.respond(call=>call.path===ep.receipt ? ok(null) : fail(500,"GACHA_INTERNAL_ERROR"));
   assert.equal(await h.game.Store.mutate("multi",{enabled:true}),null);
   assert.equal(h.count(ep.action),4); assert.ok(h.game.Store.pendingAction);
@@ -339,10 +339,28 @@ test("concurrent UI mutations produce a single request and no optimistic asset c
   const first = h.game.Store.mutate("gacha", { count: 1 });
   await until(() => h.count(ep.action) === 1);
   assert.equal(await h.game.Store.mutate("gacha", { count: 1 }), null);
-  assert.equal(h.game.save.gold, 600);
+  assert.equal(h.game.save.gold, 1600);
   pending.resolve(h.defaultRespond(h.calls.find(call => call.path === ep.action)));
   await first;
-  assert.equal(h.count(ep.action), 1); assert.equal(h.game.save.gold, 450);
+  assert.equal(h.count(ep.action), 1); assert.equal(h.game.save.gold, 600);
+});
+
+test("opening stage formation never requests a battle or spends stamina before confirmation", async t => {
+  const h = harness(t); await until(() => h.game.Store.ready());
+  h.game.stopPlayback();
+  h.game.nav('page-stage');
+  h.game.pickStage('s1');
+  h.d.querySelector('#stage-detail [data-stage-skip]').click();
+  const start = h.d.querySelector('#stage-start');
+  start.click(); start.click();
+  assert.equal(h.count(ep.start), 0);
+  assert.equal(h.database.state.stamina, 120);
+  assert.equal(h.d.querySelectorAll('#stage-detail [data-mode-slot]').length, 6);
+  h.d.querySelector('#stage-start[data-stage-confirm]').click();
+  await until(() => h.game.battle);
+  assert.equal(h.count(ep.start), 1);
+  assert.equal(h.game.save.stamina, 110);
+  assertIntentOnly(h.calls.find(call => call.path === ep.start), ['stage', 'request_id']);
 });
 
 test("start and finish do not upload local squad, stars or combat results", async t => {
@@ -637,7 +655,7 @@ test("a playback exception exposes recovery controls instead of trapping the bat
     });
     await h.game.startBattle("s1");
     assert.equal(h.count(ep.finish), 0, "An animation error must not award client-side results");
-    assert.equal(h.game.save.gold, 600);
+    assert.equal(h.game.save.gold, 1600);
     assert.ok(!h.d.getElementById("modal-mask").classList.contains("hidden"));
     assert.ok(h.d.querySelector('[onclick*="battleEnd(BAT)"]'));
     assert.ok(h.d.querySelector('[onclick*="recoverBattle()"]'));
@@ -659,7 +677,7 @@ test("settlement errors retain an explicit retry until the server confirms the s
   assert.ok(h.d.querySelector('[onclick*="battleEnd(BAT)"]'));
   assert.equal(h.game.battle.settled, undefined);
   assert.equal(h.game.Store.activeRun.id, run.id);
-  assert.equal(h.game.save.gold, 600);
+  assert.equal(h.game.save.gold, 1600);
   await h.game.battleEnd(h.game.battle);
   assert.equal(h.game.battle.settled, true);
   assert.equal(h.game.running, false);
@@ -680,7 +698,7 @@ test("recovering an expired active run uses the server profile without local rew
   assert.equal(h.game.battle, null);
   assert.equal(h.game.Store.activeRun, null);
   assert.equal(h.d.body.dataset.page, "page-stage");
-  assert.equal(h.game.save.gold, 600);
+  assert.equal(h.game.save.gold, 1600);
   assert.equal(h.game.save.stamina, 110);
   assert.equal(h.count(ep.finish), 0);
 });
@@ -736,7 +754,7 @@ test("lower-revision responses cannot roll back server assets or active runs", a
   h.respond((call, defaultRespond) => call.path === ep.profile ? ok({ ...h.profile(), save: initialState(), revision: 1, active_run: null }) : defaultRespond(call));
   await h.game.Store.refresh();
   assert.equal(h.game.Store.revision, revision);
-  assert.equal(h.game.save.gold, 450);
+  assert.equal(h.game.save.gold, 600);
   assert.equal(h.game.Store.activeRun.id, run.id);
 });
 
@@ -774,7 +792,7 @@ test("cross-origin configuration cannot send site credentials or game intents", 
   h.game.SITE.apiBase = "https://untrusted.test";
   await assert.rejects(h.game.Store.api(ep.action, "POST", { action: "gacha", count: 1, request_id: randomUUID() }));
   assert.equal(h.calls.length, count);
-  assert.equal(h.database.state.gold, 600);
+  assert.equal(h.database.state.gold, 1600);
   assertPrivateStorage(h);
 });
 
@@ -808,7 +826,7 @@ test("network failure and timeout retain the original intent without automatic r
   assert.equal(h.game.Store.lastError, "TIMEOUT");
   assert.deepEqual(copy(h.game.Store.pendingAction.body), intent);
   assert.equal(h.count(ep.action), 2);
-  assert.equal(h.game.save.gold, 600);
+  assert.equal(h.game.save.gold, 1600);
   assert.equal(h.database.state.totalPull, 0);
 });
 

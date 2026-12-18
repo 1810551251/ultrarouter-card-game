@@ -30,11 +30,9 @@ type GachaItemDesign struct {
 	Effect      string                  `json:"effect"`
 }
 
-// Choice chests have no acquisition source until explicitly configured.
 type GachaChoiceChestDesign struct {
-	Kind           string   `json:"kind"`
-	MinimumQuality bool     `json:"minimum_quality,omitempty"`
-	Choices        []string `json:"choices"`
+	Kind    string   `json:"kind"`
+	Choices []string `json:"choices"`
 }
 
 type GachaItemAtlas struct {

@@ -42,6 +42,27 @@ test('shop shows four issued heroes by default and retains a separate materials 
   save.mats.trial_coin=0;api.towerUI.shopTab='shards';api.towerOpenPanel('shop');
   assert.ok([...document.querySelectorAll('.tower-shop-grid [data-tower-action]')].every(b=>b.disabled));
 });
+test('tower bulk orders cap quantity by funds and weekly stock and submit one total',async t=>{
+  const {api,save,view,document,calls}=fixture(t);
+  const item='tower_shard:2026-W50:c01';
+  view.rules.offers.push({id:item,resource:'shard:c01',amount:5,limit:4,price:100});
+  api.towerOpenPanel('shop');
+  assert.equal(document.querySelector('[data-tower-quantity]').options.length,2);
+  await api.towerClick({target:document.querySelector('[data-tower-max]')});
+  const buy=document.querySelector('[data-tower-action="tower_shop"]');
+  assert.match(buy.textContent,/200 试炼币/);
+  await api.towerClick({target:buy});
+  assert.deepEqual(calls,[['tower_shop',{choice:'2',count:2,item_id:item}]]);
+  save.mats.trial_coin=50000;save.tower.bought.tower_gem=26;
+  api.towerUI.shopTab='materials';api.towerOpenPanel('shop');
+  const gem=document.querySelector('[data-item="tower_gem"]');
+  const field=gem.closest('article').querySelector('select');
+  assert.equal(field.options.length,4);
+  field.value='3';field.dispatchEvent(new document.defaultView.Event('change',{bubbles:true}));
+  assert.match(gem.textContent,/1,500 试炼币/);
+  await api.towerClick({target:gem});
+  assert.deepEqual(calls.at(-1),['tower_shop',{choice:'2',count:3,item_id:'tower_gem'}]);
+});
 test('tower renders failure lock, current reset progress, and permanent history distinctly',async t=>{
   const {api,save,document,calls}=fixture(t),body=document.getElementById('tower-body');body.innerHTML=api.towerMarkup(api.towerUI.view);
   assert.equal(body.querySelector('[data-tower-action="tower_fight"]').disabled,true);

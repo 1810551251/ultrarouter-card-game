@@ -41,18 +41,18 @@ test('claim all posts one eligible server intent at a time and never fabricates 
   assert.equal(w.fleetState.busy,false);
 });
 
-test('batch shop repeats the existing single-item contract and stops at refreshed stock', async t => {
+test('batch shop requests the selected quantity with a single receipt', async t => {
   const {w,store,guild,calls} = setup(t);
   w.fleetState.shopQty.ore=4;
   store.mutate=async(action,fields)=>{
     calls.push({action,fields:JSON.parse(JSON.stringify(fields))});
-    guild.shop[0].remaining=calls.length===1?1:0;
-    guild.coins-=10;
+    guild.shop[0].remaining-=fields.count;
+    guild.coins-=10*fields.count;
     return {drops:['ore']};
   };
   await w.fleetBuyQuantity('ore');
-  assert.deepEqual(calls,[{action:'guild_shop',fields:{item_id:'ore'}},{action:'guild_shop',fields:{item_id:'ore'}}]);
-  assert.equal(guild.coins,80);
+  assert.deepEqual(calls,[{action:'guild_shop',fields:{item_id:'ore',count:4}}]);
+  assert.equal(guild.coins,60);
   assert.equal(w.fleetState.shopQty.ore,1);
 });
 

@@ -1,5 +1,5 @@
 const GAME_MARKETS = {
-  card: ["卡牌商店","万能石","万能石仅用于兑换同品质卡牌，不可跨品质兑换。分解后再兑换有损耗；重复兑换按标示数量获得同卡碎片。"],
+  card: ["卡牌商店","万能石","分解卡牌可以得到同品质万能石，不可跨品质兑换。每期随机上架 14 位 B 至 SR 伙伴的碎片，每位限购 1 份。"],
   token: ["代币商店", "代币", "通关、任务与排名奖励。"],
   arena: ["竞技场商店", "竞技场币", "参加排名挑战获得竞技场币；每日 21:00 的排名邮件也含竞技场币、限定券。挑战券在免费次数用完后自动使用。"],
   dungeon: ["副本商店", "副本币", "完成每日资源航线；三星扫荡与手动通关获得相同副本币。"],
@@ -28,7 +28,17 @@ function shopBalance(shop, item) { if (item?.currency) return SAVE.mats?.[item.c
 function tokenShopUsed() { return Object.values(SAVE.daily?.shopBought || {}).reduce((total, count) => total + count, 0); }
 function tokenShopRemaining() { return Math.max(0, (Store.profile?.market?.token_daily_limit || 0) - tokenShopUsed()); }
 function shopRemaining(item) { return item.shop === "token" ? tokenShopRemaining() : Math.max(0, item.limit - (SAVE.market?.bought?.[item.id] || 0)); }
-function shopQuoteSlot(item) { return item?.shop === "token" ? SAVE.market?.token_slot : SAVE.market?.slot; }
+function shopQuoteSlot(item) { return item?.shop === "token" ? SAVE.market?.token_slot : item?.shop === "card" ? SAVE.market?.card_slot : SAVE.market?.slot; }
+function cardShelfChanged() {
+  const cards = SAVE.market?.cards;
+  if (marketTab !== 'card' || !Array.isArray(cards)) return false;
+  const offers = Store.profile.market.offers.filter(item => item.shop === 'card');
+  return cards.length !== offers.length || cards.some((id, index) => offers[index].id !== id);
+}
+function shopPurchaseMax(item) {
+  const capacity = item.resource === "stamina" ? Math.floor((SAVE.staminaMax - SAVE.stamina) / item.amount) : Infinity;
+  return Math.max(0, Math.min(shopRemaining(item), Math.floor(shopBalance(item.shop, item) / item.price), capacity));
+}
 function marketRefreshAllowed(shop) { return shop !== "token" && Store.profile?.market?.restock_shops?.includes(shop); }
 function shopBlockReason(item) {
   const expires = item.shop === "token" ? SAVE.market?.token_next : SAVE.market?.next;
@@ -56,7 +66,7 @@ async function loadGameMarket() {
   marketView.loading(body);
   const profile = await Store.refresh();
   if (epoch !== Store.sessionEpoch || request !== marketLoadVersion || document.body.dataset.page !== "page-shop") return;
-  if (!profile?.market || !SAVE?.market) {
+  if (!profile?.market || !SAVE?.market || cardShelfChanged()) {
     marketView.loading(body, true);
     return;
   }
@@ -72,21 +82,25 @@ function staminaPackShelf() {
   return `<div class="social-wallet"><b>我的体力礼包</b>${Object.entries(packs).filter(([id]) => /^stamina_pack_\d+$/.test(id)).sort((first,second) => first[1]-second[1]).map(([id,amount]) => `<button type="button" class="social-refresh" onclick="openStaminaPack('${id}',${Store.sessionEpoch})" ${(SAVE.mats[id] || 0) > 0 ? "" : "disabled"}>${typeof itemToken === "function" ? `${itemToken(id,SAVE.mats[id] || 0)} 使用` : `使用 ${amount} 体力礼包（${SAVE.mats[id] || 0}）`}</button>`).join("")}</div>`;
 }
 function paintShop() {
+  if (cardShelfChanged()) return loadGameMarket();
   marketView.paint();
   updateTokenExchange();
 }
 function confirmShopItem(id) {
   if (!requireGame()) return;
+  if (cardShelfChanged()) return loadGameMarket();
   const item = marketView.offer(id);
   if (!item || shopBlockReason(item)) return;
   const slot = shopQuoteSlot(item), epoch = Store.sessionEpoch;
   if (marketView.fastBuy) return buyShopItem(id, slot, epoch);
   marketView.confirmPurchase(item, slot, epoch);
 }
-async function buyShopItem(id, slot = shopQuoteSlot(Store.profile?.market?.offers.find(item => item.id === id)), epoch = Store.sessionEpoch) {
+async function buyShopItem(id, slot = shopQuoteSlot(Store.profile?.market?.offers.find(item => item.id === id)), epoch = Store.sessionEpoch, count = 1) {
   if (!requireGame() || epoch !== Store.sessionEpoch) return;
+  const item = Store.profile?.market?.offers.find(item => item.id === id);
+  if (!item || !Number.isSafeInteger(count) || count < 1 || count > shopPurchaseMax(item)) return;
   const context = marketReceiptContext(epoch);
-  const result = await Store.mutate("shop", {item_id:id, choice:String(slot)});
+  const result = await Store.mutate("shop", {item_id:id, choice:String(slot), ...(count > 1 ? {count} : {})});
   if (!result || !marketReceiptVisible(context)) return;
   const message = (result.drops || []).join(" · ") || "兑换成功，补给已到账";
   closeMarketReceiptModal(context); renderTopbar();
@@ -105,7 +119,10 @@ async function refreshMarketStock(shop, slot, epoch) {
   const result = await Store.mutate("shop_refresh", {item_id:shop, choice:String(slot)});
   if (!result || !marketReceiptVisible(context)) return;
   closeMarketReceiptModal(context); renderTopbar();
-  if (document.body.dataset.page === "page-shop") { marketView.say("本店的货架已经补满啦！"); paintShop(); }
+  if (document.body.dataset.page === "page-shop" && shop === "card") {
+    marketView.resetTab();
+    await loadGameMarket();
+  } else if (document.body.dataset.page === "page-shop") { marketView.say("本店的货架已经补满啦！"); paintShop(); }
   if (document.body.dataset.page === "page-fleet") await fleetLoad(true);
   toast((result.drops || []).join(" · ") || "本店个人库存已补满");
 }
@@ -115,7 +132,7 @@ async function openStaminaPack(id, epoch) {
   const result = await Store.mutate("use_stamina_pack", {item_id:id});
   if (!result || !marketReceiptVisible(context)) return;
   renderTopbar();
-  if (document.body.dataset.page === "page-shop") { marketView.say(`活力满满！为您补充了 ${Store.profile.market.packs[id]} 点体力。`); paintShop(); }
+  if (document.body.dataset.page === "page-shop") { marketView.say(`活力满满！为您补充了 ${Store.profile.market.packs[id]} 点体力。`); await paintShop(); }
   if (document.body.dataset.page === "page-bag") renderBag();
   toast((result.drops || []).join(" · "));
 }

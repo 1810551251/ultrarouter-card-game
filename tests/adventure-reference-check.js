@@ -22,6 +22,19 @@ function fixture(day = {}) {
 }
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
+test('adventure supply orders combine the remaining daily stock in one purchase',async t=>{
+  const {dom,w,state,calls,click}=fixture({bought:{ink:1}});
+  t.after(()=>dom.window.close());
+  const before=JSON.stringify(state);
+  click('.adv-purse');click('[data-adv="quote"][data-offer="ink"]');
+  const field=w.document.getElementById('adventure-buy-count');
+  assert.equal(field.options.length,2);
+  assert.match(field.options[1].textContent,/16 件 · 72 冒险币/);
+  field.value='2';click('[data-adv="buy"]');await tick();
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)),[{action:'adventure_buy',fields:{choice:'2026-12-07',item_id:'ink',count:2}}]);
+  assert.equal(JSON.stringify(state),before);
+});
+
 test('adventure challenges use the server round/turn quote and do not grant local rewards',async()=>{
   const {dom,w,state,calls,click}=fixture();
   const before=JSON.stringify(state);
