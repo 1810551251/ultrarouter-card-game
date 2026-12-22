@@ -7,6 +7,8 @@ const DISPATCH_ROOMS = {
   route:["雾路运灯","⌁","WAYFINDER"], mosaic:["星图拼版","✣","STAR ATLAS"], mirror:["镜厅试阵","◈","MIRROR HALL"], cipher:["暗语译台","⌘","CIPHER DESK"]
 };
 const DISPATCH_GLYPHS = {ash:"✧",moon:"☾",tide:"≋",spring:"♧",fog:"≋",cache:"▣",beacon:"✦",vault:"◇"};
+const DESK_ICONS = {relic:'coffer',clock:'bell',contract:'ember',route:'lantern',mosaic:'echo',mirror:'lens',cipher:'letter'};
+function deskIcon(name) { return `<img class="desk-icon" src="assets/ui/module-replica/harbor/${esc(name)}.webp" alt="">`; }
 let dispatchPending = null;
 
 function dispatchRoom(view) { return Object.hasOwn(DISPATCH_ROOMS,view.dispatchRoom) ? view.dispatchRoom : "relic"; }
@@ -46,7 +48,7 @@ function dispatchRelicPage(view,rules) {
   const item = rules.relics.find(entry => entry.id === view.deskRelic) || rules.relics[0], book = SAVE.dispatch, cases = Store.profile.cases;
   const owned = !!book.relics?.[item.id], active = book.active === item.id, unlocked = (SAVE.casebook?.endings?.[item.case]?.[item.ending] || 0) > 0;
   const stock = SAVE.casebook?.evidence || {}, grade = Store.profile.items?.qualities?.[item.quality];
-  return `<div class="dp-shelf">${rules.relics.map((entry,index) => `<button type="button" aria-pressed="${entry === item}" data-desk-relic="${entry.id}" onclick="dispatchPick('relic',this.dataset.deskRelic)">${atelierIcon(entry.id,entry.quality,["dial","armor","lens"][index])}<b>${esc(entry.name)}</b><small>${book.active === entry.id ? "领队携行" : book.relics?.[entry.id] ? "已封存" : "未封存"}</small></button>`).join("")}</div>
+  return `<div class="dp-shelf">${rules.relics.map((entry,index) => `<button type="button" aria-pressed="${entry === item}" data-desk-relic="${entry.id}" onclick="dispatchPick('relic',this.dataset.deskRelic)">${deskIcon(entry.id)}<b>${esc(entry.name)}</b><small>${book.active === entry.id ? "领队携行" : book.relics?.[entry.id] ? "已封存" : "未封存"}</small></button>`).join("")}</div>
   <div class="dp-stamp">${esc(grade?.name || item.quality)} · ${esc(item.name)}</div><div class="dp-trade"><p><b>收益</b>${esc(item.gain)}</p><p><b>代价</b>${esc(item.loss)}</p></div>
   ${dispatchNote(`制作资格：${esc(cases?.files?.[item.case]?.name || item.case)} / ${esc(cases?.endings?.[item.ending] || item.ending)} · ${unlocked ? "已有该结局" : "尚未记录"}。`)}
   <div class="dp-counters">${Object.entries(item.cost).map(([key,amount]) => `<span class="dp-evidence">${atelierIcon(key)} ${esc(cases?.evidence?.[key] || key)} <b>${stock[key] || 0} / ${amount}</b></span>`).join("")}</div>
@@ -55,8 +57,8 @@ function dispatchRelicPage(view,rules) {
 function dispatchClockPage(view,rules,clock) {
   const labels = rules.symbols, draft = view.clockDraft || [], tries = clock.guesses || [], open = !clock.solved && tries.length < rules.clock_tries;
   const hint = ({a,op,b}) => ({before:`${labels[a]}在${labels[b]}之前。`,next:`${labels[a]}紧贴在${labels[b]}之后。`,apart:`${labels[a]}与${labels[b]}之间隔一枚。`,notfirst:`${labels[a]}不在首位。`,notlast:`${labels[a]}不在末位。`})[op];
-  return `<div class="dp-puzzle"><ol class="dp-clues">${clock.hints.map(line => `<li>${esc(hint(line))}</li>`).join("")}</ol><div class="dp-dial" aria-label="从首至末的三个位置">${[0,1,2].map(index => `<span><b>${DISPATCH_GLYPHS[draft[index]] || "·"}</b><small>${draft[index] ? esc(labels[draft[index]]) : `第 ${index+1} 位`}</small></span>`).join("")}</div></div>
-  <div class="dp-choices">${Object.entries(labels).map(([id,name]) => `<button type="button" data-clock-mark="${id}" onclick="dispatchClockPick(this.dataset.clockMark)" ${open && !draft.includes(id) ? "" : "disabled"}>${DISPATCH_GLYPHS[id]} ${esc(name)}</button>`).join("")}<button type="button" onclick="dispatchClockPick('undo')" ${open && draft.length ? "" : "disabled"}>撤一枚</button></div>
+  return `<div class="dp-puzzle"><ol class="dp-clues">${clock.hints.map(line => `<li>${esc(hint(line))}</li>`).join("")}</ol><div class="dp-dial" aria-label="从首至末的三个位置">${[0,1,2].map(index => `<span><b>${draft[index] ? deskIcon(draft[index]==="tide" ? "whirl" : draft[index]) : "·"}</b><small>${draft[index] ? esc(labels[draft[index]]) : `第 ${index+1} 位`}</small></span>`).join("")}</div></div>
+  <div class="dp-choices">${Object.entries(labels).map(([id,name]) => `<button type="button" data-clock-mark="${id}" onclick="dispatchClockPick(this.dataset.clockMark)" ${open && !draft.includes(id) ? "" : "disabled"}>${deskIcon(id==="tide" ? "whirl" : id)} ${esc(name)}</button>`).join("")}<button type="button" onclick="dispatchClockPick('undo')" ${open && draft.length ? "" : "disabled"}>撤一枚</button></div>
   ${dispatchNote(`每日只有一个正确的排列。已试 ${tries.length}/${rules.clock_tries} 次；相同排列不能重投。`)}${tries.length ? dispatchNote(`已试：${tries.map(order => order.split("-").map(key => esc(labels[key])).join("→")).join("；")}`) : ""}${dispatchButton("clock_align",clock.solved ? "已校时 · 奖励入库" : !open ? "今日齿轮已锁" : "锁定这个次序",open && draft.length === 3 && !tries.includes(draft.join("-")))}${dispatchNote(`成功：${dispatchPay(rules.clock_reward)}`)}`;
 }
 function dispatchClockPick(id) {
@@ -192,7 +194,11 @@ function dispatchContractPage(view,rules,contract) {
   const previous = SAVE.dispatch?.previous_contract, previousDate = SAVE.dispatch?.previous_date;
   const previousRule = previous?.rule || rules.contracts.find(c=>c.id===previous?.id);
   const grace = previous && previous!==contract && !previous.claimed ? `<article class="dp-stamp"><h4>${esc(previousDate)} 密约 · 04:00 前可领取</h4><p>${esc(previousRule.name)} ${previous.progress}/${previousRule.target}</p>${dispatchButton('dispatch_contract_claim','领取昨日密约',previous.progress>=previousRule.target,previousDate)}</article>` : '';
-  return `${dispatchNote(`本次签约归属 ${dispatchSigningDay()}。L1 在 00:00–04:00 归前一日；L2 起归自然日。已签约的战报按开局锁定日期，次日 04:00 前可结算和领取；过期不补发。航线独立编队优先于主编队。${sweeps}`)}${Store.profile.friends_enabled?'<button class="ws-command" onclick="openGameFriends()">好友与助战</button>':''}${SAVE.friends?.borrow||SAVE.friends?.lease?dispatchNote("助战占领队位置；仅本份密约手动出战使用，扫荡与试算只用本人队伍。"):""}${dispatchContractLedger()}${grace}<div class="dp-clauses">${rules.contracts.map((current,index) => {
+  const active = view.contractChoice || contract?.id || rules.contracts[0].id;
+  return `<div class="dp-contract-head"><b>信用 L${dispatchContractLimits().level}　 ${dispatchContractLimits().slots} 槽 / ${dispatchContractLimits().ap} AP</b>
+    <details name="contract" data-duty-detail="ledger"><summary>兑换与规则 ›</summary><div class="duty-paper">${dispatchNote(`本次签约归属 ${dispatchSigningDay()}。L1 在 00:00–04:00 归前一日；L2 起归自然日。已签约的战报按开局锁定日期，次日 04:00 前可结算和领取；过期不补发。航线独立编队优先于主编队。${sweeps}`)}${Store.profile.friends_enabled?'<button class="ws-command" onclick="openGameFriends()">好友与助战</button>':''}${SAVE.friends?.borrow||SAVE.friends?.lease?dispatchNote("助战占领队位置；仅本份密约手动出战使用，扫荡与试算只用本人队伍。"):""}${dispatchContractLedger()}</div></details></div>
+  ${grace}<nav class="dp-contract-cards">${rules.contracts.map(c=>`<button type="button" data-clause="${c.id}" aria-pressed="${active===c.id}" onclick="selectContractCard(this.dataset.clause)"><b>${esc(c.name)}</b></button>`).join('')}</nav>
+  <div class="dp-clauses">${rules.contracts.map((current,index) => {
     const clause = contract?.id===current.id && contract.rule ? contract.rule : current;
     const mine = clause.id === contract?.id, ready = mine && contract.progress >= clause.target && !contract.claimed;
     let guidance = "";
@@ -200,8 +206,15 @@ function dispatchContractPage(view,rules,contract) {
       const status = dispatchLineupStatus(clause.id,contract.leader), rift = clause.id === "breach";
       guidance = `<p data-dispatch-lineup="${status.code}">实际出战（${SAVE.mode_squads?.voyage ? '航线独立队' : '主编队'}）：${esc(dispatchSquad().map(heroName).join("、") || "未编队")}。${esc(status.text)}</p><div class="dp-choices"><button type="button" onclick="closeModal();openVoyage('${rift ? 'rifts' : 'story'}')">${rift ? "前往元素裂隙编队" : "前往主线编队"}</button></div>`;
     }
-    return `<article class="${mine ? "is-current" : ""}"><small>契约 0${index+1}</small><h4>${esc(clause.name)}</h4><p>${esc(clause.rule)}</p><strong>基础奖励：${dispatchPay(clause.reward)}</strong>${dispatchContractExtras(view,clause.id,contract)}${mine ? `<p>签约领队 ${esc(heroName(contract.leader))} · ${contract.progress}/${clause.target}</p>${guidance}${dispatchButton("dispatch_contract_claim",contract.claimed ? "已领取" : "交付战报领奖",ready)}` : dispatchCanResign(contract) ? dispatchButton('contract_resign',`免费改签为${esc(clause.name)}`,true,clause.id) : dispatchButton("contract_sign",contract ? "与已签条款互斥" : `以${esc(heroName(dispatchLeader(view)))}签下`,!contract,clause.id)}</article>`;
-  }).join("")}</div>${dispatchOrderMarkup(view)}${dispatchPreviewMarkup(view,contract)}`;
+    return `<article ${current.id===active?"":"hidden"} class="${mine ? "is-current" : ""}"><small>契约 0${index+1}</small><h4>${esc(clause.name)}</h4><p>${esc(clause.rule)}</p><strong>基础奖励：${dispatchPay(clause.reward)}</strong>${dispatchContractExtras(view,clause.id,contract)}${mine ? `<p>签约领队 ${esc(heroName(contract.leader))} · ${contract.progress}/${clause.target}</p>${guidance}${dispatchButton("dispatch_contract_claim",contract.claimed ? "已领取" : "交付战报领奖",ready)}` : dispatchCanResign(contract) ? dispatchButton('contract_resign',`免费改签为${esc(clause.name)}`,true,clause.id) : dispatchButton("contract_sign",contract ? "与已签条款互斥" : `以${esc(heroName(dispatchLeader(view)))}签下`,!contract,clause.id)}</article>`;
+  }).join("")}</div><div class="dp-contract-tools"><details name="contract" data-duty-detail="order"><summary>订单板 ›</summary><div class="duty-paper">${dispatchOrderMarkup(view) || '暂无专属委托'}</div></details>
+    ${contract ? `<details name="contract" data-duty-detail="preview"><summary>试算 ›</summary><div class="duty-paper">${dispatchPreviewMarkup(view,contract) || '暂无可试算关卡'}</div></details>` : ''}</div>`;
+}
+function selectContractCard(id) {
+  const view=dispatchView();
+  if (view && Store.profile.dispatch.contracts.some(c=>c.id===id)) {
+    view.contractChoice=id; paintDispatch(`[data-clause="${id}"]`);
+  }
 }
 function dispatchRoutePage(rules,route) {
   const lanes = ["left","middle","right"], names = ["左线","中线","右线"], depth = route.track.length;
@@ -216,25 +229,41 @@ function dispatchMosaicPage(view,rules,board) {
   const draft = view.deskMosaic || Array(9).fill(""), ink = view.deskInk || "a";
   return `<div class="dp-counters"><span>${esc(board.week)}</span><span>本周第 <b>${board.cleared+1}/3</b> 幅</span></div>${dispatchNote("把九格分成三个相连的三格星座（只算上下左右）。每座恰含一个 ✦ 星核；三个星座中，一个必须是直线，另两个必须拐弯。")}
   <div class="dp-choices">${Object.entries(DESK_INKS).map(([key,[name,mark]]) => `<button type="button" data-desk-ink="${key}" aria-pressed="${ink === key}" onclick="dispatchInk(this.dataset.deskInk)">${mark} ${name} ${draft.filter(entry => entry === key).length}/3</button>`).join("")}</div>
+  <div class="dp-mosaic-actions"><button onclick="dispatchInk('undo')" ${view.inkHistory?.length?'':'disabled'}>↶ 撤销</button><button onclick="dispatchInk('reset')">↻ 重置</button></div>
   <div class="dp-mosaic">${draft.map((key,index) => `<button type="button" data-mosaic-cell="${index}" data-ink="${key}" aria-label="第${index+1}格 ${board.marks.includes(index) ? "星核" : "普通"} ${DESK_INKS[key]?.[0] || "空白"}" onclick="dispatchInk(${index})"><b>${board.marks.includes(index) ? "✦" : "·"}</b><small>${DESK_INKS[key]?.[1] || "—"}</small></button>`).join("")}</div>${dispatchButton("mosaic_place","递交整幅拼版",Object.keys(DESK_INKS).every(key => draft.filter(entry => entry === key).length === 3))}${dispatchNote(`可反复试摆；同色再点可擦除。每幅首次完成：${dispatchPay(rules.mosaic_reward)}。`)}`;
 }
 function dispatchInk(entry) {
   const view = dispatchView(); if (view?.tab !== "dispatch" || dispatchRoom(view) !== "mosaic" || SAVE.dispatch.mosaic.cleared >= 3) return;
-  if (Object.hasOwn(DESK_INKS,entry)) view.deskInk = entry; else if (Number.isInteger(entry) && entry >= 0 && entry < 9) {const cells = view.deskMosaic ||= Array(9).fill(""), ink = view.deskInk || "a"; cells[entry] = cells[entry] === ink ? "" : ink;} else return;
+  const cells = view.deskMosaic ||= Array(9).fill(""), history = view.inkHistory ||= [];
+  if (Object.hasOwn(DESK_INKS,entry)) view.deskInk = entry;
+  else if (entry === 'undo') view.deskMosaic = history.pop() || cells;
+  else if (entry === 'reset' || Number.isInteger(entry) && entry >= 0 && entry < 9) {
+    history.push(cells.slice());
+    if (history.length > 50) history.shift();
+    const ink = view.deskInk || "a";
+    if (entry === 'reset') cells.fill("");
+    else cells[entry] = cells[entry] === ink ? "" : ink;
+  } else return;
   paintDispatch();
 }
 function dispatchPair(view,desk) { return (view.deskPair?.every(id => desk.roster.includes(id)) ? view.deskPair : desk.roster.slice(0,2)).slice(); }
 function dispatchMirrorPage(view,rules,desk) {
   const scene = rules.mirrors[desk.scene], pair = dispatchPair(view,desk), options = desk.roster.map(id => {const girl = GIRLS.find(member => member.id === id); return [id,`${girl?.name || id} · ${girl?.skills?.skill?.name || "借卡"}`];}), last = desk.last;
   return `<div class="dp-stamp">${esc(scene.name)} · ${desk.attempts}/3 次</div>${dispatchNote(`${esc(scene.rule)} 每日相同局势、同样的选择会得到相同战记。六张借卡统一三星 Lv.32，不占用你的角色、阵容或体力。`)}
-  <div class="dp-selects">${dispatchPicks(view,"first",options,pair[0],"先锋借卡")}${dispatchPicks(view,"second",options,pair[1],"后援借卡")}${dispatchPicks(view,"tactic",[["ward","壁垒 · 先锋获得 25% 生命护盾"],["spark","引燃 · 先锋开场 +65 怒"],["rush","抢攻 · 两位借卡攻击 +15%，开场各耗 12.5% 生命"]],view.deskTactic || "ward","战前配令")}</div>
+  <div class="dp-selects">${pair.map((id,i)=>{
+    const girl=GIRLS.find(g=>g.id===id);
+    return `<article class="dp-borrow duty-paper"><img src="${esc(girl?.img || '')}" alt=""><b>★★★</b><strong>${esc(girl?.name || id)} · ${esc(girl?.skills?.skill?.name || '借卡')}</strong><span>Lv.32</span>
+      ${dispatchPicks(view,i===0?'first':'second',options,id,'⇄ 换人')}</article>`;
+  }).join('')}${dispatchPicks(view,"tactic",[["ward","壁垒 · 先锋获得 25% 生命护盾"],["spark","引燃 · 先锋开场 +65 怒"],["rush","抢攻 · 两位借卡攻击 +15%，开场各耗 12.5% 生命"]],view.deskTactic || "ward","战前配令")}</div>
   ${dispatchButton("mirror_trial",desk.won ? "已达成今日目标" : "执行配令 · 进行试阵",!desk.won && desk.attempts < 3)}${dispatchNote(`首次达标：${dispatchPay(rules.mirror_reward)}。`)}${last ? `<div class="dp-log" data-mirror-log><strong>${last.win ? "战斗胜利" : "战斗失利"} · ${desk.won ? "达标" : "未达标"}</strong><p>${last.rounds} 回合 / ${last.alive} 位生还 / ${last.casts} 次我方施技</p>${(last.notes || []).map(line => `<small>${esc(line)}</small>`).join("")}</div>` : ""}`;
 }
 function dispatchWorkshopPanel(view) {
   const room = dispatchRoom(view), rules = Store.profile.dispatch, day = dispatchToday(), book = SAVE.dispatch;
   if (!day || !book) return `<section id="dispatch-panel" class="ws-paper">密务厅正在等待服务端同步。</section>`;
   const body = () => ({relic:() => dispatchRelicPage(view,rules),clock:() => dispatchClockPage(view,rules,day.clock),contract:() => dispatchContractPage(view,rules,day.contract),route:() => dispatchRoutePage(rules,day.route),mosaic:() => dispatchMosaicPage(view,rules,book.mosaic),mirror:() => dispatchMirrorPage(view,rules,day.mirror),cipher:() => typeof cipherWorkshopPanel === "function" ? cipherWorkshopPanel(view) : dispatchNote("译台暂未开放。")})[room]();
-  return `<section id="dispatch-panel" class="ws-paper dp-desk" data-desk-room="${room}"><header><small>夜班档案室 / ${DISPATCH_ROOMS[room][2]}</small><h4><i>${DISPATCH_ROOMS[room][1]}</i> ${DISPATCH_ROOMS[room][0]}</h4><span>${esc(SAVE.daily.date)} · 北京时</span></header><nav class="dp-nav" aria-label="密务桌位">${Object.entries(DISPATCH_ROOMS).map(([id,[name,mark]]) => `<button type="button" data-dispatch-tab="${id}" aria-pressed="${id === room}" onclick="setDispatchRoom(this.dataset.dispatchTab)"><b aria-hidden="true">${mark}</b>${name}</button>`).join("")}</nav><div class="dp-sheet">${body()}</div></section>`;
+  return `<section id="dispatch-panel" class="dp-desk" data-desk-room="${room}">
+    <nav class="dp-nav" aria-label="密务桌位">${Object.entries(DISPATCH_ROOMS).map(([id,[name]]) => `<button type="button" data-dispatch-tab="${id}" aria-pressed="${id === room}" onclick="setDispatchRoom(this.dataset.dispatchTab)">${deskIcon(DESK_ICONS[id])}${name}</button>`).join("")}</nav>
+    <div class="dp-sheet">${body()}${room==='cipher'&&!SAVE.cipher?'<button class="sea-btn blue" onclick="closeModal();nav(\'page-cases\')">返回调查</button>':''}</div></section>`;
 }
 async function dispatchAction(action,key="") {
   const view = dispatchView(), day = dispatchToday(), room = view && dispatchRoom(view), date = SAVE.daily?.date;
@@ -276,6 +305,6 @@ async function dispatchAction(action,key="") {
   const token = {epoch:Store.sessionEpoch}; dispatchPending = token;
   try {
     paintDispatch(); const result = await Store.mutate(action,fields);
-    if (result && Store.ready() && token.epoch === Store.sessionEpoch) {if (action === "mosaic_place") delete view.deskMosaic; if (action === "clock_align") delete view.clockDraft; toast((result.drops || []).join(" · ") || "密务记录已更新");}
+    if (result && Store.ready() && token.epoch === Store.sessionEpoch) {if (action === "mosaic_place") { delete view.deskMosaic; delete view.inkHistory; } if (action === "clock_align") delete view.clockDraft; toast((result.drops || []).join(" · ") || "密务记录已更新");}
   } finally {if (dispatchPending === token) dispatchPending = null; if (dispatchView() === view && document.querySelector("#modal-mask:not(.hidden) #dispatch-panel")) paintDispatch(`[data-dispatch-tab="${room}"]`);}
 }

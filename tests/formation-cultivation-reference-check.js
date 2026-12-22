@@ -60,6 +60,46 @@ test('rebirth and dismantling preview the converted refund without rescaling or 
   assert.deepEqual(calls,[]);
 });
 
+test('squad filters keep the selected slot and synchronize the roster, popup and quick filters without saving', async t=>{
+  const {a,w,d,ids,calls}=fixture(t), before=plain(a.save);
+  const hero=a.GIRLS[0], sheet=d.getElementById('squad-filter-sheet'), list=d.getElementById('owned-list');
+  a.renderSquad();
+  await w.selectSquadSlot(0);
+  const selected=d.querySelector('.team-slot.slot-selected');
+  assert.equal(selected.dataset.squadSlot,'0');
+  w.toggleSquadFilters(true);
+  assert.equal(sheet.hidden,false);
+  assert.equal(list.inert,true);
+  assert.ok(sheet.contains(d.activeElement));
+  assert.deepEqual([...d.querySelector('#squad-filter-role').options].map(o=>o.value),['ALL',...new Set(a.GIRLS.map(g=>g.role))]);
+  a.setSquadFilter('rarity',hero.rarity);
+  a.setSquadFilter('role',hero.role);
+  a.setSquadFilter('query',hero.name);
+  for (const id of ['squad-filter-role','squad-role-filter']) assert.equal(d.getElementById(id).value,hero.role);
+  assert.equal(sheet.querySelector('.crew-ranks [aria-pressed=true]').dataset.squadRarity,hero.rarity);
+  assert.equal(d.querySelector('#owned-filter-bar [aria-pressed=true]').dataset.squadRarity,hero.rarity);
+  assert.equal(sheet.querySelector('output').textContent,'匹配 1/'+ids.length);
+  assert.deepEqual([...list.querySelectorAll('.card')].map(card=>card.dataset.id),[hero.id]);
+  a.setSquadFilter('query','no-match');
+  assert.ok(list.querySelector('.squad-empty'));
+  w.resetSquadFilters();
+  assert.equal(list.querySelectorAll('.card').length,ids.length);
+  assert.equal(sheet.querySelector('.crew-ranks [aria-pressed=true]'),null);
+  assert.equal(d.getElementById('squad-role-filter').value,'ALL');
+  w.toggleSquadFilters(false);
+  assert.equal(list.inert,false);
+  assert.equal(sheet.hidden,true);
+  assert.equal(d.activeElement.id,'squad-filter-open');
+  assert.equal(d.querySelector('.team-slot.slot-selected'),selected);
+  a.setSquadFilter('query',hero.name);
+  a.Store.sessionEpoch++;
+  a.renderSquad();
+  assert.equal(list.querySelectorAll('.card').length,ids.length);
+  assert.equal(d.querySelector('.team-slot.slot-selected'),null);
+  assert.deepEqual(plain(a.save),before);
+  assert.deepEqual(calls,[]);
+});
+
 test('reference squad filters combine; automatic lineup excludes other presets and waits for the server', async t=>{
   const {a,d,calls,pending,ids}=fixture(t),before=plain(a.save);
   a.renderSquad();
@@ -134,6 +174,80 @@ test('the cultivation page keeps the selected panel while switching, refreshing 
   assert.equal(a.currentWorkshop().id,ids[0]);
   w.nav('page-squad');
   assert.equal(d.querySelector('#page-cultivation .hero-workshop'),null);
+});
+
+test('cultivation keeps the six confirmed stats across all 17 tabs and refreshes changed heroes and balances', t=>{
+  const {a,d,w,calls,ids}=fixture(t);
+  const stats={hp:35612,atk:2038,def:1525,spAtk:1398,spDef:1768,spd:217};
+  Object.assign(a.save.card_power[ids[1]].stats,stats);
+  const before=plain(a.save);
+  w.nav('page-cultivation');
+  const stage=d.querySelector('.cp-stage'), tabs=[...d.querySelectorAll('.ws-rail [data-workshop-tab]')].map(b=>b.dataset.workshopTab);
+  assert.equal(new Set(tabs).size,17);
+  assert.equal(d.querySelectorAll('.cp-groups button').length,4);
+  for (const tab of tabs) {
+    w.selectWorkshopTab(tab);
+    assert.equal(d.querySelector('.cp-stage'),stage,tab);
+    assert.equal(d.querySelector('.cultivation-frame').dataset.tab,tab);
+    assert.deepEqual([...stage.querySelectorAll('dt')].map(el=>el.textContent),['生命','物攻','物防','特攻','特防','速度']);
+    assert.deepEqual([...stage.querySelectorAll('[data-stat]')].map(el=>[el.dataset.stat,el.querySelector('dd').textContent]),Object.entries(stats).map(([key,n])=>[key,n.toLocaleString()]));
+  }
+  w.switchWorkshopHero(ids[0]);
+  assert.equal(d.querySelector('.cp-stage').dataset.workshopPortrait,ids[0]);
+  assert.equal(d.querySelector('.cp-stage [data-stat=hp] dd').textContent,(1000).toLocaleString());
+  assert.deepEqual(plain(a.save),before);
+  assert.deepEqual(calls,[]);
+  a.save.gold=321; a.save.girls[ids[0]].level=15; a.save.card_power[ids[0]].stats.hp=99001;
+  w.selectWorkshopTab('upgrade');
+  assert.match(d.querySelector('.cp-wallet').textContent,/321/);
+  assert.equal(d.querySelector('[data-workshop-level]').textContent,'Lv.15');
+  assert.equal(d.querySelector('.cp-stage [data-stat=hp] dd').textContent,(99001).toLocaleString());
+});
+
+test('the star route, skill selector and inventory operations use live catalog data without spending stock', t=>{
+  const {a,d,w,calls,ids}=fixture(t);
+  a.save.skill_pool={points:a.Store.profile.training.skill_pool.capacity,tick_at:Date.now()};
+  const before=plain(a.save);
+  w.nav('page-cultivation');
+  const id=a.currentWorkshop().id;
+  assert.equal(d.querySelectorAll('.cp-track .lit').length,a.save.girls[id].star);
+  w.openCultivationStarRoute();
+  assert.equal(d.querySelectorAll('#ws-submodal [data-star-milestone]').length,a.Store.profile.cultivation.star_growth.routes[id].length);
+  a.closeSubmodal(); w.selectWorkshopTab('skills');
+  w.selectCultivationSkill('passive'); w.switchWorkshopHero(ids[0]);
+  assert.equal(d.querySelector('[data-skill-line]:not([hidden])').dataset.skillLine,'passive');
+  for (const kind of ['chips','curios','gems']) {
+    a.openArtifactSubmodal(ids[0],kind,1,'manage');
+    const nav=d.querySelector('.cp-management-tabs');
+    assert.ok(nav?.children.length>=2,kind);
+    nav.children[1].click();
+    assert.equal(nav.children[1].getAttribute('aria-pressed'),'true');
+    assert.equal(d.querySelectorAll('.subm-manage-ops [data-artifact-management]>.art-mgmt-card:not([hidden])').length,1);
+    assert.equal(d.querySelector('.subm-manage-ops .art-mgmt-card:not([hidden]) h4').textContent,nav.children[1].textContent);
+    a.closeSubmodal();
+  }
+  assert.deepEqual(plain(a.save),before);
+  assert.deepEqual(calls,[]);
+});
+
+test('cultivation reuses stage preparation and only updates the active squad after confirmation',async t=>{
+  const {a,d,w,calls,pending,ids}=fixture(t);
+  w.nav('page-cultivation'); w.selectWorkshopTab('archive');
+  const before=plain(a.save),selected=a.currentWorkshop().id,next=[ids[0],ids[2]];
+  w.openCultivationFormation();
+  assert.ok(d.querySelector('.stage-launch [data-mode-formation="cultivation"]'));
+  const failed=w.saveModeSquad('cultivation',next);
+  await w.saveModeSquad('cultivation',next);
+  assert.deepEqual(calls,[['squad',{squad:next}]]);
+  assert.deepEqual(plain(a.save),before);
+  pending.shift()(null);await failed;
+  assert.deepEqual(plain(a.save),before);
+  const saved=w.saveModeSquad('cultivation',next);
+  a.save.squad=next; a.save.teams[0]=next; pending.shift()({});await saved;
+  w.closeModal();
+  assert.deepEqual([...d.querySelectorAll('[data-workshop-hero]')].slice(0,2).map(button=>button.dataset.workshopHero),[ids[2],ids[0]]);
+  assert.equal(a.currentWorkshop().id,selected);
+  assert.equal(a.currentWorkshop().tab,'archive');
 });
 
 test('cultivation overlays preserve the parent; tab switching, selection and failed equip stay usable',async t=>{

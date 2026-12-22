@@ -1,6 +1,7 @@
 package model
 
 type GachaActionIntent struct {
+	WhaleOrder     *WhaleOrder             `json:"whale_order,omitempty"`
 	StopOnContract *bool                   `json:"stop_on_contract,omitempty"`
 	Materials      map[string]int          `json:"materials,omitempty"`
 	RequestID      string                  `json:"request_id"`
@@ -24,6 +25,7 @@ type GachaPullResult struct {
 	Shards int    `json:"shards"`
 }
 type GachaActionResult struct {
+	Practice         []*GachaBattleReport       `json:"practice,omitempty"`
 	GoldRebate       int                        `json:"gold_rebate,omitempty"`
 	Sweep            *GachaVoyageSweepReceipt   `json:"sweep,omitempty"`
 	TrialDiagnosis   *GachaContractDiagnosis    `json:"trial_diagnosis,omitempty"`
@@ -38,7 +40,7 @@ type GachaActionResult struct {
 	ArtifactPayment  *GachaArtifactPayment      `json:"artifact_payment,omitempty"`
 	Save             *GachaGameState            `json:"save"`
 	Revision         int64                      `json:"revision"`
-	StarPassGranted  bool                       `json:"star_pass_granted,omitempty"` // Read back historic action receipts only.
+	StarPassGranted  bool                       `json:"star_pass_granted,omitempty"`
 	Drops            []string                   `json:"drops,omitempty"`
 	Guild            *GachaGuildView            `json:"guild,omitempty"`
 	GuildBattle      *GachaGuildBattleResult    `json:"guild_battle,omitempty"`
@@ -49,6 +51,7 @@ type GachaActionResult struct {
 	Decomposition    *GachaShardDecomposition   `json:"decomposition,omitempty"`
 	Sigil            *GachaSigil                `json:"sigil,omitempty"`
 	ProgressionRules *GachaProgressionConfig    `json:"progression_rules,omitempty"`
+	WorldBoss        *GachaWorldBossResult      `json:"world_boss,omitempty"`
 }
 
 type GachaVoyageSweepReceipt struct {

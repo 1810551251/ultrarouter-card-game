@@ -1,18 +1,26 @@
 {
-  "name": "石像卫兵",
+  "name": "暮钟重卫",
   "img": "content/enemies/golem/assets/portrait.webp",
   "elem": "star",
   "atkType": "heavy",
   "hpM": 1.2,
   "atkM": 0.8,
   "defM": 1.3,
-  "spd": 90,
+  "spd": 92,
   "boss": false,
   "id": "golem",
   "battleImg": "content/enemies/golem/assets/portrait-cut.webp",
+  "skillName": "折光盾墙",
+  "effect": "为自身和一名首领各加 12% 生命的护盾，并嘲讽至下次行动。",
+  "lore": "钟楼守军早已撤走。铠甲里仅剩一把钥匙，仍记得要守哪扇门。",
   "legacyImages": {
     "assets/gen/enemy-golem.webp": "content/enemies/golem/assets/portrait.webp",
     "assets/gen/enemy-golem-cut.webp": "content/enemies/golem/assets/portrait-cut.webp",
     "assets/enemy-golem-cut.webp": "content/enemies/golem/assets/portrait-cut.webp"
-  }
+  },
+  "faction": "空铠军",
+  "fxColor": "#a48afa",
+  "fxAccent": "#ffda8b",
+  "ultSeal": "壁垒",
+  "motif": "ward"
 }

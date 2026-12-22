@@ -6,44 +6,47 @@ import (
 )
 
 type GachaOwnedGirl struct {
-	Secondary     *GachaSecondaryAwakening       `json:"secondary,omitempty"`
-	UseSecondary  bool                           `json:"use_secondary,omitempty"`
-	Investment    *GachaCardInvestment           `json:"investment,omitempty"`
-	Vigil         *GachaVigil                    `json:"vigil,omitempty"`
-	Training      *GachaCardTraining             `json:"training,omitempty"`
-	Star          int                            `json:"star"`
-	Level         int                            `json:"level"`
-	PeakLevel     int                            `json:"peak_level,omitempty"`
-	Exp           int                            `json:"exp"`
-	Shards        int                            `json:"shards"`
-	Copies        int                            `json:"copies,omitempty"`
-	Sockets       int                            `json:"sockets"`
-	Gems          []string                       `json:"gems"`
-	GemResonance  string                         `json:"gem_resonance,omitempty"`
-	ChipResonance string                         `json:"chip_resonance,omitempty"`
-	ChipProtocols []string                       `json:"chip_protocols,omitempty"`
-	Talent        string                         `json:"talent,omitempty"`
-	TalentNodes   []int                          `json:"talent_nodes,omitempty"`
-	Sigil         string                         `json:"sigil,omitempty"`
-	Carry         string                         `json:"carry,omitempty"`
-	CarryXP       int                            `json:"carry_xp,omitempty"`
-	Curio         string                         `json:"curio,omitempty"`
-	Awakening     int                            `json:"awakening,omitempty"`
-	Branch        string                         `json:"branch,omitempty"`
-	WeaponLevel   int                            `json:"weapon_level,omitempty"`
-	WeaponAwake   int                            `json:"weapon_awake,omitempty"`
-	RuneLevel     int                            `json:"rune_level,omitempty"`
-	RuneRank      int                            `json:"rune_rank,omitempty"`
-	RuneXP        int                            `json:"rune_xp,omitempty"`
-	WeaponRune    string                         `json:"weapon_rune,omitempty"`
-	Potential     int                            `json:"potential,omitempty"`
-	Chips         []string                       `json:"chips,omitempty"`
-	ChipLocks     int                            `json:"chip_locks,omitempty"`
-	IVValues      []int                          `json:"iv_values,omitempty"`
-	IVLocks       int                            `json:"iv_locks,omitempty"`
-	Equipment     map[string]GachaEquipmentPiece `json:"equipment,omitempty"`
+	previousEquipmentGrowth bool                           // Only set on cards in pre-v17 frozen rosters.
+	Secondary               *GachaSecondaryAwakening       `json:"secondary,omitempty"`
+	UseSecondary            bool                           `json:"use_secondary,omitempty"`
+	Investment              *GachaCardInvestment           `json:"investment,omitempty"`
+	Vigil                   *GachaVigil                    `json:"vigil,omitempty"`
+	Training                *GachaCardTraining             `json:"training,omitempty"`
+	Star                    int                            `json:"star"`
+	Level                   int                            `json:"level"`
+	PeakLevel               int                            `json:"peak_level,omitempty"`
+	Exp                     int                            `json:"exp"`
+	Shards                  int                            `json:"shards"`
+	Copies                  int                            `json:"copies,omitempty"`
+	Sockets                 int                            `json:"sockets"`
+	Gems                    []string                       `json:"gems"`
+	GemResonance            string                         `json:"gem_resonance,omitempty"`
+	ChipResonance           string                         `json:"chip_resonance,omitempty"`
+	ChipProtocols           []string                       `json:"chip_protocols,omitempty"`
+	Talent                  string                         `json:"talent,omitempty"`
+	TalentNodes             []int                          `json:"talent_nodes,omitempty"`
+	Sigil                   string                         `json:"sigil,omitempty"`
+	Carry                   string                         `json:"carry,omitempty"`
+	CarryXP                 int                            `json:"carry_xp,omitempty"`
+	Curio                   string                         `json:"curio,omitempty"`
+	Awakening               int                            `json:"awakening,omitempty"`
+	Branch                  string                         `json:"branch,omitempty"`
+	WeaponLevel             int                            `json:"weapon_level,omitempty"`
+	WeaponAwake             int                            `json:"weapon_awake,omitempty"`
+	RuneLevel               int                            `json:"rune_level,omitempty"`
+	RuneRank                int                            `json:"rune_rank,omitempty"`
+	RuneXP                  int                            `json:"rune_xp,omitempty"`
+	WeaponRune              string                         `json:"weapon_rune,omitempty"`
+	PotentialXP             []int                          `json:"potential_xp,omitempty"`
+	Potential               int                            `json:"potential,omitempty"`
+	Chips                   []string                       `json:"chips,omitempty"`
+	ChipLocks               int                            `json:"chip_locks,omitempty"`
+	IVValues                []int                          `json:"iv_values,omitempty"`
+	IVLocks                 int                            `json:"iv_locks,omitempty"`
+	Equipment               map[string]GachaEquipmentPiece `json:"equipment,omitempty"`
 }
 type GachaGameDaily struct {
+	CheckinBonus    int                `json:"checkin_bonus,omitempty"`
 	GoldSpent       int                `json:"gold_spent,omitempty"`
 	OnlineClaimed   []int              `json:"online_claimed,omitempty"`
 	GoldDraws       int                `json:"gold_draws,omitempty"`
@@ -72,88 +75,97 @@ type GachaPullHistory struct {
 	Rarity string `json:"r"`
 }
 type GachaGameState struct {
-	Checkins               map[string]map[string]int `json:"checkins,omitempty"`
-	Friends                *GachaFriendState         `json:"friends,omitempty"`
-	borrowUnit             *gachaCombatUnit
-	dualCombat             *gachaDualCombat
-	ContractFeatures       map[string]bool             `json:"-"`
-	AwakeningPresets       [4]map[string]bool          `json:"awakening_presets,omitempty"`
-	GemMigrationDone       bool                        `json:"gem_migration_done,omitempty"`
-	GemProtectionUntil     int64                       `json:"gem_protection_until,omitempty"`
-	GemProtectionActive    bool                        `json:"gem_protection_active,omitempty"`
-	Bounty                 *GachaBountyState           `json:"bounty,omitempty"`
-	Tower                  *GachaTowerState            `json:"tower,omitempty"`
-	GoldDrawHistory        []GachaGoldDrawReceipt      `json:"gold_draw_history,omitempty"`
-	SquadPower             map[string]GachaPowerRating `json:"squad_power,omitempty"`
-	CardPower              map[string]GachaPowerRating `json:"card_power,omitempty"`
-	ModeSquads             map[string][]string         `json:"mode_squads,omitempty"`
-	ReformEdition          int                         `json:"reform_edition,omitempty"`
-	previousReform         bool
-	previousStarGrowth     bool
-	previousBalance        bool
-	previousTalent         bool
-	roleSubstitute         string
-	CardInvestmentEdition  int               `json:"card_investment_edition,omitempty"`
-	SummonChests           int               `json:"summon_chests,omitempty"`
-	Mailbox                *GachaMailbox     `json:"mailbox,omitempty"`
-	VoyageEdition          int               `json:"voyage_edition"`
-	VoyagePasses           map[string]bool   `json:"voyage_passes,omitempty"`
-	Captain                *GachaCaptain     `json:"captain,omitempty"`
-	VoyageClaims           map[string]bool   `json:"voyage_claims,omitempty"`
-	Festival               *GachaFestivalLog `json:"festival,omitempty"`
-	Cipher                 *GachaCipherState `json:"cipher,omitempty"`
-	cipherSeed             string
-	mirrorTactic           string
-	Dispatch               *GachaDispatchState        `json:"dispatch,omitempty"`
-	Casebook               *GachaCasebook             `json:"casebook,omitempty"`
-	EffortVersion          int                        `json:"effort_version"`
-	SkillPool              *GachaSkillPool            `json:"skill_pool,omitempty"`
-	Stamina                int                        `json:"stamina"`
-	StaminaMax             int                        `json:"staminaMax"`
-	StaminaTs              int64                      `json:"staminaTs"`
-	Token                  int                        `json:"token"`
-	Gold                   int                        `json:"gold"`
-	GoldUnitVersion        int                        `json:"gold_unit_version,omitempty"`
-	Multi                  int                        `json:"multi"`
-	MultiOn                bool                       `json:"multiOn"`
-	Daily                  GachaGameDaily             `json:"daily"`
-	Pity                   int                        `json:"pity"`
-	TotalPull              int                        `json:"totalPull"`
-	Girls                  map[string]*GachaOwnedGirl `json:"girls"`
-	Teams                  [][]string                 `json:"teams"`
-	TeamOn                 int                        `json:"team_on"`
-	Squad                  []string                   `json:"squad"`
-	Cleared                map[string]bool            `json:"cleared"`
-	Stars                  map[string]int             `json:"stars"`
-	History                []GachaPullHistory         `json:"history"`
-	Mats                   map[string]int             `json:"mats"`
-	GemInventory           map[string]int             `json:"gem_inventory"`
-	CurioInventory         map[string]int             `json:"curio_inventory,omitempty"`
-	CurioResonance         string                     `json:"curio_resonance,omitempty"`
-	CarryInventory         map[string]int             `json:"carry_inventory"`
-	CarryStoredXP          map[string]map[int]int     `json:"carry_stored_xp,omitempty"`
-	Market                 GachaMarketStock           `json:"market"`
-	ChipInventory          map[string]int             `json:"chip_inventory"`
-	ChipForge              *GachaChipForge            `json:"chip_forge,omitempty"`
-	Sigils                 map[string]*GachaSigil     `json:"sigils"`
-	Activity               GachaRunActivity           `json:"activity"`
-	Power                  int                        `json:"power"`
-	Arena                  GachaArenaState            `json:"arena"`
-	Expedition             GachaExpeditionState       `json:"expedition,omitempty"`
-	WeeklyBoss             GachaWeeklyBossState       `json:"weekly_boss,omitempty"`
-	Guild                  *GachaGuildState           `json:"guild,omitempty"`
-	GuildRequest           *GachaGuildRequest         `json:"guild_request,omitempty"`
-	GuildProgress          *GachaGuildProgress        `json:"guild_progress,omitempty"`
-	GuildRewardWeek        string                     `json:"guild_reward_week,omitempty"`
-	FleetClaims            *GachaFleetClaims          `json:"fleet_claims,omitempty"`
-	Progression            *GachaProgressionState     `json:"progression,omitempty"`
-	ProgressionRules       GachaProgressionConfig     `json:"progression_rules"`
-	BattleBuff             string                     `json:"-"`
-	legacyArenaStats       bool
-	previousAtelier        bool
-	previousMastery        bool
-	previousArtifactGrowth bool
-	previousTraining       bool
+	FirstVoyage             bool                      `json:"first_voyage,omitempty"`
+	LastCheckin             string                    `json:"last_checkin,omitempty"`
+	CheckinStreak           int                       `json:"checkin_streak,omitempty"`
+	Whale                   *GachaWhaleMarket         `json:"whale,omitempty"`
+	Almanac                 *GachaAlmanac             `json:"almanac,omitempty"`
+	SevenDay                *GachaSevenDayState       `json:"seven_day,omitempty"`
+	Checkins                map[string]map[string]int `json:"checkins,omitempty"`
+	Friends                 *GachaFriendState         `json:"friends,omitempty"`
+	borrowUnit              *gachaCombatUnit
+	dualCombat              *gachaDualCombat
+	ContractFeatures        map[string]bool             `json:"-"`
+	AwakeningPresets        [4]map[string]bool          `json:"awakening_presets,omitempty"`
+	GemMigrationDone        bool                        `json:"gem_migration_done,omitempty"`
+	GemProtectionUntil      int64                       `json:"gem_protection_until,omitempty"`
+	GemProtectionActive     bool                        `json:"gem_protection_active,omitempty"`
+	Bounty                  *GachaBountyState           `json:"bounty,omitempty"`
+	Tower                   *GachaTowerState            `json:"tower,omitempty"`
+	GoldDrawHistory         []GachaGoldDrawReceipt      `json:"gold_draw_history,omitempty"`
+	SquadPower              map[string]GachaPowerRating `json:"squad_power,omitempty"`
+	CardPower               map[string]GachaPowerRating `json:"card_power,omitempty"`
+	ModeSquads              map[string][]string         `json:"mode_squads,omitempty"`
+	ReformEdition           int                         `json:"reform_edition,omitempty"`
+	previousReform          bool
+	previousStarGrowth      bool
+	previousBalance         bool
+	previousPrimaryGrowth   bool
+	previousEquipmentGrowth bool
+	previousTalent          bool
+	roleSubstitute          string
+	CardInvestmentEdition   int               `json:"card_investment_edition,omitempty"`
+	SummonChests            int               `json:"summon_chests,omitempty"`
+	Mailbox                 *GachaMailbox     `json:"mailbox,omitempty"`
+	VoyageEdition           int               `json:"voyage_edition"`
+	VoyagePasses            map[string]bool   `json:"voyage_passes,omitempty"`
+	Captain                 *GachaCaptain     `json:"captain,omitempty"`
+	VoyageClaims            map[string]bool   `json:"voyage_claims,omitempty"`
+	Festival                *GachaFestivalLog `json:"festival,omitempty"`
+	Cipher                  *GachaCipherState `json:"cipher,omitempty"`
+	cipherSeed              string
+	mirrorTactic            string
+	Dispatch                *GachaDispatchState        `json:"dispatch,omitempty"`
+	Casebook                *GachaCasebook             `json:"casebook,omitempty"`
+	EffortVersion           int                        `json:"effort_version"`
+	SkillPool               *GachaSkillPool            `json:"skill_pool,omitempty"`
+	Stamina                 int                        `json:"stamina"`
+	StaminaMax              int                        `json:"staminaMax"`
+	StaminaTs               int64                      `json:"staminaTs"`
+	Token                   int                        `json:"token"`
+	Gold                    int                        `json:"gold"`
+	GoldUnitVersion         int                        `json:"gold_unit_version,omitempty"`
+	Multi                   int                        `json:"multi"`
+	MultiOn                 bool                       `json:"multiOn"`
+	Daily                   GachaGameDaily             `json:"daily"`
+	Pity                    int                        `json:"pity"`
+	TotalPull               int                        `json:"totalPull"`
+	Girls                   map[string]*GachaOwnedGirl `json:"girls"`
+	Teams                   [][]string                 `json:"teams"`
+	TeamOn                  int                        `json:"team_on"`
+	Squad                   []string                   `json:"squad"`
+	Cleared                 map[string]bool            `json:"cleared"`
+	Stars                   map[string]int             `json:"stars"`
+	History                 []GachaPullHistory         `json:"history"`
+	Mats                    map[string]int             `json:"mats"`
+	GemInventory            map[string]int             `json:"gem_inventory"`
+	CurioInventory          map[string]int             `json:"curio_inventory,omitempty"`
+	CurioResonance          string                     `json:"curio_resonance,omitempty"`
+	CarryInventory          map[string]int             `json:"carry_inventory"`
+	CarryStoredXP           map[string]map[int]int     `json:"carry_stored_xp,omitempty"`
+	Market                  GachaMarketStock           `json:"market"`
+	ChipInventory           map[string]int             `json:"chip_inventory"`
+	ChipForge               *GachaChipForge            `json:"chip_forge,omitempty"`
+	Sigils                  map[string]*GachaSigil     `json:"sigils"`
+	Activity                GachaRunActivity           `json:"activity"`
+	Power                   int                        `json:"power"`
+	Arena                   GachaArenaState            `json:"arena"`
+	Expedition              GachaExpeditionState       `json:"expedition,omitempty"`
+	WeeklyBoss              GachaWeeklyBossState       `json:"weekly_boss,omitempty"`
+	Guild                   *GachaGuildState           `json:"guild,omitempty"`
+	GuildRequest            *GachaGuildRequest         `json:"guild_request,omitempty"`
+	GuildProgress           *GachaGuildProgress        `json:"guild_progress,omitempty"`
+	GuildRewardWeek         string                     `json:"guild_reward_week,omitempty"`
+	FleetClaims             *GachaFleetClaims          `json:"fleet_claims,omitempty"`
+	Progression             *GachaProgressionState     `json:"progression,omitempty"`
+	ProgressionRules        GachaProgressionConfig     `json:"progression_rules"`
+	BattleBuff              string                     `json:"-"`
+	accountCreatedAt        int64                      // From the player row, never the saved document.
+	legacyArenaStats        bool
+	previousAtelier         bool
+	previousMastery         bool
+	previousArtifactGrowth  bool
+	previousTraining        bool
 }
 
 func newGachaState(now time.Time) *GachaGameState {
@@ -161,7 +173,8 @@ func newGachaState(now time.Time) *GachaGameState {
 		SkillPool: &GachaSkillPool{Points: gachaTraining.SkillPool.Capacity, TickAt: now.UnixMilli()},
 		Daily:     GachaGameDaily{Date: gachaDay(now)}, Girls: map[string]*GachaOwnedGirl{}, Squad: []string{"c08", "c06", "c01", "c12"},
 		Cleared: map[string]bool{}, Stars: map[string]int{}, History: []GachaPullHistory{}, Mats: map[string]int{"mat_r": 0, "mat_sr": 0, "mat_ssr": 0, "shard_dust": 0}, GemInventory: map[string]int{}, ChipInventory: map[string]int{}, Sigils: map[string]*GachaSigil{}}
-	s.VoyageEdition = 1
+	s.accountCreatedAt = now.UnixMilli()
+	s.VoyageEdition = 2
 	s.Teams = [][]string{slices.Clone(s.Squad), {}, {}, {}}
 	s.TeamOn = 1
 	for _, id := range s.Squad {
@@ -293,12 +306,16 @@ func dedupeGachaTeams(s *GachaGameState) {
 	s.Squad = slices.Clone(s.Teams[s.TeamOn-1])
 }
 func regenGachaState(s *GachaGameState, now time.Time) {
+	syncGachaCheckin(s, now)
 	if s.Daily.Date != gachaDay(now) {
 		archiveGachaContract(s, now)
 		if len(s.Daily.Date) != len(time.DateOnly) || s.Daily.Date[:7] != gachaDay(now)[:7] {
 			s.Checkins = nil
 		}
 		s.Daily = GachaGameDaily{Date: gachaDay(now)}
+	}
+	if s.Checkins[s.Daily.Date] == nil {
+		s.Daily.CheckinBonus = checkinGoldBonus(s.CheckinStreak+1, HasStarPass(s))
 	}
 	nowMS := now.UnixMilli()
 	if s.Stamina >= s.StaminaMax {

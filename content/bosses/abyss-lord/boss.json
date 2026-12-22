@@ -1,18 +1,48 @@
 {
-  "name": "深渊主宰",
+  "name": "逆时守钟人·弥夜",
   "img": "content/bosses/abyss-lord/assets/portrait.webp",
   "elem": "time",
   "atkType": "magic",
-  "hpM": 3.2,
-  "atkM": 1.5,
-  "defM": 1.5,
-  "spd": 110,
+  "hpM": 6.8,
+  "atkM": 1.72,
+  "defM": 1.8,
+  "spd": 132,
   "boss": true,
   "id": "abyss-lord",
   "battleImg": "content/bosses/abyss-lord/assets/portrait-cut.webp",
+  "skillName": "第十三声钟",
+  "effect": "全体 105% 伤害，命中减 20 怒气。",
+  "lore": "她曾是匙柄街的值夜人。星落时她偷走了一秒，把整条街藏进钟摆两端的缝隙。",
+  "escorts": [
+    "golem",
+    "mage"
+  ],
   "legacyImages": {
     "assets/gen/enemy-boss.webp": "content/bosses/abyss-lord/assets/portrait.webp",
     "assets/gen/enemy-boss-cut.webp": "content/bosses/abyss-lord/assets/portrait-cut.webp",
     "assets/enemy-boss-cut.webp": "content/bosses/abyss-lord/assets/legacy-cut.webp"
-  }
+  },
+  "normalName": "回针",
+  "normalEffect": "单体 100% 伤害，命中减 10 怒气。",
+  "tactic": "首次降至半血时挡住这次行动的剩余伤害，裂钟后满怒并获得 12% 生命护盾。若本轮尚未出手，她会抢先行动。提前禁魔，或等她出手后再打破钟盘。",
+  "phase": {
+    "name": "裂时黑日·弥夜",
+    "title": "第二形态 · 裂时",
+    "img": "content/bosses/abyss-lord/assets/phase-two.webp",
+    "battleImg": "content/bosses/abyss-lord/assets/phase-two-cut.webp",
+    "fxColor": "#71ebff",
+    "fxAccent": "#f98aff",
+    "ultSeal": "止时",
+    "motif": "fracture",
+    "normalName": "裂刻双刃",
+    "normalEffect": "连续两次斩击同一目标，每击 75% 伤害，穿透 20% 防御。",
+    "skillName": "万籁止时",
+    "effect": "全体 140% 伤害，尝试使出手前怒气最高者禁魔 1 次行动。",
+    "lore": "黑日裂开，钟楼里响起上千声“到”。一直替街坊答到的弥夜终于听见了他们自己的声音。"
+  },
+  "faction": "子午钟楼",
+  "fxColor": "#ab81ff",
+  "fxAccent": "#ffce84",
+  "ultSeal": "逆时",
+  "motif": "chime"
 }

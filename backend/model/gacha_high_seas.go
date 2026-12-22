@@ -14,7 +14,6 @@ var highSeasData []byte
 type highSeasRegion struct {
 	Level                                          int
 	Name, Landmark, Element, Mechanic, Card, Guard string
-	Story, Hard, Nightmare                         []string
 	Scales                                         map[string]highSeasScale
 	ApproachScales                                 map[string]highSeasScale `json:"approach_scales"`
 }
@@ -39,7 +38,7 @@ func addHighSeasChapters(book *GachaVoyageCatalog) {
 		previous := book.Chapters[number-2]
 		chapter := GachaVoyageChapter{ID: fmt.Sprintf("c%d", number), Name: region.Name, Landmark: region.Landmark, Routes: map[string][]string{}, Chests: map[string][]GachaVoyageChest{}}
 		for tier, mode := range []string{"story", "hard", "nightmare"} {
-			names := [][]string{region.Story, region.Hard, region.Nightmare}[tier]
+			names := gachaMigration.Chapters[index].Routes[mode]
 			scale := scales[tier]
 			if local, ok := region.Scales[mode]; ok {
 				if local.HP <= 0 || local.Atk <= 0 || local.Def <= 0 {
@@ -83,8 +82,10 @@ func addHighSeasChapters(book *GachaVoyageCatalog) {
 				point.Prize = []GachaVoyagePrize{{"gold", 110 + index*12 + tier*90}, {"training_ink", 3 + index + tier}}
 				switch tier {
 				case 0:
-					point.Prize = append(point.Prize, GachaVoyagePrize{[]string{"gear_plate", "gear_thread", "effort_stone"}[node], 3 + index})
-					point.Prize = append(point.Prize, voyageBreakMaterialDrops(region.Level, node)...)
+					// Repeat the existing three drop groups in extended chapters.
+					group := node % 3
+					point.Prize = append(point.Prize, GachaVoyagePrize{[]string{"gear_plate", "gear_thread", "effort_stone"}[group], 3 + index})
+					point.Prize = append(point.Prize, voyageBreakMaterialDrops(region.Level, group)...)
 				case 1:
 					point.Prize = append(point.Prize, GachaVoyagePrize{"gear_rivet", 3 + index}, GachaVoyagePrize{"break_seal", 1 + index/2})
 				case 2:

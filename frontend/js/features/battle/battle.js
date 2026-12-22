@@ -43,6 +43,19 @@ async function resumeBattle(run, starting, confirmedResult = null) {
   const prepare = (u, index, side) => ({ ...u, ...battleStatusFields(u), uid: u.uid || side[0] + index, side, slot: report.version >= 2 ? u.slot : index, girl: GIRLS.find(g => g.id === u.girlId) });
   const allies = report.allies.map((u, index) => prepare(u, index, "ally"));
   const waves = report.waves.map(wave => wave.map((u, index) => prepare(u, index, "enemy")));
+  for (const enemy of waves.flat()) {
+    if (enemy.monsterId || enemy.girlId || typeof ENEMY_TPL === 'undefined') continue;
+    const entry = ENEMY_TPL.find(t => t.img === enemy.img && t.name === enemy.name);
+    if (!entry) continue;
+    enemy.bellEntry = entry;
+    setBellAppearance(enemy, entry);
+    if (entry.phase && report.events.some(e => e.src === enemy.uid && e.skill_key === 'bell-unwind' && waves[e.wave ?? 0]?.includes(enemy))) {
+      enemy.bellPhase = 1;
+      enemy.title = '第一形态 · 守钟';
+      const nextForm = new Image();
+      nextForm.src = unitAsset(entry.phase.battleImg);
+    }
+  }
   // The opening star-crown event belongs to the recorded fighter. Enemy UIDs
   // may be reused by the next wave, while allies carry over between waves.
   for (const event of report.events) {
@@ -136,6 +149,14 @@ function destroyBattleEffects(battle) {
   if (BAT === battle) clearStarCrownBanner();
 }
 const cutOf = src => unitAsset(src).replace(/\.webp$/, "-cut.webp");
+function setBellAppearance(unit, form) {
+  for (const key of ['battleImg','fxColor','fxAccent','ultSeal','motif','skillName']) unit[key] = form[key];
+  unit.title = form.title || form.faction;
+  if (form !== unit.bellEntry) {
+    unit.img = form.img;
+    unit.name = form.name;
+  }
+}
 function validBattleFormation(units, version = 0) {
   if (!Array.isArray(units) || !units.length || units.length > 6) return false;
   const slots = units.map((unit, index) => version >= 2 ? unit.slot : index);
@@ -334,7 +355,10 @@ function renderBossHud(battle) {
   if (hpText)
     hpText.textContent = `${boss.hp.toLocaleString()} / ${boss.maxHp.toLocaleString()}`;
   const layerEl = hud.querySelector(".boss-layers");
-  if (layerEl) layerEl.textContent = boss.alive ? `×${layers}` : "击破";
+  if (layerEl) {
+    const phase = boss.bellPhase === 2 ? 'Ⅱ 裂时' : boss.bellPhase === 1 ? 'Ⅰ 守钟' : '';
+    layerEl.textContent = boss.alive ? phase || `×${layers}` : '击破';
+  }
 
   const fill = hud.querySelector(".boss-hp-fill");
   const trail = hud.querySelector(".boss-hp-trail");
@@ -500,7 +524,7 @@ function battleSceneImage(stage) {
   const migration = globalThis.MigrationUI?.scene(stage);
   if (migration) return migration;
   // Stage cards contain decorative frames; battlefields need a wide ground plane.
-  return /(?:^|\/)d05-tide\.webp(?:[?#]|$)/.test(stage?.img || "") ? "assets/d05-tide.webp" : "assets/d06-observatory.webp";
+  return /(?:^|\/)d05-tide\.webp(?:[?#]|$)/.test(stage?.img || "") ? "assets/d05-tide.webp" : "assets/ui/module-replica/harbor/sanctum.webp";
 }
 function renderBattle() {
   destroyFormationEffects(BAT);
@@ -554,6 +578,13 @@ function toggleBattleLog() {
 function updateUnit(u) {
   const el = document.getElementById("u-" + u.uid);
   if (!el) return;
+  if (u.bellPhase === 2 && u.bellEntry?.phase && el.dataset.bellPhase !== '2') {
+    el.dataset.bellPhase = '2';
+    el.style.setProperty('--fx-c', u.fxColor);
+    el.querySelector('.u-face').src = u.battleImg;
+    el.querySelector('.u-name').textContent = u.name;
+    el.querySelector('.hp-bar').setAttribute('aria-label', u.name + '生命');
+  }
   const hpPct = Math.max(0, (u.hp / u.maxHp) * 100);
   const shieldPct =
     u.shield > 0 ? Math.min(100, (u.shield / u.maxHp) * 100) : 0;
@@ -575,10 +606,11 @@ function updateUnit(u) {
   if (u.boss && BAT) renderBossHud(BAT);
 }
 
-function batLog(msg) {
+function batLog(msg, actor) {
   BAT.log.push(msg);
   const el = document.querySelector("#battle-log .bl-lines");
-  el.insertAdjacentHTML("beforeend", "<p>" + msg + "</p>");
+  const face = actor && unitAsset(actor.girl?.img || actor.img);
+  el.insertAdjacentHTML("beforeend", `<p>${face ? `<img src="${esc(face)}" alt="" loading="lazy">` : ""}<span>${msg}</span></p>`);
   if (!el.closest("[hidden]")) el.scrollTop = el.scrollHeight;
 }
 /* 顶部战斗 HUD：关卡名、类型、波次点 */
@@ -937,6 +969,9 @@ function applyBattleSnapshot(battle, unit, snapshot, event, animate) {
 }
 function mergeBattleEvent(battle, event, animate = false) {
   battle.round = battle.rounds = event.round;
+  if (event.skill_key === 'bell-unwind' && battle.turnOrder?.includes(event.src) && !battle.actedUids?.includes(event.src)) {
+    battle.turnOrder = [event.src, ...battle.turnOrder.filter(uid => uid !== event.src)];
+  }
   // Validate the complete server position update before moving any DOM nodes.
   const next = new Map((event.units || []).map(snapshot => [snapshot.uid,snapshot]));
   for (const team of [battle.allies,battle.waves[battle.waveIdx]]) {
@@ -952,6 +987,7 @@ function mergeBattleEvent(battle, event, animate = false) {
       moved ||= slot !== unit.slot || replaced;
       applyBattleSnapshot(battle, unit, snapshot, event, animate);
       Object.assign(unit, snapshot.identity, { slot, girlId });
+      if (unit.bellPhase === 2 && unit.bellEntry?.phase) setBellAppearance(unit, unit.bellEntry.phase);
       if (replaced) {
         unit.girl = GIRLS.find(g => g.id === girlId);
         unit.starCrown = false;
@@ -1142,23 +1178,33 @@ async function playServerBattle(battle) {
     try {
       if (src) {
         document.getElementById("u-" + src.uid)?.classList.add("acting");
-        const color = src.girl?.fxColor || (src.side === "ally" ? "#ffd76e" : "#ff8a8a");
+        const color = src.girl?.fxColor || src.fxColor || (src.side === "ally" ? "#ffd76e" : "#ff8a8a");
+        if (event.skill_key === 'bell-unwind' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+          const scene = document.getElementById('battle-scene').getBoundingClientRect();
+          const actor = document.getElementById('u-' + src.uid)?.getBoundingClientRect();
+          if (actor && scene.width) {
+            const x = actor.left + actor.width / 2 - scene.left, y = actor.top + actor.height / 2 - scene.top;
+            battle.vfx?.spawnScreenShatter?.(x, y, color, .65);
+            battle.vfx?.spawnAuraPulse?.(x, y, src.bellEntry?.phase?.fxColor, '#ffcb75', 3, .95);
+            window.BattleSFX?.play('boss');
+          }
+        }
         if (event.skipped || event.waited) {
           const reasons = { frozen: "冰冻", stunned: "眩晕", sleep: "沉睡", backlash: "反噬", "no-target": "无目标" };
           const label = event.waited ? "等待" : (reasons[event.reason] || "无法行动");
-          batLog(esc(src.name) + " · " + label);
+          batLog(esc(src.name) + " · " + label, src);
           floatText(src, label, "debuff");
         } else if (crown) {
           if (event.skill && !event.passive && !["action", "summon"].includes(event.kind)) castAnim(src);
-        } else if (event.passive || event.synergy) batLog(esc(src.name) + " · 【" + esc(event.skill_name) + "】");
-        else if (event.kind === "ailment") batLog(esc(src.name) + " 受到" + (window.FrostStatusVfx?.classifyAilment(event)?.label || "持续") + "伤害");
+        } else if (event.passive || event.synergy) batLog(esc(src.name) + " · 【" + esc(event.skill_name) + "】", src);
+        else if (event.kind === "ailment") batLog(esc(src.name) + " 受到" + (window.FrostStatusVfx?.classifyAilment(event)?.label || "持续") + "伤害", src);
         else if (event.skill) {
-          batLog(esc(src.name) + " 发动【" + esc(event.skill_name) + "】");
+          batLog(esc(src.name) + " 发动【" + esc(event.skill_name) + "】", src);
           if (!["action", "summon"].includes(event.kind)) { castAnim(src); skillBanner(event.skill_name); await battleDelay(battle, 300); }
         } else {
           const target = (event.targets || []).find(t => t.damage > 0 || t.absorbed > 0);
           const dst = target && battleUnit(battle, target.uid);
-          if (dst) batLog(esc(src.name) + " 攻击 " + esc(dst.name));
+          if (dst) batLog(esc(src.name) + " 攻击 " + esc(dst.name), src);
         }
         if (window.BattleMotion && !event.skipped && !event.waited && ["action", "summon"].includes(event.kind)) {
           const units = (event.units || []).map(u => ({ ...u, slot: u.position ?? u.slot, formation: u.combatState?.formation }));
@@ -1279,7 +1325,7 @@ function showBattleScroll(battle, {title, win, draw, seal, stars, details = '', 
   showModal(`<section class="battle-result-scroll"><div class="result-seal ${win ? 'is-win' : 'is-lose'}" aria-hidden="true">${esc(seal || (draw ? '平' : win ? '胜' : '败'))}</div>
     <p class="result-kicker">${esc(battle.stage.name)} · 战斗结算</p><h2 class="${win ? 'is-win' : 'is-lose'}">${esc(title)}</h2>${rating}
     <div class="res-cond"><span>存活 ${alive}/${total}</span><span>${rounds} 回合</span><span>波次 ${battle.waveIdx + 1}/${battle.waves.length}</span></div>
-    <div class="res-party">${party}</div>${details}${drops ? `<ul class="drop-list">${battleDropLedger(drops)}</ul>` : ''}
+    <div class="res-party">${party}</div><div class="res-details">${details}</div>${drops ? `<ul class="drop-list">${battleDropLedger(drops)}</ul>` : ''}
     <div class="modal-btns"><button type="button" onclick="closeModal()">查看战场</button>${actions}</div></section>`);
 }
 

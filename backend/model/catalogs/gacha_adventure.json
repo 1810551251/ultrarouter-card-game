@@ -56,10 +56,7 @@
     "15": {
       "rarity": "SSR",
       "amount": 4,
-      "cards": [
-        "c04",
-        "c07"
-      ]
+      "pool": "non_world_ssr"
     }
   },
   "materials": [

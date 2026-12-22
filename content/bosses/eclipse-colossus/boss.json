@@ -1,0 +1,26 @@
+{
+  "id": "eclipse-colossus",
+  "boss": true,
+  "img": "content/bosses/eclipse-colossus/assets/portrait.webp",
+  "battleImg": "content/bosses/eclipse-colossus/assets/portrait-cut.webp",
+  "name": "星蚀巨像·昼空",
+  "elem": "star",
+  "atkType": "heavy",
+  "hpM": 8.15,
+  "atkM": 1.81,
+  "defM": 2.1,
+  "spd": 114,
+  "skillName": "黑日归零",
+  "effect": "对全体造成 115% 伤害，穿透 25% 防御。自身生命不高于一半时改为 145% 伤害。",
+  "escorts": [
+    "golem",
+    "cinder"
+  ],
+  "lore": "钟楼的铜人曾替人报晓。弥夜偷走一秒后，它胸中的太阳缺了一块。它每周换一种星光，想把缺口补上。",
+  "tactic": "先用减怒拖住巨像，半血前攒好爆发与全队护盾。",
+  "faction": "黑日观测台",
+  "fxColor": "#ffbd56",
+  "fxAccent": "#c992ff",
+  "ultSeal": "日蚀",
+  "motif": "eclipse"
+}

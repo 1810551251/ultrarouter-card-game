@@ -55,10 +55,10 @@ func TestGachaCaptainXPTracksActualStaminaDebitsAndIssuedRuns(t *testing.T) {
 	stage := &GachaStage{Cost: 6, Exp: 2000}
 	snapshot := GachaRunSnapshot{RulesVersion: gachaStaminaXPVersion}
 	require.NoError(t, spendGachaStamina(state, stage.Cost, now, &snapshot.StaminaDrops))
-	assert.Equal(t, 114, state.Stamina)
+	assert.Equal(t, 126, state.Stamina)
 	assert.Equal(t, GachaCaptain{Level: 2, XP: 5}, *state.Captain)
 	regenGachaState(state, now.Add(time.Hour))
-	assert.Equal(t, 120, state.Stamina)
+	assert.Equal(t, 126, state.Stamina)
 	for _, won := range []bool{true, false} {
 		result := &GachaFinishResult{Win: won}
 		settleGachaCaptainRun(state, stage, &snapshot, result)
@@ -341,4 +341,20 @@ func TestGachaCaptainNewRoutesDoNotRewardDestructiveOrCosmeticActions(t *testing
 	regenGachaState(state, now.AddDate(0, 0, 1))
 	require.NoError(t, syncGachaCaptain(state))
 	require.Equal(t, map[string]int{"rollcall": 1}, state.Daily.CaptainLog.Progress)
+}
+
+func TestGachaCaptainMultiLevelStamina(t *testing.T) {
+	s := newGachaState(time.Now())
+	var drops []string
+	grantGachaCaptainXP(s, gachaCaptainCost(1)+gachaCaptainCost(2), &drops)
+	require.Equal(t, 3, s.Captain.Level)
+	require.Equal(t, 120+12+13, s.Stamina)
+	require.Zero(t, s.Mats["stamina_pack_120"])
+	require.Contains(t, drops, "升级奖励 · 体力 +25")
+	s.Captain.Level = gachaCatalog.Growth.MaxLevel - 1
+	grantGachaCaptainXP(s, gachaCaptainCost(s.Captain.Level)+15, &drops)
+	expected := 145 + 10 + gachaCatalog.Growth.MaxLevel
+	require.Equal(t, expected, s.Stamina)
+	grantGachaCaptainXP(s, 100000, &drops)
+	require.Equal(t, expected, s.Stamina)
 }

@@ -1,0 +1,21 @@
+{
+  "id": "quill",
+  "boss": false,
+  "img": "content/enemies/quill/assets/portrait.webp",
+  "battleImg": "content/enemies/quill/assets/portrait-cut.webp",
+  "name": "折页夜鸦",
+  "elem": "dark",
+  "atkType": "ranged",
+  "hpM": 0.86,
+  "atkM": 1.13,
+  "defM": 0.84,
+  "spd": 129,
+  "skillName": "朱笔销名",
+  "effect": "袭击护盾最厚的可选目标，造成 135% 伤害。命中后撕去其剩余护盾的 40%，可被嘲讽拦截。",
+  "lore": "鸦翼是从夜校点名册撕下来的。把它迎光举起，就能读到老师藏在纸缝里的求救信。",
+  "faction": "墨契族",
+  "fxColor": "#ee575a",
+  "fxAccent": "#ffdea3",
+  "ultSeal": "封缄",
+  "motif": "ink"
+}

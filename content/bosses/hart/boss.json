@@ -1,0 +1,26 @@
+{
+  "name": "万灯鹿王·青晞",
+  "img": "content/bosses/hart/assets/portrait.webp",
+  "elem": "plant",
+  "atkType": "magic",
+  "hpM": 6.55,
+  "atkM": 1.62,
+  "defM": 1.7,
+  "spd": 116,
+  "boss": true,
+  "id": "hart",
+  "battleImg": "content/bosses/hart/assets/portrait-cut.webp",
+  "skillName": "春夜回灯",
+  "effect": "全体受到 85% 伤害。每名存活随从让鹿王回复 5% 生命。",
+  "lore": "每枚角灯都照着一条回家的路。黑日升起以后，它开始把旅人带回出发的清晨。",
+  "escorts": [
+    "wolf",
+    "lantern-wisp"
+  ],
+  "tactic": "先熄萤烛的灯，再收掉猎犬，鹿王就无法借随从回血。",
+  "faction": "雾森灯庭",
+  "fxColor": "#5ce3ae",
+  "fxAccent": "#ffdf85",
+  "ultSeal": "回灯",
+  "motif": "ward"
+}

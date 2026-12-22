@@ -122,7 +122,7 @@ func bountyShardSource(girl *GachaGirl) string {
 	return ""
 }
 
-func bountyOffers() []GachaShopItem {
+func bountyOffers(now time.Time) []GachaShopItem {
 	offers := []GachaShopItem{
 		{ID: "bounty_gem_purple", Resource: "gem_choice_chest_purple", Amount: 1, Price: 3000, Limit: 1},
 		{ID: "bounty_gem_gold", Resource: "gem_choice_chest_gold", Amount: 1, Price: 8000, Limit: 1},
@@ -132,10 +132,21 @@ func bountyOffers() []GachaShopItem {
 		{ID: "bounty_chip_red", Resource: "chip_choice_chest_red", Amount: 1, Price: 30000, Limit: 1},
 	}
 	prices := map[string]int{"B": 100, "A": 200, "R": 300, "S": 500, "SR": 1000, "SSR": 2500}
+	pools := map[string][]string{}
 	for _, girl := range gachaCatalog.Girls {
-		if bountyShardSource(&girl) != "" && prices[girl.Rarity] > 0 {
-			offers = append(offers, GachaShopItem{ID: "bounty:" + girl.ID, Resource: "shard:" + girl.ID, Amount: 5, Price: prices[girl.Rarity], Limit: 4})
+		if prices[girl.Rarity] > 0 && bountyShardSource(&girl) != "" {
+			pools[girl.Rarity] = append(pools[girl.Rarity], girl.ID)
 		}
+	}
+	// Both the listing and checkout derive the same six slots for this week.
+	for _, rarity := range []string{"SSR", "SR", "S", "R", "A", "B"} {
+		pool := pools[rarity]
+		if len(pool) == 0 {
+			continue
+		}
+		rng := dispatchRNG(dispatchSeed("bounty-shop", gachaWeekKey(now), rarity))
+		id := pool[rng.IntN(len(pool))]
+		offers = append(offers, GachaShopItem{ID: "bounty:" + id, Resource: "shard:" + id, Amount: 5, Price: prices[rarity], Limit: 4})
 	}
 	return offers
 }
@@ -254,6 +265,9 @@ func applyGachaBountyAction(userID int, in GachaActionIntent, now time.Time) (*G
 		if replay, err := gachaReplayResult(tx, userID, in.RequestID, hash, out); replay || err != nil {
 			return err
 		}
+		if err := checkGachaAccess(s, in); err != nil {
+			return err
+		}
 		if err := syncGachaBounty(s, now); err != nil {
 			return err
 		}
@@ -261,7 +275,7 @@ func applyGachaBountyAction(userID int, in GachaActionIntent, now time.Time) (*G
 			if *in.Choice != gachaDay(now) {
 				return ErrGachaBounty
 			}
-			offers := bountyOffers()
+			offers := bountyOffers(now)
 			index := slices.IndexFunc(offers, func(o GachaShopItem) bool { return o.ID == *in.ItemID })
 			if index < 0 {
 				return ErrGachaIntent
@@ -381,7 +395,7 @@ func GetGachaBounty(userID int, now time.Time) (*GachaBountyView, error) {
 	v := &GachaBountyView{}
 	err := gachaTransaction(func(tx *gorm.DB) error {
 		// Enrollment or opponent may disappear between attempts after rollback.
-		*v = GachaBountyView{Day: GachaBountyDay{Day: day, Status: "open", WaitSeconds: gachaBountyRules.WaitSeconds, RuleVersion: gachaBountyRules.Version}, ServerNow: now.UnixMilli(), Cutoff: cutoff.UnixMilli(), Start: start.UnixMilli(), LockAt: start.Add(-30 * time.Second).UnixMilli(), Settlement: settlement.UnixMilli(), Board: []GachaBountyEntry{}, History: []GachaBountyMatch{}, Rewards: gachaBountyRewards, Offers: bountyOffers()}
+		*v = GachaBountyView{Day: GachaBountyDay{Day: day, Status: "open", WaitSeconds: gachaBountyRules.WaitSeconds, RuleVersion: gachaBountyRules.Version}, ServerNow: now.UnixMilli(), Cutoff: cutoff.UnixMilli(), Start: start.UnixMilli(), LockAt: start.Add(-30 * time.Second).UnixMilli(), Settlement: settlement.UnixMilli(), Board: []GachaBountyEntry{}, History: []GachaBountyMatch{}, Rewards: gachaBountyRewards, Offers: bountyOffers(now)}
 		if err := settleGachaBounty(tx, now); err != nil {
 			return err
 		}

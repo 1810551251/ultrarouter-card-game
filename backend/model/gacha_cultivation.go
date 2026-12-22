@@ -78,7 +78,16 @@ type GachaIndividualRules struct {
 	Stats          []GachaIndividualStat `json:"stats"`
 }
 
+// Extra multipliers for HP and both attack and defense channels, in basis points.
+type GachaPrimaryGrowthRules struct {
+	StarMaxBPS        int `json:"star_max_bps"`
+	IVPointBPS        int `json:"iv_point_bps"`
+	AwakeningPointBPS int `json:"awakening_point_bps"`
+	AwakeningRingBPS  int `json:"awakening_ring_bps"`
+}
+
 type GachaCultivationRules struct {
+	PrimaryGrowth          GachaPrimaryGrowthRules           `json:"primary_growth"`
 	RoleAwakening          GachaRoleAwakeningRules           `json:"role_awakening"`
 	StarGrowth             GachaStarGrowthRules              `json:"star_growth"`
 	AdvancedShards         map[string][]int                  `json:"advanced_shards,omitempty"` // Pre-ledger rebirth only.
@@ -86,6 +95,9 @@ type GachaCultivationRules struct {
 	AdvancedMatMultiplier  []int                             `json:"advanced_mat_multiplier"`
 	PotentialStars         []int                             `json:"potential_stars"`
 	PotentialMats          []int                             `json:"potential_mats"`
+	PotentialLevelXP       []int                             `json:"potential_level_xp"`
+	PotentialStoneXP       map[string]int                    `json:"potential_stone_xp"`
+	PotentialLevelBPS      int                               `json:"potential_level_bps"`
 	PotentialPerNode       int                               `json:"potential_per_node"`
 	WeaponOre              []int                             `json:"weapon_ore"`
 	WeaponCores            []int                             `json:"weapon_cores"`
@@ -120,6 +132,22 @@ var gachaCultivation = func() GachaCultivationRules {
 	var rules GachaCultivationRules
 	if err := common.Unmarshal(gachaCultivationJSON, &rules); err != nil {
 		panic(err)
+	}
+	if len(rules.PotentialLevelXP) == 0 || rules.PotentialLevelBPS <= 0 || len(rules.PotentialStoneXP) != 2 || rules.PotentialStoneXP["potential_xp_1"] <= 0 || rules.PotentialStoneXP["potential_xp_2"] <= rules.PotentialStoneXP["potential_xp_1"] {
+		panic("invalid potential upgrade rules")
+	}
+	previous := 0
+	for _, cost := range rules.PotentialLevelXP {
+		if cost <= previous {
+			panic("potential XP must increase per level")
+		}
+		previous = cost
+	}
+	growth := rules.PrimaryGrowth
+	for _, bps := range []int{growth.StarMaxBPS, growth.IVPointBPS, growth.AwakeningPointBPS, growth.AwakeningRingBPS} {
+		if bps <= 0 || bps > 10000 {
+			panic("invalid primary growth multiplier")
+		}
 	}
 	if !validGachaStarGrowthRules(rules.StarGrowth) {
 		panic("invalid star growth rules")
@@ -277,7 +305,7 @@ func freezeGachaRoster(state *GachaGameState) ([]byte, error) {
 		id := state.Dispatch.Active
 		roster.Dispatch = &GachaDispatchState{Active: id, Relics: map[string]bool{id: state.Dispatch.Relics[id]}}
 	}
-	return common.Marshal(gachaFrozenRoster{&roster, gachaPowerVersion})
+	return common.Marshal(gachaFrozenRoster{&roster, state.rosterPowerVersion()})
 }
 
 func thawGachaRoster(document GachaDocument) (*GachaGameState, error) {
@@ -308,13 +336,22 @@ func decodeGachaRoster(document GachaDocument, defaultVersion int) (*GachaGameSt
 		roster.previousReform = true
 	case 10:
 		roster.previousStarGrowth = true
-	case 11, gachaStarRoutesVersion, gachaRoleAwakeningVersion, gachaEquipmentRestoreVersion, gachaPowerVersion:
+	case 11, gachaStarRoutesVersion, gachaRoleAwakeningVersion, gachaEquipmentRestoreVersion, gachaPrePrimaryVersion, gachaPrimaryGrowthVersion, gachaPowerVersion:
 	default:
 		return nil, ErrGachaRunState
 	}
+	roster.previousPrimaryGrowth = roster.PowerVersion < gachaPrimaryGrowthVersion
 	roster.previousBalance = roster.PowerVersion < gachaStarRoutesVersion
 	roster.previousTalent = roster.PowerVersion < gachaRoleAwakeningVersion
 	restoreRosterEquipment(roster.GachaGameState)
+	roster.previousEquipmentGrowth = roster.PowerVersion < gachaEquipmentGrowthVersion
+	if roster.previousEquipmentGrowth {
+		for _, card := range roster.Girls {
+			if card != nil {
+				card.previousEquipmentGrowth = true
+			}
+		}
+	}
 	return roster.GachaGameState, nil
 }
 
@@ -432,7 +469,7 @@ func (collection gachaCollection) stats(id string, own *GachaOwnedGirl, hp, atk,
 	apply("hp", min(f.cap(float64(gachaCultivation.BondCap)), float64(bond.HP)*f.B))
 	apply("atk", min(f.cap(float64(gachaCultivation.BondCap)), float64(bond.Atk)*f.B))
 	apply("def", min(f.cap(float64(gachaCultivation.BondCap)), float64(bond.Def)*f.B))
-	potential := 1 + float64(own.Potential*gachaCultivation.PotentialPerNode)*f.A/100
+	potential := 1 + float64(gachaPotentialBPS(own))*f.A/10000
 	hp, atk, def = hp*potential, atk*potential, def*potential
 	rune := gachaCultivation.Engravings[own.WeaponRune]
 	amount := rune.Value

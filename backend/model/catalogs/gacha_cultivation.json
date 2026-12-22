@@ -1,4 +1,10 @@
 {
+  "primary_growth": {
+    "star_max_bps": 1200,
+    "iv_point_bps": 40,
+    "awakening_point_bps": 40,
+    "awakening_ring_bps": 120
+  },
   "star_growth": {
     "routes": {
       "c01": [{"star":2,"stat":"spAtk","percent":5},{"star":3,"stat":"spd","percent":3},{"star":4,"stat":"cr","percent":3},{"star":5,"stat":"hp","percent":4},{"star":6,"stat":"spAtk","percent":6},{"star":7,"stat":"cd","percent":6},{"star":8,"stat":"spAtk","percent":5},{"star":9,"stat":"spd","percent":4},{"star":10,"stat":"cr","percent":4},{"star":11,"stat":"hp","percent":5},{"star":12,"stat":"spAtk","percent":8}],
@@ -744,15 +750,7 @@
       }
     }
   },
-  "advanced_awakening": [
-    1,
-    2,
-    3,
-    3,
-    3,
-    3,
-    3
-  ],
+  "advanced_awakening": [0, 0, 0, 0, 0, 0, 0],
   "advanced_mat_multiplier": [
     2,
     3,
@@ -779,6 +777,9 @@
     32
   ],
   "potential_per_node": 1,
+  "potential_level_xp": [40, 80, 120, 160, 200, 240, 280, 320, 360],
+  "potential_stone_xp": {"potential_xp_1": 10, "potential_xp_2": 50},
+  "potential_level_bps": 50,
   "weapon_ore": [
     3,
     4,

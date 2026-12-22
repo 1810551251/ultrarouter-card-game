@@ -36,7 +36,7 @@ func TestCalendarCheckinDayAndMonth(t *testing.T) {
 	rewardRoll := 0
 	reward, ok := gachaCheckinRewardAt(rewardRoll)
 	require.True(t, ok)
-	require.NoError(t, claimGachaCheckinWithRolls(s, day, out, now, rewardRoll, gachaCheckinCritChance, 0))
+	require.NoError(t, claimGachaCheckinWithRolls(s, day, out, now, rewardRoll, gachaCheckinCritChance))
 	require.Len(t, s.Checkins[day], 2)
 	require.Equal(t, before+1000*gachaGoldUnit, s.Gold)
 	require.Equal(t, reward.Amount, s.Checkins[day][reward.ID])
@@ -63,8 +63,8 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 	}
 	require.Equal(t, gachaCheckinRewardRollRange, totalWeight)
 	require.Equal(t, map[string]int{
-		"chip_xp_1": 1308, "gem_xp_1": 1307, "curio_xp_1": 1307, "training_ink": 1307,
-		"forge_ore": 1307, "training_manual": 1307, "gear_rivet": 1307,
+		"chip_xp_1": 1208, "gem_xp_1": 1207, "curio_xp_1": 1207, "training_ink": 1207,
+		"forge_ore": 1207, "training_manual": 1207, "gear_rivet": 1207, "gear_material_box": 700,
 		"limited_ticket": 50, "permits": 200, "gem_ticket": 200, "chip_ticket": 200, "curio_ticket": 200,
 	}, weights)
 	require.Less(t, weights["limited_ticket"]*100, totalWeight, "limited ticket must stay under 1%%")
@@ -105,9 +105,12 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 		wantAmount int
 	}{
 		{name: "common", rewardID: "chip_xp_1", critRoll: 10, wantAmount: 5},
-		{name: "star pass common", rewardID: "gem_xp_1", starPass: true, critRoll: 10, wantAmount: 6},
-		{name: "star pass adds one voucher", rewardID: "limited_ticket", starPass: true, critRoll: 10, wantAmount: 2},
-		{name: "critical doubles pass voucher", rewardID: "curio_ticket", starPass: true, critRoll: gachaCheckinCritChance - 1, wantAmount: 4},
+		{name: "star pass common", rewardID: "gem_xp_1", starPass: true, critRoll: 10, wantAmount: 7},
+		{name: "star pass adds two vouchers", rewardID: "limited_ticket", starPass: true, critRoll: 10, wantAmount: 3},
+		{name: "critical doubles pass voucher", rewardID: "curio_ticket", starPass: true, critRoll: gachaCheckinCritChance - 1, wantAmount: 6},
+		{name: "ordinary equipment material box", rewardID: "gear_material_box", critRoll: 10, wantAmount: 1},
+		{name: "equipment bonus", rewardID: "gear_material_box", starPass: true, critRoll: 10, wantAmount: 53},
+		{name: "equipment critical", rewardID: "gear_material_box", starPass: true, critRoll: 0, wantAmount: 56},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -121,10 +124,25 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 			}
 			beforeGold := state.Gold
 			out := &GachaActionResult{}
-			require.NoError(t, claimGachaCheckinWithRolls(state, day, out, now, findRoll(test.rewardID), test.critRoll, 99))
+			require.NoError(t, claimGachaCheckinWithRolls(state, day, out, now, findRoll(test.rewardID), test.critRoll))
 			require.Equal(t, beforeGold+1000*gachaGoldUnit, state.Gold)
 			require.Equal(t, test.wantAmount, state.Checkins[day][test.rewardID])
-			require.Len(t, state.Checkins[day], 2)
+			for _, id := range []string{"stellar_core", "gem_choice_chest_stellar", "chip_choice_chest_origin", "curio_choice_chest_apocalypse"} {
+				if test.starPass {
+					require.Equal(t, 5, state.Checkins[day][id])
+					require.Equal(t, 5, state.Mats[id])
+				} else {
+					require.NotContains(t, state.Checkins[day], id)
+					require.Zero(t, state.Mats[id])
+				}
+			}
+			if test.rewardID != "gear_material_box" {
+				if test.starPass {
+					require.Equal(t, 50, state.Mats["gear_material_box"])
+				} else {
+					require.Zero(t, state.Mats["gear_material_box"])
+				}
+			}
 			if test.critRoll < gachaCheckinCritChance {
 				require.Equal(t, gachaCheckinCritMessage, out.Drops[0])
 			} else {
@@ -134,47 +152,79 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 	}
 }
 
-func TestCheckinChestRolls(t *testing.T) {
-	now := time.Date(2028, 2, 28, 12, 0, 0, 0, gameZone)
+func TestCheckinStreakAcrossMonths(t *testing.T) {
+	start := time.Date(2027, 12, 30, 23, 59, 59, 0, gameZone)
 	for _, owned := range []bool{false, true} {
-		counts := map[string]int{}
-		for roll := range gachaCheckinChestRollRange {
-			s := newGachaState(now)
-			s.Mailbox = &GachaMailbox{Redeemed: map[string]bool{gachaStarPassMarker: owned}}
-			day, gold := s.Daily.Date, s.Gold
-			out := &GachaActionResult{}
-			require.NoError(t, claimGachaCheckinWithRolls(s, day, out, now, 0, 0, roll))
-			require.Equal(t, gold+1000*gachaGoldUnit, s.Gold)
-			require.Equal(t, 1000*gachaGoldUnit, s.Checkins[day]["gold"])
-			for id, n := range s.Checkins[day] {
-				if id == "gold" || id == "chip_xp_1" {
-					continue
+		s := newGachaState(start)
+		s.Mailbox = &GachaMailbox{Redeemed: map[string]bool{gachaStarPassMarker: owned}}
+		for day := 1; day <= 100; day++ {
+			at := start.AddDate(0, 0, day-1)
+			regenGachaState(s, at)
+			regenGachaState(s, at)
+			if at.Day() == 1 {
+				require.Empty(t, s.Checkins)
+			}
+			before := s.Gold
+			preview := s.Daily.CheckinBonus
+			require.NoError(t, claimGachaCheckinWithRolls(s, s.Daily.Date, &GachaActionResult{}, at, 0, 0))
+			require.Equal(t, day, s.CheckinStreak)
+			require.Equal(t, before+gachaCheckinGold+preview, s.Gold)
+			require.ErrorIs(t, claimGachaCheckin(s, s.Daily.Date, &GachaActionResult{}, at), ErrGachaCheckin)
+			if day == 2 {
+				require.Equal(t, 25*gachaGoldUnit, preview)
+			}
+			if day == 21 || day > 21 && !owned {
+				require.Equal(t, 500*gachaGoldUnit, preview)
+			}
+			if day == 100 && owned {
+				require.Equal(t, 658*gachaGoldUnit, preview)
+			}
+			if owned {
+				require.Equal(t, day*50, s.Mats["gear_material_box"])
+				for _, id := range gachaCheckinChests {
+					require.Equal(t, day*5, s.Mats[id])
 				}
-				require.Equal(t, 1, n)
-				require.Equal(t, n, s.Mats[id])
-				counts[id]++
 			}
 		}
-		if owned {
-			require.Equal(t, map[string]int{"gem_choice_chest_stellar": 1, "chip_choice_chest_origin": 1, "curio_choice_chest_apocalypse": 1}, counts)
-		} else {
-			require.Empty(t, counts)
-		}
+		next := start.AddDate(0, 0, 101)
+		regenGachaState(s, next)
+		require.Zero(t, s.CheckinStreak)
+		require.Zero(t, s.Daily.CheckinBonus)
+		require.NoError(t, claimGachaCheckinWithRolls(s, s.Daily.Date, &GachaActionResult{}, next, 0, 0))
+		require.Equal(t, 1, s.CheckinStreak)
+		require.Equal(t, gachaCheckinGold, s.Checkins[s.Daily.Date]["gold"])
 	}
 }
 
-func TestCheckinChestCapacity(t *testing.T) {
-	now := time.Now()
-	s := newGachaState(now)
+func TestCheckinLegacyHistoryAndCapacity(t *testing.T) {
+	now := time.Date(2028, 3, 1, 0, 0, 0, 0, gameZone)
+	s := newGachaState(now.Add(-time.Second))
 	s.Mailbox = &GachaMailbox{Redeemed: map[string]bool{gachaStarPassMarker: true}}
-	s.Mats[gachaCheckinChests[0]] = gachaMaxResource
-	gold, amount := s.Gold, s.Mats["chip_xp_1"]
-	out := &GachaActionResult{}
-	require.ErrorIs(t, claimGachaCheckinWithRolls(s, s.Daily.Date, out, now, 0, 0, 0), ErrGachaCapacity)
+	s.Checkins = map[string]map[string]int{
+		"2028-02-26": {"gold": 200},
+		"2028-02-28": {"gold": 1000},
+		"2028-02-29": {"gold": 1000},
+	}
+	regenGachaState(s, now)
 	require.Empty(t, s.Checkins)
-	require.Empty(t, out.Drops)
-	require.Equal(t, gold, s.Gold)
-	require.Equal(t, amount, s.Mats["chip_xp_1"])
+	require.Equal(t, 2, s.CheckinStreak)
+	require.Equal(t, 50*gachaGoldUnit, s.Daily.CheckinBonus)
+	gold := s.Gold
+	claim := func() error {
+		return claimGachaCheckinWithRolls(s, s.Daily.Date, &GachaActionResult{}, now, 0, 0)
+	}
+	for id, qty := range map[string]int{"stellar_core": 5, "gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5, "gear_material_box": 50} {
+		s.Mats[id] = gachaMaxResource - qty + 1
+		require.ErrorIs(t, claim(), ErrGachaCapacity)
+		require.Equal(t, gold, s.Gold)
+		require.Empty(t, s.Checkins)
+		require.Equal(t, 2, s.CheckinStreak)
+		require.Equal(t, "2028-02-29", s.LastCheckin)
+		s.Mats[id] = 0
+	}
+	require.NoError(t, claim())
+	require.Equal(t, 3, s.CheckinStreak)
+	require.Equal(t, gold+1050*gachaGoldUnit, s.Gold)
 }
 
 func TestCalendarGoldRebateBoundariesAndRefund(t *testing.T) {

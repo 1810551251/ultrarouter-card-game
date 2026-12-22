@@ -1,0 +1,21 @@
+{
+  "id": "reef",
+  "boss": false,
+  "img": "content/enemies/reef/assets/portrait.webp",
+  "battleImg": "content/enemies/reef/assets/portrait-cut.webp",
+  "name": "珊瑚执戟使",
+  "elem": "water",
+  "atkType": "magic",
+  "hpM": 1.02,
+  "atkM": 0.98,
+  "defM": 1,
+  "spd": 112,
+  "skillName": "抛锚潮牢",
+  "effect": "以 105% 伤害扫过前排，命中后减速 20%，持续 2 次行动。前排无人时改扫后排。",
+  "lore": "潮钟族用触须结成缆绳。绯澜停歌的那天，它还紧紧攥着一截空空的船舷。",
+  "faction": "潮钟族",
+  "fxColor": "#4ecbeb",
+  "fxAccent": "#ffc3c9",
+  "ultSeal": "潮牢",
+  "motif": "tide"
+}

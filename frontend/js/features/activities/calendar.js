@@ -26,7 +26,7 @@ function goldRebateBanner(active) {
 
 function openCheckinCalendar() {
   if (!requireGame() || battleRunning) return;
-  showModal(`<h3>每日签到</h3><section id="checkin-calendar" data-epoch="${Store.sessionEpoch}"></section>`);
+  showModal(`<h3 data-marina="calendar">每日签到</h3><section id="checkin-calendar" data-epoch="${Store.sessionEpoch}"></section>`);
   const panel = document.getElementById('checkin-calendar');
   panel.onclick = event => {
     const control = event.target.closest('[data-checkin-day], [data-checkin-claim], [data-checkin-sync]');
@@ -77,13 +77,18 @@ function renderCheckinCalendar(panel) {
       <span>${today ? '今天' : index + 1}</span>${state === 'missed' ? '' : rewardChestArt({tier:today ? 3 : 2, state})}${claimed ? '<i aria-hidden="true">✓</i>' : ''}
     </button>`;
   }).join('');
-  const gold = received?.gold ?? 1000;
+  const bonus = SAVE.daily.checkin_bonus || 0;
+  const gold = received?.gold ?? (1000 + bonus);
+  const streak = received ? (SAVE.checkin_streak || 1) : (SAVE.checkin_streak || 0) + 1;
   panel.innerHTML = `<div class="checkin-hero">
-      <div class="checkin-gold"><img src="assets/gen/ui-coin.webp" alt="" width="56" height="56"><strong>${gold.toLocaleString('zh-CN')}</strong> 金币</div>
+      <div class="checkin-gold">
+        <span class="checkin-streak">${received ? '已连签' : '连签第'} ${streak} 天 · ${bonus ? `含加赠 ${bonus.toLocaleString('zh-CN')} 金币` : '断签重计'}</span>
+        <img src="assets/ui/items/gold.webp" alt="" width="56" height="56"><strong>${gold.toLocaleString('zh-CN')}</strong> 金币
+      </div>
       <button type="button" data-checkin-claim="${day}" ${received ? 'disabled' : ''}>${received ? '今日已签' : '立即签到'}</button>
     </div>
     <div class="checkin-detail" role="status" data-checkin-detail>
-      <span>随机加赠培养材料或召唤券</span><b>10% 暴击翻倍</b>
+      <span>随机加赠培养材料、召唤券或装备强化礼包</span><b>随机奖励有 10% 概率暴击翻倍</b>
     </div>
     <header><strong>${year} 年 ${month} 月</strong><span>本月已签 <b>${signed}</b> 天</span></header>
     <div class="checkin-grid" role="group" aria-label="签到宝箱">${[...'一二三四五六日'].map(label => `<b>${label}</b>`).join('')}${cells}</div>

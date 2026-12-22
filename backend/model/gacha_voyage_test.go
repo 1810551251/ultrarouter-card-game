@@ -16,7 +16,7 @@ func TestGachaVoyageRoutesHaveIndependentKeysAndRealBattleDefinitions(t *testing
 	require.Len(t, gachaVoyage.Chapters, 23)
 	for index, chapter := range gachaVoyage.Chapters {
 		for mode, length := range map[string]int{"story": 8, "hard": 3, "nightmare": 2} {
-			if index >= 4 && mode == "story" {
+			if index >= 4 && index < 13 && mode == "story" {
 				length = 3
 			}
 			route := chapter.Routes[mode]
@@ -46,7 +46,7 @@ func TestGachaVoyageRoutesHaveIndependentKeysAndRealBattleDefinitions(t *testing
 			}
 		}
 	}
-	require.Len(t, seen, 204)
+	require.Len(t, seen, 254)
 	require.Len(t, chests, 207)
 	require.Len(t, gachaVoyage.Resources, 6)
 	for _, id := range gachaVoyage.Resources {
@@ -60,6 +60,34 @@ func TestGachaVoyageRoutesHaveIndependentKeysAndRealBattleDefinitions(t *testing
 				require.NotEmpty(t, gachaItems.Items[prize.Item].Name)
 			}
 		}
+	}
+}
+
+func TestGachaVoyageExtendedStoryGates(t *testing.T) {
+	for _, edition := range []int{0, 1, 2} {
+		s := newGachaState(time.Now())
+		s.VoyageEdition, s.Captain.Level = edition, 150
+		s.Cleared["v14s3"], s.Cleared["v13h3"] = true, true
+		migrateGachaVoyage(s)
+		s.Cleared["v15s3"] = true
+		migrateGachaVoyage(s)
+		require.False(t, s.VoyagePasses["requires:v15s8"])
+		require.NoError(t, checkGachaVoyagePoint(s, gachaVoyage.Stages["v14s4"]))
+		require.ErrorIs(t, checkGachaVoyagePoint(s, gachaVoyage.Stages["v14s8"]), ErrGachaLocked)
+		for _, gate := range []string{"v14h1", "v15s1"} {
+			if edition < 2 {
+				require.NoError(t, checkGachaVoyagePoint(s, gachaVoyage.Stages[gate]))
+			} else {
+				require.ErrorIs(t, checkGachaVoyagePoint(s, gachaVoyage.Stages[gate]), ErrGachaLocked)
+			}
+		}
+		for _, id := range gachaVoyage.Chapters[13].Routes["story"][3:] {
+			require.False(t, s.Cleared[id])
+			require.Zero(t, s.Stars[id])
+			require.NoError(t, checkGachaVoyagePoint(s, gachaVoyage.Stages[id]))
+			s.Cleared[id] = true
+		}
+		require.NoError(t, checkGachaVoyagePoint(s, gachaVoyage.Stages["v15s1"]))
 	}
 }
 

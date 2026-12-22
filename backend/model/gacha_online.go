@@ -22,10 +22,10 @@ type GachaOnlineView struct {
 var ErrGachaOnlineClaim = errors.New("online reward unavailable")
 
 var onlineTiers = []GachaOnlineTier{
-	{5, map[string]int{"gold": 20 * gachaGoldUnit}},
-	{15, map[string]int{"break_seal": 1}},
-	{30, map[string]int{"gold": 40 * gachaGoldUnit}},
-	{60, map[string]int{"break_seal": 2}},
+	{10, map[string]int{"gold": 50 * gachaGoldUnit, "mat_r": 1}},
+	{30, map[string]int{"break_seal": 2, "mat_r": 2}},
+	{60, map[string]int{"gold": 100 * gachaGoldUnit, "mat_r": 3}},
+	{120, map[string]int{"break_seal": 4, "mat_r": 5}},
 }
 
 func onlineProgress(player *GachaPlayer, now time.Time) (GachaOnlineView, int64) {

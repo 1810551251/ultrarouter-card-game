@@ -1,18 +1,26 @@
 {
-  "name": "暗影法师",
+  "name": "独眼铃使",
   "img": "content/enemies/mage/assets/portrait.webp",
   "elem": "dark",
   "atkType": "magic",
   "hpM": 0.8,
   "atkM": 1.2,
   "defM": 0.7,
-  "spd": 105,
+  "spd": 109,
   "boss": false,
   "id": "mage",
   "battleImg": "content/enemies/mage/assets/portrait-cut.webp",
+  "skillName": "窃音校时",
+  "effect": "打击怒气最高的可选目标，造成 115% 伤害并抽走 25 点怒气。",
+  "lore": "它照着名册点名。答到的声音被收进紫铃，再由远方一座空城逐一复诵。",
   "legacyImages": {
     "assets/gen/enemy-mage.webp": "content/enemies/mage/assets/portrait.webp",
     "assets/gen/enemy-mage-cut.webp": "content/enemies/mage/assets/portrait-cut.webp",
     "assets/enemy-mage-cut.webp": "content/enemies/mage/assets/portrait-cut.webp"
-  }
+  },
+  "faction": "窃音灵",
+  "fxColor": "#c97aff",
+  "fxAccent": "#ffd3dc",
+  "ultSeal": "窃音",
+  "motif": "chime"
 }

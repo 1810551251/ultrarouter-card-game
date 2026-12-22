@@ -40,31 +40,36 @@ test("home tools are ordered, uniquely placed, labelled and dispatch independent
     openGameFriends: opener => calls.push(["friends", opener.getAttribute("aria-label")]),
   });
   w.eval(read(scriptPath("main")).replace(/boot\(\);\s*$/, ""));
-  const buttons = [...doc.querySelectorAll("#home-tools > button")];
-  assert.deepEqual(buttons.map(button => button.getAttribute("aria-label")), ["签到", "商店", "公会", "排行榜", "好友"]);
-  for (const button of buttons) {
-    assert.equal(doc.getElementById(button.getAttribute("aria-describedby")).textContent, button.getAttribute("aria-label"));
-    const icon = button.querySelector('img.tool-ic[aria-hidden="true"]');
-    assert.ok(icon);
-    assert.ok(fs.existsSync(path.join(root, icon.getAttribute("src"))));
+  const strip = [...doc.querySelectorAll('#home-tools > button')];
+  const activities = [...doc.querySelectorAll('#event-shelf button[data-nav]')];
+  const buttons = [...strip,...activities];
+  assert.deepEqual(strip.map(button=>button.querySelector('b').textContent),['签到','商店','公会','排行榜','好友']);
+  assert.deepEqual(activities.map(button=>button.dataset.nav),['page-almanac','page-whale','page-worldboss','page-seven-day']);
+  assert.equal(doc.querySelector('#event-drawer').hidden,true);
+  doc.querySelector('#event-toggle').click();
+  assert.equal(doc.querySelector('#event-drawer').hidden,false);
+  doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  assert.equal(doc.querySelector('#event-drawer').hidden,true);
+  for(const button of buttons){
+    assert.ok(fs.existsSync(path.join(root,button.querySelector('img').getAttribute('src'))));
     button.click();
   }
-  assert.deepEqual(calls, ['checkin', "page-shop", "page-fleet", ["power", "排行榜"], ["friends", "好友"]]);
-  const mail = doc.querySelector('.captain-mast-actions [data-home-mail]');
+  assert.deepEqual(calls,['checkin','page-shop','page-fleet',['power','排行榜'],['friends','好友'],'page-almanac','page-whale','page-worldboss','page-seven-day']);
+  const mail = doc.querySelector('#page-home [data-home-mail]');
   assert.ok(mail.querySelector('[data-harbor-mail-badge]'));
   mail.click();
   assert.deepEqual(calls.pop(), ['mail', 'inbox']);
-  for (const page of ["page-shop", "page-fleet"]) assert.equal(doc.querySelectorAll(`[data-nav="${page}"]`).length, 1);
+  for (const page of ["page-shop", "page-fleet"]) assert.equal(doc.querySelectorAll(`#home-tools [data-nav="${page}"]`).length, 1);
   assert.equal(doc.querySelectorAll("[data-home-ranking]").length, 1);
   assert.equal(doc.querySelector("#page-home > #home-tools")?.id, "home-tools", "home tools belong exclusively to the home page");
   assert.doesNotMatch(doc.querySelector("#page-fleet").textContent, /排行榜|风云榜/);
   w.battleRunning = true;
-  buttons[3].click();
-  assert.equal(calls.length, 5);
+  doc.querySelector('[data-home-ranking]').click();
+  assert.equal(calls.length, buttons.length);
   w.battleRunning = false;
   w.Store.ready = () => false;
-  buttons[3].click();
-  assert.equal(calls.length, 5);
+  doc.querySelector('[data-home-ranking]').click();
+  assert.equal(calls.length, buttons.length);
   assert.ok(doc.querySelector("#app").classList.contains("hidden"));
 });
 

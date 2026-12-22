@@ -28,7 +28,7 @@ function workshop(context, extraScripts = []) {
       openGirl, starUp, cultivateGirl, collectionBond, collectionBonds, codexBonuses, starMilestones, renderSquad, renderBag, unlockShardGirl, GIRLS,
       renderGrowth, selectGrowthGirl, openGrowthGear, renderStage, pickChapter, pickStage, boundGearBonuses, atelierIcon, atelierGearQuote, selectAtelierGear, actAtelierGear,
       recyclableShards, confirmShardDecompose, decomposeShards, exchangeLegacyDust, battleDropLedger,
-      openWorkshop, selectWorkshopTab, selectWorkshopSlot, selectWorkshopItem, workshopSlotAction, selectPotentialMode, workshopIVAction, workshopSquadAction,
+      openWorkshop, selectWorkshopTab, selectWorkshopSlot, selectWorkshopItem, workshopSlotAction, selectPotentialMode, upgradePotentialNode, potentialNodeProgress, potentialTotalPercent, workshopIVAction, workshopSquadAction,
       renderGacha, selectDrawPool, drawArtifacts, convertArtifactTicket, selectWorkshopBag, openArtifactDraw, returnFromArtifactDraw,
       carryQuote, selectCarryObject, carryWorkshopAction, openCarryFromBag,
       setState(state) { SAVE = state; } };
@@ -148,7 +148,8 @@ test("cultivation covers every implemented card while the codex can include draf
   }
   const count = catalog.GROWTH.starMax - 5;
   assert.equal(count, 7);
-  for (const list of [rules.advanced_awakening, rules.advanced_mat_multiplier]) {
+  assert.deepEqual(rules.advanced_awakening, Array(count).fill(0));
+  for (const list of [rules.advanced_mat_multiplier]) {
     assert.equal(list.length, count);
     assert.ok(list.every((value, index) => Number.isSafeInteger(value) && value > 0 && (!index || value >= list[index - 1])));
   }
@@ -191,12 +192,25 @@ test("star costs and recycling reserves follow the 2 to 3 star baseline for ever
   }
 });
 
+test('IV channels remain independent and server stats are never amplified twice', context=>{
+  const {view,state}=workshop(context), card=state.girls.c01;
+  card.star=12;
+  const base=view.finalStats('c01');
+  card.iv_values=[0,31,0,0,31,0];
+  const mixed=view.finalStats('c01');
+  assert.equal(mixed.spAtk,base.spAtk);
+  assert.equal(mixed.def,base.def);
+  assert.ok(mixed.atk>base.atk*1.4 && mixed.spDef>base.spDef*1.4);
+  state.card_power={c01:{stats:{atk:321,spAtk:123}}};
+  assert.deepEqual(plain(view.finalStats('c01')),{atk:321,spAtk:123});
+});
+
 test("collection and partner bonuses use ownership, not the four deployed slots", context => {
   const { state, view } = workshop(context);
   const mine = state.girls.c01, girl = catalog.GIRLS.find(entry => entry.id === "c01");
   mine.star = 6;
   state.squad = [];
-  const attack = girl.base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk);
+  const attack = girl.base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk) * (1 + .12 * 5/11);
   state.girls.c11 = { ...owned(0, 0), shards: 250 };
   assert.deepEqual(plain(view.codexBonuses()), { hp: 0, atk: 3, def: 0 });
   assert.equal(view.collectionBond("c01").percent, 0);
@@ -234,8 +248,8 @@ test("fellowships add before the per-stat cap and card star routes describe live
   assert.equal(bonuses.length, 6);
   assert.ok(bonuses.filter(bond => bond.spec.stat === "atk").reduce((total, bond) => total + bond.percent, 0) > rules.bond_cap);
   const rawAtk = hero.base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk);
-  // The attack ranks on c04's own route apply after flat collection bonuses.
-  assert.equal(view.finalStats(hero.id).atk, Math.round((rawAtk * 1.30 + view.codexBonuses().atk) * 1.18));
+  // The attack route and shared star multiplier precede flat collection bonuses.
+  assert.equal(view.finalStats(hero.id).atk, Math.round(rawAtk * 1.18 * 1.12 * 1.30 + view.codexBonuses().atk));
   state.girls.c04.star = 9;
   view.openWorkshop("c04");
   const steps = view.starMilestones("c04");
@@ -304,13 +318,13 @@ test("an old weapon is not strengthened twice and gear resonance only counts eli
   const rawAtk = base.atk * (1 + 59 * catalog.GROWTH.levelStatGrow.atk);
   const empty = { hp: 0, atk: 0, def: 0, spd: 0, cr: 0, cd: 0 };
   assert.deepEqual(plain(view.boundGearBonuses("c01", hero)), empty);
-  assert.equal(view.finalStats("c01").atk, Math.round(rawAtk * 1.20) + 3);
+  assert.equal(view.finalStats("c01").atk, Math.round(rawAtk * 1.12 * 1.20) + 3);
   hero.equipment = Object.fromEntries(equipment.slots.map(slot => [slot.id, slot.id === "weapon" ? { star: 5 } : { level: 10, star: 5 }]));
   assert.deepEqual(plain(view.boundGearBonuses("c01", hero)), { hp: 23, atk: 34, def: 34, spd: 20, cr: 4, cd: 10 });
   state.girls.c08 = { ...owned(12), equipment: structuredClone(hero.equipment) };
   hero.chips = ["edge_1"];
   hero.iv_values = [0, 25, 0, 0, 0, 0];
-  assert.equal(view.finalStats("c01").atk, Math.round(rawAtk * 1.60 * 1.20) + view.codexBonuses().atk + equipment.refinement.chips.edge.base);
+  assert.equal(view.finalStats("c01").atk, Math.round(rawAtk * 1.60 * 1.10 * 1.12 * 1.20) + view.codexBonuses().atk + equipment.refinement.chips.edge.base);
   hero.equipment.feet.star = 2;
   assert.deepEqual(plain(view.boundGearBonuses("c01", hero)), { hp: 23, atk: 34, def: 34, spd: 12, cr: 0, cd: 0 });
   hero.equipment.body.star = 2;
@@ -1117,4 +1131,34 @@ test("S1 zero-jump slot rail, inventory tier filters and equip-and-return preser
   view.Store.mutate=async(action,fields)=>{calls.push([action,plain(fields)]);(state.girls.c01.gems||=[])[0]=fields.item_id;return {drops:["ok"]};};
   await w.equipAndReturnWorkshop();
   assert.equal(document.querySelector('[data-slot-inventory]'),null,"returns to cultivation view once server confirms equip");
+});
+
+test('unlocked potential nodes show their own progress and send bounded server upgrades', async context => {
+  const {state,view,document} = workshop(context), calls = [];
+  const own = Object.assign(state.girls.c01, {potential:2, potential_xp:[50,1800]});
+  Object.assign(state.mats,{potential_xp_1:7,potential_xp_2:2});
+  view.Store.mutate = async (action, fields) => { calls.push([action,plain(fields)]); return null; };
+  view.openWorkshop('c01','potential');
+  assert.equal(document.querySelector('.potential-feed'),null);
+  await view.upgradePotentialNode('potential_xp_1',1);
+  view.selectWorkshopSlot(1);
+  assert.equal(view.potentialNodeProgress(own,0).level,2);
+  assert.equal(view.potentialTotalPercent(own),7);
+  assert.match(document.querySelector('.potential-xp').textContent,/10 \/ 80/);
+  for (const [id, count] of [['potential_xp_1',7],['potential_xp_2',2]]) {
+    assert.equal(document.querySelector(`[data-potential-stone="${id}"][data-count="${count}"]`).disabled,false);
+  }
+  await view.upgradePotentialNode('potential_xp_2',3);
+  await view.upgradePotentialNode('potential_xp_1',0);
+  await view.upgradePotentialNode('effort_stone',1);
+  assert.deepEqual(calls,[]);
+  await Promise.all([view.upgradePotentialNode('potential_xp_2',2),view.upgradePotentialNode('potential_xp_2',2)]);
+  assert.deepEqual(calls,[['potential_upgrade',{girl_id:'c01',choice:'1',item_id:'potential_xp_2',count:2}]]);
+  assert.equal(state.mats.potential_xp_2,2);
+  assert.equal(own.potential_xp[0],50);
+  view.selectWorkshopSlot(2);
+  assert.match(document.querySelector('.potential-hint').textContent,/满级/);
+  assert.equal(document.querySelector('[data-potential-stone]'),null);
+  await view.upgradePotentialNode('potential_xp_1',1);
+  assert.equal(calls.length,1);
 });

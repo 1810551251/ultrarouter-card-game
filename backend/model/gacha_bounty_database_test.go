@@ -39,6 +39,31 @@ func bountyTestEnroll(t *testing.T, n int, at time.Time) ([]int, []string) {
 func runGachaBountyMatrix(t *testing.T, now time.Time) {
 	local := now.In(time.FixedZone("CST", 8*3600))
 	base := time.Date(local.Year(), local.Month(), local.Day(), 19, 0, 0, 0, local.Location()).AddDate(0, 0, 40)
+	t.Run("bounty_off_rotation_shards_are_unavailable", func(t *testing.T) {
+		user := gachaUser(t)
+		s := gachaState(t, user.Id, base)
+		s.Mats["bounty_coin"] = 5000
+		seedGachaState(t, user.Id, s)
+		shop, err := model.GetGachaBounty(user.Id, base)
+		require.NoError(t, err)
+		upcoming, err := model.GetGachaBounty(gachaUser(t).Id, base.Add(7*24*time.Hour))
+		require.NoError(t, err)
+		listed := map[string]bool{}
+		for _, offer := range shop.Offers {
+			listed[offer.ID] = true
+		}
+		for _, offer := range upcoming.Offers {
+			if listed[offer.ID] {
+				continue
+			}
+			intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "bounty_shop", Choice: ptrTo(base.Format("2006-01-02")), Count: ptrTo(1), ItemID: ptrTo(offer.ID)}
+			_, err = model.ApplyGachaAction(user.Id, intent, base)
+			require.ErrorIs(t, err, model.ErrGachaIntent)
+			require.Equal(t, 5000, gachaState(t, user.Id, base).Mats["bounty_coin"])
+			return
+		}
+		t.Fatal("expected a different weekly selection")
+	})
 	t.Run("bounty_choice_chest_purchase_is_atomic_and_idempotent", func(t *testing.T) {
 		user := gachaUser(t)
 		s := gachaState(t, user.Id, base)

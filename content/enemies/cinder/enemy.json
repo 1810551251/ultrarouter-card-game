@@ -1,0 +1,21 @@
+{
+  "id": "cinder",
+  "boss": false,
+  "img": "content/enemies/cinder/assets/portrait.webp",
+  "battleImg": "content/enemies/cinder/assets/portrait-cut.webp",
+  "name": "吞炭炉蜥",
+  "elem": "fire",
+  "atkType": "melee",
+  "hpM": 1.16,
+  "atkM": 1.07,
+  "defM": 1.02,
+  "spd": 101,
+  "skillName": "咬穿炉门",
+  "effect": "扑咬正面单体，造成 135% 伤害，命中后破甲 25%，持续 2 次行动。",
+  "lore": "它吞掉炉膛里写着日期的炭块。学徒靠它尾刃上的十三道刻痕，才数清自己逃了多少次。",
+  "faction": "炉心兽",
+  "fxColor": "#ff6339",
+  "fxAccent": "#ffdc75",
+  "ultSeal": "熔牙",
+  "motif": "forge"
+}

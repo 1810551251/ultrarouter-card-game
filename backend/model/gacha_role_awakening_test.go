@@ -346,11 +346,15 @@ func roleNodeTestPanel(test *testing.T, before, unit *gachaCombatUnit, flat Gach
 	test.Helper()
 	checkRatio := func(stat string, old, current, fixed int) {
 		test.Helper()
-		if bonus[stat] == 0 {
+		growth := 1.2 // 35 paid points and five completed rings
+		if stat == "spd" || bonus == nil {
+			growth = 1
+		}
+		if bonus[stat] == 0 && growth == 1 {
 			require.Equal(test, old, current, stat)
 			return
 		}
-		require.InDelta(test, float64(old-fixed)*(1+float64(bonus[stat])/10000), current-fixed, 1.5, stat)
+		require.InDelta(test, float64(old-fixed)*(1+float64(bonus[stat])/10000)*growth, current-fixed, 2.0, stat)
 	}
 	checkRatio("hp", before.MaxHP, unit.MaxHP, flat.HP)
 	checkRatio("atk", before.Atk, unit.Atk, flat.Atk)

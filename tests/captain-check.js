@@ -27,19 +27,27 @@ test('online tiers reflect server minutes, dated claims and daily rollover', asy
   const {document,window,store,state,calls} = setup(context);
   const ui = read('frontend/js/shared/ui.js');
   window.eval(ui.slice(ui.indexOf('const currencyUnits'),ui.indexOf('const GAME_RESOURCE_LIMIT')));
-  const view = store.profile.online = {day:state.daily.date,minutes:5,tiers:[{minutes:5,resources:{gold:200000}},{minutes:15,resources:{break_seal:1}}]};
+  store.profile.items = {items:{mat_r:{name:'微光结晶'},break_seal:{name:'晋阶章'}}};
+  const view = store.profile.online = {day:state.daily.date,minutes:10,tiers:[
+    {minutes:10,resources:{gold:50000,mat_r:1}},
+    {minutes:30,resources:{break_seal:2,mat_r:2}},
+    {minutes:60,resources:{gold:100000,mat_r:3}},
+    {minutes:120,resources:{break_seal:4,mat_r:5}}
+  ]};
   window.openOnlineRewards();
   assert.equal(document.querySelector('#online-summary').textContent,'1 份可领');
   const panel = document.querySelector('#online-rewards');
-  assert.match(panel.textContent,/20万/);
-  assert.equal(panel.querySelector('[data-online-minutes="15"]').disabled,true);
-  await panel.onclick({target:panel.querySelector('[data-online-minutes="5"]')});
-  assert.deepEqual(calls,[['online_claim',{item_id:view.day,count:5}]]);
+  assert.match(panel.textContent,/5万/);
+  assert.match(panel.textContent,/微光结晶 ×1/);
+  assert.deepEqual([...panel.querySelectorAll('[data-online-minutes]')].map(button=>button.dataset.onlineMinutes),['10','30','60','120']);
+  assert.equal(panel.querySelector('[data-online-minutes="30"]').disabled,true);
+  await panel.onclick({target:panel.querySelector('[data-online-minutes="10"]')});
+  assert.deepEqual(calls,[['online_claim',{item_id:view.day,count:10}]]);
   assert.equal(state.daily.online_claimed,undefined);
-  state.daily.online_claimed=[5];window.renderOnlineRewards();
-  assert.equal(panel.querySelector('[data-online-minutes="5"]').disabled,true);
+  state.daily.online_claimed=[10];window.renderOnlineRewards();
+  assert.equal(panel.querySelector('[data-online-minutes="10"]').disabled,true);
   view.day='2026-11-28';view.minutes=0;window.renderOnlineRewards();
-  assert.equal(document.querySelector('#online-summary').textContent,'0/5 分钟');
+  assert.equal(document.querySelector('#online-summary').textContent,'0/10 分钟');
 });
 
 function dailyNavigation(context) {
@@ -232,7 +240,7 @@ test("skill duties prefer an immediately learnable line and focus its upgrade co
   };
   const before = JSON.parse(JSON.stringify(state));
   await click('[data-captain-visit="skill"]');
-  assert.deepEqual(destinations,[["workshop","c01","training"],["training","skills"]]);
+  assert.deepEqual(destinations,[["workshop","c01","skills"],["training","skills"]]);
   assert.equal(document.activeElement.dataset.skillUp,"rage");
   assert.deepEqual(calls,[]);
   assert.deepEqual(state,before);
@@ -253,7 +261,7 @@ test("cultivation duties choose a usable upgrade destination from confirmed inve
     {
       name:"heroes at the level cap can use a learnable skill instead",
       prepare:({state,window}) => { state.mats.exp_book=1; state.girls.c01.level=10; window.trainingSkillQuote=(id,line) => ({learned:id === "c01" && line === "passive" ? 1 : 5,cap:5,count:1}); },
-      expected:[["workshop","c01","training"],["training","skills"]], focus:'[data-skill-up="passive"]'
+      expected:[["workshop","c01","skills"],["training","skills"]], focus:'[data-skill-up="passive"]'
     },
     {
       name:"breakthrough materials open the qualified hero's breakthrough panel",

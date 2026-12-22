@@ -54,23 +54,32 @@ function claimSummonChest(order) {
   });
 }
 
-function openSummonChoice() {
+
+function openSummonChoice(selected) {
   const rules = cardExchangeRules();
   if (!rules?.choice?.length || !requireGame()) return;
   const boxes = SAVE.mats?.summon_sr_choice || 0;
-  showModal(`<h3>SR 卡自选箱</h3><p>持有 ${boxes} 个 · 选择一名伙伴。重复整卡转为该伙伴的碎片。</p>
-    <div class="summon-choices">${rules.choice.map(id => GIRLS.find(g => g.id === id)).filter(Boolean).map(g =>
-      `<button type="button" onclick="confirmSummonChoice('${g.id}')" ${boxes ? "" : "disabled"}><img src="${esc(g.img)}" alt=""><b>${esc(g.name)}</b><small>${SAVE.girls?.[g.id]?.star ? "碎片 ×"+g.dupGain : "整卡"}</small></button>`
-    ).join("")}</div><button class="social-refresh" onclick="closeModal()">关闭</button>`);
+  const girls = rules.choice.map(id => GIRLS.find(g => g.id === id)).filter(Boolean);
+  if (!girls.length) return;
+  const girl = girls.find(g=>g.id===selected) || girls[0];
+  showModal(`<h3 data-marina="sr-choice">SR 卡自选箱</h3><section class="sr-choice">
+    <strong><img src="assets/ui/items/summon_sr_choice.webp" alt="持有">${boxes.toLocaleString('zh-CN')}</strong>
+    <div class="summon-choices">${girls.map(g=>`<button type="button" onclick="openSummonChoice('${esc(g.id)}')" aria-pressed="${g===girl}"><img src="${esc(g.img)}" alt=""><b>${esc(g.name)}</b><i>${esc(g.rarity)}</i></button>`).join('')}</div>
+    <p aria-live="polite">${SAVE.girls?.[girl.id]?.star?'已拥有，转为碎片 ×'+girl.dupGain:'获得 '+esc(girl.name)+' 整卡 ×1'}</p>
+    <div class="modal-btns"><button class="gbtn" onclick="closeModal()">关闭</button><button class="gbtn gbtn-primary" onclick="confirmSummonChoice('${esc(girl.id)}')" ${boxes?'':'disabled'}>${boxes?'选择伙伴':'暂无宝箱'}</button></div></section>`);
+  if(selected)document.querySelector('.summon-choices [aria-pressed=true]')?.focus({preventScroll:true});
 }
 
 function confirmSummonChoice(id) {
   const girl = GIRLS.find(g => g.id===id);
   if (!girl || !cardExchangeRules()?.choice.includes(id) || !(SAVE.mats?.summon_sr_choice>0)) return;
-  showModal(`<h3>选择${esc(girl.name)}？</h3><p>使用 1 个自选箱获得${SAVE.girls?.[id]?.star ? girl.dupGain+" 枚"+esc(girl.name)+"碎片" : "该伙伴的整卡"}。</p>
-    <div class="modal-btns"><button class="gbtn" onclick="openSummonChoice()"><span>重新选择</span></button><button class="gbtn gbtn-primary" onclick="receiveSummonChoice('${id}')"><span>确认领取</span></button></div>`);
+  const owned=SAVE.girls?.[id]?.star;
+  showModal(`<h3 data-marina="sr-confirm">选择${esc(girl.name)}？</h3><section class="sr-confirm">
+    <img class="sr-portrait" src="${esc(girl.img)}" alt="">
+    <div class="sr-conversion"><span><img src="assets/ui/items/summon_sr_choice.webp" alt="">SR 自选箱<br>×1</span><strong>➜</strong>
+      <span><img src="${esc(girl.img)}" alt="">${esc(girl.name)}${owned?'碎片':'整卡'}<br>×${owned?girl.dupGain:1}</span></div>
+    <div class="modal-btns"><button class="gbtn" onclick="openSummonChoice('${esc(id)}')">重新选择</button><button class="gbtn gbtn-primary" onclick="receiveSummonChoice('${esc(id)}')">确认领取</button></div></section>`);
 }
-
 function receiveSummonChoice(id) {
   return submitCardExchange("summon_choice",{girl_id:id}, result => {
     closeModal(); renderTopbar();
@@ -87,6 +96,7 @@ function cardInSavedTeam(id) {
 }
 
 function cardExchangeCommands(girl, own) {
+  if (window.HarborAccess?.feature("recovery")===false) return "";
   const rules = cardExchangeRules();
   if (!rules || !own?.star) return "";
   const copy = own.copies>0, onTeam = cardInSavedTeam(girl.id);
@@ -115,14 +125,16 @@ function cardResetPreview(id, mode) {
   else if (!copy && own.curio && curioIdentity(own.curio)?.open) blocked = "请先将已启封的奇物重新封存。";
   else if (rebirth && !items && own.level === 1 && !own.exp && own.star === initial && !own.vigil && !own.training && !own.sockets && !own.potential && !own.weapon_level && !Object.keys(own.equipment || {}).length && !own.awakening && !own.talent && !own.iv_values?.length) blocked = "该角色已处于初始状态。";
   const refund = copy ? "" : `<p>返还培养资源 · ${esc(items || "无可返还材料")}</p>`;
+  const icons = !copy && items && typeof itemIcon === "function" ? `<div class="cp-refunds">${Object.entries(own.investment.paid).filter(([,n])=>n>0).map(([key,n])=>`<span>${itemIcon(key)} ×${n.toLocaleString()}</span>`).join('')}</div>` : "";
   return {label:rebirth ? "重生" : copy ? "分解留存副本" : "分解整卡", name:girl.name, blocked,
-    html:`<p>${info}</p>${awakening}${stone}${refund}${blocked ? `<p class="recovery-blocked">${blocked}</p>` : ""}`};
+    html:`<p>${info}</p>${awakening}${stone}${refund}${icons}${blocked ? `<p class="recovery-blocked">${blocked}</p>` : ""}`};
 }
 
 function previewCardReset(id, mode) {
   const preview = cardResetPreview(id, mode);
   if (!preview) return;
-  showModal(`<h3>${preview.label} · ${esc(preview.name)}</h3>${preview.html}
+  const girl = GIRLS.find(g => g.id === id), own = SAVE.girls[id];
+  showModal(`<h3>${preview.label} · ${esc(preview.name)}</h3><section class="cp-reset"><div class="recovery-selected"><img class="recovery-portrait" alt="" src="${esc(girl.img)}"><b>${esc(preview.name)} · ${own.star} 星 · Lv.${own.level}</b></div>${preview.html}</section>
     <div class="modal-btns"><button class="gbtn" onclick="closeModal();if(document.body.dataset.page!=='page-cultivation')openWorkshop('${id}')"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="commitCardReset('${id}','${mode}')" ${preview.blocked ? "disabled" : ""}><span>确认${preview.label}</span></button></div>`);
 }
 

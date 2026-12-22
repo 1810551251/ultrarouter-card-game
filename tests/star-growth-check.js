@@ -16,6 +16,12 @@ test('star previews use card-specific unlocks and do not multiply training or di
   assert.deepEqual(plain(h.starGrowthFactors('c07',{star:4}).bonuses),{hp:6});
   assert.deepEqual(plain(h.starGrowthFactors('c13',{star:3}).bonuses),{atk:6});
   assert.deepEqual(plain(h.starGrowthFactors('c14',{star:3}).bonuses),{ehr:5});
+  for (const card of config('catalog').GIRLS) {
+    const route=h.Store.profile.cultivation.star_growth.routes[card.id];
+    assert.equal(h.primaryStarBonus(card.id,12-route.length),0);
+    if(route.length) assert.equal(h.primaryStarBonus(card.id,12),12);
+  }
+  assert.deepEqual([0,6,7,35].map(n=>h.primaryAwakeningBonus(n,7)),[0,2.4,4,20]);
   const quote=h.trainingQuote('xs039'),cost=h.Store.profile.training.break_cost;
   assert.equal(quote.breakGold,cost.gold_base);assert.equal(quote.breakInk,cost.ink_base);
   assert.equal(quote.gain.max,quote.gain.raw-1);

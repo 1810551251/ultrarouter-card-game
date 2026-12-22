@@ -101,6 +101,9 @@ const Store = {
 
   clearSession() {
     if (typeof stopGoldDrawView === "function") stopGoldDrawView();
+    if (typeof clearAlmanac === 'function') clearAlmanac();
+    if (typeof WhaleMarket !== 'undefined') WhaleMarket.clear();
+    if (typeof clearSevenDay === 'function') clearSevenDay();
     this.sessionEpoch++;
     this.accessToken = "";
     this.accessExpiresAt = 0;

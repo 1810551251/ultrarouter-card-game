@@ -34,7 +34,7 @@ function curioItemIcon(target){
 function curioBonuses(i){
   const r=curioRules(),q=r.qualities[i.grade],t=r.templates[i.template],l=i.level-1,flat={},bonus={};
   const value=Math.floor(12*q.base+1.2*q.growth*l+.005*q.acceleration*l*l+1e-9);
-  for(const [k,v] of Object.entries(r.bases[t.kind]))flat[k]=Math.floor(value*v*(t.annex?.85:1)*(1+.1*Math.floor(i.rank/5))+1e-9);
+  for(const [k,v] of Object.entries(r.bases[t.kind]))flat[k]=Math.floor(value*v*(t.annex?.85:1)*(1+(q.rank_flat??.1)*Math.floor(i.rank/5))+1e-9);
   const shares=[[],[1],[.6,.4],[.5,.3,.2],[.4,.3,.2,.1]][q.lines],keys=[...t.directed,...i.modules];
   const milestone=i.rank>=60?1.7:i.rank>=45?1.4:i.rank>=30?1.2:i.rank>=15?1.1:1,budget=(q.budget+(i.rank-1)*q.step)*milestone;
   for(let n=0;n<q.lines;n++)if(i.level>=[1,50,100,150][n]&&keys[n]!=='_')bonus[keys[n]]=(bonus[keys[n]]||0)+budget*shares[n]*r.conversion[keys[n]];
@@ -124,7 +124,7 @@ function curioWorkshopPanel(view){
         ${button(i.open?'reseal':'unseal',i.open?'重新封存':'启封黑蜡')}
       </div>`:''}
       <div class="art-card-block">
-        <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每5阶底座+10% · 15/30/45/60阶模块里程碑</span></div>
+        <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每5阶底座+${Math.round(100*(q.rank_flat??.1))}% · 15/30/45/60阶模块里程碑</span></div>
         ${feedUI}
         <div class="art-rank-wrap">
           ${i.rank<60?artifactRankPicker('curios',i,curioRankCost(i)):''}
@@ -132,7 +132,7 @@ function curioWorkshopPanel(view){
         </div>
       </div>
       <div class="art-card-block">
-        <div class="art-sec-head"><h5>圣物词条与模块重铸</h5><span class="art-pill-meta">${q.lines?`共 ${q.lines} 条属性线（前2条定向，第3/4条可重铸）`:'绛紫品质起解锁百分比属性线'}</span></div>
+        <div class="art-sec-head"><h5>圣物词条</h5><span class="art-pill-meta">${q.lines?`共 ${q.lines} 条属性线`:'绛紫品质起解锁百分比属性线'}</span></div>
         ${q.lines?`<div class="art-affix-grid">
           ${lineKeys.map((k,idx)=>{
             const unlock=[1,50,100,150][idx],active=i.level>=unlock&&k!=='_',isOpt=idx>=2,optIdx=idx-1;
@@ -144,7 +144,7 @@ function curioWorkshopPanel(view){
                 <small>${k!=='_'?esc(`当前强度 ${curioLinePreview(i,k,idx)}`):'已生成三选一候选'}</small>
               </div>
               <em class="art-affix-gate">${i.level>=unlock?(k!=='_'?'✓ 已生效':'待选定'):`Lv.${unlock}解锁`}</em>
-              ${isOpt&&!i.pending?button('reforge',`重铸 · ${q.dust*2}存根`,stubs>=q.dust*2,`, '', ${optIdx}`):''}
+              ${isOpt&&!i.pending&&window.HarborAccess?.feature("curioReforge")!==false?button('reforge',`重铸 · ${q.dust*2}存根`,stubs>=q.dust*2,`, '', ${optIdx}`):''}
             </div>`;
           }).join('')}
         </div>`:'<p class="art-empty-inline">当前品质仅提供固定属性底座，升华或获取更高品质奇物可解锁百分比模块。</p>'}

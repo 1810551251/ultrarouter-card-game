@@ -20,6 +20,11 @@ ROOT_DIRECTORIES = {'backend', 'frontend', 'assets', 'content', 'tests', 'script
 NON_GAME_ROOT_FILES = {'Dockerfile', 'compose.yml', 'compose.yaml', 'docker-compose.yml', 'docker-compose.yaml'}
 SCOPED_FILES = {
     'backend': {
+        'backend/model/gacha_almanac.go', 'backend/model/gacha_almanac_trial.go',
+        'backend/model/gacha_whale.go', 'backend/model/gacha_whale_market.go',
+        'backend/model/gacha_whale_ledger.go', 'backend/model/gacha_whale_test.go',
+        'backend/model/gacha_almanac_test.go', 'backend/model/catalogs/gacha_almanac.json',
+        'backend/model/gacha_seven_day.go', 'backend/model/gacha_seven_day_test.go', 'backend/model/catalogs/gacha_seven_day.json',
         'backend/model/gacha_balance_sync_test.go',
         'backend/model/gacha_calendar.go', 'backend/model/gacha_calendar_test.go',
         'backend/model/gacha_carry_fusion_test.go', 'backend/model/gacha_choice_chests.go',
@@ -72,6 +77,8 @@ SCOPED_FILES = {
         'backend/model/gacha_high_seas_test.go',
         'backend/model/gacha_high_seas_playable_test.go',
         'backend/AGENTS.md', 'backend/model/README.md', 'backend/INTEGRATION.md',
+        'backend/model/gacha_unlocks.go', 'backend/model/gacha_unlocks_test.go',
+        'backend/model/gacha_world_boss.go', 'backend/model/gacha_world_boss_combat.go', 'backend/model/catalogs/gacha_world_boss.json',
         'backend/model/gacha.go', 'backend/model/gacha_builds.go',
         'backend/model/gacha_models.go', 'backend/model/gacha_state.go', 'backend/model/gacha_catalog.go', 'backend/model/gacha_errors.go', 'backend/model/gacha_protocol.go', 'backend/model/gacha_repository.go', 'backend/model/gacha_random.go', 'backend/model/gacha_actions.go', 'backend/model/gacha_runs.go', 'backend/model/gacha_rewards.go', 'backend/model/gacha_settlement.go', 'backend/model/gacha_game_battle.go',
         'backend/model/gacha_joinery.go', 'backend/model/gacha_joinery_test.go',
@@ -157,13 +164,14 @@ SCOPED_FILES = {
         'tests/curios-check.js',
         'tests/reform-check.js', 'tests/star-growth-check.js',
         'tests/navigation-check.js', 'tests/helpers/game-source.cjs', 'tests/layout-check.js', 'tests/stage3-check.js',
-        'tests/market-check.js',
+        'tests/unlocks-check.js', 'tests/world-boss-check.js', 'tests/market-check.js',
         'tests/server-ui-check.js', 'tests/server-authority-check.js',
         'tests/detail-contrast-check.js', 'tests/cultivation-check.js',
         'tests/refinement-check.js', 'tests/training-check.js',
         'tests/artifact-grades-check.js', 'tests/cases-check.js', 'tests/vigil-check.js', 'tests/dispatch-check.js', 'tests/cipher-check.js',
         'tests/test_release_privacy.py', 'tests/test_preview.py', 'tests/test_expansion_evidence.py', 'tests/test_release_selection.py', 'tests/viewport-check.js',
-        'tests/festival-check.js', 'tests/calendar-check.js', 'tests/captain-check.js', 'tests/voyage-check.js', 'tests/fleet-check.js', 'tests/mail-check.js',
+        'tests/almanac-check.js', 'tests/festival-check.js', 'tests/calendar-check.js', 'tests/captain-check.js', 'tests/voyage-check.js', 'tests/fleet-check.js', 'tests/mail-check.js',
+        'tests/whale-check.js',
         'tests/ladder-rewards-check.js', 'tests/squad-drag-check.js', 'tests/guild-growth-check.js',
         'tests/unit-catalog-check.js', 'tests/battle-formation-check.js', 'tests/battle-motion-check.js', 'tests/battle-menu-check.js',
         'tests/world-check.js', 'tests/economy-check.js', 'tests/codex-check.js', 'tests/xs039-check.js',
@@ -211,6 +219,15 @@ def release_files():
                 or relative.parts[:3] == ('assets', 'maps', 'migration')
                 or relative.parts[:4] == ('assets', 'ui', 'module-replica', 'bounty')
                 or relative.parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3')}
+                or relative.parts[:3] == ('assets', 'ui', 'seven-day')
+                or relative.as_posix() in {
+                    'assets/ui/items/frame_seven_forge.png',
+                    'assets/ui/items/potential_xp_1.png',
+                    'assets/ui/items/potential_xp_2.png',
+                    'assets/ui/items/purple_tri_choice.png',
+                    'assets/ui/items/red_tri_choice.png',
+                    'assets/ui/items/title_harbor_quartermaster.png',
+                }
                 or relative.as_posix() == 'assets/ui/items/expansion-icons.webp'
                 or relative.as_posix() in {'assets/ui/module-replica/adventure/sunlit-archipelago.webp', 'assets/ui/module-replica/summon/astral-summon-16.webp'}
                 or relative.as_posix() in {

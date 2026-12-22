@@ -66,6 +66,14 @@ func lockDueGachaGuildWars(tx *gorm.DB, now time.Time) error {
 }
 
 func freezeGuildWar(tx *gorm.DB, e *GachaGuildWarEdition) error {
+	// Upgrade registrations that predate this release, never active or settled editions.
+	if e.Version != guildWarVersion {
+		raw, err := common.Marshal(guildWarRankedProduction())
+		if err != nil {
+			return err
+		}
+		e.Hourly, e.Version = GachaDocument(raw), guildWarVersion
+	}
 	var entries []GachaGuildWarEntry
 	if err := tx.Where("edition = ? AND status = ?", e.ID, "open").Order("user_id ASC").Find(&entries).Error; err != nil {
 		return err
@@ -466,6 +474,10 @@ func playGuildWarWave(tx *gorm.DB, e *GachaGuildWarEdition, m *GachaGuildWarMatc
 }
 
 func finishGuildWar(tx *gorm.DB, e *GachaGuildWarEdition, groups [][]string, now time.Time) error {
+	rules, err := guildWarProductionRules(e.Hourly)
+	if err != nil {
+		return err
+	}
 	rank := 0
 	for _, group := range groups {
 		for _, code := range group {
@@ -476,20 +488,24 @@ func finishGuildWar(tx *gorm.DB, e *GachaGuildWarEdition, groups [][]string, now
 			if err := tx.Model(&GachaGuildWarRank{}).Where("edition = ? AND code = ?", e.ID, code).Updates(map[string]any{"rank_position": rank, "low": rank, "high": rank}).Error; err != nil {
 				return err
 			}
-			den, num := int64(1), int64(1)
+			hourly, num, den := e.Hourly, int64(1), int64(1)
 			if e.Version == guildWarVersion {
-				num = 3 // A sole participating guild is also the first-place guild.
-			}
-			if e.Guilds > 1 {
+				hourly, num, den, err = rules.island(rank, e.Guilds)
+				if err != nil {
+					return err
+				}
+			} else if e.Guilds > 1 {
 				den = int64(e.Guilds - 1)
 				num = den + 2*int64(e.Guilds-rank)
+			} else if e.Version == "guild-war-2-daily" {
+				num = 3
 			}
 			var entries []GachaGuildWarEntry
 			if err := tx.Where("edition = ? AND guild_code = ? AND status = ?", e.ID, code, "locked").Find(&entries).Error; err != nil {
 				return err
 			}
 			for _, entry := range entries {
-				island := GachaGuildWarIsland{Edition: e.ID, UserID: entry.UserID, GuildName: entry.GuildName, Rank: rank, StartAt: e.StartAt, EndAt: e.EndAt, Numerator: num, Denominator: den, Version: 1, Hourly: e.Hourly, Claimed: GachaDocument("{}")}
+				island := GachaGuildWarIsland{Edition: e.ID, UserID: entry.UserID, GuildName: entry.GuildName, Rank: rank, StartAt: e.StartAt, EndAt: e.EndAt, Numerator: num, Denominator: den, Version: 1, Hourly: hourly, Claimed: GachaDocument("{}")}
 				if err := tx.Create(&island).Error; err != nil {
 					return err
 				}

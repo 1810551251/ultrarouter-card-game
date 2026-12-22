@@ -119,6 +119,17 @@ test('character draws show portraits or the exact duplicate shard reward', t => 
   assert.equal(h.d.querySelectorAll('#reward-reveal .reward-reveal-item').length,2);
 });
 
+test('ten draws keep receipt order and duplicate cards while history keeps the total',t=>{
+  const h=fixture(t),results=Array.from({length:10},(_,i)=>({girl_id:i%2?'c04':'c01'}));
+  h.api.playRewardReceipt('gacha',{results});h.next();
+  const cards=[...h.d.querySelectorAll('#reward-reveal.summon-spread .reward-reveal-item')];
+  assert.equal(cards.length,10);
+  const names=cards.map(card=>card.querySelector('b').textContent);
+  assert.notEqual(names[0],names[1]);
+  assert.deepEqual(names,results.map((_,i)=>names[i%2]));
+  assert.deepEqual(Array.from(h.api.rewardReceiptItems({results}),item=>item.count),[5,5]);
+});
+
 test('compound claim receipts and legacy server snapshot rewards stay distinct from costs', t => {
   const h=fixture(t), previous={gold:100,token:50,mats:{forge_ore:1},girls:{},progression:{permits:1}};
   const receipt={drops:['主线奖励：金币 +20、招募券 +2 · 代币 -10'],save:{gold:120,token:40,mats:{forge_ore:4},girls:{},progression:{permits:3}}};
@@ -230,7 +241,7 @@ test('late summon receipts cannot appear on a different account or start animati
   });
 });
 
-test('home mascot selects only owned cards and codex has a visible home entry', t => {
+test('home mascot selects only owned cards and codex has a visible menu entry', t => {
   const h = fixture(t);
   h.api.renderHomeMascot();
   assert.equal(h.api.currentHomeMascot().id, 'c01');
@@ -238,6 +249,6 @@ test('home mascot selects only owned cards and codex has a visible home entry', 
   assert.equal(h.api.currentHomeMascot().id, 'c04');
   h.api.selectHomeMascot('c02');
   assert.equal(h.api.currentHomeMascot().id, 'c04');
-  assert.ok(h.d.querySelector('#page-home [data-nav="page-codex"] img'));
+  assert.ok(h.d.querySelector('#game-directory [data-nav="page-codex"] img'));
   assert.deepEqual(h.calls, []);
 });

@@ -33,6 +33,8 @@ type GachaArenaRoom struct {
 
 type GachaArenaRoomView struct {
 	GachaArenaRoom
+	HostSquad  []GachaPublicGirl `json:"host_squad,omitempty"`
+	GuestSquad []GachaPublicGirl `json:"guest_squad,omitempty"`
 	HostReady  bool              `json:"host_ready"`
 	GuestReady bool              `json:"guest_ready"`
 	Match      *GachaArenaResult `json:"match,omitempty"`
@@ -78,15 +80,30 @@ func gachaRoomView(tx *gorm.DB, userID int, room *GachaArenaRoom) (*GachaArenaRo
 	}
 	view := &GachaArenaRoomView{GachaArenaRoom: *room}
 	var seats []GachaArenaSeat
-	if err := tx.Where("room_id = ? AND status IN ?", room.ID, []string{"waiting", "matched"}).Find(&seats).Error; err != nil {
+	if err := tx.Where("room_id = ? AND status IN ?", room.ID, []string{"room", "waiting", "matched"}).Find(&seats).Error; err != nil {
 		return nil, err
 	}
 	for _, seat := range seats {
+		// Only participants in a full, open room can preview the locked lineups.
+		var squad []GachaPublicGirl
+		if room.Status == "open" && room.GuestID != 0 && len(seat.Snapshot) > 0 {
+			state, err := thawGachaRoster(seat.Snapshot)
+			if err != nil {
+				return nil, err
+			}
+			for _, id := range state.Squad {
+				if girl := state.Girls[id]; girl != nil {
+					squad = append(squad, gachaPublicGirl(id, girl))
+				}
+			}
+		}
 		if seat.UserID == room.HostID {
-			view.HostReady = true
+			view.HostReady = seat.Status != "room"
+			view.HostSquad = squad
 		}
 		if seat.UserID == room.GuestID {
-			view.GuestReady = true
+			view.GuestReady = seat.Status != "room"
+			view.GuestSquad = squad
 		}
 	}
 	if room.MatchID != "" {
@@ -112,6 +129,9 @@ func applyGachaRoomAction(userID int, intent GachaActionIntent, now time.Time) (
 			return err
 		}
 		if replay, err := gachaReplayResult(tx, userID, intent.RequestID, hash, result); replay || err != nil {
+			return err
+		}
+		if err := checkGachaAccess(state, intent); err != nil {
 			return err
 		}
 		*result = GachaActionResult{}

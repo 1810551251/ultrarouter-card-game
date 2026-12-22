@@ -132,6 +132,19 @@ func (catalog GachaDifficultyCatalog) issue(key string) *GachaIssuedDifficulty {
 		}
 		if stage.Kind == "story" || stage.Kind == "hard" || stage.Kind == "nightmare" {
 			issued.EnemyStatPercent = 50
+			// Use the chapter gate, so an Lv80 chapter's last fights stay
+			// on its original curve. Never scale off the player's roster.
+			if stage.CaptainMin > 80 {
+				issued.EnemyStatPercent = 78 + (stage.CaptainMin-85)/3
+				switch stage.Kind {
+				case "hard":
+					issued.EnemyStatPercent += 8
+				case "nightmare":
+					issued.EnemyStatPercent += 16
+				}
+			}
+		} else if (stage.Kind == "resources" || stage.Kind == "rift") && stage.CaptainMin > 80 {
+			issued.EnemyStatPercent = 110 + (stage.CaptainMin-90)/3
 		}
 	}
 	return issued

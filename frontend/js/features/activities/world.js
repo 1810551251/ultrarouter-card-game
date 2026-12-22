@@ -61,7 +61,7 @@ function worldChestMarkup(entry, chests, busy, past = false) {
     if (past && (claimed || !reached)) return "";
     const kind = Math.min(3, 1 + Math.floor(index * 3 / chests.length)), status = claimed ? "已领取" : reached ? "领取" : "未达成";
     const prize = `碎片 ×${chest.shards}${chest.tickets ? ` · 限定券 ×${chest.tickets}` : ""}`;
-    return `<button type="button" class="sw-chest${reached && !claimed ? " is-ready" : ""}${claimed ? " is-claimed" : ""}" data-world-action="world_chest" data-week="${esc(entry.week)}" data-count="${chest.points}" aria-label="${chest.points} 积分宝箱，${esc(prize)}，${status}" title="${esc(prize)}"${busy || claimed || !reached ? " disabled" : ""}><span class="sw-chest-points">${chest.points} 积分</span><img src="assets/gen/ui-box-${kind}${claimed ? "-open" : ""}.webp" alt=""><span class="sw-chest-prize">${prize}</span><strong>${status}</strong></button>`;
+    return `<button type="button" class="sw-chest${reached && !claimed ? " is-ready" : ""}${claimed ? " is-claimed" : ""}" data-world-action="world_chest" data-week="${esc(entry.week)}" data-count="${chest.points}" aria-label="${chest.points} 积分宝箱，${esc(prize)}，${status}" title="${esc(prize)}"${busy || claimed || !reached ? " disabled" : ""}><span class="sw-chest-points">${chest.points} 积分</span><img src="assets/gen/ui-box-${kind}${claimed ? "-open" : ""}.webp" alt=""><span class="sw-chest-prize" data-item-compact>${prize}</span><strong>${status}</strong></button>`;
   }).join("");
 }
 
@@ -80,7 +80,10 @@ function worldPanelMarkup(state, view, hero, busy) {
     const names = GIRLS.filter(girl => modern ? cardSources(girl).includes("summon") : girl.rarity === "R" && cardSources(girl).includes("world")).map(girl => `${girl.rarity} · ${esc(girl.name)}`).join("、");
     const odds = modern ? view.card_odds.map(card => `${card.rarity === "R" ? (view.card_odds.some(c=>c.rarity === "S") ? "B / A / R 合计" : "B / A / R / S 合计") : esc(card.rarity)} 整卡 ${(card.basis_points / 100).toLocaleString("zh-CN",{maximumFractionDigits:2})}%`).join("、") : `R 整卡 ${100-view.shard_percent}%`;
     const minimum = worldRankMinimum(view);
-    content = `<p>北京时间每周一 00:00 至周五 24:00 开放召唤，周末休息。本期主角从公布的名单中选取。</p><h4>召唤与积分</h4><p>每抽消耗 1 张限定券，获得 1 积分。每抽 ${view.shard_percent}% 获得 1 枚${esc(hero.name)}碎片，其余结果为${odds}。每次只获得上述一种结果，限定角色不直接出整卡；不计入常驻保底。</p><p>同卡碎片集齐 ${RARITY.SSR.shardToUnlock} 枚后，可在图鉴主动合成。重复整卡保留在角色工坊，可自行分解。</p><h4>排名奖励</h4><p>积分超过 ${minimum-1} 分（达到 ${minimum} 分）才有上榜资格，结算时全服前 20 名获得本期英雄碎片。同分先达到者优先，再同分按玩家编号；最终奖励以结算名次为准。已结算往期保留原排名领奖资格。个人积分宝箱不受上榜门槛影响，50 分宝箱仍可领取。</p><h4>限定券来源</h4><p>每日任务积分箱、竞技场排名和本活动积分箱。</p><details><summary>查看普通整卡名单</summary><p>${names}</p></details>`;
+    content = `<div class="sw-rule-list"><section><img src="assets/ui/items/ticket.webp" alt=""><div><h4>召唤与积分</h4><p>每抽消耗 1 张限定券，获得 1 积分。</p></div></section>
+      <section><img src="assets/ui/module-replica/port/cup.webp" alt=""><div><h4>排名奖励</h4><p>满 ${minimum} 分上榜，前 20 名获得奖励。</p></div></section>
+      <section><img src="assets/ui/module-replica/port/chest-5.webp" alt=""><div><h4>限定券来源</h4><p>每日任务积分箱、竞技场排名和本活动积分箱。</p></div></section></div>
+      <button type="button" class="sea-btn sw-known" data-world-action="close-panel">知道了</button><details><summary>查看概率详情</summary><p>北京时间每周一 00:00 至周五 24:00 开放召唤，周末休息。本期主角从公布的名单中选取。</p><h4>召唤与积分</h4><p>每抽消耗 1 张限定券，获得 1 积分。每抽 ${view.shard_percent}% 获得 1 枚本期限定碎片，其余结果为${odds}。每次只获得上述一种结果，限定角色不直接出整卡；不计入常驻保底。</p><p>同卡碎片集齐 ${RARITY.SSR.shardToUnlock} 枚后，可在图鉴主动合成。重复整卡保留在角色工坊，可自行分解。</p><h4>排名奖励</h4><p>积分超过 ${minimum-1} 分（达到 ${minimum} 分）才有上榜资格，结算时全服前 20 名获得本期英雄碎片。同分先达到者优先，再同分按玩家编号；最终奖励以结算名次为准。已结算往期保留原排名领奖资格。个人积分宝箱不受上榜门槛影响，50 分宝箱仍可领取。</p><h4>普通整卡名单</h4><p>${names}</p></details>`;
     const rotation = (view.rotation || []).map(id => GIRLS.find(girl => girl.id === id)).filter(Boolean);
     if (rotation.length) content += `<h4>轮换卡池</h4><p data-world-rotation>${rotation.map(girl => esc(girl.name)).join(" → ")}</p><p>仅轮换此名单内的角色；已经开启的赛季继续使用原定英雄。</p>`;
     const next = GIRLS.find(girl => girl.id === view.next_hero);
@@ -97,7 +100,7 @@ function worldPanelMarkup(state, view, hero, busy) {
     title = "奖励一览";
     content = `<h4>${esc(hero.name)} · 本期排名奖励</h4>${worldTierMarkup(view,hero)}<h4>积分宝箱</h4><div class="sw-past-chests">${worldChestMarkup(view.me,view.chests,busy)}</div>${worldRankClaim(view.me,busy)}`;
   }
-  return `<div class="sw-overlay"><section class="sw-dialog" role="dialog" aria-modal="true" aria-labelledby="sw-dialog-title" tabindex="-1"><header><h3 id="sw-dialog-title">${title}</h3><button type="button" id="sw-panel-close" class="sw-close" data-world-action="close-panel" aria-label="关闭${title}">×</button></header><div class="sw-dialog-scroll">${content}</div></section></div>`;
+  return `<div class="sw-overlay"><section class="sw-dialog" data-panel="${esc(state.panel)}" role="dialog" aria-modal="true" aria-labelledby="sw-dialog-title" tabindex="-1"><header><h3 id="sw-dialog-title">${title}</h3><button type="button" id="sw-panel-close" class="sw-close" data-world-action="close-panel" aria-label="关闭${title}">×</button></header><div class="sw-dialog-scroll">${content}</div></section></div>`;
 }
 
 function worldRemaining(end, now) {
@@ -130,12 +133,12 @@ function renderWorldPool(body) {
     ${status}
     <div class="sw-main"><section class="sw-showcase" aria-label="本周限定英雄">
       <button type="button" id="sw-rules" class="sw-icon-button sw-rules-button" data-world-action="rules"><img src="assets/gen/ui-guide.webp" alt=""><span>规则</span></button>
-      <div class="sw-hero-caption"><span>本周限定 SSR</span><h2>${esc(hero.name)}</h2></div>
+      <div class="sw-hero-caption"><span class="book-rarity">限定 ${esc(hero.rarity)}</span><h2>${esc(hero.name)}</h2></div>
       <img class="sw-hero-art" src="${esc(hero.battleImg || hero.img)}" alt="${esc(hero.name)}立绘" fetchpriority="high">
       <button type="button" class="sw-icon-button sw-handbook" data-world-action="card"><img src="assets/gen/ui-codex.webp" alt=""><span>图鉴</span></button>
       <div class="sw-summon-controls"><div class="sw-summon-tip">每次仅得 1 枚限定碎片或 1 张普通整卡</div><div class="sw-draw-buttons">${[1,10].map(amount => `<button type="button" id="sw-pull-${amount}" class="sw-draw-button sw-draw-${amount}" data-world-action="world_pull" data-week="${esc(view.week)}" data-count="${amount}"${busy || !open || tickets < amount ? " disabled" : ""}><b>抽取${amount}次</b><span>消耗 <strong>${amount}</strong> 张限定券</span></button>`).join("")}</div><div class="sw-pull-note">${open ? `每抽积 1 分 · ${view.shard_percent}% 获得限定碎片` : `周末休息 · 下期 ${next} 周一 00:00 开放`}</div></div>
     </section>
-    <section class="sw-board" aria-label="强者榜"><div class="sw-deadline"><span>${open ? "召唤倒计时" : "下期开放倒计时"}</span><strong data-world-countdown="${open ? view.closes_at : view.next_open}">${worldRemaining(open ? view.closes_at : view.next_open,now)}</strong><button type="button" id="sw-prizes" class="sw-icon-button sw-gift" data-world-action="prizes" aria-label="奖励一览"><img src="assets/gen/ui-gift.webp" alt=""></button></div>
+    <section class="sw-board" aria-label="强者榜"><div class="sw-deadline"><span>${open ? "召唤倒计时" : "下期开放倒计时"}</span><strong data-world-countdown="${open ? view.closes_at : view.next_open}">${worldRemaining(open ? view.closes_at : view.next_open,now)}</strong><button type="button" id="sw-prizes" class="sw-icon-button sw-gift" data-world-action="prizes" aria-label="奖励一览"><img src="assets/gen/ui-gift.webp" alt=""><span>奖励总览</span></button></div>
       <div class="sw-tabs" role="tablist" aria-label="榜单与奖励"><button type="button" id="sw-tab-rank" role="tab" aria-controls="sw-rank-panel" aria-selected="${state.tab === "rank"}" tabindex="${state.tab === "rank" ? 0 : -1}" data-world-action="tab-rank">积分排行</button><button type="button" id="sw-tab-awards" role="tab" aria-controls="sw-awards-panel" aria-selected="${state.tab === "awards"}" tabindex="${state.tab === "awards" ? 0 : -1}" data-world-action="tab-awards">排名奖励</button></div>
       <div class="sw-board-caption"><span>全服前 20 · ${view.settled ? "已结算" : "实时积分榜"}</span>${reload}</div>
       <div class="sw-board-scroll"><div id="sw-rank-panel" role="tabpanel" aria-labelledby="sw-tab-rank"${state.tab !== "rank" ? " hidden" : ""}>${worldBoardMarkup(view.board)}</div><div id="sw-awards-panel" role="tabpanel" aria-labelledby="sw-tab-awards"${state.tab !== "awards" ? " hidden" : ""}>${worldTierMarkup(view,hero)}</div></div>

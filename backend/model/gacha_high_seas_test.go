@@ -329,7 +329,7 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 				break
 			}
 		}
-		require.Len(t, route, 3, "each material tier must open with three ordinary sources")
+		require.Len(t, route, map[bool]int{true: 8, false: 3}[tier.Level >= 105])
 		require.Equal(t, tier.Materials, gachaBreakMaterials(grade, priorPlus+1), "the next, unpurchased breakthrough must require this tier")
 		for _, key := range route {
 			point := gachaVoyage.Stages[key]
@@ -387,7 +387,7 @@ func TestGachaHighSeasMaterialSourcesReachThreeStarsBeforeBreakthrough(t *testin
 		}
 	}
 	require.Len(t, coveredMaterials, 20)
-	require.Len(t, coveredStages, 15)
+	require.Len(t, coveredStages, 30)
 	if output := os.Getenv("GACHA_REVIEW_OUTPUT"); output != "" {
 		require.NoError(t, os.MkdirAll(output, 0755))
 		data, err := json.MarshalIndent(map[string]any{"seeds": seeds, "seed_start": seedStart, "source_sha256": highSeasReviewHashes(),
@@ -643,12 +643,12 @@ func TestGachaHighSeasAdvancedMaterialsHavePermanentOrdinarySources(t *testing.T
 				require.GreaterOrEqual(t, level, tier.Level)
 				require.Less(t, level, tier.Level+20)
 				expected := 1 + (level-tier.Level)/10
-				if node < 2 {
+				if node%3 < 2 {
 					expected++
 				}
 				require.Equal(t, expected, prize.Amount)
-				suffix := []string{"crystal", "leaf", "core"}[node]
-				require.True(t, strings.HasSuffix(prize.Item, suffix) || node == 2 && strings.HasSuffix(prize.Item, "sigil"))
+				suffix := []string{"crystal", "leaf", "core"}[node%3]
+				require.True(t, strings.HasSuffix(prize.Item, suffix) || node%3 == 2 && strings.HasSuffix(prize.Item, "sigil"))
 				require.Equal(t, before[prize.Item]+prize.Amount, state.Mats[prize.Item])
 				if first[prize.Item] == 0 {
 					first[prize.Item] = level

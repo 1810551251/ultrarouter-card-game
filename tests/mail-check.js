@@ -66,9 +66,16 @@ test("a bound star pass is visible only on the holder's redemption tab", context
   const open = () => document.querySelector('[data-mail-tab="redeem"]').click();
   open();
   assert.equal(document.querySelector('.mail-star-pass'), null);
+  window.SAVE.mailbox = undefined;
+  window.renderHarborMail();
+  assert.equal(document.querySelector('.mail-star-pass'), null);
+  window.SAVE.mailbox = {messages:[], redeemed:{"limited:star_pass_unique":"false"}};
+  window.renderHarborMail();
+  assert.equal(document.querySelector('.mail-star-pass'), null);
   window.SAVE.mailbox.redeemed = {"limited:star_pass_unique":true};
   window.renderHarborMail();
   const pass = document.querySelector('.mail-star-pass');
+  assert.ok(fs.existsSync(path.join(__dirname, '..', pass.querySelector('picture source').getAttribute('srcset'))));
   assert.match(pass.textContent, /星海通行证.*NO\.0001/);
   assert.equal(pass.querySelector('img').getAttribute('src'), 'assets/ui/stage3/star-pass.webp');
   assert.ok(document.querySelector('[data-mail-code]'));

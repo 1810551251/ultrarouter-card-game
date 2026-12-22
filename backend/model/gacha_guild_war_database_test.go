@@ -239,11 +239,37 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 				if n == 1 {
 					require.Equal(t, 3*island.Denominator, island.Numerator)
 				}
-				if island.Rank == 1 {
+				if n == 2 {
+					when := at.Add(25 * time.Hour)
+					stone, other, count := "potential_xp_2", "potential_xp_1", 16
+					if island.Rank == 2 {
+						stone, other, count = other, stone, 14
+					}
+					before := gachaState(t, island.UserID, when)
+					claim := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "guildwar_claim", Choice: &edition, Count: ptrTo(1), ItemID: &other}
+					_, err := model.ApplyGachaAction(island.UserID, claim, when)
+					require.ErrorIs(t, err, model.ErrGachaIntent)
+					claim.ItemID, claim.RequestID = &stone, uuid.NewString()
+					got, err := model.ApplyGachaAction(island.UserID, claim, when)
+					require.NoError(t, err)
+					require.Equal(t, before.Mats[stone]+count, got.Save.Mats[stone])
+					require.Equal(t, before.Gold, got.Save.Gold)
+					replayed, err := model.ApplyGachaAction(island.UserID, claim, when)
+					require.NoError(t, err)
+					assertGachaWireEqual(t, got, replayed)
+					claim.ItemID, claim.RequestID, claim.Count = nil, uuid.NewString(), ptrTo(2)
+					all, err := model.ApplyGachaAction(island.UserID, claim, when)
+					require.NoError(t, err)
+					require.Equal(t, got.Save.Mats[stone], all.Save.Mats[stone])
+					require.Equal(t, before.Mats[other], all.Save.Mats[other])
+					require.Greater(t, all.Save.Mats["effort_advanced"], before.Mats["effort_advanced"])
+					require.Greater(t, all.Save.Gold, before.Gold)
+				}
+				if island.Rank == 1 && n != 2 {
 					view, err := model.GetGachaGuildWar(island.UserID, edition, at.Add(25*time.Hour))
 					require.NoError(t, err)
 					require.NotEmpty(t, view.Islands)
-					require.Equal(t, map[string]int{"gold": 20_000 * testGoldUnit, "gem_xp_1": 20, "chip_xp_1": 20, "curio_xp_1": 20}, view.Islands[0].Available)
+					require.Equal(t, map[string]int{"gold": 30_000 * testGoldUnit, "gem_xp_3": 24, "chip_xp_3": 24, "curio_xp_3": 24, "gear_material_box": 24, "effort_advanced": 12, "potential_xp_2": 16}, view.Islands[0].Available)
 				}
 			}
 			var reports []model.GachaGuildWarBout
@@ -275,6 +301,11 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 		registered, err := model.GetGachaProfile(uid, at)
 		require.NoError(t, err)
 		require.True(t, registered.Guild.Activity.War.Registered)
+		require.Positive(t, registered.Guild.Activity.War.Power)
+		enrollment, err := model.GetGachaGuildWar(uid, "", at)
+		require.NoError(t, err)
+		require.NotNil(t, enrollment.Me)
+		require.Equal(t, registered.Guild.Activity.War.Power, enrollment.Me.Power)
 		require.True(t, registered.Guild.Activity.War.Rewarded)
 		require.Equal(t, 2, registered.Guild.Activity.Contribution)
 		// An old UUID may replay after cancellation, but cannot re-enroll.
@@ -286,6 +317,7 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 		cancelled, err := model.GetGachaProfile(uid, at)
 		require.NoError(t, err)
 		require.False(t, cancelled.Guild.Activity.War.Registered)
+		require.Zero(t, cancelled.Guild.Activity.War.Power)
 		require.True(t, cancelled.Guild.Activity.War.Rewarded)
 		ids := []string{"c01", "c08"}
 		_, err = model.ApplyGachaAction(uid, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "guildwar_save", Choice: &edition, Count: ptrTo(1), Squad: &ids}, at)
@@ -317,6 +349,18 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, model.DB.First(&island, "edition = ? AND user_id = ?", edition, uid).Error)
 		require.Equal(t, 1, island.Version)
 		require.Equal(t, "{}", string(island.Claimed))
+		outsider := gachaUser(t)
+		gachaState(t, outsider.Id, start.Add(time.Hour))
+		stray := island
+		stray.UserID = outsider.Id
+		require.NoError(t, model.DB.Create(&stray).Error)
+		missing, err := model.GetGachaGuildWar(outsider.Id, edition, start.Add(time.Hour))
+		require.NoError(t, err)
+		require.Empty(t, missing.Islands)
+		blocked := claim
+		blocked.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(outsider.Id, blocked, start.Add(time.Hour))
+		require.ErrorIs(t, err, model.ErrGachaGuildWar)
 		s.Gold = 0
 		seedGachaState(t, uid, s)
 		var wg sync.WaitGroup

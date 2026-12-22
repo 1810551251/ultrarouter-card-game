@@ -27,11 +27,42 @@ func TestMigrationCatalogAndDifficulty(t *testing.T) {
 			count++
 		}
 	}
-	if count != 152 || bosses != 57 {
+	if count != 202 || bosses != 57 {
 		t.Fatalf("unexpected coverage %d / %d", count, bosses)
 	}
 	if len(gachaVoyage.Stages["s1"].MonsterTeam) != 0 {
 		t.Fatal("early chapters changed")
+	}
+}
+
+func TestGachaBellCourtAndExtendedStory(t *testing.T) {
+	for _, id := range []string{"v1s5", "v2s5", "v3s5", "v4s5", "r1", "n6"} {
+		t.Run(id, func(t *testing.T) {
+			point := gachaVoyage.Stages[id]
+			state := battleTestState([]string{"c01", "c06", "c08", "c12"}, 40, 3)
+			report, err := simulateGachaCombat(state, gachaCombatStage(point.GachaStage, gachaDifficulty.issue(id)), battleTestRNG())
+			if err != nil {
+				t.Fatal(err)
+			}
+			last := report.Waves[len(report.Waves)-1]
+			if len(last) != 3 || last[0].Boss || last[1].Boss || !last[2].Boss || last[2].Slot != 4 || last[2].Rage != 100 || last[2].Img != "content/bosses/"+point.BellBoss+"/assets/portrait.webp" {
+				t.Fatal("missing bell court or opening cast")
+			}
+		})
+	}
+	for _, chapter := range gachaVoyage.Chapters[9:] {
+		for _, id := range chapter.Routes["story"] {
+			t.Run(id, func(t *testing.T) {
+				stage := gachaCombatStage(*gachaStage(id), gachaDifficulty.issue(id))
+				state := highSeasReachabilityPlayer(t, highSeasReviewFormations[0].team, gachaVoyage.Stages[id].CaptainMin)
+				report, err := simulateGachaCombat(state, stage, difficultyRNG(42))
+				if err != nil {
+					t.Fatal(err)
+				}
+				requireHighSeasEncounter(t, stage, report)
+				t.Logf("win=%v rounds=%d stars=%d", report.Win, report.Rounds, report.Stars)
+			})
+		}
 	}
 }
 

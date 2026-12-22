@@ -69,7 +69,7 @@ function itemInfo(rawID, options = {}) {
   if (!ITEM_ICON_DATA.sprites[sprite]) sprite = 'chest';
   if (!ITEM_ICON_DATA.frames.includes(quality)) quality = 'white';
   const level = options.level ?? identity?.level, rank = options.rank ?? identity?.rank;
-  const variant = /(?:_xp_|stamina_pack_)(\d+)$/.exec(base)?.[1] || (base.startsWith('card_stone_') ? base.split('_').at(-1).toUpperCase() : '') || (base.startsWith('chip_core_') ? ['stellar','galaxy','apocalypse','chaos','origin'].indexOf(base.slice(10))+1 : '');
+  const variant = base.startsWith('potential_xp_') ? '' : /(?:_xp_|stamina_pack_)(\d+)$/.exec(base)?.[1] || (base.startsWith('card_stone_') ? base.split('_').at(-1).toUpperCase() : '') || (base.startsWith('chip_core_') ? ['stellar','galaxy','apocalypse','chaos','origin'].indexOf(base.slice(10))+1 : '');
   const stamina = /^stamina_pack_(\d+)$/.exec(base)?.[1];
   let detail = options.detail || options.effect || item.use || item.effect || '';
   if (stamina) detail = `增加 ${stamina} 点体力。`;
@@ -86,11 +86,14 @@ function itemIcon(id, options = {}) {
   const label = [info.name,ITEM_QUALITY_NAMES[info.quality],info.level ? `Lv.${info.level}` : '',info.rank ? `${info.rank}阶` : ''].filter(Boolean).join(' · ');
   const mark = info.position || info.variant;
   const sprite = ITEM_ICON_DATA.sprites[info.sprite];
+  const evidence = ['echo','ember','key'].includes(info.id) ? `assets/ui/module-replica/harbor/${info.id}.webp` : '';
+  const sigil = info.id.startsWith('sigil_') && typeof SIGIL_FAMILIES !== 'undefined' && Object.hasOwn(SIGIL_FAMILIES, info.id.slice(6))
+    ? `assets/ui/module-replica/cultivation/${info.id}.webp` : '';
   const symbol = sprite?.sheet === 'choice-chests'
     ? `<span class="item-symbol item-choice-chest-symbol" aria-hidden="true" style="background-image:url('assets/gen/choice-chests-atlas.webp');background-size:500% 400%;background-position:${(sprite.cell%5)*25}% ${Math.floor(sprite.cell/5)*100/3}%"></span>`
     : sprite?.sheet === 'expansion'
     ? `<span class="item-symbol item-expansion-symbol" aria-hidden="true" style="background-image:url('assets/ui/items/expansion-icons.webp');background-size:400% 200%;background-position:${(sprite.cell%4)*100/3}% ${Math.floor(sprite.cell/4)*100}%"></span>`
-    : `<img class="item-symbol" src="${esc(info.portrait || `assets/ui/items/${info.sprite}.webp`)}" alt="" decoding="async" loading="lazy" draggable="false">`;
+    : `<img class="item-symbol" src="${esc(info.portrait || evidence || sigil || sprite?.path || `assets/ui/items/${info.sprite}.webp`)}" alt="" decoding="async" loading="lazy" draggable="false">`;
   return `<span class="item-icon at-icon" data-item-id="${esc(info.id)}" data-rarity-quality="${info.quality}" data-grade-rank="${rank}" ${itemTipAttributes(info.id,options.detail || options.effect || '',options.name || '')} data-item-quality="${info.quality}" role="img" aria-label="${esc(label)}" tabindex="0" style="--quality:${ITEM_QUALITY_COLORS[info.quality] || '#b6c4d1'};--item-frame:url('${esc(new URL(`assets/ui/items/frame-${info.quality}.webp`,document.baseURI).href)}')">${symbol}${mark ? `<b class="item-corner" aria-hidden="true">${esc(mark)}</b>` : ''}<i class="item-quality-marks" aria-hidden="true">${'◆'.repeat(Math.min(5,rank+1))}${rank>4?'✦':''}</i>${info.level ? `<small class="item-level" aria-hidden="true">${info.level}${info.rank ? `/${info.rank}` : ''}</small>` : ''}${info.identity?.bound ? itemStateBadge('bound','已绑定') : ''}${info.identity?.curio && info.identity.open ? itemStateBadge('open','已启封') : ''}</span>`;
 }
 function itemStateBadge(state, label) {
@@ -103,7 +106,7 @@ function itemToken(id, count, options = {}) {
 function itemRewards(resources) { return Object.entries(resources || {}).filter(([,n]) => n > 0).map(([id,count]) => itemToken(id,count)).join(''); }
 function itemDropLine(line) {
   const match = /^(.+?)\s*(?:[x×]|\+)\s*([\d,.]+)$/.exec(String(line));
-  const id = match && itemIDByName(match[1]);
+  const id = match && (Object.hasOwn(ITEM_ICON_DATA.items,match[1]) ? match[1] : itemIDByName(match[1]));
   return id ? `<li class="battle-item-drop">${itemToken(id,match[2])}</li>` : `<li>${esc(line)}</li>`;
 }
 function renderItemTopbar() {
@@ -179,7 +182,7 @@ function itemInfoUsesStats(info) {
 }
 
 function compactItemTile(tile) {
-  if (tile.dataset.itemCompact === 'true' || !tile.querySelector('.item-icon')) return;
+  if (tile.closest('.pool-detail') || tile.dataset.itemCompact === 'true' || !tile.querySelector('.item-icon')) return;
   const icon = tile.querySelector('.item-icon'), id = tile.dataset.bagItem || tile.dataset.bagCurio || icon.dataset.itemId;
   const content = tile.textContent.trim().replace(/[ \t]+/g,' ');
   tile.dataset.itemCompact = 'true'; tile.dataset.itemTip = id;

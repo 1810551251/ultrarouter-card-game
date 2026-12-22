@@ -23,7 +23,6 @@ type gachaLimitedCode struct {
 	ExactGold bool `json:"exact_gold,omitempty"`
 }
 
-// Existing passes are permanent. Reserve both keys so unrelated gifts cannot grant one.
 const gachaStarPassID = "star_pass_unique"
 const gachaStarPassMarker = "limited:" + gachaStarPassID
 

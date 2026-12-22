@@ -65,6 +65,19 @@ func TestGachaCardShopRotatesShardsAndRejectsWorldSourceChanges(t *testing.T) {
 		girl := gachaGirl(offer.Resource)
 		require.True(t, gachaCardShopEligible(girl))
 		grades[girl.Rarity] = true
+		if girl.Rarity == "S" {
+			for _, current := range gachaMarketView(state.Market).Offers {
+				if current.ID == offer.ID {
+					offer = current
+					break
+				}
+			}
+			if state.Market.CardSExtra {
+				require.Equal(t, 8, offer.Price)
+			} else {
+				require.Equal(t, 7, offer.Price)
+			}
+		}
 		state.Mats[offer.Currency] = offer.Price
 		require.NoError(t, buyGachaShopItem(state, offer.ID, 1, now))
 		require.False(t, gachaCardOwned(state.Girls[girl.ID]))
@@ -87,11 +100,15 @@ func TestGachaCardShopRotatesShardsAndRejectsWorldSourceChanges(t *testing.T) {
 	shop, slot := "card", strconv.FormatInt(state.Market.CardSlot, 10)
 	refresh := GachaActionIntent{Action: "shop_refresh", ItemID: &shop, Choice: &slot}
 	require.NoError(t, applyGachaMarketIntent(state, refresh, &GachaActionResult{}, now))
-	require.Equal(t, 100-gachaMarket.RefreshPrice, state.Token)
+	require.Equal(t, 78, state.Token)
 	require.Equal(t, map[string]int{"dungeon_wash": 1}, state.Market.Bought)
 	require.ErrorIs(t, applyGachaMarketIntent(state, refresh, &GachaActionResult{}, now), ErrGachaShopLimit)
 	require.ErrorIs(t, applyGachaMarketIntent(state, GachaActionIntent{Action: "shop", ItemID: &first[0], Choice: &slot}, &GachaActionResult{}, now), ErrGachaShopLimit)
-	require.Equal(t, 100-gachaMarket.RefreshPrice, state.Token)
+	require.Equal(t, 78, state.Token)
+	require.Equal(t, 23, gachaMarketView(state.Market).CardRefreshPrice)
+	slot = strconv.FormatInt(state.Market.CardSlot, 10)
+	require.NoError(t, applyGachaMarketIntent(state, refresh, &GachaActionResult{}, now))
+	require.Equal(t, 55, state.Token)
 	next := state.Market.Next
 	require.NoError(t, syncGachaMarket(state, time.UnixMilli(next)))
 	require.Greater(t, state.Market.CardSlot, next)
@@ -133,7 +150,7 @@ func TestGachaCardStoneOffersRejectCrossQualityAndDiscountedStaleQuotes(t *testi
 		require.NotNil(t, girl, "stone conversion offers are not published")
 		require.Equal(t, cardStone(girl.Rarity), offer.Currency)
 		require.Equal(t, 5, offer.Amount)
-		require.Greater(t, offer.Price*girl.DupGain, gachaCardExchange.StoneYield[girl.Rarity]*offer.Amount)
+		require.Greater(t, offer.Price*gachaCatalog.Rarity[girl.Rarity].ShardToUnlock, gachaCardExchange.StoneYield[girl.Rarity]*offer.Amount)
 	}
 	prior := gachaMarket.Offers
 	t.Cleanup(func() { gachaMarket.Offers = prior })

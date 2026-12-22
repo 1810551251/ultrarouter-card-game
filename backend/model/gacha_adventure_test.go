@@ -8,6 +8,44 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestGachaAdventureFinalIslandShardPool(t *testing.T) {
+	chest := gachaAdventure.Shards[15]
+	require.Equal(t, 4, chest.Amount)
+	expected := []string{}
+	for _, girl := range gachaCatalog.Girls {
+		if girl.Rarity == "SSR" && !gachaCardHasSource(&girl, "world") {
+			expected = append(expected, girl.ID)
+		}
+	}
+	require.ElementsMatch(t, expected, chest.Cards)
+	now := time.Now()
+	state := newGachaState(now)
+	for index, id := range chest.Cards {
+		draws := 0
+		rewards, err := adventurePrize(15, func(n int) (int, error) {
+			draws++
+			if draws == 3 {
+				require.Equal(t, len(expected), n)
+				return index, nil
+			}
+			return 0, nil
+		})
+		require.NoError(t, err)
+		require.Equal(t, 4, rewards["shard:"+id])
+		before, ok := gachaIssuedResource(state, "shard:"+id)
+		require.True(t, ok)
+		require.NoError(t, grantGachaIssuedResources(state, rewards, &GachaActionResult{}, now))
+		require.Equal(t, before+4, state.Girls[id].Shards)
+	}
+	var shop []string
+	for _, offer := range gachaAdventure.Offers {
+		if len(offer.Resource) > 6 && offer.Resource[:6] == "shard:" {
+			shop = append(shop, offer.Resource)
+		}
+	}
+	require.ElementsMatch(t, []string{"shard:c04", "shard:c07"}, shop)
+}
+
 func TestGachaAdventureMilestonesAndRewardBudget(t *testing.T) {
 	want := []string{"S", "S", "SR", "SR", "SSR"}
 	require.Len(t, gachaAdventure.Islands, 15)
@@ -19,7 +57,9 @@ func TestGachaAdventureMilestonesAndRewardBudget(t *testing.T) {
 			girl := gachaGirl(id)
 			require.NotNil(t, girl)
 			require.Equal(t, rarity, girl.Rarity)
-			require.True(t, gachaCardHasSource(girl, "voyage"))
+			if rarity != "SSR" {
+				require.True(t, gachaCardHasSource(girl, "voyage"))
+			}
 			require.False(t, gachaCardHasSource(girl, "world"))
 		}
 	}

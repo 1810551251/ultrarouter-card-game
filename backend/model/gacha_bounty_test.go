@@ -37,7 +37,11 @@ func TestBountyThreeFullUniqueSquads(t *testing.T) {
 }
 
 func TestBountyShopExcludesWorldAndDedicatedShops(t *testing.T) {
-	offers := bountyOffers()
+	now := time.Date(2026, 12, 7, 0, 0, 0, 0, gameZone)
+	offers := bountyOffers(now)
+	require.Len(t, offers, 12)
+	require.Equal(t, offers, bountyOffers(now.Add(7*24*time.Hour-time.Second)))
+	require.NotEqual(t, offers, bountyOffers(now.Add(7*24*time.Hour)))
 	require.NotEmpty(t, offers)
 	chests := map[string]int{"gem_choice_chest_purple": 3000, "gem_choice_chest_gold": 8000, "gem_choice_chest_orange": 12000, "gem_choice_chest_red": 30000, "chip_choice_chest_orange": 12000, "chip_choice_chest_red": 30000}
 	qualities := map[string]bool{}

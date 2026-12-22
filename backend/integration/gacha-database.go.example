@@ -17,6 +17,7 @@ func MigrateGachaTables() error {
 		&GachaBountyDay{}, &GachaBountyEntry{}, &GachaBountyMatch{},
 		&GachaGuildWarEdition{}, &GachaGuildWarEntry{}, &GachaGuildWarRank{},
 		&GachaGuildWarMatch{}, &GachaGuildWarBout{}, &GachaGuildWarIsland{},
+		&GachaWorldBossDay{}, &GachaWorldBossEntry{},
 	); err != nil {
 		return err
 	}

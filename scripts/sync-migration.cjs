@@ -42,6 +42,23 @@ const chapters=sections.map((s,index)=>{
   }
   return {id:summary[1],image:`assets/maps/migration/${summary[1]}.webp`,level,name:s[2].trim(),landmark:summary[5].trim(),theme:summary[6].trim(),description:field('地图短描述'),story:field('地图长描述'),route:field('地图动线'),encounter:field('遭遇与机制'),outcome:field('本章成果'),art:index,environment:environments[index],boss:boss.id,deputy:deputy.id,bossRank:boss.rank,deputyRank:deputy.rank,nodes,routes,card:legacy[index].card};
 });
+// The upstream atlas has three ordinary nodes. The game owns the eight-node
+// scripts and formations from Lv105 onward. Never truncate them on reimport.
+const localBook=json(path.join(root,'backend/model/catalogs/gacha_migration.json'));
+for(const chapter of chapters.filter(c=>c.level>=105)){
+  const local=localBook.chapters.find(c=>c.id===chapter.id);
+  if(local?.routes.story.length!==8)throw Error('Missing extended story '+chapter.id);
+  const prefix='v'+chapter.id.slice(1)+'s';
+  const story=Object.fromEntries(local.routes.story.map((name,index)=>{
+    const id=prefix+(index+1),node=local.nodes[id];
+    if(node?.name!==name || node.team.some(m=>!byId[m]||deferred[m]))throw Error('Invalid local node '+id);
+    if(index===7&&(node.boss!==chapter.boss||node.deputy!==chapter.deputy))throw Error('Review changed finale '+id);
+    return [id,node];
+  }));
+  chapter.nodes={...story,...Object.fromEntries(Object.entries(chapter.nodes).filter(([id])=>!id.startsWith(prefix)))};
+  chapter.routes.story=local.routes.story;
+  for(const key of ['theme','description','route','story','outcome'])chapter[key]=local[key];
+}
 const manifest={version:'migration-1',title:'百骸迁居录',atlas:'assets/maps/migration/chapters-atlas.webp',columns:5,rows:4,chapters,monsters:Object.fromEntries(monsters.map(m=>[m.id,{...m,rank:ranks.find(r=>r.id===m.id)?.rank,portrait:m.battleImg}]))};
 output('backend/model/catalogs/gacha_migration.json',manifest);
 write('frontend/js/data/migration.js',`/* Generated text catalog; server still owns unlocks, formations and results. */\nglobalThis.MigrationCatalog = ${JSON.stringify(manifest)};\n`);
@@ -52,6 +69,6 @@ for(const id of used){if(!sequences[id])throw Error('Missing sequence: '+id);for
 // Combat scripts are imported by sync-battle-source.py for all modes.
 const sources={1:'content/monsters/catalog.js',14:'battle/monsters/rules.js',15:'battle/monsters/combat.js',16:'battle/tower/mixed.js'};
 const hashes=Object.fromEntries(Object.values(sources).map(f=>[f,hash(read(path.join(source,f)))]));
-output('docs/地图扩展设计/导入记录.json',{date:'2026-12-06',version:manifest.version,chapters:19,stages:152,usedMonsters:[...used].sort(),deferredMonsters:deferred,documentSha256:hash(doc),rankingSha256:hash(rankingText),sourceTextHashes:hashes,imagesInspected:false,balanceSimulations:0,notes:['排名只用于选怪，未当作属性倍率','每关一场六单位战斗，普通／困难／噩梦收官关均为双Boss','保留原关卡ID、奖励来源和解锁依赖','未完整桥接人物交互的四种怪物不编入本次关卡，其余候选保持原强度顺序']});
+output('docs/地图扩展设计/导入记录.json',{date:'2026-12-06',version:manifest.version,chapters:19,stages:chapters.reduce((n,c)=>n+Object.keys(c.nodes).length,0),usedMonsters:[...used].sort(),deferredMonsters:deferred,documentSha256:hash(doc),rankingSha256:hash(rankingText),sourceTextHashes:hashes,imagesInspected:false,balanceSimulations:0,notes:['排名只用于选怪，未当作属性倍率','每关一场六单位战斗，普通／困难／噩梦收官关均为双Boss','保留原关卡ID、奖励来源和解锁依赖','未完整桥接人物交互的四种怪物不编入本次关卡，其余候选保持原强度顺序']});
 write('docs/地图扩展设计/章节与Boss.md','# 章节与 Boss\n\n排名数字越小表示原图鉴测得的综合强度越高。各怪按对应等级培养，排名不参与伤害乘算。\n\n|章节|等级|地图|正 Boss（排名）|副 Boss（排名）|\n|---|---|---|---|---|\n'+chapters.map(c=>`|${c.id}|${c.level}|${c.name}|${byId[c.boss].name}（${c.bossRank}）|${byId[c.deputy].name}（${c.deputyRank}）|`).join('\n')+'\n');
 console.log(JSON.stringify({chapters:chapters.length,stages:chapters.reduce((n,c)=>n+Object.keys(c.nodes).length,0),monsters:used.size}));

@@ -60,6 +60,7 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		assert.Equal(t, legacyRow.Token, preserved.Token)
 		assert.Equal(t, legacyRow.Materials, preserved.Materials)
 		assert.Zero(t, preserved.Tickets)
+		assert.Zero(t, preserved.StaminaPacks)
 		assert.Zero(t, preserved.ArenaCoin)
 		require.NoError(t, model.DB.First(&after, "user_id = ?", user.Id).Error)
 		assert.Equal(t, before, after, "fresh/upgrade ladder migration preserves game resources")
@@ -71,13 +72,13 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		assert.Nil(t, view.Me)
 		assert.Empty(t, view.Mail)
 		assert.Equal(t, []model.GachaLadderRewardTier{
-			{MaxRank: 1, Token: 300, ArenaCoin: 200, Tickets: 5, Materials: model.GachaLadderMaterials{R: 120, SR: 60, SSR: 20}},
+			{MaxRank: 1, Token: 300, ArenaCoin: 200, Tickets: 7, StaminaPacks: 3, Materials: model.GachaLadderMaterials{R: 120, SR: 60, SSR: 20}},
 			{MaxRank: 3, Token: 240, ArenaCoin: 170, Tickets: 4, Materials: model.GachaLadderMaterials{R: 100, SR: 50, SSR: 15}},
 			{MaxRank: 10, Token: 180, ArenaCoin: 140, Tickets: 3, Materials: model.GachaLadderMaterials{R: 80, SR: 40, SSR: 12}},
 			{MaxRank: 50, Token: 120, ArenaCoin: 110, Tickets: 2, Materials: model.GachaLadderMaterials{R: 60, SR: 30, SSR: 8}},
 			{MaxRank: 100, Token: 80, ArenaCoin: 80, Tickets: 1, Materials: model.GachaLadderMaterials{R: 40, SR: 20, SSR: 5}},
 			{MaxRank: 0, Token: 50, ArenaCoin: 60, Tickets: 1, Materials: model.GachaLadderMaterials{R: 30, SR: 15, SSR: 3}},
-		}, view.Rewards, "new daily coin rates are public while other rewards stay unchanged")
+		}, view.Rewards, "public daily ranks match the settlement tiers")
 		join := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_join"}
 		_, err = model.ApplyGachaAction(user.Id, join, now)
 		require.NoError(t, err)
@@ -701,6 +702,24 @@ func runGachaLadderEligibility(t *testing.T) {
 				require.Len(t, challengerMail, 1)
 				require.Equal(t, scenario.mailRank, challengerMail[0].Rank)
 				require.Equal(t, scenario.award, challengerMail[0].Materials)
+				if scenario.mailRank == 1 {
+					require.Equal(t, 7, challengerMail[0].Tickets)
+					require.Equal(t, 3, challengerMail[0].StaminaPacks)
+					now := boundary.Add(2 * time.Minute)
+					before := gachaState(t, runnerUp.Id, now)
+					mailID := "ladder:daily:" + challengerMail[0].Day
+					claim := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "mail_claim", ItemID: &mailID}
+					claimed, err := model.ApplyGachaAction(runnerUp.Id, claim, now)
+					require.NoError(t, err)
+					require.Equal(t, before.Mats["limited_ticket"]+7, claimed.Save.Mats["limited_ticket"])
+					require.Equal(t, before.Mats["stamina_pack_120"]+3, claimed.Save.Mats["stamina_pack_120"])
+					again, err := model.ApplyGachaAction(runnerUp.Id, claim, now.Add(time.Second))
+					require.NoError(t, err)
+					requireGachaWireEqual(t, claimed, again, "champion reward must not be paid twice")
+				} else {
+					require.Zero(t, challengerMail[0].StaminaPacks)
+					require.Equal(t, 4, challengerMail[0].Tickets)
+				}
 				defenderMail := ladderTestMail(t, leader.Id, boundary)
 				require.Len(t, defenderMail, 1)
 				require.Equal(t, 3-scenario.mailRank, defenderMail[0].Rank)

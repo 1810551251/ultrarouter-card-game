@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -214,10 +215,19 @@ func validGachaCultivationStateFor(own *GachaOwnedGirl, advanced bool) bool {
 		own.Potential < 0 || own.Potential > len(gachaCultivation.PotentialStars) || !validGachaIndividualState(own) || !validGachaEquipmentState(own) {
 		return false
 	}
+	if len(own.PotentialXP) > own.Potential {
+		return false
+	}
+	for _, xp := range own.PotentialXP {
+		_, progress, needed := gachaPotentialLevel(xp)
+		if xp < 0 || needed == 0 && progress != 0 {
+			return false
+		}
+	}
 	if own.Star == 0 {
 		return own.RuneLevel == 0 && own.RuneRank == 0 && own.RuneXP == 0 && own.WeaponLevel == 0 && own.WeaponAwake == 0 && own.WeaponRune == "" && own.Potential == 0
 	}
-	if !gachaCardOwned(own) || !advanced && (own.Level < 1 || own.Level > 60) || own.Star >= gachaFirstAdvancedStar && own.Awakening < gachaCultivation.AdvancedAwakening[own.Star-gachaFirstAdvancedStar] {
+	if !gachaCardOwned(own) || !advanced && (own.Level < 1 || own.Level > 60) {
 		return false
 	}
 	if own.WeaponAwake > 0 {
@@ -235,6 +245,76 @@ func validGachaCultivationStateFor(own *GachaOwnedGirl, advanced bool) bool {
 		}
 	}
 	return own.Potential == 0 || own.Star >= gachaCultivation.PotentialStars[own.Potential-1]
+}
+
+// XP is cumulative per unlocked node. Omitted entries are level 1 for old saves.
+func gachaPotentialLevel(xp int) (level, progress, needed int) {
+	for i, cost := range gachaCultivation.PotentialLevelXP {
+		if xp < cost {
+			return i + 1, xp, cost
+		}
+		xp -= cost
+	}
+	return len(gachaCultivation.PotentialLevelXP) + 1, xp, 0
+}
+
+func gachaPotentialBPS(own *GachaOwnedGirl) int {
+	bonus := own.Potential * gachaCultivation.PotentialPerNode * 100
+	for _, xp := range own.PotentialXP {
+		level, _, _ := gachaPotentialLevel(xp)
+		bonus += (level - 1) * gachaCultivation.PotentialLevelBPS
+	}
+	return bonus
+}
+
+func gachaPotentialSlot(in GachaActionIntent) (int, error) {
+	if in.Choice == nil || in.ItemID == nil || gachaCultivation.PotentialStoneXP[*in.ItemID] == 0 || in.Count == nil || *in.Count < 1 || *in.Count > gachaMaxResource {
+		return 0, ErrGachaIntent
+	}
+	slot, err := strconv.Atoi(*in.Choice)
+	if err != nil || strconv.Itoa(slot) != *in.Choice || slot < 1 || slot > len(gachaCultivation.PotentialStars) {
+		return 0, ErrGachaIntent
+	}
+	return slot, nil
+}
+
+func upgradeGachaPotential(s *GachaGameState, own *GachaOwnedGirl, in GachaActionIntent, out *GachaActionResult) error {
+	slot, err := gachaPotentialSlot(in)
+	if err != nil {
+		return err
+	}
+	if slot > own.Potential {
+		return ErrGachaCultivationLocked
+	}
+	xp := 0
+	if slot <= len(own.PotentialXP) {
+		xp = own.PotentialXP[slot-1]
+	}
+	_, progress, cost := gachaPotentialLevel(xp)
+	if cost == 0 {
+		return ErrGachaCultivationLocked
+	}
+	stone, count := *in.ItemID, *in.Count
+	value := gachaCultivation.PotentialStoneXP[stone]
+	// Allow the last stone to cross the threshold, never spend extra stones.
+	if count > (cost-progress+value-1)/value {
+		return ErrGachaIntent
+	}
+	if s.Mats[stone] < count {
+		return ErrGachaFunds
+	}
+	added := count * value
+	level, remainder, next := gachaPotentialLevel(xp + added)
+	if next == 0 {
+		added -= remainder
+	}
+	s.Mats[stone] -= count
+	for len(own.PotentialXP) < slot {
+		own.PotentialXP = append(own.PotentialXP, 0)
+	}
+	own.PotentialXP[slot-1] = xp + added
+	out.Drops = append(out.Drops, fmt.Sprintf("%s · 潜能节点 %d Lv.%d · 经验 +%d · %s −%d", gachaGirl(*in.GirlID).Name, slot, level, added, gachaItems.Items[stone].Name, count))
+	return nil
 }
 
 func applyGachaCultivationAction(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult) error {
@@ -262,6 +342,8 @@ func applyGachaCultivationAction(state *GachaGameState, intent GachaActionIntent
 			return ErrGachaCultivationLocked
 		}
 		material, cost = "forge_ore", gachaCultivation.WeaponRuneOre
+	case "potential_upgrade":
+		return upgradeGachaPotential(state, own, intent, result)
 	case "potential_unlock":
 		node := own.Potential
 		if node >= len(gachaCultivation.PotentialStars) || own.Star < gachaCultivation.PotentialStars[node] {

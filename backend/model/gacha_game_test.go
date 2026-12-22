@@ -286,6 +286,112 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 			})
 			now := time.Now().UTC().Truncate(time.Second)
 
+			t.Run("first_voyage_and_world_boss", func(t *testing.T) {
+				user := gachaUser(t)
+				profile, err := model.GetGachaProfile(user.Id, now)
+				require.NoError(t, err)
+				require.True(t, profile.Save.FirstVoyage)
+				require.Equal(t, 20, profile.FeatureLevels["fleet"])
+				_, err = model.StartGachaRun(user.Id, "s2", uuid.NewString(), now)
+				require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+				request := uuid.NewString()
+				run, err := model.StartGachaRun(user.Id, "s1", request, now)
+				require.NoError(t, err)
+				require.False(t, run.Save.FirstVoyage)
+				again, err := model.StartGachaRun(user.Id, "s1", request, now)
+				require.NoError(t, err)
+				require.Equal(t, run.ID, again.ID)
+				other := gachaUser(t)
+				s := gachaState(t, other.Id, now)
+				practice := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "world_boss_practice"}
+				_, err = model.ApplyGachaAction(other.Id, practice, now)
+				require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+				s.Captain.Level = 30
+				s.FirstVoyage = false
+				seedGachaState(t, other.Id, s)
+				team := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "world_boss_squad", Squad: &s.Squad}
+				_, err = model.ApplyGachaAction(other.Id, team, now)
+				require.NoError(t, err)
+				boss, err := model.GetGachaWorldBoss(other.Id, now)
+				require.NoError(t, err)
+				require.Equal(t, s.Squad, boss.Me.Squad)
+				outcome, err := model.ApplyGachaAction(other.Id, practice, now)
+				require.NoError(t, err)
+				require.Zero(t, outcome.WorldBoss.View.Me.Attempts)
+				require.NotEmpty(t, outcome.WorldBoss.Replay.Events)
+				require.Len(t, outcome.WorldBoss.Replay.Events[0].TeamHP, len(s.Squad))
+			})
+
+			t.Run("star_without_awakening", func(t *testing.T) {
+				user := gachaUser(t)
+				s := gachaState(t, user.Id, now)
+				id := "c01"
+				s.Captain.Level = 12
+				s.FirstVoyage = false
+				s.Girls[id].Shards = 100000
+				for k := range s.Mats {
+					s.Mats[k] = 0
+				}
+				seedGachaState(t, user.Id, s)
+				star := func() error {
+					_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{Action: "star", GirlID: &id, RequestID: uuid.NewString()}, now)
+					return err
+				}
+				require.ErrorIs(t, star(), model.ErrGachaFunds)
+				require.Equal(t, 100000, gachaState(t, user.Id, now).Girls[id].Shards)
+				for _, k := range []string{"mat_r", "mat_sr", "mat_ssr"} {
+					s.Mats[k] = 100000
+				}
+				seedGachaState(t, user.Id, s)
+				for i := s.Girls[id].Star + 1; i <= 12; i++ {
+					require.NoError(t, star())
+					next := gachaState(t, user.Id, now)
+					require.Equal(t, i, next.Girls[id].Star)
+					require.Zero(t, next.Girls[id].Awakening)
+					require.Less(t, next.Girls[id].Shards, s.Girls[id].Shards)
+					require.Less(t, next.Mats["mat_r"]+next.Mats["mat_sr"]+next.Mats["mat_ssr"], s.Mats["mat_r"]+s.Mats["mat_sr"]+s.Mats["mat_ssr"])
+					s = next
+				}
+				require.ErrorIs(t, star(), model.ErrGachaCultivationLocked)
+			})
+
+			t.Run("seven_day_account_window", func(t *testing.T) {
+				user := gachaUser(t)
+				profile, err := model.GetGachaProfile(user.Id, now)
+				require.NoError(t, err)
+				require.NotNil(t, profile.SevenDay)
+				require.Equal(t, now.UnixMilli(), profile.Save.SevenDay.StartedAt)
+				// Simulate an upgrade where the game account predates the saved event.
+				created := now.Add(-13 * 24 * time.Hour)
+				require.NoError(t, model.DB.Model(&model.GachaPlayer{}).Where("user_id = ?", user.Id).Update("created_at", created.UnixMilli()).Error)
+				profile.Save.SevenDay.Metrics["gear_level_up"] = 120
+				profile.Save.FirstVoyage = false
+				profile.Save.Captain.Level = 7
+				seedGachaState(t, user.Id, profile.Save)
+				end := created.Add(14 * 24 * time.Hour)
+				s := gachaState(t, user.Id, end.Add(-time.Millisecond))
+				require.Equal(t, end.UnixMilli(), s.SevenDay.EndsAt)
+				require.Equal(t, 14, s.SevenDay.CurrentDay)
+				id := "d2_s11"
+				claim := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "seven_day_claim", ItemID: &id}
+				_, err = model.ApplyGachaAction(user.Id, claim, end.Add(-time.Millisecond))
+				require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+				s.Captain.Level = 8
+				seedGachaState(t, user.Id, s)
+				_, err = model.ApplyGachaAction(user.Id, claim, end.Add(-time.Millisecond))
+				require.NoError(t, err)
+				profile, err = model.GetGachaProfile(user.Id, end)
+				require.NoError(t, err)
+				require.Nil(t, profile.SevenDay)
+				require.Nil(t, profile.Save.SevenDay)
+				claim.RequestID = uuid.NewString()
+				_, err = model.ApplyGachaAction(user.Id, claim, end.Add(time.Second))
+				require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+				again := gachaState(t, user.Id, end.Add(time.Minute))
+				require.Nil(t, again.SevenDay)
+				require.Len(t, again.Mailbox.Messages, len(profile.Save.Mailbox.Messages))
+			})
+
 			t.Run("fresh_and_released_schema_migrate_twice", func(t *testing.T) {
 				expectedType := "text"
 				if dialect == "mysql" {
@@ -1616,6 +1722,8 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				require.NoError(t, err)
 				assert.True(t, view.Room.HostReady)
 				assert.False(t, view.Room.GuestReady)
+				assert.NotEmpty(t, view.Room.HostSquad)
+				assert.NotEmpty(t, view.Room.GuestSquad)
 				assert.Nil(t, view.Room.Match)
 				assert.Zero(t, view.Quota)
 				_, err = model.ApplyGachaAction(guest.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "room_leave", RoomID: &id}, now)
@@ -2022,7 +2130,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				state.Teams = [][]string{{}, weak, {}, strong}
 				seedGachaState(t, user.Id, state)
 				var before, after model.GachaPlayer
-				require.NoError(t, model.DB.Model(&model.GachaPlayer{}).Where("user_id = ?", user.Id).UpdateColumns(map[string]any{"power_version": 15, "power": 1, "power_portrait": ""}).Error)
+				require.NoError(t, model.DB.Model(&model.GachaPlayer{}).Where("user_id = ?", user.Id).UpdateColumns(map[string]any{"power_version": 16, "power": 1, "power_portrait": ""}).Error)
 				require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
 				require.NoError(t, model.InitializeGachaPower())
 				require.NoError(t, model.InitializeGachaPower())
@@ -2429,7 +2537,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, player.State, after.State)
 				assert.Equal(t, player.Revision, after.Revision)
 				assert.Greater(t, after.Power, 1)
-				assert.Equal(t, 16, after.PowerVersion)
+				assert.Equal(t, 18, after.PowerVersion)
 			})
 
 			t.Run("guild_kill_rewards_require_participation_and_cannot_be_claimed_twice", func(t *testing.T) {
@@ -2746,7 +2854,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, before.State, after.State)
 				assert.Equal(t, before.Revision, after.Revision)
 				assert.Equal(t, expected, after.Power)
-				assert.Equal(t, 16, after.PowerVersion)
+				assert.Equal(t, 18, after.PowerVersion)
 			})
 
 			t.Run("v10_star_growth_power_backfill_preserves_owned_items_and_is_idempotent", func(t *testing.T) {
@@ -2768,7 +2876,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
 				require.NoError(t, model.InitializeGachaPower())
 				require.NoError(t, model.DB.First(&first, "user_id = ?", user.Id).Error)
-				assert.Equal(t, 16, first.PowerVersion)
+				assert.Equal(t, 18, first.PowerVersion)
 				assert.Equal(t, expected, first.Power)
 				assert.Equal(t, before.State, first.State, "backfill must not rewrite inventory, equipment, resources or account state")
 				assert.Equal(t, before.Revision, first.Revision)
@@ -2896,6 +3004,171 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 			runGachaCultivationMatrix(t, now)
 			runGachaMarketMatrix(t, now)
 			runGachaCardExchangeMatrix(t, now)
+			t.Run("whale_market", func(t *testing.T) {
+				u := gachaUser(t)
+				s := gachaState(t, u.Id, now)
+				day := s.Daily.Date
+				start := model.GachaActionIntent{Action: "whale_start", RequestID: uuid.NewString(), ItemID: &day, Choice: ptrTo("guide")}
+				// Exercise the convoy prerequisite independently of the global novice gate.
+				s.Captain.Level = 90
+				seedGachaState(t, u.Id, s)
+				_, err := model.ApplyGachaAction(u.Id, start, now)
+				require.ErrorIs(t, err, model.ErrGachaLocked)
+				s.Cleared["res_caravan"] = true
+				s.Captain.Level = 89
+				s.Gold = 20000
+				seedGachaState(t, u.Id, s)
+				_, err = model.ApplyGachaAction(u.Id, start, now)
+				require.ErrorIs(t, err, model.ErrGachaLocked)
+				s.Captain.Level = 90
+				seedGachaState(t, u.Id, s)
+				got, err := model.ApplyGachaAction(u.Id, start, now)
+				require.NoError(t, err)
+				require.Len(t, got.Save.Whale.Tickets, 10)
+				require.Equal(t, 10, got.Save.Whale.Tickets[0].Board.Scale)
+				require.Zero(t, got.Save.Whale.Tickets[0].Bonus)
+				require.Zero(t, got.Save.Whale.Tickets[0].Cap)
+				for k, order := range []model.WhaleOrder{{To: 1, Cargo: []int{0, 2}}, {To: 3, Cargo: []int{0, 1}, Lock: true}, {To: 0, Cargo: []int{0, 1}, Light: -1}} {
+					in := model.GachaActionIntent{Action: "whale_sail", RequestID: uuid.NewString(), ItemID: &start.RequestID, Count: &k, WhaleOrder: &order}
+					got, err = model.ApplyGachaAction(u.Id, in, now)
+					require.NoError(t, err)
+					repeat, err := model.ApplyGachaAction(u.Id, in, now)
+					require.NoError(t, err)
+					require.Equal(t, got.Revision, repeat.Revision)
+					in.RequestID = uuid.NewString()
+					_, err = model.ApplyGachaAction(u.Id, in, now)
+					require.ErrorIs(t, err, model.ErrGachaIntent)
+				}
+				end := gachaState(t, u.Id, now)
+				require.Equal(t, 200, end.Whale.Last.Total)
+				require.Equal(t, 65, end.Whale.Lamps)
+				require.Equal(t, s.Gold, end.Gold)
+				ticketID := end.Whale.Tickets[0].ID
+				start.RequestID, start.ItemID, start.Choice = uuid.NewString(), &ticketID, ptrTo("daily")
+				got, err = model.ApplyGachaAction(u.Id, start, now)
+				require.NoError(t, err)
+				for k, to := range []int{7, 4, 0} {
+					active := got.Save.Whale.Active
+					from := []int{0, 7, 4}[k]
+					cargo := []int{}
+					for kind, qty := range active.Board.Market[from].Stock {
+						if qty > 0 {
+							cargo = append(cargo, kind)
+							break
+						}
+					}
+					if k == 0 {
+						cargo = []int{0, 0}
+					}
+					balance := got.Save.Gold
+					in := model.GachaActionIntent{Action: "whale_sail", RequestID: uuid.NewString(), ItemID: &ticketID, Count: &k, WhaleOrder: &model.WhaleOrder{To: to, Cargo: cargo, Light: -1}}
+					for range 2 {
+						got, err = model.ApplyGachaAction(u.Id, in, now)
+						require.NoError(t, err)
+					}
+					landed := got.Save.Whale.Active
+					trade := landed.Legs[k].Trade
+					require.Equal(t, balance-trade.Purchase-trade.Freight, got.Save.Gold)
+					n := k + 1
+					sale := []int{0}
+					if k > 0 {
+						for i := 1; i < len(landed.Hold); i++ {
+							sale = append(sale, i)
+						}
+					}
+					in = model.GachaActionIntent{Action: "whale_sell", RequestID: uuid.NewString(), ItemID: &ticketID, Count: &n, WhaleOrder: &model.WhaleOrder{To: to, Cargo: sale, Light: -1}}
+					for range 2 {
+						got, err = model.ApplyGachaAction(u.Id, in, now)
+						require.NoError(t, err)
+					}
+					in.RequestID = uuid.NewString()
+					_, err = model.ApplyGachaAction(u.Id, in, now)
+					require.ErrorIs(t, err, model.ErrGachaIntent)
+				}
+				end = gachaState(t, u.Id, now)
+				require.Equal(t, s.Gold+end.Whale.Last.Total, end.Gold)
+				require.Equal(t, end.Whale.Last.Total, end.Whale.Last.Paid)
+				require.Empty(t, end.Whale.Due)
+				require.Len(t, end.Whale.Tickets, 9)
+			})
+			t.Run("almanac_month_upgrade", func(t *testing.T) {
+				at := time.Date(2028, 2, 29, 15, 59, 0, 0, time.UTC)
+				u := gachaUser(t)
+				s := gachaState(t, u.Id, at)
+				s.Almanac.XP = 3980
+				s.Almanac.Claimed = []int{39}
+				seedGachaState(t, u.Id, s)
+				require.ErrorIs(t, model.GrantGachaAlmanac(u.Id, "2028-03", at), model.ErrGachaIntent)
+				for range 2 {
+					require.NoError(t, model.GrantGachaAlmanac(u.Id, "2028-02", at))
+				}
+				profile, err := model.GetGachaProfile(u.Id, at)
+				require.NoError(t, err)
+				require.Len(t, profile.Almanac[0], 3)
+				require.Equal(t, []int{39, 0, 0}, profile.Save.Almanac.Claimed)
+				in := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "almanac_claim", ItemID: ptrTo("2028-02")}
+				got, err := model.ApplyGachaAction(u.Id, in, at)
+				require.NoError(t, err)
+				require.Equal(t, []int{39, 39, 40}, got.Save.Almanac.Claimed)
+				for _, key := range []string{"season_s_choice", "season_sr_choice"} {
+					require.Equal(t, s.Mats[key]+2, got.Save.Mats[key])
+				}
+				require.NoError(t, model.GrantGachaAlmanac(u.Id, "2028-02", at))
+				in.RequestID = uuid.NewString()
+				_, err = model.ApplyGachaAction(u.Id, in, at)
+				require.ErrorIs(t, err, model.ErrGachaFunds)
+				next := at.Add(time.Minute)
+				require.ErrorIs(t, model.GrantGachaAlmanac(u.Id, "2028-02", next), model.ErrGachaIntent)
+				profile, err = model.GetGachaProfile(u.Id, next)
+				require.NoError(t, err)
+				require.Len(t, profile.Almanac[0], 1)
+				require.Equal(t, []int{0}, profile.Save.Almanac.Claimed)
+				require.Equal(t, s.Mats["season_sr_choice"]+2, profile.Save.Mats["season_sr_choice"])
+			})
+			t.Run("almanac_month_claim_replay", func(t *testing.T) {
+				at := time.Date(2027, 2, 28, 15, 59, 0, 0, time.UTC)
+				u := gachaUser(t)
+				s := gachaState(t, u.Id, at)
+				require.NotNil(t, s.Almanac)
+				s.Almanac.XP = 3980
+				s.Almanac.Claimed = []int{38}
+				s.Almanac.Free = map[string]bool{"sail": true, "gear": true, "books": true}
+				seedGachaState(t, u.Id, s)
+				in := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "almanac_claim", ItemID: ptrTo("2027-02")}
+				for range 2 {
+					got, err := model.ApplyGachaAction(u.Id, in, at)
+					require.NoError(t, err)
+					require.Equal(t, s.Mats["astral_treatise"]+6, got.Save.Mats["astral_treatise"])
+				}
+				in.RequestID = uuid.NewString()
+				_, err := model.ApplyGachaAction(u.Id, in, at)
+				require.Error(t, err)
+				practice := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "almanac_trial", ItemID: in.ItemID, Count: ptrTo(0), Choice: ptrTo("c28")}
+				for range 2 {
+					got, err := model.ApplyGachaAction(u.Id, practice, at)
+					require.NoError(t, err)
+					require.Equal(t, 4010, got.Save.Almanac.XP)
+					require.Len(t, got.Practice, 1)
+				}
+				next := at.Add(time.Minute)
+				for range 2 {
+					profile, err := model.GetGachaProfile(u.Id, next)
+					require.NoError(t, err)
+					require.Zero(t, profile.Save.Almanac.XP)
+					require.Len(t, profile.Almanac[0], 1)
+					require.NotContains(t, profile.Items.Items, "season_ssr_choice")
+					n := 0
+					for _, m := range profile.Save.Mailbox.Messages {
+						if m.ID == "daily:almanac:2027-02" {
+							n++
+							require.Equal(t, map[string]int{"chip_choice_chest_purple": 1}, m.Resources)
+						}
+					}
+					require.Equal(t, 1, n)
+				}
+				_, err = model.ApplyGachaAction(u.Id, in, next)
+				require.ErrorIs(t, err, model.ErrGachaIntent)
+			})
 			runGachaReformMatrix(t, now)
 			runGachaContractTermsMatrix(t, now)
 			runGachaFriendsMatrix(t, now)

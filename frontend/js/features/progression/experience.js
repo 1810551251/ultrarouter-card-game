@@ -42,15 +42,16 @@ function openUpgradePicker() {
   if (!Store.ready() || view?.tab !== "upgrade" || !own?.star || !rules || own.level >= cardLevelLimit() || activeUpgradePicker()) return;
   const pane = visibleWorkshop()?.querySelector(`[data-upgrade-sheet="${view.id}"]`);
   if (!pane) return;
+  const girl = GIRLS.find(g => g.id === view.id);
   const dialog = document.createElement("dialog");
   dialog.dataset.upgradePicker = view.id; dialog.dataset.epoch = String(Store.sessionEpoch);
   dialog.upgradeContext = {view,page:document.body.dataset.page,account:Store.authUserId};
   dialog.className = "xp-picker"; dialog.setAttribute("aria-labelledby","xp-picker-title");
-  dialog.innerHTML = `<header><div><small>历练行囊 · 经验材料</small><h4 id="xp-picker-title">为${esc(GIRLS.find(girl => girl.id === view.id).name)}选择书卷</h4></div><button type="button" class="ws-command" data-feed-close aria-label="关闭材料选择">关闭</button></header>
+  dialog.innerHTML = `<header><div><h4 id="xp-picker-title">为${esc(girl.name)}选择书卷</h4></div><button type="button" class="ws-command" data-feed-close aria-label="关闭材料选择">关闭</button></header><div class="cp-book-list">
     ${rules.materials.map(material => {
       const item = atelierItem(material.id), stock = SAVE.mats[material.id] || 0;
       return `<div class="xp-material" data-feed-row="${material.id}"><button type="button" class="xp-material-card" data-feed-check="${material.id}" aria-pressed="${stock > 0}" aria-label="选入或清空${esc(item.name)}" ${stock ? '' : 'disabled'}>${atelierIcon(material.id)}<span><b>${esc(item.name)}</b><small>${upgradeMaterialXP(own,material).toLocaleString()} 经验 · 持有 ${stock}</small></span><output data-feed-count="${material.id}" aria-label="${esc(item.name)}选入数量">×${stock}</output></button><div class="xp-material-controls"><label class="xp-material-slider" for="xp-${material.id}"><span>${esc(item.name)}用量</span><input id="xp-${material.id}" type="range" min="0" max="${stock}" step="1" value="${stock}" data-feed-material="${material.id}" ${stock ? '' : 'disabled'}></label><div class="xp-feed-stepper" role="group" aria-label="调整${esc(item.name)}数量">${[-10,-1,1,10].map(delta => `<button type="button" data-feed-step="${delta}" data-feed-for="${material.id}" aria-label="${esc(item.name)}${delta > 0 ? '增加' : '减少'}${Math.abs(delta)}本" ${stock ? '' : 'disabled'}>${delta > 0 ? '+' : ''}${delta}</button>`).join('')}</div></div></div>${typeof cultivationCostSources === "function" ? cultivationCostSources({[material.id]:1}) : ""}`;
-    }).join("")}<div class="xp-feed-presets" role="group" aria-label="按目标等级配料">${[1,5,10,150].map(levels => `<button type="button" data-feed-levels="${levels}">${levels === 150 ? '满级/最大' : `升${levels}级`}</button>`).join('')}<button type="button" class="xp-select-all" data-feed-all>取消全选</button></div><div class="xp-feed-progress"><div class="art-xp-bar" role="progressbar" aria-label="当前等级经验与预计增量" data-feed-progress><i class="art-xp-fill" data-feed-current></i><i class="art-xp-gain" data-feed-gain></i></div><output data-feed-preview aria-live="polite"></output></div><small>先用经验较少的书，满级后不再扣书。最后一本超出的经验不保留。</small><button type="button" class="ws-command" data-upgrade-submit disabled>确认一键升级</button>`;
+    }).join("")}</div><div class="cp-book-plan"><div class="cp-book-hero"><img src="${esc(girl.battleImg || girl.img)}" alt=""><b data-feed-target></b></div><div class="xp-feed-presets" role="group" aria-label="按目标等级配料">${[1,5,10,150].map(levels => `<button type="button" data-feed-levels="${levels}">${levels === 150 ? '满级/最大' : `升${levels}级`}</button>`).join('')}<button type="button" class="xp-select-all" data-feed-all>取消全选</button></div><div class="xp-feed-progress"><div class="art-xp-bar" role="progressbar" aria-label="当前等级经验与预计增量" data-feed-progress><i class="art-xp-fill" data-feed-current></i><i class="art-xp-gain" data-feed-gain></i></div><output data-feed-preview aria-live="polite"></output></div><small>先用经验较少的书，满级后不再扣书。最后一本超出的经验不保留。</small><button type="button" class="ws-command" data-upgrade-submit disabled>确认一键升级</button></div>`;
   pane.append(dialog);
   dialog.addEventListener("close",() => { dialog.remove(); pane.querySelector("[data-upgrade-open]")?.focus({preventScroll:true}); },{once:true});
   dialog.querySelector("[data-feed-close]").onclick = () => { if (dialog.close) dialog.close(); else dialog.remove(); };
@@ -127,6 +128,7 @@ function refreshUpgradePreview() {
     input.setAttribute('aria-valuetext',`选入 ${count} 本，持有 ${stock} 本`);
     for (const button of dialog.querySelectorAll(`[data-feed-for="${id}"]`)) button.disabled = pending || !stock || (Number(button.dataset.feedStep) < 0 ? count <= 0 : count >= stock);
   }
+  dialog.querySelector("[data-feed-target]").textContent = `Lv.${own.level} → Lv.${quote?.level ?? own.level}`;
   const toggle = dialog.querySelector('[data-feed-all]');
   const empty = inputs.every(input => !(SAVE.mats[input.dataset.feedMaterial] || 0));
   toggle.disabled = pending || empty;

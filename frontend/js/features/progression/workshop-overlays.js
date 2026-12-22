@@ -6,12 +6,28 @@ let workshopOverlayPending = null;
 function setSquadFilter(key, val) {
   if (!Object.hasOwn(squadFilterState, key)) return;
   squadFilterState[key] = val;
-  const active = document.activeElement, pos = active?.id === "squad-search-input" ? active.selectionStart : null;
-  renderSquad();
-  if (pos !== null) {
-    const inp = document.getElementById("squad-search-input");
-    if (inp) { inp.focus({ preventScroll: true }); try { inp.setSelectionRange(pos, pos); } catch {} }
-  }
+  renderSquadRoster();
+  document.getElementById('owned-list').scrollTop = 0;
+}
+
+function clearSquadFilterState() {
+  squadFilterState = { rarity:'ALL', role:'ALL', query:'' };
+  document.getElementById('squad-search-input').value = '';
+  document.getElementById('owned-list').scrollTop = 0;
+}
+
+function resetSquadFilters() {
+  clearSquadFilterState();
+  renderSquadRoster();
+}
+
+function toggleSquadFilters(open = document.getElementById('squad-filter-sheet').hidden) {
+  const sheet = document.getElementById('squad-filter-sheet');
+  const trigger = document.getElementById('squad-filter-open');
+  sheet.hidden = !open;
+  trigger.setAttribute('aria-expanded', String(open));
+  document.getElementById('owned-list').inert = open;
+  (open ? sheet.querySelector('[aria-pressed=true]') || sheet.querySelector('[data-squad-rarity]') : trigger)?.focus({preventScroll:true});
 }
 
 async function autoBuildSquad() {
@@ -59,6 +75,12 @@ function heroQuickUpgradeBarHTML(girl, own, cap, full) {
   const p1 = !full && totalStock ? computeHeroUpgradePlan(own, 1) : null;
   const p5 = !full && totalStock ? computeHeroUpgradePlan(own, 5) : null;
   const p10 = !full && totalStock ? computeHeroUpgradePlan(own, 10) : null;
+  if (document.querySelector('#page-cultivation.active')) {
+    const books = rules.materials.map(m => `<button type="button" onclick="openMaterialSources('${m.id}')">${atelierIcon(m.id)}<b>${esc(atelierItem(m.id)?.name || m.id)}</b><span>持有 ${(SAVE.mats[m.id]||0).toLocaleString()}</span><small>+${upgradeMaterialXP(own,m).toLocaleString()} 经验</small></button>`);
+    return `<section class="cp-books"><h4 class="cp-line">经验书卷</h4><div>${books.join('')}</div>
+      <div class="xp-quick-btns cp-actions">${[p1,p5,p10,maxPlan].map((plan,index)=>`<button type="button" class="${index===3?'primary':''}" onclick="quickHeroUpgrade(${[1,5,10,150][index]})" ${plan && !heroQuickFeedBusy?'':'disabled'}>${['升 1 级','升 5 级','升 10 级','最大'][index]}${plan?`<small>→ Lv.${plan.level}</small>`:''}</button>`).join('')}</div>
+      <div class="cp-actions"><button type="button" class="primary" data-upgrade-open onclick="openUpgradePicker()" ${full?'disabled':''}>${full?'已达当前等级上限':'自选升级材料'}</button></div></section>`;
+  }
   const stockSummary = rules.materials.map(m => `<span class="xp-mini-chip"><b>${esc(atelierItem(m.id)?.name || m.id)}</b><em>×${(SAVE.mats[m.id] || 0).toLocaleString()}</em></span>`).join("");
   return `<div class="xp-quick-card">
     <div class="xp-quick-top">
@@ -162,10 +184,12 @@ function openSubmodal(cfg = {}) {
   if (!Store.ready()) return;
   const mask = document.getElementById("ws-submodal-mask"), card = document.getElementById("ws-submodal");
   if (!mask || !card) return;
-  const prevScroll = isSubmodalOpen() && wsSubmodalState?.kind === cfg.kind ? card.querySelector(".subm-scroll")?.scrollTop || 0 : 0;
+  const prevScroll = isSubmodalOpen() && card.dataset.kind === cfg.kind && card.dataset.mode === (cfg.mode || "") ? card.querySelector(".subm-scroll")?.scrollTop || 0 : 0;
   const prior = isSubmodalOpen() ? wsSubmodalState : null;
   wsSubmodalState = { ...(prior?.kind === cfg.kind ? prior : {}), ...cfg, opener:prior?.opener || document.activeElement, epoch: Store.sessionEpoch };
   card.dataset.size = cfg.size || "lg";
+  card.dataset.kind = cfg.kind || "overlay";
+  card.dataset.mode = cfg.mode || "";
   const tabsHtml = Array.isArray(cfg.tabs) && cfg.tabs.length ? `<nav class="subm-tabs" aria-label="子弹窗功能切换">${cfg.tabs.map(t => `<button type="button" class="subm-tab ${t.active ? "is-active" : ""}" aria-pressed="${!!t.active}" onclick="${t.onclick}">${t.label}</button>`).join("")}</nav>` : "";
   card.innerHTML = `<header class="subm-head">
     <div class="subm-title-wrap">${cfg.kicker ? `<small class="subm-kicker">${esc(cfg.kicker)}</small>` : ""}<h3 id="ws-submodal-title">${esc(cfg.title || "快捷操作")}</h3>${cfg.subtitle ? `<p class="subm-subtitle">${esc(cfg.subtitle)}</p>` : ""}</div>
@@ -238,6 +262,39 @@ function switchArtifactSubmodalSlot(slot) {
   openArtifactSubmodal(wsSubmodalState.girlId, wsSubmodalState.kind, Number(slot) || 1, wsSubmodalState.mode || "equip");
 }
 
+// Reuse the existing operation controls so changes to counts and prices keep their handlers.
+function cultivationManagementTabs() {
+  const suite = document.querySelector('#ws-submodal .subm-manage-ops [data-artifact-management]');
+  if (!suite) return;
+  const cards = [...suite.querySelectorAll(':scope > .art-mgmt-card')];
+  const panels = cards.filter(card => {
+    if (!card.querySelector('[data-chip-payment],[data-curio-draw]')) return true;
+    card.remove(); // Draws are already available in the dedicated summon tab.
+    return false;
+  });
+  if (panels.length < 2) return;
+  const nav = document.createElement('nav');
+  nav.className = 'cp-management-tabs';
+  nav.setAttribute('aria-label','工坊操作');
+  const select = index => {
+    wsSubmodalState.operation = index;
+    panels.forEach((panel,i) => {
+      panel.hidden = i !== index;
+      nav.children[i].setAttribute('aria-pressed',String(i === index));
+    });
+  };
+  panels.forEach((panel,index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'art-preset-btn';
+    button.textContent = panel.querySelector('h4')?.textContent || '操作 ' + (index + 1);
+    button.onclick = () => select(index);
+    nav.append(button);
+  });
+  panels[0].before(nav);
+  select(panels[wsSubmodalState.operation] ? wsSubmodalState.operation : 0);
+}
+
 function renderArtifactSubmodalContent() {
   const st = wsSubmodalState, view = currentWorkshop();
   if (!st || !view || !["gems", "chips", "curios"].includes(st.kind)) return;
@@ -250,9 +307,9 @@ function renderArtifactSubmodalContent() {
   const slotMetas = workshopSlotMetaList(view, own);
   const topStrip = slotMetas.length ? `<div class="subm-slot-bar" role="tablist" aria-label="快速切换槽位">${slotMetas.map(m => `<button type="button" class="subm-slot-pill ${m.open ? "" : "is-closed"} ${m.hasItem ? "is-filled" : ""} ${view.slot === m.slot ? "is-active" : ""}" ${m.quality ? `data-artifact-quality="${esc(m.quality)}"` : ""} onclick="switchArtifactSubmodalSlot(${m.slot})"><b>${m.slot}${kind === "gems" ? "孔" : "槽"}</b><small>${m.locked ? "🔒" : ""}${esc(m.short)}</small></button>`).join("")}<button type="button" class="subm-slot-pill is-auto" onclick="autoEquipHeroArtifacts('${view.id}','${kind}')">⚡ 一键填满空位</button></div>` : "";
   const tabs = [
-    { label: "📦 选装对比", active: st.mode === "equip", onclick: "switchArtifactSubmodalMode('equip')" },
-    { label: "🛠️ 分解与工坊", active: st.mode === "manage", onclick: "switchArtifactSubmodalMode('manage')" },
-    { label: "✦ 免跳页召唤", active: st.mode === "draw", onclick: "switchArtifactSubmodalMode('draw')" }
+    { label: "选装对比", active: st.mode === "equip", onclick: "switchArtifactSubmodalMode('equip')" },
+    { label: "工坊管理", active: st.mode === "manage", onclick: "switchArtifactSubmodalMode('manage')" },
+    { label: "召唤", active: st.mode === "draw", onclick: "switchArtifactSubmodalMode('draw')" }
   ];
   let body = "";
   if (st.mode === "equip") {
@@ -278,15 +335,16 @@ function renderArtifactSubmodalContent() {
   } else if (st.mode === "manage") {
     body = `<div class="subm-manage-grid"><div class="subm-manage-bag"><div class="art-sec-head"><h5>点选要分解 / 转码 / 聚合的库存</h5><span class="art-pill-meta">已穿戴装备自动保护</span></div><div data-subm-bag>${parts.inventory.join("")}</div></div><div class="subm-manage-ops">${parts.management.join("")}</div></div>`;
   } else {
-    body = buildSubmodalDrawMarkup(kind, view);
+    body = `<div class="cp-draw"><div class="cp-draw-scene">${cultivationIcon(kind)}<b>${label}</b></div>${buildSubmodalDrawMarkup(kind, view)}</div>`;
   }
   openSubmodal({
     kind, girlId: view.id, slot: view.slot, mode: st.mode, size: "xl",
     kicker: `${girl.name} · ${label}`,
-    title: `${label}${kind === "curios" ? "" : ` · 第 ${view.slot} 槽`} — ${st.mode === "equip" ? "选装与对比" : st.mode === "manage" ? "批量分解与工坊" : "免跳页召唤"}`,
-    tabs, topStrip, body
+    title: `${label} · ${st.mode === "equip" ? "装配" : st.mode === "manage" ? "工坊管理" : "召唤"}`,
+    tabs, topStrip:st.mode === "draw" ? "" : topStrip, body
   });
   if (st.mode === "equip") applySubmodalInventoryFilters();
+  if (st.mode === "manage" && document.querySelector('#page-cultivation.active')) cultivationManagementTabs();
 }
 
 function setSubmodalInvFilter(key, val) {
@@ -437,35 +495,44 @@ async function autoEquipHeroArtifacts(girlId, kind) {
 function openQuickLoadoutSubmodal(girlId) {
   const girl = GIRLS.find(g => g.id === girlId), own = SAVE.girls?.[girlId];
   if (!girl || !own?.star) return;
-  const chipMetas = workshopSlotMetaList({ tab: "chips" }, own);
-  const gemMetas = workshopSlotMetaList({ tab: "gems" }, own);
   const curio = curioIdentity(own.curio), curioSpec = curio ? curioRules().templates[curio.template] : null;
   const carryId = own.carry, sigil = own.sigil && SAVE.sigils?.[own.sigil];
+  const slotSection = (tab, {title, item, fill, unit, empty, closed}) => {
+    if (window.HarborAccess?.feature(tab) === false) return "";
+    const slots = workshopSlotMetaList({tab}, own);
+    const buttons = slots.map(m => {
+      const key = own[tab]?.[m.slot-1];
+      const art = key ? workshopResourceIcon(key) : m.open ? '<i>＋</i>' : cultivationIcon('lock');
+      return `<button type="button" class="loadout-slot-card ${m.open ? "" : "is-closed"} ${m.hasItem ? "is-filled" : ""}"
+        ${m.quality ? `data-artifact-quality="${esc(m.quality)}"` : ""} onclick="openArtifactSubmodal('${girlId}','${tab}',${m.slot},'equip')">
+        <span>${m.slot}${unit}</span>${art}<b>${esc(m.short)}</b><small>${m.open ? (m.hasItem ? "更换 ›" : empty) : closed}</small></button>`;
+    });
+    return `<section class="art-mgmt-card">
+      <div class="art-sec-head"><h4>${title}</h4><div class="art-preset-group">
+        <button type="button" class="art-chip-btn is-accent" onclick="autoEquipHeroArtifacts('${girlId}','${tab}')">⚡ ${fill}</button>
+        <button type="button" class="art-chip-btn" onclick="openArtifactSubmodal('${girlId}','${tab}',1,'draw')">✦ 召唤${item}</button></div></div>
+      <div class="loadout-slot-grid ${tab === "chips" ? "is-six" : "is-nine"}">${buttons.join("")}</div>
+    </section>`;
+  };
   const body = `<div class="subm-body-pad loadout-hub-grid">
-    <section class="art-mgmt-card">
-      <div class="art-sec-head"><h4>六方芯片矩阵（1–6号槽）</h4><div class="art-preset-group"><button type="button" class="art-chip-btn is-accent" onclick="autoEquipHeroArtifacts('${girlId}','chips')">⚡ 一键装满空槽</button><button type="button" class="art-chip-btn" onclick="openArtifactSubmodal('${girlId}','chips',1,'draw')">✦ 召唤芯片</button></div></div>
-      <div class="loadout-slot-grid is-six">${chipMetas.map(m => `<button type="button" class="loadout-slot-card ${m.open ? "" : "is-closed"} ${m.hasItem ? "is-filled" : ""}" ${m.quality ? `data-artifact-quality="${esc(m.quality)}"` : ""} onclick="openArtifactSubmodal('${girlId}','chips',${m.slot},'equip')"><span>${m.slot}号槽</span><b>${esc(m.short)}</b><small>${m.open ? (m.hasItem ? "点击更换 ›" : "+ 点击选装") : "未解锁"}</small></button>`).join("")}</div>
-    </section>
-    <section class="art-mgmt-card">
-      <div class="art-sec-head"><h4>九曜宝石星环（已开 ${own.sockets || 0}/9 孔）</h4><div class="art-preset-group"><button type="button" class="art-chip-btn is-accent" onclick="autoEquipHeroArtifacts('${girlId}','gems')">⚡ 一键镶满空孔</button><button type="button" class="art-chip-btn" onclick="openArtifactSubmodal('${girlId}','gems',1,'draw')">✦ 召唤宝石</button></div></div>
-      <div class="loadout-slot-grid is-nine">${gemMetas.map(m => `<button type="button" class="loadout-slot-card ${m.open ? "" : "is-closed"} ${m.hasItem ? "is-filled" : ""}" ${m.quality ? `data-artifact-quality="${esc(m.quality)}"` : ""} onclick="openArtifactSubmodal('${girlId}','gems',${m.slot},'equip')"><span>${m.slot}孔</span><b>${esc(m.short)}</b><small>${m.open ? (m.hasItem ? "更换 ›" : "+ 镶嵌") : "点击开孔"}</small></button>`).join("")}</div>
-    </section>
+    ${slotSection("chips",{title:"六方芯片矩阵（1–6号槽）",item:"芯片",fill:"一键装满空槽",unit:"号槽",empty:"+ 点击选装",closed:"未解锁"})}
+    ${slotSection("gems",{title:`九曜宝石星环（已开 ${own.sockets || 0}/9 孔）`,item:"宝石",fill:"一键镶满空孔",unit:"孔",empty:"+ 镶嵌",closed:"点击开孔"})}
     <div class="loadout-trio-row">
-      <section class="art-mgmt-card">
+      <section class="art-mgmt-card" data-feature="curios">
         <div class="art-sec-head"><h4>奇物圣匣</h4><button type="button" class="art-chip-btn is-accent" onclick="openArtifactSubmodal('${girlId}','curios',1,'equip')">${curio ? "更换奇物" : "选装奇物"}</button></div>
         <p class="loadout-single-status">${curio ? `<b>${esc(curioRules().qualities[curio.grade].name)}·${esc(curioSpec.name)}</b> · Lv.${curio.level} / ${curio.rank}阶` : "尚未装配奇物 · 可直接弹窗选装或抽取"}</p>
       </section>
-      <section class="art-mgmt-card">
+      <section class="art-mgmt-card" data-feature="carry">
         <div class="art-sec-head"><h4>随身藏具</h4><button type="button" class="art-chip-btn is-accent" onclick="openCarryPickerSubmodal('${girlId}')">${carryId ? "更换/制作" : "佩戴藏具"}</button></div>
         <p class="loadout-single-status">${carryId ? `<b>${esc(carryName(carryId))}</b> · Lv.${carryLevel(own.carry_xp || 0)}` : "尚未携带行旅藏具"}</p>
       </section>
-      <section class="art-mgmt-card">
+      <section class="art-mgmt-card" data-feature="sigil">
         <div class="art-sec-head"><h4>流派灵印</h4><button type="button" class="art-chip-btn is-accent" onclick="openSigilPicker('${girlId}')">${sigil ? "更换灵印" : "选装灵印"}</button></div>
         <p class="loadout-single-status">${sigil && SIGIL_FAMILIES[sigil.family] ? `<b>${esc(sigilName(sigil))}</b>` : "尚未装备流派灵印"}</p>
       </section>
     </div>
   </div>`;
-  openSubmodal({ kind: "loadout", girlId, size: "xl", kicker: `${girl.name} · ALL-IN-ONE LOADOUT`, title: `${girl.name} · 全身装配一屏总览`, subtitle: "点击任意槽位即可原位弹出选装窗，无需在多层页签和外部页面之间来回跳转", body });
+  openSubmodal({ kind: "loadout", girlId, size: "xl", kicker: `${girl.name} · ALL-IN-ONE LOADOUT`, title: `${girl.name} · 全身装配`, body });
 }
 
 function openSigilBagSubmodal(girlId) {
@@ -483,11 +550,11 @@ function carryCleanWorkshopPanel(girlId, choice) {
   return `<div class="ws-paper carry-clean-sheet">
     <div class="art-sec-head"><div><small class="ws-kicker">FIELD KIT · 随身藏具</small><h4>${equippedId ? `当前佩戴：${esc(carryName(equippedId))}` : "随身藏具尚未佩戴"}</h4></div>
       <div class="ws-actions">
-        <button type="button" class="ws-command is-accent" onclick="openCarryPickerSubmodal('${girlId}')">📦 选装 / 制作藏具</button>
+        <button type="button" class="ws-command is-accent" onclick="openCarryPickerSubmodal('${girlId}')">选装或制作</button>
         ${equippedId ? `<button type="button" class="ws-command" onclick="carryWorkshopAction('carry_remove')">卸下当前藏具</button>` : ""}
       </div>
     </div>
-    ${equippedId && eqItem ? `<div class="art-hero-card" style="--carry-accent:${grade.color}"><div class="art-hero-icon">${atelierIcon(equippedId)}</div><div class="art-hero-meta"><div class="art-hero-badges"><span class="art-tag">${esc(grade.name)}</span><span class="art-tag">${esc(rules.sets[eqItem.set].name)}</span><span class="art-tag">Lv.${carryLevel(own.carry_xp || 0)} / ${rules.level_xp.length}</span></div><h5>${esc(carryName(equippedId))}</h5><div class="art-stat-strip"><span><small>主属性</small><b>${esc(workshopEffect({ ...eqItem, value: eqItem.value + carryLevel(own.carry_xp || 0) - 1 }))}</b></span><span><small>专属效果</small><b>${esc(carryEffect(eqItem.effect))}</b></span></div></div></div>${carryEnhancement(girlId, equippedId)}` : `<div class="art-empty-stage"><b>尚未携带随身藏具</b><p>点击「📦 选装 / 制作藏具」在子弹窗中一键佩戴库存或按配方制作，无需在一长串材料列表中翻找。</p></div>`}
+    ${equippedId && eqItem ? `<div class="art-hero-card" style="--carry-accent:${grade.color}"><div class="art-hero-icon">${atelierIcon(equippedId)}</div><div class="art-hero-meta"><div class="art-hero-badges"><span class="art-tag">${esc(grade.name)}</span><span class="art-tag">${esc(rules.sets[eqItem.set].name)}</span><span class="art-tag">Lv.${carryLevel(own.carry_xp || 0)} / ${rules.level_xp.length}</span></div><h5>${esc(carryName(equippedId))}</h5><div class="art-stat-strip"><span><small>主属性</small><b>${esc(workshopEffect({ ...eqItem, value: eqItem.value + carryLevel(own.carry_xp || 0) - 1 }))}</b></span><span><small>专属效果</small><b>${esc(carryEffect(eqItem.effect))}</b></span></div></div></div>${carryEnhancement(girlId, equippedId)}` : `<button type="button" class="cp-shrine art-empty-stage" onclick="openCarryPickerSubmodal('${girlId}')"><b>＋</b><span>尚未携带随身藏具</span></button>`}
     <div class="carry-resonance"><h4>${esc(set.name)} · 编队套装共鸣（${distinct}/3 种）</h4><div class="carry-tier-row">${set.tiers.map(tier => `<div class="carry-tier-pill ${wearerActive && distinct >= tier.count ? "is-active" : ""}"><b>${tier.count}件</b><span>${esc(carryEffect(tier))}</span></div>`).join("")}</div></div>
     <details class="xp-stock-drawer"><summary>高阶藏具三合一熔炼台（按需展开）</summary>${carryFusionPanel()}</details>
   </div>`;
@@ -502,7 +569,7 @@ function openCarryPickerSubmodal(girlId, focusId) {
     const stk = SAVE.carry_inventory?.[k] || 0, worn = own.carry === k;
     return `<button type="button" class="loadout-slot-card ${worn ? "is-filled" : ""} ${k === pickId ? "is-active" : ""}" onclick="openCarryPickerSubmodal('${girlId}','${k}')">${atelierIcon(k)}<b>${esc(carryName(k))}</b><small>${worn ? "✓ 当前佩戴" : `库存 ×${stk}`}</small><small>${esc(carryEffect(p.effect))}</small></button>`;
   }).join("")}</div></div>`).join("");
-  const detail = quote ? `<div class="art-mgmt-card subm-sticky-top"><div class="art-sec-head"><h4>选中：${esc(carryName(quote.id))}（库存 ×${quote.count}）</h4><div class="ws-actions"><button type="button" class="ws-command is-accent" onclick="submodalCarryAction('${girlId}','carry_equip','${quote.id}')" ${quote.equip ? "" : "disabled"}>⚡ 立即佩戴</button><button type="button" class="ws-command" onclick="submodalCarryAction('${girlId}','carry_craft','${quote.id}')" ${quote.craft ? "" : "disabled"}>⚒️ 配方制作 1 件</button></div></div><div class="xp-mini-strip">${quote.recipe.map(r => `<span class="xp-mini-chip ${r.have >= r.cost ? "is-met" : "is-miss"}"><b>${esc(carryName(r.key))}</b><em>${r.have}/${r.cost}</em></span>`).join("")}</div></div>` : "";
+  const detail = quote ? `<div class="art-mgmt-card subm-sticky-top"><div class="art-sec-head"><h4>选中：${esc(carryName(quote.id))}（库存 ×${quote.count}）</h4><div class="ws-actions"><button type="button" class="ws-command is-accent" onclick="submodalCarryAction('${girlId}','carry_equip','${quote.id}')" ${quote.equip ? "" : "disabled"}>⚡ 立即佩戴</button><button type="button" class="ws-command" onclick="submodalCarryAction('${girlId}','carry_craft','${quote.id}')" ${quote.craft ? "" : "disabled"}>⚒️ 配方制作 1 件</button></div></div><div class="xp-mini-strip">${quote.recipe.map(r => `<span class="xp-mini-chip ${r.have >= r.cost ? "is-met" : "is-miss"}">${atelierIcon(r.key)}<b>${esc(carryName(r.key))}</b><em>${r.have}/${r.cost}</em></span>`).join("")}</div></div>` : "";
   openSubmodal({ kind: "carry-picker", girlId, carryPick: pickId, size: "lg", kicker: "CARRYCURIO · 随身藏具匣", title: `${GIRLS.find(g => g.id === girlId)?.name || ""} · 选装与制作随身藏具`, body: `<div class="subm-body-pad">${detail}${grid}</div>` });
 }
 

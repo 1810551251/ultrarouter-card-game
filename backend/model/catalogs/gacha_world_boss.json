@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "featureId": "world_boss",
+  "featureName": "葬星讨伐 · 世界首领",
+  "routePage": "page-worldboss",
+  "schedule": {
+    "timezone": "Asia/Shanghai",
+    "openHour": 8,
+    "closeHour": 23,
+    "settlementHour": 23,
+    "settlementMinute": 5,
+    "dailyFreeAttempts": 3,
+    "allowExtraAttemptPurchase": false,
+    "allowPracticeMode": true,
+    "quickChaseUnlockAfterManualRuns": 1,
+    "quickChaseDamageRatio": 0.92,
+    "postKillPhantomPracticeEnabled": true
+  },
+  "boss": {
+    "id": "world-sovereign-jinqiong",
+    "name": "万骸噬日皇 · 烬穹",
+    "title": "葬星原罪 · 世界首领",
+    "faction": "星渊古骸座",
+    "elem": "star",
+    "atkType": "magic",
+    "maxRounds": 20,
+    "enrageRound": 15,
+    "frenzyHpPercent": 10,
+    "frenzyDamageBonus": 0.35,
+    "fxColor": "#d9a84e",
+    "fxAccent": "#9b6bff",
+    "ultSeal": "葬星",
+    "motif": "eclipse",
+    "immunities": [
+      "stun",
+      "freeze",
+      "instant_kill",
+      "uncapped_max_hp_percent_damage"
+    ],
+    "percentDamageCapAtkRatio": 3.5,
+    "dynamicTierScaling": {
+      "minLevel": 1,
+      "maxLevel": 10,
+      "baseHpLv1": 1500000000,
+      "minServerHp": 500000000,
+      "maxServerHp": 10000000000,
+      "hpGrowthPerLevel": 1.35,
+      "fastKillHoursLevelUp": 6,
+      "rewardBonusPerLevel": 0.05,
+      "visualHpBars": 100
+    },
+    "phases": [
+      {
+        "phase": 1,
+        "hpThresholdMax": 100,
+        "hpThresholdMin": 60,
+        "name": "镇海星骸 · 烬穹",
+        "atkM": 2.85,
+        "defM": 2.65,
+        "spd": 188,
+        "critRate": 0.28,
+        "critDmg": 1.85,
+        "toughness": 24,
+        "normalSkill": {
+          "name": "骨戟裂空",
+          "target": "front_row",
+          "damageMultiplier": 1.25,
+          "defPenetration": 0.2,
+          "applyStarErosionStacks": 1
+        },
+        "ultimateSkill": {
+          "name": "第零次星落 · 万骸归寂",
+          "target": "all",
+          "shieldShredRatio": 0.5,
+          "dispelBuffCount": 1,
+          "damageMultiplier": 1.45,
+          "defPenetration": 0.25,
+          "starErosionDetonatePerStack": 0.18,
+          "selfStackBuff": "sun_devour_pressure"
+        }
+      },
+      {
+        "phase": 2,
+        "hpThresholdMax": 60,
+        "hpThresholdMin": 20,
+        "name": "裂日龙皇 · 烬穹",
+        "atkM": 3.4,
+        "defM": 2.95,
+        "spd": 212,
+        "critRate": 0.38,
+        "critDmg": 2.1,
+        "toughness": 30,
+        "normalSkill": {
+          "name": "日冕双斩",
+          "target": "front_row_and_highest_atk_back",
+          "damageMultiplier": 1.1,
+          "secondaryMultiplier": 0.95,
+          "rageSteal": 12,
+          "applyStarErosionStacks": 2
+        },
+        "ultimateSkill": {
+          "name": "第零次星落 · 万骸归寂",
+          "target": "all",
+          "shieldShredRatio": 0.65,
+          "dispelBuffCount": 1,
+          "damageMultiplier": 1.75,
+          "defPenetration": 0.25,
+          "starErosionDetonatePerStack": 0.18,
+          "selfStackBuff": "sun_devour_pressure"
+        }
+      },
+      {
+        "phase": 3,
+        "hpThresholdMax": 20,
+        "hpThresholdMin": 0,
+        "name": "终律灭世 · 永劫烬穹",
+        "atkM": 4.15,
+        "defM": 2.2,
+        "spd": 238,
+        "critRate": 0.5,
+        "critDmg": 2.45,
+        "toughness": 36,
+        "normalSkill": {
+          "name": "终律裁决",
+          "target": "lowest_hp_and_highest_atk",
+          "damageMultiplier": 1.55,
+          "defPenetration": 0.35,
+          "splashTrueDmgIfErosionGe3": 0.6
+        },
+        "ultimateSkill": {
+          "name": "第零次星落 · 万骸归寂",
+          "target": "all",
+          "shieldShredRatio": 0.65,
+          "dispelBuffCount": 1,
+          "damageMultiplier": 2.1,
+          "defPenetration": 0.25,
+          "starErosionDetonatePerStack": 0.18,
+          "selfStackBuff": "sun_devour_pressure"
+        }
+      }
+    ],
+    "parts": [
+      {
+        "id": "left_wing_eclipse_ring",
+        "name": "左翼 · 蚀日星环",
+        "hpRatioToTeam": 12.5,
+        "respawnRounds": 5,
+        "aura": {
+          "bossFinalDamageReduction": 0.25,
+          "endOfRoundDrainAlliesRage": 8
+        },
+        "onBreak": {
+          "bossToughnessDamage": 10,
+          "alliesGainRage": 30,
+          "alliesCleanseDebuffs": 2
+        }
+      },
+      {
+        "id": "right_wing_abyss_bellbone",
+        "name": "右翼 · 归墟钟骨",
+        "hpRatioToTeam": 12.5,
+        "respawnRounds": 5,
+        "aura": {
+          "bossSpeedBonus": 20,
+          "extraStarErosionPerAttack": 1
+        },
+        "onBreak": {
+          "bossToughnessDamage": 10,
+          "bossDefDebuff": -0.35,
+          "bossDefDebuffRounds": 3
+        }
+      }
+    ],
+    "specialMechanics": {
+      "toughnessBreak": {
+        "actionBarPushback": 0.5,
+        "durationRounds": 2,
+        "bossDefDebuff": -0.55,
+        "bossDamageTakenIncrease": 0.6,
+        "bossDamageTakenIncreaseEnraged": 0.85,
+        "bossCritDamageTakenIncrease": 0.4,
+        "alliesGainRage": 25,
+        "alliesAtkBonus": 0.2,
+        "toughnessIncrementAfterRecover": 6,
+        "toughnessMaxCap": 48
+      },
+      "blackSunGaze": {
+        "triggerRounds": [3, 7, 11, 15],
+        "targetRule": "highest_cumulative_damage_ally",
+        "durationRounds": 2,
+        "allyDamageBonus": 0.45,
+        "allyRagePerAction": 20,
+        "allyDamageTakenIncrease": 0.6,
+        "executionMultiplierIfNotBroken": 3.2
+      },
+      "starDevourOverload": {
+        "hitThreshold": 12,
+        "bossCounterAoeMultiplier": 0.75,
+        "bossCounterStealRage": 15,
+        "playerBacklashCondition": "crits_ge_4_or_ults_on_debuffed_ge_3_in_round",
+        "playerBacklashToughnessDamage": 4,
+        "playerBacklashTrueDamageTeamAtkRatio": 2.6
+      },
+      "crimsonEclipseEnrage": {
+        "startRound": 15,
+        "atkBonusPerRound": 0.35,
+        "defIgnorePerRound": 0.1,
+        "defIgnoreCap": 0.5
+      }
+    }
+  },
+  "rewards": {
+    "perAttempt": {
+      "gear_material_box": 3,
+      "mat_r": 15,
+      "forge_ore": 6,
+      "gold": 25000
+    },
+    "dailyDamageMilestones": [
+      { "tier": 1, "damage": 100000, "items": { "gear_material_box": 4, "mat_r": 20, "forge_ore": 8, "gold": 30000 } },
+      { "tier": 2, "damage": 500000, "items": { "gear_material_box": 6, "mat_r": 30, "mat_sr": 10, "forge_ore": 12, "gear_plate": 6, "gear_thread": 6 } },
+      { "tier": 3, "damage": 1500000, "items": { "gear_material_box": 8, "mat_r": 40, "mat_sr": 15, "forge_ore": 16, "gold": 60000 } },
+      { "tier": 4, "damage": 3000000, "items": { "gear_material_box": 10, "mat_r": 50, "mat_sr": 20, "mat_ssr": 5, "forge_ore": 20, "gear_plate": 12, "gear_thread": 12 } },
+      { "tier": 5, "damage": 6000000, "items": { "gear_material_box": 12, "mat_r": 60, "mat_sr": 25, "mat_ssr": 10, "forge_ore": 25, "weapon_core": 1, "gold": 100000 } },
+      { "tier": 6, "damage": 10000000, "items": { "gear_material_box": 15, "mat_r": 75, "mat_sr": 30, "mat_ssr": 15, "forge_ore": 30, "gear_plate": 20, "gear_thread": 20 } },
+      { "tier": 7, "damage": 16000000, "items": { "gear_material_box": 18, "mat_r": 90, "mat_sr": 40, "mat_ssr": 20, "forge_ore": 40, "stellar_core": 1, "gold": 150000 } },
+      { "tier": 8, "damage": 25000000, "items": { "gear_material_box": 22, "mat_r": 110, "mat_sr": 50, "mat_ssr": 30, "forge_ore": 50, "stellar_core": 1, "weapon_core": 2 } }
+    ],
+    "dailyRankTiers": [
+      { "from": 1, "to": 1, "label": "第 1 名 · 讨伐魁首", "items": { "gear_material_box": 60, "mat_r": 260, "mat_sr": 140, "mat_ssr": 90, "forge_ore": 120, "gear_plate": 45, "gear_thread": 45, "stellar_core": 4, "weapon_core": 4, "gold": 5000 } },
+      { "from": 2, "to": 2, "label": "第 2 名 · 星海次席", "items": { "gear_material_box": 50, "mat_r": 220, "mat_sr": 115, "mat_ssr": 75, "forge_ore": 100, "gear_plate": 38, "gear_thread": 38, "stellar_core": 1, "weapon_core": 1, "gold": 4000 } },
+      { "from": 3, "to": 3, "label": "第 3 名 · 破晓季军", "items": { "gear_material_box": 42, "mat_r": 190, "mat_sr": 95, "mat_ssr": 62, "forge_ore": 85, "gear_plate": 32, "gear_thread": 32, "stellar_core": 1, "weapon_core": 1, "gold": 3200 } },
+      { "from": 4, "to": 10, "label": "第 4–10 名", "items": { "gear_material_box": 34, "mat_r": 155, "mat_sr": 75, "mat_ssr": 48, "forge_ore": 68, "gear_plate": 24, "gear_thread": 24, "weapon_core": 1, "gold": 2400 } },
+      { "from": 11, "to": 20, "label": "第 11–20 名", "items": { "gear_material_box": 26, "mat_r": 120, "mat_sr": 58, "mat_ssr": 36, "forge_ore": 52, "gear_plate": 18, "gear_thread": 18, "gold": 1800 } },
+      { "from": 21, "to": 50, "label": "第 21–50 名", "items": { "gear_material_box": 20, "mat_r": 95, "mat_sr": 42, "mat_ssr": 24, "forge_ore": 38, "gear_plate": 14, "gear_thread": 14, "gold": 1400 } },
+      { "from": 51, "to": 100, "label": "第 51–100 名", "items": { "gear_material_box": 15, "mat_r": 70, "mat_sr": 30, "mat_ssr": 15, "forge_ore": 28, "gear_plate": 10, "gear_thread": 10, "gold": 1000 } },
+      { "from": 101, "to": 300, "label": "第 101–300 名", "items": { "gear_material_box": 10, "mat_r": 50, "mat_sr": 20, "mat_ssr": 8, "forge_ore": 20, "gear_plate": 6, "gear_thread": 6, "gold": 700 } },
+      { "from": 301, "to": 999999, "label": "301 名以后 · 上榜参与", "items": { "gear_material_box": 6, "mat_r": 30, "mat_sr": 10, "mat_ssr": 4, "forge_ore": 12, "gear_plate": 4, "gear_thread": 4, "gold": 450 } }
+    ],
+    "killingBlowBonus": {
+      "items": {
+        "stellar_core": 3,
+        "gear_material_box": 40,
+        "forge_ore": 80,
+        "gear_plate": 30,
+        "gear_thread": 30,
+        "mat_r": 180,
+        "mat_sr": 90,
+        "mat_ssr": 50,
+        "weapon_core": 3,
+        "gold_pouch": 1
+      },
+      "firstKillKeepsakes": [
+        "title_worldboss_slayer",
+        "frame_eclipse_slayer"
+      ]
+    },
+    "dawnAssistBonus": {
+      "windowSecondsBeforeKill": 60,
+      "items": {
+        "stellar_core": 1,
+        "gear_material_box": 12,
+        "mat_r": 60,
+        "mat_sr": 25,
+        "mat_ssr": 12,
+        "forge_ore": 24,
+        "gold": 120000
+      }
+    },
+    "serverKillCelebrationBonus": {
+      "items": {
+        "gear_material_box": 10,
+        "mat_r": 50,
+        "mat_sr": 20,
+        "mat_ssr": 10,
+        "forge_ore": 20,
+        "gold": 100000
+      }
+    }
+  }
+}

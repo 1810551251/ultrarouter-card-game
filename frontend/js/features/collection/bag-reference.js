@@ -1,7 +1,7 @@
 /* Reference bag presentation. Inventory and mutations remain owned by Store. */
 (() => {
 'use strict';
-const BAG_TABS = {all:'全部',supplies:'补给',materials:'养成',equipment:'装备',shards:'碎片',evidence:'证物'};
+const BAG_TABS = {all:'全部',supplies:'补给',materials:'养成材料',equipment:'装备',shards:'伙伴碎片',evidence:'调查证物'};
 const BAG_GROUPS = {
  all:{all:'所有物品'}, supplies:{all:'全部补给',packs:'礼包与自选',tickets:'召唤与入场券',currency:'商店货币'},
  materials:{all:'全部材料',character:'角色养成',gear:'装备强化',gems:'宝石养成',chips:'芯片养成',sigils:'灵印打造',carry:'藏具养成',curios:'奇物养成',recycle:'回收兑换',other:'其他材料'},
@@ -12,12 +12,12 @@ const INVENTORIES={gems:'gem_inventory',chips:'chip_inventory',curios:'curio_inv
 const BAG_DATA={frames:ITEM_ICON_DATA.frames.filter(id=>Object.hasOwn(ITEM_QUALITY_NAMES,id)),
 organization: {
     supplies: {
-      packs: ['summon_sr_choice', 'stamina_pack_30', 'stamina_pack_60', 'stamina_pack_120', 'gold_pouch'],
+      packs: ['summon_sr_choice', 'stamina_pack_30', 'stamina_pack_60', 'stamina_pack_120', 'gold_pouch', 'gear_material_box'],
       tickets: ['arena_challenge_ticket', 'limited_ticket', 'gem_ticket', 'chip_ticket', 'curio_ticket'],
       currency: ['bounty_coin', 'constellation_badge', 'trial_coin', 'adventure_coin', 'arena_coin', 'dungeon_coin', 'expedition_coin'],
     },
     materials: {
-      character: ['iv_solvent', 'route_badge', 'training_manual', 'field_notes', 'expedition_atlas', 'astral_treatise', 'skill_credit', 'effort_stone', 'effort_advanced', 'training_ink', 'break_seal', 'mat_r', 'mat_sr', 'mat_ssr', 'card_stone_b', 'card_stone_a', 'card_stone_r', 'card_stone_s', 'card_stone_sr', 'card_stone_ssr', 'break_blue_crystal', 'break_blue_leaf', 'break_blue_core', 'break_blue_sigil', 'break_purple_crystal', 'break_purple_leaf', 'break_purple_core', 'break_purple_sigil', 'break_gold_crystal', 'break_gold_leaf', 'break_gold_core', 'break_gold_sigil', 'break_orange_crystal', 'break_orange_leaf', 'break_orange_core', 'break_orange_sigil', 'break_red_crystal', 'break_red_leaf', 'break_red_core', 'break_red_sigil'],
+      character: ['iv_solvent', 'route_badge', 'training_manual', 'field_notes', 'expedition_atlas', 'astral_treatise', 'skill_credit', 'effort_stone', 'effort_advanced', 'potential_xp_1', 'potential_xp_2', 'training_ink', 'break_seal', 'mat_r', 'mat_sr', 'mat_ssr', 'card_stone_b', 'card_stone_a', 'card_stone_r', 'card_stone_s', 'card_stone_sr', 'card_stone_ssr', 'break_blue_crystal', 'break_blue_leaf', 'break_blue_core', 'break_blue_sigil', 'break_purple_crystal', 'break_purple_leaf', 'break_purple_core', 'break_purple_sigil', 'break_gold_crystal', 'break_gold_leaf', 'break_gold_core', 'break_gold_sigil', 'break_orange_crystal', 'break_orange_leaf', 'break_orange_core', 'break_orange_sigil', 'break_red_crystal', 'break_red_leaf', 'break_red_core', 'break_red_sigil'],
       gear: ['forge_ore', 'weapon_core', 'gear_plate', 'gear_thread', 'gear_rivet', 'stellar_core', 'awakening_alloy', 'awakening_prism', 'rune_ink', 'rune_matrix', 'rune_edge', 'rune_ward', 'rune_tempo'],
       gems: ['gem_xp_1', 'gem_xp_2', 'gem_xp_3', 'gem_xp_bank', 'gem_ticket_fragment', 'gem_dust', 'gem_shard', 'gem_stellar_core'],
       chips: ['chip_xp_1', 'chip_xp_2', 'chip_xp_3', 'chip_xp_bank', 'chip_ticket_fragment', 'chip_dust', 'chip_shard', 'chip_core_stellar', 'chip_core_galaxy', 'chip_core_apocalypse', 'chip_core_chaos', 'chip_core_origin'],
@@ -69,7 +69,7 @@ function ensureHeader() {
  const page=document.getElementById('page-bag');
  if(page.querySelector('.bag-header'))return;
  page.querySelector(':scope > .harbor-heading')?.remove();
- page.insertAdjacentHTML('afterbegin',`<div class="bag-scene-bg" aria-hidden="true"><div class="bag-scene-art"></div><div class="bag-scene-glow"></div><div class="bag-scene-stars"></div></div><header class="bag-header"><div class="bag-brand"><button type="button" class="brand-mark" onclick="navigateBackFromSubpage()" aria-label="返回"><img src="assets/ui/bag/brand-satchel.webp" alt="" width="44" height="44"></button><div class="brand-copy"><h1>行旅背包<span class="brand-tag">星海行囊</span></h1></div></div><div id="bag-wallet" class="bag-wallet" aria-label="当前资源"></div></header>`);
+ page.insertAdjacentHTML('afterbegin',`<div class="bag-scene-bg" aria-hidden="true"><div class="bag-scene-art"></div><div class="bag-scene-glow"></div><div class="bag-scene-stars"></div></div><header class="bag-header"><div class="bag-brand"><button type="button" class="brand-mark" onclick="navigateBackFromSubpage()" aria-label="返回"><img src="assets/ui/module-replica/voyage/back.webp" alt=""></button><div class="brand-copy"><h1>物资背包</h1></div></div><div id="bag-wallet" class="bag-wallet" aria-label="当前资源"></div></header>`);
 }
 function tabArtIcon(key) {
   return `<img class="tab-art-icon" src="assets/ui/bag/tab-${esc(key)}.webp" alt="" width="34" height="34" draggable="false">`;
@@ -80,8 +80,9 @@ function renderStructuredDetail(entry) {
 
   if (entry.category === "shards" && entry.girl) {
     const own = SAVE.girls[entry.girl.id];
-    const req = shardReserve(entry.girl, own);
-    const awakening = own?.star >= cultivationRules()?.role_awakening?.unlock_star;
+    const maxed = own?.star >= cultivationRules()?.role_awakening?.unlock_star;
+    const awakening = maxed && window.HarborAccess?.feature("talent") !== false;
+    const req = maxed && !awakening ? 0 : shardReserve(entry.girl, own);
     let goal = "合成进度";
     if (awakening) goal = req ? "角色觉醒 · 下次消耗" : "角色觉醒已满级";
     else if (own?.star) goal = req ? `升至 ${own.star + 1} 星` : "已满星";
@@ -165,9 +166,11 @@ function bagEntries() {
  }
  for(const girl of GIRLS) add('shard:'+girl.id,SAVE.girls?.[girl.id]?.shards||0,'shards',girl.rarity,{girl});
  for(const [id,count] of Object.entries(SAVE.casebook?.evidence||{})) add(id,count,'evidence','all');
- return entries;
+ const groups={sigils:'sigil',gear:'weapon',recycle:'recovery'};
+ return entries.filter(e=>window.HarborAccess?.materialOpen(e.id)!==false && [groups[e.group]||e.group,e.category==='evidence'?'cases':e.category==='shards'?'overview':''].every(key=>window.HarborAccess?.feature(key)!==false));
 }
 function bagPackLimit(id) {
+  if (id === 'gear_material_box') return Math.min(100, SAVE.mats[id] || 0);
   const goldValue = Store.profile?.items?.items?.[id]?.gold_value;
   const gain = goldValue || Store.profile?.market?.packs?.[id];
   if (!gain) return 0;
@@ -186,26 +189,25 @@ function isUsableEntry(entry) {
   if (chest?.kind === 'shards') return canReceiveGameResources({[`shard:${chest.girl.id}`]:1});
   if (chest?.kind === 'cards') return chest.choices.some(id => {
     const own = SAVE.girls[id];
-    return !own?.star || canReceiveGameResources({[`shard:${id}`]:RARITY[GIRLS.find(girl=>girl.id===id).rarity].shardToUnlock});
+    return !own?.star || canReceiveGameResources({[`shard:${id}`]:chest.duplicate_shards || RARITY[GIRLS.find(girl=>girl.id===id).rarity].shardToUnlock});
   });
   if (chest?.kind === 'materials') return chest.choices.some(id => canReceiveGameResources({[id]:1}));
+  if (chest?.kind === 'boxes') return chest.choices.some(id => canReceiveGameResources({[id]:1}));
   if (chest) return chest.rules?.enabled !== false;
   if (entry.id === 'summon_sr_choice') return true;
   if (entry.group === 'recycle') return entry.count >= (cultivationRules()?.shards?.legacy_dust_per_ore || Infinity) && canReceiveGameResources({forge_ore:1});
-  if (entry.sigil) return !sigilHolder(entry.id) && canReceiveGameResources({sigil_dust:SIGIL_DUST[entry.sigil.quality]}) || (growthBudget().refinement > 0 && SAVE.gold >= GOLD_COSTS.sigilRefine && (SAVE.mats.sigil_dust || 0) >= 10);
+  if (entry.sigil) return !sigilHolder(entry.id) && canReceiveGameResources({sigil_dust:SIGIL_DUST[entry.sigil.quality]}) || (window.HarborAccess?.feature("sigilRefine")!==false && growthBudget().refinement > 0 && SAVE.gold >= GOLD_COSTS.sigilRefine && (SAVE.mats.sigil_dust || 0) >= 10);
   return bagPackLimit(entry.id) > 0;
 }
 function bagIcon(id,options={}) {
- const info=itemInfo(id,options),rank=Math.max(0,BAG_DATA.frames.indexOf(info.quality)),qt=qualityTheme(info.quality),mark=info.position||info.variant||info.rarityTag;
- const markup=itemIcon(id,options).replace(/ tabindex="0"/g,'');
- const end=markup.lastIndexOf('</span>');
- return markup.slice(0,end)+`<span class="item-sheen" aria-hidden="true"></span>`+(mark?`<b class="item-corner" aria-hidden="true">${esc(mark)}</b>`:'')+`<i class="item-quality-marks" aria-hidden="true">${'★'.repeat(Math.min(5,rank+1))}${rank>4?'✦':''}</i>`+markup.slice(end);
+ return itemIcon(id,options).replace(/ tabindex="0"/g,'');
 }
 function detailActions(entry) {
  const id=esc(entry.id),goldValue=Store.profile?.items?.items?.[entry.id]?.gold_value;
- const pack=goldValue || Store.profile?.market?.packs?.[entry.id];
+ const materialBox=entry.id==='gear_material_box';
+ const pack=materialBox ? 1 : goldValue || Store.profile?.market?.packs?.[entry.id];
  const chest = typeof choiceChestSpec === 'function' && choiceChestSpec(entry.id);
- if(chest) return `<button type="button" class="gbtn gbtn-gold" data-choice-chest-open="${id}" ${isUsableEntry(entry) ? '' : 'disabled'}>打开自选宝箱 ${uiIcon('arrow')}</button>`;
+ if(chest) return `<button type="button" class="gbtn gbtn-gold" data-choice-chest-open="${id}" ${isUsableEntry(entry) ? '' : 'disabled'}>${chest.kind==='shards'?'打开碎片箱':'打开自选宝箱'} ${uiIcon('arrow')}</button>`;
  if(entry.id==='summon_sr_choice') return `<button class="gbtn gbtn-primary" onclick="openSummonChoice()">选择伙伴 ${uiIcon('arrow')}</button><p class="action-note">每次消耗 1 个自选箱 · 领取前可以重新选择</p>`;
  if(pack) {
     const max = bagPackLimit(entry.id);
@@ -215,7 +217,7 @@ function detailActions(entry) {
         <span>使用数量</span>
         <div class="qty-stepper">
           <button type="button" class="qty-step" data-pack-step="-1" aria-label="减少数量">${uiIcon("minus")}</button>
-          <input type="number" data-pack-quantity data-pack-amount="${pack}" data-pack-resource="${goldValue?'gold':'stamina'}" min="1" max="${max}" value="1" aria-label="${goldValue?'金币袋':'体力礼包'}使用数量">
+          <input type="number" data-pack-quantity data-pack-amount="${pack}" data-pack-resource="${materialBox?'materials':goldValue?'gold':'stamina'}" min="1" max="${max}" value="1" aria-label="${materialBox?'材料箱':goldValue?'金币袋':'体力礼包'}使用数量">
           <button type="button" class="qty-step" data-pack-step="1" aria-label="增加数量">${uiIcon("plus")}</button>
         </div>
       </div>
@@ -223,24 +225,24 @@ function detailActions(entry) {
       <div class="pack-presets">
         <button type="button" data-pack-preset="1">×1</button>
         ${max > 10 ? '<button type="button" data-pack-preset="10">×10</button>' : ''}
-        <button type="button" data-pack-preset="${max}">最大 (${formatCount(max)})</button>
+        <button type="button" data-pack-preset="${max}">最大${formatCount(max)}</button>
       </div>
     </div>
-    <button class="gbtn gbtn-primary" data-bag-use-pack="${id}" ${packPending?.epoch===Store.sessionEpoch?'disabled':''}><span>${goldValue?'开袋领取':'使用礼包'} · <b data-pack-gain>${formatCount(pack)}</b> ${goldValue?'金币':'体力'}</span></button>
-    <p class="action-note">当前${goldValue?'金币':'体力'} ${formatCount(goldValue?SAVE.gold:SAVE.stamina)} → 使用后 <b data-pack-after>${formatCount((goldValue?SAVE.gold:SAVE.stamina)+pack)}</b>${goldValue?'':'（可超过恢复上限）'}</p>`;
+    <button class="gbtn gbtn-primary" data-bag-use-pack="${id}" ${packPending?.epoch===Store.sessionEpoch?'disabled':''}><span>${materialBox?'开箱领取':goldValue?'开袋领取':'使用礼包'} · <b data-pack-gain>${formatCount(pack)}</b> ${materialBox?'份随机强化材料':goldValue?'金币':'体力'}</span></button>
+    ${materialBox ? '<p class="action-note">每箱独立随机获得星锻矿、星钢板或灵纹丝 1 份，概率各为 1/3。</p>' : `<p class="action-note">当前${goldValue?'金币':'体力'} ${formatCount(goldValue?SAVE.gold:SAVE.stamina)} → 使用后 <b data-pack-after>${formatCount((goldValue?SAVE.gold:SAVE.stamina)+pack)}</b>${goldValue?'':'（可超过恢复上限）'}</p>`}`;
  }
  if(entry.group==='recycle') {
   const cost=cultivationRules()?.shards?.legacy_dust_per_ore,max=cost?Math.floor(entry.count/cost):0,busy=dustPending?.epoch===Store.sessionEpoch;
-  return `<button class="gbtn gbtn-primary" data-bag-dust="${id}" data-dust-count="1" ${max&&!busy?'':'disabled'}>兑换 1 枚星锻矿 ${uiIcon('arrow')}</button>${max>=2?`<button class="gbtn" data-bag-dust="${id}" data-dust-count="${max}" ${busy?'disabled':''}>一键全部兑换 · 星锻矿 +${formatCount(max)}</button>`:''}<p class="action-note">${cost||'—'} 共鸣尘兑换 1 星锻矿</p>`;
+  return `<div class="dust-recipe">${bagIcon(entry.id)}<b>${cost||'—'}</b> » ${bagIcon('forge_ore')}<b>1</b></div><button class="gbtn gbtn-primary" data-bag-dust="${id}" data-dust-count="1" ${max&&!busy?'':'disabled'}>兑换 1 枚星锻矿 ${uiIcon('arrow')}</button>${max>=2?`<button class="gbtn" data-bag-dust="${id}" data-dust-count="${max}" ${busy?'disabled':''}>全部兑换 · ${formatCount(max)}</button>`:''}<p class="action-note">${cost||'—'} 共鸣尘兑换 1 星锻矿</p>`;
  }
  if(entry.sigil) {
   const holder=sigilHolder(entry.id),ready=growthBudget().refinement>0&&SAVE.gold>=GOLD_COSTS.sigilRefine&&(SAVE.mats.sigil_dust||0)>=10;
-  return `<button class="gbtn gbtn-primary" onclick="openSigilRefine('${id}')" ${ready?'':'disabled'}>定向一条属性 ${uiIcon('arrow')}</button><p class="action-note">剩余 ${growthBudget().refinement} 次 · ${formatCurrency(GOLD_COSTS.sigilRefine)}金币 + 10 粉尘</p>${holder?`<p class="equipped-note">${esc(GIRLS.find(g=>g.id===holder)?.name||holder)}已装备</p>`:`<button class="gbtn" onclick="confirmSigilSalvage('${id}')">分解 · 获得 ${SIGIL_DUST[entry.sigil.quality]} 粉尘</button>`}`;
+  return `<button class="gbtn gbtn-primary" data-feature="sigilRefine" onclick="openSigilRefine('${id}')" ${ready?'':'disabled'}>定向一条属性 ${uiIcon('arrow')}</button><p data-feature="sigilRefine" class="action-note">剩余 ${growthBudget().refinement} 次 · ${formatCurrency(GOLD_COSTS.sigilRefine)}金币 + 10 粉尘</p>${holder?`<p class="equipped-note">${esc(GIRLS.find(g=>g.id===holder)?.name||holder)}已装备</p>`:`<button class="gbtn" onclick="confirmSigilSalvage('${id}')">分解 · 获得 ${SIGIL_DUST[entry.sigil.quality]} 粉尘</button>`}`;
  }
  if(entry.category==='equipment') return `<button type="button" class="gbtn gbtn-primary" data-bag-cultivate="${id}">前往装备与培养 ${uiIcon('arrow')}</button>${['gems','chips','curios'].includes(entry.group)?`<button type="button" class="gbtn" data-bag-draw="${entry.group}">前往召唤</button>`:''}`;
  if(entry.category==='shards') {
    const own = SAVE.girls[entry.girl.id];
-   if (own?.star >= cultivationRules()?.role_awakening?.unlock_star && typeof openWorkshop === 'function') {
+   if (window.HarborAccess?.feature("talent")!==false && own?.star >= cultivationRules()?.role_awakening?.unlock_star && typeof openWorkshop === 'function') {
      return `<button class="gbtn gbtn-primary" onclick="closeModal();openWorkshop('${esc(entry.girl.id)}','talent')">查看角色觉醒 ${uiIcon('arrow')}</button>`;
    }
    return `<button class="gbtn gbtn-primary" onclick="closeModal();openGirl('${esc(entry.girl.id)}')">查看伙伴 ${uiIcon('arrow')}</button><p class="action-note">${own?.star?`伙伴已拥有 · 当前 ${own.star} 星`:`解锁伙伴需要 ${shardReserve(entry.girl, own)} 枚碎片`}</p>`;
@@ -251,19 +253,8 @@ function detailActions(entry) {
  return `<p class="action-note">${entry.category==='supplies'?'在对应商店或玩法中使用':'在对应的培养界面消耗'}</p><button type="button" class="gbtn" data-bag-sources="${id}">查看获取途径 ${uiIcon('arrow')}</button>`;
 }
 function uiIcon(name) {
-  const paths = {
-    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
-    star: '<path d="m12 2 2.8 6.4L22 9.3l-5.3 4.8 1.5 7L12 17.5 5.8 21.1l1.5-7L2 9.3l7.2-.9L12 2Z"/>',
-    arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
-    close: '<path d="m6 6 12 12M6 18 18 6"/>',
-    sparkle: '<path d="M12 2.5 14.3 9.7 21.5 12l-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3L12 2.5Z"/>',
-    plus: '<path d="M12 5v14M5 12h14"/>',
-    minus: '<path d="M5 12h14"/>',
-    stamina: '<path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/>',
-    craft: '<path d="m3 21 9-9M9 3l3-1 10 10-4 4L8 6l1-3ZM14 10l-4 4"/>',
-    materials: '<path d="m12 2 7 6-2 11-5 3-5-3L5 8l7-6ZM5 8h14M7 19l5-11 5 11M12 2v6"/>',
-  };
-  return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.star}</svg>`;
+  const glyphs = {search:'⚲',arrow:'›',close:'×',sparkle:'✧',plus:'+',minus:'−',materials:'✧'};
+  return `<i class="ui-icon icon-${name}" aria-hidden="true">${glyphs[name] || '✦'}</i>`;
 }
 
 function formatCount(value) { return Number(value).toLocaleString('zh-CN'); }
@@ -303,7 +294,7 @@ function detailMarkup(entry) {
   const qt = qualityTheme(entry.quality);
   const rank = Math.max(0, BAG_DATA.frames.indexOf(entry.quality));
   const starCount = Math.min(5, Math.max(1, rank + 1));
-  return `<div class="detail-content bag-reference-detail" style="--quality:${qt.accent};--quality-ink:${qt.ink};--quality-bg:${qt.bg}">
+  return `<div class="detail-content bag-reference-detail" data-category="${entry.category}" style="--quality:${qt.accent};--quality-ink:${qt.ink};--quality-bg:${qt.bg}">
     <div class="detail-hero-card">
       <div class="detail-top-row">
         <p class="detail-breadcrumb">${BAG_TABS[entry.category]}<span>›</span>${BAG_GROUPS[entry.category][entry.group] || "其他材料"}</p>
@@ -323,16 +314,18 @@ function detailMarkup(entry) {
 
 function inventoryMarkup(entries) {
   if (!entries.length) {
+    if(view.tab==='evidence' && !view.query && view.quality==='all' && !view.onlyUsable) return `<div class="inventory-empty empty-evidence"><h3>暂未获得调查证物</h3><button type="button" data-bag-tab="all">查看全部物品</button></div>`;
     const hasFilter = view.query || view.quality !== "all" || view.onlyUsable;
     return `<div class="inventory-empty">${uiIcon("search")}<h3>没有找到对应物品</h3><p>${hasFilter ? "试试放宽筛选条件，或一键重置筛选。" : "旅途中收集的珍宝与补给，都会妥善收在这里。"}</p>${hasFilter ? '<button class="gbtn gbtn-primary gbtn-sm" data-clear-filters>重置全部筛选</button>' : ""}</div>`;
   }
-  if (view.tab === "all" && view.sort === "recommended") {
+  if (view.tab === "all" && view.sort === "recommended" && !view.onlyUsable && !view.query && view.quality==="all") {
     return Object.entries(BAG_TABS).filter(([key]) => key !== "all").map(([key, label]) => {
       const section = entries.filter(entry => entry.category === key);
       return section.length ? `<section class="inventory-section"><div class="section-heading"><h3>${tabArtIcon(key)}<span>${label}</span><em>${section.length}</em></h3><button type="button" data-bag-tab="${key}">进入分类 ${uiIcon("arrow")}</button></div><div class="inventory-grid">${section.map(itemTile).join("")}</div></section>` : "";
     }).join("");
   }
-  return `<div class="inventory-grid">${entries.map(itemTile).join("")}</div>`;
+  const blanks = view.tab==='evidence' ? '<span class="empty-slot" aria-hidden="true"></span>'.repeat(Math.max(0,24-entries.length)) : '';
+  return `<div class="inventory-grid">${entries.map(itemTile).join("")}${blanks}</div>`;
 }
 
 function updateBagContents() {
@@ -340,7 +333,10 @@ function updateBagContents() {
   const allEntries = bagEntries();
   const entries = filteredBagEntries(allEntries);
   if (!entries.some(entry => entry.id === view.selected)) view.selected = entries[0]?.id || null;
-  document.getElementById("inventory-items").innerHTML = inventoryMarkup(entries);
+  const inventory = document.getElementById('inventory-items');
+  inventory.innerHTML = inventoryMarkup(entries);
+  inventory.closest('.bag-shell').classList.toggle('illustrated-empty',!!inventory.querySelector('.empty-evidence'));
+  inventory.closest('.inventory-scroll').scrollTop=0;
   document.getElementById("item-detail").innerHTML = detailMarkup(entries.find(entry => entry.id === view.selected));
   document.getElementById("bag-result-count").textContent = `${entries.length} 种物品`;
   const usableCount = allEntries.filter(e => (view.tab === "all" || e.category === view.tab) && (view.group === "all" || e.group === view.group) && isUsableEntry(e)).length;
@@ -376,7 +372,7 @@ function renderReferenceBag() {
   const sigilCount = ownedSigils().length, SIGIL_CAPACITY = Store.profile?.run_rules?.sigil_capacity || 160;
   const sigilPct = Math.min(100, Math.round((sigilCount / SIGIL_CAPACITY) * 100));
 
-  document.getElementById("bag-body").innerHTML = `<section class="bag-shell">
+  document.getElementById("bag-body").innerHTML = `<section class="bag-shell" data-category="${tab}">
     <nav class="category-nav" aria-label="背包分类">
       ${Object.entries(BAG_TABS).map(([key, label]) => {
         const count = key === "all" ? entries.length : entries.filter(entry => entry.category === key).length;
@@ -452,7 +448,7 @@ function selectItem(id) {
  document.getElementById('item-detail').innerHTML=detailMarkup(entry);
  if(matchMedia('(max-width:900px)').matches){
   detailOpener={id,epoch:Store.sessionEpoch};
-  showModal(`<h3>物品详情</h3>${detailMarkup(entry)}`);
+  showModal(`<h3 data-marina="bag-detail">物品详情</h3>${detailMarkup(entry)}`);
   document.querySelector('#modal-box .mb-close')?.focus();
  }
 }
@@ -487,8 +483,8 @@ async function usePack(button) {
  const token={epoch:Store.sessionEpoch,id};packPending=token;button.disabled=true;
  let used=0;
  try {
-  if(goldPouch) {
-   if(await Store.mutate('use_gold_pouch',{item_id:id,count:quantity})) used=quantity;
+  if(goldPouch || id==='gear_material_box') {
+   if(await Store.mutate(goldPouch?'use_gold_pouch':'use_gear_material_box',{item_id:id,count:quantity})) used=quantity;
   } else for(;used<quantity;used++) {
    if(token.epoch!==Store.sessionEpoch||!Store.ready()||document.body.dataset.page!=='page-bag')return;
    const result=await Store.mutate('use_stamina_pack',{item_id:id});
@@ -500,7 +496,7 @@ async function usePack(button) {
    renderReferenceBag();
    if(document.querySelector('#modal-box .bag-reference-detail')&&!document.getElementById('modal-mask').classList.contains('hidden')){
     const entry=bagEntries().find(item=>item.id===id);
-    if(entry)showModal(`<h3>物品详情</h3>${detailMarkup(entry)}`);else closeModal();
+    if(entry)showModal(`<h3 data-marina="bag-detail">物品详情</h3>${detailMarkup(entry)}`);else closeModal();
    }
   }
   if(used)toast(`已使用 ${used} 份礼包`);
@@ -533,7 +529,7 @@ async function exchangeDust(button) {
    renderReferenceBag();renderTopbar();
    if(document.querySelector('#modal-mask:not(.hidden) .bag-reference-detail')){
     const entry=bagEntries().find(item=>item.id===id);
-    if(entry)showModal(`<h3>物品详情</h3>${detailMarkup(entry)}`);else closeModal();
+    if(entry)showModal(`<h3 data-marina="bag-detail">物品详情</h3>${detailMarkup(entry)}`);else closeModal();
    }
   }
  }

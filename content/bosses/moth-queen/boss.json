@@ -1,0 +1,26 @@
+{
+  "id": "moth-queen",
+  "boss": true,
+  "img": "content/bosses/moth-queen/assets/portrait.webp",
+  "battleImg": "content/bosses/moth-queen/assets/portrait-cut.webp",
+  "name": "焚名蛾后·丹缄",
+  "elem": "dark",
+  "atkType": "magic",
+  "hpM": 7.8,
+  "atkM": 1.78,
+  "defM": 1.69,
+  "spd": 136,
+  "skillName": "绯红删节令",
+  "effect": "袭击后排，造成 135% 伤害，命中后撕去剩余护盾的 50%。后排无人时改袭前排。",
+  "escorts": [
+    "quill",
+    "mage"
+  ],
+  "lore": "她曾替夜校保管点名册。黑日每读出一个名字，那个人就会消失。她只好把整册姓名写到自己的翅膀上。",
+  "tactic": "把脆弱的主攻手移至前排，用治疗接住第二轮，夜鸦也会撕盾。",
+  "faction": "墨契书庭",
+  "fxColor": "#e44869",
+  "fxAccent": "#ffdd97",
+  "ultSeal": "焚名",
+  "motif": "ink"
+}

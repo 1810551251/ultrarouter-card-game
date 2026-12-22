@@ -1,10 +1,100 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{spawnSync}=require('node:child_process'),{JSDOM}=require('jsdom');
 const read=p=>fs.readFileSync(p,'utf8'),catalog=JSON.parse(read('backend/model/catalogs/gacha_migration.json'));
-test('19 chapters preserve 152 IDs, six unique monsters, difficulty finales and ranked dual bosses',()=>{
+test('bell guards, roles, rage, control and targeting use the actual server worker',()=>{
+  const h={console,addEventListener(){}};h.window=h;h.globalThis=h;vm.createContext(h);
+  for(const source of JSON.parse(read('backend/model/catalogs/gacha_battle_runtime.json')).scripts)vm.runInContext(source,h);
+  const templates=JSON.parse(read('backend/model/catalogs/gacha_catalog.json')).ENEMY_TPL;
+  const unit=(slot,side='ally')=>({slot,side,uid:side[0]+slot,girlId:'',hp:8000,maxHp:10000,atk:100,def:0,spd:100,cr:0,cd:0,ehr:0,res:0,level:80,rage:50,shield:0,alive:true});
+  function play(id,overrides={},extra={}){
+    const enemy=(key,slot)=>{
+      const t=templates.find(v=>v.id===key);
+      return {bellUnit:key,bellSkill:t.skillName,healBoost:1,unit:{...unit(slot,'enemy'),name:t.name,img:t.img,boss:t.boss,spd:slot===1?400:10,rage:slot===1?100:0}};
+    };
+    const first=enemy(id,1);Object.assign(first.unit,overrides);
+    const allies=[{unit:unit(0)},{unit:{...unit(4),hp:3000,rage:80}}];
+    const waves=[[first,enemy(first.unit.boss?'wolf':'hart',0),enemy('mage',2)]];
+    return h.FrostNativeBattle.simulate({allies,waves,seed:77,starRound:8,roundLimit:1,...extra}).report.events.find(e=>e.kind==='action'&&e.src==='e1');
+  }
+  const cast=id=>{
+    const e=play(id);assert.equal(e.skill_key,'bell-'+id);assert.equal(e.skill_name,templates.find(v=>v.id===id).skillName);
+    assert.equal(e.units.find(u=>u.uid==='e1').rage,0);return e.targets;
+  };
+  assert.equal(cast('wolf')[0].uid,'a4');assert.equal(cast('mage')[0].rage_delta,-25);
+  assert.equal(cast('golem').filter(t=>t.shield===1200).length,2);
+  assert.equal(cast('hart').find(t=>t.heal).heal,1000);
+  assert.equal(cast('siren').filter(t=>t.shield===2000).length,2);
+  const hammer=cast('kiln');assert.equal(hammer.length,1);assert.equal(hammer[0].uid,'a0');
+  assert.equal(cast('abyss-lord')[0].rage_delta,-20);
+  assert(play('abyss-lord',{hp:5000}).targets[0].damage>play('abyss-lord').targets[0].damage);
+  assert(!play('kiln',{silenceT:1}).skill);assert(!play('kiln',{}, {pvp:true}).skill);
+});
+test('bell phase barrier, two movesets and new courts execute in the embedded worker',()=>{
+  const h={console,addEventListener(){}};h.window=h;vm.createContext(h);
+  for(const script of JSON.parse(read('backend/model/catalogs/gacha_battle_runtime.json')).scripts)vm.runInContext(script,h);
+  const roster=JSON.parse(read('backend/model/catalogs/gacha_catalog.json')).ENEMY_TPL;
+  function fight(id,enemy={},front={},back={},opts={}) {
+    const unit={girlId:'',elem:'star',hp:20000,maxHp:20000,atk:100,def:0,spd:80,cr:0,cd:0,ehr:0,res:0,level:40,rage:35,shield:0,alive:true};
+    const t=roster.find(entry=>entry.id===id);
+    const allies=[{unit:{...unit,side:'ally',uid:'a0',slot:0,...front}},{unit:{...unit,side:'ally',uid:'a3',slot:3,rage:75,...back}}];
+    const foe={bellUnit:id,bellSkill:t.skillName,bellNormal:t.normalName,bellPhase:t.phase,healBoost:1,
+      unit:{...unit,slot:4,side:'enemy',uid:'e4',name:t.name,img:t.img,boss:t.boss,spd:150,rage:100,...enemy}};
+    return h.FrostNativeBattle.simulate({allies,waves:[[foe]],roundLimit:1,starRound:8,seed:73,...opts}).report.events;
+  }
+  const cast=(...args)=>fight(...args).find(e=>e.kind==='action'&&e.src==='e4');
+  const miye='abyss-lord';
+  const needle=cast(miye,{rage:0});
+  assert.equal(needle.skill_key,'bell-needle');assert.equal(needle.targets[0].rage_delta,-10);
+  const first=cast(miye);assert.equal(first.skill_key,'bell-abyss-lord');assert.equal(first.targets[0].rage_delta,-20);
+  const events=fight(miye,{rage:0},{spd:230,atk:100000},{},{roundLimit:2});
+  const changes=events.filter(e=>e.skill_key==='bell-unwind');assert.equal(changes.length,1);
+  const phase=changes[0],state=e=>e.units.find(u=>u.uid==='e4');
+  assert.equal(state(phase).hp,10000);assert.equal(state(phase).rage,100);assert.equal(state(phase).shield,2400);
+  assert.equal(state(phase).identity.bellPhase,2);assert.equal(phase.variant,'fracture');
+  const still=events.find(e=>e.skill_key==='bell-stillness');assert.equal(still.skill_name,'万籁止时');
+  assert.equal(still.targets.length,2);assert(!still.targets.some(t=>t.rage_delta));
+  assert.equal(still.units.find(u=>u.uid==='a0').silenceT,1);
+  assert.equal(state(events.at(-1)).alive,false);
+  const combo=fight(miye,{shield:2000},{girlId:'c11',spd:230,rage:100,atk:100000});
+  const punch=combo.find(e=>e.kind==='action'&&e.src==='a0');
+  assert.equal(punch.skill_name,'烈焰连击');
+  assert.equal(punch.targets.reduce((n,hit)=>n+hit.damage,0),10000);
+  assert.equal(state(punch).hp,10000);assert.equal(state(punch).shield,0);
+  assert.equal(combo.filter(e=>e.skill_key==='bell-unwind').length,1);
+  const fast=fight(miye,{},{spd:250,atk:100000},{spd:230,atk:100000});
+  assert.deepEqual(Array.from(fast.filter(e=>e.kind==='action'),e=>e.src),['a0','e4','a3']);
+  assert.equal(fast.find(e=>e.src==='e4'&&e.kind==='action').skill_key,'bell-stillness');
+  const late=fight(miye,{},{spd:120,atk:100000},{spd:110});
+  assert.equal(late.filter(e=>e.kind==='action'&&e.src==='e4').length,1);
+  assert.equal(cast(miye,{silenceT:1},{spd:230,atk:100000}).skill_key,'bell-split');
+  const burn=fight(miye,{hp:10100,dot:15000,dotT:2});
+  assert.equal(burn.find(e=>e.kind==='ailment').targets[0].damage,100);
+  assert.equal(burn.find(e=>e.kind==='action').skill_key,'bell-stillness');
+  const split=fight(miye,{hp:10000},{},{},{roundLimit:3}).find(e=>e.skill_key==='bell-split');
+  assert.equal(split.targets.length,2);assert.equal(split.targets[0].uid,split.targets[1].uid);
+  assert(!fight(miye,{hp:10000},{},{},{pvp:true}).some(e=>e.skill_key.startsWith('bell-')));
+  const wisp=cast('lantern-wisp',{hp:9000});assert.equal(wisp.targets[0].heal,2000);assert.equal(wisp.targets[1].shield,1600);
+  assert.equal(cast('cinder').units.find(u=>u.uid==='a0').defBreak,25);
+  assert.equal(cast('reef').units.find(u=>u.uid==='a0').slow,20);
+  const moth=cast('moth-queen',{},{},{shield:1135});assert.equal(moth.targets.length,1);assert.equal(moth.targets[0].uid,'a3');assert.equal(moth.targets[0].shield_removed,500);
+  assert.equal(cast('quill',{},{shield:1135}).targets[0].shield_removed,400);
+  const whale=cast('frost-whale',{},{slow:20,slowT:1});assert.equal(whale.targets[0].damage,160);assert.equal(whale.targets[1].damage,110);
+  assert.equal(cast('eclipse-colossus',{hp:9000}).targets[0].damage,145);
+});
+test('Lv105 onward has eight story stages, with six unique monsters and ranked dual bosses at each finale',()=>{
   const ids=new Set();let bosses=0;
   for(const [i,c]of catalog.chapters.entries()){
-    assert.equal(c.id,`c${i+5}`);assert.equal(c.level,60+i*5);assert.equal(Object.keys(c.nodes).length,8);
+    assert.equal(c.id,`c${i+5}`);assert.equal(c.level,60+i*5);
+    const count=c.level>=105?8:3;
+    assert.equal(Object.keys(c.nodes).length,count+5);
+    assert.equal(c.routes.story.length,count);
+    const groups=new Set();
+    c.routes.story.forEach((name,index)=>{
+      const node=c.nodes[`v${i+5}s${index+1}`];
+      assert.equal(node.name,name);assert.equal(!!node.boss,index===count-1);
+      groups.add(node.team.join());
+    });
+    assert.equal(groups.size,count);
     assert(['daylight','wetland','night','open'].includes(c.environment),c.environment);
     for(const [id,n]of Object.entries(c.nodes)){
       assert(!ids.has(id));ids.add(id);assert.equal(new Set(n.team).size,6);assert(n.description.length>10);
@@ -14,7 +104,9 @@ test('19 chapters preserve 152 IDs, six unique monsters, difficulty finales and 
     }
     if(i)assert(c.bossRank<catalog.chapters[i-1].bossRank);
   }
-  assert.equal(ids.size,152);assert.equal(bosses,57);
+  assert.equal(ids.size,202);assert.equal(bosses,57);
+  const h={};vm.runInNewContext(read('frontend/js/data/migration.js'),h);
+  assert.deepEqual(JSON.parse(JSON.stringify(h.MigrationCatalog)),catalog);
 });
 test('every used portrait and skill sequence resolves without loading any image',()=>{
   const h={};h.window=h;vm.runInNewContext(read('frontend/js/data/monster-sequences.js'),h);

@@ -1,7 +1,6 @@
 /* Ranked arena is an independent server-owned ladder; no E stake or local save. */
 let ladderData = null;
 let ladderSampledAt = 0;
-let ladderRankPage = 0;
 let ladderRecordFilter = "all";
 let ladderQuote = null;
 let ladderActionPending = false;
@@ -9,8 +8,8 @@ let ladderActionPending = false;
 const ladderNow = () => ladderData ? ladderData.server_now + performance.now() - ladderSampledAt : Store.serverNow();
 const ladderTime = value => new Date(value).toLocaleString("zh-CN", {timeZone:"Asia/Shanghai", hour12:false});
 const ladderMaterials = materials => `<div class="ladder-materials">${["mat_r", "mat_sr", "mat_ssr"].map(key => `<span><i aria-hidden="true">◆</i>${esc(MATS[key]?.name || key)} <b>×${Number(materials?.[key]) || 0}</b></span>`).join("")}</div>`;
-const ladderToken = amount => `<span class="ladder-token"><i aria-hidden="true">✦</i>代币 <b>×${Number(amount) || 0}</b></span>`;
-const ladderReward = reward => `<div class="ladder-reward-content">${ladderToken(reward?.token)}${reward?.arena_coin ? `<span>竞技场币 <b>×${Number(reward.arena_coin)}</b></span>` : ""}${reward?.limited_ticket ? `<span>限定券 <b>×${Number(reward.limited_ticket)}</b></span>` : ""}${ladderMaterials(reward?.materials)}</div>`;
+const ladderToken = amount => `<span class="ladder-token"><img src="assets/ui/items/token.webp" alt="">代币 <b>×${Number(amount) || 0}</b></span>`;
+const ladderReward = reward => `<div class="ladder-reward-content">${ladderToken(reward?.token)}${reward?.arena_coin ? `<span><img src="assets/ui/items/arena_coin.webp" alt="">竞技场币 <b>×${Number(reward.arena_coin)}</b></span>` : ""}${reward?.limited_ticket ? `<span>限定券 <b>×${Number(reward.limited_ticket)}</b></span>` : ""}${reward?.stamina_pack_120 ? `<span> 120体力礼包 <b>×${Number(reward.stamina_pack_120)}</b></span>` : ""}${ladderMaterials(reward?.materials)}</div>`;
 const ladderGuild = entry => `<span class="ladder-guild ${entry.guild_name ? "has-guild" : ""}">${entry.id < 0 ? "竞技场守卫" : entry.guild_name ? esc(entry.guild_name) : "未加入公会"}</span>`;
 const ladderBestRank = () => ladderData?.best_rank || ladderData?.me?.best_rank || 0;
 
@@ -22,7 +21,7 @@ function ladderChallengeState() {
   return {
     free, tickets, cooldown, available,
     disabled: ladderActionPending || !ladderData?.me || !available || cooldown > 0 || !SAVE?.squad?.length,
-    label: free > 0 ? "挑战对手 · 免费" : tickets > 0 ? "挑战对手 · 1 张券" : "挑战券不足",
+    label: cooldown ? `冷却 ${cooldown} 秒` : free > 0 ? "免费挑战" : tickets > 0 ? "挑战 · 1 张券" : "挑战券不足",
     submit: free > 0 ? "进入战斗 · 免费" : tickets > 0 ? "进入战斗 · 1 张挑战券" : "挑战券不足",
     note: free > 0 ? "本次消耗 1 次免费机会，挑战券会保留。" : tickets > 0 ? "今日免费次数已用完，本次消耗 1 张挑战券。" : "今日免费次数已用完，可到竞技场商店兑换挑战券。",
   };
@@ -35,7 +34,7 @@ function updateLadderChallengeControls() {
   document.querySelectorAll("[data-ladder-challenge]").forEach(button => {
     button.disabled = state.disabled;
     const label = button.querySelector("[data-ladder-challenge-label]");
-    if (label) label.textContent = state.label;
+    if (label && label.textContent !== state.label) label.textContent = state.label;
   });
   document.querySelectorAll("[data-ladder-submit]").forEach(button => {
     button.disabled = state.disabled || !ladderQuote || ladderQuote.epoch !== Store.sessionEpoch;
@@ -66,6 +65,7 @@ async function renderLadder() {
     ladderSampledAt = performance.now();
     paintLadderSummary(); renderTopbar(); paintLadder();
     tickLadderClock();
+    return true;
   } catch (e) {
     if (!current()) return;
     document.getElementById("arena-body").innerHTML = `<div class="social-empty"><p>${esc(e.message)}</p><button class="gbtn" onclick="renderArena()"><span>重新读取竞技场</span></button></div>`;
@@ -73,50 +73,197 @@ async function renderLadder() {
 }
 
 function paintLadderSummary() {
-  const me = ladderData?.me;
+  const me = ladderData?.me, best = ladderBestRank();
   const leader = GIRLS.find(g => g.id === (me?.squad?.[0]?.id || SAVE?.squad?.[0]));
-  document.getElementById("arena-summary").innerHTML = `<div class="arena-captain">${leader ? `<img src="${leader.img}" alt="${leader.name}">` : '<span class="arena-emblem">✦</span>'}<div><span>星霜排名竞技场</span><strong>${esc(SITE_ACCOUNT?.name || "星霜旅人")}</strong>${me ? ladderGuild(me) : ""}<span>当前进攻战力</span><b>${(SAVE?.power || 0).toLocaleString()}</b></div></div><div class="arena-metrics"><div><span>当前排名</span><b>${me ? `#${me.rank}` : "未报名"}</b></div><div><span>历史最高</span><b>${ladderBestRank() ? `#${ladderBestRank()}` : "—"}</b></div><div><span>免费挑战</span><b>${ladderData?.remaining ?? "—"}<small> / ${ladderData?.limit || 5}</small></b></div><div><span>每日结算</span><b>21:00</b></div></div><p class="social-note">挑战券 <b data-ladder-ticket-count>${ladderChallengeState().tickets}</b> 张 · 免费次数优先</p><div class="arena-sidebar-squad"><span>已保存的防守阵容</span><div class="arena-squad">${arenaSquadHTML(me?.squad) || '<p>报名时保存当前编队</p>'}</div></div>`;
+  document.getElementById('arena-summary').innerHTML = `
+    <button class="duel-avatar" title="${esc(SITE_ACCOUNT?.name || '星霜旅人')} · 调整出战编队" onclick="openArenaFormation()">${leader ? `<img src="${leader.img}" alt="${esc(leader.name)}">` : '＋'}</button>
+    <div>当前排名<b>${me ? `#${me.rank}` : ladderData ? '未报名' : '—'}</b></div>
+    <div>历史最高<b>${best ? `#${best}` : '—'}</b></div>
+    <div>战力<b><i class="duel-icon swords"></i>${(SAVE?.power || 0).toLocaleString()}</b></div>`;
 }
 
-function ladderHeading(title, note) {
-  return `<div class="arena-section-heading"><div><p class="social-kicker">RANKED ARENA · 每日 21:00</p><h3>${title}</h3><p>${note}</p></div><div><button class="social-refresh" onclick="renderArena()">刷新</button>${ladderData.me && arenaTab === "ladder" ? '<button class="social-refresh" onclick="confirmLadderLeave()">退出排名竞技</button>' : ""}</div></div>`;
-}
 function paintLadder() {
   if (!ladderData || !Store.ready()) return;
-  if (arenaTab === "ladder-board") return paintLadderBoard();
-  if (arenaTab === "ladder-rewards") return paintLadderRewards();
-  if (arenaTab === "ladder-records") return paintLadderRecords();
-  const {me, remaining, opponents} = ladderData;
-  const challenge = ladderChallengeState();
-  const tier = ladderData.rewards.find(t => !t.max_rank || me && me.rank <= t.max_rank);
-  document.getElementById("arena-body").innerHTML = ladderHeading("向更高的名次出发", "挑战守卫与其他玩家的防守阵容 · 获胜晋位 · 不消耗 E 余额") +
-    `<div class="ladder-settlement"><div><span>距离下次排名奖励</span><b data-ladder-time>—</b><small>每日 21:00 · 自动寄至邮箱</small></div><div><span>${me ? `当前第 ${me.rank} 名 · 预计奖励` : "报名后参与每日排名奖励"}</span>${me ? ladderReward(tier) : '<p>代币 · 微光结晶 · 元素结晶 · 星屑</p>'}</div></div>` +
-    `<div class="ladder-breakthrough-note"><span aria-hidden="true">✦</span><p><b>突破历史名次，赢取高额代币</b><span>首次达到前100、50、20、10、3名和第1名，即可领取各档代币，领取后直接到账。</span></p><button class="social-refresh" onclick="pickArenaTab('ladder-rewards')">查看奖励</button></div>` +
-    (!me ? `<div class="ladder-welcome"><span class="arena-empty-emblem">♜</span><h3>加入星霜竞技场</h3><p>从榜尾开始，逐步挑战更高排名的对手。报名会保存当前编队作为防守阵容，其他玩家可以挑战你的防守。</p><p>每日 5 次免费挑战，05:00 重置；用完后可消耗挑战券继续。21:00 按名次将竞技场币、限定券、代币和材料寄至邮箱。</p><button class="gbtn gbtn-primary" ${SAVE.squad.length ? "" : "disabled"} onclick="ladderAction('ladder_join')"><span>${SAVE.squad.length ? "免费报名 · 开启挑战" : "请先配置出战编队"}</span></button></div>` :
-    `<div class="arena-list-head"><p>今日免费 <b>${remaining} / ${ladderData.limit}</b> 次 · 挑战券 <b data-ladder-ticket-count>${challenge.tickets}</b> 张 · <span data-ladder-cooldown>准备就绪</span></p><button class="social-refresh" onclick="renderArena()">换一批对手</button></div><p class="social-note"><span data-ladder-attempt-note>${challenge.note}</span> <button class="social-refresh" onclick="openLadderTicketShop()">竞技场商店 ›</button></p><div class="ladder-opponents">${opponents.map(entry => ladderOpponentCard(entry)).join("") || '<p class="social-empty">暂无可挑战对手，稍后刷新看看。</p>'}</div><div class="ladder-defense-tools"><div><b>我的防守阵容 · 战力 ${me.power.toLocaleString()}</b><div class="arena-squad">${arenaSquadHTML(me.squad)}</div><p>养成或调整编队后，点击保存才会更新防守。进攻使用当前编队。</p></div><button class="gbtn" onclick="confirmLadderDefense()"><span>保存当前编队为防守</span></button></div>`);
+  if (arenaTab === 'ladder-board') return paintLadderBoard();
+  if (arenaTab === 'ladder-rewards') return paintLadderRewards();
+  if (arenaTab === 'ladder-records') return paintLadderRecords();
+  const {me, remaining, limit, opponents} = ladderData;
+  const attempt = ladderChallengeState();
+  const head = `<div class="duel-paper duel-bar">
+    <span><i class="duel-icon star"></i>今日免费 <b>${remaining} / ${limit}</b></span>
+    <span>◷ 下次结算倒计时 <b data-ladder-time>—</b></span>
+    ${remaining ? '' : `<button class="duel-pill" onclick="openLadderTicketShop()">挑战券 <b data-ladder-ticket-count>${attempt.tickets}</b> ＋</button>`}
+    <button class="duel-pill" onclick="renderArena()">⟳　${me ? '换一批' : '刷新'}</button></div>`;
+  document.getElementById('arena-body').innerHTML = head + (!me ? `
+    <section class="duel-paper ladder-welcome"><i class="duel-icon defend"></i><h3>加入星霜竞技场</h3>
+      <p>报名后从榜尾开始挑战，当前编队将保存为防守阵容。</p>
+      <p>每日 ${limit} 次免费挑战，05:00 重置。每天 21:00 按排名发放奖励。</p>
+      <button class="duel-btn amber" onclick="${SAVE.squad.length ? "ladderAction('ladder_join')" : 'openArenaFormation()'}">${SAVE.squad.length ? '免费报名' : '配置出战编队'}</button>
+    </section>` : `
+    <div class="duel-carousel"><div class="duel-cards" tabindex="0" role="group" aria-label="可挑战对手，可左右滑动">${opponents.map(entry => arenaPlayerCard(entry, entry.rank, true, true)).join('') || '<p class="social-empty">暂无可挑战对手，稍后刷新看看。</p>'}</div>
+      ${opponents.length > 1 ? '<button class="duel-step prev" aria-label="上一位对手" onclick="moveArenaCards(-1)">‹</button><button class="duel-step next" aria-label="下一位对手" onclick="moveArenaCards(1)">›</button>' : ''}</div>
+    <div class="duel-paper duel-defense">
+      <div><strong>我的防守阵容 · 战力 ${me.power.toLocaleString()}</strong><div class="duel-squad levels">${arenaSquadHTML(me.squad)}</div></div>
+      <button class="duel-text" onclick="confirmLadderLeave()">退出天梯</button>
+      <button class="duel-btn" onclick="confirmLadderDefense()">⟳ 更新防守</button>
+    </div>`);
+  const rail = document.querySelector('#arena-body .duel-carousel .duel-cards');
+  if (rail && opponents.length > 1) {
+    bindStageRail(rail);
+    const sync = () => {
+      rail.parentElement.querySelector('.prev').hidden = rail.scrollLeft <= rail.firstElementChild.offsetLeft + 1;
+      rail.parentElement.querySelector('.next').hidden = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+    };
+    rail.onscroll = sync;
+    if (typeof ResizeObserver === 'function') new ResizeObserver(sync).observe(rail);
+    sync();
+  }
+}
+function moveArenaCards(direction) {
+  const rail = document.querySelector('.duel-carousel .duel-cards');
+  const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+  rail.scrollBy({left:direction * step, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 }
 
-function ladderOpponentCard(entry) {
-  const girl = GIRLS.find(g => g.id === entry.squad?.[0]?.id);
-  const challenge = ladderChallengeState();
-  return `<article class="arena-opponent-card ladder-opponent"><div class="arena-opponent-top"><span class="ladder-rank">#${entry.rank}</span><span class="arena-room-badge">${entry.id < 0 ? "星霜守卫" : "玩家防守"}</span></div><button class="ladder-portrait" onclick="previewLadderOpponent(${entry.id})" aria-label="查看${esc(entry.name)}的阵容">${girl ? `<img src="${girl.img}" alt="${girl.name}" loading="lazy">` : "✦"}</button><h4>${esc(entry.name)}</h4>${ladderGuild(entry)}<p>防守战力 <b>${entry.power.toLocaleString()}</b></p><div class="arena-squad">${arenaSquadHTML(entry.squad)}</div><button class="gbtn gbtn-primary ladder-challenge" data-ladder-challenge ${challenge.disabled ? "disabled" : ""} onclick="previewLadderOpponent(${entry.id},true)"><span data-ladder-challenge-label>${challenge.label}</span></button><small>${entry.rank < ladderData.me.rank ? `获胜可升至第 ${entry.rank} 名` : "获胜保持当前名次"}</small></article>`;
+function arenaPreviewAction(entry, ranked) {
+  if (ranked) return `previewLadderOpponent(${Number(entry.id)})`;
+  return entry.user_id === Store.authUserId ? 'openArenaFormation()' : `previewOpponent(${entry.user_id})`;
 }
+function arenaPlayerCard(entry, rank, ranked, challenge = false) {
+  const girl = GIRLS.find(g => g.id === entry.squad?.[0]?.id);
+  const state = challenge && ladderChallengeState();
+  const name = esc(entry.name);
+  return `<article class="duel-paper duel-card ${challenge ? 'ladder-opponent' : ''}">
+    <span class="duel-medal ${rank > 999 ? 'wider' : rank > 99 ? 'wide' : ''}" data-place="${rank}">#${rank}</span><h4 title="${name}">${name}</h4>
+    <button class="duel-portrait" onclick="${arenaPreviewAction(entry,ranked)}" aria-label="查看${name}的阵容">
+      ${girl ? `<img src="${girl.battleImg || girl.img}" alt="${esc(girl.name)}">` : ''}
+      ${ranked ? ladderGuild(entry) : ''}
+    </button>
+    <span class="duel-power"><i class="duel-icon swords"></i>${challenge ? '战力' : ranked ? '防守战力' : '战力'} <b>${entry.power.toLocaleString()}</b></span>
+    <div class="duel-squad">${arenaSquadHTML(entry.squad)}</div>
+    ${challenge ? `<button class="duel-btn amber" data-ladder-challenge ${state.disabled ? 'disabled' : ''} onclick="previewLadderOpponent(${Number(entry.id)},true)"><i class="duel-icon swords"></i><span data-ladder-challenge-label>${state.label}</span></button>` : ''}
+  </article>`;
+}
+function arenaTabs(choices) {
+  return choices.map(([tab,label]) => `<button class="duel-pill" data-arena-tab="${tab}" aria-pressed="${tab === arenaTab}" onclick="pickArenaTab('${tab}')">${label}</button>`).join('');
+}
+function paintArenaBoard(board, ranked) {
+  const rank = ranked ? ladderData.me?.rank || '未报名' : socialData?.power_rank || '未上榜';
+  const rows = board.map((entry,i) => {
+    const self = (ranked ? entry.id : entry.user_id) === Store.authUserId;
+    return `<article class="arena-row ${self ? 'is-self' : ''}" ${self ? 'tabindex="-1" aria-label="我的排名"' : ''}>
+      <b>${ranked ? entry.rank : i+1}</b>
+      <div class="arena-player"><strong>${esc(entry.name)}${self ? ' · 我' : ''}</strong>${ranked ? ladderGuild(entry) : ''}<span>战力 ${entry.power.toLocaleString()}</span></div>
+      <div class="duel-squad">${arenaSquadHTML(entry.squad)}</div>
+      <button class="duel-btn" onclick="${arenaPreviewAction(entry,ranked)}">${self && !ranked ? '调整编队' : '查看阵容'}</button></article>`;
+  });
+  document.getElementById('arena-body').innerHTML = `
+    <nav class="duel-tabs">${arenaTabs([['ladder-board','⚔ 天梯排行'],['power','▥ 战力风云榜']])}</nav>
+    <div class="duel-cards">${board.slice(0,3).map((entry,i) => arenaPlayerCard(entry, ranked ? entry.rank : i+1, ranked)).join('')}</div>
+    <div class="duel-paper duel-board"><div><b>我的${ranked ? '天梯' : '战力'}排名 ${rank}</b>
+      <button class="duel-pill" aria-label="刷新榜单" onclick="renderArena()">⟳</button>
+      <button class="duel-pill" onclick="locateArenaRank()">⚑ 定位我的排名</button></div>
+      <div class="duel-list">${rows.join('') || '暂时没有可展示的阵容。'}</div></div>`;
+}
+
+function showDuelDialog({ kind, title, body, back = "返回", action, label, attrs = "" }) {
+  showModal(`<h3>${title}</h3><section class="duel-confirm duel-prompt ${kind}">
+    ${body}
+    <footer><button type="button" class="duel-btn" onclick="closeModal()">${back}</button>
+      ${action ? `<button type="button" class="duel-btn amber" ${attrs} onclick="${action}"><span>${label}</span></button>` : ""}</footer>
+  </section>`);
+}
+
+// Callers supply both sides: a locked roster must never fall back to today's active team.
+function duelComparison(opponent, player) {
+  function team({name, power, squad, label = '编队战力', caption}) {
+    return `<section aria-label="${esc(label)}">
+      <h4 title="${esc(name)}"><span>${esc(name)}</span></h4>
+      <p>${esc(caption || label)}${Number.isFinite(power) ? ` <b>${power.toLocaleString('zh-CN')}</b>` : ''}</p>
+      <div class="arena-preview duel-squad levels">${arenaSquadHTML(squad) || '暂无阵容'}</div>
+    </section>`;
+  }
+  return `<div class="duel-versus">${team(opponent)}<i aria-hidden="true"></i>${team(player)}</div>`;
+}
+
+function currentArenaTeam(label, caption) {
+  return {name:SITE_ACCOUNT?.name || '星霜旅人', power:SAVE.power || 0, squad:arenaOwnSquad(), label, caption};
+}
+
+function previewDuelTeams({title, opponent, player, note, back = '返回', onBack}) {
+  showDuelDialog({kind:'duel-compare duel-ranked', title:esc(title), back,
+    body:duelComparison(opponent, player) + `<p>${esc(note)}</p>`});
+  if (onBack) {
+    const epoch = Store.sessionEpoch, page = document.body.dataset.page;
+    const restore = () => { if (epoch === Store.sessionEpoch && page === document.body.dataset.page) onBack(); };
+    document.querySelector('#modal-box .duel-compare footer button').onclick = () => { closeModal(); restore(); };
+    document.querySelector('#modal-box .mb-close').addEventListener('click', restore);
+  }
+}
+
+function arenaReportCompareButton(result) {
+  return result.report?.allies?.length && result.report.waves?.[0]?.length
+    ? '<button class="social-refresh" type="button" onclick="previewArenaReport()">阵容对照</button>' : '';
+}
+
+function previewArenaReport() {
+  const result = lastArenaResult;
+  if (!result || lastArenaEpoch !== Store.sessionEpoch || !arenaReportCompareButton(result)) return;
+  const squad = units => units.map(u => ({id:u.girlId,level:u.level}));
+  const allies = squad(result.report.allies), enemies = squad(result.report.waves[0]);
+  const ranked = result.ladder;
+  previewDuelTeams({title:'战报阵容对照',
+    opponent:ranked ? {name:result.attacker_name,squad:allies,label:'进攻方'} : {name:result.name,squad:enemies,label:'对方阵容'},
+    player:ranked ? {name:result.defender_name,squad:enemies,label:'防守方'} : {name:SITE_ACCOUNT?.name || '我方',squad:allies,label:'我方阵容'},
+    note:`第 ${result.report.rounds} 回合结束 · 本场出战阵容`, back:'返回战报',
+    onBack:()=>{ if (lastArenaEpoch===Store.sessionEpoch && lastArenaResult===result) showArenaResult(result); },
+  });
+}
+
+function duelStakeTerms(stake, ready = false) {
+  return `<h4 class="duel-stake">本场 ${stake} E</h4>
+    <div class="duel-outcomes">
+      <span>胜利 <b>+${stake} E</b></span>
+      <span>${ready ? "失败" : "失败损失自己"} <b>${ready ? "−" : ""}${stake} E</b></span>
+      ${ready ? "<span>平局退款</span>" : ""}
+    </div>`;
+}
+
 function previewLadderOpponent(id, challenge = false) {
   if (!requireGame() || !ladderData) return;
   const entry = [...ladderData.opponents, ...ladderData.board].find(x => x.id === id);
   if (!entry) return;
   ladderQuote = {id, rank:entry.rank, epoch:Store.sessionEpoch};
   const attempt = ladderChallengeState();
-  showModal(`<h3>${challenge ? "确认排名挑战" : "竞技场防守阵容"}</h3><div class="social-confirm"><h4>#${entry.rank} · ${esc(entry.name)}</h4>${ladderGuild(entry)}<div class="arena-comparison"><section><p>对方防守 · ${entry.power.toLocaleString()}</p><div class="arena-squad arena-preview">${arenaSquadHTML(entry.squad)}</div></section><section><p>当前进攻 · ${(SAVE.power || 0).toLocaleString()}</p><div class="arena-squad arena-preview">${arenaSquadHTML(arenaOwnSquad())}</div></section></div><p>获胜且对手排名更高时交换名次。不消耗 E 余额；60 回合未击败对手视为进攻失败。</p>${challenge ? `<p data-ladder-attempt-note>${attempt.note}</p><p>持有挑战券 <b data-ladder-ticket-count>${attempt.tickets}</b> 张 · <span data-ladder-cooldown>${attempt.cooldown ? `冷却 ${attempt.cooldown} 秒` : "准备就绪"}</span></p><p data-ladder-ticket-shop${attempt.available ? " hidden" : ""}><button class="social-refresh" onclick="openLadderTicketShop()">前往竞技场商店兑换挑战券 ›</button></p>` : ""}</div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>返回</span></button>${challenge ? `<button class="gbtn gbtn-primary" data-ladder-submit${attempt.disabled ? " disabled" : ""} onclick="submitLadderChallenge()"><span>${attempt.submit}</span></button>` : ""}</div>`);
+  showDuelDialog({
+    kind: `duel-compare duel-ranked${challenge ? " duel-challenge" : ""}`,
+    title: `${challenge ? "确认排名挑战" : "竞技场防守阵容"}${ladderGuild(entry)}`,
+    body: `${duelComparison({...entry, name:`#${entry.rank} · ${entry.name}`, label:'对方防守'}, currentArenaTeam('当前进攻'))}
+      <p>获胜且对手排名更高时交换名次。不消耗 E 余额，60 回合未击败对手视为进攻失败。</p>
+      ${challenge ? `<div class="duel-attempt"><p data-ladder-attempt-note>${attempt.note}</p>
+        <p>持有挑战券 <b data-ladder-ticket-count>${attempt.tickets}</b> 张 · <span data-ladder-cooldown>${attempt.cooldown ? `冷却 ${attempt.cooldown} 秒` : "准备就绪"}</span></p>
+        <p data-ladder-ticket-shop${attempt.available ? " hidden" : ""}><button type="button" onclick="openLadderTicketShop()">前往竞技场商店兑换挑战券 ›</button></p></div>` : ""}`,
+    attrs: `data-ladder-submit${attempt.disabled ? " disabled" : ""}`,
+    action: challenge ? "submitLadderChallenge()" : "",
+    label: attempt.submit,
+  });
 }
 async function submitLadderChallenge() {
   if (!ladderQuote || ladderQuote.epoch !== Store.sessionEpoch) return;
   if (ladderChallengeState().disabled) { updateLadderChallengeControls(); return; }
   await ladderAction("ladder_challenge", {opponent_id:ladderQuote.id, count:ladderQuote.rank});
 }
-function confirmLadderDefense() {
-  showModal(`<h3>更新防守阵容</h3><div class="social-confirm"><p>将当前编队的等级、星级和装备保存为防守快照，其他玩家挑战时使用这套阵容。</p><div class="arena-squad arena-preview">${arenaSquadHTML(arenaOwnSquad())}</div></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="ladderAction('ladder_defense')"><span>确认保存</span></button></div>`);
+function arenaConfirm(kind, title, message, action, label) {
+  showModal(`<h3><i class="duel-icon ${kind}"></i>${title}</h3><section class="duel-confirm ${kind}">
+    <p>${message}</p>${kind === 'defend' ? `<div class="duel-squad levels">${arenaSquadHTML(arenaOwnSquad())}</div>` : ''}
+    <footer><button class="duel-btn" onclick="closeModal()">返回</button>
+    <button class="duel-btn ${kind === 'defend' ? 'amber' : 'coral'}" onclick="ladderAction('${action}')">${label}</button></footer></section>`);
 }
+function confirmLadderDefense() {
+  if (!SAVE.squad.length) return openArenaFormation();
+  arenaConfirm('defend','更新防守阵容','将当前等级、星级和装备保存为防守阵容','ladder_defense','确认保存');
+}
+
 async function ladderAction(action, fields = {}) {
   if (!requireGame() || ladderActionPending) return;
   const epoch = Store.sessionEpoch;
@@ -160,34 +307,36 @@ async function ladderAction(action, fields = {}) {
 }
 
 function confirmLadderLeave() {
-  showModal('<h3>退出排名竞技？</h3><p>退榜后不再接受排名挑战，也不再获得新的每日排名奖励。已寄出的奖励可在邮箱领取，历史名次奖励和当天次数不会因重新报名而重置。</p><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="ladderAction(\'ladder_leave\')"><span>确认退榜</span></button></div>');
+  arenaConfirm('withdraw','退出排名竞技？','退榜后不再接受挑战，停止发放后续每日排名奖励。<br>已寄出奖励仍可领取，历史奖励与当日次数不重置。','ladder_leave','确认退榜');
 }
 
-function paintLadderBoard() {
-  const board = ladderData.board, pages = Math.max(1,Math.ceil(board.length/10));
-  ladderRankPage = Math.max(0,Math.min(pages-1,ladderRankPage));
-  document.getElementById("arena-body").innerHTML = ladderHeading("星霜竞技排名", `共 ${ladderData.total} 位参赛者 · 显示前 50 名 · 按挑战胜负晋位`) +
-    `<div class="arena-podium">${board.slice(0,3).map((entry,i) => { const girl=GIRLS.find(g=>g.id===entry.squad?.[0]?.id); return `<button class="arena-podium-card podium-${i+1}" onclick="previewLadderOpponent(${entry.id})"><span class="arena-podium-place">0${i+1}</span><span class="arena-podium-title">${["星霜之巅","耀星之席","逐光之席"][i]}</span>${girl ? `<img src="${girl.img}" alt="${girl.name}">` : ""}<strong>${esc(entry.name)}</strong>${ladderGuild(entry)}<span>防守战力 <b>${entry.power.toLocaleString()}</b></span></button>`; }).join("")}</div>
-    <p class="social-note">我的排名 ${ladderData.me ? `#${ladderData.me.rank}` : "尚未报名"}${ladderBestRank() ? ` · 历史最高 #${ladderBestRank()}` : ""}</p><div class="arena-list">${board.slice(ladderRankPage*10,(ladderRankPage+1)*10).map(entry=>`<article class="arena-row ${entry.id===Store.authUserId ? "is-self" : ""}"><span class="arena-rank">${entry.rank}</span><div class="arena-player"><strong>${esc(entry.name)}${entry.id===Store.authUserId ? " · 我" : ""}</strong>${ladderGuild(entry)}<p>防守战力 ${entry.power.toLocaleString()}</p></div><button class="gbtn gbtn-sm" onclick="previewLadderOpponent(${entry.id})"><span>查看阵容</span></button></article>`).join("")}</div><div class="arena-pagination"><button class="social-refresh" ${ladderRankPage===0?"disabled":""} onclick="changeLadderPage(-1)">上一页</button><span>${ladderRankPage+1} / ${pages}</span><button class="social-refresh" ${ladderRankPage+1>=pages?"disabled":""} onclick="changeLadderPage(1)">下一页</button></div>`;
-}
-function changeLadderPage(delta) { ladderRankPage += delta; paintLadderBoard(); }
+function paintLadderBoard() { paintArenaBoard(ladderData.board, true); }
 function paintLadderRewards() {
-  const {me, rewards, mail} = ladderData;
+  const {me, rewards, mail, best_rewards = []} = ladderData;
   const best = ladderBestRank();
-  document.getElementById("arena-body").innerHTML = ladderHeading("突破名次 · 赢取代币", "历史名次奖励领取后直接到账 · 每日 21:00 奖励自动寄至邮箱") +
-    `<h3 class="ladder-subtitle">历史最高名次 · 每档一次</h3><p class="social-note">历史最高 ${best ? `#${best}` : "—"}。达到的每一档均可手动领取，代币直接到账；退榜或重新报名不会重置奖励。</p><div class="ladder-best-tiers">${(ladderData.best_rewards || []).map(tier => {
-      const reached = best > 0 && best <= tier.max_rank;
-      const claimable = tier.can_claim === true && !tier.claimed && !tier.delivered_at;
-      const state = tier.claimed ? "已领取" : tier.delivered_at ? "已转至原邮箱" : claimable ? "领取代币" : "未达成";
-      const action = !tier.claimed && tier.delivered_at ? '<button class="social-refresh" onclick="openHarborMail()">查看原奖励邮件</button>' : `<button class="social-refresh" data-ladder-best="${tier.max_rank}" ${!claimable || ladderActionPending ? "disabled" : ""} onclick="claimLadderBest(${tier.max_rank},${Store.sessionEpoch})">${state}</button>`;
-      return `<article class="ladder-best-tier ${reached ? "is-reached" : ""}"><span>${tier.max_rank === 1 ? "登顶第 1 名" : `进入前 ${tier.max_rank} 名`}</span>${ladderToken(tier.token)}<small>${tier.delivered_at && !tier.claimed ? "旧版已寄出，请从原邮件领取" : tier.claimed ? "本档奖励已领取" : claimable ? "已达成 · 领取后直接到账" : "首次达到此名次后解锁"}</small>${action}</article>`;
-    }).join("")}</div>` +
-    `<div class="ladder-mail-entry"><div><b>每日结算奖励保留在邮箱</b><p>每日 21:00 按当时名次寄出限定券、竞技场币、代币与材料，离线也不会错过。</p></div><button class="gbtn gbtn-primary" onclick="openHarborMail()"><span>前往邮箱</span></button></div>` +
-    `<div class="ladder-settlement"><div><span>距离下次每日结算</span><b data-ladder-time>—</b><small>${esc(ladderTime(ladderData.next_settlement))}（北京时间）</small></div><p>每日 21:00 按当时名次发奖，竞技场币、限定券、代币与材料一同寄达。</p></div><h3 class="ladder-subtitle">每日排名奖励</h3><div class="ladder-reward-tiers">${rewards.map((tier,i)=>{
-    const min=i ? rewards[i-1].max_rank+1 : 1;
-    const active=me && me.rank>=min && (!tier.max_rank || me.rank<=tier.max_rank);
-    return `<article class="ladder-reward-tier ${active?"is-current":""}"><div><b>${tier.max_rank===min ? `第 ${min} 名` : !tier.max_rank ? `${min} 名及以后` : `${min}～${tier.max_rank} 名`}</b>${active?'<span>当前档位</span>':""}</div>${ladderReward(tier)}</article>`;
-  }).join("")}</div><h3 class="ladder-subtitle">每日寄送记录</h3><div class="arena-list">${mail.map(m=>`<article class="ladder-mail"><div><b>${esc(m.day)} · 第 ${m.rank} 名</b><p>21:00 排名结算</p>${ladderReward(m)}</div><span class="ladder-delivery-state">${m.claimed ? "已领取" : m.delivered_at ? "已寄至邮箱" : "待寄送 · 邮箱腾出空间后寄达"}</span></article>`).join("") || '<div class="social-empty">暂无每日结算记录。报名后，在下一次 21:00 获得每日奖励。</div>'}</div><p class="social-note">展示最近 60 次每日结算。已经寄出的奖励请到公共邮箱查看。</p>`;
+  const tiers = best_rewards.map(tier => {
+    const reached = best > 0 && best <= tier.max_rank;
+    const claimable = tier.can_claim === true && !tier.claimed && !tier.delivered_at;
+    const state = tier.claimed ? '已领取' : claimable ? '领取代币' : '未达成';
+    const action = !tier.claimed && tier.delivered_at ? '<button class="duel-pill" onclick="openHarborMail()">查看原奖励邮件</button>' :
+      `<button class="duel-btn ${claimable ? 'amber' : ''}" data-ladder-best="${tier.max_rank}" ${!claimable || ladderActionPending ? 'disabled' : ''} onclick="claimLadderBest(${tier.max_rank},${Store.sessionEpoch})">${state}</button>`;
+    return `<article class="ladder-best-tier ${reached ? 'is-reached' : ''}">
+      <strong>${tier.max_rank === 1 ? '第1名' : `前${tier.max_rank}`}</strong>
+      <span><img src="assets/ui/items/token.webp" alt="代币">×${tier.token}</span>${action}</article>`;
+  });
+  const daily = rewards.map((tier,i) => {
+    const min = i ? rewards[i-1].max_rank+1 : 1;
+    const active = me && me.rank >= min && (!tier.max_rank || me.rank <= tier.max_rank);
+    return `<article class="ladder-reward-tier ${active ? 'is-current' : ''}"><b>${tier.max_rank === min ? `第 ${min} 名` : !tier.max_rank ? `${min} 名及以后` : `${min}～${tier.max_rank} 名`}${active ? ' · 当前' : ''}</b>${ladderReward(tier)}</article>`;
+  });
+  const deliveries = mail.map(m => `<article class="ladder-mail"><b>${esc(m.day)} · 第 ${m.rank} 名</b>${ladderReward(m)}<span class="ladder-delivery-state">${m.claimed ? '已领取' : m.delivered_at ? '已寄至邮箱' : '待寄送 · 邮箱腾出空间后寄达'}</span></article>`);
+  document.getElementById('arena-body').innerHTML = `<section class="duel-paper duel-prizes">
+    <header><i class="duel-icon star"></i>历史最高名次奖励 <small>历史最高 ${best ? `#${best}` : '—'}</small><button class="duel-pill" onclick="renderArena()">⟳　刷新</button></header>
+    <div class="ladder-best-tiers">${tiers.join('') || '暂无历史奖励'}</div>
+    <div class="duel-delivery"><span>每日 21:00 排名奖励自动寄至邮箱</span><button class="duel-btn amber" onclick="openHarborMail()">✉　前往邮箱</button></div>
+    <div class="duel-settlement">距离下次每日结算 <b data-ladder-time>—</b></div>
+    <details><summary>每日排名奖励与寄送记录</summary>${daily.join('')}<h4>每日寄送记录</h4>${deliveries.join('') || '暂无每日结算记录'}</details>
+  </section>`;
 }
 async function claimLadderBest(maxRank, epoch) {
   if (!requireGame() || epoch !== Store.sessionEpoch || ![100, 50, 20, 10, 3, 1].includes(maxRank)) return;
@@ -199,14 +348,33 @@ function claimLadderMail() {
   // Compatibility for an old cached button: collection now lives in one inbox.
   openHarborMail();
 }
+function arenaModeTabs() {
+  return `<nav class="duel-tabs">${arenaTabs([['history','匹配战报'],['ladder-records','天梯战报'],['queue','余额匹配'],['rooms','自定义大厅']])}</nav>`;
+}
+function arenaRecords({ranked, filters, current, rows, hasRecords, summary}) {
+  const choose = ranked ? 'filterLadderRecords' : 'setArenaHistoryFilter';
+  const destination = ranked ? 'ladder' : 'queue';
+  const action = hasRecords ? `${choose}('all')` : `pickArenaTab('${destination}')`;
+  const buttons = filters.map(([key,label]) => `<button class="duel-pill" aria-pressed="${key === current}" onclick="${choose}('${key}')">${label}</button>`);
+  return `${arenaModeTabs()}<section class="duel-paper duel-journal">
+    <header><i class="duel-icon star"></i>${ranked ? '天梯攻防记录' : '我的战斗记录'}<button class="duel-pill" onclick="renderArena()">⟳　刷新</button></header>
+    <div class="duel-filters" role="group" aria-label="战报筛选">${buttons.join('')}</div>
+    ${rows.length ? `<div class="duel-list">${rows.join('')}</div>` : `<div class="duel-empty">
+      <b>${hasRecords ? '暂无此类战报' : '暂无战斗记录'}</b>
+      <button class="duel-btn amber" onclick="${action}"><i class="duel-icon swords"></i>${hasRecords ? '查看全部' : ranked ? '前往挑战' : '前往匹配'}</button></div>`}
+    <footer>${summary || ''}　✦ 保留最近${ranked ? '20场攻防' : '10场对战'}</footer></section>`;
+}
 function paintLadderRecords() {
-  const history = ladderData.history.filter(m => ladderRecordFilter === "all" || (ladderRecordFilter === "attack" ? m.attacker_id===Store.authUserId : m.defender_id===Store.authUserId));
-  document.getElementById("arena-body").innerHTML = ladderHeading("每次交锋 · 每次晋位", "最近 20 场攻防记录 · 回放不消耗次数、不重复发奖") + `<div class="arena-filters">${[["all","全部"],["attack","我的进攻"],["defense","我的防守"]].map(([key,label])=>`<button class="social-refresh" aria-pressed="${ladderRecordFilter===key}" onclick="filterLadderRecords('${key}')">${label}</button>`).join("")}</div><div class="arena-list">${history.map(m=>{
-    const attack=m.attacker_id===Store.authUserId, win=attack ? m.attack_win : !m.attack_win;
-    const before=attack ? m.attacker_before : m.defender_before, after=attack ? m.attacker_after : m.defender_after;
-    const valid=/^[0-9a-f-]{36}$/i.test(m.id);
-    return `<article class="ladder-record"><div class="arena-list-head"><b class="${win?"arena-win":""}">${attack?"进攻":"防守"}${win?"胜利":"失败"}</b><span>${esc(ladderTime(m.played_at))}</span></div><div class="ladder-record-versus"><span><small>进攻方</small><b>${esc(m.attacker_name)}</b></span><span aria-hidden="true">→</span><span><small>防守方</small><b>${esc(m.defender_name)}</b></span></div><div class="arena-list-head"><p>我的排名 #${before} → #${after}</p><button class="gbtn gbtn-sm" ${valid?"":"disabled"} onclick="replayLadder('${valid?m.id:""}')"><span>战斗回放</span></button></div></article>`;
-  }).join("") || '<div class="social-empty">暂无此类战报，发起一次排名挑战吧。</div>'}</div>`;
+  const history = ladderData.history.filter(m => ladderRecordFilter === 'all' || (ladderRecordFilter === 'attack' ? m.attacker_id === Store.authUserId : m.defender_id === Store.authUserId));
+  const rows = history.map(m => {
+    const attack = m.attacker_id === Store.authUserId, win = attack ? m.attack_win : !m.attack_win;
+    const before = attack ? m.attacker_before : m.defender_before, after = attack ? m.attacker_after : m.defender_after;
+    const valid = /^[0-9a-f-]{36}$/i.test(m.id);
+    return `<article class="ladder-record"><b>${attack ? '进攻' : '防守'}${win ? '胜利' : '失败'}</b>
+      <div>${esc(m.attacker_name)} → ${esc(m.defender_name)}<small>${esc(ladderTime(m.played_at))}</small></div>
+      <span>#${before} → #${after}</span><button class="duel-btn" ${valid ? '' : 'disabled'} onclick="replayLadder('${valid ? m.id : ''}')">战斗回放</button></article>`;
+  });
+  document.getElementById('arena-body').innerHTML = arenaRecords({ranked:true, filters:[['all','全部'],['attack','我的进攻'],['defense','我的防守']], current:ladderRecordFilter, rows, hasRecords:ladderData.history.length});
 }
 function filterLadderRecords(filter) { if (!["all","attack","defense"].includes(filter)) return; ladderRecordFilter=filter; paintLadderRecords(); }
 async function replayLadder(id) {
@@ -219,7 +387,7 @@ async function replayLadder(id) {
 }
 function showLadderResult(result) {
   showArenaReceipt(result, `排名竞技 · ${result.win?"胜利":"失败"}`,
-    `<div class="social-confirm"><h4>${esc(result.name)}</h4><div class="arena-award">#${result.own_before} → #${result.own_after}<span>我的竞技排名</span></div><p>${result.report.timed_out?"达到60回合上限，防守方获胜。":"本场排名已结算。"} ${result.arena_coin ? `本场竞技场币 +${Number(result.arena_coin)}。` : ""}历史名次达成奖励可在奖励页领取；每日 21:00 排名奖励寄至邮箱。</p><p>回放左侧为进攻方「${esc(result.attacker_name)}」，右侧为防守方「${esc(result.defender_name)}」。</p></div>`,
+    `<div class="social-confirm"><h4>${esc(result.name)}</h4>${arenaReportCompareButton(result)}<div class="arena-award">#${result.own_before} → #${result.own_after}<span>我的竞技排名</span></div><p>${result.report.timed_out?"达到60回合上限，防守方获胜。":"本场排名已结算。"} ${result.arena_coin ? `本场竞技场币 +${Number(result.arena_coin)}。` : ""}历史名次达成奖励可在奖励页领取；每日 21:00 排名奖励寄至邮箱。</p><p>回放左侧为进攻方「${esc(result.attacker_name)}」，右侧为防守方「${esc(result.defender_name)}」。</p></div>`,
     `<button class="gbtn" onclick="leaveArenaReplay()"><span>返回排名竞技</span></button><button class="gbtn gbtn-primary" onclick="watchArenaResult()"><span>重看战斗</span></button>`);
 }
 function tickLadderClock() {
@@ -239,5 +407,5 @@ function showLadderRules() {
   const challengeReward = Number.isSafeInteger(win) && win > 0 && Number.isSafeInteger(loss) && loss > 0
     ? `主动挑战胜利获得 ${win} 竞技场币，失败获得 ${loss} 竞技场币，战斗结束后直接到账。`
     : "主动挑战胜负均可获得竞技场币，战斗结束后直接到账。";
-  showModal(`<h3>排名竞技场规则</h3><div class="arena-rules"><section><h4>01 · 排名挑战</h4><p>免费报名后进入榜尾，挑战推荐对手保存的防守阵容。进攻获胜且对手名次更高时交换排名；失败或60回合未击败对手，排名不变。没有战力差限制，不消耗E余额。${challengeReward}</p></section><section><h4>02 · 次数与防守</h4><p>每天5次免费挑战，北京时间05:00重置，优先使用免费次数；用完后每次自动消耗1张竞技场挑战券，可在竞技场商店兑换。每次挑战后冷却10秒。被挑战不消耗次数或挑战券。进攻使用当前编队，防守使用报名或最近一次保存的阵容。</p></section><section><h4>03 · 每日奖励与历史突破</h4><p>每天21:00按当时名次将竞技场币、限定券、代币、微光结晶、元素结晶和星屑自动寄至邮箱，具体数量可在奖励页查看。首次达到前100、50、20、10、3名和第1名，还能获得各档一次性代币奖励；跨档晋位补齐所有达到档位。退榜重入、改名或删除已领邮件都不会重置奖励。</p></section><section><h4>04 · 战斗与回放</h4><p>确认挑战后直接进入战斗，结束后展示胜负与名次变化。最近20场攻防记录可回放，不重复消耗次数、挑战券或发奖。余额匹配和自定义房间是独立玩法，不影响排名竞技。</p></section></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>知道了</span></button></div>`);
+  showModal(`<h3>排名竞技场规则</h3><div class="arena-rules"><section><h4>01 · 排名挑战</h4><p>免费报名后进入榜尾，挑战推荐对手保存的防守阵容。进攻获胜且对手名次更高时交换排名；失败或60回合未击败对手，排名不变。没有战力差限制，不消耗E余额。${challengeReward}</p></section><section><h4>02 · 次数与防守</h4><p>每天5次免费挑战，北京时间05:00重置，优先使用免费次数；用完后每次自动消耗1张竞技场挑战券，可在竞技场商店兑换。每次挑战后冷却10秒。被挑战不消耗次数或挑战券。进攻使用当前编队，防守使用报名或最近一次保存的阵容。</p></section><section><h4>03 · 每日奖励与历史突破</h4><p>每天21:00按当时名次将竞技场币、限定券、代币、微光结晶、元素结晶和星屑自动寄至邮箱，第一名获得 7 张限定券，另有 120 体力礼包 ×3。各档数量可在奖励页查看。首次达到前100、50、20、10、3名和第1名，还能获得各档一次性代币奖励；跨档晋位补齐所有达到档位。退榜重入、改名或删除已领邮件都不会重置奖励。</p></section><section><h4>04 · 战斗与回放</h4><p>确认挑战后直接进入战斗，结束后展示胜负与名次变化。最近20场攻防记录可回放，不重复消耗次数、挑战券或发奖。余额匹配和自定义房间是独立玩法，不影响排名竞技。</p></section></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>知道了</span></button></div>`);
 }

@@ -84,11 +84,17 @@ def load_units(root=ROOT):
             unit = read_json(directory/filename)
             if unit.get('id') != identity or not unit.get('name'):
                 fail('Unit ID/name does not match its directory: '+identity)
-            for field in ('img', 'battleImg'):
-                image = unit.get(field, '')
-                path = (root/image).resolve()
-                if not image or not path.is_relative_to((directory/'assets').resolve()) or path.suffix != '.webp' or not path.is_file():
-                    fail('Missing or unscoped '+field+' for '+identity)
+            forms = [unit]
+            if group == 'bosses' and 'phase' in unit:
+                forms.append(unit['phase'])
+            for form in forms:
+                for field in ('img', 'battleImg'):
+                    image = form.get(field, '')
+                    path = (root/image).resolve()
+                    if not image or not path.is_relative_to((directory/'assets').resolve()) or path.suffix != '.webp' or not path.is_file():
+                        fail('Missing or unscoped '+field+' for '+identity)
+                if group != 'cards' and not all(re.fullmatch(r'#[0-9a-fA-F]{6}', form.get(key, '')) for key in ('fxColor', 'fxAccent')):
+                    fail('Invalid enemy palette: '+identity)
             for old, target in unit.pop('legacyImages', {}).items():
                 if old in aliases or not old.startswith('assets/') or '..' in Path(old).parts or not (root/target).resolve().is_relative_to((directory/'assets').resolve()) or not (root/target).is_file():
                     fail('Invalid legacy image mapping for '+identity)
@@ -122,6 +128,11 @@ def load_units(root=ROOT):
         if found != set(ids):
             fail('Unit index must include every '+filename+' in '+group)
         groups[group] = units
+    followers = {unit['id'] for unit in groups['enemies']}
+    for boss in groups['bosses']:
+        escorts = boss.get('escorts', [])
+        if len(escorts) != 2 or len(set(escorts)) != 2 or not set(escorts) <= followers:
+            fail('Invalid boss escort pair: '+boss['id'])
     return groups, aliases
 
 
@@ -190,10 +201,15 @@ def outputs(root=ROOT):
         if not girl or girl['rarity'] != rarity:
             fail(f'{rarity} shard chest requires released {rarity} card {card_id}')
         chest = items['items'][rarity.lower() + '_choice_chest']
+        chest['name'] = f"{rarity} 碎片箱·{girl['name']}"
         chest['use'] = f"开启后获得 1 枚{girl['name']}碎片。"
         chest['effect'] = f"固定奖励：{girl['name']}碎片 ×1。"
         chest['choice_chest'] = {'kind': 'shards', 'choices': [card_id]}
     items['items']['all_card_choice_chest']['choice_chest']['choices'] = [girl['id'] for girl in girls]
+    for rarity in ('A', 'S', 'SR', 'SSR'):
+        chest = items['items']['season_' + rarity.lower() + '_choice']
+        chest['choice_chest']['choices'] = [g['id'] for g in girls if g['rarity'] == rarity
+            and (rarity != 'SSR' or 'world' not in g['sources'])]
     if 'cultivation_choice_chest' in items['items']:
         growth = {'skill_credit', 'effort_stone', 'effort_advanced', 'training_ink', 'break_seal', 'mat_r', 'mat_sr', 'mat_ssr', 'training_manual'}
         choices = [key for key, item in items['items'].items()

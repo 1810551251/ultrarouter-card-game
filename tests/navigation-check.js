@@ -251,7 +251,9 @@ test("an unlocked material route submits only its server sweep intent and an old
   assert.equal(doc.querySelector("[data-voy-detail]").dataset.voyDetail,"v23s3");
   assert.equal(doc.querySelector("[data-voy-start]").disabled,false);
   assert.equal(doc.querySelector("[data-voy-sweep='3']").disabled,false);
-  await doc.querySelector("[data-voy-sweep='3']").onclick();
+  doc.querySelector('[data-voy-toggle]').click();
+  doc.querySelector("[data-voy-sweep='3']").click();
+  await doc.querySelector('[data-sweep-confirm]').onclick();
   assert.deepEqual(calls,[["voyage_sweep",{item_id:"v23s3",count:3,choice:"2026-12-03"}]]);
   assert.equal(state.mats.break_red_sigil,undefined);assert.equal(state.stamina,120);
   api.Store.sessionEpoch++;
@@ -311,24 +313,25 @@ test("Stage 2 shell: 5 primary tabs, subpage return bar, dynamic summon pill, st
   w.eval(read(scriptPath("ui")) + "\n;\n" + read(scriptPath("captain")) + "\n;\n" + read(scriptPath("main")).replace(/boot\(\);\s*$/, ""));
   Object.assign(w, { renderStage() {}, renderSquad() {}, renderGacha() {}, renderHome() {} });
 
-  // 1. Verify 5 primary bottom tabs + 9-grid quick launcher
+  // 1. Verify the primary tabs and quick launcher.
   const navBtns = [...doc.querySelectorAll("#navbar .nav-btn")];
   assert.deepEqual(navBtns.map(b => [b.dataset.nav, b.querySelector(".nav-caption")?.textContent]), [
     ["page-home", "港湾"],
     ["page-squad", "编队"],
     ["page-cultivation", "培养"],
-    ["page-stage", "出航"],
-    ["page-captain", "补给"],
+    ["page-gacha", "召唤"],
+    ["page-bag", "背包"],
   ]);
-  assert.equal(doc.querySelectorAll("#game-directory .ql-tile").length, 9);
-  const launcher = doc.querySelector("#game-directory .quick-launcher-grid");
+  assert.equal(doc.querySelectorAll("#game-directory .ql-tile").length, 7);
+  assert.equal(doc.querySelector('#game-directory [data-nav="page-whale"] b').textContent, '鲸背灯市');
+  const launcher = doc.querySelector("#game-directory .sea-book");
   assert.equal(launcher.querySelector('[data-nav="page-bounty"] b').textContent,"赏金竞技场");
   assert.match(launcher.querySelector('[onclick="openVoyage(\'resources\')"]').textContent,/资源副本/);
   assert.doesNotMatch(launcher.textContent,/人物图鉴|公会驻地/);
   const voyage = { port:"resources", mode:"hard" };
   w.voyageSession = () => voyage;
   w.openVoyage = port => { voyage.port = port; w.nav("page-stage"); };
-  navBtns.find(button => button.dataset.nav === "page-stage").click();
+  w.eval(doc.querySelector("[data-home-campaign]").getAttribute("onclick"));
   assert.deepEqual(voyage,{ port:"story", mode:"story" });
 
   // 2. Primary -> Subpage navigation toggles subpage return bar & exclusive currency

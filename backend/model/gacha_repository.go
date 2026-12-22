@@ -17,7 +17,16 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	if userID <= 0 {
 		return nil, nil, ErrGachaIntent
 	}
-	initial, err := common.Marshal(newGachaState(now))
+	// Only the successful INSERT persists this attachment. Existing accounts
+	// never receive it, including after the message is claimed and deleted.
+	fresh := newGachaState(now)
+	fresh.FirstVoyage = true
+	if err := sendGachaMail(fresh, "welcome:v1", "欢迎来到星霜港 · 启航赠礼",
+		"亲爱的船长，您好！欢迎来到星霜港。为祝贺您首次启航，我们为您准备了 30 份 120 体力礼包、50 张招募券和 10 万金币。请点击下方的「领取附件」查收，体力礼包可在背包中按需使用。祝您一路顺风，与伙伴们共度愉快的航程！",
+		map[string]int{"stamina_pack_120": 30, "permits": 50, "gold": 100_000 * gachaGoldUnit}, 0, now); err != nil {
+		return nil, nil, err
+	}
+	initial, err := common.Marshal(fresh)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -96,6 +105,7 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 	mailChanged = mailChanged || competitionMail
 	for _, deliver := range []func(*GachaGameState, time.Time) (bool, error){
 		syncGachaUpdateMailbox, syncGachaMobileUIMaintenanceMailbox, syncGachaShopUIMaintenanceMailbox,
+		syncGachaHarborExpansionMailbox,
 	} {
 		delivered, err := deliver(&state, now)
 		if err != nil {
@@ -176,6 +186,15 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 		return nil, nil, ErrGachaRunState
 	}
 	reconcileGachaCaptainDay(&state)
+	syncAlmanacAccess(&state)
+	if err := syncAlmanac(&state, now); err != nil {
+		return nil, nil, err
+	}
+	syncAlmanacAccess(&state)
+	state.accountCreatedAt = player.CreatedAt
+	if err := syncSevenDay(&state, now); err != nil {
+		return nil, nil, err
+	}
 	// Replay paths can return without storing. Persist the inbox and its outbox
 	// delivery marks in this same transaction before returning the locked player.
 	if mailChanged {
@@ -218,7 +237,22 @@ func migrateGachaGold(state *GachaGameState) error {
 }
 
 func storeGachaPlayer(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, now time.Time) error {
+	if err := syncWhale(state, now); err != nil {
+		return err
+	}
+	if state.Stamina >= state.StaminaMax {
+		state.StaminaTs = now.UnixMilli()
+	}
 	reconcileGachaCaptainDay(state)
+	syncAlmanacAccess(state)
+	if err := syncAlmanac(state, now); err != nil {
+		return err
+	}
+	syncAlmanacAccess(state)
+	state.accountCreatedAt = player.CreatedAt
+	if err := syncSevenDay(state, now); err != nil {
+		return err
+	}
 	// Any write path that moves girls in or out (squad, dual-team save, story
 	// recruits) updates Squad; mirror it back so the preset slots never drift.
 	if len(state.Teams) == 4 && state.TeamOn >= 1 && state.TeamOn <= 4 {

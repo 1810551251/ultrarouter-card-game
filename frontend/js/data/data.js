@@ -132656,7 +132656,7 @@ const DUNGEON_MECHANICS = {
 
 const GACHA_RUN_MODES = {
   expedition: { id: "expedition", name: "星穹远征", type: "周常爬塔", waves: 1, img: "content/bosses/abyss-lord/assets/portrait.webp", starRound: 12, cost: 13 },
-  weekly_boss: { id: "weekly_boss", name: "每周元素首领", type: "周常首领", waves: 1, img: "content/bosses/abyss-lord/assets/portrait.webp", starRound: 12, cost: 20 },
+  weekly_boss: { id: "weekly_boss", name: "每周元素首领", type: "周常首领", waves: 1, img: "content/bosses/eclipse-colossus/assets/portrait.webp", starRound: 12, cost: 20 },
 };
 
 /* ---------- 章节分组 ----------
@@ -133653,56 +133653,395 @@ const FORMULA = {
 // BEGIN GENERATED ENEMY_TPL — run python scripts/sync-catalog.py
 const ENEMY_TPL = [
   {
-    "name": "魔化狼",
+    "name": "断刻猎犬",
     "img": "content/enemies/wolf/assets/portrait.webp",
     "elem": "plant",
     "atkType": "melee",
     "hpM": 0.9,
     "atkM": 1,
     "defM": 0.8,
-    "spd": 100,
+    "spd": 116,
     "boss": false,
     "id": "wolf",
-    "battleImg": "content/enemies/wolf/assets/portrait-cut.webp"
+    "battleImg": "content/enemies/wolf/assets/portrait-cut.webp",
+    "skillName": "裂秒追猎",
+    "effect": "扑向生命比例最低的可选目标，造成 155% 伤害。嘲讽可拦截。",
+    "lore": "尾刃切断脚印，胸前的碎铃只为落单的人响。",
+    "faction": "断刻兽",
+    "fxColor": "#64dcff",
+    "fxAccent": "#fff0ac",
+    "ultSeal": "追猎",
+    "motif": "claw"
   },
   {
-    "name": "石像卫兵",
+    "name": "暮钟重卫",
     "img": "content/enemies/golem/assets/portrait.webp",
     "elem": "star",
     "atkType": "heavy",
     "hpM": 1.2,
     "atkM": 0.8,
     "defM": 1.3,
-    "spd": 90,
+    "spd": 92,
     "boss": false,
     "id": "golem",
-    "battleImg": "content/enemies/golem/assets/portrait-cut.webp"
+    "battleImg": "content/enemies/golem/assets/portrait-cut.webp",
+    "skillName": "折光盾墙",
+    "effect": "为自身和一名首领各加 12% 生命的护盾，并嘲讽至下次行动。",
+    "lore": "钟楼守军早已撤走。铠甲里仅剩一把钥匙，仍记得要守哪扇门。",
+    "faction": "空铠军",
+    "fxColor": "#a48afa",
+    "fxAccent": "#ffda8b",
+    "ultSeal": "壁垒",
+    "motif": "ward"
   },
   {
-    "name": "暗影法师",
+    "name": "独眼铃使",
     "img": "content/enemies/mage/assets/portrait.webp",
     "elem": "dark",
     "atkType": "magic",
     "hpM": 0.8,
     "atkM": 1.2,
     "defM": 0.7,
-    "spd": 105,
+    "spd": 109,
     "boss": false,
     "id": "mage",
-    "battleImg": "content/enemies/mage/assets/portrait-cut.webp"
+    "battleImg": "content/enemies/mage/assets/portrait-cut.webp",
+    "skillName": "窃音校时",
+    "effect": "打击怒气最高的可选目标，造成 115% 伤害并抽走 25 点怒气。",
+    "lore": "它照着名册点名。答到的声音被收进紫铃，再由远方一座空城逐一复诵。",
+    "faction": "窃音灵",
+    "fxColor": "#c97aff",
+    "fxAccent": "#ffd3dc",
+    "ultSeal": "窃音",
+    "motif": "chime"
   },
   {
-    "name": "深渊主宰",
+    "id": "lantern-wisp",
+    "boss": false,
+    "img": "content/enemies/lantern-wisp/assets/portrait.webp",
+    "battleImg": "content/enemies/lantern-wisp/assets/portrait-cut.webp",
+    "name": "引灯使·萤烛",
+    "elem": "star",
+    "atkType": "magic",
+    "hpM": 0.96,
+    "atkM": 0.86,
+    "defM": 0.9,
+    "spd": 120,
+    "skillName": "借一盏明天",
+    "effect": "为己方生命比例最低者回复其生命上限的 10%，再为它加 8% 护盾。",
+    "lore": "她把明天的烛火借给今晚的伤员。每借出一盏，灯塔那边就暗下一扇窗。",
+    "faction": "守灯灵",
+    "fxColor": "#ffbd50",
+    "fxAccent": "#fff8b2",
+    "ultSeal": "续灯",
+    "motif": "ward"
+  },
+  {
+    "id": "cinder",
+    "boss": false,
+    "img": "content/enemies/cinder/assets/portrait.webp",
+    "battleImg": "content/enemies/cinder/assets/portrait-cut.webp",
+    "name": "吞炭炉蜥",
+    "elem": "fire",
+    "atkType": "melee",
+    "hpM": 1.16,
+    "atkM": 1.07,
+    "defM": 1.02,
+    "spd": 101,
+    "skillName": "咬穿炉门",
+    "effect": "扑咬正面单体，造成 135% 伤害，命中后破甲 25%，持续 2 次行动。",
+    "lore": "它吞掉炉膛里写着日期的炭块。学徒靠它尾刃上的十三道刻痕，才数清自己逃了多少次。",
+    "faction": "炉心兽",
+    "fxColor": "#ff6339",
+    "fxAccent": "#ffdc75",
+    "ultSeal": "熔牙",
+    "motif": "forge"
+  },
+  {
+    "id": "reef",
+    "boss": false,
+    "img": "content/enemies/reef/assets/portrait.webp",
+    "battleImg": "content/enemies/reef/assets/portrait-cut.webp",
+    "name": "珊瑚执戟使",
+    "elem": "water",
+    "atkType": "magic",
+    "hpM": 1.02,
+    "atkM": 0.98,
+    "defM": 1,
+    "spd": 112,
+    "skillName": "抛锚潮牢",
+    "effect": "以 105% 伤害扫过前排，命中后减速 20%，持续 2 次行动。前排无人时改扫后排。",
+    "lore": "潮钟族用触须结成缆绳。绯澜停歌的那天，它还紧紧攥着一截空空的船舷。",
+    "faction": "潮钟族",
+    "fxColor": "#4ecbeb",
+    "fxAccent": "#ffc3c9",
+    "ultSeal": "潮牢",
+    "motif": "tide"
+  },
+  {
+    "id": "quill",
+    "boss": false,
+    "img": "content/enemies/quill/assets/portrait.webp",
+    "battleImg": "content/enemies/quill/assets/portrait-cut.webp",
+    "name": "折页夜鸦",
+    "elem": "dark",
+    "atkType": "ranged",
+    "hpM": 0.86,
+    "atkM": 1.13,
+    "defM": 0.84,
+    "spd": 129,
+    "skillName": "朱笔销名",
+    "effect": "袭击护盾最厚的可选目标，造成 135% 伤害。命中后撕去其剩余护盾的 40%，可被嘲讽拦截。",
+    "lore": "鸦翼是从夜校点名册撕下来的。把它迎光举起，就能读到老师藏在纸缝里的求救信。",
+    "faction": "墨契族",
+    "fxColor": "#ee575a",
+    "fxAccent": "#ffdea3",
+    "ultSeal": "封缄",
+    "motif": "ink"
+  },
+  {
+    "name": "万灯鹿王·青晞",
+    "img": "content/bosses/hart/assets/portrait.webp",
+    "elem": "plant",
+    "atkType": "magic",
+    "hpM": 6.55,
+    "atkM": 1.62,
+    "defM": 1.7,
+    "spd": 116,
+    "boss": true,
+    "id": "hart",
+    "battleImg": "content/bosses/hart/assets/portrait-cut.webp",
+    "skillName": "春夜回灯",
+    "effect": "全体受到 85% 伤害。每名存活随从让鹿王回复 5% 生命。",
+    "lore": "每枚角灯都照着一条回家的路。黑日升起以后，它开始把旅人带回出发的清晨。",
+    "escorts": [
+      "wolf",
+      "lantern-wisp"
+    ],
+    "tactic": "先熄萤烛的灯，再收掉猎犬，鹿王就无法借随从回血。",
+    "faction": "雾森灯庭",
+    "fxColor": "#5ce3ae",
+    "fxAccent": "#ffdf85",
+    "ultSeal": "回灯",
+    "motif": "ward"
+  },
+  {
+    "name": "铸钟者·烬角",
+    "img": "content/bosses/kiln/assets/portrait.webp",
+    "elem": "fire",
+    "atkType": "heavy",
+    "hpM": 7.5,
+    "atkM": 1.75,
+    "defM": 2,
+    "spd": 102,
+    "boss": true,
+    "id": "kiln",
+    "battleImg": "content/bosses/kiln/assets/portrait-cut.webp",
+    "skillName": "熔城重锤",
+    "effect": "轰击前排，造成 140% 伤害并穿透 30% 防御。前排无人时砸向后排。",
+    "lore": "炉门后藏着第十三枚钟舌。铸钟者用自己的胸骨锁住炉膛，直到城中最后一名学徒撤离。",
+    "escorts": [
+      "golem",
+      "wolf"
+    ],
+    "tactic": "重锤只砸最前一排。把护盾留给前排，别让猎犬收割残血。",
+    "faction": "炉京钟坊",
+    "fxColor": "#ff6e3c",
+    "fxAccent": "#ffdf87",
+    "ultSeal": "熔城",
+    "motif": "forge"
+  },
+  {
+    "name": "月潮歌者·绯澜",
+    "img": "content/bosses/siren/assets/portrait.webp",
+    "elem": "water",
+    "atkType": "magic",
+    "hpM": 7.05,
+    "atkM": 1.74,
+    "defM": 1.64,
+    "spd": 126,
+    "boss": true,
+    "id": "siren",
+    "battleImg": "content/bosses/siren/assets/portrait-cut.webp",
+    "skillName": "溺月和弦",
+    "effect": "全体受到 95% 伤害。歌者为仍在场的随从各覆上 20% 生命的护盾。",
+    "lore": "她把失船者的名字编进琴弦。只要尾音不落，沉下去的人就永远停在最后一口呼吸。",
+    "escorts": [
+      "reef",
+      "mage"
+    ],
+    "tactic": "先处理减速的执戟使。歌者的盾只落在随从身上。",
+    "faction": "月汐船葬场",
+    "fxColor": "#52defa",
+    "fxAccent": "#ffb0de",
+    "ultSeal": "溺月",
+    "motif": "tide"
+  },
+  {
+    "id": "moth-queen",
+    "boss": true,
+    "img": "content/bosses/moth-queen/assets/portrait.webp",
+    "battleImg": "content/bosses/moth-queen/assets/portrait-cut.webp",
+    "name": "焚名蛾后·丹缄",
+    "elem": "dark",
+    "atkType": "magic",
+    "hpM": 7.8,
+    "atkM": 1.78,
+    "defM": 1.69,
+    "spd": 136,
+    "skillName": "绯红删节令",
+    "effect": "袭击后排，造成 135% 伤害，命中后撕去剩余护盾的 50%。后排无人时改袭前排。",
+    "escorts": [
+      "quill",
+      "mage"
+    ],
+    "lore": "她曾替夜校保管点名册。黑日每读出一个名字，那个人就会消失。她只好把整册姓名写到自己的翅膀上。",
+    "tactic": "把脆弱的主攻手移至前排，用治疗接住第二轮，夜鸦也会撕盾。",
+    "faction": "墨契书庭",
+    "fxColor": "#e44869",
+    "fxAccent": "#ffdd97",
+    "ultSeal": "焚名",
+    "motif": "ink"
+  },
+  {
+    "id": "frost-whale",
+    "boss": true,
+    "img": "content/bosses/frost-whale/assets/portrait.webp",
+    "battleImg": "content/bosses/frost-whale/assets/portrait-cut.webp",
+    "name": "驮星霜鲸·泊零",
+    "elem": "water",
+    "atkType": "magic",
+    "hpM": 8.4,
+    "atkM": 1.74,
+    "defM": 1.98,
+    "spd": 110,
+    "skillName": "倒悬冰海",
+    "effect": "对全体造成 110% 伤害，对出手前已减速者提升至 160%。命中后减速 25%，持续 2 次行动。",
+    "escorts": [
+      "reef",
+      "lantern-wisp"
+    ],
+    "lore": "星落那晚，鲸把灯塔从海床托起。每逢塔顶闪光，它便冻住一片海，好让不会游泳的人走过去。",
+    "tactic": "先击倒执戟使，霜鲸出手前净化减速，能避开碎冰的额外伤害。",
+    "faction": "极夜航标",
+    "fxColor": "#63ceff",
+    "fxAccent": "#e0ffff",
+    "ultSeal": "冰封",
+    "motif": "frost"
+  },
+  {
+    "id": "eclipse-colossus",
+    "boss": true,
+    "img": "content/bosses/eclipse-colossus/assets/portrait.webp",
+    "battleImg": "content/bosses/eclipse-colossus/assets/portrait-cut.webp",
+    "name": "星蚀巨像·昼空",
+    "elem": "star",
+    "atkType": "heavy",
+    "hpM": 8.15,
+    "atkM": 1.81,
+    "defM": 2.1,
+    "spd": 114,
+    "skillName": "黑日归零",
+    "effect": "对全体造成 115% 伤害，穿透 25% 防御。自身生命不高于一半时改为 145% 伤害。",
+    "escorts": [
+      "golem",
+      "cinder"
+    ],
+    "lore": "钟楼的铜人曾替人报晓。弥夜偷走一秒后，它胸中的太阳缺了一块。它每周换一种星光，想把缺口补上。",
+    "tactic": "先用减怒拖住巨像，半血前攒好爆发与全队护盾。",
+    "faction": "黑日观测台",
+    "fxColor": "#ffbd56",
+    "fxAccent": "#c992ff",
+    "ultSeal": "日蚀",
+    "motif": "eclipse"
+  },
+  {
+    "id": "world-sovereign-jinqiong",
+    "name": "万骸噬日皇 · 烬穹",
+    "title": "葬星原罪 · 世界首领",
+    "img": "content/bosses/world-sovereign-jinqiong/assets/portrait.webp",
+    "battleImg": "content/bosses/world-sovereign-jinqiong/assets/portrait-cut.webp",
+    "elem": "star",
+    "atkType": "magic",
+    "hpM": 18.0,
+    "atkM": 2.85,
+    "defM": 2.65,
+    "spd": 188,
+    "boss": true,
+    "worldBoss": true,
+    "faction": "星渊古骸座",
+    "escorts": [
+      "golem",
+      "mage"
+    ],
+    "normalName": "骨戟裂空",
+    "normalEffect": "横扫前排造成 125% 伤害，穿透 20% 防御，施加 1 层「星蚀」。",
+    "skillName": "第零次星落 · 万骸归寂",
+    "effect": "先削减护盾并驱散 1 项增益，再对全体造成 145% 伤害并引爆「星蚀」，自身叠层「噬日威压」。",
+    "tactic": "优先击破左翼·蚀日星环与右翼·归墟钟骨以削弱减伤与星蚀叠速，集中连击打空星骨韧性触发 2 回合 BREAK 易伤窗口；黑日凝视点名高伤主C时务必在其处决前破韧。",
+    "lore": "由上古坠落恒星的残骸与无数星舰遗骨熔铸而成的星渊古皇。每日白昼自碎星海沟苏醒，吞噬整片航道的光辉。",
+    "fxColor": "#d9a84e",
+    "fxAccent": "#9b6bff",
+    "ultSeal": "葬星",
+    "motif": "eclipse",
+    "phase": {
+      "name": "终律灭世 · 永劫烬穹",
+      "title": "暴走形态 · 猩红日蚀",
+      "img": "content/bosses/world-sovereign-jinqiong/assets/phase-two.webp",
+      "battleImg": "content/bosses/world-sovereign-jinqiong/assets/phase-two-cut.webp",
+      "fxColor": "#ff4f73",
+      "fxAccent": "#ffce72",
+      "ultSeal": "终律",
+      "motif": "eclipse",
+      "normalName": "终律裁决",
+      "normalEffect": "锁定最低血与最高攻目标造成 155% 伤害，穿透 35% 防御，若星蚀≥3层则触发溅射真伤。",
+      "skillName": "第零次星落 · 万骸归寂",
+      "effect": "削减 65% 护盾并驱散增益，对全体造成 210% 毁灭伤害并引爆全部「星蚀」。",
+      "lore": "当黑日冠冕彻底裂解，星骸皇座燃起猩红日蚀之火，以第零律令宣告星海终焉。"
+    }
+  },
+  {
+    "name": "逆时守钟人·弥夜",
     "img": "content/bosses/abyss-lord/assets/portrait.webp",
     "elem": "time",
     "atkType": "magic",
-    "hpM": 3.2,
-    "atkM": 1.5,
-    "defM": 1.5,
-    "spd": 110,
+    "hpM": 6.8,
+    "atkM": 1.72,
+    "defM": 1.8,
+    "spd": 132,
     "boss": true,
     "id": "abyss-lord",
-    "battleImg": "content/bosses/abyss-lord/assets/portrait-cut.webp"
+    "battleImg": "content/bosses/abyss-lord/assets/portrait-cut.webp",
+    "skillName": "第十三声钟",
+    "effect": "全体 105% 伤害，命中减 20 怒气。",
+    "lore": "她曾是匙柄街的值夜人。星落时她偷走了一秒，把整条街藏进钟摆两端的缝隙。",
+    "escorts": [
+      "golem",
+      "mage"
+    ],
+    "normalName": "回针",
+    "normalEffect": "单体 100% 伤害，命中减 10 怒气。",
+    "tactic": "首次降至半血时挡住这次行动的剩余伤害，裂钟后满怒并获得 12% 生命护盾。若本轮尚未出手，她会抢先行动。提前禁魔，或等她出手后再打破钟盘。",
+    "phase": {
+      "name": "裂时黑日·弥夜",
+      "title": "第二形态 · 裂时",
+      "img": "content/bosses/abyss-lord/assets/phase-two.webp",
+      "battleImg": "content/bosses/abyss-lord/assets/phase-two-cut.webp",
+      "fxColor": "#71ebff",
+      "fxAccent": "#f98aff",
+      "ultSeal": "止时",
+      "motif": "fracture",
+      "normalName": "裂刻双刃",
+      "normalEffect": "连续两次斩击同一目标，每击 75% 伤害，穿透 20% 防御。",
+      "skillName": "万籁止时",
+      "effect": "全体 140% 伤害，尝试使出手前怒气最高者禁魔 1 次行动。",
+      "lore": "黑日裂开，钟楼里响起上千声“到”。一直替街坊答到的弥夜终于听见了他们自己的声音。"
+    },
+    "faction": "子午钟楼",
+    "fxColor": "#ab81ff",
+    "fxAccent": "#ffce84",
+    "ultSeal": "逆时",
+    "motif": "chime"
   }
 ];
 // END GENERATED ENEMY_TPL
@@ -133788,6 +134127,24 @@ let SAVE = null;
 
 function cultivationRules() { return Store.profile?.cultivation || null; }
 
+function potentialNodeProgress(own, index) {
+  const rules = cultivationRules(), costs = rules.potential_level_xp || [];
+  let xp = own.potential_xp?.[index] || 0, level = 1;
+  while (level <= costs.length && xp >= costs[level - 1]) {
+    xp -= costs[level - 1];
+    level++;
+  }
+  const step = (rules.potential_level_bps || 0) / 100;
+  return { level, xp, required: costs[level - 1] || 0, max: costs.length + 1,
+    bonus: rules.potential_per_node + (level - 1) * step, step };
+}
+
+function potentialTotalPercent(own) {
+  let total = 0;
+  for (let i = 0; i < (own.potential || 0); i++) total += potentialNodeProgress(own, i).bonus;
+  return total;
+}
+
 function starStatLabel(stat) {
   return ({hp:'生命',atk:'物攻',spAtk:'特攻',def:'物防',spDef:'特防',spd:'速度',cr:'暴击',cd:'暴伤',ehr:'效果命中',res:'效果抵抗'})[stat];
 }
@@ -133810,6 +134167,21 @@ function starGrowthFactors(id, own = SAVE?.girls?.[id]) {
   return {effective,omega,tier,radiance:Math.round((1+rules.radiance_base[star-1]*q*scale)*1000)/1000,
     speed:1+Math.min(.5,.15*rules.radiance_base[star-1]*q*scale),a:1+omega,b:1+.8*omega,
     effort:1+1.5*omega,experience:1+.8*omega,cost:1-Math.min(.6,.25*omega)};
+}
+
+// Each route contains one step per earned star, independent of starting rarity.
+function primaryStarBonus(id, star) {
+  const rules = cultivationRules(), route = rules?.star_growth?.routes?.[id];
+  if (!route?.length || !rules.primary_growth) return 0;
+  const earned = route.filter(step => step.star <= star).length;
+  return rules.primary_growth.star_max_bps * earned / (100 * route.length);
+}
+function primaryAwakeningBonus(points, capacity) {
+  const r = cultivationRules()?.primary_growth;
+  return r ? (points*r.awakening_point_bps + Math.floor(points/capacity)*r.awakening_ring_bps)/100 : 0;
+}
+function starBonusLabel(stat, value) {
+  return '+' + value + (['cr','cd','ehr','res'].includes(stat) ? ' 点' : '%');
 }
 
 function starGrowthForOwn(own) {
@@ -133980,7 +134352,7 @@ function boundGearBonuses(id, own) {
 
 function starMilestones(id) {
   const route = cultivationRules()?.star_growth?.routes?.[id];
-  if (route) return route.map(step => ({...step,name:starStatLabel(step.stat),description:`+${step.percent}%`,active:(SAVE?.girls?.[id]?.star || 0)>=step.star}));
+  if (route) return route.map(step => ({...step,name:starStatLabel(step.stat),description:starBonusLabel(step.stat, step.percent) + (cultivationRules().primary_growth ? ' · 五维累计 +'+Number(primaryStarBonus(id, step.star).toFixed(2))+'%' : ''),active:(SAVE?.girls?.[id]?.star || 0)>=step.star}));
   const girl = GIRLS.find(entry => entry.id === id), star = SAVE?.girls[id]?.star || 0;
   const describe = {
     rage: value => `开战时初始怒气 +${value}`,
@@ -134021,13 +134393,24 @@ function cardLevelLimit() {
 function finalStats(girlId, includeBonds = false) {
   const authoritative = includeBonds && SAVE.squad?.includes(girlId) ? SAVE.squad_power?.[girlId] : SAVE.card_power?.[girlId];
   if(authoritative?.stats) return {...authoritative.stats};
+  const stats = previewStatChannel(girlId, includeBonds, false);
+  if (cultivationRules()?.star_growth?.routes && SAVE.girls[girlId]?.star) {
+    const special = previewStatChannel(girlId, includeBonds, true);
+    stats.spAtk = special.atk;
+    stats.spDef = special.def;
+  }
+  return stats;
+}
+
+function previewStatChannel(girlId, includeBonds, special) {
   const g = GIRLS.find(x => x.id === girlId);
   const own = SAVE.girls[girlId];
   const lv = own && own.star > 0 ? Math.max(1,own.level) : 1;
   const st = own && own.star > 0 ? own.star : g.initialStars || RARITY[g.rarity].baseStar;
   const bonuses = starGrowthFactors(girlId,own).bonuses;
   const starGrowth = bonuses ? 0 : Math.max(0, st - (g.initialStars || 1));
-  const b = g.base, gr = GROWTH.levelStatGrow, sr = GROWTH.starStatGrow;
+  const b = special ? {...g.base,atk:g.base.spAtk || g.base.atk,def:g.base.spDef || g.base.def} : g.base;
+  const gr = GROWTH.levelStatGrow, sr = GROWTH.starStatGrow;
   const gemCounts = {};
   for (const key of own?.gems || []) {
     if(artifactIdentity(key)?.gem2)continue;
@@ -134042,12 +134425,24 @@ function finalStats(girlId, includeBonds = false) {
   let cd = b.cd, ehr = b.ehr, res = b.res;
   const artifacts = artifactBonuses(own), individual = individualBonuses(own), gear = boundGearBonuses(girlId, own);
   const carried = own?.star > 0 && Store.profile?.carry?.items?.[own.carry];
+  if (special) {
+    individual.atk = individual.spAtk;
+    individual.def = individual.spDef;
+  }
   const combined = stat => artifacts[stat] + individual[stat] + gear[stat] + (carried?.stat === stat ? carried.value + (typeof carryLevel === "function" ? carryLevel(own.carry_xp || 0) - 1 : 0) : 0);
   hp *= 1 + combined("hp") / 100; atk *= 1 + combined("atk") / 100; def *= 1 + combined("def") / 100;
   spd += combined("spd"); cr += combined("cr"); cd += combined("cd");
   if (own?.training && typeof trainingBonuses === "function" && Store.profile?.training) {
     const {percent,flat} = trainingBonuses(own), factor = 1 + percent/100;
     hp = hp*factor + flat.hp; atk = atk*factor + flat.atk; def = def*factor + flat.def; spd += flat.spd; res += flat.res;
+  }
+  if (bonuses) {
+    const star = 1 + primaryStarBonus(girlId, st)/100;
+    const iv = cultivationRules()?.primary_growth?.iv_point_bps || 0;
+    const factor = (key, value) => (1 + (bonuses[key] || 0)/100) * (1 + value*iv/10000) * star;
+    hp *= factor('hp', individual.hp);
+    atk *= factor(special ? 'spAtk' : 'atk', individual.atk);
+    def *= factor(special ? 'spDef' : 'def', individual.def);
   }
   const sigil = own?.sigil && SAVE.sigils?.[own.sigil];
   if (sigil && SIGIL_FAMILIES[sigil.family]) {
@@ -134064,6 +134459,8 @@ function finalStats(girlId, includeBonds = false) {
     const effects = roleAwakeningEffects(role.rules, role.rules.paths[role.active], role.ranks);
     hp *= 1 + (effects.hp || 0) / 10000; atk *= 1 + (effects.atk || 0) / 10000;
     def *= 1 + (effects.def || 0) / 10000; spd *= 1 + (effects.spd || 0) / 10000;
+    const multiplier = 1 + primaryAwakeningBonus(role.points, role.capacity)/100;
+    hp *= multiplier; atk *= multiplier; def *= multiplier;
     cr += effects.cr || 0; cd += effects.cd || 0; res += effects.res || 0; ehr += effects.ehr || 0;
   }
   if (includeBonds && SAVE.squad.includes(girlId)) {
@@ -134080,7 +134477,7 @@ function finalStats(girlId, includeBonds = false) {
     const bondTotals = { hp: 0, atk: 0, def: 0 };
     for (const { spec, percent } of collectionBonds(girlId)) bondTotals[spec.stat] += percent;
     for (const [stat, percent] of Object.entries(bondTotals)) stats[stat] *= 1 + Math.min(rules.bond_cap || 30, percent) / 100;
-    const potential = 1 + (own.potential || 0) * rules.potential_per_node / 100;
+    const potential = 1 + potentialTotalPercent(own) / 100;
     for (const stat of ["hp", "atk", "def"]) stats[stat] *= potential;
     const engraving = rules.engravings[own.weapon_rune];
     if (engraving?.stat === "spd") stats.spd += engraving.value;
@@ -134096,9 +134493,7 @@ function finalStats(girlId, includeBonds = false) {
     cd += Math.round(excess * 1.5);
   }
   if (bonuses) {
-    const percent = stat=>1+(bonuses[stat]||0)/100;
-    return {hp:Math.round(hp*percent('hp')),atk:Math.round(atk*percent('atk')),def:Math.round(def*percent('def')),spd:Math.round(spd*percent('spd')),
-      spAtk:Math.round(atk*(b.spAtk||b.atk)/b.atk*percent('spAtk')),spDef:Math.round(def*(b.spDef||b.def)/b.def*percent('spDef')),
+    return {hp:Math.round(hp),atk:Math.round(atk),def:Math.round(def),spd:Math.round(spd*(1+(bonuses.spd||0)/100)),
       cr:Math.min(100,cr+(bonuses.cr||0)),cd:cd+(bonuses.cd||0),ehr:Math.min(100,ehr+(bonuses.ehr||0)),res:Math.min(100,Math.max(0,res+(bonuses.res||0)))};
   }
   return {

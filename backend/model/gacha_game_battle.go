@@ -248,33 +248,85 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 		}
 		report.Allies = append(report.Allies, u.GachaBattleUnit)
 	}
+	point := gachaVoyage.Stages[stage.ID]
+	bellArmy := stage.BellBoss != "" || stage.ID == "weekly_boss" || stage.ID == "expedition" ||
+		(point != nil && (point.Kind == "story" || point.Kind == "hard" || point.Kind == "nightmare"))
+	byID := make(map[string]GachaEnemyTemplate, len(gachaCatalog.Enemies))
+	var pool []string
+	for _, enemy := range gachaCatalog.Enemies {
+		byID[enemy.ID] = enemy
+		if !enemy.Boss {
+			pool = append(pool, enemy.ID)
+		}
+	}
+	if !bellArmy {
+		// Unrelated training and activity encounters keep their original lineup.
+		pool = []string{"wolf", "golem", "mage"}
+	} else if len(stage.BellPool) > 0 {
+		pool = stage.BellPool
+	}
+	if len(pool) == 0 {
+		return nil, ErrGachaStage
+	}
 	for wave := range stage.Waves {
 		bossWave := stage.HasBoss && wave == stage.Waves-1
+		var court []string
 		count := stage.EnemyCount
 		if bossWave {
 			count = 1
+			if stage.BellBoss != "" {
+				leader := byID[stage.BellBoss]
+				if !leader.Boss || len(leader.Escorts) != 2 {
+					return nil, ErrGachaStage
+				}
+				court = []string{leader.Escorts[0], leader.Escorts[1], leader.ID}
+				count = len(court)
+			}
 		}
 		units := make([]*gachaCombatUnit, 0, count)
 		initial := make([]GachaBattleUnit, 0, count)
 		for i := range count {
-			templateIndex := (wave*stage.EnemyCount + i) % 3
-			if bossWave {
-				templateIndex = len(gachaCatalog.Enemies) - 1
+			id := pool[(wave*stage.EnemyCount+i)%len(pool)]
+			slot := i
+			if len(court) > 0 {
+				id = court[i]
+				slot = []int{0, 2, 4}[i]
+			} else if bossWave {
+				id = "abyss-lord"
+				if stage.ID == "weekly_boss" {
+					id = "eclipse-colossus"
+				}
 			}
-			template := gachaCatalog.Enemies[templateIndex]
+			template, ok := byID[id]
+			if !ok || template.Boss != (bossWave && i == count-1) {
+				return nil, ErrGachaStage
+			}
 			level := float64(stage.EnemyLv)
 			u := &gachaCombatUnit{GachaBattleUnit: GachaBattleUnit{
 				GachaBattleSnapshot: GachaBattleSnapshot{UID: "e" + strconv.Itoa(i), Alive: true},
-				Slot:                i,
+				Slot:                slot,
 				Side:                "enemy", Name: template.Name, Img: template.Img, AtkType: template.AtkType,
 				Elem: template.Elem,
-				Boss: bossWave, Level: stage.EnemyLv,
+				Boss: template.Boss, Level: stage.EnemyLv,
 				MaxHP: int(math.Round(260 * (1 + level*0.10) * template.HPM * max(1, stage.BossHPM) * hpScale)),
 				Atk:   int(math.Round(55 * (1 + level*0.08) * template.AtkM * max(1, stage.BossAtkM) * atkScale)),
 				Def:   int(math.Round(15 * (1 + level*0.06) * template.DefM * defScale)),
 				Spd:   template.Spd, CR: 5, CD: 130,
 			}}
 			u.Res = stage.EnemyRes
+			if bellArmy {
+				u.healBoost = 1
+				u.runtimeModifiers = map[string]any{"bellUnit": template.ID, "bellSkill": template.SkillName}
+				if template.Phase != nil && stage.BellBoss == id {
+					u.runtimeModifiers["bellNormal"] = template.NormalName
+					u.runtimeModifiers["bellPhase"] = template.Phase
+				}
+				if u.Boss {
+					u.Rage = 100
+				} else {
+					u.Rage = 30
+				}
+			}
 			if state.starGrowthEnabled() {
 				star := min(12, 1+max(0, stage.EnemyLv-1)*11/149)
 				f := gachaStarGrowth("SR", star, 1, true)
@@ -302,10 +354,10 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 					}
 				}
 			}
-			if bossWave && stage.BossElem != "" {
+			if u.Boss && stage.BossElem != "" {
 				u.Elem = stage.BossElem
 			}
-			if bossWave && stage.BossName != "" {
+			if u.Boss && stage.BossName != "" && stage.ID != "weekly_boss" {
 				u.Name = stage.BossName
 			}
 			u.HP = u.MaxHP
@@ -350,6 +402,12 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 		report.Waves = append(report.Waves, initial)
 	}
 
+	if stage.ID == "almanac" {
+		prepareAlmanacBattle(b, stage)
+	}
+	if stage.ID == "seven_day" {
+		prepareSevenDayBattle(b, stage)
+	}
 	return b.run(stage.StarRound)
 }
 
@@ -594,6 +652,7 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			def *= 1 + float64(stars.Def)/100
 			spd *= 1 + float64(stars.Spd)/100
 			cr, cd, ehr, res = cr+stars.CR, cd+stars.CD, ehr+stars.EHR, res+stars.Res
+			hp, atk, def = state.primaryGrowth(girl, own, hp, atk, def)
 			rankBonus := GachaStats{}
 			for _, slots := range [][]string{own.Gems, own.Chips} {
 				for _, key := range slots {
@@ -645,6 +704,8 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 		atk *= 1 + awakening.ratio("atk")
 		def *= 1 + awakening.ratio("def")
 		spd *= 1 + awakening.ratio("spd")
+		awakened := state.awakeningGrowth(own, awakening)
+		hp, atk, def = hp*awakened, atk*awakened, def*awakened
 		cr, cd = cr+awakening["cr"], cd+awakening["cd"]
 		ehr, res = ehr+awakening["ehr"], res+awakening["res"]
 		legacyTalent, talentRank := "", 0

@@ -31,8 +31,10 @@ type GachaItemDesign struct {
 }
 
 type GachaChoiceChestDesign struct {
-	Kind    string   `json:"kind"`
-	Choices []string `json:"choices"`
+	Rarity          string   `json:"rarity,omitempty"`
+	DuplicateShards int      `json:"duplicate_shards,omitempty"`
+	Kind            string   `json:"kind"`
+	Choices         []string `json:"choices"`
 }
 
 type GachaItemAtlas struct {

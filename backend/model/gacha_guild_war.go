@@ -3,6 +3,7 @@ package model
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"math/big"
 	"slices"
 	"strings"
@@ -16,16 +17,52 @@ var ErrGachaGuildWar = errors.New("guild war registration, period or version cha
 
 // Rules are copied into each edition. Changing these initial economy values
 // cannot change an existing entitlement or a historical battle.
-const guildWarVersion = "guild-war-2-daily"
+const guildWarVersion = "guild-war-3-ranked"
 
-var guildWarDaily = map[string]int{"gold": 20000, "gem_xp_1": 20, "chip_xp_1": 20, "curio_xp_1": 20}
+// Four daily rates per resource. Beyond fourth place the last row tapers
+// linearly to half speed. Freeze the table before any matches are played.
+var guildWarDaily = []map[string]int{
+	{"gold": 30000, "gem_xp_3": 24, "chip_xp_3": 24, "curio_xp_3": 24, "gear_material_box": 24, "effort_advanced": 12, "potential_xp_2": 16},
+	{"gold": 24000, "gem_xp_2": 20, "chip_xp_2": 20, "curio_xp_2": 20, "gear_material_box": 20, "effort_advanced": 10, "potential_xp_1": 14},
+	{"gold": 19000, "gem_xp_1": 16, "chip_xp_1": 16, "curio_xp_1": 16, "gear_material_box": 16, "effort_advanced": 8, "potential_xp_1": 12},
+	{"gold": 16000, "gem_xp_1": 14, "chip_xp_1": 14, "curio_xp_1": 14, "gear_material_box": 14, "effort_stone": 10, "potential_xp_1": 10},
+}
 
-// Keep the existing JSON column and read historical hourly snapshots unchanged.
-// New snapshots hold exact daily champion totals; rank factors still span 1..3.
+// Keep pre-update hourly and daily snapshots readable. Ranked editions
+// contain the table, while each earned island stores just its own row.
 type guildWarProduction struct {
-	PeriodSeconds int            `json:"period_seconds"`
-	RankScale     int            `json:"rank_scale"`
-	Amounts       map[string]int `json:"amounts"`
+	PeriodSeconds int              `json:"period_seconds"`
+	RankScale     int              `json:"rank_scale"`
+	Amounts       map[string]int   `json:"amounts,omitempty"`
+	Tiers         []map[string]int `json:"tiers,omitempty"`
+}
+
+func guildWarRankedProduction() guildWarProduction {
+	return guildWarProduction{PeriodSeconds: 86400, RankScale: 3, Tiers: guildWarDaily}
+}
+
+func guildWarRewardPreview() []map[string]int {
+	rows := make([]map[string]int, len(guildWarDaily))
+	for i, row := range guildWarDaily {
+		rows[i] = maps.Clone(row)
+		scaleGachaGold(rows[i])
+	}
+	return rows
+}
+
+func (rules guildWarProduction) island(rank, guilds int) (GachaDocument, int64, int64, error) {
+	if rank < 1 || rank > guilds || len(rules.Tiers) != 4 {
+		return "", 0, 0, ErrGachaRunState
+	}
+	rules.Amounts = rules.Tiers[min(rank, 4)-1]
+	rules.Tiers = nil
+	num, den := int64(3), int64(1)
+	if rank > 4 {
+		den = 2 * int64(guilds-4)
+		num = 3 * (den - int64(rank-4))
+	}
+	raw, err := common.Marshal(rules)
+	return GachaDocument(raw), num, den, err
 }
 
 func guildWarProductionRules(raw GachaDocument) (guildWarProduction, error) {
@@ -33,12 +70,12 @@ func guildWarProductionRules(raw GachaDocument) (guildWarProduction, error) {
 	if err := common.Unmarshal([]byte(raw), &rules); err != nil {
 		return rules, err
 	}
-	if rules.Amounts == nil {
+	if rules.Amounts == nil && rules.Tiers == nil {
 		if err := common.Unmarshal([]byte(raw), &rules.Amounts); err != nil {
 			return rules, err
 		}
 		rules.PeriodSeconds, rules.RankScale = 3600, 1
-	} else if rules.PeriodSeconds != 86400 || rules.RankScale != 3 {
+	} else if rules.PeriodSeconds != 86400 || rules.RankScale != 3 || rules.Tiers != nil && (len(rules.Tiers) != 4 || rules.Amounts != nil) {
 		return rules, ErrGachaRunState
 	}
 	return rules, nil
@@ -134,6 +171,7 @@ type GachaGuildWarIsland struct {
 type guildWarPublicEntry struct {
 	GachaGuildWarEntry
 	Squad []string `json:"squad"`
+	Power int      `json:"power,omitempty"`
 }
 type guildWarIslandView struct {
 	GachaGuildWarIsland
@@ -143,6 +181,7 @@ type guildWarIslandView struct {
 	RankScale     int            `json:"rank_scale"`
 }
 type GachaGuildWarView struct {
+	Rewards     []map[string]int             `json:"rewards"`
 	Pages       map[string]GachaGuildWarPage `json:"pages"`
 	ServerNow   int64                        `json:"server_now"`
 	Next        GachaGuildWarEdition         `json:"next"`
@@ -174,7 +213,7 @@ func guildWarEdition(start time.Time) (GachaGuildWarEdition, error) {
 	if err != nil {
 		return GachaGuildWarEdition{}, err
 	}
-	hourly, err := common.Marshal(guildWarProduction{PeriodSeconds: 86400, RankScale: 3, Amounts: guildWarDaily})
+	hourly, err := common.Marshal(guildWarRankedProduction())
 	return GachaGuildWarEdition{ID: gachaDay(start), StartAt: start.UnixMilli(), EndAt: start.AddDate(0, 0, 7).UnixMilli(), Status: "open", Version: guildWarVersion, Seed: seed, Hourly: GachaDocument(hourly), Groups: GachaDocument("[]")}, err
 }
 func validGuildWarEdition(id string) bool {
@@ -195,7 +234,7 @@ func validateGachaGuildWarIntent(in GachaActionIntent) error {
 			return nil
 		}
 	case "guildwar_claim":
-		if in.Squad == nil && (in.ItemID == nil || guildWarDaily[*in.ItemID] > 0) {
+		if in.Squad == nil && (in.ItemID == nil || slices.ContainsFunc(guildWarDaily, func(tier map[string]int) bool { return tier[*in.ItemID] > 0 })) {
 			return nil
 		}
 	}
@@ -218,6 +257,9 @@ func applyGachaGuildWarAction(userID int, in GachaActionIntent, now time.Time) (
 			return err
 		}
 		if replay, err := gachaReplayResult(tx, userID, in.RequestID, hash, out); replay || err != nil {
+			return err
+		}
+		if err := checkGachaAccess(s, in); err != nil {
 			return err
 		}
 		*out = GachaActionResult{}
@@ -317,6 +359,9 @@ func guildWarIslandAmounts(i *GachaGuildWarIsland, now time.Time) (map[string]in
 		return nil, nil, nil, err
 	}
 	rates := rules.Amounts
+	if len(rates) == 0 {
+		return nil, nil, nil, ErrGachaRunState
+	}
 	var claimed map[string]int
 	if err := common.Unmarshal([]byte(i.Claimed), &claimed); err != nil {
 		return nil, nil, nil, err
@@ -343,9 +388,16 @@ func guildWarIslandAmounts(i *GachaGuildWarIsland, now time.Time) (map[string]in
 	}
 	return rates, claimed, available, nil
 }
+
+// Eligibility follows the locked roster for this edition, even after a guild change.
+func guildWarEligibleIslands(tx *gorm.DB, userID int) *gorm.DB {
+	locked := tx.Model(&GachaGuildWarEntry{}).Select("edition").Where("user_id = ? AND status = ?", userID, "locked")
+	return tx.Where("user_id = ? AND edition IN (?)", userID, locked)
+}
+
 func claimGuildWarIsland(tx *gorm.DB, userID int, s *GachaGameState, in GachaActionIntent, out *GachaActionResult, now time.Time) error {
 	var island GachaGuildWarIsland
-	if err := tx.Where("edition = ? AND user_id = ?", *in.Choice, userID).First(&island).Error; err != nil {
+	if err := guildWarEligibleIslands(tx, userID).Where("edition = ?", *in.Choice).First(&island).Error; err != nil {
 		return ErrGachaGuildWar
 	}
 	if island.Version != *in.Count {
@@ -390,10 +442,21 @@ func claimGuildWarIsland(tx *gorm.DB, userID int, s *GachaGameState, in GachaAct
 	return nil
 }
 
-func publicGuildWarEntry(e GachaGuildWarEntry) (guildWarPublicEntry, error) {
+func publicGuildWarEntry(e GachaGuildWarEntry, viewerID int) (guildWarPublicEntry, error) {
 	var team GachaAdventureDefense
-	err := common.Unmarshal([]byte(e.Team), &team)
-	return guildWarPublicEntry{GachaGuildWarEntry: e, Squad: team.Squad}, err
+	if err := common.Unmarshal([]byte(e.Team), &team); err != nil {
+		return guildWarPublicEntry{}, err
+	}
+	entry := guildWarPublicEntry{GachaGuildWarEntry: e, Squad: team.Squad}
+	// Use the registered snapshot, including its equipment and team bonuses.
+	if e.UserID == viewerID && e.Status == "open" {
+		power, err := GachaSquadPower(team.state())
+		if err != nil {
+			return guildWarPublicEntry{}, err
+		}
+		entry.Power = power
+	}
+	return entry, nil
 }
 
 func GetGachaGuildWar(userID int, edition string, now time.Time, options ...GachaGuildWarQuery) (*GachaGuildWarView, error) {
@@ -407,7 +470,7 @@ func GetGachaGuildWar(userID int, edition string, now time.Time, options ...Gach
 	v := &GachaGuildWarView{}
 	err := gachaTransaction(func(tx *gorm.DB) error {
 		// Reset appended rows and optional membership on every transaction retry.
-		*v = GachaGuildWarView{ServerNow: now.UnixMilli(), Entries: []guildWarPublicEntry{}, History: []GachaGuildWarEdition{}, Board: []GachaGuildWarRank{}, Matches: []GachaGuildWarMatch{}, Islands: []guildWarIslandView{}, Pages: map[string]GachaGuildWarPage{}}
+		*v = GachaGuildWarView{Rewards: guildWarRewardPreview(), ServerNow: now.UnixMilli(), Entries: []guildWarPublicEntry{}, History: []GachaGuildWarEdition{}, Board: []GachaGuildWarRank{}, Matches: []GachaGuildWarMatch{}, Islands: []guildWarIslandView{}, Pages: map[string]GachaGuildWarPage{}}
 		if err := lockDueGachaGuildWars(tx, now); err != nil {
 			return err
 		}
@@ -440,7 +503,7 @@ func GetGachaGuildWar(userID int, edition string, now time.Time, options ...Gach
 			return err
 		}
 		for _, e := range entries {
-			public, err := publicGuildWarEntry(e)
+			public, err := publicGuildWarEntry(e, userID)
 			if err != nil {
 				return err
 			}
@@ -497,7 +560,7 @@ func GetGachaGuildWar(userID int, edition string, now time.Time, options ...Gach
 			}
 		}
 		var islands []GachaGuildWarIsland
-		if err := tx.Where("user_id = ?", userID).Order("edition DESC").Find(&islands).Error; err != nil {
+		if err := guildWarEligibleIslands(tx, userID).Order("edition DESC").Find(&islands).Error; err != nil {
 			return err
 		}
 		for _, i := range islands {

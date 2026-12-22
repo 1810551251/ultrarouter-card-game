@@ -14,6 +14,24 @@ function fixture(t){
   api.guildWarUI.view=view;api.guildWarUI.epoch=1;api.resetGuildWarDraft(view);api.paintGuildWar();return {api,view,save,calls,reads,plays,timers,delays,alerts,modals,store,document:dom.window.document};
 }
 
+test('registration power follows the signed snapshot and never the main team or unsaved edits',async t=>{
+  const f=fixture(t), field=k=>f.document.querySelector('[data-gw-'+k+']')?.textContent;
+  f.save.power=998877;
+  f.save.card_power={c01:{total:1200},c02:{total:3100}};
+  f.view.me.power=4567;
+  f.api.paintGuildWar();
+  assert.equal(field('power'),'4,567');
+  assert.equal(field('estimate'),undefined);
+  await f.api.guildWarClick({target:f.document.querySelector('[data-gw-clear-slot="1"]')});
+  assert.equal(field('power'),'4,567');
+  assert.equal(field('estimate'),'1,200');
+  f.view.me.status='cancelled';
+  f.api.paintGuildWar();
+  assert.equal(field('power'),undefined);
+  assert.equal(field('estimate'),'1,200');
+  assert.deepEqual(f.calls,[]);
+});
+
 test('guild war shows stars only on the owner’s lineup, bench and signed squad',async t=>{
   const f=fixture(t);
   f.store.authUserId=7;
@@ -222,4 +240,80 @@ test('leaving and returning to guild war rejects the old page read before refres
   const old=f.api.renderGuildWar();f.api.stopGuildWarUpdates();f.document.body.dataset.page='page-home';await f.api.renderGuildWar();assert.equal(f.reads.length,1);
   f.document.body.dataset.page='page-guildwar';const current=f.api.renderGuildWar();responses[0]({...f.view,me:{...f.view.me,version:99}});await new Promise(setImmediate);
   assert.equal(f.api.guildWarUI.version,1);assert.equal(f.reads.length,2);responses[1](f.view);await Promise.all([old,current]);
+});
+
+test('bench search survives draft changes and a guild refresh without registering',t=>{
+  const {api,document,calls}=fixture(t);
+  const input=document.querySelector('[data-gw-search]');
+  input.focus();input.value='二';input.dispatchEvent(new document.defaultView.Event('input',{bubbles:true}));
+  api.paintGuildWar();
+  assert.equal(document.activeElement,document.querySelector('[data-gw-search]'));
+  assert.equal(document.activeElement.value,'二');
+  assert.equal(document.querySelector('[data-gw-reserve="c01"]').hidden,true);
+  document.querySelector('[data-gw-clear-slot="1"]').click();
+  assert.equal(api.guildWarUI.draft[1],'');
+  document.querySelector('[data-gw-reserve="c02"]').click();
+  assert.equal(api.guildWarUI.draft[1],'c02');
+  document.querySelector('[data-gw-rarity="SSR"]').click();
+  assert.equal(document.querySelector('[data-gw-empty]').hidden,false);
+  document.querySelector('[data-gw-rarity="ALL"]').click();
+  assert.equal(document.querySelector('[data-gw-empty]').hidden,true);
+  assert.equal(document.querySelector('[data-gw-search]').value,'二');
+  assert.deepEqual(calls,[]);
+});
+
+test('expanded island follows its edition through a refresh and claims only that edition',async t=>{
+  const {api,view,document,calls}=fixture(t);
+  view.islands=['2026-12-07','2026-11-30'].map((edition,i)=>({edition,guild_name:'舰队',rank:1,numerator:3,denominator:1,rank_scale:3,period_seconds:86400,end_at:i?500:120000,version:4+i,hourly:{gold:10000},available:{gold:500}}));
+  api.guildWarUI.section='islands';api.paintGuildWar();
+  document.querySelectorAll('[data-gw-island]')[1].click();
+  view.islands.reverse();api.paintGuildWar();
+  const expanded=document.querySelector('[data-gw-island][aria-expanded="true"]');
+  assert.match(document.getElementById(expanded.getAttribute('aria-controls')).textContent,/10,000 \/ 日/);
+  assert.match(expanded.closest('section').textContent,/到期/);
+  assert.equal(calls.length,0);
+  await api.guildWarClick({target:expanded.closest('article').querySelector('[data-gw-resource]')});
+  assert.deepEqual(calls,[['guildwar_claim',{choice:'2026-11-30',count:5,item_id:'gold'}]]);
+});
+
+test('island claims the equipment box separately from the four existing resources',async t=>{
+  const {api,view,document,calls}=fixture(t);
+  api.guildWarUI.section='islands';api.paintGuildWar();
+  assert.match(document.body.textContent,/仅本届报名并锁定参战/);
+  assert.equal(document.querySelector('[data-gw-claim]'),null);
+  view.islands=[{edition:'2026-12-07',guild_name:'舰队',rank:1,numerator:3,denominator:1,rank_scale:3,period_seconds:86400,end_at:120000,version:4,
+    hourly:{gold:10000,gem_xp_1:5,chip_xp_1:5,curio_xp_1:5,gear_material_box:20},available:{gold:500,gear_material_box:3}}];
+  api.paintGuildWar();
+  assert.equal(document.querySelectorAll('[data-gw-resource]').length,5);
+  const claim=document.querySelector('[data-gw-resource="gear_material_box"]');
+  assert.equal(claim.disabled,false);
+  assert.match(claim.closest('article').textContent,/装备强化随机材料箱 · 20 \/ 日/);
+  await api.guildWarClick({target:claim});
+  assert.deepEqual(calls,[['guildwar_claim',{choice:'2026-12-07',count:4,item_id:'gear_material_box'}]]);
+});
+
+test('rank rewards show all tiers and the seven-resource island claims only the chosen stone', async t=>{
+  const {api,view,calls,document}=fixture(t);
+  view.edition={id:'2026-12-07'};
+  view.rewards=[
+    {gold:30000,gem_xp_3:24,chip_xp_3:24,curio_xp_3:24,gear_material_box:24,effort_advanced:12,potential_xp_2:16},
+    {gold:24000,gem_xp_2:20,effort_advanced:10,potential_xp_1:14},
+    {gold:19000,gem_xp_1:16,effort_advanced:8,potential_xp_1:12},
+    {gold:16000,gem_xp_1:14,effort_stone:10,potential_xp_1:10}
+  ];
+  view.islands=[{edition:view.edition.id,guild_name:'舰队',rank:1,numerator:1,denominator:1,period_seconds:86400,end_at:120000,version:4,
+    hourly:view.rewards[0],available:{potential_xp_2:3}}];
+  api.paintGuildWar();
+  await api.guildWarClick({target:document.querySelector('#gw-tab-rewards')});
+  assert.equal(document.querySelector('#gw-panel-rewards').hidden,false);
+  const tiers=[...document.querySelectorAll('[data-gw-tier]')].map(el=>el.textContent);
+  assert.equal(tiers.length,4);
+  assert.match(tiers[0],/本会第 1 名[\s\S]*高级宝石强化石[\s\S]*高级潜能石/);
+  assert.match(tiers[1],/中级宝石强化石[\s\S]*初级潜能石/);
+  assert.match(tiers[2],/初级宝石强化石[\s\S]*高级努力值/);
+  assert.match(tiers[3],/普通努力值/);
+  await api.guildWarClick({target:document.querySelector('#gw-tab-islands')});
+  assert.equal(document.querySelectorAll('[data-gw-resource]').length,7);
+  await api.guildWarClick({target:document.querySelector('[data-gw-resource="potential_xp_2"]')});
+  assert.deepEqual(calls,[['guildwar_claim',{choice:view.edition.id,count:4,item_id:'potential_xp_2'}]]);
 });

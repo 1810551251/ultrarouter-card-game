@@ -1,5 +1,5 @@
 const GAME_MARKETS = {
-  card: ["卡牌商店","万能石","分解卡牌可以得到同品质万能石，不可跨品质兑换。每期随机上架 14 位 B 至 SR 伙伴的碎片，每位限购 1 份。"],
+  card: ["卡牌商店","万能石","分解卡牌可以得到同品质万能石，不可跨品质兑换。每期随机上架 14 位 B 至 SR 伙伴的碎片，每位限购 1 份。S 档依次扣 7、8 枚万能石，付费刷新依次扣 22、23 代币，分别累计。"],
   token: ["代币商店", "代币", "通关、任务与排名奖励。"],
   arena: ["竞技场商店", "竞技场币", "参加排名挑战获得竞技场币；每日 21:00 的排名邮件也含竞技场币、限定券。挑战券在免费次数用完后自动使用。"],
   dungeon: ["副本商店", "副本币", "完成每日资源航线；三星扫荡与手动通关获得相同副本币。"],
@@ -7,8 +7,13 @@ const GAME_MARKETS = {
 };
 let marketTab = "token", marketTimer = null, marketLoadVersion = 0;
 
+function marketOpen(shop) {
+  const required={arena:"arena",dungeon:"resources",expedition:"modes",card:"recovery"};
+  return window.HarborAccess?.feature(required[shop] || "shop") !== false;
+}
+
 function openGameMarket(shop) {
-  if (!Object.hasOwn(GAME_MARKETS, shop) || !requireGame()) return;
+  if (!Object.hasOwn(GAME_MARKETS, shop) || !marketOpen(shop) || !requireGame()) return;
   marketView.resetTab();
   marketTab = shop;
   nav("page-shop");
@@ -29,9 +34,14 @@ function tokenShopUsed() { return Object.values(SAVE.daily?.shopBought || {}).re
 function tokenShopRemaining() { return Math.max(0, (Store.profile?.market?.token_daily_limit || 0) - tokenShopUsed()); }
 function shopRemaining(item) { return item.shop === "token" ? tokenShopRemaining() : Math.max(0, item.limit - (SAVE.market?.bought?.[item.id] || 0)); }
 function shopQuoteSlot(item) { return item?.shop === "token" ? SAVE.market?.token_slot : item?.shop === "card" ? SAVE.market?.card_slot : SAVE.market?.slot; }
+function marketRefreshPrice(shop) {
+  const rules = Store.profile.market;
+  return shop === 'card' ? rules.card_refresh_price ?? Math.floor(rules.refresh_price / 2) : rules.refresh_price;
+}
 function cardShelfChanged() {
   const cards = SAVE.market?.cards;
   if (marketTab !== 'card' || !Array.isArray(cards)) return false;
+  if (Store.profile.market.card_slot && Store.profile.market.card_slot !== SAVE.market.card_slot) return true;
   const offers = Store.profile.market.offers.filter(item => item.shop === 'card');
   return cards.length !== offers.length || cards.some((id, index) => offers[index].id !== id);
 }
@@ -109,9 +119,9 @@ async function buyShopItem(id, slot = shopQuoteSlot(Store.profile?.market?.offer
 }
 function confirmMarketRefresh(shop) {
   if (!requireGame() || !marketRefreshAllowed(shop) || !SAVE.market?.slot) return;
-  const price = Store.profile.market.refresh_price;
+  const price = marketRefreshPrice(shop);
   if (document.body.dataset.page === "page-shop" && shop === marketTab) return marketView.confirmRefresh(shop, price);
-  showModal(`<h3>刷新${GAME_MARKETS[shop]?.[0] || '公会商店'}？</h3><p>消耗 ${price} 代币，只补满你在这家商店的库存；下次免费刷新时间不变，不影响代币商店的每日购买次数。</p><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="refreshMarketStock('${shop}',${SAVE.market.slot},${Store.sessionEpoch})"><span>支付 ${price} 代币</span></button></div>`);
+  showModal(`<h3>刷新${GAME_MARKETS[shop]?.[0] || '公会商店'}？</h3><p>消耗 ${price} 代币，只补满你在这家商店的库存；下次免费刷新时间不变，不影响代币商店的每日购买次数。</p><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="refreshMarketStock('${shop}',${shopQuoteSlot({shop})},${Store.sessionEpoch})"><span>支付 ${price} 代币</span></button></div>`);
 }
 async function refreshMarketStock(shop, slot, epoch) {
   if (!requireGame() || epoch !== Store.sessionEpoch || !marketRefreshAllowed(shop)) return;

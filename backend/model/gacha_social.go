@@ -16,8 +16,11 @@ const GachaArenaDailyLimit = 5
 const gachaStarRoutesVersion = 12
 const gachaRoleAwakeningVersion = 13
 const gachaEquipmentRestoreVersion = 14
-const gachaPowerVersion = 15
-const gachaPowerIndexVersion = 16 // Ranking changes do not change frozen battle formats.
+const gachaPrePrimaryVersion = 15
+const gachaPrimaryGrowthVersion = 16
+const gachaEquipmentGrowthVersion = 17
+const gachaPowerVersion = gachaEquipmentGrowthVersion
+const gachaPowerIndexVersion = 18 // Ranking changes do not change frozen battle formats.
 
 var (
 	ErrGachaShopLimit    = errors.New("personal shop stock is unavailable")

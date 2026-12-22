@@ -30,7 +30,7 @@ function workshopTabKeys() {
   supported.individual = cultivationRules()?.individual;
   supported.sigil = typeof sigilEquipmentMarkup === "function";
   supported.awakening = Store.profile?.progression?.rules && SAVE.progression && typeof growthAwakeningMarkup === "function";
-  return Object.keys(WORKSHOP_TABS).filter(key => !Object.hasOwn(supported,key) || supported[key]);
+  return Object.keys(WORKSHOP_TABS).filter(key => (!Object.hasOwn(supported,key) || supported[key]) && window.HarborAccess?.feature(key) !== false);
 }
 
 function workshopEffect(effect) {
@@ -77,6 +77,8 @@ function workshopItemIcon(item) {
 }
 
 function openWorkshop(id, tab = "overview", focusSelector) {
+  if (tab === "overview" && window.HarborAccess?.feature(tab) === false) tab = "upgrade";
+  if (window.HarborAccess?.feature(tab) === false) return;
   if (["vigil","dispatch"].includes(tab)) {
     if (typeof openHarborDuty === "function") return openHarborDuty(tab,id);
     // Older isolated integrations may still provide the original activity panels.
@@ -112,12 +114,12 @@ function cultivationRoster() {
 function workshopHeader(view,girl,own) {
   const cards = cultivationRoster();
   const iconSrc = workshopSectionIcon(view.tab);
-  return `<header class="ws-head ws-commandbar"><button type="button" class="ws-command ws-return" onclick="closeModal()">‹ 返回编队</button><div class="ws-partner-switch"><button type="button" class="ws-partner-arrow" data-workshop-cycle="-1" aria-label="上一位角色" onclick="cycleWorkshopHero(-1)" ${cards.length < 2 ? "disabled" : ""}>‹</button><details class="ws-character-picker"><summary aria-label="切换培养角色"><img src="${esc(girl.img)}" alt=""><span><b>${esc(girl.name)}</b><small>${esc(girl.rarity)} · Lv.${own.level} · ${own.star}星</small></span><i>切换伙伴 ⌄</i></summary><div class="ws-character-grid" aria-label="选择已拥有角色">${cards.map(card => `<button type="button" data-workshop-hero="${card.id}" aria-pressed="${card.id === girl.id}" onclick="switchWorkshopHero('${card.id}')"><img src="${esc(card.img)}" alt="" loading="lazy"><span>${esc(card.name)}</span><small>Lv.${SAVE.girls[card.id].level}</small></button>`).join("")}</div></details><button type="button" class="ws-partner-arrow" data-workshop-cycle="1" aria-label="下一位角色" onclick="cycleWorkshopHero(1)" ${cards.length < 2 ? "disabled" : ""}>›</button></div><div class="ws-head-right"><button type="button" class="ws-command ws-loadout-btn" onclick="openQuickLoadoutSubmodal('${girl.id}')" title="一屏总览芯片、宝石、奇物、藏具与灵印"><img src="assets/gen/ui-loadout.webp" alt=""><span>装配总览</span></button><span class="ws-header-seal"><img src="${iconSrc}" alt=""><span>${esc(workshopTabName(view.tab))}</span></span></div></header>`;
+  return `<header class="ws-head ws-commandbar"><button type="button" class="ws-command ws-return" onclick="closeModal()">‹ 返回编队</button><div class="ws-partner-switch"><button type="button" class="ws-partner-arrow" data-workshop-cycle="-1" aria-label="上一位角色" onclick="cycleWorkshopHero(-1)" ${cards.length < 2 ? "disabled" : ""}>‹</button><details class="ws-character-picker"><summary aria-label="切换培养角色"><img src="${esc(girl.img)}" alt=""><span><b>${esc(girl.name)}</b><small>${esc(girl.rarity)} · Lv.${own.level} · ${own.star}星</small></span><i>切换伙伴 ⌄</i></summary><div class="ws-character-grid" aria-label="选择已拥有角色">${cards.map(card => `<button type="button" data-workshop-hero="${card.id}" aria-pressed="${card.id === girl.id}" onclick="switchWorkshopHero('${card.id}')"><img src="${esc(card.img)}" alt="" loading="lazy"><span>${esc(card.name)}</span><small>Lv.${SAVE.girls[card.id].level}</small></button>`).join("")}</div></details><button type="button" class="ws-partner-arrow" data-workshop-cycle="1" aria-label="下一位角色" onclick="cycleWorkshopHero(1)" ${cards.length < 2 ? "disabled" : ""}>›</button></div><div class="ws-head-right"><button type="button" class="ws-command ws-loadout-btn" onclick="openQuickLoadoutSubmodal('${girl.id}')" title="查看当前可用的装配"><img src="assets/gen/ui-loadout.webp" alt=""><span>装配总览</span></button><span class="ws-header-seal"><img src="${iconSrc}" alt=""><span>${esc(workshopTabName(view.tab))}</span></span></div></header>`;
 }
 function switchWorkshopHero(id) {
   const view=currentWorkshop();
   if (!view || !SAVE.girls[id]?.star || !GIRLS.some(card => card.id === id)) return;
-  workshopView={epoch:Store.sessionEpoch,id,tab:view.tab,gear:view.gear || "weapon",slot:view.tab === "potential" ? Math.min((SAVE.girls[id].potential || 0)+1,cultivationRules().potential_stars.length) : 1,item:"",effortMaterial:view.effortMaterial};
+  workshopView={epoch:Store.sessionEpoch,id,tab:view.tab,gear:view.gear || "weapon",slot:view.tab === "potential" ? Math.min((SAVE.girls[id].potential || 0)+1,cultivationRules().potential_stars.length) : 1,item:"",effortMaterial:view.effortMaterial,skillLine:view.skillLine};
   paintWorkshop(`[data-workshop-hero="${id}"]`);
 }
 function cycleWorkshopHero(direction) {
@@ -150,7 +152,7 @@ function selectWorkshopModule(key) {
   if (tab) openWorkshop(view.id,tab,`[data-workshop-module="${key}"]`);
 }
 function workshopModuleKey(event) {
-  const keys = Object.keys(WORKSHOP_MODULES), index = keys.indexOf(event.target.dataset.workshopModule);
+  const keys = Object.keys(WORKSHOP_MODULES).filter(key=>WORKSHOP_MODULES[key].tabs.some(tab=>workshopTabKeys().includes(tab))), index = keys.indexOf(event.target.dataset.workshopModule);
   if (index < 0 || !["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
   event.preventDefault();
   selectWorkshopModule(keys[event.key === "Home" ? 0 : event.key === "End" ? keys.length-1 : (index + (event.key === "ArrowRight" ? 1 : -1) + keys.length) % keys.length]);
@@ -259,8 +261,9 @@ function workshopDial(girl, tab, slots, selected) {
     const angle = (2 * Math.PI * index / total) - Math.PI / 2;
     return [50 + 36 * Math.cos(angle), 50 + 36 * Math.sin(angle)];
   });
+  const onPage = document.querySelector('#page-cultivation.active');
   const art = {gems:'dial',potential:'calibrate',chips:'armillary'}[tab] || 'armillary';
-  return `<div class="ws-dial dial-${tab}"><span class="ws-dial-art ui-art" data-art="${art}" aria-hidden="true"></span><div class="ws-center"><img src="${girl.img}" alt="${esc(girl.name)}"><b>${esc(girl.name)}</b></div>${slots.map((slot, index) => `<button type="button" class="ws-node ${slot.state} ${selected === index + 1 ? "is-selected" : ""}" style="left:${points[index][0]}%;top:${points[index][1]}%;--item:${slot.color || "#647687"}" data-workshop-slot="${index + 1}" aria-pressed="${selected === index + 1}" aria-label="${esc(slot.label)}" title="${esc(slot.label)}" onclick="selectWorkshopSlot(${index + 1})"><span class="at-node-art">${slot.item ? workshopItemIcon(slot.item) : typeof atelierEmptySocket === "function" ? atelierEmptySocket(tab,slot.state) : slot.symbol}</span><small>${index + 1}</small></button>`).join("")}</div>`;
+  return `<div class="ws-dial dial-${tab}"><span class="ws-dial-art ui-art" data-art="${art}" aria-hidden="true"></span><div class="ws-center"><img src="${girl.img}" alt="${esc(girl.name)}"><b>${esc(girl.name)}</b></div>${slots.map((slot, index) => `<button type="button" class="ws-node ${slot.state} ${selected === index + 1 ? "is-selected" : ""}" style="left:${points[index][0]}%;top:${points[index][1]}%;--item:${slot.color || "#647687"}" data-workshop-slot="${index + 1}" aria-pressed="${selected === index + 1}" aria-label="${esc(slot.label)}" title="${esc(slot.label)}" onclick="selectWorkshopSlot(${index + 1})"><span class="at-node-art">${slot.item ? workshopItemIcon(slot.item) : onPage ? (slot.state==='is-closed' ? cultivationIcon('lock') : tab==='potential' ? cultivationIcon('star') : '<i>✦</i>') : typeof atelierEmptySocket === "function" ? atelierEmptySocket(tab,slot.state) : slot.symbol}</span><small>${slot.level ? `Lv.${slot.level}` : index + 1}</small></button>`).join("")}</div>`;
 }
 
 function workshopSetLedger(tab, slots, selected) {
@@ -315,12 +318,71 @@ function workshopEquipment(view, girl) {
     ${workshopRefinementInfo(view,info)}<div class="ws-actions">${controls.map(option => `<button type="button" data-workshop-action="${option.action}" class="ws-command" ${option.ready ? "" : "disabled"} onclick="workshopSlotAction('${option.action}')">${option.name}</button>`).join("")}</div>${typeof atelierItem === "function" && atelierItem(selected.base) ? `<details class="at-specimen-notes"><summary>物品详情</summary>${atelierItemDetails(selected.id)}</details>` : ""}${workshopSetLedger(view.tab, info.slots, selected)}<p>芯片与套装总加成：${bonuses.length ? bonuses.join(" · ") : "暂无"}</p></section></div>`;
 }
 
+function potentialMaterials(own, index) {
+  if (index < 0 || index >= (own.potential || 0)) return [];
+  const node = potentialNodeProgress(own, index);
+  if (!node.required) return [];
+  return Object.entries(cultivationRules().potential_stone_xp || {}).map(([id, xp]) => ({
+    id, xp, name: Store.profile.items?.items?.[id]?.name || (id === 'potential_xp_2' ? '高级潜能石' : '初级潜能石'),
+    stock: SAVE.mats[id] || 0, need: Math.ceil((node.required - node.xp) / xp)
+  }));
+}
+
+let potentialUpgradePending = null;
+async function upgradePotentialNode(id, count) {
+  const view = currentWorkshop();
+  if (view?.tab !== 'potential' || !Store.ready() || Store.pendingAction || (potentialUpgradePending && potentialUpgradePending.epoch === Store.sessionEpoch)) return;
+  const stone = potentialMaterials(SAVE.girls[view.id], view.slot - 1).find(entry => entry.id === id);
+  if (!stone || !Number.isInteger(count) || count < 1 || count > Math.min(stone.stock, stone.need)) return;
+  const pending = {epoch: Store.sessionEpoch};
+  potentialUpgradePending = pending;
+  let result;
+  try {
+    result = await Store.mutate('potential_upgrade', {girl_id:view.id, choice:String(view.slot), item_id:id, count});
+  } finally { if (potentialUpgradePending === pending) potentialUpgradePending = null; }
+  if (!result || pending.epoch !== Store.sessionEpoch || !Store.ready()) return;
+  refreshCultivationViews(view.id);
+  toast((result.drops || []).join(' · ') || '潜能经验已增加');
+}
+
+function potentialUpgradePanel(own, index) {
+  const node = potentialNodeProgress(own, index);
+  if (!node.required) return '<p class="potential-hint">此节点已满级</p>';
+  const rows = potentialMaterials(own, index).map(({id, xp, name, stock, need}) => {
+    const icon = typeof itemIcon === 'function' ? itemIcon(id) : `<img src="assets/ui/items/${id}.png" alt="">`;
+    const button = (count, label) => `<button type="button" data-potential-stone="${id}" data-count="${count}" onclick="upgradePotentialNode('${id}',${count})" ${stock < count ? 'disabled' : ''}>${label}</button>`;
+    return `<div class="potential-stone">${icon}<span><b>${esc(name)} ×${stock}</b><small>每颗 +${xp} 经验</small></span>
+      <div>${need > 1 ? button(1,'投入 1 颗') : ''}${button(need,`升级 ×${need}`)}</div></div>`;
+  }).join('');
+  return `<section class="potential-feed" aria-label="潜能石升级">${rows}<small>公会战资源岛出产，冠军获得高级石，其余名次获得初级石。升级结余经验保留至满级。</small></section>`;
+}
+
 function workshopPotential(view, girl, own) {
   const rules = cultivationRules(), rank = own.potential || 0, mat = MAT_BY_RARITY[girl.rarity];
-  const next = cultivationOptions(girl.id).find(option => option.action === "potential_unlock");
-  const nodes = rules.potential_stars.map((star, index) => ({ state: index < rank ? "is-filled" : index === rank && next.ready ? "is-ready" : "is-closed", symbol: index < rank ? "✦" : index === rank ? "◇" : "·", color: "#358478", label: `节点 ${index + 1} · ${star} 星 · ${index < rank ? "已开启" : index === rank && next.ready ? "可开启" : "未开启"}` }));
-  const index = view.slot - 1;
-  return `<div class="ws-layout"><section class="ws-list"><small class="ws-kicker">潜能脉络</small><h4>${rank}/${nodes.length} 节点</h4><div class="ws-ranks">${rules.potential_stars.map((star, index) => `<button type="button" class="${view.slot === index + 1 ? "is-selected" : ""}" onclick="selectWorkshopSlot(${index + 1})"><b>${String(index + 1).padStart(2, "0")}</b><span>${star} 星</span><small>${index < rank ? "已开启" : index === rank && next.ready ? "可开启" : "未开启"}</small></button>`).join("")}</div></section><section class="ws-instrument"><div class="ws-instrument-title"><small>STELLAR MAP</small><b>六芒潜星</b></div>${workshopDial(girl, "potential", nodes, view.slot)}<p>生命、攻击、防御 +${rank * rules.potential_per_node}%</p></section><section class="ws-detail"><small class="ws-kicker">潜能 ${view.slot}</small><h4>${index < rank ? "节点已点亮" : index === rank ? "下一节点" : "未解锁节点"}</h4><p>生命、攻击、防御各 +${rules.potential_per_node}%</p><dl class="ws-values"><dt>星级需求</dt><dd>${own.star}/${rules.potential_stars[index]} 星</dd><dt>${MATS[mat].name}</dt><dd>${SAVE.mats[mat] || 0}/${rules.potential_mats[index]}</dd></dl><button type="button" class="ws-command" data-cultivation-action="potential_unlock" onclick="cultivateGirl('potential_unlock','${girl.id}')" ${index === rank && next.ready ? "" : "disabled"}>${index < rank ? "已开启" : index === rank ? "开启节点" : "前置节点未开启"}</button></section></div>`;
+  const next = cultivationOptions(girl.id).find(option => option.action === 'potential_unlock');
+  const nodes = rules.potential_stars.map((star, index) => {
+    const level = index < rank ? potentialNodeProgress(own,index).level : 0;
+    const ready = index === rank && next?.ready;
+    const status = level ? `Lv.${level}` : ready ? '可开启' : '未开启';
+    return {level, status, state:level ? 'is-filled' : ready ? 'is-ready' : 'is-closed', symbol:level ? '✦' : index === rank ? '◇' : '·', color:'#358478', label:`节点 ${index + 1} · ${star} 星 · ${status}`};
+  });
+  const index = view.slot - 1, open = index < rank, page = document.querySelector('#page-cultivation.active');
+  const node = potentialNodeProgress(own,index), total = potentialTotalPercent(own);
+  const dial = workshopDial(girl,'potential',nodes,view.slot);
+  const detail = open ? `<h4>潜能 ${view.slot}</h4><b>Lv.${node.level} / ${node.max}</b>
+    <p>生命、双攻、双防<br><strong>+${node.bonus}%</strong>${node.required ? ` → +${node.bonus + node.step}%` : ''}</p>
+    ${node.required ? `<div class="potential-xp"><progress aria-label="节点经验" value="${node.xp}" max="${node.required}"></progress>经验 ${node.xp} / ${node.required}</div>` : ''}` :
+    `<h4>潜能 ${view.slot}</h4><b>${index === rank ? '下一节点' : '尚未开启'}</b><p>生命、双攻、双防<br><strong>+${rules.potential_per_node}%</strong></p>
+    <dl class="ws-values"><div><dt>星级</dt><dd>${own.star} / ${rules.potential_stars[index]}</dd></div><div><dt>${esc(MATS[mat].name)}</dt><dd>${SAVE.mats[mat] || 0} / ${rules.potential_mats[index]}</dd></div></dl>`;
+  const actions = open ? potentialUpgradePanel(own,index) : `<div class="${page ? 'cp-actions' : 'ws-actions'}">
+    ${page ? `<button type="button" onclick="openMaterialSources('${mat}')">材料来源</button>` : ''}
+    <button type="button" class="${page ? 'primary' : 'ws-command'}" data-cultivation-action="potential_unlock" onclick="cultivateGirl('potential_unlock','${girl.id}')" ${index === rank && next?.ready ? '' : 'disabled'}>${index === rank ? '开启节点' : '前置节点未开启'}</button></div>`;
+  if (page) return `<section class="cp-potential"><h4 class="cp-line">潜能脉络 ${rank} / ${nodes.length} · 总加成 +${total}%</h4>
+    <div class="cp-display">${dial}<section class="cp-slot">${detail}</section></div>${actions}</section>`;
+  return `<div class="ws-layout"><section class="ws-list"><small class="ws-kicker">潜能脉络</small><h4>${rank}/${nodes.length} 节点</h4>
+    <div class="ws-ranks">${nodes.map(({status}, i) => `<button type="button" class="${index === i ? 'is-selected' : ''}" onclick="selectWorkshopSlot(${i+1})"><b>${String(i+1).padStart(2,'0')}</b><span>${rules.potential_stars[i]} 星</span><small>${status}</small></button>`).join('')}</div></section>
+    <section class="ws-instrument"><div class="ws-instrument-title"><small>STELLAR MAP</small><b>六芒潜星</b></div>${dial}<p>生命、双攻、双防 +${total}%</p></section>
+    <section class="ws-detail">${detail}${actions}</section></div>`;
 }
 
 function selectPotentialMode(mode) {
@@ -354,11 +416,12 @@ function workshopIVRadar(state) {
 function workshopIndividual(own) {
   const state=workshopIVState(own),{rules,values,locked,lockCount}=state,previous=currentWorkshop()?.ivPrevious;
   const full=values?.some((v,i)=>v===rules.max_value&&!locked[i]);
-  const growth=starGrowthForOwn(own),perPoint=Number(growth.a.toFixed(3)),bonusCap=60+15*growth.tier;
+  const growth=starGrowthForOwn(own), primary=cultivationRules().primary_growth;
+  const hint=primary ? '每点给对应属性的百分比加成加 1 个百分点。生命、双攻、双防各自再独立乘算，每点 +'+primary.iv_point_bps/100+'%，满值 +'+primary.iv_point_bps*rules.max_value/100+'%。速度只计原加成。' : '每点提升对应属性 '+Number(growth.a.toFixed(3))+'%，加成上限 '+(60+15*growth.tier)+'%。';
   return `<section class="ws-individual"><header class="iv-heading"><div><h4>个体值洗练</h4></div><span>单项上限 ${rules.max_value}</span></header><div class="ws-iv-layout"><section class="individual-top">${workshopIVRadar(state)}<div class="iv-summary"><strong>${values?.reduce((a,b)=>a+b,0)||0}<small> / ${rules.stats.length*rules.max_value}</small></strong><p>当前天赋总值</p><span class="iv-save-tag">结果自动保存</span></div></section><section class="iv-controls"><div class="iv-table"><div class="table-head"><span>属性</span><span>当前值</span><span>本次变化</span><span>状态</span></div>${rules.stats.map(({stat},i)=>{
     const delta=values&&previous?values[i]-previous[i]:0;
     return `<div class="iv-row"><span>${WORKSHOP_STATS[stat]}</span><b class="${values?.[i]===rules.max_value?'positive':''}">${values?.[i]??'—'}<small>${values?.[i]===rules.max_value?' 满值':' / '+rules.max_value}</small></b><b class="${delta>0?'positive':delta<0?'negative':''}">${delta?(delta>0?'+':'')+delta:'—'}</b><small class="${locked[i]?'positive':'muted'}">${locked[i]?'锁定':'可洗'}</small></div>`;
-  }).join('')}</div><p class="iv-hint">点击六维图旁的锁可保留该项。当前每点个体值增加对应属性 ${perPoint}%，折算后单项加成上限 ${bonusCap}%；未锁定属性重新随机，可能升高或降低。</p><div class="lock-prices">${rules.lock_tokens.map((price,count)=>`<span class="${count===lockCount?'active':''}">${count} 锁 <b>◇ ${price}</b><small>${rules.solvent+count*(rules.solvent_per_lock||0)} 剂</small></span>`).join('')}</div>${full?'<p class="ws-condition">有满值属性尚未锁定，洗练前会再次提醒。</p>':''}<div class="ws-iv-roll"><b>${lockCount===rules.stats.length?'请先解锁至少一项':`本次：${rules.gold} 金币、${state.solventCost} 洗练剂、${state.tokens} 代币`}<small>持有：${SAVE.gold} 金币、${state.solvent} 洗练剂、${SAVE.token||0} 代币</small></b><button type="button" class="ws-command" data-workshop-action="iv_roll" ${state.canRoll?'':'disabled'} onclick="workshopIVAction('iv_roll')">${lockCount===rules.stats.length?'六项已锁定':'洗练并自动保存 ↻'}</button></div></section></div></section>`;
+  }).join('')}</div><p class="iv-hint">点击六维图旁的锁可保留该项。${hint}未锁定属性重新随机，可能升高或降低。</p><div class="lock-prices">${rules.lock_tokens.map((price,count)=>`<span class="${count===lockCount?'active':''}">${count} 锁 <b>◇ ${price}</b><small>${rules.solvent+count*(rules.solvent_per_lock||0)} 剂</small></span>`).join('')}</div>${full?'<p class="ws-condition">有满值属性尚未锁定，洗练前会再次提醒。</p>':''}<div class="ws-iv-roll"><b>${lockCount===rules.stats.length?'请先解锁至少一项':`本次：${rules.gold} 金币、${state.solventCost} 洗练剂、${state.tokens} 代币`}<small>持有：${SAVE.gold} 金币、${state.solvent} 洗练剂、${SAVE.token||0} 代币</small></b><button type="button" class="ws-command" data-workshop-action="iv_roll" ${state.canRoll?'':'disabled'} onclick="workshopIVAction('iv_roll')">${lockCount===rules.stats.length?'六项已锁定':'洗练并自动保存 ↻'}</button></div></section></div></section>`;
 }
 
 let workshopIVPending = null;
@@ -530,7 +593,53 @@ async function workshopSquadAction() {
   }
 }
 
+function cultivationStarPage(girl, own) {
+  const id = girl.id, rules = cultivationRules(), step = growthStarStep(girl,own), limit = growthStarMax();
+  const next = starMilestones(id).find(entry => entry.star === step?.next);
+  const bonus = starGrowthFactors(id).bonuses || {};
+  const mat = MAT_BY_RARITY[girl.rarity], extra = recyclableShards(girl,own);
+  const boosts = Object.entries(bonus).map(([stat,value]) => `<span>${cultivationIcon(stat)}${starStatLabel(stat)} <b>${starBonusLabel(stat,value)}</b></span>`);
+  const costs = step ? [["shards:"+id,step.shards,(own.shards || 0)],[mat,step.material,materialStock(mat)]] : [];
+  const stars = Array.from({length:limit},(_,i) => {
+    const angle = 2 * Math.PI * i / limit;
+    const x = 50 + 42 * Math.sin(angle), y = 50 - 42 * Math.cos(angle);
+    return `<i data-star-index="${i+1}" class="${i<own.star?'lit':''}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%">${cultivationIcon('star')}</i>`;
+  });
+  const pathButton = `<button type="button" class="${step?'':'primary'}" onclick="openCultivationStarRoute()">查看星级路线</button>`;
+  const salvage = extra ? `<button type="button" onclick="confirmShardDecompose('${id}',${extra})">分解多余碎片 ×${extra}</button>` : '';
+  const sources = `<button type="button" onclick="openMaterialSources('shards:${id}')">碎片来源</button>`;
+  const plus = star => '+' + Number(primaryStarBonus(id,star).toFixed(2)) + '%';
+  return `<section class="cp-growth" data-current-star="${own.star}">
+    <div class="cp-star-banner">
+      <div class="cp-track" aria-label="当前 ${own.star} 星">${cultivationIcon('power')}${stars.join('')}</div>
+      <div class="cp-next" data-star-growth>
+        <h3><strong>${own.star}</strong> / ${limit} 星</h3>
+        <b>${next ? `${next.star} 星 · ${esc(next.name || '')} ${esc(next.stat ? starBonusLabel(next.stat,next.percent) : next.description)}` : step ? `下一档 · ${step.next} 星` : '已满星'}</b>
+        ${rules.primary_growth ? `<small>生命、双攻、双防　${plus(own.star)} ${step ? ' → '+plus(step.next) : ''}</small>` : ''}
+      </div>
+    </div>
+    ${boosts.length ? `<h4 class="cp-line">累计加成</h4><div class="cp-boosts">${boosts.join('')}</div>` : ''}
+    ${step ? `<div class="cp-costs">${costs.map(([key,need,have])=>`<button type="button" onclick="openMaterialSources('${key}')">${workshopResourceIcon(key)}<span>${esc(materialName(key))}<b class="${have<need?'short':''}">${have.toLocaleString()} / ${need.toLocaleString()}</b></span></button>`).join('')}
+      </div>` : ''}
+    <div class="cp-actions">${step ? pathButton + `<button type="button" class="primary" data-cultivation-action="star" onclick="starUp('${id}')" ${step.ready?'':'disabled'}>升至 ${step.next} 星</button>` : (salvage || sources) + pathButton}</div>
+    ${step ? `<div class="cp-more">${sources}${salvage}</div>` : ''}</section>`;
+}
+
+function openCultivationStarRoute() {
+  const view = currentWorkshop();
+  if (view?.tab !== 'overview') return;
+  const star = SAVE.girls[view.id].star;
+  const rows = starMilestones(view.id).map(entry => {
+    const next = entry.star === star + 1;
+    return `<li data-star-milestone="${entry.star}" class="${entry.active ? 'lit' : next ? 'next' : ''}">
+      <b>${entry.star} 星</b>${cultivationIcon(entry.stat || 'star')}<span>${esc(entry.name || '')} ${esc(entry.description)}</span>
+      <small>${entry.active ? '已生效 ✓' : next ? '下一档' : '未解锁'}</small></li>`;
+  });
+  showSmartOverlay('星级效果路线',`<ol class="cp-path">${rows.join('')}</ol>`,{kind:'star-route',size:'lg'});
+}
+
 function workshopOverview(girl, own) {
+  if (document.querySelector("#page-cultivation.active")) return cultivationStarPage(girl,own);
   const extra = recyclableShards(girl,own);
   const tabs = workshopTabKeys();
   return `<section class="ws-paper"><small class="ws-kicker">养成 · 升星突破</small><h4>${esc(girl.name)} · ${own.star}星</h4>${starTrainingMarkup(girl.id)}<div class="cultivation-buttons">
@@ -545,11 +654,11 @@ function workshopArchive(girl, own) {
   const attributes = {hp:"生命",atk:"物攻",def:"物防",spAtk:"特攻",spDef:"特防",spd:"速度",cr:"暴击",cd:"暴伤",ehr:"命中",res:"抵抗"};
   const extraSkills = (girl.atlas?.skills || []).filter(entry => ![girl.skills.normal.name,growthRageDefinition(girl).name].includes(entry.name));
   return `<section class="ws-paper ws-archive"><h4>${esc(girl.name)}</h4><p>${esc(girl.desc)}</p>
-    <div class="ws-stats">${Object.entries(attributes).map(([stat,name]) => `<span>${name}<b>${(stats[stat] || 0).toLocaleString()}${["cr","cd"].includes(stat) ? "%" : ""}</b></span>`).join("")}</div>
+    ${document.querySelector("#page-cultivation.active") ? cultivationStats(girl.id,true) : `<div class="ws-stats">${Object.entries(attributes).map(([stat,name]) => `<span>${name}<b>${(stats[stat] || 0).toLocaleString()}${["cr","cd"].includes(stat) ? "%" : ""}</b></span>`).join("")}</div>`}
     <div class="ws-skills"><article><h4>普攻 · ${esc(girl.skills.normal.name)}</h4><p>${esc(girl.skills.normal.desc)}</p></article>
       ${extraSkills.map(entry => `<article><h4>${esc(entry.type || "技能")} · ${esc(entry.name)}</h4><p>${esc(entry.text || entry.description || "")}</p></article>`).join("")}
       <article><h4>怒气 · ${esc(skill.name)}</h4><p>${esc(skill.desc)}</p></article>
-    </div><button type="button" class="ws-command" onclick="openCodex('${girl.id}')">完整图鉴与技能预演 ›</button></section>`;
+    </div><button type="button" class="ws-command" onclick="openCodex('${girl.id}')">完整图鉴与技能预演 ›</button>${document.querySelector('#page-cultivation.active') ? '<button class="ws-command" type="button" onclick="openCultivationFormation()">调整出战布阵</button>' : ''}</section>`;
 }
 
 function workshopWeapon(girl, own) {
@@ -568,6 +677,7 @@ function renderCultivation(selectedId) {
   const id = cultivationRoster()[0]?.id;
   if (id && workshopRules()) return openWorkshop(id);
   page.innerHTML = `<div class="cultivation-empty"><h2>角色培养</h2><p>${id ? "等待培养规则同步" : "召唤伙伴后即可开始培养"}</p>
+    <button type="button" class="ws-command" onclick="nav('page-home')">返回首页</button>
     <button type="button" class="ws-command" onclick="nav('page-gacha')">前往召唤</button>
     <button type="button" class="ws-command" onclick="openWorkshopRecovery()">分解与重生</button></div>`;
 }
@@ -584,32 +694,76 @@ function filterCultivationRoster(query) {
   roster.querySelector("[role=status]").hidden = matches > 0;
 }
 
-function cultivationPageMarkup(view, girl, own, content, readyMap, delta) {
-  const cards = cultivationRoster();
-  const portraits = cards.map(card => `<button type="button" title="${esc(card.name)}" aria-label="${esc(card.name)}" data-workshop-hero="${card.id}" aria-pressed="${card.id === girl.id}" onclick="switchWorkshopHero('${card.id}')"><img src="${esc(card.img)}" loading="lazy" alt="" draggable="false"></button>`).join("");
-  const tabs = workshopTabKeys();
-  const actions = tabs.map(tab => {
-    const icon = workshopSectionIcon(tab);
-    const selected = view.tab === tab;
-    return `<button type="button" class="rail-tab ${selected ? 'is-active' : ''} ${readyMap[tab] ? 'has-dot' : ''}" data-workshop-tab="${tab}" aria-pressed="${selected}" onclick="selectWorkshopTab('${tab}')">
-      <span class="rail-tab-ic"><img src="${icon}" alt=""></span><span class="rail-tab-copy"><b>${esc(workshopTabName(tab))}</b></span>
-    </button>`;
-  }).join("");
-  return `${workshopSanctumHeader(view,girl,own,true)}
-  <div class="hero-workshop ws-frame anime-workshop-grid cultivation-frame" data-workshop-frame data-cultivation-card="${girl.id}" data-tab="${view.tab}">
-    <aside class="cultivation-roster" aria-label="选择伙伴">
-      <input type="search" class="cultivation-search" aria-label="搜索伙伴" placeholder="搜索" oninput="filterCultivationRoster(this.value)">
-      <div class="cultivation-portraits">${portraits}<small role="status" hidden>未找到</small></div>
-    </aside>
-    <div class="cultivation-center">
-      ${workshopCardPanel(girl,own,readyMap,delta)}
-      <section class="ws-work-pane" data-workshop-pane>
-        <div class="ws-pane-top"><div class="ws-pane-heading"><img class="ws-pane-ic" src="${workshopSectionIcon(view.tab)}" alt=""><h2 class="ws-pane-title">${esc(workshopTabName(view.tab))}</h2></div><span class="cultivation-current">${esc(girl.name)} · Lv.${own.level}</span></div>
-        <div class="ws-pane-body">${content}</div>
-      </section>
-    </div>
-    <aside class="ws-rail"><nav class="ws-modules anime-rail-nav" aria-label="角色培养项目">${actions}</nav></aside>
-  </div>`;
+const CULTIVATION_GROUPS = [
+  {name:"养成", icon:"star", tabs:["overview","upgrade","training","effort","talent","potential","individual"]},
+  {name:"技能", icon:"atk", tabs:["skills","awakening"]},
+  {name:"装备", icon:"def", tabs:["weapon","carry","curios","sigil","gems","chips"]},
+  {name:"档案", icon:"archive", tabs:["archive","bonds"]}
+];
+const CULTIVATION_AXES = ["hp","atk","def","spAtk","spDef","spd"];
+function cultivationIcon(key) {
+  return `<img class="cp-icon" src="assets/ui/module-replica/cultivation/${key}.webp" alt="">`;
+}
+
+function cultivationStats(id, extended = false) {
+  const stats = finalStats(id);
+  const axes = extended ? [...CULTIVATION_AXES, "cr", "cd", "ehr", "res"] : CULTIVATION_AXES;
+  return `<dl class="cp-stats">${axes.map(key => {
+    const value = stats[key] ?? 0, unit = ["cr","cd"].includes(key) ? "%" : "";
+    const full = value.toLocaleString() + unit;
+    const compact = !extended && value >= 10000000 ? formatCurrency(value) : full;
+    const size = compact.length > 8 ? "is-wide" : compact.length > 6 ? "is-long" : "";
+    return `<div data-stat="${key}"><dt>${cultivationIcon(key)}${starStatLabel(key)}</dt><dd class="${size}" title="${esc(full)}">${esc(compact)}</dd></div>`;
+  }).join("")}</dl>`;
+}
+
+function cultivationStage(girl, own, delta) {
+  const element = ELEM[girl.elem], power = powerOf(girl.id);
+  const role = {sdps:"突击",adps:"群攻",support:"辅助",tank:"守护",heal:"治疗"}[girl.role] || girl.role;
+  const name = `${element?.name || ""}系 · ${role}`;
+  return `<aside class="cp-stage" data-workshop-portrait="${girl.id}">
+    <img class="cp-figure" src="${esc(girl.battleImg || girl.img)}" alt="${esc(girl.name)}" draggable="false">
+    <div class="cp-identity"><strong>${esc(girl.rarity)}</strong><h2>${esc(girl.name)}</h2>
+      <button type="button" title="${esc(name)} · 下一位角色" aria-label="下一位角色" onclick="cycleWorkshopHero(1)">›</button>
+      <b data-workshop-level>Lv.${own.level}</b></div>
+    <div class="cp-stars" aria-label="${own.star} 星"><span class="${own.star > 6 ? 'high' : ''}" aria-hidden="true">${"★".repeat(own.star)}</span><b>${own.star}星</b></div>
+    <div class="cp-meta">${esc(name)} ${typeof trainingGradeTag === 'function' ? trainingGradeTag(own) : ''}</div>
+    <div class="cp-rating"><div class="cp-power">${cultivationIcon('power')}战力 <strong title="${power.toLocaleString()}">${power >= 10000000 ? formatCurrency(power) : power.toLocaleString()}</strong>${delta ? `<em aria-live="polite">+${delta.toLocaleString()}</em>` : ''}</div>
+      <button type="button" onclick="selectWorkshopTab('archive')">${cultivationIcon('stats')}属性详情</button>
+      ${cultivationStats(girl.id)}</div>
+  </aside>`;
+}
+
+function cultivationHeader(girl) {
+  const wallets = ['gold','token'].map(id => `<button type="button" class="cp-wallet" onclick="openMaterialSources('${id}')" aria-label="获取${esc(materialName(id))}"><img src="assets/ui/items/${id}.webp" alt="">${formatCurrency(SAVE[id] || 0)}<b>＋</b></button>`);
+  return `<header class="cp-head"><button type="button" class="cp-back" aria-label="返回首页" onclick="nav('page-home')"><span>角色培养</span></button>
+    ${wallets.join('')}
+    <button class="hud-action-btn is-loadout" type="button" onclick="openQuickLoadoutSubmodal('${girl.id}')">${cultivationIcon('def')}全身装配</button>
+    <button class="hud-action-btn is-supply" type="button" onclick="openCultivationSupplies()">${cultivationIcon('archive')}培养物资</button>
+    <button class="hud-action-btn is-recovery" type="button" data-workshop-recovery onclick="openWorkshopRecovery()">♻ 分解与重生</button></header>`;
+}
+
+function cultivationBook(view, content, readyMap) {
+  const available = workshopTabKeys(), groups = CULTIVATION_GROUPS.map(group => ({...group, tabs:group.tabs.filter(key => available.includes(key))})).filter(group => group.tabs.length);
+  const active = groups.find(group => group.tabs.includes(view.tab)) || groups[0];
+  const labels = {weapon:"武器",gems:"宝石",skills:"技能加点",talent:"角色觉醒",individual:"洗练",archive:"角色档案"};
+  return `<section class="ws-work-pane" data-workshop-pane>
+    <nav class="cp-groups" aria-label="培养分类">${groups.map(group => `<button type="button" aria-pressed="${active===group}" class="${group.tabs.some(key=>readyMap[key])?'cp-ready':''}" onclick="selectWorkshopTab('${active===group ? view.tab : group.tabs[0]}')">${cultivationIcon(group.icon)}${group.name}</button>`).join("")}</nav>
+    <div class="cp-paper"><nav class="ws-rail" aria-label="培养项目">${groups.map(group => `<div ${active===group?'':'hidden'}>${group.tabs.map(tab => `<button type="button" class="${readyMap[tab]?'cp-ready':''}" data-workshop-tab="${tab}" aria-pressed="${tab===view.tab}" onclick="selectWorkshopTab('${tab}')">${labels[tab] || workshopTabName(tab)}</button>`).join("")}</div>`).join('')}</nav>
+    <div class="ws-pane-body">${content}</div></div></section>`;
+}
+
+function cultivationPageMarkup(view, girl, roster, header, stage, book) {
+  const portraits = roster.map(card => `<button type="button" title="${esc(card.name)}" aria-label="${esc(card.name)}" data-workshop-hero="${card.id}" aria-pressed="${card.id === girl.id}" onclick="switchWorkshopHero('${card.id}')"><img src="${esc(card.img)}" loading="lazy" alt="" draggable="false"></button>`).join("");
+  return `${header}
+    <div class="hero-workshop cultivation-frame" data-workshop-frame data-cultivation-card="${girl.id}" data-tab="${view.tab}">
+      <aside class="cultivation-roster" aria-label="选择伙伴">
+        <input type="search" class="cultivation-search" aria-label="搜索伙伴" placeholder="⌕ 搜索" oninput="filterCultivationRoster(this.value)">
+        <div class="cultivation-portraits">${portraits}<small role="status" hidden>未找到</small></div>
+      </aside>
+      ${stage}
+      <div class="cultivation-center">${book}</div>
+    </div>`;
 }
 
 function paintWorkshop(focusSelector) {
@@ -632,7 +786,7 @@ function paintWorkshop(focusSelector) {
     case "archive": content=workshopArchive(girl,own); break;
     case "bonds": content=collectionMarkup(girl.id,own); break;
     case "talent": content = `<div class="ws-paper ws-specialty">${roleAwakeningMarkup(view.id, own)}</div>`; break;
-    case "sigil": content = `<div class="ws-paper ws-specialty">${sigilEquipmentMarkup(view.id, own)}</div>`; break;
+    case "sigil": content = `<div class="ws-paper ws-specialty">${!own.sigil && document.querySelector('#page-cultivation.active') ? `<button type="button" class="cp-shrine cp-seal" onclick="openSigilPicker('${view.id}')"><b>＋</b><span>尚未装备灵印</span></button>` : ''}${sigilEquipmentMarkup(view.id, own)}</div>`; break;
     default: content = workshopOverview(girl, own) + (typeof cardExchangeCommands === "function" ? cardExchangeCommands(girl, own) : "") + `<details class="ws-paper ws-source-drawer"><summary>获取来源 · ${esc(girl.name)}</summary><p>${esc(cardSourceDescription(girl))}</p>${own.copies > 0 ? `<button type="button" class="ws-command" onclick="recycleWorldCopy('${girl.id}')">留存整卡 ×${own.copies} · 分解 1 张为 ${girl.dupGain} 枚专属碎片</button>` : ""}</details>`;
   }
   if (["gems","chips","curios"].includes(view.tab)) content = workshopArtifactLayout(view,girl,content);
@@ -660,26 +814,24 @@ function paintWorkshop(focusSelector) {
   if (page) {
     const query = SAVE.girls[previous?.dataset.cultivationCard]?.star ? page.querySelector(".cultivation-search")?.value || "" : "";
     const rosterOffset = page.querySelector(".cultivation-portraits")?.scrollTop || 0;
-    const railOffset = page.querySelector(".ws-rail")?.scrollTop || 0;
-    const center = page.querySelector(".cultivation-center");
-    const previousTop = center?.scrollTop || 0;
-    const paneTop = center ? center.querySelector(".ws-work-pane").offsetTop : 0;
-    const requestedTab = focusSelector?.startsWith('[data-workshop-tab=');
-    page.innerHTML = cultivationPageMarkup(view,girl,own,content,readyMap,powerDelta);
-    page.querySelector(".cultivation-search").value = query;
-    if (query) filterCultivationRoster(query);
-    page.querySelector(".cultivation-portraits").scrollTop = rosterOffset;
-    page.querySelector(".ws-rail").scrollTop = railOffset;
-    const activeTab = page.querySelector('[data-workshop-tab][aria-pressed="true"]');
-    if (!previous || previous.dataset.tab !== view.tab) activeTab?.scrollIntoView?.({block:"nearest"});
-    const newCenter = page.querySelector(".cultivation-center");
-    const detailTop = newCenter.querySelector(".ws-work-pane").offsetTop;
-    if (requestedTab || previous && previous.dataset.tab !== view.tab) newCenter.scrollTop = detailTop;
-    else if (center && previousTop >= paneTop - 1) newCenter.scrollTop = detailTop + previousTop - paneTop;
-    else newCenter.scrollTop = previousTop;
-    if (!previous) page.querySelector('[data-workshop-hero][aria-pressed="true"]')?.scrollIntoView?.({block:"nearest"});
+    const header = cultivationHeader(girl), stage = cultivationStage(girl,own,powerDelta);
+    const roster = cultivationRoster(), order = roster.map(card => card.id).join(",");
+    const book = cultivationBook(view,content,readyMap);
+    // Keep the portrait and search in place while the confirmed character data is unchanged.
+    const snapshot = previous?.cultivationSnapshot;
+    if (snapshot && previous.parentElement === page && snapshot.header === header && snapshot.stage === stage && snapshot.order === order) {
+      previous.dataset.tab = view.tab;
+      previous.querySelector('.cultivation-center').innerHTML = book;
+    } else {
+      page.innerHTML = cultivationPageMarkup(view,girl,roster,header,stage,book);
+      page.querySelector('.cultivation-frame').cultivationSnapshot = {header,stage,order};
+      page.querySelector(".cultivation-search").value = query;
+      if (query) filterCultivationRoster(query);
+      page.querySelector(".cultivation-portraits").scrollTop = rosterOffset;
+      if (previous?.dataset.cultivationCard !== view.id) page.querySelector('[data-workshop-hero][aria-pressed="true"]')?.scrollIntoView?.({block:"nearest"});
+    }
   } else {
-    showModal(`<h3 class="workshop-modal-title sr-only">角色培养舱</h3>${workshopSanctumHeader(view,girl,own)}<div class="hero-workshop ws-frame anime-workshop-grid" data-workshop-frame data-cultivation-card="${girl.id}" data-tab="${view.tab}">${workshopCardPanel(girl,own,readyMap,powerDelta)}<section class="ws-work-pane" data-workshop-pane>${workshopSubTabs(view,readyMap)}<div class="ws-pane-body">${content}</div></section><aside class="ws-rail" aria-label="角色培养五大模块">${workshopModuleRail(view,readyMap)}</aside></div>`);
+    showModal(`<h3 class="workshop-modal-title sr-only">角色培养舱</h3>${workshopSanctumHeader(girl)}<div class="hero-workshop ws-frame anime-workshop-grid" data-workshop-frame data-cultivation-card="${girl.id}" data-tab="${view.tab}">${workshopCardPanel(girl,own,readyMap,powerDelta)}<section class="ws-work-pane" data-workshop-pane>${workshopSubTabs(view,readyMap)}<div class="ws-pane-body">${content}</div></section><aside class="ws-rail" aria-label="角色培养五大模块">${workshopModuleRail(view,readyMap)}</aside></div>`);
     document.querySelector("#modal-box .mb-scroll").scrollTop = offset;
   }
   const workshop = visibleWorkshop();
@@ -845,6 +997,22 @@ function workshopQuickSlotOps(view, own) {
   return `<button type="button" class="art-chip-btn ${info.locked ? "is-on" : ""}" data-quick-slot-action="chip_lock" onclick="${lockCall}">${info.locked ? "🔓 解除保护" : "🔒 锁定保护"}</button><button type="button" class="art-chip-btn is-ghost" data-quick-slot-action="chip_remove" onclick="${removeCall}" ${info.locked ? "disabled" : ""}>卸下芯片</button>`;
 }
 
+function cultivationArtifactPage(view, label, dial, slots, quickOps, details) {
+  const {id,tab,slot} = view, curio = tab === 'curios', selected = slots[slot-1];
+  const count = curio ? (SAVE.squad || []).filter(key => curioIdentity(SAVE.girls[key]?.curio)).length : slots.filter(s=>s.hasItem).length;
+  const unit = tab === 'gems' ? '孔' : '槽';
+  const funds = {gems:['gem_dust','gem_xp_bank'],chips:['chip_dust','chip_shard','chip_xp_bank'],curios:['curio_stub','curio_xp_bank']}[tab];
+  const action = (mode,text) => `<button type="button" class="${mode==='equip'?'primary':''}" onclick="openArtifactSubmodal('${id}','${tab}',${slot},'${mode}')">${text}</button>`;
+  const heading = curio ? '<h4>奇物圣匣</h4>' : `<h4>${slot} 号${unit}</h4><b>${esc(selected.short)}${selected.locked ? ' · 已保护' : ''}</b>`;
+  const info = `<section class="cp-slot">${heading}
+    <p>${curio ? '队伍奇物共鸣' : '已装配'} <strong>${count} / ${curio ? SAVE.squad?.length || 6 : slots.length}</strong></p>
+    <dl>${funds.map(key=>`<div><dt>${esc(key.endsWith('_bank')?'储备经验':materialName(key))}</dt><dd>${materialStock(key).toLocaleString()}</dd></div>`).join('')}</dl>
+    <div class="art-quick-ops">${quickOps}</div>${curio ? '<button type="button" class="ws-command" onclick="openCultivationFormation()">调整布阵</button>' : `<button type="button" class="ws-command" onclick="autoEquipHeroArtifacts('${id}','${tab}')">一键填满空位</button>`}</section>`;
+  return `<section class="cp-artifact"><div class="cp-display">${dial}${info}</div>
+    <div class="cp-actions">${action('manage','工坊管理')}${action('draw',label+'召唤')}${action('equip','选装'+label)}</div>
+    <div class="ws-cultivation-only">${details}</div></section>`;
+}
+
 function workshopArtifactLayout(view,girl,content) {
   const template=document.createElement('template');template.innerHTML=content;
   const fragment=template.content,inventory=[],management=[],actions=[];
@@ -876,8 +1044,8 @@ function workshopArtifactLayout(view,girl,content) {
   if(selectedPreview){management.unshift(selectedPreview.outerHTML);selectedPreview.remove();}
   const title=`${label}${view.tab==='curios'?'槽':` · ${view.slot}号槽`}`;
   const slotMetas=workshopSlotMetaList(view,own);
-  const slots=view.tab==='curios'?'':`<nav class="ws-manager-slots" aria-label="切换装配槽位">${slotMetas.map(m=>`<button type="button" data-workshop-slot="${m.slot}" ${m.quality?`data-artifact-quality="${esc(m.quality)}"`:''} aria-pressed="${view.slot===m.slot}" onclick="selectWorkshopSlot(${m.slot})"><b>${m.slot}号槽</b><small>${m.locked?'🔒 ':''}${esc(m.short)}</small></button>`).join('')}</nav>`;
   if(view.inventoryOpen){
+    const slots=view.tab==='curios'?'':`<nav class="ws-manager-slots" aria-label="切换装配槽位">${slotMetas.map(m=>`<button type="button" data-workshop-slot="${m.slot}" ${m.quality?`data-artifact-quality="${esc(m.quality)}"`:''} aria-pressed="${view.slot===m.slot}" onclick="selectWorkshopSlot(${m.slot})"><b>${m.slot}号槽</b><small>${m.locked?'🔒 ':''}${esc(m.short)}</small></button>`).join('')}</nav>`;
     const compare=workshopCompareMarkup(view,own);
     const tierFilter=view.inventoryTierFilter||'all';
     const filterBar=`<div class="art-inv-filters" role="toolbar" aria-label="库存快捷筛选">
@@ -891,15 +1059,20 @@ function workshopArtifactLayout(view,girl,content) {
     </div>`;
     return `<section class="ws-slot-manager" data-slot-inventory="${view.tab}"><header><div><small>SLOT INVENTORY</small><h4>${title} · 装配与管理</h4></div><button type="button" class="ws-command" onclick="workshopInventory(false)">← 返回当前培养</button></header>${slots}${compare.html}<div class="art-inv-toolbar"><label class="ws-inventory-search">筛选库存<input type="search" value="${esc(view.inventoryQuery||'')}" placeholder="输入名称、品质或属性" oninput="filterWorkshopInventory(this.value)"><output data-inventory-count aria-live="polite"></output></label>${filterBar}</div><div class="ws-slot-manager-grid"><div class="ws-slot-bag-col">${inventory.join('')}<p data-inventory-empty hidden>没有匹配的物品，试试切换上方品质档位或清空关键词。</p><div class="ws-actions art-slot-actions"><button type="button" class="ws-command is-accent" data-equip-and-return onclick="equipAndReturnWorkshop()" ${compare.canEquip?'':'disabled'}>⚡ 装入并返回培养</button>${actions.join('')}</div></div><div class="ws-slot-operations">${management.join('')}</div></div></section>`;
   }
-  const quickSlots=slotMetas.length?`<nav class="art-quick-slots" aria-label="免跳屏快速切槽培养">${slotMetas.map(m=>`<button type="button" class="art-quick-slot ${m.open?'':'is-closed'} ${m.hasItem?'is-filled':''}" data-quick-slot="${m.slot}" ${m.quality?`data-artifact-quality="${esc(m.quality)}"`:''} aria-pressed="${view.slot===m.slot}" onclick="focusWorkshopSlot(${m.slot})"><b>${m.slot}${view.tab==='gems'?'孔':'槽'}</b><small>${m.locked?'🔒':''}${esc(m.short)}</small></button>`).join('')}</nav>`:'';
   const quickOps=workshopQuickSlotOps(view,own);
   view._cachedSubmodalParts={tab:view.tab,slot:view.slot,inventory,management,actions};
+  if (document.querySelector("#page-cultivation.active")) return cultivationArtifactPage(view,label,dial,slotMetas,quickOps,template.innerHTML);
+  const quickSlots=slotMetas.length?`<nav class="art-quick-slots" aria-label="免跳屏快速切槽培养">${slotMetas.map(m=>`<button type="button" class="art-quick-slot ${m.open?'':'is-closed'} ${m.hasItem?'is-filled':''}" data-quick-slot="${m.slot}" ${m.quality?`data-artifact-quality="${esc(m.quality)}"`:''} aria-pressed="${view.slot===m.slot}" onclick="focusWorkshopSlot(${m.slot})"><b>${m.slot}${view.tab==='gems'?'孔':'槽'}</b><small>${m.locked?'🔒':''}${esc(m.short)}</small></button>`).join('')}</nav>`:'';
   return `<div class="ws-slot-layout"><section class="ws-slot-visual"><small>${view.tab==='chips'?'CIRCUIT ARRAY':view.tab==='gems'?'ASTRAL SOCKETS':'CURIO ARCHIVE'}</small><h4>${view.tab==='chips'?'六方芯片阵列':view.tab==='gems'?'九曜宝石星环':'奇物圣匣封存'}</h4>${dial}<div class="ws-visual-subbtns"><button type="button" class="ws-command is-accent" onclick="openArtifactSubmodal('${view.id}','${view.tab}',${view.slot||1},'equip')">📦 选装 / 更换</button><button type="button" class="ws-command" onclick="openArtifactSubmodal('${view.id}','${view.tab}',${view.slot||1},'manage')">🛠️ 分解与工坊</button><button type="button" class="ws-command" onclick="openArtifactSubmodal('${view.id}','${view.tab}',${view.slot||1},'draw')">✦ 召唤获取</button></div><p>${view.tab==='curios'?'所有选装、分解转码与寄存抽取均在子弹窗内完成，不跳离当前页面':'点击星环孔位切换当前槽位；再次点击或点上方按钮弹出选装子弹窗'}</p></section><div class="ws-cultivation-only"><header class="ws-slot-title"><div><h4>${title} · 当前装配培养</h4></div><div class="art-quick-ops">${quickOps}<button type="button" class="art-chip-btn is-accent" onclick="openArtifactSubmodal('${view.id}','${view.tab}',${view.slot||1},'equip')">📦 选装切换</button><button type="button" class="art-chip-btn" onclick="openArtifactSubmodal('${view.id}','${view.tab}',${view.slot||1},'manage')">🛠️ 工坊管理</button><button type="button" class="art-chip-btn" onclick="openArtifactSubmodal('${view.id}','${view.tab}',${view.slot||1},'draw')">✦ 召唤</button></div></header>${quickSlots}${template.innerHTML}</div></div>`;
 }
 
 function workshopEntry(id) {
   const girl = GIRLS.find(entry => entry.id === id), own = SAVE.girls[id];
-  return `<section class="ws-entry" id="growth-cultivation"><div><small class="ws-kicker">星霜工坊</small><h3>${esc(girl.name)} · 角色培养</h3><p>${own.star}/${growthStarMax()} 星 · 专武 +${own.weapon_level || 0} · 潜能 ${own.potential || 0}/${cultivationRules().potential_stars.length}</p></div><div class="ws-entry-actions">${workshopTabKeys().map(key => `<button type="button" class="ws-command" onclick="openWorkshop('${id}','${key}')">${workshopTabName(key)}</button>`).join("")}</div></section>`;
+  const tabs = workshopTabKeys();
+  const summary = [own.star + "/" + growthStarMax() + " 星"];
+  if (tabs.includes("weapon")) summary.push("专武 +" + (own.weapon_level || 0));
+  if (tabs.includes("potential")) summary.push("潜能 " + (own.potential || 0) + "/" + cultivationRules().potential_stars.length);
+  return `<section class="ws-entry" id="growth-cultivation"><div><small class="ws-kicker">星霜工坊</small><h3>${esc(girl.name)} · 角色培养</h3><p>${summary.join(" · ")}</p></div><div class="ws-entry-actions">${tabs.map(key => `<button type="button" class="ws-command" onclick="openWorkshop('${id}','${key}')">${workshopTabName(key)}</button>`).join("")}</div></section>`;
 }
 
 function drawPoolState() {
@@ -926,6 +1099,7 @@ function returnFromArtifactDraw() {
 }
 
 function selectDrawPool(pool) {
+  if (window.HarborAccess?.feature(pool) === false) return;
   if (!requireGame() || !["heroes","world","gems","chips","gold","curios"].includes(pool) || ["gems","chips"].includes(pool) && !workshopRules() || pool === "curios" && !Store.profile?.curios?.enabled || pool === "world" && typeof renderWorldPool !== "function") return;
   const state = drawPoolState();
   state.returnTo = null;
@@ -1024,7 +1198,7 @@ function artifactPoolItems(pool, quality, band = "") {
 function renderArtifactPool() {
   const artifacts = !!workshopRules(), world = typeof renderWorldPool === "function", gold = typeof renderGoldDraw === "function", enabled = artifacts || world || gold;
   const state = drawPoolState();
-  if (state.id === "curios" && !Store.profile?.curios?.enabled) {
+  if (window.HarborAccess?.feature(state.id) === false || state.id === "curios" && !Store.profile?.curios?.enabled) {
     state.id = "heroes"; state.drops = []; state.loot = []; state.returnTo = null;
   }
   const pool = state.id;
@@ -1079,7 +1253,7 @@ function renderArtifactPool() {
         sub: Store.profile?.gold_draw ? `剩余 ${Math.max(0, Store.profile.gold_draw.daily_limit - (SAVE?.daily?.gold_draws || 0))}/${Store.profile.gold_draw.daily_limit}` : "每日轮盘",
       }] : []),
     ];
-    tabs.innerHTML = poolEntries.map(entry => `<button type="button" class="pool-tab-card${entry.tag === "今日免费" ? " has-free" : ""}" data-draw-pool="${entry.key}" aria-pressed="${pool === entry.key}" onclick="selectDrawPool('${entry.key}')">
+    tabs.innerHTML = poolEntries.filter(entry=>window.HarborAccess?.feature(entry.key)!==false).map(entry => `<button type="button" class="pool-tab-card${entry.tag === "今日免费" ? " has-free" : ""}" data-draw-pool="${entry.key}" aria-pressed="${pool === entry.key}" onclick="selectDrawPool('${entry.key}')">
       <img class="pool-tab-ic" src="${entry.icon}" alt="" aria-hidden="true">
       <span class="pool-tab-copy">
         <b>${entry.label}</b>
@@ -1203,7 +1377,7 @@ function renderWorkshopBag() {
 
 function workshopNavigation(view) {
   const active = workshopModule(view.tab), available = workshopTabKeys();
-  return `<nav class="ws-modules" aria-label="角色培养五大模块" onkeydown="workshopModuleKey(event)">${Object.entries(WORKSHOP_MODULES).map(([key,module]) => `<button type="button" data-workshop-module="${key}" aria-pressed="${key === active}" onclick="selectWorkshopModule('${key}')"><img src="assets/gen/ui-${module.icon}.webp" alt=""><span>${module.name}</span></button>`).join("")}</nav><nav class="ws-module-sections" aria-label="${WORKSHOP_MODULES[active].name}内容">${WORKSHOP_MODULES[active].tabs.filter(tab => available.includes(tab)).map(tab => `<button type="button" data-workshop-tab="${tab}" aria-pressed="${tab === view.tab}" onclick="selectWorkshopTab('${tab}')">${esc(workshopTabName(tab))}</button>`).join("")}</nav>`;
+  return `<nav class="ws-modules" aria-label="角色培养五大模块" onkeydown="workshopModuleKey(event)">${Object.entries(WORKSHOP_MODULES).filter(([,module])=>module.tabs.some(tab=>available.includes(tab))).map(([key,module]) => `<button type="button" data-workshop-module="${key}" aria-pressed="${key === active}" onclick="selectWorkshopModule('${key}')"><img src="assets/gen/ui-${module.icon}.webp" alt=""><span>${module.name}</span></button>`).join("")}</nav><nav class="ws-module-sections" aria-label="${WORKSHOP_MODULES[active].name}内容">${WORKSHOP_MODULES[active].tabs.filter(tab => available.includes(tab)).map(tab => `<button type="button" data-workshop-tab="${tab}" aria-pressed="${tab === view.tab}" onclick="selectWorkshopTab('${tab}')">${esc(workshopTabName(tab))}</button>`).join("")}</nav>`;
 }
 function workshopResourceIcon(id) {
   if (typeof itemIcon === "function") return itemIcon(id);
@@ -1224,7 +1398,12 @@ function materialName(id) {
 }
 function materialSources(id) {
   const profile = Store.profile || {}, sources = [], seen = new Set();
-  const add = (key,name,note,target,value="") => { if (!seen.has(key)) { seen.add(key); sources.push({key,name,note,target,value}); } };
+  const add = (key,name,note,target,value="") => {
+    const routes = {world:"world",guild:"fleet",draw:value==="heroes"?"gacha":value,bag:value==="sigils"?"sigil":"bag",page:String(value).replace(/^page-/,""),voyage:"resources",stage:profile.voyage?.stages?.[value]?.kind,mode:value,shop:({card:"recovery",expedition:"modes",arena:"arena",adventure:"adventure",tower:"tower"})[value]||"shop"};
+    const feature=routes[target];
+    if (window.HarborAccess?.feature(feature==="rift" || target==="mode" && value==="nightmare"?"sigil":feature)===false) return;
+    if (!seen.has(key)) { seen.add(key); sources.push({key,name,note,target,value}); }
+  };
   for (const offer of profile.market?.offers || []) if (offer.resource === id) add("shop:"+offer.shop, ({token:"代币商店",arena:"竞技场商店",dungeon:"副本商店",expedition:"远征商店"})[offer.shop] || "补给商店", "兑换物资 · 本期库存与开放条件以商店为准", "shop", offer.shop);
   for (const offer of profile.guild?.shop || []) if (offer.resource === id) add("guild:shop","公会商店",`公会 Lv.${offer.level} 解锁 · 公会币兑换`,"guild","shop");
   for (const key of profile.voyage?.resources || []) {
@@ -1291,7 +1470,7 @@ function openMaterialSources(id) {
   materialReturn = {epoch:Store.sessionEpoch,page:document.body.dataset.page,material:id,workshop:visible && currentWorkshop() ? {...currentWorkshop()} : null};
   const sources = materialSources(id);
   if (typeof showSmartOverlay === 'function' && visible) {
-    return showSmartOverlay(`${materialName(id)} · 获取途径`, `<div class="subm-body-pad"><div class="material-source-list">${sources.map(source => `<button type="button" data-material-destination="${esc(source.key)}" onclick="followMaterialSource('${esc(id)}','${esc(source.key)}')"><b>${esc(source.name)}</b><span>${esc(source.note)}</span><i aria-hidden="true">›</i></button>`).join('') || `<p>${esc(Store.profile?.items?.items?.[id]?.source || '当前没有开放的获取途径。')}</p>`}</div><button type="button" class="ws-command" onclick="closeSubmodal()">返回培养</button></div>`, {kind:'material-sources',girlId:currentWorkshop()?.id});
+    return showSmartOverlay(`${materialName(id)} · 获取途径`, `<div class="subm-body-pad"><div class="cp-material">${workshopResourceIcon(id)}${esc(materialName(id))}　持有 ${materialStock(id).toLocaleString()}</div><div class="material-source-list">${sources.map(source => `<button type="button" data-material-destination="${esc(source.key)}" onclick="followMaterialSource('${esc(id)}','${esc(source.key)}')"><b>${esc(source.name)}</b><span>${esc(source.note)}</span><i aria-hidden="true">›</i></button>`).join('') || `<p>${esc(Store.profile?.items?.items?.[id]?.source || '当前没有开放的获取途径。')}</p>`}</div><button type="button" class="ws-command" onclick="closeSubmodal()">返回培养</button></div>`, {kind:'material-sources',size:'lg',girlId:currentWorkshop()?.id});
   }
   showModal(`<h3>${esc(materialName(id))} · 获取途径</h3><div class="material-source-list">${sources.map(source => `<button type="button" data-material-destination="${esc(source.key)}" onclick="followMaterialSource('${esc(id)}','${esc(source.key)}')"><b>${esc(source.name)}</b><span>${esc(source.note)}</span><i aria-hidden="true">›</i></button>`).join("") || `<p>${esc(Store.profile?.items?.items?.[id]?.source || "当前没有开放的获取途径。")}</p>`}</div><button type="button" class="ws-command" onclick="returnToMaterialWorkshop()">返回培养</button>`);
 }
@@ -1359,9 +1538,9 @@ function workshopMissingMaterials(view,girl,own) {
   if (view.tab === "overview") { const step = growthStarStep(girl,own); if (step) merge({[mat]:step.material,["shards:"+girl.id]:step.shards}); if (own.level < cardLevelLimit()) merge({training_manual:1}); }
   if (view.tab === "upgrade" && own.level < cardLevelLimit()) merge(Object.fromEntries((upgradeRules()?.materials || []).map(item => [item.id,1])));
   if (view.tab === "weapon") {
-    if (Store.profile.equipment) { const q = atelierGearQuote(girl.id,view.gear || "weapon"), e = Store.profile.equipment; merge({[q.slot.level_mat]:q.levelCost,[e.star_mat]:q.starCost,[e.star_mark_mat]:q.markCost}); }
+    if (Store.profile.equipment) { const q = atelierGearQuote(girl.id,view.gear || "weapon"), e = Store.profile.equipment; merge({[q.slot.level_mat]:q.levelCost}); if(window.HarborAccess?.feature("gearStar")!==false) merge({[e.star_mat]:q.starCost,[e.star_mark_mat]:q.markCost}); }
     else merge({forge_ore:rules.weapon_ore[own.weapon_level || 0]});
-    if (!Store.profile.equipment || (view.gear || "weapon") === "weapon") merge({weapon_core:rules.weapon_cores[own.weapon_awake || 0],forge_ore:(own.weapon_level || 0) >= rules.weapon_rune_level ? rules.weapon_rune_ore : 0});
+    if (window.HarborAccess?.feature("weaponAwake")!==false && (!Store.profile.equipment || (view.gear || "weapon") === "weapon")) merge({weapon_core:rules.weapon_cores[own.weapon_awake || 0],forge_ore:window.HarborAccess?.feature("rune")!==false && (own.weapon_level || 0) >= rules.weapon_rune_level ? rules.weapon_rune_ore : 0});
   }
   if (["gems","chips"].includes(view.tab)) {
     const info = workshopSlotInfo(view);
@@ -1396,7 +1575,8 @@ function workshopTabReadyMap(girl, own) {
       const cost = Store.profile.progression.rules.awakening_costs[rank - 1];
       return own.level >= 30 + rank * 10 && own.star >= rank + 2 && (SAVE.progression.trial_wins?.[girl.id] || 0) >= rank && (SAVE.progression.marks || 0) >= cost;
     })());
-    ready.potential = Boolean(typeof cultivationOptions === "function" && cultivationOptions(girl.id).some(o => o.action === "potential_unlock" && o.ready));
+    ready.potential = Boolean(typeof cultivationOptions === "function" && cultivationOptions(girl.id).some(o => o.action === "potential_unlock" && o.ready)) ||
+      Array.from({length: own.potential || 0}, (_, index) => index).some(i => potentialMaterials(own,i).some(stone => stone.stock >= stone.need));
     ready.talent = Boolean(roleAwakeningState(own)?.ready);
     ready.weapon = Boolean(Store.profile?.equipment && typeof atelierGearQuote === "function" && Store.profile.equipment.slots.some(s => { const q = atelierGearQuote(girl.id, s.id); return q && (q.canUpgrade || q.canStar); }));
     ready.carry = Boolean(!own.carry && Object.entries(SAVE.carry_inventory || {}).some(([id, count]) => count > 0 && Store.profile?.carry?.items?.[id]));
@@ -1435,9 +1615,9 @@ function workshopStarCrown(star) {
 
 function workshopModuleRail(view, readyMap = {}) {
   const active = workshopModule(view.tab), available = workshopTabKeys();
-  return `<nav class="ws-modules anime-rail-nav" aria-label="角色培养五大模块" onkeydown="workshopModuleKey(event)">${Object.entries(WORKSHOP_MODULES).map(([key,module]) => {
+  return `<nav class="ws-modules anime-rail-nav" aria-label="角色培养五大模块" onkeydown="workshopModuleKey(event)">${Object.entries(WORKSHOP_MODULES).filter(([,module])=>module.tabs.some(tab=>available.includes(tab))).map(([key,module]) => {
     const hasReady = module.tabs.some(tab => available.includes(tab) && readyMap[tab]);
-    return `<button type="button" class="rail-tab ${key === active ? "is-active" : ""} ${hasReady ? "has-dot" : ""}" data-workshop-module="${key}" aria-pressed="${key === active}" onclick="selectWorkshopModule('${key}')"><span class="rail-tab-ic"><img src="${module.icon}" alt=""></span><span class="rail-tab-copy"><b>${module.name}</b><small>${module.sub || ""}</small></span></button>`;
+    return `<button type="button" class="rail-tab ${key === active ? "is-active" : ""} ${hasReady ? "has-dot" : ""}" data-workshop-module="${key}" aria-pressed="${key === active}" onclick="selectWorkshopModule('${key}')"><span class="rail-tab-ic"><img src="${module.icon}" alt=""></span><span class="rail-tab-copy"><b>${module.name}</b><small>${module.tabs.filter(tab=>available.includes(tab)).map(workshopTabName).join("·")}</small></span></button>`;
   }).join("")}</nav>`;
 }
 
@@ -1449,10 +1629,16 @@ function workshopSubTabs(view, readyMap = {}) {
 }
 
 let workshopLastPower=null;
-function workshopSanctumHeader(view,girl,own,standalone=false) {
- return `<header class="sanctum-topbar"><div class="cultivation-brand"><button type="button" class="brand-crest" onclick="${standalone ? "nav('page-home')" : "closeModal()"}" aria-label="返回"><img src="assets/ui/anime/icon-brand.webp" alt=""></button><span class="brand-titles"><strong>角色培养</strong><small>STARFROST SANCTUM</small></span></div><div class="hud-right">${['gold','token'].map(id=>`<div class="res hud-currency"><span class="hud-ic"><img src="assets/ui/anime/icon-${id}.webp" alt=""></span><span class="hud-copy"><span class="res-label">${id==='gold'?'金币':'星砂'}</span><span class="res-val">${formatCurrency(SAVE[id]||0)}</span></span><button type="button" class="hud-plus" onclick="openMaterialSources('${id}')" aria-label="获取${id==='gold'?'金币':'星砂'}">＋</button></div>`).join('')}<button type="button" class="hud-action-btn is-loadout" onclick="openQuickLoadoutSubmodal('${girl.id}')"><img src="assets/ui/anime/icon-loadout.webp" alt=""><span>全身装配</span></button><button type="button" class="hud-action-btn is-supply" onclick="openCultivationSupplies()"><img src="assets/ui/anime/icon-supply.webp" alt=""><span>培养物资</span></button>${standalone ? '<button type="button" class="hud-action-btn is-recovery" data-workshop-recovery onclick="openWorkshopRecovery()">分解与重生</button>' : ''}</div></header>`;
+function workshopSanctumHeader(girl) {
+ return `<header class="sanctum-topbar"><div class="cultivation-brand"><button type="button" class="brand-crest" onclick="closeModal()" aria-label="返回"><img src="assets/ui/anime/icon-brand.webp" alt=""></button><span class="brand-titles"><strong>角色培养</strong><small>STARFROST SANCTUM</small></span></div><div class="hud-right">${['gold','token'].map(id=>`<div class="res hud-currency"><span class="hud-ic"><img src="assets/ui/anime/icon-${id}.webp" alt=""></span><span class="hud-copy"><span class="res-label">${id==='gold'?'金币':'星砂'}</span><span class="res-val">${formatCurrency(SAVE[id]||0)}</span></span><button type="button" class="hud-plus" onclick="openMaterialSources('${id}')" aria-label="获取${id==='gold'?'金币':'星砂'}">＋</button></div>`).join('')}<button type="button" class="hud-action-btn is-loadout" onclick="openQuickLoadoutSubmodal('${girl.id}')"><img src="assets/ui/anime/icon-loadout.webp" alt=""><span>全身装配</span></button><button type="button" class="hud-action-btn is-supply" onclick="openCultivationSupplies()"><img src="assets/ui/anime/icon-supply.webp" alt=""><span>培养物资</span></button></div></header>`;
+}
+function openCultivationFormation() {
+  if (!currentWorkshop() || !requireGame()) return;
+  showModal(`<div class="stage-launch is-preparing"><div data-stage-prep>
+    ${stagePreparationHTML('cultivation','角色培养','onclick="closeModal()"')}
+    </div><button type="button" class="sea-btn" data-stage-confirm onclick="closeModal()">返回培养</button></div>`);
 }
 function openCultivationSupplies(){
  const view=currentWorkshop();if(!view)return;
- showSmartOverlay('培养物资',`<div class="subm-body-pad"><div class="ws-actions">${['training_manual','forge_ore','training_ink','break_seal','gem_xp_1','chip_xp_1','contract_mark'].map(id=>`<button type="button" class="ws-command" onclick="openMaterialSources('${id}')">${itemIcon(id)}<span>${esc(materialName(id))} ×${materialStock(id)}</span><small>获取途径 ›</small></button>`).join('')}</div></div>`);
+ showSmartOverlay('培养物资',`<div class="subm-body-pad cp-supplies"><div class="cp-supply-grid">${['training_manual','forge_ore','training_ink','break_seal','gem_xp_1','chip_xp_1','contract_mark'].filter(id=>window.HarborAccess?.materialOpen(id)!==false).map(id=>`<button type="button" class="ws-command" onclick="openMaterialSources('${id}')">${itemIcon(id)}<span>${esc(materialName(id))} ×${materialStock(id)}</span><small>获取途径 ›</small></button>`).join('')}</div></div>`,{kind:"supplies",size:"lg"});
 }

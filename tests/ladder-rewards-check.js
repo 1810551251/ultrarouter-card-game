@@ -33,6 +33,7 @@ function harness(context) {
   w.requireGame = () => w.Store.ready();
   w.arenaSquadHTML = () => '<span class="fixture-squad">当前阵容</span>';
   w.arenaOwnSquad = () => [];
+  w.bindStageRail = rail => { rail.dataset.bound = 'true'; };
   w.showModal = html => { shown.push(html); w.document.getElementById("modal-box").innerHTML = html; };
   w.closeModal = () => { w.document.getElementById("modal-box").innerHTML = ""; };
   w.showArenaResult = result => shown.push(result);
@@ -50,7 +51,7 @@ function harness(context) {
   w.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/arena/ladder.js"), "utf8") + `
     window.__ladder = { paintLadder, paintLadderBoard, paintLadderRewards, paintLadderSummary,
       previewLadderOpponent, submitLadderChallenge, ladderAction, claimLadderBest, replayLadder, renderLadder, showLadderRules,
-      tickLadderClock, openLadderTicketShop,
+      tickLadderClock, openLadderTicketShop, filterLadderRecords, confirmLadderDefense, confirmLadderLeave,
       setData(value) { ladderData = value; ladderSampledAt = performance.now(); },
       get data() { return ladderData; }
     };
@@ -58,6 +59,48 @@ function harness(context) {
   const api = w.__ladder; api.setData(fixture());
   return { w, api, document: w.document, calls, shown, watched, notices, reads };
 }
+
+test('all five recommended opponents remain reachable and rankings stay read-only', context => {
+  const h = harness(context), {data} = h.api;
+  data.opponents = Array.from({length:5}, (_,i) => ({...data.opponents[0],id:i+2,rank:i+1}));
+  data.board = data.opponents;
+  h.api.paintLadder();
+  assert.equal(h.document.querySelectorAll('[data-ladder-challenge]').length, 5);
+  assert.equal(h.document.querySelector('.duel-cards').dataset.bound, 'true');
+  assert.equal(h.document.querySelector('.duel-portrait img').getAttribute('src'), 'portrait.webp');
+  h.api.paintLadderBoard();
+  assert.equal(h.document.querySelectorAll('.duel-card').length, 3);
+  assert.equal(h.document.querySelectorAll('.arena-row').length, 5);
+  assert.equal(h.document.querySelector('[data-ladder-challenge]'), null);
+  assert.deepEqual(h.calls, []);
+});
+
+test('ladder history distinguishes an empty filter from a first challenge', context => {
+  const h = harness(context);
+  h.w.arenaTab = 'ladder-records';
+  h.api.paintLadder();
+  assert.match(h.document.querySelector('.duel-empty').textContent, /前往挑战/);
+  h.api.data.history = [{attacker_id:1, defender_id:3, attacker_name:'<我>', defender_name:'<对手>', attack_win:true, attacker_before:99, attacker_after:58, played_at:1000, id:'invalid'}];
+  h.api.filterLadderRecords('defense');
+  assert.match(h.document.querySelector('.duel-empty').textContent, /查看全部/);
+  h.api.filterLadderRecords('attack');
+  const record = h.document.querySelector('.ladder-record');
+  assert.match(record.textContent, /<我> → <对手>/);
+  assert.match(record.textContent, /#99 → #58/);
+  assert.equal(record.querySelector('button').disabled, true);
+  assert.deepEqual(h.calls, []);
+});
+
+test('defense and withdrawal require separate confirmation before sending an intent', context => {
+  const h = harness(context);
+  h.api.confirmLadderDefense();
+  assert.ok(h.document.querySelector('.duel-confirm.defend .fixture-squad'));
+  assert.match(h.document.querySelector('.duel-confirm button:last-child').getAttribute('onclick'), /ladder_defense/);
+  h.api.confirmLadderLeave();
+  assert.equal(h.document.querySelector('.duel-confirm .fixture-squad'), null);
+  assert.match(h.document.querySelector('.duel-confirm button:last-child').getAttribute('onclick'), /ladder_leave/);
+  assert.deepEqual(h.calls, []);
+});
 
 test("historical tiers offer server-approved direct collection while daily rewards remain in the inbox", context => {
   const h = harness(context);
@@ -86,8 +129,10 @@ test("new daily coin tiers and old issued mail display their own server amounts 
   assert.equal(tiers.length, 6);
   for (const [index, amount] of [200, 170, 140, 110, 80, 60].entries()) {
     assert.match(tiers[index].textContent, new RegExp(`竞技场币\\s*×${amount}(?!\\d)`));
-    assert.match(tiers[index].textContent, new RegExp(`限定券\\s*×${[5, 4, 3, 2, 1, 1][index]}(?!\\d)`));
+    assert.match(tiers[index].textContent, new RegExp(`限定券\\s*×${[7, 4, 3, 2, 1, 1][index]}(?!\\d)`));
   }
+  assert.match(tiers[0].textContent,/120体力礼包\s*×3/);
+  for (const tier of tiers.slice(1)) assert.doesNotMatch(tier.textContent,/体力礼包/);
   const oldMail = h.document.querySelector(".ladder-mail").textContent;
   assert.match(oldMail, /竞技场币\s*×55(?!\d)/);
   assert.doesNotMatch(oldMail, /竞技场币\s*×110(?!\d)/);

@@ -182,6 +182,7 @@ func sweepGachaVoyage(tx *gorm.DB, userID int, state *GachaGameState, intent Gac
 	result.Sweep = receipt
 	state.Activity = budget.Activity
 	advanceGachaCaptainTaskBy(state, "voyage", count)
+	almanacVoyage(state, point, count)
 	if point.Kind == "resources" {
 		advanceGachaCaptainTaskBy(state, "supplies", count)
 	}

@@ -60,6 +60,7 @@ const guildWarContribution = 2
 type GachaGuildWarTask struct {
 	Edition      string `json:"edition"`
 	Registered   bool   `json:"registered"`
+	Power        int    `json:"power,omitempty"`
 	Rewarded     bool   `json:"rewarded"`
 	Contribution int    `json:"contribution"`
 }

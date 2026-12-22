@@ -1,0 +1,16 @@
+/* Sunlit battle scene refinements aligned with the bright activity references. */
+#page-battle #battle-scene { background:#8bcbe7 url('../../../assets/ui/module-replica/harbor/sanctum.webp') center/cover no-repeat; }
+#page-battle #scene-bg { opacity:.9; filter:saturate(1.08) brightness(1.03); }
+#page-battle #battle-stage { background:linear-gradient(180deg,#ffffff10,#071d3066); }
+#page-battle #battle-log { background:linear-gradient(180deg,#12283ddd,#0b1728ee); border-left:1px solid #f0ce91; }
+#page-battle #battle-log .bl-lines>p { display:flex; align-items:center; gap:.55em; min-height:2.2em; margin:.25em 0; padding:.22em .4em; border-bottom:1px solid #dcecff18; }
+#page-battle #battle-log .bl-lines>p img { width:2.1em; height:2.1em; object-fit:cover; object-position:top; border-radius:50%; border:1px solid #e6c477; }
+#page-battle .battle-result-scroll { background:linear-gradient(145deg,#fffdf6,#f6ecdb); color:#183956; border:1px solid #d3ad6d; }
+#page-battle .res-details { padding:.5em 0; }
+#page-battle .res-party { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.5em; }
+#page-battle .res-ally { min-width:0; }
+#page-battle .res-ally img { width:100%; aspect-ratio:1; object-fit:cover; object-position:top; border-radius:.55em; }
+#page-battle .modal-btns { display:flex; flex-wrap:wrap; gap:.55em; justify-content:center; }
+#page-battle .modal-btns button { min-height:2.6em; padding:.45em 1.1em; border:1px solid #c99b52; border-radius:1.4em; background:#fff8e5; color:#194264; font:700 1em var(--font-calli); }
+#page-battle .modal-btns .primary { background:linear-gradient(#ffc95d,#e98b22); color:#fff; }
+@media (max-width:700px) { #page-battle .res-party { grid-template-columns:repeat(3,minmax(0,1fr)); } #page-battle .modal-btns button { font-size:.86em; } }

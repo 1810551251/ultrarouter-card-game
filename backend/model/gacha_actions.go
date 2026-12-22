@@ -19,6 +19,21 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 	if !validateGachaUUID(intent.RequestID) || intent.Action != "voyage_sweep" && intent.StopOnContract != nil || intent.Action != "carry_fuse" && intent.Action != "card_feed" && !gachaArtifactFeedAction(intent.Action) && !gachaArtifactRankAction(intent.Action) && !isGachaGemAction(intent.Action) && !isGachaCurioAction(intent.Action) && !isGachaChipAction(intent.Action) && intent.Materials != nil {
 		return ErrGachaIntent
 	}
+	if strings.HasPrefix(intent.Action, "whale_") {
+		return validateWhale(intent)
+	}
+	if intent.WhaleOrder != nil {
+		return ErrGachaIntent
+	}
+	if strings.HasPrefix(intent.Action, "almanac_") {
+		return validateAlmanac(intent)
+	}
+	if strings.HasPrefix(intent.Action, "seven_day_") {
+		return validateSevenDay(intent)
+	}
+	if isGachaWorldBossAction(intent.Action) {
+		return validateGachaWorldBossIntent(intent)
+	}
 	if intent.Action == "online_claim" {
 		return validateOnlineClaim(intent)
 	}
@@ -116,7 +131,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return validateGachaVoyageIntent(intent)
 	case "voyage_sweep", "voyage_attempt_buy":
 		return validateGachaSweepIntent(intent)
-	case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch":
+	case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch", "use_gear_material_box":
 		return validateGachaMarketIntent(intent)
 	case "captain_task", "captain_supply", "captain_chest":
 		return validateGachaCaptainIntent(intent)
@@ -301,13 +316,30 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 		if replay, err := gachaReplayResult(tx, userID, intent.RequestID, hash, result); replay || err != nil {
 			return err
 		}
+		if err := checkGachaAccess(state, intent); err != nil {
+			return err
+		}
 		*result = GachaActionResult{}
 		if !allowContractAction(state, intent) {
 			return ErrGachaCultivationLocked
 		}
 		goldBefore := state.Gold
+		refundableBefore := whaleRefundable(state, intent)
 		investment := beginGachaCardSpend(state, intent)
+		sevenDaySnap := captureSevenDaySnap(state, intent)
 		switch intent.Action {
+		case "whale_start", "whale_sail", "whale_sell", "whale_abandon":
+			if err := applyWhale(state, intent, now); err != nil {
+				return err
+			}
+		case "almanac_claim", "almanac_focus", "almanac_wish", "almanac_trial", "almanac_style":
+			if err := applyAlmanac(state, intent, result, now); err != nil {
+				return err
+			}
+		case "seven_day_track", "seven_day_claim", "seven_day_claim_all", "seven_day_trial", "seven_day_supply_buy", "seven_day_wish_set":
+			if err := applySevenDay(state, intent, result, now); err != nil {
+				return err
+			}
 		case "checkin_claim":
 			if err := claimGachaCheckin(state, *intent.ItemID, result, now); err != nil {
 				return err
@@ -460,7 +492,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaSkillAction(state, intent, result, now); err != nil {
 				return err
 			}
-		case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch":
+		case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch", "use_gear_material_box":
 			if err := applyGachaMarketIntent(state, intent, result, now); err != nil {
 				return err
 			}
@@ -559,9 +591,6 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				needMat := gachaCatalog.MatStarCost[girl.Rarity]
 				if nextStar >= gachaFirstAdvancedStar {
 					tier := nextStar - gachaFirstAdvancedStar
-					if own.Awakening < gachaCultivation.AdvancedAwakening[tier] {
-						return ErrGachaCultivationLocked
-					}
 					needMat *= gachaCultivation.AdvancedMatMultiplier[tier]
 				}
 				if need <= 0 || needMat <= 0 {
@@ -725,11 +754,17 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			}
 			state.MultiOn = *intent.Enabled
 		default:
-			if err := applyGachaProgressionAction(tx, userID, state, intent, result, now); err != nil {
-				return err
+			if isGachaWorldBossAction(intent.Action) {
+				if err := applyGachaWorldBossAction(tx, userID, state, intent, result, now); err != nil {
+					return err
+				}
+			} else {
+				if err := applyGachaProgressionAction(tx, userID, state, intent, result, now); err != nil {
+					return err
+				}
 			}
 		}
-		if result.GoldDraw == nil {
+		if result.GoldDraw == nil && intent.Action != "whale_sail" {
 			if err := applyGachaGoldRebate(state, goldBefore-state.Gold, result); err != nil {
 				return err
 			}
@@ -737,7 +772,18 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 		if err := investment.record(state, intent); err != nil {
 			return err
 		}
+		whaleTraining(state, intent, goldBefore-state.Gold, refundableBefore, now)
+		recordSevenDayAction(state, intent, sevenDaySnap, result)
 		recordGachaCaptainAction(state, intent.Action)
+		if result.Feed != nil {
+			for _, n := range result.Feed.Spent {
+				recordAlmanac(state, "books", n)
+			}
+		}
+		switch intent.Action {
+		case "gear_upgrade", "gear_auto", "gear_auto_all", "weapon_upgrade":
+			recordAlmanac(state, "gear", 1)
+		}
 		if err := recordGuildTrainingAction(state, intent.Action, now); err != nil {
 			return err
 		}

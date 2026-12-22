@@ -81,6 +81,9 @@ type GachaDailyView struct {
 }
 
 type GachaProfile struct {
+	FeatureLevels  map[string]int                  `json:"feature_levels"`
+	Almanac        [][]almanacLoot                 `json:"almanac"`
+	SevenDay       *GachaSevenDayRules             `json:"seven_day"`
 	Online         GachaOnlineView                 `json:"online"`
 	AdventureRules *GachaAdventureRules            `json:"adventure_rules"`
 	TokenExchange  GachaTokenExchangeRules         `json:"token_exchange"`
@@ -230,6 +233,7 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 		}
 		profile.UserID = user.Id
 		profile.Name = user.Username
+		profile.FeatureLevels = gachaFeatureLevels
 		profile.Cultivation = &gachaCultivation
 		profile.Training = &gachaTraining
 		profile.CaptainRules = &gachaCaptainRules
@@ -249,7 +253,11 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 		profile.Carry = &gachaCarry
 		profile.Market = gachaMarketView(state.Market)
 		profile.AdventureRules = &gachaAdventure
-		profile.Items = &gachaItems
+		profile.Items = almanacItems(state)
+		profile.Almanac = state.Almanac.rewards()
+		if state.SevenDay != nil && !state.SevenDay.Expired {
+			profile.SevenDay = &gachaSevenDayRules
+		}
 		profile.Voyage = &gachaVoyage
 		profile.Difficulty = &gachaDifficulty
 		profile.Progression = GachaProgressionView{DualTiers: slices.Clone(gachaDualTiers), MarkOffers: slices.Clone(gachaContractOffers), Features: maps.Clone(state.ContractFeatures), SecondaryCosts: gachaSecondaryCosts, Rules: state.ProgressionRules, Branches: map[string][]GachaAwakeningBranch{},

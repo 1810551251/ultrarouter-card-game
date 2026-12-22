@@ -1,0 +1,26 @@
+{
+  "id": "frost-whale",
+  "boss": true,
+  "img": "content/bosses/frost-whale/assets/portrait.webp",
+  "battleImg": "content/bosses/frost-whale/assets/portrait-cut.webp",
+  "name": "驮星霜鲸·泊零",
+  "elem": "water",
+  "atkType": "magic",
+  "hpM": 8.4,
+  "atkM": 1.74,
+  "defM": 1.98,
+  "spd": 110,
+  "skillName": "倒悬冰海",
+  "effect": "对全体造成 110% 伤害，对出手前已减速者提升至 160%。命中后减速 25%，持续 2 次行动。",
+  "escorts": [
+    "reef",
+    "lantern-wisp"
+  ],
+  "lore": "星落那晚，鲸把灯塔从海床托起。每逢塔顶闪光，它便冻住一片海，好让不会游泳的人走过去。",
+  "tactic": "先击倒执戟使，霜鲸出手前净化减速，能避开碎冰的额外伤害。",
+  "faction": "极夜航标",
+  "fxColor": "#63ceff",
+  "fxAccent": "#e0ffff",
+  "ultSeal": "冰封",
+  "motif": "frost"
+}

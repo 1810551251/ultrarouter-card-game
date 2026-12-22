@@ -19,8 +19,20 @@
       // contain all flat/percent equipment growth, so restore before rules enter.
       for(const u of all){const v=u.native.unit;for(const k of ['maxHp','atk','spAtk','def','spDef','spd','cr','cd','ehr','res','rage','shield'])u[k]=v[k]??0;u.rage=Math.min(100,u.rage+(u.sourceOpeningRage||0));u.hp=u.maxHp;}
       const b=mixed.extend(ctx,all,rng,H,input.environment||'daylight');
+      const main=all.find(u=>u.side==='enemy' && u.native.unit.bossRole==='main');
+      const deputy=all.find(u=>u.side==='enemy' && u.native.unit.bossRole==='deputy');
       const old=Object.fromEntries(['adjustDamage','healingMultiplier','afterAction','afterDamage'].map(k=>[k,ctx[k]]));
-      ctx.adjustDamage=(a,t,n,o,crit)=>{let value=old.adjustDamage?.(a,t,n,o,crit)??n;const s=a.native;if(s){if(o.skill)value*=1+(s.skillBoost||0);if(!a.girlId.startsWith('c')&&!o.passive&&!o.hostAwakening)value*=1+(o.skill?s.rageTraining||0:s.normalTraining||0);}return value;};
+      ctx.adjustDamage=(a,t,n,o,crit)=>{
+        let value=old.adjustDamage?.(a,t,n,o,crit)??n;
+        const s=a.native;
+        if(s){
+          if(o.skill)value*=1+(s.skillBoost||0);
+          if(!a.girlId.startsWith('c')&&!o.passive&&!o.hostAwakening)value*=1+(o.skill?s.rageTraining||0:s.normalTraining||0);
+        }
+        // The bond is live only while the deputy remains on the battlefield.
+        if(t===main && deputy?.alive && !deputy.escaped && a.side!==t.side)value*=.75;
+        return value;
+      };
       ctx.healingMultiplier=(a,t,...args)=>(old.healingMultiplier?.(a,t,...args)??1)*(a.native?.healBoost??1);
       ctx.afterAction=(u,event,...args)=>{old.afterAction?.(u,event,...args);if(u.alive&&!event?.skipped){const gain=event?.skill?u.native?.castRefund||0:u.native?.rageBonus||0;if(gain)ctx.changeRage(u,gain,'cultivation');}};
       let reflecting=false;

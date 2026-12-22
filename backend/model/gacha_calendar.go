@@ -13,7 +13,6 @@ const (
 	gachaCheckinRewardRollRange = 10_000
 	gachaCheckinCritRollRange   = 100
 	gachaCheckinCritChance      = 10
-	gachaCheckinChestRollRange  = 100
 )
 
 const gachaCheckinCritMessage = "签到暴击！随机补给翻倍"
@@ -27,13 +26,14 @@ type gachaCheckinReward struct {
 }
 
 var gachaCheckinRewards = [...]gachaCheckinReward{
-	{ID: "chip_xp_1", Weight: 1308, Amount: 5},
-	{ID: "gem_xp_1", Weight: 1307, Amount: 5},
-	{ID: "curio_xp_1", Weight: 1307, Amount: 5},
-	{ID: "training_ink", Weight: 1307, Amount: 5},
-	{ID: "forge_ore", Weight: 1307, Amount: 5},
-	{ID: "training_manual", Weight: 1307, Amount: 5},
-	{ID: "gear_rivet", Weight: 1307, Amount: 5},
+	{ID: "chip_xp_1", Weight: 1208, Amount: 5},
+	{ID: "gem_xp_1", Weight: 1207, Amount: 5},
+	{ID: "curio_xp_1", Weight: 1207, Amount: 5},
+	{ID: "training_ink", Weight: 1207, Amount: 5},
+	{ID: "forge_ore", Weight: 1207, Amount: 5},
+	{ID: "training_manual", Weight: 1207, Amount: 5},
+	{ID: "gear_rivet", Weight: 1207, Amount: 5},
+	{ID: "gear_material_box", Weight: 700, Amount: 1},
 	{ID: "limited_ticket", Weight: 50, Amount: 1},
 	{ID: "permits", Weight: 200, Amount: 1},
 	{ID: "gem_ticket", Weight: 200, Amount: 1},
@@ -76,37 +76,66 @@ func claimGachaCheckin(s *GachaGameState, day string, out *GachaActionResult, no
 	if err != nil {
 		return err
 	}
-	chestRoll := 0
-	if HasStarPass(s) {
-		chestRoll, err = gachaRandom(gachaCheckinChestRollRange)
-		if err != nil {
-			return err
-		}
-	}
-	return claimGachaCheckinWithRolls(s, day, out, now, rewardRoll, critRoll, chestRoll)
+	return claimGachaCheckinWithRolls(s, day, out, now, rewardRoll, critRoll)
 }
 
-func claimGachaCheckinWithRolls(s *GachaGameState, day string, out *GachaActionResult, now time.Time, rewardRoll, critRoll, chestRoll int) error {
+func checkinGoldBonus(days int, pass bool) int {
+	extraDays := max(0, days-1)
+	bonus := min(extraDays, 20) * 25
+	if pass && extraDays > 20 {
+		bonus += (extraDays - 20) * 2
+	}
+	return bonus * gachaGoldUnit
+}
+
+func syncGachaCheckin(s *GachaGameState, now time.Time) {
+	last := now.In(gameZone)
+	if s.Checkins[gachaDay(now)] == nil {
+		last = last.AddDate(0, 0, -1)
+	}
+	if s.LastCheckin == "" {
+		for date := last; s.Checkins[gachaDay(date)] != nil; date = date.AddDate(0, 0, -1) {
+			s.CheckinStreak++
+		}
+		if s.CheckinStreak > 0 {
+			s.LastCheckin = gachaDay(last)
+		}
+	}
+	if s.LastCheckin != gachaDay(last) {
+		s.LastCheckin = ""
+		s.CheckinStreak = 0
+	}
+}
+
+func claimGachaCheckinWithRolls(s *GachaGameState, day string, out *GachaActionResult, now time.Time, rewardRoll, critRoll int) error {
 	if _, claimed := s.Checkins[day]; claimed || day != s.Daily.Date || day != gachaDay(now) {
 		return ErrGachaCheckin
 	}
-	if critRoll < 0 || critRoll >= gachaCheckinCritRollRange || chestRoll < 0 || chestRoll >= gachaCheckinChestRollRange {
+	if critRoll < 0 || critRoll >= gachaCheckinCritRollRange {
 		return ErrGachaIntent
 	}
 	reward, ok := gachaCheckinRewardAt(rewardRoll)
 	if !ok {
 		return ErrGachaIntent
 	}
-	rewards := map[string]int{"gold": gachaCheckinGold, reward.ID: reward.Amount}
-	if HasStarPass(s) {
-		rewards[reward.ID]++
-		if chestRoll < len(gachaCheckinChests) {
-			rewards[gachaCheckinChests[chestRoll]] = 1
-		}
+	pass := HasStarPass(s)
+	streak := s.CheckinStreak + 1
+	bonus := checkinGoldBonus(streak, pass)
+	amount := reward.Amount
+	if pass {
+		amount += 2
 	}
 	crit := critRoll < gachaCheckinCritChance
 	if crit {
-		rewards[reward.ID] *= 2
+		amount *= 2
+	}
+	rewards := map[string]int{"gold": gachaCheckinGold + bonus, reward.ID: amount}
+	if pass {
+		rewards["stellar_core"] = 5
+		for _, id := range gachaCheckinChests {
+			rewards[id] = 5
+		}
+		rewards["gear_material_box"] += 50
 	}
 	if err := grantGachaDirectResources(s, rewards, out, now); err != nil {
 		return err
@@ -115,6 +144,9 @@ func claimGachaCheckinWithRolls(s *GachaGameState, day string, out *GachaActionR
 		s.Checkins = make(map[string]map[string]int)
 	}
 	s.Checkins[day] = rewards
+	s.LastCheckin = day
+	s.CheckinStreak = streak
+	s.Daily.CheckinBonus = bonus
 	if crit {
 		out.Drops = append([]string{gachaCheckinCritMessage}, out.Drops...)
 	}

@@ -97,6 +97,56 @@ func TestGachaIndividualBonusesInBothCombatModesAndPower(t *testing.T) {
 }
 
 func runGachaCultivationMatrix(t *testing.T, now time.Time) {
+	t.Run("potential_stones_unlock_spend_replay_and_cap", func(t *testing.T) {
+		user := gachaUser(t)
+		s := gachaState(t, user.Id, now)
+		own := s.Girls["c01"]
+		own.Level, own.Star, own.Potential = 60, 5, 2
+		const low, high = "potential_xp_1", "potential_xp_2"
+		s.Mats[low], s.Mats[high] = 6, 2
+		seedGachaState(t, user.Id, s)
+		makeIntent := func(slot, stone string, n int) model.GachaActionIntent {
+			in := cultivationIntent("potential_upgrade", "c01")
+			in.Choice, in.ItemID, in.Count = &slot, &stone, &n
+			return in
+		}
+		apply := func(in model.GachaActionIntent) (*model.GachaActionResult, error) {
+			return model.ApplyGachaAction(user.Id, in, now)
+		}
+		for _, bad := range []model.GachaActionIntent{makeIntent("0", low, 1), makeIntent("01", low, 1), makeIntent("7", low, 1), makeIntent("2", "gem_xp_1", 1), makeIntent("2", high, 0)} {
+			require.ErrorIs(t, model.ValidateGachaAction(bad), model.ErrGachaIntent)
+		}
+		_, err := apply(makeIntent("3", low, 1))
+		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+		_, err = apply(makeIntent("2", low, 5))
+		require.ErrorIs(t, err, model.ErrGachaIntent)
+		in := makeIntent("2", high, 1)
+		out, err := apply(in)
+		require.NoError(t, err)
+		require.Equal(t, []int{0, 50}, out.Save.Girls["c01"].PotentialXP)
+		require.Equal(t, 1, out.Save.Mats[high])
+		retry, err := apply(in)
+		require.NoError(t, err)
+		assertGachaWireEqual(t, out, retry)
+		_, err = apply(makeIntent("2", low, 7))
+		require.ErrorIs(t, err, model.ErrGachaFunds)
+		out, err = apply(makeIntent("2", low, 3))
+		require.NoError(t, err)
+		require.Equal(t, []int{0, 80}, out.Save.Girls["c01"].PotentialXP)
+		require.Equal(t, 3, out.Save.Mats[low])
+		require.Equal(t, 1, out.Save.Mats[high])
+		require.Equal(t, 3, out.Save.Girls["c01"].Investment.Paid[low])
+		require.Equal(t, 1, out.Save.Girls["c01"].Investment.Paid[high])
+		s = gachaState(t, user.Id, now)
+		s.Girls["c01"].PotentialXP[1] = 1790
+		seedGachaState(t, user.Id, s)
+		out, err = apply(makeIntent("2", high, 1))
+		require.NoError(t, err)
+		require.Equal(t, []int{0, 1800}, out.Save.Girls["c01"].PotentialXP)
+		_, err = apply(makeIntent("2", low, 1))
+		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+		require.Equal(t, 3, gachaState(t, user.Id, now).Mats[low])
+	})
 	t.Run("cipher_confirmed_attempt_is_idempotent_and_cannot_cross_days", func(t *testing.T) {
 		user := gachaUser(t)
 		initial := gachaState(t, user.Id, now)

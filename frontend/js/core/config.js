@@ -32,6 +32,7 @@ const SITE = {
     arenaReplay: "/api/user/gacha/arena/replay",
     ladder: "/api/user/gacha/ladder",
     ladderReplay: "/api/user/gacha/ladder/replay",
+    worldBoss: "/api/user/gacha/world-boss",
   },
   // 站点额度口径：1E = 500,000 quota
   quotaPerE: 500000,

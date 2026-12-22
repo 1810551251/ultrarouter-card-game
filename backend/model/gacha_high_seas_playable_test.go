@@ -162,14 +162,7 @@ func TestGachaHighSeasPlayableRosterMatrix(t *testing.T) {
 							for seed := range seeds {
 								report, err := simulateGachaCombat(state, stage, difficultyRNG(seedStart+seed))
 								require.NoError(t, err)
-								require.Len(t, report.Allies, 6)
-								require.Len(t, report.Waves, 2+tier)
-								if tier == 2 {
-									require.NotEmpty(t, point.Guard)
-									require.True(t, slices.ContainsFunc(report.Waves[len(report.Waves)-1], func(unit GachaBattleUnit) bool {
-										return unit.GirlID == point.Guard
-									}))
-								}
+								requireHighSeasEncounter(t, stage, report)
 								entry.Fights = append(entry.Fights, highSeasPlayableFight{Seed: seedStart + seed, Win: report.Win, Stars: report.Stars,
 									Rounds: report.Rounds, Survivors: report.AliveN, TimedOut: report.TimedOut})
 								if report.Win {
@@ -200,7 +193,7 @@ func TestGachaHighSeasPlayableRosterMatrix(t *testing.T) {
 			}
 		}
 	}
-	expectedNodes := 152
+	expectedNodes := 202
 	if smoke {
 		expectedNodes = 15
 	}
@@ -241,7 +234,7 @@ func TestGachaHighSeasPlayableMaterialSources(t *testing.T) {
 				break
 			}
 		}
-		require.Len(t, route, 3)
+		require.Len(t, route, map[bool]int{true: 8, false: 3}[tier.Level >= 105])
 		require.Equal(t, tier.Materials, gachaBreakMaterials(6, tierIndex+1))
 		for _, key := range route {
 			point := gachaVoyage.Stages[key]
@@ -295,7 +288,7 @@ func TestGachaHighSeasPlayableMaterialSources(t *testing.T) {
 			})
 		}
 	}
-	require.Len(t, coveredStages, 15)
+	require.Len(t, coveredStages, 30)
 	require.Len(t, coveredMaterials, 20)
 	guildRaidReviewWrite(t, "high-seas-playable-materials.json", map[string]any{
 		"rows": rows, "fights": len(rows) * seeds, "nodes": len(coveredStages), "materials": len(coveredMaterials),

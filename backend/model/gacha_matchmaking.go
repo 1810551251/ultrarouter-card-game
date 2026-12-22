@@ -173,6 +173,9 @@ func applyGachaQueueAction(userID int, intent GachaActionIntent, now time.Time) 
 		if replay, err := gachaReplayResult(tx, userID, intent.RequestID, hash, result); replay || err != nil {
 			return err
 		}
+		if err := checkGachaAccess(state, intent); err != nil {
+			return err
+		}
 		*result = GachaActionResult{}
 		var seat GachaArenaSeat
 		err = tx.First(&seat, "user_id = ?", userID).Error

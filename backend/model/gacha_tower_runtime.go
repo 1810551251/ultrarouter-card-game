@@ -108,6 +108,9 @@ func towerEquipment(own *GachaOwnedGirl) (map[string]any, error) {
 				return nil, ErrGachaRunState
 			}
 			x := map[string]any{"family": item.Family, "quality": item.Quality, "level": item.Level, "rank": item.Rank}
+			if own.previousEquipmentGrowth {
+				x["previousGrowth"] = true
+			}
 			if item.ChipV4 != nil {
 				x["program"] = item.ChipV4.Program
 				x["frequencies"] = item.ChipV4.Frequencies
@@ -131,7 +134,7 @@ func towerEquipment(own *GachaOwnedGirl) (map[string]any, error) {
 		if !ok {
 			return nil, ErrGachaRunState
 		}
-		row["curio"] = map[string]any{"template": i.Template, "quality": i.Quality, "level": i.Level, "rank": i.Rank, "modules": i.Modules, "open": i.Open}
+		row["curio"] = map[string]any{"template": i.Template, "quality": i.Quality, "level": i.Level, "rank": i.Rank, "modules": i.Modules, "open": i.Open, "previousGrowth": own.previousEquipmentGrowth}
 	}
 	if own.ChipResonance != "" {
 		row["chipResonance"] = own.ChipResonance

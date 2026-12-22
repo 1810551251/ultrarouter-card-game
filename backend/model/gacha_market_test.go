@@ -18,6 +18,46 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 	intent := func(action, item string) model.GachaActionIntent {
 		return model.GachaActionIntent{RequestID: uuid.NewString(), Action: action, ItemID: &item}
 	}
+	t.Run("gear_material_box_whitelist_capacity_and_replay", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, clock)
+		const box = "gear_material_box"
+		act := intent("use_gear_material_box", box)
+		act.Count = ptrTo(100)
+		state.Mats[box] = 100
+		allowed := []string{"forge_ore", "gear_plate", "gear_thread"}
+		for _, key := range allowed {
+			state.Mats[key] = 1_000_000_000
+		}
+		seedGachaState(t, user.Id, state)
+		_, err := model.ApplyGachaAction(user.Id, act, clock)
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		require.Equal(t, 100, gachaState(t, user.Id, clock).Mats[box])
+		for _, key := range allowed {
+			state.Mats[key] = 0
+		}
+		seedGachaState(t, user.Id, state)
+		out, err := model.ApplyGachaAction(user.Id, act, clock)
+		require.NoError(t, err)
+		require.Zero(t, out.Save.Mats[box])
+		total := 0
+		for _, key := range allowed {
+			total += out.Save.Mats[key]
+		}
+		require.Equal(t, 100, total)
+		replay, err := model.ApplyGachaAction(user.Id, act, clock)
+		require.NoError(t, err)
+		requireGachaWireEqual(t, out, replay)
+		act.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(user.Id, act, clock)
+		require.ErrorIs(t, err, model.ErrGachaFunds)
+		act.Count = ptrTo(101)
+		require.ErrorIs(t, model.ValidateGachaAction(act), model.ErrGachaIntent)
+		act.Count = ptrTo(1)
+		choice := "stellar_core"
+		act.Choice = &choice
+		require.ErrorIs(t, model.ValidateGachaAction(act), model.ErrGachaIntent)
+	})
 	t.Run("bulk_purchases_are_atomic_and_share_stock_with_single_orders", func(t *testing.T) {
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, local)

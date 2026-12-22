@@ -1,0 +1,21 @@
+{
+  "id": "lantern-wisp",
+  "boss": false,
+  "img": "content/enemies/lantern-wisp/assets/portrait.webp",
+  "battleImg": "content/enemies/lantern-wisp/assets/portrait-cut.webp",
+  "name": "引灯使·萤烛",
+  "elem": "star",
+  "atkType": "magic",
+  "hpM": 0.96,
+  "atkM": 0.86,
+  "defM": 0.9,
+  "spd": 120,
+  "skillName": "借一盏明天",
+  "effect": "为己方生命比例最低者回复其生命上限的 10%，再为它加 8% 护盾。",
+  "lore": "她把明天的烛火借给今晚的伤员。每借出一盏，灯塔那边就暗下一扇窗。",
+  "faction": "守灯灵",
+  "fxColor": "#ffbd50",
+  "fxAccent": "#fff8b2",
+  "ultSeal": "续灯",
+  "motif": "ward"
+}

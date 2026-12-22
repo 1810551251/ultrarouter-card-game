@@ -25,7 +25,8 @@
     linear-gradient(0deg,#1923398c,transparent 72%),url('../../../assets/gen/ui-festival-harbor.webp') center 28%/cover #162942;
   border-bottom:2px solid #ebc885;
 }
-.checkin-gold { display:flex; align-items:center; gap:6px; font-weight:700; text-shadow:0 2px 4px #121834; }
+.checkin-gold { position:relative; display:flex; align-items:center; gap:6px; font-weight:700; text-shadow:0 2px 4px #121834; }
+.checkin-streak { position:absolute; top:100%; font-size:12px; line-height:1; white-space:nowrap; }
 .checkin-gold img { width:clamp(40px,13vw,56px); height:auto; filter:drop-shadow(0 2px 5px #f6ae414d); }
 .checkin-gold strong { font:800 clamp(26px,7.6vw,34px)/1 system-ui; color:#ffdd86; }
 #checkin-calendar [data-checkin-claim] {

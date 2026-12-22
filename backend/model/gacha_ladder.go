@@ -52,11 +52,12 @@ type GachaLadderMaterials struct {
 	SSR int `json:"mat_ssr"`
 }
 type GachaLadderRewardTier struct {
-	MaxRank   int                  `json:"max_rank"`
-	Materials GachaLadderMaterials `json:"materials"`
-	Token     int                  `json:"token"`
-	ArenaCoin int                  `json:"arena_coin"`
-	Tickets   int                  `json:"limited_ticket"`
+	MaxRank      int                  `json:"max_rank"`
+	Materials    GachaLadderMaterials `json:"materials"`
+	Token        int                  `json:"token"`
+	ArenaCoin    int                  `json:"arena_coin"`
+	Tickets      int                  `json:"limited_ticket"`
+	StaminaPacks int                  `json:"stamina_pack_120,omitempty"`
 }
 
 // These are game tokens. Ranked rewards never touch the host wallet or E quota.
@@ -85,17 +86,18 @@ func gachaLadderBestTier(id string) (GachaLadderBestRewardTier, bool) {
 }
 
 type GachaLadderMail struct {
-	UserID      int                  `gorm:"primaryKey;autoIncrement:false" json:"-"`
-	Day         string               `gorm:"type:varchar(10);primaryKey" json:"day"`
-	Rank        int                  `json:"rank"`
-	Materials   GachaLadderMaterials `gorm:"embedded;embeddedPrefix:reward_" json:"materials"`
-	Kind        string               `gorm:"type:varchar(16);not null;default:daily" json:"kind"`
-	ArenaCoin   int                  `gorm:"not null;default:0" json:"arena_coin"`
-	Tickets     int                  `gorm:"not null;default:0" json:"limited_ticket"`
-	Token       int                  `gorm:"not null;default:0" json:"token"`
-	SettledAt   int64                `json:"settled_at"`
-	Claimed     bool                 `gorm:"not null;default:false" json:"claimed"`
-	DeliveredAt int64                `gorm:"not null;default:0" json:"delivered_at"`
+	UserID       int                  `gorm:"primaryKey;autoIncrement:false" json:"-"`
+	Day          string               `gorm:"type:varchar(10);primaryKey" json:"day"`
+	Rank         int                  `json:"rank"`
+	Materials    GachaLadderMaterials `gorm:"embedded;embeddedPrefix:reward_" json:"materials"`
+	Kind         string               `gorm:"type:varchar(16);not null;default:daily" json:"kind"`
+	ArenaCoin    int                  `gorm:"not null;default:0" json:"arena_coin"`
+	Tickets      int                  `gorm:"not null;default:0" json:"limited_ticket"`
+	StaminaPacks int                  `gorm:"not null;default:0" json:"stamina_pack_120,omitempty"`
+	Token        int                  `gorm:"not null;default:0" json:"token"`
+	SettledAt    int64                `json:"settled_at"`
+	Claimed      bool                 `gorm:"not null;default:false" json:"claimed"`
+	DeliveredAt  int64                `gorm:"not null;default:0" json:"delivered_at"`
 }
 
 type GachaLadderBattle struct {
@@ -242,7 +244,7 @@ func syncGachaLadderMailbox(tx *gorm.DB, userID int, state *GachaGameState, now 
 		exists := slices.ContainsFunc(state.Mailbox.Messages, func(message *GachaMailMessage) bool { return message.ID == id })
 		if !exists {
 			resources := map[string]int{}
-			for key, amount := range map[string]int{"token": mail.Token, "mat_r": mail.Materials.R, "mat_sr": mail.Materials.SR, "mat_ssr": mail.Materials.SSR, "arena_coin": mail.ArenaCoin, "limited_ticket": mail.Tickets} {
+			for key, amount := range map[string]int{"token": mail.Token, "mat_r": mail.Materials.R, "mat_sr": mail.Materials.SR, "mat_ssr": mail.Materials.SSR, "arena_coin": mail.ArenaCoin, "limited_ticket": mail.Tickets, "stamina_pack_120": mail.StaminaPacks} {
 				if amount < 0 || amount > gachaMaxResource {
 					return false, ErrGachaRunState
 				}
@@ -357,7 +359,7 @@ func settleGachaLadder(tx *gorm.DB, now time.Time) error {
 			}
 			reward := gachaLadderRewardTier(player.Rank)
 			mail := GachaLadderMail{UserID: player.ID, Day: at.Format("2006-01-02"), Kind: "daily", Rank: player.Rank,
-				Materials: reward.Materials, Token: reward.Token, ArenaCoin: reward.ArenaCoin, Tickets: reward.Tickets, SettledAt: at.UnixMilli()}
+				Materials: reward.Materials, Token: reward.Token, ArenaCoin: reward.ArenaCoin, Tickets: reward.Tickets, StaminaPacks: reward.StaminaPacks, SettledAt: at.UnixMilli()}
 			if err := insertGachaLadderMail(tx, &mail); err != nil {
 				return err
 			}
@@ -635,6 +637,9 @@ func applyGachaLadderAction(userID int, intent GachaActionIntent, now time.Time)
 		if replay, err := gachaReplayResult(tx, userID, intent.RequestID, hash, result); replay || err != nil {
 			return err
 		}
+		if err := checkGachaAccess(state, intent); err != nil {
+			return err
+		}
 		*result = GachaActionResult{}
 		var me GachaLadderEntry
 		err = tx.First(&me, "id = ?", userID).Error
@@ -699,6 +704,7 @@ func applyGachaLadderAction(userID int, intent GachaActionIntent, now time.Time)
 				return err
 			}
 			advanceGachaCaptainTask(state, "ladder")
+			recordAlmanac(state, "arena", 1)
 		case "ladder_claim":
 			// Cached clients may still send the old action. It only ensures mailbox
 			// delivery; rewards are claimed exclusively through the public inbox.

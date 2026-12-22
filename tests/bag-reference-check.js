@@ -177,3 +177,17 @@ test('leaving the bag stops the remaining pack batch',async t=>{
  d.body.dataset.page='page-home';pending.shift()({});await new Promise(r=>setTimeout(r,0));
  assert.equal(calls.length,1);
 });
+
+test('gear material boxes show their pool and use one server request per batch',async t=>{
+  const {w,d,a,calls,pending}=fixture(t);
+  a.save.mats.gear_material_box=105;a.renderBag();
+  d.querySelector('[data-bag-item="gear_material_box"]').click();
+  const box=d.querySelector('#item-detail'),input=box.querySelector('[data-pack-quantity]');
+  assert.equal(input.max,'100');
+  assert.match(box.querySelector('.item-symbol').src,/gear_material_box\.png$/);
+  assert.match(box.textContent,/星锻矿、星钢板或灵纹丝/);
+  input.value='3';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+  const button=box.querySelector('[data-bag-use-pack]');button.click();button.click();
+  assert.deepEqual(calls,[['use_gear_material_box',{item_id:'gear_material_box',count:3}]]);
+  pending.shift()(null);await new Promise(r=>setImmediate(r));
+});

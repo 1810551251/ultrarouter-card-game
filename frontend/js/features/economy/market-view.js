@@ -4,9 +4,9 @@ const marketView = (() => {
   const themes = {
     card: ['#8b5cf6', '#c084fc', '#f3ecff', '', '每次刷新随机上架 14 位伙伴，每份 5 枚碎片。用同品质的万能石兑换，攒够碎片后可在图鉴合成。'],
     token: ['#1e9bff', '#38bdf8', '#e6f5ff', '', '欢迎光临星霜补给站！今天全店共有 {limit} 次补给额度，右侧还能把站点余额直接换成代币哦～'],
-    arena: ['#f59e0b', '#fb923c', '#fff4e0', '竞技荣耀补给', '竞技场的优胜者辛苦啦！挑战券、守望藏具与大容量体力礼包都为您备好在货架上啦～'],
-    dungeon: ['#10b981', '#34d399', '#e6faf3', '航线秘宝兑换', '今日资源航线巡航顺利吗？副本币可以换取远征图志、洗练剂和宝石召唤券哦！'],
-    expedition: ['#6366f1', '#a855f7', '#eef0ff', '星穹深层珍藏', '越深入星穹远征，收获越丰厚！测星日志、星轨秘典与芯片召唤券正在静候您的挑选～'],
+    arena: ['#f59e0b', '#fb923c', '#fff4e0', '竞技荣耀补给', '竞技场的优胜者辛苦啦！新一批挑战券与体力礼包已到港。'],
+    dungeon: ['#10b981', '#34d399', '#e6faf3', '航线秘宝兑换', '今日资源航线巡航顺利吗？用副本币换取旅途中需要的补给吧！'],
+    expedition: ['#6366f1', '#a855f7', '#eef0ff', '星穹深层珍藏', '越深入星穹远征，收获越丰厚！可兑换的物资也会越来越丰富。'],
   };
   const qualities = {
     white: ['普通', '#94a3b8', '#cbd5e1', '#f1f5f9', '#475569', '#b6c4d1'],
@@ -40,7 +40,7 @@ const marketView = (() => {
   const wallet = id => SAVE.mats?.[id] ?? SAVE[id] ?? 0;
   const owned = id => (SAVE.girls?.[id]?.star || 0) > 0;
   const packs = () => Object.entries(Store.profile.market.packs || {}).filter(([id]) => /^stamina_pack_\d+$/.test(id)).sort((a, b) => a[1] - b[1]);
-  const offers = tab => Store.profile.market.offers.filter(item => item.shop === tab && /^[a-z0-9_]+$/.test(item.id));
+  const offers = tab => Store.profile.market.offers.filter(item => item.shop === tab && window.HarborAccess?.materialOpen(item.resource) !== false && /^[a-z0-9_]+$/.test(item.id));
   const offer = id => offers(marketTab).find(item => item.id === id);
   const currency = item => item.currency || (item.shop === 'token' ? 'token' : item.shop + '_coin');
   const stockLimit = item => item.shop === 'token' ? Store.profile.market.token_daily_limit : item.limit;
@@ -89,7 +89,7 @@ const marketView = (() => {
   }
 
   function tabs() {
-    return `<nav class="shop-tabs" aria-label="补给商店">${Object.entries(GAME_MARKETS).map(([tab, [name]]) => {
+    return `<nav class="shop-tabs" aria-label="补给商店">${Object.entries(GAME_MARKETS).filter(([key])=>marketOpen(key)).map(([tab, [name]]) => {
       const [accent, accent2, tint, sub] = themes[tab];
       const caption = tab === 'card' ? `${offers(tab).length}位伙伴碎片` : tab === 'token' ? `每日共享${Store.profile.market.token_daily_limit}次` : sub;
       return `<button type="button" class="shop-tab-btn" data-shop-tab="${tab}" aria-pressed="${tab === marketTab}" style="--tab-accent:${accent};--tab-accent-2:${accent2};--tab-tint:${tint}"><img class="shop-tab-icon" src="${tabIcon(tab)}" alt="" draggable="false"><span class="shop-tab-meta"><span class="shop-tab-name">${name}</span><span class="shop-tab-sub">${caption}</span></span></button>`;
@@ -107,13 +107,13 @@ const marketView = (() => {
     const curr = isToken ? 'token' : marketTab + '_coin', limit = rules.token_daily_limit, left = tokenShopRemaining();
     const balance = isCard ? `<div class="wallet-stones">${['B','A','R','S','SR'].map((r, index) => `<button type="button" class="stone-chip" data-stone="${r}" style="--stone-color:${['#94a3b8','#10b981','#2e9bff','#d97706','#8b5cf6'][index]}" title="在角色工坊分解卡牌可以得到同品质万能石"><span class="stone-dot"></span>${r} 万能石 <b>${fmt(wallet('card_stone_' + r.toLowerCase()))}</b></button>`).join('')}</div>` : `<div class="currency-highlight">${icon(curr)}<span>我的${GAME_MARKETS[marketTab][1]}</span><b>${fmt(wallet(curr))}</b></div>`;
     const rule = isToken ? `零点重置 · 共用${limit}次` : '09/14/21点补货 · ' + (isCard ? '每份 5 碎片' : '独立库存');
-    const refresh = marketRefreshAllowed(marketTab), canRestock = SAVE.token >= rules.refresh_price && (isCard || list.some(item => shopRemaining(item) < item.limit));
+    const refresh = marketRefreshAllowed(marketTab), canRestock = SAVE.token >= marketRefreshPrice(marketTab) && (isCard || list.some(item => shopRemaining(item) < item.limit));
     return `<section class="shop-hero" aria-label="当前商店看板"><button type="button" class="hero-keeper" data-market-action="keeper" aria-label="和店长澄星互动"><span class="keeper-stage"><img class="keeper-img" src="${art}/shopkeeper.webp" alt="店长澄星" draggable="false"><span class="keeper-tag">店长 · 澄星</span></span></button>
       <div class="hero-main"><div class="hero-title-row"><img class="hero-shop-badge" src="${tabIcon(marketTab)}" alt=""><h2>${GAME_MARKETS[marketTab][0]}</h2><span class="hero-rule-chip">${rule}</span></div>
       <p class="keeper-speech"><strong>澄星：</strong><span>${esc(speech || themes[marketTab][4].replace('{limit}', limit))}</span></p>
       <div class="hero-status-row"><div class="hero-currency-box">${balance}</div>${isToken ? `<span class="daily-meter">今日剩余 <b data-token-shop-remaining>${left}</b> / ${limit} <span class="meter-track"><span class="meter-fill" style="width:${limit ? 100 * left / limit : 0}%"></span></span></span>` : ''}
       <span class="countdown-pill">${isToken ? '零点重置' : '免费补货倒计时'} <b id="market-countdown" aria-live="off">${countdown()}</b></span></div></div>
-      <div class="hero-actions"><button type="button" class="action-chip-btn" data-market-action="${refresh ? 'restock' : 'sync'}" ${refresh && !canRestock ? 'disabled' : ''}>${uiIcon('refresh')}<span>${refresh ? rules.refresh_price + ' 代币刷新本店' : '同步商店'}</span></button>
+      <div class="hero-actions"><button type="button" class="action-chip-btn" data-market-action="${refresh ? 'restock' : 'sync'}" ${refresh && !canRestock ? 'disabled' : ''}>${uiIcon('refresh')}<span>${refresh ? marketRefreshPrice(marketTab) + ' 代币刷新本店' : '同步商店'}</span></button>
       <span class="hero-next-time">${isToken ? '下次重置' : '下次免费补货'} ${esc(marketTime(isToken ? SAVE.market.token_next : SAVE.market.next))}</span></div></section>`;
   }
 
@@ -148,7 +148,7 @@ const marketView = (() => {
     const stock = isToken ? `全店今日共剩 ${left} / ${stockLimit(item)} 次` : `个人剩余 ${left} / ${item.limit}`;
     const buy = `<button type="button" class="gbtn ${isCard ? 'gbtn-violet' : 'gbtn-primary'}" data-buy="${item.id}" onclick="confirmShopItem('${item.id}')" aria-label="${esc(`${reason || '兑换'} ${d.name}${isCard ? '碎片' : ''} ×${item.amount}，${price}`)}" ${reason ? 'disabled' : ''}><span class="buy-btn-content"><span class="buy-action-word">${esc(reason || '兑换')}</span><span class="sub"><span class="item-token" aria-label="${esc(price)}">${icon(cur)}<span>${fmt(item.price)}<span class="sr-only"> ${esc(shopCurrencyName(item))}</span></span></span></span></span></button>`;
     const count = `<b class="item-tile-count">×${item.amount}</b>`;
-    const tag = Store.profile.market.packs?.[item.resource] ? `体力 +${Store.profile.market.packs[item.resource]} · 可超自然上限` : tags[item.resource] || d.effect || d.use || '培养补给';
+    const tag = Store.profile.market.packs?.[item.resource] ? `体力 +${Store.profile.market.packs[item.resource]} · 可超自然上限` : (/^mat_/.test(item.resource) && window.HarborAccess?.feature("potential")===false ? "角色升星材料" : tags[item.resource]) || d.effect || d.use || '培养补给';
     const body = isCard ? `<div class="card-art-frame"><img class="card-art-img" src="${esc(d.art)}" alt="${esc(d.name)}" loading="lazy" draggable="false"><div class="card-art-scrim"></div><span class="card-rarity-ribbon">${esc(d.girl.rarity)}</span>
       <span class="card-own-pill ${owned(item.resource) ? 'is-owned' : ''}">${owned(item.resource) ? '已拥有' : '未拥有'} · 碎片 ${fmt(SAVE.girls?.[item.resource]?.shards)}</span><div class="card-name-overlay"><h3 class="card-char-name">${esc(d.name)}</h3>${count}</div></div>
       <div class="card-foot"><div class="card-foot-note"><span>同卡碎片 ×${item.amount}</span><span>剩 ${left}/${item.limit}</span></div>${buy}</div><span class="sr-only">${esc(d.use)}</span>` : `<span class="supply-glow-bar"></span><div class="card-top-badges"><span class="rarity-pill">${label}</span><span class="stock-pill ${left <= 1 ? 'is-low' : ''}">${isToken ? `今日剩 ${left}` : `限购 ${left}/${item.limit}`}</span></div>
@@ -180,6 +180,7 @@ const marketView = (() => {
     if (bubble) bubble.textContent = line;
   }
   function paint() {
+    if (!marketOpen(marketTab)) marketTab="token";
     if (epoch !== Store.sessionEpoch) { epoch = Store.sessionEpoch; fastBuy = false; resetTab(); }
     hideTip();
     const root = byId('shop-body'), list = offers(marketTab), isCard = marketTab === 'card', isToken = marketTab === 'token';
@@ -216,7 +217,7 @@ const marketView = (() => {
     if (event.target.id === 'market-card-search') { query = event.target.value; refreshGrid(); }
   }
   async function selectTab(tab) {
-    if (!Object.hasOwn(GAME_MARKETS, tab)) return;
+    if (!Object.hasOwn(GAME_MARKETS, tab) || !marketOpen(tab)) return;
     resetTab(); marketTab = tab;
     if (await loadGameMarket()) byId('shop-body').querySelector(`[data-shop-tab="${tab}"]`)?.focus({preventScroll: true});
   }

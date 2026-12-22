@@ -12,7 +12,7 @@ function fixtureBook(){
   const chapter={id:'c'+i,name:'海域'+i,routes:{story:[],hard:[],nightmare:[]},chests:{story:[],hard:[],nightmare:[]}};
   book.chapters.push(chapter);
   if(i<=4) chapter.routes.story=catalog.STAGES.slice((i-1)*3,i*3).map(s=>s.id);
-  for(const [mode,prefix,n] of [['story','s',i<=4?5:3],['hard','h',3],['nightmare','n',2]]) {
+  for(const [mode,prefix,n] of [['story','s',i<=4?5:i>=14?8:3],['hard','h',3],['nightmare','n',2]]) {
    for(let j=1;j<=n;j++)chapter.routes[mode].push(`v${i}${prefix}${j}`);
    for(const id of chapter.routes[mode]) {
     const level=i<=4?10:regions[i-5].level;

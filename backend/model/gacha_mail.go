@@ -143,6 +143,26 @@ func syncGachaShopUIMaintenanceMailbox(state *GachaGameState, now time.Time) (bo
 	return deliverGachaAnnouncement(state, now, "2026-12-10", "system:maintenance:2026-12-10:shop-ui", title, body, resources)
 }
 
+func syncGachaHarborExpansionMailbox(state *GachaGameState, now time.Time) (bool, error) {
+	const title = "大型版本更新公告 · 极光晨港焕新与多玩法扩展"
+	const body = "亲爱的船长：\n本次大型更新已完成，现为您汇总主要更新内容：\n" +
+		"1. 全站 UI 焕新与美术升级：重构「极光晨港」母港与十余个核心功能界面，兼顾桌面端与手机端体验；重绘 40 余枚物品图标、龙音／星墙／织星／海璃高清立绘，以及前四章敌怪与新首领美术。\n" +
+		"2. 新手引导与循序解锁：新增 1 级账号五步启航指引与新号迎新赠礼，上线 Lv.2–Lv.90 阶梯式功能解锁体系。\n" +
+		"3. 世界首领「葬星讨伐」（30 级开放）：每日 08:00–23:00 全服迎战「万骸噬日皇·烬穹」，23:05 结算日榜发奖；支持每日 3 次挑战、快速追击、三阶段形态与双翼部位破坏，产出里程碑、排行、击杀尾刀及全服庆贺奖励。\n" +
+		"4. 鲸背灯市（90 级开放）：上线八港二十四特产海上跑商，每日发放 10 张船票（上限 30 张），提供实盘航行、自由试航与教学航线。\n" +
+		"5. 七日挑战与航季手册：2 级开启 14 天「七日挑战」成长线，25 级开启按自然月轮换的 60 级「航季手册 · 同舟归港」，可获限定召唤券、三系自选箱、归港心愿箱与纪念外观。\n" +
+		"6. 剧情与主线扩充：前四章重制为「第十三声钟」剧情并实装 7 名全新首领（含双形态演出）；第 14–23 章主线扩充至每章 8 关（共新增 50 关），老存档通行资格不受影响。\n" +
+		"7. 养成深化与福利减负：开放潜能节点升级（1–10 级）；公会战排位岛屿产出升级；卡牌商店万能石及刷新消耗减半，赏金商店改为每周 6 席轮换，每日签到、在线时长与竞技场榜首奖励同步优化。\n" +
+		"感谢各位船长的陪伴与支持！随信送上更新好礼：限定召唤券×5、金币×10,000、装备强化随机礼包×1、120体力礼包×1。请点击下方「领取附件」查收，礼包类道具领取后保存在背包中，可按需开启。祝各位船长航程顺利！"
+	resources := map[string]int{
+		"limited_ticket":    5,
+		"gold":              10_000 * gachaGoldUnit,
+		"gear_material_box": 1,
+		"stamina_pack_120":  1,
+	}
+	return deliverGachaAnnouncement(state, now, "2026-12-22", "system:update:2026-12-22:harbor-expansion", title, body, resources)
+}
+
 func gachaMailResource(state *GachaGameState, id string) (int, bool) {
 	if strings.HasPrefix(id, "shard:") {
 		return 0, false
