@@ -13,7 +13,7 @@ import (
 func runGachaAdventureMatrix(t *testing.T, now time.Time) {
 	t.Run("adventure_fifteen_islands_snapshot_reset_sweep_and_duplicate_delivery", func(t *testing.T) {
 		require.NoError(t, model.InitializeGachaLadder(now))
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		strongGachaState(state)
 		seedGachaState(t, user.Id, state)
@@ -80,7 +80,7 @@ func runGachaAdventureMatrix(t *testing.T, now time.Time) {
 	t.Run("adventure_ladder_climbs_from_below_through_island_twelve", func(t *testing.T) {
 		require.NoError(t, model.InitializeGachaLadder(now))
 		for _, rank := range []int{1, 2, 20} {
-			user := gachaUser(t)
+			user := gachaVeteran(t, now)
 			state := gachaState(t, user.Id, now)
 			var entry model.GachaLadderEntry
 			require.NoError(t, model.DB.Where("position = ?", rank).First(&entry).Error)

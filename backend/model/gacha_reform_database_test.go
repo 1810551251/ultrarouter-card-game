@@ -14,7 +14,7 @@ import (
 // must not be reported as executed when a compatible disposable host is absent.
 func runGachaReformMatrix(t *testing.T, now time.Time) {
 	t.Run("reform_equipment_refund_capacity_is_atomic", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id, slot := "c01", "head"
 		state.Girls[id].Star = 2
@@ -46,7 +46,7 @@ func runGachaReformMatrix(t *testing.T, now time.Time) {
 		require.Error(t, err)
 	})
 	t.Run("reform_artifact_concurrent_rank_and_rebirth_conserve_items", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id, key, slot := "c01", "g2:ruby:red:blaze:1:1:0::0", 1
 		state.Girls[id].Sockets = 1
@@ -91,7 +91,7 @@ func runGachaReformMatrix(t *testing.T, now time.Time) {
 		requireGachaWireEqual(t, out, replay)
 	})
 	t.Run("reform_concurrent_gold_draw_and_replay", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Gold = 100_000 * testGoldUnit
 		seedGachaState(t, user.Id, state)
@@ -126,7 +126,7 @@ func runGachaReformMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, out.Save.Gold, profile.Save.Gold)
 	})
 	t.Run("reform_legacy_refunds_and_repeated_profile_reads", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.ReformEdition = 0
 		state.CardInvestmentEdition = 0

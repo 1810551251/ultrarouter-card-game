@@ -16,7 +16,7 @@ import (
 func runGachaWorldMatrix(t *testing.T) {
 	t.Run("world_new_edition_single_hero_and_doubled_prizes_persist", func(t *testing.T) {
 		now := time.Date(2030, 1, 7, 0, 0, 0, 0, time.FixedZone("Beijing", 8*3600))
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Mats["limited_ticket"] = 51
 		seedGachaState(t, user.Id, state)
@@ -80,7 +80,7 @@ func runGachaWorldMatrix(t *testing.T) {
 
 	t.Run("xs039_synthesis_persists_five_stars_and_immutable_battle", func(t *testing.T) {
 		now := time.Date(2026, 11, 30, 10, 0, 0, 0, time.FixedZone("Beijing", 8*3600))
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Girls["xs039"] = &model.GachaOwnedGirl{Shards: 80}
 		seedGachaState(t, user.Id, state)
@@ -120,7 +120,7 @@ func runGachaWorldMatrix(t *testing.T) {
 		zone := time.FixedZone("Beijing", 8*3600)
 		monday := time.Date(2028, 1, 3, 0, 0, 0, 0, zone)
 		closeAt, next := monday.AddDate(0, 0, 5), monday.AddDate(0, 0, 7)
-		user := gachaUser(t)
+		user := gachaVeteran(t, monday)
 		state := gachaState(t, user.Id, monday)
 		state.Token, state.Gold, state.Progression.Permits = 5000, 5000, 5000
 		seedGachaState(t, user.Id, state)
@@ -208,7 +208,7 @@ func runGachaWorldMatrix(t *testing.T) {
 		require.Zero(t, latest.Save.Mats["limited_ticket"])
 		low := 0
 		for index := range 20 {
-			rival := gachaUser(t)
+			rival := gachaUserAtLevel(t, monday, 42)
 			points := 51
 			if index < 2 {
 				points = 70 - index
@@ -282,7 +282,7 @@ func runGachaWorldMatrix(t *testing.T) {
 				require.NoError(t, model.DB.Create(&season).Error)
 				users := map[int]model.User{}
 				for _, points := range []int{0, 49, 50, 51} {
-					user := gachaUser(t)
+					user := gachaVeteran(t, monday)
 					gachaState(t, user.Id, monday)
 					users[points] = user
 					entry := model.GachaWorldEntry{SeasonKey: season.SeasonKey, UserID: user.Id, Hero: hero, Edition: edition, Name: fmt.Sprintf("门槛 %d", points), Points: points, ReachedAt: monday.Add(2 * time.Second).UnixMilli()}
@@ -292,7 +292,7 @@ func runGachaWorldMatrix(t *testing.T) {
 				// the earlier user ID; equal timestamps then use the user ID.
 				ties := make([]model.User, 2)
 				for index := range ties {
-					ties[index] = gachaUser(t)
+					ties[index] = gachaVeteran(t, monday)
 					gachaState(t, ties[index].Id, monday)
 					entry := model.GachaWorldEntry{SeasonKey: season.SeasonKey, UserID: ties[index].Id, Hero: hero, Edition: edition, Name: fmt.Sprintf("先到 %d", index), Points: 51, ReachedAt: monday.Add(time.Second).UnixMilli()}
 					require.NoError(t, model.DB.Create(&entry).Error)
@@ -321,7 +321,7 @@ func runGachaWorldMatrix(t *testing.T) {
 				require.NoError(t, err)
 				requireGachaWireEqual(t, paid, replay)
 
-				crosser := gachaUser(t)
+				crosser := gachaVeteran(t, monday)
 				state := gachaState(t, crosser.Id, monday)
 				state.Mats["limited_ticket"] = 1
 				seedGachaState(t, crosser.Id, state)
@@ -391,7 +391,7 @@ func runGachaWorldMatrix(t *testing.T) {
 				if edition == 2 {
 					hero, prize = "xs039", 80
 				}
-				user := gachaUser(t)
+				user := gachaVeteran(t, now)
 				state := gachaState(t, user.Id, now)
 				state.Girls[hero] = &model.GachaOwnedGirl{Shards: 9}
 				seedGachaState(t, user.Id, state)

@@ -17,7 +17,7 @@ func runGachaGuildGrowthRepairMatrix(t *testing.T, now time.Time) {
 	for _, version := range []int{0, 2} {
 		for _, members := range []int{15, 18} {
 			t.Run(fmt.Sprintf("guild_growth_repair_v%d_members_%d", version, members), func(t *testing.T) {
-				leader := gachaUser(t)
+				leader := gachaVeteran(t, now)
 				name := "成长修复测试"
 				created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
 				require.NoError(t, err)
@@ -85,7 +85,7 @@ func runGachaGuildGrowthRepairMatrix(t *testing.T, now time.Time) {
 		{"v4_maximum", 4, 2580300, 260000, 10, false},
 	} {
 		t.Run("guild_growth_v4_"+fixture.name, func(t *testing.T) {
-			leader := gachaUser(t)
+			leader := gachaVeteran(t, now)
 			name := "两百日成长迁移"
 			created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
 			require.NoError(t, err)

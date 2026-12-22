@@ -22,7 +22,7 @@ func runGachaFriendsMatrix(t *testing.T, _ time.Time) {
 		return out
 	}
 	t.Run("friends_concurrent_reciprocal_requests_and_receipts", func(t *testing.T) {
-		a, b := gachaUser(t), gachaUser(t)
+		a, b := gachaVeteran(t, now), gachaVeteran(t, now)
 		gachaState(t, a.Id, now)
 		gachaState(t, b.Id, now)
 		type accepted struct {
@@ -60,7 +60,7 @@ func runGachaFriendsMatrix(t *testing.T, _ time.Time) {
 		require.True(t, view.Entries[0].Accepted)
 	})
 	t.Run("borrow_start_freezes_source_and_grants_one_lender_receipt", func(t *testing.T) {
-		borrower, lender := gachaUser(t), gachaUser(t)
+		borrower, lender := gachaVeteran(t, now), gachaVeteran(t, now)
 		s := gachaState(t, borrower.Id, now)
 		s.ModeSquads = map[string][]string{"voyage": {"c01"}}
 		seedGachaState(t, borrower.Id, s)
@@ -101,7 +101,7 @@ func runGachaFriendsMatrix(t *testing.T, _ time.Time) {
 		require.EqualValues(t, 1, mailCount)
 	})
 	t.Run("dual_friend_award_uses_frozen_circle_and_settles_once", func(t *testing.T) {
-		a, b := gachaUser(t), gachaUser(t)
+		a, b := gachaVeteran(t, now), gachaVeteran(t, now)
 		gachaState(t, a.Id, now)
 		gachaState(t, b.Id, now)
 		circle, err := common.Marshal([]int{a.Id, b.Id})
@@ -127,13 +127,13 @@ func runGachaFriendsMatrix(t *testing.T, _ time.Time) {
 		require.True(t, stored.Awarded)
 	})
 	t.Run("concurrent_borrowers_share_the_fifth_lender_reward", func(t *testing.T) {
-		lender := gachaUser(t)
+		lender := gachaVeteran(t, now)
 		gachaState(t, lender.Id, now)
 		girl, day, clause := "c12", "2026-12-06", "courier"
 		action(t, lender.Id, model.GachaActionIntent{Action: "friend_support", GirlID: &girl})
 		borrowers := []int{}
 		for range 3 {
-			borrower := gachaUser(t)
+			borrower := gachaVeteran(t, now)
 			state := gachaState(t, borrower.Id, now)
 			state.ModeSquads = map[string][]string{"voyage": {"c01"}}
 			seedGachaState(t, borrower.Id, state)
@@ -187,7 +187,7 @@ func runGachaFriendsMatrix(t *testing.T, _ time.Time) {
 		require.Equal(t, map[string]int{"gold": 200 * testGoldUnit}, resources)
 	})
 	t.Run("failed_borrow_start_rolls_back_quota_and_lender_reward", func(t *testing.T) {
-		borrower, lender := gachaUser(t), gachaUser(t)
+		borrower, lender := gachaVeteran(t, now), gachaVeteran(t, now)
 		state := gachaState(t, borrower.Id, now)
 		state.ModeSquads = map[string][]string{"voyage": {"c01"}}
 		state.Stamina, state.StaminaTs = 0, now.UnixMilli()

@@ -12403,5 +12403,12 @@
         "reason": "Node artwork now selects tower-v3/node-amethyst.webp."
       }
     ]
+  },
+  "ui_box_refresh_20261222": {
+    "assets": {
+      "assets/gen/ui-box-1.webp": "2c53d48511606554c0d950ecf7afe397345a67ac42fba657b16b00953028704c",
+      "assets/gen/ui-box-2.webp": "65e0f8855f9c0cd54704260bb12fa660c692543f01ecc1e8548f4e8338828033",
+      "assets/gen/ui-box-3.webp": "871f32cc027e0ea37daaa258573afea2d55a9ac725fd6a15e7d41780c02c0a3a"
+    }
   }
 }

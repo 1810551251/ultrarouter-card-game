@@ -20,8 +20,8 @@ func runGachaDailyEconomyMatrix(t *testing.T, clock time.Time) {
 		return intent
 	}
 	t.Run("calendar_checkin_and_rebate_replay", func(t *testing.T) {
-		owner := gachaUser(t)
 		wednesday := time.Date(2026, 12, 16, 18, 0, 0, 0, local.Location())
+		owner := gachaVeteran(t, wednesday)
 		s := gachaState(t, owner.Id, wednesday)
 		s.Gold, s.Progression.Permits = 10_000, 10
 		seedGachaState(t, owner.Id, s)
@@ -53,7 +53,7 @@ func runGachaDailyEconomyMatrix(t *testing.T, clock time.Time) {
 		require.Equal(t, out.Save.Checkins, tomorrow.Checkins)
 	})
 	t.Run("daily_real_gear_and_skill_actions_to_direct_task_and_chest_rewards", func(t *testing.T) {
-		owner, other := gachaUser(t), gachaUser(t)
+		owner, other := gachaVeteran(t, now), gachaVeteran(t, now)
 		profile, err := model.GetGachaProfile(owner.Id, now)
 		require.NoError(t, err)
 		state := profile.Save
@@ -131,7 +131,7 @@ func runGachaDailyEconomyMatrix(t *testing.T, clock time.Time) {
 
 	})
 	t.Run("daily_two_free_pools_explicit_prices_replay_and_midnight", func(t *testing.T) {
-		owner, other := gachaUser(t), gachaUser(t)
+		owner, other := gachaVeteran(t, now), gachaVeteran(t, now)
 		profile, err := model.GetGachaProfile(owner.Id, now)
 		require.NoError(t, err)
 		state := profile.Save

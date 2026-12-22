@@ -93,6 +93,8 @@ class ReleasePrivacyTests(unittest.TestCase):
     def test_generated_art_matches_provenance(self):
         provenance = json.loads((PROJECT/'assets/PROVENANCE.json').read_text(encoding='utf-8'))
         assets = provenance['graphic_transition_20261206']['assets']
+        refreshed = provenance['ui_box_refresh_20261222']['assets']
+        self.assertLessEqual(refreshed.keys(), assets.keys())
         optimized = {row['before_path']: row for row in provenance['runtime_webp_compression_20261209']['files']}
         self.assertIn('assets/gen/ui-box-1.webp', assets)
         self.assertIn('assets/gen/ui-atlas-inventory.webp', assets)
@@ -103,7 +105,7 @@ class ReleasePrivacyTests(unittest.TestCase):
                     self.assertEqual(digest, row['before_sha256'])
                     self.assert_artwork_digest(provenance, row['path'], row['sha256'])
                 else:
-                    self.assert_artwork_digest(provenance, output, digest)
+                    self.assert_artwork_digest(provenance, output, refreshed.get(output, digest))
 
     def test_optimized_runtime_art_matches_its_current_delivery_record(self):
         provenance = json.loads((PROJECT/'assets/PROVENANCE.json').read_text(encoding='utf-8'))

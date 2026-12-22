@@ -18,7 +18,7 @@ func guildWarTestEnroll(t *testing.T, n int, at time.Time) ([]int, string) {
 	edition := at.Format("2006-01-02")
 	ids := []string{"c01", "c08"}
 	for i := 0; i < n; i++ {
-		user := gachaUser(t)
+		user := gachaVeteran(t, at)
 		s := gachaState(t, user.Id, at)
 		for _, id := range ids {
 			s.Girls[id] = &model.GachaOwnedGirl{Star: 5, Level: 1}
@@ -50,7 +50,7 @@ func finishGuildWarTest(t *testing.T, edition string, now time.Time) model.Gacha
 // The caller supplies a real SQLite/MySQL/PostgreSQL database, never a mock.
 func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 	t.Run("guild_approval_defaults_off_and_elder_reviews_only_current_applications", func(t *testing.T) {
-		leader, elder, member, applicant := gachaUser(t), gachaUser(t), gachaUser(t), gachaUser(t)
+		leader, elder, member, applicant := gachaVeteran(t, now), gachaVeteran(t, now), gachaVeteran(t, now), gachaVeteran(t, now)
 		apply := func(id int, in model.GachaActionIntent) *model.GachaActionResult {
 			t.Helper()
 			if in.RequestID == "" {
@@ -118,7 +118,7 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 		joined := gachaState(t, applicant.Id, now)
 		require.Nil(t, joined.GuildRequest)
 		require.Equal(t, created.Guild.Code, joined.Guild.Code)
-		require.NotNil(t, apply(gachaUser(t).Id, join).Guild)
+		require.NotNil(t, apply(gachaVeteran(t, now).Id, join).Guild)
 	})
 	local := now.In(time.FixedZone("CST", 8*3600)).AddDate(0, 0, 120)
 	base := time.Date(local.Year(), local.Month(), local.Day(), 19, 0, 0, 0, local.Location())
@@ -126,7 +126,7 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 		base = base.AddDate(0, 0, 1)
 	}
 	t.Run("guild_tree_member_cost_and_owner_score_commit_once", func(t *testing.T) {
-		leader, member := gachaUser(t), gachaUser(t)
+		leader, member := gachaVeteran(t, now), gachaVeteran(t, now)
 		created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: ptrTo("星海树庭"), RequestID: uuid.NewString()}, base)
 		require.NoError(t, err)
 		join := model.GachaActionIntent{Action: "guild_join", ItemID: &created.Guild.Code, RequestID: uuid.NewString()}
@@ -170,7 +170,7 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 	})
 	t.Run("guildwar_pagination_and_saved_health", func(t *testing.T) {
 		at := base.AddDate(0, 0, 7*120)
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		edition := at.Format("2006-01-02")
 		for n := 0; n < 53; n++ {
 			start := at.AddDate(0, 0, -7*n)
@@ -276,7 +276,7 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 			require.NoError(t, model.DB.Where("edition = ?", edition).Order("round ASC, slot ASC, wave ASC, pair ASC").Find(&reports).Error)
 			if n > 1 {
 				require.NotEmpty(t, reports)
-				outsider := gachaUser(t)
+				outsider := gachaVeteran(t, now)
 				b := reports[0]
 				replay, err := model.GetGachaGuildWarReplay(outsider.Id, edition, b.Round, b.Slot, b.Wave, b.Pair, at.Add(time.Hour))
 				require.NoError(t, err)
@@ -349,7 +349,7 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, model.DB.First(&island, "edition = ? AND user_id = ?", edition, uid).Error)
 		require.Equal(t, 1, island.Version)
 		require.Equal(t, "{}", string(island.Claimed))
-		outsider := gachaUser(t)
+		outsider := gachaVeteran(t, now)
 		gachaState(t, outsider.Id, start.Add(time.Hour))
 		stray := island
 		stray.UserID = outsider.Id

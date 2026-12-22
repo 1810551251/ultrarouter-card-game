@@ -59,8 +59,8 @@ func TestChoiceChestEveryQualityMatchesReward(t *testing.T) {
 			})
 		}
 	}
-	if count != 20 {
-		t.Fatalf("got %d chests, want 20", count)
+	if count != 22 {
+		t.Fatalf("got %d chests, want 22", count)
 	}
 }
 

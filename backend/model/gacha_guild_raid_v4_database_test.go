@@ -24,7 +24,7 @@ func raidV4Stage(t *testing.T, view *model.GachaGuildView, stage int) model.Gach
 
 func runGachaGuildRaidV4Matrix(t *testing.T, now time.Time) {
 	t.Run("guild_raid_v4_concurrent_migration_keeps_old_claims_and_unlocks_new_stages", func(t *testing.T) {
-		leader, member := gachaUser(t), gachaUser(t)
+		leader, member := gachaVeteran(t, now), gachaVeteran(t, now)
 		name := "十阶迁移公会"
 		created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
 		require.NoError(t, err)
@@ -131,7 +131,7 @@ func runGachaGuildRaidV4Matrix(t *testing.T, now time.Time) {
 		require.Equal(t, 3, upgraded.Guild.Level)
 		require.Equal(t, ownerAfter.Guild.RaidHP, upgraded.Save.Guild.RaidHP, "unlocking another raid cannot reset damage")
 
-		other := gachaUser(t)
+		other := gachaVeteran(t, now)
 		otherName := "换会权益测试"
 		otherCreated, err := model.ApplyGachaAction(other.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &otherName, RequestID: uuid.NewString()}, now)
 		require.NoError(t, err)
@@ -175,7 +175,7 @@ func runGachaGuildRaidV4Matrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("guild_raid_v4_selected_attack_capacity_failure_commits_nothing", func(t *testing.T) {
-		leader := gachaUser(t)
+		leader := gachaVeteran(t, now)
 		name := "容量事务测试"
 		created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
 		require.NoError(t, err)
@@ -194,7 +194,7 @@ func runGachaGuildRaidV4Matrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("guild_raid_v4_cleared_stage_rejects_fresh_request_without_spending", func(t *testing.T) {
-		leader := gachaUser(t)
+		leader := gachaVeteran(t, now)
 		name := "已通关保护测试"
 		created, err := model.ApplyGachaAction(leader.Id, model.GachaActionIntent{Action: "guild_create", ItemID: &name, RequestID: uuid.NewString()}, now)
 		require.NoError(t, err)

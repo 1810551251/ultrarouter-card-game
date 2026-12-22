@@ -39,7 +39,7 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		local := clock.In(zone)
 		now := time.Date(local.Year(), local.Month(), local.Day(), 20, 59, 0, 0, zone)
 		tables := []any{&model.GachaLadderGate{}, &model.GachaLadderEntry{}, &model.GachaLadderMail{}, &model.GachaLadderBattle{}}
-		user := gachaUser(t)
+		user := gachaUserAtLevel(t, now, 16)
 		state := gachaState(t, user.Id, now)
 		strongGachaState(state)
 		seedGachaState(t, user.Id, state)
@@ -47,7 +47,7 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
 		require.NoError(t, model.DB.Migrator().DropTable(tables...))
 		require.NoError(t, model.DB.AutoMigrate(&preMarketLadderMail{}))
-		legacyOwner := gachaUser(t)
+		legacyOwner := gachaUserAtLevel(t, now, 16)
 		legacyRow := preMarketLadderMail{UserID: legacyOwner.Id, Day: "2026-01-01", Rank: 10, Token: 180, Materials: model.GachaLadderMaterials{R: 80, SR: 40, SSR: 12}, SettledAt: now.AddDate(0, 0, -1).UnixMilli()}
 		require.NoError(t, model.DB.Create(&legacyRow).Error)
 		require.NoError(t, model.DB.AutoMigrate(tables...))
@@ -93,11 +93,11 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		assert.Equal(t, 5, time.UnixMilli(view.NextReset).In(zone).Hour())
 		assert.Equal(t, view.Me.Rank, view.Me.BestRank)
 
-		other := gachaUser(t)
+		other := gachaUserAtLevel(t, now, 16)
 		gachaState(t, other.Id, now)
 		_, err = model.ApplyGachaAction(other.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_join"}, now)
 		require.NoError(t, err)
-		outsider := gachaUser(t)
+		outsider := gachaUserAtLevel(t, now, 16)
 		gachaState(t, outsider.Id, now)
 		for _, handler := range []func(){
 			func() { assert.Equal(t, 403, gachaRequest(t, user.Id, false, controller.GetGachaLadder, nil).Code) },
@@ -320,7 +320,7 @@ func runGachaLadderChallengeTickets(t *testing.T) {
 	const ticket = "arena_challenge_ticket"
 	fixture := func(t *testing.T, now time.Time, used, tickets int, win bool) (model.User, model.GachaLadderEntry) {
 		t.Helper()
-		user, defender := gachaUser(t), gachaUser(t)
+		user, defender := gachaUserAtLevel(t, now, 16), gachaUserAtLevel(t, now, 16)
 		for _, owner := range []model.User{user, defender} {
 			state := gachaState(t, owner.Id, now)
 			if owner.Id == user.Id && win || owner.Id == defender.Id && !win {
@@ -552,7 +552,7 @@ func nextLadderTestBoundary(t *testing.T) time.Time {
 
 func seedGachaLadderLeaders(t *testing.T, when time.Time) (model.User, model.User) {
 	t.Helper()
-	leader, runnerUp := gachaUser(t), gachaUser(t)
+	leader, runnerUp := gachaUserAtLevel(t, when, 16), gachaUserAtLevel(t, when, 16)
 	for offset, user := range []model.User{leader, runnerUp} {
 		_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_join"}, when)
 		require.NoError(t, err)
@@ -742,7 +742,7 @@ func ladderPublicMail(state *model.GachaGameState, id string) *model.GachaMailMe
 func runGachaLadderMailbox(t *testing.T) {
 	t.Run("issued_daily_coin_mail_keeps_old_amount_and_claims_once_after_rate_increase", func(t *testing.T) {
 		now := nextLadderTestBoundary(t).Add(-time.Minute)
-		user := gachaUser(t)
+		user := gachaUserAtLevel(t, now, 16)
 		before := gachaState(t, user.Id, now)
 		settled := now.AddDate(0, 0, -1)
 		issued := model.GachaLadderMail{
@@ -786,7 +786,7 @@ func runGachaLadderMailbox(t *testing.T) {
 	})
 	t.Run("historical_tiers_claim_directly_after_retirement_and_survive_rejoin", func(t *testing.T) {
 		now := nextLadderTestBoundary(t).Add(-10 * time.Minute)
-		user := gachaUser(t)
+		user := gachaUserAtLevel(t, now, 16)
 		join := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_join"}
 		_, err := model.ApplyGachaAction(user.Id, join, now)
 		require.NoError(t, err)
@@ -853,7 +853,7 @@ func runGachaLadderMailbox(t *testing.T) {
 	})
 	t.Run("best_claim_rejects_forged_tiers_and_unreached_ranks", func(t *testing.T) {
 		now := nextLadderTestBoundary(t).Add(-10 * time.Minute)
-		user := gachaUser(t)
+		user := gachaUserAtLevel(t, now, 16)
 		_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_join"}, now)
 		require.NoError(t, err)
 		for _, id := range []string{"", "best:0", "best:2", "best:0100", "best:+100", "best:100 ", "ladder:best:100", "2026-11-27"} {
@@ -868,7 +868,7 @@ func runGachaLadderMailbox(t *testing.T) {
 	})
 	t.Run("best_claim_capacity_failure_leaves_entitlement_and_request_retryable", func(t *testing.T) {
 		now := nextLadderTestBoundary(t).Add(-10 * time.Minute)
-		user := gachaUser(t)
+		user := gachaUserAtLevel(t, now, 16)
 		_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_join"}, now)
 		require.NoError(t, err)
 		require.NoError(t, model.DB.Model(&model.GachaLadderEntry{}).Where("id = ?", user.Id).Update("best_rank", 100).Error)
@@ -899,7 +899,7 @@ func runGachaLadderMailbox(t *testing.T) {
 	})
 	t.Run("concurrent_best_claims_pay_exactly_once", func(t *testing.T) {
 		now := nextLadderTestBoundary(t).Add(-10 * time.Minute)
-		user := gachaUser(t)
+		user := gachaUserAtLevel(t, now, 16)
 		_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_join"}, now)
 		require.NoError(t, err)
 		require.NoError(t, model.DB.Model(&model.GachaLadderEntry{}).Where("id = ?", user.Id).Update("best_rank", 100).Error)
@@ -925,7 +925,7 @@ func runGachaLadderMailbox(t *testing.T) {
 	})
 	t.Run("legacy_best_mail_remains_in_inbox_and_never_duplicates_direct_claim", func(t *testing.T) {
 		now := nextLadderTestBoundary(t).Add(-10 * time.Minute)
-		user := gachaUser(t)
+		user := gachaUserAtLevel(t, now, 16)
 		_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_join"}, now)
 		require.NoError(t, err)
 		require.NoError(t, model.DB.Model(&model.GachaLadderEntry{}).Where("id = ?", user.Id).Update("best_rank", 50).Error)
@@ -964,7 +964,7 @@ func runGachaLadderMailbox(t *testing.T) {
 	})
 	t.Run("legacy_mail_migration_is_atomic_even_on_action_replay", func(t *testing.T) {
 		now := nextLadderTestBoundary(t).Add(-5 * time.Minute)
-		user := gachaUser(t)
+		user := gachaUserAtLevel(t, now, 16)
 		join := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "ladder_join"}
 		_, err := model.ApplyGachaAction(user.Id, join, now)
 		require.NoError(t, err)
@@ -1001,7 +1001,7 @@ func runGachaLadderMailbox(t *testing.T) {
 	})
 	t.Run("full_automatic_mailbox_keeps_pending_ranked_outbox", func(t *testing.T) {
 		now := nextLadderTestBoundary(t).Add(-time.Minute)
-		user := gachaUser(t)
+		user := gachaUserAtLevel(t, now, 16)
 		state := gachaState(t, user.Id, now)
 		state.Token = 0
 		state.Mailbox.Messages = []*model.GachaMailMessage{}

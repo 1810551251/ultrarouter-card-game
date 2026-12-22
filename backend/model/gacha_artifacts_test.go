@@ -87,7 +87,7 @@ func TestGachaArtifactIntentBoundaries(t *testing.T) {
 
 func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 	t.Run("free_draws_token_and_ticket_choices_are_daily_personal_and_replay_safe", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		profile, err := model.GetGachaProfile(user.Id, now)
 		require.NoError(t, err)
 		state := profile.Save
@@ -204,7 +204,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 	t.Run("automatic_batches_preserve_partial_tickets_and_free_quota", func(t *testing.T) {
 		for _, action := range []string{"draw_gems", "draw_chips", "chip4_draw", "curio_draw"} {
 			t.Run(action, func(t *testing.T) {
-				user := gachaUser(t)
+				user := gachaVeteran(t, now)
 				profile, err := model.GetGachaProfile(user.Id, now)
 				require.NoError(t, err)
 				state := profile.Save
@@ -255,7 +255,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		}
 	})
 	t.Run("captain_upgrade_counters_and_chest_are_committed_with_the_paid_actions", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Captain.Level, state.Girls["c01"].Level = 10, 10
 		state.Gold, state.Mats["gear_thread"] = 0, 0
@@ -296,7 +296,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		require.ErrorIs(t, err, model.ErrGachaCaptainClaim)
 	})
 	t.Run("graded_artifact_exact_price_at_cap_and_slot_transfer", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		first, other := "c01", "c08"
 		base := "g2:ruby:red:blaze:149:59:433408::0"
@@ -353,7 +353,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		assert.Empty(t, out.Save.Girls[first].Gems[0])
 	})
 	t.Run("casebook_old_save_daily_rollover_and_receipt_replay", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Casebook = nil
 		seedGachaState(t, user.Id, state)
@@ -399,7 +399,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 		assert.Equal(t, 2, state.Casebook.Evidence["echo"])
 	})
 	t.Run("artifacts_old_sockets_extend_without_free_openings_or_item_loss", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		id := "c01"
 		state := gachaState(t, user.Id, now)
 		own := state.Girls[id]
@@ -445,7 +445,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("artifacts_chip_slot_locks_replacement_and_capacity", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		id := "c01"
 		state := gachaState(t, user.Id, now)
 		state.ChipInventory = map[string]int{"edge_1": 1, "aegis_1": 1, "tempo_6": 1}
@@ -500,7 +500,7 @@ func runGachaArtifactMatrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("artifacts_ticket_conversion_draws_and_receipts_are_atomic", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Gold, state.Token = 0, 0
 		state.Mats["forge_ore"], state.Mats["gem_ticket"], state.Mats["chip_ticket"] = 16, 9, 9

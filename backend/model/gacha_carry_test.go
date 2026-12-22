@@ -13,7 +13,7 @@ import (
 
 func runGachaCarryMatrix(t *testing.T, now time.Time) {
 	t.Run("keepsake_receipts_conserve_items_and_materials", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		profile, err := model.GetGachaProfile(user.Id, now)
 		require.NoError(t, err)
 		require.Len(t, profile.Carry.Items, 6)
@@ -71,7 +71,7 @@ func runGachaCarryMatrix(t *testing.T, now time.Time) {
 		assert.Equal(t, removed.Save.CarryInventory, gachaState(t, user.Id, now).CarryInventory)
 	})
 	t.Run("mastery_materials_follow_issued_rules_and_win_only", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		for _, attempt := range []struct {
 			stage   string
 			rules   int
@@ -104,7 +104,7 @@ func runGachaCarryMatrix(t *testing.T, now time.Time) {
 		}
 	})
 	t.Run("keepsake_capacity_includes_worn_copies_and_corrupt_saves_fail_closed", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id := "keepsake_lens"
 		state.Mats["route_badge"], state.Mats["forge_ore"] = 8, 4

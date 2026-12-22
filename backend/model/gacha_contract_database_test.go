@@ -13,9 +13,9 @@ import (
 
 func runGachaContractClaims(t *testing.T) {
 	t.Run("daily_and_dispatch_claims_via_controller", func(t *testing.T) {
-		user := gachaUser(t)
 		now := time.Now()
 		yesterday := now.AddDate(0, 0, -1)
+		user := gachaVeteran(t, yesterday)
 		gachaState(t, user.Id, yesterday)
 		state := gachaState(t, user.Id, now)
 		for index := range state.Progression.Days {

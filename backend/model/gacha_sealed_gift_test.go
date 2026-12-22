@@ -64,7 +64,7 @@ func sealedGiftIntent(code string) model.GachaActionIntent {
 
 func testGachaSealedGiftDatabase(t *testing.T, now time.Time) {
 	t.Run("unconfigured_fails_closed_without_changing_assets", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		before := gachaState(t, owner.Id, now)
 		code := sealedGiftFixture(t, owner.Id, now, 7, now.Add(time.Hour))
 		t.Setenv("GACHA_REDEEM_CONFIG", "")
@@ -73,7 +73,7 @@ func testGachaSealedGiftDatabase(t *testing.T, now time.Time) {
 		require.Equal(t, before.Token, gachaState(t, owner.Id, now).Token)
 	})
 	t.Run("receipt_replay_survives_new_request_rejection_and_mail_cleanup", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		before := gachaState(t, owner.Id, now)
 		code := sealedGiftFixture(t, owner.Id, now, 7, now.Add(time.Hour))
 		intent := sealedGiftIntent(code)
@@ -102,7 +102,7 @@ func testGachaSealedGiftDatabase(t *testing.T, now time.Time) {
 		require.Equal(t, owner.Quota, user.Quota)
 	})
 	t.Run("concurrent_fresh_requests_grant_exactly_once", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		before := gachaState(t, owner.Id, now)
 		code := sealedGiftFixture(t, owner.Id, now, 11, now.Add(time.Hour))
 		start := make(chan struct{})
@@ -132,7 +132,7 @@ func testGachaSealedGiftDatabase(t *testing.T, now time.Time) {
 		require.Equal(t, before.Token+11, gachaState(t, owner.Id, now).Token)
 	})
 	t.Run("capacity_failure_does_not_consume_code_or_request_receipt", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		state := gachaState(t, owner.Id, now)
 		state.Token = 1_000_000_000
 		seedGachaState(t, owner.Id, state)
@@ -149,7 +149,7 @@ func testGachaSealedGiftDatabase(t *testing.T, now time.Time) {
 		require.Equal(t, 1_000_000_000, paid.Save.Token)
 	})
 	t.Run("wrong_account_tampering_and_expiry_cannot_grant", func(t *testing.T) {
-		owner, other := gachaUser(t), gachaUser(t)
+		owner, other := gachaVeteran(t, now), gachaVeteran(t, now)
 		before := gachaState(t, owner.Id, now)
 		code := sealedGiftFixture(t, owner.Id, now, 17, now.Add(time.Hour))
 		_, err := model.ApplyGachaAction(other.Id, sealedGiftIntent(code), now)
@@ -203,7 +203,7 @@ func signedGiftDatabaseSigner(t *testing.T) func(int, string, map[string]int, ti
 
 func testGachaSignedGiftDatabase(t *testing.T, now time.Time) {
 	t.Run("host_trust_account_signature_and_expiry_fail_closed", func(t *testing.T) {
-		owner, other := gachaUser(t), gachaUser(t)
+		owner, other := gachaVeteran(t, now), gachaVeteran(t, now)
 		before := gachaState(t, owner.Id, now)
 		otherBefore := gachaState(t, other.Id, now)
 		sign := signedGiftDatabaseSigner(t)
@@ -228,7 +228,7 @@ func testGachaSignedGiftDatabase(t *testing.T, now time.Time) {
 		require.Equal(t, otherBefore.Token, gachaState(t, other.Id, now).Token)
 	})
 	t.Run("receipt_cleanup_and_key_rotation_preserve_single_use", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		before := gachaState(t, owner.Id, now)
 		sign := signedGiftDatabaseSigner(t)
 		code := sign(owner.Id, "stable-identity", map[string]int{"token": 11}, now.Add(time.Hour))
@@ -257,7 +257,7 @@ func testGachaSignedGiftDatabase(t *testing.T, now time.Time) {
 		require.Equal(t, owner.Quota, user.Quota)
 	})
 	t.Run("concurrent_fresh_requests_grant_once", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		before := gachaState(t, owner.Id, now)
 		code := signedGiftDatabaseSigner(t)(owner.Id, "concurrent", map[string]int{"token": 13}, now.Add(time.Hour))
 		start, results := make(chan struct{}), make(chan error, 6)
@@ -286,7 +286,7 @@ func testGachaSignedGiftDatabase(t *testing.T, now time.Time) {
 		require.Equal(t, before.Token+13, gachaState(t, owner.Id, now).Token)
 	})
 	t.Run("capacity_failure_preserves_gift_and_request_for_retry", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		state := gachaState(t, owner.Id, now)
 		state.Token = 1_000_000_000
 		seedGachaState(t, owner.Id, state)
