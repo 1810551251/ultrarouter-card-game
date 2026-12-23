@@ -300,7 +300,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 					_ = db.Close()
 				}
 			})
-			now := time.Now().UTC().Truncate(time.Second)
+			now := time.Date(2026, 12, 22, 9, 0, 0, 0, time.UTC)
 
 			t.Run("first_voyage_and_world_boss", func(t *testing.T) {
 				user := gachaUser(t)

@@ -4,7 +4,7 @@
   "credential_values_recorded": false,
   "files": {
     "backend/model/gacha_game_test.go": {
-      "sha256": "19e3b24f53286c7442fbad991a0fcf7b4c8c2573bddd1b4f0f4c9bdeab1d54f0",
+      "sha256": "43cd375895f11fd1712b3b473c3023fd53ac9cc3bfafb96279d4b864172f41ae",
       "categories": [
         "quoted_secret"
       ],
