@@ -831,18 +831,23 @@ func applyGachaWorldBossAction(tx *gorm.DB, userID int, state *GachaGameState, i
 				if windowMs > 0 {
 					var recent []GachaWorldBossEntry
 					if err := tx.Where("day = ? AND user_id <> ? AND last_hit_at >= ? AND dawn_assist_granted = ?",
-						day.Day, userID, now.UnixMilli()-windowMs, false).Find(&recent).Error; err == nil {
-						assistIDs := make([]int, 0, len(recent))
-						for _, other := range recent {
-							assistIDs = append(assistIDs, other.UserID)
-							other.DawnAssistGranted = true
-							_ = tx.Save(&other).Error
-							_ = sendWorldBossMailToUser(tx, other.UserID, "wb_dawn_"+day.Day, "世界首领 · 破晓协击礼",
-								fmt.Sprintf("您在「%s」被绝杀前 60 秒内协同冲锋，特奉上破晓协击奖励！", gachaWorldBossCfg.Boss.Name),
-								gachaWorldBossCfg.Rewards.DawnAssistBonus.Items, now)
-						}
-						day.DawnAssists = encodeGachaDoc(assistIDs)
+						day.Day, userID, now.UnixMilli()-windowMs, false).Find(&recent).Error; err != nil {
+						return err
 					}
+					assistIDs := make([]int, 0, len(recent))
+					for _, other := range recent {
+						assistIDs = append(assistIDs, other.UserID)
+						other.DawnAssistGranted = true
+						if err := tx.Save(&other).Error; err != nil {
+							return err
+						}
+						if err := sendWorldBossMailToUser(tx, other.UserID, "wb_dawn_"+day.Day, "世界首领 · 破晓协击礼",
+							fmt.Sprintf("您在「%s」被绝杀前 60 秒内协同冲锋，特奉上破晓协击奖励！", gachaWorldBossCfg.Boss.Name),
+							gachaWorldBossCfg.Rewards.DawnAssistBonus.Items, now); err != nil {
+							return err
+						}
+					}
+					day.DawnAssists = encodeGachaDoc(assistIDs)
 				}
 			} else {
 				day.CurrentHP -= dealt

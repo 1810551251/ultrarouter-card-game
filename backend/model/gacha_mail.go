@@ -265,7 +265,7 @@ func sendGachaMail(state *GachaGameState, id, title, body string, resources map[
 		}
 	}
 	if pending >= 200 {
-		if strings.HasPrefix(id, "daily:") || strings.HasPrefix(id, "battle:") || strings.HasPrefix(id, "ladder:") {
+		if strings.HasPrefix(id, "daily:") || strings.HasPrefix(id, "battle:") || strings.HasPrefix(id, "ladder:") || strings.HasPrefix(id, "wb_dawn_") || strings.HasPrefix(id, "wb_rank_") {
 			return mergeGachaAutomaticMail(state, resources, captainXP, now)
 		}
 		return ErrGachaMailboxFull

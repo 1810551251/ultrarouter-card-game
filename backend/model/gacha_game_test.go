@@ -338,6 +338,50 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				require.Len(t, outcome.WorldBoss.Replay.Events[0].TeamHP, len(s.Squad))
 			})
 
+			t.Run("world_boss_assist_failure_is_atomic", func(t *testing.T) {
+				clock := time.Date(2026, 12, 24, 4, 0, 0, 0, time.UTC)
+				attacker, helper := gachaUser(t), gachaUser(t)
+				for _, user := range []model.User{attacker, helper} {
+					state := gachaState(t, user.Id, clock)
+					state.Captain.Level = 30
+					state.FirstVoyage = false
+					seedGachaState(t, user.Id, state)
+				}
+				view, err := model.GetGachaWorldBoss(attacker.Id, clock)
+				require.NoError(t, err)
+				require.NoError(t, model.DB.Model(&model.GachaWorldBossDay{}).Where("day = ?", view.Day).Update("current_hp", 1).Error)
+				assist := model.GachaWorldBossEntry{Day: view.Day, UserID: helper.Id, Squad: model.GachaDocument("[]"), ClaimedMilestones: model.GachaDocument("[]"), LastHitAt: clock.UnixMilli()}
+				require.NoError(t, model.DB.Create(&assist).Error)
+				failure := errors.New("injected assist delivery failure")
+				var injected atomic.Bool
+				callback := "gacha_test_assist_failure"
+				require.NoError(t, model.DB.Callback().Update().Before("gorm:update").Register(callback, func(tx *gorm.DB) {
+					if tx.Statement.Table == "gacha_players" && injected.CompareAndSwap(false, true) {
+						tx.AddError(failure)
+					}
+				}))
+				t.Cleanup(func() { _ = model.DB.Callback().Update().Remove(callback) })
+				command := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "world_boss_challenge"}
+				_, err = model.ApplyGachaAction(attacker.Id, command, clock)
+				require.NoError(t, model.DB.Callback().Update().Remove(callback))
+				require.True(t, injected.Load())
+				require.ErrorIs(t, err, failure)
+				var day model.GachaWorldBossDay
+				require.NoError(t, model.DB.Where("day = ?", view.Day).Take(&day).Error)
+				require.EqualValues(t, 1, day.CurrentHP)
+				require.Zero(t, day.KilledAt)
+				require.NoError(t, model.DB.Where("day = ? AND user_id = ?", view.Day, helper.Id).Take(&assist).Error)
+				require.False(t, assist.DawnAssistGranted)
+				var recorded int64
+				require.NoError(t, model.DB.Model(&model.GachaAction{}).Where("user_id = ? AND request_id = ?", attacker.Id, command.RequestID).Count(&recorded).Error)
+				require.Zero(t, recorded)
+				result, err := model.ApplyGachaAction(attacker.Id, command, clock)
+				require.NoError(t, err)
+				require.True(t, result.WorldBoss.KillingBlow)
+				require.NoError(t, model.DB.Where("day = ? AND user_id = ?", view.Day, helper.Id).Take(&assist).Error)
+				require.True(t, assist.DawnAssistGranted)
+			})
+
 			t.Run("star_without_awakening", func(t *testing.T) {
 				user := gachaUser(t)
 				s := gachaState(t, user.Id, now)
