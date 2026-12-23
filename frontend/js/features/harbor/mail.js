@@ -9,10 +9,10 @@ function renderHarborMailBadge() {
   document.querySelectorAll("[data-harbor-mail-badge]").forEach(badge => { badge.textContent = count ? String(count) : ""; badge.hidden = !count; });
 }
 
-function openHarborMail(tab = "inbox") {
+function openHarborMail(tab = "inbox", selected = "") {
   if (!requireGame()) return;
   closeModal();
-  harborMailView = {epoch:Store.sessionEpoch, tab:tab === "redeem" ? "redeem" : "inbox", selected:"", busy:false, note:""};
+  harborMailView = {epoch:Store.sessionEpoch, tab:tab === "redeem" ? "redeem" : "all", selected, busy:false, note:""};
   nav("page-mail");
 }
 
@@ -55,30 +55,93 @@ async function harborMailAction(action, fields = {}) {
   }
 }
 
-function renderHarborMail() {
-  const body = document.getElementById("harbor-mail-body");
-  if (!body || !Store.ready()) return;
-  if (harborMailView.epoch !== Store.sessionEpoch) harborMailView = {epoch:Store.sessionEpoch,tab:"inbox",selected:"",busy:false,note:""};
-  const view = harborMailView, messages = [...harborMailMessages()].reverse(), pending = messages.filter(harborMailPending);
-  renderHarborMailBadge();
-  const tabs = `<nav class="mail-tabs" aria-label="邮箱分类">${[["inbox","奖励邮件",pending.length],["all","全部邮件",messages.length],["redeem","兑换码",null]].map(([key,name,count]) => `<button type="button" data-mail-tab="${key}" aria-pressed="${view.tab === key}">${name}${count === null ? "" : `<small>${count}</small>`}</button>`).join("")}</nav>`;
-  if (view.tab === "redeem") {
-    const seal = SAVE.mailbox?.redeemed?.["limited:star_pass_unique"] === true
-      ? `<div class="mail-star-pass">
-          <img src="assets/ui/stage3/star-pass.webp" width="76" height="76" alt="">
-          <div><strong>星海通行证</strong><small>传说</small><span>NO.0001 · 永久绑定</span></div>
-        </div>`
-      : `<div class="mail-seal" aria-hidden="true">✦</div>`;
-    body.innerHTML = `${tabs}<section class="mail-redeem">${seal}<h3>兑换礼包</h3><p>输入兑换码，礼包奖励立即到账。</p><form data-mail-code><label for="harbor-code">兑换码</label><input id="harbor-code" name="code" maxlength="8192" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="请输入兑换码" required><button type="submit" class="gbtn gbtn-gold" ${view.busy ? "disabled" : ""}><span>确认兑换</span></button></form><p class="mail-rule">普通礼包每账号限兑一次；每日礼包每天限兑一次，北京时间 00:00 刷新。限量红包全服共抢，每个账号限领一次，抢完即止。有效期以活动公告为准。兑换不会消耗金币或体力。</p></section>`;
-  } else {
-    const shown = view.tab === "all" ? messages : pending;
-    const selected = shown.find(message => message.id === view.selected) || shown[0];
-    view.selected = selected?.id || "";
-    const list = shown.map(message => `<button type="button" class="mail-row${message.id === view.selected ? " is-selected" : ""}" data-mail-open="${esc(message.id)}" aria-pressed="${message.id === view.selected}"><span class="mail-envelope" aria-hidden="true">✉${!message.read ? '<i></i>' : ""}</span><span><b>${esc(message.title)}</b><small>${esc(message.sender)} · ${harborMailDate(message.created_at)}</small></span><em>${message.claimed ? "已领取" : harborMailPending(message) ? "有附件" : "公告"}</em></button>`).join("");
-    const detail = selected ? `<article class="mail-letter"><header><small>${esc(selected.sender)}</small><h3>${esc(selected.title)}</h3><time>${harborMailDate(selected.created_at)} · 北京时间</time></header><p>${esc(selected.body)}</p>${harborMailAttachments(selected)}<button type="button" class="gbtn gbtn-gold" data-mail-claim="${esc(selected.id)}" ${!harborMailPending(selected) || view.busy ? "disabled" : ""}><span>${selected.claimed ? "附件已领取" : "领取附件"}</span></button></article>` : `<article class="mail-letter mail-empty"><span class="mail-seal" aria-hidden="true">✉</span><h3>${view.tab === "inbox" ? "暂无待领附件" : "暂无邮件"}</h3><p>竞技场每日排名与系统赠礼会自动寄达。主动领取的奖励直接到账。</p><button type="button" class="harbor-link" data-mail-tab="redeem">前往兑换礼包</button></article>`;
-    body.innerHTML = `${tabs}${!SAVE.mailbox ? '<p class="mail-rule" role="status">邮箱尚未同步，请同步资料后查看。</p>' : ""}<div class="mail-layout"><div class="mail-list" aria-label="邮件列表">${list || '<p class="mail-empty">没有符合当前分类的邮件</p>'}</div>${detail}</div><footer class="mail-footer"><span>附件保留至领取 · ${pending.length} 封待领</span><button type="button" class="harbor-link" data-mail-all ${!pending.length || view.busy ? "disabled" : ""}>一键领取</button><button type="button" class="harbor-link" data-mail-clear ${view.busy || !messages.some(message => message.read && !harborMailPending(message)) ? "disabled" : ""}>删除已读且已领</button><button type="button" class="harbor-link" data-mail-sync ${view.busy ? "disabled" : ""}>同步邮箱</button></footer>`;
+function harborMailHead(view, messages, pending) {
+  const redeem = view.tab === 'redeem';
+  const count = view.tab === 'inbox' ? pending.length : messages.length;
+  return `<header class="postal-heading">
+    <button type="button" class="postal-back" onclick="navigateBackFromSubpage()" aria-label="返回">←<span> 返回</span></button>
+    <h2>邮箱与兑换码</h2>
+  </header>
+  <nav class="mail-tabs" aria-label="邮箱分类">
+    <button type="button" data-mail-tab="all" aria-pressed="${!redeem}">${view.tab === 'inbox' ? '奖励邮件' : '全部邮件'}<small>${count}</small></button>
+    <button type="button" data-mail-tab="redeem" aria-pressed="${redeem}">兑换码</button>
+    <div class="postal-tools">
+      ${redeem ? '' : `<button type="button" data-mail-tab="${view.tab === 'all' ? 'inbox' : 'all'}">${view.tab === 'all' ? '仅看待领' : '查看全部'}</button>
+      <button type="button" data-mail-sync aria-label="同步邮箱" title="同步邮箱" ${view.busy ? 'disabled' : ''}>↻</button>`}
+      <button type="button" aria-label="玩法说明" onclick="openCurrentPageRules(this)">?</button>
+    </div>
+  </nav>`;
+}
+
+function harborRedeemPanel(view) {
+  const holder = SAVE.mailbox?.redeemed?.['limited:star_pass_unique'] === true;
+  const art = holder ? `<figure class="mail-star-pass">
+    <picture><source type="image/webp" srcset="assets/ui/module-replica/post/letter-pass.webp">
+      <img src="assets/ui/stage3/star-pass.webp" alt="">
+    </picture>
+    <figcaption>星海通行证 · 传说 · NO.0001 · 永久绑定</figcaption>
+  </figure>` : '';
+  return `<section class="mail-redeem">
+    <div class="postal-gift${holder ? ' has-pass' : ''}">${art}</div>
+    <form data-mail-code><h3>兑换礼包</h3>
+      <div class="postal-entry">
+        <input id="harbor-code" aria-label="兑换码" name="code" maxlength="8192" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="请输入兑换码" required ${view.busy ? 'disabled' : ''}>
+        <button type="button" data-mail-paste aria-label="粘贴兑换码" title="粘贴兑换码" ${view.busy ? 'disabled' : ''}></button>
+      </div>
+      <button type="submit" class="postal-confirm" ${view.busy ? 'disabled' : ''}>确认兑换</button>
+    </form>
+    <footer class="mail-rule"><span>普通礼包每账号限兑一次</span><span>每日礼包 00:00 刷新</span><span>限量红包每人一次，兑完即止</span>
+      <small>按北京时间刷新 · 有效期以活动公告为准 · 不消耗金币或体力</small></footer>
+  </section>`;
+}
+
+async function pasteHarborCode(body) {
+  const input = body.querySelector('#harbor-code');
+  try {
+    const value = await navigator.clipboard.readText();
+    if (input.isConnected && !input.disabled) input.value = value.trim().slice(0, input.maxLength);
+  } catch {
+    if (input.isConnected) body.querySelector('.mail-status').textContent = '请长按输入框或使用 Ctrl+V 粘贴兑换码';
   }
-  body.insertAdjacentHTML("beforeend",`<p class="mail-status" role="status">${esc(view.note)}</p>`);
+  input.focus();
+}
+
+function harborMailPanel(view, messages, pending) {
+  const shown = view.tab === 'all' ? messages : pending;
+  const selected = shown.find(message => message.id === view.selected) || shown[0];
+  view.selected = selected?.id || '';
+  const list = shown.map(message => `<button type="button" class="mail-row${message.id === view.selected ? ' is-selected' : ''}" data-mail-open="${esc(message.id)}" aria-pressed="${message.id === view.selected}">
+    <span class="mail-envelope" aria-hidden="true">${message.read ? '' : '<i></i>'}</span>
+    <span><b>${esc(message.title)}</b><small>${harborMailDate(message.created_at)}</small></span>
+    <em>${message.claimed ? '已领取' : !message.read ? '未读' : harborMailPending(message) ? '待领' : '已读'} ›</em></button>`).join('');
+  const detail = selected ? `<article class="mail-letter">
+    <header><h3>${esc(selected.title)}</h3><small>${esc(selected.sender)}</small> <time title="北京时间">${harborMailDate(selected.created_at)}</time></header>
+    <p tabindex="0">${esc(selected.body)}</p>${harborMailAttachments(selected)}
+    <button type="button" class="postal-confirm" data-mail-claim="${esc(selected.id)}" ${!harborMailPending(selected) || view.busy ? 'disabled' : ''}>${selected.claimed ? '附件已领取' : '领取附件'}</button>
+  </article>` : `<article class="mail-letter mail-empty"><h3>${view.tab === 'inbox' ? '暂无待领附件' : '暂无邮件'}</h3>
+    <p>竞技场每日排名与系统赠礼会自动寄达。主动领取的奖励直接到账。</p><button type="button" class="postal-confirm" data-mail-tab="redeem">前往兑换礼包</button></article>`;
+  const canClear = messages.some(message => message.read && !harborMailPending(message));
+  return `<div class="mail-layout"><section class="postal-tray">
+    <div class="mail-list" aria-label="邮件列表">${list || '<p class="mail-empty">没有符合当前分类的邮件</p>'}</div>
+    <footer class="mail-footer"><button type="button" data-mail-all ${!pending.length || view.busy ? 'disabled' : ''}>一键领取</button>
+    <button type="button" data-mail-clear ${view.busy || !canClear ? 'disabled' : ''}>删除已读已领</button></footer>
+  </section>${detail}</div>`;
+}
+
+function renderHarborMail() {
+  const body = document.getElementById('harbor-mail-body');
+  if (!body) return;
+  if (!Store.ready()) { body.replaceChildren(); return; }
+  if (harborMailView.epoch !== Store.sessionEpoch) harborMailView = {epoch:Store.sessionEpoch,tab:'all',selected:'',busy:false,note:''};
+  const view = harborMailView, messages = [...harborMailMessages()].reverse(), pending = messages.filter(harborMailPending);
+  const scroll = body.querySelector('.mail-list')?.scrollTop || 0;
+  renderHarborMailBadge();
+  body.dataset.tab = view.tab;
+  body.innerHTML = harborMailHead(view,messages,pending) + (view.tab === 'redeem' ? harborRedeemPanel(view) : harborMailPanel(view,messages,pending));
+  const list = body.querySelector('.mail-list');
+  if (list) list.scrollTop = scroll;
+  body.insertAdjacentHTML('beforeend',`<p class="mail-status" role="status">${esc(view.note || (!SAVE.mailbox ? '邮箱尚未同步，请同步资料后查看。' : ''))}</p>`);
+  body.querySelector('[data-mail-paste]')?.addEventListener('click', () => pasteHarborCode(body));
   body.querySelectorAll("[data-mail-tab]").forEach(button => button.onclick = () => { if (!view.busy) {view.tab = button.dataset.mailTab; view.selected = ""; view.note = ""; renderHarborMail();} });
   body.querySelectorAll("[data-mail-open]").forEach(button => button.onclick = () => { if (view.busy) return; view.selected = button.dataset.mailOpen; const message = messages.find(entry => entry.id === view.selected); if (!message.read) harborMailAction("mail_read",{item_id:message.id}); else renderHarborMail(); });
   body.querySelector("[data-mail-claim]")?.addEventListener("click", event => harborMailAction("mail_claim",{item_id:event.currentTarget.dataset.mailClaim}));

@@ -22,6 +22,9 @@ func RunGachaLadderWorker(ctx context.Context) {
 			if err := SettleGachaWorld(ctx, time.Now()); err != nil && ctx.Err() == nil {
 				common.SysError("world summon settlement failed: " + err.Error())
 			}
+			if err := SettleGachaWorldBoss(ctx, time.Now()); err != nil && ctx.Err() == nil {
+				common.SysError("world boss settlement failed: " + err.Error())
+			}
 			nextDailyCheck = time.Now().Add(time.Minute)
 		}
 		if err := SettleGachaCompetitions(ctx, time.Now()); err != nil && ctx.Err() == nil {

@@ -1,6 +1,13 @@
 {
   "schemaVersion": 1,
   "ids": [
+    "hart",
+    "kiln",
+    "siren",
+    "moth-queen",
+    "frost-whale",
+    "eclipse-colossus",
+    "world-sovereign-jinqiong",
     "abyss-lord"
   ]
 }

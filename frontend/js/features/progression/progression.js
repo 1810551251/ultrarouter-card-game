@@ -32,7 +32,7 @@ function growthBudget() {
 }
 
 function growthStarMax() {
-  return Math.min(GROWTH.starMax, 5 + (cultivationRules()?.advanced_awakening.length || 0));
+  return Math.min(GROWTH.starMax, 5 + (cultivationRules()?.advanced_mat_multiplier.length || 0));
 }
 
 function growthStarCost(girl, nextStar) {
@@ -55,18 +55,12 @@ function growthStarCost(girl, nextStar) {
   return GROWTH.starCost[nextStar] || 0;
 }
 
-function growthDust(girl) {
-  if (cultivationRules()?.shards) return 0;
-  return (SAVE.mats.shard_dust || 0) + (SAVE.mats["shard_dust_" + girl.rarity.toLowerCase()] || 0);
-}
-
 function growthStarStep(girl, own) {
   if (!own?.star || own.star >= growthStarMax()) return null;
   const next = own.star + 1, rules = cultivationRules(), shards = growthStarCost(girl, next);
   const material = MAT_STAR_COST[girl.rarity] * (next > 5 ? rules.advanced_mat_multiplier[next - 6] : 1);
-  const awakening = next > 5 ? rules.advanced_awakening[next - 6] : 0;
-  const ready = shards > 0 && (own.shards || 0) + growthDust(girl) >= shards && (SAVE.mats[MAT_BY_RARITY[girl.rarity]] || 0) >= material && (own.awakening || 0) >= awakening;
-  return { next, shards, material, awakening, ready };
+  const ready = shards > 0 && (own.shards || 0) >= shards && (SAVE.mats[MAT_BY_RARITY[girl.rarity]] || 0) >= material;
+  return { next, shards, material, ready };
 }
 
 function growthBranches(id) { return Store.profile?.progression?.branches?.[id] || []; }
@@ -90,22 +84,25 @@ function growthGoal(id) {
   const own = SAVE?.girls[id];
   const p = SAVE?.progression;
   if (!girl || !own || own.star < 1 || !p) return { title: "先领取入门奖励", note: "通关主线、领取招募券并选择第一名核心角色。", action: "stage" };
+  if (window.HarborAccess?.feature("overview") === false) return { title:"伙伴升级", note:"消耗体力提升船长等级，伙伴等级上限也会提高。", action:"stage" };
   const rank = (own.awakening || 0) + 1;
-  if (rank > 3 && cultivationRules() && own.star < growthStarMax()) {
+  if (cultivationRules() && own.star < growthStarMax() && (rank > 3 || growthStarStep(girl, own)?.ready || window.HarborAccess?.feature("awakening") === false)) {
     const step = growthStarStep(girl, own), mat = MAT_BY_RARITY[girl.rarity];
-    return { title: `${girl.name} · 冲刺${step.next}星`, note: `${cultivationRules()?.shards ? "本卡专属碎片" : "碎片与可用尘"} ${(own.shards || 0) + growthDust(girl)}/${step.shards}，${MATS[mat].name} ${SAVE.mats[mat] || 0}/${step.material}。`, action: "cultivation" };
+    return { title: `${girl.name} · 冲刺${step.next}星`, note: `本卡专属碎片 ${(own.shards || 0)}/${step.shards}，${MATS[mat].name} ${SAVE.mats[mat] || 0}/${step.material}。`, action: "cultivation" };
   }
-  if (own.star >= cultivationRules()?.role_awakening?.unlock_star) {
+  if (window.HarborAccess?.feature("talent")!==false && own.star >= cultivationRules()?.role_awakening?.unlock_star) {
     const cost = shardReserve(girl, own);
     if (cost > 0) return { title: `${girl.name} · 角色觉醒`, note: `本卡专属碎片 ${own.shards || 0}/${cost}。两颗星辉升满后突破星枢核，解锁本阶战斗效果。`, action: "talent" };
   }
+  if (window.HarborAccess?.feature("awakening")===false) return { title:"推进主线",note:"挑战下一座岛屿，积攒培养物资。",action:"stage" };
+  if (rank > 3 && window.HarborAccess?.feature("dual") === false) return { title:"推进主线",note:"挑战下一座岛屿，积攒培养物资。",action:"stage" };
   if (rank > 3) return { title: `${girl.name}构筑已成型`, note: "培养互补的备用角色，挑战双队试炼；极品词条是可选目标。", action: "dual" };
   const level = 30 + rank * 10, star = rank + 2;
   const target = `${girl.name} · 技能觉醒${rank}阶`;
   if (own.level < level) return { title: `${target} · 先到${level}级`, note: `当前${own.level}级。经验训练与副本都提供真实经验，金币不能直升。`, action: "training" };
   if (own.star < star) {
     const need = growthStarCost(girl, own.star + 1);
-    return { title: `${target} · 先升至${star}星`, note: `下一星还缺${Math.max(0, need - own.shards - growthDust(girl))}枚碎片；获取途径：${cardSourceDescription(girl)}。`, action: canWishForCard(girl) ? "wish" : "card_source" };
+    return { title: `${target} · 先升至${star}星`, note: `下一星还缺${Math.max(0, need - own.shards)}枚碎片；获取途径：${cardSourceDescription(girl)}。`, action: canWishForCard(girl) ? "wish" : "card_source" };
   }
   if ((p.trial_wins[id] || 0) < rank) return { title: `${target} · 通过专属试炼`, note: "开局会确保该角色出战。失败可重试，练习不重复发奖。", action: "trial", rank };
   const cost = Store.profile?.progression?.rules?.awakening_costs?.[rank - 1] || [80, 120, 200][rank - 1];
@@ -158,31 +155,55 @@ function renderGrowthSummary() {
   box.innerHTML = `<article class="growth-next"><div><p class="social-kicker">下一步成长</p><h3>${esc(goal.title)}</h3><p>${esc(goal.note)}</p><div class="growth-chips"><span>训练 ${budget.training} 次</span><span>许愿 ${budget.wishes} 次</span><span>待领招募券 ${budget.permits}</span><span>契约印 ${SAVE.progression.marks}</span></div></div><button type="button" class="gbtn gbtn-primary" onclick="openGrowthGirl('${id}','${goal.action === 'talent' ? 'talent' : 'awakening'}')"><span>${goal.action === 'talent' ? '前往角色觉醒' : '前往成长中心'}</span></button></article>`;
 }
 
+function growthActivityOpen(kind) {
+  const key={rift:"sigil",trial:"awakening",weekly:"modes",dual:"dual"}[kind];
+  return window.HarborAccess?.feature(key)!==false;
+}
 function growthContractCalendar(p) {
-  const next = Object.keys(GROWTH_ACTIVITY_NAMES).map(kind=>({kind,day:p.days.find(d=>!d.marks_claimed && d.activities.length<2 && !d.activities.includes(kind))})).filter(x=>x.day);
+  const next = Object.keys(GROWTH_ACTIVITY_NAMES).filter(growthActivityOpen).map(kind=>({kind,day:p.days.find(d=>!d.marks_claimed && d.activities.length<2 && !d.activities.includes(kind))})).filter(x=>x.day);
   return `<div class="growth-calendar" aria-label="契约簿七日记录">${p.days.map(d=>`<div><b>${esc(d.date.slice(5))}</b><span>${[0,1].map(i=>d.activities[i]?esc(GROWTH_ACTIVITY_NAMES[d.activities[i]]):'待完成').join(' / ')}</span><small>${d.marks_claimed?'已入账':d.activities.length===2?'可领取':'进行中'}</small></div>`).join('')}</div><details><summary>下一次活动将记入哪一天</summary><ul>${next.map(x=>`<li>${esc(GROWTH_ACTIVITY_NAMES[x.kind])} → ${esc(x.day.date)}</li>`).join('') || '<li>当前日页资格已满；活动仍可点亮本周七宿。</li>'}</ul></details>`;
 }
 function growthSevenMarkup(p) {
   const weeks=p.weeks.filter(w=>w.seven&&!w.seven.disabled);
   if(!weeks.length)return '';
-  return `<article class="mode-card" id="growth-seven"><h3>七宿</h3><p class="mode-note">每周七种成功活动各记一宿，日页与周页已满也可点亮。本周和上周奖励分别领取。</p><label class="growth-select">七宿自选碎片<select id="growth-seven-girl">${growthHeroOptions(growthSelectedGirl)}</select></label>${weeks.map(w=>`<section class="growth-bank-row"><div><b>${esc(w.week)} · ${w.seven.activities.length}/7</b><p>${Object.entries(GROWTH_ACTIVITY_NAMES).map(([k,v])=>`${w.seven.activities.includes(k)?'●':'○'} ${esc(v)}`).join('　')}</p><div class="growth-actions">${[3,5,7].map(n=>`<button type="button" class="gbtn gbtn-sm" onclick="claimGrowthSeven('${w.week}',${n})" ${w.seven.activities.length<n || w.seven.claimed.includes(n)?'disabled':''}><span>${n}宿 · ${w.seven.claimed.includes(n)?'已入账':({3:'10印',5:'20印＋5招募券',7:'30印＋10碎片＋徽章'})[n]}</span></button>`).join('')}</div></div></section>`).join('')}</article>`;
+  return `<article class="mode-card" id="growth-seven"><h3>七宿</h3><p class="mode-note">每周七种成功活动各记一宿，日页与周页已满也可点亮。本周和上周奖励分别领取。</p><label class="growth-select">七宿自选碎片<select id="growth-seven-girl">${growthHeroOptions(growthSelectedGirl)}</select></label>${weeks.map(w=>`<section class="growth-bank-row"><div><b>${esc(w.week)} · ${w.seven.activities.length}/7</b><p>${Object.entries(GROWTH_ACTIVITY_NAMES).filter(([k])=>growthActivityOpen(k)).map(([k,v])=>`${w.seven.activities.includes(k)?'●':'○'} ${esc(v)}`).join('　')}</p><div class="growth-actions">${[3,5,7].map(n=>`<button type="button" class="gbtn gbtn-sm" onclick="claimGrowthSeven('${w.week}',${n})" ${w.seven.activities.length<n || w.seven.claimed.includes(n)?'disabled':''}><span>${n}宿 · ${w.seven.claimed.includes(n)?'已入账':({3:'10印',5:'20印＋5招募券',7:'30印＋10碎片＋徽章'})[n]}</span></button>`).join('')}</div></div></section>`).join('')}</article>`;
 }
 async function claimGrowthSeven(week,count) {
   const fields={item_id:week,count};
   if(count===7){fields.girl_id=document.getElementById('growth-seven-girl')?.value;if(!fields.girl_id)return;}
   await growthMutate('seven_claim',fields);
 }
+function selectGrowthSection(key) {
+  if(window.HarborAccess?.feature(key==='skills'?'awakening':key)===false)return;
+  const body = document.getElementById('growth-body');
+  body.dataset.section = key;
+  body.querySelectorAll('[data-growth-section]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.growthSection === key)));
+  const grid = body.querySelector('.growth-grid');
+  if (grid) grid.scrollTop = 0;
+}
+function growthNavigation(section) {
+  const sections = [
+    ['manual','培养手册','voyage/compass'], ['calendar','契约日历','port/calendar'],
+    ['skills','技能觉醒','handbook/starlight'], ['supply','成长补给','port/chest-5'], ['dual','双队试炼','port/blades']
+  ];
+  const hud = typeof expeditionHeader === 'function' ? expeditionHeader('成长中心','onclick="navigateBackFromSubpage()"','星霜培养手册',
+    `<button type="button" class="book-help" onclick="openRuleSheet('growth')" aria-label="玩法说明">?</button><button type="button" class="book-help" onclick="refreshGrowth()" aria-label="同步进度">↻</button>`) : '';
+  return hud + '<nav class="book-tabs" aria-label="成长中心">' + sections.map(([key,name,icon]) =>
+    `<button type="button" data-growth-section="${key}" onclick="selectGrowthSection('${key}')" aria-pressed="${key===section}"><img src="assets/ui/module-replica/${icon}.webp" alt="">${name}</button>`).join('') + '</nav>';
+}
+
 function renderGrowth() {
   if (!requireGame()) return;
   const body = document.getElementById("growth-body");
   if (!body) return;
   const p = SAVE.progression, rules = Store.profile?.progression?.rules;
   if (!p || !rules) {
-    body.innerHTML = `<div class="growth-empty"><p>正在同步成长规则，请刷新站点档案。</p><button class="gbtn" onclick="refreshGrowth()"><span>重新同步</span></button></div>`;
+    body.innerHTML = `<div class="growth-empty"><button class="sea-btn ivory" onclick="navigateBackFromSubpage()">返回</button><p>正在同步成长规则，请刷新站点档案。</p><button class="gbtn" onclick="refreshGrowth()"><span>重新同步</span></button></div>`;
     return;
   }
   if (growthAccount !== Store.authUserId) {
     growthAccount = Store.authUserId;
+    body.dataset.section = 'manual';
     growthSelectedGirl = null;
     pendingGrowthConfig = null;
   }
@@ -191,26 +212,27 @@ function renderGrowth() {
   const dossier = typeof atelierGrowthDossier === "function" && typeof workshopRules === "function" && workshopRules() && Store.profile.equipment && SAVE.girls[growthSelectedGirl]?.star ? atelierGrowthDossier(growthSelectedGirl,goal) : "";
   const fallback = dossier ? "" : `
     <article class="growth-next"><div><p class="social-kicker">培养目标 · 可随时换人</p><h3>${esc(goal.title)}</h3><p>${esc(goal.note)}</p><button type="button" class="gbtn gbtn-sm" onclick="followGrowthGoal()"><span>前往对应玩法</span></button></div><label class="growth-select">关注角色<select id="growth-hero" onchange="selectGrowthGirl(this.value)">${growthHeroOptions(growthSelectedGirl, true)}</select></label></article>
-    <div class="growth-roadmap" aria-label="成长路线"><span><b>入门</b>核心自选与主线</span><span><b>首周</b>基础阵容与许愿</span><span><b>进阶</b>${cultivationRules() ? "技能觉醒与专武铭刻" : "技能觉醒与路线"}</span><span><b>长线</b>${cultivationRules()?.role_awakening ? `${cultivationRules().role_awakening.unlock_star}星开启角色觉醒` : cultivationRules() ? `${growthStarMax()}星突破与收藏羁绊` : "八人双队与周挑战"}</span></div>
+    <div data-feature="rune" class="growth-roadmap" aria-label="成长路线"><span><b>入门</b>核心自选与主线</span><span><b>首周</b>基础阵容与许愿</span><span><b>进阶</b>${cultivationRules() ? "技能觉醒与专武铭刻" : "技能觉醒与路线"}</span><span><b>长线</b>${cultivationRules()?.role_awakening ? `${cultivationRules().role_awakening.unlock_star}星开启角色觉醒` : cultivationRules() ? `${growthStarMax()}星突破与收藏羁绊` : "八人双队与周挑战"}</span></div>
     ${cultivationRules() && SAVE.girls[growthSelectedGirl]?.star ? typeof workshopEntry === "function" && workshopRules() ? workshopEntry(growthSelectedGirl) : `<section id="growth-cultivation" class="cultivation-workbench"><h3>${esc(GIRLS.find(girl => girl.id === growthSelectedGirl).name)} · 卡牌培养</h3>${starTrainingMarkup(growthSelectedGirl)}${cultivationPanel(growthSelectedGirl)}${collectionMarkup(growthSelectedGirl)}</section>` : ""}`;
-  body.innerHTML = `${dossier}
-    <div class="growth-resources" aria-label="成长资源"><div><small>招募券</small><b>${p.permits}</b></div><div><small>契约印</small><b>${p.marks}</b></div><div><small>积攒训练</small><b>${budget.training}<em>次</em></b></div><div><small>定向机会</small><b>${budget.refinement}<em>次</em></b></div></div>${fallback}
+  const section = body.dataset.section || 'manual';
+  body.dataset.section = section;
+  body.innerHTML = `${growthNavigation(section)}<div class="book-manual">${dossier}${fallback}</div>
+    <div class="growth-resources" aria-label="成长资源"><div><small>招募券</small><b>${p.permits}</b></div><div><small>契约印</small><b>${p.marks}</b></div><div><small>积攒训练</small><b>${budget.training}<em>次</em></b></div><div data-feature="sigilRefine"><small>定向机会</small><b>${budget.refinement}<em>次</em></b></div></div>
     <p id="growth-rest-note" class="sd-rest-note" role="status"></p><div class="growth-grid">
       <article class="mode-card growth-daily" id="growth-contracts"><div class="mode-card-head"><div><p class="social-kicker">任选两种活动 · 可积攒7天</p><h3>契约簿 · 日页</h3></div><span class="growth-badge">可领 ${budget.readyMarks} 契约印</span></div>${growthContractCalendar(p)}
-        <p class="mode-note">训练、许愿、主线、裂隙、专属试炼、周常、双队任选两种。每次实际完成会推进一个积攒委托，不是一份进度同时领七天。</p>
-        <div class="growth-actions"><button type="button" data-growth-run class="gbtn gbtn-primary" onclick="startGrowthRun('training')" ${budget.training < 1 || battleRunning ? "disabled" : ""}><span>经验训练 · ${budget.training}次</span><span class="sub">固定经验 · 不消耗体力 · 失败可重试</span></button><button type="button" class="gbtn" onclick="nav('page-stage')"><span>挑战主线或裂隙</span><span class="sub">不同活动推进契约委托</span></button></div>
+        <p class="mode-note">任选两种已开放的活动。每次实际完成会推进一个积攒委托，不是一份进度同时领七天。</p>
+        <div class="growth-actions"><button type="button" data-growth-run class="gbtn gbtn-primary" onclick="startGrowthRun('training')" ${budget.training < 1 || battleRunning ? "disabled" : ""}><span>经验训练 · ${budget.training}次</span><span class="sub">固定经验 · 不消耗体力 · 失败可重试</span></button><button type="button" class="gbtn" onclick="nav('page-stage')"><span>挑战主线<span data-feature="sigil">或裂隙</span></span><span class="sub">不同活动推进契约委托</span></button></div>
         <label class="growth-select">许愿角色（S 级及以下）<select id="growth-wish">${growthHeroOptions(growthSelectedGirl, false, true)}</select></label><button type="button" class="gbtn gbtn-sm" onclick="wishGrowthGirl()" ${budget.wishes < 1 ? "disabled" : ""}><span>定向许愿 · ${budget.wishes}次剩余</span><span class="sub">仅限支持成长许愿的角色 · 未解锁也可攒碎片</span></button>
         <details class="growth-bank" open><summary>查看积攒委托和招募券</summary><div>${p.days.map(d => `<div class="growth-bank-row"><div><b>${esc(d.date)}</b><small>${d.activities.map(k => GROWTH_ACTIVITY_NAMES[k]).join(" + ") || "尚未完成活动"} · ${d.activities.length}/2</small><small>训练 ${d.training_left} · 许愿 ${Math.max(0, d.rules.wishes_per_day - d.wish_targets.length)}</small></div><div class="growth-bank-buttons"><button type="button" class="gbtn gbtn-sm" onclick="claimGrowthDay('${d.date}','daily_permits')" ${d.permits_claimed ? "disabled" : ""}><span>${d.permits_claimed ? "已入账" : `领${d.rules.permits_per_day}招募券`}</span></button><button type="button" class="gbtn gbtn-sm gbtn-primary" onclick="claimGrowthDay('${d.date}','daily_contract_claim')" ${d.marks_claimed || d.activities.length < 2 ? "disabled" : ""}><span>${d.marks_claimed ? "已入账" : `领${d.rules.marks_per_day}契约印`}</span></button></div></div>`).join("")}</div></details>
       </article>
-      ${growthAwakeningMarkup(growthSelectedGirl)}
-      <article class="mode-card growth-weekly"><div class="mode-card-head"><div><p class="social-kicker">五次实际活动 · 至少两种</p><h3>契约簿·周页</h3></div></div><p class="mode-note">周资格保留两周。契约印不能购买，灵印定向保留家族和另一词条；已达到保底值的同类型词条不会白扣次数。</p><label class="growth-select">周常自选碎片<select id="growth-weekly-girl">${growthHeroOptions(growthSelectedGirl)}</select></label>${p.weeks.map(w => `<div class="growth-bank-row"><div><b>${esc(w.week)}</b><small>${w.completed}/5 次 · ${w.activities.length}种活动 · 定向${w.refinements_left}次</small><small>契约印${w.rules.marks_per_week} · 招募券${w.rules.permits_per_week} · 自选碎片${w.rules.shards_per_week}</small></div><button type="button" class="gbtn gbtn-sm" onclick="claimGrowthWeek('${w.week}')" ${w.claimed || w.completed < 5 || w.activities.length < 2 ? "disabled" : ""}><span>${w.claimed ? "本周已领" : "领取周常"}</span></button></div>`).join("")}<div class="growth-actions"><button type="button" class="gbtn gbtn-sm" onclick="nav('page-bag')"><span>背包定向灵印</span></button><button type="button" class="gbtn gbtn-sm" onclick="nav('page-modes')"><span>远征、首领、公会</span></button></div></article>
+      ${window.HarborAccess?.feature("awakening") === false ? "" : growthAwakeningMarkup(growthSelectedGirl)}
+      <article class="mode-card growth-weekly"><div class="mode-card-head"><div><p class="social-kicker">五次实际活动 · 至少两种</p><h3>契约簿·周页</h3></div></div><p class="mode-note">周资格保留两周。契约印通过委托获得。<span data-feature="sigilRefine">灵印定向保留家族和另一词条。已达到保底值的同类型词条不会扣次数。</span></p><label class="growth-select">周常自选碎片<select id="growth-weekly-girl">${growthHeroOptions(growthSelectedGirl)}</select></label>${p.weeks.map(w => `<div class="growth-bank-row"><div><b>${esc(w.week)}</b><small>${w.completed}/5 次 · ${w.activities.length}种活动<span data-feature="sigilRefine"> · 定向${w.refinements_left}次</span></small><small>契约印${w.rules.marks_per_week} · 招募券${w.rules.permits_per_week} · 自选碎片${w.rules.shards_per_week}</small></div><button type="button" class="gbtn gbtn-sm" onclick="claimGrowthWeek('${w.week}')" ${w.claimed || w.completed < 5 || w.activities.length < 2 ? "disabled" : ""}><span>${w.claimed ? "本周已领" : "领取周常"}</span></button></div>`).join("")}<div class="growth-actions"><button type="button" class="gbtn gbtn-sm" data-feature="sigilRefine" onclick="nav('page-bag')"><span>背包定向灵印</span></button><button type="button" class="gbtn gbtn-sm" onclick="nav('page-modes')"><span>远征、首领、公会</span></button></div></article>
       ${growthSevenMarkup(p)}
       ${growthMainlineMarkup()}
-      ${growthDualMarkup()}${typeof growthMarkShopMarkup === "function" ? growthMarkShopMarkup() : ""}
-    </div>
-    <p class="mode-help">每日机会只积攒已到来的7个自然日，周机会保留当前和上一周，不预支未来产出。已有角色、等级、星级、旧共鸣尘、宝石、灵印与E余额均保留；60级5星是基础培养完成，不是玩法结束。</p>
-    ${Store.profile.progression.can_configure ? growthConfigMarkup(rules) : ""}`;
-  updateGrowthTeams(false);
+      ${window.HarborAccess?.feature("dual") === false ? "" : growthDualMarkup()}${typeof growthMarkShopMarkup === "function" ? growthMarkShopMarkup() : ""}
+    <p class="mode-help">每日机会只积攒已到来的7个自然日，周机会保留当前和上一周，不预支未来产出。</p>
+    ${Store.profile.progression.can_configure ? growthConfigMarkup(rules) : ""}</div>`;
+  if(window.HarborAccess?.feature("dual") !== false) updateGrowthTeams(false);
   body.querySelectorAll("[data-growth-run]").forEach(button => { button.dataset.baseBlocked = button.disabled ? "1" : "0"; });
   updateGrowthRest(true);
 }
@@ -224,6 +246,7 @@ function followGrowthGoal() {
   if (goal.action === "trial") return startGrowthRun(`trial_${growthSelectedGirl}_${goal.rank}`);
   if (goal.action === "stage") return nav("page-stage");
   const targetId = { wish:"growth-wish", contracts:"growth-contracts", awakening:"growth-awakening", dual:"growth-dual", cultivation:"growth-cultivation" }[goal.action];
+  if (targetId) selectGrowthSection(({awakening:'skills',dual:'dual',cultivation:'manual'})[goal.action] || 'calendar');
   const target = document.getElementById(targetId);
   target?.scrollIntoView?.({ block:"start", behavior:"auto" });
   if (goal.action === "wish") target?.focus();
@@ -375,7 +398,7 @@ function confirmGrowthStarter(id) {
   if (!requireGame()) return;
   const girl = GIRLS.find(g => g.id === id);
   if (!girl || !cardSources(girl).includes("starter")) return;
-  showModal(`<h3>选择${esc(girl.name)}？</h3><div class="social-confirm"><p>每个账号只可自选一次SSR核心，已有角色不会覆盖，会获得其专属碎片与入门经验。</p></div><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>再想想</span></button><button class="gbtn gbtn-primary" onclick="growthMutate('starter_select',{girl_id:'${id}'})"><span>确认选择</span></button></div>`);
+  showModal(`<h3>选择${esc(girl.name)}？</h3><section class="book-choice book-starter"><img src="${esc(girl.battleImg || girl.img)}" alt=""><div><strong class="book-rarity">${esc(girl.rarity)}</strong><p>每个账号仅可自选一次</p><p>已拥有将转为专属碎片与入门经验</p></div></section><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>再想想</span></button><button class="gbtn gbtn-primary" onclick="growthMutate('starter_select',{girl_id:'${id}'})"><span>确认选择</span></button></div>`);
 }
 
 function validGrowthConfirmation(dialog) {
@@ -416,9 +439,13 @@ function confirmGrowthBranch(id, choice) {
   if (!requireGame()) return;
   const own = SAVE.girls[id], branch = growthBranches(id).find(b => b.id === choice);
   if (!own || !branch) return;
+  const choices = growthBranches(id).map((item,i) => {
+    const selected = item.id === choice;
+    return `<button type="button" aria-pressed="${selected}" ${selected || item.id===own.branch ? 'disabled' : ''} onclick="confirmGrowthBranch('${id}','${item.id}')"><b>${esc(item.name)}</b><img src="assets/ui/module-replica/handbook/${i?'sunrise':'starlight'}.webp" alt=""><small>${esc(item.description)}</small></button>`;
+  }).join('');
   const action = own.awakening ? "awakening_branch" : "awakening";
   const cost = own.awakening ? `${formatCurrency(GOLD_COSTS.branch)}金币，保留技能觉醒阶数` : `${Store.profile.progression.rules.awakening_costs[0]}契约印`;
-  showGrowthConfirmation(`<h3>技能觉醒 · ${esc(branch.name)}</h3><div class="social-confirm"><p>${esc(branch.description)}</p><p>本次消耗${esc(cost)}。两条技能路线互斥，之后可以改选。</p></div>${growthMaterialSources(own.awakening ? {gold:GOLD_COSTS.branch} : {contract_mark:Store.profile.progression.rules.awakening_costs[0]})}<div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="growthMutate('${action}',{girl_id:'${id}',choice:'${choice}'})"><span>确认路线</span></button></div>`, id);
+  showGrowthConfirmation(`<h3>技能觉醒 · 路线选择</h3><section class="book-choice book-route"><p>两条技能路线互斥，之后可以改选。</p><div class="book-pair">${choices}</div><p>本次消耗${esc(cost)}</p></section>${growthMaterialSources(own.awakening ? {gold:GOLD_COSTS.branch} : {contract_mark:Store.profile.progression.rules.awakening_costs[0]})}<div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>取消</span></button><button class="gbtn gbtn-primary" onclick="growthMutate('${action}',{girl_id:'${id}',choice:'${choice}'})"><span>确认路线</span></button></div>`, id);
 }
 
 function confirmGrowthAwakening(id) {
@@ -451,6 +478,7 @@ function awakeningDetailMarkup(id, own) {
 }
 
 function openSigilRefine(id) {
+  if(window.HarborAccess?.feature("sigilRefine")===false)return;
   if (!requireGame()) return;
   const sigil = SAVE.sigils[id];
   if (!sigil) return;

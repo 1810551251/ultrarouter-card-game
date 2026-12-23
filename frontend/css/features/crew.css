@@ -1,0 +1,231 @@
+/* Shared by the squad, character dossiers and stage preparation screens. */
+:is(#page-squad.active,.sea-formation .crew-level,#codex-root .cx-visual-caption) .crew-element {
+  display:inline-grid; place-items:center; height:1.75em; width:1.75em; flex:none; border-radius:50%;
+  background:color-mix(in srgb,var(--element) 54%,#173b5f) center/100% 100% no-repeat;
+  border:1px solid #ffe6a7; box-shadow:0 .07em .19em #0c254a5c; color:transparent; text-shadow:none; font-style:normal;
+}
+/* The roster and squad share the harbor backdrop, gold frames and filters. */
+body:is([data-page=page-squad],[data-page=page-codex]):not(.in-battle) {
+  & #app { background:var(--mar-scene) center/cover; width:100%; max-width:none; height:100dvh; padding:0; overflow:hidden }
+  & #app #topbar,& #app #subpage-bar { display:none }
+  & #app #pages { position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; overflow:hidden }
+  & #app #pages>.page.active:is(#page-codex,#page-squad) { position:absolute; inset:0; width:100%; max-width:none; height:100%; min-height:0; max-height:none; margin:0; padding:0; overflow:hidden; color:var(--mar-blue); background:var(--mar-scene) center/cover; font:700 var(--mar-unit)/1.35 var(--mar-font); animation:none }
+}
+body[data-page=page-codex]:not(.in-battle) #app #navbar,body[data-page=page-squad]:has(#page-squad:is(.with-bonds,.is-picking)) #app #navbar { display:none }
+body[data-page=page-squad]:not(.in-battle) #app #navbar {
+  position:absolute; display:flex; inset:auto auto 2.2% 2.5%; width:66%; max-width:none; height:8.5%; max-height:none; min-height:0; padding:0 1em; transform:none; justify-content:space-around; gap:.4em; background:var(--mar-label) center/100% 100% no-repeat; box-shadow:none; border:0; margin:0; font-size:var(--mar-unit);
+  &>button { width:auto; min-width:0; flex:1; height:98%; min-height:0; display:flex; flex-direction:row; justify-content:center; align-items:center; gap:.3em; padding:0; background:none; font:700 1.64em/1 var(--mar-font); border:0; box-shadow:none; color:var(--mar-blue); margin:0 }
+  &>button.active { background:var(--mar-azure) center/100% 100% no-repeat; color:white }
+  &>button::before,&>button::after { display:none }
+  & .nav-ic { width:1.5em; height:1.5em; object-fit:contain; margin:0; transform:none }
+  & .nav-caption { font:inherit; color:inherit; display:block; text-shadow:none }
+}
+#app #page-squad.active {
+  display:grid; grid-template:12% 7.5% minmax(0,1fr) 12.5% / 2.4% 35% 1.1% minmax(0,1fr) 2.4%; gap:0;
+  & .squad-page-heading { grid-area:1/2/2/5; display:flex; align-items:center; justify-content:space-between; padding:0; margin:0; border:0 }
+  & .squad-heading-title h2,& .squad-heading-actions button { font:700 2.26em/1 var(--mar-font); color:white; padding:.65em 2em; margin:0; background:var(--mar-ribbon) center/100% 100% no-repeat; border:0; text-shadow:0 .06em .14em #143763; box-shadow:none; position:relative }
+  & .squad-heading-title h2::before { content:''; position:absolute; inset:-10% auto auto -5%; height:120%; aspect-ratio:1; background:var(--mar-rose) center/contain no-repeat }
+  & .squad-heading-actions { gap:1em }
+  & .squad-heading-actions button { font-size:1.5em; padding:.65em 1.35em }
+  & .squad-heading-actions button::before,& .squad-heading-actions .ui-art { display:none }
+  & .squad-heading-actions button span { font:inherit; color:white }
+  & #crew-currency { font:700 1.67em/1.5 var(--mar-font); color:white; background:linear-gradient(90deg,#1949788a,#2b6086a1); text-shadow:0 .1em .1em #193964; padding:0 1em; border-radius:2em }
+  & #crew-currency i { vertical-align:middle; margin-right:.35em; width:1.7em; height:1.7em }
+  & .team-panel { grid-area:2/2/4/3; display:grid; grid-template-rows:10% 9% minmax(0,1fr) 20%; max-width:none; width:100%; gap:0; padding:.9em; margin:0; border:var(--mar-edge); background:var(--mar-paper); box-shadow:var(--mar-inset); border-radius:1.7em; height:100%; overflow:visible; position:static; transform:none; backdrop-filter:none }
+  & .team-panel::before,& .team-panel::after,& .team-tip,& .bond-line,& .collection-album,& #squad-selection,& .team-tab-btn small { display:none }
+  & .team-toolbar-row { display:block; padding:0; margin:0; border:0; background:none }
+  & #team-tabs { display:flex; justify-content:stretch; width:100%; gap:.1em; height:90%; margin:0; padding:0; overflow:visible }
+  & #team-tabs button,& .owned-pill { display:block; flex:1; background:linear-gradient(#f8fbfa,#e4e9ee); color:#314d67; padding:0; height:auto; width:auto; min-height:0; min-width:0; max-width:none; box-shadow:none; border:var(--mar-line); border-radius:2em; font:700 1.34em var(--mar-font); text-align:center; text-shadow:none; margin:0; white-space:nowrap }
+  & #team-tabs button:is(.is-active,:hover),& .owned-pill:is(.is-on,:hover) { background:linear-gradient(170deg,#3c89b9,#185486); color:white; border-color:#d3a758; box-shadow:0 0 .25em #d7ab5c }
+  & #team-tabs .cn { color:inherit; font:inherit }
+  & #team-tabs button.is-active::after { content:' ✓' }
+  & .team-quick-btns { position:absolute; z-index:4; inset:auto 2% 2.1% auto; display:flex; align-items:stretch; gap:.6em; width:29%; height:8.8%; flex-direction:row-reverse; padding:0 }
+  & .team-quick-btns button,& #squad-selection button,& #crew-bonds>button { display:block; padding:0; min-height:0; height:auto; font:700 1.95em var(--mar-font); color:white; background:var(--mar-azure) center/100% 100% no-repeat; flex:1; border:0; box-shadow:none; text-shadow:0 .1em .14em #244563; filter:drop-shadow(0 .1em .12em #1b304575) }
+  & .team-quick-btns button.is-gold { flex:1.4; background-image:var(--mar-gold); text-shadow:0 .1em .14em #985412 }
+  & .team-quick-btns .is-gold::before { content:'⚔ ' }
+  & .team-head { margin:0; display:flex; justify-content:space-between; align-items:center; padding:0 .55em; font-size:1.56em; background:none; border:none }
+  & .team-head :is(.t,.p,b) { font:inherit; color:var(--mar-blue); margin:0; text-shadow:none; background:none; padding:0 }
+  & .team-head .t::before { content:'⚔ '; color:#a36430 }
+  & #squad-slots { display:grid; grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr)); min-height:0; height:100%; width:100%; padding:0; margin:0; gap:.68em; align-content:stretch }
+  & #squad-slots .team-slot,& #owned-list .card { position:relative; width:auto; height:auto; min-height:0; min-width:0; aspect-ratio:auto; margin:0; padding:0; font:inherit; border-radius:.85em; border:.2em solid #b99154; background:#eee3cd; overflow:hidden; box-shadow:0 .14em .27em #15345652; isolation:isolate; touch-action:pan-y }
+  & .squad-pick { position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; margin:0; font:inherit; border:none; background:none; border-radius:inherit; cursor:grab }
+  & #squad-slots .team-slot img:not(.slot-add),& #owned-list .card>img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 12%; border-radius:inherit; transform:none; mask:none; filter:none }
+  & #squad-slots .team-slot::after,& #owned-list .card::after { position:absolute; content:''; inset:0; width:100%; height:100%; z-index:2; background:linear-gradient(transparent 57%,#14223a2e 66%,#0d182aeb); border:.18em double #fff1b4; border-radius:inherit; pointer-events:none; opacity:1 }
+  & #squad-slots .team-slot:is(.r-SSR,.r-S)::after,& #owned-list .card:is(.r-SSR,.r-S)::after { box-shadow:inset 0 0 .7em #ffcb3b; border-color:#ffdd74 }
+  & #squad-slots .team-slot>.gbtn { position:absolute; z-index:6; inset:22% auto auto 3%; font-size:1em; padding:.25em; width:auto; min-height:0; max-width:94% }
+  & #squad-slots .team-slot.slot-selected,& #owned-list .card:hover { border-color:#ffc737; box-shadow:0 0 1.1em .26em #ffb631; z-index:4 }
+  & #squad-slots .team-slot.formation-target { outline:.32em solid #22ae9a }
+  & #squad-slots .ts-idx,& #squad-slots .ts-x,& #owned-list .quick-toggle { position:absolute; inset:.22em auto auto .22em; display:grid; place-items:center; z-index:5; width:1.62em; height:1.62em; min-width:0; min-height:0; padding:0; border:1px solid #fbe1a6; border-radius:50%; background:linear-gradient(130deg,#233950e6,#305675d9); font:700 1.07em/1 var(--mar-font); color:white; text-shadow:0 1px 2px #0a203c; box-shadow:none; white-space:nowrap }
+  & .squad-heading-title h2 { overflow:visible; padding-left:2.8em }
+  & .squad-heading-title h2::before { display:block; width:2.5em; background:var(--mar-rose) center/contain no-repeat }
+  & #squad-slots .team-slot.filled,& #owned-list .card { border-color:#d7b069; border-radius:.58em }
+  & #squad-slots .team-slot.filled::before,& #owned-list .card::before { content:''; display:block; position:absolute; inset:0; width:100%; height:100%; z-index:3; filter:none; border:0; pointer-events:none; background:linear-gradient(135deg,#fff4c8 2%,#bd8130 3%,transparent 4% 96%,#d5a552 97%,#fff9d6 99%),linear-gradient(45deg,#f4d79c 2%,#b7822e 3%,transparent 4% 96%,#d5a552 97%,#fff9d6 99%) }
+  & .crew-element { position:absolute; inset:.19em auto auto .2em; font-size:1.15em; z-index:5 }
+  & .item-card-border { border-image-width:.34em; opacity:.62 }
+  & .item-card-states { inset:2.5em auto auto .24em; flex-direction:column; gap:.12em }
+  & .item-card-states>img { width:1.25em !important; height:1.25em !important }
+  & .item-card-plus { font-size:.85em; padding:.1em .24em }
+  & .item-card-plus[data-item-detail$="+0"],& .item-card-states img[alt$="星"] { display:none }
+  & #squad-slots .team-slot.filled,& #owned-list .card { outline:0; border-color:var(--break-frame,#d7b069) }
+  & #squad-slots .team-slot.slot-selected { border-color:#ffcd49; outline:2px solid #fff1aa }
+  & #squad-slots .squad-pick:focus-visible { outline:.24em solid #fff8b4; outline-offset:-.35em }
+  & #squad-slots .ts-idx { display:none }
+  & #squad-slots .ts-x,& #owned-list .quick-toggle { left:auto; right:.14em; font:700 1.32em/1 sans-serif; cursor:pointer }
+  & #squad-slots .tn-name,& #squad-slots .tn-sub,& #owned-list .card .name { position:absolute; z-index:3; inset:auto 0 1.43em; margin:0; padding:0; display:block; text-align:center; color:white; font:700 1.32em/1.2 var(--mar-font); background:none; text-shadow:0 .08em .13em #071120; height:auto; width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+  & #squad-slots .tn-sub,& #owned-list .card .name i { font:600 1.04em/1.35 Georgia,"Microsoft YaHei",sans-serif; color:white; bottom:.36em; display:block; text-align:center; min-height:0 }
+  & #owned-list .card .name { bottom:.32em; font-size:1em }
+  & #owned-list .card .name i { position:static }
+  & #owned-list .card .quick-toggle { color:#233957; background:#fffcf3e3; text-shadow:none; border-color:#e1cdb0 }
+  & #owned-list .card.in-team .quick-toggle { background:#319e84; color:white }
+  & #owned-list .card.in-team .quick-toggle:hover { background:#a44140 }
+  &:not(.is-picking) #owned-list .card.in-team .quick-toggle:not(:hover,:focus-visible) { color:transparent }
+  &:not(.is-picking) #owned-list .card.in-team .quick-toggle:not(:hover,:focus-visible)::after { content:'✓'; position:absolute; color:white }
+  & #squad-filter-sheet button:focus:not(:focus-visible) { outline:none }
+  & #owned-list .card .shard-n,& #owned-list .card .at-crest { display:none }
+  & #owned-list .team-flag:not(.team-flag-other) { display:none }
+  & #owned-list .team-flag { position:absolute; inset:.2em auto auto .2em; display:grid; place-items:center; background:#289c83; border-radius:50%; color:white; height:1.65em; width:1.65em; font:800 1.22em/1 sans-serif; padding:0; z-index:5; transform:none; text-shadow:none; box-shadow:0 0 .25em #123b52 }
+  & #owned-list .in-other-team { filter:saturate(.5); opacity:.68 }
+  & #owned-list .team-flag-other { color:white; background:#384664; width:auto; padding:0 .45em; border-radius:1em; font-size:1em }
+  & #squad-slots .team-slot.empty { display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; background:var(--mar-tile); gap:.5em }
+  & #squad-slots .team-slot.empty::after { display:none }
+  & .slot-add { width:4.4em; height:4.4em; object-fit:contain; position:static; transform:none }
+  & .slot-lb { font:700 1.32em var(--mar-font); color:var(--mar-blue); position:static }
+  & #team-stats { display:grid; grid-template:1fr 1fr/repeat(4,auto); gap:.2em; align-items:center; padding:.4em 0 0; margin:0; background:none; border:0; color:inherit; font:inherit; text-align:center; height:auto }
+  & #team-stats>span { font:700 1.1em var(--mar-font); white-space:nowrap; color:#644c38; background:none; padding:0 }
+  & #team-stats>span b { color:var(--mar-blue); font:inherit }
+  & #team-stats>span img { width:1.65em; height:1.65em; vertical-align:middle; margin-right:.22em }
+  & .crew-toggle { grid-column:1/-1; border-radius:2em; background:var(--mar-tile); font:700 1.55em/1.96 var(--mar-font); border:var(--mar-line); color:inherit; cursor:pointer }
+  & .owned-header-bar { grid-area:2/4; display:flex; align-items:center; min-width:0; gap:.75em; padding:.25em .65em; margin:0; background:#fffcf5e8; border-radius:1.2em 1.2em 0 0; border:var(--mar-edge); border-bottom:none }
+  & #owned-title { color:inherit; font:800 1.38em var(--mar-font); padding:0; margin:0; white-space:nowrap; letter-spacing:0 }
+  & #owned-title::before { content:'✦ '; color:#bc8834 }
+  & #owned-filter-bar { flex:1; min-width:0; display:flex; flex-flow:row nowrap; align-items:center; justify-content:space-between; padding:0; margin:0; gap:.6em }
+  & .owned-rarity-pills { flex:1; display:none; padding:0; gap:0; min-width:0; flex-wrap:nowrap }
+  & .owned-pill { height:2em; font-size:1.09em; border-radius:.68em }
+  & #squad-role-filter,& #squad-search-input { font:600 1.22em/1 var(--mar-font); border:var(--mar-line); color:inherit; background:#fff; border-radius:2em; padding:0 .55em; width:20%; min-width:0; min-height:0; height:2em; margin:0 }
+  & #squad-search-input { order:-1; width:45%; margin-left:auto; padding-left:1em }
+  & #squad-filter-open,& #squad-role-filter { font:700 1.32em/1 var(--mar-font); min-height:0; height:2.1em; min-width:0; padding:0 .6em; margin:0; width:22%; border:var(--mar-edge); border-radius:2em; background:linear-gradient(#f8ffff,#8ec1ec); color:#184274; text-align:center; cursor:pointer }
+  & #squad-filter-open { background:linear-gradient(#ffcf77,#ca701b); color:white; text-shadow:0 1px 2px #965325 }
+  & #squad-filter-open::after { content:' ▾' }
+  & #squad-filter-open[aria-expanded=true] { background:linear-gradient(#3186a2,#19476f) }
+  & #squad-filter-open[aria-expanded=true]::after { content:' ▴' }
+  & #squad-filter-sheet:not([hidden]) { grid-area:3/4; position:relative; z-index:7; min-height:0 }
+  & #squad-filter-sheet .crew-shade { position:absolute; inset:0; width:100%; height:100%; border:none; border-radius:0 0 1em 1em; background:#24437475; backdrop-filter:blur(1.5px) }
+  & #squad-filter-sheet section { position:absolute; inset:.24em .4em auto auto; width:65%; max-height:98%; overflow:auto; background:var(--mar-paper); border:var(--mar-edge); box-shadow:var(--mar-inset),0 .6em 1.4em #152d5047; padding:1.55em 2em; border-radius:1.35em; display:grid; gap:1em }
+  & #squad-filter-sheet h3 { font:800 1.55em/1.2 var(--mar-font); color:inherit; margin:0 }
+  & #squad-filter-sheet h3::before { content:'✦ '; color:#b37d36 }
+  & .crew-ranks { display:flex; gap:.65em }
+  & .crew-ranks .owned-pill { font-size:1.24em; height:4.3em; cursor:pointer; position:relative; border-radius:.7em }
+  & .crew-ranks .owned-pill::before { content:''; display:block; width:2.5em; height:2.5em; margin:auto; background:var(--rank-art) center/contain no-repeat; filter:drop-shadow(0 .12em .1em #8e64385e) }
+  & .crew-ranks [data-squad-rarity=SSR] { --rank-art:var(--mar-rose) }
+  & .crew-ranks [data-squad-rarity=SR] { --rank-art:url('../../../assets/ui/module-replica/marina/star.webp') }
+  & .crew-ranks [data-squad-rarity=R] { --rank-art:url('../../../assets/ui/module-replica/marina/ice.webp') }
+  & .crew-ranks [data-squad-rarity=S] { --rank-art:url('../../../assets/ui/module-replica/marina/plant.webp') }
+  & .crew-ranks [data-squad-rarity=A] { --rank-art:url('../../../assets/ui/module-replica/voyage/star.webp') }
+  & .crew-ranks [data-squad-rarity=B] { --rank-art:url('../../../assets/ui/module-replica/marina/dark.webp'); filter:saturate(.45) }
+  & .crew-ranks .is-on::after { content:'✓'; position:absolute; top:.1em; right:.15em; background:#1c8293; border-radius:50%; width:1.25em; color:white }
+  & #squad-filter-role { width:100%; background:#f8f5ef; color:inherit; font:inherit; font-size:1.4em; border:var(--mar-line); border-radius:2em; padding:.35em 1em }
+  & #squad-filter-sheet output { text-align:center; font-size:1.5em }
+  & #squad-filter-sheet footer { display:flex; gap:1em }
+  & #squad-filter-sheet footer button { background:var(--mar-ivory) center/100% 100% no-repeat; font:800 1.55em/2.7 var(--mar-font); border:0; color:inherit; cursor:pointer; flex:1 }
+  & #squad-filter-sheet #squad-filter-view { flex:1.6; background-image:var(--mar-gold); color:white; text-shadow:0 1px 3px #94551d }
+  & .squad-empty { grid-column:1/-1; text-align:center; font-size:1.4em }
+  & #owned-list { grid-area:3/4; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-auto-rows:31.8%; min-height:0; align-content:start; height:100%; gap:.77em; margin:0; padding:.5em .9em 1em; border:var(--mar-edge); border-top:none; background:#fffcf5dc; border-radius:0 0 1.25em 1.25em; overflow:auto; scrollbar-width:thin; scrollbar-color:#c09b58 transparent }
+  &.is-picking {
+    grid-template-rows:12% 8% minmax(0,1fr) 18%;
+    & .team-quick-btns,& .team-toolbar-row,& #team-stats,& #crew-currency { display:none }
+    & .team-panel { grid-template-rows:11% minmax(0,1fr); padding:1.6em }
+    & #squad-selection { display:flex; position:absolute; inset:auto 3% 5%; width:auto; height:10%; justify-content:space-between; align-items:stretch; padding:0; border:0; margin:0; font:inherit; background:none; color:inherit }
+    & #squad-selection div { background:var(--mar-label) center/100% 100% no-repeat; padding:0 2.5em; display:flex; gap:1em; font:700 1.75em var(--mar-font); align-items:center }
+    & #squad-selection img { height:94%; aspect-ratio:1; object-fit:cover; object-position:top; border-radius:.4em }
+    & #squad-selection button { flex:0 0 26%; background-image:var(--mar-ribbon); font-size:2.35em }
+  }
+  &.is-empty {
+    grid-template-columns:2.4% 51% 1.1% minmax(0,1fr) 2.4%; grid-template-rows:12% 13% minmax(0,1fr) 22%;
+    & .team-panel { background:none; border:none; box-shadow:none; grid-template-rows:14% minmax(0,1fr) }
+    & .team-head { position:absolute; bottom:13%; width:30%; color:white; background:#193c63c9; border-radius:2em; padding:.6em 1em }
+    & .team-head :is(.t,.p,b) { color:white }
+    & .team-quick-btns { bottom:12.8%; left:34%; width:30% }
+    & #team-tabs { width:68% }
+    & #team-stats,& #crew-currency,& #owned-title,& #owned-list :is(.name,.crew-element) { display:none }
+    & #owned-list { grid-auto-rows:31.6%; gap:1em }
+    & #owned-list .card::after { background:none }
+    & #owned-list .card>img { transform:scale(1.26); transform-origin:center 10% }
+    & #squad-slots .empty { background:url('../../../assets/ui/module-replica/voyage/plinth.webp') center 65%/90% 45% no-repeat !important; border:none !important; box-shadow:none; gap:1em }
+    & .slot-lb { background:#193c63bd; padding:.1em 1em; border-radius:2em; color:white }
+    & #owned-filter-bar { flex-wrap:wrap; padding:.4em }
+    & #squad-search-input { width:43% }
+    & #squad-role-filter { width:24% }
+    & .owned-rarity-pills { display:flex; flex-basis:100%; order:2 }
+  }
+  &.with-bonds {
+    grid-template-columns:2.5% 38% 2% minmax(0,1fr) 2.5%; grid-template-rows:12% 0 minmax(0,1fr) 20%;
+    & .owned-header-bar,& #owned-list,& .team-quick-btns,& #team-stats,& .squad-heading-actions { display:none }
+    & .team-panel { grid-template-rows:11% 10% minmax(0,1fr) }
+  }
+  & #crew-bonds:not([hidden]) { grid-area:1/4/5/5; display:grid; grid-template-rows:12% 10% minmax(0,1fr) 10% 6%; margin:5% 0; gap:1.4%; text-align:center }
+  & #crew-bonds>button:focus:not(:focus-visible) { outline:none }
+  & #crew-bonds>button:focus-visible { outline:.1em solid #e7b247; outline-offset:-.1em; border-radius:2em }
+  & #crew-bonds>button { font-size:2em; background-image:var(--mar-ribbon) }
+  & #crew-bonds>button:last-child { position:absolute; left:2%; bottom:5%; height:10%; width:21% }
+  & .crew-resonance { display:flex; gap:.6em; font-size:1.56em; align-items:center; overflow:auto }
+  & .crew-resonance .crew-element,& .crew-resonance .sea-icon { position:static; width:2.55em; height:2.55em; flex:none; font-size:1em }
+  & .crew-resonance b { display:flex; justify-content:center; align-items:center; gap:.4em; border:var(--mar-line); border-radius:1.2em; background:#fff9eef0; padding:.3em .8em; flex:1; min-width:7em }
+  & #crew-bonds>div.sea-paper { padding:1.35em; display:grid; min-height:0; grid-template-rows:auto minmax(0,1fr); gap:1em }
+  & #crew-bonds h3 { font:800 2.1em var(--mar-font); text-align:left; color:inherit; margin:0 }
+  & .crew-group-list { display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:30%; gap:4% 2%; overflow:auto; scrollbar-width:thin }
+  & .crew-group-list button { border:var(--mar-line); border-radius:.8em; display:grid; grid-template:1fr 1fr/27% 1fr auto; gap:.15em .5em; align-items:center; padding:.5em; font:700 1.48em var(--mar-font); color:inherit; text-align:left; background:var(--mar-tile); cursor:pointer }
+  & .crew-group-list b { grid-column:2/4 }
+  & .crew-group-list img { grid-row:1/3; aspect-ratio:1; height:100%; width:100%; min-height:0; object-fit:cover; object-position:top; border-radius:.5em }
+  & .crew-group-list progress { width:100%; height:.75em; accent-color:#2298af }
+  & #crew-bonds strong { display:grid; place-items:center; font-size:1.9em }
+  & #crew-bonds p { font-size:1.42em; color:inherit; margin:0 }
+}
+@media (orientation:landscape) {
+  body[data-page=page-squad]:has(#page-squad.is-empty) #app #navbar { left:13%; width:74% }
+  #app #page-squad.active.is-empty .team-panel::after { content:'✦　点击空位选择伙伴　✦'; display:block; position:static; width:auto; height:auto; color:#fff; font:700 1.3em/1.65 var(--mar-font); text-align:center; background:linear-gradient(90deg,transparent,#244675c9 30% 70%,transparent); border:0; box-shadow:none; pointer-events:none }
+}
+@media (orientation:portrait) {
+  body[data-page=page-squad]:not(.in-battle) #app #pages>.page#page-squad.active {
+    font-size:1.72vw; grid-template:7% 35% 7% minmax(0,1fr) 12%/2% 96% 2%;
+    & .squad-page-heading { grid-area:1/2 }
+    & .team-head,& #team-tabs button { font-size:1.78em }
+    & .team-head { padding-inline:2em }
+    & #team-tabs button { border-radius:1em }
+    & #owned-title { display:none }
+    & .squad-heading-actions button { font-size:1.9em }
+    & #team-stats>span { font-size:1.27em }
+    & #owned-filter-bar { gap:.35em }
+    & #squad-filter-open { font-size:1.55em }
+    &.is-empty #owned-filter-bar { flex-wrap:nowrap }
+    &.is-empty .owned-rarity-pills { display:none }
+    & .owned-pill { font-size:1.4em }
+    & #squad-role-filter,& #squad-search-input { font-size:1.45em; height:2.6em }
+    & #squad-slots .ts-x,& #owned-list .quick-toggle { font-size:1.77em }
+    & #squad-slots .tn-name { font-size:1.6em }
+    & #squad-slots .tn-sub { font-size:1.27em }
+    & #owned-list .card .name i { font-size:2.1vw }
+    & #squad-filter-sheet:not([hidden]) { grid-area:4/2 }
+    & #squad-filter-sheet section { width:90%; font-size:1.3em }
+    & #owned-list .team-flag-other { font-size:1.27em }
+    & #squad-slots .team-slot { border-radius:.8em }
+    & #squad-selection b { white-space:nowrap }
+    & #crew-currency { display:none }
+    & .team-panel { grid-area:2/2; grid-template-rows:11% 10% minmax(0,1fr) 18% }
+    & #team-stats { grid-template:1fr / repeat(4,1fr) 1.6fr }
+    & .crew-toggle { grid-column:auto }
+    & #squad-slots { width:84%; justify-self:center }
+    & .owned-header-bar { grid-area:3/2 }
+    & #owned-list { grid-area:4/2; grid-auto-rows:31.85%; gap:.85em .62em }
+    & .team-quick-btns { height:5%; bottom:6.4%; left:23%; width:54% }
+    & #squad-selection { bottom:3%; font-size:.84em; height:6% }
+    & #squad-selection div { gap:.1em; padding:0 .85em }
+    &.is-picking .team-panel,&.is-empty .team-panel { grid-template-rows:14% minmax(0,1fr) }
+    &.is-empty .team-head { bottom:6.4%; left:2%; width:46%; height:5%; font-size:1.52em; padding:.4em .6em; white-space:nowrap }
+    &.is-empty .team-quick-btns { left:auto; right:3%; width:48% }
+    & #crew-bonds:not([hidden]) { grid-area:3/2/6; margin:2% 0 16% }
+    &.with-bonds .team-panel { grid-template-rows:12% 11% minmax(0,1fr) }
+    &.with-bonds #squad-slots { width:96% }
+    & #crew-bonds>button:last-child { bottom:1%; height:5%; width:40% }
+  }
+  body[data-page=page-squad]:not(.in-battle) #app #navbar { font-size:1.42vw; width:98%; left:1%; height:5%; bottom:.8% }
+}

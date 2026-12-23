@@ -28,6 +28,7 @@ type GachaMigrationNode struct {
 	Level       int      `json:"level"`
 }
 type GachaMigrationChapter struct {
+	Routes      map[string][]string           `json:"routes"`
 	Image       string                        `json:"image"`
 	ID          string                        `json:"id"`
 	Name        string                        `json:"name"`
@@ -59,9 +60,24 @@ var gachaMigration = func() struct {
 	if common.Unmarshal(gachaMigrationJSON, &data) != nil || data.Version != "migration-1" || len(data.Chapters) != 19 || len(data.Monsters) != 60 {
 		panic("invalid migration catalog")
 	}
-	for _, c := range data.Chapters {
-		if len(c.Nodes) != 8 {
+	for index, c := range data.Chapters {
+		story := 3
+		if index+5 >= 14 {
+			story = 8
+		}
+		if c.ID != fmt.Sprintf("c%d", index+5) || len(c.Nodes) != story+5 {
 			panic("invalid migration chapter")
+		}
+		for mode, count := range map[string]int{"story": story, "hard": 3, "nightmare": 2} {
+			if len(c.Routes[mode]) != count {
+				panic("invalid migration route")
+			}
+			for i, name := range c.Routes[mode] {
+				node := c.Nodes[fmt.Sprintf("v%d%s%d", index+5, mode[:1], i+1)]
+				if name == "" || name != node.Name || (node.Boss != "") != (i+1 == count) {
+					panic("invalid migration finale")
+				}
+			}
 		}
 		for _, n := range c.Nodes {
 			seen := map[string]bool{}
@@ -235,6 +251,8 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 		}
 	}
 	enemies := make([]any, 0, 6)
+	point := gachaVoyage.Stages[stage.ID]
+	late := point != nil && point.CaptainMin > 80
 	for slot, id := range stage.MonsterTeam {
 		role := ""
 		if id == stage.MainBoss {
@@ -243,6 +261,29 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 			role = "deputy"
 		}
 		u, star := migrationEnemy(id, slot, stage.EnemyLv, role, state.starGrowthEnabled())
+		// Encounter roles never modify the species' base growth or tower stats.
+		if role != "" {
+			hp, attack := 125, 108
+			if role == "main" {
+				hp, attack = 150, 115
+			}
+			if late {
+				hp, attack = 180, 112
+				if role == "main" {
+					hp, attack = 300, 122
+					// Earlier leaders have much smaller base health pools.
+					if point.CaptainMin < 130 {
+						hp = 420
+					}
+				}
+			}
+			u.MaxHP = (u.MaxHP*hp + 50) / 100
+			u.HP = u.MaxHP
+			u.Atk, u.SpAtk = (u.Atk*attack+50)/100, (u.SpAtk*attack+50)/100
+		} else if late {
+			u.MaxHP = (u.MaxHP*135 + 50) / 100
+			u.HP = u.MaxHP
+		}
 		stage.difficulty.scaleEnemy(&u)
 		f := gachaStarGrowth("SR", star, 1, state.starGrowthEnabled())
 		enemies = append(enemies, map[string]any{"unit": u, "star": star, "normalTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.NormalBPS) * f.A / 10000, "rageTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.RageBPS) * f.A / 10000})

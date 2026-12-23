@@ -66,11 +66,11 @@ var gachaCardExchange = func() GachaCardExchangeRules {
 			panic("invalid card stone price")
 		}
 	}
-	// Even when exchanging between two cards of the same rarity, fragments
-	// obtained through dismantling must be fewer than recycling the copy.
+	// Even at the lowest quote, unlocking and dismantling a card must
+	// return fewer stones than the cost of its fragments.
 	for _, source := range gachaCatalog.Girls {
 		price := rules.ShopPrice[source.Rarity]
-		if price > 0 && int64(rules.StoneYield[source.Rarity])*gachaCardOfferShards >= int64(price)*int64(source.DupGain) {
+		if price > 0 && int64(rules.StoneYield[source.Rarity])*gachaCardOfferShards >= int64(price)*int64(gachaCatalog.Rarity[source.Rarity].ShardToUnlock) {
 			panic("card stone exchange must lose fragment value")
 		}
 	}
@@ -293,7 +293,7 @@ func validGachaInvestmentResource(girl *GachaGirl, resource string) bool {
 		return gachaCases.Evidence[evidence] != ""
 	}
 	switch resource {
-	case "rune_edge", "rune_ward", "rune_tempo", "gear_rivet", "awakening_alloy", "awakening_prism", "rune_ink", "rune_matrix", "gold", "token", "marks", "skill_credit", "training_ink", "break_seal", "weapon_core", "forge_ore", "iv_solvent":
+	case "potential_xp_1", "potential_xp_2", "rune_edge", "rune_ward", "rune_tempo", "gear_rivet", "awakening_alloy", "awakening_prism", "rune_ink", "rune_matrix", "gold", "token", "marks", "skill_credit", "training_ink", "break_seal", "weapon_core", "forge_ore", "iv_solvent":
 		return true
 	}
 	for _, material := range gachaTraining.Experience.Materials {
@@ -352,7 +352,7 @@ func trackedGachaSpend(action string) bool {
 		return true
 	}
 	switch action {
-	case "rune_feed", "rune_rank", "card_feed", "use_manual", "star", "talent", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "skill_point", "skill_auto", "gear_star", "gear_upgrade", "gear_auto", "awakening", "awakening_branch", "gem_socket", "potential_unlock", "weapon_engrave", "weapon_upgrade", "weapon_awaken", "iv_roll", "vigil_ascend", "vigil_refocus", "vigil_ground":
+	case "rune_feed", "rune_rank", "card_feed", "use_manual", "star", "talent", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "skill_point", "skill_auto", "gear_star", "gear_upgrade", "gear_auto", "awakening", "awakening_branch", "gem_socket", "potential_unlock", "potential_upgrade", "weapon_engrave", "weapon_upgrade", "weapon_awaken", "iv_roll", "vigil_ascend", "vigil_refocus", "vigil_ground":
 		return true
 	}
 	return false

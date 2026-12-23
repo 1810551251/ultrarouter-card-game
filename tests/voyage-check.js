@@ -7,14 +7,14 @@ const {JSDOM} = require("jsdom");
 const read = name => fs.readFileSync(path.join(__dirname,"..",name),"utf8");
 const legacy = JSON.parse(read("backend/model/catalogs/gacha_catalog.json")).STAGES;
 
-function sampleVoyage() {
+function sampleVoyage(chapterCount = 2) {
   const book = {stages:{}, chapters:[], resources:["res_manifest"], first_clear:[{item:"field_notes",amount:1}], first_three:[{item:"expedition_atlas",amount:1}]};
-  for (let chapter = 1; chapter <= 2; chapter++) {
+  for (let chapter = 1; chapter <= chapterCount; chapter++) {
     const region = {id:`c${chapter}`,name:`海域${chapter}`,landmark:`灯塔${chapter}`,routes:{},chests:{}};
     for (const [mode,count] of [["story",8],["hard",3],["nightmare",2]]) {
       const ids = [];
       for (let index=0; index<count; index++) {
-        const id = mode === "story" && index === 0 ? chapter === 1 ? "s1" : "s4" : `v${chapter}${mode[0]}${index+1}`;
+        const id = mode === "story" && index === 0 ? legacy[(chapter-1)*3].id : `v${chapter}${mode[0]}${index+1}`;
         ids.push(id);
         book.stages[id] = {...legacy[0], id, name:`${chapter}区${mode}${index+1}`, kind:mode, captain_min:mode === "hard" ? 8 : mode === "nightmare" ? 15 : 0, requires:index ? [ids[index-1]] : [], prize:[{item:"gear_rivet",amount:2}], sweep_prize:mode === "nightmare" ? undefined : [{item:"forge_ore",amount:2}]};
       }
@@ -28,12 +28,31 @@ function sampleVoyage() {
   return book;
 }
 
-function voyageHarness(context) {
+function addMigrationChapters(book, catalog) {
+  for (const c of catalog.chapters) {
+    const chapter = {id:c.id, name:c.name, landmark:c.landmark, routes:{}, chests:{}};
+    for (const mode of ['story','hard','nightmare']) {
+      const prefix = 'v' + c.id.slice(1) + mode[0];
+      const ids = Object.keys(c.nodes).filter(id => id.startsWith(prefix)).sort();
+      chapter.routes[mode] = ids;
+      chapter.chests[mode] = [1,2,3].map(step => ({id:c.id+'-'+mode+'-'+step, stars:ids.length*step, prize:[{item:'gold',amount:150*step}]}));
+      for (const [index,id] of ids.entries()) {
+        const n = c.nodes[id];
+        book.stages[id] = {...legacy[0],id,kind:mode,name:n.name,description:n.description,captain_min:c.level,
+          requires:index ? [ids[index-1]] : [],waves:1,enemyCount:6,enemyLv:n.level,mapChapter:c.id,img:c.image,
+          hasBoss:!!n.boss,monsterTeam:n.team,mainBoss:n.boss,subBoss:n.deputy,prize:[{item:'gold',amount:100}]};
+      }
+    }
+    book.chapters.push(chapter);
+  }
+}
+
+function voyageHarness(context,chapterCount = 2) {
   const dom = new JSDOM(read("index.html"), {runScripts:"outside-only",url:'https://game.test/gacha/'});
   context.after(() => dom.window.close());
-  const doc = dom.window.document, book = sampleVoyage();
+  const doc = dom.window.document, book = sampleVoyage(chapterCount);
   const save = {gold:700, token:20, stamina:120, staminaMax:120, squad:["c08"], girls:{}, mats:{}, daily:{date:"2026-11-27", voyage_attempts:{}}, captain:{level:7}, cleared:{}, stars:{}, voyage_claims:{}};
-  dom.window.eval(["config","data","store","ui","item-icon-data","item-icons","reward-chests","voyage-map","voyage","reform"].map(name => read(scriptPath(name))).join("\n;\n") + `\nconst BAT=null;function requireGame(){return Store.ready()} function renderTopbar(){} function toast(){} function closeOnly(){closeModal()} function nav(page){document.body.dataset.page=page;if(page==='page-stage')renderStage()} function startBattle(id){window.started=id} window.mapAPI={Store,openVoyage,openVoyageChests,renderStage,renderVoyage,renderVoyageSummary,voyageLedger,updateStageRunLimits,voyageResultSummary,voyageStage,swapModeSquad,closeOnly,setup(state){SAVE=state}};`);
+  dom.window.eval(["config","data","store","ui","item-icon-data","item-icons","reward-chests","voyage-map","voyage","reform"].map(name => read(scriptPath(name))).join("\n;\n") + `\nconst BAT=null;function requireGame(){return Store.ready()} function renderTopbar(){} function toast(){} function closeOnly(){closeModal()} function nav(page){document.body.dataset.page=page;if(page==='page-stage')renderStage()} function startBattle(id){window.started=id} window.mapAPI={Store,openVoyage,openVoyageChests,renderStage,renderVoyage,renderVoyageSummary,voyageLedger,updateStageRunLimits,voyageResultSummary,voyageStage,swapModeSquad,modeSquadPanel,filterModeCrew,selectModeSquadSlot,recommendModeCrew,closeOnly,setup(state){SAVE=state}};`);
   const api = dom.window.mapAPI, find = selector => doc.querySelector(selector), all = selector => [...doc.querySelectorAll(selector)];
   api.Store.ready = () => true; api.Store.profile = {voyage:book,items:JSON.parse(read("backend/model/catalogs/gacha_items.json"))}; api.setup(save);
   api.Store.serverNow = () => Date.parse("2026-11-27T12:00:00+08:00");
@@ -61,16 +80,82 @@ test("voyage draws navigable desktop and portrait routes, independent modes and 
   }
 });
 
-test("migration stage opens with a ready challenge, compact star rules and a single row of reward icons", context => {
-  const {dom,api,book,save,find,all}=voyageHarness(context);
+test('all chapters share one sea map on all three difficulties', context => {
+  const {dom,book,save,find,all} = voyageHarness(context,4);
   dom.window.eval(read('frontend/js/data/migration.js'));
   dom.window.eval(read('frontend/js/features/voyage/migration-ui.js'));
-  const c=dom.window.MigrationCatalog.chapters[0],old=book.chapters[0];
-  book.chapters[0]={...old,id:c.id,name:c.name,landmark:c.landmark,routes:{story:['v5s1','v5s2','v5s3'],hard:['v5h1','v5h2','v5h3'],nightmare:['v5n1','v5n2']}};
-  for(const [id,n]of Object.entries(c.nodes))book.stages[id]={...legacy[0],id,name:n.name,description:n.description,kind:id.includes('s')?'story':id.includes('h')?'hard':'nightmare',captain_min:60,waves:1,enemyCount:6,enemyLv:n.level,mapChapter:c.id,img:c.image,hasBoss:!!n.boss,monsterTeam:n.team,mainBoss:n.boss,subBoss:n.deputy,prize:[{item:'gold',amount:100}]};
-  save.captain.level=150;api.renderStage();
+  const catalog = dom.window.MigrationCatalog;
+  addMigrationChapters(book,catalog);
+  save.captain.level = 150;
+  save.cleared.v1s8 = true;
+  for (const [i,chapter] of book.chapters.entries()) {
+    if (i) find('[data-voy-step="1"]').click();
+    const c = catalog.chapters.find(c => c.id === chapter.id);
+    for (const mode of ['story','hard','nightmare']) {
+      find('[data-voy-mode="'+mode+'"]').click();
+      const ids = chapter.routes[mode];
+      assert.equal(find('.voyage-world').dataset.theme,chapter.id);
+      assert.equal(find('.voyage-world').dataset.mode,mode);
+      assert.ok(find('#seaMap img.voyage-ocean'));
+      assert.equal(find('.migration-journal img')?.getAttribute('src'),c?.image);
+      assert.deepEqual(all('.voyage-island').map(el => el.closest('button').dataset.voyPoint),ids);
+      assert.deepEqual(all('.voyage-node-label').map(el => el.textContent),ids.map(id => book.stages[id].name));
+      assert.equal(all('.voyage-route').length,ids.length-1);
+      assert.equal(all('.voyage-node-stars span').length,ids.length*3);
+      assert.equal(all('.is-boss .voyage-node-duo img').length,c ? 2 : 0);
+      assert.equal(find('.star-track').max,ids.length*3);
+      if (c) assert.equal(find('.is-boss.is-locked').dataset.voyPoint,ids.at(-1));
+      assert.deepEqual(all('[data-voy-chest]').map(b => b.dataset.voyChest),chapter.chests[mode].map(chest => chest.id));
+    }
+  }
+  assert.equal(find('[data-voy-step="1"]'),null);
+});
+
+test('clocktower dossier follows the patrol, both movesets and the confirmed chapter clear', context => {
+  const {api,book,save,find,all}=voyageHarness(context,4);
+  Object.assign(book.stages.v4s5,{hasBoss:true,bellBoss:'abyss-lord',bellPool:['reef','cinder','wolf'],
+    waves:2,enemyCount:2,description:'朝长栈喊出第一个名字。'});
+  save.cleared.v1s8=true;
+  api.openVoyage('story','v4s5');
+  assert.match(find('.bell-tactic').textContent,/先遣队 · 珊瑚执戟使、吞炭炉蜥$/);
+  const cards=all('.bell-profile');
+  assert.equal(cards.length,4);
+  assert.match(cards[0].textContent,/回针.*第十三声钟/s);
+  assert.match(cards[1].textContent,/裂刻双刃.*万籁止时/s);
+  assert.match(cards[1].querySelector('img').src,/phase-two-cut.webp$/);
+  assert.match(find('.bell-story').textContent,/第一个名字/);
+  api.closeOnly();save.cleared.v4s5=true;api.openVoyage('story','v4s5');
+  assert.match(find('.bell-story').textContent,/天亮了/);
+});
+
+test('eight-stage dossier shows the real guards, story, linked bosses and old clear pass', context => {
+  const {dom,api,book,save,find,all}=voyageHarness(context,4);
+  dom.window.eval(read('frontend/js/data/migration.js'));
+  dom.window.eval(read('frontend/js/features/voyage/migration-ui.js'));
+  addMigrationChapters(book,dom.window.MigrationCatalog);
+  save.captain.level=150;
+  Object.assign(book.stages.s1,{hasBoss:true,bellBoss:'kiln',description:'钟声越过船坞。'});
+  api.openVoyage('story','s1');
+  assert.equal(all('.bell-entry').length,3);assert.match(find('.bell-intel').textContent,/铸钟者·烬角/);
+  assert.match(find('.bell-intel').textContent,/折光盾墙/);assert.match(find('.bell-intel').textContent,/裂秒追猎/);
+  api.closeOnly();save.cleared.v14s7=true;api.openVoyage('story','v14s8');
+  assert.equal(all('.bell-entry').length,6);assert.match(find('.bell-story').textContent,/守泊鲹/);
+  assert.match(find('.bell-tactic').textContent,/25%/);assert.equal(find('[data-voy-start]').disabled,false);
+  api.closeOnly();book.stages.v15s1.requires=['v14s8'];save.voyage_passes={'requires:v14s8':true};
+  api.openVoyage('story','v15s1');assert.equal(find('[data-voy-start]').disabled,false);
+  assert.equal(save.cleared.v14s8,undefined);
+});
+
+test("migration stage opens with a ready challenge, compact star rules and a single row of reward icons", context => {
+  const {dom,api,book,save,find,all}=voyageHarness(context,4);
+  dom.window.eval(read('frontend/js/data/migration.js'));
+  dom.window.eval(read('frontend/js/features/voyage/migration-ui.js'));
+  addMigrationChapters(book,dom.window.MigrationCatalog);
+  save.captain.level=150;
+  save.cleared.v5s2=true;
   book.stages.v5s3.win_quota=500000;
-  find('[data-voy-point="v5s3"]').click();
+  api.openVoyage('story','v5s3');
+  assert.equal(find('.voy-detail header').style.getPropertyValue('--voy-banner'),'url("https://game.test/gacha/assets/maps/migration/c5.webp")');
   assert.equal(find('.voy-detail .voy-briefing,.voy-detail .voy-waves,.voy-detail .voy-migration-enemies'),null);
   assert.equal(find('[data-stage-skip]').checked,true);assert.equal(find('[data-stage-prep]').hidden,true);
   assert.equal(find('[data-mode-formation]'),null);assert.equal(find('[data-voy-start]'),find('.voy-detail button'));
@@ -182,11 +267,16 @@ test('daily families expand into server tiers and require both captain level and
   assert.match(find('.menu-subtitle').textContent,/通关上一档/);
   save.captain.level=1;
   find('[data-voy-point="res_manifest"]').click();
+  assert.equal(find('[data-voy-detail]'),null);
+  assert.equal(find('[data-tier-detail]').dataset.tierDetail,'res_manifest');
+  find('[data-tier-detail]').click();
   assert.equal(find('[data-voy-start]').disabled,false);
   assert.match(find('[data-voy-detail] header').textContent,/Lv\.1\b/);
   api.closeOnly();
   save.captain.level=69;save.cleared.res_manifest=true;
   find('[data-voy-point="res_manifest_lv70"]').click();
+  assert.equal(find('[data-tier-detail]').dataset.tierDetail,'res_manifest_lv70');
+  find('[data-tier-detail]').click();
   assert.equal(find('[data-voy-start]').disabled,true);assert.match(find('.voy-gate').textContent,/Lv\.70/);
   api.closeOnly();save.captain.level=70;delete save.cleared.res_manifest;
   api.openVoyage('resources','res_manifest_lv70');
@@ -243,6 +333,12 @@ test("uncleared stars cannot appear in totals or enable sweeps, and all prerequi
   assert.equal(api.voyageLedger().stars,3);
 });
 
+async function confirmSweep(find, count) {
+  find('[data-voy-toggle]').click();
+  find(`[data-voy-sweep="${count}"]`).click();
+  await find('[data-sweep-confirm]').onclick();
+}
+
 test("sweeps require three stars, available attempts and stamina and submit only the dated server intent", async context => {
   const {save,api,find,calls} = voyageHarness(context);
   save.cleared.s1=true; save.cleared.res_manifest=true; save.stars.res_manifest=2; api.openVoyage("resources","res_manifest");
@@ -250,7 +346,7 @@ test("sweeps require three stars, available attempts and stamina and submit only
   save.stars.res_manifest=3; save.stamina=12; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="1"]').disabled,false); assert.equal(find('[data-voy-sweep="3"]').disabled,true);
   save.stamina=120; save.daily.voyage_attempts.res_manifest=1; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="3"]').disabled,true);
   save.daily.voyage_attempts.res_manifest=0; api.Store.activeRun={id:"in_progress"}; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="1"]').disabled,true);
-  api.Store.activeRun=null; api.openVoyage("resources","res_manifest"); await find('[data-voy-sweep="3"]').onclick();
+  api.Store.activeRun=null; api.openVoyage("resources","res_manifest"); await confirmSweep(find,3);
   assert.deepEqual(calls,[["voyage_sweep",{item_id:"res_manifest",count:3,choice:"2026-11-27"}]]); assert.equal(save.stamina,120); assert.equal(save.daily.voyage_attempts.res_manifest,0);
 });
 
@@ -262,10 +358,10 @@ test("signed contracts default to stopping when complete and disclose the full-b
   api.openVoyage('story','s1');
   assert.equal(find('[data-voy-contract-stop]').checked,true);
   assert.match(find('.voy-sweep').textContent,/关闭后整批扣费/);
-  await find('[data-voy-sweep="3"]').onclick();
+  await confirmSweep(find,3);
   assert.deepEqual(calls.at(-1),['voyage_sweep',{item_id:'s1',count:3,choice:'2026-11-27',stop_on_contract:true}]);
   api.openVoyage('story','s1');find('[data-voy-contract-stop]').checked=false;
-  await find('[data-voy-sweep="3"]').onclick();
+  await confirmSweep(find,3);
   assert.equal(calls.at(-1)[1].stop_on_contract,false);
   save.daily.dispatch.contract.progress=2;api.openVoyage('story','s1');
   assert.equal(find('[data-voy-contract-stop]'),null);
@@ -302,7 +398,9 @@ test("story dropdown sits left of challenge and sweeps the affordable count acro
   };
   const timer=dom.window.setTimeout.bind(dom.window);dom.window.setTimeout=(fn,ms)=>ms===1000?timer(()=>{now+=1000;fn();},0):timer(fn,ms);
   api.openVoyage('story','s1');const toggle=find('[data-voy-toggle]');assert.equal(toggle.nextElementSibling,find('[data-voy-start]'));toggle.click();
-  const max=find('[data-voy-sweep="max"]');assert.match(max.textContent,/7 次/);await max.onclick();assert.deepEqual(calls,[3,3,1]);assert.equal(save.stamina,0);
+  const max=find('[data-voy-sweep="max"]');assert.match(max.textContent,/7 次/);max.click();assert.deepEqual(calls,[]);
+  assert.equal(find('.sea-total b').textContent,'35');
+  await find('[data-sweep-confirm]').onclick();assert.deepEqual(calls,[3,3,1]);assert.equal(save.stamina,0);
   const receipt=find('[data-voy-receipt]');assert.equal(receipt.hidden,false);
   assert.match(receipt.querySelector('summary').textContent,/7 次/);assert.equal(receipt.querySelector('p').textContent,'金币 x30（7 次）');
 });
@@ -326,7 +424,7 @@ test("an idle voyage detail crosses Beijing midnight; only the confirmed new att
   assert.match(find('[data-voy-left]').textContent,/2\/3/); assert.equal(find('[data-voy-start]').disabled,false);
   assert.equal(find('[data-voy-sweep="1"]').disabled,false); assert.equal(find('[data-voy-sweep="3"]').disabled,true);
   oldStart.onclick(); await oldSweep.onclick(); assert.equal(dom.window.started,undefined); assert.deepEqual(calls,[]);
-  await find('[data-voy-sweep="1"]').onclick();
+  await confirmSweep(find,1);
   assert.deepEqual(calls,[["voyage_sweep",{item_id:"res_manifest",count:1,choice:"2026-11-28"}]]);
 });
 
@@ -362,4 +460,56 @@ test("a stale challenge click never opens a run and a late refresh cannot reopen
   assert.match(find('.voy-gate').textContent,/同步/); api.closeOnly();
   save.daily = {date:"2026-11-28",voyage_attempts:{}}; finishRefresh({save}); await new Promise(done => setImmediate(done));
   assert.equal(find('#modal-mask').classList.contains('hidden'),true); assert.equal(dom.window.started,undefined);
+});
+
+test('sweep controls preview quantities without submitting until confirmed, and recheck the current allowance', async context => {
+  const {save,book,api,find,calls} = voyageHarness(context);
+  Object.assign(book.stages.s1,{cost:5,sweep_enabled:true,prize:[{item:'gold',amount:150}]});
+  save.cleared.s1=true; save.stars.s1=3; save.stamina=20;
+  api.openVoyage('story','s1');
+  find('[data-voy-toggle]').click();
+  const amount = () => find('.voy-sweep .item-count').textContent;
+  assert.equal(amount(),'450');
+  find('[data-count="1"]').click();
+  assert.equal(amount(),'600');
+  assert.equal(find('[data-count="1"]').disabled,true);
+  find('[data-count="-1"]').click();
+  assert.equal(amount(),'450');
+  assert.equal(find('.sea-total b').textContent,'15');
+  find('[data-sweep-back]').click();
+  assert.equal(find('.voy-sweep').hidden,true);
+  assert.equal(save.stamina,20);
+  assert.deepEqual(calls,[]);
+  find('[data-voy-toggle]').click();
+  save.stamina=10;
+  await find('[data-sweep-confirm]').onclick();
+  assert.deepEqual(calls,[]);
+  find('[data-voy-sweep="1"]').click();
+  find('[data-count="1"]').click();
+  await find('[data-sweep-confirm]').onclick();
+  assert.deepEqual(calls,[['voyage_sweep',{item_id:'s1',count:2,choice:save.daily.date}]]);
+});
+
+test('deployment reuses owned cards across activities and retains the filtered bench after picking a slot', async context => {
+  const {save,api,find,all,doc,calls} = voyageHarness(context);
+  save.girls={c01:{level:52,star:2},c02:{level:24,star:2},c08:{level:12,star:2},c06:{level:9,star:0}};
+  save.card_power={c01:{total:600},c02:{total:350},c08:{total:120}};
+  for (const mode of ['voyage','expedition','weekly_boss']) {
+    doc.querySelector('#stage-detail').innerHTML=api.modeSquadPanel(mode);
+    assert.equal(all('[data-mode-slot]').length,6);
+    assert.equal(all('[data-mode-reserve]').length,3);
+    assert.equal(find('[data-mode-reserve="c06"]'),null);
+    const search=find('.crew-tools input');
+    search.value='灯里';
+    api.filterModeCrew(search);
+    api.selectModeSquadSlot(mode,0);
+    assert.equal(find('.crew-tools input').value,'灯里');
+    assert.deepEqual(all('[data-mode-reserve]:not([hidden])').map(node=>node.dataset.modeReserve),['c01']);
+    assert.equal(find('.crew-summary b:last-child').textContent,'120');
+  }
+  await api.recommendModeCrew('weekly_boss');
+  assert.equal(calls.length,1);
+  assert.equal(calls[0][1].choice,'weekly_boss');
+  assert.deepEqual(calls[0][1].squad.sort(),['c01','c02','c08']);
+  assert.deepEqual(save.squad,['c08']);
 });

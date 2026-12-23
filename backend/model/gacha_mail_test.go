@@ -256,6 +256,75 @@ func TestGachaMobileUIMaintenanceMailRetriesFullInboxAndRepairsReceipt(t *testin
 	require.Len(t, fresh.Mailbox.Messages, 1)
 }
 
+func TestGachaHarborExpansionUpdateMailDeliveryClaimAndDeferral(t *testing.T) {
+	const id = "system:update:2026-12-22:harbor-expansion"
+	beforeLaunch := time.Date(2026, 12, 21, 23, 59, 59, 0, gameZone)
+	launch := beforeLaunch.Add(time.Second)
+	state := newGachaState(beforeLaunch)
+	require.NoError(t, syncGachaCaptain(state))
+	require.NoError(t, syncGachaMailbox(state))
+
+	delivered, err := syncGachaHarborExpansionMailbox(state, beforeLaunch)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.Empty(t, state.Mailbox.Messages)
+
+	beforeGold, beforeStamina := state.Gold, state.Stamina
+	delivered, err = syncGachaHarborExpansionMailbox(state, launch)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, state.Mailbox.Messages, 1)
+	message := state.Mailbox.Messages[0]
+	require.Equal(t, id, message.ID)
+	require.Contains(t, message.Body, "葬星讨伐")
+	require.Contains(t, message.Body, "鲸背灯市")
+	require.Contains(t, message.Body, "七日挑战")
+	require.Contains(t, message.Body, "同舟归港")
+	require.Contains(t, message.Body, "第十三声钟")
+	require.Equal(t, map[string]int{
+		"limited_ticket":    5,
+		"gold":              10_000 * gachaGoldUnit,
+		"gear_material_box": 1,
+		"stamina_pack_120":  1,
+	}, message.Resources)
+	require.True(t, state.Mailbox.Redeemed[id])
+	require.Equal(t, beforeGold, state.Gold)
+	require.Equal(t, beforeStamina, state.Stamina)
+
+	delivered, err = syncGachaHarborExpansionMailbox(state, launch)
+	require.NoError(t, err)
+	require.False(t, delivered)
+
+	require.NoError(t, applyGachaMail(state, 1, mailTestIntent("mail_claim", id), &GachaActionResult{}, launch))
+	require.Equal(t, beforeGold+10_000*gachaGoldUnit, state.Gold)
+	require.Equal(t, 5, state.Mats["limited_ticket"])
+	require.Equal(t, 1, state.Mats["gear_material_box"])
+	require.Equal(t, 1, state.Mats["stamina_pack_120"])
+	require.Equal(t, beforeStamina, state.Stamina)
+	require.ErrorIs(t, applyGachaMail(state, 1, mailTestIntent("mail_claim", id), &GachaActionResult{}, launch), ErrGachaMailUnavailable)
+
+	require.NoError(t, applyGachaMail(state, 1, mailTestIntent("mail_delete_read", ""), &GachaActionResult{}, launch))
+	require.Empty(t, state.Mailbox.Messages)
+	delivered, err = syncGachaHarborExpansionMailbox(state, launch.AddDate(0, 0, 30))
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.Empty(t, state.Mailbox.Messages)
+
+	full := newGachaState(launch)
+	for i := range 200 {
+		require.NoError(t, sendGachaMail(full, fmt.Sprintf("pending:%d", i), "附件", "", map[string]int{"gold": 1}, 0, launch))
+	}
+	delivered, err = syncGachaHarborExpansionMailbox(full, launch)
+	require.NoError(t, err)
+	require.False(t, delivered)
+	require.False(t, full.Mailbox.Redeemed[id])
+	full.Mailbox.Messages[0].Claimed = true
+	delivered, err = syncGachaHarborExpansionMailbox(full, launch)
+	require.NoError(t, err)
+	require.True(t, delivered)
+	require.Len(t, full.Mailbox.Messages, 201)
+}
+
 func TestGachaChoiceSupplyCalendarAndDurableMarkers(t *testing.T) {
 	const owner = 1
 	SetGachaHarborSupplyTestRecipient(t, owner)

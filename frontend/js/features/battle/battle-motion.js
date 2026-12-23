@@ -530,7 +530,7 @@
       const elemInfo = ELEM_INFO[elem];
       const isEnemy = source.side === "enemy";
       const skillTitle = event.skill_name || recipe?.label || source.girl?.skills?.skill?.name || "奥义";
-      const subTitle = recipe?.subtitle || source.girl?.roleName || (source.boss ? "终末首领 · BOSS" : "战魂解放");
+      const subTitle = recipe?.subtitle || source.girl?.roleName || source.title || (source.boss ? "终末首领 · BOSS" : "战魂解放");
       const sealText = deriveSeal(source, skillTitle);
 
       sfx?.play(source.boss ? "boss" : "ult");
@@ -551,7 +551,7 @@
       };
       const toneInfo = sequence?.env
         ? { tone: sequence.env.tone || fxColor, vig: sequence.env.vignette || fxColor }
-        : (TONE_MAP[elem] || { tone: "#3a3a4a", vig: "#6a6a8a" });
+        : source.bellEntry ? { tone: fxColor, vig: fxAccent } : (TONE_MAP[elem] || { tone: "#3a3a4a", vig: "#6a6a8a" });
       const ultDur = Math.max(0.5, milliseconds / 1000);
       const sourceScreenPoint = screenEffectPoint(source.uid);
       const sceneWidth = scene.clientWidth || scene.getBoundingClientRect().width;
@@ -821,6 +821,40 @@
       return api;
     }
 
+    // Bell motifs share the card renderer's clock and reduced-motion path.
+    // Each strike is driven by one recorded target, including the two cuts.
+    function bellImpact(dst, index, attack) {
+      if (!vfx || !source.bellEntry || (!event.skill && skillKey !== 'bell-split')) return;
+      const {x, y} = dst;
+      if (!attack) {
+        vfx.spawnAuraPulse?.(x, y, fxColor, fxAccent, 2, .55);
+        return;
+      }
+      switch (source.motif) {
+        case 'ink':
+          vfx.spawnInkSlash?.(x, y, {color:fxColor, accent:fxAccent, angle:-.85, cross:true, radius:68});
+          break;
+        case 'forge':
+          vfx.spawnFissure?.(x, y + 20, fxColor, .58);
+          break;
+        case 'tide': case 'chime': case 'eclipse': {
+          const flat = source.motif === 'tide', inward = source.motif === 'eclipse';
+          for (let i=0;i<2;i++) vfx.spawnRing?.(x, y + (flat ? 18 : 0), {
+            color:i ? fxAccent : fxColor, r0:inward ? 84-i*18 : 6, r1:inward ? 2 : 86-i*22,
+            squash:flat ? .38 : 1, dur:.42+.16*i, lineWidth:3,
+          });
+          break;
+        }
+        case 'frost':
+          vfx.spawnLightning?.(x-18, y-78, x, y+16, fxColor, fxAccent, .36);
+          vfx.spawnMagicCircle?.(x, y+16, {color:fxColor, accent:fxAccent, radius:50, dur:.52, pillar:true});
+          break;
+        case 'fracture':
+          vfx.spawnInkSlash?.(x, y, {color:index%2 ? fxAccent : fxColor, accent:fxAccent, angle:index%2 ? .85 : -.85, cross:event.skill});
+          break;
+      }
+    }
+
     async function presentImpact(target, index = 0, onImpact) {
       if (!valid()) { cancel(); return false; }
       if (battle.menuPaused && !await tween(0)) return false;
@@ -867,9 +901,10 @@
       } else if (attack && source.boss && !bossWaveFired && isAoE && dst && !battle.report?.training) {
         bossWaveFired = true;
         const sp = point(source.uid);
-        const pts = targets.map(t => effectPoint(t.uid)).filter(Boolean);
+        const pts = hostile.map(t => effectPoint(t.uid)).filter(Boolean);
         if (sp && pts.length) {
-          vfx?.spawnBossTidal(sp.x, sp.y, pts, fxColor, fxAccent);
+          if (source.bellEntry) vfx?.spawnAuraPulse?.(sp.x, sp.y, fxColor, fxAccent, 2, .6);
+          else vfx?.spawnBossTidal(sp.x, sp.y, pts, fxColor, fxAccent);
           vfx?.shake(12, 380, -1, 0.3);
         }
         await tween(Math.max(60, beat * 0.35));
@@ -920,6 +955,7 @@
       playFinisherShatter(target);
       if (!layer || !dst) return true;
 
+      bellImpact(dst, index, attack);
       effects?.emit("hit", target.uid);
       if (!joinery) effects?.impact(dst, index, beat * 0.65);
 

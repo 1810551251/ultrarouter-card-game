@@ -18,8 +18,48 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 	intent := func(action, item string) model.GachaActionIntent {
 		return model.GachaActionIntent{RequestID: uuid.NewString(), Action: action, ItemID: &item}
 	}
+	t.Run("gear_material_box_whitelist_capacity_and_replay", func(t *testing.T) {
+		user := gachaVeteran(t, clock)
+		state := gachaState(t, user.Id, clock)
+		const box = "gear_material_box"
+		act := intent("use_gear_material_box", box)
+		act.Count = ptrTo(100)
+		state.Mats[box] = 100
+		allowed := []string{"forge_ore", "gear_plate", "gear_thread"}
+		for _, key := range allowed {
+			state.Mats[key] = 1_000_000_000
+		}
+		seedGachaState(t, user.Id, state)
+		_, err := model.ApplyGachaAction(user.Id, act, clock)
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		require.Equal(t, 100, gachaState(t, user.Id, clock).Mats[box])
+		for _, key := range allowed {
+			state.Mats[key] = 0
+		}
+		seedGachaState(t, user.Id, state)
+		out, err := model.ApplyGachaAction(user.Id, act, clock)
+		require.NoError(t, err)
+		require.Zero(t, out.Save.Mats[box])
+		total := 0
+		for _, key := range allowed {
+			total += out.Save.Mats[key]
+		}
+		require.Equal(t, 100, total)
+		replay, err := model.ApplyGachaAction(user.Id, act, clock)
+		require.NoError(t, err)
+		requireGachaWireEqual(t, out, replay)
+		act.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(user.Id, act, clock)
+		require.ErrorIs(t, err, model.ErrGachaFunds)
+		act.Count = ptrTo(101)
+		require.ErrorIs(t, model.ValidateGachaAction(act), model.ErrGachaIntent)
+		act.Count = ptrTo(1)
+		choice := "stellar_core"
+		act.Choice = &choice
+		require.ErrorIs(t, model.ValidateGachaAction(act), model.ErrGachaIntent)
+	})
 	t.Run("bulk_purchases_are_atomic_and_share_stock_with_single_orders", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, local)
 		state := gachaState(t, user.Id, local)
 		state.Token, state.Stamina = 90, 60
 		state.StaminaTs = local.UnixMilli()
@@ -65,8 +105,8 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		require.ErrorIs(t, err, model.ErrGachaShopLimit)
 	})
 	t.Run("special_currency_stock_changes_at_09_14_21_not_midnight", func(t *testing.T) {
-		user := gachaUser(t)
 		start := day.Add(-2 * time.Hour)
+		user := gachaVeteran(t, start)
 		state := gachaState(t, user.Id, start)
 		state.Token, state.Mats["arena_coin"] = 600, 1000
 		seedGachaState(t, user.Id, state)
@@ -92,7 +132,7 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 			{"shop", "stamina_supply", 90, 120}, {"shop", "stamina_supply", 45, 75},
 			{"use_stamina_pack", "stamina_pack_60", 90, 150}, {"use_stamina_pack", "stamina_pack_30", 30, 60},
 		} {
-			user := gachaUser(t)
+			user := gachaVeteran(t, local)
 			state := gachaState(t, user.Id, local)
 			anchor := local.Add(-2 * time.Minute).UnixMilli()
 			state.Stamina, state.StaminaTs, state.Token = sample.start, anchor, 100
@@ -111,7 +151,7 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		}
 	})
 	t.Run("token_purchase_quote_rejects_previous_day_without_charging", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, local)
 		state := gachaState(t, user.Id, local)
 		state.Token = 300
 		seedGachaState(t, user.Id, state)
@@ -142,7 +182,7 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		}
 	})
 	t.Run("personal_currencies_packs_and_paid_restock", func(t *testing.T) {
-		user, other := gachaUser(t), gachaUser(t)
+		user, other := gachaVeteran(t, local), gachaVeteran(t, local)
 		state := gachaState(t, user.Id, local)
 		state.Token, state.Mats["arena_coin"], state.Mats["dungeon_coin"] = 100, 1000, 100
 		seedGachaState(t, user.Id, state)
@@ -212,7 +252,7 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		require.ErrorIs(t, err, model.ErrGachaShopLimit, "a stale confirmation cannot charge after a free reset")
 	})
 	t.Run("carry_stone_advancement_is_per_copy", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, local)
 		state := gachaState(t, user.Id, local)
 		state.Mats["arena_coin"] = 300
 		state.Girls["c01"].Level = 50
@@ -256,7 +296,7 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		assert.Zero(t, second.Save.Girls[hero].CarryXP)
 	})
 	t.Run("effort_stones_cover_training_not_breakthrough", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, local)
 		profile, err := model.GetGachaProfile(user.Id, local)
 		require.NoError(t, err)
 		state := profile.Save
@@ -288,7 +328,7 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 		assert.Equal(t, 100, gachaState(t, user.Id, local).Mats["effort_stone"])
 	})
 	t.Run("unlimited_effort_two_materials_survive_reload_and_idempotent_retry", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, local)
 		state := gachaState(t, user.Id, local)
 		hero, material := "c01", "effort_advanced"
 		state.Mats["training_ink"], state.Mats["effort_stone"], state.Mats[material] = 77, 50, 4

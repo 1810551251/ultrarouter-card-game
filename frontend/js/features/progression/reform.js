@@ -381,26 +381,14 @@ function refreshArtifactFeedButtons() {
 }
 
 const modeSquadUI={selection:{},busy:false,touch:null};
-function modeSquadIds(mode) { return SAVE.mode_squads?.[mode] || SAVE.squad || []; }
-function adventureMemberAlive(id) { return SAVE.daily?.adventure?.crew?.[id]?.hp !== 0; }
-function adventureFormationPanel() {
-  const ids=modeSquadIds('adventure'),selected=modeSquadUI.selection.adventure,day=SAVE.daily?.adventure;
-  const key=`${Store.sessionEpoch}:${SAVE.daily?.date}:${day?.round||0}`;
-  if(modeSquadUI.adventureOrigin?.key!==key)modeSquadUI.adventureOrigin={key,ids:[...ids]};
-  const unit=id=>{
-    const girl=GIRLS.find(g=>g.id===id),own=SAVE.girls[id],health=day?.crew?.[id];if(!girl||!own)return '';
-    const hp=health?Math.max(0,Math.ceil(100*health.hp/Math.max(1,health.max_hp))):100;
-    return `<span class="adv-unit ${hp?'':'is-down'}" data-id="${id}"><img src="${esc(girl.img)}" alt=""><b>${esc(girl.name)}</b><small>Lv.${own.level} · ${hp}%</small><progress max="100" value="${hp}" aria-label="${esc(girl.name)}剩余生命"></progress><span class="adv-state">${hp?'':'已退场'}</span></span>`;
-  };
-  const row=start=>`<div class="adv-slots">${Array.from({length:3},(_,n)=>{const i=start+n,id=ids[i];return `<button type="button" class="adv-slot ${id?'':'is-empty'}" data-mode-slot="${i}" data-zone="${i<3?'front':'back'}" data-empty="空位" aria-label="${i<3?'前排':'后排'} ${i%3+1}：${id?esc(GIRLS.find(g=>g.id===id)?.name||id):'空位'}" aria-pressed="${selected===i}" draggable="${!!id}" ${modeSquadUI.busy?'disabled':''} onclick="selectModeSquadSlot('adventure',${i})">${id?unit(id):''}</button>`;}).join('')}</div>`;
-  const reserves=GIRLS.filter(g=>SAVE.girls[g.id]?.star&&!ids.includes(g.id));
-  return `<section class="mode-formation adv-formation" data-mode-formation="adventure"><header class="adv-crew-head"><h3>出战编队</h3><div class="adv-crew-tools"><button type="button" class="adv-button" onclick="autofillAdventureFormation()" ${modeSquadUI.busy?'disabled':''}>一键补位</button><button type="button" class="adv-button" onclick="resetAdventureFormation()" ${modeSquadUI.busy?'disabled':''}>还原</button></div></header><p class="adv-crew-msg" role="status" aria-live="polite">${modeSquadUI.busy?'正在保存编队…':'点选伙伴后再点另一阵位可换位，也可拖动。选中阵位后点击替补可换人。'}</p><div class="adv-row-head"><span>前排</span><small>优先承受攻击</small></div>${row(0)}<div class="adv-row-head"><span>后排</span><small>输出与支援</small></div>${row(3)}<div class="adv-row-head"><span>替补席</span><small>${reserves.length} 位伙伴</small></div><div class="adv-bench">${reserves.map(g=>`<button type="button" class="adv-slot" data-zone="bench" data-mode-reserve="${g.id}" draggable="${adventureMemberAlive(g.id)}" aria-label="替换为${esc(g.name)}${adventureMemberAlive(g.id)?'':'（本轮已退场）'}" ${modeSquadUI.busy||!adventureMemberAlive(g.id)?'disabled':''} onclick="setModeSquadCard('adventure','${g.id}')">${unit(g.id)}</button>`).join('')||'<p class="adv-crew-note">暂无替补伙伴</p>'}</div><button type="button" class="adv-button" onclick="setModeSquadCard('adventure','')" ${modeSquadUI.busy||!ids[selected]||ids.length<=1?'disabled':''}>选中伙伴下阵</button><p class="adv-crew-note">伙伴继承战后生命与怒气，倒下后本轮不能重新上阵。调整经保存后生效；还原恢复进入本轮页面时的编队。</p></section>`;
+function usesActiveSquad(mode) { return ['arena','tower','cultivation'].includes(mode); }
+function modeSquadIds(mode) {
+  return usesActiveSquad(mode) ? SAVE.squad : SAVE.mode_squads?.[mode] || SAVE.squad || [];
 }
-function dropAdventureMember(event,index) {
-  event.preventDefault();if(modeSquadUI.busy)return;
-  const [kind,value]=event.dataTransfer.getData('text/plain').split(':');
-  if(kind==='slot')return swapModeSquad('adventure',Number(value),index);
-  if(kind==='card'){modeSquadUI.selection.adventure=index;return setModeSquadCard('adventure',value);}
+function adventureMemberAlive(id) { return SAVE.daily?.adventure?.crew?.[id]?.hp !== 0; }
+function rememberAdventureFormation(ids) {
+  const key = `${Store.sessionEpoch}:${SAVE.daily?.date}:${SAVE.daily?.adventure?.round || 0}`;
+  if (modeSquadUI.adventureOrigin?.key !== key) modeSquadUI.adventureOrigin = {key,ids:[...ids]};
 }
 function autofillAdventureFormation() {
   const ids=modeSquadIds('adventure').filter(id=>SAVE.girls[id]?.star&&adventureMemberAlive(id));
@@ -413,13 +401,112 @@ function resetAdventureFormation() {
   if(origin.ids.some(id=>!SAVE.girls[id]?.star||!adventureMemberAlive(id)))return toast('原编队中有伙伴已退场，请选择存活替补');
   return saveModeSquad('adventure',[...origin.ids]);
 }
-function modeSquadPanel(mode) {
-  if(mode==='adventure')return adventureFormationPanel();
-  const ids=modeSquadIds(mode), selected=modeSquadUI.selection[mode];
-  return `<section class="mode-formation" data-mode-formation="${mode}"><h4>本活动编队 <small>默认主编队 · 调整后独立保存</small></h4><div class="mode-slots">${Array.from({length:6},(_,i)=>{const girl=GIRLS.find(g=>g.id===ids[i]);return `<button type="button" draggable="${!!girl}" data-mode-slot="${i}" aria-pressed="${selected===i}" ${modeSquadUI.busy ? "disabled" : ""} onclick="selectModeSquadSlot('${mode}',${i})">${girl ? `<img src="${esc(girl.img)}" alt=""><span>${esc(girl.name)}</span>` : "空位"}<small>${i<3?"前排":"后排"} ${i+1}</small></button>`}).join("")}</div><details><summary>替换伙伴／下阵（先选择上方阵位）</summary><div class="mode-reserves" data-formation-bench="mode">${GIRLS.filter(g=>SAVE.girls[g.id]?.star).map(g=>`<button type="button" draggable="true" data-mode-reserve="${g.id}" onclick="setModeSquadCard('${mode}','${g.id}')" ${modeSquadUI.busy ? "disabled" : ""}>${esc(g.name)}</button>`).join("")}<button type="button" onclick="setModeSquadCard('${mode}','')">选中伙伴下阵</button></div></details><p>拖动换位，也可先后点击两个阵位。${modeSquadUI.busy?"正在保存…":""}</p></section>`;
+function modeCrewPower(id) {
+  return Number(SAVE.card_power?.[id]?.total) || 0;
 }
+
+function modeCrewOrder(own, order) {
+  const rarities = Object.keys(RARITY);
+  const rank = girl => order === 'power' ? modeCrewPower(girl.id) : order === 'level' ? SAVE.girls[girl.id].level : rarities.indexOf(girl.rarity);
+  return own.sort((a,b) => rank(b) - rank(a) || modeCrewPower(b.id) - modeCrewPower(a.id) || SAVE.girls[b.id].level - SAVE.girls[a.id].level);
+}
+
+function recommendModeCrew(mode) {
+  if (modeSquadUI.busy || Store.mutationBusy) return;
+  const crew = modeCrewOrder(GIRLS.filter(g => SAVE.girls[g.id]?.star && (mode !== 'adventure' || adventureMemberAlive(g.id))),'power').slice(0,6);
+  if (!crew.length) return;
+  crew.sort((a,b) => Number(b.role === 'tank') - Number(a.role === 'tank'));
+  const ids = crew.map(g => g.id);
+  if (ids.join() === modeSquadIds(mode).join()) return toast('已是推荐阵容');
+  delete modeSquadUI.selection[mode];
+  return saveModeSquad(mode,ids);
+}
+
+function pickModeCrew(mode,id) {
+  const ids = modeSquadIds(mode);
+  if (!Number.isInteger(modeSquadUI.selection[mode])) {
+    if (ids.includes(id)) return selectModeSquadSlot(mode,ids.indexOf(id));
+    if (ids.length >= 6) return toast('请先选择要替换的阵位');
+    modeSquadUI.selection[mode] = ids.length;
+  }
+  return setModeSquadCard(mode,id);
+}
+
+function filterModeCrew(control) {
+  const root = control.closest('[data-mode-formation]');
+  const list = root.querySelector('.mode-reserves');
+  const element = root.querySelector('[data-crew-element]').value;
+  const order = root.querySelector('[data-crew-order]').value;
+  const query = root.querySelector('input').value.trim().toLowerCase();
+  const nodes = new Map([...list.querySelectorAll('[data-mode-reserve]')].map(node => [node.dataset.modeReserve,node]));
+  let matches = 0;
+  for (const girl of modeCrewOrder(GIRLS.filter(g => nodes.has(g.id)),order)) {
+    const node = nodes.get(girl.id);
+    node.hidden = !!(element && girl.elem !== element || !girl.name.toLowerCase().includes(query));
+    if (!node.hidden) matches++;
+    list.append(node);
+  }
+  list.querySelector('p').hidden = !!matches;
+  list.scrollTop = 0;
+}
+
+function modeCrewHero(girl,slot,adventure) {
+    if (!girl) return '<span class="crew-empty">＋</span>';
+    const emblem = typeof crewElement === 'function' ? crewElement(girl) : esc(ELEM[girl.elem]?.name || '✦');
+    const health = adventure && SAVE.daily?.adventure?.crew?.[girl.id];
+    const hp = health ? Math.max(0,Math.ceil(100*health.hp/Math.max(1,health.max_hp))) : 100;
+    return `<span class="crew-figure"><img src="${esc(slot ? girl.battleImg || girl.img : girl.img)}" alt="${esc(girl.name)}" draggable="false" ${slot ? '' : 'loading="lazy"'}></span>
+      <span class="crew-level">${emblem}Lv.${SAVE.girls[girl.id]?.level || 1}</span>${adventure ? `<span class="crew-health ${hp?'':'fallen'}">${hp ? `${hp}%` : '已退场'}</span>` : ''}`;
+}
+function modeCrewSlots(mode,preview = false) {
+  const adventure = mode === 'adventure', ids = modeSquadIds(mode), selected = preview ? null : modeSquadUI.selection[mode];
+  const disabled = modeSquadUI.busy ? 'disabled' : '';
+  return Array.from({length:6},(_,i) => {
+    const girl = GIRLS.find(g => g.id === ids[i]);
+    return `<button type="button" draggable="${!!girl && !preview}" ${adventure ? `class="adv-slot" data-zone="${i<3?'front':'back'}"` : ''} data-mode-slot="${i}" aria-pressed="${selected === i}" ${disabled}
+      title="${i < 3 ? '前排' : '后排'} ${i%3+1} · ${esc(girl?.name || '空位')}" onclick="${preview ? `Expedition.open('formation','${mode}')` : `selectModeSquadSlot('${mode}',${i})`}">${modeCrewHero(girl,true,adventure)}</button>`;
+  }).join('');
+}
+function modeSquadPanel(mode) {
+  const adventure = mode === 'adventure';
+  if (adventure) rememberAdventureFormation(modeSquadIds(mode));
+  const ids = modeSquadIds(mode), selected = modeSquadUI.selection[mode];
+  const disabled = modeSquadUI.busy ? 'disabled' : '';
+  const owned = modeCrewOrder(GIRLS.filter(g => SAVE.girls[g.id]?.star),'rarity');
+  const slots = modeCrewSlots(mode);
+  const reserves = owned.map(g => `<button type="button" draggable="${!adventure || adventureMemberAlive(g.id)}" ${adventure && !adventureMemberAlive(g.id)?'disabled':''} data-mode-reserve="${g.id}" aria-pressed="${ids.includes(g.id)}" title="${esc(g.name)} · ${g.rarity}"
+    onclick="pickModeCrew('${mode}','${g.id}')" ${disabled}>${modeCrewHero(g,false,adventure)}</button>`).join('');
+  const filters = [...new Set(owned.map(g => g.elem))].map(elem => `<option value="${elem}">${esc(ELEM[elem]?.name || elem)}系</option>`).join('');
+  const power = ids.every(id => SAVE.card_power?.[id]) ? ids.reduce((sum,id) => sum + modeCrewPower(id),0) : null;
+  return `<section class="mode-formation sea-formation" data-mode-formation="${mode}">
+    ${adventure ? `<div class="crew-tools-extra"><button class="sea-btn ivory" onclick="autofillAdventureFormation()" ${disabled}>一键补位</button><button class="sea-btn ivory" onclick="resetAdventureFormation()" ${disabled}>还原编队</button></div>` : ''}
+    <div class="mode-slots ${adventure?'adv-slots':''}">${slots}</div>
+    <div class="sea-paper crew-book"><div class="crew-tools">
+      <select data-crew-element aria-label="筛选元素" onchange="filterModeCrew(this)"><option value="">筛选 ▾</option>${filters}</select>
+      <input type="search" placeholder="搜索伙伴…" aria-label="搜索伙伴" oninput="filterModeCrew(this)">
+      <select data-crew-order aria-label="排序方式" onchange="filterModeCrew(this)"><option value="rarity">品质 ▾</option><option value="level">等级</option><option value="power">战力</option></select>
+    </div><div class="mode-reserves${adventure ? ' adv-bench' : ''}" data-formation-bench="mode">${reserves}<p ${owned.length ? 'hidden' : ''}>没有符合条件的伙伴</p></div></div>
+    <div class="crew-summary"><button type="button" class="sea-btn ivory" onclick="recommendModeCrew('${mode}')" ${disabled}><i class="sea-icon si-helm"></i>推荐阵容</button>
+      <span>已上阵 <b>${ids.length}/6</b><i class="sea-icon si-blades"></i>队伍战力 <b>${power ?? '—'}</b></span></div>
+    ${modeSquadUI.busy ? '<div class="crew-note" role="status">正在保存编队…</div>' : ids[selected] && ids.length>1 ? `<button class="crew-note" type="button" onclick="setModeSquadCard('${mode}','')">${esc(GIRLS.find(g => g.id === ids[selected])?.name)} · 下阵</button>` : ''}
+  </section>`;
+}
+
 function repaintModeSquad(mode) {
-  document.querySelectorAll(`[data-mode-formation="${mode}"]`).forEach(el=>{el.outerHTML=modeSquadPanel(mode)});
+  document.querySelectorAll(`[data-mode-formation="${mode}"]`).forEach(el => {
+    const list = el.querySelector('.crew-book .mode-reserves');
+    const scroll = list?.scrollTop;
+    const controls = [...el.querySelectorAll('.crew-tools :is(select,input)')];
+    const next = document.createElement('template');
+    next.innerHTML = modeSquadPanel(mode);
+    const root = next.content.firstElementChild;
+    el.replaceWith(root);
+    if (list) {
+      root.querySelectorAll('.crew-tools :is(select,input)').forEach((node,i) => node.value = controls[i].value);
+      filterModeCrew(root);
+      root.querySelector('.mode-reserves').scrollTop = scroll;
+    }
+  });
 }
 function selectModeSquadSlot(mode,i) {
   if(modeSquadUI.busy||!Number.isInteger(i)||i<0||i>=6)return;
@@ -440,9 +527,16 @@ async function saveModeSquad(mode,ids) {
   if (launch) updateStageRunLimits();
   let saved = false;
   try {
-    const result = await Store.mutate('mode_squad',{choice:mode,squad:ids});
+    // Tower locks the active squad at launch. Ladder also uses this squad.
+    const result = usesActiveSquad(mode) ? await persistSquad(ids,epoch) : await Store.mutate('mode_squad',{choice:mode,squad:ids});
     saved = !!result && epoch === Store.sessionEpoch;
-    if (saved) toast('本活动编队已保存');
+    if (saved && mode === 'cultivation' && document.body.dataset.page === 'page-cultivation') paintWorkshop();
+    if (saved && mode === 'tower' && document.body.dataset.page === 'page-tower') refreshTowerDeck();
+    if (saved && mode === 'arena' && document.body.dataset.page === 'page-arena') {
+      paintLadderSummary();
+      updateLadderChallengeControls();
+      toast('出战编队已保存');
+    } else if (saved) toast(mode === 'cultivation' ? '出战编队已保存' : '本活动编队已保存');
   } finally {
     modeSquadUI.busy = false;
     if (epoch === Store.sessionEpoch && Store.ready()) {

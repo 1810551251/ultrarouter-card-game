@@ -7,9 +7,23 @@ const root = path.resolve(__dirname,'..');
 const source = fs.readFileSync(path.join(root,'frontend/js/features/activities/adventure.js'),'utf8');
 const rules = JSON.parse(fs.readFileSync(path.join(root,'backend/model/catalogs/gacha_adventure.json'),'utf8'));
 
+const catalog = JSON.parse(fs.readFileSync(path.join(root,'backend/model/catalogs/gacha_catalog.json'),'utf8'));
+assert.equal(rules.shards[15].pool,'non_world_ssr');
+rules.shards[15].cards=catalog.GIRLS.filter(g=>g.rarity==='SSR'&&!g.sources?.includes('world')).map(g=>g.id);
+test('final island describes one uniform non-world SSR shard bundle',t=>{
+  const {dom,w,click}=fixture({cleared:14});t.after(()=>dom.window.close());
+  click('.adv-next');
+  const note=w.document.querySelector('[data-isle-detail="14"]').textContent;
+  assert.match(note,/SSR 碎片 ×4，.*除强者世界外.*等概率抽取 1 位/);
+  assert.ok(note.includes('共 '+rules.shards[15].cards.length+' 位'));
+});
+
 function fixture(day = {}) {
   const dom = new JSDOM('<body data-page="page-adventure"><div id="adventure-body"></div><div id="modal-box"></div></body>',{runScripts:'outside-only'});
   const w = dom.window;
+  w.eval(fs.readFileSync(path.join(root,'frontend/js/shared/ui.js'),'utf8'));
+  w.GAME_GOLD_UNIT=1;
+  w.modeSquadPanel=mode=>`<section data-mode-formation="${mode}"></section>`;
   const state = {daily:{date:'2026-12-07',adventure:{round:1,cleared:2,turn:4,crew:{},...day}},mats:{adventure_coin:1000},girls:{c01:{star:2,level:10}},squad:['c01']};
   const calls=[];
   Object.assign(w,{SAVE:state,GIRLS:[{id:'c01',name:'测试伙伴',rarity:'SR',img:'portrait.webp'}],
@@ -20,6 +34,36 @@ function fixture(day = {}) {
   const click=selector=>w.document.querySelector(selector).click();
   return {dom,w,state,calls,click};
 }
+test('island details use the matched defense, current HP and shared preparation with a round trip',t=>{
+  const defense={squad:['c01'],girls:{c01:{level:87,star:4}}};
+  const {dom,w,click,calls}=fixture({route:[0,0,1,0],opponents:[{name:'演练队',rank:9,power:1,practice:true,defense},{name:'<b>晨星</b>',rank:8,power:3400,defense}],enemy:{c01:{hp:20,max_hp:50}}});
+  t.after(()=>dom.window.close());
+  const find=sel=>w.document.querySelector(sel);
+  click('.adv-next');
+  const detail=find('[data-isle-detail="2"]');
+  assert.equal(detail.querySelector('header b').textContent,'<b>晨星</b>');
+  assert.equal(detail.querySelector('header b b'),null);
+  assert.match(detail.textContent,/排名 #8.*战力 3,400/);
+  assert.match(detail.querySelector('.isle-guards').textContent,/测试伙伴Lv.87 · 40%/);
+  assert.equal(detail.querySelector('progress').value,40);
+  assert.match(detail.querySelector('.stage-reward-rail').textContent,/18–22/);
+  click('[data-isle-detail] [data-adv=squad]');
+  assert.ok(find('.stage-launch.is-preparing [data-mode-formation=adventure]'));
+  click('[data-stage-confirm]');
+  assert.ok(find('[data-isle-detail="2"] [data-adv=fight]'));
+  w.closeModal();click('[data-adv=island][data-index="3"]');
+  assert.match(find('[data-isle-detail]').textContent,/演练守军/);
+  assert.equal(find('[data-isle-detail] progress'),null);
+  assert.equal(find('[data-isle-detail] [data-adv=fight]'),null);
+  assert.deepEqual(calls,[]);
+});
+
+test('a recovered adventure receipt can be opened after a retry',t=>{
+  const {dom,w}=fixture(); t.after(()=>dom.window.close());
+  w.showAdventureResult({adventure:{count:2},drops:['冒险币 +20']});
+  assert.match(w.document.getElementById('modal-box').textContent,/扫荡完成 · 2 岛[\s\S]*冒险币 \+20/);
+});
+
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 test('adventure supply orders combine the remaining daily stock in one purchase',async t=>{

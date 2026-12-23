@@ -617,6 +617,58 @@
       "sheet": "choice-chests",
       "cell": 17
     },
+    "chip_choice_chest_purple": {
+      "sheet": "standalone",
+      "cell": 6
+    },
+    "curio_choice_chest_purple": {
+      "sheet": "standalone",
+      "cell": 7
+    },
+    "season_a_choice": {
+      "sheet": "standalone",
+      "cell": 8
+    },
+    "season_s_choice": {
+      "sheet": "standalone",
+      "cell": 9
+    },
+    "season_sr_choice": {
+      "sheet": "standalone",
+      "cell": 10
+    },
+    "season_ssr_choice": {
+      "sheet": "standalone",
+      "cell": 11
+    },
+    "season_harbor_ssr": {
+      "sheet": "standalone",
+      "cell": 12
+    },
+    "season_paper_avatar": {
+      "sheet": "standalone",
+      "cell": 13
+    },
+    "season_paper_frame": {
+      "sheet": "standalone",
+      "cell": 14
+    },
+    "season_lamp_card": {
+      "sheet": "standalone",
+      "cell": 15
+    },
+    "season_lamp_frame": {
+      "sheet": "standalone",
+      "cell": 16
+    },
+    "season_pier_scene": {
+      "sheet": "standalone",
+      "cell": 17
+    },
+    "season_harbor_title": {
+      "sheet": "standalone",
+      "cell": 18
+    },
     "ssr_choice_chest": {
       "sheet": "standalone",
       "cell": 0
@@ -636,6 +688,59 @@
     "s_choice_chest": {
       "sheet": "standalone",
       "cell": 4
+    },
+    "gear_material_box": {
+      "sheet": "standalone",
+      "cell": 18,
+      "path": "assets/gen/gear_material_box.png"
+    },
+    "stamina_pack_60": {
+      "sheet": "standalone",
+      "cell": 19
+    },
+    "stamina_pack_120": {
+      "sheet": "standalone",
+      "cell": 20
+    },
+    "potential_xp_1": {
+      "sheet": "standalone",
+      "cell": 21,
+      "path": "assets/ui/items/potential_xp_1.png"
+    },
+    "potential_xp_2": {
+      "sheet": "standalone",
+      "cell": 22,
+      "path": "assets/ui/items/potential_xp_2.png"
+    },
+    "purple_tri_choice": {
+      "sheet": "standalone",
+      "cell": 23,
+      "path": "assets/ui/items/purple_tri_choice.png"
+    },
+    "red_tri_choice": {
+      "sheet": "standalone",
+      "cell": 24,
+      "path": "assets/ui/items/red_tri_choice.png"
+    },
+    "title_harbor_quartermaster": {
+      "sheet": "standalone",
+      "cell": 25,
+      "path": "assets/ui/items/title_harbor_quartermaster.png"
+    },
+    "frame_seven_forge": {
+      "sheet": "standalone",
+      "cell": 26,
+      "path": "assets/ui/items/frame_seven_forge.png"
+    },
+    "title_worldboss_slayer": {
+      "sheet": "standalone",
+      "cell": 27,
+      "path": "assets/ui/world-boss/slayer-crown.webp"
+    },
+    "frame_eclipse_slayer": {
+      "sheet": "standalone",
+      "cell": 28,
+      "path": "assets/ui/world-boss/crest.webp"
     }
   },
   "frames": {
@@ -692,8 +797,8 @@
     "dungeon_coin": "dungeon_coin",
     "expedition_coin": "expedition_coin",
     "stamina_pack_30": "stamina",
-    "stamina_pack_60": "stamina",
-    "stamina_pack_120": "stamina",
+    "stamina_pack_60": "stamina_pack_60",
+    "stamina_pack_120": "stamina_pack_120",
     "carry_stone_green": "ore",
     "carry_stone_blue": "ore",
     "carry_stone_purple": "ore",
@@ -702,6 +807,8 @@
     "ember": "stamp",
     "echo": "dial",
     "key": "seal",
+    "potential_xp_1": "potential_xp_1",
+    "potential_xp_2": "potential_xp_2",
     "effort_stone": "effort_stone",
     "effort_advanced": "ore",
     "training_ink": "training_ink",
@@ -848,12 +955,32 @@
     "curio_choice_chest_stellar": "curio_choice_chest_stellar",
     "curio_choice_chest_galaxy": "curio_choice_chest_galaxy",
     "curio_choice_chest_apocalypse": "curio_choice_chest_apocalypse",
+    "gear_material_box": "gear_material_box",
     "gold_pouch": "gold_pouch",
     "s_choice_chest": "s_choice_chest",
     "all_card_choice_chest": "summon_sr_choice",
     "sr_choice_chest": "sr_choice_chest",
     "ssr_choice_chest": "ssr_choice_chest",
     "cultivation_choice_chest": "cultivation_choice_chest",
+    "chip_choice_chest_purple": "chip_choice_chest_purple",
+    "curio_choice_chest_purple": "curio_choice_chest_purple",
+    "season_a_choice": "season_a_choice",
+    "season_s_choice": "season_s_choice",
+    "season_sr_choice": "season_sr_choice",
+    "season_ssr_choice": "season_ssr_choice",
+    "season_harbor_ssr": "season_harbor_ssr",
+    "season_paper_avatar": "season_paper_avatar",
+    "season_paper_frame": "season_paper_frame",
+    "season_lamp_card": "season_lamp_card",
+    "season_lamp_frame": "season_lamp_frame",
+    "season_pier_scene": "season_pier_scene",
+    "season_harbor_title": "season_harbor_title",
+    "purple_tri_choice": "purple_tri_choice",
+    "red_tri_choice": "red_tri_choice",
+    "title_harbor_quartermaster": "title_harbor_quartermaster",
+    "frame_seven_forge": "frame_seven_forge",
+    "title_worldboss_slayer": "title_worldboss_slayer",
+    "frame_eclipse_slayer": "frame_eclipse_slayer",
     "gold": "gold",
     "token": "token",
     "stamina": "stamina",
@@ -865,5 +992,5 @@
     "guild_xp": "field_notes",
     "site": "gold"
   },
-  "source_count": 197
+  "source_count": 219
 }

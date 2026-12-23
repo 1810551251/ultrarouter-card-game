@@ -329,6 +329,7 @@ func settleGachaMode(state *GachaGameState, stage *GachaStage, snapshot *GachaRu
 	state.Gold += gold
 	state.Mats[stage.MatKey] += material
 	state.Mats["expedition_coin"] += coins
+	recordAlmanac(state, "return", 1)
 	result.Drops = append(result.Drops, fmt.Sprintf("远征币 +%d", coins))
 	if token > 0 {
 		result.Drops = append(result.Drops, fmt.Sprintf("游戏代币 +%d", token))
@@ -508,11 +509,17 @@ func getGachaGuildView(tx *gorm.DB, userID int, state *GachaGameState, now time.
 	}
 	activity := guildActivityView(state, owner, now)
 	if activity != nil {
-		var enrolled int64
-		if err := tx.Model(&GachaGuildWarEntry{}).Where("edition = ? AND user_id = ? AND guild_code = ? AND status = ?", activity.War.Edition, userID, owner.Code, "open").Count(&enrolled).Error; err != nil {
+		var enrolled GachaGuildWarEntry
+		if err := tx.Select("user_id", "status", "team").Where("edition = ? AND user_id = ? AND guild_code = ? AND status = ?", activity.War.Edition, userID, owner.Code, "open").Limit(1).Find(&enrolled).Error; err != nil {
 			return nil, err
 		}
-		activity.War.Registered = enrolled > 0
+		activity.War.Registered = enrolled.UserID == userID
+		if activity.War.Registered {
+			// An unreadable historical snapshot should not block loading the player profile.
+			if entry, err := publicGuildWarEntry(enrolled, userID); err == nil {
+				activity.War.Power = entry.Power
+			}
+		}
 	}
 	canReview := guildCanReview(owner, userID)
 	var applicants []GachaGuildApplicant
@@ -609,6 +616,9 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 			}
 		}
 		if replay, err := gachaReplayResult(tx, userID, intent.RequestID, hash, result); replay || err != nil {
+			return err
+		}
+		if err := checkGachaAccess(state, intent); err != nil {
 			return err
 		}
 		*result = GachaActionResult{}
@@ -844,6 +854,9 @@ func applyGachaGuildMemberAction(userID int, intent GachaActionIntent, now time.
 			return err
 		}
 		if replay, err := gachaReplayResult(tx, userID, intent.RequestID, hash, result); replay || err != nil {
+			return err
+		}
+		if err := checkGachaAccess(state, intent); err != nil {
 			return err
 		}
 		if state.Guild == nil || state.Guild.LeaderID != leaderID || players[leaderID] == nil || players[targetID] == nil || targetID == userID {

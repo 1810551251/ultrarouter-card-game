@@ -29,12 +29,23 @@ EXPANSION = "cinder verdant tideglass stormglass nightprism nova bastion flux".s
 SPRITES.update({key:{"sheet":"expansion", "cell":i} for i,key in enumerate(EXPANSION)})
 catalog = json.loads((ROOT / 'backend/model/catalogs/gacha_items.json').read_text('utf-8'))
 CHOICE_CHESTS = [key for key, item in catalog['items'].items() if item.get('choice_chest', {}).get('kind') in ('gems', 'chips', 'curios')]
-SPRITES.update({key: {'sheet': 'choice-chests', 'cell': i} for i, key in enumerate(CHOICE_CHESTS)})
+SPRITES.update({key: {'sheet': 'choice-chests', 'cell': i} for i, key in enumerate([k for k in CHOICE_CHESTS if k not in ('chip_choice_chest_purple', 'curio_choice_chest_purple')])})
+for i, key in enumerate(['chip_choice_chest_purple', 'curio_choice_chest_purple'] + [k for k in catalog['items'] if k.startswith('season_')], 6):
+    SPRITES[key] = {'sheet': 'standalone', 'cell': i}
 SPRITES['ssr_choice_chest'] = {'sheet': 'standalone', 'cell': 0}
 SPRITES['cultivation_choice_chest'] = {'sheet': 'standalone', 'cell': 1}
 SPRITES['sr_choice_chest'] = {'sheet': 'standalone', 'cell': 2}
 SPRITES['gold_pouch'] = {'sheet': 'standalone', 'cell': 3}
 SPRITES['s_choice_chest'] = {'sheet': 'standalone', 'cell': 4}
+SPRITES['gear_material_box'] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values()), 'path': 'assets/gen/gear_material_box.png'}
+for amount in (60, 120):
+    SPRITES[f'stamina_pack_{amount}'] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values())}
+for key in ('potential_xp_1', 'potential_xp_2'):
+    SPRITES[key] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values()), 'path': f'assets/ui/items/{key}.png'}
+for key in ('purple_tri_choice', 'red_tri_choice', 'title_harbor_quartermaster', 'frame_seven_forge'):
+    SPRITES[key] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values()), 'path': f'assets/ui/items/{key}.png'}
+SPRITES['title_worldboss_slayer'] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values()), 'path': 'assets/ui/world-boss/slayer-crown.webp'}
+SPRITES['frame_eclipse_slayer'] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values()), 'path': 'assets/ui/world-boss/crest.webp'}
 EXTRA = {
     'gold': ('金币', 'gold'), 'token': ('代币', 'blue'), 'stamina': ('体力', 'green'),
     'permits': ('招募券', 'gold'), 'guild_coin': ('公会币', 'gold'), 'marks': ('契约印', 'purple'),

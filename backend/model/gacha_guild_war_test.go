@@ -110,14 +110,14 @@ func TestGuildWarIslandRationalAccrualAndExpiry(t *testing.T) {
 
 func TestGuildWarDailyProductionPreservesFractionsAndAllThreeStones(t *testing.T) {
 	start := time.Date(2026, 12, 7, 20, 0, 0, 0, gameZone)
-	raw, err := common.Marshal(guildWarProduction{PeriodSeconds: 86400, RankScale: 3, Amounts: guildWarDaily})
+	raw, err := common.Marshal(guildWarProduction{PeriodSeconds: 86400, RankScale: 3, Amounts: map[string]int{"gold": 20000, "gem_xp_1": 20, "chip_xp_1": 20, "curio_xp_1": 20, "gear_material_box": 20}})
 	require.NoError(t, err)
 	for _, factor := range []int64{1, 2, 3} {
 		i := GachaGuildWarIsland{StartAt: start.UnixMilli(), EndAt: start.Add(168 * time.Hour).UnixMilli(), Numerator: factor, Denominator: 1, Hourly: GachaDocument(raw), Claimed: GachaDocument(`{}`)}
 		_, _, daily, err := guildWarIslandAmounts(&i, start.Add(24*time.Hour))
 		require.NoError(t, err)
 		require.Equal(t, int(20000*factor/3), daily["gold"])
-		for _, id := range []string{"gem_xp_1", "chip_xp_1", "curio_xp_1"} {
+		for _, id := range []string{"gem_xp_1", "chip_xp_1", "curio_xp_1", "gear_material_box"} {
 			require.Equal(t, int(20*factor/3), daily[id])
 		}
 		claimed := map[string]int{}
@@ -132,7 +132,7 @@ func TestGuildWarDailyProductionPreservesFractionsAndAllThreeStones(t *testing.T
 			i.Claimed = GachaDocument(stock)
 		}
 		require.Equal(t, int(140000*factor/3), claimed["gold"])
-		for _, id := range []string{"gem_xp_1", "chip_xp_1", "curio_xp_1"} {
+		for _, id := range []string{"gem_xp_1", "chip_xp_1", "curio_xp_1", "gear_material_box"} {
 			require.Equal(t, int(140*factor/3), claimed[id])
 		}
 		_, _, expired, err := guildWarIslandAmounts(&i, start.Add(200*time.Hour))
@@ -141,6 +141,29 @@ func TestGuildWarDailyProductionPreservesFractionsAndAllThreeStones(t *testing.T
 			require.Zero(t, count)
 		}
 	}
+}
+
+func TestGuildWarRegistrationPowerUsesOwnersSavedTeam(t *testing.T) {
+	s, _ := dispatchTestState(t)
+	s.Squad = []string{"c01", "c08"}
+	team := adventureDefense(s)
+	want, err := GachaSquadPower(team.state())
+	require.NoError(t, err)
+	require.Positive(t, want)
+	raw, err := common.Marshal(team)
+	require.NoError(t, err)
+	e := GachaGuildWarEntry{UserID: 7, Status: "open", Team: GachaDocument(raw)}
+	s.Squad = []string{"c08"}
+	me, err := publicGuildWarEntry(e, 7)
+	require.NoError(t, err)
+	require.Equal(t, want, me.Power)
+	peer, err := publicGuildWarEntry(e, 8)
+	require.NoError(t, err)
+	require.Zero(t, peer.Power)
+	e.Status = "cancelled"
+	cancelled, err := publicGuildWarEntry(e, 7)
+	require.NoError(t, err)
+	require.Zero(t, cancelled.Power)
 }
 
 func TestGuildWarCarriesDeathAndHealthButResetsOpeningRage(t *testing.T) {
@@ -177,4 +200,27 @@ func TestGuildWarCarriesDeathAndHealthButResetsOpeningRage(t *testing.T) {
 	require.Equal(t, fresh[0].MaxHP, fresh[0].HP)
 	require.Equal(t, "超时淘汰", guildWarOutcome(health, true))
 	require.Equal(t, "阵亡", guildWarOutcome(map[string]GachaAdventureHealth{"c01": {HP: 0}}, false))
+}
+
+func TestGuildWarRankedDailyIsland(t *testing.T) {
+	start := time.Now()
+	daily := []map[string]int{
+		{"gold": 30000, "gem_xp_3": 24, "chip_xp_3": 24, "curio_xp_3": 24, "gear_material_box": 24, "effort_advanced": 12, "potential_xp_2": 16},
+		{"gold": 24000, "gem_xp_2": 20, "chip_xp_2": 20, "curio_xp_2": 20, "gear_material_box": 20, "effort_advanced": 10, "potential_xp_1": 14},
+		{"gold": 19000, "gem_xp_1": 16, "chip_xp_1": 16, "curio_xp_1": 16, "gear_material_box": 16, "effort_advanced": 8, "potential_xp_1": 12},
+		{"gold": 16000, "gem_xp_1": 14, "chip_xp_1": 14, "curio_xp_1": 14, "gear_material_box": 14, "effort_stone": 10, "potential_xp_1": 10},
+		{"gold": 12000, "gem_xp_1": 10, "chip_xp_1": 10, "curio_xp_1": 10, "gear_material_box": 10, "effort_stone": 7, "potential_xp_1": 7},
+		{"gold": 8000, "gem_xp_1": 7, "chip_xp_1": 7, "curio_xp_1": 7, "gear_material_box": 7, "effort_stone": 5, "potential_xp_1": 5},
+	}
+	for idx, row := range daily {
+		raw, num, den, err := guildWarRankedProduction().island(idx+1, len(daily))
+		require.NoError(t, err)
+		island := GachaGuildWarIsland{StartAt: start.UnixMilli(), EndAt: start.Add(168 * time.Hour).UnixMilli(), Numerator: num, Denominator: den, Hourly: raw, Claimed: GachaDocument("{}")}
+		_, _, amounts, err := guildWarIslandAmounts(&island, start.Add(24*time.Hour))
+		require.NoError(t, err)
+		require.Equal(t, row, amounts)
+		if idx < 4 {
+			require.Equal(t, row, guildWarRewardPreview()[idx])
+		}
+	}
 }

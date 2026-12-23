@@ -97,8 +97,58 @@ func TestGachaIndividualBonusesInBothCombatModesAndPower(t *testing.T) {
 }
 
 func runGachaCultivationMatrix(t *testing.T, now time.Time) {
+	t.Run("potential_stones_unlock_spend_replay_and_cap", func(t *testing.T) {
+		user := gachaVeteran(t, now)
+		s := gachaState(t, user.Id, now)
+		own := s.Girls["c01"]
+		own.Level, own.Star, own.Potential = 60, 5, 2
+		const low, high = "potential_xp_1", "potential_xp_2"
+		s.Mats[low], s.Mats[high] = 6, 2
+		seedGachaState(t, user.Id, s)
+		makeIntent := func(slot, stone string, n int) model.GachaActionIntent {
+			in := cultivationIntent("potential_upgrade", "c01")
+			in.Choice, in.ItemID, in.Count = &slot, &stone, &n
+			return in
+		}
+		apply := func(in model.GachaActionIntent) (*model.GachaActionResult, error) {
+			return model.ApplyGachaAction(user.Id, in, now)
+		}
+		for _, bad := range []model.GachaActionIntent{makeIntent("0", low, 1), makeIntent("01", low, 1), makeIntent("7", low, 1), makeIntent("2", "gem_xp_1", 1), makeIntent("2", high, 0)} {
+			require.ErrorIs(t, model.ValidateGachaAction(bad), model.ErrGachaIntent)
+		}
+		_, err := apply(makeIntent("3", low, 1))
+		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+		_, err = apply(makeIntent("2", low, 5))
+		require.ErrorIs(t, err, model.ErrGachaIntent)
+		in := makeIntent("2", high, 1)
+		out, err := apply(in)
+		require.NoError(t, err)
+		require.Equal(t, []int{0, 50}, out.Save.Girls["c01"].PotentialXP)
+		require.Equal(t, 1, out.Save.Mats[high])
+		retry, err := apply(in)
+		require.NoError(t, err)
+		assertGachaWireEqual(t, out, retry)
+		_, err = apply(makeIntent("2", low, 7))
+		require.ErrorIs(t, err, model.ErrGachaFunds)
+		out, err = apply(makeIntent("2", low, 3))
+		require.NoError(t, err)
+		require.Equal(t, []int{0, 80}, out.Save.Girls["c01"].PotentialXP)
+		require.Equal(t, 3, out.Save.Mats[low])
+		require.Equal(t, 1, out.Save.Mats[high])
+		require.Equal(t, 3, out.Save.Girls["c01"].Investment.Paid[low])
+		require.Equal(t, 1, out.Save.Girls["c01"].Investment.Paid[high])
+		s = gachaState(t, user.Id, now)
+		s.Girls["c01"].PotentialXP[1] = 1790
+		seedGachaState(t, user.Id, s)
+		out, err = apply(makeIntent("2", high, 1))
+		require.NoError(t, err)
+		require.Equal(t, []int{0, 1800}, out.Save.Girls["c01"].PotentialXP)
+		_, err = apply(makeIntent("2", low, 1))
+		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+		require.Equal(t, 3, gachaState(t, user.Id, now).Mats[low])
+	})
 	t.Run("cipher_confirmed_attempt_is_idempotent_and_cannot_cross_days", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		initial := gachaState(t, user.Id, now)
 		require.NotNil(t, initial.Cipher)
 		tag, guess, firstStep := initial.Cipher.Day+":0", "0123", 1
@@ -133,7 +183,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		assert.Equal(t, first.Save.Mats["training_ink"], next.Mats["training_ink"])
 	})
 	t.Run("picked_books_and_oaths_are_idempotent_server_spends", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Captain.Level = 60 // Feeding requires room below the captain's cap.
 		state.Mats["field_notes"], state.Mats["break_seal"] = 2, 10
@@ -167,7 +217,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 	runGachaRefinementMatrix(t, now)
 	runGachaCarryMatrix(t, now)
 	t.Run("training_uses_one_account_pool_and_replays_without_double_spend", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		profile, err := model.GetGachaProfile(user.Id, now)
 		require.NoError(t, err)
 		require.NotNil(t, profile.Training)
@@ -239,7 +289,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		require.ErrorIs(t, err, model.ErrGachaCapacity)
 	})
 	t.Run("cultivation_individual_reroll_prices_locks_and_replays_once", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		id := "c01"
 		profile, err := model.GetGachaProfile(user.Id, now)
 		require.NoError(t, err)
@@ -315,7 +365,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		assert.Equal(t, user.Quota, wallet.Quota)
 	})
 	t.Run("cultivation_fixed_weapon_costs_gates_and_replay", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id := "c01"
 		own := state.Girls[id]
@@ -406,7 +456,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("cultivation_advanced_stars_reserve_shards_and_unlock_potential", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id := "c01"
 		own := state.Girls[id]
@@ -439,13 +489,6 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		_, err = apply("potential_unlock")
 		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
 		for tier, shards := range []int{110, 143, 186, 241, 314, 408, 530} {
-			if tier < 3 {
-				_, err = apply("star")
-				require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
-				state = gachaState(t, user.Id, now)
-				state.Girls[id].Awakening, state.Girls[id].Branch = tier+1, model.GachaAwakeningBranches(id)[0].ID
-				seedGachaState(t, user.Id, state)
-			}
 			state = gachaState(t, user.Id, now)
 			if tier > 0 {
 				_, err = apply("star")
@@ -457,6 +500,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 			out, err = apply("star")
 			require.NoError(t, err)
 			assert.Equal(t, 6+tier, out.Save.Girls[id].Star)
+			assert.Zero(t, out.Save.Girls[id].Awakening)
 			assert.Equal(t, before.Mats["mat_r"]-20*(tier+2), out.Save.Mats["mat_r"])
 			assert.Zero(t, out.Save.Girls[id].Shards)
 			assert.Equal(t, 2000, out.Save.Mats["shard_dust"])
@@ -477,7 +521,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("cultivation_training_manual_for_one_owned_card", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Captain.Level = 4
 		state.Squad = []string{"c08"}
@@ -502,11 +546,11 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("cultivation_invalid_card_fields_rejected_on_load", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		for _, invalid := range []model.GachaOwnedGirl{
 			{WeaponLevel: 1}, {Level: 1, Star: 1, WeaponLevel: -1}, {Level: 1, Star: 1, WeaponLevel: 151},
-			{Level: 60, Star: 13}, {Level: 60, Star: 9}, {Level: 1, Star: 1, Potential: 1}, {Level: 60, Star: 5, Potential: 7},
+			{Level: 60, Star: 13}, {Level: 1, Star: 1, Potential: 1}, {Level: 60, Star: 5, Potential: 7},
 			{Level: 60, Star: 5, WeaponAwake: 1}, {Level: 60, Star: 5, WeaponLevel: 10, WeaponAwake: 3},
 			{Level: 1, Star: 1, WeaponRune: "edge"}, {Level: 1, Star: 1, WeaponLevel: 4, WeaponRune: "unknown"},
 			{Level: 1, Star: 1, IVLocks: 1}, {Level: 1, Star: 1, IVValues: []int{0, 1}}, {IVValues: make([]int, 6)},
@@ -523,7 +567,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("cultivation_only_new_winning_campaign_and_rift_runs_award_materials_once", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		strongGachaState(state)
 		state.Cleared["s4"], state.Cleared["s6"] = true, true

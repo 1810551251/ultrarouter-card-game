@@ -36,7 +36,10 @@
         addUnit(battle, "ally", slot, (back ? 10 : 31) + lane * 2.5, (back ? 51 : 54) + lane * 12, back ? 21 : 23);
       }
       if (full || !back) {
-        addUnit(battle, "enemy", slot, (back ? 82 : 62) + lane * 3, (back ? 49 : 54) + lane * 12, full ? (back ? 23 : 26) : 31);
+        // Keep the three practice targets apart, preserving slot order for row and column skills.
+        const x = full ? 51 + lane * 15 + (back ? 7 : 0) : 53 + lane * 17;
+        const y = full ? (back ? 55 : 80) : 79 - lane * 4;
+        addUnit(battle, "enemy", slot, x, y, full ? (back ? 23 : 26) : 31 - lane * 2);
       }
     }
     const inRow = unit => !row || (unit.slot >= 3) === (row === "back");
@@ -62,7 +65,7 @@
     return {caster, targets};
   }
 
-  async function play(canvas, {card, skill, speed, caption, onEnd}) {
+  async function play(canvas, {card, skill, speed, caption, onEnd, onProgress}) {
     stop();
     const scene = canvas.closest(".cx-preview-stage");
     scene.querySelectorAll(".cx-preview-unit").forEach(node => node.remove());
@@ -97,10 +100,13 @@
       battle.vfx = root.BattleVFX.attach(battle);
       const motion = await root.BattleMotion.beginBattleAction(battle, caster, event);
       if (!motion.active) return;
+      onProgress?.(.25);
       if (motion.segments) await motion.segments();
       else for (const [index, target] of event.targets.entries()) {
         if (!await motion.impact(target, index)) return;
+        onProgress?.(.25 + .6 * (index + 1) / event.targets.length);
       }
+      onProgress?.(.9);
       await motion.finish();
     } catch (error) {
       if (active === battle) {

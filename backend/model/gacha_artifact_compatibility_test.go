@@ -19,17 +19,19 @@ func TestGachaRoleAwakeningKeepsFrozenTalentVersions(t *testing.T) {
 	require.Equal(t, baseline, current)
 	currentUnits, err := gachaSquadUnits(state, "enemy", "e")
 	require.NoError(t, err)
-	for _, version := range []int{11, 12, 13, 14, 15, 16} {
+	for _, version := range []int{11, 12, 13, 14, 15, 16, 17, 18} {
 		raw, err := common.Marshal(gachaFrozenRoster{state, version})
 		require.NoError(t, err)
 		frozen, err := thawGachaRoster(GachaDocument(raw))
-		if version == 16 {
+		if version > gachaPowerVersion {
 			require.ErrorIs(t, err, ErrGachaRunState)
 			continue
 		}
 		require.NoError(t, err)
 		require.Equal(t, version < 12, frozen.previousBalance)
 		require.Equal(t, version < 13, frozen.previousTalent)
+		require.Equal(t, version < 16, frozen.previousPrimaryGrowth)
+		require.Equal(t, version < 17, frozen.previousEquipmentGrowth)
 		units, err := gachaSquadUnits(frozen, "enemy", "e")
 		require.NoError(t, err)
 		boost := currentUnits[0].skillBoost
@@ -45,6 +47,10 @@ func TestGachaRoleAwakeningKeepsFrozenTalentVersions(t *testing.T) {
 		defense := adventureDefense(frozen)
 		if version < gachaRoleAwakeningVersion {
 			require.Equal(t, version, defense.PowerVersion)
+		} else if version < gachaPrimaryGrowthVersion {
+			require.Equal(t, gachaPrePrimaryVersion, defense.PowerVersion)
+		} else if version < gachaEquipmentGrowthVersion {
+			require.Equal(t, gachaPrimaryGrowthVersion, defense.PowerVersion)
 		} else {
 			require.Equal(t, gachaPowerVersion, defense.PowerVersion)
 		}
@@ -442,5 +448,43 @@ func TestArtifactDrawTokenPriceAndFreeTicketPayments(t *testing.T) {
 				require.Equal(t, count, total)
 			}
 		}
+	}
+}
+
+func TestTopQualityGrowthAndFrozenBonuses(t *testing.T) {
+	gem := gemTestItem(t, "ruby", "stellar")
+	chip, err := newGachaChip("edge", "origin", 1)
+	require.NoError(t, err)
+	curio := gachaCurio{Template: "10", Quality: "apocalypse", Modules: []string{"_", "_"}}
+	for _, test := range []struct {
+		level, rank       int
+		previous, current [3]float64
+	}{
+		{1, 1, [3]float64{1250, 6600, 249}, [3]float64{1250, 6600, 249}},
+		{150, 1, [3]float64{8463, 79796, 20120}, [3]float64{9906, 94435, 24093}},
+		{150, 60, [3]float64{12526, 175551, 44264}, [3]float64{17039, 264418, 67462}},
+	} {
+		gem.Level, gem.Rank = test.level, test.rank
+		chip.Level, chip.Rank = test.level, test.rank
+		curio.Level, curio.Rank = test.level, test.rank
+		for _, previous := range []bool{false, true} {
+			a, _ := gemItemBonusFor(gem, previous)
+			b, _ := chipItemBonusFor(chip, previous)
+			c, _ := curioBonusesFor(curio, previous)
+			want := test.current
+			if previous {
+				want = test.previous
+			}
+			require.Equal(t, want, [3]float64{a["atk"], b["atk"], c["atk"]})
+		}
+	}
+	for _, q := range gachaGems.Qualities {
+		require.Equal(t, q.ID == "stellar", q.Previous != nil)
+	}
+	for _, q := range gachaChips.Qualities {
+		require.Equal(t, q.ID == "origin", q.Previous != nil)
+	}
+	for _, q := range gachaCurios.Qualities {
+		require.Equal(t, q.ID == "apocalypse", q.Previous != nil)
 	}
 }

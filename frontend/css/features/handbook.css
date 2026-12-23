@@ -1,0 +1,166 @@
+/* Shared full-screen sea views. The toolbar can reserve space on short phones. */
+:root {
+  --book-unit:min(1vw,calc((100dvh - var(--landscape-toolbar-height,0px))/56.25));
+  --book-gold:url('../../../assets/ui/module-replica/voyage/amber.webp');
+  --book-blue:url('../../../assets/ui/module-replica/voyage/azure.webp');
+  --book-white:url('../../../assets/ui/module-replica/voyage/ivory.webp');
+  --book-star:url('../../../assets/ui/module-replica/voyage/compass.webp');
+  --book-frame:inset 0 0 0 .16em #fffaf0,inset 0 0 0 .24em #deb97795,0 .24em .55em #203d525e;
+}
+body:is([data-page=page-growth],[data-page=page-adventure],[data-page=page-gacha]) #app:not(.hidden) {
+  display:block; height:100dvh; max-width:none; width:100%; padding:0; margin:0; overflow:hidden;
+  & :is(#topbar,#navbar,#subpage-bar) { display:none !important }
+  & #pages { width:100%; max-width:none; height:100%; margin:0; padding:0; display:grid; place-items:center; overflow:hidden; background:#8acee9 url('../../../assets/ui/module-replica/voyage/harbor.webp') center/cover }
+}
+#app #pages :is(#page-growth,#page-gacha,#page-adventure).active {
+  display:block; width:100%; height:100%; max-width:none; margin:0; padding:0; overflow:hidden; position:relative;
+  font:700 var(--book-unit)/1.2 var(--sea-serif); color:var(--sea-ink); color-scheme:light; text-shadow:none; background:none;
+  & [hidden] { display:none !important }
+  & button:enabled { cursor:pointer }
+  & button:enabled:hover { filter:brightness(1.08) drop-shadow(0 .1em .15em #7d5f49aa) }
+  & :focus-visible { outline:2px solid #0a879f; outline-offset:-2px }
+  & .sea-hud { height:9%; top:.8% }
+  & .sea-hud .book-help { margin-left:.6em; background:#fffaf1ec; width:1.5em; aspect-ratio:1; border-radius:50%; text-shadow:none; color:var(--sea-ink) }
+  & .sea-hud .si-gem { background-image:url('../../../assets/ui/items/token.webp') }
+}
+#app #pages #page-growth .social-heading { display:none }
+#app #pages :is(#growth-body,#adventure-body),#app #pages #page-gacha.active {
+  position:absolute; inset:0; width:min(100%,112em); height:min(100%,62em); margin:auto; padding:0; display:block; background:none; border:none;
+}
+#app #pages :is(.book-tabs,#gacha-pools:not([hidden])) {
+  display:flex; position:absolute; z-index:4; top:10%; left:9%; width:84%; height:8.3%; padding:.2em; gap:0; margin:0;
+  background:var(--sea-paper); border:var(--sea-line); border-radius:1.2em; box-shadow:var(--book-frame); overflow:hidden; font:inherit;
+  & button { flex:1; display:flex; align-items:center; justify-content:center; padding:0; margin:0; border:0; border-right:1px solid #cda66c66; border-radius:0; min-width:0; min-height:0; height:100%; gap:.36em; background:none; box-shadow:none; color:var(--sea-ink); font:700 1.84em/1 var(--sea-serif); text-shadow:none; white-space:nowrap }
+  & button[aria-pressed=true] { color:white; background:linear-gradient(#134673,#36a5b6); box-shadow:inset 0 0 0 1px #ffc974,inset 0 0 .4em #ffe2a966; border-radius:.6em; text-shadow:0 .08em .12em #133d63 }
+  & button img { display:block; width:1.35em; height:1.35em; object-fit:contain; border:0; border-radius:0 }
+}
+#growth-body {
+  & .book-manual { position:absolute; inset:20% 0 0; overflow:auto }
+  &:not([data-section=manual]) .book-manual, &[data-section=manual] :is(.growth-resources,.growth-grid),
+  &:not([data-section=calendar]) .growth-grid>:is(.growth-daily,.growth-weekly,#growth-seven,.mode-help,.growth-admin),
+  &:not([data-section=skills]) #growth-awakening, &:not([data-section=dual]) #growth-dual,
+  &:not([data-section=supply]) .growth-grid>.mode-card:not(.growth-daily,.growth-weekly,#growth-seven,#growth-awakening,#growth-dual) { display:none !important }
+  & .growth-resources { display:grid; position:absolute; inset:20% 6% auto; grid-template-columns:repeat(4,1fr); padding:0; margin:0; font:inherit }
+  & .growth-resources>div { display:flex; justify-content:center; align-items:center; gap:1em; background:#13456cda; border-radius:2em; padding:.5em; color:white }
+  & .growth-resources :is(b,small) { font:700 1.55em/1.1 var(--sea-serif); color:inherit }
+  & .growth-grid { position:absolute; inset:27% 5% 2%; display:flex; flex-direction:column; margin:0; padding:1em; overflow:auto; scrollbar-color:#bf9150 #fff6de; scroll-behavior:smooth }
+  & .growth-grid>:is(.mode-card,.mode-help,.growth-admin), & .growth-empty { flex:none; width:100%; padding:1.3em; background:var(--sea-paper); box-shadow:var(--book-frame); border:var(--sea-line); border-radius:1em; font:600 clamp(13px,1.36em,21px)/1.5 var(--sea-serif); color:var(--sea-ink) }
+  & .growth-empty { position:absolute; inset:25% 20% auto; width:auto }
+  & #growth-rest-note:not(:empty) { position:absolute; z-index:4; bottom:0; left:2%; background:#fff7e7; color:#794307; padding:.4em; border-radius:.5em; font-size:1.4em }
+}
+#growth-body .book-profile {
+  position:absolute; inset:0; overflow:hidden;
+  & .book-hero { position:absolute; width:60%; height:130%; top:-2%; left:-9%; object-fit:contain; object-position:top; filter:drop-shadow(0 .1em .45em #330f446b); pointer-events:none }
+  & .book-sheet { position:absolute; inset:1% 1.6% 15% 44%; padding:1.3em 1.6em; display:grid; grid-template-rows:20% 26% 32% 22%; border-radius:1.5em }
+  & dl { display:grid; grid-template-columns:repeat(4,1fr); padding:0; margin:0; align-items:center; border-bottom:1px solid #dac498 }
+  & dl>div { text-align:center; border-right:1px solid #dac498 }
+  & dl>div:last-child { border:none }
+  & dt { display:flex; align-items:center; justify-content:center; gap:.4em; font-size:1.55em }
+  & dt img { width:1.55em; height:1.55em }
+  & dd { font-size:1.95em; margin:0 }
+  & .book-goal { display:grid; grid-template-columns:1fr 30%; gap:1em; align-items:center; border-bottom:1px solid #dac498; padding:.4em 0 }
+  & .book-goal div { overflow:auto; max-height:100%; scrollbar-width:thin }
+  & .book-goal b,.book-equipment>b { font-size:1.68em }
+  & .book-goal p { margin:.25em 0; font:600 1.21em/1.19 var(--sea-serif); color:inherit }
+  & .book-goal progress { width:100%; height:.9em; display:block; accent-color:#3aafbe }
+  & .book-goal button { font-size:1.7em; height:2.9em; padding:0 }
+  & .book-equipment { display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:24% 76%; padding:.45em 0; background:#eadac24d }
+  & .book-equipment>b { grid-column:1/-1 }
+  & [data-growth-gear] { display:grid; place-items:center; position:relative; background:none; padding:0; border:0; font:inherit }
+  & .at-gear-aura { position:absolute; inset:5% 11%; display:grid; place-items:center; width:auto; height:auto }
+  & .at-gear-aura>.item-icon { width:7em; height:7em; font-size:1em }
+  & [data-growth-gear] small { z-index:1; align-self:end; line-height:1.3; font-size:1.24em; color:white; text-shadow:0 .1em .2em #45121c; background:#361922b0; border-radius:.3em; padding:0 .25em }
+  & nav { display:flex; gap:1em; padding-top:.6em }
+  & nav button,.book-index button { flex:1; display:grid; place-items:center; border:var(--sea-line); border-radius:.65em; background:var(--sea-paper); color:inherit; font:700 1.78em/1 var(--sea-serif); box-shadow:var(--sea-shadow) }
+  & nav img { width:2em; height:2em; object-fit:contain }
+  & footer { position:absolute; inset:86% 1% 1% 53%; display:flex; gap:.8em }
+  & footer button { flex:1; font-size:1.98em; padding:0 }
+  & footer img { width:1.35em }
+  & .book-index { position:absolute; bottom:3%; left:4%; z-index:3; padding:0; border:0; background:none }
+  & summary { cursor:pointer; font-size:1.58em; background:#fffaf0ee; padding:.32em 1em; border-radius:2em; border:var(--sea-line) }
+  & .book-index section { position:absolute; left:0; bottom:110%; width:38em; padding:1em; display:grid; grid-template-columns:repeat(3,1fr); gap:.6em; max-height:35em; overflow:auto }
+  & .book-index p { grid-column:1/-1; font-size:1.6em; margin:0 }
+  & .book-index button { font-size:1.55em; padding:.6em 0 }
+}
+.book-rarity { font:italic 900 1.65em/1 Georgia,serif; color:#ffe28a; -webkit-text-stroke:.035em #b6610e; text-shadow:0 .04em #78360a,0 0 .18em #ffbc31 }
+#growth-body .book-identity, #page-gacha .gb-title, #page-gacha .sw-hero-caption {
+  position:absolute; bottom:17%; left:3%; width:39%; color:white; font:700 2.5em/1.2 var(--sea-serif); text-shadow:0 .08em .18em #122644;
+  & label { display:flex; gap:.4em; align-items:center; cursor:pointer; position:relative; background:linear-gradient(90deg,#142f4d08,#142f4de0 30%,#18365ec9 80%,transparent) }
+  & label span { margin-left:auto; margin-right:1em; font-size:.8em; background:#267298; border:var(--sea-line); text-align:center; padding:.38em; border-radius:50% }
+  & select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+  & label:focus-within { outline:2px solid #ffdc6b }
+  & div { background:linear-gradient(90deg,#152c43e8 60%,#16375900); padding:.25em .8em; font-size:.85em }
+  &.at-profile-head { display:block; outline:0; border:0; min-height:0; background:none }
+  &>.item-card-border, &>.item-card-states, & .tr-grade-tag::after { display:none }
+  & div>.tr-grade-tag { display:inline-block; margin:0 0 0 .5em; color:#fff7de; font:700 .78em/1.1 var(--sea-serif); border-radius:.4em }
+  & .at-crest { font-size:.7em; color:#ffde90 }
+}
+
+/* One confirmation sheet, shared by the growth page and the workshop dialog. */
+body #modal-mask:has(.book-choice,.adv-dialog),dialog.ws-growth-confirm:has(.book-choice)::backdrop { background:#11355652; backdrop-filter:blur(5px) }
+body :is(#modal-mask #modal-box,dialog.ws-growth-confirm):has(.book-choice,.adv-dialog) {
+  --sheet-width:60em; display:flex; flex-direction:column; position:relative; inset:auto; padding:.45em; margin:auto; transform:none; overflow:hidden; width:min(95vw,var(--sheet-width)); max-width:none; max-height:94dvh; min-height:0; height:auto;
+  font:700 var(--book-unit)/1.3 var(--sea-serif); color:var(--sea-ink); text-align:center; background:var(--sea-paper); border:var(--sea-line); border-radius:1.7em; box-shadow:var(--book-frame);
+  &::before,&::after { content:none }
+  &>h3 { display:block !important; flex:none; position:relative; inset:auto; margin:0; width:100%; height:auto; background:linear-gradient(100deg,#153d60,#3296a8,#15476c) !important; color:white !important; -webkit-text-fill-color:currentColor; font:700 2.68em/1.25 var(--sea-serif); text-shadow:0 1px 3px #212b48; padding:.32em 1.9em; text-align:center; border-radius:.5em; text-indent:0; transform:none }
+  &>h3::before { content:''; position:absolute; inset:0 auto 0 0; width:1.84em; background:var(--book-star) center/contain no-repeat }
+  & .mb-close { display:block; position:absolute; z-index:4; inset:.13em .18em auto auto; width:1.72em; height:1.72em; border-radius:50%; border:var(--sea-line); color:var(--sea-ink); background:#fffcf0; font:700 2.5em/1 var(--sea-serif); padding:0; text-indent:0; cursor:pointer }
+  & .mb-close::before { content:'×'; color:inherit; font:inherit }
+  & .mb-scroll { padding:.9em 1.7em; margin:0; min-height:0; max-height:none; overflow:auto; font:inherit; color:inherit; scrollbar-width:thin }
+  & :is(.book-choice,.book-choice~p) { font:700 1.77em/1.27 var(--sea-serif); color:var(--sea-ink); margin:.3em auto; text-align:center }
+  & .book-choice p { margin:.35em 0; font:inherit; color:inherit }
+  & .book-choice small { display:block; font-size:.8em; font-weight:500 }
+  & .modal-btns { display:flex; gap:1em; padding:0; margin:0; justify-content:center; background:none; border:0 }
+  & .gbtn { display:inline-flex; align-items:center; justify-content:center; width:43%; flex:none; padding:0; min-height:0; margin:.36em .2em .1em; height:2.67em; color:#fff; font:700 2em/1 var(--sea-serif); text-shadow:0 .05em .12em #143853; border:none; background:var(--book-blue) center/100% 100% no-repeat; box-shadow:none }
+  & .gbtn span { font:inherit; color:inherit }
+  & .gbtn::before,& .gbtn::after { content:none }
+  & .gbtn-primary,& .gbtn+.gbtn { background-image:var(--book-gold) }
+  & .book-pair { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:4.1em; margin:.7em 0 }
+  & .book-pair:before { content:'»'; position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); font:700 3.7em/1 Georgia; color:#ffcc62; text-shadow:0 1px .05em #c66903,0 0 .15em #ffd229 }
+  & .book-pair>:is(div,button) { display:flex; align-items:center; flex-direction:column; background:linear-gradient(#eee4ce,#fcf8ed); border:var(--sea-line); padding:.45em; font:inherit; color:inherit; border-radius:.7em; opacity:1; filter:none }
+  & .book-pair [aria-pressed=true] { background:#fff1cd; border-color:#e38b0f; box-shadow:0 0 .65em #ffd158 }
+  & .book-pair [aria-pressed=true] b { background:#c27217; color:white }
+  & .book-pair [aria-pressed=true] b:after { content:'　✓' }
+  & .book-pair b { padding:.15em .8em; font-size:1.23em; width:100%; background:#fff7e4; border-radius:.3em }
+  & .book-pair img { width:6em; height:6em; margin:.5em; object-fit:contain; filter:drop-shadow(0 .25em .22em #a04a0166) }
+  & .book-pair strong { color:#21899f; font-size:1.4em }
+  &:has(.book-diagnosis) { --sheet-width:48em }
+  & .book-diagnosis ul { list-style:none; padding:0; margin:.5em 1em }
+  & .book-diagnosis li { display:flex; align-items:center; gap:1em; padding:.36em; margin-bottom:.45em; text-align:left; background:linear-gradient(90deg,#fff4df,#e9ddc590,transparent); border-radius:2em }
+  & .book-diagnosis img { width:3.1em; height:3.1em; object-fit:contain }
+  & .book-diagnosis>div { padding:.7em; background:#e5dccc80; border-top:var(--sea-line); margin:1em auto }
+  &:has(.book-starter)>h3 { position:absolute; top:11%; right:4%; left:auto; width:46%; padding:0; color:var(--sea-ink) !important; text-shadow:none; background:none !important }
+  &:has(.book-starter)>h3::before { content:none }
+  & .book-starter { display:grid; grid-template-columns:1fr 1fr; align-items:end; min-height:14em; margin:0; background:url('../../../assets/ui/module-replica/voyage/harbor.webp') left/cover; position:relative; overflow:hidden }
+  & .book-starter img { position:absolute; height:122%; width:60%; inset:0 auto auto -6%; object-fit:cover; object-position:center top }
+  & .book-starter div { padding:6.5em .2em 1em 1em; position:relative; grid-column:2; background:linear-gradient(90deg,transparent,#fffaf2 12%); height:100% }
+  & .book-starter .book-rarity { font-size:2.7em }
+}
+body dialog.ws-growth-confirm:has(.book-choice) { position:fixed; inset:0; overflow:auto; padding-bottom:1em; flex-flow:row wrap; justify-content:center; align-content:flex-start }
+body dialog.ws-growth-confirm .book-choice { width:95% }
+@media (orientation:portrait) {
+  :root { --book-unit:1.54vw }
+  #app #pages :is(#growth-body,#adventure-body), #app #pages #page-gacha.active { height:100%; overflow:auto }
+  #app #pages :is(#page-growth,#page-gacha,#page-adventure).active .sea-hud { height:min(6%,7em); font-size:2.4em }
+  #app #pages :is(.book-tabs,#gacha-pools:not([hidden])) { left:1%; width:98%; top:10%; height:5.6% }
+  #app #pages .book-tabs button { flex-direction:column; gap:.1em; font-size:2.1em }
+  #app #growth-body .book-manual { top:16% }
+  #app #growth-body .book-profile { min-height:88em; overflow:visible }
+  #app #growth-body .book-sheet { inset:39% 2% 9%; font-size:1.22em }
+  #app #growth-body .book-hero { width:85%; height:60%; left:5%; top:0 }
+  #app #growth-body .book-identity { bottom:62%; width:58%; font-size:2.8em }
+  #app #growth-body .book-index { bottom:62%; left:auto; right:4%; font-size:1.25em }
+  #app #growth-body .book-index section { inset:100% 0 auto auto }
+  #app #growth-body .book-profile footer { inset:92% 2% 1%; font-size:1.22em }
+  #app #growth-body .growth-grid { inset:22% 1% 0 }
+  #app #growth-body .growth-resources { inset:15% 1% auto; gap:.25em }
+  #app #growth-body .growth-resources>div { display:grid; gap:0; text-align:center; font-size:1.2em }
+  body :is(#modal-mask #modal-box,dialog.ws-growth-confirm):has(.book-choice,.adv-dialog) { font-size:1.62vw }
+}
+#growth-body [data-growth-gear] .item-level { display:none }
+#growth-body .growth-grid .gbtn { background:var(--book-blue) center/100% 100% no-repeat; border:0; box-shadow:none; min-height:3.5em; padding:.6em 1.3em; color:white; font:700 max(13px,1em)/1.28 var(--sea-serif); text-shadow:0 1px 2px #293345 }
+#growth-body .growth-grid .gbtn-primary { background-image:var(--book-gold) }
+#growth-body .growth-grid .gbtn :is(span,.sub) { color:inherit; line-height:1.15 }
+#growth-body .growth-grid .gbtn::before,#growth-body .growth-grid .gbtn::after { content:none }
+body #modal-mask #modal-box .book-starter p { font-size:.85em }
+body #modal-mask #modal-box .book-starter div { padding-top:5em }

@@ -242,10 +242,12 @@ func grantGachaCaptainXP(state *GachaGameState, amount int, drops *[]string) {
 		return
 	}
 	levelBefore := captain.Level
+	bonus := 0
 	captain.XP += amount
 	for captain.Level < gachaCatalog.Growth.MaxLevel && captain.XP >= gachaCaptainCost(captain.Level) {
 		captain.XP -= gachaCaptainCost(captain.Level)
 		captain.Level++
+		bonus += 10 + captain.Level
 	}
 	if captain.Level == gachaCatalog.Growth.MaxLevel {
 		amount -= captain.XP
@@ -253,7 +255,9 @@ func grantGachaCaptainXP(state *GachaGameState, amount int, drops *[]string) {
 	}
 	*drops = append(*drops, fmt.Sprintf("船长经验 +%d", amount))
 	if levelBefore != captain.Level {
-		*drops = append(*drops, fmt.Sprintf("船长升至 Lv.%d · 卡牌上限同步提升", captain.Level))
+		bonus = min(bonus, gachaMaxResource-state.Stamina)
+		state.Stamina += bonus
+		*drops = append(*drops, fmt.Sprintf("船长升至 Lv.%d · 卡牌上限同步提升", captain.Level), fmt.Sprintf("升级奖励 · 体力 +%d", bonus))
 	}
 }
 
@@ -403,7 +407,7 @@ func recordGachaCaptainAction(state *GachaGameState, action string) {
 	switch action {
 	case "daily_permits", "shard_unlock", "gacha":
 		advanceGachaCaptainTask(state, "recruit")
-	case "card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "star", "awakening", "potential_unlock":
+	case "card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "star", "awakening", "potential_unlock", "potential_upgrade":
 		advanceGachaCaptainTask(state, "mentor")
 	case "draw_gems", "draw_chips", "gem_level", "chip_level", "gem_rank", "chip_rank":
 		advanceGachaCaptainTask(state, "artifact")

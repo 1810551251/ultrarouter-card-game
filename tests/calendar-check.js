@@ -15,6 +15,41 @@ function calendarFixture(t,day='2026-12-16') {
   return {w,d,calls};
 }
 
+test('check-in history displays only the rewards received on the selected day', t=>{
+  const {w,d}=calendarFixture(t);
+  const panel=d.querySelector('#checkin-calendar');
+  w.SAVE.mailbox={redeemed:{'limited:star_pass_unique':true}};
+  w.renderCheckinCalendar(panel);
+  assert.doesNotMatch(panel.textContent,/曜星核|stellar_core/);
+  const today={gold:1025,gear_material_box:53,stellar_core:5,gem_choice_chest_stellar:5,chip_choice_chest_origin:5,curio_choice_chest_apocalypse:5};
+  w.SAVE.checkins={'2026-12-16':today,'2026-12-15':{gold:1000,gear_material_box:1}};
+  w.renderCheckinCalendar(panel);
+  const detail=()=>panel.querySelector('[data-checkin-detail]').textContent;
+  assert.equal(detail(),'今日已领'+JSON.stringify(today));
+  panel.querySelector('[data-checkin-day="2026-12-15"]').click();
+  assert.equal(detail(),'15 日已领'+JSON.stringify(w.SAVE.checkins['2026-12-15']));
+});
+
+test('streak rewards use the daily preview before claiming and the recorded total afterwards', t=>{
+  const {w,d}=calendarFixture(t,'2028-03-01');
+  const panel=d.querySelector('#checkin-calendar');
+  const gold=()=>panel.querySelector('.checkin-gold strong').textContent;
+  const streak=()=>panel.querySelector('.checkin-streak').textContent;
+  assert.match(streak(),/1 天.*断签重计/);
+  w.SAVE.checkin_streak=99;
+  w.SAVE.daily.checkin_bonus=658;
+  w.renderCheckinCalendar(panel);
+  assert.equal(gold(),'1,658');
+  assert.match(streak(),/100 天.*658 金币/);
+  assert.match(panel.querySelector('header').textContent,/本月已签 0 天/);
+  w.SAVE.checkin_streak=100;
+  w.SAVE.checkins['2028-03-01']={gold:1658,forge_ore:7};
+  w.renderCheckinBadge();
+  assert.equal(gold(),'1,658');
+  assert.match(streak(),/已连签 100 天.*658 金币/);
+  assert.match(panel.querySelector('header').textContent,/本月已签 1 天/);
+});
+
 test('monthly chests send only the server date and wait for a single accepted receipt', async t=>{
   const {w,d,calls}=calendarFixture(t);
   const cell=()=>d.querySelector('[aria-current="date"]');

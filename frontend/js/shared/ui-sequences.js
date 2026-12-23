@@ -13,6 +13,13 @@ function rewardItemName(id) {
   return ({gold:'金币',token:'代币',stamina:'体力',permits:'招募券',marks:'契约印'})[id] || id;
 }
 
+function drawReceiptItem(result, girls) {
+  const girl = girls.find(g => g.id === result.girl_id);
+  if (!girl) return null;
+  if (result.dup && result.shards > 0) return {id:'shard:'+girl.id, count:result.shards, name:girl.name+'碎片'};
+  return {id:girl.id,count:1,card:girl.id,name:girl.name,portrait:girl.img,rarity:girl.rarity,fresh:result.is_new};
+}
+
 // These are display records from accepted server receipts, never inventory grants.
 function rewardReceiptItems(receipt, previous) {
   const items = new Map(), girls = typeof GIRLS === 'undefined' ? [] : GIRLS;
@@ -24,10 +31,8 @@ function rewardReceiptItems(receipt, previous) {
   };
   for (const loot of receipt.artifact_loot || []) add(loot.item_id, loot.quantity);
   for (const result of receipt.results || []) {
-    const girl = girls.find(g => g.id === result.girl_id);
-    if (!girl) continue;
-    if (result.dup && result.shards > 0) add(`shard:${girl.id}`, result.shards, {name:`${girl.name}碎片`});
-    else add(girl.id, 1, {card:girl.id, name:girl.name, portrait:girl.img, rarity:girl.rarity, fresh:result.is_new});
+    const item = drawReceiptItem(result, girls);
+    if (item) add(item.id, item.count, item);
   }
   if (receipt.gold_draw) add('gold', receipt.gold_draw.prize);
   const explicitItems = new Set(items.keys());
@@ -118,7 +123,7 @@ function rewardRevealContent(entry) {
       ${entry.drops.map(line => `<p>${esc(line)}</p>`).join('')}
     </div>`;
   }
-  const items = entry.items || [];
+  const items = entry.drawCards || entry.items || [];
   return `<ul class="reward-reveal-grid">${items.map(rewardItemMarkup).join('')}</ul>
     ${items.length ? '' : '<img class="reward-empty-icon" src="assets/ui/items/chest.webp" alt="奖励已领取">'}
     ${entry.drops?.length ? `<details class="reward-reveal-details" ${items.length ? '' : 'open'}><summary>查看收获明细</summary><ul>${entry.drops.map(drop => `<li>${esc(drop)}</li>`).join('')}</ul></details>` : ''}`;
@@ -128,6 +133,7 @@ function showRewardReveal(entry) {
   closeRewardReveal(false);
   const dialog = document.createElement('dialog');
   dialog.id = 'reward-reveal';
+  if (entry.drawCards) dialog.classList.add('summon-spread');
   dialog.setAttribute('aria-labelledby','reward-reveal-title');
   dialog._rewardPrevious = document.activeElement;
   dialog.innerHTML = `<div class="reward-reveal-sparkles" aria-hidden="true">✦<i>✧</i><i>✦</i><i>✧</i></div>
@@ -283,8 +289,8 @@ function playRewardReceipt(action, receipt, context = {}) {
     "captain_task", "captain_chest", "captain_supply", "voyage_chest", "voyage_sweep",
     "summon_chest", "world_chest", "world_rank", "mail_claim", "mail_claim_all",
     "festival_claim", "daily_permits", "daily_contract_claim", "weekly_claim",
-    "seven_claim", "mainline_claim", "tower_chest", "battle_loot",
-    "tower_sweep", "use_stamina_pack", "use_gold_pouch", "guildwar_claim", "guild_task_claim",
+    "seven_claim", "seven_day_claim_all", "mainline_claim", "tower_chest", "battle_loot",
+    "tower_sweep", "use_stamina_pack", "use_gold_pouch", "use_gear_material_box", "guildwar_claim", "guild_task_claim",
     "guild_raid_claim", "guild_weekly_claim", "dispatch_claim", "bounty_claim",
     "guild_activity_claim", "guild_claim", "guild_mission_claim", "guild_supply_claim",
     "contract_letter_claim", "contract_triple_claim", "dispatch_contract_claim",
@@ -302,10 +308,21 @@ function playRewardReceipt(action, receipt, context = {}) {
   const items = starPass ? [] : rewardReceiptItems(receipt,context.previous);
   if (!items.length && !drops.length) return;
   const entry = starPass ? {title:drops[0], items, drops:drops.slice(1), starPass} : {title, items, drops};
+  // Show each draw in receipt order. Inventory and history keep their aggregated counts.
+  if (action === 'gacha' && receipt.results?.length && typeof GIRLS !== 'undefined') {
+    const cards = receipt.results.map(result => drawReceiptItem(result, GIRLS));
+    if (cards.every(Boolean) && items.every(item => cards.some(card => card.id === item.id))) {
+      entry.drawCards = cards;
+      entry.title = cards.length === 10 ? '十连收获' : '召唤收获';
+    }
+  }
   if (rewardReceiptBatch?.epoch === Store.sessionEpoch && rewardReceiptBatch.owner === Store.authUserId) rewardReceiptBatch.entries.push(entry);
   else {
     // These views already present the confirmed result, including the shopkeeper's pack receipt.
-    const displayed = action === 'gold_draw' || action === 'battle_loot' || (action === 'use_stamina_pack' && context.page === 'page-shop');
+    // The challenge supplies its own instant feedback. Milestone singles still get a full reveal.
+    const challengeShown = context.page === 'page-seven-day' && (action === 'seven_day_claim_all' ||
+      (action === 'seven_day_claim' && receipt.save?.seven_day?.spark > context.previous?.seven_day?.spark));
+    const displayed = challengeShown || action === 'gold_draw' || action === 'battle_loot' || (action === 'use_stamina_pack' && context.page === 'page-shop');
     recordRewardReceipt(entry, !displayed && (!context.page || context.page === document.body.dataset.page));
   }
 }

@@ -1,8 +1,7 @@
 (function(){
   // Reference presentation only; account state and mutations remain server-owned.
-  const adventurePageUI = {view: "map", benchOpen: false, epoch: null};
-function uiIcon(name, className = '') { return sunlitIcon(name, className); }
-
+  const adventurePageUI = {view: "map", epoch: null};
+  const uiIcon = sunlitIcon;
 
   const today = () => SAVE.daily?.adventure || {round:0,cleared:0,turn:0};
   const rules = () => Store.profile?.adventure_rules;
@@ -21,47 +20,30 @@ function uiIcon(name, className = '') { return sunlitIcon(name, className); }
   function richButton(label, action, icon, fields = '', className = '') {
     return `<button type="button" class="adv-button ${className}" data-adv="${action}" ${fields}>${icon?uiIcon(icon):''}<span>${esc(label)}</span></button>`;
   }
-  function roster(ids, reserve, health = {}) {
-    return `<ul class="adv-roster">${ids.map(id => {
+  function roster(ids, reserve, health) {
+    return `<ul class="isle-guards" aria-label="守岛阵容">${ids.map(id => {
       const girl = partner(id), hp = health?.[id], owned = reserve[id];
       if (!girl || !owned) return "";
       const pct = hp ? Math.ceil(100 * hp.hp / Math.max(1,hp.max_hp)) : 100;
-      return `<li class="${pct ? "" : "adv-fallen"}"><img src="${esc(girl.img)}" alt=""><div><b>${esc(girl.name)}</b><small>Lv.${owned.level} · ${pct ? pct+"% 生命" : "已退场"}</small><progress max="100" value="${pct}" aria-label="${esc(girl.name)}剩余生命"></progress></div></li>`;
+      return `<li class="${pct ? "" : "adv-fallen"}"><img src="${esc(girl.img)}" alt=""><div><b>${esc(girl.name)}</b><small>Lv.${owned.level}${health ? ' · '+(pct ? pct+'%' : '退场') : ''}</small>${health?`<progress max="100" value="${pct}" aria-label="${esc(girl.name)}剩余生命"></progress>`:''}</div></li>`;
     }).join("")}</ul>`;
   }
   function island(i, day, name) {
-    const done=day.cleared>i, next=day.cleared===i;
-    const tier=rules().shards[i+1];
-    const cell=n=>{const row=Math.floor(i/n),offset=i%n;return {r:row+1,c:row%2?n-offset:offset+1};},five=cell(5),three=cell(3);
-    return `<button type="button" class="adv-island ${next?'adv-next':done?'adv-done':'adv-future'} ${tier?'has-treasure':''}" data-adv="island" data-index="${i}" style="--r5:${five.r};--c5:${five.c};--r3:${three.r};--c3:${three.c};--isle-hue:${[0,14,-10,25,-16][i%5]}deg" ${next?'aria-current="step"':''} aria-label="第 ${i+1} 岛 ${esc(name)}，${done?'已通过':next?day.round?'当前可挑战':'起航点':'通过前岛后解锁'}${tier?`，${tier.rarity}碎片奖励`:''}">
-      <span class="adv-marker"><i class="adv-isle adv-painted-island" data-island-art="${i}" style="--island-x:${(i%5)*25}%;--island-y:${Math.floor(i/5)*50}%" aria-hidden="true"></i><b>${done?uiIcon('check'):String(i+1).padStart(2,'0')}</b>${next?`<span class="adv-next-flag">${uiIcon('flag')}${day.round?'下一站':'起航点'}</span>`:''}</span>
-      <strong>${esc(name)}</strong><small>${done?'已探索':tier?`${uiIcon('chest')}${esc(tier.rarity)} 碎片 ×${tier.amount}`:i===14?'终点宝箱':'冒险补给'}</small></button>`;
+    const done=day.cleared>i, next=day.cleared===i, tier=rules().shards[i+1];
+    const row=Math.floor(i/3),column=row%2 ? 3-i%3 : 1+i%3;
+    return `<button type="button" class="adv-island ${next?'adv-next':done?'adv-done':'adv-future'}" data-adv="island" data-index="${i}" style="grid-area:${row+1}/${column}" ${next?'aria-current="step"':''} aria-label="第 ${i+1} 岛 ${esc(name)}，${done?'已通过':next?day.round?'当前可挑战':'起航点':'通过前岛后解锁'}${tier?`，${tier.rarity}碎片奖励`:''}">
+      <span class="adv-marker" data-island-art="${i}" style="background-position:${(i%5)*25}% ${Math.floor(i/5)*50}%">${done?uiIcon('check'):next?'':'<img src="assets/ui/module-replica/port/lock.webp" alt="">'}</span>
+      <strong><b>${i+1}</b>${esc(name)}${tier?uiIcon('chest'):''}</strong></button>`;
   }
-function journeyFormationPanel() {
-  const ids=modeSquadIds('adventure'),selected=modeSquadUI.selection.adventure,day=SAVE.daily?.adventure;
-  const key=`${Store.sessionEpoch}:${SAVE.daily?.date}:${day?.round||0}`;
-  if(modeSquadUI.adventureOrigin?.key!==key)modeSquadUI.adventureOrigin={key,ids:[...ids]};
-  const unit=id=>{
-    const girl=GIRLS.find(g=>g.id===id),own=SAVE.girls[id],health=day?.crew?.[id];if(!girl||!own)return '';
-    const hp=health?Math.max(0,Math.ceil(100*health.hp/Math.max(1,health.max_hp))):100;
-    return `<span class="adv-unit ${hp?'':'is-down'}" data-id="${id}" style="--rarity:${{SSR:'#c59948',SR:'#a594ba',R:'#7ba6b9',S:'#7aa88e'}[girl.rarity]}"><span class="adv-portrait"><img src="${esc(girl.img)}" alt="" draggable="false"><span class="adv-rarity">${girl.rarity}</span>${!hp?'<span class="adv-state">已退场</span>':''}</span><span class="adv-unit-info"><b>${esc(girl.name)}</b><small>Lv.${own.level}<span>${hp}%</span></small><progress max="100" value="${hp}" aria-label="${esc(girl.name)}剩余生命"></progress></span></span>`;
-  };
-  const row=start=>`<div class="adv-slots">${Array.from({length:3},(_,n)=>{const i=start+n,id=ids[i];return `<button type="button" class="adv-slot ${id?'':'is-empty'}" data-mode-slot="${i}" data-zone="${i<3?'front':'back'}" data-empty="空位" aria-label="${i<3?'前排':'后排'} ${i%3+1}：${id?esc(GIRLS.find(g=>g.id===id)?.name||id):'空位'}" aria-pressed="${selected===i}" draggable="${!!id}" ${modeSquadUI.busy?'disabled':''} onclick="selectModeSquadSlot('adventure',${i})">${id?unit(id):''}</button>`;}).join('')}</div>`;
-  const reserves=GIRLS.filter(g=>SAVE.girls[g.id]?.star&&!ids.includes(g.id));
-  const selectedGirl=GIRLS.find(g=>g.id===ids[selected]);
-  const alive=ids.filter(adventureMemberAlive).length;
-  const msg=modeSquadUI.busy?'伙伴正在就位…':Number.isInteger(selected)?`已选${selectedGirl?`「${selectedGirl.name}」`:'空位'}，点另一阵位换位，或点替补换人。`:'点选或拖动伙伴换位，点替补即可换人。';
-  requestAnimationFrame(()=>window.refreshAdventureDeparture?.());
-  return `<section class="mode-formation adv-formation" data-mode-formation="adventure"><header class="adv-crew-head"><div><span class="adv-eyebrow">YOUR CREW</span><h2>和伙伴一起出发</h2></div><span class="adv-crew-count">${uiIcon('crew')}${alive}<small> / 6</small></span></header><div class="adv-crew-overview"><span>${uiIcon('bolt')}队伍战力 <b>${ids.reduce((n,id)=>n+(Number(SAVE.card_power?.[id]?.total)||0),0).toLocaleString('zh-CN')}</b></span><button type="button" class="adv-text-button" onclick="autofillAdventureFormation()" ${modeSquadUI.busy?'disabled':''}>一键补位 ${uiIcon('chevron')}</button></div><p class="adv-crew-msg ${Number.isInteger(selected)?'has-selection':''}" role="status" aria-live="polite">${uiIcon(Number.isInteger(selected)?'swap':'help')}<span>${esc(msg)}</span></p><div class="adv-row-head"><span><i class="adv-row-dot front"></i>前排</span><small>抵挡风浪</small></div>${row(0)}<div class="adv-row-head"><span><i class="adv-row-dot back"></i>后排</span><small>输出与支援</small></div>${row(3)}<details class="adv-reserves" ${adventurePageUI.benchOpen?'open':''}><summary><span>${uiIcon('crew')}替补伙伴 <small>${reserves.length}</small></span>${uiIcon('chevron')}</summary><div class="adv-bench">${reserves.map(g=>`<button type="button" class="adv-slot" data-zone="bench" data-mode-reserve="${g.id}" draggable="${adventureMemberAlive(g.id)}" aria-label="换上${esc(g.name)}${adventureMemberAlive(g.id)?'':'（本轮已退场）'}" ${modeSquadUI.busy||!adventureMemberAlive(g.id)?'disabled':''} data-adv="reserve" data-id="${esc(g.id)}">${unit(g.id)}</button>`).join('')||'<p class="adv-crew-note">暂无替补伙伴</p>'}</div></details><footer class="adv-crew-tools"><button type="button" class="adv-text-button" onclick="resetAdventureFormation()" ${modeSquadUI.busy?'disabled':''}>${uiIcon('refresh')}还原编队</button>${Number.isInteger(selected)?`<button type="button" class="adv-text-button danger" onclick="setModeSquadCard('adventure','')" ${modeSquadUI.busy||!ids[selected]||ids.length<=1?'disabled':''}>选中伙伴下阵</button>`:`<span>${uiIcon('heart')}生命与怒气随航程继承</span>`}</footer></section>`;
-}
-
-
-  function chooseReserve(id) {
-    if(modeSquadUI.busy||!SAVE.girls[id]?.star||!adventureMemberAlive(id))return;
-    if(Number.isInteger(modeSquadUI.selection.adventure))return setModeSquadCard('adventure',id);
+  function expeditionParty(day) {
     const ids=modeSquadIds('adventure');
-    if(ids.length<6){modeSquadUI.selection.adventure=ids.length;return setModeSquadCard('adventure',id);}
-    modal(`让${partner(id)?.name||id}加入队伍`,`<p>选择一位要换下的伙伴。</p><div class="adv-replace-options">${ids.map((current,i)=>{const g=partner(current);return `<button type="button" class="adv-replace-option" data-adv="replace" data-id="${esc(id)}" data-slot="${i}"><img src="${esc(g?.img||'')}" alt=""><span><b>${esc(g?.name||current)}</b><small>${i<3?'前排':'后排'} · ${adventureMemberAlive(current)?'出战中':'已退场'}</small></span>${uiIcon('swap')}</button>`;}).join('')}</div>`);
+    return `<aside class="isle-party sea-paper"><h2>当前进度 <span><b>${day.cleared}</b> / 15</span></h2><h3>✧　出战队伍　✧</h3>
+      <div class="isle-members">${Array.from({length:6},(_,i)=>{
+        const id=ids[i],g=partner(id),own=SAVE.girls[id],health=day.crew?.[id];
+        const hp=health?Math.ceil(100*health.hp/Math.max(1,health.max_hp)):100;
+        return `<button class="${hp?'':'adv-fallen'}" data-adv="view-crew" aria-label="${g?esc(g.name)+' 剩余生命 '+hp+'%':'空位'}">${g&&own?`<img src="${esc(g.img)}" alt="">${typeof ELEM!=='undefined'?`<i style="background:${ELEM[g.elem]?.color}">${esc(ELEM[g.elem]?.name||'✦')}</i>`:''}<small>${hp?'Lv.'+own.level:'已退场'}</small><progress max="100" value="${hp}"></progress>`:'＋'}</button>`;
+      }).join('')}</div>
+      <button class="sea-btn blue" data-adv="view-crew">⚙　调整队伍</button><div class="adv-map-actions">${departureContent()}</div></aside>`;
   }
 
   let mapObserver = null;
@@ -70,43 +52,36 @@ function journeyFormationPanel() {
     if (!root || !active()) return;
     if (typeof hideItemTooltip === "function") hideItemTooltip();
     const day=today(), spec=rules();
-    if (!spec?.islands?.length) {root.innerHTML='<p class="adv-empty">冒险航线暂无配置。</p>';return;}
-    if (adventurePageUI.epoch !== Store.sessionEpoch) {adventurePageUI.epoch=Store.sessionEpoch;adventurePageUI.view='map';adventurePageUI.benchOpen=false;}
-    window.adventureFormationPanel = journeyFormationPanel;
+    if (!spec?.islands?.length) {root.innerHTML='<p class="adv-empty">冒险航线暂无配置。</p><button class="sea-btn" onclick="navigateBackFromSubpage()">返回</button>';return;}
+    if (adventurePageUI.epoch !== Store.sessionEpoch) {adventurePageUI.epoch=Store.sessionEpoch;adventurePageUI.view='map';}
+    if(adventurePageUI.view==='map')delete root.dataset.returnIsland;
     root.dataset.view=adventurePageUI.view;
-    const roundText=day.round?`第 ${day.round} 次航行`:'准备启航';
-    root.innerHTML=`<header class="adv-masthead"><a class="adv-brand" href="#adventure-heading" aria-label="回到冒险之路页首"><span class="adv-brand-mark">${uiIcon('compass')}</span><span>冒险之路<small>THE LITTLE VOYAGE</small></span></a><nav class="adv-view-nav" aria-label="冒险页面"><button class="adv-view-tab" type="button" data-adv="view-map" aria-pressed="${adventurePageUI.view==='map'}">${uiIcon('map')}航行海图</button><button class="adv-view-tab" type="button" data-adv="view-crew" aria-pressed="${adventurePageUI.view==='crew'}">${uiIcon('crew')}伙伴编队</button></nav><div class="adv-masthead-tools"><button class="adv-purse" data-adv="shop" type="button" aria-label="冒险商店，余额 ${balance()} 冒险币">${uiIcon('coin')}<b>${balance().toLocaleString('zh-CN')}</b><span>冒险商店</span>${uiIcon('chevron')}</button><button class="adv-icon-button" type="button" data-adv="guide" aria-label="航行指南" title="航行指南">${uiIcon('help')}</button></div></header>
-      <section class="adv-hero" aria-labelledby="adventure-heading"><div class="adv-hero-content"><span class="adv-eyebrow">${uiIcon('sun')}风很轻，冒险刚刚好</span><h1 id="adventure-heading">下一站，<br>去看看世界<span>。</span></h1><p>带上伙伴，收藏每一座岛屿的惊喜。</p><div class="adv-hero-tags"><span>${uiIcon('map')}15 座岛屿</span><span>${uiIcon('chest')}沿途都有宝藏</span><span>${uiIcon('refresh')}每日全新启程</span></div></div><div class="adv-hero-stamp" aria-hidden="true">${uiIcon('compass')}<span>晴风群岛<small>SUNLIT ARCHIPELAGO</small></span></div></section>
-      <div class="adv-workspace"><section class="adv-panel" aria-labelledby="adventure-map-heading"><header class="adv-map-head"><div><span class="adv-eyebrow">EXPLORE THE ISLANDS</span><h2 id="adventure-map-heading">你的航行海图 <span>${roundText}</span></h2></div><div class="adv-map-actions">${departureContent()}${richButton('回到当前岛','locate','locate','','adv-locate')}</div></header><div class="adv-voyage-progress"><div class="adv-progress-label"><span>${day.cleared>=15?'所有风景，都已抵达':'已探索的岛屿'}</span><b>${String(day.cleared).padStart(2,'0')}<small> / 15</small></b></div><div class="adv-progress-dots" role="progressbar" aria-label="群岛探索进度" aria-valuemin="0" aria-valuemax="15" aria-valuenow="${day.cleared}">${Array.from({length:15},(_,i)=>`<i class="${i<day.cleared?'is-done':i===day.cleared?'is-current':''}"></i>`).join('')}</div></div><div class="adv-scroll" role="region" aria-label="十五岛蛇形航线"><div class="adv-map-watermark" aria-hidden="true">THE SUNLIT SEA</div><div class="adv-chart"><svg class="adv-route" aria-hidden="true"><path class="adv-route-base"/><path class="adv-route-done"/></svg>${spec.islands.map((name,i)=>island(i,day,name)).join('')}</div><span class="adv-map-compass" aria-hidden="true">${uiIcon('compass')}<small>N</small></span></div><footer class="adv-map-foot"><span><i class="map-key current"></i>当前岛屿</span><span><i class="map-key done"></i>已探索</span><span>${uiIcon('chest')}碎片宝藏</span><small>点岛屿查看守军与奖励</small></footer></section><aside class="adv-crew" aria-label="伙伴编队">${adventureFormationPanel()}</aside></div>
-      <p class="adv-page-note">每一段旅程，都从一次小小的出发开始。</p>`;
     root.onclick=onClick;
-    root.removeEventListener('toggle',rememberBench,true);
-    root.addEventListener('toggle',rememberBench,true);
     mapObserver?.disconnect();
+    if (root.dataset.view==='crew') {
+      root.innerHTML = '<div class="stage-launch is-preparing">' + stagePreparationHTML('adventure','冒险之路','data-adv="view-map"') +
+        `<button class="sea-btn" data-stage-confirm data-adv="view-map">${root.dataset.returnIsland===undefined?'返回海图':'返回岛屿'}</button></div>`;
+      return;
+    }
+    root.innerHTML=`<header class="isle-head"><button class="sea-btn ivory" onclick="nav('page-home')">返回港湾</button><h1>冒险之路</h1><button data-adv="guide" aria-label="航行指南">?</button>
+      <button class="adv-purse" data-adv="shop"><img src="assets/ui/items/adventure_coin.webp" alt="冒险币">${balance().toLocaleString('zh-CN')}　|　冒险商店</button></header>
+      <div class="isle-scroll" role="region" aria-label="十五岛蛇形航线" tabindex="0"><div class="isle-chart"><svg class="isle-route" aria-hidden="true"><path class="adv-route-base"/><path class="adv-route-done"/></svg>${spec.islands.map((name,i)=>island(i,day,name)).join('')}</div></div>
+      <div class="isle-navigate"><button data-adv="prev" aria-label="前一段航线">▲</button><button data-adv="locate">回到当前岛</button><button data-adv="next" aria-label="后一段航线">▼</button></div>${expeditionParty(day)}`;
     if(typeof ResizeObserver!=='undefined') {
       mapObserver=new ResizeObserver(()=>drawRoute(root));
-      mapObserver.observe(root.querySelector('.adv-chart'));
+      mapObserver.observe(root.querySelector('.isle-chart'));
     }
-    requestAnimationFrame(()=>drawRoute(root));
-  }
-  function rememberBench(event) {
-    if(event.target.matches?.('.adv-reserves'))adventurePageUI.benchOpen=event.target.open;
+    requestAnimationFrame(()=>{drawRoute(root);if(day.cleared>=6)placeMap(root,day.cleared,false);});
   }
   function departureContent() {
-    const day=today(),next=Math.min(14,day.cleared),spec=rules();if(!spec)return "";const tier=spec.shards[next+1];
-    const finished=day.cleared>=15,alive=modeSquadIds("adventure").filter(adventureMemberAlive).length;
-    const title=finished?'晴风群岛，探索完成':spec.islands[next];
-    const subtitle=finished?day.round===1?'再启程一次，伙伴恢复全部生命':'今天的宝藏已收好，明天再见':!day.round?'准备好了吗？你的第一座岛屿在等你':`${tier?`${tier.rarity} 碎片 ×${tier.amount} · `:''}胜利可得冒险币与培养材料`;
+    const day=today(),next=Math.min(14,day.cleared);
+    const finished=day.cleared>=15,alive=canFight(day);
     const action=!day.round?'start':!finished?alive?'fight':'squad':day.round===1?'confirm-reset':'close';
-    const label=!day.round?'扬帆出发':!finished?alive?`挑战第 ${next+1} 岛`:'更换伙伴':day.round===1?'开启新航程':'今日航程已完成';
+    const label=!day.round?'开始冒险':!finished?alive?`挑战第 ${next+1} 岛`:'更换伙伴':day.round===1?'开启新航程':'今日航程已完成';
     return `<div class="adv-inline-actions">${day.round===1&&!finished?richButton('重新启程','confirm-reset','refresh','','adv-reset'):''}${day.round===2&&day.first_clear&&!finished?richButton('一键扫荡','confirm-sweep','bolt','','adv-sweep'):''}${richButton(label,action,finished&&day.round===2?'check':'arrow',finished&&day.round===2?'disabled':'','adv-primary')}</div>`;
   }
-  window.refreshAdventureDeparture=()=>{
-    const departure=document.querySelector('.adv-map-actions');
-    if(departure&&active())departure.innerHTML=departureContent()+richButton('回到当前岛','locate','locate','','adv-locate');
-  };
   function drawRoute(root) {
-    const chart=root.querySelector('.adv-chart'),svg=root.querySelector('.adv-route');
+    const chart=root.querySelector('.isle-chart'),svg=root.querySelector('.isle-route');
     if(!chart||!svg||!chart.clientWidth)return;
     const chartRect=chart.getBoundingClientRect();
     const points=[...chart.querySelectorAll('.adv-marker')].map(node=>{const rect=node.getBoundingClientRect();return {x:rect.left-chartRect.left+rect.width/2,y:rect.top-chartRect.top+rect.height/2};});
@@ -123,17 +98,14 @@ function journeyFormationPanel() {
   }
   function switchView(view) {
     adventurePageUI.view=view;
-    const root=document.getElementById('adventure-body');
-    root.dataset.view=view;
-    root.querySelectorAll('.adv-view-tab').forEach(button=>button.setAttribute('aria-pressed',button.dataset.adv===`view-${view}`));
-    requestAnimationFrame(()=>drawRoute(root));
-    root.querySelector(view==='crew'?'.adv-crew':'.adv-panel')?.scrollIntoView({block:'start',behavior:motionBehavior()});
+    showMap();
   }
   function motionBehavior() {return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';}
   function placeMap(root,i,smooth) {
     const island=root.querySelector(`.adv-island[data-index="${Math.min(14,i)}"]`);
     if(root.dataset.view!=='map') switchView('map');
-    island?.scrollIntoView({block:'center',inline:'nearest',behavior:smooth?motionBehavior():'instant'});
+    const scroll=root.querySelector('.isle-scroll');
+    if (island && scroll) scroll.scrollTo({top:island.offsetTop-scroll.clientHeight*.2,behavior:smooth?motionBehavior():'instant'});
     if(island) {
       island.classList.remove('is-located');
       requestAnimationFrame(()=>island.classList.add('is-located'));
@@ -152,10 +124,31 @@ function journeyFormationPanel() {
   function preview(i) {
     if(!Number.isInteger(i)||i<0||i>=15)return;
     const day=today(), guard=opponent(day,i), chest=rules().shards[i+1], current=sailing(day)&&i===day.cleared;
-    const names=chest?.cards?.map(id=>partner(id)?.name).filter(Boolean).join("、");
-    modal(`第 ${i+1} 岛 · ${rules().islands[i]}`,`${guard?`<h4>${esc(guard.name)} · ${guard.practice?"演练守军":"排名 #"+guard.rank}</h4><p>竞技场防守战力 ${Number(guard.power||0).toLocaleString("zh-CN")}</p>${roster(guard.defense.squad,guard.defense.girls,current?day.enemy:{})}`:"<p>出航时将锁定本轮的竞技场守军。</p>"}${day.champion?"<p>当前为榜首，本轮迎战最接近你的排名对手。</p>":""}
-      <p>胜利开箱获得冒险币、金币与随机培养材料。${i>=5?`另得 ${Math.floor(i/5)} 代币。`:"第 6 岛起追加代币。"}${chest?`另必得 ${esc(chest.rarity)} 碎片 ×${chest.amount}，从${esc(names)}中抽取。`:""}</p>
-      ${current?(canFight(day)?actButton("挑战守军","fight"):actButton("换上存活的伙伴","squad")):i<day.cleared?"<p>本岛奖励已领取。</p>":i>day.cleared?"<p>通过前一座岛后开启。</p>":actButton("扬帆出航","start")}`);
+    const pool=chest?.pool==='non_world_ssr'
+      ? '除强者世界外的全部 SSR 中等概率抽取 1 位（共 '+chest.cards.length+' 位）'
+      : (chest?.cards?.map(id=>partner(id)?.name).filter(Boolean).join("、")||'')+'中抽取';
+    const r=rules().rewards, tokens=Math.floor(i/r.token_every);
+    const range=(base,step,unit=1)=>{
+      const low=base+step*(i+1);
+      return r.random_range===1?low*unit:`${low*unit}–${(low+r.random_range-1)*unit}`;
+    };
+    const rewards=stageItemReward('adventure_coin',range(r.coin_base,r.coin_per_island))+
+      stageItemReward('gold',range(r.gold_base,r.gold_per_island,GAME_GOLD_UNIT))+(tokens?stageItemReward('token',tokens):'');
+    const alive = canFight(day);
+    const action = current ? (alive?actButton('挑战守军','fight'):'')
+      : i<day.cleared ? '<span>本岛奖励已领取</span>' : i>day.cleared ? '<span>通过前一座岛后开启</span>' : actButton('扬帆出航','start');
+    showModal(stageBriefHTML({
+      attributes:`data-isle-detail="${i}"`, title:`第 ${i+1} 岛 · ${rules().islands[i]}`,
+      subtitle:guard ? guard.name : '出航后锁定本轮守军',
+      badge:guard ? `<span class="sea-best">${guard.practice?'演练守军':'排名 #'+guard.rank} · 战力 ${Number(guard.power||0).toLocaleString('zh-CN')} ${actButton('阵容对照','compare',`data-index="${i}"`)}</span>` : '',
+      info:guard ? roster(guard.defense.squad,guard.defense.girls,current?day.enemy||{}:null) : '',
+      launch:`<div class="stage-launch">${actButton(current&&!alive?'换上存活伙伴':'调整队伍','squad')}${action}</div>`,
+      rewards, rewardTitle:'开箱奖励',
+      note:`<p>另获随机培养材料。${chest?`必得 ${esc(chest.rarity)} 碎片 ×${chest.amount}，从${esc(pool)}。`:''}${day.champion?'当前为榜首，本轮迎战最接近你的排名对手。':''}</p>`
+    }));
+    const panel=document.querySelector('#modal-box [data-isle-detail]');
+    panel.onclick=onClick;
+    panel.querySelector('[data-adv="fight"],[data-adv="start"],[data-adv="squad"]')?.focus({preventScroll:true});
   }
   function offerName(offer) {
     const [kind,id]=offer.resource.split(":");
@@ -164,10 +157,10 @@ function journeyFormationPanel() {
   }
   function shop() {
     const day=today();
-    modal("冒险商店",`<div class="adv-shop-head"><b>◈ ${balance()} 冒险币</b><small>每日 00:00 补货</small></div><div class="adv-stock">${rules().offers.map(offer=>{
+    modal("冒险商店",`<div class="adv-shop-head"><b><img src="assets/ui/items/adventure_coin.webp" alt=""> ${balance().toLocaleString()} 冒险币</b><small>每日 00:00 补货</small></div><div class="adv-stock">${rules().offers.map(offer=>{
       const id=offer.resource.split(":")[1], face=partner(id), remaining=offer.limit-(day.bought?.[offer.id]||0);
       const image=face?`<img class="adv-stock-face" src="${esc(face.img)}" alt="">`:(typeof workshopResourceIcon==="function"?workshopResourceIcon(offer.resource):uiIcon("chest"));
-      return `<article>${image}<div><b>${esc(offerName(offer))} ×${offer.amount}</b><small>${offer.resource.startsWith("card:")?"SR 整卡 · ":""}剩余 ${remaining}</small></div>${actButton(`${offer.price} 币`,"quote",`data-offer="${esc(offer.id)}" ${remaining<=0||offer.price>balance()?"disabled":""}`)}</article>`;
+      return `<article>${image}<div><b>${esc(offerName(offer))} ×${offer.amount}</b><small>${offer.resource.startsWith("card:")?"SR 整卡 · ":""}剩余 ${remaining}</small></div>${actButton(offer.price.toLocaleString(),"quote",`data-offer="${esc(offer.id)}" ${remaining<=0||offer.price>balance()?"disabled":""}`)}</article>`;
     }).join("")}</div>`);
   }
   function showResult(result) {
@@ -207,14 +200,29 @@ function journeyFormationPanel() {
   function onClick(event) {
     const button=event.target.closest("[data-adv]");
     if (!button || button.disabled || !active() || busy) return;
+    if (modeSquadUI.busy) return toast('正在保存编队，请稍候');
     const action=button.dataset.adv, day=today(), root=document.getElementById("adventure-body");
     switch(action) {
-      case "reserve":return chooseReserve(button.dataset.id);
-      case "replace":modeSquadUI.selection.adventure=Number(button.dataset.slot);closeModal();return setModeSquadCard('adventure',button.dataset.id);
-      case "view-map":return switchView('map');
+      case "view-map":{
+        const index=root.dataset.returnIsland;
+        switchView('map');
+        if(index!==undefined)preview(Number(index));
+        return;
+      }
       case "view-crew":return switchView('crew');
-      case "guide":return modal('晴风群岛 · 航行指南',`<div class="adv-guide"><div>${uiIcon('map')}<section><h4>沿着航线，一座座探索</h4><p>点击岛屿查看守军和奖励。底部「扬帆出发」开启航程，之后可以直接挑战当前岛。</p></section></div><div>${uiIcon('crew')}<section><h4>让合适的伙伴上阵</h4><p>点选伙伴后，点另一个阵位换位；展开替补，点伙伴即可选择换下谁。电脑可直接拖动，触屏先点选再拖动。</p></section></div><div>${uiIcon('heart')}<section><h4>照顾好你的伙伴</h4><p>战后生命与怒气会继承。退场伙伴本轮不能再次上阵，可以让替补接棒。</p></section></div><div>${uiIcon('refresh')}<section><h4>每天，再出发一次</h4><p>每日可重置一次航程并恢复全队生命。首轮通关后，第二轮可以一键扫荡。冒险币可在商店兑换物品。</p></section></div></div>${richButton('准备好了','close','arrow','','adv-primary')}`);
+      case "guide":return modal('晴风群岛 · 航行指南',`<div class="adv-guide"><div>${uiIcon('map')}<section><h4>沿着航线，一座座探索</h4><p>点击岛屿查看守军和奖励。「开始冒险」开启航程，之后可以直接挑战当前岛。</p></section></div><div>${uiIcon('crew')}<section><h4>让合适的伙伴上阵</h4><p>点选伙伴后，点另一个阵位换位；选中阵位后，点替补伙伴换人。电脑可直接拖动，触屏先点选再拖动。</p></section></div><div>${uiIcon('heart')}<section><h4>照顾好你的伙伴</h4><p>战后生命与怒气会继承。退场伙伴本轮不能再次上阵，可以让替补接棒。</p></section></div><div>${uiIcon('refresh')}<section><h4>每天，再出发一次</h4><p>每日可重置一次航程并恢复全队生命。首轮通关后，第二轮可以一键扫荡。冒险币可在商店兑换物品。</p></section></div></div>${richButton('准备好了','close','arrow','','adv-primary')}`);
       case "island":return preview(Number(button.dataset.index));
+      case "compare":{
+        const index=Number(button.dataset.index), guard=opponent(day,index), ids=modeSquadIds('adventure');
+        if (!guard?.defense?.squad) return;
+        const cards=(team,girls)=>team.map(id=>({id,level:girls[id]?.level}));
+        const power=ids.every(id=>SAVE.card_power?.[id]) ? ids.reduce((total,id)=>total+SAVE.card_power[id].total,0) : null;
+        return previewDuelTeams({title:`第 ${index+1} 岛 · 阵容对照`,
+          opponent:{name:guard.name, power:guard.power, squad:cards(guard.defense.squad,guard.defense.girls),label:'守军战力'},
+          player:{name:'我的冒险队',power,squad:cards(ids,SAVE.girls),label:power===null?'冒险编队':'预估战力'},
+          note:'本轮守军已锁定，伙伴的剩余生命和怒气会延续至下一战。',back:'返回岛屿',
+          onBack:()=>{ if(active() && today().round===day.round) preview(index); }});
+      }
       case "shop":return shop();
       case "quote":{
         const offer=rules().offers.find(item=>item.id===button.dataset.offer);
@@ -233,10 +241,17 @@ function journeyFormationPanel() {
       case "confirm-sweep":return modal("扫荡群岛",`<p>一次打开余下 ${15-day.cleared} 座岛的宝箱，按各岛奖励分别抽取。</p>${actButton("确认扫荡","sweep")} ${actButton("返回海图","close")}`);
       case "start":case "reset":case "sweep":case "fight":return send(action);
       case "close":return closeModal();
-      case "squad":closeModal();switchView('crew');adventurePageUI.benchOpen=true;repaintModeSquad("adventure");return root.querySelector('[data-mode-formation="adventure"]')?.scrollIntoView({block:'start',behavior:motionBehavior()});
+      case "squad":{
+        const index = button.closest('[data-isle-detail]')?.dataset.isleDetail;
+        closeModal();
+        if(index!==undefined)root.dataset.returnIsland=index;
+        switchView('crew');
+        return;
+      }
       case "locate":return placeMap(root,day.cleared,true);
-      case "prev":case "next":{const scroll=root.querySelector(".adv-scroll");scroll.scrollBy({left:(action==="prev"?-1:1)*scroll.clientWidth*.75,behavior:"smooth"});break;}
+      case "prev":case "next":{const scroll=root.querySelector(".isle-scroll");scroll.scrollBy({top:(action==="prev"?-1:1)*scroll.clientHeight*.86,behavior:"smooth"});break;}
     }
   }
+  window.showAdventureResult=showResult;
   window.renderAdventure=showMap;
 })();

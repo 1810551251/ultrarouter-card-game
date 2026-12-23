@@ -71,6 +71,9 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 		if replay, err := gachaReplayResult(tx, userID, requestID, hash, result); replay || err != nil {
 			return err
 		}
+		if !allowVoyageStart(state, stageID) {
+			return ErrGachaCultivationLocked
+		}
 		if err := checkGachaRunRest(state, now); err != nil {
 			return err
 		}
@@ -199,6 +202,7 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 			return err
 		}
 		run := GachaRun{ID: "run_" + strings.ReplaceAll(id.String(), "-", ""), UserID: userID, Stage: stageID, Day: daily.Day, Status: "running", StartedAt: now.UnixMilli(), ReadyAt: now.UnixMilli() + int64(report.DurationMS), ExpireAt: now.Add(GachaRunTTL).UnixMilli(), Snapshot: GachaDocument(snapshotJSON), BattleReport: GachaDocument(reportJSON)}
+		state.FirstVoyage = false
 		trackGachaRunStart(state, now, run.ReadyAt)
 		if snapshot.RelicEligible {
 			state.Daily.RelicRuns++

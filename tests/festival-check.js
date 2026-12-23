@@ -126,3 +126,27 @@ test("an open proposal crossing Beijing midnight offers the new rotation without
     assert.equal(doc.querySelectorAll("form[data-fest-id]").length,2); assert.equal(writes,0);
   } finally { dom.window.close(); }
 });
+
+test('relay steps and the separate second commission submit only their own dated choices',async t=>{
+  const dom=festivalHarness(), w=dom.window, doc=w.document, sent=[];
+  t.after(()=>w.close());
+  w.Store.mutate=async (action,fields)=>{sent.push({action,...fields});};
+  w.SAVE.festival.day=3;
+  w.openFestivalToday();
+  const first=doc.querySelector('[data-fest-id="archive"]');
+  const submit=doc.querySelector('.fair-action button');
+  assert.equal(submit.form,doc.querySelector('[data-fest-id="mist"]'));
+  const plus=first.querySelectorAll('[data-step="1"]');
+  plus[0].click();first.querySelector('[data-step="-1"]').click();
+  assert.equal(first.querySelector('[data-step="-1"]').disabled,true);
+  for(const i of [0,0,1,2,2])plus[i].click();
+  assert.deepEqual([...first.querySelectorAll('[data-light]')].map(n=>n.textContent),['4','3','3']);
+  assert.equal(submit.disabled,true);
+  first.querySelector('[type="submit"]').click();
+  await new Promise(resolve=>setImmediate(resolve));
+  doc.querySelector('[data-fest-id="mist"] [value="3"]').click();
+  doc.querySelector('.fair-action button').click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(sent,[{action:'festival_play',item_id:'2026-11-23:archive',count:1,choice:'212'},
+    {action:'festival_play',item_id:'2026-11-23:mist',count:1,choice:'3'}]);
+});

@@ -15,7 +15,7 @@ func runGachaContractTermsMatrix(t *testing.T, now time.Time) {
 	local := now.In(time.FixedZone("CST", 8*3600))
 	now = time.Date(local.Year(), local.Month(), local.Day(), 12, 0, 0, 0, local.Location())
 	t.Run("secondary_training_cas_and_contract_shop_replay", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		s := gachaState(t, user.Id, now)
 		id, branch, rank := "c01", "sweep", 0
 		s.Girls[id].Level, s.Girls[id].Star, s.Girls[id].Awakening, s.Girls[id].Branch = 60, 5, 3, "focus"
@@ -53,7 +53,7 @@ func runGachaContractTermsMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, 230, gachaState(t, user.Id, now).Progression.Marks)
 	})
 	t.Run("contract_orders_free_reroll_serializes_and_replays", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		s := gachaState(t, user.Id, now)
 		s.Dispatch.Credit, s.Gold = 700, 600*testGoldUnit
 		seedGachaState(t, user.Id, s)
@@ -86,7 +86,7 @@ func runGachaContractTermsMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, 600*testGoldUnit, gachaState(t, user.Id, now).Gold)
 	})
 	t.Run("contract_letters_capacity_and_one_time_concurrent_claim", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		s := gachaState(t, user.Id, now)
 		day, id := s.Daily.Date, "c01"
 		s.Dispatch.Letters = map[string]int{id: 3}
@@ -121,7 +121,7 @@ func runGachaContractTermsMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, 3, s.Girls[id].Shards)
 	})
 	t.Run("contract_preview_replays_without_progress_or_spending", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		s := gachaState(t, user.Id, now)
 		s.ModeSquads = map[string][]string{"voyage": {"c01"}}
 		seedGachaState(t, user.Id, s)
@@ -142,7 +142,7 @@ func runGachaContractTermsMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, 12, first.ContractPreview.Samples)
 	})
 	t.Run("contract_terms_concurrent_resign_and_receipt", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		day, leader, choice := state.Daily.Date, "c01", "courier+a4"
 		in := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "contract_sign", ItemID: &day, GirlID: &leader, Choice: &choice}
@@ -176,7 +176,7 @@ func runGachaContractTermsMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, "breach", gachaState(t, user.Id, now).Daily.Dispatch.Contract.ID)
 	})
 	t.Run("contract_fragments_capacity_rollback_and_concurrent_last_exchange", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Mats["gem_ticket_fragment"] = 5
 		state.Mats["gem_ticket"] = 1_000_000_000

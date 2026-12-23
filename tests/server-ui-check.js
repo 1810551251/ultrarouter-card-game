@@ -162,7 +162,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
     check(w.document.body.dataset.page === "page-" + page, "renders " + page);
   }
   G.nav("page-home");
-  check(w.document.getElementById("page-home").textContent.includes("今日产出 16.0000 E · 不设每日上限 · 今日副本 21 次（不限次数）"), "renders actual earnings and runs beyond both former daily caps");
+  check(w.document.getElementById("site-account").textContent.includes("今日产出 16.0000 E · 不设每日上限 · 今日副本 21 次（不限次数）"), "renders actual earnings and runs beyond both former daily caps");
   G.nav("page-stage");
   w.pickStage("s1");
   check(w.document.querySelector('#stage-detail [data-item-tip="site"] .item-count').textContent === '1 E', "stage wallet icon quotes the fixed server reward");
@@ -288,7 +288,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(G.save.token === 25 && !G.save.market.bought.arena_pack_30 && G.save.daily.shopBought.gold === 19 && G.save.daily.shopBought.mat_r === 1, "refresh consumes tokens only for the selected market and preserves token shop purchases");
   G.nav("page-arena"); await tick();
   check(w.document.querySelector('[data-arena-tab="ladder"]').getAttribute("aria-pressed") === "true", "arena navigation opens the ladder");
-  check(w.document.querySelector('#page-home .portal-hall-cta[aria-controls="game-directory"]') && w.document.querySelector('#game-directory [data-arena-mode="queue"]').textContent.includes("匹配对战"), "home voyage launcher retains an explicit matchmaking entrance");
+  check(w.document.querySelector('#navbar #directory-toggle[aria-controls="game-directory"]') && w.document.querySelector('#game-directory [data-arena-mode="queue"]').textContent.includes("匹配对战"), "home voyage launcher retains an explicit matchmaking entrance");
   const refresh = G.Store.refresh;
   G.Store.refresh = async () => null;
   await w.renderArena();

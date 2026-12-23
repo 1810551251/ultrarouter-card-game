@@ -92,8 +92,25 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
       assert.equal(await page.locator('#page-cultivation [data-workshop-hero]').allTextContents().then(values => values.join('')),'');
       assert.equal(await page.locator('#page-cultivation [data-workshop-module]').count(),0);
       assert.equal(await page.locator('#page-cultivation .ws-rail [data-workshop-tab]').count(),17);
+      const stats=page.locator('#page-cultivation .cp-stage [data-stat]');
+      assert.equal(await stats.count(),6);
+      assert.ok(await stats.evaluateAll(nodes=>nodes.every(n=>{
+        const rect=n.getBoundingClientRect();
+        return rect.width>0 && rect.height>0 && rect.y>=0 && rect.bottom<=innerHeight && rect.right<=innerWidth;
+      })));
       const portraits=await page.locator('#page-cultivation [data-workshop-hero]').evaluateAll(buttons=>buttons.map(b=>b.getBoundingClientRect().left));
       assert.equal(new Set(portraits).size,1);
+      await page.getByRole('button',{name:'养成',exact:true}).click();
+      await page.locator('[data-workshop-tab="overview"]').click();
+      await page.getByRole('button',{name:'查看星级路线'}).click();
+      await recordLayout(page,viewport,'star-path','#ws-submodal');
+      await page.keyboard.press('Escape');
+      await page.locator('[data-workshop-tab="upgrade"]').click();
+      await page.locator('[data-upgrade-open]').click();
+      await recordLayout(page,viewport,'book-picker','dialog.xp-picker');
+      assert.ok(await page.locator('[data-feed-step]').evaluateAll(nodes=>nodes.length && nodes.every(n=>n.scrollWidth<=n.clientWidth+1)));
+      await page.locator('[data-feed-step="-10"]').first().click();
+      await page.keyboard.press('Escape');
       await page.locator('[data-workshop-tab="effort"]').click();
       await page.locator('[data-workshop-hero="c04"]').click();
       assert.equal(await page.locator('.hero-workshop').getAttribute('data-tab'),'effort');
@@ -103,9 +120,15 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
           center.querySelector('.ws-work-pane').getBoundingClientRect().top - center.getBoundingClientRect().top);
         assert.ok(Math.abs(relativeY) <= 2, `switching characters displaced the effort controls by ${relativeY}px`);
       }
+      await page.getByRole('button',{name:'技能',exact:true}).click();
       await page.locator('[data-workshop-tab="skills"]').click();
       await page.locator('[data-workshop-hero="c01"]').click();
       assert.equal(await page.locator('[data-skill-line]').count(),3);
+      for (const line of ['rage','passive','normal']) {
+        await page.locator(`[data-skill-tab="${line}"]`).click();
+        assert.equal(await page.locator('[data-skill-line]:visible').getAttribute('data-skill-line'),line);
+      }
+      await page.getByRole('button',{name:'装备',exact:true}).click();
       await page.locator('[data-workshop-tab="weapon"]').click();
       const gear = page.locator('[data-atelier-gear="weapon"]');
       await gear.scrollIntoViewIfNeeded();
@@ -121,6 +144,7 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
       for (const mode of ['manage','draw','equip']) {
         await page.locator(`.subm-tab[onclick="switchArtifactSubmodalMode('${mode}')"]`).click();
         await recordLayout(page,viewport,`gem-${mode}`,'#ws-submodal');
+        if(mode==='manage') await page.locator('.cp-management-tabs button').nth(1).click();
       }
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('#ws-submodal-mask').evaluate(n=>n.classList.contains('hidden')),true);
@@ -131,6 +155,8 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
         await recordLayout(page,viewport,`${kind}-picker`,'#ws-submodal');
         await page.locator('.subm-tab').nth(1).click();
         await recordLayout(page,viewport,`${kind}-management`,'#ws-submodal');
+        await page.locator('.cp-management-tabs button').nth(1).click();
+        assert.equal(await page.locator('.subm-manage-ops [data-artifact-management]>.art-mgmt-card:visible').count(),1);
         await page.locator('.subm-tab').nth(2).click();
         await recordLayout(page,viewport,`${kind}-draw`,'#ws-submodal');
         await page.keyboard.press('Escape');

@@ -1,0 +1,26 @@
+{
+  "name": "铸钟者·烬角",
+  "img": "content/bosses/kiln/assets/portrait.webp",
+  "elem": "fire",
+  "atkType": "heavy",
+  "hpM": 7.5,
+  "atkM": 1.75,
+  "defM": 2,
+  "spd": 102,
+  "boss": true,
+  "id": "kiln",
+  "battleImg": "content/bosses/kiln/assets/portrait-cut.webp",
+  "skillName": "熔城重锤",
+  "effect": "轰击前排，造成 140% 伤害并穿透 30% 防御。前排无人时砸向后排。",
+  "lore": "炉门后藏着第十三枚钟舌。铸钟者用自己的胸骨锁住炉膛，直到城中最后一名学徒撤离。",
+  "escorts": [
+    "golem",
+    "wolf"
+  ],
+  "tactic": "重锤只砸最前一排。把护盾留给前排，别让猎犬收割残血。",
+  "faction": "炉京钟坊",
+  "fxColor": "#ff6e3c",
+  "fxAccent": "#ffdf87",
+  "ultSeal": "熔城",
+  "motif": "forge"
+}

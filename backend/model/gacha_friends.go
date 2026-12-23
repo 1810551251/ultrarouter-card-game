@@ -160,6 +160,9 @@ func applyGachaFriendAction(userID int, in GachaActionIntent, now time.Time) (*G
 		if replay, err := gachaReplayResult(tx, userID, in.RequestID, hash, out); replay || err != nil {
 			return err
 		}
+		if err := checkGachaAccess(s, in); err != nil {
+			return err
+		}
 		f := s.Friends
 		switch in.Action {
 		case "friend_support":

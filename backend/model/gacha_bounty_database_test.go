@@ -21,7 +21,7 @@ func bountyTestEnroll(t *testing.T, n int, at time.Time) ([]int, []string) {
 	}
 	users := []int{}
 	for i := 0; i < n; i++ {
-		user := gachaUser(t)
+		user := gachaVeteran(t, at)
 		s := gachaState(t, user.Id, at)
 		for _, id := range ids {
 			s.Girls[id] = &model.GachaOwnedGirl{Star: 5, Level: 1}
@@ -39,8 +39,33 @@ func bountyTestEnroll(t *testing.T, n int, at time.Time) ([]int, []string) {
 func runGachaBountyMatrix(t *testing.T, now time.Time) {
 	local := now.In(time.FixedZone("CST", 8*3600))
 	base := time.Date(local.Year(), local.Month(), local.Day(), 19, 0, 0, 0, local.Location()).AddDate(0, 0, 40)
+	t.Run("bounty_off_rotation_shards_are_unavailable", func(t *testing.T) {
+		user := gachaVeteran(t, now)
+		s := gachaState(t, user.Id, base)
+		s.Mats["bounty_coin"] = 5000
+		seedGachaState(t, user.Id, s)
+		shop, err := model.GetGachaBounty(user.Id, base)
+		require.NoError(t, err)
+		upcoming, err := model.GetGachaBounty(gachaVeteran(t, now).Id, base.Add(7*24*time.Hour))
+		require.NoError(t, err)
+		listed := map[string]bool{}
+		for _, offer := range shop.Offers {
+			listed[offer.ID] = true
+		}
+		for _, offer := range upcoming.Offers {
+			if listed[offer.ID] {
+				continue
+			}
+			intent := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "bounty_shop", Choice: ptrTo(base.Format("2006-01-02")), Count: ptrTo(1), ItemID: ptrTo(offer.ID)}
+			_, err = model.ApplyGachaAction(user.Id, intent, base)
+			require.ErrorIs(t, err, model.ErrGachaIntent)
+			require.Equal(t, 5000, gachaState(t, user.Id, base).Mats["bounty_coin"])
+			return
+		}
+		t.Fatal("expected a different weekly selection")
+	})
 	t.Run("bounty_choice_chest_purchase_is_atomic_and_idempotent", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		s := gachaState(t, user.Id, base)
 		s.Mats["bounty_coin"] = 3000
 		s.Mats["gem_choice_chest_purple"] = 0
@@ -98,7 +123,7 @@ func runGachaBountyMatrix(t *testing.T, now time.Time) {
 			matches := []model.GachaBountyMatch{}
 			require.NoError(t, model.DB.Where("day = ?", day).Order("round ASC, left_id ASC").Find(&matches).Error)
 			played := 0
-			outsider := gachaUser(t)
+			outsider := gachaVeteran(t, now)
 			for _, m := range matches {
 				require.Equal(t, int64(30000), m.StartAt-m.LockAt)
 				for _, id := range []int{m.LeftID, m.RightID} {

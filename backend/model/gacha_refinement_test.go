@@ -74,7 +74,7 @@ func TestGachaEquippedRefinementStatsAndTriggeredEffects(t *testing.T) {
 func runGachaRefinementMatrix(t *testing.T, now time.Time) {
 	for _, fixture := range []struct{ kind, base, mat string }{{"gem", "g2:ruby:blue:blaze:1:1:0::0", "gem_xp_1"}, {"chip", "edge_1", "chip_xp_1"}} {
         t.Run(fixture.kind+"_refine_replay_transfer_and_exact_item", func(t *testing.T) {
-            user := gachaUser(t)
+            user := gachaVeteran(t, now)
             state := gachaState(t, user.Id, now)
             first, second := "c01", "c08"
             slots := func(s *model.GachaGameState, id string) []string { if fixture.kind == "gem" { return s.Girls[id].Gems }; return s.Girls[id].Chips }
@@ -135,7 +135,7 @@ func runGachaRefinementMatrix(t *testing.T, now time.Time) {
         })
     }
 	t.Run("gear_overlimit_requires_both_materials_and_each_star_cost_once", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id := "c01"
 		own := state.Girls[id]

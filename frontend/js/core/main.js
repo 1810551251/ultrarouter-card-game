@@ -9,6 +9,9 @@ function boot() {
 }
 
 function lockGame(message) {
+  window.HarborAccess?.stop();
+  window.UnlockGuide?.stop();
+  window.resetWorldBoss?.();
   if (typeof cancelFormationDrag === "function") cancelFormationDrag();
   if (typeof closeSubmodal === "function") closeSubmodal(false);
   pageReturnTrail.length = 0;
@@ -19,6 +22,7 @@ function lockGame(message) {
   if(typeof stopFriendsView==='function')stopFriendsView();
   if(typeof stopDualWingsView==='function')stopDualWingsView();
   if(typeof cancelGuildWarReplay==='function')cancelGuildWarReplay();
+  if(typeof clearSevenDayReturnBar==='function')clearSevenDayReturnBar();
   document.body.classList.remove('contract-star-frame','contract-star-effect','dual-friend-frame');
   document.querySelectorAll('[data-contract-title]').forEach(e=>e.remove());
   if (typeof closeCodexDialogs === "function") closeCodexDialogs(false);
@@ -72,6 +76,9 @@ function unlockGame() {
   if (alreadyOpen) {
     renderTopbar();
     const page = document.body.dataset.page;
+    if (page === "page-almanac" && typeof renderAlmanac === "function") renderAlmanac();
+    if (page === "page-whale" && typeof WhaleMarket !== "undefined") WhaleMarket.render();
+    if (page === "page-seven-day" && typeof renderSevenDay === "function") renderSevenDay();
     if (page === "page-captain" && typeof renderCaptain === "function") renderCaptain();
     if (page === "page-festival" && typeof festivalView !== "undefined" && festivalView?.date !== SAVE.daily.date) renderFestival();
     if (page === "page-home") {
@@ -86,7 +93,9 @@ function unlockGame() {
   let page = document.body.dataset.page || "page-home";
   if (hash && hash !== "battle" && document.getElementById("page-" + hash)) page = "page-" + hash;
   if (page === "page-battle") page = "page-stage";
+  if (window.HarborAccess?.pending() || window.HarborAccess?.pageOpen(page) === false) page = "page-home";
   nav(page);
+  window.HarborAccess?.start();
   if (Store.activeRun && Store.activeRun.result) resumeBattle(Store.activeRun);
 }
 
@@ -172,6 +181,23 @@ if (typeof BroadcastChannel !== "undefined") {
   });
 }
 
+function toggleHarborEvents(force) {
+  const panel = document.getElementById('event-drawer');
+  if (!panel || panel.parentElement.classList.contains("single-row")) return;
+  const open = force ?? panel.hidden;
+  if (open) closeGameDirectory();
+  panel.hidden = !open;
+  const button = document.getElementById('event-toggle');
+  button.setAttribute('aria-expanded', String(open));
+  button.firstChild.nodeValue = open ? '›' : '‹';
+}
+document.addEventListener('pointerdown', event => {
+  if (!event.target.closest('#event-shelf')) toggleHarborEvents(false);
+});
+function openHarborLog() {
+  closeGameDirectory();
+  showModal('<h3>航务记录</h3>' + document.getElementById('home-info').innerHTML + document.getElementById('site-account').innerHTML.replace('id="site-account-name"',''));
+}
 let directoryOpener = null;
 function closeGameDirectory(restoreFocus = false) {
   const panel = document.getElementById("game-directory"), toggle = document.getElementById("directory-toggle");
@@ -185,6 +211,7 @@ function closeGameDirectory(restoreFocus = false) {
   }
 }
 function toggleGameDirectory(opener) {
+  toggleHarborEvents(false);
   if (!requireGame() || battleRunning) return;
   const panel = document.getElementById("game-directory"), toggle = document.getElementById("directory-toggle");
   if (!panel || !toggle) return;
@@ -194,9 +221,11 @@ function toggleGameDirectory(opener) {
   panel.hidden = false;
   toggle.setAttribute("aria-expanded", "true");
   if (directoryOpener !== toggle) directoryOpener.setAttribute("aria-expanded", "true");
-  (panel.querySelector(".ql-tile") || panel.querySelector("summary"))?.focus();
+  panel.scrollTop = 0;
+  [...panel.querySelectorAll(".ql-tile, summary, button")].find(el=>el.offsetWidth && !el.closest("header"))?.focus({preventScroll:true});
 }
 document.addEventListener("keydown", event => {
+  if (event.key === "Escape") toggleHarborEvents(false);
   if (event.key === "Escape" && !document.getElementById("game-directory").hidden) closeGameDirectory(true);
 });
 

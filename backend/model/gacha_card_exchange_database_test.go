@@ -17,7 +17,7 @@ import (
 func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 	t.Run("card_gold_ten_without_permits_preserves_pity_and_replays_once", func(t *testing.T) {
 		at := time.Date(2026, 12, 16, 6, 0, 0, 0, time.UTC)
-		user := gachaUser(t)
+		user := gachaVeteran(t, at)
 		s := gachaState(t, user.Id, at)
 		s.Gold, s.Progression.Permits, s.Pity, s.TotalPull = 9999, 0, 89, 89
 		seedGachaState(t, user.Id, s)
@@ -52,7 +52,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		return model.GachaActionIntent{Action: "shop", ItemID: &offer, Choice: &quote}
 	}
 	t.Run("card_shelf_upgrade_and_paid_refresh_persist_only_the_quoted_stock", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		s := gachaState(t, user.Id, now)
 		s.Market.Cards, s.Market.CardSlot = nil, 0
 		s.Market.Bought = map[string]int{"card_offer_c11": 1, "arena_pack_30": 1}
@@ -70,7 +70,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		refresh := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "shop_refresh", ItemID: &shop, Choice: &quote}
 		paid, err := model.ApplyGachaAction(user.Id, refresh, now)
 		require.NoError(t, err)
-		require.Equal(t, 100-first.Market.RefreshPrice, paid.Save.Token)
+		require.Equal(t, 100-first.Market.CardRefreshPrice, paid.Save.Token)
 		require.Equal(t, map[string]int{"arena_pack_30": 1}, paid.Save.Market.Bought)
 		replay, err := model.ApplyGachaAction(user.Id, refresh, now)
 		require.NoError(t, err)
@@ -83,7 +83,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, paid.Save.Token, stored.Token)
 	})
 	t.Run("card_stones_keep_quality_and_lose_value_when_exchanged_for_fragments", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Girls["c11"] = &model.GachaOwnedGirl{Star: 2, Level: 1, Copies: 5}
 		state.Girls["c14"] = &model.GachaOwnedGirl{Star: 2, Level: 1}
@@ -115,7 +115,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, 60, dismantled.Save.Mats["card_stone_sr"])
 		require.Zero(t, dismantled.Save.Girls[id].Copies)
 		bought := act(purchase)
-		require.Equal(t, 40, bought.Save.Mats["card_stone_sr"])
+		require.Equal(t, 50, bought.Save.Mats["card_stone_sr"])
 		require.Equal(t, 100, bought.Save.Mats["card_stone_r"])
 		require.Equal(t, 100, bought.Save.Mats["card_stone_s"])
 		require.Equal(t, 5, bought.Save.Girls["c14"].Shards)
@@ -124,7 +124,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.Zero(t, bought.Save.Girls["c14"].Copies)
 	})
 	t.Run("card_colored_breakthrough_spending_and_rebirth_are_atomic", func(t *testing.T) {
-		probe := gachaUser(t)
+		probe := gachaVeteran(t, now)
 		profile, err := model.GetGachaProfile(probe.Id, now)
 		require.NoError(t, err)
 		require.Len(t, profile.Training.BreakMaterials, 5)
@@ -138,7 +138,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 				}
 			}
 			t.Run(tier.Color, func(t *testing.T) {
-				user := gachaUser(t)
+				user := gachaVeteran(t, now)
 				state := gachaState(t, user.Id, now)
 				id := "c01"
 				state.Captain.Level = 150
@@ -200,7 +200,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 	t.Run("card_dismantle_preserves_inactive_and_trial_formations", func(t *testing.T) {
 		for _, location := range []string{"inactive_preset", "trial", "reserve"} {
 			t.Run(location, func(t *testing.T) {
-				user := gachaUser(t)
+				user := gachaVeteran(t, now)
 				state := gachaState(t, user.Id, now)
 				id, mode := "xs030", "owned"
 				state.Girls[id] = &model.GachaOwnedGirl{Star: 2, Level: 1}
@@ -236,7 +236,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		}
 	})
 	t.Run("card_exchange_selection_refund_and_replay", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.TotalPull = 500
 		purchase := stock(state, "xs083")
@@ -289,7 +289,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		bought := act(purchase)
 		require.Zero(t, bought.Save.Girls["xs083"].Star)
 		require.Equal(t, 5, bought.Save.Girls["xs083"].Shards)
-		require.Equal(t, 52, bought.Save.Mats["card_stone_sr"])
+		require.Equal(t, 62, bought.Save.Mats["card_stone_sr"])
 		require.Equal(t, 12, bought.Save.Mats["card_stone_r"])
 		require.Equal(t, 12, bought.Save.Mats["card_stone_s"])
 		fail(purchase)
@@ -297,7 +297,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		fail(model.GachaActionIntent{Action: "card_dismantle", GirlID: &onTeam, Choice: &mode})
 	})
 	t.Run("card_rebirth_reprices_old_gold_once", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id := state.Squad[0]
 		state.Gold, state.GoldUnitVersion = 5_000_000_000, 0
@@ -325,7 +325,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 	t.Run("card_rebirth_preserves_historical_star_prices", func(t *testing.T) {
 		for _, oldCost := range []int{240, 80} {
 			t.Run(strconv.Itoa(oldCost), func(t *testing.T) {
-				user := gachaUser(t)
+				user := gachaVeteran(t, now)
 				state := gachaState(t, user.Id, now)
 				id := "xs039"
 				card := &model.GachaOwnedGirl{Level: 60, Star: 6, Awakening: 2, Branch: model.GachaAwakeningBranches(id)[0].ID, Shards: 228}
@@ -354,7 +354,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		}
 	})
 	t.Run("card_rebirth_legacy_conversion_once", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		s := gachaState(t, user.Id, now)
 		id := s.Squad[0]
 		s.CardInvestmentEdition = 0
@@ -371,7 +371,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.Empty(t, again.Girls[id].Investment.Paid)
 	})
 	t.Run("card_exchange_concurrent_choice_has_one_winner_and_bound_replay", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Mats["summon_sr_choice"] = 1
 		seedGachaState(t, user.Id, state)
@@ -402,7 +402,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.ErrorIs(t, err, model.ErrGachaReplay)
 	})
 	t.Run("card_dismantle_full_stones_rolls_back_refund_and_can_retry", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id, mode := "xs030", "owned"
 		state.Girls[id] = &model.GachaOwnedGirl{Star: 2, Level: 2, Investment: &model.GachaCardInvestment{Paid: map[string]int{"field_notes": 1}}}
@@ -428,7 +428,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, 12, out.Save.Mats["card_stone_sr"])
 	})
 	t.Run("card_rebirth_denies_unsettled_battle_and_keeps_resources", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id := state.Squad[0]
 		state.Girls[id].Level = 2
@@ -447,7 +447,7 @@ func runGachaCardExchangeMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, err)
 	})
 	t.Run("card_s_rarity_star_refund_and_independent_stone", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		id, mode := "xs031", "owned"
 		state.Girls[id] = &model.GachaOwnedGirl{Level: 1, Star: 3, Shards: 200}

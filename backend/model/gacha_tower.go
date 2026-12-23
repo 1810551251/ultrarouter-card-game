@@ -545,6 +545,9 @@ func applyGachaTowerAction(userID int, in GachaActionIntent, now time.Time) (*Ga
 		if replay, err := gachaReplayResult(tx, userID, in.RequestID, hash, out); replay || err != nil {
 			return err
 		}
+		if err := checkGachaAccess(s, in); err != nil {
+			return err
+		}
 		if in.Action == "tower_fight" {
 			if err := requireGachaRunIdle(tx, userID, now); err != nil {
 				return err

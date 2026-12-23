@@ -110,9 +110,9 @@ func TestGachaBoundEquipmentSetTiersInBothCombatModes(t *testing.T) {
 
 func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
 	t.Run("equipment_auto_all_shares_materials_caps_and_replays", func(t *testing.T) {
-		user := gachaUser(t)
+		const level = 8
+		user := gachaUserAtLevel(t, now, level)
 		state := gachaState(t, user.Id, now)
-		state.Captain.Level = 2
 		state.Mats["forge_ore"], state.Mats["gear_thread"], state.Mats["gear_plate"] = 7, 6, 10
 		seedGachaState(t, user.Id, state)
 		intent := cultivationIntent("gear_auto_all", "c01")
@@ -135,9 +135,21 @@ func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
 		intent.RequestID = uuid.NewString()
 		_, err = model.ApplyGachaAction(user.Id, intent, now)
 		require.ErrorIs(t, err, model.ErrGachaFunds)
+
+		state = gachaState(t, user.Id, now)
+		own = state.Girls["c01"]
+		own.WeaponLevel = level
+		for slot, piece := range own.Equipment {
+			piece.Level = level
+			own.Equipment[slot] = piece
+		}
+		state.Mats["forge_ore"], state.Mats["gear_thread"], state.Mats["gear_plate"] = 100, 100, 100
+		seedGachaState(t, user.Id, state)
+		_, err = model.ApplyGachaAction(user.Id, intent, now)
+		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
 	})
 	t.Run("equipment_bound_slots_costs_auto_stars_and_legacy_weapon", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		profile, err := model.GetGachaProfile(user.Id, now)
 		require.NoError(t, err)
 		require.NotNil(t, profile.Equipment)
@@ -230,7 +242,7 @@ func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("equipment_rejects_corrupt_pieces_without_remapping_old_saves", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		type gear = model.GachaEquipmentPiece
 		for _, invalid := range []model.GachaOwnedGirl{
@@ -255,7 +267,7 @@ func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
 	})
 
 	t.Run("equipment_materials_follow_issued_rules_win_and_capacity", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		run, err := model.StartGachaRun(user.Id, "s1", uuid.NewString(), now)
 		require.NoError(t, err)
 		var current model.GachaRun

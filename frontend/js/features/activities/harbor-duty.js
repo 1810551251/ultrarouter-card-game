@@ -4,8 +4,8 @@ let harborDutySerial = 0;
 
 function harborDutyTabs() {
   const tabs = {};
-  if (Store.profile?.vigil && typeof vigilWorkshopPanel === "function") tabs.vigil = "夜巡仪轨";
-  if (Store.profile?.dispatch && typeof dispatchWorkshopPanel === "function") tabs.dispatch = "密务厅";
+  if (window.HarborAccess?.feature("vigil") !== false && Store.profile?.vigil && typeof vigilWorkshopPanel === "function") tabs.vigil = "夜巡仪轨";
+  if (window.HarborAccess?.feature("dispatch") !== false && Store.profile?.dispatch && typeof dispatchWorkshopPanel === "function") tabs.dispatch = "密务厅";
   return tabs;
 }
 
@@ -60,11 +60,21 @@ function renderHarborDuty(view, focusSelector) {
     }
   }
   const body = view.tab === "vigil" ? vigilWorkshopPanel(view.id, view.vigilChoice) : dispatchWorkshopPanel(view);
-  showModal(`<h3>出航 · 港务派遣</h3><section class="harbor-duty" data-harbor-duty="${view.tab}" data-harbor-session="${view.serial}">
-    <header class="harbor-duty-toolbar"><button type="button" class="ws-command" onclick="closeModal();nav('page-stage')">‹ 返回出航</button><button type="button" class="ws-command" onclick="closeModal();nav('page-cases')">异闻调查</button></header>
-    <nav class="harbor-duty-tabs" aria-label="港务派遣">${Object.entries(harborDutyTabs()).map(([tab,label]) => `<button type="button" class="ws-command" data-harbor-tab="${tab}" aria-pressed="${view.tab === tab}" onclick="selectHarborDutyTab('${tab}')">${label}</button>`).join("")}</nav>
-    <div class="harbor-duty-heroes" aria-label="${view.tab === "vigil" ? "夜巡角色" : "密约签约角色"}">${cards.map(card => `<button type="button" data-harbor-hero="${card.id}" aria-pressed="${view.id === card.id}" onclick="selectHarborDutyHero('${card.id}')"><img src="${esc(card.img)}" alt="" loading="lazy"><span>${esc(card.name)}<small>Lv.${SAVE.girls[card.id].level || 1}</small></span></button>`).join("")}</div>
+  const hero = cards.find(card => card.id === view.id);
+  const activeDetail = previous?.dataset.harborSession === String(view.serial) ? previous.querySelector('details[open][data-duty-detail]')?.dataset.dutyDetail : '';
+  showModal(`<section class="harbor-duty" data-harbor-duty="${view.tab}" data-harbor-session="${view.serial}">
+    <header class="duty-bar"><button type="button" class="duty-back" aria-label="返回出航" onclick="closeModal();nav('page-stage')"></button>
+      ${Object.entries(harborDutyTabs()).map(([tab,label]) => `<button type="button" data-harbor-tab="${tab}" aria-pressed="${view.tab === tab}" onclick="selectHarborDutyTab('${tab}')">${label}</button>`).join("")}
+      <details class="duty-switch"><summary><img src="${esc(hero.img)}" alt="">${esc(hero.name)}　⇄</summary>
+      <div class="harbor-duty-heroes duty-paper" aria-label="切换角色">${cards.map(card => `<button type="button" data-harbor-hero="${card.id}" aria-pressed="${view.id === card.id}" onclick="selectHarborDutyHero('${card.id}')"><img src="${esc(card.img)}" alt="" loading="lazy"><span>${esc(card.name)}<small>Lv.${SAVE.girls[card.id].level || 1}</small></span></button>`).join("")}</div></details>
+      <details class="duty-help"><summary>?</summary><div class="duty-paper">点击头像切换角色。调查获得的证物可以用于夜巡与封存。<p><button onclick="closeModal();nav('page-cases')">异闻调查 ›</button></p></div></details>
+    </header>
+    ${view.tab==='vigil' ? `<img class="vigil-portrait" alt="${esc(hero.name)}" src="${esc(hero.battleImg || hero.img)}">` : ''}
     <div class="harbor-duty-body">${body}</div></section>`);
+  if (activeDetail) {
+    const details = document.querySelector(`[data-harbor-duty] [data-duty-detail="${activeDetail}"]`);
+    if (details) details.open = true;
+  }
   const pane = document.querySelector("#modal-box .mb-scroll");
   if (pane) pane.scrollTop = offset;
   const panel = document.querySelector("[data-harbor-duty]");

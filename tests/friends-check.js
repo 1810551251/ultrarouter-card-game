@@ -10,6 +10,28 @@ test('friend mutations reject repeated clicks and unknown commands',async t=>{co
 test('a late friend mutation cannot reopen a dialog after account change',async t=>{const f=fixture(t);await f.api.openGameFriends();let done;f.store.mutate=()=>new Promise(r=>done=r);const pending=f.api.gameFriendAction('borrow',2,'c12');f.store.sessionEpoch++;f.doc.querySelector('main').innerHTML='new account';done({});await pending;assert.equal(f.doc.querySelector('main').textContent,'new account');});
 test('dual board ignores an older request and renders hostile names as text',async t=>{const f=fixture(t),responses=[];f.store.api=()=>new Promise(r=>responses.push(r));const old=f.api.openDualFriends(),recent=f.api.openDualFriends('previous');assert.equal(responses.length,1);responses[0]({week:'2026-W49',rows:[]});await new Promise(resolve=>setImmediate(resolve));assert.equal(responses.length,2);responses[1]({week:'2026-W48',rows:[{tier:'gold',user_id:2,name:'<script>bad()</script>',rounds:1,score:99}]});await Promise.all([old,recent]);assert.match(f.doc.body.textContent,/2026-W48/);assert.equal(f.doc.querySelector('script'),null);});
 
+test('switching weeks preserves the selected dual ranking and shows only its rows',async t=>{
+ const f=fixture(t), reads=[];
+ f.store.api=async url=>{
+  reads.push(url);
+  return {week:reads.length===1?'2026-W49':'2026-W48',rows:[
+   {tier:'gold',user_id:2,name:'甲',rounds:8,score:80},
+   {tier:'gold',user_id:3,name:'乙',rounds:10,score:90}
+  ]};
+ };
+ const first=()=>f.doc.querySelector('table:not([hidden]) tr th b').textContent;
+ await f.api.openDualFriends();
+ assert.equal(first(),'甲');
+ f.doc.querySelector('[data-friend-sort="score"]').click();
+ assert.equal(first(),'乙');
+ f.doc.querySelector('[data-friend-open="previous"]').click();
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.deepEqual(reads,['/dual','/dual?week=previous']);
+ assert.equal(f.doc.querySelectorAll('table:not([hidden])').length,1);
+ assert.equal(first(),'乙');
+ assert.equal(f.doc.querySelector('[data-friend-open="previous"]').getAttribute('aria-pressed'),'true');
+});
+
 test('repeated friend opens share one pending query',async t=>{
  const f=fixture(t);let resolve,reads=0;f.store.api=()=>{reads++;return new Promise(r=>resolve=r);};
  const requests=Array.from({length:20},()=>f.api.openGameFriends());

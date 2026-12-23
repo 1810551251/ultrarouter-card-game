@@ -1,0 +1,311 @@
+/* The six pools share the same navigation, wallet and reward surfaces. */
+#app #pages #page-gacha.active {
+  --night:linear-gradient(90deg,#173958d9,#204058be 75%,#15384f00);
+  --tide:linear-gradient(#1b547c,#28a1ad);
+  & .summon-masthead { display:contents }
+  & .sea-hud { z-index:7; pointer-events:none }
+  & .sea-hud button { pointer-events:auto }
+  & .sea-funds img { width:1.85em; height:1.85em; margin-right:auto; object-fit:contain }
+  & #gacha-pools { top:9%; left:5%; width:90%; height:7.7%; min-height:0; overflow:hidden }
+  & #gacha-pools :is(small,em), & #gacha-pools button::before, & #gacha-pools button::after { display:none }
+  & #gacha-pools .pool-tab-copy, & #gacha-pools b { font:inherit; color:inherit; text-shadow:inherit; letter-spacing:0 }
+  & #gacha-pools button { min-height:0; flex-direction:row; font-size:1.84em; transform:none }
+  & #gacha-pools .pool-tab-ic { width:1.45em; height:1.45em; margin:0; object-fit:contain }
+  &:has(#artifact-draw:is([data-draw-pool=gold],[data-draw-pool=world])) #gacha-pools { display:none }
+  & :is(#gacha-banner,#gacha-pity,#gacha-extra,#artifact-draw,.gacha-btns,#gacha-result) { position:absolute; padding:0; margin:0; border:0; min-height:0; height:auto; min-width:0; width:auto; max-height:none; max-width:none; border-radius:0; color:inherit; background:none; box-shadow:none; font:inherit; overflow:visible }
+  & :is(#gacha-pity,#gacha-result,.sw-board,.sw-milestones,.sw-dialog,.gl-max,.gl-unavailable,section.gl-panel,#artifact-results,.summon-action-dock) { background:var(--sea-paper); border:var(--sea-line); border-radius:1.6em; box-shadow:var(--book-frame); color:var(--sea-ink) }
+  & #gacha-banner { inset:15% 47% 0 0; isolation:isolate }
+  & #gacha-banner::before { content:''; position:absolute; inset:4% 7% auto; height:auto; aspect-ratio:1; border:2px solid #fff4b1ba; border-radius:50%; box-shadow:0 0 1em #ffdb80,inset 0 0 2em #fff3bd; background:radial-gradient(circle,#ffedc78a,transparent 72%); transform:scaleY(.62) rotate(-15deg); z-index:-1 }
+  & :is(.gb-top-actions,.gb-stage-veil,.gb-kicker,.gb-sub,.gb-feat-chip span,.pity-ring-box,.pity-wallet-strip,.pity-long,.stage-eyebrow,.empty-card-row), & #gacha-banner::after, & #gacha-result::before, & #gacha-result::after { display:none }
+  & #gacha-banner-art { position:absolute; inset:1% auto auto -10%; width:119%; height:142%; max-height:none; max-width:none; object-fit:contain; object-position:center top; mask-image:none; opacity:1; transform:none; filter:drop-shadow(0 0 .55em #fff4cf) }
+  & #gacha-banner .gb-text { position:absolute; inset:auto 0 20% 4%; width:auto; padding:0; display:grid; justify-items:start; gap:1.55em; font:inherit }
+  & :is(.gb-title,.sw-hero-caption) { margin:0; position:relative; display:flex; align-items:center; gap:.4em; padding:0 1.4em 0 .1em; height:1.4em; font:900 2.85em/1 var(--sea-serif); color:white; text-shadow:0 .08em .14em #2d2523; background:var(--night); letter-spacing:0; white-space:nowrap }
+  & .gb-title b,& .sw-hero-caption h2 { color:inherit; font:inherit; margin:0; text-shadow:inherit }
+  & .gb-title button { font-size:.65em; padding:0; border:var(--sea-line); border-radius:50%; background:var(--tide); color:#fff8d9; width:1.9em; aspect-ratio:1 }
+  & #gacha-featured-row { margin:0; display:flex; width:auto; gap:.8em; padding:.4em; overflow:visible }
+  & .gb-feat-chip { display:block; width:5.7em; aspect-ratio:1; min-width:0; padding:0; border:.18em solid #eab254; border-radius:1em; box-shadow:0 .2em .4em #30262891; font:inherit; background:#f5e3c8; overflow:hidden }
+  & .gb-feat-chip img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; border:none; border-radius:0 }
+  & .gb-feat-chip.is-active { transform:translateY(-6%); border-color:#fff5a9; box-shadow:0 0 .9em #ffb52e }
+  & #gacha-pity { inset:auto 56% 2.4% 1.6%; padding:.86em 2.5em 1em 5em; display:block }
+  & :is(.pity-stage-card,.pity-stage-main) { display:contents }
+  & #gacha-pity::before, & .result-heading h3::before { content:''; position:absolute; inset:0 auto 0 1em; margin:auto; background:var(--book-star) center/contain no-repeat; width:3.5em; height:3.5em }
+  & .pity-row { display:flex; justify-content:space-between; font:700 1.68em/1.1 var(--sea-serif); color:inherit; margin:0 }
+  & .pity-n { font:inherit; color:#965b1c }
+  & .pity-bar { margin:.35em 0 0; border-radius:1em; height:1em; background:#ddd3c0; overflow:hidden; box-shadow:inset 0 .1em .3em #5137145e }
+  & .pity-bar i { display:block; height:100%; background:linear-gradient(#ffe488,#e49a32) }
+  & #gacha-result { inset:20% 2.1% 21% 54%; display:flex; flex-direction:column; align-items:stretch; gap:0; padding:1em 1.8em; overflow:auto }
+  & .result-heading { display:flex; flex:none; align-items:center; justify-content:space-between; margin:0; padding:.35em 0 1em; border-bottom:1px solid #dbc49e }
+  & .result-heading h3 { margin:0; position:relative; padding-left:1.55em; font:900 2.15em/1.15 var(--sea-serif); color:inherit }
+  & .result-heading h3::before { left:0; width:1.45em; height:1.45em }
+  & .result-heading button, & .sw-icon-button, & .sw-history { border:var(--sea-line); border-radius:2em; box-shadow:inset 0 -.15em .3em #a485542e; background:var(--sea-paper); padding:.45em 1em; font:700 1.45em/1.15 var(--sea-serif); color:var(--sea-ink) }
+  & .summon-empty { flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1em; text-align:center; padding:0; background:none; border:0; font:inherit; color:inherit }
+  & .empty-constellation { font-size:0; display:block; width:30%; height:40%; opacity:.23; background:var(--book-star) center/contain no-repeat; filter:sepia(1); box-shadow:none; border:none; transform:none; animation:none }
+  & .summon-empty strong { font:900 2em/1.2 var(--sea-serif); color:inherit }
+  & .summon-empty p { margin:0; font-size:1.42em; color:inherit }
+  & #gacha-result .loot-summary { font-size:1.26em; padding:.5em 0 }
+  & #gacha-result .result-footnote { font-size:1.15em; padding-top:.4em; text-align:center }
+  & .summon-character-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:.75em; flex:1; overflow:visible; padding:0; min-height:17em; max-height:none }
+  & #gacha-result[data-count="1"] .summon-character-grid { grid-template-columns:32%; justify-content:center }
+  & .summon-character-grid .card { width:100%; min-width:0; font-size:1em; padding:0; margin:0; height:100%; min-height:0; aspect-ratio:auto }
+  & .summon-character-grid .card img { object-position:50% 15% }
+  & .summon-character-grid .card :is(.shard-n,.name,.tag) { font-size:1.1em; line-height:1.2; padding:.15em; white-space:nowrap }
+  & .summon-character-grid .card .name { bottom:0; color:white; text-shadow:0 1px 2px #152437; background:#0e263bdf }
+  & .summon-character-grid .card .shard-n { bottom:1.42em; color:#213549; background:#fff8e6e8 }
+  & .gacha-btns { inset:84% 1% 1% 45%; grid-template-columns:repeat(2,1fr); gap:.6em; z-index:2 }
+  & .gacha-btns button.gbtn { background:var(--book-blue) center/100% 100% no-repeat; font:900 2.15em/1.2 var(--sea-serif); color:white; text-shadow:0 .08em .14em #132d49; border:none; box-shadow:none; margin:0; padding:0; min-height:0; height:100%; gap:.16em; letter-spacing:0; opacity:1 }
+  & .gacha-btns #btn-gacha-10 { background-image:var(--book-gold); text-shadow:0 .07em .17em #9b4b13 }
+  & .gacha-btns button.gbtn .sub { color:inherit; font:700 .68em/1.15 var(--sea-serif); margin:0 }
+  & .gacha-btns button.gbtn::before, & .gacha-btns button.gbtn::after { content:none }
+  & .gacha-btns #btn-gacha-gold { position:absolute; inset:auto 2.4% 101% auto; height:26%; width:auto; padding:0 1em; font-size:1.34em; background:#164769d9; border-radius:1em; display:flex; flex-direction:row; gap:1em; border:1px solid #f6d69a }
+  & #btn-gacha-gold .sub { font-size:.94em }
+  & .gacha-btns .gbtn:disabled, & .sw-draw-button:disabled { filter:saturate(.4) brightness(.86) }
+  & #gacha-extra { inset:auto 34% 91.6% 27%; z-index:8 }
+  & .summon-bonus { font:inherit; padding:0; margin:0; background:none; border:0; box-shadow:none; overflow:visible }
+  & .summon-bonus>summary { font:700 1.44em/1.2 var(--sea-serif); background:#fffbeced; color:inherit; border:var(--sea-line); border-radius:1em; width:fit-content; padding:.4em 1.2em; margin:0; min-height:0; cursor:pointer }
+  & .summon-bonus>summary span:first-child { display:none }
+  & .summon-bonus>summary span, & .summon-bonus>summary b { font:inherit; color:inherit }
+  & .summon-bonus[open] { position:absolute; inset:-4.2em auto auto -12em; background:var(--sea-paper); border-radius:1.4em; box-shadow:var(--book-frame); width:71em; max-height:50em; padding:1.5em; overflow:auto }
+  & #artifact-draw { inset:18% 2% 2%; overflow:auto }
+  & .artifact-experience { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr auto; gap:1em; height:100%; min-height:39em; padding:0; background:none }
+  & .artifact-stage { grid-area:1/1/3/2; min-height:0; padding:2em; border-radius:2em }
+  & #artifact-results { grid-area:1/2; padding:1em 1.6em; min-height:0; display:flex; flex-direction:column; overflow:auto }
+  & .summon-action-dock { grid-area:2/2; padding:1em 1.5em }
+  & :is(.summon-payment-note,.payment-balance,.summon-dock-footer button) { font-size:1.28em; margin:0 }
+  & .summon-draw-actions { margin:.6em 0; gap:.25em }
+  & .summon-draw-actions button { min-height:4.6em; padding:.35em; font-size:1.35em }
+  & #artifact-draw:is([data-draw-pool=world],[data-draw-pool=gold]) { inset:0; overflow:visible }
+}
+
+#app #pages #page-gacha.active {
+  & .gb-title { inset:auto; width:max-content }
+  & .gb-feat-chip { height:5.7em }
+  & .gb-feat-chip img { object-position:center 15%; transform:scale(1.5); transform-origin:center 20% }
+  & .summon-draw-actions button.gbtn { background:var(--book-blue) center/100% 100% no-repeat; border:0; color:white; text-shadow:0 .08em .12em #243c50; box-shadow:none }
+  & .summon-draw-actions button.gbtn-gold { background-image:var(--book-gold) }
+  & .summon-draw-actions button.gbtn::before { content:none }
+  & .summon-draw-actions .gbtn .sub { font-size:.87em; color:inherit }
+  & #artifact-draw[data-draw-pool=gold] { background:url('../../../assets/ui/module-replica/handbook/terrace.webp') center/100% 100% no-repeat }
+  & .gl-shell:not(.gl-unavailable) { position:absolute; inset:0; max-width:none; margin:0; padding:0; border:none; background:none; box-shadow:none; font:inherit; color:inherit; overflow:visible }
+  & .gl-unavailable, & .sw-loading { margin:10% auto; max-width:65%; min-height:0; padding:3em; background:var(--sea-paper); color:inherit; font-size:1.6em }
+  & .gl-header { position:absolute; top:2.3%; right:40%; margin:0; z-index:3 }
+  & .gl-tabs { display:flex; position:absolute; left:5.7%; top:10%; height:8%; width:45%; gap:0; padding:0; margin:0; border:var(--sea-line); border-radius:2em; background:#fcf9eee8; box-shadow:var(--sea-shadow); overflow:visible; z-index:4 }
+  & .gl-tabs button { flex:1; min-height:0; padding:0; margin:0; font:700 1.72em/1 var(--sea-serif); color:inherit; border-radius:2em; white-space:nowrap; background:none; border:0 }
+  & .gl-tabs button[aria-current=page] { background:var(--sea-paper); box-shadow:var(--book-frame); color:#814d14 }
+  & .gl-tabs button span { color:#b7853a }
+  & .gl-icon-button, & .gl-tabs .gl-rules-link { border:var(--sea-line); background:#fffaf0; border-radius:50%; width:1.85em; height:1.85em; padding:0; font:700 1.85em/1 var(--sea-serif); color:inherit }
+  & .gl-tabs .gl-rules-link { position:absolute; top:5%; left:102% }
+  & .gl-machine-stage { position:absolute; inset:17% 52% 15% 4%; overflow:visible }
+  & .gl-machine-art { position:absolute; width:100%; height:100%; max-width:none; mask-image:none; mix-blend-mode:normal; filter:drop-shadow(0 .7em .45em #68442269) }
+  & .gl-max { display:flex; flex-direction:column; position:absolute; inset:24% 4.8% 31% 53%; padding:2.1em 3em; gap:1em; align-items:stretch; margin:0; justify-content:start; font:inherit }
+  & .gl-max small { font:900 2.28em/1.2 var(--sea-serif); color:inherit }
+  & .gl-max strong { display:flex; align-items:center; justify-content:center; gap:.35em; padding-bottom:.24em; font:900 4.6em/1.1 var(--sea-serif); color:#224958; border-bottom:1px solid #d3b785; letter-spacing:0 }
+  & .gl-max img { width:1.3em; height:1.3em }
+  & .gl-action-strip { display:grid; position:absolute; inset:50% 6% 34% 54%; padding:0; margin:0; border:none; background:none; grid-template-columns:1fr 1fr; gap:0; text-align:center }
+  & :is(.gl-attempts,.gl-reset) { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6em; height:100%; color:inherit; font:inherit }
+  & .gl-reset { border-left:1px solid #d3b785 }
+  & .gl-action-strip small { font:700 1.82em/1.1 var(--sea-serif); color:inherit }
+  & .gl-attempts strong { color:inherit; font:900 3.9em/1 var(--sea-serif) }
+  & .gl-attempts span { font:700 .48em/1 var(--sea-serif); color:inherit }
+  & .gl-reset b { font:900 2.86em/1.36 var(--sea-serif); color:inherit }
+  & .gl-pips,& .gl-draw b { display:none }
+  & .gl-action-strip .gl-draw { position:absolute; inset:135% 8% auto; height:102%; width:84%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.3em; padding:0; min-height:0; background:var(--book-gold) center/100% 100% no-repeat; box-shadow:none; border:0; color:white; font:inherit; text-shadow:0 .11em .25em #853b0b }
+  & .gl-draw>span { color:inherit; font:900 2.48em/1 var(--sea-serif) }
+  & .gl-draw small { font-size:1.6em }
+  & .gl-draw img { width:1.3em; height:1.3em }
+  & .gl-status { position:absolute; inset:89% 4% auto 53%; margin:0; min-height:0; font:700 1.35em/1.4 var(--sea-serif); color:#234460; text-shadow:0 0 .2em #fff; text-align:center }
+  & section.gl-panel { position:absolute; inset:20% 5% 4%; overflow:auto; padding:2em; margin:0 }
+}
+
+#reward-reveal.summon-spread {
+  width:73em; max-width:97vw; max-height:96dvh; font:700 var(--book-unit)/1.18 var(--sea-serif); background:var(--sea-paper); border:var(--sea-line); box-shadow:var(--book-frame); border-radius:2em;
+  &::backdrop { background:#1c40504f; backdrop-filter:blur(3px) }
+  & header { background:linear-gradient(100deg,#167b92,#215472 48%,#208fa3); padding:.72em; border-bottom:var(--sea-line) }
+  & h2 { font:900 3em/1.16 var(--sea-serif); margin:0; color:white; text-shadow:0 .05em .13em #123148 }
+  & header>span, & footer p { display:none }
+  & .reward-reveal-close { font-size:3.65em; right:.12em; top:.04em; width:1.3em; height:1.3em; padding:0; line-height:1; border:var(--sea-line); background:var(--sea-paper) }
+  & .reward-reveal-body { padding:1.75em 4.4em 1em }
+  & .reward-reveal-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.35em 1.9em }
+  & .reward-reveal-grid:has(:only-child) { grid-template-columns:14em; justify-content:center }
+  & .reward-reveal-item { --rank:#2974a5; padding:0 0 .55em; gap:.23em; border-radius:1.1em; border:1px solid color-mix(in srgb,var(--rank),white 40%); background:linear-gradient(white,color-mix(in srgb,var(--rank) 12%,white)); overflow:hidden }
+  & .reward-reveal-item>.item-icon[data-item-id^="shard:"] { --icon-size:100%; min-width:0; width:100%; height:auto; aspect-ratio:1.04; overflow:hidden }
+  & .reward-reveal-item>.item-icon .item-symbol { object-position:50% 6% }
+  & .reward-reveal-item:has([data-item-id^="shard:"])>b { font-size:1.42em; line-height:1.32 }
+  & .reward-reveal-item:has(.r-SSR,[data-item-quality=gold]) { --rank:#df9219; box-shadow:0 0 1em #f4be5d }
+  & .reward-reveal-item:has(.r-SR,[data-item-quality=purple]) { --rank:#8a43ae }
+  & .reward-character { border:none; border-radius:0 0 .85em .85em; width:100%; height:auto; aspect-ratio:1.04 }
+  & .reward-character img { transform:scale(1.48); transform-origin:center 20%; object-position:center 15% }
+  & .reward-character small { inset:0 auto auto 0; padding:.1em .33em; font:900 1.92em/1.1 Georgia; color:white; text-shadow:0 1px 2px #333; background:linear-gradient(125deg,var(--rank) 52%,transparent); border-radius:0 0 .7em 0 }
+  & .reward-reveal-item>b { font:900 1.63em/1.15 var(--sea-serif) }
+  & .reward-reveal-item>strong { font:700 1.6em/1.06 var(--sea-serif); color:var(--sea-ink) }
+  & .reward-new { position:absolute; right:0; top:8em; font-size:1.05em; background:#a84622; color:white; border-radius:.45em; padding:.2em }
+  & footer { padding:.6em; background:none }
+  & .reward-reveal-done { background:var(--book-gold) center/100% 100% no-repeat; padding:0; width:9em; height:2.6em; min-height:0; min-width:0; border:0; font:900 2.25em/1 var(--sea-serif); color:white; text-shadow:0 .08em .12em #a75806 }
+}
+
+#app #pages #page-gacha.active {
+  & .gl-draw>span { justify-content:center; text-align:center }
+  & .gl-machine-stage { inset:17% 54% 23% 4% }
+  & .gb-feat-chip img, & .sw-shard-prize img { object-position:center top; transform-origin:center top }
+  &:has(#artifact-draw[data-draw-pool=world]) .sea-funds { display:none }
+  &:has(.sw-overlay) .summon-masthead button { pointer-events:none }
+  & .sw-frame { position:absolute; inset:0; width:auto; max-width:none; background:none; padding:0; border:0; box-shadow:none; margin:0; color:inherit; font:inherit; overflow:hidden }
+  & :is(.sw-main,.sw-showcase,.sw-header,.sw-deadline,.sw-milestone-heading) { display:contents }
+  & :is(.sw-title,.sw-season,.sw-exit,.sw-summon-tip,.sw-board-note,.sw-milestone-heading>span,.sw-milestones .sw-chest-prize,.sw-receipt:empty) { display:none }
+  & .sw-wallet { position:absolute; left:24%; top:2.6%; z-index:3; background:#194b6dc9; color:white; padding:.18em .9em; border:none; font:700 1.8em/1.2 var(--sea-serif); border-radius:1.1em }
+  & .sw-wallet b { color:white }
+  & .sw-icon-button { position:absolute; top:2%; left:auto; right:18%; flex-direction:row; width:auto; min-height:0; height:6%; padding:0 1em; gap:.45em; transform:none; font-size:1.56em }
+  & .sw-handbook { right:8% }
+  & .sw-icon-button span { margin:0 }
+  & .sw-icon-button img { width:1.3em; height:1.3em }
+  & .sw-hero-art { inset:4% auto auto -4%; width:57%; height:96%; max-height:none; object-fit:contain; object-position:top center; mask-image:linear-gradient(black 76%,transparent 91%); filter:drop-shadow(0 0 .7em #fff4d4) }
+  & .sw-hero-caption { position:absolute; inset:54% auto auto 3%; width:auto }
+  & .sw-hero-caption .book-rarity { background:none; color:#ffe28a; font-size:1.28em; padding:0 }
+  & .sw-deadline>span,& .sw-deadline>strong { position:absolute; top:61.5%; color:#fff4cd; text-shadow:0 .08em .1em #1c272e; font:900 1.76em/1.5 var(--sea-serif); background:#3c354ac2; white-space:nowrap; padding:0 .55em; left:4%; width:13%; text-align:center; border-radius:1em 0 0 1em }
+  & .sw-deadline>strong { left:17%; width:auto; border-radius:0 1em 1em 0; font-variant-numeric:tabular-nums }
+  & .sw-summon-controls { position:absolute; background:none; padding:0; margin:0; inset:68% 50% 17% 4% }
+  & .sw-draw-buttons { gap:.6em; height:81%; justify-content:center }
+  & .sw-draw-button { height:100%; width:50%; min-height:0; background:var(--book-blue) center/100% 100% no-repeat; font:inherit; padding:0; box-shadow:none; border:0; color:white; text-shadow:0 .1em .16em #4a4133 }
+  & .sw-draw-10 { background-image:var(--book-gold); filter:none }
+  & .sw-draw-button b { font:900 2.12em/1.13 var(--sea-serif); letter-spacing:0 }
+  & .sw-draw-button span { font-size:1.4em; color:inherit }
+  & .sw-pull-note { color:white; text-shadow:0 .1em .23em #152544; font-size:1.2em; min-height:0; padding:0 .9em; background:#193d51b8; border-radius:1em; width:fit-content; margin:auto }
+  & .sw-board { position:static; display:flex; height:55%; width:45%; margin-left:52.2%; margin-top:0; padding:1em; transform:none }
+  & .sw-frame::before { content:''; display:block; height:20% }
+  & .sw-tabs { position:absolute; inset:12.6% 2.8% 79% 52.2%; margin:0; padding:0; gap:.35em; display:flex }
+  & .sw-tabs button { border:var(--sea-line); background:var(--sea-paper); min-height:0; border-radius:1em; font:900 1.9em/1 var(--sea-serif); padding:0; color:inherit }
+  & .sw-tabs button[aria-selected=true] { background:var(--tide); color:white; text-shadow:0 1px 3px #254658; box-shadow:inset 0 .1em .2em #ffedc582 }
+  & .sw-board-caption, & .sw-my-rank, & .sw-board-scroll { background:#e8f1f1; border-color:#c9d8d9; color:inherit }
+  & .sw-board-caption, & .sw-my-rank { min-height:0; padding:.6em .7em; font:700 1.44em/1.25 var(--sea-serif) }
+  & .sw-refresh, & .sw-refresh span { padding:0; font:inherit; color:inherit }
+  & .sw-ranking { padding:0; margin:0 }
+  & .sw-rank-row { gap:1.1em; min-height:6.3em; padding:.45em 1em; border-bottom:1px solid #ccbd9f8c }
+  & .sw-rank-row.is-self { background:#f4ddae97 }
+  & .sw-rank-badge { font:900 1.8em/1 var(--sea-serif); height:2.1em; width:2.1em; color:inherit }
+  & .sw-rank-badge.is-range { font-size:1.43em; width:2.6em }
+  & :is(.sw-player-name,.sw-tier-caption) { color:inherit; font:900 1.79em/1.3 var(--sea-serif) }
+  & .sw-rank-score { width:auto; color:inherit; background:none; font-size:1.34em; padding:0 }
+  & .sw-rank-score b { font-size:1.54em }
+  & .sw-empty { min-height:0; margin-top:3em; font-size:1.35em }
+  & .sw-shard-prize { font-size:1.52em; flex-direction:row-reverse; text-align:center; gap:1.35em }
+  & .sw-shard-prize img { width:5.1em; height:4.8em; border-radius:.65em; border:var(--sea-line) }
+  & .sw-shard-prize b { color:#6e420a; font-size:1.4em }
+  & .sw-my-rank { margin-top:.35em; background:#f8f6ec }
+  & .sw-my-rank b { color:#8a4f1d }
+  & .sw-gift, & .sw-history { position:absolute; inset:auto 4% 6% auto; z-index:6; font-size:1.42em; padding:0 .72em; height:7%; gap:.2em }
+  & .sw-history { inset:auto 2% 6% auto; height:36%; font-size:1.26em; padding:0 .72em; min-height:0 }
+  & .sw-gift { bottom:8.5%; height:5.2% }
+  & .sw-history i { background:#ef563e }
+  & .sw-milestones { display:flex; align-items:center; position:absolute; inset:83.7% 2% 1.5%; padding:0 15% 0 3%; margin:0; gap:2em; height:auto; overflow:visible }
+  & .sw-milestone-heading strong { font:900 1.95em/1 var(--sea-serif); color:#8a581b; white-space:nowrap }
+  & .sw-chest-track { flex:1; padding:0; margin:0 }
+  & .sw-progress { height:.9em; top:47%; inset-inline:10%; background:#d8e3e3 }
+  & .sw-progress i { background:linear-gradient(#ffe680,#c99132) }
+  & .sw-chests { display:flex; gap:0; justify-content:space-between; flex-wrap:nowrap }
+  & .sw-chest { font:inherit; color:inherit; padding:0; align-items:center; justify-content:center; flex:1; max-width:12em; gap:0; opacity:1 }
+  & .sw-chest>img { width:5.4em; height:4.8em }
+  & .sw-milestones .sw-chest { font-size:.9em }
+  & .sw-chest-points, & .sw-chest>strong { min-width:0; font:700 1.33em/1.12 var(--sea-serif); white-space:nowrap; padding:.15em .77em; border-radius:1.5em; background:#e6f1f1; color:inherit; border:1px solid #b8c4c1 }
+  & .sw-chest.is-ready>strong { background:linear-gradient(#ffe9b7,#ffbf54); color:#7b4517; border-color:#ddaf57 }
+  & .sw-chest.is-ready::after { top:23%; left:62%; background:#fa734e; width:.9em; height:.9em; border:1px solid #ffedbf }
+  & .sw-receipt, & .sw-status { position:absolute; z-index:4; inset:10% auto auto 4%; max-width:44%; max-height:14%; padding:.5em 1em; overflow:auto; font:700 1.26em/1.4 var(--sea-serif); color:inherit; background:var(--sea-paper); border-radius:1em }
+  & .sw-status { z-index:5 }
+  & .sw-overlay { background:#15395763; backdrop-filter:blur(.3em); padding:0; z-index:40 }
+  & .sw-dialog { width:58em; max-width:97vw; max-height:94dvh; font:inherit; padding:.35em; overflow:hidden }
+  & .sw-dialog header { padding:.72em 1em .72em 2em; background:linear-gradient(90deg,#dfeee9,#f9f4e5); border-radius:1.2em 1.2em 0 0 }
+  & .sw-dialog h3 { font:900 2.64em/1.2 var(--sea-serif); margin:0; color:inherit }
+  & .sw-close { width:4.3em; height:4.3em; font-size:1em; color:transparent; background:url('../../../assets/ui/module-replica/voyage/close.webp') center/contain no-repeat }
+  & .sw-dialog-scroll { padding:.9em 1.9em 1.35em }
+  & .sw-dialog h4 { font:900 1.96em/1.24 var(--sea-serif); margin:.3em 0; color:inherit }
+  & .sw-dialog p, & .sw-dialog summary { font:700 1.54em/1.55 var(--sea-serif); margin:0; color:inherit }
+  & .sw-dialog summary { padding:.6em 0 }
+  & .sw-dialog[data-panel=rules] { width:49em }
+  & .sw-dialog[data-panel=rules] header { background:none; padding:0 .45em 0 5em; border:none }
+  & .sw-dialog[data-panel=rules] h3 { background:var(--tide); color:white; border-radius:1em; font-size:2.25em; padding:.36em; border:var(--sea-line); text-align:center; margin:0 3em 0 1em }
+  & .sw-rule-list { margin-bottom:.6em }
+  & .sw-rule-list section { display:flex; align-items:center; gap:1.65em; padding:.9em .5em; border-bottom:1px solid #d4bc96 }
+  & .sw-rule-list img { width:5.5em; height:5.5em; object-fit:contain }
+  & .sw-known, & .sw-small-button { font:900 1.95em/1.3 var(--sea-serif); padding:.65em 2.8em; background:var(--book-gold) center/100% 100% no-repeat; text-shadow:0 .06em .14em #865017; color:white; border:0 }
+  & .sw-known { float:right }
+  & .sw-past-chests { display:flex; justify-content:space-around; gap:.6em; margin:.8em 0 }
+  & .sw-past-chests .sw-chest { flex:1 0 8.7em; max-width:15em; gap:.25em }
+  & .sw-past-chests img { width:6.6em; height:5.8em }
+  & .sw-chest-prize { min-height:0; white-space:normal; font-size:1.18em; color:inherit }
+  & .sw-past-chests strong { font-size:1.52em; padding:.35em 1em }
+}
+#reward-reveal.summon-spread .reward-character img { object-position:center top; transform-origin:50% 4% }
+
+#app #pages #page-gacha.active {
+  & .artifact-stage { display:flex; flex-direction:column; background:var(--sea-paper); border:var(--sea-line); box-shadow:var(--book-frame); color:inherit }
+  & .artifact-stage-header { position:absolute; inset:1em 1em auto auto; z-index:1 }
+  & .artifact-stage .summon-help { font-size:2em; height:2em; width:2em }
+  & .artifact-stage-copy { margin:0 }
+  & .artifact-stage-copy .stage-subtitle { font-size:1.55em }
+  & .artifact-stage-copy h2 { font:900 3.25em/1.12 var(--sea-serif); margin:.25em 0; color:var(--sea-ink) }
+  & .artifact-stage-copy p { font-size:1.55em }
+  & .artifact-altar { height:auto; min-height:0; margin:0; flex:1 }
+  & .altar-treasure { position:absolute; width:100%; height:90%; object-fit:contain }
+  & .altar-caption { font-size:1.7em; height:2.5em }
+  & .stage-wallet { margin:0; min-height:0; padding-top:1em; font-size:1.5em }
+  & .stage-wallet b { font-size:1.25em }
+  & .payment-row { margin:0 }
+  & .summon-draw-actions { grid-template-columns:1fr 1fr 1fr; gap:.4em }
+  & .summon-draw-actions.without-free { grid-template-columns:1fr 1fr }
+  & .summon-draw-actions button { font:700 1.63em/1.15 var(--sea-serif); letter-spacing:0; gap:.2em }
+  & .summon-free>span { display:none }
+  & .summon-free strong { font:inherit; letter-spacing:0 }
+  & .summon-free small { font-size:.75em }
+  & .summon-dock-footer { padding:0; font-size:1em; gap:.35em }
+  & .summon-dock-footer button { min-height:2.5em; padding:.25em; font-size:1.46em }
+}
+@media (orientation:portrait) {
+  #app #pages #page-gacha.active {
+    overflow:hidden;
+    & #gacha-pools { inset:10% 1% auto; width:98%; height:6.5% }
+    & #gacha-pools button { flex-direction:column; padding:0; gap:.16em; font-size:1.88em }
+    & #gacha-extra { inset:6.7% auto auto 1.5% }
+    & .summon-bonus>summary { font-size:1.65em; padding:.39em .72em; white-space:nowrap }
+    & .summon-bonus[open] { inset:0 auto auto 0; width:96vw; max-height:80dvh }
+    & #gacha-banner { inset:15% 0 47% 0; overflow:hidden }
+    & #gacha-banner-art { width:100%; height:168%; inset:3% 0 auto }
+    & #gacha-banner .gb-text { inset:auto 0 2% 3%; font-size:1.27em }
+    & #gacha-pity { inset:53% 3% auto; font-size:1.23em }
+    & #gacha-result { inset:59% 3% 14%; font-size:1.16em }
+    & .gacha-btns { inset:91% 2% 1% 2%; font-size:1.18em }
+    & .gacha-btns #btn-gacha-gold { height:43%; inset:auto 0 104% auto; font-size:1.48em }
+    & #artifact-draw { inset:17.5% 2% 1% }
+    & .artifact-experience { grid-template-columns:100%; grid-template-rows:minmax(34em,1.2fr) minmax(24em,1fr) auto; height:100% }
+    & .artifact-stage { grid-area:1/1 }
+    & #artifact-results { grid-area:2/1; font-size:1.25em }
+    & .summon-action-dock { grid-area:3/1; font-size:1.28em }
+    & #artifact-draw[data-draw-pool=gold] { background-size:auto 60%; background-position:25% top }
+    & .gl-header { right:30%; top:2% }
+    & .gl-tabs { inset:10% auto auto 2%; width:86%; height:5.5% }
+    & .gl-tabs button { font-size:2.1em }
+    & .gl-machine-stage { inset:15% 14% 52% 14% }
+    & .gl-max { inset:53% 5% 18%; font-size:1.15em }
+    & .gl-action-strip { inset:71% 7% 20%; font-size:1.15em }
+    & .gl-status { inset:94% 4% auto; font-size:1.8em }
+    & section.gl-panel { inset:17% 2% 2% }
+    & .sw-icon-button:not(.sw-gift) { top:1.8%; height:4%; right:29%; font-size:1.8em; padding:0 .8em }
+    & .sw-icon-button.sw-handbook { right:13% }
+    & .sw-wallet { top:7.7%; left:2.5%; font-size:2em }
+    & .sw-hero-art { inset:4% auto auto 4%; width:92%; height:51% }
+    & .sw-hero-caption { top:29% }
+    & .sw-deadline>span, & .sw-deadline>strong { top:33%; font-size:2em }
+    & .sw-deadline>span { padding:0; width:30%; left:3% }
+    & .sw-deadline>strong { left:33% }
+    & .sw-summon-controls { inset:37% 2% 52%; font-size:1.27em }
+    & .sw-frame::before { height:53.5% }
+    & .sw-board { width:96%; height:29%; margin-left:2%; font-size:1.2em }
+    & .sw-tabs { inset:48.6% 2% 46% }
+    & .sw-milestones { inset:83.4% 2% 1%; padding:5em .4em .3em; gap:0 }
+    & .sw-milestone-heading strong { position:absolute; inset:1em auto auto 1em }
+    & .sw-milestones .sw-chest { font-size:1.22em }
+    & .sw-gift,& .sw-history { font-size:1.82em; height:3%; bottom:13.2%; right:30% }
+    & .sw-gift { font-size:1.5em }
+    & .sw-history { inset:5% 2% auto auto; height:20% }
+    & .sw-dialog { font-size:1.24em }
+  }
+  #reward-reveal.summon-spread .reward-reveal-body { padding:1.5em }
+  #reward-reveal.summon-spread .reward-reveal-grid { gap:1em }
+}

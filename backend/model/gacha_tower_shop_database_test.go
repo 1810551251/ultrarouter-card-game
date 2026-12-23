@@ -16,7 +16,7 @@ import (
 
 func runGachaTowerShopMatrix(t *testing.T, now time.Time) {
 	t.Run("trial_shop_legacy_state_upgrade_keeps_material_limits", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		view, err := model.GetGachaTower(owner.Id, now)
 		require.NoError(t, err)
 		view.Save.Tower.ShopShards = nil // Released JSON has no hero shelf.
@@ -32,7 +32,7 @@ func runGachaTowerShopMatrix(t *testing.T, now time.Time) {
 		require.Equal(t, upgraded.Save.Tower.Bought, reloaded.Save.Tower.Bought)
 	})
 	t.Run("trial_shop_persistence_replay_rollover_and_atomicity", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		view, err := model.GetGachaTower(owner.Id, now)
 		require.NoError(t, err)
 		require.Len(t, view.Save.Tower.ShopShards, 4)
@@ -108,7 +108,7 @@ func runGachaTowerShopMatrix(t *testing.T, now time.Time) {
 		require.Empty(t, newView.Save.Tower.Bought)
 	})
 	t.Run("trial_shop_concurrent_purchases_cannot_exceed_limit", func(t *testing.T) {
-		owner := gachaUser(t)
+		owner := gachaVeteran(t, now)
 		view, err := model.GetGachaTower(owner.Id, now)
 		require.NoError(t, err)
 		var offer model.GachaShopItem

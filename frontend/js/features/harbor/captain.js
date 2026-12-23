@@ -15,8 +15,9 @@ function renderOnlineRewards() {
   panel.innerHTML = `<p>今日累计在线 <b>${view.minutes}</b> 分钟</p><progress aria-label="在线礼包进度" max="${maxMinutes}" value="${Math.min(maxMinutes,view.minutes)}"></progress>
     ${view.tiers.map(tier=>{
       const done = claimed.includes(tier.minutes), left = tier.minutes-view.minutes;
-      const reward = Object.entries(tier.resources).map(([key,value])=>key==='gold'?`金币 ×${formatCurrency(value)}`:`晋阶章 ×${value}`).join(' · ');
-      return `<div class="online-tier"><div><b>${tier.minutes} 分钟</b><small>${esc(reward)}</small></div><button type="button" class="gbtn gbtn-sm" data-online-minutes="${tier.minutes}" ${done||left>0||Store.mutationBusy?'disabled':''}><span>${done?'已领取':left>0?`还差 ${left} 分钟`:'领取'}</span></button></div>`;
+      const reward = Object.entries(tier.resources).map(([key,value])=>`${key==='gold'?'金币':Store.profile.items?.items?.[key]?.name || (key==='break_seal'?'晋阶章':key)} ×${key==='gold'?formatCurrency(value):value}`).join(' · ');
+      const icon = tier.resources.mat_r ? 'crystal' : tier.resources.gold ? 'gold' : 'seal';
+      return `<div class="online-tier"><div><b>${tier.minutes} 分钟</b><img src="assets/ui/items/${icon}.webp" alt=""><small>${esc(reward)}</small></div><button type="button" class="gbtn gbtn-sm" data-online-minutes="${tier.minutes}" ${done||left>0||Store.mutationBusy?'disabled':''}><span>${done?'已领取':left>0?`还差 ${left} 分钟`:'领取'}</span></button></div>`;
     }).join('')}<p>保持游戏在前台，每分钟同步一次。北京时间每日 00:00 重置，未领取的礼包不保留。</p>`;
   panel.onclick = async event=>{
     const button = event.target.closest('[data-online-minutes]');
@@ -32,7 +33,7 @@ function renderOnlineRewards() {
 function openOnlineRewards() {
   if (!requireGame()) return;
   if (!Store.profile?.online?.tiers?.length) return toast('在线时长待同步');
-  showModal(`<h3>在线礼包</h3><section id="online-rewards" class="online-rewards" data-epoch="${Store.sessionEpoch}"></section>`);
+  showModal(`<h3 data-marina="online">在线礼包</h3><section id="online-rewards" class="online-rewards" data-epoch="${Store.sessionEpoch}"></section>`);
   renderOnlineRewards();
 }
 
@@ -79,7 +80,7 @@ Object.assign(captainDestinations, {
   adventure:["page-adventure","去冒险"],
   relic:["page-stage","去元素裂隙"]
 });
-const captainXPSource = "每实际消耗 1 点体力，获得 1 点船长经验。每日任务还可领取额外经验。";
+const captainXPSource = "每实际消耗 1 点体力，获得 1 点船长经验。每日任务还可领取额外经验。每升一级，直接获得 10 点加上新等级对应的体力，可超过自然恢复上限。连续升级逐级累加。";
 
 function captainGrowth() {
   const captain = SAVE?.captain, rules = Store.profile?.captain_rules;
@@ -105,6 +106,7 @@ function captainIdentity() {
 }
 
 function captainPortrait(girl) {
+  if(SAVE?.almanac?.styles?.season_paper_avatar) return '<img src="assets/ui/items/season_paper_avatar.webp" alt="纸船">';
   return girl ? `<img src="${esc(girl.img)}" alt="">` : '<span class="ui-art" data-art="anchor" aria-hidden="true"></span>';
 }
 
@@ -115,7 +117,8 @@ function renderCaptainMast(growth) {
   document.getElementById("captain-home-name").textContent = identity.name;
   document.getElementById("captain-home-level").textContent = growth ? `Lv.${growth.level}` : "等级待同步";
   document.getElementById("captain-home-xp").innerHTML = captainMeter(growth);
-  const face = document.getElementById("captain-home-face"), portraitKey = identity.portrait?.id || "anchor";
+  const face = document.getElementById("captain-home-face"), portraitKey = SAVE.almanac?.styles?.season_paper_avatar ? 'paper' : identity.portrait?.id || "anchor";
+  face.classList.toggle('pier-frame',!!SAVE.almanac?.styles?.season_paper_frame);
   if (face.dataset.portrait !== portraitKey) { face.innerHTML = captainPortrait(identity.portrait); face.dataset.portrait = portraitKey; }
   document.getElementById("captain-home-sync").hidden = !!growth && (growth.full || growth.cost !== null && growth.xp !== null);
   if (typeof renderVoyageSummary === "function") renderVoyageSummary();
@@ -125,10 +128,12 @@ function openCaptainProfile(opener = document.activeElement) {
   if (!requireGame()) return;
   const identity = captainIdentity(), growth = captainGrowth(), ledger = typeof voyageLedger === "function" ? voyageLedger() : null, epoch = Store.sessionEpoch;
   const count = identity.collection?.length, size = count == null ? null : GIRLS.length;
-  const facts = [["玩家 ID",identity.id],["所属公会",identity.guild],["伙伴数量",count ?? "待同步"],["图鉴收藏率",size ? `${(count*100/size).toFixed(1)}%（${count}/${size}）` : "待同步"],["编队战力",Number.isSafeInteger(SAVE.power) ? SAVE.power.toLocaleString("zh-CN") : "待同步"],["当前体力",Number.isSafeInteger(SAVE.stamina) && Number.isSafeInteger(SAVE.staminaMax) ? `${SAVE.stamina} / ${SAVE.staminaMax}` : "待同步"],["主线副本星数",ledger ? `${ledger.stars} / ${ledger.maximum}` : "待同步"],["伙伴等级上限",growth ? `Lv.${growth.level}` : "待同步"]];
+  const facts = [["玩家 ID",identity.id],...(window.HarborAccess?.feature("fleet")===false ? [] : [["所属公会",identity.guild]]),["伙伴数量",count ?? "待同步"],["图鉴收藏率",size ? `${(count*100/size).toFixed(1)}%（${count}/${size}）` : "待同步"],["编队战力",Number.isSafeInteger(SAVE.power) ? SAVE.power.toLocaleString("zh-CN") : "待同步"],["当前体力",Number.isSafeInteger(SAVE.stamina) && Number.isSafeInteger(SAVE.staminaMax) ? `${SAVE.stamina} / ${SAVE.staminaMax}` : "待同步"],["主线副本星数",ledger ? `${ledger.stars} / ${ledger.maximum}` : "待同步"],["伙伴等级上限",growth ? `Lv.${growth.level}` : "待同步"]];
   const shortcuts = [["story","主线副本"],["chests","副本星级宝箱"],["journal","每日任务与体力"],["inbox","邮箱"],["redeem","兑换码"]];
-  showModal(`<h3>船长资料</h3><section class="captain-dossier" aria-label="船长个人资料"><header><span class="captain-portrait">${captainPortrait(identity.portrait)}</span><div><small>星霜港 · 船长档案</small><h4>${esc(identity.name)}</h4><b>${growth ? `Lv.${growth.level}` : "等级待同步"}</b></div></header><div class="captain-profile-meter">${captainMeter(growth)}</div><p>${captainXPSource}</p><dl>${facts.map(([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl><nav aria-label="船长快捷入口">${shortcuts.map(([target,label]) => `<button type="button" class="harbor-link" data-captain-dest="${target}">${label}</button>`).join("")}</nav>${!growth || !growth.full && (!growth.cost || growth.xp === null) ? '<footer>船长资料尚未完整同步。<button type="button" class="harbor-link" data-captain-profile-sync>同步船长资料</button></footer>' : ""}</section>`);
+  showModal(`<h3 data-marina="captain">船长资料</h3><section class="captain-dossier" aria-label="船长个人资料">${identity.portrait ? `<img class="profile-art" src="${esc(identity.portrait.battleImg || identity.portrait.img)}" alt="">` : ""}<header><span class="captain-portrait">${captainPortrait(identity.portrait)}</span><div><small>星霜港 · 船长档案</small><h4>${esc(identity.name)}</h4><b>${growth ? `Lv.${growth.level}` : "等级待同步"}</b></div></header><div class="captain-profile-meter">${captainMeter(growth)}</div><details><summary>经验来源</summary><p>${captainXPSource}</p></details><dl>${facts.map(([label,value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl><nav aria-label="船长快捷入口">${shortcuts.map(([target,label]) => `<button type="button" class="harbor-link" data-captain-dest="${target}"><img src="assets/ui/module-replica/${({story:"marina/ship",chests:"harbor/coffer",journal:"marina/scroll",inbox:"harbor/letter",redeem:"marina/gift"})[target]}.webp" alt="">${label}</button>`).join("")}</nav>${!growth || !growth.full && (!growth.cost || growth.xp === null) ? '<footer>船长资料尚未完整同步。<button type="button" class="harbor-link" data-captain-profile-sync>同步船长资料</button></footer>' : ""}</section>`);
   const panel = document.querySelector("#modal-box .captain-dossier"), close = document.querySelector("#modal-box .mb-close");
+  for(const [key,worn] of Object.entries(SAVE.almanac?.styles || {})) if(worn) panel.classList.add(key);
+  if(SAVE.almanac?.styles?.season_harbor_title) panel.querySelector('header small').textContent='万灯引航';
   panel.profileOpener = opener;
   close.addEventListener("click", () => { if (Store.sessionEpoch === epoch) opener?.focus?.({preventScroll:true}); },{once:true});
   close.focus();
@@ -170,7 +175,11 @@ function captainJournal() {
   const captain = SAVE?.captain, rules = Store.profile?.captain_rules, log = SAVE?.daily?.captain_log;
   if (!captain || !Array.isArray(rules?.tasks) || !Array.isArray(rules?.supplies) || !log?.supplies || !log.claimed || !log.progress) return null;
   const clock = new Date(Store.serverNow() + 8 * 3600000), day = SAVE.daily.date;
-  return { captain, rules, log, day, clock, hour:clock.getUTCHours(), current:day === clock.toISOString().slice(0,10) };
+  const byTask = {drill:"growth",wish:"growth",recruit:"gacha",mentor:"upgrade",outfit:"upgrade",ladder:"arena",bounty:"bounty",equipment:"weapon",skill:"skills",festival:"festival",artifact:"gems",supplies:"resources",adventure:"adventure",relic:"sigil"};
+  const tasks=rules.tasks.filter(task=>window.HarborAccess?.feature(byTask[task.id])!==false);
+  const maxPoints=tasks.reduce((total,task)=>total+(task.points||0),0);
+  const visibleRules={...rules,tasks,chests:rules.chests?.filter(c=>Number(c.id)<=maxPoints)};
+  return { captain, rules:visibleRules, log, day, clock, hour:clock.getUTCHours(), current:day === clock.toISOString().slice(0,10) };
 }
 
 function captainSupplyState(journal, supply) {
@@ -212,11 +221,11 @@ function captainOwnedHeroes() {
 function captainWorkshopTarget(taskId) {
   const heroes = captainOwnedHeroes(), gear = [], skills = [];
   for (const id of heroes) {
-    if (typeof atelierGearQuote === "function") for (const slot of Store.profile?.equipment?.slots || []) {
+    if (window.HarborAccess?.feature("weapon")!==false && typeof atelierGearQuote === "function") for (const slot of Store.profile?.equipment?.slots || []) {
       const quote = atelierGearQuote(id,slot.id);
       if (quote?.levelCost > 0) gear.push({id,tab:"weapon",slot:slot.id,ready:quote.canUpgrade});
     }
-    if (typeof trainingSkillQuote === "function") for (const line of ["normal","rage","passive"]) {
+    if (window.HarborAccess?.feature("skills")!==false && typeof trainingSkillQuote === "function") for (const line of ["normal","rage","passive"]) {
       const quote = trainingSkillQuote(id,line);
       if (quote && quote.learned < quote.cap) skills.push({id,tab:"training",panel:"skills",line,ready:quote.count > 0});
     }
@@ -230,10 +239,10 @@ function captainWorkshopTarget(taskId) {
   const ready = gear.find(target => target.ready) || skills.find(target => target.ready);
   if (ready) return ready;
   if (typeof trainingQuote === "function") for (const id of heroes) {
-    if (trainingQuote(id)?.canBreak) return {id,tab:"training",panel:"breakthrough"};
-    if (trainingQuote(id)?.canTrain) return {id,tab:"training",panel:"effort"};
+    if (window.HarborAccess?.feature("training")!==false && trainingQuote(id)?.canBreak) return {id,tab:"training",panel:"breakthrough"};
+    if (window.HarborAccess?.feature("effort")!==false && trainingQuote(id)?.canTrain) return {id,tab:"training",panel:"effort"};
   }
-  return gear[0] || skills[0] || (heroes[0] && {id:heroes[0],tab:"overview"});
+  return gear[0] || skills[0] || (heroes[0] && {id:heroes[0],tab:window.HarborAccess?.feature("overview")===false?"upgrade":"overview"});
 }
 
 function captainFocus(selector) {
@@ -266,7 +275,7 @@ function captainNavigateTask(id, journal) {
   if (!visit) return;
   if (id === "artifact" && typeof selectDrawPool === "function") {
     nav("page-gacha");
-    selectDrawPool(SAVE.daily?.artifact_free?.gem_ticket ? "chips" : "gems");
+    selectDrawPool(SAVE.daily?.artifact_free?.gem_ticket && window.HarborAccess?.feature("chips")!==false ? "chips" : "gems");
     return;
   }
   if (id === "supplies" || id === "relic") {
@@ -277,7 +286,8 @@ function captainNavigateTask(id, journal) {
   if (visit[0] === "page-stage") { captainOpenVoyage(); return; }
   if (["equipment","skill","outfit","mentor"].includes(id) && typeof openWorkshop === "function") {
     const hero = id === "mentor" && captainOwnedHeroes()[0];
-    const target = hero ? {id:hero,tab:"training",panel:"effort"} : captainWorkshopTarget(id);
+    const target = hero ? {id:hero,tab:"upgrade"} : captainWorkshopTarget(id);
+    if(target?.panel === "skills") target.tab="skills";
     if (!target) { nav("page-codex"); return; }
     if (typeof workshopRules === "function" && !workshopRules() || typeof workshopTabKeys === "function" && !workshopTabKeys().includes(target.tab)) {
       nav("page-growth");
@@ -301,12 +311,15 @@ function captainChests(journal) {
   if (!journal.rules.chests?.length) return "";
   const labels = {token:"代币",stamina_pack_30:"30体力礼包",limited_ticket:"限定券",gem_ticket:"宝石券",chip_ticket:"芯片券"};
   const points = captainPoints(journal), maximum = journal.rules.tasks.reduce((sum,task) => sum+(task.points || 0),0);
-  return `<section class="captain-chest-vault" aria-labelledby="captain-chests"><header class="mode-card-head"><div><p class="social-kicker">今日航务 · 积分奖励</p><h3 id="captain-chests">任务积分宝箱 · ${points}/${maximum}</h3></div><span class="captain-vault-total"><b>${points}</b> 今日积分</span></header><progress class="captain-points-meter" aria-label="每日任务积分" value="${points}" max="${maximum}"></progress><div class="reward-chest-grid" tabindex="0" role="group" aria-label="每日积分宝箱">${journal.rules.chests.map((chest,index) => {
+  return `<section class="log-vault" aria-labelledby="captain-chests">
+    <h3 class="port-label" id="captain-chests">任务积分　<b>${points}</b>/${maximum}</h3>
+    <progress aria-label="每日任务积分" value="${points}" max="${maximum || 1}"></progress>
+    <div class="log-chests" role="group" aria-label="每日积分宝箱">${journal.rules.chests.map((chest,index) => {
     const taken = journal.log.chests?.[chest.id], ready = captainChestReady(journal,chest);
     const rewards = Object.entries(chest.resources).map(([id,count]) => ({name:Store.profile?.items?.items?.[id]?.name || labels[id] || id,count}));
-    return rewardChestCard({title:`${chest.points} 积分宝箱`,threshold:`${chest.points} 积分`,tier:index+1,state:taken ? "claimed" : ready ? "ready" : "locked",rewards,
+    return journalChest({title:`${chest.points} 积分`,threshold:ready ? "领取" : "",tier:index+1,state:taken ? "claimed" : ready ? "ready" : "locked",rewards,
       status:taken ? "已领取" : ready ? "领取宝箱" : !journal.current ? "待同步" : points < chest.points ? `还差 ${chest.points-points} 积分` : "奖励已达持有上限",attributes:{"data-captain-chest":chest.id}});
-  }).join("")}</div><p class="captain-vault-note">最高奖励需要 ${journal.rules.chests.at(-1).points} 分。可按材料缺口选做任务，每日北京时间 00:00 重置。</p></section>`;
+  }).join("")}</div></section>`;
 }
 
 function captainWatchBoundary(journal) {
@@ -346,37 +359,56 @@ function renderCaptain() {
   const body = document.getElementById("captain-body");
   if (!body || !Store.ready()) return;
   const journal = captainJournal();
-  const syncButton = '<button type="button" class="gbtn gbtn-sm" data-captain-sync><span>同步日志</span></button>';
+  const syncButton = '<button type="button" class="port-mini" data-captain-sync>同步日志</button>';
+  const header = typeof expeditionHeader === 'function' ? expeditionHeader('船长日志', `onclick="nav('page-home')"`, '',
+    `<button class="port-level" onclick="openCaptainProfile(this)">Lv.${SAVE.captain?.level || '—'}</button>
+    <button class="port-mini" onclick="nav('page-festival')">港口活动 ›</button>`) : '';
+  const offset = body.dataset.captainDay === journal?.day ? body.querySelector('.log-list')?.scrollTop || 0 : 0;
   body.onclick = captainJournalClick;
   body.dataset.captainDay = journal?.day || "";
   body.dataset.captainEpoch = String(Store.sessionEpoch);
   body.dataset.captainOwner = captainOwner();
-  if (!journal) { body.innerHTML = `<p>当前服务器尚未提供今日任务和时段体力记录。</p>${syncButton}`; return; }
-  const {captain,rules,log,day,current} = journal;
+  if (!journal) { body.innerHTML = `${header}<div class="port-wait">当前服务器尚未提供今日任务和时段体力记录。${syncButton}</div>`; return; }
+  const {rules,log,current} = journal;
   const claimable = captainTasksReady(journal) + (rules.chests || []).filter(chest => captainChestReady(journal, chest)).length;
   const claiming = captainClaimBatch?.epoch === Store.sessionEpoch;
   const claimed = rules.tasks.filter(task => log.claimed[task.id]).length;
   const completed = rules.tasks.filter(task => (log.progress[task.id] || 0) >= task.target).length;
-  body.innerHTML = `<section class="captain-passport"><div><p class="social-kicker">航籍 · ${esc(day)}</p><h3>船长 Lv.${esc(captain.level)}</h3><p>伙伴等级上限 <b>Lv.${esc(captain.level)}</b></p></div><div class="captain-xp">${captainMeter(captainGrowth())}<small>${captainXPSource}</small></div></section>
-    <section class="captain-supplies" aria-labelledby="captain-galley"><header class="mode-card-head"><div><p class="social-kicker">北京时间 · 时段内直接领取 · 满体力亦可收取</p><h3 id="captain-galley">航海厨房</h3></div>${syncButton}</header>
-    ${!current ? '<p role="status">已进入新的航海日，同步后可查看今日航务。</p>' : ""}<div class="captain-meals">${rules.supplies.map(slot => {
-      const status = captainSupplyState(journal,slot), open = status === "领取体力";
-      return `<article class="captain-meal" data-supply-state="${open ? "ready" : "closed"}"><small>${String(slot.start).padStart(2,"0")}:00–${String(slot.end).padStart(2,"0")}:00</small><h4>${esc(slot.name)}</h4><p>体力 +${slot.stamina}</p><button type="button" class="stamina-claim-icon" aria-label="${esc(slot.name)}：${status}，体力 +${slot.stamina}" title="${status}" data-captain-supply="${esc(slot.id)}" ${open ? "" : "disabled"}><img src="assets/ui/stage2/hud-stamina-plus.webp" alt=""><span>${status}</span></button></article>`;
-    }).join("")}</div></section>${captainChests(journal)}
-    <section class="captain-duties" aria-labelledby="captain-orders"><header class="mode-card-head"><div><p class="social-kicker">已完成 ${completed}/${rules.tasks.length} · 已领奖 ${claimed}/${rules.tasks.length}</p><h3 id="captain-orders">每日任务</h3></div><button type="button" class="gbtn gbtn-gold" data-captain-claim-all ${claimable && !claiming ? '' : 'disabled'}><span>${claiming ? '正在领取…' : `一键领取${claimable ? `（${claimable}）` : ''}`}</span><span class="sub">已完成任务与积分宝箱</span></button></header>${rules.tasks.map(task => {
+  const icons = {rollcall:'house',voyage:'blades',drill:'wheel',wish:'crown',outfit:'cargo',ladder:'cup',bounty:'points',equipment:'hammer',skill:'book',festival:'calendar',recruit:'ship',mentor:'journal',artifact:'points',supplies:'cargo',adventure:'castle',relic:'clock'};
+  body.innerHTML = `${header}<div class="log-book">
+    <section class="log-side port-paper">
+      <header><h3 class="port-label">今日补给</h3>${syncButton}</header>
+      ${!current ? '<p role="status">已进入新的航海日，同步后可查看今日航务。</p>' : ''}
+      <div class="log-meals">${rules.supplies.map(slot => {
+        const status = captainSupplyState(journal,slot), open = status === '领取体力';
+        return `<button type="button" data-captain-supply="${esc(slot.id)}" ${open ? '' : 'disabled'} title="北京时间 · ${esc(slot.name)} · ${status}">
+          ${String(slot.start).padStart(2,'0')}:00–${String(slot.end).padStart(2,'0')}:00
+          <img src="assets/ui/items/stamina.webp" alt=""><b>体力 ×${slot.stamina}</b><small>${status}</small></button>`;
+      }).join('')}</div>${captainChests(journal)}
+    </section>
+    <section class="log-orders port-paper" aria-labelledby="captain-orders">
+      <h3 id="captain-orders" class="port-label" title="已领奖 ${claimed}/${rules.tasks.length}">每日任务　${completed} / ${rules.tasks.length}</h3>
+      <div class="log-list" tabindex="0">${rules.tasks.map(task => {
       const progress = log.progress[task.id] || 0, taken = log.claimed[task.id], ready = captainTaskReady(journal, task);
       const destination = progress < task.target && !taken && current && captainTaskDestination(task.id, log);
       const label = taken ? "已领取" : ready ? "领取奖励" : destination ? destination[1] : !current ? "待同步" : progress >= task.target ? "金币已达持有上限" : "进行中";
-      const icons = {rollcall:"⚑",voyage:"⚓",drill:"⚔",wish:"✧",outfit:"✦",ladder:"♜",equipment:"⚒",skill:"✎",festival:"❖"};
-      return `<article class="captain-duty" data-captain-duty="${esc(task.id)}" data-duty-state="${taken ? "claimed" : ready ? "ready" : "active"}"><span class="captain-duty-icon" aria-hidden="true">${icons[task.id] || "✦"}</span><div class="captain-duty-copy"><h4>${esc(task.name)} <small>${progress}/${task.target}</small></h4><p>${esc(task.goal)}</p><div class="captain-duty-rewards"><small>船长经验 +${task.xp} · 金币 +${task.gold}</small>${task.points ? `<b>积分 +${task.points}</b>` : ""}</div><progress aria-label="${esc(task.name)}进度" value="${Math.min(progress,task.target)}" max="${task.target}"></progress></div><button type="button" class="gbtn gbtn-sm${ready ? " gbtn-primary" : ""}" ${destination ? `data-captain-visit="${esc(task.id)}"` : `data-captain-task="${esc(task.id)}"`} ${ready || destination ? "" : "disabled"}><span>${label}</span></button></article>`;
-    }).join("")}</section>`;
+      return `<article class="log-duty" data-captain-duty="${esc(task.id)}" data-duty-state="${taken ? 'claimed' : ready ? 'ready' : 'active'}">
+        <img src="assets/ui/module-replica/port/${icons[task.id] || 'points'}.webp" alt="">
+        <div><h4>${esc(task.name)}　<small>${progress} / ${task.target}</small></h4><p>${esc(task.goal)}</p></div>
+        <div class="log-pay"><span><img src="assets/ui/items/gold.webp" alt="金币">${task.gold}</span><small>经验 +${task.xp}<br>积分 +${task.points || 0}</small></div>
+        <button type="button" class="port-btn ${ready ? 'sun' : ''}" ${destination ? `data-captain-visit="${esc(task.id)}"` : `data-captain-task="${esc(task.id)}"`} ${ready || destination ? '' : 'disabled'}>${label}</button>
+      </article>`;
+    }).join('')}</div></section></div>
+    <div class="log-foot"><div class="captain-xp" title="${captainXPSource}">${captainMeter(captainGrowth())}</div>
+    <button type="button" class="port-btn sun" data-captain-claim-all ${claimable && !claiming ? '' : 'disabled'}><img src="assets/ui/module-replica/port/bolt.webp" alt="">${claiming ? '正在领取…' : `一键领取（${claimable}）`}</button></div>`;
+  body.querySelector('.log-list').scrollTop = offset;
   captainWatchBoundary(journal);
   if (claiming) body.querySelectorAll('button').forEach(button => { button.disabled = true; });
 }
 
 async function captainJournalClick(event) {
   const button = event.target.closest("button");
-  if (!button || button.disabled || !Store.ready()) return;
+  if (!button?.matches('[data-captain-sync],[data-captain-claim-all],[data-captain-visit],[data-captain-chest],[data-captain-supply],[data-captain-task]') || button.disabled || !Store.ready()) return;
   const epoch = Store.sessionEpoch, journal = captainJournal();
   const body = button.closest("#captain-body");
   const owner = captainOwner();

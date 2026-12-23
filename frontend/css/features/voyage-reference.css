@@ -1,0 +1,417 @@
+/* Voyage, dungeons and squad deployment share the same illustrated controls. */
+:root {
+  --sea-u:min(1vw,1.78dvh);
+  --sea-ink:#173f60;
+  --sea-serif:Georgia,"STZhongsong","SimSun",serif;
+  --sea-label:url("../../../assets/ui/module-replica/voyage/label.webp");
+  --sea-paper:linear-gradient(130deg,#fffdf6,#faf6ef 55%,#f9edd8);
+  --sea-line:1px solid #c9a46e;
+  --sea-shadow:0 .18em .35em #23364c4a;
+}
+.sea-icon { display:inline-block; width:1.25em; height:1.25em; flex:none; vertical-align:middle; background:center/contain no-repeat }
+.si-compass { background-image:url("../../../assets/ui/module-replica/voyage/compass.webp") }
+.si-coin { background-image:url("../../../assets/ui/module-replica/voyage/coin.webp") }
+.si-gem { background-image:url("../../../assets/ui/module-replica/voyage/gem.webp") }
+.si-blades { background-image:url("../../../assets/ui/module-replica/voyage/blades.webp") }
+.si-home { background-image:url("../../../assets/ui/module-replica/voyage/home.webp") }
+.si-bolt { background-image:url("../../../assets/ui/module-replica/voyage/bolt.webp") }
+.si-star { background-image:url("../../../assets/ui/module-replica/voyage/star.webp") }
+.si-helm { background-image:url("../../../assets/ui/module-replica/voyage/helm.webp") }
+.sea-hud,.sea-balances,.sea-funds,.sea-loot,.sea-actions,.sea-btn,.sea-tier-commands,.sea-links { display:flex; align-items:center; justify-content:center }
+.sea-hud { position:absolute; z-index:5; inset:1% 1.4% auto 1%; height:10%; justify-content:start; font:700 1.85em/1 var(--sea-serif); color:white; text-shadow:0 .05em .12em #143853 }
+.sea-hud strong { min-width:9.8em; max-width:43%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:.86em 1.7em .86em 2em; margin-left:-1em; text-align:center; background:url("../../../assets/ui/module-replica/voyage/ribbon.webp") center/100% 100% no-repeat }
+.sea-sub { font-size:.8em; color:#fff6cd; margin-left:.6em }
+.sea-hud button,.sea-links button,.sea-cost { font:inherit; color:inherit; border:0; padding:0; cursor:pointer; background:none; text-shadow:inherit }
+.sea-hud .sea-back,.sea-hud .sea-home { height:100%; width:auto; aspect-ratio:1; position:relative; z-index:1; background:url("../../../assets/ui/module-replica/voyage/back.webp") center/contain no-repeat; filter:drop-shadow(0 2px 2px #14395460) }
+.sea-hud .sea-home { background-image:url("../../../assets/ui/module-replica/voyage/home.webp"); height:88% }
+.sea-balances { margin-left:auto; gap:.85em; margin-right:2.2em }
+.sea-hud .sea-funds,.sea-cost { background:linear-gradient(90deg,#0e3e5bea,#164262a8); gap:.35em; height:1.6em; border-radius:2em; min-width:7.5em; font-size:.94em }
+.sea-funds .sea-icon { height:1.85em; width:1.85em; margin-right:auto; margin-left:-.25em }
+.sea-funds span,.sea-cost span { font:700 1.15em/1.28 sans-serif; color:#fff8da; width:1.36em; border-radius:50%; background:#4882abc4; border:var(--sea-line) }
+.sea-paper { background:var(--sea-paper); border:var(--sea-line); border-radius:1em; color:var(--sea-ink); box-shadow:inset 0 0 0 .18em #fff9eb,inset 0 0 0 .25em #d5b98c96,var(--sea-shadow) }
+.sea-btn, #modal-box .stage-launch:not(.is-preparing)>button,.stage-launch.is-preparing>[data-stage-confirm] {
+  box-sizing:border-box; border:none; padding:0 .8em; gap:.25em; margin:0; background:transparent url("../../../assets/ui/module-replica/voyage/amber.webp") center/100% 100% no-repeat; cursor:pointer;
+  color:#fff; font:700 2.28em/1 var(--sea-serif); text-shadow:0 .06em .12em #924014bf; filter:drop-shadow(0 .11em .08em #293e554f); white-space:nowrap;
+}
+.sea-btn.blue,#modal-box .stage-launch:not(.is-preparing)>button[data-voy-toggle] { background-image:url("../../../assets/ui/module-replica/voyage/azure.webp"); text-shadow:0 .06em .12em #034760 }
+.sea-btn.ivory,.voy-sweep-buttons button { background-image:url("../../../assets/ui/module-replica/voyage/ivory.webp"); color:var(--sea-ink); text-shadow:none }
+.sea-btn:enabled:hover,.sea-hud button:hover,.sea-card:hover .sea-btn { filter:brightness(1.1) drop-shadow(0 0 .18em #ffed92) }
+.sea-btn:disabled,#modal-box .stage-launch>button:disabled { opacity:.7; cursor:not-allowed; filter:saturate(.4) }
+
+/* Route markers share the canvas coordinate system. All chapters use the same illustrated sea. */
+#voyage-map { --screen-pad:1.6em; --map-safe-side:2.8%; --map-safe-top:8%; --map-safe-bottom:16% }
+#voyage-map:not([hidden]) { font:700 var(--sea-u)/1.24 "Microsoft YaHei",sans-serif }
+#seaMap .voyage-world .voyage-atmosphere { box-shadow:none; background:linear-gradient(#a1d7fa36,#07569128) }
+#seaMap .voyage-compass,#voyage-map .map-panel:after { display:none }
+#seaMap .voyage-world .voyage-node { width:16%; height:30%; top:auto; justify-content:flex-end; transform:translate(-50%,-54%); padding:0; font-size:inherit; background:none; box-shadow:none; border:0 }
+#seaMap .voyage-world .voyage-node-marker,#seaMap .voyage-world .voyage-node-portrait { display:none }
+#seaMap .voyage-island { inset:auto 50% 16% auto; transform:translateX(50%); width:93%; height:77%; object-fit:fill; z-index:-1; filter:drop-shadow(0 .6em .35em #06456788); transition:scale .2s; transform-origin:right bottom }
+#seaMap .is-locked .voyage-island { filter:grayscale(.6) drop-shadow(0 .5em .35em #06456788); opacity:.85 }
+#seaMap .voyage-world .is-locked:after { content:''; position:absolute; top:30%; left:50%; transform:translateX(-50%); background:#183d59c9 url("../../../assets/gen/ui-lock.webp") center/78% no-repeat; border-radius:50%; border:var(--sea-line); width:3.2em; height:3.2em; box-shadow:var(--sea-shadow) }
+#seaMap .voyage-world .is-boss .voyage-node-marker { display:block; width:3em; height:2.7em; background:url("../../../assets/ui/module-replica/voyage/crown.webp") center/contain no-repeat; color:transparent; text-shadow:none; overflow:hidden; bottom:88%; font-size:inherit }
+#seaMap .is-boss .voyage-node-marker .ui-art { display:none }
+#seaMap .voyage-world .voyage-node:before { top:auto; bottom:13%; height:40%; width:91%; border:3px solid #ffef9a; box-shadow:0 0 .9em .28em #ffcf52,inset 0 0 1em #fff68e; z-index:-2 }
+#seaMap .voyage-node:is(:hover,.is-selected) .voyage-island { filter:drop-shadow(0 0 .6em #fff490); scale:1.05 }
+#seaMap .voyage-world .voyage-node-label { margin:0; padding:.43em .95em; color:#23455e; background:var(--sea-label) center/100% 100% no-repeat; font-size:max(10px,1.23em); font-weight:700; line-height:1.25; border:none; text-shadow:0 1px #fff; max-width:108%; min-width:5.8em; text-overflow:ellipsis; overflow:hidden; filter:drop-shadow(0 2px 2px #163b6277); box-shadow:none }
+#seaMap .voyage-world .voyage-node-stars { margin:0; font-size:max(10px,1.23em); min-width:5.6em; background:#15385270; padding:.15em 0; border-radius:2em; gap:.1em }
+#seaMap .voyage-world .voyage-node-stars span { display:inline-block; color:transparent; text-shadow:none; width:1em; height:1em; background:url("../../../assets/ui/module-replica/voyage/star.webp") center/contain no-repeat }
+#seaMap .voyage-node-stars span:not(.earned) { opacity:.5; filter:grayscale(1) }
+/* Short routes leave extra space for larger islands and the two boss portraits. */
+#seaMap .short-route .voyage-node { width:21%; height:40% }
+#seaMap .short-route .voyage-node-label { font-size:max(11px,1.42em) }
+#seaMap .voyage-world .voyage-node-duo {
+  display:flex; position:absolute; left:50%; bottom:88%; transform:translateX(-50%); gap:3.2em;
+  width:auto; height:auto; padding:0; border:0; box-shadow:none; background:none; pointer-events:none;
+}
+#seaMap .voyage-node-duo img { width:3.2em; height:3.2em; border-radius:50%; background:var(--sea-paper); border:2px solid #ebc67c; box-shadow:var(--sea-shadow); object-fit:cover }
+#seaMap .voyage-node-duo :is(.voyage-node-lock,.voyage-node-index),#seaMap .voyage-node-duo::after { display:none }
+#seaMap [data-environment="night"] .voyage-ocean { filter:hue-rotate(22deg) brightness(.75) }
+#seaMap [data-environment="wetland"] .voyage-ocean { filter:hue-rotate(-12deg) }
+#voyage-map .map-panel .map-back { top:2%; left:1.5%; width:3.55em; height:3.55em; font-size:inherit; background:#f9f1de; border-radius:50%; border:var(--sea-line); box-shadow:var(--sea-shadow) }
+#voyage-map .map-back .icon { filter:brightness(.4); width:1.7em; height:1.7em }
+#voyage-map .map-panel .map-status { top:2.5%; left:6.2%; height:3em; gap:.6em; max-width:49% }
+#voyage-map .map-status .map-pill { background:var(--sea-label) center/100% 100% no-repeat; padding:.7em 1.5em; gap:.45em }
+#voyage-map .map-pill b { color:var(--sea-ink); font-size:1.44em; font-weight:bold }
+#voyage-map .map-pill small,#voyage-map #wallet .resource-name { display:none }
+#voyage-map #wallet { top:2.7%; right:1.6%; height:auto; gap:.3em; padding:0; border:0; min-height:0; background:none; box-shadow:none; backdrop-filter:none }
+#voyage-map #wallet .wallet-item,#voyage-map .map-star-count { display:flex; align-items:center; padding:0 1em; height:2.7em; gap:.4em; color:white; background:#24395695; border:1px solid #dbc699; border-radius:3em; font-size:inherit; min-height:0 }
+#voyage-map #wallet b,#voyage-map .map-star-count,#voyage-map .map-star-count small { font-size:1.23em; color:white; font-weight:bold }
+#voyage-map .map-star-count { height:2.2em }
+#voyage-map .map-star-count small { font-size:1em }
+#voyage-map #wallet .wallet-plus { width:1.4em; height:1.4em; font-size:1.22em; color:#fff8d8; background:#26476399 }
+#voyage-map #wallet .icon,#voyage-map .map-pill .icon,#voyage-map .difficulty-tab>.icon,#voyage-map .map-star-count .icon { width:1.55em; height:1.55em; margin:0 }
+#voyage-map [data-art=coin],#voyage-map [data-art=token],#voyage-map [data-art=star],#voyage-map [data-art=compass-map],#voyage-map [data-art=swords] { background:center/contain no-repeat }
+#voyage-map [data-art=coin] { background-image:url("../../../assets/ui/module-replica/voyage/coin.webp") }
+#voyage-map [data-art=token] { background-image:url("../../../assets/ui/module-replica/voyage/gem.webp") }
+#voyage-map [data-art=star] { background-image:url("../../../assets/ui/module-replica/voyage/star.webp") }
+#voyage-map [data-art=compass-map] { background-image:url("../../../assets/ui/module-replica/voyage/compass.webp") }
+#voyage-map [data-art=swords] { background-image:url("../../../assets/ui/module-replica/voyage/blades.webp") }
+#voyage-map .map-chapter-controls { inset:43% 0 auto; transform:none; pointer-events:none }
+#voyage-map .chapter-step { position:absolute; right:.55em; width:3em; height:5em; font-size:inherit; pointer-events:auto; background:#213f5aab; border:var(--sea-line); border-radius:.8em }
+#voyage-map .chapter-step-prev { left:.55em; right:auto }
+#voyage-map .map-bottom-layer { min-height:0; padding:1.4em 1.8em; background:none }
+#voyage-map #difficultyNav { margin-bottom:1.6em; padding:0; gap:0; border-radius:3em; border:var(--sea-line); background:#223b5c99; min-height:0 }
+#voyage-map .difficulty-tab { font-size:1.35em; color:#fff8e6; min-height:0; padding:0; width:7.35em; height:2.8em; font-weight:bold; gap:.45em; text-shadow:0 2px 2px #152c39 }
+#voyage-map .difficulty-tab.active { background:url("../../../assets/ui/module-replica/voyage/azure.webp") center/100% 100% no-repeat; border:none; box-shadow:none }
+#voyage-map #starRewards { width:30em; margin:0; padding:.7em 1.2em .5em; background:#163958c2; border:var(--sea-line); box-shadow:inset 0 0 0 3px #accaeb33; border-radius:1em }
+#starRewards .star-top { margin:0 }
+#starRewards .star-top :is(h2,span,small,b) { font-size:1.14em; font-weight:bold; color:#fffae9 }
+#starRewards .star-top span :is(b,small) { font-size:1em }
+#starRewards .chest-grid { margin:0; gap:0 }
+#starRewards .chest-button { position:relative; gap:.3em; padding:0 0 1.65em; font-size:inherit; color:#fff; min-height:0 }
+#starRewards .chest-button b { color:white; font-size:1.14em }
+#starRewards .chest-art { width:3.8em; height:3.8em; background:none }
+#starRewards .chest-button small { position:absolute; inset:auto 0 0; text-align:center; color:#fff8d6; font-size:1.06em; white-space:nowrap }
+#starRewards .star-track { position:absolute; left:5%; bottom:2.35em; width:90%; height:2px; margin:0; accent-color:#6ae1c0 }
+
+
+/* The cards and tier selector use the server's group and stage order. */
+.sea-resources { position:absolute; inset:0; overflow:hidden; color:var(--sea-ink); background:url("../../../assets/ui/module-replica/voyage/harbor.webp") center/cover; font:700 var(--sea-u)/1.2 var(--sea-serif) }
+.sea-resources .menu-grid { position:absolute; inset:16.7% 4% 15%; display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 3.9em) / 4); gap:1.3em; padding:1em; overflow:auto hidden; user-select:none; scrollbar-width:none; overscroll-behavior:contain; cursor:grab; scroll-snap-type:x proximity }
+.sea-resources .menu-grid.is-dragging { scroll-snap-type:none; cursor:grabbing }
+.sea-card { scroll-snap-align:start; scroll-margin:1em; position:relative; min-width:0; display:grid; grid-template-rows:58% 12% 15% 15%; align-items:center; justify-items:center; padding:0; margin:0; font:inherit; overflow:hidden; border-radius:3.4em .9em 1.6em; cursor:pointer; box-shadow:var(--sea-shadow),inset 0 0 0 .24em #fff6e1,inset 0 0 0 .34em #d1b888 }
+.sea-card:is(:hover,:focus-visible),.menu-grid:not(:hover,:focus-within) .sea-card:first-child { box-shadow:0 0 0 .19em #ffeb9c,0 0 1em .3em #ffda69,inset 0 0 1em #ffd064; outline:2px solid #fff }
+.sea-card-art { position:relative; overflow:hidden; align-self:stretch; width:100%; background:linear-gradient(130deg,#bef4de99,#ffe7bc77),url("../../../assets/ui/module-replica/voyage/harbor.webp") 64% center/cover; border-bottom:var(--sea-line) }
+.sea-card:nth-child(2n) .sea-card-art { background-position:24% center; background-blend-mode:soft-light }
+.sea-card:nth-child(3n) .sea-card-art { background:linear-gradient(115deg,#bd91ac99,#e6c89655),url("../../../assets/ui/module-replica/voyage/court.webp") center/cover }
+.sea-card:nth-child(4n) .sea-card-art { background:linear-gradient(125deg,#fff7e9c9,#ffb37696),url("../../../assets/ui/module-replica/voyage/sanctuary.webp") center/cover }
+.sea-card-art img { position:absolute; top:-5%; left:-6%; width:112%; height:auto; pointer-events:none; filter:drop-shadow(0 .1em .15em #48332566) }
+.sea-card .sea-badge,.sea-help,.sea-card strong { background:var(--sea-label) center/100% 100% no-repeat; filter:drop-shadow(var(--sea-shadow)); padding:.55em 1em; white-space:nowrap }
+.sea-card .sea-badge { position:absolute; top:.22em; right:0; font-size:1.22em }
+.sea-card strong { position:absolute; top:58%; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; gap:.22em; font-size:1.94em; max-width:100%; min-width:78%; padding:.52em .8em }
+.sea-drop-title { align-self:end; font-size:1.35em; margin-bottom:.08em }
+.sea-drop-title:before,.sea-drop-title:after { content:'✧'; color:#cb9955; margin:0 .85em }
+.sea-copy { grid-row:2/4; margin:1.7em 1em 0; font-size:1.25em; line-height:1.55 }
+.sea-card .sea-btn { width:88%; height:88%; font-size:1.85em }
+.sea-resources .sea-loot { gap:.85em; --sea-item:4.6em; max-width:97%; overflow:auto hidden; justify-content:safe center; scrollbar-width:thin }
+.sea-resources .sea-card .item-count { display:none }
+.sea-resources .sea-help,.sea-resources [data-resource-scroll] { position:absolute; right:4%; top:10%; cursor:pointer; font:700 1.4em/1 var(--sea-serif); color:var(--sea-ink); border:none }
+.sea-resources [data-resource-scroll] { top:49%; right:.35%; background:#fff9ee; border-radius:50%; font-size:4em; width:1.1em; line-height:.86; padding-bottom:.12em; border:var(--sea-line); color:#bc9154; box-shadow:var(--sea-shadow) }
+.sea-resources [data-resource-scroll="-1"] { left:.35%; right:auto }
+.sea-pages { position:absolute; bottom:8%; left:30%; text-align:center; width:40%; font-size:1.7em; padding:.26em; background:linear-gradient(90deg,transparent,#fffdf0db,transparent) }
+.sea-pages:before,.sea-pages:after { content:'●'; color:#e7ac52; margin:0 .6em; text-shadow:0 1px 2px #71461c }
+.sea-pages:after { color:white }
+.sea-tiers { background-position:80% center }
+.sea-tiers:before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#f8ca9344,transparent 42%,#fff4e459) }
+.sea-hero { position:absolute; top:6%; width:47%; left:0; height:auto; filter:drop-shadow(0 .3em .7em #68383455) }
+.sea-tier-body { position:absolute; inset:12.2% 1.8% 3% 42.5%; display:grid; grid-template-rows:21% 36% 24% 14%; align-content:space-between; text-align:center }
+.sea-tier-title { display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; margin:0 8% 0 24%; border-radius:3em }
+.sea-tier-title i { position:absolute; top:-20%; left:-9%; width:7.5em; height:7.5em }
+.sea-tier-title strong { font-size:3.65em; padding:0 .7em .1em; margin-bottom:.23em; border-bottom:1px solid #d6c2a1 }
+.sea-tier-title span { font-size:1.36em }
+.sea-levels { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-auto-rows:calc(50% - .55em); gap:1.1em; overflow:auto; padding:.6em; background:#fffaef50; border-radius:1.3em; scrollbar-width:thin }
+.sea-level { position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; font:700 1.78em/1.2 var(--sea-serif); border-radius:.65em; cursor:pointer }
+.sea-level .si-compass { width:1.55em; height:1.55em }
+.sea-level[aria-pressed=true] { background:linear-gradient(145deg,#23939b,#67dbcd); color:white; box-shadow:inset 0 0 0 2px #fff4c2,0 0 .36em .08em #fff688 }
+.sea-level[aria-pressed=true]:after { content:''; position:absolute; right:-.24em; top:-.24em; width:1.65em; height:1.65em; background:url("../../../assets/ui/module-replica/voyage/check.webp") center/contain no-repeat }
+.sea-level .icon { position:absolute; top:.3em; left:.24em; opacity:.7 }
+.sea-preview { display:grid; grid-template-columns:30% 42% 28%; align-items:center }
+.sea-preview>div { display:grid; height:72%; justify-items:center; align-items:center; font-size:1.45em }
+.sea-preview>div+div { border-left:1px solid #b2a492 }
+.sea-preview strong { font-size:2.2em }
+.sea-preview .sea-loot { font-size:.69em; --sea-item:5em }
+.sea-tier-commands { justify-content:end; gap:1em }
+.sea-tier-commands .sea-btn { width:42%; height:100% }
+.sea-tier-commands .blue { filter:hue-rotate(14deg) }
+
+/* Reward rails retain item details and horizontal dragging. */
+:is(#voyage-map,#modal-box) :is(.sea-loot,.stage-brief .stage-reward-rail) .item-token { display:inline-flex; position:relative; flex:none; padding:0; gap:0; min-width:0; background:none; border:none; align-items:center; font-size:inherit }
+:is(#voyage-map,#modal-box) :is(.sea-loot,.stage-brief .stage-reward-rail) .item-icon { width:var(--sea-item); height:var(--sea-item); --icon-size:var(--sea-item); font-size:inherit }
+:is(#voyage-map,#modal-box) :is(.sea-loot,.stage-brief .stage-reward-rail) .item-count { position:absolute; bottom:0; right:5%; z-index:3; font:700 1.35em/1.1 Georgia,serif; color:white; text-shadow:0 1px 3px #000,0 -1px 2px #10223b; white-space:nowrap }
+#modal-box .stage-brief .stage-reward-rail { display:flex; gap:1.25em; padding:.3em .15em; font-size:inherit; max-width:100%; --sea-item:6.45em }
+#modal-box .stage-brief .stage-reward-rail .mat { display:inline-flex; margin:0; font-size:inherit; padding:0; background:none; border:0 }
+#modal-box .stage-brief .stage-reward-rail .stage-milestone { display:flex; position:relative; gap:.55em; padding-left:1em; border-left:1px solid #d5b98c }
+#modal-box .stage-brief .stage-milestone small { writing-mode:vertical-rl; font-size:1em; color:#825c35 }
+
+
+/* Stage details, sweep settings and chapter treasure */
+#modal-mask:has(.voy-detail) { padding:0; background:#508dc21c; backdrop-filter:blur(4px); overflow:hidden }
+body:is([data-page=page-stage],[data-page=page-adventure]) #modal-mask #modal-box:has(.voy-detail) { position:relative; display:block; width:53em; max-width:98%; height:auto; min-height:0; max-height:98dvh; background:var(--sea-paper); border:2px solid #d0aa72; border-radius:2em; color:var(--sea-ink); box-shadow:inset 0 0 0 3px #fffbef,inset 0 0 0 4px #ead0a1,0 .5em 1em #1339536e; font:700 var(--sea-u)/1.2 var(--sea-serif); padding:0; overflow:visible; transform:none; animation:none; filter:none }
+#modal-mask #modal-box:has(.voy-detail)>h3,#modal-mask #modal-box:has(.voy-detail)::before,#modal-mask #modal-box:has(.voy-detail)::after { display:none }
+body #modal-mask #modal-box:has(.voy-detail)>.mb-scroll { max-height:97dvh; height:auto; padding:0; overflow:auto; border-radius:inherit; background:none; scrollbar-width:thin; font:inherit }
+body #modal-mask #modal-box:has(.voy-detail)>.mb-close { position:absolute; inset:.05em 0 auto auto; width:5em; height:5em; min-width:0; min-height:0; z-index:6; background:transparent url("../../../assets/ui/module-replica/voyage/close.webp") center/contain no-repeat; border:0; box-shadow:none; font-size:inherit; filter:drop-shadow(0 2px 2px #3526144a) }
+#modal-mask #modal-box:has(.voy-detail)>.mb-close:before,#modal-mask #modal-box:has(.voy-detail)>.mb-close:after { display:none }
+#modal-box article.voy-detail { display:flex; flex-direction:column; gap:0; width:100%; box-sizing:border-box; padding:0; margin:0; font:inherit; color:var(--sea-ink); text-align:left; background:none }
+#modal-box .voy-detail>header { position:relative; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:.65em; padding:1.2em 3em; min-height:13.25em; border-bottom:var(--sea-line); background:radial-gradient(ellipse 28% 78% at 20% 53%,#fffdf3ed 30%,transparent),url("../../../assets/ui/module-replica/voyage/sanctuary.webp") center/cover; text-shadow:0 2px 2px white }
+#modal-box .voy-detail>header strong { font-size:2.86em; margin:0 .25em; max-width:90%; color:#123e60; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#modal-box .voy-detail>header b { font-size:1.7em; padding:.45em 1.3em; color:var(--sea-ink); background:var(--sea-label) center/100% 100% no-repeat }
+#modal-box .voy-detail .sea-best,#modal-box .voy-detail .voy-attempts { position:absolute; right:1.2em; bottom:.75em; color:white; background:#17364cc4; border-radius:2em; padding:.2em .65em; font-size:1.2em; text-shadow:none }
+#modal-box .voy-detail:has(.voy-attempts) .sea-best { display:none }
+#modal-box .voy-detail .stage-stars { display:flex; justify-content:space-around; flex-wrap:nowrap; gap:.6em; height:5.6em; margin:0 2em; font-size:inherit; border-bottom:1px solid #ddc39a; color:#59361e }
+#modal-box .stage-stars i { display:none }
+#modal-box .stage-stars span { position:relative; background:#efe4d1; border-radius:2em; text-align:center; padding:.22em 0 .22em 1.4em; width:27%; font-size:1.63em }
+#modal-box .stage-stars span:before { content:''; position:absolute; left:-.48em; top:50%; transform:translateY(-50%); width:2.1em; height:2.1em; background:url("../../../assets/ui/module-replica/voyage/star.webp") center/contain no-repeat }
+#modal-box .sea-clear,#modal-box .voy-sweep { background:linear-gradient(#fff9efdb,#faf6ebed),url("../../../assets/ui/module-replica/voyage/compass.webp") right -2em bottom -4em / 14em no-repeat; padding:1.1em 2.8em .45em }
+#modal-box .voy-detail h4 { margin:0 0 .4em; color:#382e24; font:700 1.6em/1.2 var(--sea-serif) }
+#modal-box .voy-detail h4:before { content:'✦'; margin-right:.5em; color:#bd914f }
+#modal-box .stage-launch:not(.is-preparing) { order:4; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.36em; border-top:1px solid #e8d6b8; padding:.85em 2em 1.1em; background:#f1e5d46e }
+#modal-mask #modal-box .stage-launch:not(.is-preparing)>button { display:flex; position:static; align-items:center; justify-content:center; gap:.6em; width:42%; flex-direction:row; min-height:0; height:2.75em; letter-spacing:0; box-shadow:none; border-radius:0 }
+#modal-mask #modal-box .stage-launch:not(.is-preparing)>button[data-voy-toggle] { width:33% }
+#modal-box .stage-launch:not(.is-preparing)>button small { order:-1; font:inherit; color:white; padding-right:.44em; border-right:1px solid #fff7d0; line-height:1 }
+#modal-box .stage-launch:not(.is-preparing)>button>span,#modal-box [data-stage-confirm]>span { background:none; font:inherit; color:white; letter-spacing:0; -webkit-text-fill-color:currentColor; text-shadow:inherit }
+#modal-box .stage-launch>button:before,#modal-box .stage-launch>button:after { display:none }
+#modal-box .stage-skip { order:-1; font:700 1.6em/1 var(--sea-serif); color:var(--sea-ink); gap:.5em; padding:0; min-height:0 }
+#modal-box .stage-skip input { width:1.45em; height:1.45em; font-size:inherit; border-radius:.25em; border:var(--sea-line) }
+#modal-box .stage-skip input:checked { background:#22697e }
+#modal-box .stage-skip input:checked:after { width:.85em; height:.5em; border-width:0 0 .18em .18em; border-color:#76ffe7 }
+#modal-box .voy-gate:not(:empty) { width:100%; margin:.2em; font-size:max(11px,1.15em); text-align:center; color:#9b481e }
+#modal-box .voy-detail>.sea-hud { position:fixed; height:10dvh }
+#modal-box .voy-detail:has(.voy-sweep:not([hidden]))>.sea-hud { top:0; height:7dvh; font-size:1.55em }
+#modal-box .sea-links { position:fixed; right:1em; bottom:1em; gap:1em }
+#modal-box .sea-links button { display:grid; justify-items:center; font-size:1.35em; color:white; text-shadow:0 1px 3px #102237,0 0 4px #102237 }
+#modal-box .sea-links i { width:3.4em; height:3.4em; background-color:#184a6acf; border-radius:50%; border:var(--sea-line); background-size:86% }
+body:has(#modal-mask:not(.hidden) [data-voy-detail]) #voyage-map :is(.map-back,.map-status,.wallet-bar,.map-bottom-layer,.map-chapter-controls,.migration-journal) { visibility:hidden }
+body #modal-mask #modal-box:has(.voy-sweep:not([hidden])) { width:58.8em }
+#modal-box .voy-detail:has(.voy-sweep:not([hidden])) :is(.sea-clear,.stage-skip,.sea-links),#modal-mask #modal-box .stage-launch:has(.voy-sweep:not([hidden]))>button { display:none }
+#modal-box .voy-detail:has(.voy-sweep:not([hidden]))>header { min-height:11.6em }
+#modal-box .stage-launch:has(.voy-sweep:not([hidden])) { padding:0; border:0; background:none }
+#modal-box .voy-sweep { position:static; margin:0; width:100%; border:0; padding:1em 2.5em .7em }
+#modal-box .voy-sweep-buttons { display:flex; gap:.75em; border:0; border-radius:0; overflow:visible }
+#modal-box .voy-sweep-buttons button { flex:1; display:grid; align-content:center; text-align:center; height:3.25em; font:700 1.88em/1.1 var(--sea-serif); color:var(--sea-ink); border:0; padding:0; min-height:0; background:transparent url("../../../assets/ui/module-replica/voyage/ivory.webp") center/100% 100% no-repeat; filter:drop-shadow(0 2px 2px #3d220f44) }
+#modal-box .voy-sweep-buttons button[aria-pressed=true] { background-image:url("../../../assets/ui/module-replica/voyage/azure.webp"); color:white; filter:drop-shadow(0 0 .12em #ebbc58) }
+#modal-box .voy-sweep-buttons small { display:block; font-size:.8em; color:inherit }
+.sea-total,.sea-total>div { display:flex; align-items:center; justify-content:center; font-size:1.8em; gap:.42em; margin:.55em auto }
+.sea-total>div { font-size:1.5em; color:white; background:linear-gradient(90deg,#22486c,#366783); border-radius:1em; margin:0 .9em 0 0 }
+.sea-total button { background:#5b8196; color:white; border-radius:50%; width:1.4em; height:1.4em; font:inherit; border:var(--sea-line); cursor:pointer; padding:0 }
+.sea-total output { min-width:2.5em; text-align:center }
+.sea-total b { color:var(--sea-ink); font-size:1.45em }
+#modal-box .voy-sweep .stage-reward-rail { --sea-item:5em }
+#modal-box .sea-notes { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4em; align-items:center; margin:.2em 0; max-height:5em; overflow:auto }
+#modal-box .sea-notes :is(small,summary,p,label) { color:#596977; font-size:max(10px,1em); margin:0; padding:0; line-height:1.4 }
+#modal-box .sea-actions { justify-content:flex-end; gap:.7em; border-top:1px solid #e2d4c5; padding:.45em 0 0 }
+#modal-box .sea-actions .sea-btn { width:42%; height:2.6em }
+#modal-box .sea-actions .blue { width:34% }
+body #modal-mask #modal-box:has(.sea-chest) { width:44.5em; border-radius:2.8em }
+#modal-box .voy-detail.sea-chest { align-items:center; text-align:center; padding:1.8em 1.6em 1.1em; font-family:"Microsoft YaHei",sans-serif }
+#modal-box .sea-chest>strong { font-size:2.3em; line-height:1.25; color:#355876 }
+#modal-box .sea-treasure { width:100%; height:15em; background:url("../../../assets/ui/module-replica/voyage/treasure.webp") center/cover no-repeat; mix-blend-mode:multiply; mask-image:radial-gradient(ellipse 67% 59%,#000 60%,transparent) }
+#modal-box .sea-chest>span { background:#eddfc1; border-radius:2em; font-size:2em; padding:.14em 1.6em }
+#modal-box .sea-chest .sea-loot { --sea-item:3.8em; width:90%; border-block:1px solid #eadcc9; margin:.7em 0; padding:.3em; gap:1em }
+#modal-mask #modal-box .sea-chest .sea-loot .item-token .item-count { position:static; color:#375978; text-shadow:none; font-size:2.3em; margin-left:.4em }
+#modal-mask #modal-box .sea-chest .item-count:before { content:'× ' }
+#modal-box .sea-chest p { margin:0; color:#586b7d; font-size:1.3em }
+#modal-box .sea-chest .sea-btn { width:72%; height:2.8em; margin-top:.3em }
+
+
+/* Six-slot deployment. Compact mode cards use the same board, search and bench. */
+body:is([data-page=page-stage],[data-page=page-tower],[data-page=page-cultivation]) #modal-mask #modal-box:has(.is-preparing) { width:100%; max-width:none; height:100%; max-height:100%; border:0; border-radius:0; box-shadow:none; background:none }
+body:is([data-page=page-stage],[data-page=page-tower],[data-page=page-cultivation]) #modal-mask #modal-box:has(.is-preparing)>.mb-scroll { max-height:100%; height:100%; overflow:hidden }
+#modal-mask #modal-box:has(.is-preparing)>.mb-close,#modal-box .voy-detail:has(.is-preparing)>:not(.stage-launch) { display:none }
+body:is([data-page=page-stage],[data-page=page-adventure],[data-page=page-tower],[data-page=page-cultivation]) .stage-launch.is-preparing { display:block; position:fixed; inset:0; z-index:40; background:url("../../../assets/ui/module-replica/voyage/court.webp") center/cover; padding:0; height:100dvh; font:700 var(--sea-u)/1.2 var(--sea-serif) }
+.stage-launch.is-preparing [data-stage-prep] { display:block; height:100%; width:100% }
+.sea-formation.mode-formation { position:relative; display:block; height:420px; width:100%; padding:0; margin:0; border:none; background:url("../../../assets/ui/module-replica/voyage/court.webp") center/cover; overflow:hidden; font:700 clamp(7px,.64vw,11px)/1.2 var(--sea-serif) }
+.stage-launch.is-preparing .mode-formation.sea-formation { position:absolute; inset:0; height:100%; background:none; border-radius:0; padding:0; margin:0; font:inherit }
+.sea-formation .mode-slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,1fr); position:absolute; inset:22% 47% 30% 7%; gap:0 }
+.sea-formation .mode-slots button[data-mode-slot] { position:relative; display:grid; place-items:center; color:white; font:inherit; cursor:pointer; background:transparent; border:0; outline:0; padding:0; min-height:0 }
+.sea-formation [data-mode-slot]:before { content:''; position:absolute; bottom:0; width:86%; height:23%; background:url("../../../assets/ui/module-replica/voyage/plinth.webp") center/100% 100% no-repeat; filter:drop-shadow(0 2px 3px #382b2177) }
+.sea-formation [data-mode-slot]:is(:hover,:focus-visible,[aria-pressed=true]):before { filter:drop-shadow(0 0 .2em #fff) drop-shadow(0 0 .4em #ffb520) brightness(1.1) }
+.sea-formation .crew-figure { display:block; position:absolute; inset:0 0 15%; background:none; pointer-events:none; filter:drop-shadow(0 3px 2px #111b2f4f) }
+.sea-formation .crew-figure img { position:static; width:100%; height:100%; object-fit:contain; border-radius:0; object-position:bottom center; pointer-events:none }
+.sea-formation .crew-level { position:absolute; display:flex; align-items:center; justify-content:center; gap:.42em; bottom:5%; min-width:5.5em; background:url("../../../assets/ui/module-replica/voyage/ribbon.webp") center/100% 100% no-repeat; padding:.3em .8em; color:white; text-shadow:0 1px 3px #091628; font-size:1.36em; white-space:nowrap }
+.sea-formation .crew-level i { display:grid; place-items:center; border-radius:50%; border:var(--sea-line); width:1.55em; height:1.55em; font:700 .76em/1 var(--sea-serif); color:white }
+.crew-empty { font:700 3em/1 sans-serif; border:1px solid #fff8de; border-radius:50%; background:#10395569; height:1.3em; width:1.3em; display:grid; place-items:center }
+.crew-book { position:absolute; inset:14% 1% 19% 57%; display:grid; grid-template-rows:12.5% minmax(0,1fr); gap:2%; padding:1.45em 1.15em .9em 1.65em }
+.crew-tools { display:grid; grid-template-columns:24% 48% 24%; gap:2%; align-items:start; border-bottom:1px solid #e6dcc9; padding-right:1em }
+.crew-tools :is(select,input) { appearance:none; font:700 1.45em/1.1 var(--sea-serif); width:100%; min-width:0; height:82%; background:#f6edde; padding:0 .8em; border:var(--sea-line); border-radius:2em; color:var(--sea-ink); text-overflow:ellipsis }
+.crew-tools select { text-align:center; padding:0; cursor:pointer; color:white; background:url("../../../assets/ui/module-replica/voyage/azure.webp") center/100% 100% no-repeat; border:0 }
+.crew-tools option { color:var(--sea-ink) }
+.sea-formation .mode-reserves { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:30%; gap:4.4% 2%; overflow:auto; scrollbar-width:thin; scrollbar-color:#e6b465 #ede2ce; margin:0; padding:0 1em 0 0; overscroll-behavior:contain }
+.sea-formation .mode-reserves p { grid-column:1/-1; text-align:center; font-size:1.4em }
+.sea-formation .mode-reserves [hidden] { display:none }
+.sea-formation button[data-mode-reserve] { position:relative; display:grid; place-items:center; cursor:pointer; padding:0; background:none; border:1px solid transparent; font:inherit }
+.sea-formation [data-mode-reserve] .crew-figure { inset:4% auto auto 50%; transform:translateX(-50%); height:84%; aspect-ratio:1; overflow:hidden; max-width:100%; background:linear-gradient(135deg,#edd2a3,#fff9e9); border:.2em solid #b38d55; border-radius:23%; box-shadow:0 0 0 1px #ffe6ae }
+.sea-formation [data-mode-reserve] img { width:100%; height:100%; max-width:none; object-fit:cover; object-position:50% 10% }
+.sea-formation [data-mode-reserve] .crew-level { bottom:0; font-size:1.28em; min-width:5em; display:grid; place-items:center; position:static; align-self:end; z-index:2 }
+.sea-formation [data-mode-reserve] i { position:absolute; left:4%; top:7%; font-size:.87em }
+.sea-formation [data-mode-reserve][aria-pressed=true]:after { content:''; position:absolute; right:1%; top:3%; height:26%; aspect-ratio:1; background:url("../../../assets/ui/module-replica/voyage/check.webp") center/contain no-repeat; z-index:2 }
+.sea-formation [data-mode-reserve]:hover { border-color:#d7b476; background:#e2d3ae88 }
+.crew-summary { position:absolute; inset:83% 0 0; border-top:var(--sea-line); background:linear-gradient(90deg,#10597469,#fff8da70); display:flex; padding:0 2%; gap:2%; align-items:center }
+.crew-summary .sea-btn { width:15.5%; height:56%; font-size:1.75em; padding:0 }
+.crew-summary>span { display:flex; align-items:center; justify-content:center; color:white; height:49%; width:40%; gap:.44em; font-size:1.65em; background:linear-gradient(90deg,#183d56e6,#1237509c); border-radius:2em; border:var(--sea-line) }
+.crew-summary b { font-size:1.43em }
+.crew-summary b:last-child { color:#ffcf59 }
+.crew-summary .si-blades { height:2em; width:2em; margin-left:.5em }
+.crew-note,#modal-box .is-preparing .voy-gate:not(:empty) { position:absolute; bottom:19%; left:30%; width:max-content; max-width:52%; transform:translateX(-50%); font:700 1.4em/1.25 var(--sea-serif); background:#153e60df; color:white; border:var(--sea-line); padding:.45em 1.1em; border-radius:2em; cursor:pointer; z-index:2 }
+#modal-box .is-preparing .voy-gate:not(:empty) { top:12%; bottom:auto }
+.sea-cost { position:absolute; inset:88% 28% auto 61%; width:11%; min-width:0; height:7%; display:flex; align-items:center; justify-content:space-evenly; color:white; border:var(--sea-line); font:700 2.2em/1 var(--sea-serif) }
+.sea-cost span { font-size:1em }
+body :is(#modal-box,#stage-detail,#adventure-body) .stage-launch.is-preparing>button[data-stage-confirm] { position:absolute; inset:85% 1% auto auto; width:24%; height:13%; font-size:2.55em; padding:0; min-width:0; min-height:0; background:transparent url("../../../assets/ui/module-replica/voyage/amber.webp") center/100% 100% no-repeat; box-shadow:none; border:0; color:white }
+.stage-launch.is-preparing [data-stage-confirm] small { display:none }
+.sea-formation:is([data-mode-formation=expedition],[data-mode-formation=weekly_boss]) { container:bench / inline-size }
+.sea-formation:is([data-mode-formation=expedition],[data-mode-formation=weekly_boss]) .crew-summary>span { width:65% }
+.sea-formation:is([data-mode-formation=expedition],[data-mode-formation=weekly_boss]) .crew-summary button { width:30% }
+/* Reserve the right quarter for the action button in every full-screen formation. */
+@media (orientation:landscape) {
+  .stage-launch.is-preparing .sea-formation:not([data-mode-formation=voyage]) .crew-summary button { width:21% }
+  .stage-launch.is-preparing .sea-formation:not([data-mode-formation=voyage]) .crew-summary>span { width:49% }
+}
+@container bench (max-width:670px) {
+  .sea-formation .mode-slots { inset:1% 5% 58% }
+  .sea-formation .crew-book { inset:43% 2% 14%; grid-template-rows:21% minmax(0,1fr); padding:.5em }
+  .sea-formation .mode-reserves { grid-auto-rows:65% }
+  .sea-formation .crew-summary { top:87%; font-size:.9em }
+  .sea-formation .crew-note { bottom:auto; top:2% }
+}
+
+
+/* Short screens and portrait phones */
+#voyage-map .sea-resources .menu-grid { touch-action:pan-x; scroll-padding:0 }
+#voyage-map .sea-card .sea-loot { pointer-events:none }
+#voyage-map .sea-card .sea-loot:has(.item-token:nth-child(4)) { --sea-item:4em; gap:.5em }
+#voyage-map .sea-tiers .sea-hero { height:94%; object-fit:cover; object-position:top center }
+#voyage-map .map-pill .icon { display:block }
+#voyage-map #wallet .icon { display:inline-block }
+#voyage-map .map-panel #wallet b small { font-size:.75em; color:#fff4d8 }
+#voyage-map .map-pill b { text-overflow:ellipsis; max-width:min(13em,32vw); overflow:hidden }
+#voyage-map #wallet b { white-space:nowrap }
+#modal-box .voy-detail .sea-actions button { min-height:0 }
+#modal-box .stage-brief .stage-reward-rail .item-token { font-size:inherit }
+#modal-mask #modal-box:has(.sea-chest)>.mb-close { width:4.1em; height:4.1em; top:1em; right:1em }
+#modal-box .voy-detail:has(.voy-sweep:not([hidden]))>header { min-height:10.8em }
+#modal-box .voy-detail:has(.voy-sweep:not([hidden])) .stage-stars { height:5em }
+.sea-formation .mode-reserves { touch-action:pan-y }
+.sea-formation .mode-reserves [data-mode-reserve] { touch-action:pan-y }
+@media (max-height:600px) and (orientation:landscape) {
+  #voyage-map.map-screen { --map-safe-top:14%; --map-safe-bottom:21%; --map-safe-side:3% }
+  #voyage-map .map-panel .map-status { font-size:max(9px,1em); left:7%; top:2%; max-width:48% }
+  #voyage-map .map-panel .map-back { width:4.5em; height:4.5em }
+  #voyage-map #wallet { font-size:max(8px,1em) }
+  #voyage-map #starRewards { font-size:max(8px,1em); padding:.4em 1em }
+  #voyage-map #difficultyNav { width:auto; flex-direction:row; font-size:max(8px,1em) }
+  #voyage-map #starRewards .star-top h2 { margin:0 }
+  #seaMap .voyage-world .voyage-node { height:36% }
+  #seaMap .short-route .voyage-node { height:46%; width:20% }
+  #seaMap .voyage-world .voyage-node-label { min-width:5.6em; max-width:112% }
+  #modal-box .voy-detail .voy-attempts button { min-height:22px; min-width:22px; font-size:14px }
+  #modal-box .voy-detail .sea-notes { font-size:1.15em }
+  .sea-resources .menu-grid { inset-inline:5%; grid-auto-columns:calc((100% - 3.9em) / 4) }
+  .sea-card .sea-badge { font-size:1.45em }
+  .sea-card strong { font-size:2.15em }
+  .sea-card .sea-btn { font-size:2.1em }
+  .sea-card-art img { width:100%; left:0 }
+  .sea-tier-title span { font-size:1.5em }
+  .sea-formation .crew-level { font-size:1.65em }
+  .crew-tools :is(select,input) { font-size:1.7em }
+}
+@media (orientation:portrait) {
+  :root { --sea-u:min(1.6vw,1.45dvh) }
+  #voyage-map.map-screen { --map-safe-top:14%; --map-safe-bottom:23%; --map-safe-side:3%; font-size:2.1vw }
+  #voyage-map .map-panel .map-back { top:2%; width:4.7em; height:4.7em }
+  #voyage-map .map-panel .map-status { left:14%; top:2%; height:4.7em; max-width:82% }
+  #voyage-map .map-panel .map-pill b { font-size:1.7em; max-width:52vw }
+  #voyage-map #wallet { top:8%; right:3%; font-size:1.14em }
+  #voyage-map #wallet .wallet-item { padding:0 .45em }
+  #voyage-map .chapter-step { width:3.8em; height:6em }
+  #voyage-map #difficultyNav { width:auto; flex-direction:column; align-self:center; margin:0 }
+  #voyage-map #starRewards { width:70%; font-size:1.09em }
+  #voyage-map .map-bottom-layer { padding:0 1.1em 3dvh }
+  #seaMap .voyage-world .voyage-node { width:37%; height:23% }
+  #seaMap .short-route .voyage-node { width:44%; height:26% }
+  #seaMap .voyage-world .voyage-node-label { font-size:1.45em }
+  #seaMap .voyage-world .voyage-node-stars { font-size:1.35em }
+  .sea-hud,#modal-box .voy-detail>.sea-hud,#modal-box .voy-detail:has(.voy-sweep:not([hidden]))>.sea-hud { height:min(7dvh,7em); font-size:2.22em; align-items:center; top:1.5dvh }
+  .sea-hud strong { max-width:77%; padding-block:.92em }
+  .sea-hud .sea-home { margin-left:auto }
+  .sea-sub { display:none }
+  .sea-balances { position:absolute; top:103%; right:0; margin:0; font-size:.92em }
+  .sea-resources .menu-grid { inset:19% 7% 14%; grid-auto-columns:91%; gap:2em; padding:1.3em; font-size:1.62em; scroll-snap-type:x mandatory }
+  .sea-resources .sea-help { left:5%; right:auto; top:11%; font-size:2.2em }
+  .sea-resources [data-resource-scroll] { font-size:5.5em }
+  .sea-resources .sea-pages { font-size:2.5em }
+  #voyage-map .sea-tiers .sea-hero { top:9%; left:-8%; height:42%; width:56% }
+  .sea-tier-body { inset:16% 2% 3%; grid-template-rows:25% 33% 21% 12% }
+  .sea-tier-title { margin:8% 0 2% 46%; padding:1em; align-self:center }
+  .sea-tier-title strong { font-size:3em; padding:.2em 0 }
+  .sea-tier-title span { font-size:1.75em }
+  .sea-levels { padding:.65em; gap:.6em; grid-auto-rows:calc(50% - .35em); background:#def1f0bb }
+  .sea-level { font-size:2em; padding:0 }
+  .sea-preview>div { font-size:1.9em }
+  .sea-preview strong { font-size:1.65em }
+  .sea-tier-commands .sea-btn { width:49%; font-size:2.85em }
+  .sea-tier-commands { justify-content:center }
+  #modal-mask #modal-box .voy-detail .sea-links { margin-bottom:3em; font-size:1.4em }
+  #modal-mask #modal-box .voy-detail h4 { font-size:1.95em }
+  #modal-mask #modal-box .voy-detail .stage-stars span { font-size:1.85em }
+  #modal-mask #modal-box .voy-detail .stage-skip { font-size:1.85em }
+  #modal-mask #modal-box .voy-detail .voy-attempts { font-size:1.55em }
+  #modal-box .voy-detail .sea-notes { max-height:10em }
+  .stage-launch.is-preparing .sea-formation .mode-slots { inset:14% 5% 54% }
+  .stage-launch.is-preparing .crew-book { inset:47% 2% 15%; grid-template-rows:16% minmax(0,1fr) }
+  .stage-launch.is-preparing .sea-formation .mode-reserves { grid-auto-rows:43% }
+  .stage-launch.is-preparing .crew-tools :is(select,input) { font-size:2em; min-height:26px }
+  .stage-launch.is-preparing .crew-summary { top:86%; align-items:flex-start; padding-top:1em }
+  .stage-launch.is-preparing .crew-summary .sea-btn { width:31%; height:40% }
+  .stage-launch.is-preparing .crew-summary>span { width:67%; height:40% }
+  .stage-launch.is-preparing .crew-note { bottom:55% }
+  .stage-launch.is-preparing .crew-level { font-size:1.72em }
+  .stage-launch.is-preparing .sea-cost { inset:94% auto auto 13%; width:24%; height:5% }
+  body :is(#modal-box,#stage-detail,#adventure-body) .stage-launch.is-preparing>button[data-stage-confirm] { width:50%; top:93%; height:7%; right:4% }
+}
+
+
+#modal-box .voy-detail>header.has-scene { background:linear-gradient(90deg,#faf4dfef,transparent 80%),var(--voy-banner) center 38% / 106% auto }
+#voyage-map .map-panel .map-pill { font-size:inherit; min-height:3em; min-width:12em; justify-content:center }
+#voyage-map .map-panel .map-pill .icon { width:1.8em; height:1.8em }
+#voyage-map .voy-port-menu nav { max-height:70dvh; overflow:auto; font-size:max(13px,1em) }
+#voyage-map .voy-status:not(:empty) { font:600 max(12px,1em)/1.4 "Microsoft YaHei",sans-serif; color:white }
+#voyage-map #wallet .wallet-item [data-art=stamina] { background:url("../../../assets/ui/module-replica/voyage/bolt.webp") center/contain no-repeat; filter:hue-rotate(100deg) }
+#voyage-map #starRewards .star-track::-webkit-progress-value { background:#49d8bb }
+#voyage-map #starRewards .chest-button { flex-direction:row }
+#voyage-map #starRewards .chest-button.ready .chest-art { filter:drop-shadow(0 0 .3em #f9e59d) }
+#voyage-map .sea-preview>div { min-width:0 }
+#voyage-map .sea-preview .sea-loot:has(.item-token:nth-child(4)) { --sea-item:4.25em; gap:.5em }
+#modal-box .sea-chest .sea-loot { max-width:100%; overflow:auto hidden; justify-content:safe center; scrollbar-width:thin }
+#modal-box .sea-chest .sea-loot:has(.item-token:nth-child(2)) { --sea-item:3.3em; font-size:.86em }
+#modal-box .sea-chest>strong { max-width:80%; text-wrap:balance }
+#modal-box .stage-brief .stage-reward-rail .item-count { max-width:100%; font-size:1.2em }
+#modal-box .stage-brief .stage-reward-rail { touch-action:pan-x }
+#modal-box .voy-detail .voy-gate { border:none; padding:0 }
+#modal-box .stage-launch .voy-sweep .sea-notes [data-voy-cancel] { color:#993827; padding:.15em; min-height:0; border:1px solid; border-radius:.3em }
+.formation-ghost .crew-figure img { width:100%; max-height:120px; object-fit:contain }
+@media (orientation:portrait) {
+  #voyage-map #starRewards .chest-button { padding-bottom:2.2em }
+  #voyage-map .sea-tier-title span { font-size:max(10px,1.7em) }
+  #voyage-map .sea-tier-body .sea-preview>div { font-size:1.95em }
+  #modal-box .voy-detail .stage-stars span { white-space:nowrap }
+}
+

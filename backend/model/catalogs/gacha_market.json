@@ -47,7 +47,8 @@
       "max_rank": 1,
       "token": 300,
       "arena_coin": 200,
-      "limited_ticket": 5,
+      "limited_ticket": 7,
+      "stamina_pack_120": 3,
       "materials": {
         "mat_r": 120,
         "mat_sr": 60,

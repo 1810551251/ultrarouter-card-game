@@ -63,6 +63,19 @@ test("melee reaches the opposite body geometry, presents repeated hits and retur
   assert.equal(JSON.stringify({ src, event }), before);
 });
 
+test('clockkeeper double cut alternates the two form colors at the recorded hits', async context => {
+  const {w,battle,src,event,settle}=setup(context);
+  const slashes=[];
+  battle.vfx=new Proxy({spawnInkSlash(x,y,opts){slashes.push(opts);}}, {get:(target,key)=>target[key]||(()=>{})});
+  Object.assign(src,{boss:true,atkType:'magic',bellEntry:{},motif:'fracture',fxColor:'#71ebff',fxAccent:'#f98aff'});
+  event.skill_key='bell-split';
+  const action=(await settle(w.BattleMotion.beginBattleAction(battle,src,event))).value;
+  for (const [index,target] of event.targets.entries()) await settle(action.impact(target,index));
+  await settle(action.finish());
+  assert.deepEqual(slashes.map(s=>s.color),['#71ebff','#f98aff']);
+  assert.ok(slashes[0].angle*slashes[1].angle<0);
+});
+
 test("ranged skill stays in its slot and safely renders a portrait before the projectile", async context => {
   const { w, document, battle, src, event, settle, tick } = setup(context);
   src.atkType = "ranged"; event.skill = true; event.skill_name = "<img src=x onerror=alert(1)>";

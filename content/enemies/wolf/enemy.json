@@ -1,18 +1,26 @@
 {
-  "name": "魔化狼",
+  "name": "断刻猎犬",
   "img": "content/enemies/wolf/assets/portrait.webp",
   "elem": "plant",
   "atkType": "melee",
   "hpM": 0.9,
   "atkM": 1,
   "defM": 0.8,
-  "spd": 100,
+  "spd": 116,
   "boss": false,
   "id": "wolf",
   "battleImg": "content/enemies/wolf/assets/portrait-cut.webp",
+  "skillName": "裂秒追猎",
+  "effect": "扑向生命比例最低的可选目标，造成 155% 伤害。嘲讽可拦截。",
+  "lore": "尾刃切断脚印，胸前的碎铃只为落单的人响。",
   "legacyImages": {
     "assets/gen/enemy-wolf.webp": "content/enemies/wolf/assets/portrait.webp",
     "assets/gen/enemy-wolf-cut.webp": "content/enemies/wolf/assets/portrait-cut.webp",
     "assets/enemy-wolf-cut.webp": "content/enemies/wolf/assets/portrait-cut.webp"
-  }
+  },
+  "faction": "断刻兽",
+  "fxColor": "#64dcff",
+  "fxAccent": "#fff0ac",
+  "ultSeal": "追猎",
+  "motif": "claw"
 }

@@ -1,0 +1,147 @@
+body[data-page=page-almanac] #app:not(.hidden),body[data-page=page-almanac] #app #pages {display:block;width:100%;height:100%;height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden}
+body[data-page=page-almanac] #app :is(#topbar,#navbar,#subpage-bar){display:none!important}
+#app #pages #page-almanac.active{display:grid;place-items:center;position:relative;isolation:isolate;width:100%;height:100%;max-width:none;margin:0;padding:0;overflow:hidden;background:#09132d url('../../../assets/ui/almanac/harbor.webp') center/cover;color:#ffedc1;font:700 min(1vw,1.778dvh)/1.16 var(--sea-serif);text-shadow:0 .08em .22em #050e23}
+#page-almanac *{box-sizing:border-box}
+#page-almanac :is(button,nav,ul,li,p,h1,h2,h3,header,footer,main,section,aside,small,strong,b,em){margin:0;padding:0;border:0;background:none;box-shadow:none;min-width:0;min-height:0;font:inherit;color:inherit;text-shadow:inherit;border-radius:0}
+#page-almanac button{cursor:pointer;position:relative;transition:filter .18s}
+#page-almanac button:enabled:hover{filter:brightness(1.2)}#page-almanac button:disabled{cursor:default}#page-almanac button:focus-visible{outline:.14em solid #8ef9ff;outline-offset:.12em}
+#page-almanac .pier-shell{width:100em;height:56.25em;position:relative;background:linear-gradient(180deg,#08132e33,#0a132707 50%,#10162e33);isolation:isolate}
+#page-almanac .pier-shell>header{position:absolute;inset:0 0 auto;height:10.1%;display:flex;align-items:center;gap:1.35em;background:linear-gradient(90deg,#071426e8,#0d1e39ac 62%,#07173391);border-bottom:1px solid #c08d5088;z-index:2;padding:0 2.4em}
+#page-almanac header h1{font-size:2.13em;letter-spacing:.015em;color:#ffe6ac;white-space:nowrap}
+#page-almanac header .pier-back{font:normal 4.4em/.85 Georgia;color:#ffdc8b;transform:scaleX(1.2);width:1em}
+#page-almanac header nav{display:flex;gap:.3em;margin-left:3.2em}
+#page-almanac header nav button,#page-almanac .pier-puzzle nav button,#page-almanac .pier-weeks button,#page-almanac .pier-paper nav button{font-size:1.75em;min-width:5.8em;padding:.32em .72em;background:linear-gradient(#0c162ee6,#1d2c45d9);border:1px solid #a38353;border-radius:.8em .15em}
+#page-almanac header>span{margin-left:auto;font-size:1.78em}
+#page-almanac header .pier-help{font-size:1.85em;width:1.55em;height:1.55em;border:1px solid #e5bb73;border-radius:50%}
+#page-almanac .pier-shell button.lit,#page-almanac .pier-shell nav button.lit,#pages .port-view .sea-hud button.pier-entry{background:linear-gradient(165deg,#fff0af,#e5b55f 43%,#ffe9a3 88%,#b97c34);color:#40250d;border:1px solid #fff0bf;box-shadow:inset 0 0 0 .11em #c39351,inset 0 0 0 .15em #ffe7a7,0 0 .7em #ffb6335c;text-shadow:0 1px 1px #fff6d5;position:relative}
+#pages .port-view .sea-hud button.pier-entry{display:inline-flex;align-items:center;font-size:.85em;gap:.25em;border-radius:.3em;padding:.18em .6em;white-space:nowrap}
+#pages .port-view .sea-hud .pier-entry img{width:1.6em;height:1.6em}
+#page-almanac .claimable:after,#pages .port-view .pier-entry.claimable:after{content:'';position:absolute;right:0;top:-.09em;width:.5em;aspect-ratio:1;border-radius:50%;background:#fb523b;box-shadow:0 0 .23em #ff7862;border:1px solid #ffe6ac}
+#page-almanac .pier-hero{position:absolute;inset:10% auto 0 0;width:39%;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,black 82%,transparent)}
+#page-almanac .pier-hero img{height:105%;width:100%;object-fit:cover;object-position:center top;filter:drop-shadow(.25em .35em .7em #0c163f77)}
+#page-almanac aside{position:absolute;bottom:12.3%;left:0;width:36%;padding:1em 0 1.6em 4.2em;text-align:left;background:linear-gradient(90deg,#0c1831b8,transparent 90%)}
+#page-almanac aside .pier-portrait{display:block;text-align:left;font-size:2em}
+#page-almanac aside strong{display:block;font-size:1.57em;color:#ffdd86;text-shadow:0 0 .28em #e99433,0 .08em .16em #21142f;margin:.09em 0 .27em}
+#page-almanac aside div button,#page-almanac .pier-puzzle>div:last-child button,#page-almanac .pier-record button,#page-almanac .pier-wish section button{font-size:1.72em;padding:.25em 1.25em;border-radius:1em;margin-right:.5em;border:1px solid #efc175}
+#page-almanac aside div button:not(.lit),#page-almanac .pier-record button:not(.lit),#page-almanac .pier-puzzle>div:last-child button:not(.lit){background:#0d2445de}
+#page-almanac .pier-board{position:absolute;top:15.5%;left:35.8%;right:3%;bottom:12.4%;background:linear-gradient(#08163100,#0e1b33a1 16%,#08183190 83%,#08142a3d)}
+#page-almanac .pier-top{height:15%;display:flex;gap:2.1em;align-items:center;padding:0 .8em}
+#page-almanac .pier-top strong{font-size:3.85em;color:#ffe3a4}
+#page-almanac .pier-top>div{flex:1;text-align:right;font-size:1.68em}
+#page-almanac .pier-bar{background:#16283e;border:1px solid #d4a65f;border-radius:1em;overflow:hidden;height:.54em;margin:.12em 0}
+#page-almanac .pier-bar i{display:block;height:100%;background:linear-gradient(#c7fff7,#37d3e1 44%,#26a4bc);box-shadow:0 0 .4em #b7fffc}
+#page-almanac .pier-top .pier-next{font-size:2.6em;color:#ffecbb;line-height:1}
+#page-almanac .pier-next b{font-size:1.75em;color:#ffdb7d}
+#page-almanac .pier-lightline{height:4%;display:flex;align-items:center;justify-content:space-between;margin:0 1em;background:linear-gradient(transparent 46%,#d6b26a8a 49% 53%,transparent 57%)}
+#page-almanac .pier-lightline button{width:2.6em;height:1.7em;text-shadow:0 .1em .2em #081634;background:#19263d;border:1px solid #a48e69;border-radius:1em;color:#beaf98;font-size:.88em}
+#page-almanac .pier-lightline .on{color:#fff2c6;box-shadow:0 0 .7em #ffd460;background:#96672f;border-color:#ffe3a0}
+#page-almanac .pier-rail{position:relative;display:flex;height:63.5%;gap:.42em;padding:.45em .7em .82em;background:linear-gradient(120deg,#101d35ea,#17233b96);border:1px solid #dbb267;outline:1px solid #d9ad6259;outline-offset:-.35em}
+#page-almanac .pier-col{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;position:relative;flex:1;min-width:0;gap:.5em}
+#page-almanac .pier-col .pier-level{height:1.15em;font-size:2.45em;color:#ffe1a0}
+#page-almanac .chosen .pier-level{color:#fff2c5;text-shadow:0 0 .45em #ffb33e,0 0 .2em #fac46e}
+#page-almanac .pier-lanes{display:flex;flex-direction:column;justify-content:space-around;width:4.4em;padding-top:3.3em}
+#page-almanac .pier-lanes b{font-size:1.8em;color:#ffdd91;text-align:center}
+#page-almanac .pier-lanes b:first-child{writing-mode:vertical-rl;align-self:center;color:#fff}
+#page-almanac .pier-col .pier-cell{flex:1;display:grid;place-items:center;border:1px solid #758aaa;background:radial-gradient(ellipse at 50% 62%,#4270b48a,#12203fbd 77%),linear-gradient(140deg,#7995ba55,#2c3b5c77);box-shadow:inset 0 0 0 .36em #081425aa,inset 0 0 0 .44em #b1c6e06b;border-radius:.38em;position:relative}
+#page-almanac .pier-col .pier-cell:nth-child(3){background:radial-gradient(ellipse at 50% 60%,#7754a8af,#251e39 75%);border-color:#ac86bd}
+#page-almanac .pier-cell .pier-icon{position:absolute;width:81%;height:79%;object-fit:contain;top:8%;filter:drop-shadow(0 .25em .3em #0a0e29ac)}
+#page-almanac .pier-cell b{position:absolute;right:10%;bottom:8%;font-size:1.8em;color:#fff8e4}
+#page-almanac .pier-cell small{position:absolute;left:7%;top:7%;padding:.12em .28em;font-size:1em;background:#14223dbb;border-radius:.2em;color:#ffedbe}
+#page-almanac .pier-cell.done{filter:saturate(.6) brightness(.83)}
+#page-almanac .pier-cell i{position:absolute;right:6%;top:6%;font:700 1.8em/1.32 sans-serif;width:1.35em;background:#9c692a;border:1px solid #ffe4ab;border-radius:50%}
+#page-almanac .pier-cell.ready{background:radial-gradient(#6ce3e895,#128f96ea 70%);box-shadow:inset 0 0 .8em #69fffd,0 0 .8em #4be8f7;border-color:#adfffa}
+#page-almanac .chosen .pier-cell:not(.ready,.done){background:radial-gradient(#fff6bcda 12%,transparent 66%),repeating-conic-gradient(#ffe9a16b 0deg 3deg,#ffca5950 5deg 11deg,#cea75773 15deg 20deg),#966637;border-color:#fff19b;box-shadow:0 0 .84em #ffb52f,inset 0 0 .36em #fff8bb,inset 0 0 0 .38em #d59a44,inset 0 0 0 .48em #fff5af}
+#page-almanac .pier-col.chosen .pier-cell:before,#page-almanac .pier-gallery .chosen:before{content:'✦';position:absolute;top:-.6em;left:42%;z-index:1;color:#fff;font-size:2em;text-shadow:0 0 .28em #ffb62e,0 0 .45em #ffefae}
+#page-almanac .pier-seal{position:absolute;z-index:2;left:-.82em;bottom:-.48em;font-size:1.65em;width:1.53em;background:#2e2138;border:1px solid #fed68d;border-radius:.26em;color:#efd291}
+#page-almanac .pier-seal.ready{background:#0f948e;box-shadow:0 0 .55em #9ffff6}#page-almanac .pier-seal.done{font-size:1.4em;color:#b3bdc3}#page-almanac .pier-seal i{font-size:.7em;position:absolute;right:0;bottom:0;background:#133129}
+#page-almanac .pier-rail :is(.pier-prev,.pier-forward){position:absolute;top:41%;left:-.85em;z-index:3;font:normal 3em/1.3 Georgia;width:.8em;color:#ffe0a4;background:#111e35a8;border-radius:.12em}
+#page-almanac .pier-rail .pier-forward{left:auto;right:-.85em}#page-almanac .pier-rail :disabled{opacity:.2}
+#page-almanac .solo .pier-rail{height:57%;gap:1em;border:0;background:none;outline:none;margin-top:1.5em}
+#page-almanac .solo .pier-cell{border-radius:47% 47% .65em .65em/17% 17% .65em .65em}
+#page-almanac .solo .pier-level{width:2em;height:2em;align-self:center;background:#152a43;border:1px solid #edbc6a;border-radius:50%}
+#page-almanac .solo .chosen .pier-level{box-shadow:0 0 .6em #ffb332,inset 0 0 .3em #ffcb70}
+#page-almanac .solo .pier-cell b{width:100%;right:0;text-align:center;font-size:2.1em}#page-almanac .solo .pier-cell b:before{content:'× '}
+#page-almanac .solo .pier-cell img{height:62%;top:12%}
+#page-almanac .pier-caption{text-align:center;padding:.7em .3em;color:#ffeab4;background:linear-gradient(90deg,transparent,#0e1c31c7,transparent)}
+#page-almanac .pier-caption>button{font-size:2.63em;color:#ffe0a0;text-shadow:0 0 .2em #cd4232,0 0 .35em #ee4f36;white-space:nowrap;max-width:100%}
+#page-almanac .pier-caption small{display:block;font-size:1.55em;margin-top:.24em}
+#page-almanac .pier-shell>footer{position:absolute;inset:auto 2.5% 2% 2.5%;height:9.4%;display:flex;align-items:center;gap:1.6em;border-block:1px solid #d8a85790;background:linear-gradient(90deg,#08162fdb,transparent 90%);padding:0 1.2em}
+#page-almanac footer>div{font-size:1.9em}#page-almanac footer>div b{font-size:1.3em;color:#ffdf88}
+#page-almanac footer button{font-size:1.75em;padding:.4em 1.45em;border-radius:.33em}
+#page-almanac footer .pier-style{background:#0e213bc9;border:1px solid #d9b769a8;font-size:1.42em}
+#page-almanac footer .pier-claim{font-size:2.45em;border-radius:1.3em;margin-left:auto;min-width:8.3em}
+#page-almanac .pier-meter{position:absolute;left:6.4%;top:14.5%;width:29%;text-align:center}
+#page-almanac .pier-compass{position:relative;width:22em;aspect-ratio:1;margin:0 auto 1em;display:grid;place-items:center;border:1.15em double #e3b568;outline:1px solid #f6c776;outline-offset:.6em;border-radius:50%;background:conic-gradient(#ffce6e var(--sweep),#22455b 0);box-shadow:0 0 0 1.1em #0a1a35d6,0 0 3em #061832}
+#page-almanac .pier-compass:before{content:'✧';position:absolute;font:normal 32em/.65 Georgia;transform:scaleX(1.04);color:#f0c582;z-index:0;pointer-events:none}
+#page-almanac .pier-compass div{display:grid;align-content:center;position:absolute;inset:.4em;background:radial-gradient(#25344c,#0c192e);border-radius:50%;border:.16em double #e0af5a;font-size:2em}
+#page-almanac .pier-compass b{font-size:1.97em;color:#fff1c7}
+#page-almanac .pier-stat{width:77%;margin:auto;background:#13253ded;border:1px solid #c29058;font-size:1.8em;padding:.35em .6em;text-align:left}
+#page-almanac .pier-stat span{float:right}.pier-stat .pier-bar i{filter:hue-rotate(223deg)}
+#page-almanac .pier-meter p{font-size:1.9em;margin-top:.4em}#page-almanac .pier-meter p b,#page-almanac .pier-paper p b{color:#ffcc67;font-size:1.24em}
+#page-almanac .pier-target{width:95%;display:flex;flex-direction:column;align-items:center;font-size:1.6em}
+#page-almanac .pier-target img{height:6em;width:8em;object-fit:contain;filter:drop-shadow(0 0 .4em #ffc264)}#page-almanac .pier-target span{background:#112239e6;padding:.25em 1em;border:1px solid #e2ba72;margin-top:-.55em;z-index:1}
+#page-almanac .pier-paper{position:absolute;top:17.5%;left:38%;right:10%;text-shadow:none;color:#1a2841}
+#page-almanac .pier-paper nav{display:flex;justify-content:flex-end}#page-almanac .pier-paper nav button{color:#ffe8b5}#page-almanac .pier-paper nav .lit{color:#39281d}
+#page-almanac .pier-paper section{margin-bottom:.78em;background:linear-gradient(118deg,#fff7e8ec,#f1e0cbf5 45%,#fff4ddf0);border:.26em double #9d733c;box-shadow:0 .24em .5em #050d23ac}
+#page-almanac .pier-paper :is(h2,p){font-size:1.94em;padding:.35em .8em;background:linear-gradient(110deg,#16223a,#29364e);color:#ffefcb;text-shadow:0 .08em .18em #05132a;border-bottom:1px solid #ad8040}
+#page-almanac .pier-paper h2 b{float:right;margin-right:32%}#page-almanac .pier-paper h2 small{font-size:.78em;float:right}
+#page-almanac .pier-paper .pier-duties,#page-almanac .pier-weeks{display:flex;align-items:center;justify-content:space-around;padding:1.12em .3em;height:8.7em}
+#page-almanac .pier-duties div{display:flex;width:61%;justify-content:space-around;background:linear-gradient(transparent 29%,#997543 30%,#f6c275 34%,#997543 38%,transparent 39%)}
+#page-almanac .pier-duties span{display:grid;place-items:center;font-size:1.78em;gap:.13em}
+#page-almanac .pier-duties b{display:block;font-size:2em;line-height:1;width:1.06em;text-align:center;border-radius:50%;background:#667282;color:#bbb8aa}
+#page-almanac .pier-duties .on b{background:#ecaa51;color:white;box-shadow:0 0 .45em orange;border:1px solid #972}
+#page-almanac .pier-duties button{font-size:1.78em;padding:.48em 1em;border-radius:1em}
+#page-almanac .pier-activities{padding:.8em 1.2em;display:grid;grid-template-columns:1fr 1fr;gap:.7em 1em}
+#page-almanac .pier-activities button{display:flex;align-items:center;gap:.7em;padding:0 .55em;height:2.5em;font-size:1.78em;border:1px solid #c6ab87;background:linear-gradient(120deg,#e9dac5,#fff9ef);box-shadow:0 .1em .16em #52381e44,inset 0 0 0 .1em #fff5e7;border-radius:.18em}
+#page-almanac .pier-activities img{height:2.3em;width:2.3em;object-fit:contain}#page-almanac .pier-activities :is(span,i){margin-left:auto;color:#ac621e}#page-almanac .pier-activities i{display:block;background:#308a89;color:white;border-radius:50%;width:1.35em;line-height:1.35;font-style:normal}
+#page-almanac .pier-paper p{text-align:center;font-size:1.7em}
+#page-almanac .pier-weeks button{font-size:1.35em;color:#ffeacb}#page-almanac .pier-weeks .lit{color:#633d16}#page-almanac .pier-weeks :disabled{opacity:.57}
+
+#page-almanac .pier-wish{text-align:center}
+#page-almanac .pier-wish>div:first-child{position:absolute;left:2.5em;top:2.5em}#page-almanac .pier-wish>div:first-child button{font-size:2em}
+#page-almanac .pier-wish h1{padding-top:.23em;font-size:4em;letter-spacing:.04em;color:#ffe3a0;text-shadow:0 .04em .2em #ac6022,0 .08em .16em #111930}
+#page-almanac .pier-wish h2{font-size:2.3em;background:#172741ae;border-block:1px solid #f2c378;width:max-content;margin:.37em auto;padding:.05em 1.5em}
+#page-almanac .pier-gallery{position:absolute;top:21%;left:10.5%;width:79%;display:flex;justify-content:space-between;height:56.8%}
+#page-almanac .pier-gallery button,#page-almanac .pier-lineup button{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:end;isolation:isolate;width:23.2%;height:100%;border:.27em double #ffe2a0;border-radius:1em .2em;background:#172442;box-shadow:0 .3em 1em #081b31c2;padding-bottom:.4em}
+#page-almanac :is(.pier-gallery,.pier-lineup) button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% top;z-index:-2;border-radius:inherit}
+#page-almanac :is(.pier-gallery,.pier-lineup) button:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 68%,#05102de0);border-radius:inherit}
+#page-almanac :is(.pier-gallery,.pier-lineup) button.chosen{box-shadow:0 0 1.7em #ffb123,inset 0 0 .65em #ffe7a6;outline:.15em solid #ffdd7a}
+#page-almanac .pier-gallery .chosen:before{content:'✓';left:auto;right:.22em;top:.18em;color:#fff;border:1px solid #fff0bf;background:#b17623;border-radius:50%;font:700 2em/1.5 sans-serif;width:1.5em}
+#page-almanac .pier-gallery em{position:absolute;top:.03em;left:.14em;color:#ffe294;font:700 3.1em/.99 Georgia;letter-spacing:-.07em;text-shadow:0 .06em .12em #703213}
+#page-almanac .pier-gallery span,#page-almanac .pier-gallery b,#page-almanac .pier-lineup b{font-size:1.88em;width:89%;padding:.06em .3em;border:1px solid #b6843d;border-radius:.8em .1em;background:#111a32df}
+#page-almanac .pier-gallery small{font-size:.7em}#page-almanac .pier-gallery b{font-size:1.46em;width:65%;margin-top:.25em}
+#page-almanac .pier-wish section{position:absolute;inset:auto 7% 4% 7%;height:12%;padding-left:4em;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(98deg,#0b1f3bf5,#1e2d47 74%,#15243b00);border:1px solid #e8bd68;border-radius:4em}
+#page-almanac .pier-wish section>div{font-size:1.85em;text-align:left;min-width:13em}
+#page-almanac .pier-wish section small{display:block;color:#fcd383;margin-top:.16em;font-size:.85em}
+#page-almanac .pier-wish section button.lit{font-size:2.64em;padding:.4em 1.7em;margin:0}
+#page-almanac .pier-wish>p{position:absolute;bottom:.65%;width:100%;font-size:1.3em}
+#page-almanac :is(.pier-puzzle,.pier-record){position:absolute;inset:14% 5% 4%;text-align:center;background:linear-gradient(120deg,#101e38ee,#0d172ed4);border:.24em double #d3a95d;border-radius:1.2em;padding:1.6em;box-shadow:0 .6em 1.5em #061a33af}
+#page-almanac :is(.pier-puzzle,.pier-record) h2{font-size:2.9em;letter-spacing:.05em;margin:.25em 0}
+#page-almanac .pier-puzzle h2 small{font-size:.61em;color:#ffdd81}
+#page-almanac .pier-puzzle nav{display:flex;justify-content:center;gap:.75em}
+#page-almanac .pier-puzzle nav :disabled{opacity:.58}
+#page-almanac :is(.pier-puzzle,.pier-record) p{font-size:1.55em;margin:.55em 0}
+#page-almanac .pier-lineup{height:20em;display:flex;gap:1em;justify-content:center}
+#page-almanac .pier-lineup button{width:14.7%}#page-almanac .pier-lineup b{font-size:1.35em}
+#page-almanac .pier-lineup button.reserve{filter:saturate(.45) brightness(.75)}
+#page-almanac .pier-record>div{display:flex;gap:1.3em;justify-content:center;align-items:center;margin:2em auto}
+#page-almanac .pier-record section{flex:1;border:1px solid #cba565;background:#14294bba;padding:1.2em}
+#page-almanac .pier-record h3{font-size:1.65em}#page-almanac .pier-record h3 button{font-size:.88em}
+#page-almanac .pier-record li{display:flex;justify-content:space-between;gap:.5em;font-size:1.24em;padding:.8em .3em;border-bottom:1px solid #7d96b073}
+#modal-box .pier-dialog{display:flex;flex-flow:row wrap;gap:.72em;align-items:center;justify-content:center;max-height:65dvh;overflow:auto}
+#modal-box .pier-dialog p,#modal-box .pier-dialog>div{width:100%;line-height:1.6;margin:.2em 0}
+#modal-box .pier-dialog .pier-icon{width:2em;height:2em;vertical-align:middle}
+#modal-box .pier-dialog .pier-overview{width:100%;border:1px solid #b18c52;background:#fffbef;color:#31271e;font:inherit;text-align:left;padding:.6em;cursor:pointer}
+#modal-box .pier-dialog .pier-overview b{color:#a35f1b;margin-right:1em}
+#modal-box .captain-dossier.season_pier_scene header{background:url('../../../assets/ui/almanac/harbor.webp') center/cover;color:#fff3d0;text-shadow:0 1px 3px #061633}
+#modal-box .captain-dossier.season_lamp_card header{padding-right:3.3em;position:relative}
+#modal-box .captain-dossier.season_lamp_card header:after{content:'';position:absolute;right:1em;top:10%;height:80%;aspect-ratio:1;background:url('../../../assets/ui/items/season_lamp_card.webp') center/contain no-repeat}
+#modal-box .captain-dossier.season_lamp_frame header{border:.22em double #dba043}
+#modal-box .season_paper_frame .captain-portrait,#app .pier-frame{outline:.23em double #ffcf72;box-shadow:0 0 .45em #eabad0}
+
+#page-almanac h2:before{display:none}#page-almanac .pier-paper h2 {display:block;text-align:left}#page-almanac .pier-paper h2 b{margin-right:37%}
+#page-almanac .pier-compass div {display:flex;flex-direction:column;align-items:center;justify-content:center}
+#page-almanac .pier-compass div span{display:block;margin-top:.18em;font-size:1.08em}
+#page-almanac .pier-lightline button.on{animation:pier-light 3s ease-in-out infinite alternate}
+@keyframes pier-light{to{box-shadow:0 0 1.2em #ffb848;background:#b98133}}
+@media(prefers-reduced-motion:reduce){#page-almanac .pier-lightline button.on{animation:none}}

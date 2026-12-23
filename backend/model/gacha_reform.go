@@ -332,7 +332,7 @@ func gachaModeSquad(s *GachaGameState, mode string) []string {
 }
 
 func validateGachaModeSquad(in GachaActionIntent) error {
-	if in.Choice == nil || !slices.Contains([]string{"adventure", "voyage", "expedition", "weekly_boss"}, *in.Choice) || in.Squad == nil || len(*in.Squad) < 1 || len(*in.Squad) > GachaSquadLimit || in.GirlID != nil || in.ItemID != nil || in.Count != nil || in.Enabled != nil || in.Materials != nil || in.Config != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil {
+	if in.Choice == nil || !slices.Contains([]string{"adventure", "voyage", "expedition", "weekly_boss", "world_boss"}, *in.Choice) || in.Squad == nil || len(*in.Squad) < 1 || len(*in.Squad) > GachaSquadLimit || in.GirlID != nil || in.ItemID != nil || in.Count != nil || in.Enabled != nil || in.Materials != nil || in.Config != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil {
 		return ErrGachaIntent
 	}
 	for i, id := range *in.Squad {

@@ -12,20 +12,22 @@ import (
 )
 
 type GachaCurioQuality struct {
-	ID           string  `json:"id"`
-	Name         string  `json:"name"`
-	Base         float64 `json:"base"`
-	Growth       float64 `json:"growth"`
-	Acceleration float64 `json:"acceleration"`
-	Cost         float64 `json:"cost"`
-	Budget       float64 `json:"budget"`
-	Step         float64 `json:"step"`
-	Lines        int     `json:"lines"`
-	K            float64 `json:"k"`
-	Dust         int     `json:"dust"`
-	Weight       int     `json:"weight"`
-	RankFactor   float64 `json:"rank_factor"`
-	Fodder       int     `json:"fodder"`
+	RankFlat     float64                       `json:"rank_flat,omitempty"`
+	Previous     *gachaPreviousEquipmentGrowth `json:"previous,omitempty"`
+	ID           string                        `json:"id"`
+	Name         string                        `json:"name"`
+	Base         float64                       `json:"base"`
+	Growth       float64                       `json:"growth"`
+	Acceleration float64                       `json:"acceleration"`
+	Cost         float64                       `json:"cost"`
+	Budget       float64                       `json:"budget"`
+	Step         float64                       `json:"step"`
+	Lines        int                           `json:"lines"`
+	K            float64                       `json:"k"`
+	Dust         int                           `json:"dust"`
+	Weight       int                           `json:"weight"`
+	RankFactor   float64                       `json:"rank_factor"`
+	Fodder       int                           `json:"fodder"`
 }
 type GachaCurioTemplate struct {
 	Name     string             `json:"name"`
@@ -224,8 +226,15 @@ func curioMilestone(rank int) float64 {
 	return 1
 }
 func curioBonuses(i gachaCurio) (gachaGemBonus, gachaGemBonus) {
+	return curioBonusesFor(i, false)
+}
+
+func curioBonusesFor(i gachaCurio, previous bool) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
 	q, t := gachaCurios.Qualities[curioQuality(i.Quality)], gachaCurios.Templates[i.Template]
+	if previous && q.Previous != nil {
+		q.Growth, q.Acceleration, q.Step, q.RankFlat = q.Previous.Growth, q.Previous.Acceleration, q.Previous.Step, 0
+	}
 	l := float64(i.Level - 1)
 	reference := math.Floor(12*q.Base + 1.2*q.Growth*l + .005*q.Acceleration*l*l + 1e-9)
 	board := 1.0
@@ -233,7 +242,7 @@ func curioBonuses(i gachaCurio) (gachaGemBonus, gachaGemBonus) {
 		board = .85
 	}
 	for k, v := range gachaCurios.Bases[t.Kind] {
-		flat[k] = math.Floor(reference*v*board*(1+.1*float64(i.Rank/5)) + 1e-9)
+		flat[k] = math.Floor(reference*v*board*(1+max(.1, q.RankFlat)*float64(i.Rank/5)) + 1e-9)
 	}
 	if q.Lines > 0 {
 		shares := [][]float64{nil, {1}, {.6, .4}, {.5, .3, .2}, {.4, .3, .2, .1}}[q.Lines]

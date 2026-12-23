@@ -27,7 +27,12 @@
     const rng=C.seededRandom(input.seed),ctx=C.createCombat(allies,waves,rng),report={version:2,allies:allies.map(C.initialUnit),waves:waves.map(w=>w.map(C.initialUnit)),events:[],win:false,stars:0,rounds:0,alive_n:0,total_n:allies.length,duration_ms:0,material_bonus:0,gold_bonus:0,timed_out:false};
     let current=waves[0],waveIndex=0,derived=false;
     const units=()=>[...allies,...current],team=u=>units().filter(t=>t.side===u.side),foes=u=>live(units().filter(t=>t.side!==u.side));
-    const record=e=>{report.events.push({seq:report.events.length+1,wave:waveIndex,round:report.rounds,src:'',skill:false,skill_name:'',skipped:false,targets:[],duration_ms:0,...e,units:e.units||units().map(C.snapshot)});};
+    const snapshot=u=>{
+      const state=C.snapshot(u);
+      if(u.bellAwake)state.identity={bellPhase:2};
+      return state;
+    };
+    const record=e=>{report.events.push({seq:report.events.length+1,wave:waveIndex,round:report.rounds,src:'',skill:false,skill_name:'',skipped:false,targets:[],duration_ms:0,...e,units:e.units||units().map(snapshot)});};
     ctx.record=record;
     // The guild silence blocks the cast, while the normal attack still earns a peg.
     const filterAction=ctx.filterAction;
@@ -44,6 +49,10 @@
       let amount=old.adjustDamage?.(a,t,n,o,crit)??n,s=a.native;
       amount*=1+live(input.pvp?team(a):allies).reduce((sum,u)=>sum+(u.native.matBonus||0),0);
       if(s&&!o.passive&&!o.periodic){if(o.skill)amount*=1+(s.skillBoost||0);if(a.card&&!a.girlId.startsWith('c')&&!o.hostAwakening)amount*=1+(o.skill?s.rageTraining||0:s.normalTraining||0);}
+      if (!input.pvp && t.side==='enemy' && t.boss && t.native?.bellUnit) {
+        const guards = live(team(t)).filter(u=>!u.boss && u.native?.bellUnit);
+        amount *= 1 - .15 * Math.min(2, guards.length);
+      }
       return amount;
     };
     ctx.healingMultiplier=(a,t,...args)=>(old.healingMultiplier?.(a,t,...args)??1)*(a.native?.healBoost??1);
@@ -64,7 +73,10 @@
     }
     const mechanics=input.mechanics||{},guild=input.guildAfflictions||[],sourceAlive=()=>!input.dual||waves[0][0].alive;
     ctx.startTurn=u=>{
-      const ok=old.startTurn?.(u)??u.alive;if(!ok||!u.alive)return false;
+      const ok=old.startTurn?.(u)??u.alive;
+      // Turn-start burns and bleed resolve before regeneration or the cast.
+      if(locked(u))changeForms();
+      if(!ok||!u.alive)return false;
       if(!input.pvp&&u.side==='enemy'&&!u.card){
         if(mechanics.fury&&(!input.dual||ctx.round>=3)){u.atkUp=Math.round(Math.min(150,ctx.round*12)*mechanics.fury);u.atkUpT=2;}
         if(mechanics.regrowth&&sourceAlive()){
@@ -99,15 +111,174 @@
       if(u.side==='ally'&&event.skill&&u.card?.skills.skill.goldBonus)report.gold_bonus=Math.max(report.gold_bonus,u.card.skills.skill.goldBonus);
     };
     root.FrostRoleAwakening.install(ctx,allies,waves,rng);
+    // Only the scripted clockkeeper has a phase boundary. Keep the entire
+    // triggering action (including follow-ups) in the outgoing form.
+    const clockkeeper=u=>!input.pvp && u.side==='enemy' && u.boss && !u.card &&
+      u.native?.bellUnit==='abyss-lord' && u.native.bellPhase;
+    const locked=u=>clockkeeper(u) && !u.bellAwake;
+    const boundary=u=>Math.max(1,Math.floor(u.maxHp/2));
+    // Counters, bleed and true damage can write HP directly. Enforce the
+    // floor only on this encounter's outgoing form, after shield absorption.
+    for(const u of all.filter(clockkeeper)){
+      let hp=u.hp;
+      Object.defineProperty(u,'hp',{configurable:true,enumerable:true,
+        get(){return hp;},
+        set(value){
+          if(value<=boundary(u))u.bellPending=true;
+          hp=Math.max(boundary(u),value);
+        }
+      });
+    }
+    function ward(u,t,pct,event){
+      if(!t?.alive)return;
+      const raw=ctx.adjustShieldAmount(u,t,t.maxHp*pct);
+      const shield=Math.max(0,Math.min(Math.floor(t.maxHp*.5)-t.shield,Math.round(raw)));
+      if(!shield)return;
+      t.shield+=shield;
+      ctx.onActualShield?.(u,t,shield,false);
+      event.targets.push(C.impact(t,{shield}));
+    }
+    function changeForms(){
+      for(const u of current){
+        if(!locked(u)||!u.alive||(!u.bellPending && u.hp>boundary(u)))continue;
+        Object.defineProperty(u,'hp',{value:u.hp,configurable:true,enumerable:true,writable:true});
+        u.bellAwake=true;
+        const event={kind:'aura',src:u.uid,skill:true,skill_key:'bell-unwind',variant:'fracture',
+          skill_name:'钟盘碎裂 · 黑日降临',targets:[],duration_ms:1000};
+        const rageDelta=100-u.rage;
+        u.rage=100;
+        event.targets.push(C.impact(u,{rageDelta}));
+        ward(u,u,.12,event);
+        // Steal the next beat only if her regular turn is still in the queue.
+        // No additional turn or cleanse. Existing control still applies.
+        ctx.promote?.(u);
+        record(event);
+      }
+    }
+    const highestRage=(a,b)=>b.rage-a.rage||a.slot-b.slot;
+    function drainRage(u,t,hit,n){
+      if(!n || hit.blocked || !t.alive)return;
+      const taken=Math.min(t.rage,n);
+      const delta=ctx.roleDrain?.(u,t,taken)??-taken;
+      if(!ctx.roleDrain)t.rage-=taken;
+      hit.rageDelta=(hit.rageDelta||0)+delta;
+    }
+    function clockAttack(u){
+      const legal=foes(u).filter(t=>ctx.formation?ctx.formation.targetable(u,t):!t.s?.hidden);
+      const target=ctx.formation?.taunter(u)||C.normalTarget(u,legal);
+      const second=u.bellAwake;
+      const event={kind:'action',src:u.uid,skill:false,targets:[],duration_ms:second?800:540,
+        skill_key:second?'bell-split':'bell-needle',skill_name:second?u.native.bellPhase.normalName:u.native.bellNormal};
+      ctx.beginAction(u,'normal',target?[target]:[]);
+      ctx.changeRage(u,80,'action');
+      for(let i=0;i<(second?2:1)&&u.alive&&target?.alive;i++){
+        const hit=C.damage(u,target,second?.75:1,rng,0,ctx,{ignoreDefense:second?.2:0});
+        if(!second)drainRage(u,target,hit,10);
+        event.targets.push(hit);
+      }
+      C.tickStatuses(u);
+      return event;
+    }
+    // Run after ordinary control checks. Basic attacks and blocked casts
+    // continue through the shared engine, including their normal rage gain.
+    const replaceAction=ctx.replaceAction;
+    ctx.replaceAction=u=>{
+      const existing=replaceAction?.(u);
+      const id=u.native?.bellUnit;
+      if(existing || input.pvp || u.side!=='enemy' || !id || u.card) return existing;
+      const ready=u.rage>=100 && !(u.silenceT>0 || u.boundT>0 || u.suppressedT>0);
+      if(!ready && !clockkeeper(u))return;
+      const action=ctx.filterAction(u,ready?'ultimate':'normal');
+      if(!u.alive)return {kind:'action',src:u.uid,skipped:true,reason:'backlash'};
+      if(!ready || action==='normal')return clockkeeper(u)?clockAttack(u):undefined;
+      const allies=live(team(u)), enemies=foes(u), guards=allies.filter(t=>t!==u && !t.boss && t.native?.bellUnit);
+      let targets=enemies, mult=1, drain=0, pierce=0, strip=0, silence;
+      const row=front=>{
+        const selected=enemies.filter(t=>(t.slot<3)===front);
+        return selected.length?selected:enemies;
+      };
+      switch(id){
+        case 'wolf': case 'mage': case 'quill': case 'cinder': {
+          const legal=enemies.filter(t=>ctx.formation?ctx.formation.targetable(u,t):!t.s?.hidden);
+          const forced=ctx.formation?.taunter(u)||legal.find(t=>t.taunt>0);
+          const score=t=>id==='wolf'?t.hp/t.maxHp:id==='quill'?-t.shield:-t.rage;
+          targets=[forced||(id==='cinder'?C.normalTarget(u,legal):legal.sort((a,b)=>score(a)-score(b)||a.slot-b.slot)[0])].filter(Boolean);
+          if(!targets.length)return;
+          mult=id==='wolf'?1.55:id==='mage'?1.15:1.35;
+          if(id==='mage')drain=25;
+          if(id==='quill')strip=.4;
+          break;
+        }
+        case 'golem': case 'lantern-wisp': targets=[]; break;
+        case 'hart': mult=.85; break;
+        case 'siren': mult=.95; break;
+        case 'kiln': targets=row(true);mult=1.4;pierce=.30;break;
+        case 'reef': targets=row(true);mult=1.05;break;
+        case 'moth-queen': targets=row(false);mult=1.35;strip=.5;break;
+        case 'frost-whale': mult=1.1;break;
+        case 'eclipse-colossus': mult=u.hp*2<=u.maxHp?1.45:1.15;pierce=.25;break;
+        case 'abyss-lord':
+          if(u.bellAwake){mult=1.4;silence=[...enemies].sort(highestRage)[0];}
+          else {mult=u.hp*2<=u.maxHp?1.35:1.05;drain=20;}
+          break;
+        default: return;
+      }
+      const event={kind:'action',src:u.uid,skill:true,skill_name:u.native.bellSkill,skill_key:'bell-'+id,targets:[],duration_ms:u.boss?1050:750};
+      if(u.bellAwake)Object.assign(event,{skill_key:'bell-stillness',skill_name:u.native.bellPhase.skillName,variant:'fracture'});
+      const frozen=id==='frost-whale'?new Set(targets.filter(t=>t.slowT>0)):null;
+      ctx.beginAction(u,'ultimate',targets);
+      u.rage=0;
+      for(const t of targets){
+        if(!u.alive)break;
+        if(!t.alive)continue;
+        const hit=C.damage(u,t,frozen?.has(t)?1.6:mult,rng,0,ctx,{skill:true,ignoreDefense:pierce});
+        drainRage(u,t,hit,drain);
+        if(!hit.blocked && t.alive){
+          if(strip && t.shield>0){
+            const removed=Math.round(t.shield*strip);
+            t.shield-=removed;hit.shieldRemoved=(hit.shieldRemoved||0)+removed;
+          }
+          if(id==='cinder'){
+            // The specialist adapter starts the timer but omits its potency.
+            const prior=t.defBreakT, potency=Math.max(t.defBreak,25);
+            const applied=ctx.debuff(t,'defBreakT',2,potency);
+            if(t.defBreakT>0 && (applied || t.defBreakT>prior))t.defBreak=potency;
+          }
+          if(id==='reef'||frozen)ctx.debuff(t,'slowT',2,Math.max(t.slow,frozen?25:20));
+          if(t===silence){
+            const dst=ctx.controlTarget?ctx.controlTarget(u,t,'silenceT'):t;
+            if(dst?.alive && !dst.boss && !dst.controlImmune && !dst.controlProtection && !dst.s?.immune &&
+               !(dst.s?.protectionUntil>dst.s?.turns) && rng()<Math.min(1,Math.max(.1,1+(u.ehr-(ctx.roleResistance?.(u,dst)??dst.res))/100)))
+              ctx.debuff(dst,'silenceT',1);
+          }
+        }
+        event.targets.push(hit);
+      }
+      if(u.alive && id==='golem'){
+        u.taunt=2; ward(u,u,.12,event); ward(u,allies.find(t=>t.boss),.12,event);
+      }else if(u.alive && id==='lantern-wisp'){
+        const t=allies.sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp||a.slot-b.slot)[0];
+        const actual=heal(u,t,t.maxHp*.10*(ctx.receivedHealing?.(t)??1));
+        if(actual){event.targets.push(C.impact(t,{heal:actual}));ctx.onActualHeal?.(u,t,actual);}
+        ward(u,t,.08,event);
+      }else if(u.alive && id==='hart'){
+        const actual=heal(u,u,u.maxHp*.05*live(guards).length);
+        if(actual)event.targets.push(C.impact(u,{heal:actual}));
+      }else if(u.alive && id==='siren'){
+        for(const guard of guards)ward(u,guard,.2,event);
+      }
+      C.tickStatuses(u);
+      return event;
+    };
     function step(u){
       if(!u.alive||!live(allies).length||!live(current).length||!ctx.startTurn(u))return;
       const friends=live(team(u)),targets=foes(u);if(!targets.length)return;
       ctx.beginAction(u);const e=C.act(u,friends,targets,rng,0,ctx);ctx.afterAction(u,e);ctx.expireTurn(u);ctx.roleReplay?.(e);record(e);ctx.flush();ctx.finishTurn(u);ctx.flush();
     }
     for(waveIndex=0;waveIndex<waves.length;waveIndex++){
-      current=waves[waveIndex];ctx.setWave(current);record({kind:'wave',duration_ms:600});ctx.flush();
+      current=waves[waveIndex];ctx.setWave(current);record({kind:'wave',duration_ms:600});ctx.flush();changeForms();
       while(live(allies).length&&live(current).length&&report.rounds<input.roundLimit){
-        ctx.round=++report.rounds;ctx.startRound?.();
+        ctx.round=++report.rounds;ctx.startRound?.();changeForms();
         const tie=new Map(units().map(u=>[u.uid,input.pvp?rng():u.slot+(u.side==='enemy'?6:0)]));
         const order=live(units()).sort((a,b)=>ctx.speed(b)-ctx.speed(a)||tie.get(a.uid)-tie.get(b.uid)),remaining=[...order];record({kind:'round',order:order.map(u=>u.uid)});
         ctx.promote=u=>{const i=remaining.indexOf(u);if(i>=0){remaining.splice(i,1);remaining.unshift(u);}};ctx.requestOrdered=ctx.promote;
@@ -115,24 +286,24 @@
         ctx.roleOrder?.(remaining);
         ctx.orderRound?.();
         while(remaining.length){
-          step(remaining.shift());
+          step(remaining.shift());changeForms();
           for(const recipient of live(units()).filter(u=>u.extra)){
             recipient.extra=false;
             ctx.extraAction=true;
-            step(recipient);
+            step(recipient);changeForms();
             ctx.extraAction=false;
           }
           if(!live(allies).length || !live(current).length)break;
         }
-        ctx.endRound();ctx.flush();
+        ctx.endRound();ctx.flush();changeForms();
       }
-      record({kind:'state',units:units().map(C.snapshot)});
+      record({kind:'state'});
       if(!live(allies).length)break;
       if(live(current).length){report.timed_out=true;break;}
     }
     report.alive_n=live(allies).length;report.win=!!report.alive_n&&waves.every(w=>!live(w).length)&&!report.timed_out;report.stars=report.win?1+Number(report.alive_n===allies.length)+Number(report.rounds<=input.starRound):0;
     report.material_bonus=live(allies).reduce((sum,u)=>sum+(u.native.matBonus||0),0);
-    const final=all.map(u=>({uid:u.uid,wave:u.nativeWave,maxHp:Math.round(u.maxHp),state:root.FrostBattleReport.snapshot(C.snapshot(u),ctx.round),carry:{continuing:true,...ctx.serverEquipmentCarry?.(u),...ctx.serverRoleCarry?.(u),rescueUsed:!!u.rescueUsed,equipment:Object.fromEntries(carryKeys.filter(k=>u.equipment?.state[k]!==undefined).map(k=>[k,copy(u.equipment.state[k])]))}}));
+    const final=all.map(u=>({uid:u.uid,wave:u.nativeWave,maxHp:Math.round(u.maxHp),state:root.FrostBattleReport.snapshot(snapshot(u),ctx.round),carry:{continuing:true,...ctx.serverEquipmentCarry?.(u),...ctx.serverRoleCarry?.(u),rescueUsed:!!u.rescueUsed,equipment:Object.fromEntries(carryKeys.filter(k=>u.equipment?.state[k]!==undefined).map(k=>[k,copy(u.equipment.state[k])]))}}));
     for(const u of [...report.allies,...report.waves.flat()]){delete u.native;delete u.nativeWave;delete u.equipment;}
     return {report:root.FrostBattleReport.normalize(report),final};
   }

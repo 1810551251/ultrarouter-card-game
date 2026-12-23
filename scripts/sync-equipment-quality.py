@@ -29,6 +29,24 @@ def patch_rules(text):
         text, n = re.subn(r'flat\[k\]=Math.floor\(base\*v[^;]+;', "flat[k]=qualityFixedStat('gems',i,k,v);", text)
         assert n == 1, 'gem rule anchor changed'
         text = text.replace('{[base.stat]:base.value}', "{[base.stat]:base.value+(base.stat==='spd'?grade('chips',i.quality):0)}")
+    if 'function equipmentQuality(' not in text:
+        marker = '  function qualityFixedBase('
+        assert text.count(marker) == 1
+        text = text.replace(marker, """  function equipmentQuality(i,q){
+    return i.previousGrowth && q.previous ? {...q,...q.previous,rank_flat:undefined} : q;
+  }
+""" + marker)
+        for before, after in [
+            ('const i={quality,level:integer(', 'const i={quality,previousGrowth:input.previousGrowth===true,level:integer('),
+            ("k=1+(kind==='gems'?.08:.1)*", "k=1+(q.rank_flat??(kind==='gems'?.08:.1))*"),
+            ('qualityFixedBase(kind,r.qualities[g],', 'qualityFixedBase(kind,equipmentQuality(i,r.qualities[g]),'),
+            ("q=r.qualities[grade('chips',i.quality)]", "q=equipmentQuality(i,r.qualities[grade('chips',i.quality)])"),
+            ("n=grade('gems',i.quality),q=r.qualities[n]", "n=grade('gems',i.quality),q=equipmentQuality(i,r.qualities[n])"),
+            ("q=r.qualities[grade('curios',i.quality)]", "q=equipmentQuality(i,r.qualities[grade('curios',i.quality)])"),
+            ('(1+.1*Math.floor(i.rank/5))', '(1+(q.rank_flat??.1)*Math.floor(i.rank/5))'),
+        ]:
+            assert before in text, before
+            text = text.replace(before, after)
     return text
 
 

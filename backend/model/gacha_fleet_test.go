@@ -29,7 +29,11 @@ func TestGachaFleetIntentShapes(t *testing.T) {
 }
 
 func testGachaFleetDatabase(t *testing.T, now time.Time) {
-	leader, member, other, lamp, observer := gachaUser(t), gachaUser(t), gachaUser(t), gachaUser(t), gachaUser(t)
+	leader := gachaUserAtLevel(t, now, 20)
+	member := gachaUserAtLevel(t, now, 20)
+	other := gachaUserAtLevel(t, now, 20)
+	lamp := gachaUserAtLevel(t, now, 20)
+	observer := gachaUserAtLevel(t, now, 20)
 	newIntent := func(action string) model.GachaActionIntent {
 		return model.GachaActionIntent{RequestID: uuid.NewString(), Action: action}
 	}
@@ -93,11 +97,11 @@ func testGachaFleetDatabase(t *testing.T, now time.Time) {
 	assert.Equal(t, -1, findCode(board(member.Id, "directory", leader.Id, now), code))
 	chart := item("guild_supply", "charts")
 	charted := apply(leader.Id, chart)
-	assert.Equal(t, &model.GachaCaptain{Level: 1, XP: 5}, charted.Save.Captain)
+	assert.Equal(t, &model.GachaCaptain{Level: 20, XP: 5}, charted.Save.Captain)
 	assert.Equal(t, 115, charted.Save.Stamina)
 	assertGachaWireEqual(t, charted, apply(leader.Id, chart))
 	wood := apply(other.Id, item("guild_supply", "timber"))
-	assert.Equal(t, &model.GachaCaptain{Level: 1}, wood.Save.Captain)
+	assert.Equal(t, &model.GachaCaptain{Level: 20}, wood.Save.Captain)
 	row := board(member.Id, "guild", 0, now)
 	index = findCode(row, code)
 	require.NotEqual(t, -1, index)
@@ -183,7 +187,7 @@ func testGachaFleetDatabase(t *testing.T, now time.Time) {
 	assert.EqualValues(t, index+1, collection.MyRank)
 	assert.Zero(t, board(leader.Id, "power", 0, now).MyRank)
 	stars := board(leader.Id, "stars", 0, now)
-	assert.Equal(t, 612, stars.StarLimit)
+	assert.Equal(t, 762, stars.StarLimit)
 	assert.Equal(t, 9, stars.MyValue)
 	index = slices.IndexFunc(stars.Entries, func(entry model.GachaFleetEntry) bool { return entry.Mine })
 	require.GreaterOrEqual(t, index, 0)
@@ -294,7 +298,12 @@ func testGachaFleetDatabase(t *testing.T, now time.Time) {
 func testGachaGuildKickDatabase(t *testing.T, now time.Time) {
 	// Deliberately create the target before the leader and the deputy afterward
 	// so the transaction must lock all three rows in a non-role-based order.
-	target, leader, deputy, peer, elder, other := gachaUser(t), gachaUser(t), gachaUser(t), gachaUser(t), gachaUser(t), gachaUser(t)
+	target := gachaUserAtLevel(t, now, 20)
+	leader := gachaUserAtLevel(t, now, 20)
+	deputy := gachaUserAtLevel(t, now, 20)
+	peer := gachaUserAtLevel(t, now, 20)
+	elder := gachaUserAtLevel(t, now, 20)
+	other := gachaUserAtLevel(t, now, 20)
 	intent := func(action string, targetID int, item string) model.GachaActionIntent {
 		request := model.GachaActionIntent{RequestID: uuid.NewString(), Action: action}
 		if targetID > 0 {

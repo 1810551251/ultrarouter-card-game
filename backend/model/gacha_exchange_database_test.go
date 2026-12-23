@@ -15,7 +15,7 @@ import (
 func runGachaExchangeDailyMatrix(t *testing.T) {
 	t.Run("exchange_over100_keeps_wallet_capacity_and_concurrent_replay_guards", func(t *testing.T) {
 		now := time.Date(2026, 11, 30, 23, 59, 59, 0, time.FixedZone("Beijing", 8*3600))
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		quota := 350*model.GachaArenaQuotaPerE + 123
 		require.NoError(t, model.DB.Model(&user).Update("quota", quota).Error)
 		before := gachaState(t, user.Id, now)

@@ -113,6 +113,50 @@ func TestStarGrowthLifeStealCapAppliesWithoutGemEffects(t *testing.T) {
 	require.InDelta(t, .39, (&gachaCombat{}).gemLifeSteal(u, false), 1e-9)
 }
 
+func TestStarGrowthPrimaryMultipliersAndFrozenV15(t *testing.T) {
+	s := roleNodeTestState("c01")
+	g, o := gachaGirl("c01"), s.Girls["c01"]
+	o.Star = gachaInitialStars(g)
+	o.IVValues = []int{31, 17, 0, 0, 0, 31}
+	hp, atk, def := s.primaryGrowth(g, o, 100, 100, 100)
+	require.InDelta(t, 112.4, hp, 1e-8)
+	require.InDelta(t, 106.8, atk, 1e-8)
+	require.Equal(t, 100.0, def)
+	o.Star = 12
+	hp, atk, def = s.primaryGrowth(g, o, 100, 100, 100)
+	require.InDelta(t, 112.4*1.12, hp, 1e-8)
+	require.InDelta(t, 106.8*1.12, atk, 1e-8)
+	require.InDelta(t, 112.0, def, 1e-8)
+	o.Talent = "nova"
+	o.TalentNodes = make([]int, 15)
+	for points := 0; points <= 35; points++ {
+		if points > 0 {
+			i := points - 1
+			o.TalentNodes[i/7*3+i%7/3]++
+		}
+		require.InDelta(t, 1+.004*float64(points)+.012*float64(points/7), s.awakeningGrowth(o, s.roleAwakeningBonus(0)), 1e-8)
+	}
+	raw, err := common.Marshal(gachaFrozenRoster{s, 15})
+	require.NoError(t, err)
+	old, err := thawGachaRoster(GachaDocument(raw))
+	require.NoError(t, err)
+	before, err := gachaSquadUnits(old, "ally", "a")
+	require.NoError(t, err)
+	after, err := gachaSquadUnits(s, "ally", "a")
+	require.NoError(t, err)
+	require.Greater(t, after[0].Atk, before[0].Atk)
+	require.Equal(t, after[0].Spd, before[0].Spd)
+	raw, err = freezeGachaRoster(old)
+	require.NoError(t, err)
+	twice, err := thawGachaRoster(GachaDocument(raw))
+	require.NoError(t, err)
+	locked := adventureDefense(twice)
+	require.Equal(t, 15, locked.PowerVersion)
+	restored, err := gachaSquadUnits(locked.state(), "ally", "a")
+	require.NoError(t, err)
+	require.Equal(t, before[0].Atk, restored[0].Atk)
+}
+
 func TestStarGrowthPipelineBothChannelsAndHistoricalSnapshots(t *testing.T) {
 	s := battleTestState([]string{"c01"}, 1, 12)
 	o := s.Girls["c01"]
@@ -126,7 +170,7 @@ func TestStarGrowthPipelineBothChannelsAndHistoricalSnapshots(t *testing.T) {
 	// Bound equipment retains its level-zero base. Collection flats are last.
 	gear := gachaEquipmentFlat("c01", o)
 	_, baseCollection, _, _ := s.collection().stats("c01", o, 0, 0, 0, 0, f)
-	want := math.Round(atk + float64(gear.Atk) + baseCollection)
+	want := math.Round((atk+float64(gear.Atk))*1.12 + baseCollection)
 	require.Equal(t, int(want), u[0].Atk)
 	require.Greater(t, u[0].SpAtk, 0)
 	beforeSpecial := u[0].SpAtk

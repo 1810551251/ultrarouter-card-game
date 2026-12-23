@@ -8,12 +8,11 @@ const fleetTabs = {
 };
 const fleetScreen = { tab: "directory", epoch: -1, request: 0, pages: [0], next: 0, raidStage: 0, raidOwner: "", busy: false, shopQty: {}, memberFilter: "all", memberSort: "role", memberQuery: "" };
 
-// The harbor chrome is shared by the real guild and guild-war pages. It only
-// reads the authenticated profile; selecting a building uses the existing route.
+// Guild war renders its own navigation, including during background guild updates.
 function renderGuildChrome() {
   const page = document.getElementById(document.body.dataset.page);
-  if (!page || !["page-fleet", "page-guildwar"].includes(page.id)) return;
-  const content = page.querySelector(page.id === "page-fleet" ? "#fleet-body" : "#guildwar-body");
+  if (page?.id !== "page-fleet") return;
+  const content = page.querySelector("#fleet-body");
   if (!content) return;
   if (fleetScreen.epoch !== Store.sessionEpoch) {
     Object.assign(fleetScreen, {epoch:Store.sessionEpoch, tab:Store.profile?.guild ? "crew" : "directory",
@@ -51,8 +50,7 @@ function renderGuildChrome() {
     };
   }
   const guild = Store.profile?.guild;
-  const war = document.body.dataset.page === "page-guildwar";
-  const current = war ? "war" : (fleetScreen.tab || (guild ? "crew" : "directory"));
+  const current = fleetScreen.tab || (guild ? "crew" : "directory");
   const counts = fleetCountClaimables(guild);
   const raidLeft = guild ? Math.max(0, (guild.attempt_limit || 2) - (guild.attempts_today || 0)) : 0;
   const warBadge = fleetWarBadgeCount();
@@ -107,7 +105,7 @@ function renderGuildChrome() {
   `;
 
   topbar.onclick = event => {
-    if (event.target.closest("[data-chrome-refresh]")) return war ? renderGuildWar(true) : fleetLoad(true);
+    if (event.target.closest("[data-chrome-refresh]")) return fleetLoad(true);
     if (event.target.closest("[data-chrome-claim-all]")) {
       fleetClaimAllFromChrome();
     }
@@ -267,7 +265,7 @@ function fleetWarTask(war) {
   return `<section class="sf-card fleet-war-task">
     <img class="head-art-icon" src="assets/guild-v2/icon-war.webp" alt="">
     <div>
-      <h3>公会战报名 · ${war.registered ? "已报名" : "待报名"}</h3>
+      <h3>公会战报名 · ${war.registered ? "已报名" : "待报名"}${war.registered && war.power > 0 ? ' · 战力 ' + fleetNumber(war.power) : ''}</h3>
       <p class="sf-desc">${esc(war.edition)} 20:00 截止 · ${war.rewarded
         ? `本届个人贡献 +${fleetNumber(war.contribution)} 已到账`
         : `首次保存参战阵容，自动获得 ${fleetNumber(war.contribution)} 点个人贡献`}</p>

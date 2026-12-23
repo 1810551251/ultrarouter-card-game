@@ -1,0 +1,235 @@
+/* Expedition views use the voyage HUD, team editor and action artwork. */
+body[data-page=page-modes]:not(.in-battle) #app {
+  width:100%; max-width:none; height:100dvh; padding:0; overflow:hidden;
+  & :is(#navbar,#subpage-bar,#topbar),& #page-modes>:not(#modes-body) { display:none }
+  & #pages,& #pages #page-modes.active { position:absolute; inset:0; display:block; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; overflow:hidden; background:none; border:0; animation:none }
+}
+#page-modes #modes-body {
+  --navy:#103a61; --nav:linear-gradient(130deg,#174272ec,#20579ed9); --paper:url('../../../assets/ui/module-replica/treasury/paper.webp');
+  --water:url('../../../assets/ui/module-replica/adventure/sunlit-archipelago.webp');
+  --court:url('../../../assets/ui/module-replica/voyage/court.webp');
+  position:absolute; inset:0; font:700 var(--sea-u)/1.28 var(--sea-serif); color:var(--navy); background:var(--water) center/cover;
+  & button { cursor:pointer }
+  & :is(h2,h3,p) { color:inherit; margin:0; font:inherit; padding:0; border:0 }
+  & .ex-icon { display:inline-block; width:1.4em; height:1.4em; object-fit:contain; vertical-align:middle }
+  & .sea-btn { gap:.45em; font-size:1.9em; height:3em; padding-inline:1em }
+  & .sea-btn.blue { background-image:url('../../../assets/ui/module-replica/arena/blue.webp') }
+  & .ex-top,& .ex-top h2,& .ex-top>span,& .ex-top>button:not(.sea-btn),& .ex-progress>span,& .ex-rewards,& .ex-rewards span,& .ex-element,& .ex-attempts,& .ex-power,& .ex-actions,& .ex-team-stats,& .ex-nav,& .ex-tabs,& .ex-team { display:flex; align-items:center; justify-content:center; gap:.4em }
+  & .ex-top { position:absolute; inset:1% 1.7% auto; height:10%; gap:1.15em; white-space:nowrap }
+  & .ex-top .sea-btn { font-size:1.65em; width:10%; height:80% }
+  & .ex-top h2 { margin-right:auto; font-size:2.4em; text-shadow:0 1px white; gap:.2em }
+  & .ex-top h2 img { height:1.65em; width:1.65em }
+  & .ex-top>span,& .ex-top>button:not(.sea-btn) { height:58%; background:#fffbf0ec; border:var(--sea-line); border-radius:2em; font:700 1.45em var(--sea-serif); padding:.12em .7em; color:var(--navy); box-shadow:var(--sea-shadow) }
+  & .ex-top>button:last-child { background:#ffe7b6; height:75% }
+  & .ex-pair { position:absolute; inset:13.5% 3.7% 14%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.6% }
+  & .ex-sheet { position:relative; isolation:isolate; background:#fff9ed var(--paper) center/cover; border:.18em solid #cf9a4e; box-shadow:inset 0 0 0 .17em #fff8d5,inset 0 0 0 .26em #dab883,0 .25em .7em #1437546e; border-radius:1.8em; text-align:center }
+  & .ex-sheet h3,& .ex-enemy h3 { position:relative; font-size:2.55em; padding:.28em 0; line-height:1.2; color:var(--navy) }
+  & .ex-sheet:is(.ex-gate,.ex-giant):before { content:''; position:absolute; inset:12% 1% 32%; z-index:-1; background:var(--scene) center/100% 100% no-repeat; mask-image:linear-gradient(transparent,#000 9% 74%,transparent) }
+  & .ex-gate { --scene:url('../../../assets/ui/module-replica/expedition/gate.webp') }
+  & .ex-giant { --scene:url('../../../assets/ui/module-replica/expedition/giant.webp') }
+  & .ex-gate:after { content:''; position:absolute; inset:13% 1% 33%; background:linear-gradient(90deg,#fff6e4e0,transparent 55%); z-index:-1 }
+  & .ex-progress { position:absolute; top:18%; left:3%; display:grid; gap:.5em; justify-items:start; font-size:1.72em }
+  & .ex-progress>span { background:var(--mar-label) center/100% 100% no-repeat; padding:.3em 1em }
+  & .ex-progress>span:first-child { font-size:1.35em; padding-block:.15em }
+  & .ex-progress b { font-size:1.38em }
+  & .ex-attempts,& .ex-element { position:absolute; border:1px solid #e6c893; background:#fffbec; font-size:1.52em; top:19%; right:5%; border-radius:2em; padding:.15em .62em }
+  & .crew-element { display:inline-block; height:1.45em; width:1.45em; background:var(--element) center/90% no-repeat; border:1px solid #fbdc88; border-radius:50%; color:transparent; vertical-align:middle }
+  & .ex-attempts { top:31%; background:#bae1ffed }
+  & .ex-more { position:absolute; top:43%; right:4%; font-size:1.56em; height:2.7em }
+  & .ex-routes { display:flex; align-items:center; justify-content:space-evenly }
+  & .ex-gate .ex-routes,& .ex-giant .ex-rewards { position:absolute; inset:59% 3% 21% }
+  & .ex-routes button { width:31%; height:100%; background:var(--mar-ivory) center/100% 100% no-repeat; border:0; color:var(--navy); font:700 1.7em var(--sea-serif); padding:0; position:relative }
+  & .ex-routes button[data-route=assault] { color:#94301f }
+  & .ex-routes button[data-route=fortune] { color:#995e22 }
+  & .ex-routes .ex-icon { width:2.1em; height:2.1em; margin-right:.25em }
+  & .ex-routes button[aria-pressed=true] { filter:drop-shadow(0 0 .2em gold) }
+  & .ex-routes button[aria-pressed=true]:after,& .ex-resonance article:after { content:'✓'; position:absolute; right:.15em; top:.1em; background:#5ab85a; font:700 1em/1.5 sans-serif; width:1.5em; border:1px solid #e4c274; color:white; border-radius:50%; box-shadow:var(--sea-shadow) }
+  & .ex-rewards { font-size:1.68em; gap:1em }
+  & .ex-rewards .item-icon { font-size:inherit; width:2.45em; height:2.45em; background:none; border:0; box-shadow:none }
+  & .ex-rewards .item-icon :not(.item-symbol),& .ex-rewards .item-icon:before,& .ex-rewards .item-icon:after { display:none }
+  & .ex-start { width:80%; position:absolute; bottom:2%; left:10%; height:17%; font-size:2.3em }
+  & .ex-nav { position:absolute; inset:87% 15% 1.2%; gap:3% }
+  & .ex-nav button { font-size:2em; flex:1 }
+  & .ex-nav img { border-radius:50%; height:1.6em; width:1.6em; mix-blend-mode:multiply }
+  & .ex-actions { position:absolute; inset:auto 3% 3%; height:11.5%; justify-content:space-between; pointer-events:none }
+  & .ex-actions :is(button,span) { pointer-events:auto; position:relative; inset:auto; width:31%; height:100%; font-size:2em }
+  & .ex-chart { position:absolute; inset:15% 48% 20% 3% }
+  & .ex-chart svg { width:100%; height:100% }
+  & .ex-chart .ex-routes button { position:absolute; width:48%; height:31%; font-size:1.85em; background:#fff9e9ed; border:.06em solid #bc8030; border-radius:.7em; box-shadow:var(--mar-inset); text-align:left; padding:1.6em 0 1em .4em }
+  & .ex-chart [data-route=assault] { left:5%; top:10% }
+  & .ex-chart [data-route=bastion] { right:1%; top:35% }
+  & .ex-chart [data-route=fortune] { left:4%; bottom:5% }
+  & .ex-chart .ex-routes .ex-icon { width:3em; height:3em; float:left }
+  & .ex-chart .ex-routes small { display:block; font-size:.84em }
+  & .ex-enemy { position:absolute; inset:12% 3% 17% 53%; border-radius:1.7em; box-shadow:var(--mar-inset); border:.15em solid #c69553; padding:0 2%; color:white; background:linear-gradient(#174370f7 0 12%,transparent 15% 37%,#173862 49%),url('../../../assets/ui/module-replica/expedition/eclipse.webp') center 22%/100% 40% no-repeat,#183759 }
+  & .ex-enemy h3 { text-align:center; color:#fff4d4; font-size:2.1em }
+  & .ex-enemy h3 button { position:absolute; right:0; background:none; border:0; color:inherit; font:inherit }
+  & .ex-enemy .ex-element { color:var(--navy); top:14%; left:6%; right:auto }
+  & .ex-enemy details { position:absolute; top:36%; left:4%; padding:.4em .8em; width:92%; background:#113557c4; font-size:1.26em; border-radius:.6em; z-index:2 }
+  & .ex-enemy details[open] { background:#133357 }
+  & .ex-enemy summary { cursor:pointer }
+  & .ex-skill { position:absolute; inset:46% 4% 30%; font-size:1.48em; display:grid; grid-template:1fr 2fr / 18% 1fr; gap:.14em; align-items:center }
+  & .ex-skill .ex-icon { grid-row:1 / 3; width:90%; height:90%; border-radius:50% }
+  & .ex-skill :is(strong,em) { color:#ffd170; font-style:normal }
+  & .ex-skill strong { font-size:1.34em }
+  & .ex-enemy p { position:absolute; inset:72% 5% auto; padding:.35em .6em; color:#fff0aa; font-size:1.24em; border-block:1px solid #d8a85c; background:#93612d55 }
+  & .ex-enemy .ex-rewards { position:absolute; inset:82% 3% 2% }
+  &[data-ex=overview] .ex-pair { inset:16% 4% 8% }
+  & .ex-preview { position:relative }
+  & .ex-preview .ex-sheet { height:79%; border-radius:1.6em; padding:0 .7em }
+  & .ex-preview h3 { height:12%; font-size:2em; padding:0; display:flex; justify-content:center; align-items:center; gap:.45em }
+  & .ex-preview-board { height:71%; position:relative; background:var(--court) center/cover; border-radius:.8em }
+  & .ex-preview-board .mode-slots { inset:4% 3% 1% }
+  & .ex-preview .ex-sheet>div:last-child { display:flex; align-items:center; justify-content:space-between; height:17%; font-size:.8em }
+  & .ex-power { font-size:1.78em; border-radius:2em; padding:.1em .6em; background:#f4edda }
+  & .ex-power b { font-size:1.36em; color:#c08329 }
+  & .ex-preview .ex-start { height:16%; bottom:-1%; width:68%; left:16%; font-size:2em }
+  & .ex-preview>span { position:absolute; top:81%; right:15%; background:var(--mar-ribbon) center/100% 100% no-repeat; color:white; font-size:1.45em; padding:.3em 1.6em }
+  &[data-ex=formation] { background-image:var(--court) }
+  &[data-ex=formation] .sea-balances,&[data-ex=bonds] .sea-balances { visibility:hidden }
+  & .sea-hud .sea-home { margin-left:auto }
+  & .ex-tabs { position:absolute; z-index:2; left:5%; top:11%; gap:0; height:7% }
+  & .ex-tabs button { height:100%; min-width:8em; font-size:1.68em }
+  & .mode-formation { position:absolute; inset:0; margin:0; padding:0; background:none; height:100%; font:inherit }
+  & .mode-formation .crew-book { inset:14% 1.5% 24% 57%; background:var(--mar-paper) }
+  & .mode-formation .crew-book .crew-figure { border-radius:50% }
+  & .mode-formation .crew-summary { inset:0; padding:0; display:block; pointer-events:none; border:0; background:none }
+  & .crew-summary>button { position:absolute; pointer-events:auto; top:74%; right:2.5%; width:14%; height:7.6%; background-image:url('../../../assets/ui/module-replica/arena/blue.webp'); color:white; font-size:1.58em; padding:0 }
+  & .crew-summary>span { position:absolute; left:18%; bottom:5%; width:34%; height:8%; font-size:1.38em; background:var(--nav) }
+  &[data-ex=formation] .ex-actions { inset:auto 2% 3%; gap:1.3%; height:12% }
+  &[data-ex=formation] .ex-actions .ivory { width:14%; font-size:1.6em; height:70%; margin-right:auto; padding:0 }
+  &[data-ex=formation] .ex-actions span { display:flex; align-items:center; justify-content:center; font-size:1.38em; width:21%; background:var(--nav); height:62%; color:white; border-radius:2em; border:var(--sea-line) }
+  &[data-ex=formation] .ex-start { width:24%; font-size:2.6em; padding:0 }
+  &[data-ex=bonds] { background-image:var(--mar-scene) }
+  & .ex-team { position:absolute; inset:10% 15.5% 76%; gap:3.8%; padding:.3em }
+  & .ex-face { display:block; position:relative; aspect-ratio:1; height:100%; border:.15em solid #d4a358; border-radius:50%; box-shadow:var(--sea-shadow) }
+  & .ex-face img { width:100%; height:100%; object-fit:cover; object-position:50% 12%; border-radius:50% }
+  & .ex-face small,& .ex-face i { position:absolute; top:-.15em; left:-.5em; font-size:1.45em }
+  & .ex-face small { left:auto; right:-.65em; background:var(--nav); border-radius:2em; font-size:1.15em; color:white; padding:.1em .35em }
+  & .ex-team-stats { position:absolute; inset:25% 16% 67% 20% }
+  & .ex-team-stats .sea-btn { height:100%; font-size:1.65em }
+  & .ex-team-stats .ex-power { width:75%; height:100%; background:linear-gradient(90deg,transparent,#153760dd 14% 86%,transparent); color:white }
+  & .ex-team-stats b { color:#ffc462 }
+  & .ex-resonance { position:absolute; inset:34.5% 3% 22%; display:flex; justify-content:safe center; gap:2.6%; overflow:auto; scrollbar-width:thin }
+  & .ex-resonance p { font-size:1.75em; padding:2em; align-self:center }
+  & .ex-resonance article { flex:0 0 26%; border-radius:.85em; overflow:hidden; display:grid; grid-template-rows:49% 11% 25% 13% }
+  & .ex-resonance article:after { font-size:1.8em }
+  & .ex-resonance article>div { display:flex; align-items:center; justify-content:center; background-position:center; background-size:100% 100% }
+  & .ex-resonance article .crew-element { font-size:4.5em }
+  & .ex-resonance .ex-face { max-width:16.5%; height:auto; max-height:95% }
+  & .ex-resonance :is(strong,b) { margin:0 .7em; background:var(--mar-label) center/100% 100% no-repeat; font-size:1.75em; display:flex; justify-content:center; align-items:center }
+  & .ex-caption { position:absolute; inset:80% 10% 14%; background:#fff8e6d9; font-size:1.56em; display:grid; place-items:center }
+  &[data-ex=bonds] .ex-actions { padding:0 3% }
+}
+#modal-mask:has(.ex-confirm) { background:#0b304d66; backdrop-filter:blur(.36em) }
+#modal-mask #modal-box:has(.ex-confirm) {
+  width:69em; height:39em; max-width:none; max-height:none; background:var(--mar-paper); font:700 var(--sea-u)/1.3 var(--sea-serif); border:var(--sea-line); border-radius:2.1em; box-shadow:var(--mar-inset); padding:0; overflow:visible; color:var(--sea-ink);
+  &:before,&:after { display:none }
+  &>h3 { position:absolute; z-index:2; inset:-5% auto auto 23%; margin:0; padding:.55em 0; height:auto; width:54%; background:var(--mar-ribbon) center/100% 100% no-repeat; color:white; font:700 3.2em/1.1 var(--sea-serif); text-align:center; transform:none; text-shadow:0 1px 2px #102341 }
+  &:has([data-ex-run=expedition])>h3 { background-image:var(--mar-ivory); color:var(--sea-ink); text-shadow:none }
+  &>.mb-close { position:absolute; inset:-4% -2% auto auto; width:7em; height:7em; font-size:1em; background:var(--mar-close) center/100% 100% no-repeat; border:0; box-shadow:none; z-index:3 }
+  &>.mb-close:before,&>.mb-close:after { display:none }
+  &>.mb-scroll { height:100%; max-height:none; width:100%; padding:0; overflow:hidden; font:inherit; margin:0 }
+  & .ex-confirm { height:100%; display:grid; grid-template:76% 24% / 52% 48%; padding:1em; font:inherit }
+  & .ex-scene { display:flex; align-items:end; justify-content:center; background:url('../../../assets/ui/module-replica/expedition/bell.webp') center/cover; mask-image:radial-gradient(ellipse 67% 68%,#000 61%,transparent); padding:1.5em }
+  & [data-ex-run=expedition] .ex-scene { background-image:url('../../../assets/ui/module-replica/expedition/ship.webp') }
+  & .ex-scene strong { color:var(--sea-ink); background:var(--mar-ivory) center/100% 100% no-repeat; padding:.45em 1.4em; font-size:2.4em }
+  & .ex-warning { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.58em; font-size:2.3em; padding-top:2em }
+  & .ex-warning b { color:#1278bf; font-size:1.4em }
+  & .ex-warning small,& .ex-warning span { border-radius:.8em; background:#d7e3ec; padding:.25em 1em; color:#3d6284 }
+  & .ex-warning span { color:#965615; background:#ffedc9; font-size:.88em }
+  & .ex-icon { vertical-align:middle; width:1.5em; height:1.5em; object-fit:contain }
+  & footer { grid-column:1/3; display:flex; justify-content:space-evenly; align-items:center }
+  & footer button { width:40%; height:80%; font-size:2.65em; gap:.6em }
+}
+/* Preserve the two illustrated landscapes behind independent route and battle controls. */
+#page-modes #modes-body {
+  & .ex-top h2:before { display:none }
+  & .ex-gate,.ex-giant { overflow:hidden }
+  & .ex-gate h3,& .ex-giant h3 { margin:auto; width:65%; background:var(--mar-label) center/100% 100% no-repeat; font-size:2.4em }
+  & .ex-gate:after { inset:0 0 24%; background:url('../../../assets/ui/module-replica/expedition/rise.webp') left center/100% 100%; z-index:-2 }
+  & .ex-gate:before { inset:0 0 23% 32%; mask-image:linear-gradient(90deg,transparent,#000 29%); background-size:cover }
+  & .ex-giant:before { inset:0 0 12%; background-size:cover; background-position:26% center; mask-image:linear-gradient(#000 70%,transparent) }
+  & .ex-progress { top:14%; left:4%; gap:.06em; background:#fff8e8ed; border-radius:.65em; padding:.3em .8em; border:var(--sea-line); font-size:1.45em }
+  & .ex-progress>span { padding:0; background:none }
+  & .ex-progress>span:first-child { font-size:1.1em; background:#ebdfcc9c; border-radius:1em; width:100% }
+  & .ex-gate .ex-routes { inset:61% 5% 20% }
+  & .ex-gate .ex-routes button { display:grid; place-items:end center; padding-bottom:.46em; background:linear-gradient(#fffcf4,#f9ebcf); border:var(--sea-line); border-radius:.6em; color:var(--navy); box-shadow:var(--mar-inset) }
+  & .ex-gate .ex-routes img { position:absolute; left:24%; width:52%; top:-44%; height:100%; margin:0; border-radius:50%; box-shadow:var(--sea-shadow) }
+  & .ex-giant .ex-element { top:14% }
+  & .ex-attempts { top:46%; right:5%; width:35%; background:#fcf2dd; padding:.25em 0 }
+  & .ex-more { top:56%; right:4%; width:37%; height:12% }
+  & .ex-giant .ex-rewards { inset:70% 5% 20% auto; background:#fffbefeb; border:var(--sea-line); border-radius:1.5em; padding-inline:1em; font-size:1.48em }
+  & .ex-gate .ex-start,& .ex-giant .ex-start { font-size:2.16em; left:17%; width:66%; bottom:1% }
+  & .ex-nav { inset-inline:9%; background:#fff5e6e6; border:var(--sea-line); border-radius:3em; box-shadow:var(--mar-inset); padding:0 12% }
+  & .ex-nav button { font-size:1.74em; padding:0 }
+  & .ex-nav img { mix-blend-mode:normal }
+  & .ex-chart button:before { display:none }
+  & .ex-chart button { isolation:isolate; box-shadow:0 .22em .42em #18345054 }
+  & .ex-chart .ex-routes button { background:var(--mar-paper); display:grid; grid-template:1fr 1fr/34% 66%; align-items:center; padding:.5em }
+  & .ex-chart .ex-routes .ex-icon { grid-row:1/3; width:90%; height:auto; border-radius:50% }
+  & .ex-chart .ex-routes b,& .ex-chart .ex-routes small { background:#fff9e9eb; border-radius:.25em; padding:.1em }
+  & .ex-chart .ex-routes small { font-size:.72em }
+  & .ex-chart [data-route=assault] { top:4% }
+  & .ex-chart [data-route=fortune] { bottom:11% }
+  & .ex-chart [data-route=bastion] { right:-1%; top:33% }
+  & .ex-actions .blue .ex-icon { border-radius:50% }
+}
+#modal-mask #modal-box:has(.ex-confirm)>h3 { display:flex; justify-content:center; align-items:center; padding:.6em 0; letter-spacing:0 }
+#modal-mask #modal-box:has(.ex-confirm)>h3:before,#modal-mask #modal-box:has(.ex-confirm)>h3:after { display:none }
+@media (orientation:portrait) {
+  #page-modes #modes-body {
+    overflow-y:auto; overflow-x:hidden; font-size:min(2vw,1.1dvh);
+    & .ex-top { inset:1% 2% auto; height:10%; display:flex; flex-wrap:wrap; gap:.3em; justify-content:center }
+    & .ex-top h2 { width:65%; font-size:2.65em; margin:0 }
+    & .ex-top .sea-btn { width:22%; height:42% }
+    & .ex-top>button:last-child { background:#f9e4bb }
+    & .ex-top>span,& .ex-top>button:not(.sea-btn) { font-size:1.23em; padding:0 .45em; height:34% }
+    & .ex-pair { inset:12% 4% 8%; grid-template-columns:100%; grid-template-rows:repeat(2,minmax(0,1fr)); gap:1.5% }
+    & .ex-nav { inset:93% 1% 1%; gap:1%; padding:0 1% }
+    & .ex-nav button { font-size:1.62em }
+    & .sea-hud { height:6%; font-size:1.75em }
+    & .sea-hud .sea-balances { display:none }
+    & .sea-hud strong { max-width:80%; padding-inline:1.8em }
+    & .ex-chart { inset:7% 4% 59% }
+    & .ex-chart .ex-routes button:before { display:none }
+    & .ex-chart .ex-routes button { height:31%; font-size:1.8em; padding:.25em }
+    & .ex-chart .ex-routes button small { font-size:.8em }
+    & .ex-enemy { inset:43% 3% 10% }
+    & .ex-actions { height:7%; bottom:1%; inset-inline:1%; gap:1% }
+    & .ex-actions button { font-size:1.65em; width:39%; padding-inline:.45em }
+    &[data-ex=intel] .ex-actions button:first-child { width:19% }
+    &[data-ex=intel] .ex-actions button .ex-icon { display:none }
+    &[data-ex=overview] .ex-pair { inset:9% 3% 2% }
+    & .ex-team { inset:9% 2% 83%; gap:.6em; padding:.4em 1em }
+    & .ex-team .ex-face { max-width:15%; height:auto }
+    & .ex-team-stats { inset:18% 2% 77% }
+    & .ex-team-stats .ex-power { font-size:1.54em }
+    & .ex-resonance { inset:25% 3% 16%; flex-direction:column; justify-content:flex-start; gap:1em; overflow:auto }
+    & .ex-resonance article { flex:0 0 28%; grid-template:50% 50% / 35% 1fr 32% }
+    & .ex-resonance article>div:first-child { grid-row:1/3; background-size:cover }
+    & .ex-resonance article>div:last-of-type { grid-row:1/3; grid-column:3; flex-wrap:wrap; align-content:center }
+    & .ex-resonance article :is(strong,b) { font-size:1.48em }
+    & .ex-resonance .ex-face { max-width:32% }
+    & .ex-caption { inset:85% 4% 10% }
+    &[data-ex=bonds] .ex-actions button { width:48% }
+    & .ex-tabs { top:7.5%; height:5%; left:3% }
+    & .mode-formation .mode-slots { inset:13% 4% 55% }
+    & .mode-formation .crew-book { inset:46% 2% 16%; padding:1em; grid-template-rows:15% minmax(0,1fr) }
+    & .mode-formation .mode-reserves { grid-auto-rows:31%; gap:3% 2% }
+    & .mode-formation .crew-note { top:39%; bottom:auto; left:50% }
+    & .mode-formation .crew-summary { inset:84% 1% 10%; font-size:1em; display:flex; justify-content:center; align-items:center }
+    & .crew-summary>button,& .crew-summary>span { position:static; width:28%; font-size:1.5em; height:85% }
+    & .crew-summary>span { width:69%; font-size:1.35em }
+    &[data-ex=formation] .ex-actions { inset:91% 1% 1%; height:auto }
+    &[data-ex=formation] .ex-actions .ivory { width:24%; font-size:1.55em }
+    &[data-ex=formation] .ex-actions span { width:38%; font-size:1.23em }
+    &[data-ex=formation] .ex-start { width:36%; font-size:1.85em }
+  }
+  #modal-mask #modal-box:has(.ex-confirm) { font-size:1.35vw }
+  #modal-mask #modal-box:has(.ex-confirm)>h3 { inset:-4% 14% auto; width:72%; font-size:2.75em }
+  #modal-mask #modal-box:has(.ex-confirm)>.mb-close { inset:-3% -1% auto auto }
+  #modal-mask #modal-box:has(.ex-confirm) .ex-confirm { grid-template-columns:47% 53% }
+  #modal-mask #modal-box:has(.ex-confirm) .ex-warning { padding-top:2.5em; font-size:1.9em }
+  #modal-mask #modal-box:has(.ex-confirm) footer button { font-size:2.3em }
+}

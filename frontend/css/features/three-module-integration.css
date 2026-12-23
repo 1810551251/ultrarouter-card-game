@@ -2,17 +2,17 @@
 .tower-only{display:none}
 body[data-page="page-tower"] .tower-only{display:block}
 body[data-page="page-tower"] .subpage-launcher-btn{display:none}
-body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) :is(#topbar,#subpage-bar,#bottom-nav,#game-directory-toggle){display:none!important}
+body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) :is(#topbar,#subpage-bar,#bottom-nav,#navbar,#game-directory-toggle){display:none!important}
 body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) #app{height:100dvh;min-height:0;max-width:none}
 body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) #pages{height:100%;padding:0;overflow:hidden}
-body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) #page-bag.active{height:100%;min-height:0;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;background:transparent}
+body[data-page="page-bag"] #pages #page-bag.active{height:100%;min-height:0;overflow:hidden;background:transparent}
 body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) #bag-body{flex:1;min-height:0;overflow:hidden}
 body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) .bag-scene-bg{z-index:-1}
 body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) .brand-mark{cursor:pointer;border:0;background:transparent;padding:0}
 body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) .bag-shell{height:100%;min-height:0;max-height:none;overflow:hidden}
 body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)):has(#page-bag) .inventory-scroll{min-height:0;max-height:none}
 body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) .inventory-tile .item-icon::after{display:none}
-body[data-page="page-bag"]:not(:has(#modal-mask:not(.hidden) .anime-workshop-grid)) .item-symbol{width:100%;height:100%;object-fit:contain}
+
 body[data-page="page-tower"] :is(#topbar,#bottom-nav){display:none!important}
 body[data-page="page-tower"] #app{height:100dvh;min-height:0;max-width:none;padding:0;display:flex;flex-direction:column}
 body[data-page="page-tower"] #pages{flex:1;min-height:0;height:auto;padding:0;overflow:hidden}

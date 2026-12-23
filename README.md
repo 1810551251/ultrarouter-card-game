@@ -1,5 +1,11 @@
 # Starfrost Card Game
 
+## Whale Night Market (鲸背灯市)
+
+Captains at level 90 or above who have cleared the first Star Sand Convoy tier (`res_caravan`) can enter from the harbor, the game directory or the convoy screen. Daily voyages trade with account gold. Free voyages use 240 simulated gold. The fixed four-port tutorial is available for practice.
+
+Version 8 issues one ticket per Beijing date and keeps up to three. Eight ports trade 24 local goods. Confirming departure debits purchases and freight by occupied slot and distance. The server records origin and cost for each crate, draws the tide and quotes the destination. Players can sell any subset at the first two ports. Each additional sale of the same family lowers the next bid. The final port settles all remaining cargo. Net gold equals actual sales less purchases and freight. Each action runs in the existing player transaction with replay protection. The old batch allocator is a compatibility no-op. Earlier voyages and outstanding credits retain their original settlement terms.
+
 This repository contains **only the card game**, not the maintainer's website or the complete new-api platform.
 
 Included: the browser game, 37 character definitions (29 existing characters and 8 draft adapters awaiting final card content), game artwork, server-owned game rules, dungeon battles, progression, inventory, token shop, rankings, voluntary PvP matchmaking, custom rooms, and game regression tests.

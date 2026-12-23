@@ -6,7 +6,7 @@ function trainingCard(own) {
 }
 
 function trainingFrame(own) {
-  if (!trainingRules() || !own?.star) return "";
+  if (!trainingRules() || !own?.star || window.HarborAccess?.feature("training") === false) return "";
   const card = trainingCard(own), grade = trainingRules().grades[card.grade];
   return `data-break-quality="${esc(grade.id)}" data-break-plus="${card.plus}" data-card-stars="${own.star}" data-awakening="${own.awakening || 0}"`;
 }
@@ -14,7 +14,7 @@ function trainingFrame(own) {
 function trainingGradeTag(own) {
   if (!trainingRules() || !own?.star) return "";
   const card = trainingCard(own), grade = trainingRules().grades[card.grade];
-  return `<span class="tr-grade-tag" ${typeof itemTipAttributes === "function" ? itemTipAttributes("",`${grade.name} +${card.plus} · ${own.star}星 · 技能觉醒 ${own.awakening || 0}阶`,"卡牌突破") : ""} tabindex="0" ${trainingFrame(own)}>${esc(grade.name)} +${card.plus}</span>`;
+  return `<span class="tr-grade-tag" ${typeof itemTipAttributes === "function" ? itemTipAttributes("",`${grade.name} +${card.plus} · ${own.star}星`,"卡牌突破") : ""} tabindex="0" ${trainingFrame(own)}>${esc(grade.name)} +${card.plus}</span>`;
 }
 
 function trainingBonuses(own) {
@@ -145,7 +145,9 @@ function trainingBreakPanel(id, quote) {
   needs.push(["金币", SAVE.gold, quote.breakGold]);
   if (breakSeals) needs.push(["晋阶章", quote.seals, breakSeals]);
   for (const [material,amount] of Object.entries(quote.breakMaterials)) needs.push([Store.profile?.items?.items?.[material]?.name || material,SAVE.mats[material] || 0,amount]);
-  return `<section class="tr-panel"><h4>卡牌突破 ${trainingGradeTag(own)}</h4><p>生命、双攻、双防 +${bonuses.percent}%</p>${typeof reformUI === "function" && reformUI() ? `<p>绯红+1起每5级开放一档，并额外增加3个百分点；速度、暴击、暴伤、命中、抵抗同步获得该段额外比例。当前额外比例 ${Number((3*reformBreakSteps(own)*starGrowthForOwn(own).b).toFixed(3))}%。</p>` : ""}${end ? '<b>已达最高突破</b>' : !rules.break_cost ? '<p>请更新服务端突破规则。</p>' : `<dl class="tr-cost" data-break-cost>${needs.map(([label,stock,needed]) => `<div><dt>${esc(label)}</dt><dd>${stock} / ${needed} <small>${stock < needed ? `还差 ${needed-stock}` : '已满足'}</small></dd></div>`).join('')}</dl>${trainingSources({training_ink:breakInk,break_seal:breakSeals,gold:quote.breakGold,...quote.breakMaterials})}<button type="button" class="ws-command" data-training-action="card_breakthrough" ${quote.canBreak && !trainingPending ? '' : 'disabled'} onclick="actTraining('card_breakthrough')">${trainingPending ? '结算中…' : cross ? '突破升色' : '突破 +1'}</button>`}</section>`;
+  const next = end ? '' : trainingGradeTag({...own,training:{...quote.card,grade:quote.card.grade+(cross?1:0),plus:cross?0:quote.card.plus+1}});
+  const preview = document.querySelector('#page-cultivation.active') ? `<div class="cp-break">${trainingGradeTag(own)}${next ? '<b>→</b>' + next : ''}</div>` : '';
+  return `<section class="tr-panel">${preview}<h4>卡牌突破 ${trainingGradeTag(own)}</h4><p>生命、双攻、双防 +${bonuses.percent}%</p>${typeof reformUI === "function" && reformUI() ? `<p>绯红+1起每5级开放一档，并额外增加3个百分点；速度、暴击、暴伤、命中、抵抗同步获得该段额外比例。当前额外比例 ${Number((3*reformBreakSteps(own)*starGrowthForOwn(own).b).toFixed(3))}%。</p>` : ""}${end ? '<b>已达最高突破</b>' : !rules.break_cost ? '<p>请更新服务端突破规则。</p>' : `<dl class="tr-cost" data-break-cost>${needs.map(([label,stock,needed]) => `<div><dt>${esc(label)}</dt><dd>${stock} / ${needed} <small>${stock < needed ? `还差 ${needed-stock}` : '已满足'}</small></dd></div>`).join('')}</dl>${trainingSources({training_ink:breakInk,break_seal:breakSeals,gold:quote.breakGold,...quote.breakMaterials})}<button type="button" class="ws-command" data-training-action="card_breakthrough" ${quote.canBreak && !trainingPending ? '' : 'disabled'} onclick="actTraining('card_breakthrough')">${trainingPending ? '结算中…' : cross ? '突破升色' : '突破 +1'}</button>`}</section>`;
 }
 
 function trainingEffortPanel(view, quote) {
@@ -168,7 +170,7 @@ function trainingEffortPanel(view, quote) {
     }).join("")}</div>
     <div class="tr-effort">${rules.effort_stats.map(stat => {
     const value = card.effort[stat.id] || 0;
-    return `<div data-effort-stat="${stat.id}"><b>${esc(stat.name)}</b><progress aria-label="${esc(stat.name)}阶段进度" max="${stage.cap-floor}" value="${value-floor}"></progress><span>${value}/${stage.cap}</span><small>实战 +${Number((effortBonus(rules,stat,value)*factors.a).toFixed(3))}</small></div>`;
+    return `<div data-effort-stat="${stat.id}"><b>${typeof cultivationIcon==='function'?cultivationIcon(stat.id):''}${esc(stat.name)}</b><progress aria-label="${esc(stat.name)}阶段进度" max="${stage.cap-floor}" value="${value-floor}"></progress><span>${value}/${stage.cap}</span><small>实战 +${Number((effortBonus(rules,stat,value)*factors.a).toFixed(3))}</small></div>`;
   }).join("")}</div>
     ${quote.canTrain ? `<p data-effort-batch>一键最多消耗 ${quote.batch*quote.materialCost} 份${name}、${(quote.batch*quote.effortGold).toLocaleString("zh-CN")} 金币，按实际次数扣费。</p>` : ""}
     ${quote.full ? "" : trainingSources({[quote.material]:quote.materialCost,gold:quote.effortGold})}
@@ -292,20 +294,34 @@ function trainingSkillComparison(girl, own, line, learned, effective, cap, rules
   return `<table class="tr-skill-comparison" data-skill-comparison="${line}"><thead><tr><th>属性</th><th>当前 Lv.${effective}</th><th>${learned < cap ? `升1级后 Lv.${next}` : "已达等级上限"}</th></tr></thead><tbody>${current.map(([name,value],index) => `<tr><th>${name}</th><td>${value}</td><td>${future[index][1]}</td></tr>`).join("")}</tbody></table>`;
 }
 
+function selectCultivationSkill(line) {
+  const view = currentWorkshop();
+  if (view?.tab !== "skills" || !["normal","rage","passive"].includes(line)) return;
+  view.skillLine = line;
+  const panel = visibleWorkshop()?.querySelector('.cp-skill-tabs')?.closest('.tr-skills');
+  if (!panel) return;
+  for (const tab of panel.querySelectorAll('[data-skill-tab]')) tab.setAttribute('aria-pressed',String(tab.dataset.skillTab === line));
+  for (const sheet of panel.querySelectorAll('[data-skill-line]')) sheet.hidden = sheet.dataset.skillLine !== line;
+}
+
 function trainingSkillPanel(id) {
   const rules = trainingRules()?.skill_pool, pool = SAVE.skill_pool, girl = GIRLS.find(entry => entry.id === id);
   if (!rules || !pool) return `<section class="tr-panel"><h4>技能加点</h4><p>当前服务端未开放技能点池。</p></section>`;
   const busy = trainingBusy(), skill = growthSkill(id);
   if (pool.points < rules.capacity) scheduleTrainingClock();
   const names = {normal:girl.skills.normal.name,rage:skill.name,passive:"蓄势"}, own = SAVE.girls[id];
+  const labels = {normal:"普攻",rage:"怒气技",passive:"被动"};
+  const selected = document.querySelector('#page-cultivation.active') ? currentWorkshop()?.skillLine || "normal" : null;
+  const tabs = selected ? `<nav class="cp-skill-tabs" aria-label="技能类型">${Object.entries(labels).map(([line,label]) =>
+    `<button type="button" data-skill-tab="${line}" aria-pressed="${selected === line}" onclick="selectCultivationSkill('${line}')">${cultivationIcon(line)}<b>${label}</b></button>`).join("")}</nav>` : "";
   const percent = value => `${Number((value/100).toFixed(2))}%`;
-  return `<section class="tr-panel tr-skills"><header class="tr-energy"><div class="tr-pool-head"><h4>共享技能点 <b data-skill-points>${pool.points}/${rules.capacity}</b></h4><span data-skill-clock>${trainingClockLabel(pool,rules)}</span></div><progress aria-label="共享技能点" value="${pool.points}" max="${rules.capacity}"></progress><small>返还凭证 ${SAVE.mats?.skill_credit || 0} 点 · 每 ${rules.interval_seconds} 秒恢复 1 点 · 金币 ${(SAVE.gold || 0).toLocaleString()}</small><div class="tr-pool-buy">${[1,5].map(count => `<button type="button" class="ws-command" data-skill-buy="${count}" ${!busy && trainingCanBuy(count) ? "" : "disabled"} onclick="actTraining('skill_buy',${count})">买 ${count} 点 · ${count*rules.buy_gold} 金币</button>`).join("")}</div></header><div class="tr-skill-lines">${Object.keys(names).map(line => {
+  return `<section class="tr-panel tr-skills"><header class="tr-energy"><div class="tr-pool-head"><h4>共享技能点 <b data-skill-points>${pool.points}/${rules.capacity}</b></h4><span data-skill-clock>${trainingClockLabel(pool,rules)}</span></div><progress aria-label="共享技能点" value="${pool.points}" max="${rules.capacity}"></progress><small>返还凭证 ${SAVE.mats?.skill_credit || 0} 点 · 每 ${rules.interval_seconds} 秒恢复 1 点 · 金币 ${(SAVE.gold || 0).toLocaleString()}</small><div class="tr-pool-buy">${[1,5].map(count => `<button type="button" class="ws-command" data-skill-buy="${count}" ${!busy && trainingCanBuy(count) ? "" : "disabled"} onclick="actTraining('skill_buy',${count})">买 ${count} 点 · ${count*rules.buy_gold} 金币</button>`).join("")}</div></header>${tabs}<div class="tr-skill-lines">${Object.keys(names).map(line => {
     const {learned,effective,cap,next,count,cost} = trainingSkillQuote(id,line);
     const boost = line === "normal" ? `普攻倍率 +${percent(effective*rules.normal_bps*starGrowthForOwn(own).a)}` : line === "rage" ? `伤害、治疗及护盾倍率 +${percent(effective*rules.rage_bps*starGrowthForOwn(own).a)}，施放回怒 ${Math.floor(effective/rules.cast_refund_every)}` : `普攻额外回复 ${Math.floor(effective/rules.normal_rage_every)} 怒气`;
     const step = line === "normal" ? `每级 +${percent(rules.normal_bps*starGrowthForOwn(own).a)}` : line === "rage" ? `每级 +${percent(rules.rage_bps*starGrowthForOwn(own).a)}，每 ${rules.cast_refund_every} 级回怒 +1` : `每 ${rules.normal_rage_every} 级回怒 +1`;
     const description = line === "normal" ? girl.skills.normal.desc : line === "rage" ? (girl.id === "xs039" ? girl.skills.skill.desc : skill.desc) : "普攻时额外回复怒气。每达到一个回怒等级节点增加1点；未到节点的等级会保留进度。卡牌自身的被动机制不受这一项加点影响。";
     const availability = learned >= cap ? '已达当前等级上限' : !(pool.points + (SAVE.mats?.skill_credit || 0)) ? '等待技能点恢复' : !count ? `还差 ${next-(SAVE.gold || 0)} 金币` : '';
-    return `<section data-skill-line="${line}"><div><small>${({normal:"普攻",rage:"怒气技",passive:"被动"})[line]}</small><h4>${esc(names[line])}</h4><div class="tr-skill-ranks">生效 Lv.<b data-skill-effective>${effective}</b> / ${cap} · 已学 <b data-skill-learned>${learned}</b></div><progress aria-label="${esc(names[line])}生效等级" value="${effective}" max="${cap || 1}"></progress><p class="tr-skill-description" data-skill-description>${esc(description || "")}</p>${trainingSkillComparison(girl,own,line,learned,effective,cap,rules)}<p>${boost}</p><small>${step}</small>${line === "rage" && girl.id === "xs039" ? '<p class="tr-fixed-skill">此项提升对榫换位的切开伤害与救援治疗，并增加必杀施放回怒。必杀穿刺210%、条件追加40%、脉冲、领域与致命救助机制保持固定。</p>' : ''}</div><div class="tr-skill-actions">${learned < cap ? trainingSources({gold:next}) : ""}${availability ? `<strong>${availability}</strong>` : ''}<button type="button" class="ws-command" data-skill-up="${line}" ${count && !busy ? "" : "disabled"} onclick="actTraining('skill_point','${line}')">升 1 级 <small>${learned >= cap ? '等级受限' : `1 点 · ${next} 金币`}</small></button><button type="button" class="ws-command" data-skill-auto="${line}" ${count && !busy ? "" : "disabled"} onclick="actTraining('skill_auto','${line}')">${count ? `自动升至 Lv.${learned+count}` : '自动升级'} <small>${count} 点 · ${cost} 金币</small></button></div></section>`;
+    return `<section data-skill-line="${line}"${selected && selected !== line ? " hidden" : ""}><div><small>${labels[line]}</small><h4>${esc(names[line])}</h4><div class="tr-skill-ranks">生效 Lv.<b data-skill-effective>${effective}</b> / ${cap} · 已学 <b data-skill-learned>${learned}</b></div><progress aria-label="${esc(names[line])}生效等级" value="${effective}" max="${cap || 1}"></progress><details class="cp-skill-details" open><summary>技能效果与升级对比</summary><p class="tr-skill-description" data-skill-description>${esc(description || "")}</p>${trainingSkillComparison(girl,own,line,learned,effective,cap,rules)}</details><p>${boost}</p><small>${step}</small>${line === "rage" && girl.id === "xs039" ? '<p class="tr-fixed-skill">此项提升对榫换位的切开伤害与救援治疗，并增加必杀施放回怒。必杀穿刺210%、条件追加40%、脉冲、领域与致命救助机制保持固定。</p>' : ''}</div><div class="tr-skill-actions">${learned < cap ? trainingSources({gold:next}) : ""}${availability ? `<strong>${availability}</strong>` : ''}<button type="button" class="ws-command" data-skill-up="${line}" ${count && !busy ? "" : "disabled"} onclick="actTraining('skill_point','${line}')">升 1 级 <small>${learned >= cap ? '等级受限' : `1 点 · ${next} 金币`}</small></button><button type="button" class="ws-command" data-skill-auto="${line}" ${count && !busy ? "" : "disabled"} onclick="actTraining('skill_auto','${line}')">${count ? `自动升至 Lv.${learned+count}` : '自动升级'} <small>${count} 点 · ${cost} 金币</small></button></div></section>`;
   }).join("")}</div>${girl.id === "xs039" ? `<div class="tr-fixed-skill"><h4>独立技能与固有机制</h4>${(girl.atlas?.skills || []).filter(entry => entry.id !== "xs039-skill-1").map(entry => `<details><summary>${esc(entry.name)} · 固定机制</summary><p class="tr-skill-description">${esc(entry.text || entry.description || "")}</p></details>`).join("")}</div>` : ""}<small>倍率为技能基础系数与研修加成；实战还会计算角色属性、装备、状态和目标防御。自动升只使用已有技能点，不代购。</small></section>`;
 }
 

@@ -1,18 +1,25 @@
 /* 百骸迁居录: scene art, readable paths and six-slot encounter intelligence. */
-.migration-backdrop,.migration-art,.migration-scene{background-size:cover!important;background-position:center!important;background-repeat:no-repeat;background-color:#253e43}
-.migration-backdrop{position:absolute;inset:0;filter:saturate(.82)}
-.voyage-world.is-migration .voyage-atmosphere{background:linear-gradient(180deg,#101c2c99,transparent 32%,#12232c33 65%,#101c2ce6);box-shadow:inset 0 0 100px #081723aa}
-.is-migration .voyage-island,.is-migration .voyage-ship{display:none}
-.is-migration .voyage-node-label{font-size:12px;color:#fff0ce;border-color:#d8c29b80;background:#152c34f2;padding:7px 12px;box-shadow:0 3px 15px #05151bc2}
-.is-migration .voyage-node-portrait{width:70px;height:70px;border:2px solid #cbbf95;box-shadow:0 0 0 5px #122831bd,0 8px 28px #0009}
-.is-migration .voyage-node.is-boss .voyage-node-portrait{width:86px;height:76px}
-.voyage-node-duo{display:grid!important;grid-template-columns:1fr 1fr;overflow:hidden}
-.voyage-node-duo>img{width:100%;height:100%;border-radius:0;object-fit:cover;min-width:0}
-.migration-journal{position:absolute;right:24px;top:calc(var(--map-safe-top,88px) + 8px);z-index:6;max-width:min(280px,60%);color:#eee6d2;background:#132932ec;border:1px solid #c2b49355;border-radius:6px;padding:10px 14px;box-shadow:0 4px 18px #06151c66}
-.migration-journal summary{cursor:pointer;list-style:none;font:600 12px/1.5 'Microsoft YaHei',sans-serif;letter-spacing:1px}
-.migration-journal summary small{display:block;color:#b9c5b8;font:10px/1.7 'Microsoft YaHei',sans-serif;letter-spacing:1px}
-.migration-journal p{font-size:12px;line-height:1.8;margin:12px 0 0;max-height:23vh;overflow:auto}
-.migration-journal .migration-theme{color:#efcc89}
+.migration-art,.migration-scene{background-size:cover!important;background-position:center!important;background-repeat:no-repeat;background-color:#253e43}
+/* The journal adds chapter art and text without replacing the shared sea map. */
+.migration-journal { position:absolute; z-index:7; right:1.8%; top:9.5%; font-size:max(12px,1.12em); color:var(--sea-ink) }
+.migration-journal summary { display:flex; align-items:center; gap:.32em; cursor:pointer; list-style:none; padding:.49em 1.3em; font-weight:bold; background:var(--sea-label) center/100% 100% no-repeat; filter:drop-shadow(0 2px 4px #19446566) }
+.migration-journal summary::-webkit-details-marker { display:none }
+.migration-journal summary::after { content:'▾' }
+.migration-journal[open] summary::after { transform:rotate(180deg) }
+.migration-journal .sea-paper { position:absolute; right:0; top:calc(100% + .5em); width:min(25em,92vw); max-height:61dvh; overflow:auto; overscroll-behavior:contain; padding:1em 1.3em; font-weight:400; line-height:1.6; box-shadow:0 .5em 2em #08254566 }
+.migration-journal img { display:block; width:100%; border-radius:.6em; margin-bottom:.5em }
+.migration-journal strong { font-size:1.2em }
+.migration-journal small { display:block; font-size:.94em }
+.migration-journal p { margin:.6em 0 0 }
+.migration-journal .migration-theme { color:#915c26; font-weight:bold }
+@media (orientation:portrait) {
+  .migration-journal { left:2.2%; right:auto; top:8%; font-size:clamp(10px,2.9vw,16px) }
+  .migration-journal .sea-paper { left:0; right:auto; width:min(28em,94vw); font-size:max(14px,1em) }
+}
+@media (orientation:landscape) and (max-height:600px) {
+  .migration-journal { top:12%; font-size:11px }
+  .migration-journal .sea-paper { font-size:12px; max-height:52dvh }
+}
 .migration-art{display:block;width:100%;min-height:220px;border-radius:10px;box-shadow:inset 0 0 45px #10263155}
 .voy-migration-enemies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
 .voy-migration-enemies figure{margin:0;padding:9px 5px;text-align:center;background:var(--surface-solid-2);border:1px solid var(--border-subtle);border-radius:8px;color:var(--text-1)}
@@ -27,5 +34,44 @@
 .bm-actor .monster-sequence{inset:-15% -20% -5%;z-index:2}
 .unit[data-monster] .u-slot{color:#ffe4a9}.unit[data-boss-role="deputy"] .u-slot{color:#bce7f0}
 .monster-status{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:699px){.migration-journal{right:12px;padding:6px 9px;max-width:55%}.is-migration .voyage-node-portrait{width:60px;height:60px}.is-migration .voyage-node.is-boss .voyage-node-portrait{width:76px;height:65px}.migration-art{min-height:175px}}
-@media(max-height:600px){.migration-journal{top:70px;max-width:220px}.migration-journal p{max-height:120px}.is-migration .voyage-node-portrait{width:48px;height:48px}.is-migration .voyage-node.is-boss .voyage-node-portrait{width:62px;height:52px}}
+@media(max-width:699px){.migration-art{min-height:175px}}
+
+/* The dossier opens in the existing scrollable challenge sheet. */
+#modal-box .voy-detail .bell-intel { margin:1.2em 2em 0; color:#293f54; text-align:left; font:inherit }
+.bell-intel p { margin:0; padding:0; text-align:left; font-weight:500; line-height:1.55; overflow-wrap:anywhere }
+.bell-intel .bell-story { font-size:max(13px,1.6em); padding:0 .45em .55em; color:#44342c }
+.bell-intel details { border:1px solid #bb965e; background:#fff9e9; border-radius:1em; overflow:hidden }
+.bell-intel summary { display:flex; gap:.7em; align-items:center; padding:.6em 1em; min-height:38px; background:linear-gradient(112deg,#19213d,#453964 64%,#292442); cursor:pointer; list-style:none; color:#ffeabd }
+.bell-intel summary::-webkit-details-marker { display:none }
+.bell-intel summary:focus-visible { outline:2px solid #ffeabb; outline-offset:-4px }
+.bell-intel summary strong { min-width:0; flex:1; font-size:max(12px,1.6em); line-height:1.25 }
+.bell-intel summary small { font-size:max(12px,1.4em); white-space:nowrap }
+.bell-intel summary small:after { content:' ▾' }
+.bell-intel details[open] summary small:after { content:' ▴' }
+.bell-faces { display:flex; padding-left:.9em; flex:none }
+.bell-faces img { width:3.8em; height:3.8em; box-sizing:border-box; margin-left:-.9em; border-radius:50%; border:1px solid #f2d391; object-fit:cover; object-position:50% 22%; background:#393b57 }
+.bell-faces img:first-child { z-index:1 }
+.bell-intel .bell-tactic { padding:.6em .85em; background:#f3e3c5; color:#75401e; font-size:max(13px,1.6em); font-weight:700 }
+.bell-entry { display:grid; grid-template-columns:23% minmax(0,1fr); align-items:center; padding:.75em 1em; gap:1em; font-size:max(13px,1.48em) }
+.bell-entry + .bell-entry { border-top:1px solid #decba9 }
+.bell-entry img { width:100%; max-height:10em; object-fit:contain; filter:drop-shadow(0 .25em .2em #43325835) }
+.bell-entry strong { font-size:1.12em; color:#563862 }
+.bell-entry b { color:#8c4a1d }
+.bell-entry p { margin-top:.32em; font-size:inherit }
+.bell-profile .bell-art {
+  position:relative; display:grid; place-items:center; min-height:8em; border-radius:50% 50% 8px 8px;
+  background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--bell-color) 65%,#242044),#211c38 76%);
+  box-shadow:inset 0 0 0 1px var(--bell-accent),0 3px 8px #291d3c26;
+}
+.bell-art::before { content:''; position:absolute; inset:8% 7% auto; aspect-ratio:1; border-radius:50%; border:1px dashed var(--bell-accent); opacity:.65 }
+.bell-profile .bell-art img { position:relative; width:115%; max-width:none; height:auto; max-height:11em; filter:drop-shadow(0 .25em .2em #0006) }
+.bell-profile small { display:block; letter-spacing:.04em; font-size:.9em; color:#78522e; margin-bottom:.22em }
+/* Keep navigation outside the text when the expanded dossier scrolls. */
+#modal-mask #modal-box .voy-detail:has(.bell-intel details[open] .bell-profile) > .sea-links {
+  position:static; order:5; margin:0; padding:.7em 0; background:#243651;
+}
+#modal-mask #modal-box .voy-detail:has(.bell-intel details[open] .bell-profile) > .sea-hud { display:none }
+.weekly-intel summary { display:flex; align-items:center; gap:.6em; cursor:pointer; font-weight:700; font-size:14px }
+.weekly-intel summary::after { content:'▾'; margin-left:auto }
+.weekly-intel[open] summary::after { content:'▴' }
+.weekly-intel img { width:3em; height:3em; border:1px solid #e1bb6d; border-radius:50%; object-fit:cover; object-position:50% 25% }

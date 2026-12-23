@@ -11,6 +11,7 @@ import (
 func RegisterGachaRoutes(selfRoute *gin.RouterGroup) {
 	selfRoute.GET("/gacha/profile", middleware.DisableCache(), controller.GetGachaProfile)
 	selfRoute.GET("/gacha/world", middleware.DisableCache(), middleware.UserBurstRateLimit("gacha-world", 60, 60), controller.GetGachaWorld)
+	selfRoute.GET("/gacha/world-boss", middleware.DisableCache(), middleware.UserBurstRateLimit("gacha-world-boss", 60, 60), controller.GetGachaWorldBoss)
 	selfRoute.GET("/gacha/friends", middleware.DisableCache(), middleware.UserBurstRateLimit("gacha-friends", 60, 60), controller.GetGachaFriends)
 	selfRoute.GET("/gacha/dual/friends", middleware.DisableCache(), controller.GetGachaDualFriends)
 	selfRoute.GET("/gacha/social", middleware.DisableCache(), controller.GetGachaSocial)

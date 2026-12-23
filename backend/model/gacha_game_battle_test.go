@@ -28,6 +28,52 @@ func battleTestState(ids []string, level, star int) *GachaGameState {
 
 func battleTestRNG() *rand.Rand { return rand.New(rand.NewPCG(47, 91)) }
 
+func TestBellChapterLineupsAndClockkeeper(t *testing.T) {
+	state := difficultyPlayer([]string{"c01", "c06", "c08", "c12", "c11", "c20"}, 100, 8, 40, true)
+	for id, boss := range map[string]string{"v1h3": "moth-queen", "v3n2": "frost-whale", "v4s5": "abyss-lord", "weekly_boss": "eclipse-colossus"} {
+		t.Run(id, func(t *testing.T) {
+			stage := GachaStage{ID: id, EnemyLv: 42, Waves: 1, EnemyCount: 1, HasBoss: true, BossElem: "fire", BossName: "星蚀巨像"}
+			if id != "weekly_boss" {
+				stage = gachaVoyage.Stages[id].GachaStage
+				require.Equal(t, boss, stage.BellBoss)
+			}
+			report, err := simulateGachaCombat(state, stage, battleTestRNG())
+			require.NoError(t, err)
+			last := report.Waves[len(report.Waves)-1]
+			leader := last[len(last)-1]
+			require.Equal(t, "content/bosses/"+boss+"/assets/portrait.webp", leader.Img)
+			if id == "weekly_boss" {
+				require.Len(t, last, 1)
+				require.Equal(t, "fire", leader.Elem)
+			} else {
+				require.Len(t, last, 3)
+				for w, wave := range report.Waves[:len(report.Waves)-1] {
+					for i, u := range wave {
+						want := stage.BellPool[(w*stage.EnemyCount+i)%len(stage.BellPool)]
+						require.Equal(t, "content/enemies/"+want+"/assets/portrait.webp", u.Img)
+					}
+				}
+			}
+			changes := 0
+			for _, e := range report.Events {
+				if e.SkillKey != "bell-unwind" {
+					continue
+				}
+				changes++
+				require.Equal(t, "fracture", e.Variant)
+				i := slices.IndexFunc(e.Units, func(u GachaBattleSnapshot) bool { return u.UID == leader.UID })
+				require.GreaterOrEqual(t, i, 0)
+				require.EqualValues(t, 2, e.Units[i].Identity["bellPhase"])
+			}
+			if id == "v4s5" {
+				require.Equal(t, 1, changes)
+			} else {
+				require.Zero(t, changes)
+			}
+		})
+	}
+}
+
 func TestGachaMatchmakingPowerGapIsSymmetricAndNeverExceedsTwentyPercent(t *testing.T) {
 	for _, pair := range []struct {
 		a, b    int
@@ -119,6 +165,9 @@ func TestGachaBattleInitialUnits(t *testing.T) {
 	for i, unit := range report.Allies {
 		girl := gachaGirl(state.Squad[i])
 		growth := gachaCatalog.Growth
+		// At three stars the two R cards have earned two of eleven
+		// primary-stat increments. This bonus never applies to speed.
+		primary := 1 + 2*float64(gachaCultivation.PrimaryGrowth.StarMaxBPS)/110000
 		stat := func(base, gear int, levelGrow, factor float64) int {
 			return int(math.Round((float64(base)*(1+6*levelGrow) + float64(gear)) * factor))
 		}
@@ -126,9 +175,9 @@ func TestGachaBattleInitialUnits(t *testing.T) {
 			unit.Name != girl.Name || unit.Img != girl.Img || unit.AtkType != girl.AtkType || unit.Boss || unit.Level != 7 {
 			require.Failf(t, "battle invariant failed", "incorrect ally identity: %+v", unit)
 		}
-		if unit.MaxHP != stat(girl.Base.HP, 160, growth.LevelStatGrow.HP, 1) ||
-			unit.Atk != stat(girl.Base.Atk, 48, growth.LevelStatGrow.Atk, []float64{1, 1.06}[i])+6 ||
-			unit.Def != stat(girl.Base.Def, 16, growth.LevelStatGrow.Def, 1) ||
+		if unit.MaxHP != stat(girl.Base.HP, 160, growth.LevelStatGrow.HP, primary) ||
+			unit.Atk != stat(girl.Base.Atk, 48, growth.LevelStatGrow.Atk, primary*[]float64{1, 1.06}[i])+6 ||
+			unit.Def != stat(girl.Base.Def, 16, growth.LevelStatGrow.Def, primary) ||
 			unit.Spd != stat(girl.Base.Spd, 2, growth.LevelStatGrow.Spd, []float64{1.03, 1}[i]) ||
 			unit.CR != girl.Base.CR || unit.CD != girl.Base.CD+[]int{0, 7}[i] || unit.EHR != girl.Base.EHR || unit.Res != girl.Base.Res {
 			require.Failf(t, "battle invariant failed", "incorrect grown ally stats: %+v", unit)
@@ -848,7 +897,7 @@ func TestGachaAtelierStarsReplaceCombatPassivesAndPreserveOldDefenses(t *testing
 	require.NoError(t, err)
 	assert.Zero(t, after[0].Shield)
 	assert.Greater(t, after[0].Def, before[0].Def)
-	assert.Equal(t, before[0].MaxHP, after[0].MaxHP)
+	assert.Greater(t, after[0].MaxHP, before[0].MaxHP)
 }
 
 func TestGachaStarMilestoneThresholdsAreCumulativeForAllFiveRoles(t *testing.T) {

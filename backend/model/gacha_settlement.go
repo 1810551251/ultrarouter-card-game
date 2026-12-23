@@ -72,6 +72,9 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 		}
 		*result = GachaFinishResult{Win: report.Win && !abandon, Drops: []string{}, Rounds: report.Rounds, AliveN: report.AliveN, TotalN: report.TotalN, Fast: report.Rounds <= stage.StarRound}
 		settleGachaCaptainRun(state, stage, &snapshot, result)
+		if result.Win && snapshot.Mode == "" {
+			almanacVoyage(state, point, 1)
+		}
 		if snapshot.RulesVersion >= gachaExperienceLootVersion {
 			settleGachaDispatch(state, stage, &snapshot, &report, result, now)
 		}

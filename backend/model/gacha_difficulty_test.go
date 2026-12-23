@@ -110,7 +110,7 @@ func difficultyScene(t *testing.T, key string, team []string, week time.Time) (*
 
 func TestGachaDifficultyCatalogAndFrozenReports(t *testing.T) {
 	require.NoError(t, gachaDifficulty.validate())
-	require.Len(t, gachaDifficulty.Stages, 343)
+	require.Len(t, gachaDifficulty.Stages, 393)
 	bad := gachaDifficulty
 	bad.Stages = maps.Clone(bad.Stages)
 	delete(bad.Stages, "res_forge")
@@ -189,6 +189,16 @@ func TestGachaDifficultyUsesFixedEnemiesAndPreservesNativeMechanics(t *testing.T
 	swept, err := SimulateGachaCombat(strong, sweep)
 	require.NoError(t, err)
 	require.Equal(t, manual.Waves, swept.Waves, "sweep verification cannot face the old unscaled enemies")
+}
+
+func TestGachaCampaignLateDifficulty(t *testing.T) {
+	for id, percent := range map[string]int{
+		"v9s3": 50, "v10s1": 78, "v10h1": 86, "v10n1": 94,
+		"v14s8": 84, "v23s8": 99, "v23h3": 107, "v23n2": 115,
+		"r1_lv80": 0, "r1_lv90": 110, "r1_lv150": 130,
+	} {
+		require.Equal(t, percent, gachaDifficulty.issue(id).EnemyStatPercent, id)
+	}
 }
 
 func TestGachaCampaignHalfStrength(t *testing.T) {

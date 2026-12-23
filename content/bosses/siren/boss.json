@@ -1,0 +1,26 @@
+{
+  "name": "月潮歌者·绯澜",
+  "img": "content/bosses/siren/assets/portrait.webp",
+  "elem": "water",
+  "atkType": "magic",
+  "hpM": 7.05,
+  "atkM": 1.74,
+  "defM": 1.64,
+  "spd": 126,
+  "boss": true,
+  "id": "siren",
+  "battleImg": "content/bosses/siren/assets/portrait-cut.webp",
+  "skillName": "溺月和弦",
+  "effect": "全体受到 95% 伤害。歌者为仍在场的随从各覆上 20% 生命的护盾。",
+  "lore": "她把失船者的名字编进琴弦。只要尾音不落，沉下去的人就永远停在最后一口呼吸。",
+  "escorts": [
+    "reef",
+    "mage"
+  ],
+  "tactic": "先处理减速的执戟使。歌者的盾只落在随从身上。",
+  "faction": "月汐船葬场",
+  "fxColor": "#52defa",
+  "fxAccent": "#ffb0de",
+  "ultSeal": "溺月",
+  "motif": "tide"
+}

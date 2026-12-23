@@ -101,6 +101,8 @@ test("power ranking shows the server's strongest team even when another team is 
   const detail = document.getElementById("fleet-rank-detail");
   assert.match(detail.textContent, /最高战力编队/);
   assert.equal(detail.querySelector(".rank-faces img").alt, window.GIRLS.find(g => g.id === "c04").name);
+  assert.match(detail.querySelector(".rank-faces").textContent, /Lv\.60/);
+  assert.doesNotMatch(detail.querySelector(".rank-faces").textContent, /[★☆]/);
   assert.deepEqual(window.SAVE.squad, ["c01"]);
 });
 

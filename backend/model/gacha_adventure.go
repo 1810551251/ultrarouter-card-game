@@ -28,6 +28,7 @@ type GachaAdventureMilestone struct {
 	Rarity string   `json:"rarity"`
 	Amount int      `json:"amount"`
 	Cards  []string `json:"cards"`
+	Pool   string   `json:"pool,omitempty"`
 }
 
 type GachaAdventureRules struct {
@@ -57,11 +58,36 @@ var gachaAdventure = func() GachaAdventureRules {
 	if err := common.Unmarshal(adventureRulesJSON, &rules); err != nil {
 		panic(err)
 	}
+	// Resolve the island pool once. Both the profile preview and the prize draw
+	// use these IDs. Adventure shop offers are a separate, fixed catalog.
+	chest := rules.Shards[adventureIslandCount]
+	if chest.Pool == "non_world_ssr" {
+		if len(chest.Cards) != 0 {
+			panic("dynamic adventure pool cannot have a fixed card list")
+		}
+		for i := range gachaCatalog.Girls {
+			girl := &gachaCatalog.Girls[i]
+			if chest.accepts(girl) {
+				chest.Cards = append(chest.Cards, girl.ID)
+			}
+		}
+		rules.Shards[adventureIslandCount] = chest
+	}
 	if err := validateGachaAdventureRules(rules); err != nil {
 		panic(err)
 	}
 	return rules
 }()
+
+func (chest GachaAdventureMilestone) accepts(girl *GachaGirl) bool {
+	if girl == nil || girl.Rarity != chest.Rarity || gachaCardHasSource(girl, "world") {
+		return false
+	}
+	if chest.Rarity == "SSR" {
+		return chest.Pool == "non_world_ssr"
+	}
+	return chest.Pool == "" && gachaCardHasSource(girl, "voyage")
+}
 
 func validateGachaAdventureRules(rules GachaAdventureRules) error {
 	invalid := errors.New("invalid adventure rules")
@@ -76,7 +102,7 @@ func validateGachaAdventureRules(rules GachaAdventureRules) error {
 		}
 		for index, id := range chest.Cards {
 			girl := gachaGirl(id)
-			if girl == nil || girl.Rarity != rarity || !gachaCardHasSource(girl, "voyage") || gachaCardHasSource(girl, "world") || slices.Contains(chest.Cards[:index], id) {
+			if !chest.accepts(girl) || slices.Contains(chest.Cards[:index], id) {
 				return invalid
 			}
 		}
@@ -125,16 +151,27 @@ type GachaAdventureDefense struct {
 	Relic               string                     `json:"relic,omitempty"`
 }
 
+// Re-locking a defense must preserve its stat formula after equipment restoration.
+func (s *GachaGameState) rosterPowerVersion() int {
+	switch {
+	case s.previousBalance:
+		return 11
+	case s.previousTalent:
+		return gachaStarRoutesVersion
+	case s.previousPrimaryGrowth:
+		return gachaPrePrimaryVersion
+	case s.previousEquipmentGrowth:
+		return gachaPrimaryGrowthVersion
+	default:
+		return gachaPowerVersion
+	}
+}
+
 func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 	d := GachaAdventureDefense{StarGrowth: s.starGrowthEnabled(), Reform: s.reformEnabled(), GemProtectionActive: s.GemProtectionActive, CurioResonance: s.CurioResonance, Squad: slices.Clone(s.Squad), Girls: make(map[string]*GachaOwnedGirl)}
-	d.PowerVersion = gachaPowerVersion
+	d.PowerVersion = s.rosterPowerVersion()
 	d.GuildTreeBP = s.Daily.GuildTreeBP
 	d.RoleSubstitute = s.roleSubstitute
-	if s.previousBalance {
-		d.PowerVersion = 11
-	} else if s.previousTalent {
-		d.PowerVersion = gachaStarRoutesVersion
-	}
 	for id, girl := range s.Girls {
 		if !gachaCardOwned(girl) {
 			continue
@@ -187,20 +224,25 @@ func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 
 func (d *GachaAdventureDefense) state() *GachaGameState {
 	s := &GachaGameState{previousStarGrowth: !d.StarGrowth, previousReform: !d.Reform, GemProtectionActive: d.GemProtectionActive, CurioResonance: d.CurioResonance, Squad: d.Squad, Girls: d.Girls, Sigils: d.Sigils}
+	s.previousPrimaryGrowth = d.PowerVersion < gachaPrimaryGrowthVersion
 	s.previousBalance = d.PowerVersion < gachaStarRoutesVersion
 	s.Daily.GuildTreeBP = d.GuildTreeBP
 	s.previousTalent = d.PowerVersion < gachaRoleAwakeningVersion
-	if d.PowerVersion < gachaEquipmentRestoreVersion {
+	s.previousEquipmentGrowth = d.PowerVersion < gachaEquipmentGrowthVersion
+	if s.previousEquipmentGrowth {
 		s.Girls = maps.Clone(d.Girls)
 		for id, girl := range d.Girls {
 			if girl != nil {
 				card := *girl
+				card.previousEquipmentGrowth = true
 				card.Gems = slices.Clone(girl.Gems)
 				card.Chips = slices.Clone(girl.Chips)
 				s.Girls[id] = &card
 			}
 		}
-		restoreRosterEquipment(s)
+		if d.PowerVersion < gachaEquipmentRestoreVersion {
+			restoreRosterEquipment(s)
+		}
 	}
 	s.roleSubstitute = d.RoleSubstitute
 	if d.Relic != "" {
@@ -574,7 +616,7 @@ func adventurePrize(island int, random func(int) (int, error)) (map[string]int, 
 			return nil, err
 		}
 		girl := gachaGirl(chest.Cards[pick])
-		if girl == nil || girl.Rarity != chest.Rarity || gachaCardHasSource(girl, "world") || !gachaCardHasSource(girl, "voyage") {
+		if !chest.accepts(girl) {
 			return nil, ErrGachaCardSource
 		}
 		rewards["shard:"+girl.ID] = chest.Amount

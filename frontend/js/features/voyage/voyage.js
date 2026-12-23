@@ -60,9 +60,11 @@ function voyageSession() {
 
 function openVoyage(port, stageId) {
   if (!requireGame() || !Object.hasOwn(VOYAGE_PORTS, port)) return;
+  if(window.HarborAccess?.feature(port === "rifts" ? "sigil" : port) === false) return;
   if (stageId) closeModal();
   const view = voyageSession();
   view.port = port;
+  if(window.HarborAccess?.pending()) Object.assign(view,{port:"story",chapter:0,mode:"story",selected:"s1"});
   if (stageId && port === 'story' && Store.profile?.voyage) {
     const book = Store.profile.voyage, mode = book.stages[stageId]?.kind;
     const chapter = book.chapters.findIndex(ch => ch.routes[mode]?.includes(stageId));
@@ -90,6 +92,7 @@ function voyageLedger() {
   const all = new Set(), tiers = [];
   for (const [index,chapter] of book.chapters.entries()) {
     for (const mode of Object.keys(VOYAGE_MODES)) {
+      if (window.HarborAccess?.feature(mode) === false) continue;
       const ids = chapter.routes?.[mode], chests = chapter.chests?.[mode];
       if (!Array.isArray(ids) || !ids.length || !Array.isArray(chests) || !chests.length) return null;
       ids.forEach(id => all.add(id));
@@ -106,7 +109,7 @@ function renderVoyageSummary() {
   const chapterNode = document.getElementById("home-campaign-progress"), chestNode = document.getElementById("home-chest-progress");
   if (!chapterNode || !chestNode) return;
   const ledger = voyageLedger();
-  chapterNode.textContent = ledger ? `${ledger.chapterCount} 章 · 剧情 / 困难 / 噩梦` : "章节与难度待同步";
+  chapterNode.textContent = ledger ? `共${ledger.chapterCount} 章　★ ${ledger.stars}/${ledger.maximum}` : "章节与难度待同步";
   chestNode.textContent = ledger ? `${ledger.stars} / ${ledger.maximum} 星 · ${ledger.ready ? `${ledger.ready} 档可领取` : ledger.next.claimed ? "已全部领取" : `下档还差 ${ledger.next.missing} 星`}` : "星级记录待同步";
   chestNode.closest("button").classList.toggle("is-ready", !!ledger?.ready);
 }
@@ -146,7 +149,7 @@ function voyageGate(point) {
   const reasons = [];
   if ((point.captain_min || 0) > (SAVE.captain?.level || 1)) reasons.push(`船长达到 Lv.${point.captain_min}`);
   for (const id of new Set([...(point.requires || []), ...(point.unlockStage ? [point.unlockStage] : [])])) {
-    if (!SAVE.cleared[id]) reasons.push(`通关「${voyageStage(id)?.name || id}」`);
+    if (!SAVE.cleared[id] && !SAVE.voyage_passes?.['requires:'+id]) reasons.push(`通关「${voyageStage(id)?.name || id}」`);
   }
   if (point.chapter_gate && !SAVE.voyage_passes?.[point.id] && !SAVE.cleared[point.id] && !SAVE.cleared[point.chapter_gate]) reasons.push(`完成前章「${voyageStage(point.chapter_gate)?.name || point.chapter_gate}」`);
   return reasons.join("、");
@@ -167,9 +170,12 @@ function voyageContext() {
 function voyageChart(context) {
   const {view,ids,region,title,chapter} = context;
   const stages = ids.map((id,index) => {
-    const point = voyageStage(id), count = Math.max(1,Math.min(3,point.waves*point.enemyCount));
+    const point = voyageStage(id);
     const monsters = globalThis.MigrationUI?.enemies(point);
-    return {...point, number:index+1, elite:point.hasBoss && index < ids.length-1, portrait:monsters?.find(m=>m.id===point.mainBoss)?.img || monsters?.[0]?.img || ENEMY_TPL[point.hasBoss ? ENEMY_TPL.length-1 : index%count].img,
+    const leader = ENEMY_TPL.find(unit => unit.id === point.bellBoss);
+    const patrol = point.bellPool?.length ? voyagePatrol(point)[0] : null;
+    const fallback = point.hasBoss ? ENEMY_TPL.at(-1) : ENEMY_TPL[index % Math.max(1, Math.min(3, point.waves * point.enemyCount))];
+    return {...point, number:index+1, elite:point.hasBoss && index < ids.length-1, portrait:monsters?.find(m=>m.id===point.mainBoss)?.img || monsters?.[0]?.img || leader?.img || patrol?.img || fallback?.img || point.img,
       deputyPortrait:monsters?.find(m=>m.id===point.subBoss)?.img,
       material:view.port === "resources" && point.prize?.length ? voyageItem(point.prize[0].item) : ""};
   });
@@ -192,33 +198,91 @@ function voyageDailyPrize(point) {
   return voyagePrizes([{item:'gold',amount:(point.gold||[]).map(value=>value*GAME_GOLD_UNIT).join('–')},{item:'essence_'+point.lootFamily,amount:(point.essence||[]).join('–')}]);
 }
 
-function voyageResourceMenu(context){
-  const format = value => currencyAmount(value || 0);
-  const {view}=context,depth=view.resourceMenu||'root',daily=depth==='daily',shop=depth==='shop',rifts=depth==='rifts',tiers=depth==='tiers';
-  const groups=voyageDailyGroups(),group=groups.find(group=>group.id===view.resourceGroup);
-  const groupCard=(group,index)=>{
-    const points=group.stages.map(voyageStage).filter(Boolean),first=points[0],open=points.filter(point=>!voyageGate(point));
-    return {name:group.name,subtitle:group.kind==='rift'?'元素裂缝 · 灵印与精华':'定向培养物资',description:`${first?.desc||''} 进入后选择挑战等级。`,badge:`已解锁 ${open.length} / ${points.length} 档`,english:'DAILY EXPEDITION',color:['green','blue','rose','gold'][index%4],hero:index,action:`data-resource-group="${esc(group.id)}"`,cta:'展开等级',locked:!open.length};
-  };
-  const cards=tiers&&group?group.stages.map((id,index)=>{
-    const point=voyageStage(id),gate=voyageGate(point),remaining=voyageRemaining(point);
-    return {name:point.captain_min?`Lv.${point.captain_min}`:point.name,subtitle:group.name,description:gate?`解锁条件：${gate}`:SAVE.cleared[id]?'已通关本档，可继续挑战或选择更高等级。':'等级已满足，通关后可解锁下一档。',badge:gate?'未解锁':SAVE.cleared[id]?'已通关':'可挑战',english:'DIFFICULTY LEVEL',color:['green','blue','rose','gold'][index%4],hero:groups.indexOf(group)%GIRLS.length,rewards:voyageDailyPrize(point),note:remaining===null?'灵印补给次数全裂缝共用':`同类共享 · 今日余 ${remaining}/${point.daily_limit} 次`,action:`data-voy-point="${esc(id)}"`,cta:gate?'查看解锁条件':'查看详情与挑战',locked:!!gate};
-  }):rifts?groups.filter(group=>group.kind==='rift').map(groupCard):daily?[
-    ...groups.filter(group=>group.kind==='resources').map(groupCard),
-    {name:'元素裂缝',subtitle:'六系守门人',description:'选择元素副本，逐级挑战守门人，获取灵印与本系精华。',badge:'六系裂缝',english:'ELEMENTAL RIFTS',color:'rose',hero:6,action:'data-resource-page="rifts"',cta:'选择元素副本'}
-  ]:shop?[
-    {name:'冒险商店',subtitle:'冒险航程的馈赠',description:'用冒险币兑换新的航行补给。',badge:currencyAmount(SAVE.mats.adventure_coin || 0, ' 冒险币'),english:'VOYAGE EXCHANGE',color:'blue',hero:3,action:'data-resource-nav="adventure-shop"',cta:'前往商店'},
-    {name:'试炼商店',subtitle:'高塔深处的珍藏',description:'本周精选英雄碎片与培养物资。',badge:currencyAmount(SAVE.mats.trial_coin || 0, ' 试炼币'),english:'TOWER EXCHANGE',color:'green',hero:4,action:'data-resource-nav="tower-shop"',cta:'前往商店'},
-    {name:'副本商店',subtitle:'定向补给',description:'使用副本币补齐成长物资。',badge:currencyAmount(SAVE.mats.dungeon_coin || 0, ' 副本币'),english:'DUNGEON EXCHANGE',color:'gold',hero:5,action:'data-resource-nav="dungeon-shop"',cta:'前往商店'}
-  ]:[
-    {name:'日常副本',subtitle:'大海的馈赠',description:'经验、工料与研训，每天都有新收获。',badge:'每日补给',english:'DAILY EXPEDITIONS',color:'gold',hero:1,action:'data-resource-page="daily"',cta:'选择副本'},
-    {name:'冒险之路',subtitle:'循着海风前行',description:'跨过十五座岛屿，与伙伴一路向前。',badge:`${SAVE.daily.adventure?.cleared||0} / 15 岛`,english:'THE LONG VOYAGE',color:'blue',hero:0,action:'data-resource-nav="adventure"',cta:'展开海图'},
-    {name:'试炼之塔',subtitle:'向更高处挑战',description:'穿过五百层试炼，将名字留在塔顶。',badge:`本轮 ${SAVE.tower?.cleared||0} 层`,english:'TOWER OF TRIALS',color:'green',hero:2,action:'data-resource-nav="tower"',cta:'进入高塔'},
-    {name:'兑换商店',subtitle:'旅途的回报',description:'带上战利品，换取珍贵的航行补给。',badge:'珍藏兑换',english:'TREASURES & SUPPLIES',color:'rose',hero:3,action:'data-resource-page="shop"',cta:'前往商店'}
+function voyageGroupArt(index) {
+  const hero = GIRLS[index % GIRLS.length];
+  return esc(hero?.battleImg || hero?.img || 'assets/gen/ui-resource-voyage.webp');
+}
+
+function voyageTierMenu(view, group, index) {
+  const stages = group.stages.map(voyageStage).filter(Boolean);
+  const point = stages.find(s => s.id === view.selected) || stages.filter(s => !voyageGate(s)).at(-1) || stages[0];
+  if (!point) return '<p class="voy-status">副本资料待同步</p><button data-resource-page="daily">返回</button>';
+  const level = stage => stage.name.match(/Lv\.[\d–-]+/)?.[0] || `Lv.${stage.captain_min || stage.enemyLv}`;
+  const gate = voyageGate(point), left = voyageRemaining(point), sweep = point.sweep_enabled ?? point.sweep_prize?.length;
+  const back = group.kind === 'rift' ? 'rifts' : 'daily';
+  const options = stages.map(stage => {
+    const reason = voyageGate(stage);
+    return `<button type="button" class="sea-paper sea-level" aria-pressed="${stage === point}" data-voy-point="${esc(stage.id)}" title="${esc(reason || stage.name)}">
+      <i class="sea-icon si-compass"></i>${esc(level(stage))}${reason ? voyageIcon('lock') : ''}</button>`;
+  }).join('');
+  return `<section class="sea-resources sea-tiers">
+    ${expeditionHeader(group.name,`data-resource-page="${back}"`)}
+    ${group.id==='res_caravan' ? '<button type="button" class="sea-help" data-resource-nav="whale">去灯市</button>' : ''}
+    <img class="sea-hero" src="${voyageGroupArt(index)}" alt="" draggable="false">
+    <div class="sea-tier-body"><div class="sea-paper sea-tier-title"><i class="sea-icon si-compass"></i><strong>${esc(group.name)}</strong>
+      <span>${esc(stages[0].desc || '选择等级，开启挑战')}</span></div>
+      <span class="sr-only menu-subtitle">达到船长等级，并通关上一档后解锁</span>
+      <div class="sea-levels" aria-label="选择难度">${options}</div>
+      <div class="sea-paper sea-preview" aria-live="polite">
+        <div>选中难度<strong>${esc(level(point))}</strong></div>
+        <div>奖励预览<div class="sea-loot">${voyageDailyPrize(point)}</div></div>
+        <div>剩余次数<strong>${left === null ? '共享' : `${left}/${voyageAttemptLimit(point)}`}</strong></div>
+      </div>
+      <div class="sea-tier-commands">${sweep ? `<button type="button" class="sea-btn blue" data-tier-sweep="${esc(point.id)}" ${gate || left === 0 || voyageTotal([point.id]) < 3 ? 'disabled title="需三星通关且有剩余次数"' : ''}>扫荡</button>` : ''}
+        <button type="button" class="sea-btn" data-tier-detail="${esc(point.id)}"><i class="sea-icon si-blades"></i>${gate ? '查看解锁条件' : '挑战'}</button></div>
+    </div><p class="voy-status" role="status"></p></section>`;
+}
+
+function voyageResourceMenu({view}) {
+  const depth = view.resourceMenu || 'root', groups = voyageDailyGroups();
+  const group = groups.find(g => g.id === view.resourceGroup);
+  if (depth === 'tiers' && group) return voyageTierMenu(view, group, groups.indexOf(group));
+  const daily = depth === 'daily', rifts = depth === 'rifts', shop = depth === 'shop';
+  const title = rifts ? '元素裂缝' : daily ? '日常副本' : shop ? '兑换商店' : '向冒险出发';
+  const back = rifts ? 'daily' : 'root';
+  const cards = daily || rifts ? groups.filter(g => g.kind === (rifts ? 'rift' : 'resources')).map(g => {
+    const first = voyageStage(g.stages[0]);
+    const left = first && voyageRemaining(first);
+    return { name:g.name, hero:groups.indexOf(g), action:`data-resource-group="${esc(g.id)}"`,
+      badge:left == null ? '裂缝共享' : `剩余 ${left}/${voyageAttemptLimit(first)} 次`,
+      drops:first && voyageDailyPrize(first), text:first?.desc };
+  }) : shop ? ['adventure','tower','dungeon'].map((key,i) => ({
+    name:['冒险商店','试炼商店','副本商店'][i], hero:[3,4,5][i], action:`data-resource-nav="${key}-shop"`,
+    badge:formatCurrency(SAVE.mats[key+'_coin'] || 0) + [' 冒险币',' 试炼币',' 副本币'][i],
+    text:['用冒险币兑换新的航行补给。','本周精选英雄碎片与培养物资。','使用副本币补齐成长物资。'][i]
+  })) : [
+    {name:'日常副本',badge:'每日补给',text:'经验、工料与研训，每天都有新收获。',hero:1,action:'data-resource-page="daily"'},
+    {name:'冒险之路',badge:`${SAVE.daily.adventure?.cleared||0} / 15 岛`,text:'跨过十五座岛屿，与伙伴一路向前。',hero:0,action:'data-resource-nav="adventure"'},
+    {name:'试炼之塔',badge:`本轮 ${SAVE.tower?.cleared||0} 层`,text:'穿过五百层试炼，将名字留在塔顶。',hero:2,action:'data-resource-nav="tower"'},
+    {name:'兑换商店',badge:'珍藏兑换',text:'带上战利品，换取珍贵的航行补给。',hero:3,action:'data-resource-page="shop"'}
   ];
-  const back=tiers?(group?.kind==='rift'?'rifts':'daily'):rifts?'daily':'root';
-  const title=tiers?group?.name||'副本等级':rifts?'元素裂缝':daily?'日常副本':shop?'兑换商店':'向冒险出发';
-  return `<div class="resource-menu"><div class="resource-menu-hud"><button type="button" class="resource-back" ${depth==='root'?'data-voy-home':`data-resource-page="${back}"`} aria-label="${depth==='root'?'返回星霜港':'返回上一级副本菜单'}">←</button><div class="resource-wallet"><span>金币 <b>${format(SAVE.gold)}</b></span><span>冒险币 <b>${format(SAVE.mats.adventure_coin||0)}</b></span><span>试炼币 <b>${format(SAVE.mats.trial_coin||0)}</b></span><span>体力 <b>${SAVE.stamina}</b></span></div></div><section class="menu-screen"><header class="menu-heading"><span class="eyebrow">${daily||tiers||rifts?'DAILY EXPEDITIONS':shop?'TREASURES & SUPPLIES':'THE GRAND LINE'}</span><h1>${esc(title)}</h1><span class="menu-subtitle">${tiers?'达到船长等级，并通关上一档后解锁':daily||rifts?'选择副本查看开放等级与今日次数':shop?'把旅途收获变成新的力量':'选择你的下一段旅程'}</span><nav class="resource-scroll-tools" aria-label="横向浏览副本"><span>左右拖动查看</span><button type="button" data-resource-scroll="-1" aria-label="向左浏览">←</button><button type="button" data-resource-scroll="1" aria-label="向右浏览">→</button></nav></header><div class="menu-grid" tabindex="0" aria-label="${esc(title)}列表，可左右拖动" style="--card-count:${cards.length}">${cards.map((card,index)=>`<button type="button" class="expedition-card theme-${card.color}${card.locked?' is-locked':''}" ${card.action}><span class="expedition-art"><span class="card-orbit"></span><img src="${esc(GIRLS[card.hero]?.battleImg||GIRLS[card.hero]?.img||'assets/gen/ui-resource-voyage.webp')}" alt="" draggable="false"><span class="card-emblem">${['☀','⚑','♜','✧'][index%4]}</span><span class="card-badge">${esc(card.badge)}</span><span class="card-english">${card.english}</span></span><span class="card-copy"><span class="card-kicker">${esc(card.subtitle)}</span><strong class="card-title">${esc(card.name)}</strong><span class="card-description">${esc(card.description)}</span>${card.rewards?`<span class="card-rewards">${card.rewards}</span>`:''}${card.note?`<small class="card-limit">${esc(card.note)}</small>`:''}<span class="card-enter"><span>${esc(card.cta)}</span><span>↗</span></span></span></button>`).join('')}</div></section><p class="voy-status" role="status"></p></div>`;
+  if (daily && window.HarborAccess?.feature("sigil") !== false) cards.push({name:'元素裂缝',badge:'六系裂缝',text:'逐级挑战守门人，获取灵印与本系精华。',hero:6,action:'data-resource-page="rifts"'});
+  const cardHTML = cards.map(card => `<button type="button" class="sea-card sea-paper" data-no-item-tooltip ${card.action}>
+    <span class="sea-card-art"><img src="${voyageGroupArt(card.hero)}" alt="" draggable="false"></span>
+    <span class="sea-badge">${esc(card.badge)}</span><strong><i class="sea-icon si-compass"></i>${esc(card.name)}</strong>
+    ${card.drops ? `<span class="sea-drop-title">主要掉落</span><span class="sea-loot" inert>${card.drops}</span>` : `<span class="sea-copy">${esc(card.text)}</span>`}
+    <span class="sea-btn">前往</span></button>`).join('');
+  return `<section class="sea-resources">
+    ${expeditionHeader(title,depth === 'root' ? 'data-voy-home' : `data-resource-page="${back}"`,daily||rifts ? '选择副本开启冒险' : '')}
+    <button type="button" class="sea-help" data-resource-help>？ 帮助</button>
+    <div class="menu-grid" tabindex="0" aria-label="${title}列表，可左右拖动">${cardHTML}</div>
+    <button type="button" data-resource-scroll="-1" aria-label="向左浏览">‹</button><button type="button" data-resource-scroll="1" aria-label="向右浏览">›</button>
+    <output class="sea-pages"></output><p class="voy-status" role="status"></p></section>`;
+}
+
+function bindVoyageMenu(mount) {
+  const rail = mount.querySelector('.menu-grid');
+  if (!rail) return;
+  bindStageRail(rail);
+  const update = () => {
+    if (!rail.isConnected) return;
+    const pages = rail.clientWidth ? Math.max(1, Math.ceil(rail.scrollWidth / rail.clientWidth)) : 1;
+    const index = rail.scrollWidth > rail.clientWidth ? Math.round(rail.scrollLeft / (rail.scrollWidth - rail.clientWidth) * (pages - 1)) : 0;
+    mount.querySelector('.sea-pages').textContent = `${index+1} / ${pages}`;
+    mount.querySelectorAll('[data-resource-scroll],.sea-pages').forEach(node => node.hidden = pages === 1);
+  };
+  rail.onscroll = update;
+  update();
 }
 
 function voyageItem(id) {
@@ -244,7 +308,7 @@ function voyageIcon(id) {
 }
 
 function voyageChestPanel(chests,total,maximum) {
-  return `<section id="starRewards" class="star-panel voy-chests" aria-label="副本星级宝箱"><div class="star-top"><h2>${voyageIcon("chest")}副本星级宝箱</h2><span aria-label="本章此难度 ${total} / ${maximum} 星">${voyageIcon("star")}<b>${total}</b><small> / ${maximum}</small></span></div><nav class="chest-grid" aria-label="三档星级奖励">${chests.map((chest,index) => {
+  return `<section id="starRewards" class="star-panel voy-chests" data-feature="upgrade" aria-label="副本星级宝箱"><div class="star-top"><h2>${voyageIcon("chest")}星星奖励进度</h2><span aria-label="本章此难度 ${total} / ${maximum} 星">${voyageIcon("star")}<b>${total}</b><small> / ${maximum}</small></span></div><nav class="chest-grid" aria-label="三档星级奖励">${chests.map((chest,index) => {
     const claimed = !!SAVE.voyage_claims?.[chest.id], ready = !claimed && total >= chest.stars;
     const status = claimed ? "已领取" : ready ? "可领取" : `还差 ${chest.stars-total} 星`;
     return `<button type="button" data-voy-chest="${esc(chest.id)}" data-tier="${index+1}" class="chest-button ${claimed ? "claimed" : ready ? "ready" : ""}" aria-label="${chest.stars} 星宝箱，${status}"><span class="chest-art">${rewardChestArt({tier:index + 1, state:claimed ? "claimed" : ready ? "ready" : "locked"})}</span><span><b>${chest.stars} <span aria-hidden="true">★</span></b><small>${status}</small></span></button>`;
@@ -274,12 +338,12 @@ function renderVoyage() {
   mount.hidden = false;
   mount.dataset.region = context.region;
   if(view.port==='resources'){
-    mount.innerHTML=voyageResourceMenu(context);mount.onclick=voyageClickMap;bindStageRail(mount.querySelector('.menu-grid'));updateStageRunLimits();return true;
+    mount.innerHTML=voyageResourceMenu(context);mount.onclick=voyageClickMap;bindVoyageMenu(mount);updateStageRunLimits();return true;
   }
   mount.innerHTML = `<section class="map-panel" aria-label="副本地图"><div class="map-scroll"><div id="seaMap" class="sea-map" tabindex="-1" role="group" aria-label="${esc(title)}关卡">${voyageChart(context)}</div></div>
     <button class="map-back" type="button" data-voy-home aria-label="${esc(backLabel)}" title="${esc(backLabel)}">${voyageIcon("back")}</button>
     <div class="map-status"><details class="voy-port-menu"><summary class="map-pill voy-heading" title="切换副本分类">${voyageIcon("story")}<span><b>${esc(title)} ▾</b><small>${VOYAGE_PORTS[view.port]} · ${story ? VOYAGE_MODES[view.mode] : esc(caption)}</small></span></summary><nav aria-label="副本分类">${Object.entries(VOYAGE_PORTS).map(([id,label]) => `<button type="button" data-voy-port="${id}" aria-pressed="${view.port === id}">${label}</button>`).join("")}${typeof harborDutyTabs === "function" ? Object.entries(harborDutyTabs()).map(([id,label]) => `<button type="button" data-voy-duty="${id}">港务 · ${label}</button>`).join("") : ""}</nav></details>${story ? `<span class="map-star-count">${voyageIcon("star")}${total}<small> / ${maxStars}</small></span>` : ""}</div>
-    <div id="wallet" class="wallet-bar" aria-label="副本资源">${[["gold","金币",SAVE.gold],["token","代币",SAVE.token]].map(([id,label,value]) => `<span class="wallet-item" aria-label="${label} ${esc(value)}">${voyageIcon(id)}<span class="resource-name">${label}</span><b>${esc(value)}</b></span>`).join("")}<span class="wallet-item" aria-label="体力 ${esc(SAVE.stamina)} / ${esc(SAVE.staminaMax)}">${voyageIcon("stamina")}<span class="resource-name">体力</span><b>${esc(SAVE.stamina)}<small> / ${esc(SAVE.staminaMax)}</small></b><button type="button" class="wallet-plus" data-voy-stamina aria-label="补充体力" title="前往时段体力补给">+</button></span></div>
+    <div id="wallet" class="wallet-bar" aria-label="副本资源">${[["gold","金币",SAVE.gold],["token","代币",SAVE.token]].map(([id,label,value]) => `<span class="wallet-item" aria-label="${label} ${esc(value)}">${voyageIcon(id)}<span class="resource-name">${label}</span><b>${esc(expeditionBalance(value))}</b></span>`).join("")}<span class="wallet-item" aria-label="体力 ${esc(SAVE.stamina)} / ${esc(SAVE.staminaMax)}">${voyageIcon("stamina")}<span class="resource-name">体力</span><b>${esc(SAVE.stamina)}<small> / ${esc(SAVE.staminaMax)}</small></b><button type="button" class="wallet-plus" data-voy-stamina aria-label="补充体力" title="前往时段体力补给">+</button></span></div>
     ${arrows}<div class="map-bottom-layer"><nav id="difficultyNav" class="difficulty-nav" aria-label="关卡难度">${tabs}</nav>${chestPanel}</div><span class="voy-status" role="status"></span></section>`;
   VoyageMap.drawRoutes(mount);
   mount.onclick = voyageClickMap;
@@ -293,10 +357,28 @@ function voyageClickMap(event) {
   const data = button.dataset, context = voyageContext();
   if (!context) return renderStage();
   if (data.voyDuty && typeof openHarborDuty === "function") { const menu=button.closest("details"); if(menu)menu.open=false; return openHarborDuty(data.voyDuty); }
-  if(data.resourceScroll){const rail=document.querySelector('#voyage-map .menu-grid');if(rail)rail.scrollLeft+=Number(data.resourceScroll)*rail.clientWidth*.8;return;}
+  if ('resourceHelp' in data) return showModal('<h3>副本帮助</h3><p>左右滑动选择副本。进入后选择等级，可查看奖励和剩余次数。同类副本共用挑战次数，每日北京时间零点刷新。达到船长等级并通过前一档即可挑战下一档，三星通关后可扫荡支持的关卡。</p>');
+  if (data.resourceScroll) {
+    const rail = document.querySelector('#voyage-map .menu-grid');
+    if (rail) rail.scrollLeft += Number(data.resourceScroll) * rail.clientWidth * .8;
+    return;
+  }
+  if (data.tierDetail || data.tierSweep) {
+    context.view.selected = data.tierDetail || data.tierSweep;
+    voyageDetail(context.view.selected);
+    if (data.tierSweep) document.querySelector('[data-voy-toggle]')?.click();
+    return;
+  }
+  if (data.voyPoint && context.view.resourceMenu === 'tiers' && context.view.port === 'resources') {
+    context.view.selected = data.voyPoint;
+    renderVoyage();
+    document.querySelector('.sea-level[aria-pressed="true"]')?.focus({preventScroll:true});
+    return;
+  }
   if(data.resourceGroup&&voyageDailyGroups().some(group=>group.id===data.resourceGroup)){context.view.resourceGroup=data.resourceGroup;context.view.resourceMenu='tiers';return renderVoyage();}
   if(data.resourcePage){context.view.resourceMenu=data.resourcePage;return renderVoyage();}
   if(data.resourceNav){
+    if(data.resourceNav==='whale')return nav('page-whale');
     if(data.resourceNav==='dungeon-shop')return openGameMarket('dungeon');
     if(data.resourceNav==='adventure-shop'){nav('page-adventure');return document.querySelector('[data-adv="shop"]')?.click();}
     if(data.resourceNav==='tower-shop'){nav('page-tower');towerUI.tab='shop';return;}
@@ -362,6 +444,144 @@ function voyageContractStopControl(point) {
   return '<label class="dp-note"><input type="checkbox" data-voy-contract-stop checked> 密约达成即止</label><p>按最多场次检查体力；达成后只结算实际执行场次。关闭后整批扣费并发放整批物资。</p>';
 }
 
+function voyageSweepPanel(point, best, drops) {
+  if (!(point.sweep_enabled ?? point.sweep_prize?.length)) return null;
+  const batch = point.sweep_enabled && !['hard','nightmare'].includes(point.kind);
+  const rewards = point.sweep_enabled ? drops : voyagePrizes([...(point.sweep_prize || []),...(point.card_shard_drops || [])]);
+  const presets = batch ? [1,3,'max'] : [1,3];
+  return {
+    toggle:`<button type="button" class="sea-btn blue" data-voy-toggle aria-controls="voy-sweep-options" aria-expanded="false"><span>${best < 3 ? voyageIcon('lock') : ''} 扫荡 ▾</span></button>`,
+    panel:`<section id="voy-sweep-options" class="voy-sweep" hidden>
+      <h4>扫荡设置</h4><div class="voy-sweep-buttons">${presets.map(n => `<button type="button" data-voy-sweep="${n}"></button>`).join('')}</div>
+      <div class="sea-total"><div><button type="button" data-count="-1" aria-label="减少次数">−</button><output>1</output><button type="button" data-count="1" aria-label="增加次数">＋</button></div>
+        总消耗 <i class="sea-icon si-bolt"></i><b></b></div>
+      <h4>预计奖励</h4>${stageRewardRail(rewards,'预计奖励')}
+      <div class="sea-notes"><small role="status" data-voy-sweep-status></small><button type="button" data-voy-cancel hidden>停止后续扫荡</button>
+        ${voyageContractStopControl(point)}<details data-voy-receipt hidden><summary>本次扫荡结算明细</summary><p></p></details>
+        <details><summary>扫荡说明</summary><p>${voyageSweepCredit(point)}实际奖励以结算为准。</p></details></div>
+      <div class="sea-actions"><button type="button" class="sea-btn blue" data-sweep-back>返回</button>
+        <button type="button" class="sea-btn" data-sweep-confirm><i class="sea-icon si-bolt"></i>确认扫荡</button></div></section>`
+  };
+}
+
+function voyageSweepPreview(detail, point, deny) {
+  const panel = detail.querySelector('.voy-sweep');
+  const batch = !!panel.querySelector('[data-voy-sweep="max"]');
+  const limit = batch ? voyageAffordable(point) : Math.min(3, voyageBurstRoom(), voyageAffordable(point));
+  const busy = !!(deny || Store.mutationBusy || detail.dataset.sweeping);
+  const count = Number(panel.dataset.sweepCount || 1);
+  const valid = n => n > 0 && n <= limit && (batch || n === 1 || n === 3);
+  panel.querySelectorAll('[data-voy-sweep]').forEach(button => {
+    const max = button.dataset.voySweep === 'max', n = max ? limit : Number(button.dataset.voySweep);
+    button.innerHTML = `${max ? '最多' : ''}${n} 次<small>消耗 ${point.cost*n} 体力</small>`;
+    button.disabled = busy || !valid(n);
+    button.setAttribute('aria-pressed', String(count === n && (max ? panel.dataset.preset === 'max' : panel.dataset.preset !== 'max')));
+  });
+  panel.querySelectorAll('button[data-count]').forEach(button => {
+    const next = count + Number(button.dataset.count) * (batch ? 1 : 2);
+    button.disabled = busy || !valid(next);
+  });
+  panel.querySelector('[data-sweep-confirm]').disabled = busy || !valid(count);
+  panel.querySelector('[data-sweep-back]').disabled = !!detail.dataset.sweeping;
+  panel.querySelector('.sea-total output').textContent = count;
+  panel.querySelector('.sea-total b').textContent = point.cost * count;
+  for (const label of panel.querySelectorAll('.item-count')) {
+    label.dataset.base ||= label.textContent;
+    const token = label.closest('.item-token');
+    label.textContent = label.dataset.base.replace(/\d+(?:\.\d+)?/g, value => String(Number((Number(value) * count).toFixed(6))));
+    if (token) token.setAttribute('aria-label', token.getAttribute('aria-label').split(' ×')[0] + ' ×' + label.textContent);
+  }
+}
+
+function bindVoyageSweep(detail, point) {
+  const toggle = detail.querySelector('[data-voy-toggle]'), panel = detail.querySelector('.voy-sweep');
+  const select = (count, preset = '') => {
+    panel.dataset.sweepCount = count;
+    panel.dataset.preset = preset;
+    updateStageRunLimits();
+  };
+  toggle.onclick = () => {
+    panel.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    select(voyageAffordable(point) >= 3 && voyageBurstRoom() >= 3 ? 3 : 1);
+    panel.querySelector('[data-sweep-back]').focus({preventScroll:true});
+  };
+  panel.querySelector('[data-sweep-back]').onclick = () => {
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus({preventScroll:true});
+  };
+  panel.querySelectorAll('[data-voy-sweep]').forEach(button => {
+    const preset = button.dataset.voySweep;
+    button.onclick = () => select(preset === 'max' ? voyageAffordable(point) : Number(preset), preset);
+  });
+  const batch = !!panel.querySelector('[data-voy-sweep="max"]');
+  panel.querySelectorAll('button[data-count]').forEach(button => {
+    button.onclick = () => select(Number(panel.dataset.sweepCount) + Number(button.dataset.count) * (batch ? 1 : 2));
+  });
+  const confirm = panel.querySelector('[data-sweep-confirm]');
+  confirm.onclick = () => voyageSweep(detail, point, confirm, Number(panel.dataset.sweepCount), batch);
+  panel.querySelector('[data-voy-cancel]').onclick = () => { detail.dataset.stopSweep = '1'; };
+}
+
+function voyagePatrol(point) {
+  const pool = point.bellPool || ENEMY_TPL.filter(unit => !unit.boss).map(unit => unit.id);
+  const count = Math.max(0, point.waves - Number(!!point.hasBoss)) * point.enemyCount;
+  return pool.slice(0, count).map(id => ENEMY_TPL.find(t => t.id === id && !t.boss)).filter(Boolean);
+}
+
+function bellDossierEntry(unit, role) {
+  return `<article class="bell-entry bell-profile" style="--bell-color:${esc(unit.fxColor)};--bell-accent:${esc(unit.fxAccent)}">
+    <div class="bell-art"><img loading="lazy" src="${esc(unit.battleImg)}" alt="${esc(unit.name)}"></div>
+    <div><small>${esc(role)} · ${esc(unit.faction || unit.title)}</small><strong>${esc(unit.name)}</strong>
+    <p>${esc(unit.lore)}</p>
+    ${unit.normalName ? `<p><b>${esc(unit.normalName)}</b> ${esc(unit.normalEffect)}</p>` : ''}
+    <p><b>${esc(unit.skillName)}</b> ${esc(unit.effect)}</p></div></article>`;
+}
+
+// Show only the encounter issued in the voyage book. Never infer a boss from
+// player progress or replace a migration formation with a local preset.
+function voyageEncounter(point) {
+  const migration = globalThis.MigrationUI?.enemies(point);
+  const leader = ENEMY_TPL.find(unit => unit.boss && unit.id === point.bellBoss);
+  let roster, headline, tactic;
+  if (migration?.length) {
+    roster = [...migration].sort((a,b) => Number(b.id === point.mainBoss) - Number(a.id === point.mainBoss) || Number(b.id === point.subBoss) - Number(a.id === point.subBoss));
+    headline = point.hasBoss ? roster[0].name + ' · ' + roster[1].name : globalThis.MigrationUI.chapter(point).theme;
+    tactic = point.hasBoss ? '双首领共鸣 · 副首领在场时，正首领受到的攻击伤害降低 25%。优先压制后排副首领。' : '';
+  } else if (leader) {
+    roster = [leader, ...leader.escorts.map(id => ENEMY_TPL.find(unit => unit.id === id))].filter(Boolean);
+    headline = leader.name;
+    tactic = '首领满怒入场，每名存活随从为它减伤 15%。' + (leader.tactic || '');
+  } else if (point.kind === 'story' || point.kind === 'hard' || point.kind === 'nightmare') {
+    if (point.hasBoss || point.monsterTeam?.length) return '';
+    roster = voyagePatrol(point);
+    headline = '第十三声钟';
+  } else return '';
+  const epilogue = point.id === 'v4s5' && leader?.phase && SAVE.cleared[point.id];
+  const story = epilogue
+    ? '尾声 · 名册只剩最后一行。灯里抬头喊道，“匙柄街值夜人，弥夜！”钟楼上静了好久，才传来一声很轻的“到”。第十三声钟响了。这一次，天亮了。'
+    : point.description || point.desc || '';
+  const portraits = roster.map(unit=>`<img src="${esc(unit.img)}" alt="${esc(unit.name)}" loading="lazy">`).join('');
+  const details = roster.map(unit=>{
+    if (!migration && unit.faction) {
+      return bellDossierEntry(unit, unit.boss ? (unit.phase ? '首领Ⅰ' : '首领') : '随从') +
+        (unit.phase ? bellDossierEntry(unit.phase, '首领Ⅱ') : '');
+    }
+    const active = unit.skills?.find(skill=>skill.type==='主动') || unit.skills?.find(skill=>skill.type==='普攻');
+    const role = unit.role || (unit.boss ? '首领' : '随从');
+    return `<div class="bell-entry"><img loading="lazy" src="${esc(unit.battleImg || unit.img)}" alt="">
+      <div><strong>${esc(role)} · ${esc(unit.name)}</strong><p>${esc(unit.lore || unit.mechanic)}</p>
+      <p><b>${esc(unit.skillName || active?.name || '')}</b> ${esc(unit.effect || active?.description || active?.text || '')}</p></div></div>`;
+  }).join('');
+  const patrol = leader && !migration ? voyagePatrol(point) : [];
+  return `<section class="bell-intel" aria-label="剧情与敌情">
+    ${story ? `<p class="bell-story">${esc(story)}</p>` : ''}
+    <details><summary><span class="bell-faces">${portraits}</span><strong>${esc(headline)}</strong><small>敌情</small></summary>
+    ${patrol.length ? `<p class="bell-tactic">先遣队 · ${patrol.map(u => esc(u.name)).join('、')}</p>` : ''}
+    ${tactic ? `<p class="bell-tactic">${esc(tactic)}</p>` : ''}${details}</details></section>`;
+}
+
 function voyageDetail(id) {
   const point = voyageStage(id), context = voyageContext();
   if (!point || !context?.ids.includes(id)) return;
@@ -369,29 +589,29 @@ function voyageDetail(id) {
   const drops = stageVictoryRewards(point);
   const milestone = (label, achieved, prizes) => prizes?.length ? `<span class="stage-milestone"><small>${label}${achieved ? ' · 已得' : ''}</small>${voyagePrizes(prizes)}</span>` : '';
   const bonuses = context.view.port === 'story' ? milestone('首胜',SAVE.cleared[id],context.book.first_clear) + milestone('首次三星',best === 3,context.book.first_three) : '';
-  const dynamic = point.sweep_enabled && !['hard','nightmare'].includes(point.kind);
-  const sweep = (point.sweep_enabled ?? point.sweep_prize?.length) ? {
-    toggle:`<button type="button" class="gbtn" data-voy-toggle aria-controls="voy-sweep-options" aria-expanded="false"><span>${best < 3 ? voyageIcon('lock') : ''} 扫荡 ▾</span></button>`,
-    panel:`<section id="voy-sweep-options" class="voy-sweep" hidden><div class="voy-sweep-buttons">${[1,3,...(dynamic ? ['max'] : [])].map(n=>`<button type="button" data-voy-sweep="${n}">${n === 'max' ? '' : `扫荡 ${n} 次 · ${point.cost*n} 体力`}</button>`).join('')}</div>
-      <small role="status" data-voy-sweep-status></small><button type="button" data-voy-cancel hidden>停止后续扫荡</button>${voyageContractStopControl(point)}
-      <details data-voy-receipt hidden><summary>本次扫荡结算明细</summary><p></p></details>
-      <details><summary>每次扫荡奖励与任务</summary>${stageRewardRail(point.sweep_enabled ? drops : voyagePrizes([...(point.sweep_prize || []),...(point.card_shard_drops || [])]),'每次扫荡奖励')}<p>${voyageSweepCredit(point)}</p></details></section>`
-  } : null;
-  showModal(`<h3>${esc(point.name)}</h3><article class="voy-detail stage-brief" data-voy-detail="${esc(id)}">
-    <header><b>${esc(point.type)} · Lv.${point.enemyLv}</b><span aria-label="历史最佳 ${best} 星">最佳 ${starsHTML(best,13)}</span>${left !== null ? `<span class="voy-attempts"><span data-voy-left></span>${point.attempt_purchase_price ? '<button type="button" data-voy-buy aria-label="购买本关挑战次数">＋</button>' : ''}</span>` : ''}</header>
-    ${stageLaunchHTML(point,true,sweep)}${stageStarConditions(point)}
-    <h4>通关奖励</h4>${stageRewardRail(drops+bonuses,'通关奖励')}
-    ${typeof materialReturnButton === 'function' ? materialReturnButton() : ''}</article>`);
+  const sweep = voyageSweepPanel(point,best,drops);
+  showModal(stageBriefHTML({
+    title:point.name, subtitle:`${point.type} · Lv.${point.enemyLv}`, attributes:`data-voy-detail="${esc(id)}"`,
+    badge:`<span class="sea-best" aria-label="历史最佳 ${best} 星">最佳 ${starsHTML(best,13)}</span>
+      ${left !== null ? `<span class="voy-attempts"><span data-voy-left></span>${point.attempt_purchase_price ? '<button type="button" data-voy-buy aria-label="购买本关挑战次数">＋</button>' : ''}</span>` : ''}`,
+    info:voyageEncounter(point)+stageStarConditions(point), launch:stageLaunchHTML(point,true,sweep), rewards:drops+bonuses,
+    note:typeof materialReturnButton === 'function' ? materialReturnButton() : '',
+    tools:`${expeditionHeader('航海之旅','onclick="closeModal()"')}
+    <nav class="sea-links">${[['captain','任务','compass'],['bag','背包','helm'],['squad','角色','blades'],['home','主菜单','home']].map(([page,label,icon])=>`<button type="button" onclick="closeModal();nav('page-${page}')"><i class="sea-icon si-${icon}"></i>${label}</button>`).join('')}</nav>`
+  }));
   const detail = document.querySelector('[data-voy-detail]');
+  // Reuse the stage's own landscape when available. The sanctuary has a dedicated wide banner.
+  const scene = globalThis.MigrationUI?.scene(point) || point.img;
+  if (scene && /^assets\/[\w./-]+\.(webp|png)$/i.test(scene) && !scene.endsWith('d04-forest.webp')) {
+    const header = detail.querySelector('header');
+    // CSS resolves relative URLs in custom properties against the consuming stylesheet.
+    header.style.setProperty('--voy-banner', `url("${new URL(scene, document.baseURI).href}")`);
+    header.classList.add('has-scene');
+  }
   detail.dataset.voyDay = date;
   detail.dataset.voyEpoch = String(Store.sessionEpoch);
   bindStageChallenge(detail,point,() => voyageCurrentDetail(detail),stageId => { closeModal(); startBattle(stageId); });
-  if (sweep) {
-    const toggle = detail.querySelector('[data-voy-toggle]'), panel = detail.querySelector('.voy-sweep');
-    toggle.onclick = () => { panel.hidden = !panel.hidden; toggle.setAttribute('aria-expanded', String(!panel.hidden)); };
-    panel.querySelectorAll('[data-voy-sweep]').forEach(button => { button.onclick = () => voyageSweep(detail, point, button); });
-    panel.querySelector('[data-voy-cancel]').onclick = () => { detail.dataset.stopSweep = '1'; };
-  }
+  if (sweep) bindVoyageSweep(detail, point);
   const buy = detail.querySelector('[data-voy-buy]');
   if (buy) buy.onclick = () => voyageBuyAttempts(detail, point, buy);
   updateStageRunLimits();
@@ -431,14 +651,9 @@ function voyageUpdateRunButton(seconds, retry = false) {
     toggle.disabled = locked;
     toggle.title = locked ? '本关取得三星后解锁扫荡' : '选择扫荡次数';
     const deny = dayStatus || (locked ? toggle.title : Store.activeRun ? "请先结算进行中的战斗" : reason);
-    detail.querySelectorAll("[data-voy-sweep]").forEach(control => {
-      const dynamic = control.dataset.voySweep === 'max';
-      const count = dynamic ? voyageAffordable(point) : Number(control.dataset.voySweep);
-      if (dynamic) control.textContent = `按体力扫荡 ${count} 次 · ${point.cost*count} 体力`;
-      control.disabled = !!(deny || Store.mutationBusy || detail.dataset.sweeping) || count < 1 || count > voyageAffordable(point) || !dynamic && count > voyageBurstRoom();
-    });
+    voyageSweepPreview(detail, point, deny);
     if (!detail.dataset.sweeping) {
-      const restAhead = detail.querySelector('[data-voy-sweep="max"]') && voyageAffordable(point) > voyageBurstRoom();
+      const restAhead = Number(detail.querySelector('.voy-sweep').dataset.sweepCount) > voyageBurstRoom();
       sweepStatus.textContent = deny || (restAhead ? `本轮可扫荡 ${voyageBurstRoom()} 次，按体力扫荡将在休整后继续。` : '');
     }
   }
@@ -458,10 +673,11 @@ async function voyageBuyAttempts(detail, point, button) {
   updateStageRunLimits();
 }
 
-async function voyageSweep(detail, point, button) {
+async function voyageSweep(detail, point, button, target, dynamic) {
   if (!requireGame() || !voyageCurrentDetail(detail) || button.disabled || detail.dataset.sweeping || Store.mutationBusy) return;
-  const dynamic = button.dataset.voySweep === 'max';
-  const target = dynamic ? voyageAffordable(point) : Number(button.dataset.voySweep);
+  updateStageRunLimits();
+  if (button.disabled || !Number.isInteger(target) || target < 1 || target > voyageAffordable(point) || !dynamic && ![1,3].includes(target)) return;
+  if (button.closest('.voy-sweep').hidden) return;
   const stop = detail.querySelector('[data-voy-contract-stop]')?.checked;
   const status = detail.querySelector('[data-voy-sweep-status]'), cancel = detail.querySelector('[data-voy-cancel]');
   const breakdown = detail.querySelector('[data-voy-receipt]'), drops = new Map();
@@ -494,6 +710,8 @@ async function voyageSweep(detail, point, button) {
   } finally {
     delete detail.dataset.sweeping; delete detail.dataset.stopSweep;
     if (voyageCurrentDetail(detail)) {
+      const panel = detail.querySelector('.voy-sweep');
+      if (done) { panel.dataset.preset = ''; panel.dataset.sweepCount = '1'; }
       cancel.hidden = true; updateStageRunLimits();
       if (done) toast(`「${point.name}」已扫荡 ${done} 次`);
     }
@@ -504,7 +722,11 @@ function voyageChest(id) {
   const context = voyageContext(), chest = context?.chests.find(candidate => candidate.id === id);
   if (!chest) return;
   const stars = voyageTotal(context.ids), claimed = !!SAVE.voyage_claims?.[id], epoch = Store.sessionEpoch;
-  showModal(`<h3>${esc(context.title)} · ${chest.stars} 星宝箱</h3><article class="voy-detail" data-voy-chest-detail="${esc(id)}"><p>${esc(VOYAGE_MODES[context.view.mode])} · 本章已收集 ${stars} / ${context.ids.length*3} 星</p><div class="voy-drop-grid">${voyagePrizes(chest.prize)}</div><p>各关只计历史最高星。每章、每个难度的宝箱独立计星，每档限领一次，领取后物资立即到账。</p><div class="modal-btns"><button class="gbtn gbtn-primary" type="button" data-voy-claim ${claimed || stars < chest.stars ? "disabled" : ""}><span>${claimed ? "已领取" : stars < chest.stars ? `还差 ${chest.stars - stars} 星` : "领取奖励"}</span></button></div></article>`);
+  showModal(`<h3>${esc(context.title)} · ${chest.stars} 星宝箱</h3><article class="voy-detail sea-chest" data-voy-chest-detail="${esc(id)}">
+    <strong>✦　${esc(context.title)} · ${chest.stars} 星宝箱　✦</strong>
+    <div class="sea-treasure"></div><span><i class="sea-icon si-star"></i> ${stars} / ${context.ids.length*3}</span>
+    <div class="sea-loot">${voyagePrizes(chest.prize)}</div><p>${esc(VOYAGE_MODES[context.view.mode])} · 每档宝箱仅可领取一次</p>
+    <button class="sea-btn" type="button" data-voy-claim ${claimed || stars < chest.stars ? 'disabled' : ''}>${claimed ? '已领取' : stars < chest.stars ? `还差 ${chest.stars - stars} 星` : '领取奖励'}</button></article>`);
   const button = document.querySelector("[data-voy-claim]");
   button.onclick = async () => {
     if (button.disabled || !Store.ready() || epoch !== Store.sessionEpoch || document.body.dataset.page !== "page-stage" || button !== document.querySelector("#modal-mask:not(.hidden) [data-voy-claim]")) return;
@@ -534,12 +756,18 @@ function voyageResultSummary(id, result) {
 }
 
 window.addEventListener("resize", () => {
+  const rail = document.querySelector('#voyage-map .menu-grid');
+  if (rail && document.body.dataset.page === 'page-stage') rail.onscroll?.();
   const world = document.querySelector("#voyage-map .voyage-world");
   if (world && document.body.dataset.page === "page-stage" && Store.ready() && world.dataset.layout !== VoyageMap.detectLayout()) renderStage();
 });
 
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape" || document.body.dataset.page !== "page-stage" || document.getElementById("modal-mask")?.classList.contains("hidden")) return;
+  const prep = document.querySelector('[data-voy-detail] [data-stage-prep]:not([hidden]) [data-stage-back]');
+  if (prep) return prep.click();
+  const sweep = document.querySelector('[data-voy-detail] .voy-sweep:not([hidden]) [data-sweep-back]');
+  if (sweep && !sweep.disabled) return sweep.click();
   const point = document.querySelector("[data-voy-detail]")?.dataset.voyDetail, chest = document.querySelector("[data-voy-chest-detail]")?.dataset.voyChestDetail;
   if (!point && !chest) return;
   closeModal();

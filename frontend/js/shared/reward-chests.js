@@ -15,3 +15,24 @@ function rewardChestCard({title = "奖励宝箱", threshold = "", state = "locke
   const items = rewards.map(reward => typeof itemToken === "function" && (reward.id || itemIDByName(reward.name)) ? `<li>${itemToken(reward.id || itemIDByName(reward.name),reward.count)}</li>` : `<li><span>${esc(String(reward.name))}</span><b>×${esc(Number.isSafeInteger(reward.count) ? reward.count.toLocaleString("zh-CN") : String(reward.count))}</b></li>`).join("");
   return `<article class="reward-chest-card" data-chest-state="${appearance}"><h4 class="reward-chest-title">${esc(String(title))}</h4>${threshold === "" ? "" : `<p class="reward-chest-threshold">${esc(String(threshold))}</p>`}<button type="button" class="reward-chest-button"${data}${blocked ? " disabled" : ""} aria-label="${esc(`${title}，${label}`)}">${rewardChestArt({tier, state:appearance})}<span class="reward-chest-status">${esc(String(label))}</span></button>${items ? `<ul class="reward-chest-rewards" aria-label="宝箱奖励">${items}</ul>` : ""}</article>`;
 }
+
+// Both journals keep the claim target separate from the always available preview.
+function journalChest({tier, title, threshold, state, rewards, status, attributes}) {
+  const images = ['assets/gen/ui-box-1','assets/gen/ui-box-2','assets/ui/module-replica/port/chest-3',
+    'assets/gen/ui-box-3','assets/ui/module-replica/port/chest-5','assets/ui/module-replica/port/chest-6'];
+  const [key,value] = Object.entries(attributes)[0];
+  const preview = rewards.map(r => `${r.name} ×${r.count}`).join(' · ');
+  const label = `${title}，${status}`;
+  return `<article class="log-chest" data-state="${state}">
+    <button type="button" ${key}="${esc(value)}" ${state === 'ready' ? '' : 'disabled'} aria-label="${esc(label)}">
+      <img src="${images[tier-1] || images[0]}.webp" alt=""><span>${esc(title)}<small>${esc(threshold)}</small></span>
+      <span class="sr-only">${esc(preview)}</span>
+    </button>
+    <button type="button" class="chest-preview" aria-label="${esc(label)}，查看奖励" title="${esc(preview)}" onclick="previewJournalChest(this)">${state === 'claimed' ? '✓' : state === 'locked' ? '<img src="assets/ui/module-replica/port/lock.webp" alt="">' : 'i'}</button>
+  </article>`;
+}
+
+function previewJournalChest(button) {
+  const claim = button.previousElementSibling;
+  showModal(`<h3>${esc(claim.getAttribute('aria-label'))}</h3><p>${esc(button.title)}</p>`);
+}

@@ -257,6 +257,9 @@ def sync(source, check=False, text_only=False, comparison=None):
         'role-awakening.js', 'equipment-counterplay.js')]
     from star_growth_runtime import patch as patch_star_growth
     patch_star_growth(scripts)
+    import runpy
+    patch_equipment = runpy.run_path(str(Path(__file__).with_name('sync-equipment-quality.py')))['patch_rules']
+    scripts[11] = patch_equipment(scripts[11])
     scripts.extend([synergies, *adapters])
     bundle = {
         'sourceCombatVersion': 'workbench-20261212',

@@ -303,6 +303,11 @@ test("first-generation heroes retain source skill rules, evolution prose and sta
       skills++;
     }
     assert.match(panel.textContent,/星阶共鸣/);
+    const strip=panel.querySelector('.cx-resonance summary');
+    assert.deepEqual([...strip.querySelectorAll('[data-tier]')].map(node=>Number(node.dataset.tier)),copy(lore.highStars.map(step=>step.star)));
+    assert.equal(strip.parentElement.open,false);
+    strip.click();
+    assert.equal(strip.parentElement.open,true);
     assert.equal(panel.querySelectorAll("[data-star-milestone]").length,lore.highStars.length);
     for (const star of lore.highStars) {
       const card = panel.querySelector(`[data-star-milestone="${star.star ?? star.stars}"]`);
@@ -343,6 +348,7 @@ test("first-generation dossiers show source stats, life, event, folded appearanc
     assert.equal(appearance.open,false);
     includesProse(appearance,lore.appearance);
     assert.equal(lore.abilities.length,4);
+    assert.equal(panel.querySelectorAll('.cx-ability-grid details:not([open]) summary img').length,lore.abilities.length);
     for (const ability of lore.abilities) {
       const heading = [...panel.querySelectorAll("h4")].find(node => node.textContent === ability.name);
       assert.ok(heading,`${hero.id} retains ${ability.name}`);

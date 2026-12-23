@@ -23,7 +23,7 @@ function chipInvestedXP(i){let xp=i.xp||0;for(let l=1;l<i.level;l++)xp+=chipXPNe
 function chipFodderXP(i){return 10*2**i.grade+Math.floor(chipInvestedXP(i)*7/100);}
 function chipName(i){return `${chipRules().qualities[i.grade].name}·${chipRules().families[i.family].name}·${i.position}号`;}
 function chipFixedBase(q,level,rank,scale){
- const l=level-1,k=1+.1*Math.floor(rank/5),reference=Math.floor(12*q.base+1.2*q.growth*l+.005*q.acceleration*l*l);
+ const l=level-1,k=1+(q.rank_flat??.1)*Math.floor(rank/5),reference=Math.floor(12*q.base+1.2*q.growth*l+.005*q.acceleration*l*l);
  return Math.floor((reference*scale+9*Math.floor(Math.floor(12*q.base)*scale))*k);
 }
 function chipFixedStat(grade,level,rank,stat,scale){
@@ -237,7 +237,7 @@ function chipWorkshopPanel(view,girl){
     </div>
    </div>
    <div class="art-card-block">
-    <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每5阶固定底座 +10% · 经验 ${i.xp}/${chipXPNeed(i)||'满级'}</span></div>
+    <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每5阶固定底座 +${Math.round(100*(q.rank_flat??.1))}% · 经验 ${i.xp}/${chipXPNeed(i)||'满级'}</span></div>
     ${feedUI}
     <div class="art-rank-wrap">
      ${chipRankCost(i)?`${artifactRankPicker('chips',i,chipRankCost(i))}<div class="ws-actions">${button('rank',`升至${i.rank+1}阶 · 同款副本${chipRankCost(i)}件`,!!artifactRankSelection('chips',i,chipRankCost(i)))}</div>`:'<p class="art-note">此品质或阶位不再继续升阶；星辉及以上高阶品质完整继承绯红阶段的阶位。</p>'}
@@ -384,7 +384,7 @@ function chipWorkshopPanel(view,girl){
     <button type="button" class="art-selection-summary" data-chip-resonance value="${esc(resonanceChoice)}" disabled>当前选择：${esc(r.qualities.find(q=>q.id===resonanceChoice)?.name||'自动最高')}</button>
     ${button('resonate','保存品质共鸣')}
    </div>
-   <div class="art-protocol-grid" role="group" aria-label="双修协议点选卡">
+   <div data-feature="chipProtocol" class="art-protocol-grid" role="group" aria-label="双修协议点选卡">
     ${Object.entries(r.pairs).map(([k,v])=>{
      const picked=activeProtocols.includes(k),fams=(v.families||[]).map(f=>r.families[f]?.name||f).join('＋');
      return `<button type="button" class="art-choice-card ${picked?'is-selected':''}" data-chip-protocol-card="${esc(k)}" aria-pressed="${picked}" onclick="toggleChipProtocolCard('${esc(k)}')">
@@ -393,7 +393,7 @@ function chipWorkshopPanel(view,girl){
      </button>`;
     }).join('')}
    </div>
-   <div class="art-inline-bar">
+   <div data-feature="chipProtocol" class="art-inline-bar">
     <output class="art-selection-summary" data-chip-protocol>${activeProtocols.length?activeProtocols.map(key=>esc(r.pairs[key].name)).join(' ＋ '):'自动匹配双修协议'}</output>
     ${activeProtocols.length?`<button type="button" class="art-preset-btn" onclick="clearChipProtocolCards()">恢复自动匹配</button>`:''}
     ${button('protocol','保存双修选择（未选则自动）')}

@@ -21,10 +21,10 @@ function restoreAstralReceipt(intent,result){
   if(drawPoolState().id===pool){drawPoolState().drops=state.drops;drawPoolState().loot=state.loot;}
 }
 function emptySummonResult(busy=false) {
-  return `<div class="summon-empty"><span class="empty-constellation" aria-hidden="true">✧</span><strong>${busy?'星光汇聚中':'下一份惊喜，正在星海等你'}</strong><p>${busy?'召唤结束后，在这里揭晓收获':'进行一次召唤，获得的物品会留在这里'}</p><div class="empty-card-row" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div></div>`;
+  return `<div class="summon-empty"><span class="empty-constellation" aria-hidden="true">✧</span><strong>${busy?'星光汇聚中':'暂无召唤记录'}</strong><p>${busy?'召唤结束后，在这里揭晓收获':'快去召唤属于你的伙伴吧！'}</p><div class="empty-card-row" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div></div>`;
 }
 function astralResultHeading(hasLoot) {
-  return `<header class="result-heading"><div><span class="stage-eyebrow">YOUR DISCOVERIES</span><h3>${hasLoot?'星海回应了你的呼唤':'等待星光降临'}</h3></div><span class="result-heading-star" aria-hidden="true">✧</span></header>`;
+  return `<header class="result-heading"><div><span class="stage-eyebrow">YOUR DISCOVERIES</span><h3>${drawPoolState().id==='heroes'?'召唤记录':hasLoot?'本次收获':'等待星光降临'}</h3></div>${drawPoolState().id==='heroes'?'<button type="button" onclick="openGachaRatesModal(this)">概率详情 ⌕</button>':'<span class="result-heading-star" aria-hidden="true">✧</span>'}</header>`;
 }
 renderStandardSummonResults = function() {
   const box=document.getElementById('gacha-result'),state=currentStandardSummon();
@@ -38,6 +38,16 @@ renderStandardSummonResults = function() {
 const renderGachaBeforeReference=renderGacha;
 renderGacha=function(){
   renderGachaBeforeReference();
+  const masthead = document.querySelector('#page-gacha .summon-masthead');
+  if (masthead && Store.ready()) {
+    const pool = drawPoolState().id, back = pool === 'heroes' ? 'navigateBackFromSubpage()' : "selectDrawPool('heroes')";
+    masthead.innerHTML = expeditionHeader(pool==='world'?'强者世界':'星海召唤',`onclick="${back}"`,'',pool==='heroes'?`<button class="book-help" onclick="showRewardHistory()" aria-label="最近收获">☷</button>`:'');
+    if (pool === 'heroes') {
+      const funds = masthead.querySelector('.sea-balances');
+      funds.lastElementChild.remove();
+      funds.insertAdjacentHTML('afterbegin',`<button type="button" class="sea-funds" onclick="nav('page-growth');selectGrowthSection('calendar')" title="招募券 · 前往契约日历"><img src="assets/ui/items/ticket.webp" alt="招募券"><b>${formatCurrency(SAVE.progression?.permits||0)}张</b><span>＋</span></button>`);
+    }
+  }
   if(!Store.ready()||drawPoolState().id!=='heroes')return;
   const extra=document.getElementById('gacha-extra');
   if(extra&&!extra.querySelector('.summon-bonus'))extra.innerHTML=`<details class="summon-bonus"><summary><span>✧ 旅途的额外赠礼</span><span>积分礼匣 · SR 自选箱 <b>展开 ›</b></span></summary>${extra.innerHTML}</details>`;
@@ -132,15 +142,22 @@ function selectAstralRateQuality(quality){
   drawPoolState().quality=quality;openAstralRates();
   document.querySelector(`[data-astral-quality="${quality}"]`)?.focus({preventScroll:true});
 }
+
 function openAstralCatalogItem(id){
   if(!requireGame())return;
   const pool=drawPoolState().id,quality=drawPoolState().quality||'purple';
+  const back = `<div class="modal-btns"><button class="gbtn" type="button" onclick="openAstralRates()">返回概率与奖池</button></div>`;
   if(pool==='curios'){
     const item=astralCurioPreview(id,quality);if(!item)return;
-    showModal(`<h3>${esc(curioRules().templates[id].name)} · 品质预览</h3><div class="artifact-rules">${curioDetails(item)}<p>按当前品质展示初始属性；可选模块为示例，不代表抽取结果。</p><button type="button" class="ws-command" onclick="openAstralRates()">‹ 返回概率与奖池</button></div>`);
+    showModal(`<h3 data-marina="curio-preview">${esc(curioRules().templates[id].name)} · 品质预览</h3>
+      <section class="pool-detail">${curioDetails(item)}<p>当前为初始属性预览，模块仅作示例。</p>${back}</section>`);
   }else{
     const item=artifactPoolItems(pool,quality).find(v=>v.id===id);if(!item)return;
-    showModal(`<h3>${esc(item.name)}</h3><div class="artifact-rules">${workshopItemIcon(item)}<p>${esc(item.effect)}</p>${pool==='gems'?gemItemDetails(id):`<p>${esc(chipText(chipFlat(item.refine)))}</p><p>${esc(chipRules().families[item.family]?.name||'')} · ${item.position}号位</p>`}<button type="button" class="ws-command" onclick="openAstralRates()">‹ 返回概率与奖池</button></div>`);
+    const gem=pool==='gems', info=item.refine;
+    const details=gem ? gemItemDetails(id) : `<dl class="ws-values"><dt>系列</dt><dd>${esc(item.set.name)}</dd><dt>芯片位置</dt><dd>${item.position} 号位</dd><dt>固定属性</dt><dd>${esc(chipText(chipFlat(info)))}</dd></dl>`;
+    showModal(`<h3 data-marina="artifact-preview">${gem?'宝石':'芯片'}详情</h3>
+      <section class="pool-detail"><div class="artifact-orbit">${workshopItemIcon(item)}</div>
+        <div class="pool-stats"><h4>${esc(item.name.replace(/ Lv\..*$/,''))}</h4><b>Lv.${info.level}　${info.rank}阶</b>${details}</div>${back}</section>`);
   }
 }
 function openAstralRates(){
@@ -152,5 +169,18 @@ function openAstralRates(){
   const selected=qualities.some(q=>q.id===drawPoolState().quality)?drawPoolState().quality:qualities.find(q=>q.id==='purple')?.id||qualities[0]?.id;
   drawPoolState().quality=selected;
   const items=curios?Object.entries(rules.templates).map(([id,t])=>{const preview=astralCurioPreview(id,selected);return {id,name:`${rules.qualities[preview.grade].name}·${t.name}`,effect:`${CURIO_KINDS[t.kind]} · ${curioFormatStats(curioBonuses(preview).flat,false)}`,preview};}):artifactPoolItems(pool,selected);
-  showModal(`<h3>${curios?'奇物召唤':chips?'芯片矩阵':'宝石星匣'} · 概率与奖池</h3><div class="artifact-rules"><p>每抽 80% 获得${curios?'奇物':chips?'芯片':'宝石'}，20% 获得强化石（初级 14%、中级 5%、高级 1%）。下方为获得物品时的条件品质概率。</p><fieldset class="ws-pool-qualities"><legend>品质概率 · 点击预览奖池</legend>${qualities.map(q=>`<button type="button" data-astral-quality="${q.id}" onclick="selectAstralRateQuality('${q.id}')" aria-pressed="${q.id===selected}">${esc(q.name)} <b>${q.weight/100}%</b></button>`).join('')}</fieldset><p>${curios?`全馆共 ${items.length} 款，等概率随机抽取；款式与品质分别随机决定，同一款可以抽到不同品质，款式不会提高高品质概率。直接抽取最高绯红；绯红达到 150 级并满足升华所需阶位、同款材料和存根后，可依次升为星辉、银河、天启。附榜是目录中的一类奇物（并非排行榜），最高只能升到银河；正榜最高天启。`:`当前品质共 ${items.length} 种，条件下单件概率 1/${items.length}。品质筛选仅用于预览，不影响召唤。`}</p><p>点击物品查看当前品质属性与详细说明。</p><div class="rules-catalog">${items.map(item=>`<article data-artifact-quality="${esc(selected)}"><button type="button" class="rules-catalog-item" data-astral-item="${esc(item.id)}" onclick="openAstralCatalogItem(this.dataset.astralItem)">${curios?curioItemIcon(item.preview):workshopItemIcon(item)}<span><strong>${esc(item.name)}</strong><small>${esc(item.effect)}</small></span></button></article>`).join('')}</div><h4>召唤说明</h4><p>${curios?`每次消耗 1 张寄存券或 ${rules.token_cost} 代币；所有奇物随机产出。`:`宝石、芯片各享每日 1 次免费单抽，北京时间 00:00 重置。付费召唤不影响免费次数；每抽 ${workshopRules().draw_token} 代币。新增系列只出白、绿、蓝、紫，高品质只出基础系列。`}券足够整批时使用券，否则整批使用代币，券不会减少。</p></div>`);
+
+  const name=curios?'奇物':chips?'芯片':'宝石',title=curios?'奇物召唤':chips?'芯片矩阵':'宝石星匣';
+  const grade=qualities.find(q=>q.id===selected);
+  const note=curios ? `全馆共 ${items.length} 款，款式与品质分别随机决定。直接抽取最高绯红。绯红达到 150 级并满足阶位、同款材料和存根要求后，可依次升为星辉、银河、天启。附榜最高银河，正榜最高天启。每次消耗 1 张寄存券或 ${rules.token_cost} 代币。`
+    : `宝石、芯片各享每日 1 次免费单抽，北京时间 00:00 重置。付费召唤不影响免费次数，每抽 ${workshopRules().draw_token} 代币。新增系列只出白、绿、蓝、紫，高品质只出基础系列。`;
+  const icon = item => curios ? curioItemIcon(item.preview) : workshopItemIcon(item);
+  showModal(`<h3 data-marina="artifact-pool">${title} · 概率与奖池</h3><section class="artifact-pool">
+    <header><div>${items.length?icon(items[0]):''}<span>${name}<strong>80<small>%</small></strong></span></div>
+      <div><img src="assets/ui/items/${curios?'curio':chips?'chip':'gem'}_xp.webp" alt=""><span>强化石<strong>20<small>%</small></strong></span></div><b>初级 14% · 中级 5% · 高级 1%</b></header>
+    <nav aria-label="获得${name}时的条件品质概率">${qualities.map(q=>`<button type="button" data-astral-quality="${q.id}" style="--tone:${ITEM_QUALITY_COLORS[q.id]}" onclick="selectAstralRateQuality('${q.id}')" aria-pressed="${q.id===selected}">${esc(q.name)} ${q.weight/100}%</button>`).join('')}</nav>
+    <h4>${esc(grade.name)}${name} · 每种 1/${items.length}</h4>
+    <div class="rules-catalog">${items.map(item=>`<article data-artifact-quality="${esc(selected)}"><button type="button" class="rules-catalog-item" data-astral-item="${esc(item.id)}" onclick="openAstralCatalogItem(this.dataset.astralItem)" title="${esc(item.name+' · '+item.effect)}">
+      ${icon(item)}<span class="treasury-sr">${esc(item.name)}</span><b>${esc(curios?rules.templates[item.id].name:item.effect)}</b></button></article>`).join('')}</div>
+    <footer class="pool-foot"><span>筛选仅供预览 · 不影响召唤</span><details><summary>召唤说明</summary><p>${esc(note)}券足够整批时使用券，否则整批使用代币，券不会减少。</p></details></footer></section>`);
 }

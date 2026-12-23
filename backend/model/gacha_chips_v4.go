@@ -12,21 +12,23 @@ import (
 )
 
 type GachaChipQuality struct {
-	ID             string  `json:"id"`
-	Name           string  `json:"name"`
-	Base           float64 `json:"base"`
-	Growth         float64 `json:"growth"`
-	Acceleration   float64 `json:"acceleration"`
-	Cost           float64 `json:"cost"`
-	Budget         float64 `json:"budget"`
-	RankBudget     float64 `json:"rank_budget"`
-	Frequencies    int     `json:"frequencies"`
-	FrequencyPower float64 `json:"frequency_power"`
-	Modules        int     `json:"modules"`
-	ModulePower    float64 `json:"module_power"`
-	ProgramPower   float64 `json:"program_power"`
-	K              float64 `json:"k"`
-	Dust           int     `json:"dust"`
+	RankFlat       float64                       `json:"rank_flat,omitempty"`
+	Previous       *gachaPreviousEquipmentGrowth `json:"previous,omitempty"`
+	ID             string                        `json:"id"`
+	Name           string                        `json:"name"`
+	Base           float64                       `json:"base"`
+	Growth         float64                       `json:"growth"`
+	Acceleration   float64                       `json:"acceleration"`
+	Cost           float64                       `json:"cost"`
+	Budget         float64                       `json:"budget"`
+	RankBudget     float64                       `json:"rank_budget"`
+	Frequencies    int                           `json:"frequencies"`
+	FrequencyPower float64                       `json:"frequency_power"`
+	Modules        int                           `json:"modules"`
+	ModulePower    float64                       `json:"module_power"`
+	ProgramPower   float64                       `json:"program_power"`
+	K              float64                       `json:"k"`
+	Dust           int                           `json:"dust"`
 }
 type GachaChipFamily struct {
 	BasicOnly             bool                 `json:"basic_only"`
@@ -290,31 +292,38 @@ func chipEffectScale(item gachaArtifactKey) float64 {
 }
 func chipFixedBase(q GachaChipQuality, level, rank int, scale float64) float64 {
 	l := float64(level - 1)
-	k := 1 + .1*float64(rank/5)
+	k := 1 + max(.1, q.RankFlat)*float64(rank/5)
 	reference := math.Floor(12*q.Base + 1.2*q.Growth*l + .005*q.Acceleration*l*l)
 	return math.Floor((reference*scale + 9*math.Floor(math.Floor(12*q.Base)*scale)) * k)
 }
 
-func chipFixedStat(grade, level, rank int, stat string, scale float64) float64 {
+func chipFixedStat(q GachaChipQuality, grade, level, rank int, stat string, scale float64) float64 {
 	maximum := map[string]float64{"atk": 1, "hp": 4, "def": .65}[stat]
 	floor := 0.0
 	for i := 0; i < grade; i++ {
 		floor = max(floor, chipFixedBase(gachaChips.Qualities[i], level, rank, maximum)) + 1
 	}
-	return max(floor, chipFixedBase(gachaChips.Qualities[grade], level, rank, scale))
+	return max(floor, chipFixedBase(q, level, rank, scale))
 }
 
 func chipItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
+	return chipItemBonusFor(item, false)
+}
+
+func chipItemBonusFor(item gachaArtifactKey, previous bool) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
 	if item.ChipV4 == nil {
 		return flat, bonus
 	}
 	c := item.ChipV4
 	q := gachaChips.Qualities[chipQualityIndex(item.Quality)]
+	if previous && q.Previous != nil {
+		q.Growth, q.Acceleration, q.RankBudget, q.RankFlat = q.Previous.Growth, q.Previous.Acceleration, q.Previous.RankBudget, 0
+	}
 	l := float64(item.Level - 1)
 	bases := []map[string]float64{{"atk": 1}, {"hp": 4}, {"def": .65}, {"atk": .6, "hp": 2.4}, {"hp": 2.4, "def": .4}, {"atk": .5, "hp": 2, "def": .33}}
 	for k, v := range bases[c.Slot-1] {
-		flat[k] = chipFixedStat(chipQualityIndex(item.Quality), item.Level, item.Rank, k, v)
+		flat[k] = chipFixedStat(q, chipQualityIndex(item.Quality), item.Level, item.Rank, k, v)
 	}
 	if gachaChips.Families[item.Family].BasicOnly {
 		base := gachaCultivation.Artifacts.ChipSets[item.Family].Base
@@ -394,7 +403,7 @@ func chipEquippedBonus(own *GachaOwnedGirl, growth ...float64) GachaChipLedger {
 			prior = nil
 			continue
 		}
-		f, v := chipItemBonus(item)
+		f, v := chipItemBonusFor(item, own.previousEquipmentGrowth)
 		flat.add(f, factor)
 		b.add(gachaStarBonus(v, factor), 1)
 		families[item.Family] = append(families[item.Family], item)

@@ -162,7 +162,7 @@ var gachaAwakeningPowerWeights = map[string]float64{
 }
 
 var gachaProgressionActivities = []string{"training", "wish", "campaign", "rift", "trial", "weekly", "dual"}
-var gachaProgressionActions = []string{"seven_claim", "daily_permits", "contract_claim", "wish", "weekly_claim", "starter_select", "shard_unlock", "mainline_claim", "awakening", "awakening_branch", "teams_save", "sigil_refine", "progression_config", "weapon_upgrade", "weapon_awaken", "weapon_engrave", "potential_unlock", "use_manual", "iv_roll", "iv_lock"}
+var gachaProgressionActions = []string{"seven_claim", "daily_permits", "contract_claim", "wish", "weekly_claim", "starter_select", "shard_unlock", "mainline_claim", "awakening", "awakening_branch", "teams_save", "sigil_refine", "progression_config", "weapon_upgrade", "weapon_awaken", "weapon_engrave", "potential_unlock", "potential_upgrade", "use_manual", "iv_roll", "iv_lock"}
 
 func validateGachaProgressionIntent(intent GachaActionIntent) error {
 	if intent.Action == "seven_claim" {
@@ -182,18 +182,22 @@ func validateGachaProgressionIntent(intent GachaActionIntent) error {
 	if (intent.Enabled != nil) != (intent.Action == "iv_lock") || intent.OpponentID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil {
 		return ErrGachaIntent
 	}
-	if intent.Action != "teams_save" && intent.Squad != nil || intent.Action != "sigil_refine" && intent.Count != nil ||
+	if intent.Action != "teams_save" && intent.Squad != nil || intent.Action != "sigil_refine" && intent.Action != "potential_upgrade" && intent.Count != nil ||
 		intent.Action != "progression_config" && intent.Config != nil {
 		return ErrGachaIntent
 	}
-	usesGirl := slices.Contains([]string{"wish", "weekly_claim", "starter_select", "shard_unlock", "awakening", "awakening_branch", "weapon_upgrade", "weapon_awaken", "weapon_engrave", "potential_unlock", "use_manual", "iv_roll", "iv_lock"}, intent.Action)
-	usesItem := slices.Contains([]string{"daily_permits", "contract_claim", "weekly_claim", "mainline_claim", "sigil_refine"}, intent.Action)
-	usesChoice := slices.Contains([]string{"awakening", "awakening_branch", "sigil_refine", "weapon_engrave", "iv_lock"}, intent.Action)
+	usesGirl := slices.Contains([]string{"wish", "weekly_claim", "starter_select", "shard_unlock", "awakening", "awakening_branch", "weapon_upgrade", "weapon_awaken", "weapon_engrave", "potential_unlock", "potential_upgrade", "use_manual", "iv_roll", "iv_lock"}, intent.Action)
+	usesItem := slices.Contains([]string{"potential_upgrade", "daily_permits", "contract_claim", "weekly_claim", "mainline_claim", "sigil_refine"}, intent.Action)
+	usesChoice := slices.Contains([]string{"potential_upgrade", "awakening", "awakening_branch", "sigil_refine", "weapon_engrave", "iv_lock"}, intent.Action)
 	if !usesGirl && intent.GirlID != nil || usesGirl && (intent.GirlID == nil || gachaGirl(*intent.GirlID) == nil) ||
 		!usesItem && intent.ItemID != nil || usesItem && intent.ItemID == nil || !usesChoice && intent.Choice != nil {
 		return ErrGachaIntent
 	}
 	switch intent.Action {
+	case "potential_upgrade":
+		if _, err := gachaPotentialSlot(intent); err != nil {
+			return err
+		}
 	case "iv_lock":
 		if intent.Choice == nil || gachaIndividualIndex(*intent.Choice) < 0 {
 			return ErrGachaIntent
@@ -621,7 +625,7 @@ func applyGachaProgressionAction(tx *gorm.DB, userID int, state *GachaGameState,
 	switch intent.Action {
 	case "seven_claim":
 		return claimSevenLodges(state, intent, result)
-	case "weapon_upgrade", "weapon_awaken", "weapon_engrave", "potential_unlock", "use_manual", "iv_roll", "iv_lock":
+	case "weapon_upgrade", "weapon_awaken", "weapon_engrave", "potential_unlock", "potential_upgrade", "use_manual", "iv_roll", "iv_lock":
 		return applyGachaCultivationAction(state, intent, result)
 	case "daily_permits", "contract_claim":
 		for i := range p.Days {

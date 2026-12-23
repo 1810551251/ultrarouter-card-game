@@ -30,7 +30,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 	t.Run("legacy_zero_nineteen_twenty_upgrade_and_midnight", func(t *testing.T) {
 		for _, used := range []int{0, 19, 20} {
 			t.Run(strconv.Itoa(used), func(t *testing.T) {
-				user := gachaUser(t)
+				user := gachaVeteran(t, now)
 				state := gachaState(t, user.Id, now)
 				state.Market = model.GachaMarketStock{}
 				state.Daily.ShopBought = map[string]int{"gold": used}
@@ -55,7 +55,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 	})
 
 	t.Run("legacy_daily_counts_and_stamina_alias_survive_all_other_shop_restocks", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Market = model.GachaMarketStock{}
 		state.Daily.ShopBought = map[string]int{"gold": 10, "mat_r": 3, "stamina": 3, "stamina_supply": 2}
@@ -121,7 +121,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 		require.Equal(t, map[string]int{"gold": 1}, renewed.Save.Daily.ShopBought)
 	})
 	t.Run("token_quote_survives_special_currency_stock_window", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Token = 100
 		seedGachaState(t, user.Id, state)
@@ -134,7 +134,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 		require.Equal(t, first.Save.Token-30, second.Save.Token)
 	})
 	t.Run("special_currency_purchase_quote_still_expires_at_its_restock", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Mats["arena_coin"] = 1000
 		state.Daily.ShopBought = map[string]int{"gold": 19}
@@ -158,7 +158,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 		require.Equal(t, state.Daily.ShopBought, renewed.Save.Daily.ShopBought)
 	})
 	t.Run("failed_shop_payment_capacity_or_receipt_does_not_consume_daily_purchase", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Daily.ShopBought = map[string]int{"mat_r": 19}
 		state.Token, state.Gold = 100, 1_000_000_000_000_000
@@ -199,7 +199,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 		require.Equal(t, 600+150*testGoldUnit, accepted.Save.Gold)
 	})
 	t.Run("unmerged_draft_visible_token_stock_is_preserved_once", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Market.TokenSlot, state.Market.TokenNext = 0, 0
 		state.Market.Bought = map[string]int{"gold": 2, "stamina_supply": 1, "arena_lens": 1}
@@ -214,7 +214,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 		}
 	})
 	t.Run("unmerged_draft_previous_saved_day_does_not_consume_today", func(t *testing.T) {
-		user := gachaUser(t)
+		user := gachaVeteran(t, day.Add(-time.Hour))
 		state := gachaState(t, user.Id, day.Add(-time.Hour))
 		state.Market.TokenSlot, state.Market.TokenNext = 0, 0
 		state.Market.Bought = map[string]int{"gold": 2, "stamina_supply": 1, "arena_lens": 1}
@@ -230,7 +230,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 	})
 	t.Run("arena_challenge_ticket_profile_two_per_window_and_persisted_stock", func(t *testing.T) {
 		const ticket = "arena_challenge_ticket"
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		profile, err := model.GetGachaProfile(user.Id, now)
 		require.NoError(t, err)
 		require.Zero(t, profile.Save.Mats[ticket], "old and fresh saves start with no challenge tickets")
@@ -296,7 +296,7 @@ func runGachaTokenShopDailyMatrix(t *testing.T, clock time.Time) {
 	})
 	t.Run("arena_challenge_ticket_purchase_rollback_and_last_stock_concurrency", func(t *testing.T) {
 		const ticket = "arena_challenge_ticket"
-		user := gachaUser(t)
+		user := gachaVeteran(t, now)
 		state := gachaState(t, user.Id, now)
 		state.Mats["arena_coin"], state.Mats[ticket] = 80, 1_000_000_000
 		seedGachaState(t, user.Id, state)

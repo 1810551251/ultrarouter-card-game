@@ -92,6 +92,11 @@ type GachaGirl struct {
 	Skills           GachaSkills `json:"skills"`
 }
 type GachaStage struct {
+	drill       int
+	shore       int
+	bridge      bool
+	BellPool    []string `json:"bellPool,omitempty"`
+	BellBoss    string   `json:"bellBoss,omitempty"`
 	MonsterTeam []string `json:"monsterTeam,omitempty"`
 	MainBoss    string   `json:"mainBoss,omitempty"`
 	SubBoss     string   `json:"subBoss,omitempty"`
@@ -158,15 +163,23 @@ type GachaFormula struct {
 	CritBase      float64 `json:"critBase"`
 }
 type GachaEnemyTemplate struct {
-	Name    string  `json:"name"`
-	Img     string  `json:"img"`
-	Elem    string  `json:"elem"`
-	AtkType string  `json:"atkType"`
-	HPM     float64 `json:"hpM"`
-	AtkM    float64 `json:"atkM"`
-	DefM    float64 `json:"defM"`
-	Spd     int     `json:"spd"`
-	Boss    bool    `json:"boss"`
+	NormalName string `json:"normalName"`
+	Phase      *struct {
+		SkillName  string `json:"skillName"`
+		NormalName string `json:"normalName"`
+	} `json:"phase"`
+	ID        string   `json:"id"`
+	SkillName string   `json:"skillName"`
+	Escorts   []string `json:"escorts"`
+	Name      string   `json:"name"`
+	Img       string   `json:"img"`
+	Elem      string   `json:"elem"`
+	AtkType   string   `json:"atkType"`
+	HPM       float64  `json:"hpM"`
+	AtkM      float64  `json:"atkM"`
+	DefM      float64  `json:"defM"`
+	Spd       int      `json:"spd"`
+	Boss      bool     `json:"boss"`
 }
 type GachaSummonConfig struct {
 	GoldRates map[string]int `json:"goldRates"`

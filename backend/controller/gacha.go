@@ -199,12 +199,20 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_RUN_NOT_READY", "战斗尚未结束，请等待服务端结算时间"
 	case errors.Is(err, model.ErrGachaReplay):
 		status, code, message = http.StatusConflict, "GACHA_REQUEST_REUSED", "该操作编号已用于其他操作"
+	case errors.Is(err, model.ErrGachaChoiceChanged):
+		status, code, message = http.StatusConflict, "GACHA_CHOICE_CHANGED", "伙伴持有状态已变化，宝箱已保留，请重新确认"
 	case errors.Is(err, model.ErrGachaConcurrent):
 		status, code, message = http.StatusConflict, "GACHA_STATE_CONFLICT", "状态已更新，请使用同一操作编号重试"
 	case errors.Is(err, model.ErrGachaRunState):
 		status, code, message = http.StatusConflict, "GACHA_RUN_INVALID", "副本已失效或上一局尚未结束"
 	case errors.Is(err, model.ErrGachaCardState):
 		status, code, message = http.StatusConflict, "GACHA_CARD_INVALID", "卡片不可用，或已有生效中的折扣卡"
+	case errors.Is(err, model.ErrGachaWorldBossClosed):
+		status, code, message = http.StatusConflict, "GACHA_WORLD_BOSS_CLOSED", "世界首领讨伐时段为每日 08:00–23:00，休整期可使用战术模拟"
+	case errors.Is(err, model.ErrGachaWorldBossLimit):
+		status, code, message = http.StatusConflict, "GACHA_WORLD_BOSS_LIMIT", "今日 3 次免费讨伐次数已用尽，明日 08:00 重置"
+	case errors.Is(err, model.ErrGachaWorldBoss):
+		status, code, message = http.StatusConflict, "GACHA_WORLD_BOSS_STATE", "世界首领状态已更新，请刷新后再试"
 	default:
 		common.SysError("gacha request failed: " + err.Error())
 	}
@@ -226,7 +234,7 @@ func GetGachaProfile(c *gin.Context) {
 
 func decodeGachaAction(c *gin.Context) (model.GachaActionIntent, bool) {
 	var body model.GachaActionIntent
-	ok := decodeGachaIntent(c, &body, []string{"request_id", "action", "count", "girl_id", "squad", "enabled", "item_id", "stake_e", "queue_id", "room_id", "choice", "config", "materials", "opponent_id"})
+	ok := decodeGachaIntent(c, &body, []string{"request_id", "action", "count", "girl_id", "squad", "enabled", "item_id", "stake_e", "queue_id", "room_id", "choice", "config", "materials", "opponent_id", "whale_order"})
 	return body, ok
 }
 
@@ -504,6 +512,19 @@ func GetGachaWorld(c *gin.Context) {
 		return
 	}
 	view, err := model.GetGachaWorld(userID, time.Now())
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+}
+
+func GetGachaWorldBoss(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	view, err := model.GetGachaWorldBoss(userID, time.Now())
 	if err != nil {
 		writeGachaError(c, err)
 		return

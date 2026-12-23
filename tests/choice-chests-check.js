@@ -72,9 +72,9 @@ test('cultivation choices expose all configured materials and batch only server-
   pending.shift()(null);await request;assert.equal(d.querySelector('[data-choice-chest-quantity]').disabled,false);
 });
 
-test('exactly 18 equipment chests have valid choices, matching atlas cells and only authorized shop grants',()=>{
-  const expected={gems:['purple','gold','orange','red','stellar'],chips:['gold','orange','red','stellar','galaxy','apocalypse','chaos','origin'],curios:['orange','red','stellar','galaxy','apocalypse']};
-  assert.equal(chests.length,18);
+test('all 20 equipment chests have valid choices, matching atlas cells and only authorized grants',()=>{
+  const expected={gems:['purple','gold','orange','red','stellar'],chips:['gold','orange','red','stellar','galaxy','apocalypse','chaos','origin','purple'],curios:['orange','red','stellar','galaxy','apocalypse','purple']};
+  assert.equal(chests.length,20);
   const manifest=JSON.parse(read('assets/ui/items/manifest.json'));
   for(const [kind,qualities] of Object.entries(expected))assert.deepEqual(chests.filter(([,v])=>v.choice_chest.kind===kind).map(([,v])=>v.quality),qualities);
   for(const [i,[id,item]] of chests.entries()) {
@@ -84,12 +84,14 @@ test('exactly 18 equipment chests have valid choices, matching atlas cells and o
     assert.equal(item.choice_chest.minimum_quality,undefined,id);
     assert.match(item.use,/自选1件/);assert.match(item.effect,/奖励品质固定/);
     assert.equal([item.name,item.use,item.effect].some(text=>text.includes('?')),false,id+' corrupted Chinese text');
-    assert.deepEqual(manifest.sprites[id],{sheet:'choice-chests',cell:i});
+    assert.deepEqual(manifest.sprites[id],i < 18 ? {sheet:'choice-chests',cell:i} : {sheet:'standalone',cell:i-12});
     assert.ok(item.choice_chest.choices.length>0);
     const rules=profile[{gems:'gems',chips:'chips_v4',curios:'curios'}[item.choice_chest.kind]];
     for(const choice of item.choice_chest.choices)assert.ok((rules.families||rules.templates)[choice]);
     for(const file of fs.readdirSync(path.join(ROOT,'backend/model/catalogs')).filter(f=>f.endsWith('.json')&&!['gacha_items.json','gacha_mail.json','gacha_limited_codes.json'].includes(f))){
-      const allowed=file==='gacha_tower.json'&&['curio_choice_chest_orange','curio_choice_chest_red'].includes(id);
+      const allowed=file==='gacha_almanac.json' && /_(purple|red|stellar|origin|apocalypse)$/.test(id) && !['chip_choice_chest_stellar','chip_choice_chest_apocalypse','curio_choice_chest_stellar'].includes(id)
+        || file==='gacha_tower.json'&&['curio_choice_chest_orange','curio_choice_chest_red'].includes(id)
+        || file==='gacha_seven_day.json'&&['gem_choice_chest_purple','gem_choice_chest_gold','gem_choice_chest_red','chip_choice_chest_purple','chip_choice_chest_gold','chip_choice_chest_red','curio_choice_chest_purple','curio_choice_chest_orange','curio_choice_chest_red'].includes(id);
       assert.equal(read('backend/model/catalogs/'+file).includes(id),allowed,`${id} unexpected acquisition source in ${file}`);
     }
   }

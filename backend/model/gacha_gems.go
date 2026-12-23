@@ -12,18 +12,27 @@ import (
 	"github.com/QuantumNous/new-api/common"
 )
 
-type GachaGemQuality struct {
-	ID           string  `json:"id"`
-	Name         string  `json:"name"`
-	Budget       float64 `json:"budget"`
-	Base         float64 `json:"base"`
+type gachaPreviousEquipmentGrowth struct {
 	Growth       float64 `json:"growth"`
 	Acceleration float64 `json:"acceleration"`
-	RankBudget   float64 `json:"rank_budget"`
-	Cost         float64 `json:"cost"`
-	SubCount     int     `json:"sub_count"`
-	SubPower     float64 `json:"sub_power"`
-	Dust         int     `json:"dust"`
+	RankBudget   float64 `json:"rank_budget,omitempty"`
+	Step         float64 `json:"step,omitempty"`
+}
+
+type GachaGemQuality struct {
+	RankFlat     float64                       `json:"rank_flat,omitempty"`
+	Previous     *gachaPreviousEquipmentGrowth `json:"previous,omitempty"`
+	ID           string                        `json:"id"`
+	Name         string                        `json:"name"`
+	Budget       float64                       `json:"budget"`
+	Base         float64                       `json:"base"`
+	Growth       float64                       `json:"growth"`
+	Acceleration float64                       `json:"acceleration"`
+	RankBudget   float64                       `json:"rank_budget"`
+	Cost         float64                       `json:"cost"`
+	SubCount     int                           `json:"sub_count"`
+	SubPower     float64                       `json:"sub_power"`
+	Dust         int                           `json:"dust"`
 }
 type GachaGemFamily struct {
 	BasicOnly  bool                 `json:"basic_only"`
@@ -299,12 +308,12 @@ func (out gachaGemBonus) add(values map[string]float64, scale float64) {
 // level/rank. Mixed-stat families cannot undercut the preceding quality tier.
 func gemFixedBase(q GachaGemQuality, level, rank int, scale float64) float64 {
 	l := float64(level - 1)
-	k := 1 + .08*float64(rank/10)
+	k := 1 + max(.08, q.RankFlat)*float64(rank/10)
 	initial := 9 * math.Floor(scale*10*q.Base+1e-9)
 	return math.Floor((scale*(10*q.Base+q.Growth*l+.004*q.Acceleration*l*l)+initial)*k + 1e-9)
 }
 
-func gemFixedStat(grade, level, rank int, stat string, scale float64) float64 {
+func gemFixedStat(q GachaGemQuality, grade, level, rank int, stat string, scale float64) float64 {
 	maximum := scale
 	for _, family := range gachaGems.Families {
 		maximum = max(maximum, family.Flat[stat])
@@ -313,18 +322,25 @@ func gemFixedStat(grade, level, rank int, stat string, scale float64) float64 {
 	for i := 0; i < grade; i++ {
 		floor = max(floor, gemFixedBase(gachaGems.Qualities[i], level, rank, maximum)) + 1
 	}
-	return max(floor, gemFixedBase(gachaGems.Qualities[grade], level, rank, scale))
+	return max(floor, gemFixedBase(q, level, rank, scale))
 }
 
 func gemItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
+	return gemItemBonusFor(item, false)
+}
+
+func gemItemBonusFor(item gachaArtifactKey, previous bool) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
 	if item.Gem == nil {
 		return flat, bonus
 	}
 	q, f, t := gachaGems.Qualities[gemQualityIndex(item.Quality)], gachaGems.Families[item.Family], gachaGems.Tendencies[item.Gem.Tendency]
+	if previous && q.Previous != nil {
+		q.Growth, q.Acceleration, q.RankBudget, q.RankFlat = q.Previous.Growth, q.Previous.Acceleration, q.Previous.RankBudget, 0
+	}
 	l := float64(item.Level - 1)
 	for stat, scale := range f.Flat {
-		flat[stat] = gemFixedStat(gemQualityIndex(item.Quality), item.Level, item.Rank, stat, scale) + math.Floor(float64(item.Gem.Legacy)*scale/4)
+		flat[stat] = gemFixedStat(q, gemQualityIndex(item.Quality), item.Level, item.Rank, stat, scale) + math.Floor(float64(item.Gem.Legacy)*scale/4)
 	}
 	budget := q.Budget + float64(item.Rank-1)*q.RankBudget
 	if f.Core {
@@ -387,7 +403,7 @@ func gemEquippedBonus(own *GachaOwnedGirl, growth ...float64) (gachaGemBonus, ga
 		if !ok || item.Gem == nil {
 			continue
 		}
-		f, b := gemItemBonus(item)
+		f, b := gemItemBonusFor(item, own.previousEquipmentGrowth)
 		flat.add(f, factor)
 		bonus.add(gachaStarBonus(b, factor), 1)
 		families[item.Family]++

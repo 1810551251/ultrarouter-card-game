@@ -17,13 +17,25 @@ async function fixture(t){
   api.setup(state);await new Promise(resolve=>setImmediate(resolve));
   return {dom,doc:dom.window.document,api,profile,state,errors,flush:()=>new Promise(resolve=>setImmediate(resolve))};
 }
+test('equipment material boxes use their own icon in rewards and inventory',async t=>{
+  const f=await fixture(t),id='gear_material_box',manifest=JSON.parse(read('assets/ui/items/manifest.json'));
+  const asset=manifest.sprites[id].path;
+  assert.equal(f.api.itemInfo(id).sprite,id);
+  assert.equal(asset,'assets/gen/gear_material_box.png');
+  assert.ok(fs.existsSync(path.join(__dirname,'..',asset)));
+  for(const markup of [f.api.itemIcon(id),f.api.itemRewards({[id]:20})]){
+    const node=f.doc.createElement('div');node.innerHTML=markup;
+    assert.equal(node.querySelector('img.item-symbol').getAttribute('src'),asset);
+  }
+  assert.equal(f.errors.length,0);
+});
 test('all static items resolve to generated assets and every card/artifact quality has a frame',async t=>{
   const f=await fixture(t),manifest=JSON.parse(read('assets/ui/items/manifest.json'));
   assert.equal(manifest.source_count,Object.keys(f.profile.items.items).length);
   for(const id of Object.keys(f.profile.items.items)){
     const info=f.api.itemInfo(id);assert.ok(manifest.sprites[info.sprite],id);
     const sheet=manifest.sprites[info.sprite].sheet;
-    const asset=sheet==='choice-chests'?'assets/gen/choice-chests-atlas.webp':`assets/ui/items/${sheet==='expansion'?'expansion-icons.webp':info.sprite+'.webp'}`;
+    const asset=manifest.sprites[info.sprite].path || (sheet==='choice-chests'?'assets/gen/choice-chests-atlas.webp':`assets/ui/items/${sheet==='expansion'?'expansion-icons.webp':info.sprite+'.webp'}`);
     assert.ok(fs.existsSync(path.join(__dirname,'..',asset)),id);
     assert.ok(fs.existsSync(path.join(__dirname,'../assets/ui/items',`frame-${info.quality}.webp`)),id);
     const node=f.doc.createElement('div');node.innerHTML=f.api.itemIcon(id);

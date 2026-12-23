@@ -148,6 +148,24 @@ test("server replacement identity refreshes the cached card and portrait path", 
   assert.equal(h.document.querySelector("#u-a0 .u-face").getAttribute("src"), replacement.girl.battleImg || replacement.girl.img);
 });
 
+test('clockkeeper changes only on server identity, including instant replay catch-up',async t=>{
+  const h=harness(t),record=run(),base='content/bosses/abyss-lord/assets/';
+  Object.assign(record.result.waves[0][0],{boss:true,img:base+'portrait.webp',name:'逆时守钟人·弥夜'});
+  record.result.events.push({src:'e0',kind:'aura',skill_key:'bell-unwind',wave:0});
+  await h.api.capture(record);
+  const battle=h.api.battle,face=()=>h.document.querySelector('#u-e0 .u-face').getAttribute('src');
+  assert.equal(h.document.querySelector('#boss-hud .boss-layers').textContent,'Ⅰ 守钟');
+  h.api.mergeBattleEvent(battle,{round:1,units:[{uid:'e0',hp:40}]});
+  assert.equal(face(),base+'portrait-cut.webp');
+  h.api.mergeBattleEvent(battle,{round:1,skill_key:'bell-unwind',units:[{uid:'e0',hp:40,identity:{bellPhase:2}}]},false);
+  assert.equal(face(),base+'phase-two-cut.webp');assert.equal(battle.waves[0][0].motif,'fracture');
+  assert.equal(h.document.querySelector('#boss-hud .boss-avatar').getAttribute('src'),base+'phase-two.webp');
+  assert.equal(h.document.querySelector('#boss-hud .boss-layers').textContent,'Ⅱ 裂时');
+  assert.equal(h.document.querySelector('#u-e0 .u-name').textContent,'裂时黑日·弥夜');
+  h.api.mergeBattleEvent(battle,{round:2,units:[{uid:'e0',hp:90}]});
+  assert.equal(face(),base+'phase-two-cut.webp');
+});
+
 test("monster status expiry clears omitted status snapshots and dual bosses keep their portraits",async t=>{
   const h=harness(t);
   const m={...unit(0,'enemy'),monsterId:'m060',bossRole:'main',boss:true,img:'content/monsters/m060/portrait.webp',monsterStates:[{id:'blind',name:'盲目',turns:2}]};

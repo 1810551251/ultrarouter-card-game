@@ -35,12 +35,12 @@ function fleetRankCards(entry) {
   if (!Array.isArray(entry.team) || typeof GIRLS === "undefined") return [];
   return entry.team.slice(0, 6).flatMap(card => {
     const girl = GIRLS.find(girl => girl.id === card?.id);
-    return girl ? [{ girl, level: card.level, star: card.star }] : [];
+    return girl ? [{ girl, level: card.level }] : [];
   });
 }
 
-function fleetRankFaces(cards) {
-  return cards.length ? `<span class="rank-faces">${cards.map(({girl, level}) => `<span><img src="${esc(girl.img)}" alt="${esc(girl.name)}" title="${esc(girl.name)}"><small>Lv.${rankingNumber(level)}</small></span>`).join("")}</span>` : '<span class="rank-unformed">未编队</span>';
+function fleetRankFaces(cards, detail = false) {
+  return cards.length ? `<span class="rank-faces">${cards.map(({girl, level}) => `<span>${detail && typeof crewElement === "function" ? crewElement(girl) : ""}<img src="${esc(girl.img)}" alt="${esc(girl.name)}" title="${esc(girl.name)}"><small>Lv.${rankingNumber(level)}</small></span>`).join("")}</span>` : '<span class="rank-unformed">未编队</span>';
 }
 
 function fleetBountyRows(view) {
@@ -103,7 +103,21 @@ function showFleetRankDetail(row, button) {
   if (!entry || !button || document.getElementById("fleet-rank-detail")) return;
   const dialog = document.createElement("dialog"), kind = fleetRankKinds[view.board], cards = fleetRankCards(entry);
   dialog.id = "fleet-rank-detail"; dialog.className = "rank-detail"; dialog.setAttribute("aria-labelledby", "rank-detail-name");
-  dialog.innerHTML = `<header><small>${fleetRank.mode === "demo" ? "演示榜 · 虚构档案" : "正式榜 · 公开档案"}</small><h3 id="rank-detail-name">${esc(entry.name)}</h3></header><p>第 ${rankingNumber(row + 1)} 名 · ${kind[2]} ${fleetRankScore(view.board, entry.value, view)}</p><h4>${view.board === "guild" ? "会长编队" : view.board === "power" ? "最高战力编队" : "上阵队伍"}</h4>${fleetRankFaces(cards)}<p class="rank-rule">${kind[3]}</p><button type="button" data-rank-action="close-detail">返回排行榜</button>`;
+  const portrait = cards[0]?.girl;
+  const heading = view.board === 'guild' ? '会长编队' : view.board === 'power' ? '最高战力编队' : '上阵队伍';
+  dialog.innerHTML = `<header>
+    <h2>船长档案</h2><small>${fleetRank.mode === 'demo' ? '演示榜 · 虚构档案' : '正式榜 · 公开档案'}</small>
+    <strong>第 ${rankingNumber(row + 1)} 名</strong>
+  </header>
+  <section class="rank-identity">
+    ${portrait ? `<img src="${esc(portrait.img)}" alt="">` : ''}
+    <div><h3 id="rank-detail-name">${esc(entry.name)}</h3>
+    <p>${kind[2]}　<b>${fleetRankScore(view.board, entry.value, view)}</b></p></div>
+  </section>
+  <h4>${heading}</h4>${fleetRankFaces(cards, true)}
+  <p class="rank-rule" tabindex="0">${kind[3]}</p>
+  <button type="button" data-rank-action="close-detail">返回排行榜</button>
+  <button type="button" class="rank-back" data-rank-action="dismiss" aria-label="关闭船长档案">×</button>`;
   fleetRank.detailRow = button;
   document.getElementById("fleet-rank-hall").append(dialog);
   dialog.addEventListener("cancel", event => { event.preventDefault(); closeFleetRankDetail(); });
@@ -120,7 +134,8 @@ async function fleetRankLoad(board) {
   fleetRank.board = board; fleetRank.view = null;
   hall.dataset.rankBoard = board; hall.dataset.rankSource = demo ? "demo" : "live";
   hall.querySelectorAll("[data-fleet-tab]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.fleetTab === board)));
-  hall.querySelector("[data-rank-origin]").textContent = demo ? "演示榜 · 虚构船长与公会" : "正式榜 · 全服";
+  hall.querySelector('[data-rank-origin]').textContent = demo ? '演示榜' : '正式榜';
+  hall.querySelector('[data-rank-origin]').title = demo ? '虚构船长与公会' : '全服排行榜';
   const toggle = hall.querySelector('[data-rank-action="source"]'); toggle.hidden = demo && !fleetRank.fromLive; toggle.textContent = demo ? "返回正式榜" : "查看演示榜";
   const pane = hall.querySelector(".rank-content");
   pane.innerHTML = '<p class="rank-empty" role="status">正在读取榜单…</p>';
@@ -169,7 +184,7 @@ function fleetRankClick(event) {
   if (button.hasAttribute("data-rank-row")) return showFleetRankDetail(Number(button.dataset.rankRow), button);
   switch (button.dataset.rankAction) {
     case "back": return closeFleetRanking();
-    case "close-detail": return closeFleetRankDetail();
+    case "dismiss": case "close-detail": return closeFleetRankDetail();
     case "retry": return fleetRankLoad(fleetRank.board);
     case "more": return fleetRankMore();
     case "demo": case "source": {
@@ -187,7 +202,7 @@ function openFleetHall(board, opener, demo) {
   let hall = document.getElementById("fleet-rank-hall");
   if (!hall) {
     hall = document.createElement("dialog"); hall.id = "fleet-rank-hall"; hall.setAttribute("aria-labelledby", "rank-hall-title");
-    hall.innerHTML = `<header class="rank-heading"><button class="rank-back" type="button" data-rank-action="back" aria-label="返回上一页" title="返回上一页">↶</button><h2 id="rank-hall-title">航海风云榜<small>HALL OF FAME</small></h2><div class="rank-source"><b data-rank-origin></b><button type="button" data-rank-action="source"></button></div></header><div class="rank-layout"><nav class="rank-sidebar" aria-label="排行榜分类">${Object.entries(fleetRankKinds).map(([key, kind]) => `<button type="button" data-fleet-tab="${key}"><b>${kind[0]}</b><small>${kind[1]}</small></button>`).join("")}</nav><section class="rank-content" aria-label="当前排行榜"></section></div>`;
+    hall.innerHTML = `<header class="rank-heading"><button class="rank-back" type="button" data-rank-action="back" aria-label="返回上一页" title="返回上一页">×</button><h2 id="rank-hall-title">航海风云榜</h2><div class="rank-source"><b data-rank-origin></b><button type="button" data-rank-action="source"></button></div></header><div class="rank-layout"><nav class="rank-sidebar" aria-label="排行榜分类">${Object.entries(fleetRankKinds).map(([key, kind]) => `<button type="button" data-fleet-tab="${key}"><b>${kind[0]}</b></button>`).join("")}</nav><section class="rank-content" aria-label="当前排行榜"></section></div>`;
     hall.addEventListener("click", fleetRankClick);
     hall.addEventListener("cancel", event => { if (event.target === hall) { event.preventDefault(); closeFleetRanking(); } });
     hall.addEventListener("keydown", event => {

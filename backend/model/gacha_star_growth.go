@@ -149,6 +149,39 @@ func (s *GachaGameState) starFactors(id string, own *GachaOwnedGirl) gachaStarFa
 	return factors
 }
 
+// primaryGrowth applies once after training and the card's star route. The
+// special channel already swapped IV slots 1/3 and 2/4. Keep the original
+// additive IV pool intact and never scale speed, prices or material yields.
+func (s *GachaGameState) primaryGrowth(girl *GachaGirl, own *GachaOwnedGirl, hp, atk, def float64) (float64, float64, float64) {
+	if s.previousPrimaryGrowth || s.previousBalance || !s.starGrowthEnabled() {
+		return hp, atk, def
+	}
+	r := gachaCultivation.PrimaryGrowth
+	if len(own.IVValues) == 6 {
+		hp *= 1 + float64(own.IVValues[0]*r.IVPointBPS)/10000
+		atk *= 1 + float64(own.IVValues[1]*r.IVPointBPS)/10000
+		def *= 1 + float64(own.IVValues[2]*r.IVPointBPS)/10000
+	}
+	base := gachaInitialStars(girl)
+	if steps := gachaCatalog.Growth.StarMax - base; steps > 0 {
+		star := 1 + float64(max(0, own.Star-base)*r.StarMaxBPS)/float64(10000*steps)
+		hp, atk, def = hp*star, atk*star, def*star
+	}
+	return hp, atk, def
+}
+
+// Only paid ranks in the current five-ring tree qualify. The nexus counts
+// as a point and completes a ring. The role's own effects stay separate.
+func (s *GachaGameState) awakeningGrowth(own *GachaOwnedGirl, bonus gachaRoleBonus) float64 {
+	rules := gachaCultivation.RoleAwakening
+	if s.previousPrimaryGrowth || s.previousBalance || !s.starGrowthEnabled() || bonus == nil || len(own.TalentNodes) != len(rules.Layers)*gachaNodesPerLayer {
+		return 1
+	}
+	r := gachaCultivation.PrimaryGrowth
+	points := own.awakeningPoints()
+	return 1 + float64(points*r.AwakeningPointBPS+rules.layerIndex(points)*r.AwakeningRingBPS)/10000
+}
+
 func gachaStarEffortGain(raw int, f gachaStarFactors) int {
 	// Omega has three decimal places. Its 1.5 multiplier gives an exact
 	// fraction over 2000, so integer division floors the result once.

@@ -1,9 +1,9 @@
 const TOWER_ICONS = {
-  history: 'assets/ui/tower-v2/icon-history.webp',
+  history: 'assets/ui/module-replica/harbor/coffer.webp',
   loot: 'assets/ui/tower-v2/node-chest.webp',
   shop: 'assets/ui/tower-v2/icon-shop.webp',
   ranking: 'assets/ui/tower-v2/icon-ranking.webp',
-  coin: 'assets/ui/tower-v2/icon-trial-coin.webp',
+  coin: 'assets/ui/items/trial_coin.webp',
   sweep: 'assets/ui/tower-v2/icon-sweep.webp',
   fight: 'assets/ui/tower-v2/oath-edge.webp',
   record: 'assets/ui/tower-v2/node-boss.webp',
@@ -44,7 +44,6 @@ const towerUI = {
   selectedOath: '',
   selectedRoad: '',
   confirming: null,
-  mobilePrepOpen: false,
 };
 let lastActivityBattle=null;
 let towerScene = null;
@@ -137,10 +136,10 @@ function towerRankMarkup(view) {
   const tiers = (view.rules.reinforcement_bands || []).filter(b => SAVE.tower.cleared >= b.min_floor).at(-1)?.tiers || [1], tier = tiers.at(-1);
   const rewards = view.rules.rewards || [], current = view.rank > 0 ? rewards.find(r => !r.max_rank || view.rank <= r.max_rank) : null;
   const prizes = r => ({ limited_ticket: r.tickets, [`gem_xp_${tier}`]: r.stones, [`chip_xp_${tier}`]: r.stones, [`curio_xp_${tier}`]: r.stones, trial_coin: r.coins, weapon_core: r.rare });
-  return `<header class="tower-panel-summary">${towerArt('ranking', 'summary-ico')}<div><strong>${view.rank ? `当前第 ${view.rank} 名` : '尚未上榜'}</strong><p>每日 00:00（北京时间）按本轮已通关层数结算 · 奖励经邮件发放</p></div></header><section class="tower-rank-current"><div class="rank-cur-head"><h4>当前名次预计结算奖励</h4><span class="rank-tier-chip">当前强化石档位：${['', '初级', '中级', '高级'][tier]}</span></div>${current ? towerLoot(prizes(current)) : '<p class="tower-panel-note">本轮通关至少 1 层后即可参与每日排名结算。</p>'}</section><h4>每日层数排行榜</h4><ol class="fleet-list tower-board-list">${view.board.map((e, i) => `<li class="fleet-row ${e.me ? 'is-me' : ''} ${i < 3 ? 'top-' + (i + 1) : ''}"><b class="rank-medal">${i + 1}</b><span class="rank-name">${esc(e.name)}${e.me ? '<em>我</em>' : ''}</span><strong class="rank-floor">${e.cleared} 层</strong></li>`).join('') || '<li>暂无通关记录</li>'}</ol><h4>各名次奖励一览</h4><div class="tower-rank-rewards">${rewards.map((r, i) => {
+  return `<div class="tower-rank-columns"><section class="tower-standings"><header class="tower-panel-summary">${towerArt('ranking', 'summary-ico')}<div><strong>${view.rank ? `当前第 ${view.rank} 名` : '尚未上榜'}</strong><p>每日 00:00（北京时间）<br>按本轮层数结算，奖励通过邮件发放</p></div></header><section class="tower-rank-current"><div class="rank-cur-head"><h4>当前名次预计结算奖励</h4><span class="rank-tier-chip">当前强化石档位：${['', '初级', '中级', '高级'][tier]}</span></div>${current ? towerLoot(prizes(current)) : '<p class="tower-panel-note">本轮通关至少 1 层后即可参与每日排名结算。</p>'}</section><h4>每日层数排行榜</h4><ol class="fleet-list tower-board-list">${view.board.map((e, i) => `<li class="fleet-row ${e.me ? 'is-me' : ''} ${i < 3 ? 'top-' + (i + 1) : ''}"><b class="rank-medal">${i + 1}</b><span class="rank-name">${esc(e.name)}${e.me ? '<em>我</em>' : ''}</span><strong class="rank-floor">${e.cleared} 层</strong></li>`).join('') || '<li>暂无通关记录</li>'}</ol></section><section class="tower-awards"><h4>名次奖励</h4><div class="tower-rank-rewards">${rewards.map((r, i) => {
     const low = i ? rewards[i - 1].max_rank + 1 : 1, label = !r.max_rank ? `第 ${low} 名及以后` : low === r.max_rank ? `第 ${low} 名` : `第 ${low}–${r.max_rank} 名`;
-    return `<article class="tower-rank-tier ${r === current ? 'is-current' : ''}"><h5>${towerArt('ranking', 'tier-ico')}<span>${label}</span>${r === current ? '<small>当前档位</small>' : ''}</h5>${towerLoot(prizes(r))}</article>`;
-  }).join('')}</div><p class="tower-panel-note">万能强化石等级随本轮已开放上限递增：1–74 层初级、75–149 层中级、150–500 层高级。同层按达成时间先到优先。</p>`;
+    return `<article class="tower-rank-tier ${r === current ? 'is-current' : ''}"><h5>${i<3?`<b>${i+1}</b>`:''}<span>${label}</span>${r === current ? '<small>当前档位</small>' : ''}</h5>${towerLoot(prizes(r))}</article>`;
+  }).join('')}<p class="tower-panel-note">万能强化石等级随本轮已开放上限递增：1–74 层初级、75–149 层中级、150–500 层高级。同层按达成时间先到优先。</p></div></section></div>`;
 }
 
 function towerShopMarkup(view) {
@@ -192,13 +191,13 @@ function towerOpenPanel(kind, { scrollTop } = {}) {
   if (scrollTop != null) scroll.scrollTop = scrollTop;
   else if (kind === 'history') {
     const node = dialog.querySelector('[data-state="ready"]') || dialog.querySelector(`[data-floor="${Math.min(500, Math.floor(SAVE.tower.best / 50) * 50 + 50)}"]`);
-    scroll.scrollTop = node ? Math.max(0, node.offsetTop - scroll.clientHeight / 2) : scroll.scrollHeight;
+    scroll.scrollTop = node ? scroll.scrollTop + node.getBoundingClientRect().top - scroll.getBoundingClientRect().top - (scroll.clientHeight-node.offsetHeight)/2 : scroll.scrollHeight;
   }
 }
 
 function towerCommandDeckMarkup(view) {
   const s = towerStrategyState(view);
-  const { t, d, stage, nextFloor, path, needed, roadLocked, oathLocked, reachableIds, oathId, roadId, oathObj, roadObj, ids, girlsSnap, avgLevel, levelBadge, floorType, floorTypeLabel, coinReward, migration } = s;
+  const { t, d, stage, nextFloor, needed, roadLocked, oathLocked, reachableIds, oathId, roadId, oathObj, roadObj, ids, girlsSnap, avgLevel, levelBadge, floorTypeLabel, coinReward, migration } = s;
   const sweep = towerSweepState();
   const resetUsed = t.reset_day === SAVE.daily.date && !migration;
   const clearedAll = t.cleared >= 500;
@@ -217,7 +216,7 @@ function towerCommandDeckMarkup(view) {
       ${d.blessings.map(o => {
         const meta = OATH_META[o.id] || { tags: [o.desc], tone: 'amber' };
         const selected = o.id === oathId;
-        return `<button type="button" class="oath-card tone-${meta.tone}${selected ? ' is-selected' : ''}" data-select-oath="${esc(o.id)}" role="radio" aria-checked="${selected}">
+        return `<button type="button" title="${esc(o.desc || meta.tags.join(' · '))}" class="oath-card tone-${meta.tone}${selected ? ' is-selected' : ''}" data-select-oath="${esc(o.id)}" role="radio" aria-checked="${selected}">
           <span class="oath-card-top">${towerArt('oath-' + o.id, 'oath-ico')}<span class="oath-check" aria-hidden="true">${selected ? '✓' : ''}</span></span>
           <strong>${esc(o.name)}</strong>
           <span class="oath-tags">${meta.tags.map(tag => `<i>${esc(tag)}</i>`).join('')}</span>
@@ -225,19 +224,7 @@ function towerCommandDeckMarkup(view) {
       }).join('')}
     </div>`;
 
-  const trailDots = Array.from({ length: 10 }, (_, idx) => {
-    const chosenId = path[idx];
-    const isCurrentStep = idx + 1 === needed;
-    const cls = chosenId ? `is-done tone-${ROUTE_META[chosenId]?.tone || 'amber'}` : isCurrentStep ? `is-active tone-${ROUTE_META[roadId]?.tone || 'amber'}` : 'is-future';
-    const titleText = chosenId ? `第 ${idx + 1} 段：${ROUTE_META[chosenId]?.short || chosenId}` : isCurrentStep ? `当前第 ${idx + 1} 段待定` : `第 ${idx + 1} 段未解锁`;
-    return `<span class="trail-dot ${cls}" title="${esc(titleText)}"></span>`;
-  }).join('');
-
   const routeSection = !d ? '' : `
-    <div class="route-trail-row" aria-label="当前 50 层区间路线轨迹">
-      <div class="route-trail-dots">${trailDots}</div>
-      <span class="route-trail-meta">每 5 层择路 · 50 层清零</span>
-    </div>
     <div class="route-grid" role="radiogroup" aria-label="路线节点选择">
       ${d.routes.map(r => {
         const meta = ROUTE_META[r.id] || { ally: r.desc, enemy: '', tone: 'azure', short: r.name };
@@ -259,7 +246,7 @@ function towerCommandDeckMarkup(view) {
   const squadSlots = Array.from({ length: 6 }, (_, idx) => {
     const id = ids[idx];
     if (!id) {
-      return `<button type="button" class="deck-hero-slot is-empty" ${!t.locked ? 'data-nav="page-squad"' : 'disabled'} title="点击前往编队上阵"><span>+</span><small>${idx < 3 ? '前' : '后'}${idx + 1}</small></button>`;
+      return `<button type="button" class="deck-hero-slot is-empty" ${!t.locked ? 'data-tower-edit' : 'disabled'} title="点击前往编队上阵"><span>+</span><small>${idx < 3 ? '前' : '后'}${idx + 1}</small></button>`;
     }
     const g = GIRLS.find(x => x.id === id), own = girlsSnap[id];
     if (!g) return '';
@@ -309,66 +296,35 @@ function towerCommandDeckMarkup(view) {
         : ids.length < 6
           ? `需满 6 人出战 (${ids.length}/6)`
           : t.locked
-            ? `出战 · 第 ${nextFloor} 层`
-            : `锁定阵容并挑战第 ${nextFloor} 层`;
+            ? `挑战第 ${nextFloor} 层`
+            : `挑战第 ${nextFloor} 层`;
 
   return `
-    <div class="deck-sheet-handle" aria-hidden="true"><span></span></div>
-    <header class="deck-head">
-      <div class="deck-head-main">
-        <span class="deck-floor-tag is-${floorType}">${floorTypeLabel}</span>
-        <h2>${clearedAll ? '天顶制霸 · 500 层' : `第 ${nextFloor} 层 · ${esc(stage?.name || '试炼圣塔')}`}</h2>
-      </div>
-      <button type="button" class="deck-sheet-close" data-tower-close-prep aria-label="收起出征面板">✕</button>
-    </header>
-
-    <div class="deck-scroll">
+    <header class="trial-head"><i class="sea-icon si-compass"></i>${clearedAll ? '天顶制霸 · 500 层' : `第${nextFloor}层 · ${esc(stage?.name || '试炼圣塔')}`}</header>
+    <div class="trial-status">
       ${t.failed ? `<div class="deck-status-banner is-failed"><strong>本轮挑战已止步第 ${t.cleared + 1} 层</strong><p>本轮成绩定格于第 ${t.cleared} 层，历史突破奖励已安全保留。点击下方「重置本轮」即可重新整备并一键扫荡恢复进度。</p></div>` : ''}
       ${clearedAll ? `<div class="deck-status-banner is-complete"><strong>恭喜制霸试炼之塔全部 500 层！</strong><p>您已登临天顶终裁。可随时重置本轮并一键扫荡至 500 层，或在左侧领取全部历史突破宝箱。</p></div>` : ''}
       ${migration ? `<div class="deck-status-banner is-failed"><strong>新版试炼规则已上线</strong><p>请先点击下方「重置本轮」进入新版圣塔，历史突破宝箱领取权益完整保留。</p></div>` : ''}
 
-      <section class="deck-brief">
-        <div class="brief-pills">
-          <span class="brief-pill">推荐 Lv.${s.targetLevel}</span>
-          <span class="brief-pill is-${levelBadge.tone}">${esc(levelBadge.text)}${levelBadge.detail ? ` · ${esc(levelBadge.detail)}` : ''}</span>
-          <span class="brief-pill is-gold">${towerArt('coin', 'mini-coin')}+${coinReward} 试炼币</span>
-        </div>
-        <p class="brief-tip">${esc(mechanicTip)}</p>
-      </section>
-
-      <section class="deck-section">
-        <div class="deck-sec-head">
-          <h3>开局誓约</h3>
-          <span class="sec-hint">${oathLocked ? '整轮生效 · 已锁定' : '点击选择 · 首次开战锁定'}</span>
-        </div>
-        ${oathSection}
-      </section>
-
-      <section class="deck-section">
-        <div class="deck-sec-head">
-          <h3>路线抉择 · 第 ${needed}/10 步</h3>
-          <span class="sec-hint">${roadLocked ? '本 5 层段已锁定路线' : '仅可前往同路或相邻路线'}</span>
-        </div>
-        ${routeSection}
-      </section>
-
-      <section class="deck-section">
-        <div class="deck-sec-head">
-          <h3>出战阵容 <em>${ids.length}/6 · 均级 Lv.${avgLevel}</em></h3>
-          ${!t.locked
-            ? '<button type="button" class="deck-link-btn" data-nav="page-squad">调整编队 ›</button>'
-            : '<span class="lock-pill">本轮已锁定</span>'}
-        </div>
-        <div class="deck-squad-row">${squadSlots}</div>
-      </section>
     </div>
-
+    <details class="trial-routes">
+      <summary><img src="${esc(towerFoe(stage))}" alt="守关者"><span><b>${esc(roadObj?.name || floorTypeLabel)} · ${roadLocked ? '本段沿用' : '选择路线'} ▾</b>
+        ${esc(ROUTE_META[roadId]?.ally || '')}<small>推荐 Lv.${s.targetLevel}　${towerArt('coin','mini-coin')} +${coinReward}</small></span></summary>
+      <div class="duty-paper"><b>路线抉择 · 第 ${needed}/10 步</b>　每 5 层择路，限同路或相邻路线
+        ${routeSection}<p>${esc(mechanicTip)} ${esc(levelBadge.text)} ${esc(levelBadge.detail)}</p></div>
+    </details>
+    ${oathSection}
+    <section class="trial-crew">
+      <b>出战阵容 · ${!t.locked && ids.length && ids.every(id=>SAVE.card_power?.[id]) ? `战力 ${ids.reduce((v,id)=>v+SAVE.card_power[id].total,0).toLocaleString()}` : `均级 Lv.${avgLevel}`}</b>
+      ${!t.locked ? '<button type="button" data-tower-edit>调整编队 ›</button>' : '<span class="lock-pill">本轮已锁定</span>'}
+      <div class="deck-squad-row">${squadSlots}</div>
+    </section>
     <footer class="deck-footer">
       ${confirmStrip}
       ${!towerUI.confirming && sweep.ready ? `<button type="button" class="deck-btn-sweep" data-tower-action="tower_sweep" data-count="${t.sweep_target}" ${towerUI.busy ? 'disabled' : ''}>${towerArt('sweep', 'btn-ico')}<span>一键扫荡至第 ${t.sweep_target} 层 · 自动领奖</span></button>` : ''}
       ${!towerUI.confirming ? `<div class="deck-primary-row">
         ${ids.length < 6 && !t.locked && !t.failed && !clearedAll
-          ? '<button type="button" class="deck-btn-primary" data-nav="page-squad">前往编队补齐 6 名伙伴</button>'
+          ? '<button type="button" class="deck-btn-primary" data-tower-edit>前往编队补齐 6 名伙伴</button>'
           : `<button type="button" class="deck-btn-primary" data-tower-action="tower_fight" data-count="${nextFloor}" ${!canFight ? 'disabled' : ''}>${towerArt('fight', 'btn-ico')}<span>${esc(fightLabel)}</span></button>`}
       </div>
       <div class="deck-utility-row">
@@ -380,133 +336,32 @@ function towerCommandDeckMarkup(view) {
   `;
 }
 
-function towerMobileDockMarkup(view) {
-  const s = towerStrategyState(view);
-  const { t, stage, nextFloor, oathObj, roadObj } = s;
-  const sweep = towerSweepState();
-  const resetUsed = t.reset_day === SAVE.daily.date && !s.migration;
-  return `
-    <div class="mobile-dock-bar">
-      <div class="mobile-dock-info">
-        <strong>${t.cleared >= 500 ? '全塔 500 层已通关' : t.failed ? '本轮已结束 · 待重置' : `第 ${nextFloor} 层 · ${esc(stage?.name || '试炼圣塔')}`}</strong>
-        <div class="mobile-dock-chips">
-          ${oathObj ? `<span>${esc(oathObj.name)}</span>` : ''}
-          ${roadObj ? `<span>${esc(roadObj.name)}</span>` : ''}
-          <span>推荐 Lv.${s.targetLevel}</span>
-        </div>
-      </div>
-      <div class="mobile-dock-actions">
-        ${sweep.ready
-          ? `<button type="button" class="mob-btn-sweep" data-tower-action="tower_sweep" data-count="${t.sweep_target}" ${towerUI.busy ? 'disabled' : ''}>扫荡 ${t.sweep_target}F</button>`
-          : `<button type="button" class="mob-btn-sub" data-tower-action="tower_reset" data-count="${t.cleared}" ${resetUsed || towerUI.busy ? 'disabled' : ''}>重置</button>`}
-        <button type="button" class="mob-btn-main" data-tower-open-prep>${t.failed ? '查看 / 重置' : '整备出战'}</button>
-      </div>
-    </div>`;
+function towerFoe(stage) {
+  const id = stage?.team?.[0];
+  if (/^m[0-9]+$/.test(id)) return `content/monsters/${id}/portrait.webp`;
+  return GIRLS.find(g=>g.id===id)?.img || TOWER_ICONS.record;
+}
+
+function openTowerFormation() {
+  if (!Store.ready() || SAVE.tower.locked || towerUI.busy) return;
+  showModal(`<div class="stage-launch is-preparing"><div data-stage-prep>
+    ${stagePreparationHTML('tower','试炼之塔','onclick="closeModal()"')}</div>
+    <button type="button" class="sea-btn" data-stage-confirm onclick="if (!modeSquadUI.busy) closeModal()">完成布阵</button></div>`);
 }
 
 function towerSceneMarkup(view) {
-  const s = towerStrategyState(view);
-  const { t, stage, nextChestIn } = s;
-  const historyReady = towerHistoryCount();
-  const pct = (t.cleared / 5).toFixed(1);
-  const chapterIdx = Math.min(10, Math.floor(t.cleared / 50) + 1);
-  const statusPill = t.cleared >= 500 ? { cls: 'is-done', label: '全塔制霸' } : t.failed ? { cls: 'is-fail', label: '待重置' } : { cls: 'is-go', label: '攀登中' };
-  const menuItems = [
-    ['history', 'history', '历史宝箱', historyReady ? `${historyReady} 个可领 · 每 50 层` : '每 50 层永久宝箱', historyReady],
-    ['shop', 'shop', '试炼商店', '本周 4 位英雄碎片 · 物资', 0],
-    ['ranking', 'ranking', '排名奖励', view.rank ? `当前第 ${view.rank} 名 · 每日0点` : '通关 1 层参与每日排行', 0],
-  ];
-
-  return `<div class="tower-scene${towerUI.mobilePrepOpen ? ' is-prep-open' : ''}">
-    <div class="tower-sky-backdrop" aria-hidden="true"></div>
-    <div class="tower-sky-glow" aria-hidden="true"></div>
-
-    <aside class="tower-rail" aria-label="试炼进度与功能">
-      <section class="rail-card journey-card">
-        <div class="journey-head">
-          <span class="zone-chip">第 ${chapterIdx} 境 · ${esc(stage?.name || '晴空圣塔')}</span>
-          <span class="status-chip ${statusPill.cls}">${statusPill.label}</span>
-        </div>
-        <div class="floor-display">
-          <strong>${t.cleared}</strong>
-          <span>/ 500 层</span>
-          <em>${pct}%</em>
-        </div>
-        <div class="progress-track"><i style="width:${pct}%"></i></div>
-        <div class="history-line">
-          <span>历史最高 <b>${t.best}</b> 层</span>
-          <span>距下箱 <b>${t.cleared >= 500 ? '—' : nextChestIn + ' 层'}</b></span>
-        </div>
-      </section>
-
-      <nav class="side-menu" aria-label="试炼功能">
-        ${menuItems.map(([tab, icon, label, note, badge]) => `
-          <button type="button" class="menu-item${badge ? ' has-badge' : ''}" data-tower-tab="${tab}">
-            <span class="menu-symbol">${towerArt(icon, 'menu-ico')}</span>
-            <span class="menu-copy">
-              <b>${label}${badge ? `<em class="menu-badge">${badge}</em>` : ''}</b>
-              <small>${note}</small>
-            </span>
-            <span class="menu-arrow" aria-hidden="true">›</span>
-          </button>`).join('')}
-      </nav>
-
-      <section class="rail-card segment-nav" aria-label="塔段浏览">
-        <div class="segment-head">
-          <small>当前视野</small>
-          <p id="segment-label">第 1 — 13 层</p>
-        </div>
-        <div class="segment-buttons">
-          <button type="button" class="subtle" id="prev-segment" data-tower-scene="prev">↓ 下段</button>
-          <button type="button" class="subtle" id="next-segment" data-tower-scene="next">↑ 上段</button>
-          <button type="button" class="subtle locate" data-tower-scene="locate">◇ 定位</button>
-        </div>
-      </section>
-
-      <div class="rail-legend" aria-hidden="true">
-        <span><i style="--c:#df6c4f"></i>常规试炼</span>
-        <span><i style="--c:#8c63db"></i>精英守关</span>
-        <span><i style="--c:#d6962a"></i>五层宝箱</span>
-        <span><i style="--c:#d64b74"></i>首领王座</span>
-      </div>
-    </aside>
-
-    <div class="tower-center">
-      <div class="mobile-top-hud">
-        <button type="button" class="mob-progress-pill" data-tower-scene="locate">
-          <b>${t.cleared}</b><small>/500 层</small>
-        </button>
-        <div class="mob-quick-tabs">
-          <button type="button" class="mob-tab-btn${historyReady ? ' has-dot' : ''}" data-tower-tab="history">${towerArt('history', 'mob-tab-ico')}<span>宝箱</span></button>
-          <button type="button" class="mob-tab-btn" data-tower-tab="shop">${towerArt('shop', 'mob-tab-ico')}<span>商店</span></button>
-          <button type="button" class="mob-tab-btn" data-tower-tab="ranking">${towerArt('ranking', 'mob-tab-ico')}<span>排行</span></button>
-        </div>
-      </div>
-
-      <div class="tower-scroll">
-        <main aria-label="试炼之塔地图，可向上滚动探索">
-          <div id="stage">
-            <div id="map" role="group" aria-label="左侧标记楼层，点击发光小塔准备挑战下一层"></div>
-          </div>
-        </main>
-      </div>
-
-      <nav id="track" aria-label="当前塔段楼层定位"></nav>
-
-      <div class="mob-segment-bar">
-        <button type="button" class="subtle" data-tower-scene="prev">↓</button>
-        <span id="mob-segment-label">第 1 — 13 层</span>
-        <button type="button" class="subtle" data-tower-scene="next">↑</button>
-      </div>
-
-      <div id="tip" aria-hidden="true"></div>
-      ${towerMobileDockMarkup(view)}
+  const t = SAVE.tower, count = towerHistoryCount();
+  return `<div class="tower-scene trial-view">
+    <header class="duty-bar"><button class="duty-back" aria-label="返回" onclick="navigateBackFromSubpage()"></button>
+      <b>试炼之塔</b><button class="duty-paper" data-tower-scene="locate">${t.cleared} / 500 层</button>
+      <span class="duty-balance"><i class="sea-icon si-coin"></i>${SAVE.gold || 0}</span><span class="duty-balance"><i class="sea-icon si-gem"></i>${SAVE.token || 0}</span>
+      <details class="duty-help"><summary>?</summary><div class="duty-paper">首次出战锁定阵容与誓约。每 5 层选择路线，每 50 层可领取历史宝箱。战败后可重置本轮。点击层数定位当前关。<p>历史最高 ${t.best} 层</p></div></details>
+    </header>
+    <nav class="trial-menu">${[['history','奖励宝箱'],['shop','试炼商店'],['ranking','排行榜']].map(([key,label])=>`<button class="duty-paper" data-tower-tab="${key}">${towerArt(key)}${label}${key==='history' && count ? `<em>${count}</em>` : ''}</button>`).join('')}</nav>
+    <div class="trial-map"><div id="stage" class="trial-floors duty-paper" tabindex="0" aria-label="上下滚动查看试炼楼层"></div>
+      <div class="trial-pager"><button data-tower-scene="prev">↓ 下段</button><button data-tower-scene="locate">定位</button><button data-tower-scene="next">↑ 上段</button></div>
     </div>
-
-    <div class="tower-sheet-scrim" data-tower-close-prep aria-hidden="true"></div>
-    <aside class="tower-command-deck" id="tower-command-deck" aria-label="出征筹备指挥台">
-      ${towerCommandDeckMarkup(view)}
-    </aside>
+    <aside class="trial-deck duty-paper" id="tower-command-deck" aria-label="出征筹备指挥台">${towerCommandDeckMarkup(view)}</aside>
   </div>`;
 }
 
@@ -516,21 +371,12 @@ function refreshTowerDeck() {
   const selection=active?.dataset.selectOath?['data-select-oath',active.dataset.selectOath]:active?.dataset.selectRoad?['data-select-road',active.dataset.selectRoad]:null;
   const deck = document.getElementById('tower-command-deck');
   if (deck) deck.innerHTML = towerCommandDeckMarkup(towerUI.view);
-  const mobDock = document.querySelector('#tower-body .mobile-dock-bar');
-  if (mobDock) mobDock.outerHTML = towerMobileDockMarkup(towerUI.view);
-  const scene = document.querySelector('#tower-body .tower-scene');
-  if (scene) scene.classList.toggle('is-prep-open', towerUI.mobilePrepOpen);
   if(selection)[...deck.querySelectorAll(`[${selection[0]}]`)].find(button=>button.getAttribute(selection[0])===selection[1])?.focus({preventScroll:true});
 }
 
 function pulseTowerDeck() {
   const deck = document.getElementById('tower-command-deck');
   if (!deck) return;
-  if (window.innerWidth < 1060) {
-    towerUI.mobilePrepOpen = true;
-    document.querySelector('#tower-body .tower-scene')?.classList.add('is-prep-open');
-    return;
-  }
   deck.classList.remove('is-focus-pulse');
   void deck.offsetWidth;
   deck.classList.add('is-focus-pulse');
@@ -548,7 +394,6 @@ function towerMount() {
   });
   const t = SAVE.tower;
   towerScene.render({ progress: t.cleared, status: t.failed ? 'failed' : 'active' });
-  towerScene.locate(false);
 }
 
 function towerResource(id) { return Store.profile?.items?.items?.[id]?.name || ({ gold: '金币', trial_coin: '试炼币', effort_stone: '普通努力值', effort_advanced: '高级努力值' })[id] || id; }
@@ -573,7 +418,7 @@ async function renderTower() {
   if (towerUI.epoch !== epoch) {
     towerUI.panel?.remove(); towerUI.panel = null; towerUI.epoch = epoch;
     towerUI.tab = 'climb'; towerUI.shopTab = 'shards'; towerUI.view = null;
-    towerUI.busy = false; towerUI.confirming = null; towerUI.mobilePrepOpen = false; towerUI.selectedOath = ''; towerUI.selectedRoad = '';
+    towerUI.busy = false; towerUI.confirming = null; towerUI.selectedOath = ''; towerUI.selectedRoad = '';
   }
   if (!towerUI.view) body.innerHTML = '<div class="tower-loading" role="status">正在展开晴空圣塔…</div>';
   try {
@@ -600,7 +445,7 @@ async function executeTowerAction(action, count, item) {
     fields.item_id = item;
   }
   towerUI.confirming = null;
-  towerUI.mobilePrepOpen = false;
+
   const epoch = Store.sessionEpoch;
   towerUI.busy = true;
   document.querySelectorAll('#tower-body [data-tower-action],#tower-body [data-tower-confirm]').forEach(b => { b.disabled = true; });
@@ -620,15 +465,9 @@ async function executeTowerAction(action, count, item) {
 }
 
 async function towerClick(event) {
-  const closePrep = event.target.closest('[data-tower-close-prep]');
-  if (closePrep) {
-    towerUI.mobilePrepOpen = false;
-    towerUI.confirming = null;
-    refreshTowerDeck();
-    return;
-  }
   const button = event.target.closest('button');
   if (!button || button.disabled || !Store.ready()) return;
+  if (button.hasAttribute('data-tower-edit')) return openTowerFormation();
   if (button.dataset.nav) return nav(button.dataset.nav);
   if (button.dataset.towerTab) return towerOpenPanel(button.dataset.towerTab);
   if (button.dataset.towerShopTab) { towerUI.shopTab = button.dataset.towerShopTab; return towerOpenPanel('shop'); }
@@ -636,11 +475,6 @@ async function towerClick(event) {
     const field = button.closest('.shop-card').querySelector('[data-tower-quantity]');
     field.value = button.dataset.towerMax;
     return towerUpdateQuantity(field);
-  }
-  if (button.dataset.towerOpenPrep !== undefined) {
-    towerUI.mobilePrepOpen = true;
-    refreshTowerDeck();
-    return;
   }
   if (button.dataset.selectOath) {
     if (SAVE.tower.blessing) return;
@@ -678,14 +512,12 @@ async function towerClick(event) {
   const t = SAVE.tower;
   if (action === 'tower_reset') {
     towerUI.confirming = 'reset';
-    if (window.innerWidth < 1060) towerUI.mobilePrepOpen = true;
     refreshTowerDeck();
     return;
   }
   if (action === 'tower_fight') {
     if (!t.locked) {
       towerUI.confirming = 'lock_fight';
-      if (window.innerWidth < 1060) towerUI.mobilePrepOpen = true;
       refreshTowerDeck();
       return;
     }
@@ -718,7 +550,7 @@ function leaveActivityReplay(){
   if(typeof cancelGuildWarReplay==='function')cancelGuildWarReplay();
   const mode=BAT?.activityBattle?.mode||lastActivityBattle?.receipt.mode;
   if(BAT?.activityBattle){BAT.abort=true;window.BattleMotion?.cancelBattleMotion(BAT);BAT=null;battleRunning=false;}
-  closeModal(true);nav(({tower:'page-tower',bounty:'page-bounty',guildwar:'page-guildwar',awakening:'page-growth',dual:'page-growth'})[mode]||'page-home');
+  closeModal(true);nav(({almanac:'page-almanac',seven_day:'page-seven-day',tower:'page-tower',bounty:'page-bounty',guildwar:'page-guildwar',awakening:'page-growth',dual:'page-growth'})[mode]||'page-home');
 }
 async function replayActivityBattle(id){
   const epoch=Store.sessionEpoch;

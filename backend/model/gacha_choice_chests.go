@@ -8,16 +8,17 @@ import (
 )
 
 func validateGachaChoiceChestIntent(in GachaActionIntent) error {
-	if in.Action != "choice_chest_open" || in.ItemID == nil || in.Choice == nil || in.GirlID != nil || in.Squad != nil || in.Enabled != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil || in.Config != nil || in.Materials != nil || in.StopOnContract != nil {
+	if in.Action != "choice_chest_open" || in.ItemID == nil || in.Choice == nil || in.GirlID != nil || in.Squad != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil || in.Config != nil || in.Materials != nil || in.StopOnContract != nil {
 		return ErrGachaIntent
 	}
 	item, exists := gachaItems.Items[*in.ItemID]
-	if !exists || item.ChoiceChest == nil || !slices.Contains(item.ChoiceChest.Choices, *in.Choice) {
+	if !exists || item.ChoiceChest == nil || !slices.Contains(item.ChoiceChest.Choices, *in.Choice) || (in.Enabled != nil) != (item.ChoiceChest.DuplicateShards > 0) {
 		return ErrGachaIntent
 	}
 	switch item.ChoiceChest.Kind {
 	case "cards":
-		if *in.ItemID != "all_card_choice_chest" || in.Count != nil || gachaGirl(*in.Choice) == nil {
+		girl := gachaGirl(*in.Choice)
+		if in.Count != nil || girl == nil || (*in.ItemID != "all_card_choice_chest" && (girl.Rarity != item.ChoiceChest.Rarity || girl.Rarity == "SSR" && gachaCardHasSource(girl, "world"))) {
 			return ErrGachaIntent
 		}
 	case "shards":
@@ -38,12 +39,19 @@ func validateGachaChoiceChestIntent(in GachaActionIntent) error {
 		}
 	case "chips":
 		_, exists := gachaChips.Families[*in.Choice]
-		if !exists || chipQualityIndex(item.Quality) < 4 || in.Count == nil || *in.Count < 1 || *in.Count > 6 {
+		if !exists || chipQualityIndex(item.Quality) < 3 || in.Count == nil || *in.Count < 1 || *in.Count > 6 {
 			return ErrGachaIntent
 		}
 	case "curios":
 		_, exists := gachaCurios.Templates[*in.Choice]
-		if !exists || in.Count != nil || curioQuality(item.Quality) < 5 || !slices.Contains(gachaCurioDrawTemplates(item.Quality), *in.Choice) {
+		if !exists || in.Count != nil || curioQuality(item.Quality) < 3 || !slices.Contains(gachaCurioDrawTemplates(item.Quality), *in.Choice) {
+			return ErrGachaIntent
+		}
+	case "boxes":
+		if in.Count != nil || *in.Choice == *in.ItemID {
+			return ErrGachaIntent
+		}
+		if _, ok := gachaItems.Items[*in.Choice]; !ok {
 			return ErrGachaIntent
 		}
 	default:
@@ -67,6 +75,18 @@ func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaAc
 	}
 	next := *s
 	next.Mats = maps.Clone(s.Mats)
+	if item.ChoiceChest.Kind == "boxes" {
+		id := *in.Choice
+		if next.Mats[id] < 0 || next.Mats[id] >= gachaMaxResource {
+			return ErrGachaCapacity
+		}
+		next.Mats[id]++
+		next.Mats[*in.ItemID]--
+		*s = next
+		out.ArtifactLoot = append(out.ArtifactLoot, GachaArtifactLoot{ItemID: id, Quantity: 1})
+		out.Drops = append(out.Drops, gachaMailResourceName(id)+" ×1")
+		return nil
+	}
 	if item.ChoiceChest.Kind == "materials" {
 		count, id := *in.Count, *in.Choice
 		if next.Mats[*in.ItemID] < count {
@@ -114,6 +134,9 @@ func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaAc
 			next.Girls = map[string]*GachaOwnedGirl{}
 		}
 		own := next.Girls[girl.ID]
+		if in.Enabled != nil && *in.Enabled != gachaCardOwned(own) {
+			return ErrGachaChoiceChanged
+		}
 		pull := GachaPullResult{GirlID: girl.ID}
 		if own == nil {
 			own = &GachaOwnedGirl{Gems: newGachaGemSlots()}
@@ -132,6 +155,9 @@ func applyGachaChoiceChest(s *GachaGameState, in GachaActionIntent, out *GachaAc
 			own.Level, own.Star = 1, gachaInitialStars(girl)
 		} else {
 			shards := gachaCatalog.Rarity[girl.Rarity].ShardToUnlock
+			if item.ChoiceChest.DuplicateShards > 0 {
+				shards = item.ChoiceChest.DuplicateShards
+			}
 			if shards < 1 || own.Shards > gachaMaxResource-shards {
 				return ErrGachaCapacity
 			}

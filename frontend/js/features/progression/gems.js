@@ -17,7 +17,7 @@ function gemDirected(i) {
   return r.tendencies[i.tendency].directed.map(s=>{const key=used.has(s)?pool.find(k=>!used.has(k)&&!r.special_subs.includes(k)):s;used.add(key);return key;});
 }
 function gemFixedBase(q,level,rank,scale){
-  const l=level-1,k=1+.08*Math.floor(rank/10);
+  const l=level-1,k=1+(q.rank_flat??.08)*Math.floor(rank/10);
   return Math.floor((scale*(10*q.base+q.growth*l+.004*q.acceleration*l*l)+9*Math.floor(scale*10*q.base+1e-9))*k+1e-9);
 }
 function gemFixedStat(grade,level,rank,stat,scale){
@@ -136,7 +136,7 @@ function gemCultivationPanel(view,info) {
         </div>
       </div>
       <div class="art-card-block">
-        <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每10阶基础成长 +8%</span></div>
+        <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每10阶基础成长 +${Math.round(100*(q.rank_flat??.08))}%</span></div>
         ${feedUI}
         <div class="art-rank-wrap">
           ${i.rank<60?artifactRankPicker("gems",i,gemRankCost(i)):""}

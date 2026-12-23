@@ -51,12 +51,13 @@ test("card shop quotes only same-quality shards and explains how to obtain stone
  assert.equal(tip.hidden,false);assert.match(tip.textContent,/分解卡牌可以得到同品质万能石/);
  assert.equal(body.querySelectorAll(".shop-item").length,1);
  w.confirmShopItem("card_offer_c11");
- assert.match(modal.textContent,/20 SR 万能石/);
+ assert.match(modal.textContent,/10 SR 万能石/);
  assert.doesNotMatch(modal.textContent,/整卡|签约/);
  modal.querySelector('.gbtn-primary').click();
  assert.deepEqual(calls,[["shop",{item_id:"card_offer_c11",choice:"1001"}]]);
  body.querySelector('[data-market-action="restock"]').click();
  assert.match(modal.textContent,/重新随机抽取 14 位/);
+ assert.match(modal.textContent,/22 代币/);
  modal.querySelector('.gbtn-primary').click();
  assert.deepEqual(calls.at(-1),["shop_refresh",{item_id:"card",choice:"1001"}]);
  state.mats.card_stone_sr=0;state.mats.card_stone_r=9999;state.mats.card_stone_s=9999;
@@ -136,7 +137,7 @@ test("shop resources, pack sizes and ladder tickets share their server definitio
  const supply=market.offers.find(offer=>offer.id==="stamina_supply");assert.deepEqual([supply.amount,supply.price,market.token_daily_limit,market.refresh_price],[30,20,20,45]);
  assert.deepEqual(market.restock_shops,['arena','dungeon','expedition','guild','card']);
  assert.deepEqual(market.offers.filter(offer=>offer.shop==='token').map(({id,price,amount})=>[id,price,amount]),[['gold',30,150],['stamina_supply',20,30],['mat_r',15,20],['mat_sr',25,10],['mat_ssr',40,5],['multi',80,1]]);
- assert.deepEqual(Object.values(market.packs).sort((a,b)=>a-b),[30,60,120]);assert.deepEqual(market.ladder_rewards.map(tier=>tier.limited_ticket),[5,4,3,2,1,1]);
+ assert.deepEqual(Object.values(market.packs).sort((a,b)=>a-b),[30,60,120]);assert.deepEqual(market.ladder_rewards.map(tier=>tier.limited_ticket),[7,4,3,2,1,1]);
 });
 
 test('card search and ownership filters distinguish a shard-only account from a recruited girl', t => {

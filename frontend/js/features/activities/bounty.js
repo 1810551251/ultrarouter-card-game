@@ -396,6 +396,18 @@ function bountyOpponentMiniCard(id, slot) {
   </div>`;
 }
 
+function previewBountyTeam(v, index) {
+  const other = v.opponent, own = bountyUI.draft?.[index];
+  if (!other?.squads?.[index]?.length || !own || !TEAM_META[index]) return;
+  previewDuelTeams({
+    title:`赏金赛 · 第 ${index + 1} 队阵容对照`,
+    opponent:{name:other.name, squad:other.squads[index], power:other.power?.[index], label:'对手战力'},
+    player:{name:v.me?.name || '我方', squad:own.filter(Boolean), power:bountyDisplayTeamPower(v,index), label:bountyUI.dirty ? '草稿预估' : '我方战力'},
+    note:bountyUI.dirty ? '当前编队有未保存的调整，实际出战以本轮锁定阵容为准。' : '三队按出场顺序逐一对战，先胜两局的船长晋级。',
+    back:'返回赏金赛',
+  });
+}
+
 function bountyTeamsMarkup(v) {
   const editable = bountyEditable(v) && bountyDraftCurrent(v) && !bountyUI.busy;
   return bountyUI.draft
@@ -447,6 +459,7 @@ function bountyTeamsMarkup(v) {
                   <span class="opp-tag">VS 对位 · ${esc(v.opponent.name)} 第 ${i + 1} 队</span>
                   <span class="opp-power">对手战力 <b>${bountyFormatPower(oppPower)}</b></span>
                   <span class="opp-adv ${vsTag.cls}">${vsTag.text}</span>
+                  ${v.opponent.squads?.[i]?.length ? `<button type="button" class="t-pill-btn accent" data-bounty-compare="${i}">阵容对照</button>` : ''}
                 </div>
                 <div class="opp-mini-row">${(v.opponent.squads?.[i] || []).map((id, j) => bountyOpponentMiniCard(id, j)).join("")}</div>
               </div>`
@@ -894,7 +907,7 @@ function bountyShopMarkup(v) {
         ${arenaImg("shop", "stage-title-icon")}
         <div>
           <h2>赏金兑换商店</h2>
-          <p>使用赏金币兑换伙伴碎片与自选宝箱，宝箱可在背包中开启</p>
+          <p>每周随机上架 6 位伙伴的碎片，每种稀有度各 1 位。自选宝箱可在背包中开启。</p>
         </div>
       </div>
       <div class="shop-wallet-pill">
@@ -1499,6 +1512,7 @@ async function bountyClick(event) {
   }
   if (control.dataset.nav) return nav(control.dataset.nav);
   if (control.hasAttribute("data-bounty-back")) return navigateBackFromSubpage();
+  if (control.hasAttribute('data-bounty-compare')) return previewBountyTeam(v, Number(control.dataset.bountyCompare));
   if (control.hasAttribute("data-bounty-history")) return bountyOpenDialog(`${bountyDialogHeading("我的比赛记录", "最近 30 天")}<div class="modal-body match-list">${bountyHistoryMarkup(v.history)}</div>`);
   if (control.dataset.bountyShopFilter) { bountyUI.shopFilter = control.dataset.bountyShopFilter; paintBounty(); return; }
 
@@ -1580,7 +1594,7 @@ async function bountyClick(event) {
         <div class="rule-card"><span>01</span><div><h3>报名与三队编排</h3><p>每日 19:30 截止报名并自动抽签，20:00 首轮开战。三队各 6 人，共 18 位互不重复的伙伴。培养或换装后，请在本轮锁阵前重新保存。</p></div></div>
         <div class="rule-card"><span>02</span><div><h3>三局两胜 · 田忌赛马</h3><p>每轮按第 1/2/3 队顺序进行三局两胜对决，2:0 时第三局不进行。胜者自动抽签晋级下一轮直至决出冠军；人数为奇数时随机 1 位舰长轮空晋级。</p></div></div>
         <div class="rule-card"><span>03</span><div><h3>赛前调阵与 30 秒锁阵</h3><p>每轮开战前 30 秒锁定当前阵容；锁阵前可查看对手三队配置并自由调换站位与队序。轮次间隔 ${Math.round((v.day.wait_seconds || 300) / 60)} 分钟，系统以最后成功保存的配置出战。</p></div></div>
-        <div class="rule-card"><span>04</span><div><h3>段位赏金与商店刷新</h3><p>同轮淘汰者并列名次。当日比赛结束且到达 21:00 后通过邮件发放限定券、宝石抽卡券、芯片抽卡券与赏金币。赏金商店每周一 00:00 重置限购。</p></div></div>
+        <div class="rule-card"><span>04</span><div><h3>段位赏金与商店刷新</h3><p>同轮淘汰者并列名次。当日比赛结束且到达 21:00 后通过邮件发放限定券、宝石抽卡券、芯片抽卡券与赏金币。赏金商店每周一 00:00 随机轮换 6 位伙伴的碎片，同时重置限购。</p></div></div>
       </div>
     `);
   }

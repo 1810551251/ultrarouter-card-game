@@ -68,7 +68,7 @@ function recoveryArtifactPreview(row, count, rebirth) {
   const action = rebirth ? "artifact_rebirth" : i.curio ? "curio_salvage" : i.chip4 ? "chip4_salvage" : "gem2_salvage";
   const reward = exchangeRewardText(rewards);
   return {label:rebirth ? "重生" : "分解", blocked, action, fields:{item_id:row.key, count},
-    html:`<p>${info}</p>${reward ? `<p>返还 <b>${esc(reward)}</b></p>` : ""}${blocked ? `<p class="recovery-blocked">${blocked}</p>` : ""}`};
+    html:`<p>${info}</p><div class="cp-refunds">${Object.entries(rewards).filter(([,n])=>n>0).map(([id,n])=>`<span>${itemIcon(id)} ×${n.toLocaleString()}</span>`).join('')}</div>${reward ? `<p>返还 <b>${esc(reward)}</b></p>` : ""}${blocked ? `<p class="recovery-blocked">${blocked}</p>` : ""}`};
 }
 
 function recoveryCardPreview(id, rebirth) {
@@ -87,7 +87,7 @@ function openWorkshopRecovery() {
   let selected = "", rows = [], count = 1, rebirth = true, pending = false, confirmation = null;
   showModal(`<h3>分解与重生</h3><section class="recovery" data-recovery>
     <nav aria-label="物品类别">${Object.entries(RECOVERY_TABS).map(([id,label]) =>
-      `<button type="button" data-recovery-tab="${id}">${label}</button>`).join("")}</nav>
+      `<button type="button" data-recovery-tab="${id}"><img src="${workshopSectionIcon(id === 'cards' ? 'archive' : id)}" alt="">${label}</button>`).join("")}</nav>
     <div class="recovery-stock">
       <input type="search" aria-label="搜索卡牌或装备" placeholder="搜索名称或品质" autocomplete="off">
       <div class="recovery-list" aria-label="选择卡牌或装备"></div>
