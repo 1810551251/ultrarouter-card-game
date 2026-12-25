@@ -12,7 +12,6 @@ import (
 
 	"github.com/QuantumNous/new-api/common"
 	"gorm.io/gorm"
-	"gorm.io/gorm/clause"
 )
 
 //go:embed catalogs/gacha_world_boss.json
@@ -874,43 +873,23 @@ func applyGachaWorldBossAction(tx *gorm.DB, userID int, state *GachaGameState, i
 				if windowMs > 0 {
 					var recent []GachaWorldBossEntry
 					if err := tx.Where("day = ? AND user_id <> ? AND last_hit_at >= ? AND dawn_assist_granted = ?",
-						day.Day, userID, now.UnixMilli()-windowMs, false).Order("user_id ASC").Find(&recent).Error; err != nil {
+						day.Day, userID, now.UnixMilli()-windowMs, false).Find(&recent).Error; err != nil {
 						return err
 					}
-					if len(recent) > 0 {
-						rawItems, err := common.Marshal(gachaWorldBossCfg.Rewards.DawnAssistBonus.Items)
-						if err != nil {
+					assistIDs := make([]int, 0, len(recent))
+					for _, other := range recent {
+						assistIDs = append(assistIDs, other.UserID)
+						other.DawnAssistGranted = true
+						if err := tx.Save(&other).Error; err != nil {
 							return err
 						}
-						assistIDs := make([]int, 0, len(recent))
-						mails := make([]GachaCompetitionMail, 0, len(recent))
-						mailBody := fmt.Sprintf("您在「%s」被绝杀前 60 秒内协同冲锋，特奉上破晓协击奖励！", gachaWorldBossCfg.Boss.Name)
-						for _, other := range recent {
-							assistIDs = append(assistIDs, other.UserID)
-							mails = append(mails, GachaCompetitionMail{
-								UserID:          other.UserID,
-								ID:              fmt.Sprintf("wb-kill-%s-%d", day.Day, other.UserID),
-								Title:           "世界首领 · 破晓协击礼",
-								Body:            mailBody,
-								Resources:       GachaDocument(rawItems),
-								Rank:            0,
-								SettledAt:       now.UnixMilli(),
-								GoldUnitVersion: gachaGoldUnitVersion,
-							})
-						}
-						if err := tx.Clauses(clause.OnConflict{DoNothing: true}).CreateInBatches(&mails, 100).Error; err != nil {
+						if err := sendWorldBossMailToUser(tx, other.UserID, "wb_dawn_"+day.Day, "世界首领 · 破晓协击礼",
+							fmt.Sprintf("您在「%s」被绝杀前 60 秒内协同冲锋，特奉上破晓协击奖励！", gachaWorldBossCfg.Boss.Name),
+							gachaWorldBossCfg.Rewards.DawnAssistBonus.Items, now); err != nil {
 							return err
 						}
-						for start := 0; start < len(assistIDs); start += 100 {
-							end := min(start+100, len(assistIDs))
-							if err := tx.Model(&GachaWorldBossEntry{}).
-								Where("day = ? AND user_id IN ?", day.Day, assistIDs[start:end]).
-								Update("dawn_assist_granted", true).Error; err != nil {
-								return err
-							}
-						}
-						day.DawnAssists = encodeGachaDoc(assistIDs)
 					}
+					day.DawnAssists = encodeGachaDoc(assistIDs)
 				}
 			} else {
 				day.CurrentHP -= dealt
@@ -1043,6 +1022,17 @@ func worldBossRankTierFor(rank int) *GachaWorldBossRankTierCfg {
 	return nil
 }
 
+func sendWorldBossMailToUser(tx *gorm.DB, userID int, mailID, title, body string, items map[string]int, now time.Time) error {
+	player, state, err := loadGachaPlayer(tx, userID, now)
+	if err != nil {
+		return err
+	}
+	if err := sendGachaMail(state, mailID, title, body, items, 0, now); err != nil {
+		return err
+	}
+	return storeGachaPlayer(tx, player, state, now)
+}
+
 // SettleGachaWorldBoss settles daily rankings after 23:05 Asia/Shanghai and dispatches rank mails.
 func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 	if ctx != nil && ctx.Err() != nil {
@@ -1070,7 +1060,6 @@ func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 			Find(&entries).Error; err != nil {
 			return err
 		}
-		mails := make([]GachaCompetitionMail, 0, len(entries))
 		for idx := range entries {
 			entry := &entries[idx]
 			rank := idx + 1
@@ -1078,32 +1067,16 @@ func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 			if !entry.SettledMailSent {
 				if tier := worldBossRankTierFor(rank); tier != nil {
 					rewardItems := scaleWorldBossRewards(tier.Items, day.Level)
-					rawItems, err := common.Marshal(rewardItems)
-					if err != nil {
-						return err
-					}
 					title := fmt.Sprintf("葬星讨伐 · 每日伤害排名第 %d 名", rank)
 					body := fmt.Sprintf("您今日在「%s（灾厄 Lv.%d）」讨伐中累计造成 %d 点伤害，位列全服第 %d 名（%s），请查收排名奖励！",
 						gachaWorldBossCfg.Boss.Name, day.Level, entry.TotalDamage, rank, tier.Label)
-					mails = append(mails, GachaCompetitionMail{
-						UserID:          entry.UserID,
-						ID:              fmt.Sprintf("wb-daily-%s-%d", day.Day, entry.UserID),
-						Title:           title,
-						Body:            body,
-						Resources:       GachaDocument(rawItems),
-						Rank:            rank,
-						SettledAt:       now.UnixMilli(),
-						GoldUnitVersion: gachaGoldUnitVersion,
-					})
+					if err := sendWorldBossMailToUser(tx, entry.UserID, "wb_rank_"+day.Day, title, body, rewardItems, now); err != nil {
+						return err
+					}
 				}
 				entry.SettledMailSent = true
 			}
 			if err := tx.Save(entry).Error; err != nil {
-				return err
-			}
-		}
-		if len(mails) > 0 {
-			if err := tx.Clauses(clause.OnConflict{DoNothing: true}).CreateInBatches(&mails, 100).Error; err != nil {
 				return err
 			}
 		}

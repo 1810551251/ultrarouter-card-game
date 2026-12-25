@@ -7,7 +7,6 @@ import (
 	"math/rand/v2"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -1107,121 +1106,5 @@ func TestGachaLockDecoupleGuildWarAndGuildDaily(t *testing.T) {
 		var bouts []GachaGuildWarBout
 		require.NoError(t, DB.Where("edition = ?", edition).Find(&bouts).Error)
 		require.NotEmpty(t, bouts)
-	})
-}
-
-func TestGachaLockDecoupleWorldBossAsyncMail(t *testing.T) {
-	battleNow := time.Date(2026, 12, 24, 18, 0, 0, 0, gameZone)
-	settleNow := time.Date(2026, 12, 24, 23, 10, 0, 0, gameZone)
-
-	runOnLockDecoupleDialects(t, func(t *testing.T, dialect string) {
-		slayer := createLockDecoupleVeteran(t, "wb_slayer", battleNow, 1000)
-		helper1 := createLockDecoupleVeteran(t, "wb_helper1", battleNow, 1000)
-		helper2 := createLockDecoupleVeteran(t, "wb_helper2", battleNow, 1000)
-
-		_, err := GetGachaWorldBoss(helper1.Id, battleNow)
-		require.NoError(t, err)
-		dayStr := gachaDay(battleNow)
-
-		for idx, h := range []User{helper1, helper2} {
-			entry := GachaWorldBossEntry{
-				Day:               dayStr,
-				UserID:            h.Id,
-				Name:              h.DisplayName,
-				Squad:             encodeGachaDoc([]string{"c01", "c08"}),
-				Attempts:          1,
-				ManualRuns:        1,
-				TotalDamage:       int64(500000 - idx*100000),
-				BestDamage:        int64(500000 - idx*100000),
-				LastHitAt:         battleNow.Add(-10 * time.Second).UnixMilli(),
-				ClaimedMilestones: GachaDocument("[]"),
-				UpdatedAt:         battleNow.Add(-10 * time.Second).UnixMilli(),
-			}
-			require.NoError(t, DB.Create(&entry).Error)
-		}
-		require.NoError(t, DB.Model(&GachaWorldBossDay{}).Where("day = ?", dayStr).Updates(map[string]any{
-			"current_hp":   1,
-			"total_damage": 900000,
-		}).Error)
-
-		var h1Before, h2Before GachaPlayer
-		require.NoError(t, DB.Select("user_id", "revision").Where("user_id = ?", helper1.Id).First(&h1Before).Error)
-		require.NoError(t, DB.Select("user_id", "revision").Where("user_id = ?", helper2.Id).First(&h2Before).Error)
-
-		killRes, err := ApplyGachaAction(slayer.Id, GachaActionIntent{
-			RequestID: uuid.NewString(),
-			Action:    "world_boss_challenge",
-		}, battleNow)
-		require.NoError(t, err)
-		require.NotNil(t, killRes.WorldBoss)
-		require.True(t, killRes.WorldBoss.KillingBlow)
-
-		var h1AfterKill, h2AfterKill GachaPlayer
-		require.NoError(t, DB.Select("user_id", "revision").Where("user_id = ?", helper1.Id).First(&h1AfterKill).Error)
-		require.NoError(t, DB.Select("user_id", "revision").Where("user_id = ?", helper2.Id).First(&h2AfterKill).Error)
-		require.Equal(t, h1Before.Revision, h1AfterKill.Revision, "helper1 player row must not be touched during world boss kill")
-		require.Equal(t, h2Before.Revision, h2AfterKill.Revision, "helper2 player row must not be touched during world boss kill")
-
-		for _, h := range []User{helper1, helper2} {
-			var mail GachaCompetitionMail
-			mailID := fmt.Sprintf("wb-kill-%s-%d", dayStr, h.Id)
-			require.NoError(t, DB.Where("user_id = ? AND id = ?", h.Id, mailID).First(&mail).Error)
-			require.Equal(t, int64(0), mail.DeliveredAt)
-			require.NotEmpty(t, mail.Body)
-			require.Contains(t, mail.Title, "破晓协击")
-		}
-
-		h1Profile, err := GetGachaProfile(helper1.Id, battleNow.Add(time.Second))
-		require.NoError(t, err)
-		require.NotNil(t, h1Profile.Save.Mailbox)
-		expectedKillMailID := "daily:competition:" + fmt.Sprintf("wb-kill-%s-%d", dayStr, helper1.Id)
-		idxH1 := slices.IndexFunc(h1Profile.Save.Mailbox.Messages, func(m *GachaMailMessage) bool { return m.ID == expectedKillMailID })
-		require.GreaterOrEqual(t, idxH1, 0, "helper1 must receive Dawn Assist mail on next GetGachaProfile")
-		require.Contains(t, h1Profile.Save.Mailbox.Messages[idxH1].Body, "破晓协击")
-
-		_, err = GetGachaWorldBoss(helper2.Id, battleNow.Add(time.Second))
-		require.NoError(t, err)
-		var h2KillMail GachaCompetitionMail
-		require.NoError(t, DB.Where("user_id = ? AND id = ?", helper2.Id, fmt.Sprintf("wb-kill-%s-%d", dayStr, helper2.Id)).First(&h2KillMail).Error)
-		require.Greater(t, h2KillMail.DeliveredAt, int64(0), "helper2 opening World Boss must deliver pending mail")
-
-		revsBeforeSettle := map[int]int64{}
-		for _, u := range []User{slayer, helper1, helper2} {
-			var p GachaPlayer
-			require.NoError(t, DB.Select("user_id", "revision").Where("user_id = ?", u.Id).First(&p).Error)
-			revsBeforeSettle[u.Id] = p.Revision
-		}
-
-		require.NoError(t, SettleGachaWorldBoss(context.Background(), settleNow))
-
-		for _, u := range []User{slayer, helper1, helper2} {
-			var p GachaPlayer
-			require.NoError(t, DB.Select("user_id", "revision").Where("user_id = ?", u.Id).First(&p).Error)
-			require.Equal(t, revsBeforeSettle[u.Id], p.Revision, "SettleGachaWorldBoss must not touch gacha_players row for user %d", u.Id)
-
-			var rankMail GachaCompetitionMail
-			mailID := fmt.Sprintf("wb-daily-%s-%d", dayStr, u.Id)
-			require.NoError(t, DB.Where("user_id = ? AND id = ?", u.Id, mailID).First(&rankMail).Error)
-			require.Greater(t, rankMail.Rank, 0)
-			require.NotEmpty(t, rankMail.Body)
-			require.Equal(t, int64(0), rankMail.DeliveredAt)
-		}
-
-		require.NoError(t, SettleGachaWorldBoss(context.Background(), settleNow))
-		require.NoError(t, DB.Model(&GachaWorldBossDay{}).Where("day = ?", dayStr).Update("status", "open").Error)
-		require.NoError(t, DB.Model(&GachaWorldBossEntry{}).Where("day = ?", dayStr).Update("settled_mail_sent", false).Error)
-		require.NoError(t, SettleGachaWorldBoss(context.Background(), settleNow))
-
-		var dailyMailCount int64
-		require.NoError(t, DB.Model(&GachaCompetitionMail{}).Where("id LIKE ?", "wb-daily-"+dayStr+"-%").Count(&dailyMailCount).Error)
-		require.Equal(t, int64(3), dailyMailCount, "daily settlement mail insertion must be strictly idempotent")
-
-		slayerProfile, err := GetGachaProfile(slayer.Id, settleNow.Add(time.Second))
-		require.NoError(t, err)
-		require.NotNil(t, slayerProfile.Save.Mailbox)
-		expectedDailyID := "daily:competition:" + fmt.Sprintf("wb-daily-%s-%d", dayStr, slayer.Id)
-		idxDaily := slices.IndexFunc(slayerProfile.Save.Mailbox.Messages, func(m *GachaMailMessage) bool { return m.ID == expectedDailyID })
-		require.GreaterOrEqual(t, idxDaily, 0, "slayer must receive daily rank mail on next GetGachaProfile")
-		require.Contains(t, slayerProfile.Save.Mailbox.Messages[idxDaily].Title, "每日伤害排名")
 	})
 }

@@ -113,6 +113,19 @@ func TestGachaRankingOverflowAndDirectClaimsAreIndependent(t *testing.T) {
 	assert.ErrorIs(t, applyGachaMail(state, 1, mailTestIntent("mail_all", ""), &GachaActionResult{}, now), ErrGachaMailUnavailable)
 }
 
+func TestGachaWorldBossMailOverflowPreservesRewards(t *testing.T) {
+	now := time.Date(2026, 12, 23, 12, 0, 0, 0, gameZone)
+	state := newGachaState(now)
+	for index := range 200 {
+		require.NoError(t, sendGachaMail(state, fmt.Sprintf("pending-%d", index), "pending", "", map[string]int{"gold": 1}, 0, now))
+	}
+	require.NoError(t, sendGachaMail(state, "wb_dawn_2026-12-23", "assist", "", map[string]int{"token": 30}, 0, now))
+	require.NoError(t, sendGachaMail(state, "wb_rank_2026-12-23", "rank", "", map[string]int{"token": 40}, 0, now))
+	require.Len(t, state.Mailbox.Messages, 201)
+	require.Equal(t, "system:overflow", state.Mailbox.Messages[200].ID)
+	require.Equal(t, 70, state.Mailbox.Messages[200].Resources["token"])
+}
+
 func TestGachaUpdateAnnouncementIsDeliveredOnceAndClaimedThroughMailbox(t *testing.T) {
 	beforeLaunch := time.Date(2026, 12, 7, 23, 59, 59, 0, gameZone)
 	launch := beforeLaunch.Add(time.Second)
