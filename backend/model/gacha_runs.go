@@ -236,17 +236,17 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 			if replay, err := gachaReplayResult(tx, userID, requestID, hash, result); replay || err != nil {
 				return err
 			}
-			if err := requireGachaRunIdle(tx, userID, now); err != nil {
-				return err
-			}
-			if rawRevision != prepared.snapshotRevision {
-				return ErrGachaConcurrent
-			}
 			if !allowVoyageStart(state, stageID) {
 				return ErrGachaCultivationLocked
 			}
 			if err := checkGachaRunRest(state, now); err != nil {
 				return err
+			}
+			if err := requireGachaRunIdle(tx, userID, now); err != nil {
+				return err
+			}
+			if rawRevision != prepared.snapshotRevision {
+				return ErrGachaConcurrent
 			}
 			if err := checkGachaVoyagePoint(state, prepared.point); err != nil {
 				return err
@@ -265,9 +265,18 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 				return err
 			}
 			if snapshot.Mode == "expedition" {
+				resetGachaWeeklyModes(state, now)
 				state.Expedition.Route = ""
 			} else if snapshot.Mode == "weekly_boss" {
+				resetGachaWeeklyModes(state, now)
 				state.WeeklyBoss.Attempts++
+			} else if snapshot.Mode == "dual_trial" && state.Progression != nil && len(state.Progression.Dual.Squads) == 0 && len(snapshot.DualSquads) == 2 {
+				state.Progression.Dual.Squads = [][]string{slices.Clone(snapshot.DualSquads[0]), slices.Clone(snapshot.DualSquads[1])}
+			}
+			if snapshot.ContractID != "" && snapshot.ContractRuleVersion == gachaDispatchContractVersion {
+				if signed, _ := activeGachaContract(state); signed != nil && signed.ID == snapshot.ContractID && signed.RuleVersion == gachaDispatchContractVersion {
+					signed.Started = true
+				}
 			}
 			if snapshot.MultiUsed {
 				state.Multi--

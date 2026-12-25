@@ -130,8 +130,8 @@ test('vertical touch swipe over guild war cards yields to page scroll and mobile
 
 test('all subpages have a working return path and nested pages unwind without stale voyage layout',t=>{
   const h=harness(t);
-  for(const name of ['Home','Gacha','Squad','Stage','Modes','Bag','Shop','Arena','Captain','Festival','Fleet','HarborMail','Growth','Adventure','Tower','Bounty','GuildWar','Cases','Codex'])h.w['render'+name]=()=>{};
-  h.w.refreshModes=()=>{};h.w.stopArenaPolling=()=>{};
+  for(const name of ['Home','Gacha','Squad','Stage','Modes','Bag','Shop','Arena','Captain','Festival','Fleet','HarborMail','Growth','Adventure','Tower','Bounty','GuildWar','Cases','Codex','SevenDay'])h.w['render'+name]=()=>{};
+  h.w.refreshModes=()=>{};h.w.stopArenaPolling=()=>{};h.w.sevenDayVisible=()=>true;
   for(const page of h.d.querySelectorAll('.page')){
     if(['page-home','page-squad','page-cultivation','page-stage','page-captain','page-battle'].includes(page.id))continue;
     h.w.nav('page-home');h.w.nav(page.id);

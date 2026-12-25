@@ -848,7 +848,7 @@ func SettleGachaGuildWars(ctx context.Context, now time.Time) error {
 	})
 	if err != nil || plan == nil {
 		if err == nil && settledEdition {
-			if _, purgeErr := PurgeExpiredGachaGuildWarReplays(DB.WithContext(ctx), GachaGuildWarReplayRetentionEditions, 500); purgeErr != nil {
+			if _, purgeErr := purgeExpiredGachaGuildWarReplaysAsOf(DB.WithContext(ctx), GachaGuildWarReplayRetentionEditions, 500, now); purgeErr != nil {
 				return purgeErr
 			}
 		}

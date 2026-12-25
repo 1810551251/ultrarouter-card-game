@@ -226,6 +226,10 @@ func PurgeExpiredGachaBountyReplays(db *gorm.DB, olderThan time.Duration, batchS
 // guild war editions (plus any open/active edition) and deletes older bout replays
 // while keeping edition history, rankings, and unclaimed island rewards intact.
 func PurgeExpiredGachaGuildWarReplays(db *gorm.DB, keepEditions int, batchSize int) (int64, error) {
+	return purgeExpiredGachaGuildWarReplaysAsOf(db, keepEditions, batchSize, time.Time{})
+}
+
+func purgeExpiredGachaGuildWarReplaysAsOf(db *gorm.DB, keepEditions int, batchSize int, now time.Time) (int64, error) {
 	if db == nil {
 		return 0, nil
 	}
@@ -234,9 +238,13 @@ func PurgeExpiredGachaGuildWarReplays(db *gorm.DB, keepEditions int, batchSize i
 	}
 	batchSize = normalizePurgeBatchSize(batchSize)
 	var settledEditions []string
-	if err := db.Model(&GachaGuildWarEdition{}).
+	query := db.Model(&GachaGuildWarEdition{}).
 		Select("id").
-		Where("status = ?", "settled").
+		Where("status = ?", "settled")
+	if !now.IsZero() {
+		query = query.Where("start_at <= ?", now.UnixMilli())
+	}
+	if err := query.
 		Order("start_at DESC, id DESC").
 		Pluck("id", &settledEditions).Error; err != nil {
 		return 0, err
@@ -317,7 +325,7 @@ func PurgeExpiredGachaReplays(db *gorm.DB, olderThan time.Duration, guildWarEdit
 	if report.BountyMatches, err = PurgeExpiredGachaBountyReplays(db, olderThan, batchSize, now); err != nil {
 		return report, err
 	}
-	if report.GuildWarBouts, err = PurgeExpiredGachaGuildWarReplays(db, guildWarEditions, batchSize); err != nil {
+	if report.GuildWarBouts, err = purgeExpiredGachaGuildWarReplaysAsOf(db, guildWarEditions, batchSize, now); err != nil {
 		return report, err
 	}
 	return report, nil
