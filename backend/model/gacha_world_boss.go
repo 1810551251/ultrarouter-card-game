@@ -12,6 +12,7 @@ import (
 
 	"github.com/QuantumNous/new-api/common"
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 //go:embed catalogs/gacha_world_boss.json
@@ -219,7 +220,7 @@ type GachaWorldBossDay struct {
 }
 
 type GachaWorldBossEntry struct {
-	Day                 string        `gorm:"type:varchar(10);primaryKey;index:idx_gacha_wb_rank,priority:1" json:"day"`
+	Day                 string        `gorm:"type:varchar(10);primaryKey;index:idx_gacha_wb_rank,priority:1;index:idx_gacha_wb_dawn,priority:1" json:"day"`
 	UserID              int           `gorm:"primaryKey;autoIncrement:false" json:"user_id"`
 	Name                string        `gorm:"type:varchar(128)" json:"name"`
 	Attempts            int           `json:"attempts"`
@@ -230,11 +231,11 @@ type GachaWorldBossEntry struct {
 	Squad               GachaDocument `gorm:"not null" json:"-"`
 	ClaimedMilestones   GachaDocument `gorm:"not null" json:"-"`
 	CelebrationClaimed  bool          `json:"celebration_claimed"`
-	DawnAssistGranted   bool          `json:"dawn_assist_granted"`
+	DawnAssistGranted   bool          `gorm:"index:idx_gacha_wb_dawn,priority:2" json:"dawn_assist_granted"`
 	SlayerRewardGranted bool          `json:"slayer_reward_granted"`
 	SettledRank         int           `json:"settled_rank"`
 	SettledMailSent     bool          `json:"settled_mail_sent"`
-	LastHitAt           int64         `json:"last_hit_at"`
+	LastHitAt           int64         `gorm:"index:idx_gacha_wb_dawn,priority:3" json:"last_hit_at"`
 	UpdatedAt           int64         `json:"updated_at"`
 }
 
@@ -465,6 +466,23 @@ func worldBossSquadForState(state *GachaGameState) []string {
 }
 
 func buildWorldBossView(tx *gorm.DB, userID int, state *GachaGameState, revision int64, now time.Time) (*GachaWorldBossView, error) {
+	return buildWorldBossViewMode(tx, userID, state, revision, now, false)
+}
+
+func loadWorldBossBoardCached(db *gorm.DB, dayStr string) (gachaWorldBossBoardSnapshot, error) {
+	return gachaWorldBossBoardCache.GetOrLoad(db, "wb:"+dayStr, gachaWorldBossBoardCacheTTL, func() (gachaWorldBossBoardSnapshot, error) {
+		var snap gachaWorldBossBoardSnapshot
+		if err := db.Where("day = ? AND total_damage > 0", dayStr).
+			Order("total_damage DESC, last_hit_at ASC, user_id ASC").
+			Limit(100).Find(&snap.Entries).Error; err != nil {
+			return snap, err
+		}
+		_ = db.Model(&GachaWorldBossEntry{}).Where("day = ? AND total_damage > 0", dayStr).Count(&snap.Participants).Error
+		return snap, nil
+	})
+}
+
+func buildWorldBossViewMode(tx *gorm.DB, userID int, state *GachaGameState, revision int64, now time.Time, useBoardCache bool) (*GachaWorldBossView, error) {
 	day, err := ensureWorldBossDay(tx, now, false)
 	if err != nil {
 		return nil, err
@@ -479,13 +497,22 @@ func buildWorldBossView(tx *gorm.DB, userID int, state *GachaGameState, revision
 	phase := wbPhaseForPercent(hpPct)
 
 	var entries []GachaWorldBossEntry
-	if err := tx.Where("day = ? AND total_damage > 0", day.Day).
-		Order("total_damage DESC, last_hit_at ASC, user_id ASC").
-		Limit(100).Find(&entries).Error; err != nil {
-		return nil, err
-	}
 	var participants int64
-	_ = tx.Model(&GachaWorldBossEntry{}).Where("day = ? AND total_damage > 0", day.Day).Count(&participants).Error
+	if useBoardCache {
+		snap, err := loadWorldBossBoardCached(tx, day.Day)
+		if err != nil {
+			return nil, err
+		}
+		entries = slices.Clone(snap.Entries)
+		participants = snap.Participants
+	} else {
+		if err := tx.Where("day = ? AND total_damage > 0", day.Day).
+			Order("total_damage DESC, last_hit_at ASC, user_id ASC").
+			Limit(100).Find(&entries).Error; err != nil {
+			return nil, err
+		}
+		_ = tx.Model(&GachaWorldBossEntry{}).Where("day = ? AND total_damage > 0", day.Day).Count(&participants).Error
+	}
 
 	denom := float64(max(int64(1), day.TotalDamage))
 	if day.MaxHP > day.TotalDamage {
@@ -599,6 +626,22 @@ func buildWorldBossView(tx *gorm.DB, userID int, state *GachaGameState, revision
 }
 
 func GetGachaWorldBoss(userID int, now time.Time) (*GachaWorldBossView, error) {
+	dayStr, _, _, _ := worldBossScheduleTimes(now)
+	var existingDay GachaWorldBossDay
+	if err := DB.Select("day").Where("day = ?", dayStr).Take(&existingDay).Error; err == nil {
+		player, state, dirty, needsInit, err := loadGachaPlayerReadOnly(DB, userID, now)
+		if err != nil {
+			return nil, err
+		}
+		if !dirty && !needsInit {
+			if !captainCanUse(state, "worldboss") {
+				return nil, ErrGachaCultivationLocked
+			}
+			return buildWorldBossViewMode(DB, userID, state, player.Revision, now, true)
+		}
+	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
 	var view *GachaWorldBossView
 	err := gachaTransaction(func(tx *gorm.DB) error {
 		player, state, err := loadGachaPlayer(tx, userID, now)
@@ -831,15 +874,40 @@ func applyGachaWorldBossAction(tx *gorm.DB, userID int, state *GachaGameState, i
 				if windowMs > 0 {
 					var recent []GachaWorldBossEntry
 					if err := tx.Where("day = ? AND user_id <> ? AND last_hit_at >= ? AND dawn_assist_granted = ?",
-						day.Day, userID, now.UnixMilli()-windowMs, false).Find(&recent).Error; err == nil {
+						day.Day, userID, now.UnixMilli()-windowMs, false).Order("user_id ASC").Find(&recent).Error; err != nil {
+						return err
+					}
+					if len(recent) > 0 {
+						rawItems, err := common.Marshal(gachaWorldBossCfg.Rewards.DawnAssistBonus.Items)
+						if err != nil {
+							return err
+						}
 						assistIDs := make([]int, 0, len(recent))
+						mails := make([]GachaCompetitionMail, 0, len(recent))
+						mailBody := fmt.Sprintf("您在「%s」被绝杀前 60 秒内协同冲锋，特奉上破晓协击奖励！", gachaWorldBossCfg.Boss.Name)
 						for _, other := range recent {
 							assistIDs = append(assistIDs, other.UserID)
-							other.DawnAssistGranted = true
-							_ = tx.Save(&other).Error
-							_ = sendWorldBossMailToUser(tx, other.UserID, "wb_dawn_"+day.Day, "世界首领 · 破晓协击礼",
-								fmt.Sprintf("您在「%s」被绝杀前 60 秒内协同冲锋，特奉上破晓协击奖励！", gachaWorldBossCfg.Boss.Name),
-								gachaWorldBossCfg.Rewards.DawnAssistBonus.Items, now)
+							mails = append(mails, GachaCompetitionMail{
+								UserID:          other.UserID,
+								ID:              fmt.Sprintf("wb-kill-%s-%d", day.Day, other.UserID),
+								Title:           "世界首领 · 破晓协击礼",
+								Body:            mailBody,
+								Resources:       GachaDocument(rawItems),
+								Rank:            0,
+								SettledAt:       now.UnixMilli(),
+								GoldUnitVersion: gachaGoldUnitVersion,
+							})
+						}
+						if err := tx.Clauses(clause.OnConflict{DoNothing: true}).CreateInBatches(&mails, 100).Error; err != nil {
+							return err
+						}
+						for start := 0; start < len(assistIDs); start += 100 {
+							end := min(start+100, len(assistIDs))
+							if err := tx.Model(&GachaWorldBossEntry{}).
+								Where("day = ? AND user_id IN ?", day.Day, assistIDs[start:end]).
+								Update("dawn_assist_granted", true).Error; err != nil {
+								return err
+							}
 						}
 						day.DawnAssists = encodeGachaDoc(assistIDs)
 					}
@@ -975,17 +1043,6 @@ func worldBossRankTierFor(rank int) *GachaWorldBossRankTierCfg {
 	return nil
 }
 
-func sendWorldBossMailToUser(tx *gorm.DB, userID int, mailID, title, body string, items map[string]int, now time.Time) error {
-	player, state, err := loadGachaPlayer(tx, userID, now)
-	if err != nil {
-		return err
-	}
-	if err := sendGachaMail(state, mailID, title, body, items, 0, now); err != nil {
-		return err
-	}
-	return storeGachaPlayer(tx, player, state, now)
-}
-
 // SettleGachaWorldBoss settles daily rankings after 23:05 Asia/Shanghai and dispatches rank mails.
 func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 	if ctx != nil && ctx.Err() != nil {
@@ -995,7 +1052,7 @@ func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 	if now.Before(settleAt) {
 		return nil
 	}
-	return gachaTransaction(func(tx *gorm.DB) error {
+	err := gachaTransaction(func(tx *gorm.DB) error {
 		var day GachaWorldBossDay
 		err := lockForUpdate(tx).Where("day = ?", dayStr).Take(&day).Error
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -1013,6 +1070,7 @@ func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 			Find(&entries).Error; err != nil {
 			return err
 		}
+		mails := make([]GachaCompetitionMail, 0, len(entries))
 		for idx := range entries {
 			entry := &entries[idx]
 			rank := idx + 1
@@ -1020,12 +1078,23 @@ func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 			if !entry.SettledMailSent {
 				if tier := worldBossRankTierFor(rank); tier != nil {
 					rewardItems := scaleWorldBossRewards(tier.Items, day.Level)
+					rawItems, err := common.Marshal(rewardItems)
+					if err != nil {
+						return err
+					}
 					title := fmt.Sprintf("葬星讨伐 · 每日伤害排名第 %d 名", rank)
 					body := fmt.Sprintf("您今日在「%s（灾厄 Lv.%d）」讨伐中累计造成 %d 点伤害，位列全服第 %d 名（%s），请查收排名奖励！",
 						gachaWorldBossCfg.Boss.Name, day.Level, entry.TotalDamage, rank, tier.Label)
-					if err := sendWorldBossMailToUser(tx, entry.UserID, "wb_rank_"+day.Day, title, body, rewardItems, now); err != nil {
-						return err
-					}
+					mails = append(mails, GachaCompetitionMail{
+						UserID:          entry.UserID,
+						ID:              fmt.Sprintf("wb-daily-%s-%d", day.Day, entry.UserID),
+						Title:           title,
+						Body:            body,
+						Resources:       GachaDocument(rawItems),
+						Rank:            rank,
+						SettledAt:       now.UnixMilli(),
+						GoldUnitVersion: gachaGoldUnitVersion,
+					})
 				}
 				entry.SettledMailSent = true
 			}
@@ -1033,8 +1102,17 @@ func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 				return err
 			}
 		}
+		if len(mails) > 0 {
+			if err := tx.Clauses(clause.OnConflict{DoNothing: true}).CreateInBatches(&mails, 100).Error; err != nil {
+				return err
+			}
+		}
 		day.Status = "settled"
 		day.SettledAt = now.UnixMilli()
 		return tx.Save(&day).Error
 	})
+	if err == nil {
+		InvalidateGachaWorldBossBoardCache()
+	}
+	return err
 }

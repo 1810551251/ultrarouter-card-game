@@ -217,25 +217,248 @@
       "gold": 25000
     },
     "dailyDamageMilestones": [
-      { "tier": 1, "damage": 100000, "items": { "gear_material_box": 4, "mat_r": 20, "forge_ore": 8, "gold": 30000 } },
-      { "tier": 2, "damage": 500000, "items": { "gear_material_box": 6, "mat_r": 30, "mat_sr": 10, "forge_ore": 12, "gear_plate": 6, "gear_thread": 6 } },
-      { "tier": 3, "damage": 1500000, "items": { "gear_material_box": 8, "mat_r": 40, "mat_sr": 15, "forge_ore": 16, "gold": 60000 } },
-      { "tier": 4, "damage": 3000000, "items": { "gear_material_box": 10, "mat_r": 50, "mat_sr": 20, "mat_ssr": 5, "forge_ore": 20, "gear_plate": 12, "gear_thread": 12 } },
-      { "tier": 5, "damage": 6000000, "items": { "gear_material_box": 12, "mat_r": 60, "mat_sr": 25, "mat_ssr": 10, "forge_ore": 25, "weapon_core": 1, "gold": 100000 } },
-      { "tier": 6, "damage": 10000000, "items": { "gear_material_box": 15, "mat_r": 75, "mat_sr": 30, "mat_ssr": 15, "forge_ore": 30, "gear_plate": 20, "gear_thread": 20 } },
-      { "tier": 7, "damage": 16000000, "items": { "gear_material_box": 18, "mat_r": 90, "mat_sr": 40, "mat_ssr": 20, "forge_ore": 40, "stellar_core": 1, "gold": 150000 } },
-      { "tier": 8, "damage": 25000000, "items": { "gear_material_box": 22, "mat_r": 110, "mat_sr": 50, "mat_ssr": 30, "forge_ore": 50, "stellar_core": 1, "weapon_core": 2 } }
+      {
+        "tier": 1,
+        "damage": 100000,
+        "items": {
+          "gear_material_box": 4,
+          "mat_r": 20,
+          "forge_ore": 8,
+          "gold": 30000
+        }
+      },
+      {
+        "tier": 2,
+        "damage": 500000,
+        "items": {
+          "gear_material_box": 6,
+          "mat_r": 30,
+          "mat_sr": 10,
+          "forge_ore": 12,
+          "gear_plate": 6,
+          "gear_thread": 6
+        }
+      },
+      {
+        "tier": 3,
+        "damage": 1500000,
+        "items": {
+          "gear_material_box": 8,
+          "mat_r": 40,
+          "mat_sr": 15,
+          "forge_ore": 16,
+          "gold": 60000
+        }
+      },
+      {
+        "tier": 4,
+        "damage": 3000000,
+        "items": {
+          "gear_material_box": 10,
+          "mat_r": 50,
+          "mat_sr": 20,
+          "mat_ssr": 5,
+          "forge_ore": 20,
+          "gear_plate": 12,
+          "gear_thread": 12
+        }
+      },
+      {
+        "tier": 5,
+        "damage": 6000000,
+        "items": {
+          "gear_material_box": 12,
+          "mat_r": 60,
+          "mat_sr": 25,
+          "mat_ssr": 10,
+          "forge_ore": 25,
+          "weapon_core": 1,
+          "gold": 100000
+        }
+      },
+      {
+        "tier": 6,
+        "damage": 10000000,
+        "items": {
+          "gear_material_box": 15,
+          "mat_r": 75,
+          "mat_sr": 30,
+          "mat_ssr": 15,
+          "forge_ore": 30,
+          "gear_plate": 20,
+          "gear_thread": 20
+        }
+      },
+      {
+        "tier": 7,
+        "damage": 16000000,
+        "items": {
+          "gear_material_box": 18,
+          "mat_r": 90,
+          "mat_sr": 40,
+          "mat_ssr": 20,
+          "forge_ore": 40,
+          "stellar_core": 1,
+          "gold": 150000
+        }
+      },
+      {
+        "tier": 8,
+        "damage": 25000000,
+        "items": {
+          "gear_material_box": 22,
+          "mat_r": 110,
+          "mat_sr": 50,
+          "mat_ssr": 30,
+          "forge_ore": 50,
+          "stellar_core": 1,
+          "weapon_core": 2
+        }
+      }
     ],
     "dailyRankTiers": [
-      { "from": 1, "to": 1, "label": "第 1 名 · 讨伐魁首", "items": { "gear_material_box": 60, "mat_r": 260, "mat_sr": 140, "mat_ssr": 90, "forge_ore": 120, "gear_plate": 45, "gear_thread": 45, "stellar_core": 4, "weapon_core": 4, "gold": 5000 } },
-      { "from": 2, "to": 2, "label": "第 2 名 · 星海次席", "items": { "gear_material_box": 50, "mat_r": 220, "mat_sr": 115, "mat_ssr": 75, "forge_ore": 100, "gear_plate": 38, "gear_thread": 38, "stellar_core": 1, "weapon_core": 1, "gold": 4000 } },
-      { "from": 3, "to": 3, "label": "第 3 名 · 破晓季军", "items": { "gear_material_box": 42, "mat_r": 190, "mat_sr": 95, "mat_ssr": 62, "forge_ore": 85, "gear_plate": 32, "gear_thread": 32, "stellar_core": 1, "weapon_core": 1, "gold": 3200 } },
-      { "from": 4, "to": 10, "label": "第 4–10 名", "items": { "gear_material_box": 34, "mat_r": 155, "mat_sr": 75, "mat_ssr": 48, "forge_ore": 68, "gear_plate": 24, "gear_thread": 24, "weapon_core": 1, "gold": 2400 } },
-      { "from": 11, "to": 20, "label": "第 11–20 名", "items": { "gear_material_box": 26, "mat_r": 120, "mat_sr": 58, "mat_ssr": 36, "forge_ore": 52, "gear_plate": 18, "gear_thread": 18, "gold": 1800 } },
-      { "from": 21, "to": 50, "label": "第 21–50 名", "items": { "gear_material_box": 20, "mat_r": 95, "mat_sr": 42, "mat_ssr": 24, "forge_ore": 38, "gear_plate": 14, "gear_thread": 14, "gold": 1400 } },
-      { "from": 51, "to": 100, "label": "第 51–100 名", "items": { "gear_material_box": 15, "mat_r": 70, "mat_sr": 30, "mat_ssr": 15, "forge_ore": 28, "gear_plate": 10, "gear_thread": 10, "gold": 1000 } },
-      { "from": 101, "to": 300, "label": "第 101–300 名", "items": { "gear_material_box": 10, "mat_r": 50, "mat_sr": 20, "mat_ssr": 8, "forge_ore": 20, "gear_plate": 6, "gear_thread": 6, "gold": 700 } },
-      { "from": 301, "to": 999999, "label": "301 名以后 · 上榜参与", "items": { "gear_material_box": 6, "mat_r": 30, "mat_sr": 10, "mat_ssr": 4, "forge_ore": 12, "gear_plate": 4, "gear_thread": 4, "gold": 450 } }
+      {
+        "from": 1,
+        "to": 1,
+        "label": "第 1 名 · 讨伐魁首",
+        "items": {
+          "gear_material_box": 60,
+          "mat_r": 260,
+          "mat_sr": 140,
+          "mat_ssr": 90,
+          "forge_ore": 120,
+          "gear_plate": 45,
+          "gear_thread": 45,
+          "stellar_core": 3,
+          "weapon_core": 2,
+          "gold": 5000
+        }
+      },
+      {
+        "from": 2,
+        "to": 2,
+        "label": "第 2 名 · 星海次席",
+        "items": {
+          "gear_material_box": 50,
+          "mat_r": 220,
+          "mat_sr": 115,
+          "mat_ssr": 75,
+          "forge_ore": 100,
+          "gear_plate": 38,
+          "gear_thread": 38,
+          "stellar_core": 1,
+          "weapon_core": 1,
+          "gold": 4000
+        }
+      },
+      {
+        "from": 3,
+        "to": 3,
+        "label": "第 3 名 · 破晓季军",
+        "items": {
+          "gear_material_box": 42,
+          "mat_r": 190,
+          "mat_sr": 95,
+          "mat_ssr": 62,
+          "forge_ore": 85,
+          "gear_plate": 32,
+          "gear_thread": 32,
+          "stellar_core": 1,
+          "weapon_core": 1,
+          "gold": 3200
+        }
+      },
+      {
+        "from": 4,
+        "to": 10,
+        "label": "第 4–10 名",
+        "items": {
+          "gear_material_box": 34,
+          "mat_r": 155,
+          "mat_sr": 75,
+          "mat_ssr": 48,
+          "forge_ore": 68,
+          "gear_plate": 24,
+          "gear_thread": 24,
+          "weapon_core": 1,
+          "gold": 2400
+        }
+      },
+      {
+        "from": 11,
+        "to": 20,
+        "label": "第 11–20 名",
+        "items": {
+          "gear_material_box": 26,
+          "mat_r": 120,
+          "mat_sr": 58,
+          "mat_ssr": 36,
+          "forge_ore": 52,
+          "gear_plate": 18,
+          "gear_thread": 18,
+          "gold": 1800
+        }
+      },
+      {
+        "from": 21,
+        "to": 50,
+        "label": "第 21–50 名",
+        "items": {
+          "gear_material_box": 20,
+          "mat_r": 95,
+          "mat_sr": 42,
+          "mat_ssr": 24,
+          "forge_ore": 38,
+          "gear_plate": 14,
+          "gear_thread": 14,
+          "gold": 1400
+        }
+      },
+      {
+        "from": 51,
+        "to": 100,
+        "label": "第 51–100 名",
+        "items": {
+          "gear_material_box": 15,
+          "mat_r": 70,
+          "mat_sr": 30,
+          "mat_ssr": 15,
+          "forge_ore": 28,
+          "gear_plate": 10,
+          "gear_thread": 10,
+          "gold": 1000
+        }
+      },
+      {
+        "from": 101,
+        "to": 300,
+        "label": "第 101–300 名",
+        "items": {
+          "gear_material_box": 10,
+          "mat_r": 50,
+          "mat_sr": 20,
+          "mat_ssr": 8,
+          "forge_ore": 20,
+          "gear_plate": 6,
+          "gear_thread": 6,
+          "gold": 700
+        }
+      },
+      {
+        "from": 301,
+        "to": 999999,
+        "label": "301 名以后 · 上榜参与",
+        "items": {
+          "gear_material_box": 6,
+          "mat_r": 30,
+          "mat_sr": 10,
+          "mat_ssr": 4,
+          "forge_ore": 12,
+          "gear_plate": 4,
+          "gear_thread": 4,
+          "gold": 450
+        }
+      }
     ],
     "killingBlowBonus": {
       "items": {
@@ -250,10 +473,7 @@
         "weapon_core": 3,
         "gold_pouch": 1
       },
-      "firstKillKeepsakes": [
-        "title_worldboss_slayer",
-        "frame_eclipse_slayer"
-      ]
+      "firstKillKeepsakes": ["title_worldboss_slayer", "frame_eclipse_slayer"]
     },
     "dawnAssistBonus": {
       "windowSecondsBeforeKill": 60,
