@@ -9,7 +9,8 @@ import (
 
 // Start once per host process after migrations. The SQL gate also makes multiple
 // nodes safe. Pass the host's shutdown context; never start a goroutine per user.
-// Settlement uses the 21:00 Asia/Shanghai boundary, regardless of server timezone.
+// Ranked arena settles at 21:00 and guild succession checks at midnight.
+// Both use Asia/Shanghai regardless of the server timezone.
 func RunGachaLadderWorker(ctx context.Context) {
 	ticker := time.NewTicker(5 * time.Second)
 	defer ticker.Stop()
