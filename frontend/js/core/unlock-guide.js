@@ -1,4 +1,6 @@
 (() => {
+  const forcedThrough = 20;
+  const mandatory = () => (SAVE.captain?.level || 1) <= forcedThrough;
   const welcomeId = 'welcome:v1';
   const claimSelector = '[data-mail-claim="' + welcomeId + '"]';
 
@@ -97,7 +99,6 @@
     carry: ['藏具', '在「藏具」页查看装配位置和藏具效果。', () => workshop('carry')],
     dispatch: ['密务厅', '选择伙伴与委托，查看任务要求，再决定是否派遣。', () => duty('dispatch')],
     gems: ['宝石', '在「宝石」页选择镶嵌位置，查看已有宝石和套装加成。', () => workshop('gems')],
-    awakening: ['技能觉醒', '查看伙伴的觉醒路线与试炼条件，再决定培养方向。', () => growth('skills')],
     weaponAwake: ['专武觉醒', '在装备页选择专武，查看觉醒所需材料与阶段收益。', () => workshop('weapon', '.at-signature')],
     world: ['强者世界', '查看本期招募目标、可用招募券和保底进度。', () => draw('world')],
     dual: ['双队试炼', '在成长中心打开「双队试炼」，查看两支队伍的编队要求。', () => growth('dual')],
@@ -109,7 +110,6 @@
       selectReferenceBag('sigils');
       return true;
     }],
-    secondary: ['副修', '在成长中心的技能觉醒页查看已觉醒伙伴的副修路线。', () => growth('skills')],
     chipProtocol: ['芯片协议', '打开「芯片」，在协议区查看组合效果与激活条件。', () => workshop('chips', '[data-feature=chipProtocol]')],
     rune: ['专武铭刻', '在装备页选择专武，查看铭刻效果与所需材料。', () => workshop('weapon', '[data-feature=rune]')],
     curios: ['奇物', '打开「奇物」，查看可装配位置和奇物效果。', () => workshop('curios')],
@@ -121,6 +121,7 @@
 
   const records = new Map();
   let account, record, panel, observer, frame, target;
+  const deferred = new Set();
 
   function storageKey() { return 'starfrost:unlock-guide:v1:' + account; }
 
@@ -129,10 +130,10 @@
     let saved;
     try { saved = JSON.parse(localStorage.getItem(storageKey())); } catch (_) {}
     // 仍在启航阶段的旧档可补上当前等级刚开放的引导。
-    const includeCurrent = level === rules.gacha || (Store.profile?.voyage && level <= rules.skills);
+    const includeCurrent = level === rules.gacha || (Store.profile?.voyage && level <= forcedThrough);
     const initial = includeCurrent ? Math.max(1, level - 1) : level;
     const value = Number.isSafeInteger(saved?.level) && saved.level > 0 && Array.isArray(saved.queue)
-      ? {level:saved.level, queue:[...new Set(saved.queue.filter(key => Object.hasOwn(guides, key)))], voyageSkipped:saved.voyageSkipped}
+      ? {level:saved.level, queue:[...new Set(saved.queue.filter(key => Object.hasOwn(guides, key) && rules[key] <= level))]}
       : {level:initial, queue:[]};
     records.set(account, value);
     return value;
@@ -161,6 +162,7 @@
       save();
     }
     if (level > record.level) {
+      deferred.clear();
       const opened = Object.keys(guides).filter(key => rules[key] > record.level && rules[key] <= level);
       opened.sort((a,b) => rules[a] - rules[b]);
       record.queue = [...new Set([...record.queue, ...opened])];
@@ -178,7 +180,7 @@
   function earlyVoyage(rules) {
     const captain = SAVE.captain, book = Store.profile?.voyage;
     const first = book?.chapters?.[0]?.routes?.story?.[0];
-    return first && captain?.level < rules?.skills && !SAVE.first_voyage && captain.level !== record.voyageSkipped &&
+    return first && captain?.level < rules?.skills && mandatory() && !SAVE.first_voyage && !deferred.has('voyage') &&
       (SAVE.cleared?.[first] || captain.xp > 0 || captain.level >= rules.upgrade);
   }
 
@@ -199,7 +201,7 @@
   function voyageGoal(rules) {
     if (!earlyVoyage(rules)) return null;
     const point = nextStoryPoint();
-    if (!point) return null;
+    if (!point || SAVE.stamina < point.cost) return null;
     const level = SAVE.captain.level;
     const next = Object.keys(guides).filter(key => rules[key] > level).sort((a,b) => rules[a] - rules[b])[0];
     return {point, next, level};
@@ -211,7 +213,7 @@
       if (changes.some(change => !panel?.contains(change.target))) schedule();
     });
     observer.observe(document.body, {subtree:true, childList:true, attributes:true,
-      attributeFilter:['class', 'hidden', 'open', 'disabled', 'data-page']});
+      attributeFilter:['class', 'hidden', 'open', 'disabled', 'data-page', 'data-unavailable', 'data-stage-confirm']});
   }
 
   function schedule() {
@@ -230,15 +232,22 @@
     frame = 0;
     observer?.disconnect();
     observer = null;
-    highlight(null);
+    hidePanel();
     panel?.remove();
     panel = null;
   }
 
   function stop() {
     clearView();
+    deferred.clear();
     account = null;
     record = null;
+  }
+
+  function hidePanel() {
+    window.HarborAccess.guideUnlock?.(null);
+    highlight(null);
+    if (panel && !panel.hidden) panel.hidden = true;
   }
 
   function finish(key) {
@@ -248,11 +257,12 @@
       clearView();
       return;
     }
-    if (panel) panel.hidden = true;
+    hidePanel();
     schedule();
   }
 
   function available(key) {
+    if (deferred.has(key)) return false;
     return key !== 'seven-day' || typeof sevenDayVisible !== 'function' || sevenDayVisible();
   }
 
@@ -272,15 +282,13 @@
     const detail = goal && document.querySelector('#modal-mask:not(.hidden) [data-voy-detail]');
     const launch = detail && detail.dataset.voyDetail === goal.point.id ? detail.querySelector('[data-voy-start]') : null;
     if (paused(launch)) {
-      highlight(null);
-      if (panel && !panel.hidden) panel.hidden = true;
-      return;
+      return hidePanel();
     }
     if (!panel) {
-      panel = document.createElement('article');
+      panel = document.createElement('aside');
       panel.id = 'unlock-guide';
       panel.setAttribute('aria-label','新手引导');
-      panel.innerHTML = '<div role="status"><small></small><h2></h2><p></p></div><div class="unlock-actions"><button type="button" data-unlock-open></button><button type="button" data-unlock-skip>跳过引导</button></div>';
+      panel.innerHTML = '<div class="guide-ring"></div><article role="status" aria-live="polite"><small></small><h2></h2><p></p></article><div class="unlock-actions"><button type="button" data-unlock-open></button><button type="button" data-unlock-skip>跳过引导</button></div>';
       document.body.append(panel);
     }
     if (panel.hidden) panel.hidden = false;
@@ -288,30 +296,53 @@
     renderFeature(rules, feature);
   }
 
-  function updatePanel(key, step, label, title, copy, action, control, primary, skip) {
+  // 优先高亮当前画面里真实可见的入口。跨页、折叠菜单或隐藏的培养组使用直达按钮。
+  function entry(key, step, point) {
+    const selectors = {
+      mail: '#page-home .aurora-mail',
+      friends: '[data-home-friends]', ranking: '[data-home-ranking]',
+      resources: '#page-home .harbor-resource', recovery: '[data-workshop-recovery]',
+      multi: '#directory-toggle', gold: '#navbar [data-nav=page-gacha]',
+      hard: '[data-voy-mode=hard]', nightmare: '[data-voy-mode=nightmare]'
+    };
+    const cultivation = ['upgrade','archive','skills','weapon','training','overview'].includes(key);
+    const selector = step === 'mail' ? selectors.mail : cultivation
+      ? '#page-cultivation [data-workshop-tab="' + key + '"], #navbar [data-nav=page-cultivation]'
+      : point ? '[data-voy-point]' : selectors[key] || '[data-nav="page-' + key + '"]';
+    return [...document.querySelectorAll(selector)].find(el =>
+      (!point || el.dataset.voyPoint === point.id) && el.getBoundingClientRect().width > 0 &&
+      !el.disabled && !el.closest('[hidden],.hidden,[data-unavailable]'));
+  }
+
+  function updatePanel(key, step, label, title, copy, action, control, primary, point) {
+    const required = mandatory();
+    const forced = required && !control?.disabled && !control?.closest('[hidden],.hidden,[data-unavailable]');
+    const direct = forced && action && entry(key, step, point);
+    const button = panel.querySelector('[data-unlock-open]');
+    const skip = panel.querySelector('[data-unlock-skip]');
+    panel.classList.toggle('is-forced', forced);
+    skip.hidden = skip.disabled = required;
+    button.hidden = !action || !!direct;
+    button.textContent = action;
     highlight(control);
-    panel.classList.toggle('at-top', !!control && control.getBoundingClientRect().top >= innerHeight / 2);
-    if (panel.dataset.unlockFeature === key && panel.dataset.step === step && panel.epoch === Store.sessionEpoch) return;
+    panel.classList.toggle('at-top', !forced && !!control && control.getBoundingClientRect().top >= innerHeight / 2);
     panel.dataset.unlockFeature = key;
     panel.dataset.step = step;
-    panel.epoch = Store.sessionEpoch;
     panel.querySelector('small').textContent = label;
     panel.querySelector('h2').textContent = title;
     panel.querySelector('p').textContent = copy;
-    const button = panel.querySelector('[data-unlock-open]');
-    button.hidden = !action;
-    button.textContent = action;
     const current = panel, epoch = Store.sessionEpoch;
-    const active = () => panel === current && epoch === Store.sessionEpoch && !panel.hidden &&
+    const active = () => panel === current && epoch === Store.sessionEpoch && !panel.hidden && account === Store.authUserId &&
       !paused(document.querySelector('#modal-mask:not(.hidden) [data-unlock-target]'));
     button.onclick = () => { if (active()) primary(); };
-    panel.querySelector('[data-unlock-skip]').onclick = () => { if (active()) skip(); };
+    skip.onclick = required ? null : () => { if (active() && !mandatory()) finish(key); };
+    window.HarborAccess.guideUnlock(forced ? panel : null, control || direct || button, direct ? button.onclick : null);
   }
 
   function renderVoyage(rules, {point, next, level}, launch) {
     const action = launch ? '' : '查看推荐关卡';
     const step = launch?.hasAttribute('data-stage-confirm') ? 'formation' : launch ? (launch.disabled ? 'waiting' : 'challenge') : 'route';
-    const hint = step === 'formation' ? '调整阵容后，点击高亮的「确认出战」。'
+    const hint = step === 'formation' ? '点击高亮的「确认出战」继续出航。'
       : step === 'waiting' ? '查看关卡中的出战条件，满足后即可继续挑战。'
       : launch ? '点击高亮的「挑战」继续出航。'
       : '下一站推荐「' + point.name + '」。消耗体力可获得船长经验。';
@@ -319,22 +350,14 @@
     updatePanel('voyage', step + ':' + point.id + ':' + level, '启航指引 · 船长 ' + level + ' 级',
       '继续主线', hint + unlock, action, launch, () => {
         openVoyage('story', point.id);
+        if (!document.querySelector('#modal-mask:not(.hidden) [data-voy-detail]')) deferred.add('voyage');
         schedule();
-      }, () => {
-        record.voyageSkipped = level;
-        save();
-        if (!activeGuide(rules)) {
-          clearView();
-          return;
-        }
-        if (panel) panel.hidden = true;
-        schedule();
-      });
+      }, point);
   }
 
   function renderFeature(rules, key) {
     const [title, copy, open = () => page(key)] = guides[key];
-    const welcome = key === 'gacha' && harborMailMessages().some(msg => msg.id === welcomeId && harborMailPending(msg));
+    const welcome = key === 'gacha' && harborMailMessages().some(msg => msg.id === welcomeId && harborMailClaimable(msg));
     const inMail = welcome && document.body.dataset.page === 'page-mail';
     const claim = inMail ? document.querySelector(claimSelector) : null;
     const step = welcome ? (claim ? 'claim' : 'mail') : 'open';
@@ -348,6 +371,8 @@
         control?.scrollIntoView?.({block:'nearest'});
         control?.focus({preventScroll:true});
       } else if (open()) finish(key);
+      // 旧档缺少伙伴或规则时保留队列，升级或重新登录后再试，避免锁死界面。
+      else if (mandatory()) deferred.add(key);
       schedule();
     }, () => finish(key));
   }
