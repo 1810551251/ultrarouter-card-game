@@ -99,7 +99,7 @@ test('slot management keeps inventory operations outside cultivation and preserv
 test('carry fusion excludes trained stock and sends exact material counts without optimistic grants', async context => {
   const {state,view,document}=workshop(context),w=document.defaultView,calls=[];
   state.gold=1600;state.carry_inventory={keepsake_lens:3};state.carry_stored_xp={keepsake_lens:{40:1}};
-  w.confirm=()=>true;view.Store.mutate=async(action,fields)=>{calls.push([action,plain(fields)]);return null;};
+  w.workshopConfirm=()=>true;view.Store.mutate=async(action,fields)=>{calls.push([action,plain(fields)]);return null;};
   view.openWorkshop('c01','carry');
   const input=document.querySelector('[data-carry-fusion="keepsake_lens"]');
   input.value='3';w.updateCarryFusionQuote();await w.fuseCarryObjects();assert.equal(calls.length,0);
