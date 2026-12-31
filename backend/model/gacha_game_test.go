@@ -2713,15 +2713,18 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				gachaState(t, user.Id, now)
 				var player model.GachaPlayer
 				require.NoError(t, model.DB.First(&player, "user_id = ?", user.Id).Error)
-				require.NoError(t, model.DB.Model(&player).UpdateColumns(map[string]any{"power": 1, "power_version": 1}).Error)
-				require.NoError(t, model.InitializeGachaPower())
-				require.NoError(t, model.InitializeGachaPower())
-				var after model.GachaPlayer
-				require.NoError(t, model.DB.First(&after, "user_id = ?", user.Id).Error)
-				assert.Equal(t, player.State, after.State)
-				assert.Equal(t, player.Revision, after.Revision)
-				assert.Greater(t, after.Power, 1)
-				assert.Equal(t, 19, after.PowerVersion)
+				// Cover both the original bond index and the last pre-rework index.
+				for _, version := range []int{1, 19} {
+					require.NoError(t, model.DB.Model(&player).UpdateColumns(map[string]any{"power": 1, "power_version": version}).Error)
+					require.NoError(t, model.InitializeGachaPower())
+					require.NoError(t, model.InitializeGachaPower())
+					var after model.GachaPlayer
+					require.NoError(t, model.DB.First(&after, "user_id = ?", user.Id).Error)
+					assert.Equal(t, player.State, after.State)
+					assert.Equal(t, player.Revision, after.Revision)
+					assert.Greater(t, after.Power, 1)
+					assert.Equal(t, model.GachaPowerIndexVersionForTest, after.PowerVersion)
+				}
 			})
 
 			t.Run("guild_kill_rewards_require_participation_and_cannot_be_claimed_twice", func(t *testing.T) {
@@ -3038,7 +3041,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				assert.Equal(t, before.State, after.State)
 				assert.Equal(t, before.Revision, after.Revision)
 				assert.Equal(t, expected, after.Power)
-				assert.Equal(t, 19, after.PowerVersion)
+				assert.Equal(t, model.GachaPowerIndexVersionForTest, after.PowerVersion)
 			})
 
 			t.Run("v10_star_growth_power_backfill_preserves_owned_items_and_is_idempotent", func(t *testing.T) {
@@ -3060,7 +3063,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				require.NoError(t, model.DB.First(&before, "user_id = ?", user.Id).Error)
 				require.NoError(t, model.InitializeGachaPower())
 				require.NoError(t, model.DB.First(&first, "user_id = ?", user.Id).Error)
-				assert.Equal(t, 19, first.PowerVersion)
+				assert.Equal(t, model.GachaPowerIndexVersionForTest, first.PowerVersion)
 				assert.Equal(t, expected, first.Power)
 				assert.Equal(t, before.State, first.State, "backfill must not rewrite inventory, equipment, resources or account state")
 				assert.Equal(t, before.Revision, first.Revision)

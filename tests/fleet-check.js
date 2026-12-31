@@ -204,8 +204,12 @@ test("standalone demo uses only original local portraits, five boards, focusable
   for (const medal of [1,2,3]) assert.equal(hall.querySelector(`[data-medal="${medal}"]`).textContent, String(medal));
   assert.equal(hall.querySelectorAll('[data-rank-row="0"] .rank-faces img').length, 4);
   for (const image of hall.querySelectorAll("img")) {
-    assert.match(image.getAttribute("src"), /^content\/cards\/c\d\d\/assets\/portrait\.webp$/i);
-    assert.ok(fs.existsSync(path.join(__dirname, "..", image.getAttribute("src"))));
+    const src = image.getAttribute("src");
+    assert.match(src, /^content\/cards\/c\d\d\/assets\/(?:[\w-]+\/)*[\w-]+\.webp$/);
+    const card = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content/cards", src.split("/")[2], "card.json"), "utf8"));
+    assert.equal(src, card.img);
+    if (image.closest(".rank-faces")) assert.equal(image.alt, card.name);
+    assert.ok(fs.existsSync(path.join(__dirname, "..", src)));
   }
   assert.match(hall.querySelector(".rank-standing").textContent, /蓝檐回声/);
   await click('[data-rank-row="1"]');

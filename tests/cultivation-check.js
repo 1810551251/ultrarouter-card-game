@@ -654,7 +654,8 @@ test("role awakening previews stay locked below 12 stars and legacy talents gran
   const tab = () => document.querySelector('[data-workshop-tab="talent"]');
   assert.equal(tab().textContent, "角色觉醒");
   assert.equal(tab().classList.contains("has-dot"), false);
-  assert.match(document.querySelector(".ra-origin").textContent, /火焰乱舞/);
+  const origin = JSON.parse(read("content/cards/c01/card.json")).skills.skill.name;
+  assert.ok(document.querySelector(".ra-origin").textContent.includes(`源自「${origin}」`));
   assert.match(document.querySelector(".ra-layer").textContent, /12\s*星/);
   assert.equal(document.querySelectorAll("[data-role-node]:disabled").length, 3);
   view.previewRoleAwakening("c01", "ember", 4);
