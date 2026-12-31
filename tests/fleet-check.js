@@ -442,7 +442,7 @@ test("the recruitment board keeps the member's own harbor distinct without join 
   assert.ok(document.querySelector('[data-fleet-act="listing"]'));
 });
 
-test("guild sweep keeps each fight's two teams in settlement order", async context => {
+test("guild sweep keeps allied totals in settlement order", async context => {
   const guild = upgradedGuild();
   const { window, store, document } = setup(context, guild);
   const combat = fs.readFileSync(path.join(__dirname, "../frontend/js/features/battle/battle.js"), "utf8");
@@ -467,10 +467,10 @@ test("guild sweep keeps each fight's two teams in settlement order", async conte
   assert.equal(buttons.length, 2);
   buttons.forEach(b => {window.toggleBattleStats(b);window.toggleBattleStats(b);});
   assert.deepEqual([...panel.querySelectorAll(".battle-totals summary")].map(e=>e.textContent),
-    ["第 1 场 · 有效伤害 120 · 双方战斗统计","第 2 场 · 有效伤害 80 · 双方战斗统计"]);
-  assert.deepEqual([...panel.querySelectorAll(".bt-damage output")].map(e=>e.textContent),["130","1","90","2"]);
+    ["第 1 场 · 有效伤害 120 · 我方战斗统计","第 2 场 · 有效伤害 80 · 我方战斗统计"]);
+  assert.deepEqual([...panel.querySelectorAll(".bt-damage output")].map(e=>e.textContent),["130","90"]);
   window.showGuildRaidResult(battles[0]);
   window.toggleBattleStats(document.querySelector(".battle-stats-switch > button"));
   assert.equal(document.querySelectorAll(".battle-totals").length, 1);
-  assert.equal(document.querySelector(".battle-totals summary").textContent, "双方战斗统计");
+  assert.equal(document.querySelector(".battle-totals summary").textContent, "我方战斗统计");
 });

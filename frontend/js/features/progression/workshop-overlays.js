@@ -76,7 +76,7 @@ function heroQuickUpgradeBarHTML(girl, own, cap, full) {
   if (document.querySelector('#page-cultivation.active')) {
     const books = rules.materials.map(m => `<button type="button" onclick="openMaterialSources('${m.id}')">${atelierIcon(m.id)}<b>${esc(atelierItem(m.id)?.name || m.id)}</b><span>持有 ${(SAVE.mats[m.id]||0).toLocaleString()}</span><small>+${upgradeMaterialXP(own,m).toLocaleString()} 经验</small></button>`);
     return `<section class="cp-books"><h4 class="cp-line">经验书卷</h4><div>${books.join('')}</div>
-      <div class="xp-quick-btns cp-actions">${[p1,p5,p10,maxPlan].map((plan,index)=>`<button type="button" class="${index===3?'primary':''}" onclick="quickHeroUpgrade(${[1,5,10,150][index]})" ${plan && !heroQuickFeedBusy?'':'disabled'}>${['升 1 级','升 5 级','升 10 级','最大'][index]}${plan?`<small>→ Lv.${plan.level}</small>`:''}</button>`).join('')}</div>
+      <div class="xp-quick-btns cp-actions">${[p1,p5,p10,maxPlan].map((plan,index)=>`<button type="button" ${index===3?'class="primary" data-upgrade-max':''} onclick="quickHeroUpgrade(${[1,5,10,150][index]})" ${plan && !heroQuickFeedBusy?'':'disabled'}>${['升 1 级','升 5 级','升 10 级','最大'][index]}${plan?`<small>→ Lv.${plan.level}</small>`:''}</button>`).join('')}</div>
       <div class="cp-actions"><button type="button" class="primary" data-upgrade-open onclick="openUpgradePicker()" ${full?'disabled':''}>${full?'已达当前等级上限':'自选升级材料'}</button></div></section>`;
   }
   const stockSummary = rules.materials.map(m => `<span class="xp-mini-chip"><b>${esc(atelierItem(m.id)?.name || m.id)}</b><em>×${(SAVE.mats[m.id] || 0).toLocaleString()}</em></span>`).join("");

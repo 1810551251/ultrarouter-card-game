@@ -725,7 +725,8 @@
     let directed=null;
     async function begin() {
       const reaction = !reduced && (root.Legion27FX?.reaction(source,event) || root.Resonance26FX?.reaction(source,event));
-      if (!valid() || event.skipped || (!reaction && (!["action", "summon"].includes(event.kind) || event.passive))) { cancel(); return api; }
+      const fracture = event.kind === "aura" && event.skill_key === "bell-unwind";
+      if (!valid() || event.skipped || (!reaction && !fracture && (!["action", "summon"].includes(event.kind) || event.passive))) { cancel(); return api; }
       active.add(api);
       monitor = frame(watch);
       if (battle.menuPaused && !await tween(0)) return api;
@@ -735,6 +736,14 @@
         stage: {value: stage}, isCurrent: {value: valid}, playbackTime: {value: motionTime},
         contactAt: {get: () => battle.contactAt, set: time => { battle.contactAt = time; }},
       });
+      if (!reduced && source.bellEntry && root.FrostBellFX) {
+        directed = root.FrostBellFX.cast(view, source, event, sfx);
+        if (directed) {
+          cleanup.push(directed.destroy);
+          return api;
+        }
+      }
+      if (fracture) { cancel(); return api; }
       if (!reduced && source.monsterId && root.MonsterMotion?.cast) {
         const cast = root.MonsterMotion.cast(view, source, event, tween);
         if (cast) {

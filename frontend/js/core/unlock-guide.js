@@ -1,6 +1,5 @@
 (() => {
-  const forcedThrough = 20;
-  const mandatory = () => (SAVE.captain?.level || 1) <= forcedThrough;
+  const mandatory = () => (SAVE.captain?.level || 1) < 20;
   const welcomeId = 'welcome:v1';
   const claimSelector = '[data-mail-claim="' + welcomeId + '"]';
 
@@ -129,12 +128,11 @@
     if (records.has(account)) return records.get(account);
     let saved;
     try { saved = JSON.parse(localStorage.getItem(storageKey())); } catch (_) {}
-    // 仍在启航阶段的旧档可补上当前等级刚开放的引导。
-    const includeCurrent = level === rules.gacha || (Store.profile?.voyage && level <= forcedThrough);
-    const initial = includeCurrent ? Math.max(1, level - 1) : level;
+    // 未记录的老账号从当前等级开始，只提示今后新开的功能。
     const value = Number.isSafeInteger(saved?.level) && saved.level > 0 && Array.isArray(saved.queue)
-      ? {level:saved.level, queue:[...new Set(saved.queue.filter(key => Object.hasOwn(guides, key) && rules[key] <= level))]}
-      : {level:initial, queue:[]};
+      ? {level:saved.level, queue:[...new Set(saved.queue.filter(key => Object.hasOwn(guides, key) && rules[key] <= level))],
+        intro:Array.isArray(saved.intro?.owned) ? saved.intro : null}
+      : {level, queue:[]};
     records.set(account, value);
     return value;
   }
@@ -145,10 +143,9 @@
 
   function activeGuide(rules) {
     if (!record || !rules) return null;
+    if (record.intro && mandatory()) return introGoal();
     const feature = record.queue.find(item => rules?.[item] && window.HarborAccess.feature(item) && available(item));
-    if (feature) return { feature, goal: null };
-    const goal = voyageGoal(rules);
-    return goal ? { feature: null, goal } : null;
+    return feature ? {feature} : null;
   }
 
   function sync() {
@@ -161,9 +158,11 @@
       record = load(level, rules);
       save();
     }
+    syncIntro();
     if (level > record.level) {
       deferred.clear();
-      const opened = Object.keys(guides).filter(key => rules[key] > record.level && rules[key] <= level);
+      const opened = Object.keys(guides).filter(key => rules[key] > record.level && rules[key] <= level &&
+        (!record.intro || rules[key] > rules.gacha));
       opened.sort((a,b) => rules[a] - rules[b]);
       record.queue = [...new Set([...record.queue, ...opened])];
       record.level = level;
@@ -177,34 +176,110 @@
     }
   }
 
-  function earlyVoyage(rules) {
-    const captain = SAVE.captain, book = Store.profile?.voyage;
-    const first = book?.chapters?.[0]?.routes?.story?.[0];
-    return first && captain?.level < rules?.skills && mandatory() && !SAVE.first_voyage && !deferred.has('voyage') &&
-      (SAVE.cleared?.[first] || captain.xp > 0 || captain.level >= rules.upgrade);
-  }
+  const story = () => Store.profile?.voyage?.chapters?.[0]?.routes?.story || [];
+  const welcome = () => SAVE.mailbox?.messages?.find(msg => msg.id === welcomeId);
+  const ownedCards = () => Object.keys(SAVE.girls || {}).filter(id => SAVE.girls[id]?.star > 0);
 
-  function nextStoryPoint() {
-    const book = Store.profile.voyage;
-    let replay;
-    for (const chapter of book.chapters) {
-      for (const id of chapter.routes.story) {
-        const point = book.stages[id];
-        if (!point || voyageGate(point) || voyageRemaining(point) === 0) continue;
-        if (!SAVE.cleared?.[id]) return point;
-        replay = point;
+  // Only guide presentation is local. All completion checks use the accepted profile.
+  function syncIntro(results) {
+    const [first, second] = story();
+    if (!first || !second) return;
+    if (SAVE.first_voyage) {
+      if (record.intro || record.level > 1 || record.queue.length) {
+        Object.assign(record, {level:1, queue:[], intro:null});
+        save();
       }
+      return;
     }
-    return replay;
+    if (!mandatory()) {
+      if (record.intro) endIntro();
+      return;
+    }
+    if (!SAVE.cleared?.[first]) return;
+    const rules = Store.profile.feature_levels;
+    if (!record.intro && SAVE.captain.level <= rules.gacha && !SAVE.cleared[second] && !SAVE.totalPull && welcome()) {
+      record.intro = {owned:ownedCards()};
+      record.queue = record.queue.filter(key => rules[key] > rules.gacha);
+      save();
+    }
+    const intro = record.intro;
+    if (!intro) return;
+    if (SAVE.cleared[second] && !intro.sweep) {
+      intro.sweep = true;
+      save();
+    }
+    if (intro.sweep) {
+      if (!sweepPoint()) endIntro();
+      return;
+    }
+    if (!intro.card && SAVE.totalPull > 0) {
+      // A reload during the reveal can lose the animation's result list.
+      const recruited = Array.isArray(results)
+        ? results.filter(pull => pull.is_new && SAVE.girls[pull.girl_id]?.star).map(pull => pull.girl_id)
+        : ownedCards().filter(id => !intro.owned.includes(id));
+      recruited.sort((a,b) => (SAVE.card_power?.[b]?.total || 0) - (SAVE.card_power?.[a]?.total || 0));
+      if (!recruited.length) return endIntro();
+      intro.card = recruited[0];
+      save();
+    }
+    if (intro.card && (!SAVE.girls?.[intro.card]?.star || !SAVE.squad.includes(intro.card) && SAVE.squad.length >= 6)) endIntro();
   }
 
-  function voyageGoal(rules) {
-    if (!earlyVoyage(rules)) return null;
-    const point = nextStoryPoint();
-    if (!point || SAVE.stamina < point.cost) return null;
-    const level = SAVE.captain.level;
-    const next = Object.keys(guides).filter(key => rules[key] > level).sort((a,b) => rules[a] - rules[b])[0];
-    return {point, next, level};
+  function endIntro() {
+    record.intro = null;
+    save();
+  }
+
+  function usable(point) {
+    return point && SAVE.stamina >= point.cost && !voyageGate(point) && voyageRemaining(point) !== 0;
+  }
+
+  function sweepPoint() {
+    const [first, second] = story();
+    return [second, first].map(id => Store.profile.voyage.stages[id]).find(point =>
+      usable(point) && SAVE.cleared?.[point.id] && SAVE.stars?.[point.id] >= 3 &&
+      (point.sweep_enabled ?? point.sweep_prize?.length));
+  }
+
+  function introGoal() {
+    const {card, sweep} = record.intro;
+    if (sweep) {
+      const point = sweepPoint();
+      return point ? {step:'sweep',point} : null;
+    }
+    const gift = welcome();
+    if (gift && !gift.claimed) return harborMailClaimable(gift) ? {step:'gift'} : null;
+    if (!window.HarborAccess.feature('gacha')) return null;
+    if (!card) return {step:'draw'};
+    if (!SAVE.squad.includes(card)) return {step:'deploy',card};
+    const own = SAVE.girls[card];
+    if (own.level === 1 && own.level < SAVE.captain.level && computeHeroUpgradePlan(own, 1)) return {step:'train',card};
+    const point = Store.profile.voyage.stages[story()[1]];
+    return usable(point) ? {step:'challenge',point} : null;
+  }
+
+  function battleReturn(id) {
+    if (!record?.intro || !mandatory() || account !== Store.authUserId) return;
+    const [first, second] = story();
+    if (id === first && !welcome()?.claimed) return 'page-home';
+    if (id === second && record.intro.sweep) return 'page-stage';
+  }
+
+  // A loss in the second fight must not force a retry. Offer the first three-star stage.
+  function settled(id) {
+    if (record?.intro && account === Store.authUserId && id === story()[1]) {
+      record.intro.sweep = true;
+      save();
+    }
+  }
+
+  function onReceipt(intent, receipt) {
+    if (!record?.intro || account !== Store.authUserId) return;
+    if (intent.action === 'gacha') syncIntro(receipt.results);
+    if (intent.action === 'voyage_sweep' && record.intro?.sweep && story().slice(0,2).includes(intent.item_id)) {
+      endIntro();
+      sync();
+    }
   }
 
   function watch() {
@@ -213,7 +288,7 @@
       if (changes.some(change => !panel?.contains(change.target))) schedule();
     });
     observer.observe(document.body, {subtree:true, childList:true, attributes:true,
-      attributeFilter:['class', 'hidden', 'open', 'disabled', 'data-page', 'data-unavailable', 'data-stage-confirm']});
+      attributeFilter:['class', 'hidden', 'open', 'disabled', 'data-page', 'data-unavailable', 'data-stage-confirm', 'data-sweep-count']});
   }
 
   function schedule() {
@@ -268,6 +343,7 @@
 
   function paused(detail) {
     return battleRunning || Store.activeRun || window.WORLD_BOSS_STATE?.battle || window.HarborAccess.pending() ||
+      (document.body.dataset.page === 'page-gacha' && typeof currentStandardSummon === 'function' && currentStandardSummon().busy) ||
       document.body.dataset.page === 'page-battle' || (!detail && document.querySelector('#modal-mask:not(.hidden)')) ||
       document.querySelector('#app.hidden, #voyage-tutorial, #summon-fx:not(.hidden), #game-directory:not([hidden]), dialog[open]');
   }
@@ -278,10 +354,8 @@
     const rules = Store.profile?.feature_levels;
     const current = activeGuide(rules);
     if (!current) return clearView();
-    const { feature, goal } = current;
-    const detail = goal && document.querySelector('#modal-mask:not(.hidden) [data-voy-detail]');
-    const launch = detail && detail.dataset.voyDetail === goal.point.id ? detail.querySelector('[data-voy-start]') : null;
-    if (paused(launch)) {
+    const detail = current.point && document.querySelector('#modal-mask:not(.hidden) [data-voy-detail]');
+    if (paused(detail && detail.dataset.voyDetail === current.point.id)) {
       return hidePanel();
     }
     if (!panel) {
@@ -292,8 +366,8 @@
       document.body.append(panel);
     }
     if (panel.hidden) panel.hidden = false;
-    if (goal) return renderVoyage(rules, goal, launch);
-    renderFeature(rules, feature);
+    if (current.step) return renderIntro(current, detail);
+    renderFeature(rules, current.feature);
   }
 
   // 优先高亮当前画面里真实可见的入口。跨页、折叠菜单或隐藏的培养组使用直达按钮。
@@ -339,20 +413,63 @@
     window.HarborAccess.guideUnlock(forced ? panel : null, control || direct || button, direct ? button.onclick : null);
   }
 
-  function renderVoyage(rules, {point, next, level}, launch) {
-    const action = launch ? '' : '查看推荐关卡';
-    const step = launch?.hasAttribute('data-stage-confirm') ? 'formation' : launch ? (launch.disabled ? 'waiting' : 'challenge') : 'route';
-    const hint = step === 'formation' ? '点击高亮的「确认出战」继续出航。'
-      : step === 'waiting' ? '查看关卡中的出战条件，满足后即可继续挑战。'
-      : launch ? '点击高亮的「挑战」继续出航。'
-      : '下一站推荐「' + point.name + '」。消耗体力可获得船长经验。';
-    const unlock = next ? '升到 ' + rules[next] + ' 级后开放「' + guides[next][0] + '」。' : '';
-    updatePanel('voyage', step + ':' + point.id + ':' + level, '启航指引 · 船长 ' + level + ' 级',
-      '继续主线', hint + unlock, action, launch, () => {
-        openVoyage('story', point.id);
-        if (!document.querySelector('#modal-mask:not(.hidden) [data-voy-detail]')) deferred.add('voyage');
+  function renderIntro({step, card, point}, detail) {
+    const here = document.body.dataset.page;
+    const name = card && GIRLS_BY_ID.get(card)?.name;
+    const label = '启航指引';
+    const go = (key, title, copy, action, open) =>
+      updatePanel(key, step, label, title, copy, action, null, () => {
+        open();
         schedule();
       }, point);
+    const click = (key, title, copy, control) => {
+      if (!control || control.disabled || control.closest('[hidden],.hidden,[data-unavailable]')) return hidePanel();
+      updatePanel(key, step, label, title, copy, '', control);
+    };
+
+    if (step === 'gift') {
+      if (here !== 'page-home' && here !== 'page-mail') {
+        return go('home', '返回主页', '回到港湾，邮箱里有一份新手礼包。', '返回主页', () => page('home'));
+      }
+      const claim = here === 'page-mail' && document.querySelector(claimSelector);
+      if (claim) return click('mail', '领取新手礼包', '点击「领取附件」，收下船长经验、招募券和补给。', claim);
+      return go('mail', '启航赠礼', '打开主页邮箱，领取新手礼包。', '查看启航赠礼', () => openHarborMail('inbox', welcomeId));
+    }
+    if (step === 'draw') {
+      if (here !== 'page-gacha' || drawPoolState().id !== 'heroes') {
+        return go('gacha', '召唤伙伴', '用礼包里的招募券召唤新伙伴。', '前往召唤', () => draw('heroes'));
+      }
+      return click('gacha', '首次十连', '点击十连召唤，消耗 10 张招募券和下方标明的金币。', document.getElementById('btn-gacha-10'));
+    }
+    if (step === 'deploy') {
+      if (here !== 'page-squad') {
+        return go('squad', '新伙伴上阵', '刚刚召唤到了' + name + '，去编队让她加入队伍。', '前往编队', () => page('squad'));
+      }
+      const recruit = [...document.querySelectorAll('#owned-list .card[data-id]')].find(el => el.dataset.id === card);
+      return click('squad', '上阵' + name, '点击「＋」，把' + name + '加入出战队伍。', recruit?.querySelector('.quick-toggle'));
+    }
+    if (step === 'train') {
+      if (here !== 'page-cultivation' || currentWorkshop()?.id !== card || currentWorkshop()?.tab !== 'upgrade') {
+        return go('cultivation', '培养新伙伴', '先提升' + name + '的等级，再出航挑战下一关。', '前往培养', () => nav('page-cultivation', card));
+      }
+      return click('cultivation', '升级' + name, '点击「最大」，用首关获得的经验书提升等级。伙伴等级上限与船长等级相同。',
+        document.querySelector('#page-cultivation [data-upgrade-sheet] [data-upgrade-max]'));
+    }
+    const sweep = step === 'sweep';
+    const title = sweep ? '扫荡副本' : '带新伙伴出航';
+    if (!detail) {
+      const copy = sweep ? '「' + point.name + '」已三星通关，可以直接扫荡领取奖励。'
+        : '用培养后的队伍挑战「' + point.name + '」。';
+      return go('voyage', title, copy, '查看关卡', () => openVoyage('story', point.id));
+    }
+    if (!sweep) {
+      const launch = detail.querySelector('[data-stage-confirm]') || detail.querySelector('[data-voy-start]');
+      return click('voyage', title, launch?.hasAttribute('data-stage-confirm') ? '确认出战，看看新伙伴的表现。' : '点击「挑战」，让新伙伴参加战斗。', launch);
+    }
+    const options = detail.querySelector('.voy-sweep');
+    if (!options || options.hidden) return click('voyage', title, '点击「扫荡」，查看次数和体力消耗。', detail.querySelector('[data-voy-toggle]'));
+    if (Number(options.dataset.sweepCount) !== 1) return click('voyage', title, '先选择扫荡 1 次。', options.querySelector('[data-voy-sweep="1"]'));
+    click('voyage', title, '确认消耗 ' + point.cost + ' 点体力扫荡 1 次。之后就可以自由探索了。', options.querySelector('[data-sweep-confirm]'));
   }
 
   function renderFeature(rules, key) {
@@ -374,8 +491,8 @@
       // 旧档缺少伙伴或规则时保留队列，升级或重新登录后再试，避免锁死界面。
       else if (mandatory()) deferred.add(key);
       schedule();
-    }, () => finish(key));
+    });
   }
 
-  window.UnlockGuide = {sync, stop, isObserving: () => Boolean(observer)};
+  window.UnlockGuide = {sync, stop, settled, battleReturn, onReceipt, isObserving: () => Boolean(observer)};
 })();

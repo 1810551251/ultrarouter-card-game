@@ -29,7 +29,7 @@ test('monthly view scopes rewards and waits for server inventory',async t=>{
  await new Promise(resolve=>setImmediate(resolve));click('daily');click('task:practice');
  assert.deepEqual(calls[1],['almanac_trial',{item_id:'2027-01',count:0,choice:'c28'}]);
 });
-test('trials open the selected server totals for both teams without a replay',async t=>{
+test('trials open the selected allied totals without a replay',async t=>{
  const {d,click,store}=screen(t);
  const fight=damage=>({win:true,rounds:2,stats:{cards:[
   [{name:'甲',damage,taken:5,healing:7}], [{name:'乙',damage:5,taken:damage-3,absorbed:3}]
@@ -42,8 +42,8 @@ test('trials open the selected server totals for both teams without a replay',as
  click('stats:1');
  const panel=d.querySelector('#modal-mask .battle-totals');
  assert.ok(panel.open);
- assert.deepEqual([...panel.querySelectorAll('.bt-damage output')].map(el=>el.textContent),['92','5']);
- assert.deepEqual([...panel.querySelectorAll('.bt-absorbed output')].map(el=>el.textContent),['0','3']);
+ assert.deepEqual([...panel.querySelectorAll('.bt-damage output')].map(el=>el.textContent),['92']);
+ assert.deepEqual([...panel.querySelectorAll('.bt-absorbed output')].map(el=>el.textContent),['0']);
  assert.equal(d.body.dataset.page,'page-almanac');
 });
 test('star pass milestone previews keep both curio choices and show the gold pouches',t=>{

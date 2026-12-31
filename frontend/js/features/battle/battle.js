@@ -540,6 +540,9 @@ function renderBattle() {
   document.getElementById("scene-bg").style.backgroundImage = "url(" + battleSceneImage(BAT.stage) + ")";
   globalThis.MigrationUI?.applyScene(document.getElementById('scene-bg'), BAT.stage);
   const cur = BAT.waves[BAT.waveIdx];
+  if (!BAT.skip && window.FrostBellFX && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    cur.forEach(window.FrostBellFX.preload);
+  }
   BAT.enemies = cur;
   BAT.round = BAT.rounds;
   BAT.units = new Map([...BAT.allies, ...cur].map(unit => [unit.uid, unit]));
@@ -1191,7 +1194,9 @@ async function playServerBattle(battle) {
       if (src) {
         document.getElementById("u-" + src.uid)?.classList.add("acting");
         const color = src.girl?.fxColor || src.fxColor || (src.side === "ally" ? "#ffd76e" : "#ff8a8a");
-        if (event.skill_key === 'bell-unwind' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        const fracture = event.kind === 'aura' && event.skill_key === 'bell-unwind' &&
+          window.BattleMotion && window.FrostBellFX?.plan(src, event) && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (!fracture && event.skill_key === 'bell-unwind' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
           const scene = document.getElementById('battle-scene').getBoundingClientRect();
           const actor = document.getElementById('u-' + src.uid)?.getBoundingClientRect();
           if (actor && scene.width) {
@@ -1207,10 +1212,10 @@ async function playServerBattle(battle) {
           floatText(src, label, "debuff");
         } else if (crown) {
           if (event.skill && !event.passive && !["action", "summon"].includes(event.kind)) castAnim(src);
-        } else if (!event.passive && !event.synergy && event.kind !== "ailment" && event.skill) {
+        } else if (!fracture && !event.passive && !event.synergy && event.kind !== "ailment" && event.skill) {
           if (!["action", "summon"].includes(event.kind)) { castAnim(src); skillBanner(event.skill_name); await battleDelay(battle, 300); }
         }
-        if (window.BattleMotion && !event.skipped && !event.waited && (["action", "summon"].includes(event.kind) || (event.kind === "status" && event.passive))) {
+        if (window.BattleMotion && !event.skipped && !event.waited && (fracture || ["action", "summon"].includes(event.kind) || (event.kind === "status" && event.passive))) {
           const units = (event.units || []).map(u => ({ ...u, slot: u.position ?? u.slot, formation: u.combatState?.formation }));
           const skillKey = event.skill_key === "ultimate" ? src.girl?.skills?.ultimate?.atlasSkillId || event.skill_key : event.skill_key;
           motion = await window.BattleMotion.beginBattleAction(battle, src, { ...event, units, skill_key: skillKey });
@@ -1314,23 +1319,34 @@ async function battleEnd(battle) {
       if (p) spawnFx(p.x, p.y, "fx-ring", "#ffcf6e");
     });
   }
+  window.UnlockGuide?.settled?.(battle.stage.id);
   renderTopbar();
   openBattleResult();
 }
 
-// The server groups hits by actual combatant, including reused slots across waves.
-function battleStatsMarkup(report, expanded = false, sides = ["我方", "敌方"], prefix = "") {
-  const stats = report?.stats, teams = stats?.cards;
-  if (!Array.isArray(teams) || teams.length !== 2 || !teams.every(Array.isArray)) return "";
+// Keep the per-wave combat log intact. A slot can belong to different enemies.
+function battleStatsMarkup(report, expanded = false, sides = ["我方"], prefix = "") {
+  const stats = report?.stats, cards = stats?.cards;
+  if (!Array.isArray(cards) || !sides.every((_, i) => Array.isArray(cards[i]))) return "";
+  const pvp = sides.length === 2;
   const metrics = [["damage","伤害"],["taken","扛伤"],["healing","治疗"],["shielding","护盾"],["absorbed","吸收"]];
   const value = n => Number.isSafeInteger(n) && n > 0 ? n : 0;
   const format = n => value(n).toLocaleString("zh-CN");
+  const teams = cards.slice(0, sides.length).map(rows => {
+    const totals = new Map();
+    for (const row of rows) {
+      const id = row.girl_id ? 'card:' + row.girl_id : row.name ? 'name:' + row.name : row;
+      if (!totals.has(id)) totals.set(id, {girl_id:row.girl_id, name:row.name});
+      const total = totals.get(id);
+      for (const [key] of metrics) total[key] = (total[key] || 0) + value(row[key]);
+    }
+    return [...totals.values()];
+  });
   const all = teams.flat();
   const peaks = metrics.map(([key]) => Math.max(1, ...all.map(row => value(row[key]))));
-  const multi = teams[1].some(row => row.wave > 1);
   const card = row => {
     const portrait = typeof GIRLS_BY_ID !== "undefined" && GIRLS_BY_ID.get(row.girl_id)?.img;
-    const label = (multi && row.wave ? `第 ${row.wave} 波 · ` : "") + (row.name || row.girl_id || "参战单位");
+    const label = row.name || row.girl_id || "参战单位";
     return `<li><header>${portrait ? `<img loading="lazy" alt="" src="${esc(portrait)}">` : ""}<strong>${esc(label)}</strong></header>
       ${metrics.map(([key,title],i) => {
         const n = value(row[key]), pct = 100 * n / peaks[i];
@@ -1338,8 +1354,8 @@ function battleStatsMarkup(report, expanded = false, sides = ["我方", "敌方"
       }).join("")}</li>`;
   };
   const summary = `<details class="battle-totals" open>
-    <summary>${esc(prefix)}双方战斗统计</summary>
-    <p>伤害含打掉的护盾，扛伤只计生命损失。护盾为施加量，吸收为抵挡量。同项按双方最高值对比。</p>
+    <summary>${esc(prefix)}${pvp ? "双方" : "我方"}战斗统计</summary>
+    <p>同一角色按整场累计。伤害含打掉的护盾，扛伤只计生命损失。护盾为施加量，吸收为抵挡量。同项按${pvp ? "双方" : "我方"}最高值对比。</p>
     <div class="bt-teams">${teams.map((rows, i) => {
       const extra = value(stats.unattributed?.[i]);
       const total = rows.reduce((n,row) => n + value(row.damage), extra);
@@ -1369,10 +1385,11 @@ function toggleBattleStats(button) {
   button.focus({preventScroll:true});
 }
 
-function showBattleStats(receipt) {
+function showBattleStats(receipt, arena = false) {
   const report = receipt?.report;
   if (!report?.stats) return toast("本场暂无统计");
-  const sides = receipt.ladder ? ["进攻方","防守方"] : ["guildwar","bounty"].includes(receipt.mode) ? ["左方","右方"] : undefined;
+  const sides = receipt.ladder ? ["进攻方","防守方"] : ["guildwar","bounty"].includes(receipt.mode) ? ["左方","右方"]
+    : arena || receipt.mode === "arena" ? ["我方","敌方"] : undefined;
   showModal(`<h3>${esc(receipt.name || "战斗结算")}</h3>
     <p>${esc(receipt.result_label || "")} · ${Number(report.rounds) || 0} 回合</p>
     ${battleStatsMarkup(report, true, sides)}
@@ -1401,10 +1418,13 @@ function openBattleResult() {
   if (battle.activityBattle) return finishActivityReplay(battle);
   const result = battle.confirmedResult, st = battle.stage;
   if (!result) return;
+  const destination = window.UnlockGuide?.battleReturn?.(st.id);
+  const back = destination === 'page-home' ? '返回主页领新手礼包' : destination ? '返回副本学扫荡'
+    : st.progression ? '返回成长' : GACHA_RUN_MODES[st.id] ? '返回玩法' : '返回副本';
   const target = st.starRound ? `<p>${result.fast ? '达成' : '目标'} · ${st.starRound} 回合内通关${result.is_best ? ' · 刷新最佳' : ''}</p>` : '';
   showBattleScroll(battle, {title:result.win ? '战斗胜利' : '战斗失败', win:result.win, stars:result.stars ?? (result.win ? undefined : 0), drops:result.drops,
     details:target + (typeof voyageResultSummary === 'function' ? voyageResultSummary(st.id, result) : ''),
-    actions:`<button type="button" onclick="exitBattle()">${st.progression ? '返回成长' : GACHA_RUN_MODES[st.id] ? '返回玩法' : '返回副本'}</button>${st.retired || globalThis.HarborAccess?.stageOpen?.(st.id) === false || (GACHA_RUN_MODES[st.id] && !st.progression) ? '' : '<button type="button" class="primary" onclick="closeModal();retryBattle(BAT.stage.id)">再次挑战</button>'}`});
+    actions:`<button type="button" ${destination ? 'class="primary"' : ''} onclick="exitBattle()">${back}</button>${destination || st.retired || globalThis.HarborAccess?.stageOpen?.(st.id) === false || (GACHA_RUN_MODES[st.id] && !st.progression) ? '' : '<button type="button" class="primary" onclick="closeModal();retryBattle(BAT.stage.id)">再次挑战</button>'}`});
 }
 
 function replaySettledBattle() {
@@ -1476,7 +1496,7 @@ async function exitBattle() {
     BAT = null;
     battleRunning = false;
     closeModal(true);
-    nav(battleDestination(battle.stage));
+    nav(window.UnlockGuide?.battleReturn?.(battle.stage.id) || battleDestination(battle.stage));
     return true;
   }
   battle.settling = true;

@@ -215,8 +215,6 @@
   // 首次挑战由服务端签发后结束。中途刷新可重走免费的导航步骤。
   const pending = () => !!SAVE?.first_voyage && SAVE.captain?.level === 1 && !Store.activeRun;
   const steps = [
-    ['#navbar [data-nav=page-squad]', '编队', '先看看与你一起出航的伙伴。'],
-    ['#navbar [data-nav=page-home]', '初始阵容已就绪', '前排承受伤害，后排负责输出与支援。返回港湾，准备启航。'],
     ['[data-home-campaign]', '主线航海', '从这里出发。消耗体力可获得船长经验。'],
     ['#seaMap [data-voy-point="s1"]','第一站','点击航标，查看敌人和通关奖励。'],
     ['#modal-mask:not(.hidden) [data-voy-detail="s1"] [data-voy-start]','出战','使用初始阵容挑战首关。战斗会自动进行。']
@@ -379,13 +377,13 @@
     setTimeout(()=>{
       if(g!==guide || step!==g.step)return;
       const page=document.body.dataset.page;
-      const done=step===0?page==='page-squad':step===1?page==='page-home':step===2?page==='page-stage':step===3?!!document.querySelector(steps[4][0]):false;
+      const done=step===0?page==='page-stage':step===1 && !!document.querySelector(steps[2][0]);
       if(done) {
         if (g.target && g.resizeObserver) { try { g.resizeObserver.unobserve(g.target); } catch (_) {} }
         g.step++;g.since=performance.now();g.target?.removeAttribute('data-guided');g.target=null;
         schedulePosition();
       }
-      else if(step===4) g.since=performance.now();
+      else if(step===steps.length-1) g.since=performance.now();
     },0);
   }
   window.HarborAccess={feature,materialOpen,stageOpen,actionOpen,actionProblem,runProblem,squadProblem,pageOpen,apply,groups,sync,stop,start,pending,guideUnlock};

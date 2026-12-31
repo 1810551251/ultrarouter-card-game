@@ -3186,7 +3186,7 @@ async function roomAction(action, id, stake) {
 }
 
 function showArenaReceipt(result, title, details, actions) {
-  const sides = result.ladder ? ["进攻方", "防守方"] : undefined;
+  const sides = result.ladder ? ["进攻方", "防守方"] : ["我方", "敌方"];
   if (typeof BAT !== "undefined" && BAT?.settled && BAT.arena === result && battleCurrent(BAT)) {
     showBattleScroll(BAT, {title, win:result.win, draw:result.draw, details, actions, sides});
   } else {
@@ -3219,7 +3219,7 @@ function watchArenaResult() {
 }
 function playArenaResult(arena) {
   if (battleRunning) return toast("请先结束当前战斗");
-  if (!arena.report?.events?.length) return arena.report?.stats ? showBattleStats(arena) : toast("本场暂无回放");
+  if (!arena.report?.events?.length) return arena.report?.stats ? showBattleStats(arena, true) : toast("本场暂无回放");
   lastArenaResult = arena;
   lastArenaEpoch = Store.sessionEpoch;
   closeModal(true);

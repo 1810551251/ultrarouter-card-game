@@ -135,6 +135,7 @@
     "frontend/js/features/battle/fx/layers.js",
     "frontend/js/features/battle/battle-sfx.js",
     "frontend/js/features/battle/battle-vfx.js",
+    "frontend/js/features/battle/bell-effects.js",
     "frontend/js/features/battle/battle-motion.js",
     "frontend/js/features/battle/status-vfx.js",
     "frontend/js/features/battle/fx/dream-textures.js",

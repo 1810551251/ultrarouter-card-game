@@ -369,9 +369,9 @@ test("world boss frontend wiring, 01 lobby, 04 grand modal and 05 bespoke battle
   const switcher = settlement.querySelector(".battle-stats-switch > button");
   assert.ok(settlement.querySelector("[data-wb-replay]"));
   w.toggleBattleStats(switcher);
-  assert.equal(settlement.querySelectorAll(".bt-teams section").length,2);
+  assert.equal(settlement.querySelectorAll(".bt-teams section").length,1);
   assert.equal(settlement.querySelector(".bt-healing output").textContent,"500");
-  assert.equal(settlement.querySelectorAll(".bt-taken output")[1].textContent,"16,850,000");
+  assert.equal(settlement.querySelector(".bt-damage output").textContent,"16,850,000");
 
   w.toggleBattleStats(switcher);
   assert.equal(switcher.textContent, "伤害统计");

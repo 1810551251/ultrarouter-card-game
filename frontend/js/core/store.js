@@ -944,6 +944,9 @@ const Store = {
       }
       if (accepted && this.profile && d.sweep?.today) this.profile.today = d.sweep.today;
       this.pendingAction = null;
+      if (accepted && (pending.body.action === "gacha" || pending.body.action === "voyage_sweep")) {
+        try { globalThis.UnlockGuide?.onReceipt?.(pending.body, d); } catch (_) { /* A guide cannot invalidate a receipt. */ }
+      }
       if (accepted && typeof playRewardReceipt === "function") {
         try { playRewardReceipt(pending.body.action, d, {previous, page:receiptPage}); } catch (_) { /* Presentation must not change an accepted receipt. */ }
       }

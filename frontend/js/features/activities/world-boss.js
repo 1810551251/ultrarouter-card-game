@@ -1188,7 +1188,7 @@
 
     const replay = battle.replay;
     const meta = battle.meta || {};
-    const stats = typeof battleStatsMarkup === "function" ? battleStatsMarkup(replay, false, ["讨伐小队", "世界首领"]) : "";
+    const stats = typeof battleStatsMarkup === "function" ? battleStatsMarkup(replay, false, ["讨伐小队"]) : "";
     const sorted = [...(replay.allies || [])].sort((a, b) => (b.damage || 0) - (a.damage || 0));
     const topDmg = Math.max(1, sorted[0]?.damage || 1);
     const dpsRows = sorted.map((ally, idx) => `
