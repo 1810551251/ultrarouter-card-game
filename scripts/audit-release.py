@@ -38,6 +38,7 @@ SCOPED_FILES = {
         'backend/model/catalogs/gacha_daily_dungeons.json', 'backend/model/catalogs/gacha_tower_design.json',
         'backend/model/gacha_tower_shop_test.go', 'backend/model/gacha_tower_shop_database_test.go',
         'backend/model/gacha_battle_runtime.go', 'backend/model/gacha_battle_runtime_test.go',
+        'backend/model/gacha_month_test.go',
         'backend/runtime/combat.js', 'backend/runtime/battle-report.js', 'backend/runtime/cultivation.js', 'backend/runtime/star-growth.js',
         'backend/COUNTERPLAY.md', 'backend/model/gacha_counterplay.go', 'backend/model/gacha_counterplay_test.go',
         'backend/runtime/equipment-counterplay.js',

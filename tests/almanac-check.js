@@ -46,6 +46,19 @@ test('trials open the selected server totals for both teams without a replay',as
  assert.deepEqual([...panel.querySelectorAll('.bt-absorbed output')].map(el=>el.textContent),['0','3']);
  assert.equal(d.body.dataset.page,'page-almanac');
 });
+test('star pass milestone previews keep both curio choices and show the gold pouches',t=>{
+ const {d,click}=screen(t,true);
+ for(const level of [25,45]){
+  click('center:'+level);
+  const label=d.querySelector('[data-pier="loot:'+level+':1"]').getAttribute('aria-label');
+  assert.match(label,/金币袋 ×1/);
+  assert.match(label,/金币 ×20000/);
+ }
+ click('center:35');click('loot:35:1');
+ for(const id of ['season_sr_choice','curio_choice_chest_red','curio_choice_chest_apocalypse']){
+  assert.ok(d.querySelector('.pier-dialog [data-pier="box:'+id+':35"]'),id);
+ }
+});
 test('account change clears previous track and preview',t=>{
  const {api,d,click}=screen(t,true);
  assert.equal(d.querySelectorAll('.pier-cell').length,10);assert.equal(d.querySelectorAll('.pier-seal').length,5);

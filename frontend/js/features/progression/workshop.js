@@ -798,7 +798,7 @@ function paintWorkshop(focusSelector) {
     case "bonds": content=collectionMarkup(girl.id,own); break;
     case "talent": content = `<div class="ws-paper ws-specialty">${roleAwakeningMarkup(view.id, own)}</div>`; break;
     case "sigil": content = `<div class="ws-paper ws-specialty">${!own.sigil && document.querySelector('#page-cultivation.active') ? `<button type="button" class="cp-shrine cp-seal" onclick="openSigilPicker('${view.id}')"><b>＋</b><span>尚未装备灵印</span></button>` : ''}${sigilEquipmentMarkup(view.id, own)}</div>`; break;
-    default: content = workshopOverview(girl, own) + (typeof cardExchangeCommands === "function" ? cardExchangeCommands(girl, own) : "") + `<details class="ws-paper ws-source-drawer"><summary>获取来源 · ${esc(girl.name)}</summary><p>${esc(cardSourceDescription(girl))}</p>${own.copies > 0 ? `<button type="button" class="ws-command" onclick="recycleWorldCopy('${girl.id}')">留存整卡 ×${own.copies} · 分解 1 张为 ${girl.dupGain} 枚专属碎片</button>` : ""}</details>`;
+    default: content = workshopOverview(girl, own) + (typeof cardExchangeCommands === "function" ? cardExchangeCommands(girl, own) : "") + `<details class="ws-paper ws-source-drawer"><summary>获取来源 · ${esc(girl.name)}</summary><p>${esc(cardSourceDescription(girl))}</p>${own.copies > 0 ? `<button type="button" class="ws-command" onclick="recycleWorldCopy('${girl.id}')">留存整卡 ×${own.copies} · 分解 1 张为 ${RARITY[girl.rarity].shardToUnlock} 枚专属碎片</button>` : ""}</details>`;
   }
   if (["gems","chips","curios"].includes(view.tab)) content = workshopArtifactLayout(view,girl,content);
   content += workshopMissingMaterials(view,girl,own);

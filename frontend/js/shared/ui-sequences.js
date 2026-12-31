@@ -156,7 +156,7 @@ function showRewardReveal(entry) {
 
 function flushRewardReveals() {
   clearTimeout(rewardRevealTimer); rewardRevealTimer = 0;
-  if (activeUISequences.has('summon')) return;
+  if (activeUISequences.has('summon') || closeSummonSpotlight) return;
   const ready = rewardRevealQueue.filter(entry => Store.ready() && !document.hidden && entry.epoch === Store.sessionEpoch && entry.owner === Store.authUserId && entry.page === document.body.dataset.page);
   rewardRevealQueue = [];
   if (!ready.length) return;
@@ -214,7 +214,8 @@ function showRewardHistory() {
   panel.classList.remove('hidden');
 }
 
-function cancelUISequences() {
+function cancelUISequences(keepSummon = false) {
+  if (keepSummon !== true) closeSummonSpotlight?.();
   clearTimeout(rewardRevealTimer); rewardRevealTimer = 0;
   rewardRevealQueue = [];
   closeRewardReveal(false);
@@ -285,6 +286,71 @@ function playCardSummonAnimation() {
   return playUISequence("summon");
 }
 
+// Only accepted whole-card receipts enter the spotlight. Keep the draw lock
+// until the player has acknowledged each SSR in the server's original order.
+let closeSummonSpotlight = null;
+function revealSummonSSRs(results, isCurrent) {
+  const queue = results.filter(r => r.g?.rarity === "SSR");
+  if (!queue.length || !Store.ready() || !isCurrent()) return Promise.resolve();
+  closeSummonSpotlight?.();
+  const stage = document.createElement("dialog");
+  stage.className = "ssr-spotlight";
+  stage.setAttribute("aria-labelledby", "ssr-name");
+  stage.addEventListener("cancel", event => event.preventDefault());
+  const previousFocus = document.activeElement;
+  const sparks = Array.from({length: 36}, (_, i) =>
+    `<i style="--x:${(i*37)%100}%;--delay:-${i*0.31}s;--size:${2+i%4}px"></i>`).join("");
+  let index = 0;
+  return new Promise(resolve => {
+    const finish = () => {
+      if (closeSummonSpotlight !== finish) return;
+      closeSummonSpotlight = null;
+      if (stage.open && stage.close) stage.close();
+      stage.remove();
+      if (previousFocus?.isConnected && isCurrent()) previousFocus.focus({preventScroll:true});
+      // Store queues the full receipt before the draw animation starts.
+      // Present it only after the final SSR has been acknowledged.
+      if (rewardRevealQueue.length) {
+        clearTimeout(rewardRevealTimer);
+        rewardRevealTimer = setTimeout(flushRewardReveals, 0);
+      }
+      resolve();
+    };
+    closeSummonSpotlight = finish;
+    function showCard() {
+      if (!Store.ready() || !isCurrent() || index >= queue.length) return finish();
+      const {g, dup, shards} = queue[index++];
+      const color = /^#[0-9a-f]{6}$/i.test(g.fxColor) ? g.fxColor : "#7be9ff";
+      stage.style.setProperty("--aura", color);
+      const role = g.roleName || ({tank:"守护",assault:"强攻",caster:"术师",heal:"治疗",support:"辅助",adps:"群攻",sdps:"单攻"})[g.role];
+      const tags = [ELEM[g.elem]?.name, role].filter(Boolean).map(esc).join("　·　");
+      stage.innerHTML = `<div class="ssr-sky" aria-hidden="true"></div>
+        <div class="ssr-orbit" aria-hidden="true"><b></b><i></i><i></i></div>
+        <div class="ssr-particles" aria-hidden="true">${sparks}</div>
+        <img class="ssr-hero" src="${esc(g.battleImg || g.img)}" alt="" fetchpriority="high">
+        <div class="ssr-copy" aria-live="polite">
+          <span class="ssr-kicker">✦　星 海 召 唤　✦</span>
+          <strong class="ssr-grade" aria-label="SSR">SSR</strong>
+          <h2 id="ssr-name">${esc(g.name)}</h2>
+          <div class="ssr-traits">${tags}</div>
+          <div class="ssr-award">${dup ? `专属碎片 <b>+${esc(shards)}</b>` : "初次相遇 · 新伙伴"}</div>
+        </div>
+        <button type="button" class="ssr-continue" autofocus>继续${queue.length>1?` <small>${index} / ${queue.length}</small>`:""} <span aria-hidden="true">❯</span></button>`;
+      const hero = stage.querySelector("img");
+      if (g.img && g.battleImg && g.img !== g.battleImg) {
+        hero.addEventListener("error", () => { hero.src = g.img; }, {once:true});
+      }
+      const next = stage.querySelector("button");
+      next.addEventListener("click", showCard, {once:true});
+      if (stage.open) next.focus({preventScroll:true});
+    }
+    showCard();
+    document.body.append(stage);
+    if (stage.showModal) stage.showModal();
+    else stage.setAttribute("open", "");
+  });
+}
+
 // Called only after a server receipt has been accepted. No reward computation.
 function playRewardReceipt(action, receipt, context = {}) {
   const claims = new Set([
@@ -334,6 +400,6 @@ document.addEventListener('keydown', event => {
 });
 
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) cancelUISequences();
+  if (document.hidden) cancelUISequences(true);
 });
 window.addEventListener("pagehide", cancelUISequences);

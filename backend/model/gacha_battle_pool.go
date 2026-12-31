@@ -32,6 +32,7 @@ const (
 
 const battleNodePoolWorkerScript = `
 'use strict';
+` + battleSnapshotEncoder + `
 const vm = require('node:vm');
 
 const ADAPTERS = new Map([
@@ -118,6 +119,7 @@ function handleRequest(frame) {
     sandboxContext.__gachaRequest = frame.request;
     const result = dispatchScript.runInContext(sandboxContext, { timeout });
     sandboxContext.__gachaRequest = null;
+    packBattleSnapshots(result);
     runs++;
     writeFrame({
       id,

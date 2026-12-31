@@ -44,6 +44,32 @@ var gachaBattleScripts = func() []byte {
 // All modes share one worker limit and use a server-selected encounter adapter.
 var battleWorkerSlots = make(chan struct{}, gachaBattleWorkerCount())
 
+// Long reactive battles can exceed a worker frame just by repeating the
+// unchanged units of both teams. Compare the actual wire representation,
+// never a subset of combat fields. References last exactly one event.
+const battleSnapshotEncoder = `
+function packBattleSnapshots(result) {
+  const report = result.report || result;
+  if (!Array.isArray(report.events) || report.events.length < 256) return;
+  let previous = [], wave;
+  report.reusedSlots = report.events.map(event => {
+    const units = event.units || [];
+    if (event.wave !== wave || units.length !== previous.length) previous = [];
+    wave = event.wave;
+    let mask = 0;
+    previous = units.map((unit, index) => {
+      const wire = JSON.stringify(unit);
+      if (wire === previous[index]) {
+        mask |= 1 << index;
+        units[index] = {uid: unit.uid};
+      }
+      return wire;
+    });
+    return mask;
+  });
+}
+`
+
 const battleNodeBootstrap = `
 const fs = require('node:fs'), vm = require('node:vm');
 const adapters = new Map([
@@ -62,6 +88,8 @@ context.encounter = context[adapter];
 context.request = request;
 try {
   const result = vm.runInContext('encounter.simulate(request)', context, {timeout:20000});
+  // The standalone JS contract checks run this bootstrap without the Go codec.
+  if (typeof packBattleSnapshots === 'function') packBattleSnapshots(result);
   process.stdout.write(JSON.stringify(result));
 } catch (err) {
   // Only the parent can see this diagnostic. Never forward an exception to logs.
@@ -110,12 +138,47 @@ func invalidBattleReport(mode string) error {
 // flags. Keep the stored receipt and client report format unchanged.
 type battleWorkerReport struct {
 	GachaBattleReport
-	Won     *bool `json:"win"`
-	Timeout *bool `json:"timed_out"`
+	Won         *bool    `json:"win"`
+	Timeout     *bool    `json:"timed_out"`
+	ReusedSlots []uint16 `json:"reusedSlots"`
+}
+
+// Restore the full immutable replay before validation, storage or delivery.
+// Never carry a snapshot between waves, formations or different unit IDs.
+func (r *battleWorkerReport) restoreSnapshots() bool {
+	if r.ReusedSlots == nil {
+		return true
+	}
+	if len(r.ReusedSlots) != len(r.Events) {
+		return false
+	}
+	for i, mask := range r.ReusedSlots {
+		if mask == 0 {
+			continue
+		}
+		event := &r.Events[i]
+		if i == 0 || len(event.Units) > 2*GachaSquadLimit || mask>>len(event.Units) != 0 {
+			return false
+		}
+		prev := &r.Events[i-1]
+		if event.Wave != prev.Wave || len(event.Units) != len(prev.Units) {
+			return false
+		}
+		for j, u := range event.Units {
+			if mask&(1<<j) != 0 {
+				if u.UID == "" || u.UID != prev.Units[j].UID {
+					return false
+				}
+				event.Units[j] = prev.Units[j]
+			}
+		}
+	}
+	r.ReusedSlots = nil
+	return true
 }
 
 func (r *battleWorkerReport) valid(allies, waves, minRounds, maxRounds int) bool {
-	if r.Won == nil || r.Timeout == nil {
+	if r.Won == nil || r.Timeout == nil || !r.restoreSnapshots() {
 		return false
 	}
 	r.Win, r.TimedOut = *r.Won, *r.Timeout
@@ -170,7 +233,7 @@ func runGachaBattleWorker(mode string, request any, timeout time.Duration, valid
 func runGachaBattleWorkerOneshot(mode string, body []byte, timeout time.Duration) ([]byte, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "node", "--v8-pool-size=1", "--max-old-space-size=256", "-e", battleNodeBootstrap, mode)
+	cmd := exec.CommandContext(ctx, "node", "--v8-pool-size=1", "--max-old-space-size=256", "-e", battleSnapshotEncoder+battleNodeBootstrap, mode)
 	cmd.Stdin = io.MultiReader(strings.NewReader(`{"scripts":`), bytes.NewReader(gachaBattleScripts), strings.NewReader(`,"request":`), bytes.NewReader(body), strings.NewReader(`}`))
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
@@ -179,7 +242,7 @@ func runGachaBattleWorkerOneshot(mode string, body []byte, timeout time.Duration
 	if err := cmd.Start(); err != nil {
 		return nil, fmt.Errorf("%w: mode=%s reason=worker_start", ErrGachaBattleUnavailable, mode)
 	}
-	const maxReport = 32 << 20
+	const maxReport = gachaBattleMaxFrameBytes
 	data, readErr := io.ReadAll(io.LimitReader(stdout, maxReport+1))
 	if readErr != nil || len(data) > maxReport {
 		cancel()

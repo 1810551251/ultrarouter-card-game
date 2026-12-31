@@ -438,13 +438,44 @@ async function retryGameAction() {
     return;
   }
   const pendingIntent = Store.pendingAction?.body;
+  const epoch = Store.sessionEpoch, owner = Store.authUserId;
   const result = await Store.retryPendingAction();
+  if (epoch !== Store.sessionEpoch || owner !== Store.authUserId || !Store.ready()) return;
   if (!result) {
     if (!Store.pendingAction && document.querySelector('#modal-mask:not(.hidden) [data-pending-action]')) closeModal();
     return;
   }
   if (typeof restoreAstralReceipt === "function") restoreAstralReceipt(pendingIntent, result);
   closeModal();
+  if (pendingIntent?.action === 'world_pull' && typeof showWorldPull === 'function') {
+    const state = currentWorldPool();
+    state.busy = true;
+    try {
+      paintWorldIfVisible(state);
+      await showWorldPull(state, result);
+    } finally {
+      state.busy = false;
+    }
+    if (state !== currentWorldPool() || !Store.ready()) return;
+    if (worldPoolVisible()) await refreshWorldPool();
+    if (state !== currentWorldPool() || !Store.ready()) return;
+    renderTopbar();
+    return toast("原操作已由数据库确认");
+  }
+  if (pendingIntent?.action === 'gacha' && standardPoolVisible() && !battleRunning) {
+    const state = currentStandardSummon();
+    state.busy = state.revealing = true;
+    try {
+      renderGacha();
+      await revealSummonSSRs(state.results, () => state === currentStandardSummon() && standardPoolVisible());
+    } finally {
+      state.busy = state.revealing = false;
+    }
+    if (state !== currentStandardSummon() || !Store.ready() || !standardPoolVisible()) return;
+    renderTopbar();
+    renderGacha();
+    return toast("原操作已由数据库确认");
+  }
   if (battleRunning) renderTopbar();
   else nav(document.body.dataset.page || "page-home");
   if (result.room) { pickArenaTab("rooms"); }
@@ -1166,7 +1197,7 @@ function openGachaRatesModal(opener = document.activeElement) {
       ['permits',`${GACHA.pitySSR} 抽必出 SSR，出金重置`,`招募券累计最多 ${GACHA.pitySSR} 抽必出 SSR 整卡，抽到 SSR 后重新计数。`],
       ['shard','十连至少一位 SR 及以上',`每次招募券十连消耗 ${formatCurrency(GACHA.cost10)} 金币和 10 张招募券，至少获得 1 名 SR 或以上伙伴。`],
     ];
-    rules.push(['marks','重复转化','已有伙伴会按照该伙伴的规则转为专属碎片或留存副本。']);
+    rules.push(['marks','重复转化',`重复伙伴自动转为合成一张整卡所需的专属碎片。B、A、R、S 各 ${RARITY.S.shardToUnlock} 枚，SR ${RARITY.SR.shardToUnlock} 枚，SSR ${RARITY.SSR.shardToUnlock} 枚。`]);
     sheet.innerHTML = `<nav class="pool-tabs" aria-label="召唤方式">
       <button type="button" data-pool="tickets" aria-pressed="${!gold}"><img src="assets/ui/module-replica/marina/compass.webp" alt="">招募券召唤</button>
       <button type="button" data-pool="gold" aria-pressed="${gold}"><img src="assets/ui/items/gold.webp" alt="">金币十连<span class="treasury-sr">　${goldSummonRates()}。不出 SR 和 SSR</span></button></nav>
@@ -1273,7 +1304,7 @@ function renderGacha() {
   renderStandardSummonResults();
 
   const pct = n => (n * 100).toFixed(1) + "%";
-  const hist = (SAVE.history || []).slice(0, 8);
+  const hist = summon.revealing ? [] : (SAVE.history || []).slice(0, 8);
   document.getElementById("gacha-extra").innerHTML = `
     ${typeof summonChestShelf === "function" ? summonChestShelf() : ""}
     <div class="gx-bar">
@@ -1309,8 +1340,10 @@ async function doGacha(times, choice) {
     state.revealing = true;
     renderGacha();
     const shown = typeof playCardSummonAnimation === "function" ? await playCardSummonAnimation() : true;
-    if (shown && state === currentStandardSummon() && Store.ready() && standardPoolVisible()) {
-      toast(state.results.some(r => r.g.rarity === "SSR") ? "出金了！" : "召唤完成");
+    if (state === currentStandardSummon() && Store.ready() && standardPoolVisible()) {
+      if (state.results.some(r => r.g.rarity === "SSR")) {
+        await revealSummonSSRs(state.results, () => state === currentStandardSummon() && standardPoolVisible());
+      } else if (shown) toast("召唤完成");
     }
   } finally {
     state.busy = false;

@@ -311,7 +311,7 @@
         const max=buyLimit(offer);
         if(max<1)return rejectAction('冒险币不足或今日已兑完，请重新选择','shop');
         const quantity=max>1?`<p><label>兑换份数 <select id="adventure-buy-count">${Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1} 份 · 共 ${offer.amount*(i+1)} 件 · ${offer.price*(i+1)} 冒险币</option>`).join("")}</select></label></p>`:"";
-        return modal("确认兑换",`<p>每份使用 ${offer.price} 冒险币兑换${esc(offerName(offer))} ×${offer.amount}。${dup?`已拥有该伙伴，将转为 ${girl.dupGain} 枚同名碎片。`:""}</p>${quantity}${actButton("确认购买","buy",`data-offer="${esc(offer.id)}"`)} ${actButton("返回商店","shop")}`);
+        return modal("确认兑换",`<p>每份使用 ${offer.price} 冒险币兑换${esc(offerName(offer))} ×${offer.amount}。${dup?`已拥有该伙伴，将转为 ${RARITY[girl.rarity].shardToUnlock} 枚同名碎片。`:""}</p>${quantity}${actButton("确认购买","buy",`data-offer="${esc(offer.id)}"`)} ${actButton("返回商店","shop")}`);
       }
       case "buy":{
         const count=Number(document.getElementById("adventure-buy-count")?.value ?? 1);

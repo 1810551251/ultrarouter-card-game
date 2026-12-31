@@ -309,6 +309,36 @@ func TestGachaBattlePoolRejectsPartialPVPTimeout(t *testing.T) {
 	require.Empty(t, combat.report.Events)
 }
 
+func TestGachaBattleSnapshotReferences(t *testing.T) {
+	base := GachaBattleSnapshot{UID: "a0", HP: 38, Alive: true, Rage: 53, CombatState: map[string]any{"turn": 3}}
+	next := GachaBattleSnapshot{UID: "a0"}
+	makeReport := func() *battleWorkerReport {
+		r := &battleWorkerReport{ReusedSlots: []uint16{0, 1, 1}}
+		r.Events = []GachaBattleEvent{
+			{Units: []GachaBattleSnapshot{base}},
+			{Units: []GachaBattleSnapshot{next}},
+			{Units: []GachaBattleSnapshot{next}},
+		}
+		return r
+	}
+	r := makeReport()
+	require.True(t, r.restoreSnapshots())
+	require.Equal(t, base, r.Events[2].Units[0])
+	require.Nil(t, r.ReusedSlots)
+	for _, corrupt := range []func(*battleWorkerReport){
+		func(r *battleWorkerReport) { r.ReusedSlots = r.ReusedSlots[:2] },
+		func(r *battleWorkerReport) { r.ReusedSlots[0] = 1 },
+		func(r *battleWorkerReport) { r.ReusedSlots[1] = 2 },
+		func(r *battleWorkerReport) { r.Events[1].Wave = 1 },
+		func(r *battleWorkerReport) { r.Events[1].Units[0].UID = "e0" },
+		func(r *battleWorkerReport) { r.Events[0].Units = nil },
+	} {
+		r := makeReport()
+		corrupt(r)
+		require.False(t, r.restoreSnapshots())
+	}
+}
+
 func TestGachaBattlePoolExplicitOutcome(t *testing.T) {
 	for _, tc := range []struct {
 		fields  string
